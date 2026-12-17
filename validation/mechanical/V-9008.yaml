@@ -1,0 +1,92 @@
+calculation: mechanical/V-9008
+cases:
+  - id: V-9008-V1
+    title: Carbon steel tube with fouling on both sides
+    kind: hand_calculation
+    source: >-
+      d_i = 19.05 - 4.22 = 14.83 mm, d_o/d_i = 1.284558. 1/h_o = 0.000666667; R_fo = 0.00018; wall 0.01905 x
+      ln(1.284558)/(2 x 50) = 0.0000477037; inside 1.284558 x (0.00035 + 0.00025) = 0.000770735. Sum
+      0.00166511 m2K/W, U_o = 600.562 W/(m2K). Clean: 0.000666667 + 0.0000477037 + 0.000321140 = 0.00103551,
+      U_c = 965.707. U_i = 600.562 x 1.284558 = 771.458.
+    inputs:
+      outside_coefficient: {value: 1500, unit: W/(m**2*K)}
+      inside_coefficient: {value: 4000, unit: W/(m**2*K)}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      wall_conductivity: {value: 50, unit: W/(m*K)}
+      outside_fouling_resistance: {value: 0.00018, unit: m**2*K/W}
+      inside_fouling_resistance: {value: 0.00035, unit: m**2*K/W}
+    expect:
+      no_warnings: true
+      results:
+        overall_coefficient: {value: 600.5625, unit: W/(m**2*K), rel_tol: 1.0e-5}
+        clean_coefficient: {value: 965.7074, unit: W/(m**2*K), rel_tol: 1.0e-5}
+        overall_coefficient_inside: {value: 771.4575, unit: W/(m**2*K), rel_tol: 1.0e-5}
+        total_resistance: {value: 0.001665106, unit: m**2*K/W, rel_tol: 1.0e-5}
+        wall_resistance: {value: 4.770405e-05, unit: m**2*K/W, rel_tol: 1.0e-5}
+        fouling_resistance_total: {value: 0.0006295954, unit: m**2*K/W, rel_tol: 1.0e-5}
+        inside_diameter: {value: 14.83, unit: mm, rel_tol: 1.0e-5}
+  - id: V-9008-V2
+    title: Clean tube
+    kind: hand_calculation
+    source: >-
+      Without fouling the overall coefficient equals the clean coefficient, 1/0.00103551 = 965.707 W/(m2K).
+      The outside film is 0.000666667/0.00103551 = 64 % of the resistance, above the 60 % at which a warning
+      names the controlling resistance.
+    inputs:
+      outside_coefficient: {value: 1500, unit: W/(m**2*K)}
+      inside_coefficient: {value: 4000, unit: W/(m**2*K)}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      wall_conductivity: {value: 50, unit: W/(m*K)}
+      outside_fouling_resistance: {value: 0, unit: m**2*K/W}
+      inside_fouling_resistance: {value: 0, unit: m**2*K/W}
+    expect:
+      warnings: [controlling_resistance]
+      results:
+        overall_coefficient: {value: 965.7074, unit: W/(m**2*K), rel_tol: 1.0e-5}
+        clean_coefficient: {value: 965.7074, unit: W/(m**2*K), rel_tol: 1.0e-5}
+        overall_coefficient_inside: {value: 1240.508, unit: W/(m**2*K), rel_tol: 1.0e-5}
+        total_resistance: {value: 0.00103551, unit: m**2*K/W, rel_tol: 1.0e-5}
+        wall_resistance: {value: 4.770405e-05, unit: m**2*K/W, rel_tol: 1.0e-5}
+        fouling_resistance_total: {value: 0, unit: m**2*K/W, rel_tol: 1.0e-5}
+        inside_diameter: {value: 14.83, unit: mm, rel_tol: 1.0e-5}
+  - id: V-9008-B1
+    title: Gas outside, water inside
+    kind: boundary
+    source: >-
+      h_o = 60 against h_i = 5000 W/(m2K): 1/60 = 0.0166667 of a total 0.0166667 + 0.0000477037 +
+      1.284558/5000 = 0.0169713 m2K/W, U_o = 58.9230. The outside film is 98 % of the resistance and a warning
+      says it controls.
+    inputs:
+      outside_coefficient: {value: 60, unit: W/(m**2*K)}
+      inside_coefficient: {value: 5000, unit: W/(m**2*K)}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 2.11, unit: mm}
+      wall_conductivity: {value: 50, unit: W/(m*K)}
+      outside_fouling_resistance: {value: 0, unit: m**2*K/W}
+      inside_fouling_resistance: {value: 0, unit: m**2*K/W}
+    expect:
+      warnings: [controlling_resistance]
+      results:
+        overall_coefficient: {value: 58.92307, unit: W/(m**2*K), rel_tol: 1.0e-5}
+        clean_coefficient: {value: 58.92307, unit: W/(m**2*K), rel_tol: 1.0e-5}
+        overall_coefficient_inside: {value: 75.69012, unit: W/(m**2*K), rel_tol: 1.0e-5}
+        total_resistance: {value: 0.01697128, unit: m**2*K/W, rel_tol: 1.0e-5}
+        wall_resistance: {value: 4.770405e-05, unit: m**2*K/W, rel_tol: 1.0e-5}
+        fouling_resistance_total: {value: 0, unit: m**2*K/W, rel_tol: 1.0e-5}
+        inside_diameter: {value: 14.83, unit: mm, rel_tol: 1.0e-5}
+  - id: V-9008-R1
+    title: Wall thicker than the tube radius
+    kind: reject
+    source: >-
+      A wall of 10 mm leaves no bore in a tube of 19.05 mm.
+    inputs:
+      outside_coefficient: {value: 1500, unit: W/(m**2*K)}
+      inside_coefficient: {value: 4000, unit: W/(m**2*K)}
+      tube_outside_diameter: {value: 19.05, unit: mm}
+      tube_wall_thickness: {value: 10, unit: mm}
+      wall_conductivity: {value: 50, unit: W/(m*K)}
+      outside_fouling_resistance: {value: 0, unit: m**2*K/W}
+      inside_fouling_resistance: {value: 0, unit: m**2*K/W}
+    expect_error: invalid_value

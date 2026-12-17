@@ -1,0 +1,119 @@
+calculation: mechanical/V-1305
+cases:
+  - id: V-1305-V1
+    title: Hydraulic test with stress check of the shell
+    kind: hand_calculation
+    source: >-
+      p_T = 1.25 x 1.6 x 189/170 = 2.223529 MPa (GB 150.1-2011 equation 5, read in the public copy on
+      2026-12-17). sigma_T = 2.223529 x (2000 + 11.7)/(2 x 11.7) = 191.1570 MPa; limit 0.9 x 0.85 x 345 =
+      263.925 MPa; utilisation 191.1570/263.925 = 0.724285.
+    inputs:
+      design_pressure: {value: 1.6, unit: MPa}
+      allowable_stress_test: {value: 189, unit: MPa}
+      allowable_stress_design: {value: 170, unit: MPa}
+      test_medium: liquid
+      inside_diameter: {value: 2000, unit: mm}
+      effective_thickness: {value: 11.7, unit: mm}
+      yield_strength: {value: 345, unit: MPa}
+      joint_coefficient: 0.85
+    expect:
+      no_warnings: true
+      results:
+        test_pressure: {value: 2.223529, unit: MPa, rel_tol: 1.0e-6}
+        stress_ratio: {value: 1.111765, unit: "1", rel_tol: 1.0e-6}
+        test_stress: {value: 191.157, unit: MPa, rel_tol: 1.0e-6}
+        stress_limit: {value: 263.925, unit: MPa, rel_tol: 1.0e-6}
+        stress_utilisation: {value: 0.7242854, unit: "1", rel_tol: 1.0e-6}
+        pressure_factor: {value: 1.25, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1305-V2
+    title: Pneumatic test, test pressure only
+    kind: hand_calculation
+    source: >-
+      p_T = 1.1 x 1.6 x 189/170 = 1.956706 MPa (equation 6). Without the shell data the stress is not checked
+      and a warning says so.
+    inputs:
+      design_pressure: {value: 1.6, unit: MPa}
+      allowable_stress_test: {value: 189, unit: MPa}
+      allowable_stress_design: {value: 170, unit: MPa}
+      test_medium: gas
+    expect:
+      warnings: [stress_not_checked]
+      results:
+        test_pressure: {value: 1.956706, unit: MPa, rel_tol: 1.0e-6}
+        stress_ratio: {value: 1.111765, unit: "1", rel_tol: 1.0e-6}
+        pressure_factor: {value: 1.1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1305-V3
+    title: Combined gas-liquid test with liquid head
+    kind: hand_calculation
+    source: >-
+      p_T = 1.1 x 0.8 x 1 = 0.88 MPa. sigma_T = (0.88 + 0.05) x (1200 + 5)/(2 x 5) = 112.065 MPa; limit 0.8 x
+      1.0 x 245 = 196 MPa; utilisation 0.571760.
+    inputs:
+      design_pressure: {value: 0.8, unit: MPa}
+      test_medium: gas_liquid
+      allowable_stress_test: {value: 148, unit: MPa}
+      allowable_stress_design: {value: 148, unit: MPa}
+      inside_diameter: {value: 1200, unit: mm}
+      effective_thickness: {value: 5, unit: mm}
+      yield_strength: {value: 245, unit: MPa}
+      joint_coefficient: 1
+      liquid_head_pressure: {value: 0.05, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        test_pressure: {value: 0.88, unit: MPa, rel_tol: 1.0e-6}
+        stress_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        test_stress: {value: 112.065, unit: MPa, rel_tol: 1.0e-6}
+        stress_limit: {value: 196, unit: MPa, rel_tol: 1.0e-6}
+        stress_utilisation: {value: 0.5717602, unit: "1", rel_tol: 1.0e-6}
+        pressure_factor: {value: 1.1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1305-B1
+    title: Test stress above the limit
+    kind: boundary
+    source: >-
+      p_T = 1.25 x 2.5 x 189/120 = 4.921875 MPa. sigma_T = 4.921875 x (2000 + 14)/(2 x 14) = 354.0234 MPa,
+      above 0.9 x 0.85 x 345 = 263.925 MPa: the result is returned with a warning that the vessel must not be
+      tested like this.
+    inputs:
+      design_pressure: {value: 2.5, unit: MPa}
+      test_medium: liquid
+      allowable_stress_test: {value: 189, unit: MPa}
+      allowable_stress_design: {value: 120, unit: MPa}
+      inside_diameter: {value: 2000, unit: mm}
+      effective_thickness: {value: 14, unit: mm}
+      yield_strength: {value: 345, unit: MPa}
+      joint_coefficient: 0.85
+    expect:
+      warnings: [test_stress_exceeds_limit]
+      results:
+        test_pressure: {value: 4.921875, unit: MPa, rel_tol: 1.0e-6}
+        stress_ratio: {value: 1.575, unit: "1", rel_tol: 1.0e-6}
+        test_stress: {value: 354.0234, unit: MPa, rel_tol: 1.0e-6}
+        stress_limit: {value: 263.925, unit: MPa, rel_tol: 1.0e-6}
+        stress_utilisation: {value: 1.341379, unit: "1", rel_tol: 1.0e-6}
+        pressure_factor: {value: 1.25, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1305-R1
+    title: Stress check with one input missing
+    kind: reject
+    source: >-
+      The stress check needs diameter, thickness, yield strength and joint coefficient together.
+    inputs:
+      design_pressure: {value: 1.6, unit: MPa}
+      allowable_stress_test: {value: 189, unit: MPa}
+      allowable_stress_design: {value: 170, unit: MPa}
+      test_medium: liquid
+      inside_diameter: {value: 2000, unit: mm}
+      effective_thickness: {value: 11.7, unit: mm}
+      yield_strength: {value: 345, unit: MPa}
+    expect_error: missing_input
+  - id: V-1305-R2
+    title: Allowable stresses exchanged
+    kind: reject
+    source: >-
+      The allowable stress at the test temperature cannot be below the one at the design temperature.
+    inputs:
+      design_pressure: {value: 1.6, unit: MPa}
+      test_medium: liquid
+      allowable_stress_test: {value: 170, unit: MPa}
+      allowable_stress_design: {value: 189, unit: MPa}
+    expect_error: invalid_value

@@ -11,7 +11,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
-  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover';
+  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover' | 'exchanger-temps';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
@@ -847,6 +847,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', Lt: 'L_t', hl: 'h_l' },
     caption: 'The liquid level is measured from the lowest point inside the bottom head. The shell length is between the tangent lines of the two heads.',
   },
+  'mechanical/V-1305': {
+    figure: 'pipe-section', title: 'Cylindrical shell checked at the test pressure',
+    labels: { d: 'D_i', t: 'δ_e' },
+    caption: 'Cross-section of the shell. The test stress is found with the inside diameter and the effective thickness: the nominal thickness less the corrosion allowance and the negative plate tolerance.',
+  },
   'mechanical/V-2001': {
     figure: 'pipe-section', title: 'Cross section of a thin shell',
     labels: { t: 't' },
@@ -901,5 +906,25 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'flat-cover', title: 'Section through the circular plate',
     labels: { a: 'a', t: 't', P: 'q', W: 'W' },
     caption: 'A plate of radius a under uniform pressure q or a central force W. The edge is either free to rotate (simply supported, as drawn) or fixed (clamped).',
+  },
+  'mechanical/V-9002': {
+    figure: 'exchanger-temps', title: 'Stream temperatures along a counterflow exchanger',
+    labels: { Th1: 'T_h1', Th2: 'T_h2', Tc1: 'T_c1', Tc2: 'T_c2', dT1: 'Δ T_1', dT2: 'Δ T_2' },
+    caption: 'Drawn for counterflow: the hot stream enters on the left, the cold stream on the right. The two terminal differences are those between the streams at each end. In parallel flow both streams enter at the same end and the differences are taken there and at the common outlet end.',
+  },
+  'mechanical/V-9003': {
+    figure: 'exchanger-temps', title: 'Terminal temperatures of the two streams',
+    labels: { Th1: 'T_h1', Th2: 'T_h2', Tc1: 'T_c1', Tc2: 'T_c2' },
+    caption: 'The four terminal temperatures, drawn as they would run in pure counterflow. In a shell with several tube passes part of the tube side runs in parallel flow, so the mean temperature difference is lower by the factor F.',
+  },
+  'mechanical/V-9006': {
+    figure: 'exchanger-temps', title: 'Inlet and outlet temperatures of the two streams',
+    labels: { Th1: 'T_h1', Th2: 'T_h2', Tc1: 'T_c1', Tc2: 'T_c2' },
+    caption: 'Drawn for counterflow. The effectiveness compares the heat exchanged with the most that could be exchanged, which would bring the stream with the smaller heat capacity rate to the inlet temperature of the other stream.',
+  },
+  'mechanical/V-9008': {
+    figure: 'pipe-section', title: 'Tube cross section',
+    labels: { D: 'd_o', t: 's' },
+    caption: 'The overall coefficient is referred to the outside surface of the tube. The film and fouling on the inside act on the smaller inside surface, so their resistances are multiplied by the ratio of the diameters.',
   },
 };

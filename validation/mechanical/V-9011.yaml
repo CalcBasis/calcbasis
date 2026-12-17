@@ -1,0 +1,105 @@
+calculation: mechanical/V-9011
+cases:
+  - id: V-9011-V1
+    title: From a fouling resistance
+    kind: hand_calculation
+    source: >-
+      U_c = 800, R_f = 0.0005: 1/U_d = 0.00125 + 0.0005 = 0.00175, U_d = 571.4286 W/(m2K); CF = 0.714286;
+      excess area 800 x 0.0005 = 0.40; against a required 500 W/(m2K) the overdesign is 571.4286/500 - 1 =
+      0.142857.
+    inputs:
+      clean_coefficient: {value: 800, unit: W/(m**2*K)}
+      fouling_resistance: {value: 0.0005, unit: m**2*K/W}
+      required_coefficient: {value: 500, unit: W/(m**2*K)}
+    expect:
+      no_warnings: true
+      results:
+        service_coefficient_result: {value: 571.4286, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        fouling_resistance_result: {value: 0.0005, unit: m**2*K/W, rel_tol: 1.0e-6}
+        cleanliness_factor_result: {value: 0.7142857, unit: "1", rel_tol: 1.0e-6}
+        excess_area_result: {value: 0.4, unit: "1", rel_tol: 1.0e-6}
+        overdesign: {value: 0.1428571, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9011-V2
+    title: From a cleanliness factor
+    kind: hand_calculation
+    source: >-
+      U_c = 3000, CF = 0.85: U_d = 2550 W/(m2K); R_f = 1/2550 - 1/3000 = 0.0000588235 m2K/W; excess area
+      1/0.85 - 1 = 0.176471.
+    inputs:
+      clean_coefficient: {value: 3000, unit: W/(m**2*K)}
+      cleanliness_factor: 0.85
+    expect:
+      no_warnings: true
+      results:
+        service_coefficient_result: {value: 2550, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        fouling_resistance_result: {value: 5.882353e-05, unit: m**2*K/W, rel_tol: 1.0e-6}
+        cleanliness_factor_result: {value: 0.85, unit: "1", rel_tol: 1.0e-6}
+        excess_area_result: {value: 0.1764706, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9011-V3
+    title: From an excess area
+    kind: hand_calculation
+    source: >-
+      U_c = 400, 25 % excess area: U_d = 400/1.25 = 320 W/(m2K); R_f = 0.25/400 = 0.000625 m2K/W; CF = 0.8.
+    inputs:
+      clean_coefficient: {value: 400, unit: W/(m**2*K)}
+      excess_area: 0.25
+    expect:
+      no_warnings: true
+      results:
+        service_coefficient_result: {value: 320, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        fouling_resistance_result: {value: 0.000625, unit: m**2*K/W, rel_tol: 1.0e-6}
+        cleanliness_factor_result: {value: 0.8, unit: "1", rel_tol: 1.0e-6}
+        excess_area_result: {value: 0.25, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9011-B1
+    title: Same fouling resistance on a high coefficient
+    kind: boundary
+    source: >-
+      U_c = 3000 with R_f = 0.0005: U_d = 1/(0.000333333 + 0.0005) = 1200 W/(m2K), excess area 3000 x 0.0005 =
+      1.5, i.e. 150 % more area; a warning asks to review the allowance.
+    inputs:
+      clean_coefficient: {value: 3000, unit: W/(m**2*K)}
+      fouling_resistance: {value: 0.0005, unit: m**2*K/W}
+    expect:
+      warnings: [large_fouling_allowance]
+      results:
+        service_coefficient_result: {value: 1200, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        fouling_resistance_result: {value: 0.0005, unit: m**2*K/W, rel_tol: 1.0e-6}
+        cleanliness_factor_result: {value: 0.4, unit: "1", rel_tol: 1.0e-6}
+        excess_area_result: {value: 1.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9011-B2
+    title: Fouled coefficient below the required one
+    kind: boundary
+    source: >-
+      U_d = 800 x 0.6 = 480 against a required 500 W/(m2K): overdesign -0.04 and a warning that the duty is
+      not reached when fouled; excess area 1/0.6 - 1 = 0.666667 also triggers the allowance warning.
+    inputs:
+      clean_coefficient: {value: 800, unit: W/(m**2*K)}
+      cleanliness_factor: 0.6
+      required_coefficient: {value: 500, unit: W/(m**2*K)}
+    expect:
+      warnings: [large_fouling_allowance, underdesigned]
+      results:
+        service_coefficient_result: {value: 480, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        fouling_resistance_result: {value: 0.0008333333, unit: m**2*K/W, rel_tol: 1.0e-6}
+        cleanliness_factor_result: {value: 0.6, unit: "1", rel_tol: 1.0e-6}
+        excess_area_result: {value: 0.6666667, unit: "1", rel_tol: 1.0e-6}
+        overdesign: {value: -0.04, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9011-R1
+    title: Two allowances given
+    kind: reject
+    source: >-
+      Exactly one of fouling resistance, service coefficient, cleanliness factor and excess area may be given.
+    inputs:
+      clean_coefficient: {value: 800, unit: W/(m**2*K)}
+      fouling_resistance: {value: 0.0005, unit: m**2*K/W}
+      cleanliness_factor: 0.8
+    expect_error: invalid_value
+  - id: V-9011-R2
+    title: Service coefficient above the clean one
+    kind: reject
+    source: >-
+      A fouled exchanger cannot have a higher coefficient than the clean one.
+    inputs:
+      clean_coefficient: {value: 800, unit: W/(m**2*K)}
+      service_coefficient: {value: 900, unit: W/(m**2*K)}
+    expect_error: invalid_value

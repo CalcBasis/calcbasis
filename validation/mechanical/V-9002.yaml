@@ -1,0 +1,123 @@
+calculation: mechanical/V-9002
+cases:
+  - id: V-9002-V1
+    title: Counterflow, Incropera example 11.1
+    kind: published
+    source: >-
+      Incropera and DeWitt, Fundamentals of Heat and Mass Transfer, example 11.1, as reproduced in the
+      documentation of the open-source ht library: LMTD(100, 60, 30, 40.2) = 43.200409294131525 K for
+      counterflow. By hand (59.8 - 30)/ln(59.8/30) = 43.2004.
+    inputs:
+      hot_inlet_temperature: {value: 100, unit: degC}
+      hot_outlet_temperature: {value: 60, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 40.2, unit: degC}
+      flow_arrangement: counterflow
+    expect:
+      no_warnings: true
+      results:
+        log_mean_temperature_difference: {value: 43.20041, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_difference_end_1: {value: 59.8, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_difference_end_2: {value: 30, unit: delta_degC, rel_tol: 1.0e-6}
+        arithmetic_mean_difference: {value: 44.9, unit: delta_degC, rel_tol: 1.0e-6}
+  - id: V-9002-V2
+    title: Parallel flow, same temperatures
+    kind: published
+    source: >-
+      Same example in parallel flow: ht documentation LMTD(100, 60, 30, 40.2, counterflow=False) =
+      39.75251118049003 K. By hand (70 - 19.8)/ln(70/19.8) = 39.7525.
+    inputs:
+      hot_inlet_temperature: {value: 100, unit: degC}
+      hot_outlet_temperature: {value: 60, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 40.2, unit: degC}
+      flow_arrangement: parallel_flow
+    expect:
+      no_warnings: true
+      results:
+        log_mean_temperature_difference: {value: 39.75251, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_difference_end_1: {value: 70, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_difference_end_2: {value: 19.8, unit: delta_degC, rel_tol: 1.0e-6}
+        arithmetic_mean_difference: {value: 44.9, unit: delta_degC, rel_tol: 1.0e-6}
+  - id: V-9002-V3
+    title: Condensing hot stream
+    kind: hand_calculation
+    source: >-
+      Hot side isothermal at 120 degC, cold side 20 to 80 degC: (100 - 40)/ln(100/40) = 65.48141 K in either
+      arrangement.
+    inputs:
+      hot_inlet_temperature: {value: 120, unit: degC}
+      hot_outlet_temperature: {value: 120, unit: degC}
+      cold_inlet_temperature: {value: 20, unit: degC}
+      cold_outlet_temperature: {value: 80, unit: degC}
+      flow_arrangement: parallel_flow
+    expect:
+      no_warnings: true
+      results:
+        log_mean_temperature_difference: {value: 65.4814, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_difference_end_1: {value: 100, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_difference_end_2: {value: 40, unit: delta_degC, rel_tol: 1.0e-6}
+        arithmetic_mean_difference: {value: 70, unit: delta_degC, rel_tol: 1.0e-6}
+  - id: V-9002-B1
+    title: Equal terminal differences
+    kind: boundary
+    source: >-
+      100 to 60 degC against 20 to 60 degC in counterflow: both terminal differences are 40 K, the logarithm
+      is 0/0 and the mean is 40 K (ht documentation: LMTD(100, 60, 20, 60) = 40.0).
+    inputs:
+      hot_inlet_temperature: {value: 100, unit: degC}
+      hot_outlet_temperature: {value: 60, unit: degC}
+      cold_inlet_temperature: {value: 20, unit: degC}
+      cold_outlet_temperature: {value: 60, unit: degC}
+      flow_arrangement: counterflow
+    expect:
+      no_warnings: true
+      results:
+        log_mean_temperature_difference: {value: 40, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_difference_end_1: {value: 40, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_difference_end_2: {value: 40, unit: delta_degC, rel_tol: 1.0e-6}
+        arithmetic_mean_difference: {value: 40, unit: delta_degC, rel_tol: 1.0e-6}
+  - id: V-9002-B2
+    title: Counterflow with temperature cross
+    kind: boundary
+    source: >-
+      150 to 80 degC against 30 to 100 degC: differences 50 K at both ends, mean 50 K. The cold outlet is
+      above the hot outlet, which pure counterflow allows; a warning points to the correction factor for
+      multi-pass shells.
+    inputs:
+      hot_inlet_temperature: {value: 150, unit: degC}
+      hot_outlet_temperature: {value: 80, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 100, unit: degC}
+      flow_arrangement: counterflow
+    expect:
+      warnings: [temperature_cross]
+      results:
+        log_mean_temperature_difference: {value: 50, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_difference_end_1: {value: 50, unit: delta_degC, rel_tol: 1.0e-6}
+        temperature_difference_end_2: {value: 50, unit: delta_degC, rel_tol: 1.0e-6}
+        arithmetic_mean_difference: {value: 50, unit: delta_degC, rel_tol: 1.0e-6}
+  - id: V-9002-R1
+    title: Parallel flow cannot cross
+    kind: reject
+    source: >-
+      In parallel flow the cold outlet cannot be above the hot outlet.
+    inputs:
+      hot_inlet_temperature: {value: 150, unit: degC}
+      hot_outlet_temperature: {value: 80, unit: degC}
+      cold_inlet_temperature: {value: 30, unit: degC}
+      cold_outlet_temperature: {value: 100, unit: degC}
+      flow_arrangement: parallel_flow
+    expect_error: out_of_scope
+  - id: V-9002-R2
+    title: Streams exchanged
+    kind: reject
+    source: >-
+      The hot stream must enter above the cold stream.
+    inputs:
+      hot_inlet_temperature: {value: 30, unit: degC}
+      hot_outlet_temperature: {value: 40, unit: degC}
+      cold_inlet_temperature: {value: 100, unit: degC}
+      cold_outlet_temperature: {value: 60, unit: degC}
+      flow_arrangement: counterflow
+    expect_error: invalid_value
