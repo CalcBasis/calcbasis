@@ -33,13 +33,13 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-3105` 1.0.0 · added · First release. ([#200](https://github.com/CalcBasis/calcbasis/pull/200))
 - `mechanical/G-3201` 1.0.0 · added · First release. ([#200](https://github.com/CalcBasis/calcbasis/pull/200))
 - `mechanical/G-3205` 1.0.0 · added · First release. ([#200](https://github.com/CalcBasis/calcbasis/pull/200))
-- `mechanical/L-1005` 1.0.0 · added · First release.
-- `mechanical/L-1006` 1.0.0 · added · First release.
-- `mechanical/L-2006` 1.0.0 · added · First release.
-- `mechanical/L-2007` 1.0.0 · added · First release.
-- `mechanical/L-3005` 1.0.0 · added · First release.
-- `mechanical/L-4003` 1.0.0 · added · First release.
-- `mechanical/L-4005` 1.0.0 · added · First release.
+- `mechanical/L-1005` 1.0.0 · added · First release. ([#210](https://github.com/CalcBasis/calcbasis/pull/210))
+- `mechanical/L-1006` 1.0.0 · added · First release. ([#210](https://github.com/CalcBasis/calcbasis/pull/210))
+- `mechanical/L-2006` 1.0.0 · added · First release. ([#210](https://github.com/CalcBasis/calcbasis/pull/210))
+- `mechanical/L-2007` 1.0.0 · added · First release. ([#210](https://github.com/CalcBasis/calcbasis/pull/210))
+- `mechanical/L-3005` 1.0.0 · added · First release. ([#210](https://github.com/CalcBasis/calcbasis/pull/210))
+- `mechanical/L-4003` 1.0.0 · added · First release. ([#210](https://github.com/CalcBasis/calcbasis/pull/210))
+- `mechanical/L-4005` 1.0.0 · added · First release. ([#210](https://github.com/CalcBasis/calcbasis/pull/210))
 - `mechanical/V-1003` 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 - `mechanical/V-1014` 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 - `mechanical/V-1015` 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))

@@ -5893,7 +5893,7 @@ Related: `mechanical/L-1006`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#210](https://github.com/CalcBasis/calcbasis/pull/210))
 
 ## mechanical/L-1006
 
@@ -5955,7 +5955,7 @@ Related: `mechanical/L-1005`, `mechanical/L-4005`, `mechanical/L-3005`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#210](https://github.com/CalcBasis/calcbasis/pull/210))
 
 ## mechanical/L-2006
 
@@ -6009,7 +6009,7 @@ Related: `mechanical/L-2007`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#210](https://github.com/CalcBasis/calcbasis/pull/210))
 
 ## mechanical/L-2007
 
@@ -6069,7 +6069,7 @@ Related: `mechanical/L-2006`, `mechanical/L-3005`, `mechanical/L-4005`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#210](https://github.com/CalcBasis/calcbasis/pull/210))
 
 ## mechanical/L-3005
 
@@ -6135,7 +6135,7 @@ Related: `mechanical/L-1006`, `mechanical/L-2007`, `mechanical/L-4005`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#210](https://github.com/CalcBasis/calcbasis/pull/210))
 
 ## mechanical/L-4003
 
@@ -6186,7 +6186,7 @@ Related: `mechanical/L-4005`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#210](https://github.com/CalcBasis/calcbasis/pull/210))
 
 ## mechanical/L-4005
 
@@ -6241,7 +6241,7 @@ Related: `mechanical/L-4003`, `mechanical/L-1006`, `mechanical/L-2007`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#210](https://github.com/CalcBasis/calcbasis/pull/210))
 
 ## mechanical/P-101
 
