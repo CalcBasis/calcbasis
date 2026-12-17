@@ -580,6 +580,25 @@ VESSEL_SYMBOLS = {
     "T_s": r"T_s",
     "q/q_a": r"q/q_a",
     "L_req": r"L_{req}",
+    "P/P_0": r"P/P_0",
+    "D/D_0": r"D/D_0",
+    "P_UM": r"P_{UM}",
+    "UM": r"\text{UM}",
+    "scope": r"\text{scope}",
+    "S_D1": r"S_{D1}",
+    "m_b": r"m_b",
+    "δ_lim": r"\delta_{lim}",
+    "b_r": r"b_r",
+    "L/δ": r"L/\delta",
+    "σ_r": r"\sigma_r",
+    "σ_r/1.5S": r"\sigma_r/1.5S",
+    "σ_loc": r"\sigma_{loc}",
+    "K_e": r"K_e",
+    "K_α": r"K_\alpha",
+    "K_m": r"K_m",
+    "η_3": r"\eta_3",
+    "Σσ": r"\Sigma\sigma",
+    "4S": r"4S",
 }
 
 _PMAX = r"t = t_n - c"
@@ -610,6 +629,21 @@ VESSELS = {
         "formulas_latex": [
             r"t = \max(t_r,\ t_{min}) + c",
             r"t_{av} = t_n - c_1 - c_f",
+        ],
+    },
+    "mechanical/V-1009": {
+        "group": "vessel-basics",
+        "slug": "v-1009-asme-scope-limits",
+        "guidance": (
+            "Use this at the start of a job to see whether a small or low-pressure vessel is inside the scope "
+            "of ASME VIII-1: it checks the 15 psi and 6 inch exclusions, the water-service exclusion, and the "
+            "small-vessel exemption from inspection."
+        ),
+        "formulas_latex": [
+            r"P > 100\ \text{kPa}\ \text{and}\ D > 152\ \text{mm}\quad \left(\text{water: } P > 2\ \text{MPa "
+            r"or } T > 99\,^{\circ}\text{C}\right)",
+            r"V \le 0.14\ \text{m}^3,\ P \le 1.7\ \text{MPa};\quad V \le 0.08\ \text{m}^3,\ P \le 2.4\ "
+            r"\text{MPa};\quad V \le 0.04\ \text{m}^3,\ P \le 4.1\ \text{MPa}",
         ],
     },
     "mechanical/V-1010": {
@@ -726,6 +760,19 @@ VESSELS = {
         "formulas_latex": [
             r"S = \min\left(\frac{S_T}{3.5},\ \frac{1.1\,S_T R_T}{3.5},\ \frac{2 S_y}{3},\ \frac{2 S_y "
             r"R_y}{3}\ \text{or}\ 0.9\,S_y R_y,\ S_c,\ F_{avg}\,S_{Ravg},\ 0.8\,S_{Rmin}\right)",
+        ],
+    },
+    "mechanical/V-1103": {
+        "group": "vessel-basics",
+        "slug": "v-1103-division-2-allowable-stress",
+        "guidance": (
+            "Use this to see how an ASME VIII-2 allowable stress is derived and how much it gains over "
+            "Division 1: it applies tensile over 2.4, yield over 1.5 and the creep and rupture criteria, and "
+            "names the one that governs."
+        ),
+        "formulas_latex": [
+            r"S = \min\left(\frac{S_T}{2.4},\ \frac{S_y}{1.5},\ \frac{S_y R_y}{1.5}\ \text{or}\ 0.9\,S_y R_y,"
+            r"\ S_c,\ F_{avg}\,S_{Ravg},\ 0.8\,S_{Rmin}\right)",
         ],
     },
     "mechanical/V-1111": {
@@ -1644,6 +1691,21 @@ VESSELS = {
             r"e = \frac{M}{W},\qquad e \le \frac{D}{4}",
         ],
     },
+    "mechanical/V-6504": {
+        "group": "vessel-supports",
+        "slug": "v-6504-tray-support-beam",
+        "guidance": (
+            "Use this for the internals of a tray column: it checks a tray support beam for bending stress "
+            "and deflection under the tray, liquid and maintenance load, gives the end reaction for the "
+            "clips, and checks the support ring as a cantilever."
+        ),
+        "formulas_latex": [
+            r"w = p\,b + m_b\,g",
+            r"M = \frac{w L^2}{8},\qquad \sigma_b = \frac{M}{Z},\qquad R = \frac{w L}{2}",
+            r"\delta = \frac{5\,w L^4}{384\,E I}",
+            r"q = p\,b_r,\qquad \sigma_r = \frac{6\,q\,a}{t_r^2}",
+        ],
+    },
     "mechanical/V-6603": {
         "group": "vessel-supports",
         "slug": "v-6603-lifting-bending-stress",
@@ -1703,6 +1765,22 @@ VESSELS = {
             r"\text{linear:}\quad Y = \frac{1}{X}\ (X < 0.5),\qquad Y = 4\,(1 - X)\ (0.5 \le X \le 1)",
             r"\text{parabolic:}\quad Y = \frac{1}{0.1224 + 0.9944\,X^2}\ (X < 0.615),\qquad Y = 5.2\,(1 - X)\ "
             r"(0.615 \le X \le 1)",
+        ],
+    },
+    "mechanical/V-7014": {
+        "group": "vessel-stress",
+        "slug": "v-7014-misalignment-stress-factor",
+        "guidance": (
+            "Use this when a butt weld has offset or peaking and you need its effect on stress for a fatigue "
+            "or fitness-for-service assessment: it gives the stress magnification factor from the offset and "
+            "from the angular misalignment."
+        ),
+        "formulas_latex": [
+            r"K_e = \frac{3 e}{t}",
+            r"y = \frac{l\,\alpha}{2},\qquad \beta = \frac{2 l}{t}\sqrt{\frac{3\,\sigma_m}{E}}",
+            r"K_\alpha = \frac{3 y}{t}\,\frac{\tanh(\beta/2)}{\beta/2}\ \text{(fixed)},\qquad K_\alpha = "
+            r"\frac{6 y}{t}\,\frac{\tanh\beta}{\beta}\ \text{(pinned)}",
+            r"K_m = 1 + K_e + K_\alpha",
         ],
     },
     "mechanical/V-7015": {
@@ -1776,6 +1854,18 @@ VESSELS = {
             r"- \sigma_z\sigma_x + 3\,(\tau_{xy}^2 + \tau_{yz}^2 + \tau_{zx}^2)}",
             r"\sigma_1 \ge \sigma_2 \ge \sigma_3:\ \text{eigenvalues of the stress tensor}",
             r"S = \sigma_1 - \sigma_3,\qquad \tau_{max} = \frac{S}{2}",
+        ],
+    },
+    "mechanical/V-7104": {
+        "group": "vessel-stress",
+        "slug": "v-7104-triaxial-stress-limit",
+        "guidance": (
+            "Use this in an ASME VIII-2 elastic design-by-analysis check for protection against local "
+            "failure: it adds the three primary principal stresses at a point and compares the sum with four "
+            "times the allowable stress."
+        ),
+        "formulas_latex": [
+            r"\sigma_1 + \sigma_2 + \sigma_3 \le 4\,S",
         ],
     },
     "mechanical/V-7109": {

@@ -1,0 +1,131 @@
+calculation: mechanical/V-1103
+cases:
+  - id: V-1103-V1
+    title: Carbon steel plate at room temperature
+    kind: hand_calculation
+    source: >-
+      S_T = 485, S_y = 260 MPa: 485/2.4 = 202.08; 260/1.5 = 173.33 MPa governs. Division 1 gives min(138.57,
+      173.33) = 138.57 MPa.
+    inputs:
+      tensile_strength: {value: 485, unit: MPa}
+      yield_strength: {value: 260, unit: MPa}
+      material_class: general
+    expect:
+      warnings: [governing_criterion]
+      results:
+        allowable_stress: {value: 173.3333, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.3573883, unit: "1", rel_tol: 1.0e-6}
+        division_1_room_value: {value: 138.5714, unit: MPa, rel_tol: 1.0e-6}
+        tensile_criterion: {value: 202.0833, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 173.3333, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1103-V2
+    title: Same plate at temperature
+    kind: hand_calculation
+    source: >-
+      Yield at temperature 215 MPa: 215/1.5 = 143.33 MPa governs.
+    inputs:
+      tensile_strength: {value: 485, unit: MPa}
+      yield_strength: {value: 260, unit: MPa}
+      yield_at_temperature: {value: 215, unit: MPa}
+      material_class: general
+    expect:
+      warnings: [governing_criterion]
+      results:
+        allowable_stress: {value: 143.3333, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.2955326, unit: "1", rel_tol: 1.0e-6}
+        division_1_room_value: {value: 138.5714, unit: MPa, rel_tol: 1.0e-6}
+        hot_yield_criterion: {value: 143.3333, unit: MPa, rel_tol: 1.0e-6}
+        tensile_criterion: {value: 202.0833, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 173.3333, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1103-V3
+    title: Austenitic steel on the 0.9 basis
+    kind: hand_calculation
+    source: >-
+      515/2.4 = 214.58; 205/1.5 = 136.67; 0.9 x 130 = 117 MPa governs.
+    inputs:
+      tensile_strength: {value: 515, unit: MPa}
+      yield_strength: {value: 205, unit: MPa}
+      yield_at_temperature: {value: 130, unit: MPa}
+      material_class: austenitic_or_nickel
+      yield_basis: nine_tenths
+    expect:
+      warnings: [higher_deformation_values, governing_criterion]
+      results:
+        allowable_stress: {value: 117, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.2271845, unit: "1", rel_tol: 1.0e-6}
+        division_1_room_value: {value: 136.6667, unit: MPa, rel_tol: 1.0e-6}
+        hot_yield_criterion: {value: 117, unit: MPa, rel_tol: 1.0e-6}
+        tensile_criterion: {value: 214.5833, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 136.6667, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1103-V4
+    title: High-strength steel where tensile governs
+    kind: hand_calculation
+    source: >-
+      S_T = 550, S_y = 415 MPa: 550/2.4 = 229.17 MPa governs over 415/1.5 = 276.67 MPa.
+    inputs:
+      tensile_strength: {value: 550, unit: MPa}
+      yield_strength: {value: 415, unit: MPa}
+      material_class: general
+    expect:
+      warnings: [governing_criterion]
+      results:
+        allowable_stress: {value: 229.1667, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.4166667, unit: "1", rel_tol: 1.0e-6}
+        division_1_room_value: {value: 157.1429, unit: MPa, rel_tol: 1.0e-6}
+        tensile_criterion: {value: 229.1667, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 276.6667, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1103-V5
+    title: Creep range
+    kind: hand_calculation
+    source: >-
+      415/2.4 = 172.92; 205/1.5 = 136.67; 150/1.5 = 100; S_c = 60; 0.67 x 70 = 46.9; 0.8 x 55 = 44 MPa
+      governs.
+    inputs:
+      tensile_strength: {value: 415, unit: MPa}
+      yield_strength: {value: 205, unit: MPa}
+      yield_at_temperature: {value: 150, unit: MPa}
+      material_class: general
+      creep_rate_stress: {value: 60, unit: MPa}
+      average_rupture_stress: {value: 70, unit: MPa}
+      minimum_rupture_stress: {value: 55, unit: MPa}
+    expect:
+      warnings: [governing_criterion]
+      results:
+        allowable_stress: {value: 44, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.1060241, unit: "1", rel_tol: 1.0e-6}
+        division_1_room_value: {value: 118.5714, unit: MPa, rel_tol: 1.0e-6}
+        hot_yield_criterion: {value: 100, unit: MPa, rel_tol: 1.0e-6}
+        tensile_criterion: {value: 172.9167, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 136.6667, unit: MPa, rel_tol: 1.0e-6}
+        creep_rate_criterion: {value: 60, unit: MPa, rel_tol: 1.0e-6}
+        average_rupture_criterion: {value: 46.9, unit: MPa, rel_tol: 1.0e-6}
+        minimum_rupture_criterion: {value: 44, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1103-B1
+    title: Yield equal to tensile
+    kind: boundary
+    source: >-
+      S_y = S_T = 360 MPa: 360/2.4 = 150 MPa governs.
+    inputs:
+      tensile_strength: {value: 360, unit: MPa}
+      yield_strength: {value: 360, unit: MPa}
+      material_class: general
+    expect:
+      warnings: [governing_criterion]
+      results:
+        allowable_stress: {value: 150, unit: MPa, rel_tol: 1.0e-6}
+        ratio_to_tensile: {value: 0.4166667, unit: "1", rel_tol: 1.0e-6}
+        division_1_room_value: {value: 102.8571, unit: MPa, rel_tol: 1.0e-6}
+        tensile_criterion: {value: 150, unit: MPa, rel_tol: 1.0e-6}
+        yield_criterion: {value: 240, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1103-R1
+    title: 0.9 basis for carbon steel
+    kind: reject
+    source: >-
+      Only austenitic steels and nickel alloys.
+    inputs:
+      tensile_strength: {value: 485, unit: MPa}
+      yield_strength: {value: 260, unit: MPa}
+      yield_at_temperature: {value: 215, unit: MPa}
+      material_class: general
+      yield_basis: nine_tenths
+    expect_error: out_of_scope

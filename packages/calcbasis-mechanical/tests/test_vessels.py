@@ -3124,3 +3124,66 @@ def test_vessels_batch_27_independent_checks():
     assert one["surface_load"] == pytest.approx(2.0 * two["surface_load"])
     assert one["sheath_temperature_rise"] == pytest.approx(2.0 * two["sheath_temperature_rise"])
     assert one["surface_load"] == pytest.approx(20000.0 / (6 * math.pi * 0.010 * 1.0))
+
+
+def test_vessels_batch_28_independent_checks():
+    # V-1009: the three volume steps of the small-vessel exemption.
+    for volume, pressure, expected in (
+        (0.03, 4.0, 1.0),
+        (0.03, 4.2, 0.0),
+        (0.07, 2.4, 1.0),
+        (0.13, 2.0, 0.0),
+        (0.2, 0.5, 0.0),
+    ):
+        out = _run("V-1009", design_pressure=f"{pressure} MPa", inside_dimension="300 mm", volume=f"{volume} m**3")
+        assert out["inspection_exempt"] == expected
+
+    # V-1103 against V-1102: same yield criteria, tensile criterion larger by 3.5/2.4.
+    common = {"tensile_strength": "550 MPa", "yield_strength": "415 MPa", "material_class": "general"}
+    div2 = _run("V-1103", **common)
+    div1 = _run("V-1102", **common)
+    assert div2["tensile_criterion"] / div1["tensile_criterion"] == pytest.approx(3.5 / 2.4)
+    assert div2["division_1_room_value"] == pytest.approx(div1["allowable_stress"])
+
+    # V-6504: deflection by numerical double integration of M/EI for a simply supported beam.
+    out = _run(
+        "V-6504",
+        design_load="4000 Pa",
+        beam_span="2.4 m",
+        tributary_width="0.7 m",
+        beam_mass_per_length="8 kg/m",
+        section_modulus="35 cm**3",
+        moment_of_inertia="260 cm**4",
+        elastic_modulus="190000 MPa",
+    )
+    w, span, ei, n = out["beam_line_load"], 2.4, 190000e6 * 260e-8, 4000
+    h = span / n
+    slope, y, ys = 0.0, 0.0, [0.0]
+    for i in range(n):
+        x = (i + 0.5) * h
+        slope += -(w * x * (span - x) / 2.0) / ei * h
+        y += slope * h
+        ys.append(y)
+    mid = ys[n // 2] - ys[n] * 0.5  # remove the rigid rotation so both ends sit at zero
+    assert out["beam_deflection"] == pytest.approx(abs(mid) * 1000.0, rel=2e-3)
+
+    # V-7014: with no straightening the pinned factor is twice the fixed one, and both follow from statics.
+    base = {"thickness": "16 mm", "offset": "0 mm", "angular_misalignment": "1.5 deg", "half_span": "150 mm"}
+    pinned = _run("V-7014", **base)
+    fixed = _run("V-7014", end_restraint="fixed", **base)
+    y = 150.0 * math.radians(1.5) / 2.0
+    assert pinned["angular_term"] == pytest.approx(6.0 * y / 16.0)
+    assert fixed["angular_term"] == pytest.approx(3.0 * y / 16.0)
+    # Membrane tension straightens the joint and lowers the factor.
+    loaded = _run("V-7014", membrane_stress="200 MPa", **base)
+    assert loaded["magnification_factor"] < pinned["magnification_factor"]
+
+    # V-7104: a pure hydrostatic state of S each uses three quarters of the limit.
+    out = _run(
+        "V-7104",
+        principal_stress_1="100 MPa",
+        principal_stress_2="100 MPa",
+        principal_stress_3="100 MPa",
+        allowable_stress="100 MPa",
+    )
+    assert out["triaxial_ratio"] == pytest.approx(0.75)

@@ -1,0 +1,81 @@
+calculation: mechanical/V-7104
+cases:
+  - id: V-7104-V1
+    title: Nozzle corner with one compressive principal stress
+    kind: hand_calculation
+    source: >-
+      200 + 150 - 10 = 340 MPa against 4 x 138 = 552 MPa: 0.616.
+    inputs:
+      principal_stress_1: {value: 200, unit: MPa}
+      principal_stress_2: {value: 150, unit: MPa}
+      principal_stress_3: -10 MPa
+      allowable_stress: {value: 138, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        triaxial_ratio: {value: 0.615942, unit: "1", rel_tol: 1.0e-6}
+        principal_sum: {value: 340, unit: MPa, rel_tol: 1.0e-6}
+        triaxial_limit: {value: 552, unit: MPa, rel_tol: 1.0e-6}
+        mean_stress: {value: 113.3333, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-7104-V2
+    title: High triaxial tension
+    kind: hand_calculation
+    source: >-
+      250 + 220 + 180 = 650 MPa against 552 MPa: 1.178, exceeded.
+    inputs:
+      principal_stress_1: {value: 250, unit: MPa}
+      principal_stress_2: {value: 220, unit: MPa}
+      principal_stress_3: {value: 180, unit: MPa}
+      allowable_stress: {value: 138, unit: MPa}
+    expect:
+      warnings: [triaxial_limit_exceeded]
+      results:
+        triaxial_ratio: {value: 1.177536, unit: "1", rel_tol: 1.0e-6}
+        principal_sum: {value: 650, unit: MPa, rel_tol: 1.0e-6}
+        triaxial_limit: {value: 552, unit: MPa, rel_tol: 1.0e-6}
+        mean_stress: {value: 216.6667, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-7104-V3
+    title: Thin shell membrane state
+    kind: hand_calculation
+    source: >-
+      Hoop 138, axial 69, radial about 0: 207 MPa, 0.375 of 4 S; membrane states are never near this limit.
+    inputs:
+      principal_stress_1: {value: 138, unit: MPa}
+      principal_stress_2: {value: 69, unit: MPa}
+      principal_stress_3: {value: 0, unit: MPa}
+      allowable_stress: {value: 138, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        triaxial_ratio: {value: 0.375, unit: "1", rel_tol: 1.0e-6}
+        principal_sum: {value: 207, unit: MPa, rel_tol: 1.0e-6}
+        triaxial_limit: {value: 552, unit: MPa, rel_tol: 1.0e-6}
+        mean_stress: {value: 69, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-7104-B1
+    title: Exactly at the limit
+    kind: boundary
+    source: >-
+      200 + 200 + 80 = 480 = 4 x 120 MPa: ratio 1, not exceeded.
+    inputs:
+      principal_stress_1: {value: 200, unit: MPa}
+      principal_stress_2: {value: 200, unit: MPa}
+      principal_stress_3: {value: 80, unit: MPa}
+      allowable_stress: {value: 120, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        triaxial_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        principal_sum: {value: 480, unit: MPa, rel_tol: 1.0e-6}
+        triaxial_limit: {value: 480, unit: MPa, rel_tol: 1.0e-6}
+        mean_stress: {value: 160, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-7104-R1
+    title: Zero allowable stress
+    kind: reject
+    source: >-
+      The allowable stress must be positive.
+    inputs:
+      principal_stress_1: {value: 100, unit: MPa}
+      principal_stress_2: {value: 50, unit: MPa}
+      principal_stress_3: {value: 0, unit: MPa}
+      allowable_stress: {value: 0, unit: MPa}
+    expect_error: out_of_scope
