@@ -1,0 +1,96 @@
+calculation: mechanical/V-1019
+cases:
+  - id: V-1019-P1
+    title: 16 mm longitudinal joint in a 2000 mm shell
+    kind: published
+    source: >-
+      GB 150.4-2011 6.5.1 Table 1: category A joint, 12 < thickness <= 50, b <= 3 mm. 6.5.2: E <= 16/10 + 2 =
+      3.6 mm, template chord 2000/6 = 333 mm. 6.5.10: e <= 1 % x 2000 = 20 mm.
+    inputs:
+      plate_thickness: {value: 16, unit: mm}
+      joint_category: A
+      inside_diameter: {value: 2000, unit: mm}
+      construction: welded
+    expect:
+      no_warnings: true
+      results:
+        misalignment_limit: {value: 3, unit: mm, rel_tol: 1.0e-6}
+        peaking_limit: {value: 3.6, unit: mm, rel_tol: 1.0e-6}
+        roundness_limit: {value: 20, unit: mm, rel_tol: 1.0e-6}
+        template_chord: {value: 333.3333, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1019-P2
+    title: 60 mm circumferential joint, section near a 500 mm opening
+    kind: published
+    source: >-
+      Table 1: category B joint over 50 mm, b <= 60/8 = 7.5 mm (not over 20). E <= min(8, 5) = 5 mm. 6.5.10
+      near an opening: 1 % x 3000 + 2 % x 500 = 40 mm, limited to 25 mm. 6.5.4: vertical shell 40 m long, 0.5
+      x 40000/1000 + 15 = 35 mm.
+    inputs:
+      plate_thickness: {value: 60, unit: mm}
+      joint_category: B
+      inside_diameter: {value: 3000, unit: mm}
+      construction: welded
+      opening_diameter: {value: 500, unit: mm}
+      distance_to_opening: {value: 300, unit: mm}
+      shell_length: {value: 40000, unit: mm}
+      orientation: vertical
+    expect:
+      no_warnings: true
+      results:
+        misalignment_limit: {value: 7.5, unit: mm, rel_tol: 1.0e-6}
+        peaking_limit: {value: 5, unit: mm, rel_tol: 1.0e-6}
+        roundness_limit: {value: 25, unit: mm, rel_tol: 1.0e-6}
+        straightness_limit: {value: 35, unit: mm, rel_tol: 1.0e-6}
+        template_chord: {value: 500, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1019-V1
+    title: Thin shell with measured values over the limits
+    kind: hand_calculation
+    source: >-
+      8 mm plate: b <= 8/4 = 2 mm, E <= 0.8 + 2 = 2.8 mm; Di = 1200: e <= 12 mm; chord max(200, 300) = 300 mm;
+      L = 6000: 6 mm. Measured 2.5, 3.0 and 14 mm all exceed.
+    inputs:
+      plate_thickness: {value: 8, unit: mm}
+      joint_category: B
+      inside_diameter: {value: 1200, unit: mm}
+      construction: welded
+      shell_length: {value: 6000, unit: mm}
+      measured_misalignment: {value: 2.5, unit: mm}
+      measured_peaking: {value: 3, unit: mm}
+      measured_diameter_difference: {value: 14, unit: mm}
+    expect:
+      warnings: [misalignment_exceeds_limit, peaking_exceeds_limit, diameter_difference_exceeds_limit]
+      results:
+        misalignment_limit: {value: 2, unit: mm, rel_tol: 1.0e-6}
+        peaking_limit: {value: 2.8, unit: mm, rel_tol: 1.0e-6}
+        roundness_limit: {value: 12, unit: mm, rel_tol: 1.0e-6}
+        straightness_limit: {value: 6, unit: mm, rel_tol: 1.0e-6}
+        template_chord: {value: 300, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1019-B1
+    title: Thickness exactly 12 mm, where the two rules for A joints meet
+    kind: boundary
+    source: >-
+      12/4 = 3 mm, the same as the 3 mm of the next range. Forged-welded: e <= 0.1 % x 1500 = 1.5 mm.
+    inputs:
+      plate_thickness: {value: 12, unit: mm}
+      joint_category: A
+      inside_diameter: {value: 1500, unit: mm}
+      construction: forged_welded
+    expect:
+      no_warnings: true
+      results:
+        misalignment_limit: {value: 3, unit: mm, rel_tol: 1.0e-6}
+        peaking_limit: {value: 3.2, unit: mm, rel_tol: 1.0e-6}
+        roundness_limit: {value: 1.5, unit: mm, rel_tol: 1.0e-6}
+        template_chord: {value: 300, unit: mm, rel_tol: 1.0e-6}
+  - id: V-1019-R1
+    title: Opening diameter without its distance
+    kind: reject
+    source: >-
+      The two inputs go together.
+    inputs:
+      plate_thickness: {value: 16, unit: mm}
+      joint_category: A
+      inside_diameter: {value: 2000, unit: mm}
+      construction: welded
+      opening_diameter: {value: 500, unit: mm}
+    expect_error: missing_input

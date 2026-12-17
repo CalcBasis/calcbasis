@@ -1,0 +1,85 @@
+calculation: mechanical/V-1107
+cases:
+  - id: V-1107-P1
+    title: Ferritic steel, yield governs
+    kind: published
+    source: >-
+      PED Annex I 7.1.2: the smaller of 2/3 x 200 = 133.3 MPa and 5/12 x 410 = 170.8 MPa.
+    inputs:
+      material: ferritic_steel
+      yield_strength_t: {value: 200, unit: MPa}
+      tensile_strength_20: {value: 410, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        design_stress: {value: 133.3333, unit: MPa, rel_tol: 1.0e-6}
+        yield_based_stress: {value: 133.3333, unit: MPa, rel_tol: 1.0e-6}
+        tensile_based_stress: {value: 170.8333, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1107-P2
+    title: Austenitic steel with elongation above 35 %
+    kind: published
+    source: >-
+      2/3 x 180 = 120 MPa, or alternatively the smaller of 5/6 x 180 = 150 MPa and 450/3 = 150 MPa: f = 150
+      MPa.
+    inputs:
+      material: austenitic_steel_elongation_above_35
+      yield_strength_t: {value: 180, unit: MPa}
+      tensile_strength_t: {value: 450, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        design_stress: {value: 150, unit: MPa, rel_tol: 1.0e-6}
+        yield_based_stress: {value: 120, unit: MPa, rel_tol: 1.0e-6}
+        tensile_based_stress: {value: 150, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1107-P3
+    title: Cast steel
+    kind: published
+    source: >-
+      The smaller of 10/19 x 230 = 121.05 MPa and 450/3 = 150 MPa.
+    inputs:
+      material: cast_steel
+      yield_strength_t: {value: 230, unit: MPa}
+      tensile_strength_20: {value: 450, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        design_stress: {value: 121.0526, unit: MPa, rel_tol: 1.0e-6}
+        yield_based_stress: {value: 121.0526, unit: MPa, rel_tol: 1.0e-6}
+        tensile_based_stress: {value: 150, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1107-V1
+    title: High-yield ferritic steel, tensile strength governs
+    kind: hand_calculation
+    source: >-
+      2/3 x 420 = 280 MPa; 5/12 x 530 = 220.83 MPa governs.
+    inputs:
+      material: ferritic_steel
+      yield_strength_t: {value: 420, unit: MPa}
+      tensile_strength_20: {value: 530, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        design_stress: {value: 220.8333, unit: MPa, rel_tol: 1.0e-6}
+        yield_based_stress: {value: 280, unit: MPa, rel_tol: 1.0e-6}
+        tensile_based_stress: {value: 220.8333, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1107-B1
+    title: Austenitic steel between 30 and 35 % elongation
+    kind: boundary
+    source: >-
+      Only the 2/3 rule applies: 2/3 x 180 = 120 MPa, whatever the tensile strength.
+    inputs:
+      material: austenitic_steel_elongation_30_to_35
+      yield_strength_t: {value: 180, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        design_stress: {value: 120, unit: MPa, rel_tol: 1.0e-6}
+        yield_based_stress: {value: 120, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1107-R1
+    title: Ferritic steel without tensile strength
+    kind: reject
+    source: >-
+      Ferritic steel needs the tensile strength at 20 C.
+    inputs:
+      material: ferritic_steel
+      yield_strength_t: {value: 200, unit: MPa}
+    expect_error: missing_input

@@ -3447,3 +3447,74 @@ def test_vessels_batch_35_independent_checks():
         got = _run("V-1308", design_pressure="1.0 MPa", toxicity=toxicity, slight_leakage=leakage)
         assert got["tightness_test_pressure"] == pytest.approx(1.0)
         assert got["leak_test_required"] == required
+
+
+def test_vessels_batch_36_independent_checks():
+    # V-1019: the limits of Table 1 join without a step at the edges of the thickness ranges.
+    from calcbasis_mechanical.vessels.v1019_fabrication_tolerances import misalignment_limit
+
+    for joint, edges in (("A", (12.0, 50.0)), ("B", (20.0, 40.0, 50.0))):
+        for edge in edges:
+            below = misalignment_limit(edge, joint, False)
+            above = misalignment_limit(edge + 1.0e-6, joint, False)
+            assert above == pytest.approx(below, rel=0.05), (joint, edge)
+    assert misalignment_limit(200.0, "A", False) == 10.0
+    assert misalignment_limit(200.0, "B", False) == 20.0
+    assert misalignment_limit(60.0, "B", True) == 5.0
+
+    # V-1021: every steel group of the table, at a thickness just above and just below its limit.
+    from calcbasis_mechanical.vessels.v1021_pwht_requirement import GROUPS
+
+    common = {"preheat": "below_100_degC", "toxicity": "moderate", "stress_corrosion": "none_noted"}
+    for group, (limit, _, cold) in GROUPS.items():
+        extra = {"design_temperature": "0 degC"} if cold is not None else {}
+        if limit is None:
+            assert _run("V-1021", steel_group=group, joint_thickness="80 mm", **common)["pwht_required"] == 0.0
+            continue
+        above = _run("V-1021", steel_group=group, joint_thickness=f"{limit + 1.0} mm", **common, **extra)
+        assert above["pwht_required"] == 1.0, group
+        if limit > 0.0:
+            below = _run("V-1021", steel_group=group, joint_thickness=f"{limit - 1.0} mm", **common, **extra)
+            assert below["pwht_required"] == 0.0, group
+
+    # V-1022: each condition of 10.3.1 alone switches an otherwise spot-examined vessel to full examination.
+    base = {
+        "vessel_category": "II",
+        "design_pressure": "1.0 MPa",
+        "pressure_test": "hydraulic",
+        "joint_coefficient": 0.85,
+        "internal_inspection": "possible",
+        "toxicity": "moderate",
+        "service": "not_low_temperature",
+        "design_temperature": "100 degC",
+        "steel_group": "carbon_q345r_q370r_austenitic",
+        "joint_thickness": "16 mm",
+    }
+    assert _run("V-1022", **base)["full_examination"] == 0.0
+    for change in (
+        {"vessel_category": "III", "design_pressure": "1.6 MPa"},
+        {"pressure_test": "pneumatic_or_combined"},
+        {"joint_coefficient": 1.0},
+        {"internal_inspection": "not_possible"},
+        {"toxicity": "extreme"},
+        {"service": "low_temperature_vessel", "design_temperature": "-41 degC"},
+        {"service": "low_temperature_vessel", "design_temperature": "-30 degC", "joint_thickness": "26 mm"},
+        {"joint_thickness": "31 mm"},
+        {"steel_group": "18mnmonbr_13mnnimor_12mnnivr", "joint_thickness": "21 mm"},
+        {"steel_group": "15crmor_14cr1mor_08ni3dr_duplex", "joint_thickness": "17 mm"},
+        {"steel_group": "ferritic_stainless_or_other_crmo"},
+        {"steel_group": "low_alloy_rm_540_or_more"},
+    ):
+        assert _run("V-1022", **{**base, **change})["full_examination"] == 1.0, change
+    assert _run("V-1022", **{**base, "vessel_category": "III"})["full_examination"] == 0.0
+
+    # V-1107: the fractions are the safety factors of EN 13445-3 (1.5 and 2.4; 1.5, 1.2 and 3).
+    out = _run("V-1107", material="ferritic_steel", yield_strength_t="240 MPa", tensile_strength_20="480 MPa")
+    assert out["design_stress"] == pytest.approx(min(240.0 / 1.5, 480.0 / 2.4))
+    out = _run(
+        "V-1107",
+        material="austenitic_steel_elongation_above_35",
+        yield_strength_t="150 MPa",
+        tensile_strength_t="400 MPa",
+    )
+    assert out["design_stress"] == pytest.approx(max(150.0 / 1.5, min(150.0 / 1.2, 400.0 / 3.0)))

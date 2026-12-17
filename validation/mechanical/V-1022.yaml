@@ -1,0 +1,141 @@
+calculation: mechanical/V-1022
+cases:
+  - id: V-1022-P1
+    title: Ordinary category II vessel, spot examination
+    kind: published
+    source: >-
+      GB 150.4-2011 10.3.2: no condition of 10.3.1 applies, so at least 20 % of each A and B joint, not less
+      than 250 mm; acceptance level III for radiography and II for ultrasonics (10.6).
+    inputs:
+      vessel_category: II
+      design_pressure: {value: 1.0, unit: MPa}
+      pressure_test: hydraulic
+      joint_coefficient: 0.85
+      internal_inspection: possible
+      toxicity: moderate
+      service: not_low_temperature
+      design_temperature: {value: 100, unit: degC}
+      steel_group: carbon_q345r_q370r_austenitic
+      joint_thickness: {value: 16, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        examination_extent: {value: 0.2, unit: "1", rel_tol: 1.0e-6}
+        full_examination: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        minimum_length: {value: 250, unit: mm, rel_tol: 1.0e-6}
+        radiographic_level: {value: 3, unit: "1", rel_tol: 1.0e-6}
+        ultrasonic_level: {value: 2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1022-P2
+    title: Joint coefficient 1.0
+    kind: published
+    source: >-
+      10.3.1 c): a vessel designed with a joint coefficient of 1.0 is examined in full; acceptance level II
+      for radiography, I for ultrasonics.
+    inputs:
+      vessel_category: II
+      design_pressure: {value: 1.0, unit: MPa}
+      pressure_test: hydraulic
+      joint_coefficient: 1.0
+      internal_inspection: possible
+      toxicity: moderate
+      service: not_low_temperature
+      design_temperature: {value: 100, unit: degC}
+      steel_group: carbon_q345r_q370r_austenitic
+      joint_thickness: {value: 16, unit: mm}
+    expect:
+      warnings: [full_examination_reasons]
+      results:
+        examination_extent: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        full_examination: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        radiographic_level: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        ultrasonic_level: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1022-P3
+    title: Low-temperature vessel at -30 C, 20 mm
+    kind: published
+    source: >-
+      10.3.1 f) does not apply (not below -40 C, not over 25 mm); 10.3.2 asks for at least 50 % of each joint
+      of a low-temperature vessel.
+    inputs:
+      vessel_category: II
+      design_pressure: {value: 1.0, unit: MPa}
+      pressure_test: hydraulic
+      joint_coefficient: 0.85
+      internal_inspection: possible
+      toxicity: moderate
+      service: low_temperature_vessel
+      design_temperature: -30 degC
+      steel_group: carbon_q345r_q370r_austenitic
+      joint_thickness: {value: 20, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        examination_extent: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+        full_examination: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        minimum_length: {value: 250, unit: mm, rel_tol: 1.0e-6}
+        radiographic_level: {value: 3, unit: "1", rel_tol: 1.0e-6}
+        ultrasonic_level: {value: 2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1022-V1
+    title: Category III at 2.5 MPa with 34 mm Q345R
+    kind: hand_calculation
+    source: >-
+      Two conditions hold: 10.3.1 a) category III with design pressure of 1.6 MPa or more, and g) joint
+      thicker than 30 mm.
+    inputs:
+      vessel_category: III
+      design_pressure: {value: 2.5, unit: MPa}
+      pressure_test: hydraulic
+      joint_coefficient: 0.85
+      internal_inspection: possible
+      toxicity: moderate
+      service: not_low_temperature
+      design_temperature: {value: 100, unit: degC}
+      steel_group: carbon_q345r_q370r_austenitic
+      joint_thickness: {value: 34, unit: mm}
+    expect:
+      warnings: [full_examination_reasons]
+      results:
+        examination_extent: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        full_examination: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        radiographic_level: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        ultrasonic_level: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1022-B1
+    title: Joint exactly 30 mm thick
+    kind: boundary
+    source: >-
+      10.3.1 g) says thicker than 30 mm; exactly 30 mm stays on spot examination.
+    inputs:
+      vessel_category: II
+      design_pressure: {value: 1.0, unit: MPa}
+      pressure_test: hydraulic
+      joint_coefficient: 0.85
+      internal_inspection: possible
+      toxicity: moderate
+      service: not_low_temperature
+      design_temperature: {value: 100, unit: degC}
+      steel_group: carbon_q345r_q370r_austenitic
+      joint_thickness: {value: 30, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        examination_extent: {value: 0.2, unit: "1", rel_tol: 1.0e-6}
+        full_examination: {value: 0, unit: "1", abs_tol: 1.0e-9}
+        minimum_length: {value: 250, unit: mm, rel_tol: 1.0e-6}
+        radiographic_level: {value: 3, unit: "1", rel_tol: 1.0e-6}
+        ultrasonic_level: {value: 2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1022-R1
+    title: Joint coefficient above 1
+    kind: reject
+    source: >-
+      The joint coefficient cannot exceed 1.
+    inputs:
+      vessel_category: II
+      design_pressure: {value: 1.0, unit: MPa}
+      pressure_test: hydraulic
+      joint_coefficient: 1.1
+      internal_inspection: possible
+      toxicity: moderate
+      service: not_low_temperature
+      design_temperature: {value: 100, unit: degC}
+      steel_group: carbon_q345r_q370r_austenitic
+      joint_thickness: {value: 16, unit: mm}
+    expect_error: out_of_scope
