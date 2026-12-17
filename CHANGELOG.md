@@ -60,6 +60,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-1009` 1.0.0 · added · First release. ([#232](https://github.com/CalcBasis/calcbasis/pull/232))
 - `mechanical/V-1010` 1.0.0 · added · First release. ([#224](https://github.com/CalcBasis/calcbasis/pull/224))
 - `mechanical/V-1010` 1.0.1 · verification · The 1 mm floor for compressed air, steam and water, written from memory before, was checked against GB/T 150.1-2024 clause 5.3.6.3 and agrees. Results are unchanged. ([#248](https://github.com/CalcBasis/calcbasis/pull/248))
+- `mechanical/V-1011` 1.0.1 · verification · Area and volume of hemispherical and 2:1 ellipsoidal heads were checked against annex A of GB/T 25198-2023 and agree. Results are unchanged.
 - `mechanical/V-1014` 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 - `mechanical/V-1015` 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 - `mechanical/V-1016` 1.0.0 · added · First release. ([#241](https://github.com/CalcBasis/calcbasis/pull/241))
@@ -168,6 +169,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-7110` 1.0.0 · added · First release. ([#224](https://github.com/CalcBasis/calcbasis/pull/224))
 - `mechanical/V-8007` 1.0.0 · added · First release. ([#249](https://github.com/CalcBasis/calcbasis/pull/249))
 - `mechanical/V-8008` 1.0.0 · added · First release. ([#205](https://github.com/CalcBasis/calcbasis/pull/205))
+- `mechanical/V-8111` 1.0.0 · added · First release.
 - `mechanical/V-8112` 1.0.0 · added · First release. ([#207](https://github.com/CalcBasis/calcbasis/pull/207))
 - `mechanical/V-8306` 1.0.0 · added · First release. ([#250](https://github.com/CalcBasis/calcbasis/pull/250))
 - `mechanical/V-8307` 1.0.0 · added · First release. ([#249](https://github.com/CalcBasis/calcbasis/pull/249))
@@ -176,6 +178,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-8313` 1.0.0 · added · First release. ([#238](https://github.com/CalcBasis/calcbasis/pull/238))
 - `mechanical/V-8313` 1.0.1 · verification · The formula was checked against GB/T 151-2026 clause 8.3.1.2, formula (8-11), and agrees. Results are unchanged. ([#249](https://github.com/CalcBasis/calcbasis/pull/249))
 - `mechanical/V-8314` 1.0.0 · added · First release. ([#211](https://github.com/CalcBasis/calcbasis/pull/211))
+- `mechanical/V-8315` 1.0.0 · added · First release.
 - `mechanical/V-8316` 1.0.0 · added · First release. ([#227](https://github.com/CalcBasis/calcbasis/pull/227))
 - `mechanical/V-8317` 1.0.0 · added · First release. ([#250](https://github.com/CalcBasis/calcbasis/pull/250))
 - `mechanical/V-8319` 1.0.0 · added · First release. ([#219](https://github.com/CalcBasis/calcbasis/pull/219))

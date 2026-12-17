@@ -782,6 +782,16 @@ VESSEL_SYMBOLS = {
     "[σ]_2^t": r"[\sigma]_2^t",
     "δ_1+δ_2": r"\delta_1+\delta_2",
     "[σ]^t/[σ]_1^t": r"[\sigma]^t/[\sigma]_1^t",
+    "[q]": r"[q]",
+    "q/[q]": r"q/[q]",
+    "C_t": r"C_t",
+    "[σ]_r^t": r"[\sigma]_r^t",
+    "|σ_t|": r"|\sigma_t|",
+    "p_t": r"p_t",
+    "σ_t,s": r"\sigma_{t,s}",
+    "σ_t,t": r"\sigma_{t,t}",
+    "σ_t,st": r"\sigma_{t,st}",
+    "δ_min/d": r"\delta_{min}/d",
 }
 
 _PMAX = r"t = t_n - c"
@@ -2659,6 +2669,21 @@ VESSELS = {
             r"\Delta = \left[\alpha_t\,(T_t - T_0) - \alpha_s\,(T_s - T_0)\right] L",
         ],
     },
+    "mechanical/V-8111": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8111-gb-tubesheet-minimum-thickness",
+        "guidance": (
+            "Use this before or after the tubesheet strength calculation of a GB/T 151 exchanger: it gives "
+            "the minimum tubesheet thickness for the tube diameter and the kind of tube joint, and the "
+            "smallest nominal thickness once corrosion allowances and groove depths are added."
+        ),
+        "formulas_latex": [
+            r"\delta_{min} = d\ \text{(expanded, explosive or highly toxic media)};\quad 0.75d\ (d \le 25),\ "
+            r"0.70d\ (25 < d < 50),\ 0.65d\ (d \ge 50\ \mathrm{mm})\ \text{(expanded, other media)}",
+            r"\delta_{min} = 12\ \mathrm{mm}\ \text{(welded)}",
+            r"\delta_n \ge \max(\delta,\ \delta_{min}) + C_s + C_t",
+        ],
+    },
     "mechanical/V-8112": {
         "group": "exchanger-mechanical",
         "slug": "v-8112-tube-count-layout",
@@ -2767,6 +2792,23 @@ VESSELS = {
             r"d_i = d_o - 2s,\qquad A_i = \frac{\pi d_i^2}{4},\qquad A_m = \frac{\pi\,(d_o^2 - d_i^2)}{4}",
             r"a_o = \pi d_o,\qquad a_i = \pi d_i,\qquad m' = \rho_m\,A_m",
             r"I = \frac{\pi\,(d_o^4 - d_i^4)}{64},\qquad r = \sqrt{I/A_m}",
+        ],
+    },
+    "mechanical/V-8315": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8315-gb-tube-pullout-load",
+        "guidance": (
+            "Use this for a U-tube exchanger to check the tube-to-tubesheet joint: it gives the axial stress "
+            "in the tubes from shell-side and tube-side pressure, the pull-out load on the joint and the "
+            "allowable pull-out load for an expanded or welded joint."
+        ),
+        "formulas_latex": [
+            r"a = \pi\,\delta_t\,(d - \delta_t)",
+            r"\sigma_t = -(p_s - p_t)\dfrac{\pi d^2}{4a} - p_t\quad (p_t = 0;\ p_s = 0;\ \text{both})",
+            r"q = \dfrac{|\sigma_t|\,a}{\pi d\,l} \le [q]\ \text{(welded, ungrooved expanded)};\quad "
+            r"|\sigma_t| \le [q]\ \text{(grooved expanded)}",
+            r"[q] = (0.5,\ 0.6\ \text{or}\ 0.7)\cdot\min([\sigma]_r^t,\ [\sigma]_t^t)\ \text{by kind of "
+            r"joint};\quad 2\ \mathrm{MPa}\ \text{(ungrooved expansion)}",
         ],
     },
     "mechanical/V-8316": {

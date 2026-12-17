@@ -1,0 +1,221 @@
+calculation: mechanical/V-8315
+cases:
+  - id: V-8315-V1
+    title: 19 x 2 tubes, strength welded, 4 MPa tube side
+    kind: hand_calculation
+    source: >-
+      a = pi x 2 x (19 - 2) = 106.81 mm2; pi d^2/(4a) = 2.6544. Shell pressure alone: -1.0 x 2.6544 = -2.65
+      MPa; tube pressure alone: 4.0 x 2.6544 - 4.0 = 6.62 MPa; both: -(1.0 - 4.0) x 2.6544 - 4.0 = 3.96 MPa;
+      largest absolute value 6.62 MPa against [sigma]t = 131 MPa. [q] = 0.6 x min(147, 131) = 78.6 MPa. q =
+      6.62 x 106.81/(pi x 19 x 3) = 3.947 MPa, 0.050 of [q].
+    inputs:
+      shell_pressure: {value: 1.0, unit: MPa}
+      tube_pressure: {value: 4.0, unit: MPa}
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_wall_thickness: {value: 2, unit: mm}
+      tube_joint: strength_welded
+      joint_length: {value: 3, unit: mm}
+      tubesheet_allowable_stress: {value: 147, unit: MPa}
+      tube_allowable_stress: {value: 131, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        governing_stress: {value: 6.617647, unit: MPa, rel_tol: 1.0e-6}
+        pullout_load: {value: 3.947368, unit: MPa, rel_tol: 1.0e-6}
+        allowable_pullout_load: {value: 78.6, unit: MPa, rel_tol: 1.0e-6}
+        pullout_utilisation: {value: 0.05022097, unit: "1", rel_tol: 1.0e-6}
+        stress_shell_pressure_only: {value: -2.654412, unit: MPa, rel_tol: 1.0e-6}
+        stress_tube_pressure_only: {value: 6.617647, unit: MPa, rel_tol: 1.0e-6}
+        stress_both_pressures: {value: 3.963235, unit: MPa, rel_tol: 1.0e-6}
+        tube_metal_area: {value: 106.8142, unit: mm**2, rel_tol: 1.0e-6}
+  - id: V-8315-V2
+    title: 25 x 2.5 tubes expanded with two grooves
+    kind: hand_calculation
+    source: >-
+      a = pi x 2.5 x (25 - 2.5) = 176.71 mm2; pi d^2/(4a) = 2.7778. Shell pressure alone: -2.5 x 2.7778 =
+      -6.94 MPa; tube pressure alone: 1.6 x 2.7778 - 1.6 = 2.84 MPa; both: -(2.5 - 1.6) x 2.7778 - 1.6 = -4.10
+      MPa; largest absolute value 6.94 MPa against [sigma]t = 131 MPa. [q] = 0.6 x min(147, 131) = 78.6 MPa.
+      Grooved expansion: the tube stress is compared with [q], 6.94/78.6 = 0.088.
+    inputs:
+      shell_pressure: {value: 2.5, unit: MPa}
+      tube_pressure: {value: 1.6, unit: MPa}
+      tube_outside_diameter: {value: 25, unit: mm}
+      tube_wall_thickness: {value: 2.5, unit: mm}
+      tube_joint: expanded_multi_groove
+      tubesheet_allowable_stress: {value: 147, unit: MPa}
+      tube_allowable_stress: {value: 131, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        governing_stress: {value: 6.944444, unit: MPa, rel_tol: 1.0e-6}
+        allowable_pullout_load: {value: 78.6, unit: MPa, rel_tol: 1.0e-6}
+        pullout_utilisation: {value: 0.08835171, unit: "1", rel_tol: 1.0e-6}
+        stress_shell_pressure_only: {value: -6.944444, unit: MPa, rel_tol: 1.0e-6}
+        stress_tube_pressure_only: {value: 2.844444, unit: MPa, rel_tol: 1.0e-6}
+        stress_both_pressures: {value: -4.1, unit: MPa, rel_tol: 1.0e-6}
+        tube_metal_area: {value: 176.7146, unit: mm**2, rel_tol: 1.0e-6}
+  - id: V-8315-V3
+    title: Ungrooved expansion, low pressure
+    kind: hand_calculation
+    source: >-
+      a = pi x 2 x (19 - 2) = 106.81 mm2; pi d^2/(4a) = 2.6544. Shell pressure alone: -0.6 x 2.6544 = -1.59
+      MPa; tube pressure alone: 1.0 x 2.6544 - 1.0 = 1.65 MPa; both: -(0.6 - 1.0) x 2.6544 - 1.0 = 0.06 MPa;
+      largest absolute value 1.65 MPa against [sigma]t = 131 MPa. Ungrooved expansion: [q] = 2 MPa. q = 1.65 x
+      106.81/(pi x 19 x 40) = 0.074 MPa, 0.037 of [q].
+    inputs:
+      shell_pressure: {value: 0.6, unit: MPa}
+      tube_pressure: {value: 1.0, unit: MPa}
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_wall_thickness: {value: 2, unit: mm}
+      tube_joint: expanded_ungrooved
+      joint_length: {value: 40, unit: mm}
+      tubesheet_allowable_stress: {value: 147, unit: MPa}
+      tube_allowable_stress: {value: 131, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        governing_stress: {value: 1.654412, unit: MPa, rel_tol: 1.0e-6}
+        pullout_load: {value: 0.07401316, unit: MPa, rel_tol: 1.0e-6}
+        allowable_pullout_load: {value: 2, unit: MPa, rel_tol: 1.0e-6}
+        pullout_utilisation: {value: 0.03700658, unit: "1", rel_tol: 1.0e-6}
+        stress_shell_pressure_only: {value: -1.592647, unit: MPa, rel_tol: 1.0e-6}
+        stress_tube_pressure_only: {value: 1.654412, unit: MPa, rel_tol: 1.0e-6}
+        stress_both_pressures: {value: 0.06176471, unit: MPa, rel_tol: 1.0e-6}
+        tube_metal_area: {value: 106.8142, unit: mm**2, rel_tol: 1.0e-6}
+  - id: V-8315-V4
+    title: High shell-side pressure, welded and pull-out tested
+    kind: hand_calculation
+    source: >-
+      a = pi x 2.5 x (19 - 2.5) = 129.59 mm2; pi d^2/(4a) = 2.1879. Shell pressure alone: -10.0 x 2.1879 =
+      -21.88 MPa; tube pressure alone: 2.0 x 2.1879 - 2.0 = 2.38 MPa; both: -(10.0 - 2.0) x 2.1879 - 2.0 =
+      -19.50 MPa; largest absolute value 21.88 MPa against [sigma]t = 137 MPa. [q] = 0.7 x min(170, 137) =
+      95.9 MPa. q = 21.88 x 129.59/(pi x 19 x 3.5) = 13.571 MPa, 0.142 of [q].
+    inputs:
+      shell_pressure: {value: 10.0, unit: MPa}
+      tube_pressure: {value: 2.0, unit: MPa}
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_wall_thickness: {value: 2.5, unit: mm}
+      tube_joint: strength_welded_pullout_tested
+      joint_length: {value: 3.5, unit: mm}
+      tubesheet_allowable_stress: {value: 170, unit: MPa}
+      tube_allowable_stress: {value: 137, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        governing_stress: {value: 21.87879, unit: MPa, rel_tol: 1.0e-6}
+        pullout_load: {value: 13.57143, unit: MPa, rel_tol: 1.0e-6}
+        allowable_pullout_load: {value: 95.9, unit: MPa, rel_tol: 1.0e-6}
+        pullout_utilisation: {value: 0.1415165, unit: "1", rel_tol: 1.0e-6}
+        stress_shell_pressure_only: {value: -21.87879, unit: MPa, rel_tol: 1.0e-6}
+        stress_tube_pressure_only: {value: 2.375758, unit: MPa, rel_tol: 1.0e-6}
+        stress_both_pressures: {value: -19.50303, unit: MPa, rel_tol: 1.0e-6}
+        tube_metal_area: {value: 129.5907, unit: mm**2, rel_tol: 1.0e-6}
+  - id: V-8315-V5
+    title: Copper alloy tubes expanded with grooves
+    kind: hand_calculation
+    source: >-
+      a = pi x 1.5 x (19 - 1.5) = 82.47 mm2; pi d^2/(4a) = 3.4381. Shell pressure alone: -1.0 x 3.4381 = -3.44
+      MPa; tube pressure alone: 0.6 x 3.4381 - 0.6 = 1.46 MPa; both: -(1.0 - 0.6) x 3.4381 - 0.6 = -1.98 MPa;
+      largest absolute value 3.44 MPa against [sigma]t = 50 MPa. [q] = 0.5 x min(147, 50) = 25 MPa. Grooved
+      expansion: the tube stress is compared with [q], 3.44/25 = 0.138.
+    inputs:
+      shell_pressure: {value: 1.0, unit: MPa}
+      tube_pressure: {value: 0.6, unit: MPa}
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_wall_thickness: {value: 1.5, unit: mm}
+      tube_joint: expanded_grooved_nonferrous
+      tubesheet_allowable_stress: {value: 147, unit: MPa}
+      tube_allowable_stress: {value: 50, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        governing_stress: {value: 3.438095, unit: MPa, rel_tol: 1.0e-6}
+        allowable_pullout_load: {value: 25, unit: MPa, rel_tol: 1.0e-6}
+        pullout_utilisation: {value: 0.1375238, unit: "1", rel_tol: 1.0e-6}
+        stress_shell_pressure_only: {value: -3.438095, unit: MPa, rel_tol: 1.0e-6}
+        stress_tube_pressure_only: {value: 1.462857, unit: MPa, rel_tol: 1.0e-6}
+        stress_both_pressures: {value: -1.975238, unit: MPa, rel_tol: 1.0e-6}
+        tube_metal_area: {value: 82.46681, unit: mm**2, rel_tol: 1.0e-6}
+  - id: V-8315-B1
+    title: Ungrooved expansion overloaded by a short expanded length
+    kind: boundary
+    source: >-
+      a = pi x 2.5 x (25 - 2.5) = 176.71 mm2; pi d^2/(4a) = 2.7778. Shell pressure alone: -6.4 x 2.7778 =
+      -17.78 MPa; tube pressure alone: 0.0 x 2.7778 - 0.0 = 0.00 MPa; both: -(6.4 - 0.0) x 2.7778 - 0.0 =
+      -17.78 MPa; largest absolute value 17.78 MPa against [sigma]t = 131 MPa. Ungrooved expansion: [q] = 2
+      MPa. q = 17.78 x 176.71/(pi x 25 x 15) = 2.667 MPa, 1.333 of [q].
+    inputs:
+      shell_pressure: {value: 6.4, unit: MPa}
+      tube_pressure: {value: 0.0, unit: MPa}
+      tube_outside_diameter: {value: 25, unit: mm}
+      tube_wall_thickness: {value: 2.5, unit: mm}
+      tube_joint: expanded_ungrooved
+      joint_length: {value: 15, unit: mm}
+      tubesheet_allowable_stress: {value: 147, unit: MPa}
+      tube_allowable_stress: {value: 131, unit: MPa}
+    expect:
+      warnings: [pullout_above_allowable]
+      results:
+        governing_stress: {value: 17.77778, unit: MPa, rel_tol: 1.0e-6}
+        pullout_load: {value: 2.666667, unit: MPa, rel_tol: 1.0e-6}
+        allowable_pullout_load: {value: 2, unit: MPa, rel_tol: 1.0e-6}
+        pullout_utilisation: {value: 1.333333, unit: "1", rel_tol: 1.0e-6}
+        stress_shell_pressure_only: {value: -17.77778, unit: MPa, rel_tol: 1.0e-6}
+        stress_tube_pressure_only: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        stress_both_pressures: {value: -17.77778, unit: MPa, rel_tol: 1.0e-6}
+        tube_metal_area: {value: 176.7146, unit: mm**2, rel_tol: 1.0e-6}
+  - id: V-8315-B2
+    title: Equal pressures leave only the pressure itself as compression
+    kind: boundary
+    source: >-
+      a = pi x 2.5 x (25 - 2.5) = 176.71 mm2; pi d^2/(4a) = 2.7778. Shell pressure alone: -3.0 x 2.7778 =
+      -8.33 MPa; tube pressure alone: 3.0 x 2.7778 - 3.0 = 5.33 MPa; both: -(3.0 - 3.0) x 2.7778 - 3.0 = -3.00
+      MPa; largest absolute value 8.33 MPa against [sigma]t = 131 MPa. [q] = 0.5 x min(147, 131) = 65.5 MPa.
+      Grooved expansion: the tube stress is compared with [q], 8.33/65.5 = 0.127.
+    inputs:
+      shell_pressure: {value: 3.0, unit: MPa}
+      tube_pressure: {value: 3.0, unit: MPa}
+      tube_outside_diameter: {value: 25, unit: mm}
+      tube_wall_thickness: {value: 2.5, unit: mm}
+      tube_joint: expanded_single_groove_or_flared
+      tubesheet_allowable_stress: {value: 147, unit: MPa}
+      tube_allowable_stress: {value: 131, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        governing_stress: {value: 8.333333, unit: MPa, rel_tol: 1.0e-6}
+        allowable_pullout_load: {value: 65.5, unit: MPa, rel_tol: 1.0e-6}
+        pullout_utilisation: {value: 0.1272265, unit: "1", rel_tol: 1.0e-6}
+        stress_shell_pressure_only: {value: -8.333333, unit: MPa, rel_tol: 1.0e-6}
+        stress_tube_pressure_only: {value: 5.333333, unit: MPa, rel_tol: 1.0e-6}
+        stress_both_pressures: {value: -3, unit: MPa, rel_tol: 1.0e-6}
+        tube_metal_area: {value: 176.7146, unit: mm**2, rel_tol: 1.0e-6}
+  - id: V-8315-R1
+    title: Welded joint without its length
+    kind: reject
+    source: >-
+      The pull-out load of a welded joint needs the weld leg l, which is missing.
+    inputs:
+      shell_pressure: {value: 1.0, unit: MPa}
+      tube_pressure: {value: 4.0, unit: MPa}
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_wall_thickness: {value: 2, unit: mm}
+      tube_joint: strength_welded
+      tubesheet_allowable_stress: {value: 147, unit: MPa}
+      tube_allowable_stress: {value: 131, unit: MPa}
+    expect_error: missing_input
+  - id: V-8315-R2
+    title: Wall thicker than half the diameter
+    kind: reject
+    source: >-
+      Twice the wall, 20 mm, is above the 19 mm outside diameter, so the calculation is refused.
+    inputs:
+      shell_pressure: {value: 1.0, unit: MPa}
+      tube_pressure: {value: 4.0, unit: MPa}
+      tube_outside_diameter: {value: 19, unit: mm}
+      tube_wall_thickness: {value: 10, unit: mm}
+      tube_joint: strength_welded
+      joint_length: {value: 3, unit: mm}
+      tubesheet_allowable_stress: {value: 147, unit: MPa}
+      tube_allowable_stress: {value: 131, unit: MPa}
+    expect_error: invalid_value

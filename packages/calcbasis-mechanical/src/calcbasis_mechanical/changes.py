@@ -743,6 +743,9 @@ CATALOG_CHANGES = {
     "mechanical/V-8007": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 249},
     ],
+    "mechanical/V-8111": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/V-8306": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 250},
     ],
@@ -758,6 +761,9 @@ CATALOG_CHANGES = {
     "mechanical/V-8313": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 238},
         {"version": "1.0.1", "date": "2026-12-17", "kind": "verification", "summary": "The formula was checked against GB/T 151-2026 clause 8.3.1.2, formula (8-11), and agrees. Results are unchanged.", "pr": 249},
+    ],
+    "mechanical/V-8315": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
     ],
     "mechanical/V-8316": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 227},
@@ -2509,6 +2515,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-1011": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
+        {"version": "1.0.1", "date": "2026-12-17", "kind": "verification", "summary": "Area and volume of hemispherical and 2:1 ellipsoidal heads were checked against annex A of GB/T 25198-2023 and agree. Results are unchanged."},
     ],
     "mechanical/V-1012": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
