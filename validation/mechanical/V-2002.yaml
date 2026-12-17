@@ -1,0 +1,111 @@
+calculation: mechanical/V-2002
+cases:
+  - id: V-2002-V1
+    title: 2000 mm shell at 2 MPa, spot radiography, 3 mm corrosion allowance
+    kind: hand_calculation
+    source: >-
+      S·E = 138 x 0.85 = 117.3 MPa; corroded radius R = 1000 + 3 = 1003 mm. t = 2 x 1003/(117.3 − 1.2) =
+      2006/116.1 = 17.2782 mm; with allowance 20.2782 mm. A 22 mm plate leaves 19 mm and allows
+      117.3 x 19/(1003 + 11.4) = 2228.7/1014.4 = 2.19706 MPa.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 2000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 0.85, unit: "1"}
+      corrosion_allowance: {value: 3, unit: mm}
+      nominal_thickness: {value: 22, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 17.2782, unit: mm, rel_tol: 1.0e-5}
+        thickness_with_allowance: {value: 20.2782, unit: mm, rel_tol: 1.0e-5}
+        maximum_allowable_pressure: {value: 2.19706, unit: MPa, rel_tol: 1.0e-5}
+        design_radius: {value: 1003, unit: mm, rel_tol: 1.0e-12}
+  - id: V-2002-P1
+    title: Published formula with US customary units, 96 in shell at 100 psi
+    kind: published
+    source: >-
+      University of Washington ME 356 summary of the ASME VIII-1 rules, Table 9.3, read 2026-12-16, gives the
+      cylindrical shell as t = P·R/(S·E − 0.6·P). With P = 100 psi, R = 48 in, S = 20 000 psi and E = 1 this
+      is 4800/19 940 = 0.240722 in. Jawad, Stress in ASME Pressure Vessels (Wiley), example 1.5(a), gets
+      0.24 in for the same vessel from membrane theory without the 0.6·P term.
+    inputs:
+      design_pressure: {value: 100, unit: psi}
+      inside_diameter: {value: 96, unit: inch}
+      allowable_stress: {value: 20000, unit: psi}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 0.240722, unit: inch, rel_tol: 1.0e-5}
+  - id: V-2002-V2
+    title: Shell made from pipe, outside diameter basis
+    kind: hand_calculation
+    source: t = 2 x 1020/(117.3 + 0.8) = 2040/118.1 = 17.2735 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      outside_diameter: {value: 2040, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 0.85, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 17.2735, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2002-V3
+    title: Unradiographed girth joints govern
+    kind: hand_calculation
+    source: >-
+      Longitudinal joints E = 1: t_c = 2 x 1000/(138 − 1.2) = 14.6199 mm. Girth joints E_c = 0.4:
+      t_l = 2 x 1000/(2 x 138 x 0.4 + 0.8) = 2000/111.2 = 17.9856 mm, which governs.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 2000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      circumferential_joint_efficiency: {value: 0.4, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      warnings: [longitudinal_stress_governs]
+      results:
+        required_thickness: {value: 17.9856, unit: mm, rel_tol: 1.0e-5}
+        circumferential_stress_thickness: {value: 14.6199, unit: mm, rel_tol: 1.0e-5}
+        longitudinal_stress_thickness: {value: 17.9856, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2002-B1
+    title: At the limit P = 0.385·S·E the wall is half the inside radius
+    kind: boundary
+    source: t = 38.5 x 500/(100 − 23.1) = 19 250/76.9 = 250.325 mm, half of R = 500 mm within the rounding of 0.385.
+    inputs:
+      design_pressure: {value: 38.5, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 100, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 250.325, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2002-R1
+    title: Pressure above the thin-shell range
+    kind: reject
+    source: P = 40 MPa is above 0.385 x 100 = 38.5 MPa; the thick-shell formula applies.
+    inputs:
+      design_pressure: {value: 40, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 100, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect_error: out_of_scope
+  - id: V-2002-R2
+    title: Both diameters given
+    kind: reject
+    source: The inside and the outside diameter together would fix the thickness.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 2000, unit: mm}
+      outside_diameter: {value: 2040, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect_error: invalid_value

@@ -1975,4 +1975,46 @@ CATALOG_CHANGES = {
     "mechanical/P-210": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 153},
     ],
+    "mechanical/V-1002": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
+    ],
+    "mechanical/V-1011": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
+    ],
+    "mechanical/V-1012": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
+    ],
+    "mechanical/V-1013": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
+    ],
+    "mechanical/V-1301": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
+    ],
+    "mechanical/V-1302": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
+    ],
+    "mechanical/V-2001": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
+    ],
+    "mechanical/V-2002": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
+    ],
+    "mechanical/V-2003": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
+    ],
+    "mechanical/V-2004": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
+    ],
+    "mechanical/V-2101": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
+    ],
+    "mechanical/V-2102": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
+    ],
+    "mechanical/V-2103": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
+    ],
+    "mechanical/V-2201": [
+        {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
+    ],
 }  # fmt: skip

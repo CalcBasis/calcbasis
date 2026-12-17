@@ -1,0 +1,135 @@
+calculation: mechanical/V-1011
+cases:
+  - id: V-1011-V1
+    title: Standard 2:1 ellipsoidal head, 2000 mm
+    kind: hand_calculation
+    source: >-
+      h = D/4 = 500 mm. V = (2/3)·π·1000²·500 = 1.047198e9 mm³ = 1.047198 m³ (the usual D³·π/24). Area with a
+      = 1000, b = 500, e = 0.866025 is π·1e6 + π·250000/(2 x 0.866025)·ln(1.866025/0.133975) = 3.141593e6 +
+      453450 x 2.633916 = 4.335941e6 mm², the 1.084·D² of the head makers' tables.
+    inputs:
+      shape: ellipsoidal
+      inside_diameter: {value: 2000, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        volume: {value: 1.047198, unit: m**3, rel_tol: 1.0e-5}
+        inside_surface_area: {value: 4.335941, unit: m**2, rel_tol: 1.0e-5}
+        head_depth_result: {value: 500, unit: mm, rel_tol: 1.0e-5}
+  - id: V-1011-V2
+    title: Hemispherical head with a 50 mm straight flange
+    kind: hand_calculation
+    source: >-
+      Head (2/3)·π·1000³ = 2.094395 m³ plus flange π·1000²·50 = 0.157080 m³ gives 2.251475 m³. Area 2·π·1000²
+      + 2·π·1000·50 = 6.597345 m².
+    inputs:
+      shape: hemispherical
+      inside_diameter: {value: 2000, unit: mm}
+      straight_flange: {value: 50, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        volume: {value: 2.251475, unit: m**3, rel_tol: 1.0e-5}
+        inside_surface_area: {value: 6.597345, unit: m**2, rel_tol: 1.0e-5}
+  - id: V-1011-V3
+    title: Truncated conical head, 30° half angle
+    kind: hand_calculation
+    source: >-
+      h = (2000 − 400)/(2·tan 30°) = 1385.641 mm. V = π x 1385.641/3 x (1000² + 1000 x 200 + 200²) = 1.799289
+      m³. Slant length 800/sin 30° = 1600 mm, lateral area π x 1200 x 1600 = 6.031858 m², plus the closing
+      disc π x 200² = 0.125664 m², total 6.157522 m².
+    inputs:
+      shape: conical
+      inside_diameter: {value: 2000, unit: mm}
+      half_apex_angle: {value: 30, unit: deg}
+      small_diameter: {value: 400, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        volume: {value: 1.799289, unit: m**3, rel_tol: 1.0e-5}
+        inside_surface_area: {value: 6.157522, unit: m**2, rel_tol: 1.0e-5}
+        head_depth_result: {value: 1385.641, unit: mm, rel_tol: 1.0e-5}
+  - id: V-1011-C1
+    title: Torispherical head 10 % knuckle against the fluids library
+    kind: cross_check
+    source: >-
+      fluids.geometry (C. Bell, MIT licence) with D = 2 m, f = L/D = 1, k = r/D = 0.1 gives the depth a =
+      0.3875485 m, the head volume 0.791728 m³ (V_vertical_torispherical at h = a) and the area 3.959948 m²
+      (SA_torispheroidal). Depth by hand 2000 − √(1800² − 800²) = 2000 − 1612.4515 = 387.5485 mm.
+    inputs:
+      shape: torispherical
+      inside_diameter: {value: 2000, unit: mm}
+      crown_radius: {value: 2000, unit: mm}
+      knuckle_radius: {value: 200, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        volume: {value: 0.791728, unit: m**3, rel_tol: 1.0e-5}
+        inside_surface_area: {value: 3.959948, unit: m**2, rel_tol: 1.0e-5}
+        head_depth_result: {value: 387.5485, unit: mm, rel_tol: 1.0e-5}
+  - id: V-1011-P1
+    title: Published surface area of a prolate ellipsoidal head
+    kind: published
+    source: >-
+      The documentation of fluids.geometry.SA_ellipsoidal_head (formula from MathWorld, Spheroid) gives
+      8.459109 m² for a head of 2 m diameter and 1.5 m depth, deeper than a hemisphere. Volume (2/3)·π·1²·1.5
+      = 3.141593 m³.
+    inputs:
+      shape: ellipsoidal
+      inside_diameter: {value: 2000, unit: mm}
+      head_depth: {value: 1500, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        volume: {value: 3.141593, unit: m**3, rel_tol: 1.0e-5}
+        inside_surface_area: {value: 8.459109, unit: m**2, rel_tol: 1.0e-5}
+  - id: V-1011-B1
+    title: Knuckle sharper than 6 % of the crown radius
+    kind: boundary
+    source: >-
+      r/L = 100/2000 = 5 %. The geometry is still valid, h = 2000 − √(1900² − 900²) = 2000 − 1673.3201 =
+      326.6799 mm, and a warning says the knuckle is sharper than the codes allow.
+    inputs:
+      shape: torispherical
+      inside_diameter: {value: 2000, unit: mm}
+      crown_radius: {value: 2000, unit: mm}
+      knuckle_radius: {value: 100, unit: mm}
+    expect:
+      warnings: [small_knuckle]
+      results:
+        head_depth_result: {value: 326.6799, unit: mm, rel_tol: 1.0e-5}
+        volume: {value: 0.6119233, unit: m**3, rel_tol: 1.0e-5}
+  - id: V-1011-B2
+    title: Flat head
+    kind: boundary
+    source: >-
+      A flat head has no volume and no depth; its area is the disc π·1000² = 3.141593 m².
+    inputs:
+      shape: flat
+      inside_diameter: {value: 2000, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        volume: {value: 0, unit: m**3, rel_tol: 1.0e-5}
+        inside_surface_area: {value: 3.141593, unit: m**2, rel_tol: 1.0e-5}
+        head_depth_result: {value: 0, unit: mm, rel_tol: 1.0e-5}
+  - id: V-1011-R1
+    title: Torispherical head without its radii
+    kind: reject
+    source: >-
+      The crown and knuckle radii define the head and have no default.
+    inputs:
+      shape: torispherical
+      inside_diameter: {value: 2000, unit: mm}
+    expect_error: missing_input
+  - id: V-1011-R2
+    title: Crown radius smaller than the shell radius
+    kind: reject
+    source: >-
+      A crown of 900 mm radius cannot span a 2000 mm shell.
+    inputs:
+      shape: torispherical
+      inside_diameter: {value: 2000, unit: mm}
+      crown_radius: {value: 900, unit: mm}
+      knuckle_radius: {value: 100, unit: mm}
+    expect_error: invalid_value

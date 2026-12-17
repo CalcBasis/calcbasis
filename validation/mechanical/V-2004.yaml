@@ -1,0 +1,108 @@
+calculation: mechanical/V-2004
+cases:
+  - id: V-2004-V1
+    title: Thick cylinder, 400 mm bore at 80 MPa
+    kind: hand_calculation
+    source: >-
+      S·E = 150 MPa. Z = (150 + 80)/(150 − 80) = 3.285714, √Z = 1.812654, t = 200 x 0.812654 = 162.531 mm.
+      Check with the Lamé solution: R_o = 362.531 mm, hoop stress at the bore 80 x (362.531² + 200²)/
+      (362.531² − 200²) = 150.000 MPa = S·E.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 80, unit: MPa}
+      inside_diameter: {value: 400, unit: mm}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 162.531, unit: mm, rel_tol: 1.0e-5}
+        shell_factor: {value: 3.285714, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2004-V2
+    title: The same cylinder on its outside diameter, and the pressure a 60 mm wall allows
+    kind: hand_calculation
+    source: >-
+      t = R_o·(√Z − 1)/√Z = 300 x 0.812654/1.812654 = 134.497 mm. With a 60 mm wall the bore radius is 240 mm,
+      Z = (300/240)² = 1.5625 and P_max = 150 x 0.5625/2.5625 = 32.9268 MPa.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 80, unit: MPa}
+      outside_diameter: {value: 600, unit: mm}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+      nominal_thickness: {value: 60, unit: mm}
+    expect:
+      warnings: [thickness_insufficient]
+      results:
+        required_thickness: {value: 134.497, unit: mm, rel_tol: 1.0e-5}
+        maximum_allowable_pressure: {value: 32.9268, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-2004-V3
+    title: Thick sphere, 400 mm bore at 120 MPa
+    kind: hand_calculation
+    source: >-
+      Y = 2 x (150 + 120)/(300 − 120) = 3, t = 200 x (3^(1/3) − 1) = 200 x 0.442250 = 88.4499 mm. A 60 mm wall
+      has Y = 1.3³ = 2.197 and allows 300 x 1.197/4.197 = 85.5611 MPa.
+    inputs:
+      shape: sphere
+      design_pressure: {value: 120, unit: MPa}
+      inside_diameter: {value: 400, unit: mm}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+      nominal_thickness: {value: 60, unit: mm}
+    expect:
+      warnings: [thickness_insufficient]
+      results:
+        required_thickness: {value: 88.4499, unit: mm, rel_tol: 1.0e-5}
+        shell_factor: {value: 3, unit: "1", rel_tol: 1.0e-9}
+        maximum_allowable_pressure: {value: 85.5611, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-2004-V4
+    title: Weak girth joints on a thick cylinder
+    kind: hand_calculation
+    source: >-
+      Circumferential stress as in the first case, 162.531 mm. Longitudinal stress with E_c = 0.3:
+      Z = 80/45 + 1 = 2.777778, t_l = 200 x (1.666667 − 1) = 133.333 mm, which does not govern.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 80, unit: MPa}
+      inside_diameter: {value: 400, unit: mm}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      circumferential_joint_efficiency: {value: 0.3, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 162.531, unit: mm, rel_tol: 1.0e-5}
+        longitudinal_stress_thickness: {value: 133.333, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2004-B1
+    title: Inside the thin-shell range the result is flagged
+    kind: boundary
+    source: >-
+      P = 2 MPa is far below 0.385 x 138 MPa. Z = 140/136 = 1.029412, t = 1000 x (1.014599 − 1) = 14.5992 mm,
+      against 14.6199 mm from the thin-shell formula of UG-27.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 2000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      warnings: [within_thin_shell_range]
+      results:
+        required_thickness: {value: 14.5993, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2004-R1
+    title: Pressure equal to the allowable stress
+    kind: reject
+    source: At P = S·E the factor Z is infinite; no wall is thick enough.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 150, unit: MPa}
+      inside_diameter: {value: 400, unit: mm}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect_error: out_of_scope

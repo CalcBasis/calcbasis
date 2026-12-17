@@ -1,0 +1,82 @@
+calculation: mechanical/V-2201
+cases:
+  - id: V-2201-V1
+    title: 30° cone, 1000 mm at the large end, spot radiography
+    kind: hand_calculation
+    source: >-
+      S·E = 117.3 MPa, cos 30° = 0.8660254. t = 2 x 1000/(2 x 0.8660254 x (117.3 − 1.2)) = 2000/201.0911 =
+      9.94574 mm. A 10 mm plate allows 2 x 117.3 x 10 x 0.8660254/(1000 + 12 x 0.8660254) = 2.01080 MPa.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      half_apex_angle: {value: 30, unit: deg}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 0.85, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+      nominal_thickness: {value: 10, unit: mm}
+    expect:
+      warnings: [junction_not_checked]
+      results:
+        required_thickness: {value: 9.94574, unit: mm, rel_tol: 1.0e-5}
+        maximum_allowable_pressure: {value: 2.01080, unit: MPa, rel_tol: 1.0e-5}
+  - id: V-2201-V2
+    title: 20° cone with 3 mm corrosion allowance
+    kind: hand_calculation
+    source: >-
+      cos 20° = 0.9396926. The corroded bore is 1000 + 6/0.9396926 = 1006.385 mm.
+      t = 2 x 1006.385/(2 x 0.9396926 x 136.8) = 7.82875 mm, with allowance 10.8287 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      half_apex_angle: {value: 20, unit: deg}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 3, unit: mm}
+    expect:
+      warnings: [junction_not_checked]
+      results:
+        required_thickness: {value: 7.82875, unit: mm, rel_tol: 1.0e-5}
+        thickness_with_allowance: {value: 10.8287, unit: mm, rel_tol: 1.0e-5}
+        design_diameter: {value: 1006.385, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2201-V3
+    title: Outside diameter basis
+    kind: hand_calculation
+    source: t = 2 x 1020/(2 x 0.8660254 x (117.3 + 0.8)) = 2040/204.5552 = 9.97286 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      outside_diameter: {value: 1020, unit: mm}
+      half_apex_angle: {value: 30, unit: deg}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 0.85, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      warnings: [junction_not_checked]
+      results:
+        required_thickness: {value: 9.97286, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2201-B1
+    title: A cone of zero angle is the cylinder of UG-27
+    kind: boundary
+    source: t = 2 x 1000/(2 x (138 − 1.2)) = 7.30994 mm, the cylinder thickness for R = 500 mm.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      half_apex_angle: {value: 0, unit: deg}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      warnings: [junction_not_checked]
+      results:
+        required_thickness: {value: 7.30994, unit: mm, rel_tol: 1.0e-5}
+  - id: V-2201-R1
+    title: Cone steeper than 30°
+    kind: reject
+    source: A half apex angle of 45° is outside the formula for a cone without a knuckle.
+    inputs:
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      half_apex_angle: {value: 45, unit: deg}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: {value: 1, unit: "1"}
+      corrosion_allowance: {value: 0, unit: mm}
+    expect_error: out_of_scope
