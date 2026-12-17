@@ -25,6 +25,7 @@ from . import (  # noqa: F401
     v2301_flat_head,
     v2302_bolted_flat_cover,
     v2311_circular_plate,
+    v7103_equivalent_stress,
     v9001_heat_duty,
     v9002_lmtd,
     v9003_lmtd_correction,
@@ -35,4 +36,8 @@ from . import (  # noqa: F401
     v9011_area_margin,
     v9012_wall_temperature,
     v9013_preliminary_sizing,
+    v9101_tube_velocity,
+    v9301_film_condensation,
+    v9402_fin_efficiency,
+    v9602_batch_heating_time,
 )

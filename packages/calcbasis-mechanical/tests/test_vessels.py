@@ -653,3 +653,145 @@ def test_preliminary_sizing_round_trip():
     by_count = _run("V-9013", tube_count=by_length["tube_count_result"], **common)
     assert by_count["tube_length_result"] <= 6.0
     assert by_count["installed_area"] == pytest.approx(by_length["required_area"])
+
+
+def test_equivalent_stress_from_components_and_from_principal_stresses_agree():
+    v = _run(
+        "V-7103",
+        stress_x="80 MPa",
+        stress_y="-30 MPa",
+        stress_z="10 MPa",
+        shear_xy="25 MPa",
+        shear_yz="-15 MPa",
+        shear_zx="40 MPa",
+    )
+    s1, s2, s3 = v["principal_stress_1"], v["principal_stress_2"], v["principal_stress_3"]
+    assert s1 >= s2 >= s3
+    assert math.sqrt(0.5 * ((s1 - s2) ** 2 + (s2 - s3) ** 2 + (s3 - s1) ** 2)) == pytest.approx(v["von_mises_stress"])
+    assert s1 + s2 + s3 == pytest.approx(60.0)  # first invariant
+    # determinant of the tensor (third invariant)
+    det = 80 * (-30 * 10 - 225) - 25 * (25 * 10 + 15 * 40) + 40 * (25 * -15 + 30 * 40)
+    assert s1 * s2 * s3 == pytest.approx(det)
+    # Tresca is never below von Mises and at most 2/sqrt(3) times it.
+    assert v["von_mises_stress"] <= v["tresca_stress"] <= 2 / math.sqrt(3) * v["von_mises_stress"] + 1e-9
+
+
+def test_tube_velocity_scales_with_the_number_of_passes():
+    base = {
+        "mass_flow": "30 kg/s",
+        "density": "995 kg/m**3",
+        "tube_outside_diameter": "19.05 mm",
+        "tube_wall_thickness": "2.11 mm",
+        "tube_count": 240,
+    }
+    one = _values(api.run_calculation("mechanical/V-9101", {**base, "tube_passes": 1, "target_velocity": "2.5 m/s"}))
+    four = _run("V-9101", **base, tube_passes=4)
+    assert four["velocity"] == pytest.approx(4 * one["velocity"])
+    # The suggested number of passes reaches the target and one pass fewer does not.
+    n = one["passes_for_target"]
+    assert n * one["velocity"] >= 2.5 > (n - 1) * one["velocity"]
+
+
+def test_film_condensation_energy_balance_and_row_effect():
+    steam = {
+        "saturation_temperature": "100 degC",
+        "wall_temperature": "90 degC",
+        "liquid_density": "960 kg/m**3",
+        "vapour_density": "0.6 kg/m**3",
+        "liquid_conductivity": "0.68 W/(m*K)",
+        "liquid_viscosity": "0.30 mPa*s",
+        "latent_heat": "2257 kJ/kg",
+    }
+    plate = _run("V-9301", geometry="vertical", height="0.5 m", **steam)
+    assert plate["heat_flux"] == pytest.approx(plate["heat_transfer_coefficient"] * 10.0)
+    assert plate["condensate_rate"] * 2257e3 == pytest.approx(plate["heat_flux"] * 0.5)
+    assert plate["film_reynolds_number"] == pytest.approx(4 * plate["condensate_rate"] / 0.30e-3)
+    # Nusselt: the mean coefficient falls with the fourth root of the height.
+    tall = _run("V-9301", geometry="vertical", height="8 m", **steam)
+    assert tall["heat_transfer_coefficient"] == pytest.approx(plate["heat_transfer_coefficient"] / 2.0)
+    one = _run("V-9301", geometry="horizontal_tube", tube_outside_diameter="25 mm", **steam)
+    rows = _run("V-9301", geometry="horizontal_tube", tube_outside_diameter="25 mm", tube_rows=64, **steam)
+    assert rows["heat_transfer_coefficient"] == pytest.approx(one["heat_transfer_coefficient"] / 2.0)
+
+
+def _fin_by_finite_differences(m, length, tip_ratio, n=4000):
+    """Efficiency of a straight fin with a convecting tip: θ'' = m²θ, θ(0) = 1, θ'(L) = -tip_ratio·θ(L)."""
+    h = length / n
+    # tridiagonal system for θ_1..θ_n
+    lower, diag, upper, rhs = [0.0] * n, [-(2.0 + (m * h) ** 2)] * n, [1.0] * n, [0.0] * n
+    lower[1:] = [1.0] * (n - 1)
+    rhs[0] = -1.0
+    # tip node: ghost point from the convective condition
+    lower[-1] = 2.0
+    diag[-1] = -(2.0 + (m * h) ** 2) - 2.0 * h * tip_ratio
+    for i in range(1, n):
+        w = lower[i] / diag[i - 1]
+        diag[i] -= w * upper[i - 1]
+        rhs[i] -= w * rhs[i - 1]
+    theta = [0.0] * n
+    theta[-1] = rhs[-1] / diag[-1]
+    for i in range(n - 2, -1, -1):
+        theta[i] = (rhs[i] - upper[i] * theta[i + 1]) / diag[i]
+    theta = [1.0, *theta]
+    side = h * (sum(theta) - 0.5 * (theta[0] + theta[-1]))  # ∫θ dx
+    return side, theta[-1]
+
+
+def test_straight_fin_corrected_length_against_finite_differences():
+    h, k, t, length = 50.0, 200.0, 0.002, 0.03
+    v = _run(
+        "V-9402",
+        fin_type="straight",
+        heat_transfer_coefficient=f"{h} W/(m**2*K)",
+        fin_conductivity=f"{k} W/(m*K)",
+        fin_thickness="2 mm",
+        fin_height="30 mm",
+    )
+    m = math.sqrt(2 * h / (k * t))
+    side, tip = _fin_by_finite_differences(m, length, h / k)
+    # heat from both sides and the tip, over the heat of an isothermal fin with the same surface
+    exact = (2 * side + t * tip) / (2 * length + t)
+    assert v["fin_efficiency"] == pytest.approx(exact, rel=2e-3)
+
+
+def test_annular_fin_tends_to_the_straight_fin_for_a_large_tube():
+    common = {"heat_transfer_coefficient": "50 W/(m**2*K)", "fin_conductivity": "200 W/(m*K)", "fin_thickness": "1 mm"}
+    straight = _run("V-9402", fin_type="straight", fin_height="20 mm", **common)
+    annular = _run(
+        "V-9402", fin_type="annular", tube_outside_diameter="20000 mm", fin_outside_diameter="20040 mm", **common
+    )
+    assert annular["fin_efficiency"] == pytest.approx(straight["fin_efficiency"], rel=2e-3)
+
+
+@pytest.mark.parametrize("capacity", [None, 10000.0])
+def test_batch_time_against_numerical_integration(capacity):
+    mass, cp, ua, t_medium, t1, t2 = 5000.0, 4180.0, 5000.0, 120.0, 20.0, 80.0
+    inputs = {
+        "batch_mass": f"{mass} kg",
+        "specific_heat": f"{cp} J/(kg*K)",
+        "overall_coefficient": "500 W/(m**2*K)",
+        "area": "10 m**2",
+        "initial_temperature": f"{t1} degC",
+        "final_temperature": f"{t2} degC",
+        "medium_temperature": f"{t_medium} degC",
+    }
+    if capacity:
+        inputs["medium_capacity_rate"] = f"{capacity} W/K"
+    v = _values(api.run_calculation("mechanical/V-9602", inputs))
+
+    def rate(temp):  # W into the batch
+        if capacity is None:
+            return ua * (t_medium - temp)
+        return capacity * (1.0 - math.exp(-ua / capacity)) * (t_medium - temp)
+
+    temp, time, dt = t1, 0.0, 0.5
+    while temp < t2:  # classical Runge-Kutta
+        k1 = rate(temp) / (mass * cp)
+        k2 = rate(temp + 0.5 * dt * k1) / (mass * cp)
+        k3 = rate(temp + 0.5 * dt * k2) / (mass * cp)
+        k4 = rate(temp + dt * k3) / (mass * cp)
+        temp += dt * (k1 + 2 * k2 + 2 * k3 + k4) / 6.0
+        time += dt
+    assert v["time"] * 3600.0 == pytest.approx(time, abs=1.0)
+    assert v["initial_heat_rate"] * 1e3 == pytest.approx(rate(t1))
+    assert v["final_heat_rate"] * 1e3 == pytest.approx(rate(t2))

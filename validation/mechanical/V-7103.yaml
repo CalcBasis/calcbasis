@@ -1,0 +1,138 @@
+calculation: mechanical/V-7103
+cases:
+  - id: V-7103-V1
+    title: Cylindrical shell under pressure, principal axes
+    kind: hand_calculation
+    source: >-
+      Hoop 120 MPa, axial 60 MPa, radial -2 MPa, no shear, so these are the principal stresses. Von Mises:
+      sqrt(0.5 x (60^2 + 62^2 + 122^2)) = sqrt(11164) = 105.6598 MPa. Tresca: 120 - (-2) = 122 MPa, maximum
+      shear 61 MPa.
+    inputs:
+      stress_x: {value: 120, unit: MPa}
+      stress_y: {value: 60, unit: MPa}
+      stress_z: -2 MPa
+    expect:
+      no_warnings: true
+      results:
+        von_mises_stress: {value: 105.6598, unit: MPa, rel_tol: 1.0e-6}
+        tresca_stress: {value: 122, unit: MPa, rel_tol: 1.0e-6}
+        principal_stress_1: {value: 120, unit: MPa, rel_tol: 1.0e-6}
+        principal_stress_2: {value: 60, unit: MPa, rel_tol: 1.0e-6}
+        principal_stress_3: {value: -2, unit: MPa, rel_tol: 1.0e-6}
+        maximum_shear_stress: {value: 61, unit: MPa, rel_tol: 1.0e-6}
+        mean_stress: {value: 59.33333, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-7103-V2
+    title: Plane stress with shear, by hand
+    kind: hand_calculation
+    source: >-
+      x 100, y 50, z -5 MPa, shear xy 20 MPa. In the xy plane the principal stresses are 75 +/- sqrt(25^2 +
+      20^2) = 75 +/- 32.01562, that is 107.0156 and 42.98438 MPa; the third is -5 MPa. Von Mises: sqrt(10000 +
+      2500 + 25 - 5000 + 250 + 500 + 3 x 400) = sqrt(9475) = 97.33961 MPa. Tresca: 107.0156 + 5 = 112.0156
+      MPa.
+    inputs:
+      stress_x: {value: 100, unit: MPa}
+      stress_y: {value: 50, unit: MPa}
+      stress_z: -5 MPa
+      shear_xy: {value: 20, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        von_mises_stress: {value: 97.33961, unit: MPa, rel_tol: 1.0e-6}
+        tresca_stress: {value: 112.0156, unit: MPa, rel_tol: 1.0e-6}
+        principal_stress_1: {value: 107.0156, unit: MPa, rel_tol: 1.0e-6}
+        principal_stress_2: {value: 42.98438, unit: MPa, rel_tol: 1.0e-6}
+        principal_stress_3: {value: -5, unit: MPa, rel_tol: 1.0e-6}
+        maximum_shear_stress: {value: 56.00781, unit: MPa, rel_tol: 1.0e-6}
+        mean_stress: {value: 48.33333, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-7103-V3
+    title: General stress state against a library eigenvalue routine
+    kind: cross_check
+    source: >-
+      x 80, y -30, z 10, shear xy 25, yz -15, zx 40 MPa. numpy.linalg.eigvalsh (run on 2026-12-17) gives the
+      principal stresses 100.34587889, 6.44293568 and -46.78881457 MPa; Tresca 147.1347 MPa. Von Mises by
+      hand: sqrt(6400 + 900 + 100 + 2400 + 300 - 800 + 3 x (625 + 225 + 1600)) = sqrt(16650) = 129.0349 MPa.
+    inputs:
+      stress_x: {value: 80, unit: MPa}
+      stress_y: -30 MPa
+      stress_z: {value: 10, unit: MPa}
+      shear_xy: {value: 25, unit: MPa}
+      shear_yz: -15 MPa
+      shear_zx: {value: 40, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        von_mises_stress: {value: 129.0349, unit: MPa, rel_tol: 1.0e-6}
+        tresca_stress: {value: 147.1347, unit: MPa, rel_tol: 1.0e-6}
+        principal_stress_1: {value: 100.3459, unit: MPa, rel_tol: 1.0e-6}
+        principal_stress_2: {value: 6.442936, unit: MPa, rel_tol: 1.0e-6}
+        principal_stress_3: {value: -46.78881, unit: MPa, rel_tol: 1.0e-6}
+        maximum_shear_stress: {value: 73.56735, unit: MPa, rel_tol: 1.0e-6}
+        mean_stress: {value: 20, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-7103-B1
+    title: Pure shear
+    kind: boundary
+    source: >-
+      Shear 80 MPa alone: principal stresses 80, 0 and -80 MPa; von Mises sqrt(3) x 80 = 138.5641 MPa, Tresca
+      2 x 80 = 160 MPa. The ratio 1.1547 is the largest difference between the two criteria.
+    inputs:
+      stress_x: {value: 0, unit: MPa}
+      stress_y: {value: 0, unit: MPa}
+      stress_z: {value: 0, unit: MPa}
+      shear_xy: {value: 80, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        von_mises_stress: {value: 138.5641, unit: MPa, rel_tol: 1.0e-6}
+        tresca_stress: {value: 160, unit: MPa, rel_tol: 1.0e-6}
+        principal_stress_1: {value: 80, unit: MPa, rel_tol: 1.0e-6}
+        principal_stress_2: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        principal_stress_3: {value: -80, unit: MPa, rel_tol: 1.0e-6}
+        maximum_shear_stress: {value: 80, unit: MPa, rel_tol: 1.0e-6}
+        mean_stress: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+  - id: V-7103-B2
+    title: Uniaxial tension
+    kind: boundary
+    source: >-
+      One stress of 250 MPa: both equivalent stresses equal it.
+    inputs:
+      stress_x: {value: 250, unit: MPa}
+      stress_y: {value: 0, unit: MPa}
+      stress_z: {value: 0, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        von_mises_stress: {value: 250, unit: MPa, rel_tol: 1.0e-6}
+        tresca_stress: {value: 250, unit: MPa, rel_tol: 1.0e-6}
+        principal_stress_1: {value: 250, unit: MPa, rel_tol: 1.0e-6}
+        principal_stress_2: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        principal_stress_3: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        maximum_shear_stress: {value: 125, unit: MPa, rel_tol: 1.0e-6}
+        mean_stress: {value: 83.33333, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-7103-B3
+    title: Hydrostatic compression
+    kind: boundary
+    source: >-
+      Three equal stresses of -40 MPa: no shear anywhere, both equivalent stresses are zero.
+    inputs:
+      stress_x: -40 MPa
+      stress_y: -40 MPa
+      stress_z: -40 MPa
+    expect:
+      no_warnings: true
+      results:
+        von_mises_stress: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        tresca_stress: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        principal_stress_1: {value: -40, unit: MPa, rel_tol: 1.0e-6}
+        principal_stress_2: {value: -40, unit: MPa, rel_tol: 1.0e-6}
+        principal_stress_3: {value: -40, unit: MPa, rel_tol: 1.0e-6}
+        maximum_shear_stress: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        mean_stress: {value: -40, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-7103-R1
+    title: Third normal stress missing
+    kind: reject
+    source: >-
+      All three normal stresses are required; for plane stress the third is entered as 0.
+    inputs:
+      stress_x: {value: 100, unit: MPa}
+      stress_y: {value: 50, unit: MPa}
+    expect_error: missing_input
