@@ -454,11 +454,17 @@ CATALOG_CHANGES = {
             "reported_by": "AI agent via report_issue",
         },
     ],
+    "mechanical/V-1010": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 224},
+    ],
     "mechanical/V-1017": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 220},
     ],
     "mechanical/V-1018": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 221},
+    ],
+    "mechanical/V-1211": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 224},
     ],
     "mechanical/V-1311": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 222},
@@ -486,6 +492,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-2312": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 219},
+    ],
+    "mechanical/V-2508": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 224},
     ],
     "mechanical/V-2601": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 214},
@@ -517,6 +526,9 @@ CATALOG_CHANGES = {
     "mechanical/V-6502": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 218},
     ],
+    "mechanical/V-6503": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 224},
+    ],
     "mechanical/V-6603": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 218},
     ],
@@ -540,6 +552,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-7109": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 214},
+    ],
+    "mechanical/V-7110": [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 224},
     ],
     "mechanical/V-8319": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 219},

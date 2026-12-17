@@ -144,7 +144,7 @@
     }
   },
   "counts": {
-    "available": 444,
+    "available": 449,
     "hosted": 46,
     "planned": 0
   },
@@ -13877,7 +13877,7 @@
             "hard_max": 1000000000.0,
             "unit": "N*m"
           },
-          "symbol_latex": "M_{x}"
+          "symbol_latex": "M_x"
         },
         {
           "name": "moment_y",
@@ -13892,7 +13892,7 @@
             "hard_max": 1000000000.0,
             "unit": "N*m"
           },
-          "symbol_latex": "M_{y}"
+          "symbol_latex": "M_y"
         },
         {
           "name": "load_point_x",
@@ -20935,7 +20935,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{x}"
+          "symbol_latex": "M_x"
         },
         {
           "name": "net_section_modulus_x",
@@ -21000,7 +21000,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{y}"
+          "symbol_latex": "M_y"
         },
         {
           "name": "net_section_modulus_y",
@@ -21629,7 +21629,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{x}"
+          "symbol_latex": "M_x"
         },
         {
           "name": "design_strength",
@@ -22629,7 +22629,7 @@
             "hard_min_exclusive": false,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{x}"
+          "symbol_latex": "M_x"
         },
         {
           "name": "net_section_modulus_x",
@@ -22694,7 +22694,7 @@
             "hard_min_exclusive": false,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{y}"
+          "symbol_latex": "M_y"
         },
         {
           "name": "net_section_modulus_y",
@@ -22877,7 +22877,7 @@
             "hard_min_exclusive": false,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{x}"
+          "symbol_latex": "M_x"
         },
         {
           "name": "area",
@@ -24077,7 +24077,7 @@
           "description": "Exposure factor q_p/q_b.",
           "unit": "1",
           "symbol": "c_e",
-          "symbol_latex": "c_{e}"
+          "symbol_latex": "c_e"
         },
         {
           "name": "mean_wind_velocity",
@@ -31882,7 +31882,7 @@
             "hard_min_exclusive": false,
             "unit": "mm"
           },
-          "symbol_latex": "c_{i}"
+          "symbol_latex": "c_i"
         },
         {
           "name": "wall_thickness",
@@ -54266,7 +54266,7 @@
             "hard_max": 5.0,
             "unit": "K/bar"
           },
-          "symbol_latex": "\\mu_{\\mathrm{JT}}"
+          "symbol_latex": "\\mu_{JT}"
         }
       ],
       "outputs": [
@@ -77597,6 +77597,169 @@
       "featured_case": "V-1003-V1"
     },
     {
+      "id": "mechanical/V-1010",
+      "name": "Corrosion allowance from corrosion rate and design life",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Metal to add to the required thickness so that a vessel still has it at the end of its design life: corrosion rate times life on the inside and, where it applies, the outside, with an optional minimum.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "corrosion_rate",
+          "description": "Expected uniform corrosion rate on the fluid side. From plant experience or corrosion data for the material and fluid; no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "CR",
+          "unit": "mm/year",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 1.0,
+            "unit": "mm/year",
+            "reason": "Above about 1 mm/year an allowance is rarely the economic answer."
+          },
+          "symbol_latex": "CR"
+        },
+        {
+          "name": "design_life",
+          "description": "Design life of the vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "τ",
+          "unit": "year",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "year"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "external_corrosion_rate",
+          "description": "Corrosion rate on the other surface (optional; jacket side, weather, under insulation).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "CR_e",
+          "unit": "mm/year",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm/year"
+          },
+          "symbol_latex": "CR_e"
+        },
+        {
+          "name": "minimum_allowance",
+          "description": "Smallest allowance accepted by the code or the specification (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_min",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c_{min}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance to add to the required thickness.",
+          "unit": "mm",
+          "symbol": "c",
+          "symbol_latex": "c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "internal_allowance",
+          "description": "Part for the fluid side.",
+          "unit": "mm",
+          "symbol": "c_i",
+          "symbol_latex": "c_i"
+        },
+        {
+          "name": "external_allowance",
+          "description": "Part for the other surface.",
+          "unit": "mm",
+          "symbol": "c_e",
+          "symbol_latex": "c_e"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "c = max(CR·τ + CR_e·τ, c_min)",
+          "latex": "c = \\max\\left(CR\\,\\tau + CR_e\\,\\tau,\\ c_{min}\\right)"
+        }
+      ],
+      "assumptions": [
+        "Uniform loss of metal at a constant rate over the whole life."
+      ],
+      "limitations": [
+        "Does not cover pitting, crevice or stress corrosion, erosion or hydrogen damage: an allowance does not protect against these.",
+        "The corrosion rate is not given here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Definition of the corrosion allowance (rate times life); GB/T 150.1-2011, 4.3.6.2; ASME Section VIII Division 1, UG-25",
+          "license_status": "method_cited",
+          "note": "Both codes leave the allowance to the designer: it is to cover the metal lost over the design life on every surface in contact with the fluid or the weather. GB/T 150.1 4.3.6 (public 2011 copy) sets the thickness addition as C = C1 + C2 with C2 the corrosion allowance fixed from the expected life and the corrosion rate; its floor of 1 mm for carbon and low-alloy steel in compressed air, steam or water is restated from memory. UG-25 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-1003",
+        "mechanical/V-1314"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1010.yaml"
+      },
+      "name_zh": "腐蚀裕量与设计寿命（腐蚀速率乘寿命）",
+      "keywords": [
+        "corrosion allowance",
+        "design life",
+        "corrosion rate",
+        "thickness addition",
+        "腐蚀裕量",
+        "设计寿命",
+        "腐蚀速率",
+        "厚度附加量"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1010-corrosion-allowance-life",
+      "guidance": "Use this at the start of a design to set the corrosion allowance: give the expected corrosion rate and the design life, and the rate on the outside if that surface corrodes too. A minimum from the code or the specification can be applied.",
+      "updated": "2026-12-17T10:53:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 224,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/224"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1010-V1"
+    },
+    {
       "id": "mechanical/V-1011",
       "name": "Vessel head volume, surface area and depth",
       "version": "1.0.0",
@@ -79384,6 +79547,197 @@
       "featured_case": "V-1018-V1"
     },
     {
+      "id": "mechanical/V-1211",
+      "name": "Gas temperature after depressuring (isentropic and Joule-Thomson)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Lowest temperature of the gas left in a vessel after a blowdown, by reversible adiabatic expansion of an ideal gas, and the temperature downstream of the valve by the Joule-Thomson effect, as bounds for the minimum design metal temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "initial_temperature",
+          "description": "Gas temperature before depressuring.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -270.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{1}"
+        },
+        {
+          "name": "initial_pressure",
+          "description": "Absolute pressure before depressuring.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{1}"
+        },
+        {
+          "name": "final_pressure",
+          "description": "Absolute pressure after depressuring.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{2}"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "Ratio of heat capacities c_p/c_v of the gas, a mean over the expansion (about 1.4 for air and nitrogen, 1.3 for methane and carbon dioxide, 1.67 for helium and argon). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.7,
+            "unit": "1"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "joule_thomson_coefficient",
+          "description": "Mean Joule-Thomson coefficient of the gas over the pressure range (optional; gives the temperature after throttling). From property data for the gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_JT",
+          "unit": "K/MPa",
+          "range": {
+            "hard_min": -10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "K/MPa"
+          },
+          "symbol_latex": "\\mu_{JT}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "isentropic_temperature",
+          "description": "Gas temperature left in the vessel, lower bound.",
+          "unit": "degC",
+          "symbol": "T_2s",
+          "symbol_latex": "T_{2s}"
+        },
+        {
+          "name": "isentropic_temperature_drop",
+          "description": "Fall of that temperature.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_s",
+          "symbol_latex": "\\Delta T_s"
+        },
+        {
+          "name": "isenthalpic_temperature",
+          "description": "Gas temperature after the valve (with the coefficient).",
+          "unit": "degC",
+          "symbol": "T_2h",
+          "symbol_latex": "T_{2h}"
+        },
+        {
+          "name": "isenthalpic_temperature_drop",
+          "description": "Fall across the valve (with the coefficient).",
+          "unit": "delta_degC",
+          "symbol": "ΔT_h",
+          "symbol_latex": "\\Delta T_h"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T_2s = T_1·(P_2/P_1)^((k − 1)/k)  (absolute temperatures)",
+          "latex": "T_{2s} = T_1\\left(\\frac{P_2}{P_1}\\right)^{(k-1)/k}"
+        },
+        {
+          "text": "T_2h = T_1 − μ_JT·(P_1 − P_2)",
+          "latex": "T_{2h} = T_1 - \\mu_{JT}\\left(P_1 - P_2\\right)"
+        }
+      ],
+      "assumptions": [
+        "Ideal gas with constant k, no heat from the wall, no condensation for the isentropic value.",
+        "Constant Joule-Thomson coefficient for the throttling value."
+      ],
+      "limitations": [
+        "Not for liquefied gases or two-phase contents, where the temperature follows the boiling point at the falling pressure, and not near the critical point.",
+        "A bound, not a wall temperature: a transient calculation with wall heat capacity gives the metal temperature."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Thermodynamics of an ideal gas: reversible adiabatic expansion; Joule-Thomson (throttling) expansion",
+          "license_status": "public_domain_theory",
+          "note": "Gas that stays in a vessel while the rest escapes expands almost reversibly and adiabatically: T2 = T1·(P2/P1)^((k−1)/k) with absolute temperatures and pressures. Gas passing a valve expands at constant enthalpy: ΔT = μ_JT·ΔP with the Joule-Thomson coefficient of the gas, zero for an ideal gas. Textbook results; the first is the lowest temperature the gas can reach, and the wall stays warmer because of its heat capacity and the heat flowing in."
+        }
+      ],
+      "related": [
+        "mechanical/P-406",
+        "mechanical/V-1002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-1211.yaml"
+      },
+      "name_zh": "泄压降温的最低气体温度估算（等熵与节流膨胀）",
+      "keywords": [
+        "depressuring temperature",
+        "blowdown",
+        "auto-refrigeration",
+        "isentropic expansion",
+        "Joule-Thomson",
+        "minimum design metal temperature",
+        "泄压降温",
+        "放空降温",
+        "最低设计金属温度",
+        "等熵膨胀",
+        "节流降温"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1211-depressuring-gas-temperature",
+      "guidance": "Use this when choosing the minimum design metal temperature of a gas vessel that can be blown down: it gives how cold the gas left inside can get, and with a Joule-Thomson coefficient how cold the gas is after the valve. Both are bounds on the gas, not the wall temperature.",
+      "updated": "2026-12-17T10:53:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 224,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/224"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1211-V1"
+    },
+    {
       "id": "mechanical/V-1301",
       "name": "Hydrostatic test pressure (ASME VIII-1)",
       "version": "1.0.0",
@@ -80959,7 +81313,7 @@
       "group": "vessel-basics",
       "slug": "v-1313-overpressure-set-limits",
       "guidance": "Use this when setting relief devices on a vessel built to ASME rules: from the MAWP it gives the highest pressure allowed during relief and the highest set pressures for a single device, several devices or the fire case, and the overpressure left for a device at your set pressure.",
-      "updated": "2026-12-17T10:38:44+00:00",
+      "updated": "2026-12-17T10:44:14+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -83110,14 +83464,14 @@
           "description": "Stress at the inside surface, tangential (and axial for the cylinder); negative is compression.",
           "unit": "MPa",
           "symbol": "σ_i",
-          "symbol_latex": "\\sigma_{i}"
+          "symbol_latex": "\\sigma_i"
         },
         {
           "name": "outside_surface_stress",
           "description": "Stress at the outside surface, tangential (and axial for the cylinder).",
           "unit": "MPa",
           "symbol": "σ_o",
-          "symbol_latex": "\\sigma_{o}"
+          "symbol_latex": "\\sigma_o"
         },
         {
           "name": "maximum_tensile_stress",
@@ -85421,6 +85775,313 @@
         }
       ],
       "featured_case": "V-2312-V1"
+    },
+    {
+      "id": "mechanical/V-2508",
+      "name": "Jacketed shell: axial force and stress from differential expansion",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial force locked between an inner shell and its jacket when they run at different temperatures or are made of different materials, with the stress in each and the difference in free expansion.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shell_outside_diameter",
+          "description": "Outside diameter of the inner shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{i}"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Wall thickness of the inner shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{i}"
+        },
+        {
+          "name": "jacket_outside_diameter",
+          "description": "Outside diameter of the jacket.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "jacket_thickness",
+          "description": "Wall thickness of the jacket.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{o}"
+        },
+        {
+          "name": "length",
+          "description": "Length between the two jacket closures.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "shell_temperature",
+          "description": "Mean metal temperature of the inner shell.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_i",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{i}"
+        },
+        {
+          "name": "jacket_temperature",
+          "description": "Mean metal temperature of the jacket.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_o",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{o}"
+        },
+        {
+          "name": "assembly_temperature",
+          "description": "Temperature at which the two were joined free of stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{0}"
+        },
+        {
+          "name": "shell_expansion_coefficient",
+          "description": "Mean thermal expansion coefficient of the inner shell between the assembly and the operating temperature (mechanical/P-111).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_i",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 5e-06,
+            "soft_max": 3e-05,
+            "unit": "1/K",
+            "reason": "Mean expansion coefficients of metals lie between about 8e-6 and 24e-6 per kelvin."
+          },
+          "symbol_latex": "\\alpha_i"
+        },
+        {
+          "name": "jacket_expansion_coefficient",
+          "description": "Mean thermal expansion coefficient of the jacket.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_o",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 5e-06,
+            "soft_max": 3e-05,
+            "unit": "1/K",
+            "reason": "Mean expansion coefficients of metals lie between about 8e-6 and 24e-6 per kelvin."
+          },
+          "symbol_latex": "\\alpha_o"
+        },
+        {
+          "name": "shell_modulus",
+          "description": "Elastic modulus of the inner shell at temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_i",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{i}"
+        },
+        {
+          "name": "jacket_modulus",
+          "description": "Elastic modulus of the jacket at temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_o",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{o}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "axial_force",
+          "description": "Axial force in each cylinder (equal and opposite).",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "shell_stress",
+          "description": "Axial stress in the inner shell (negative is compression).",
+          "unit": "MPa",
+          "symbol": "σ_i",
+          "symbol_latex": "\\sigma_i"
+        },
+        {
+          "name": "jacket_stress",
+          "description": "Axial stress in the jacket (negative is compression).",
+          "unit": "MPa",
+          "symbol": "σ_o",
+          "symbol_latex": "\\sigma_o"
+        },
+        {
+          "name": "free_expansion_difference",
+          "description": "Inner shell minus jacket free expansion.",
+          "unit": "mm",
+          "symbol": "Δ_f",
+          "symbol_latex": "\\Delta_f"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "common_expansion",
+          "description": "Change of length of the joined assembly.",
+          "unit": "mm",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F = (α_i·(T_i − T_0) − α_o·(T_o − T_0))/(1/(E_i·A_i) + 1/(E_o·A_o))",
+          "latex": "F = \\frac{\\alpha_i\\,(T_i - T_0) - \\alpha_o\\,(T_o - T_0)}{\\dfrac{1}{E_i A_i} + \\dfrac{1}{E_o A_o}}"
+        },
+        {
+          "text": "σ_i = −F/A_i, σ_o = F/A_o, A = π·(D − t)·t",
+          "latex": "\\sigma_i = -\\frac{F}{A_i},\\qquad \\sigma_o = \\frac{F}{A_o},\\qquad A = \\pi\\,(D - t)\\,t"
+        },
+        {
+          "text": "Δ_f = (α_i·(T_i − T_0) − α_o·(T_o − T_0))·L",
+          "latex": "\\Delta_f = \\left[\\alpha_i\\,(T_i - T_0) - \\alpha_o\\,(T_o - T_0)\\right] L"
+        }
+      ],
+      "assumptions": [
+        "Elastic; rigid closures; each cylinder at a uniform temperature; pressure loads not included."
+      ],
+      "limitations": [
+        "Thermal load only: add the axial stresses from the vessel and jacket pressures (they act on the closures too), and check the compressed cylinder for buckling (mechanical/V-3305).",
+        "The bending of the closure members and the local stress at their welds are not covered; flexible closures carry less force than this."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Two concentric cylinders joined at both ends: force equilibrium and equal change of length",
+          "license_status": "public_domain_theory",
+          "note": "Joined at both ends the two cylinders change length by the same amount, and the axial forces in them are equal and opposite: α_i·ΔT_i − F/(E_i·A_i) = α_o·ΔT_o + F/(E_o·A_o), so F = (α_i·ΔT_i − α_o·ΔT_o)/(1/(E_i·A_i) + 1/(E_o·A_o)). Strength of materials; the same compatibility as for the shell and tubes of a fixed tubesheet exchanger."
+        }
+      ],
+      "related": [
+        "mechanical/V-8008",
+        "mechanical/P-111",
+        "mechanical/V-3305",
+        "mechanical/V-2011"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-2508.yaml"
+      },
+      "name_zh": "夹套与内筒温差引起的轴向力与热应力",
+      "keywords": [
+        "jacketed vessel",
+        "differential expansion",
+        "jacket thermal stress",
+        "axial thermal force",
+        "double wall",
+        "夹套容器",
+        "夹套温差应力",
+        "热膨胀差",
+        "温差轴向力",
+        "内外筒"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2508-jacket-differential-expansion",
+      "guidance": "Use this for a jacketed vessel whose inner shell and jacket run at different temperatures or are of different materials: it gives the axial force locked between them and the stress in each. Add the pressure stresses and check the compressed one for buckling.",
+      "updated": "2026-12-17T10:53:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 224,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/224"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-2508-V1"
     },
     {
       "id": "mechanical/V-2601",
@@ -89187,6 +89848,212 @@
       "featured_case": "V-6502-V1"
     },
     {
+      "id": "mechanical/V-6503",
+      "name": "Eccentric loads from side-mounted equipment",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Combines the weights of the vessel and of items hung off its side (reboiler, platforms, piping, davit load) into the total weight, the moment about the vessel axis and the eccentricity, with a check of whether a circular support section stays in compression.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "items",
+          "description": "Vessel and attached items with the position of each centre of gravity from the vessel axis (the vessel itself at 0, 0).",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "mass",
+              "description": "Mass of the item.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "kg",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kg"
+              }
+            },
+            {
+              "name": "offset_x",
+              "description": "Offset from the axis in x.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m",
+              "range": {
+                "hard_min": -100.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100.0,
+                "unit": "m"
+              }
+            },
+            {
+              "name": "offset_y",
+              "description": "Offset from the axis in y.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m",
+              "range": {
+                "hard_min": -100.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100.0,
+                "unit": "m"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 50
+        },
+        {
+          "name": "support_diameter",
+          "description": "Mean diameter of the circular section carrying the load, such as the skirt (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_weight",
+          "description": "Sum of the weights.",
+          "unit": "kN",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "eccentric_moment",
+          "description": "Resultant moment about the vessel axis.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Distance of the resultant from the axis.",
+          "unit": "mm",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "kern_ratio",
+          "description": "Eccentricity over D/4 (with the diameter); above 1 one side lifts.",
+          "unit": "1",
+          "symbol": "4·e/D",
+          "symbol_latex": "4e/D"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "moment_from_x",
+          "description": "Moment from the x offsets.",
+          "unit": "kN*m",
+          "symbol": "M_x",
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "moment_from_y",
+          "description": "Moment from the y offsets.",
+          "unit": "kN*m",
+          "symbol": "M_y",
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "total_mass",
+          "description": "Sum of the masses.",
+          "unit": "kg",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "W = g·Σm_i",
+          "latex": "W = g \\sum m_i"
+        },
+        {
+          "text": "M_x = g·Σm_i·x_i, M_y = g·Σm_i·y_i, M = √(M_x² + M_y²)",
+          "latex": "M_x = g \\sum m_i\\,x_i,\\qquad M_y = g \\sum m_i\\,y_i,\\qquad M = \\sqrt{M_x^2 + M_y^2}"
+        },
+        {
+          "text": "e = M/W;  no tension on a thin ring if e ≤ D/4",
+          "latex": "e = \\frac{M}{W},\\qquad e \\le \\frac{D}{4}"
+        }
+      ],
+      "assumptions": [
+        "Static weights only, acting vertically; rigid attachments."
+      ],
+      "limitations": [
+        "The moment is constant below the lowest attachment; add it to the wind or earthquake moment in the most unfavourable direction (mechanical/V-2011, V-6101, V-6104).",
+        "Local stresses in the shell at the supports of the attached item are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics: resultant of parallel forces; stress in a thin ring section under axial load and moment",
+          "license_status": "public_domain_theory",
+          "note": "Weights at offsets x_i, y_i from the vessel axis are equivalent to their sum on the axis with the moments ΣW·y and ΣW·x. On a thin circular section of mean diameter D the stress W/(π·D·t) ± 4·M/(π·D²·t) changes sign when the eccentricity M/W exceeds D/4. Textbook statics; the treatment of side-mounted equipment follows common vessel design practice (Moss, Pressure Vessel Design Manual, not read)."
+        }
+      ],
+      "related": [
+        "mechanical/V-6502",
+        "mechanical/V-2011",
+        "mechanical/V-6101",
+        "mechanical/V-6104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-6503.yaml"
+      },
+      "name_zh": "偏心载荷（侧挂再沸器、外挂设备）的弯矩与偏心距",
+      "keywords": [
+        "eccentric load",
+        "side-mounted reboiler",
+        "offset weight moment",
+        "eccentricity",
+        "attached equipment",
+        "偏心载荷",
+        "侧挂再沸器",
+        "外挂设备",
+        "偏心弯矩",
+        "偏心距"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6503-eccentric-attached-loads",
+      "guidance": "Use this when a reboiler, platforms or heavy piping hang off one side of a column: list the vessel and each item with its offset from the axis, and it returns the total weight, the moment to carry down to the support and whether a circular section stays in compression.",
+      "updated": "2026-12-17T10:53:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 224,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/224"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-6503-V1"
+    },
+    {
       "id": "mechanical/V-6603",
       "name": "Bending stress in a vessel lifted horizontally at two points",
       "version": "1.0.0",
@@ -89694,7 +90561,7 @@
       "group": "vessel-supports",
       "slug": "v-6604-transport-saddle-loads",
       "guidance": "Use this when a horizontal vessel travels by road, rail or sea on two saddles: with the acceleration factors from the carrier it gives the forces the lashings must hold, the highest and lowest saddle loads and whether a saddle or one side of its base lifts.",
-      "updated": "2026-12-17T10:38:44+00:00",
+      "updated": "2026-12-17T10:44:14+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -89899,7 +90766,7 @@
       "group": "vessel-stress",
       "slug": "v-7012-rainflow-cycle-counting",
       "guidance": "Use this when the stress at a point does not cycle at one constant range: give the sequence of peaks and valleys and it counts the cycles by the rainflow method, lists them, and reduces them to an equivalent range and, with one point of an S-N line, a damage sum.",
-      "updated": "2026-12-17T10:38:44+00:00",
+      "updated": "2026-12-17T10:44:14+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -90074,7 +90941,7 @@
       "group": "vessel-stress",
       "slug": "v-7013-thermal-ratchet-limit",
       "guidance": "Use this for a shell that sees a temperature difference through its wall on every start-up or shutdown while under pressure: it gives the largest thermal stress range that will not make the wall grow a little with every cycle, and how much of it your range uses.",
-      "updated": "2026-12-17T10:38:44+00:00",
+      "updated": "2026-12-17T10:44:14+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -90659,7 +91526,7 @@
       "group": "vessel-stress",
       "slug": "v-7102-stress-linearization",
       "guidance": "Use this on finite element results: give one stress component at points along a line through the wall and it splits it into the membrane, bending and peak parts that design-by-analysis limits are written for. Repeat for each component, then combine them.",
-      "updated": "2026-12-17T10:38:44+00:00",
+      "updated": "2026-12-17T10:44:14+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -91206,6 +92073,301 @@
         }
       ],
       "featured_case": "V-7109-V1"
+    },
+    {
+      "id": "mechanical/V-7110",
+      "name": "Thermal stress in clad plate from differential expansion",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Biaxial stress in the cladding (or weld overlay) and in the base metal of a clad shell when the temperature changes from the stress-free state, from the different thermal expansion of the two materials.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "clad_thickness",
+          "description": "Thickness of the cladding or overlay.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "base_thickness",
+          "description": "Thickness of the base metal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "clad_modulus",
+          "description": "Elastic modulus of the cladding at temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{c}"
+        },
+        {
+          "name": "base_modulus",
+          "description": "Elastic modulus of the base metal at temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{b}"
+        },
+        {
+          "name": "clad_poisson",
+          "description": "Poisson's ratio of the cladding (about 0.3 for steels). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu_c"
+        },
+        {
+          "name": "base_poisson",
+          "description": "Poisson's ratio of the base metal (about 0.3 for steels). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu_b"
+        },
+        {
+          "name": "clad_expansion_coefficient",
+          "description": "Mean thermal expansion coefficient of the cladding between the two temperatures (mechanical/P-111).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_c",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 5e-06,
+            "soft_max": 3e-05,
+            "unit": "1/K",
+            "reason": "Mean expansion coefficients of metals lie between about 8e-6 and 24e-6 per kelvin."
+          },
+          "symbol_latex": "\\alpha_c"
+        },
+        {
+          "name": "base_expansion_coefficient",
+          "description": "Mean thermal expansion coefficient of the base metal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_b",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 5e-06,
+            "soft_max": 3e-05,
+            "unit": "1/K",
+            "reason": "Mean expansion coefficients of metals lie between about 8e-6 and 24e-6 per kelvin."
+          },
+          "symbol_latex": "\\alpha_b"
+        },
+        {
+          "name": "temperature",
+          "description": "Metal temperature considered.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "stress_free_temperature",
+          "description": "Temperature at which the two layers are free of stress (after heat treatment this is not the ambient temperature; state the assumption). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{0}"
+        },
+        {
+          "name": "clad_yield_strength",
+          "description": "Yield strength of the cladding at temperature (optional, for comparison).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{y}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "clad_stress",
+          "description": "Biaxial stress in the cladding (negative is compression).",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "base_stress",
+          "description": "Biaxial stress in the base metal.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_b"
+        },
+        {
+          "name": "clad_utilisation",
+          "description": "Cladding stress over its yield strength (with it).",
+          "unit": "1",
+          "symbol": "|σ_c|/S_y",
+          "symbol_latex": "|\\sigma_c|/S_y"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "thin_clad_stress",
+          "description": "Cladding stress for a very thick base.",
+          "unit": "MPa",
+          "symbol": "σ_c0",
+          "symbol_latex": "\\sigma_{c0}"
+        },
+        {
+          "name": "strain_mismatch",
+          "description": "Free strain of the base minus the cladding.",
+          "unit": "1",
+          "symbol": "Δε",
+          "symbol_latex": "\\Delta\\varepsilon"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Δε = (α_b − α_c)·(T − T_0)",
+          "latex": "\\Delta\\varepsilon = \\left(\\alpha_b - \\alpha_c\\right)\\left(T - T_0\\right)"
+        },
+        {
+          "text": "σ_c = Δε/((1 − ν_c)/E_c + (t_c/t_b)·(1 − ν_b)/E_b)",
+          "latex": "\\sigma_c = \\frac{\\Delta\\varepsilon}{\\dfrac{1 - \\nu_c}{E_c} + \\dfrac{t_c}{t_b}\\,\\dfrac{1 - \\nu_b}{E_b}}"
+        },
+        {
+          "text": "σ_b = −σ_c·t_c/t_b",
+          "latex": "\\sigma_b = -\\sigma_c\\,\\frac{t_c}{t_b}"
+        }
+      ],
+      "assumptions": [
+        "Both layers elastic and at the same uniform temperature; no bending (a closed shell keeps its curvature); equal stress in the two in-plane directions."
+      ],
+      "limitations": [
+        "A flat free bimetal strip bends and relieves part of this stress; that case is not covered.",
+        "Pressure stress, temperature gradients through the wall (mechanical/V-2016) and the stress concentration at the end of the cladding are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Thermoelasticity of two bonded layers held flat (equal biaxial strain, zero net force)",
+          "license_status": "public_domain_theory",
+          "note": "Two bonded layers that cannot bend, as in a shell of revolution, share the same in-plane strain. With equal biaxial stress in each layer, σ·(1 − ν)/E + α·ΔT is the same in both and the forces balance, σ_c·t_c + σ_b·t_b = 0, which gives σ_c = (α_b − α_c)·ΔT/((1 − ν_c)/E_c + (t_c/t_b)·(1 − ν_b)/E_b). For a thin cladding this tends to E_c·(α_b − α_c)·ΔT/(1 − ν_c). Derived from Hooke's law; standard result."
+        }
+      ],
+      "related": [
+        "mechanical/V-2016",
+        "mechanical/V-7013",
+        "mechanical/P-111",
+        "mechanical/V-8008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-7110.yaml"
+      },
+      "name_zh": "复合层与异种材料连接的热应力",
+      "keywords": [
+        "clad plate thermal stress",
+        "cladding stress",
+        "weld overlay",
+        "dissimilar metals",
+        "bimetal",
+        "differential expansion",
+        "复合板热应力",
+        "复合层",
+        "堆焊层应力",
+        "异种材料",
+        "线膨胀系数差"
+      ],
+      "group": "vessel-stress",
+      "slug": "v-7110-clad-thermal-stress",
+      "guidance": "Use this for clad or weld-overlaid shells: from the two expansion coefficients and the temperature change since the stress-free state it gives the stress in the cladding and in the base metal. Compare the cladding stress with its yield strength to see if it cycles plastically.",
+      "updated": "2026-12-17T10:53:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 224,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/224"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-7110-V1"
     },
     {
       "id": "mechanical/V-8008",
@@ -104915,7 +106077,7 @@
             "hard_max": 1000000000.0,
             "unit": "N*m"
           },
-          "symbol_latex": "M_{x}"
+          "symbol_latex": "M_x"
         },
         {
           "name": "moment_y",
@@ -104930,7 +106092,7 @@
             "hard_max": 1000000000.0,
             "unit": "N*m"
           },
-          "symbol_latex": "M_{y}"
+          "symbol_latex": "M_y"
         },
         {
           "name": "moment_z",
@@ -105931,7 +107093,7 @@
             "hard_max": 1000000000.0,
             "unit": "N*m"
           },
-          "symbol_latex": "M_{x}"
+          "symbol_latex": "M_x"
         },
         {
           "name": "moment_y",
@@ -105946,7 +107108,7 @@
             "hard_max": 1000000000.0,
             "unit": "N*m"
           },
-          "symbol_latex": "M_{y}"
+          "symbol_latex": "M_y"
         },
         {
           "name": "moment_z",

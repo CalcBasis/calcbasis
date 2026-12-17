@@ -1,0 +1,97 @@
+calculation: mechanical/V-1211
+cases:
+  - id: V-1211-V1
+    title: Nitrogen at 10 MPa and 20 degC blown down to atmospheric pressure
+    kind: hand_calculation
+    source: >-
+      T2 = 293.15 x (0.1/10)^(0.4/1.4) = 293.15 x 0.26827 = 78.64 K = -194.51 degC, a fall of 214.51 K. With a
+      mean Joule-Thomson coefficient of 2.5 K/MPa the gas after the valve is 2.5 x 9.9 = 24.75 K colder, -4.75
+      degC.
+    inputs:
+      initial_temperature: {value: 20, unit: degC}
+      initial_pressure: {value: 10, unit: MPa}
+      final_pressure: {value: 0.1, unit: MPa}
+      heat_capacity_ratio: 1.4
+      joule_thomson_coefficient: {value: 2.5, unit: K/MPa}
+    expect:
+      warnings: [gas_temperature_not_metal]
+      results:
+        isentropic_temperature: {value: -194.5068, unit: degC, rel_tol: 1.0e-6}
+        isentropic_temperature_drop: {value: 214.5068, unit: delta_degC, rel_tol: 1.0e-6}
+        isenthalpic_temperature: {value: -4.75, unit: degC, rel_tol: 1.0e-6}
+        isenthalpic_temperature_drop: {value: 24.75, unit: delta_degC, rel_tol: 1.0e-6}
+  - id: V-1211-V2
+    title: Methane from 5 MPa to 1 MPa, k = 1.3
+    kind: hand_calculation
+    source: >-
+      T2 = 313.15 x (1/5)^(0.3/1.3) = 313.15 x 0.68976 = 216.00 K = -57.15 degC.
+    inputs:
+      initial_temperature: {value: 40, unit: degC}
+      initial_pressure: {value: 5, unit: MPa}
+      final_pressure: {value: 1, unit: MPa}
+      heat_capacity_ratio: 1.3
+    expect:
+      warnings: [gas_temperature_not_metal]
+      results:
+        isentropic_temperature: {value: -57.15105, unit: degC, rel_tol: 1.0e-6}
+        isentropic_temperature_drop: {value: 97.15105, unit: delta_degC, rel_tol: 1.0e-6}
+  - id: V-1211-V3
+    title: Helium, pressure halved
+    kind: hand_calculation
+    source: >-
+      k = 5/3 gives the exponent 0.4: T2 = 288.15 x 0.5^0.4 = 218.38 K = -54.77 degC. Helium warms slightly on
+      throttling at ambient temperature: with a coefficient of -0.6 K/MPa the gas after the valve is 0.6 x 10
+      = 6 K warmer.
+    inputs:
+      initial_temperature: {value: 15, unit: degC}
+      initial_pressure: {value: 20, unit: MPa}
+      final_pressure: {value: 10, unit: MPa}
+      heat_capacity_ratio: 1.6666666666666667
+      joule_thomson_coefficient: -0.6 K/MPa
+    expect:
+      warnings: [gas_temperature_not_metal]
+      results:
+        isentropic_temperature: {value: -54.77314, unit: degC, rel_tol: 1.0e-6}
+        isentropic_temperature_drop: {value: 69.77314, unit: delta_degC, rel_tol: 1.0e-6}
+        isenthalpic_temperature: {value: 21, unit: degC, rel_tol: 1.0e-6}
+        isenthalpic_temperature_drop: {value: -6, unit: delta_degC, rel_tol: 1.0e-6}
+  - id: V-1211-B1
+    title: No pressure change
+    kind: boundary
+    source: >-
+      With equal pressures the temperature does not change: both falls are zero.
+    inputs:
+      initial_temperature: {value: 20, unit: degC}
+      initial_pressure: {value: 2, unit: MPa}
+      final_pressure: {value: 2, unit: MPa}
+      heat_capacity_ratio: 1.4
+      joule_thomson_coefficient: {value: 2.5, unit: K/MPa}
+    expect:
+      warnings: [gas_temperature_not_metal]
+      results:
+        isentropic_temperature: {value: 20, unit: degC, rel_tol: 1.0e-6}
+        isentropic_temperature_drop: {value: 0, unit: delta_degC, abs_tol: 1.0e-9}
+        isenthalpic_temperature: {value: 20, unit: degC, rel_tol: 1.0e-6}
+        isenthalpic_temperature_drop: {value: 0, unit: delta_degC, abs_tol: 1.0e-9}
+  - id: V-1211-R1
+    title: Final pressure above the initial pressure
+    kind: reject
+    source: >-
+      Depressuring only.
+    inputs:
+      initial_temperature: {value: 20, unit: degC}
+      initial_pressure: {value: 1, unit: MPa}
+      final_pressure: {value: 2, unit: MPa}
+      heat_capacity_ratio: 1.4
+    expect_error: out_of_scope
+  - id: V-1211-R2
+    title: Heat capacity ratio of 1
+    kind: reject
+    source: >-
+      k must be above 1.
+    inputs:
+      initial_temperature: {value: 20, unit: degC}
+      initial_pressure: {value: 2, unit: MPa}
+      final_pressure: {value: 1, unit: MPa}
+      heat_capacity_ratio: 1.0
+    expect_error: out_of_scope

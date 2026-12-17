@@ -1,0 +1,130 @@
+calculation: mechanical/V-2508
+cases:
+  - id: V-2508-V1
+    title: Steel vessel at 150 degC with a cooling jacket at 60 degC
+    kind: hand_calculation
+    source: >-
+      A_i = pi x 1210 x 10 = 38013 mm2, A_o = pi x 1332 x 8 = 33477 mm2. Free strains 12e-6 x 130 = 1.56e-3
+      and 12e-6 x 40 = 0.48e-3, difference 1.08e-3 (3.24 mm over 3 m). Flexibility 1/(195000 x 38013) +
+      1/(200000 x 33477) = 2.8426e-10 1/N; F = 1.08e-3/2.8426e-10 = 3799.3 kN. Inner shell -99.95 MPa
+      (compression), jacket 113.49 MPa.
+    inputs:
+      shell_outside_diameter: {value: 1220, unit: mm}
+      shell_thickness: {value: 10, unit: mm}
+      jacket_outside_diameter: {value: 1340, unit: mm}
+      jacket_thickness: {value: 8, unit: mm}
+      length: {value: 3000, unit: mm}
+      shell_temperature: {value: 150, unit: degC}
+      jacket_temperature: {value: 60, unit: degC}
+      assembly_temperature: {value: 20, unit: degC}
+      shell_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      jacket_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      shell_modulus: {value: 195000, unit: MPa}
+      jacket_modulus: {value: 200000, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        axial_force: {value: 3799.302, unit: kN, rel_tol: 1.0e-6}
+        shell_stress: {value: -99.94672, unit: MPa, rel_tol: 1.0e-6}
+        jacket_stress: {value: 113.4905, unit: MPa, rel_tol: 1.0e-6}
+        free_expansion_difference: {value: 3.24, unit: mm, rel_tol: 1.0e-6}
+        common_expansion: {value: 3.142358, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2508-V2
+    title: Stainless inner shell, carbon steel jacket, both at 120 degC
+    kind: hand_calculation
+    source: >-
+      Same temperature but different expansion: (16.5e-6 - 12e-6) x 100 = 0.45e-3. F = 1563.5 kN; the
+      stainless shell is compressed to -41.13 MPa and the jacket stretched to 46.70 MPa.
+    inputs:
+      shell_outside_diameter: {value: 1220, unit: mm}
+      shell_thickness: {value: 10, unit: mm}
+      jacket_outside_diameter: {value: 1340, unit: mm}
+      jacket_thickness: {value: 8, unit: mm}
+      length: {value: 3000, unit: mm}
+      shell_temperature: {value: 120, unit: degC}
+      jacket_temperature: {value: 120, unit: degC}
+      assembly_temperature: {value: 20, unit: degC}
+      shell_expansion_coefficient: {value: 16.5e-6, unit: 1/K}
+      jacket_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      shell_modulus: {value: 190000, unit: MPa}
+      jacket_modulus: {value: 200000, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        axial_force: {value: 1563.516, unit: kN, rel_tol: 1.0e-6}
+        shell_stress: {value: -41.13078, unit: MPa, rel_tol: 1.0e-6}
+        jacket_stress: {value: 46.70444, unit: MPa, rel_tol: 1.0e-6}
+        free_expansion_difference: {value: 1.35, unit: mm, rel_tol: 1.0e-6}
+        common_expansion: {value: 4.300567, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2508-V3
+    title: Steam jacket hotter than the shell
+    kind: hand_calculation
+    source: >-
+      Jacket at 160 degC, shell at 40 degC: the difference in free strain is -1.44e-3, so the jacket is
+      compressed (-151.32 MPa) and the inner shell stretched (133.26 MPa); force 5065.7 kN.
+    inputs:
+      shell_outside_diameter: {value: 1220, unit: mm}
+      shell_thickness: {value: 10, unit: mm}
+      jacket_outside_diameter: {value: 1340, unit: mm}
+      jacket_thickness: {value: 8, unit: mm}
+      length: {value: 3000, unit: mm}
+      shell_temperature: {value: 40, unit: degC}
+      jacket_temperature: {value: 160, unit: degC}
+      assembly_temperature: {value: 20, unit: degC}
+      shell_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      jacket_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      shell_modulus: {value: 195000, unit: MPa}
+      jacket_modulus: {value: 200000, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        axial_force: {value: 5065.736, unit: kN, rel_tol: 1.0e-6}
+        shell_stress: {value: 133.2623, unit: MPa, rel_tol: 1.0e-6}
+        jacket_stress: {value: -151.3207, unit: MPa, rel_tol: 1.0e-6}
+        free_expansion_difference: {value: -4.32, unit: mm, rel_tol: 1.0e-6}
+        common_expansion: {value: 2.770189, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2508-B1
+    title: Equal temperatures and materials
+    kind: boundary
+    source: >-
+      No difference in free expansion: no force and no stress; both grow 12e-6 x 80 x 3000 = 2.88 mm.
+    inputs:
+      shell_outside_diameter: {value: 1220, unit: mm}
+      shell_thickness: {value: 10, unit: mm}
+      jacket_outside_diameter: {value: 1340, unit: mm}
+      jacket_thickness: {value: 8, unit: mm}
+      length: {value: 3000, unit: mm}
+      shell_temperature: {value: 100, unit: degC}
+      jacket_temperature: {value: 100, unit: degC}
+      assembly_temperature: {value: 20, unit: degC}
+      shell_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      jacket_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      shell_modulus: {value: 200000, unit: MPa}
+      jacket_modulus: {value: 200000, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        axial_force: {value: 0, unit: kN, abs_tol: 1.0e-9}
+        shell_stress: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        jacket_stress: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        free_expansion_difference: {value: 0, unit: mm, abs_tol: 1.0e-9}
+        common_expansion: {value: 2.88, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2508-R1
+    title: Jacket bore smaller than the shell
+    kind: reject
+    source: >-
+      The jacket must fit over the inner shell.
+    inputs:
+      shell_outside_diameter: {value: 1220, unit: mm}
+      shell_thickness: {value: 10, unit: mm}
+      jacket_outside_diameter: {value: 1230, unit: mm}
+      jacket_thickness: {value: 8, unit: mm}
+      length: {value: 3000, unit: mm}
+      shell_temperature: {value: 150, unit: degC}
+      jacket_temperature: {value: 60, unit: degC}
+      assembly_temperature: {value: 20, unit: degC}
+      shell_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      jacket_expansion_coefficient: {value: 12.0e-6, unit: 1/K}
+      shell_modulus: {value: 195000, unit: MPa}
+      jacket_modulus: {value: 200000, unit: MPa}
+    expect_error: invalid_value

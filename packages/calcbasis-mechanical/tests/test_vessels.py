@@ -2456,3 +2456,73 @@ def test_vessels_batch_19_independent_checks():
     assert lin["membrane_stress"] == pytest.approx(exact_m, rel=1e-3)
     assert lin["bending_stress"] == pytest.approx(exact_b, rel=1e-3)
     assert lin["peak_stress_first"] == pytest.approx(100.0 - exact_m - exact_b, rel=5e-3)
+
+
+def test_vessels_batch_20_independent_checks():
+    # V-1211: expanding in two steps gives the same end temperature as in one.
+    gas = dict(heat_capacity_ratio=1.4)
+    one = _run("V-1211", initial_temperature="30 degC", initial_pressure="8 MPa", final_pressure="0.5 MPa", **gas)
+    mid = _run("V-1211", initial_temperature="30 degC", initial_pressure="8 MPa", final_pressure="2 MPa", **gas)
+    two = _run(
+        "V-1211",
+        initial_temperature=f"{mid['isentropic_temperature']} degC",
+        initial_pressure="2 MPa",
+        final_pressure="0.5 MPa",
+        **gas,
+    )
+    assert two["isentropic_temperature"] == pytest.approx(one["isentropic_temperature"], abs=1e-9)
+    # V-2508: equal forces, and both cylinders end at the same length.
+    jacket = dict(
+        shell_outside_diameter="1220 mm",
+        shell_thickness="10 mm",
+        jacket_outside_diameter="1340 mm",
+        jacket_thickness="8 mm",
+        length="3000 mm",
+        shell_temperature="150 degC",
+        jacket_temperature="60 degC",
+        assembly_temperature="20 degC",
+        shell_expansion_coefficient="16.5e-6 1/K",
+        jacket_expansion_coefficient="12.0e-6 1/K",
+        shell_modulus="190000 MPa",
+        jacket_modulus="200000 MPa",
+    )
+    out = _run("V-2508", **jacket)
+    a_i, a_o = math.pi * 1210 * 10, math.pi * 1332 * 8
+    assert out["shell_stress"] * a_i + out["jacket_stress"] * a_o == pytest.approx(0.0, abs=1e-6)
+    shell_growth = (16.5e-6 * 130 + out["shell_stress"] / 190000) * 3000
+    jacket_growth = (12.0e-6 * 40 + out["jacket_stress"] / 200000) * 3000
+    assert shell_growth == pytest.approx(jacket_growth)
+    assert out["common_expansion"] == pytest.approx(shell_growth)
+    # V-6503: the resultant does not depend on the orientation of the axes.
+    items = [(40000, 0.0, 0.0), (8000, 2.1, 0.0), (1500, 0.0, -1.8)]
+    plain = _run("V-6503", items=[{"mass": f"{m} kg", "offset_x": f"{x} m", "offset_y": f"{y} m"} for m, x, y in items])
+    c, s = math.cos(0.7), math.sin(0.7)
+    turned = _run(
+        "V-6503",
+        items=[
+            {"mass": f"{m} kg", "offset_x": f"{x * c - y * s} m", "offset_y": f"{x * s + y * c} m"} for m, x, y in items
+        ],
+    )
+    assert turned["eccentric_moment"] == pytest.approx(plain["eccentric_moment"])
+    assert turned["eccentricity"] == pytest.approx(plain["eccentricity"])
+    # V-7110: zero net force and equal total strain in the two layers.
+    clad = _run(
+        "V-7110",
+        clad_thickness="4 mm",
+        base_thickness="25 mm",
+        clad_modulus="180000 MPa",
+        base_modulus="195000 MPa",
+        clad_poisson=0.31,
+        base_poisson=0.29,
+        clad_expansion_coefficient="17.0e-6 1/K",
+        base_expansion_coefficient="12.5e-6 1/K",
+        temperature="250 degC",
+        stress_free_temperature="20 degC",
+    )
+    assert clad["clad_stress"] * 4 + clad["base_stress"] * 25 == pytest.approx(0.0, abs=1e-9)
+    strain_c = clad["clad_stress"] * (1 - 0.31) / 180000 + 17.0e-6 * 230
+    strain_b = clad["base_stress"] * (1 - 0.29) / 195000 + 12.5e-6 * 230
+    assert strain_c == pytest.approx(strain_b)
+    # V-1010: the minimum is not applied when rate times life is larger.
+    free = _run("V-1010", corrosion_rate="0.1 mm/year", design_life="25 year", minimum_allowance="1 mm")
+    assert free["corrosion_allowance"] == pytest.approx(2.5)
