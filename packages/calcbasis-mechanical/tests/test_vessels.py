@@ -3187,3 +3187,47 @@ def test_vessels_batch_28_independent_checks():
         allowable_stress="100 MPa",
     )
     assert out["triaxial_ratio"] == pytest.approx(0.75)
+
+
+def test_vessels_batch_29_independent_checks():
+    base = {
+        "design_pressure": "3 MPa",
+        "inside_diameter": "1600 mm",
+        "allowable_stress": "140 MPa",
+        "joint_efficiency": 1,
+        "corrosion_allowance": "0 mm",
+    }
+    # Thin shells: every code is within 1 % of the mean-diameter membrane thickness P·D_m/(2·S).
+    thin = {}
+    for calc in ("V-2005", "V-2006", "V-2007", "V-2008", "V-2009"):
+        t = _run(calc, shape="cylinder", **base)["required_thickness"]
+        thin[calc] = t
+        assert t == pytest.approx(3.0 * (1600.0 + t) / (2.0 * 140.0), rel=0.01)
+    # VIII-2 is never thicker than the mean-diameter formulas, and UG-27 is the thickest.
+    ug27 = _run("V-2002", **base)["required_thickness"]
+    assert thin["V-2005"] < thin["V-2006"] < ug27
+
+    # Entering the required thickness as nominal returns the design pressure (inverse consistency).
+    for calc in ("V-2005", "V-2006", "V-2007", "V-2008", "V-2009"):
+        for shape in ("cylinder", "sphere"):
+            t = _run(calc, shape=shape, **base)["required_thickness"]
+            back = _run(calc, shape=shape, nominal_thickness=f"{t!r} mm", **base)
+            assert back["maximum_allowable_pressure"] == pytest.approx(3.0, rel=1e-9)
+            assert back["pressure_ratio"] == pytest.approx(1.0, rel=1e-9)
+
+    # GB/T 150.3 stress check: σ = p·(D_i + δ_e)/(2·δ_e) equals the pressure ratio times [σ]·φ.
+    out = _run("V-2007", shape="cylinder", nominal_thickness="20 mm", **base)
+    stress = 3.0 * (1600.0 + 20.0) / (2.0 * 20.0)
+    assert out["pressure_ratio"] * 140.0 == pytest.approx(stress)
+
+    # PD 5500 sphere: e = p·D_i/(4·f − 1.2·p) and the outside form p·D_o/(4·f + 0.8·p) agree.
+    e = _run("V-2009", shape="sphere", **base)["required_thickness"]
+    assert e == pytest.approx(3.0 * 1600.0 / (4.0 * 140.0 - 1.2 * 3.0))
+    outside = {k: v for k, v in base.items() if k != "inside_diameter"}
+    e_out = _run("V-2009", shape="sphere", outside_diameter=f"{1600.0 + 2.0 * e!r} mm", **outside)["required_thickness"]
+    assert e_out == pytest.approx(e)
+    assert e_out == pytest.approx(3.0 * (1600.0 + 2.0 * e) / (4.0 * 140.0 + 0.8 * 3.0))
+
+    # VIII-2 against the fully plastic thick-cylinder solution: P = S·ln(K).
+    out = _run("V-2005", shape="cylinder", **{**base, "design_pressure": "40 MPa"})
+    assert math.log(out["wall_ratio"]) * 140.0 == pytest.approx(40.0)

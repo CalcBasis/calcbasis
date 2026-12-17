@@ -1,0 +1,147 @@
+calculation: mechanical/V-2008
+cases:
+  - id: V-2008-V1
+    title: Cylinder, inside diameter 2000 mm at 2 MPa
+    kind: hand_calculation
+    source: >-
+      e = 2 x 2000/(2 x 138 x 1 - 2) = 14.5985 mm. A 16 mm plate allows 2 x 138 x 16/(2000 + 16) = 2.1905 MPa.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 2000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: 1
+      corrosion_allowance: {value: 0, unit: mm}
+      nominal_thickness: {value: 16, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 14.59854, unit: mm, rel_tol: 1.0e-6}
+        thickness_with_allowance: {value: 14.59854, unit: mm, rel_tol: 1.0e-6}
+        maximum_allowable_pressure: {value: 2.190476, unit: MPa, rel_tol: 1.0e-6}
+        pressure_ratio: {value: 0.9130435, unit: "1", rel_tol: 1.0e-6}
+        wall_ratio: {value: 1.014599, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2008-V2
+    title: Cylinder by outside diameter with a joint factor of 0.85
+    kind: hand_calculation
+    source: >-
+      e = 1.6 x 1500/(2 x 150 x 0.85 + 1.6) = 9.3531 mm; with 3 mm corrosion allowance 12.3531 mm.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 1.6, unit: MPa}
+      outside_diameter: {value: 1500, unit: mm}
+      allowable_stress: {value: 150, unit: MPa}
+      joint_efficiency: 0.85
+      corrosion_allowance: {value: 3, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 9.353079, unit: mm, rel_tol: 1.0e-6}
+        thickness_with_allowance: {value: 12.35308, unit: mm, rel_tol: 1.0e-6}
+        wall_ratio: {value: 1.012628, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2008-V3
+    title: Sphere, inside diameter 2000 mm at 2 MPa
+    kind: hand_calculation
+    source: >-
+      e = 2 x 2000/(4 x 138 - 1 x 2) = 7.2727 mm, about half the cylinder value.
+    inputs:
+      shape: sphere
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 2000, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: 1
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 7.272727, unit: mm, rel_tol: 1.0e-6}
+        thickness_with_allowance: {value: 7.272727, unit: mm, rel_tol: 1.0e-6}
+        wall_ratio: {value: 1.007273, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2008-V4
+    title: Corroded bore and an undersized plate
+    kind: hand_calculation
+    source: >-
+      With 2 mm corrosion the bore is 1204 mm: e = 1.0 x 1204/(2 x 120 - 1) = 5.0377 mm, 7.0377 mm with
+      allowance; a 6 mm plate leaves 4 mm and allows 2 x 120 x 4/(1204 + 4) = 0.7947 MPa, less than the 1 MPa
+      design pressure.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 1, unit: MPa}
+      inside_diameter: {value: 1200, unit: mm}
+      allowable_stress: {value: 120, unit: MPa}
+      joint_efficiency: 1
+      corrosion_allowance: {value: 2, unit: mm}
+      nominal_thickness: {value: 6, unit: mm}
+    expect:
+      warnings: [thickness_insufficient]
+      results:
+        required_thickness: {value: 5.037657, unit: mm, rel_tol: 1.0e-6}
+        thickness_with_allowance: {value: 7.037657, unit: mm, rel_tol: 1.0e-6}
+        maximum_allowable_pressure: {value: 0.794702, unit: MPa, rel_tol: 1.0e-6}
+        pressure_ratio: {value: 1.258333, unit: "1", rel_tol: 1.0e-6}
+        wall_ratio: {value: 1.008368, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2008-X1
+    title: Agreement of inside and outside diameter forms
+    kind: cross_check
+    source: >-
+      The outside-diameter form with D_o = 2000 + 2 x 14.5985 mm returns the same thickness as the inside-
+      diameter form of case V1.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 2, unit: MPa}
+      outside_diameter: {value: 2029.1970802920, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: 1
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 14.59854, unit: mm, rel_tol: 1.0e-6}
+        thickness_with_allowance: {value: 14.59854, unit: mm, rel_tol: 1.0e-6}
+        wall_ratio: {value: 1.014599, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2008-B1
+    title: Very low pressure
+    kind: boundary
+    source: >-
+      At 0.01 MPa the thickness is 0.01 x 1000/(2 x 100 - 0.01) = 0.0500 mm: the code minimum thickness
+      governs in practice.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 0.01, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      allowable_stress: {value: 100, unit: MPa}
+      joint_efficiency: 1
+      corrosion_allowance: {value: 0, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_thickness: {value: 0.0500025, unit: mm, rel_tol: 1.0e-6}
+        thickness_with_allowance: {value: 0.0500025, unit: mm, rel_tol: 1.0e-6}
+        wall_ratio: {value: 1.0001, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2008-R1
+    title: Both diameters given
+    kind: reject
+    source: >-
+      Give exactly one of the inside and outside diameter.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 2, unit: MPa}
+      inside_diameter: {value: 2000, unit: mm}
+      outside_diameter: {value: 2030, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: 1
+      corrosion_allowance: {value: 0, unit: mm}
+    expect_error: invalid_value
+  - id: V-2008-R2
+    title: Wall ratio above the B 1 limit
+    kind: reject
+    source: >-
+      At 70 MPa D_a/D_i exceeds 1.2 for a 300 mm bore shell.
+    inputs:
+      shape: cylinder
+      design_pressure: {value: 70, unit: MPa}
+      inside_diameter: {value: 300, unit: mm}
+      allowable_stress: {value: 138, unit: MPa}
+      joint_efficiency: 1
+      corrosion_allowance: {value: 0, unit: mm}
+    expect_error: out_of_scope
