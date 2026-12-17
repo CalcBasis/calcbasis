@@ -144,7 +144,7 @@
     }
   },
   "counts": {
-    "available": 439,
+    "available": 444,
     "hosted": 46,
     "planned": 0
   },
@@ -4556,7 +4556,7 @@
             "hard_min_exclusive": false,
             "unit": "N"
           },
-          "symbol_latex": "F_{t}"
+          "symbol_latex": "F_t"
         },
         {
           "name": "shear_force",
@@ -13628,7 +13628,7 @@
           "description": "Resultant shear force on the most loaded bolt.",
           "unit": "N",
           "symbol": "R_max",
-          "symbol_latex": "R_{\\max}"
+          "symbol_latex": "R_{max}"
         },
         {
           "name": "max_bolt_index",
@@ -15125,7 +15125,7 @@
           "description": "Force on one bolt along the bolt circle, 2T / (n · D_b).",
           "unit": "N",
           "symbol": "F_t",
-          "symbol_latex": "F_{t}"
+          "symbol_latex": "F_t"
         },
         {
           "name": "clamp_force_to_slip",
@@ -35738,7 +35738,7 @@
             "unit": "1",
             "reason": "test factors above 2 are unusual for piping."
           },
-          "symbol_latex": "F_{t}"
+          "symbol_latex": "F_t"
         },
         {
           "name": "outside_diameter",
@@ -38193,7 +38193,7 @@
           "description": "Highest pressure permitted during the variation.",
           "unit": "MPa",
           "symbol": "P_max",
-          "symbol_latex": "P_{\\max}"
+          "symbol_latex": "P_{max}"
         }
       ],
       "intermediates": [],
@@ -64633,7 +64633,7 @@
           "description": "Component across the pipe axis.",
           "unit": "kN",
           "symbol": "F_l",
-          "symbol_latex": "F_{l}"
+          "symbol_latex": "F_l"
         },
         {
           "name": "support_moment",
@@ -74894,7 +74894,7 @@
             "hard_min_exclusive": true,
             "unit": "kPa"
           },
-          "symbol_latex": "P_{\\mathrm{set}}"
+          "symbol_latex": "P_{set}"
         },
         {
           "name": "rated_mass_flow",
@@ -75276,7 +75276,7 @@
             "hard_min_exclusive": true,
             "unit": "kPa"
           },
-          "symbol_latex": "P_{\\mathrm{set}}"
+          "symbol_latex": "P_{set}"
         }
       ],
       "outputs": [
@@ -80790,7 +80790,7 @@
       "group": "vessel-basics",
       "slug": "v-1311-vessel-mawp-summary",
       "guidance": "Use this after the component calculations to find the MAWP that goes on the nameplate: list the MAWP of each shell, head, nozzle and flange with the liquid head at its location. It returns the lowest value at the top of the vessel and tells you which component limits it.",
-      "updated": "2026-12-17T10:23:36+00:00",
+      "updated": "2026-12-17T10:29:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -80807,6 +80807,175 @@
         }
       ],
       "featured_case": "V-1311-V1"
+    },
+    {
+      "id": "mechanical/V-1313",
+      "name": "Overpressure limits and relief device set pressures",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Highest pressure a vessel may reach while its relief devices discharge, and the highest set pressures of the devices, relative to the MAWP for a single device, multiple devices and the fire case, with the overpressure available to a device at a given set pressure.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mawp",
+          "description": "Maximum allowable working pressure of the vessel (gauge).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "MAWP",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{MAWP}"
+        },
+        {
+          "name": "case",
+          "description": "single_device, multiple_devices (operating cases), or fire (fire or other external heat).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "single_device",
+            "multiple_devices",
+            "fire"
+          ]
+        },
+        {
+          "name": "set_pressure",
+          "description": "Set pressure of the device being sized (optional; gives the overpressure available to it).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_set",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{set}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "maximum_relieving_pressure",
+          "description": "Highest gauge pressure allowed during relief.",
+          "unit": "MPa",
+          "symbol": "P_max",
+          "symbol_latex": "P_{max}"
+        },
+        {
+          "name": "allowable_accumulation",
+          "description": "Rise above the MAWP allowed.",
+          "unit": "MPa",
+          "symbol": "ΔP_acc",
+          "symbol_latex": "\\Delta P_{acc}"
+        },
+        {
+          "name": "first_device_set_limit",
+          "description": "Highest set pressure of the first (or only) device.",
+          "unit": "MPa",
+          "symbol": "P_s1",
+          "symbol_latex": "P_{s1}"
+        },
+        {
+          "name": "additional_device_set_limit",
+          "description": "Highest set pressure of additional or supplemental devices.",
+          "unit": "MPa",
+          "symbol": "P_s2",
+          "symbol_latex": "P_{s2}"
+        },
+        {
+          "name": "allowable_overpressure",
+          "description": "Overpressure available at the set pressure given, as a fraction of it.",
+          "unit": "1",
+          "symbol": "P_max/P_set − 1",
+          "symbol_latex": "P_{max}/P_{set} - 1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_max = MAWP + max(a·MAWP, ΔP_min);  a = 0.10 (single), 0.16 (multiple), 0.21 (fire)",
+          "latex": "P_{max} = MAWP + \\max\\left(a\\,MAWP,\\ \\Delta P_{min}\\right),\\qquad a = 0.10,\\ 0.16,\\ 0.21"
+        },
+        {
+          "text": "ΔP_min = 3 psi (single), 4 psi (multiple)",
+          "latex": "\\Delta P_{min} = 3\\ \\text{psi (single)},\\ 4\\ \\text{psi (multiple)}"
+        },
+        {
+          "text": "P_s1 = MAWP;  P_s2 = 1.05·MAWP (multiple), 1.10·MAWP (fire)",
+          "latex": "P_{s1} = MAWP,\\qquad P_{s2} = 1.05\\,MAWP\\ \\text{(multiple)},\\ 1.10\\,MAWP\\ \\text{(fire)}"
+        }
+      ],
+      "assumptions": [
+        "Gauge pressures; vessels under ASME Section VIII Division 1."
+      ],
+      "limitations": [
+        "Other codes use other limits (10 % accumulation under the European and Chinese rules, with their own set pressure rules); liquid thermal relief, rupture disc tolerances and system design follow the applicable code.",
+        "Relieving flow and orifice size are in mechanical/P-901 to P-911."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-125 and UG-134 (2019 and earlier; since 2021 in Section XIII, Rules for Overpressure Protection); API 520 Part I, table of pressure limits",
+          "license_status": "method_cited",
+          "note": "Pressure may rise above the MAWP during relief by 10 % or 3 psi, whichever is greater, with a single device; by 16 % or 4 psi with multiple devices; and by 21 % when the excess pressure comes from fire or another unexpected external heat source. A single device is set no higher than the MAWP; with multiple devices only one needs to be set at or below the MAWP and the others may be set up to 105 % of it; a supplemental device for fire may be set up to 110 %. Restated from memory; the code text was not read."
+        }
+      ],
+      "related": [
+        "mechanical/P-901",
+        "mechanical/P-909",
+        "mechanical/V-1311",
+        "mechanical/V-1309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1313.yaml"
+      },
+      "name_zh": "超压限值与安全阀定压关系（110 %、116 %、121 %）",
+      "keywords": [
+        "overpressure limit",
+        "accumulation",
+        "set pressure",
+        "relief valve setting",
+        "UG-125",
+        "fire case accumulation",
+        "超压限值",
+        "安全阀定压",
+        "积聚压力",
+        "整定压力",
+        "火灾工况超压"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1313-overpressure-set-limits",
+      "guidance": "Use this when setting relief devices on a vessel built to ASME rules: from the MAWP it gives the highest pressure allowed during relief and the highest set pressures for a single device, several devices or the fire case, and the overpressure left for a device at your set pressure.",
+      "updated": "2026-12-17T10:38:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 223,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/223"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1313-V1"
     },
     {
       "id": "mechanical/V-1314",
@@ -81010,7 +81179,7 @@
       "group": "vessel-basics",
       "slug": "v-1314-corrosion-remaining-life",
       "guidance": "Use this after a thickness survey of a vessel in service: from two readings and the required thickness it gives the corrosion rate, the years left before the required thickness is reached and the longest interval to the next inspection by the half-life rule.",
-      "updated": "2026-12-17T10:23:36+00:00",
+      "updated": "2026-12-17T10:29:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -81409,7 +81578,7 @@
           "description": "Pressure the nominal thickness allows for this component in the corroded condition (only when nominal_thickness is given).",
           "unit": "MPa",
           "symbol": "P_max",
-          "symbol_latex": "P_{\\max}"
+          "symbol_latex": "P_{max}"
         }
       ],
       "intermediates": [
@@ -81654,7 +81823,7 @@
           "description": "Pressure the nominal thickness allows for this component in the corroded condition (only when nominal_thickness is given).",
           "unit": "MPa",
           "symbol": "P_max",
-          "symbol_latex": "P_{\\max}"
+          "symbol_latex": "P_{max}"
         }
       ],
       "intermediates": [
@@ -81904,7 +82073,7 @@
           "description": "Pressure the nominal thickness allows for this component in the corroded condition (only when nominal_thickness is given).",
           "unit": "MPa",
           "symbol": "P_max",
-          "symbol_latex": "P_{\\max}"
+          "symbol_latex": "P_{max}"
         }
       ],
       "intermediates": [
@@ -82258,7 +82427,7 @@
       "group": "vessel-shells",
       "slug": "v-2011-shell-longitudinal-stress",
       "guidance": "Use this at any cross section of a column, a tall vessel or a horizontal vessel between saddles: it adds the longitudinal stresses from pressure, weight and the wind, earthquake or saddle moment on both sides of the shell. Run it for each load case, with and without pressure.",
-      "updated": "2026-12-17T10:23:36+00:00",
+      "updated": "2026-12-17T10:29:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -83201,7 +83370,7 @@
           "description": "Pressure the nominal thickness allows for this component in the corroded condition (only when nominal_thickness is given).",
           "unit": "MPa",
           "symbol": "P_max",
-          "symbol_latex": "P_{\\max}"
+          "symbol_latex": "P_{max}"
         }
       ],
       "intermediates": [
@@ -83454,7 +83623,7 @@
           "description": "Pressure the nominal thickness allows for this component in the corroded condition (only when nominal_thickness is given).",
           "unit": "MPa",
           "symbol": "P_max",
-          "symbol_latex": "P_{\\max}"
+          "symbol_latex": "P_{max}"
         }
       ],
       "intermediates": [
@@ -83685,7 +83854,7 @@
           "description": "Pressure the nominal thickness allows for this component in the corroded condition (only when nominal_thickness is given).",
           "unit": "MPa",
           "symbol": "P_max",
-          "symbol_latex": "P_{\\max}"
+          "symbol_latex": "P_{max}"
         }
       ],
       "intermediates": [
@@ -83926,7 +84095,7 @@
           "description": "Pressure the nominal thickness allows for this component in the corroded condition (only when nominal_thickness is given).",
           "unit": "MPa",
           "symbol": "P_max",
-          "symbol_latex": "P_{\\max}"
+          "symbol_latex": "P_{max}"
         }
       ],
       "intermediates": [
@@ -84401,7 +84570,7 @@
           "description": "Pressure the nominal thickness allows for this component in the corroded condition (only when nominal_thickness is given).",
           "unit": "MPa",
           "symbol": "P_max",
-          "symbol_latex": "P_{\\max}"
+          "symbol_latex": "P_{max}"
         }
       ],
       "intermediates": [],
@@ -88598,7 +88767,7 @@
       "group": "vessel-supports",
       "slug": "v-6306-vortex-shedding-speed",
       "guidance": "Use this for tall slender columns and stacks to see whether steady wind can make them vibrate across the wind: give the natural frequency and the diameter of the upper part. If the critical speed is below the design wind speed, the vibration needs a closer check or strakes.",
-      "updated": "2026-12-17T10:23:36+00:00",
+      "updated": "2026-12-17T10:29:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -89295,6 +89464,635 @@
       "featured_case": "V-6603-V1"
     },
     {
+      "id": "mechanical/V-6604",
+      "name": "Transport loads on a horizontal vessel on two saddles",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Forces on the two transport saddles of a vessel from longitudinal, transverse and vertical accelerations: horizontal forces to lash, highest and lowest saddle load, edge loads on the saddle base and the margin against overturning.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mass",
+          "description": "Mass of the vessel as shipped.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "centre_of_gravity_height",
+          "description": "Height of the centre of gravity above the base of the saddles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "saddle_spacing",
+          "description": "Distance between the two saddles.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "saddle_base_width",
+          "description": "Width of the saddle base across the vessel, between the points that bear or are tied down.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "longitudinal_acceleration",
+          "description": "Acceleration along the vessel (braking, shunting, pitching; roughly 0.5 to 1 by road, up to several g for rail shunting, per the carrier's rules). As a fraction of g. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_l",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "a_l"
+        },
+        {
+          "name": "transverse_acceleration",
+          "description": "Acceleration across the vessel (cornering, rolling). As a fraction of g. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "a_t"
+        },
+        {
+          "name": "vertical_acceleration",
+          "description": "Vertical acceleration added to and taken from gravity. As a fraction of g. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "a_v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "longitudinal_force",
+          "description": "Force along the vessel to be restrained.",
+          "unit": "kN",
+          "symbol": "F_l",
+          "symbol_latex": "F_l"
+        },
+        {
+          "name": "transverse_force",
+          "description": "Force across the vessel to be restrained.",
+          "unit": "kN",
+          "symbol": "F_t",
+          "symbol_latex": "F_t"
+        },
+        {
+          "name": "maximum_saddle_load",
+          "description": "Highest vertical load on a saddle.",
+          "unit": "kN",
+          "symbol": "R_max",
+          "symbol_latex": "R_{max}"
+        },
+        {
+          "name": "minimum_saddle_load",
+          "description": "Lowest vertical load on a saddle (negative means uplift).",
+          "unit": "kN",
+          "symbol": "R_min",
+          "symbol_latex": "R_{min}"
+        },
+        {
+          "name": "maximum_edge_load",
+          "description": "Highest load on one side of a saddle base.",
+          "unit": "kN",
+          "symbol": "E_max",
+          "symbol_latex": "E_{max}"
+        },
+        {
+          "name": "minimum_edge_load",
+          "description": "Lowest load on one side of a saddle base (negative means uplift).",
+          "unit": "kN",
+          "symbol": "E_min",
+          "symbol_latex": "E_{min}"
+        },
+        {
+          "name": "overturning_stability",
+          "description": "Resisting over overturning moment across the vessel.",
+          "unit": "1",
+          "symbol": "M_r/M_o",
+          "symbol_latex": "M_r/M_o"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_l = a_l·W, F_t = a_t·W, W = m·g",
+          "latex": "F_l = a_l\\,W,\\qquad F_t = a_t\\,W,\\qquad W = m\\,g"
+        },
+        {
+          "text": "R_max = W·(1 + a_v)/2 + F_l·h/L, R_min = W·(1 − a_v)/2 − F_l·h/L",
+          "latex": "R_{max} = \\frac{W\\,(1 + a_v)}{2} + \\frac{F_l\\,h}{L},\\qquad R_{min} = \\frac{W\\,(1 - a_v)}{2} - \\frac{F_l\\,h}{L}"
+        },
+        {
+          "text": "E = W·(1 ± a_v)/4 ± F_t·h/(2·b)",
+          "latex": "E = \\frac{W\\,(1 \\pm a_v)}{4} \\pm \\frac{F_t\\,h}{2\\,b}"
+        },
+        {
+          "text": "M_r/M_o = W·(1 − a_v)·b/(2·F_t·h)",
+          "latex": "\\frac{M_r}{M_o} = \\frac{W\\,(1 - a_v)\\,b}{2\\,F_t\\,h}"
+        }
+      ],
+      "assumptions": [
+        "Rigid vessel, centre of gravity midway between the saddles and on the centre line; each saddle takes half of the transverse force.",
+        "Longitudinal and transverse accelerations are applied separately, each with the vertical one."
+      ],
+      "limitations": [
+        "Forces only: the saddle, its welds, the shell at the saddle and the lashings are checked separately. The acceleration factors are not given here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics of a rigid body on two supports under inertia loads",
+          "license_status": "public_domain",
+          "note": "The transport accelerations act at the centre of gravity as fractions of g. Longitudinal: the force a_l·W at height h shifts W·a_l·h/L between the saddles. Transverse: the force a_t·W at height h is resisted on each saddle by its base of width b. Vertical: the weight varies by ±a_v. The acceleration factors depend on the mode of transport and the carrier's rules and are inputs."
+        }
+      ],
+      "related": [
+        "mechanical/V-6001",
+        "mechanical/V-6010",
+        "mechanical/V-6603",
+        "mechanical/V-6502"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-6604.yaml"
+      },
+      "name_zh": "运输工况加速度载荷与运输鞍座受力",
+      "keywords": [
+        "transport loads",
+        "shipping saddles",
+        "transport acceleration",
+        "sea fastening",
+        "tie-down force",
+        "overturning",
+        "运输工况",
+        "运输加速度",
+        "运输鞍座",
+        "绑扎力",
+        "倾覆稳定"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6604-transport-saddle-loads",
+      "guidance": "Use this when a horizontal vessel travels by road, rail or sea on two saddles: with the acceleration factors from the carrier it gives the forces the lashings must hold, the highest and lowest saddle loads and whether a saddle or one side of its base lifts.",
+      "updated": "2026-12-17T10:38:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 223,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/223"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-6604-V1"
+    },
+    {
+      "id": "mechanical/V-7012",
+      "name": "Rainflow cycle counting, equivalent stress range and cumulative damage",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Counts the cycles in a history of stress peaks and valleys by the rainflow method and reduces them to the number of cycles, the largest range, the equivalent constant range for an S-N slope, and the Miner damage sum against a straight S-N line.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "history",
+          "description": "Stress history in order of time (peaks and valleys; points in between are ignored).",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "stress",
+              "description": "Stress at that instant.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "MPa",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "MPa"
+              }
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 500
+        },
+        {
+          "name": "slope",
+          "description": "Exponent m of the S-N line N·Δσ^m = constant (3 for most welded details at high stress ranges, 5 beyond the knee, larger for plain material). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "repetitions",
+          "description": "Number of times the history is repeated in service.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "one pass of the history",
+            "unit": "1"
+          },
+          "symbol_latex": "n_r"
+        },
+        {
+          "name": "reference_range",
+          "description": "Stress range of one point on the S-N line (optional; gives the damage).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δσ_ref",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\Delta\\sigma_{ref}"
+        },
+        {
+          "name": "reference_cycles",
+          "description": "Allowed cycles at the reference range (needed with it).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_ref",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N_{ref}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cycle_count",
+          "description": "Number of cycles in service (half cycles count one half).",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "largest_range",
+          "description": "Largest stress range in the history.",
+          "unit": "MPa",
+          "symbol": "Δσ_max",
+          "symbol_latex": "\\Delta\\sigma_{max}"
+        },
+        {
+          "name": "equivalent_range",
+          "description": "Constant range with the same damage in the same number of cycles.",
+          "unit": "MPa",
+          "symbol": "Δσ_eq",
+          "symbol_latex": "\\Delta\\sigma_{eq}"
+        },
+        {
+          "name": "damage",
+          "description": "Miner damage sum (with the reference point).",
+          "unit": "1",
+          "symbol": "D",
+          "symbol_latex": "D"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Δσ_eq = (Σn_i·Δσ_i^m/Σn_i)^(1/m)",
+          "latex": "\\Delta\\sigma_{eq} = \\left(\\frac{\\sum n_i\\,\\Delta\\sigma_i^{\\,m}}{\\sum n_i}\\right)^{1/m}"
+        },
+        {
+          "text": "D = n_r·Σn_i·Δσ_i^m/(N_ref·Δσ_ref^m)",
+          "latex": "D = \\frac{n_r \\sum n_i\\,\\Delta\\sigma_i^{\\,m}}{N_{ref}\\,\\Delta\\sigma_{ref}^{\\,m}}"
+        }
+      ],
+      "assumptions": [
+        "A single S-N line of constant slope with no cut-off or knee; no mean stress effect; damage adds linearly regardless of the order of the cycles."
+      ],
+      "limitations": [
+        "The design code's fatigue curve, its cut-off limit, thickness and environment corrections and the permitted damage are not included; use the counted cycles, listed in the note, with that curve.",
+        "For a history repeated many times, start and end it at its largest peak so that the half cycles close into full cycles."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ASTM E1049, Standard Practices for Cycle Counting in Fatigue Analysis (rainflow counting); Miner, M. A., Cumulative damage in fatigue, J. Applied Mechanics 12 (1945), A159-A164",
+          "license_status": "method_cited",
+          "url": "https://github.com/iamlikeme/rainflow",
+          "note": "Rainflow counting by the three-point rule: with Y the range of the previous pair of reversals and X the range of the latest pair, when X is not smaller than Y the range Y is counted, as a half cycle if it contains the starting point and as a full cycle otherwise, and its points are removed; what remains at the end is counted as half cycles. The algorithm is restated from memory and reproduces the example history of the standard as quoted in the documentation of the open-source rainflow package (ranges 3, 4, 6, 8, 9 with 0.5, 1.5, 0.5, 1.0, 0.5 cycles). The equivalent range (Σn_i·Δσ_i^m/Σn_i)^(1/m) and the damage Σn_i/N_i with N_i = N_ref·(Δσ_ref/Δσ_i)^m follow from a straight S-N line of slope m and Miner's rule. The standard and the paper were not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-7103",
+        "mechanical/V-7013",
+        "mechanical/V-7018"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-7012.yaml"
+      },
+      "name_zh": "雨流循环计数、等效应力幅与累积损伤（Miner）",
+      "keywords": [
+        "rainflow counting",
+        "cycle counting",
+        "Miner rule",
+        "cumulative damage",
+        "equivalent stress range",
+        "fatigue spectrum",
+        "雨流计数",
+        "循环计数",
+        "累积损伤",
+        "Miner 准则",
+        "等效应力幅",
+        "疲劳载荷谱"
+      ],
+      "group": "vessel-stress",
+      "slug": "v-7012-rainflow-cycle-counting",
+      "guidance": "Use this when the stress at a point does not cycle at one constant range: give the sequence of peaks and valleys and it counts the cycles by the rainflow method, lists them, and reduces them to an equivalent range and, with one point of an S-N line, a damage sum.",
+      "updated": "2026-12-17T10:38:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 223,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/223"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-7012-V1"
+    },
+    {
+      "id": "mechanical/V-7013",
+      "name": "Thermal stress ratchet limit (Bree diagram)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest cyclic thermal stress range through the wall that a shell under steady pressure stress can take without ratcheting, for a linear or parabolic temperature variation, with the utilisation of a given thermal stress range.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "primary_membrane_stress",
+          "description": "General primary membrane stress from pressure (and other sustained loads).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{m}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength at the average temperature of the cycle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{y}"
+        },
+        {
+          "name": "profile",
+          "description": "Temperature variation through the wall: linear, or parabolic (monotonic rise or fall).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "linear",
+            "parabolic"
+          ]
+        },
+        {
+          "name": "thermal_stress_range",
+          "description": "Range of the secondary equivalent thermal stress over the cycle, on an elastic basis (optional; mechanical/V-2016).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΔQ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\Delta Q"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_thermal_range",
+          "description": "Limit on the thermal stress range.",
+          "unit": "MPa",
+          "symbol": "S_Q",
+          "symbol_latex": "S_Q"
+        },
+        {
+          "name": "utilisation",
+          "description": "Thermal stress range over the limit (with the range).",
+          "unit": "1",
+          "symbol": "ΔQ/S_Q",
+          "symbol_latex": "\\Delta Q/S_Q"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stress_ratio",
+          "description": "Primary membrane stress over yield strength.",
+          "unit": "1",
+          "symbol": "X",
+          "symbol_latex": "X"
+        },
+        {
+          "name": "limit_factor",
+          "description": "Limit over yield strength.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "X = P_m/S_y, S_Q = Y·S_y",
+          "latex": "X = \\frac{P_m}{S_y},\\qquad S_Q = Y\\,S_y"
+        },
+        {
+          "text": "linear:  Y = 1/X  (X < 0.5);  Y = 4·(1 − X)  (0.5 ≤ X ≤ 1)",
+          "latex": "\\text{linear:}\\quad Y = \\frac{1}{X}\\ (X < 0.5),\\qquad Y = 4\\,(1 - X)\\ (0.5 \\le X \\le 1)"
+        },
+        {
+          "text": "parabolic:  Y = 1/(0.1224 + 0.9944·X²)  (X < 0.615);  Y = 5.2·(1 − X)  (0.615 ≤ X ≤ 1)",
+          "latex": "\\text{parabolic:}\\quad Y = \\frac{1}{0.1224 + 0.9944\\,X^2}\\ (X < 0.615),\\qquad Y = 5.2\\,(1 - X)\\ (0.615 \\le X \\le 1)"
+        }
+      ],
+      "assumptions": [
+        "Axisymmetric shell under steady pressure with a cyclic temperature difference through the wall; elastic, perfectly plastic material."
+      ],
+      "limitations": [
+        "A ratchet check only: the range of primary plus secondary stress and fatigue are separate checks.",
+        "Not for thermal stress along the shell, for discontinuities or for creep temperatures."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Bree, J., Elastic-plastic behaviour of thin tubes subjected to internal pressure and intermittent high-heat fluxes, J. Strain Analysis 2 (1967), 226-238; limits as given in ASME Section VIII Division 2, 5.5.6.3, and Section III, NB-3222.5",
+          "license_status": "method_cited",
+          "note": "With X = primary membrane stress over yield strength, the largest cyclic secondary thermal stress range without ratcheting is S_Q = Y·S_y: for a linear temperature variation through the wall Y = 1/X for X below 0.5 and 4·(1 − X) from 0.5 to 1; for a parabolic variation Y = 1/(0.1224 + 0.9944·X²) for X below 0.615 and 5.2·(1 − X) from 0.615 to 1. The expressions are restated from memory; the parabolic formula reproduces the tabulated values also remembered from NB-3222.5 (4.65, 3.55 and 2.70 at X = 0.3, 0.4 and 0.5) within 1.5 %. Neither code nor the paper was read."
+        }
+      ],
+      "related": [
+        "mechanical/V-2016",
+        "mechanical/V-7015",
+        "mechanical/V-7103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-7013.yaml"
+      },
+      "name_zh": "热应力棘轮校核（Bree 图）",
+      "keywords": [
+        "thermal ratcheting",
+        "Bree diagram",
+        "ratchet limit",
+        "thermal stress range",
+        "shakedown",
+        "progressive distortion",
+        "热应力棘轮",
+        "Bree 图",
+        "棘轮效应",
+        "安定",
+        "热应力范围"
+      ],
+      "group": "vessel-stress",
+      "slug": "v-7013-thermal-ratchet-limit",
+      "guidance": "Use this for a shell that sees a temperature difference through its wall on every start-up or shutdown while under pressure: it gives the largest thermal stress range that will not make the wall grow a little with every cycle, and how much of it your range uses.",
+      "updated": "2026-12-17T10:38:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 223,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/223"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-7013-V1"
+    },
+    {
       "id": "mechanical/V-7015",
       "name": "Thermal shock stress from a sudden temperature change",
       "version": "1.0.0",
@@ -89682,7 +90480,7 @@
       "group": "vessel-stress",
       "slug": "v-7018-larson-miller-parameter",
       "guidance": "Use this to compare creep exposure at different temperatures: it turns a temperature and a time into the Larson-Miller parameter and gives the time at another temperature that uses up the same rupture life, for example to judge what a period of overheating has cost.",
-      "updated": "2026-12-17T10:23:36+00:00",
+      "updated": "2026-12-17T10:29:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -89699,6 +90497,185 @@
         }
       ],
       "featured_case": "V-7018-V1"
+    },
+    {
+      "id": "mechanical/V-7102",
+      "name": "Stress linearization through the wall (membrane, bending, peak)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Splits one stress component given at points across the wall, as read from a finite element result along a line, into its membrane part, its bending part and the peak at each surface.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "points",
+          "description": "Stress along the line through the wall, from one surface (position 0) to the other.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "position",
+              "description": "Distance from the first surface along the line.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "stress",
+              "description": "Stress component at that point (the same component at every point).",
+              "kind": "quantity",
+              "required": true,
+              "unit": "MPa",
+              "range": {
+                "hard_min": -100000.0,
+                "hard_min_exclusive": false,
+                "hard_max": 100000.0,
+                "unit": "MPa"
+              }
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 200
+        }
+      ],
+      "outputs": [
+        {
+          "name": "membrane_stress",
+          "description": "Membrane part, the average over the wall.",
+          "unit": "MPa",
+          "symbol": "σ_m",
+          "symbol_latex": "\\sigma_{m}"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending part at the first surface (opposite sign at the other).",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_b"
+        },
+        {
+          "name": "membrane_plus_bending_first",
+          "description": "Membrane plus bending at the first surface.",
+          "unit": "MPa",
+          "symbol": "σ_m + σ_b",
+          "symbol_latex": "\\sigma_m + \\sigma_b"
+        },
+        {
+          "name": "membrane_plus_bending_last",
+          "description": "Membrane plus bending at the other surface.",
+          "unit": "MPa",
+          "symbol": "σ_m − σ_b",
+          "symbol_latex": "\\sigma_m - \\sigma_b"
+        },
+        {
+          "name": "peak_stress_first",
+          "description": "Peak part at the first surface.",
+          "unit": "MPa",
+          "symbol": "σ_F1",
+          "symbol_latex": "\\sigma_{F1}"
+        },
+        {
+          "name": "peak_stress_last",
+          "description": "Peak part at the other surface.",
+          "unit": "MPa",
+          "symbol": "σ_F2",
+          "symbol_latex": "\\sigma_{F2}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "thickness",
+          "description": "Length of the line.",
+          "unit": "mm",
+          "symbol": "t",
+          "symbol_latex": "t"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_m = (1/t)·∫σ dx",
+          "latex": "\\sigma_m = \\frac{1}{t}\\int_0^t \\sigma\\,dx"
+        },
+        {
+          "text": "σ_b = (6/t²)·∫σ·(t/2 − x) dx",
+          "latex": "\\sigma_b = \\frac{6}{t^2}\\int_0^t \\sigma\\left(\\frac{t}{2} - x\\right)dx"
+        },
+        {
+          "text": "σ_F = σ(surface) − (σ_m ± σ_b)",
+          "latex": "\\sigma_F = \\sigma_{surface} - \\left(\\sigma_m \\pm \\sigma_b\\right)"
+        }
+      ],
+      "assumptions": [
+        "The stress varies linearly between the points given; the line is straight and normal to the mid-surface."
+      ],
+      "limitations": [
+        "One component at a time: linearize each of the six components, then form the equivalent stress of the membrane and of the membrane plus bending tensors (mechanical/V-7103). Design codes leave the bending of some components (through-thickness and shear) out.",
+        "No correction for wall curvature in thick shells; the choice of lines and the classification into primary and secondary follow the design code."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Stress linearization along a stress classification line (statics of the section); as described in ASME Section VIII Division 2, Annex 5-A",
+          "license_status": "method_cited",
+          "note": "For one stress component along a line through the wall of thickness t: membrane σ_m = (1/t)·∫σ dx, the average; bending σ_b = (6/t²)·∫σ·(t/2 − x) dx, the surface value of the linear part with the same moment; peak = total − (membrane + bending) at each surface. The integrals are evaluated exactly for straight lines between the points given. These are the definitions of the equivalent linear distribution; the annex text and its guidance on choosing lines and components were not read."
+        }
+      ],
+      "related": [
+        "mechanical/V-7103",
+        "mechanical/V-2016",
+        "mechanical/V-2014"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-7102.yaml"
+      },
+      "name_zh": "应力线性化（薄膜、弯曲、峰值）",
+      "keywords": [
+        "stress linearization",
+        "stress classification line",
+        "membrane stress",
+        "bending stress",
+        "peak stress",
+        "SCL",
+        "应力线性化",
+        "薄膜应力",
+        "弯曲应力",
+        "峰值应力",
+        "应力分类线"
+      ],
+      "group": "vessel-stress",
+      "slug": "v-7102-stress-linearization",
+      "guidance": "Use this on finite element results: give one stress component at points along a line through the wall and it splits it into the membrane, bending and peak parts that design-by-analysis limits are written for. Repeat for each component, then combine them.",
+      "updated": "2026-12-17T10:38:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 223,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/223"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-7102-V1"
     },
     {
       "id": "mechanical/V-7103",
@@ -94327,7 +95304,7 @@
           "description": "Outside surface of one tube.",
           "unit": "m**2",
           "symbol": "a_t",
-          "symbol_latex": "a_{t}"
+          "symbol_latex": "a_t"
         },
         {
           "name": "length_to_diameter",

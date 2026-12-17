@@ -1,0 +1,110 @@
+calculation: mechanical/V-7013
+cases:
+  - id: V-7013-V1
+    title: Linear gradient, P_m 80 MPa, yield 200 MPa, thermal range 300 MPa
+    kind: hand_calculation
+    source: >-
+      X = 80/200 = 0.4 < 0.5, so Y = 1/0.4 = 2.5 and the limit is 2.5 x 200 = 500 MPa; 300/500 = 0.6. The two
+      branches are the Bree boundary between shakedown or plastic cycling and ratcheting, as used in ASME
+      VIII-2 5.5.6 (code text not read).
+    inputs:
+      primary_membrane_stress: {value: 80, unit: MPa}
+      yield_strength: {value: 200, unit: MPa}
+      profile: linear
+      thermal_stress_range: {value: 300, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        allowable_thermal_range: {value: 500, unit: MPa, rel_tol: 1.0e-6}
+        utilisation: {value: 0.6, unit: "1", rel_tol: 1.0e-6}
+        stress_ratio: {value: 0.4, unit: "1", rel_tol: 1.0e-6}
+        limit_factor: {value: 2.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7013-V2
+    title: Parabolic gradient at X = 0.4
+    kind: hand_calculation
+    source: >-
+      Y = 1/(0.1224 + 0.9944 x 0.16) = 1/0.281504 = 3.55235; limit 710.47 MPa. The constants of the parabolic
+      case are from memory of the code formula.
+    inputs:
+      primary_membrane_stress: {value: 80, unit: MPa}
+      yield_strength: {value: 200, unit: MPa}
+      profile: parabolic
+    expect:
+      no_warnings: true
+      results:
+        allowable_thermal_range: {value: 710.4695, unit: MPa, rel_tol: 1.0e-6}
+        stress_ratio: {value: 0.4, unit: "1", rel_tol: 1.0e-6}
+        limit_factor: {value: 3.552347, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7013-V3
+    title: Linear gradient at X = 0.75, range above the limit
+    kind: hand_calculation
+    source: >-
+      Y = 4 x (1 - 0.75) = 1.0, limit 200 MPa; a range of 250 MPa is 1.25 times the limit and a note warns of
+      ratcheting.
+    inputs:
+      primary_membrane_stress: {value: 150, unit: MPa}
+      yield_strength: {value: 200, unit: MPa}
+      profile: linear
+      thermal_stress_range: {value: 250, unit: MPa}
+    expect:
+      warnings: [ratcheting_possible]
+      results:
+        allowable_thermal_range: {value: 200, unit: MPa, rel_tol: 1.0e-6}
+        utilisation: {value: 1.25, unit: "1", rel_tol: 1.0e-6}
+        stress_ratio: {value: 0.75, unit: "1", rel_tol: 1.0e-6}
+        limit_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7013-V4
+    title: Parabolic gradient at X = 0.8
+    kind: hand_calculation
+    source: >-
+      X = 0.8 is above 0.615, so Y = 5.2 x 0.2 = 1.04 and the limit is 208 MPa.
+    inputs:
+      primary_membrane_stress: {value: 160, unit: MPa}
+      yield_strength: {value: 200, unit: MPa}
+      profile: parabolic
+    expect:
+      no_warnings: true
+      results:
+        allowable_thermal_range: {value: 208, unit: MPa, rel_tol: 1.0e-6}
+        stress_ratio: {value: 0.8, unit: "1", rel_tol: 1.0e-6}
+        limit_factor: {value: 1.04, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7013-B1
+    title: Linear gradient at the branch point X = 0.5
+    kind: boundary
+    source: >-
+      Both branches give Y = 2 at X = 0.5: 1/0.5 = 4 x 0.5 = 2; limit 400 MPa.
+    inputs:
+      primary_membrane_stress: {value: 100, unit: MPa}
+      yield_strength: {value: 200, unit: MPa}
+      profile: linear
+    expect:
+      no_warnings: true
+      results:
+        allowable_thermal_range: {value: 400, unit: MPa, rel_tol: 1.0e-6}
+        stress_ratio: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+        limit_factor: {value: 2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-7013-B2
+    title: Membrane stress at yield
+    kind: boundary
+    source: >-
+      At X = 1 the limit is zero: no cyclic thermal stress is allowed, with a note.
+    inputs:
+      primary_membrane_stress: {value: 200, unit: MPa}
+      yield_strength: {value: 200, unit: MPa}
+      profile: linear
+    expect:
+      warnings: [no_thermal_capacity]
+      results:
+        allowable_thermal_range: {value: 0, unit: MPa, abs_tol: 1.0e-9}
+        stress_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        limit_factor: {value: 0, unit: "1", abs_tol: 1.0e-9}
+  - id: V-7013-R1
+    title: Membrane stress above yield
+    kind: reject
+    source: >-
+      X above 1 is outside the diagram.
+    inputs:
+      primary_membrane_stress: {value: 220, unit: MPa}
+      yield_strength: {value: 200, unit: MPa}
+      profile: linear
+    expect_error: out_of_scope

@@ -2397,3 +2397,62 @@ def test_batch_18_mawp_summary_remaining_life_longitudinal_vortex_larson_miller(
     assert back["larson_miller_parameter"] == pytest.approx(there["larson_miller_parameter"])
     same = _run("V-7018", temperature="550 degC", time="100000 h", constant=20, second_temperature="550 degC")
     assert same["life_factor"] == pytest.approx(1.0)
+
+
+def test_vessels_batch_19_independent_checks():
+    # V-1313: the fixed allowance takes over exactly where 10 % of the MAWP equals 3 psi.
+    psi = 0.006894757
+    low = _run("V-1313", mawp=f"{20 * psi} MPa", case="single_device")
+    assert low["allowable_accumulation"] == pytest.approx(3 * psi, rel=1e-6)
+    high = _run("V-1313", mawp=f"{40 * psi} MPa", case="single_device")
+    assert high["allowable_accumulation"] == pytest.approx(4 * psi, rel=1e-6)
+    # V-6604: saddle loads and edge loads each add up to the vertical force.
+    ship = dict(
+        mass="50000 kg",
+        centre_of_gravity_height="2.2 m",
+        saddle_spacing="8 m",
+        saddle_base_width="2.6 m",
+        longitudinal_acceleration=0.8,
+        transverse_acceleration=0.5,
+    )
+    up = _run("V-6604", vertical_acceleration=0.0, **ship)
+    weight = 50000 * 9.80665 / 1000
+    assert up["maximum_saddle_load"] + up["minimum_saddle_load"] == pytest.approx(weight)
+    assert up["maximum_edge_load"] + up["minimum_edge_load"] == pytest.approx(weight / 2)
+    # moment balance about the light saddle
+    assert up["maximum_saddle_load"] * 8.0 == pytest.approx(weight * 4.0 + up["longitudinal_force"] * 2.2)
+    # V-7012: reversing the sign of the history changes nothing; one closed block counts full cycles.
+    series = (0, 60, 10, 90, -20, 40, 0, 100, 0)
+    plain = _run("V-7012", history=[{"stress": f"{s} MPa"} for s in series], slope=3)
+    mirror = _run("V-7012", history=[{"stress": f"{-s} MPa"} for s in series], slope=3)
+    assert mirror == pytest.approx(plain)
+    # a block starting and ending at its largest peak closes into full cycles: 100-(-20) once, then inner ones
+    block = (100, 0, 60, 10, 90, -20, 40, 0, 100)
+    closed = _run("V-7012", history=[{"stress": f"{s} MPa"} for s in block], slope=3)
+    assert closed["cycle_count"] == pytest.approx(4.0)
+    assert closed["largest_range"] == pytest.approx(120.0)
+    # hand count: 120 (100 to -20 and back), 50 (60-10), 40 (40-0)... the inner pairs
+    total = closed["equivalent_range"] ** 3 * 4.0
+    assert total == pytest.approx(120.0**3 + 50.0**3 + 90.0**3 + 40.0**3)
+    # V-7013: the two branches meet at the break points and the limit falls with X.
+    for profile, x_break in (("linear", 0.5), ("parabolic", 0.615)):
+        below = _run(
+            "V-7013", primary_membrane_stress=f"{200 * (x_break - 1e-6)} MPa", yield_strength="200 MPa", profile=profile
+        )
+        above = _run(
+            "V-7013", primary_membrane_stress=f"{200 * (x_break + 1e-6)} MPa", yield_strength="200 MPa", profile=profile
+        )
+        assert below["limit_factor"] == pytest.approx(above["limit_factor"], rel=2e-3)
+        assert below["limit_factor"] > above["limit_factor"]
+    # V-7102: membrane plus bending reproduces the force and the moment of the distribution (dense sampling).
+    t, n = 30.0, 60
+    stress = [120.0 * math.exp(-3.0 * i / n) - 20.0 for i in range(n + 1)]
+    rows = [{"position": f"{t * i / n} mm", "stress": f"{s} MPa"} for i, s in enumerate(stress)]
+    lin = _run("V-7102", points=rows)
+    exact_m = 120.0 * (1 - math.exp(-3.0)) / 3.0 - 20.0
+    # ∫0..1 e^{-3u}(1/2 − u) du = (1/2)(1−e^{-3})/3 − (1 − 4e^{-3})/9
+    integral = 0.5 * (1 - math.exp(-3.0)) / 3.0 - (1 - 4 * math.exp(-3.0)) / 9.0
+    exact_b = 6.0 * 120.0 * integral
+    assert lin["membrane_stress"] == pytest.approx(exact_m, rel=1e-3)
+    assert lin["bending_stress"] == pytest.approx(exact_b, rel=1e-3)
+    assert lin["peak_stress_first"] == pytest.approx(100.0 - exact_m - exact_b, rel=5e-3)

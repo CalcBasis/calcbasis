@@ -1,0 +1,113 @@
+calculation: mechanical/V-6604
+cases:
+  - id: V-6604-V1
+    title: 50 t vessel shipped by sea, 0.8 g along, 0.5 g across and vertical
+    kind: hand_calculation
+    source: >-
+      W = 50000 x 9.80665 = 490.33 kN. F_l = 0.8 W = 392.27 kN, F_t = 0.5 W = 245.17 kN. Saddle loads 367.75 +
+      392.27 x 2.2/8 = 475.62 kN and 122.58 - 107.87 = 14.71 kN. Edge loads 183.87 + 245.17 x 2.2/(2 x 2.6) =
+      287.60 kN and 61.29 - 103.72 = -42.43 kN (uplift). Stability 0.5 x 2.6/(2 x 0.5 x 2.2) = 0.5909.
+    inputs:
+      mass: {value: 50000, unit: kg}
+      centre_of_gravity_height: {value: 2.2, unit: m}
+      saddle_spacing: {value: 8, unit: m}
+      saddle_base_width: {value: 2.6, unit: m}
+      longitudinal_acceleration: 0.8
+      transverse_acceleration: 0.5
+      vertical_acceleration: 0.5
+    expect:
+      warnings: [saddle_uplift_transverse]
+      results:
+        longitudinal_force: {value: 392.266, unit: kN, rel_tol: 1.0e-6}
+        transverse_force: {value: 245.1662, unit: kN, rel_tol: 1.0e-6}
+        maximum_saddle_load: {value: 475.6225, unit: kN, rel_tol: 1.0e-6}
+        minimum_saddle_load: {value: 14.70997, unit: kN, rel_tol: 1.0e-6}
+        maximum_edge_load: {value: 287.5989, unit: kN, rel_tol: 1.0e-6}
+        minimum_edge_load: {value: -42.43262, unit: kN, rel_tol: 1.0e-6}
+        overturning_stability: {value: 0.5909091, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6604-V2
+    title: 20 t vessel by road, 0.5 g along, 0.3 g across, 0.2 g vertical
+    kind: hand_calculation
+    source: >-
+      W = 196.13 kN. F_l = 98.07 kN, F_t = 58.84 kN. Saddle loads 117.68 + 24.52 = 142.20 kN and 78.45 - 24.52
+      = 53.94 kN. Edge loads 58.84 + 18.39 = 77.23 kN and 39.23 - 18.39 = 20.84 kN; nothing lifts. Stability
+      0.8 x 2.4/(2 x 0.3 x 1.5) = 2.1333.
+    inputs:
+      mass: {value: 20000, unit: kg}
+      centre_of_gravity_height: {value: 1.5, unit: m}
+      saddle_spacing: {value: 6, unit: m}
+      saddle_base_width: {value: 2.4, unit: m}
+      longitudinal_acceleration: 0.5
+      transverse_acceleration: 0.3
+      vertical_acceleration: 0.2
+    expect:
+      no_warnings: true
+      results:
+        longitudinal_force: {value: 98.0665, unit: kN, rel_tol: 1.0e-6}
+        transverse_force: {value: 58.8399, unit: kN, rel_tol: 1.0e-6}
+        maximum_saddle_load: {value: 142.1964, unit: kN, rel_tol: 1.0e-6}
+        minimum_saddle_load: {value: 53.93658, unit: kN, rel_tol: 1.0e-6}
+        maximum_edge_load: {value: 77.22737, unit: kN, rel_tol: 1.0e-6}
+        minimum_edge_load: {value: 20.83913, unit: kN, rel_tol: 1.0e-6}
+        overturning_stability: {value: 2.133333, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6604-V3
+    title: Rail shunting at 2 g along the vessel
+    kind: hand_calculation
+    source: >-
+      As case V2 with h = 2.2 m, 2 g along and 0.3 g vertical: the light saddle carries 68.65 - 143.83 =
+      -75.18 kN, so it lifts and must be held down; across the vessel the edge loads stay positive (7.35 kN).
+    inputs:
+      mass: {value: 20000, unit: kg}
+      centre_of_gravity_height: {value: 2.2, unit: m}
+      saddle_spacing: {value: 6, unit: m}
+      saddle_base_width: {value: 2.4, unit: m}
+      longitudinal_acceleration: 2.0
+      transverse_acceleration: 0.3
+      vertical_acceleration: 0.3
+    expect:
+      warnings: [saddle_uplift_longitudinal]
+      results:
+        longitudinal_force: {value: 392.266, unit: kN, rel_tol: 1.0e-6}
+        transverse_force: {value: 58.8399, unit: kN, rel_tol: 1.0e-6}
+        maximum_saddle_load: {value: 271.3173, unit: kN, rel_tol: 1.0e-6}
+        minimum_saddle_load: {value: -75.18432, unit: kN, rel_tol: 1.0e-6}
+        maximum_edge_load: {value: 90.71151, unit: kN, rel_tol: 1.0e-6}
+        minimum_edge_load: {value: 7.354987, unit: kN, rel_tol: 1.0e-6}
+        overturning_stability: {value: 1.272727, unit: "1", rel_tol: 1.0e-6}
+  - id: V-6604-B1
+    title: No accelerations (vessel at rest)
+    kind: boundary
+    source: >-
+      With all three factors zero each saddle carries W/2 = 98.067 kN and each side of a base W/4 = 49.033 kN;
+      the horizontal forces are zero and no stability ratio is returned.
+    inputs:
+      mass: {value: 20000, unit: kg}
+      centre_of_gravity_height: {value: 1.5, unit: m}
+      saddle_spacing: {value: 6, unit: m}
+      saddle_base_width: {value: 2.4, unit: m}
+      longitudinal_acceleration: 0
+      transverse_acceleration: 0
+      vertical_acceleration: 0
+    expect:
+      no_warnings: true
+      results:
+        longitudinal_force: {value: 0, unit: kN, abs_tol: 1.0e-9}
+        transverse_force: {value: 0, unit: kN, abs_tol: 1.0e-9}
+        maximum_saddle_load: {value: 98.0665, unit: kN, rel_tol: 1.0e-6}
+        minimum_saddle_load: {value: 98.0665, unit: kN, rel_tol: 1.0e-6}
+        maximum_edge_load: {value: 49.03325, unit: kN, rel_tol: 1.0e-6}
+        minimum_edge_load: {value: 49.03325, unit: kN, rel_tol: 1.0e-6}
+  - id: V-6604-R1
+    title: Zero mass
+    kind: reject
+    source: >-
+      The mass must be positive.
+    inputs:
+      mass: {value: 0, unit: kg}
+      centre_of_gravity_height: {value: 1.5, unit: m}
+      saddle_spacing: {value: 6, unit: m}
+      saddle_base_width: {value: 2.4, unit: m}
+      longitudinal_acceleration: 0.5
+      transverse_acceleration: 0.3
+      vertical_acceleration: 0.2
+    expect_error: out_of_scope
