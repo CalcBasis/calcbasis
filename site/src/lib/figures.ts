@@ -10,7 +10,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'eccentric-joint' | 'gasket-flange' | 'pipe-bend' | 'pipe-blank' | 'moody-chart'
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
-  | 'i-section' | 'box-section' | 'column-buckling'
+  | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
@@ -26,6 +26,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'box-section', title: 'Rectangular hollow section',
     labels: { h: 'h', b: 'b', t: 't', tw: 't_w', ro: 'r_o' },
     caption: 'Depth and width are outside dimensions. A hollow section has one wall thickness and rounded corners; a box welded from plates has sharp corners and may have webs of a different thickness from the flanges.',
+  },
+  'mechanical/G-1203': {
+    figure: 'pipe-section', title: 'Circular hollow section',
+    labels: { D: 'D', t: 't' },
+    caption: 'Cross section of the tube. The outside diameter and the wall thickness fix every property; the section is the same about every axis through the centre.',
+  },
+  'mechanical/G-3001': {
+    figure: 'beam-ltb', title: 'Beam between lateral braces, seen from above',
+    labels: { Lb: 'L_b' },
+    caption: 'Between brace points the compression flange can bow sideways and the section twists. The unbraced length is the distance between points that stop the compression flange moving sideways or the section twisting.',
   },
   'mechanical/G-2101': {
     figure: 'column-buckling', title: 'Column in axial compression',
