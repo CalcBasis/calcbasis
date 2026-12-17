@@ -2526,3 +2526,80 @@ def test_vessels_batch_20_independent_checks():
     # V-1010: the minimum is not applied when rate times life is larger.
     free = _run("V-1010", corrosion_rate="0.1 mm/year", design_life="25 year", minimum_allowance="1 mm")
     assert free["corrosion_allowance"] == pytest.approx(2.5)
+
+
+def test_vessels_batch_21_independent_checks():
+    from calcbasis_mechanical.vessels.v9007_tema_shell_effectiveness import counterflow, shell_effectiveness
+
+    # V-9007: a J shell with one tube pass is a counterflow half and a parallel-flow half in series on the tube
+    # side, each with half the shell stream and half the area.
+    def composite(r: float, ntu: float) -> float:
+        p_counter = counterflow(r / 2.0, ntu)
+        p_parallel = (1.0 - math.exp(-ntu * (1.0 + r / 2.0))) / (1.0 + r / 2.0)
+        tube_mid = p_counter * r / 2.0
+        shell_a = 1.0 - p_counter
+        shell_b = 1.0 - p_parallel * (1.0 - tube_mid)
+        return 1.0 - (shell_a + shell_b) / 2.0
+
+    for r, ntu in ((0.5, 1.0), (2.0, 2.5), (3.0, 0.8), (1.0, 4.0)):
+        assert shell_effectiveness("J", 1, r, ntu) == pytest.approx(composite(r, ntu), rel=1e-12)
+    # all shells tend to 1 − exp(−NTU) when the tube stream is very large, and stay below counterflow.
+    for shell, passes in (("E", 2), ("E", 4), ("G", 1), ("G", 2), ("H", 1), ("H", 2), ("J", 1), ("J", 2), ("J", 4)):
+        assert shell_effectiveness(shell, passes, 0.01, 1.3) == pytest.approx(1.0 - math.exp(-1.3), rel=5e-3)
+        for r in (0.4, 1.0, 2.0, 4.0, 2.5):
+            assert shell_effectiveness(shell, passes, r, 2.0) < counterflow(r, 2.0)
+            # continuity across the special values handled by limits
+            near = shell_effectiveness(shell, passes, r * (1.0 + 1e-6), 2.0)
+            assert near == pytest.approx(shell_effectiveness(shell, passes, r, 2.0), rel=1e-5)
+    # the 1-2 E shell is symmetric in the two streams: P2(R, NTU) = P1(1/R, NTU·R)
+    assert shell_effectiveness("E", 2, 0.6, 1.7) * 0.6 == pytest.approx(shell_effectiveness("E", 2, 1 / 0.6, 1.7 * 0.6))
+    # energy balance with temperatures
+    out = _run(
+        "V-9007",
+        shell_type="H",
+        tube_passes="2",
+        shell_capacity_rate="6000 W/K",
+        tube_capacity_rate="9000 W/K",
+        conductance="8000 W/K",
+        shell_inlet_temperature="180 degC",
+        tube_inlet_temperature="25 degC",
+    )
+    assert 6000 * (180 - out["shell_outlet_temperature"]) == pytest.approx(9000 * (out["tube_outlet_temperature"] - 25))
+    assert out["heat_duty"] * 1000 == pytest.approx(6000 * (180 - out["shell_outlet_temperature"]))
+    # V-9211: doubling the diameter divides the loss by 16.
+    nozzle = dict(
+        mass_flow="12 kg/s", inlet_density="990 kg/m**3", inlet_loss_coefficient=1.0, outlet_loss_coefficient=0.5
+    )
+    small = _run("V-9211", inlet_diameter="80 mm", outlet_diameter="80 mm", **nozzle)
+    large = _run("V-9211", inlet_diameter="160 mm", outlet_diameter="160 mm", **nozzle)
+    assert small["nozzle_pressure_drop"] == pytest.approx(16.0 * large["nozzle_pressure_drop"])
+    # V-6011: edge loads add up to half the weight; the saddle load change balances the fixed saddle moment.
+    lateral = _run(
+        "V-6011",
+        operating_weight="420 kN",
+        effective_diameter="2.8 m",
+        overall_length="10 m",
+        centreline_height="1.9 m",
+        saddle_spacing="6 m",
+        saddle_base_width="2.2 m",
+        wind_pressure="900 Pa",
+        shape_factor=0.7,
+        seismic_coefficient=0.2,
+    )
+    assert lateral["minimum_edge_load"] + lateral["maximum_edge_load"] == pytest.approx(210.0)
+    assert lateral["longitudinal_load_change"] * 6.0 == pytest.approx(lateral["fixed_saddle_moment"])
+    # V-2012 and V-2013: round trips.
+    pipe = _run("V-2012", required_thickness="4.4 mm", corrosion_allowance="1.6 mm", undertolerance=0.125)
+    back = _run(
+        "V-2012",
+        required_thickness="4.4 mm",
+        corrosion_allowance="1.6 mm",
+        undertolerance=0.125,
+        nominal_thickness=f"{pipe['minimum_nominal_thickness']} mm",
+    )
+    assert back["thickness_ratio"] == pytest.approx(1.0)
+    flush = _run(
+        "V-2013", code="GB_150", thicker_thickness="32 mm", thinner_thickness="20 mm", alignment="one_side_flush"
+    )
+    centred = _run("V-2013", code="GB_150", thicker_thickness="32 mm", thinner_thickness="20 mm", alignment="centred")
+    assert flush["taper_length"] == pytest.approx(2.0 * centred["taper_length"]) == pytest.approx(36.0)

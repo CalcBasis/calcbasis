@@ -1,0 +1,200 @@
+calculation: mechanical/V-9007
+cases:
+  - id: V-9007-V1
+    title: E shell, one tube pass (counterflow), R1 = 1/3, NTU1 = 1
+    kind: published
+    source: >-
+      Example of the documentation of the open ht library (heat transfer, C. Bell) for R1 = 1/3 and NTU1 = 1:
+      temperature_effectiveness_TEMA_E gives P1 = 0.5870500654. Pure counterflow, so F = 1.
+    inputs:
+      shell_type: E
+      tube_passes: "1"
+      shell_capacity_rate: {value: 5000, unit: W/K}
+      tube_capacity_rate: {value: 15000, unit: W/K}
+      conductance: {value: 5000, unit: W/K}
+    expect:
+      no_warnings: true
+      results:
+        shell_effectiveness: {value: 0.5870501, unit: "1", rel_tol: 1.0e-6}
+        tube_effectiveness: {value: 0.1956834, unit: "1", rel_tol: 1.0e-6}
+        correction_factor: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        capacity_ratio: {value: 0.3333333, unit: "1", rel_tol: 1.0e-6}
+        transfer_units: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9007-V2
+    title: J shell, one tube pass, with temperatures
+    kind: published
+    source: >-
+      Example of the documentation of the open ht library (heat transfer, C. Bell) for R1 = 1/3 and NTU1 = 1:
+      temperature_effectiveness_TEMA_J gives P1 = 0.5699085194. With inlets of 150 and 30 degC the shell
+      stream leaves at 150 - 0.56991 x 120 = 81.61 degC, the tube stream at 30 + 0.18997 x 120 = 52.80 degC,
+      and the duty is 0.56991 x 5000 x 120 = 341.9 kW.
+    inputs:
+      shell_type: J
+      tube_passes: "1"
+      shell_capacity_rate: {value: 5000, unit: W/K}
+      tube_capacity_rate: {value: 15000, unit: W/K}
+      conductance: {value: 5000, unit: W/K}
+      shell_inlet_temperature: {value: 150, unit: degC}
+      tube_inlet_temperature: {value: 30, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        shell_effectiveness: {value: 0.5699085, unit: "1", rel_tol: 1.0e-6}
+        tube_effectiveness: {value: 0.1899695, unit: "1", rel_tol: 1.0e-6}
+        correction_factor: {value: 0.9496109, unit: "1", rel_tol: 1.0e-6}
+        shell_outlet_temperature: {value: 81.61098, unit: degC, rel_tol: 1.0e-6}
+        tube_outlet_temperature: {value: 52.79634, unit: degC, rel_tol: 1.0e-6}
+        heat_duty: {value: 341.9451, unit: kW, rel_tol: 1.0e-6}
+        capacity_ratio: {value: 0.3333333, unit: "1", rel_tol: 1.0e-6}
+        transfer_units: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9007-V3
+    title: G shell, one tube pass
+    kind: published
+    source: >-
+      Example of the documentation of the open ht library (heat transfer, C. Bell) for R1 = 1/3 and NTU1 = 1:
+      temperature_effectiveness_TEMA_G gives P1 = 0.5730149351.
+    inputs:
+      shell_type: G
+      tube_passes: "1"
+      shell_capacity_rate: {value: 5000, unit: W/K}
+      tube_capacity_rate: {value: 15000, unit: W/K}
+      conductance: {value: 5000, unit: W/K}
+    expect:
+      no_warnings: true
+      results:
+        shell_effectiveness: {value: 0.5730149, unit: "1", rel_tol: 1.0e-6}
+        tube_effectiveness: {value: 0.191005, unit: "1", rel_tol: 1.0e-6}
+        correction_factor: {value: 0.9585656, unit: "1", rel_tol: 1.0e-6}
+        capacity_ratio: {value: 0.3333333, unit: "1", rel_tol: 1.0e-6}
+        transfer_units: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9007-V4
+    title: H shell, one tube pass
+    kind: published
+    source: >-
+      Example of the documentation of the open ht library (heat transfer, C. Bell) for R1 = 1/3 and NTU1 = 1:
+      temperature_effectiveness_TEMA_H gives P1 = 0.5730728285.
+    inputs:
+      shell_type: H
+      tube_passes: "1"
+      shell_capacity_rate: {value: 5000, unit: W/K}
+      tube_capacity_rate: {value: 15000, unit: W/K}
+      conductance: {value: 5000, unit: W/K}
+    expect:
+      no_warnings: true
+      results:
+        shell_effectiveness: {value: 0.5730728, unit: "1", rel_tol: 1.0e-6}
+        tube_effectiveness: {value: 0.1910243, unit: "1", rel_tol: 1.0e-6}
+        correction_factor: {value: 0.9587332, unit: "1", rel_tol: 1.0e-6}
+        capacity_ratio: {value: 0.3333333, unit: "1", rel_tol: 1.0e-6}
+        transfer_units: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9007-V5
+    title: E shell, two tube passes, R1 = 0.8, NTU1 = 1.5
+    kind: hand_calculation
+    source: >-
+      sqrt(1 + 0.64) = 1.28062; coth(0.96047) = 1.34321; P1 = 2/(1.8 + 1.72015) = 0.56816; P2 = 0.45453.
+      Counterflow would need ln((1 - 0.8 P1)/(1 - P1))/0.2 = 1.1680 transfer units, so F = 0.7786. Cold stream
+      in the shell: inlets 40 (shell) and 160 degC (tubes); duty 545.4 kW.
+    inputs:
+      shell_type: E
+      tube_passes: "2"
+      shell_capacity_rate: {value: 8000, unit: W/K}
+      tube_capacity_rate: {value: 10000, unit: W/K}
+      conductance: {value: 12000, unit: W/K}
+      shell_inlet_temperature: {value: 40, unit: degC}
+      tube_inlet_temperature: {value: 160, unit: degC}
+    expect:
+      no_warnings: true
+      results:
+        shell_effectiveness: {value: 0.5681581, unit: "1", rel_tol: 1.0e-6}
+        tube_effectiveness: {value: 0.4545265, unit: "1", rel_tol: 1.0e-6}
+        correction_factor: {value: 0.7786492, unit: "1", rel_tol: 1.0e-6}
+        shell_outlet_temperature: {value: 108.179, unit: degC, rel_tol: 1.0e-6}
+        tube_outlet_temperature: {value: 105.4568, unit: degC, rel_tol: 1.0e-6}
+        heat_duty: {value: 545.4318, unit: kW, rel_tol: 1.0e-6}
+        capacity_ratio: {value: 0.8, unit: "1", rel_tol: 1.0e-6}
+        transfer_units: {value: 1.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9007-V6
+    title: J shell, two tube passes at high NTU, low F
+    kind: cross_check
+    source: >-
+      ht temperature_effectiveness_TEMA_J(R1 = 1, NTU1 = 2.5, Ntp = 2) = 0.5620531295; the equivalent
+      counterflow NTU is P/(1 - P) = 1.2833, so F = 0.513 and a note warns that the arrangement is near a
+      temperature cross.
+    inputs:
+      shell_type: J
+      tube_passes: "2"
+      shell_capacity_rate: {value: 4000, unit: W/K}
+      tube_capacity_rate: {value: 4000, unit: W/K}
+      conductance: {value: 10000, unit: W/K}
+    expect:
+      warnings: [low_correction_factor]
+      results:
+        shell_effectiveness: {value: 0.5620531, unit: "1", rel_tol: 1.0e-6}
+        tube_effectiveness: {value: 0.5620531, unit: "1", rel_tol: 1.0e-6}
+        correction_factor: {value: 0.5133528, unit: "1", rel_tol: 1.0e-6}
+        capacity_ratio: {value: 1, unit: "1", rel_tol: 1.0e-6}
+        transfer_units: {value: 2.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9007-V7
+    title: H shell, two tube passes
+    kind: cross_check
+    source: >-
+      ht temperature_effectiveness_TEMA_H(R1 = 0.5, NTU1 = 0.7, Ntp = 2) = 0.4529895657.
+    inputs:
+      shell_type: H
+      tube_passes: "2"
+      shell_capacity_rate: {value: 5000, unit: W/K}
+      tube_capacity_rate: {value: 10000, unit: W/K}
+      conductance: {value: 3500, unit: W/K}
+    expect:
+      no_warnings: true
+      results:
+        shell_effectiveness: {value: 0.4529896, unit: "1", rel_tol: 1.0e-6}
+        tube_effectiveness: {value: 0.2264948, unit: "1", rel_tol: 1.0e-6}
+        correction_factor: {value: 0.9898987, unit: "1", rel_tol: 1.0e-6}
+        capacity_ratio: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+        transfer_units: {value: 0.7, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9007-B1
+    title: G shell, two passes at the special value R1 = 2
+    kind: boundary
+    source: >-
+      At R1 = 2 the general G-shell expression is 0/0 and its limit is used: with alpha = exp(-1), P1 = (1 + 2
+      - alpha^2)/(4 + 4 - (1 - alpha)^2) = 0.376909 for NTU1 = 1.
+    inputs:
+      shell_type: G
+      tube_passes: "2"
+      shell_capacity_rate: {value: 10000, unit: W/K}
+      tube_capacity_rate: {value: 5000, unit: W/K}
+      conductance: {value: 10000, unit: W/K}
+    expect:
+      no_warnings: true
+      results:
+        shell_effectiveness: {value: 0.3769086, unit: "1", rel_tol: 1.0e-6}
+        tube_effectiveness: {value: 0.7538171, unit: "1", rel_tol: 1.0e-6}
+        correction_factor: {value: 0.9286186, unit: "1", rel_tol: 1.0e-6}
+        capacity_ratio: {value: 2, unit: "1", rel_tol: 1.0e-6}
+        transfer_units: {value: 1, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9007-R1
+    title: Four tube passes in a G shell
+    kind: reject
+    source: >-
+      G shells are covered for one and two tube passes.
+    inputs:
+      shell_type: G
+      tube_passes: "4"
+      shell_capacity_rate: {value: 5000, unit: W/K}
+      tube_capacity_rate: {value: 15000, unit: W/K}
+      conductance: {value: 5000, unit: W/K}
+    expect_error: out_of_scope
+  - id: V-9007-R2
+    title: Only one inlet temperature
+    kind: reject
+    source: >-
+      Both inlet temperatures are needed together.
+    inputs:
+      shell_type: E
+      tube_passes: "2"
+      shell_capacity_rate: {value: 5000, unit: W/K}
+      tube_capacity_rate: {value: 15000, unit: W/K}
+      conductance: {value: 5000, unit: W/K}
+      shell_inlet_temperature: {value: 150, unit: degC}
+    expect_error: missing_input

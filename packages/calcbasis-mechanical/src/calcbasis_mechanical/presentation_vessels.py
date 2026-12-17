@@ -367,6 +367,41 @@ VESSEL_SYMBOLS = {
     "|σ_c|/S_y": r"|\sigma_c|/S_y",
     "σ_c0": r"\sigma_{c0}",
     "Δε": r"\Delta\varepsilon",
+    "t_nom": r"t_{nom}",
+    "t_nom,min": r"t_{nom,min}",
+    "t_min": r"t_{min}",
+    "t_min/(t_r + c)": r"t_{min}/(t_r + c)",
+    "t_r + c": r"t_r + c",
+    "Δt": r"\Delta t",
+    "Δt_lim": r"\Delta t_{lim}",
+    "L_0": r"L_0",
+    "D_e": r"D_e",
+    "L_o": r"L_o",
+    "C_f": r"C_f",
+    "C_s": r"C_s",
+    "M_t": r"M_t",
+    "M_l": r"M_l",
+    "ΔR": r"\Delta R",
+    "F_wt": r"F_{wt}",
+    "F_wl": r"F_{wl}",
+    "F_e": r"F_e",
+    "C_1": r"C_1",
+    "C_2": r"C_2",
+    "P_1": r"P_1",
+    "P_2": r"P_2",
+    "NTU_1": r"NTU_1",
+    "d_in": r"d_{in}",
+    "d_out": r"d_{out}",
+    "ρ_in": r"\rho_{in}",
+    "ρ_out": r"\rho_{out}",
+    "K_in": r"K_{in}",
+    "K_out": r"K_{out}",
+    "ΔP_in": r"\Delta P_{in}",
+    "ΔP_out": r"\Delta P_{out}",
+    "ρv²_in": r"\rho v^2_{in}",
+    "ρv²_out": r"\rho v^2_{out}",
+    "v_in": r"v_{in}",
+    "v_out": r"v_{out}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -633,6 +668,34 @@ VESSELS = {
             r"\sigma_P = \frac{P\,D_m}{4\,t},\qquad \sigma_W = \frac{W}{\pi\,D_m\,t},\qquad \sigma_M = "
             r"\frac{4\,M}{\pi\,D_m^2\,t},\qquad D_m = D + t",
             r"\sigma_t = \sigma_P + \sigma_W + \sigma_M,\qquad \sigma_c = \sigma_P + \sigma_W - \sigma_M",
+        ],
+    },
+    "mechanical/V-2012": {
+        "group": "vessel-shells",
+        "slug": "v-2012-pipe-shell-undertolerance",
+        "guidance": (
+            "Use this when a shell or nozzle neck is made from pipe: pipe can be thinner than its nominal "
+            "wall by the mill tolerance, so the nominal wall must be chosen larger. Give the required "
+            "thickness, the corrosion allowance and the under-tolerance of the pipe specification."
+        ),
+        "formulas_latex": [
+            r"t_{nom,min} = \frac{t_r + c}{1 - u}",
+            r"t_{min} = t_{nom}\,(1 - u),\qquad t_a = t_{min} - c",
+        ],
+    },
+    "mechanical/V-2013": {
+        "group": "vessel-shells",
+        "slug": "v-2013-unequal-thickness-taper",
+        "guidance": (
+            "Use this where a thicker head or shell course is butt welded to a thinner one: it tells you "
+            "whether the thickness difference needs a tapered transition under ASME VIII-1 or GB/T 150.4 and "
+            "how long the taper must be."
+        ),
+        "formulas_latex": [
+            r"\Delta t = t_1 - t_2,\qquad y = \Delta t\ \text{or}\ \frac{\Delta t}{2}",
+            r"\Delta t_{lim} = \min\left(\frac{t_2}{4},\ 3.2\right)\ \text{(ASME)};\qquad \Delta t_{lim} = 3\ "
+            r"(t_2 \le 10),\ \min(0.3\,t_2,\ 5)\ (t_2 > 10)\ \text{(GB)}",
+            r"L = n\,y,\qquad n \ge 3",
         ],
     },
     "mechanical/V-2014": {
@@ -1054,6 +1117,21 @@ VESSELS = {
             r"\Delta L = \alpha\,L_s\,|\Delta T|",
             r"M = F\,h",
             r"V_b = \frac{F}{n},\qquad \tau = \frac{V_b}{A_b}",
+        ],
+    },
+    "mechanical/V-6011": {
+        "group": "vessel-supports",
+        "slug": "v-6011-horizontal-vessel-wind-seismic",
+        "guidance": (
+            "Use this for a horizontal vessel outdoors or in a seismic zone: with the wind pressure and "
+            "seismic coefficient from the loading code it gives the governing horizontal force across and "
+            "along the vessel and the resulting moments and load changes at the saddles."
+        ),
+        "formulas_latex": [
+            r"F_{wt} = q\,C_f\,D_e\,L_o,\qquad F_{wl} = q\,C_f\,\frac{\pi D_e^2}{4},\qquad F_e = C_s\,W",
+            r"F_t = \max(F_{wt},\ F_e),\qquad F_l = \max(F_{wl},\ F_e)",
+            r"M_t = \frac{F_t\,h}{2},\qquad E = \frac{W}{4} \pm \frac{M_t}{b}",
+            r"M_l = F_l\,h,\qquad \Delta R = \frac{F_l\,h}{L}",
         ],
     },
     "mechanical/V-6101": {
@@ -1529,6 +1607,24 @@ VESSELS = {
             r"\varepsilon = 1 - e^{-NTU}\ \ (C_r = 0)",
         ],
     },
+    "mechanical/V-9007": {
+        "group": "exchanger-thermal",
+        "slug": "v-9007-tema-shell-effectiveness",
+        "guidance": (
+            "Use this to rate a shell-and-tube exchanger whose shell is not a plain E type with two tube "
+            "passes: for split-flow (G, H) and divided-flow (J) shells it returns the temperature "
+            "effectiveness, the equivalent F factor and, with the inlet temperatures, the outlets and the "
+            "duty."
+        ),
+        "formulas_latex": [
+            r"R_1 = \frac{C_1}{C_2},\qquad NTU_1 = \frac{UA}{C_1},\qquad P_1 = f(NTU_1,\ R_1),\qquad P_2 = "
+            r"P_1\,R_1",
+            r"P_1 = \frac{2}{1 + R_1 + \sqrt{1 + R_1^2}\,\coth\left(\dfrac{NTU_1\sqrt{1 + "
+            r"R_1^2}}{2}\right)}\quad \text{(E shell, 2 passes)}",
+            r"F = \frac{1}{(1 - R_1)\,NTU_1}\,\ln\frac{1 - R_1 P_1}{1 - P_1}",
+            r"T_2 = T_1 - P_1\,(T_1 - t_1),\qquad t_2 = t_1 + P_2\,(T_1 - t_1),\qquad Q = P_1\,C_1\,|T_1 - t_1|",
+        ],
+    },
     "mechanical/V-9008": {
         "group": "exchanger-thermal",
         "slug": "v-9008-overall-heat-transfer-coefficient",
@@ -1813,6 +1909,19 @@ VESSELS = {
             r"f' = \left[0.044 + \frac{0.08\,S_L/d_o}{\left((S_T - d_o)/d_o\right)^{0.43 + "
             r"1.13\,d_o/S_L}}\right] Re_{max}^{-0.15}",
             r"Re_{max} = \frac{\rho\,V_{max}\,d_o}{\mu},\qquad V_{max} = V\,\frac{S_T}{S_T - d_o}",
+        ],
+    },
+    "mechanical/V-9211": {
+        "group": "exchanger-thermal",
+        "slug": "v-9211-nozzle-pressure-drop",
+        "guidance": (
+            "Use this when sizing exchanger nozzles: it gives the velocity, the momentum flux and the "
+            "pressure lost in the inlet and outlet nozzles, to add to the tube-side or shell-side pressure "
+            "drop, and flags when the inlet momentum flux calls for impingement protection."
+        ),
+        "formulas_latex": [
+            r"v = \frac{\dot m}{\rho\,\pi d^2/4}",
+            r"\Delta P_n = K_{in}\,\frac{\rho_{in} v_{in}^2}{2} + K_{out}\,\frac{\rho_{out} v_{out}^2}{2}",
         ],
     },
     "mechanical/V-9301": {
