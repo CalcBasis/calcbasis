@@ -19974,7 +19974,7 @@ Related: `mechanical/V-1301`, `mechanical/V-1302`, `mechanical/V-1002`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
 
 ## mechanical/V-1309
 
@@ -20839,7 +20839,7 @@ Related: `mechanical/V-9002`, `mechanical/V-9006`, `mechanical/V-9011`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
 
 ## mechanical/V-9002
 
@@ -20897,7 +20897,7 @@ Related: `mechanical/V-9003`, `mechanical/V-9001`, `mechanical/V-9006`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
 
 ## mechanical/V-9003
 
@@ -20959,7 +20959,7 @@ Related: `mechanical/V-9002`, `mechanical/V-9006`, `mechanical/V-9001`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
 
 ## mechanical/V-9006
 
@@ -21031,7 +21031,7 @@ Related: `mechanical/V-9002`, `mechanical/V-9003`, `mechanical/V-9001`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
 
 ## mechanical/V-9008
 
@@ -21095,7 +21095,7 @@ Related: `mechanical/V-9011`, `mechanical/P-813`, `mechanical/V-9002`, `mechanic
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
 
 ## mechanical/V-9011
 
@@ -21155,7 +21155,7 @@ Related: `mechanical/V-9008`, `mechanical/V-9001`, `mechanical/V-9002`
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#201](https://github.com/CalcBasis/calcbasis/pull/201))
 
 ## mechanical/W-01
 

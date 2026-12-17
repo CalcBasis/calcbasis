@@ -2054,7 +2054,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 195},
     ],
     "mechanical/V-1305": [
-        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 201},
     ],
     "mechanical/V-1309": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 197},
@@ -2096,21 +2096,21 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 197},
     ],
     "mechanical/V-9001": [
-        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 201},
     ],
     "mechanical/V-9002": [
-        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 201},
     ],
     "mechanical/V-9003": [
-        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 201},
     ],
     "mechanical/V-9006": [
-        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 201},
     ],
     "mechanical/V-9008": [
-        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 201},
     ],
     "mechanical/V-9011": [
-        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 201},
     ],
 }  # fmt: skip
