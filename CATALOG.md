@@ -21737,7 +21737,7 @@ Related: `mechanical/V-1305`, `mechanical/V-1002`, `mechanical/V-1301`, `mechani
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#235](https://github.com/CalcBasis/calcbasis/pull/235))
 
 ## mechanical/V-1309
 
