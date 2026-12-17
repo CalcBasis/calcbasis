@@ -601,6 +601,18 @@ VESSEL_SYMBOLS = {
     "4S": r"4S",
     "P/P_max": r"P/P_{max}",
     "K/S": r"K/S",
+    "t_D1": r"t_{\mathrm{VIII-1}}",
+    "t_D2": r"t_{\mathrm{VIII-2}}",
+    "t_EN": r"t_{\mathrm{EN}}",
+    "t_GB": r"t_{\mathrm{GB}}",
+    "t_AD": r"t_{\mathrm{AD}}",
+    "t_PD": r"t_{\mathrm{PD}}",
+    "f_D1": r"S_{\mathrm{VIII-1}}",
+    "f_D2": r"S_{\mathrm{VIII-2}}",
+    "f_EN": r"f_{\mathrm{EN}}",
+    "f_GB": r"[\sigma]^t_{\mathrm{GB}}",
+    "f_AD": r"(K/S)_{\mathrm{AD}}",
+    "f_PD": r"f_{\mathrm{PD}}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1011,6 +1023,21 @@ VESSELS = {
             r"e = \frac{p D_i}{4 f - 1.2\,p}\quad \text{or}\quad e = \frac{p D_o}{4 f + 0.8\,p}",
             r"p_{max} = \frac{2 f e}{D_i + e}\ \text{(cylinder)},\qquad p_{max} = \frac{4 f e}{D_i + 1.2\,e}\ "
             r"\text{(sphere)}",
+        ],
+    },
+    "mechanical/V-2010": {
+        "group": "vessel-shells",
+        "slug": "v-2010-code-thickness-comparison",
+        "guidance": (
+            "Use this to see how much the required wall thickness of the same cylinder or sphere differs "
+            "between ASME VIII-1, ASME VIII-2, EN 13445-3, GB/T 150.3, AD 2000 and PD 5500: enter the "
+            "allowable stress each code gives for your material and it lists the thickness by code and the "
+            "spread."
+        ),
+        "formulas_latex": [
+            r"e = \frac{P D_i}{m f E - a P},\qquad m = 2\ \text{(cylinder) or}\ 4\ \text{(sphere)}",
+            r"t = \frac{D_i}{2}\left(e^{P/(S E)} - 1\right)",
+            r"\Delta = \frac{t_{max}}{t_{min}} - 1",
         ],
     },
     "mechanical/V-2011": {

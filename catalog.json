@@ -149,7 +149,7 @@
     }
   },
   "counts": {
-    "available": 494,
+    "available": 495,
     "hosted": 46,
     "planned": 0
   },
@@ -84185,7 +84185,7 @@
       "group": "vessel-shells",
       "slug": "v-2005-division-2-shells",
       "guidance": "Use this for the wall thickness of a cylinder or sphere under internal pressure when the vessel is built to ASME VIII-2: it applies the exponential design-by-rule formulas and gives the maximum allowable pressure of the plate you chose.",
-      "updated": "2026-12-17T13:37:25+00:00",
+      "updated": "2026-12-17T13:44:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -84424,7 +84424,7 @@
       "group": "vessel-shells",
       "slug": "v-2006-en-shell-thickness",
       "guidance": "Use this for the wall thickness of a cylinder or sphere under internal pressure to EN 13445-3: it applies clauses 7.4.2 and 7.4.3 with the nominal design stress and joint coefficient, and gives the maximum pressure of the plate you chose.",
-      "updated": "2026-12-17T13:37:25+00:00",
+      "updated": "2026-12-17T13:44:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -84663,7 +84663,7 @@
       "group": "vessel-shells",
       "slug": "v-2007-gb-shell-thickness",
       "guidance": "Use this for the calculated thickness of a cylinder or sphere under internal pressure to GB/T 150.3: it applies the chapter 3 formulas with the allowable stress and welded joint coefficient, and gives the maximum allowable working pressure of the plate you chose.",
-      "updated": "2026-12-17T13:37:25+00:00",
+      "updated": "2026-12-17T13:44:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -84901,7 +84901,7 @@
       "group": "vessel-shells",
       "slug": "v-2008-ad2000-shell-thickness",
       "guidance": "Use this for the wall thickness of a cylinder or sphere under internal pressure to AD 2000-Merkblatt B 1: it applies the formulas with the design strength over safety factor and the weld factor, and gives the maximum pressure of the plate you chose.",
-      "updated": "2026-12-17T13:37:25+00:00",
+      "updated": "2026-12-17T13:44:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -85144,7 +85144,7 @@
       "group": "vessel-shells",
       "slug": "v-2009-pd5500-shell-thickness",
       "guidance": "Use this for the wall thickness of a cylinder or sphere under internal pressure to PD 5500: it applies the section 3.5.1 formulas with the design strength, and gives the maximum pressure of the plate you chose.",
-      "updated": "2026-12-17T13:37:25+00:00",
+      "updated": "2026-12-17T13:44:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -85161,6 +85161,328 @@
         }
       ],
       "featured_case": "V-2009-V1"
+    },
+    {
+      "id": "mechanical/V-2010",
+      "name": "Shell thickness by six pressure vessel codes compared",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Required thickness of a cylindrical or spherical shell under the same internal pressure by ASME VIII-1, ASME VIII-2, EN 13445-3, GB/T 150.3, AD 2000 and PD 5500, each with its own allowable stress.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Cylindrical shell or spherical shell.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cylinder",
+            "sphere"
+          ]
+        },
+        {
+          "name": "design_pressure",
+          "description": "Internal design gauge pressure at the component, including static head where it applies.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter in the new condition. Give this or outside_diameter, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter. Give this or inside_diameter, not both.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Weld joint efficiency or joint factor, applied in every code except PD 5500 (which has none).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance c on the inside surface. Give 0 if there is none; there is no default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "stress_asme_div1",
+          "description": "Allowable (design) stress of the material at design temperature by ASME VIII-1; leave out to skip this code.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_D1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{\\mathrm{VIII-1}}"
+        },
+        {
+          "name": "stress_asme_div2",
+          "description": "Allowable (design) stress of the material at design temperature by ASME VIII-2; leave out to skip this code.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_D2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "S_{\\mathrm{VIII-2}}"
+        },
+        {
+          "name": "stress_en13445",
+          "description": "Allowable (design) stress of the material at design temperature by EN 13445-3; leave out to skip this code.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_EN",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{EN}}"
+        },
+        {
+          "name": "stress_gb150",
+          "description": "Allowable (design) stress of the material at design temperature by GB/T 150.3; leave out to skip this code.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_GB",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t_{\\mathrm{GB}}"
+        },
+        {
+          "name": "stress_ad2000",
+          "description": "Allowable (design) stress of the material at design temperature by AD 2000 B 1; leave out to skip this code.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_AD",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "(K/S)_{\\mathrm{AD}}"
+        },
+        {
+          "name": "stress_pd5500",
+          "description": "Allowable (design) stress of the material at design temperature by PD 5500; leave out to skip this code.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_PD",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{PD}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "thickness_asme_div1",
+          "description": "Required thickness by ASME VIII-1, without corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_D1",
+          "symbol_latex": "t_{\\mathrm{VIII-1}}"
+        },
+        {
+          "name": "thickness_asme_div2",
+          "description": "Required thickness by ASME VIII-2, without corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_D2",
+          "symbol_latex": "t_{\\mathrm{VIII-2}}"
+        },
+        {
+          "name": "thickness_en13445",
+          "description": "Required thickness by EN 13445-3, without corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_EN",
+          "symbol_latex": "t_{\\mathrm{EN}}"
+        },
+        {
+          "name": "thickness_gb150",
+          "description": "Required thickness by GB/T 150.3, without corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_GB",
+          "symbol_latex": "t_{\\mathrm{GB}}"
+        },
+        {
+          "name": "thickness_ad2000",
+          "description": "Required thickness by AD 2000 B 1, without corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_AD",
+          "symbol_latex": "t_{\\mathrm{AD}}"
+        },
+        {
+          "name": "thickness_pd5500",
+          "description": "Required thickness by PD 5500, without corrosion allowance.",
+          "unit": "mm",
+          "symbol": "t_PD",
+          "symbol_latex": "t_{\\mathrm{PD}}"
+        },
+        {
+          "name": "thinnest",
+          "description": "Smallest required thickness among the codes compared.",
+          "unit": "mm",
+          "symbol": "t_min",
+          "symbol_latex": "t_{min}"
+        },
+        {
+          "name": "thickest",
+          "description": "Largest required thickness among the codes compared.",
+          "unit": "mm",
+          "symbol": "t_max",
+          "symbol_latex": "t_{\\max}"
+        },
+        {
+          "name": "spread",
+          "description": "Largest over smallest required thickness, less one.",
+          "unit": "percent",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "e = P·D_i/(m·f·E − a·P), m = 2 (cylinder) or 4 (sphere), a by code",
+          "latex": "e = \\frac{P D_i}{m f E - a P},\\qquad m = 2\\ \\text{(cylinder) or}\\ 4\\ \\text{(sphere)}"
+        },
+        {
+          "text": "t = (D_i/2)·(exp(P/(S·E)) − 1) for ASME VIII-2, half the exponent for a sphere",
+          "latex": "t = \\frac{D_i}{2}\\left(e^{P/(S E)} - 1\\right)"
+        },
+        {
+          "text": "Δ = t_max/t_min − 1",
+          "latex": "\\Delta = \\frac{t_{max}}{t_{min}} - 1"
+        }
+      ],
+      "assumptions": [
+        "Internal pressure only; with the inside diameter given, the corrosion allowance is added to the bore.",
+        "The same joint factor applies in every code except PD 5500, which has none."
+      ],
+      "limitations": [
+        "The allowable stress of each code must be entered; the codes derive it differently, and that is where most of the difference in thickness comes from.",
+        "A code whose formula does not cover the duty is left out with a note; minimum thicknesses, under-tolerances and test conditions are not compared."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Shell formulas of ASME VIII-1 (UG-27), ASME VIII-2 (4.3.3, 4.3.5), EN 13445-3 (7.4), GB/T 150.3 (chapter 3), AD 2000 B 1 and PD 5500 (3.5.1)",
+          "license_status": "method_cited",
+          "note": "Each thickness is computed with the formula of the code-specific calculation (V-2002, V-2003 and V-2005 to V-2009), whose source notes say what each formula was checked against; none of the code texts were read. All linear formulas have the form e = P·D_i/(m·f − a·P), with m = 2 for a cylinder and 4 for a sphere, and a = 1.2 (cylinder) or 0.4 (sphere) in ASME VIII-1, 1 in EN 13445-3, GB/T 150.3 and AD 2000, and 1 (cylinder) or 1.2 (sphere) in PD 5500; ASME VIII-2 uses e = (D_i/2)·(exp(P/f) − 1) with half the exponent for a sphere. The comparison is this project's own arrangement, not part of any code."
+        }
+      ],
+      "related": [
+        "mechanical/V-2002",
+        "mechanical/V-2005",
+        "mechanical/V-2006",
+        "mechanical/V-2007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/V-2010.yaml"
+      },
+      "name_zh": "各规范壁厚对比（ASME、EN、GB、AD、PD 5500）",
+      "keywords": [
+        "code comparison",
+        "ASME vs EN 13445",
+        "wall thickness comparison",
+        "ASME EN GB AD PD 5500",
+        "pressure vessel codes",
+        "规范壁厚对比",
+        "各国规范比较",
+        "压力容器规范对比"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2010-code-thickness-comparison",
+      "guidance": "Use this to see how much the required wall thickness of the same cylinder or sphere differs between ASME VIII-1, ASME VIII-2, EN 13445-3, GB/T 150.3, AD 2000 and PD 5500: enter the allowable stress each code gives for your material and it lists the thickness by code and the spread.",
+      "updated": "2026-12-17T13:57:17+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-17",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 234,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/234"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-2010-V1"
     },
     {
       "id": "mechanical/V-2011",
