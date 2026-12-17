@@ -18453,7 +18453,7 @@ When to use: Use this after a strength formula has given the required thickness,
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 
 ## mechanical/V-1011
 
@@ -18692,7 +18692,7 @@ When to use: Use this for the contents of a storage sphere or spherical vessel a
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 
 ## mechanical/V-1015
 
@@ -18757,7 +18757,7 @@ When to use: Use this for the mass of one shell course, head or cone for a weigh
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 
 ## mechanical/V-1301
 
@@ -18926,7 +18926,7 @@ When to use: Use this to rate an existing or chosen component: what pressure at 
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 
 ## mechanical/V-1310
 
@@ -18985,7 +18985,7 @@ When to use: Use this for the pressure a component allows when new and at ambien
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 
 ## mechanical/V-2001
 
@@ -19544,7 +19544,7 @@ When to use: Use this for a circular flat head welded to or forged with the shel
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 
 ## mechanical/V-2302
 
@@ -19604,7 +19604,7 @@ When to use: Use this for a blind flange or bolted flat cover of a vessel design
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 
 ## mechanical/V-2311
 
@@ -19665,7 +19665,7 @@ When to use: Use this for the deflection and bending stress of a round cover, di
 
 **History**
 
-- 2026-12-17 · 1.0.0 · added · First release.
+- 2026-12-17 · 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 
 ## mechanical/W-01
 
