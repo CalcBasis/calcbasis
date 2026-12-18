@@ -371,7 +371,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/V-1102`](#mechanicalv-1102) | Allowable stress from strength criteria (ASME II-D Appendix 1) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/V-1103`](#mechanicalv-1103) | Allowable stress on the ASME VIII-2 basis (tensile over 2.4) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/V-1107`](#mechanicalv-1107) | Nominal design stress by the European rules (PED Annex I, EN 13445-3) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/V-1110`](#mechanicalv-1110) | Allowable stress of pressure vessel steel plates (GB/T 150.2) | `cloud` | hosted | — | — |
+| [`mechanical/V-1110`](#mechanicalv-1110) | Allowable stress of pressure vessel steels: plates, pipes, forgings and studs (GB/T 150.2) | `cloud` | hosted | — | — |
 | [`mechanical/V-1111`](#mechanicalv-1111) | Allowable stress from GB/T 150.1 safety factors | `open` | available | 1.0.1 | 8 |
 | [`mechanical/V-1115`](#mechanicalv-1115) | Allowable stress of clad plate counting the cladding (GB/T 150.1) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/V-1118`](#mechanicalv-1118) | Thickness tolerances of hot-rolled steel plate (EN 10029) | `open` | available | 1.0.0 | 6 |
@@ -21795,15 +21795,15 @@ Related: `mechanical/V-2006`, `mechanical/V-1304`, `mechanical/V-1102`, `mechani
 
 ## mechanical/V-1110
 
-**Allowable stress of pressure vessel steel plates (GB/T 150.2)**
+**Allowable stress of pressure vessel steels: plates, pipes, forgings and studs (GB/T 150.2)**
 
 Tier `cloud` · available on the hosted service, closed-source
 
-Looks up the allowable stress of a pressure vessel steel plate at the design temperature from GB/T 150.2-2024 annex C: carbon, low-alloy and low-temperature plate grades by thickness (table C.1) and stainless plate by its unified numbering code (table C.2), with linear interpolation between the listed temperatures, and returns the room-temperature strength values of the row.
+Looks up the allowable stress of a pressure vessel steel at the design temperature from GB/T 150.2-2024 annex C: carbon, low-alloy and low-temperature plate by thickness (table C.1), stainless plate by its unified numbering code (table C.2), carbon and alloy steel pipes by pipe standard and wall thickness (table C.3), forgings by nominal thickness (table C.5) and studs by thread diameter (table C.7), with linear interpolation between the listed temperatures, and returns the room-temperature strength values of the row.
 
 When to use: Use this to get the allowable stress of a plate grade at the design temperature for a vessel designed to GB/T 150, before any thickness calculation. For austenitic stainless plate say whether the part may deform slightly. It is part of the hosted service.
 
-Methods: GB/T 150.2-2024, Pressure vessels, Part 2: Materials, annex C, tables C.1 and C.2, and 4.2 (interpolation between temperatures)
+Methods: GB/T 150.2-2024, Pressure vessels, Part 2: Materials, annex C, tables C.1, C.2, C.3, C.5 and C.7, and 4.2 (interpolation between temperatures)
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
