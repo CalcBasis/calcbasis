@@ -4209,3 +4209,32 @@ def test_vessels_batch_47_independent_checks():
     assert allowable_pullout("expanded_multi_groove", 120.0, 131.0) == pytest.approx(72.0)
     assert allowable_pullout("strength_welded", 147.0, 131.0) == pytest.approx(78.6)
     assert allowable_pullout("strength_welded_pullout_tested", 147.0, 131.0) == pytest.approx(91.7)
+
+
+def test_jacket_side_coefficient_trends():
+    # V-9604: buoyancy only shifts the velocity; a wider inlet lowers the jet velocity and the coefficient.
+    jacket = dict(
+        mass_flow="2.5 kg/s",
+        vessel_outside_diameter="600 mm",
+        jacket_inside_diameter="650 mm",
+        jacket_height="600 mm",
+        density="995.7 kg/m**3",
+        dynamic_viscosity="0.798 mPa*s",
+        specific_heat="4178.1 J/(kg*K)",
+        thermal_conductivity="0.615 W/(m*K)",
+    )
+    narrow = _run("V-9604", inlet_diameter="25 mm", inlet_type="tangential", **jacket)
+    wide = _run("V-9604", inlet_diameter="50 mm", inlet_type="tangential", **jacket)
+    assert wide["inlet_velocity"] == pytest.approx(narrow["inlet_velocity"] / 4.0)
+    assert wide["characteristic_velocity"] == pytest.approx(narrow["characteristic_velocity"] / 2.0)
+    assert wide["heat_transfer_coefficient"] < narrow["heat_transfer_coefficient"]
+    buoyant = dict(thermal_expansion="0.000303 1/K", temperature_change="20 delta_degC")
+    up = _run(
+        "V-9604", inlet_diameter="25 mm", inlet_type="radial", buoyancy_direction="assisting", **buoyant, **jacket
+    )
+    down = _run(
+        "V-9604", inlet_diameter="25 mm", inlet_type="radial", buoyancy_direction="opposing", **buoyant, **jacket
+    )
+    assert up["characteristic_velocity"] + down["characteristic_velocity"] == pytest.approx(
+        2.0 * narrow["characteristic_velocity"]
+    )

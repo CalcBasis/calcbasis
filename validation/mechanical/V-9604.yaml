@@ -1,0 +1,183 @@
+calculation: mechanical/V-9604
+cases:
+  - id: V-9604-V1
+    title: Water in the jacket of a 600 mm vessel, tangential inlet (VDI Heat Atlas example)
+    kind: published
+    source: >-
+      Documentation of the open-source ht library, function ht.conv_jacket.Lehrer, first example, which it states reproduces the example of the VDI Heat Atlas (2nd edition) completely, 2922.128 W/(m2 K). Intermediate values by separate arithmetic. Gap 25 mm, Q = 2.5/995.7 = 0.0025108 m3/s, v_S = Q/(0.6 x 0.025) = 0.16739 m/s, v_in = Q/(pi/4 x 0.025^2) = 5.1150 m/s, v_h = 0.92530 m/s, d_g = 40.825 mm, Re = 47 134, Pr = 5.4213.
+    inputs:
+      mass_flow: {value: 2.5, unit: kg/s}
+      vessel_outside_diameter: {value: 600, unit: mm}
+      jacket_inside_diameter: {value: 650, unit: mm}
+      jacket_height: {value: 600, unit: mm}
+      inlet_diameter: {value: 25, unit: mm}
+      inlet_type: tangential
+      density: {value: 995.7, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.798, unit: mPa*s}
+      specific_heat: {value: 4178.1, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.615, unit: W/(m*K)}
+      wall_viscosity: {value: 0.355, unit: mPa*s}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 2922.128124761829, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        reynolds_number: {value: 47133.63271075661, unit: "1", rel_tol: 1.0e-6}
+        characteristic_velocity: {value: 0.9252965069032448, unit: m/s, rel_tol: 1.0e-6}
+        equivalent_diameter: {value: 40.82482904638634, unit: mm, rel_tol: 1.0e-6}
+        annulus_velocity: {value: 0.16738642830839262, unit: m/s, rel_tol: 1.0e-6}
+        inlet_velocity: {value: 5.11495247458135, unit: m/s, rel_tol: 1.0e-6}
+        prandtl_number: {value: 5.4213395121951224, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9604-V2
+    title: Same jacket with a radial inlet and assisting free convection
+    kind: published
+    source: >-
+      Documentation of the ht library, function ht.conv_jacket.Lehrer, second example (radial inlet, expansion coefficient 0.000303 1/K, temperature change 20 K), 3269.439 W/(m2 K). v_A = 0.5 x sqrt(2 x 9.80665 x 0.6 x 0.000303 x 20) = 0.13352 m/s, v_h = 0.92530 + 0.13352 = 1.05882 m/s.
+    inputs:
+      mass_flow: {value: 2.5, unit: kg/s}
+      vessel_outside_diameter: {value: 600, unit: mm}
+      jacket_inside_diameter: {value: 650, unit: mm}
+      jacket_height: {value: 600, unit: mm}
+      inlet_diameter: {value: 25, unit: mm}
+      inlet_type: radial
+      density: {value: 995.7, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.798, unit: mPa*s}
+      specific_heat: {value: 4178.1, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.615, unit: W/(m*K)}
+      wall_viscosity: {value: 0.355, unit: mPa*s}
+      thermal_expansion: {value: 0.000303, unit: 1/K}
+      temperature_change: {value: 20, unit: delta_degC}
+      buoyancy_direction: assisting
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 3269.4389632666557, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        free_convection_velocity: {value: 0.13352336761780687, unit: m/s, rel_tol: 1.0e-6}
+        characteristic_velocity: {value: 1.0588198745210518, unit: m/s, rel_tol: 1.0e-6}
+  - id: V-9604-V3
+    title: Same jacket with opposing free convection
+    kind: hand_calculation
+    source: >-
+      As the case before with the inlet at the other end. v_h = 0.92530 - 0.13352 = 0.79177 m/s. Value from the independent implementation in the ht library (inletlocation top with a heated liquid), 2566.120 W/(m2 K).
+    inputs:
+      mass_flow: {value: 2.5, unit: kg/s}
+      vessel_outside_diameter: {value: 600, unit: mm}
+      jacket_inside_diameter: {value: 650, unit: mm}
+      jacket_height: {value: 600, unit: mm}
+      inlet_diameter: {value: 25, unit: mm}
+      inlet_type: radial
+      density: {value: 995.7, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.798, unit: mPa*s}
+      specific_heat: {value: 4178.1, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.615, unit: W/(m*K)}
+      wall_viscosity: {value: 0.355, unit: mPa*s}
+      thermal_expansion: {value: 0.000303, unit: 1/K}
+      temperature_change: {value: 20, unit: delta_degC}
+      buoyancy_direction: opposing
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 2566.1198726589996, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        free_convection_velocity: {value: -0.13352336761780687, unit: m/s, rel_tol: 1.0e-6}
+        characteristic_velocity: {value: 0.7917731392854379, unit: m/s, rel_tol: 1.0e-6}
+  - id: V-9604-V4
+    title: Water jacket without the wall viscosity correction
+    kind: hand_calculation
+    source: >-
+      As the first case without wall_viscosity. Nu = 0.03 x 47134^0.75 x 5.4213/[1 + 1.74 x 4.4213/47134^0.125] = 173.18; h = 173.18 x 0.615/0.040825 = 2608.86 W/(m2 K). The ht library gives the same value.
+    inputs:
+      mass_flow: {value: 2.5, unit: kg/s}
+      vessel_outside_diameter: {value: 600, unit: mm}
+      jacket_inside_diameter: {value: 650, unit: mm}
+      jacket_height: {value: 600, unit: mm}
+      inlet_diameter: {value: 25, unit: mm}
+      inlet_type: tangential
+      density: {value: 995.7, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.798, unit: mPa*s}
+      specific_heat: {value: 4178.1, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.615, unit: W/(m*K)}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 2608.8602693706853, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        nusselt_number: {value: 173.1809341511669, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9604-V5
+    title: Heat transfer oil in the jacket of a DN 1200 reactor, heated wall
+    kind: hand_calculation
+    source: >-
+      Gap 44 mm, Q = 4/860 = 0.0046512 m3/s, v_S = 0.070472 m/s, v_in = 2.3688 m/s, v_h = 0.40858 m/s, d_g = 71.852 mm, Re = 6311.8, Pr = 64.615. With mu/mu_w = 2 the ht library gives 71.874 W/(m2 K) (65.227 without the correction).
+    inputs:
+      mass_flow: {value: 4, unit: kg/s}
+      vessel_outside_diameter: {value: 1212, unit: mm}
+      jacket_inside_diameter: {value: 1300, unit: mm}
+      jacket_height: {value: 1500, unit: mm}
+      inlet_diameter: {value: 50, unit: mm}
+      inlet_type: tangential
+      density: {value: 860, unit: kg/m**3}
+      dynamic_viscosity: {value: 4, unit: mPa*s}
+      specific_heat: {value: 2100, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.13, unit: W/(m*K)}
+      wall_viscosity: {value: 2, unit: mPa*s}
+    expect:
+      no_warnings: true
+      results:
+        heat_transfer_coefficient: {value: 71.8735679768963, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        reynolds_number: {value: 6311.75495755008, unit: "1", rel_tol: 1.0e-6}
+        prandtl_number: {value: 64.61538461538461, unit: "1", rel_tol: 1.0e-6}
+  - id: V-9604-B1
+    title: Radial inlet without the free-convection inputs equals the tangential result
+    kind: boundary
+    source: >-
+      With v_A = 0 the radial inlet gives the value of the first case, 2922.128 W/(m2 K), and a warning says that free convection is left out.
+    inputs:
+      mass_flow: {value: 2.5, unit: kg/s}
+      vessel_outside_diameter: {value: 600, unit: mm}
+      jacket_inside_diameter: {value: 650, unit: mm}
+      jacket_height: {value: 600, unit: mm}
+      inlet_diameter: {value: 25, unit: mm}
+      inlet_type: radial
+      density: {value: 995.7, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.798, unit: mPa*s}
+      specific_heat: {value: 4178.1, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.615, unit: W/(m*K)}
+      wall_viscosity: {value: 0.355, unit: mPa*s}
+    expect:
+      warnings: [free_convection_not_included]
+      results:
+        heat_transfer_coefficient: {value: 2922.128124761829, unit: W/(m**2*K), rel_tol: 1.0e-6}
+        free_convection_velocity: {value: 0.0, unit: m/s, abs_tol: 1.0e-12}
+  - id: V-9604-R1
+    title: Free-convection inputs with a tangential inlet are refused
+    kind: reject
+    inputs:
+      mass_flow: {value: 2.5, unit: kg/s}
+      vessel_outside_diameter: {value: 600, unit: mm}
+      jacket_inside_diameter: {value: 650, unit: mm}
+      jacket_height: {value: 600, unit: mm}
+      inlet_diameter: {value: 25, unit: mm}
+      inlet_type: tangential
+      density: {value: 995.7, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.798, unit: mPa*s}
+      specific_heat: {value: 4178.1, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.615, unit: W/(m*K)}
+      thermal_expansion: {value: 0.000303, unit: 1/K}
+      temperature_change: {value: 20, unit: delta_degC}
+      buoyancy_direction: assisting
+    expect_error: out_of_scope
+  - id: V-9604-R2
+    title: Opposing free convection stronger than the forced flow is refused
+    kind: reject
+    inputs:
+      mass_flow: {value: 0.02, unit: kg/s}
+      vessel_outside_diameter: {value: 600, unit: mm}
+      jacket_inside_diameter: {value: 650, unit: mm}
+      jacket_height: {value: 600, unit: mm}
+      inlet_diameter: {value: 25, unit: mm}
+      inlet_type: radial
+      density: {value: 995.7, unit: kg/m**3}
+      dynamic_viscosity: {value: 0.798, unit: mPa*s}
+      specific_heat: {value: 4178.1, unit: J/(kg*K)}
+      thermal_conductivity: {value: 0.615, unit: W/(m*K)}
+      thermal_expansion: {value: 0.000303, unit: 1/K}
+      temperature_change: {value: 20, unit: delta_degC}
+      buoyancy_direction: opposing
+    expect_error: out_of_scope

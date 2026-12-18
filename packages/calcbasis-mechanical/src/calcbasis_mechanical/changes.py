@@ -871,6 +871,9 @@ CATALOG_CHANGES = {
     "mechanical/V-9603": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 220},
     ],
+    "mechanical/V-9604": [
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "pr": 264, "summary": "First release."},
+    ],
     "mechanical/V-9605": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 220},
     ],
@@ -1492,6 +1495,7 @@ CATALOG_CHANGES = {
     ],
     'mechanical/V-4013': [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release."},
+        {"version": "1.1.0", "date": "2026-12-18", "kind": "change", "summary": "Adds several openings in a flat cover (clause 8.4.3) through the new opening_group choice flat_cover and the inputs edge_distance_1 and edge_distance_2. Results for shells are unchanged.", "reason": "Clause 8.4.3 of the standard gives the spacing and position rules for openings in a flat cover.", "effect_on_results": "None for existing calls: the two shell choices of opening_group work as before."},
     ],
     'mechanical/V-4014': [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release."},

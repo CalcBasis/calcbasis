@@ -2191,7 +2191,7 @@ PIPING = {
         "group": "vessel-openings",
         "slug": "v-4013-gb-multiple-openings",
         "guidance": (
-            "Use this when two or more nozzles sit close together in a vessel shell designed to GB/T 150.3: it tells whether each opening can still be reinforced on its own and, if not, checks the combined reinforcement areas and the spacing rules for the pair. It is part of the hosted service."
+            "Use this when two or more nozzles sit close together in a vessel shell or a flat cover designed to GB/T 150.3: it tells whether each opening can still be reinforced on its own and, if not, checks the combined reinforcement areas and the spacing rules for the pair. It is part of the hosted service."
         ),
     },
     "mechanical/V-4014": {

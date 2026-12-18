@@ -16217,7 +16217,7 @@
       "group": "vessel-flat-covers",
       "slug": "v-2305-gb-cover-large-opening",
       "guidance": "Use this for a welded flat cover with one central opening larger than half its diameter, with or without a nozzle, to GB/T 150.3: it gives the stresses where the cover meets the shell and at the opening and compares them with their limits. It is part of the hosted service.",
-      "updated": "2026-12-18T06:45:59+00:00",
+      "updated": "2026-12-18T06:49:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17396,20 +17396,21 @@
     {
       "id": "mechanical/V-4013",
       "name": "Neighbouring openings and combined reinforcement (GB/T 150.3)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
-      "summary": "Two or more openings close together in a pressure vessel shell to GB/T 150.3-2024 clauses 8.3.1 and 8.4.1. It tells whether each opening may still be reinforced on its own, and if not it checks the combined reinforcement: total area against the sum of the required areas, the area between the two openings against half of that sum, the least centre distance for three or more openings, how an overlapping area is shared, and the diameter of one assumed opening that encloses both.",
+      "summary": "Two or more openings close together in a pressure vessel shell or in a flat cover, to GB/T 150.3-2024 clauses 8.3.1, 8.4.1 and 8.4.3. It tells whether each opening may still be reinforced on its own, and if not it checks the combined reinforcement: total area against the sum of the required areas, the area between the two openings against half of that sum, the least centre distance for three or more openings, how an overlapping area is shared, and the diameter of one assumed opening that encloses both. For a flat cover it applies the size limits, the spacing band for combined reinforcement and the least distance to the cylinder wall.",
       "review_status": "community_verification",
       "inputs": [
         {
           "name": "opening_group",
-          "description": "two_openings: the pair stands alone. three_or_more: the pair belongs to a group of three or more neighbouring openings; run each neighbouring pair. No default.",
+          "description": "two_openings: the pair stands alone. three_or_more: the pair belongs to a group of three or more neighbouring openings; run each neighbouring pair. flat_cover: the pair is in a flat cover (give shell_inside_diameter, leave shell out). No default.",
           "kind": "choice",
           "required": true,
           "choices": [
             "two_openings",
-            "three_or_more"
+            "three_or_more",
+            "flat_cover"
           ]
         },
         {
@@ -17530,7 +17531,7 @@
         },
         {
           "name": "shell_inside_diameter",
-          "description": "Inside diameter of the shell (for a cone at the centre of the openings).",
+          "description": "Inside diameter of the shell (for a cone at the centre of the openings). For a flat cover the inside diameter of the cylinder it closes, and required.",
           "kind": "quantity",
           "required": false,
           "symbol": "D_i",
@@ -17542,6 +17543,36 @@
             "unit": "mm"
           },
           "symbol_latex": "D_{i}"
+        },
+        {
+          "name": "edge_distance_1",
+          "description": "Flat cover only: radial distance from the edge of the first opening to the inside wall of the cylinder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_{1}"
+        },
+        {
+          "name": "edge_distance_2",
+          "description": "Flat cover only: radial distance from the edge of the second opening to the inside wall of the cylinder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_{2}"
         }
       ],
       "outputs": [
@@ -17596,7 +17627,7 @@
         },
         {
           "name": "minimum_centre_distance",
-          "description": "Three or more openings: least centre distance for metal between them to count.",
+          "description": "Three or more openings: least centre distance for metal between them to count. Flat cover: least centre distance the rules cover.",
           "unit": "mm",
           "symbol": "S_min",
           "symbol_latex": "S_{\\min}"
@@ -17644,6 +17675,20 @@
           "unit": "1",
           "symbol": "x_2",
           "symbol_latex": "x_{2}"
+        },
+        {
+          "name": "minimum_edge_distance_1",
+          "description": "Flat cover: least distance from the first opening's edge to the cylinder wall.",
+          "unit": "mm",
+          "symbol": "e_1,min",
+          "symbol_latex": "e_{1,min}"
+        },
+        {
+          "name": "minimum_edge_distance_2",
+          "description": "Flat cover: least distance from the second opening's edge to the cylinder wall.",
+          "unit": "mm",
+          "symbol": "e_2,min",
+          "symbol_latex": "e_{2,min}"
         }
       ],
       "formulas": [
@@ -17662,43 +17707,49 @@
         {
           "text": "l = S − (d1 + d2)/2;   d_a = S + (d1 + d2)/2;   x1 = d1/(d1 + d2),   x2 = d2/(d1 + d2)",
           "latex": "l = S - \\frac{d_1 + d_2}{2}; \\quad d_a = S + \\frac{d_1 + d_2}{2}; \\quad x_1 = \\frac{d_1}{d_1 + d_2}, \\quad x_2 = \\frac{d_2}{d_1 + d_2}"
+        },
+        {
+          "text": "flat cover: d ≤ Di/2, (d1 + d2)/2 ≤ Di/4;   S0 = 2·(d1 + d2)/2;   S_min = 1.25·(d1 + d2)/2;   e_min = d/4",
+          "latex": "\\text{flat cover: } d \\le \\frac{D_i}{2}, \\ \\frac{d_1 + d_2}{2} \\le \\frac{D_i}{4}; \\quad S_0 = 2 \\cdot \\frac{d_1 + d_2}{2}; \\quad S_{min} = 1.25 \\cdot \\frac{d_1 + d_2}{2}; \\quad e_{min} = \\frac{d}{4}"
         }
       ],
       "assumptions": [
         "The required areas and the available areas are worked out by the user in the shell section through the two centres, with the single-opening rules; this calculation applies the rules for the pair.",
         "The assumed opening is the smallest circle on the line of centres that encloses the two openings. A group that is not on one line needs the circle that encloses all of it.",
-        "For three or more openings with a centre distance between the sum of the diameters and twice that sum the clause for separate design is not met and the combined rule is not written for it; the combined checks are applied and a warning says so."
+        "For three or more openings with a centre distance between the sum of the diameters and twice that sum the clause for separate design is not met and the combined rule is not written for it; the combined checks are applied and a warning says so.",
+        "Flat cover: the rule that the gap between two openings is at least a quarter of the smaller diameter is always met once the centre distance is 1.25 times the average diameter, so it is not checked apart."
       ],
       "limitations": [
         "One pair at a time; in a row or a group run each neighbouring pair, and share overlapping areas in the ratio of the diameters.",
-        "Shells only: openings in flat heads follow other spacing rules and are not covered.",
+        "Flat cover: only the scope, spacing and position rules of clause 8.4.3; openings closer than 1.25 times their average diameter, larger than half the inside diameter, or with an average above a quarter of it are refused. A single central opening above half the diameter is mechanical/V-2305.",
         "Regular rows of holes that cannot be reinforced one by one are checked by ligament efficiency, see the related calculation.",
         "The reinforcement areas themselves are not calculated here."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, clauses 8.3.1 and 8.4.1",
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, clauses 8.3.1, 8.4.1 and 8.4.3",
           "license_status": "method_cited",
           "publisher": "SAC (Standardization Administration of China)",
-          "note": "Read from the standard: clause 8.3.1 a) (when openings count as single) and clause 8.4.1 a) to c) (combined reinforcement, the 50 % rule, the 4/3 rule and the assumed opening). The size limit of an opening is that of clause 8.1.2, taken from the open calculation V-4012. The verification cases are separate arithmetic on these rules; no published worked example was found to compare with. The standard's text and figures are not reproduced here."
+          "note": "Read from the standard: clause 8.3.1 a) (when openings count as single) and clause 8.4.1 a) to c) (combined reinforcement, the 50 % rule, the 4/3 rule and the assumed opening) and clauses 8.4.3.1 and 8.4.3.2 (several openings in a flat cover). The size limit of an opening is that of clause 8.1.2, taken from the open calculation V-4012. The verification cases are separate arithmetic on these rules; no published worked example was found to compare with. The standard's text and figures are not reproduced here."
         }
       ],
       "related": [
         "mechanical/V-4012",
         "mechanical/V-4201",
         "mechanical/V-4014",
-        "mechanical/V-4001"
+        "mechanical/V-4001",
+        "mechanical/V-2305"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 10,
+        "cases": 16,
         "by_kind": {
-          "boundary": 2,
-          "hand_calculation": 5,
-          "reject": 3
+          "boundary": 4,
+          "hand_calculation": 7,
+          "reject": 5
         }
       },
       "keywords": [
@@ -17712,13 +17763,25 @@
         "联合补强",
         "相邻开孔",
         "开孔中心距",
-        "接管间距"
+        "接管间距",
+        "flat cover openings",
+        "平盖多孔",
+        "平盖开孔间距"
       ],
       "group": "vessel-openings",
       "slug": "v-4013-gb-multiple-openings",
-      "guidance": "Use this when two or more nozzles sit close together in a vessel shell designed to GB/T 150.3: it tells whether each opening can still be reinforced on its own and, if not, checks the combined reinforcement areas and the spacing rules for the pair. It is part of the hosted service.",
-      "updated": "2026-12-18T06:06:17+00:00",
+      "guidance": "Use this when two or more nozzles sit close together in a vessel shell or a flat cover designed to GB/T 150.3: it tells whether each opening can still be reinforced on its own and, if not, checks the combined reinforcement areas and the spacing rules for the pair. It is part of the hosted service.",
+      "updated": "2026-12-18T12:19:33+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-18",
+          "kind": "change",
+          "summary": "Adds several openings in a flat cover (clause 8.4.3) through the new opening_group choice flat_cover and the inputs edge_distance_1 and edge_distance_2. Results for shells are unchanged.",
+          "reason": "Clause 8.4.3 of the standard gives the spacing and position rules for openings in a flat cover.",
+          "effect_on_results": "None for existing calls: the two shell choices of opening_group work as before.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-18",
@@ -17727,7 +17790,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "ac7b9e4bc5768867",
+      "definition_fingerprint": "297e2279d7218c0e",
       "featured_case": "V-4013-V1",
       "featured_cases": [
         {

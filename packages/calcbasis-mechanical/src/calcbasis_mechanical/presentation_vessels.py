@@ -798,6 +798,11 @@ VESSEL_SYMBOLS = {
     "σ_t,t": r"\sigma_{t,t}",
     "σ_t,st": r"\sigma_{t,st}",
     "δ_min/d": r"\delta_{min}/d",
+    "D_j": r"D_j",
+    "v_h": r"v_h",
+    "d_g": r"d_g",
+    "v_S": r"v_S",
+    "v_A": r"v_A",
 }
 
 _PMAX = r"t = t_n - c"
@@ -3835,6 +3840,24 @@ VESSELS = {
         "formulas_latex": [
             r"Nu = \frac{h\,D_T}{k} = a\,Re^{b}\,Pr^{1/3}\left(\frac{\mu}{\mu_w}\right)^{m}",
             r"Re = \frac{\rho\,N\,D_a^2}{\mu},\qquad Pr = \frac{c_p\,\mu}{k}",
+        ],
+    },
+    "mechanical/V-9604": {
+        "group": "exchanger-thermal",
+        "slug": "v-9604-jacket-side-coefficient",
+        "guidance": (
+            "Use this for the heating or cooling side of a jacketed vessel with a plain annular jacket: it "
+            "gives the film coefficient of the liquid in the jacket from the flow, the jacket gap and the "
+            "inlet nozzle, ready to combine with the inside coefficient into an overall coefficient."
+        ),
+        "formulas_latex": [
+            r"Nu = \dfrac{0.03\,Re^{0.75}\,Pr}{1 + 1.74\,(Pr - "
+            r"1)\,Re^{-0.125}}\left(\dfrac{\mu}{\mu_w}\right)^{0.14};\quad h = \dfrac{Nu\,k}{d_g}",
+            r"\delta = \dfrac{D_j - D_t}{2};\quad d_g = \sqrt{8/3}\,\delta;\quad Re = \dfrac{\rho\,v_h\,d_g}{\mu}",
+            r"v_h = \sqrt{v_S\,v_{in}} + v_A;\quad v_S = \dfrac{Q}{H\,\delta};\quad v_{in} = \dfrac{Q}{\pi "
+            r"d_{in}^2/4};\quad Q = \dfrac{\dot m}{\rho}",
+            r"v_A = \pm 0.5\sqrt{2\,g\,H\,\beta\,\Delta T}\ \text{(radial inlet)};\quad v_A = 0\ "
+            r"\text{(tangential inlet)}",
         ],
     },
     "mechanical/V-9605": {
