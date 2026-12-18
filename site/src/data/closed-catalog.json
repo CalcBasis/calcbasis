@@ -26187,7 +26187,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8105-gb-u-tube-tubesheet",
       "guidance": "Use this to check the tubesheet of a U-tube heat exchanger to GB/T 151: it gives the radial bending stresses at the centre, at the edge of the tubed region and at the rim for a tubesheet clamped between gaskets, welded to the shell, the channel or both, or extended as a bolted flange, with the stress of that extension, the tube axial stress and the tube-joint load. The coefficients the standard gives as charts are computed. It is part of the hosted service.",
-      "updated": "2026-12-18T18:01:08+00:00",
+      "updated": "2026-12-18T18:03:31+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -26335,6 +26335,762 @@
                 "value": 0.038609626,
                 "unit": "1",
                 "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-8105-floating",
+      "name": "Floating-head and stuffing-box heat exchanger tubesheet (GB/T 151)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Radial bending stress and required thickness of the stationary tubesheet of a floating-head or outside-packed stuffing-box heat exchanger, the tube axial stress for each pressure case against the tensile and buckling limits, and the tube-joint load to GB/T 151-2026 clause 8.4.5; the coefficients of the standard's charts are computed from the plate-on-tube-bundle model.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rear_head",
+          "description": "Rear end of the exchanger: floating_head (floating head with backing device, type S), outside_packed (outside-packed stuffing box, type P) or externally_sealed (externally sealed floating tubesheet, type W, for which the standard asks for no tubesheet stress check and only the tubes are checked here). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "floating_head",
+            "outside_packed",
+            "externally_sealed"
+          ]
+        },
+        {
+          "name": "shell_design_pressure",
+          "description": "Shell-side design pressure; negative for vacuum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_s",
+          "unit": "MPa",
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "tube_design_pressure",
+          "description": "Tube-side design pressure; negative for vacuum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_t",
+          "unit": "MPa",
+          "symbol_latex": "p_{t}"
+        },
+        {
+          "name": "pressure_basis",
+          "description": "differential if the two pressures are certain to act together at all times: a floating-head tubesheet is then designed for their difference and the tubes are checked for that case only; independent otherwise, which designs it for the larger pressure (the difference if one is negative) and checks the tubes for each pressure alone and for both. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "differential",
+            "independent"
+          ]
+        },
+        {
+          "name": "gasket_diameter",
+          "description": "Diameter of the gasket load reaction circle of the stationary tubesheet (GB/T 150.3 chapter 9).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{G}"
+        },
+        {
+          "name": "tubesheet_thickness",
+          "description": "Effective thickness of the tubesheet (after deducting corrosion allowances and groove depths as clause 8.4.3 requires).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{e}"
+        },
+        {
+          "name": "tubesheet_allowable_stress",
+          "description": "Allowable stress of the tubesheet at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_r^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_r^t"
+        },
+        {
+          "name": "tubesheet_modulus",
+          "description": "Elastic modulus of the tubesheet at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{p}"
+        },
+        {
+          "name": "strength_reduction",
+          "description": "Strength reduction factor of the tubed region.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "GB/T 151 clause 8.4.5.2: generally 0.4 unless specified otherwise.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "stiffness_reduction",
+          "description": "Stiffness reduction factor of the tubed region.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "GB/T 151 clause 8.4.5.2: generally equal to μ; the standard's charts are drawn for 0.4.",
+            "unit": "1"
+          },
+          "symbol_latex": "η"
+        },
+        {
+          "name": "tube_count",
+          "description": "Number of tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "tube_pitch",
+          "description": "Tube pitch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "tube_layout",
+          "description": "Tube pattern: triangular (also rotated triangular) or square (also rotated square). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "triangular",
+            "square"
+          ]
+        },
+        {
+          "name": "pass_lane_area",
+          "description": "Area inside the tubed region left without tube support by pass-partition lanes and tie rods (clause 8.4.8.1); 0 for a single pass without lanes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_d",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{d}"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Tube outside diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "tube_wall",
+          "description": "Tube wall thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{t}"
+        },
+        {
+          "name": "tube_length",
+          "description": "Effective tube length between the inner faces of the two tubesheets.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "tube_modulus",
+          "description": "Elastic modulus of the tubes at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{t}"
+        },
+        {
+          "name": "tube_allowable_stress",
+          "description": "Allowable stress of the tubes at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_t^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_t^t"
+        },
+        {
+          "name": "tube_yield_strength",
+          "description": "Yield strength of the tubes at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_eL^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{eL}^t"
+        },
+        {
+          "name": "buckling_length",
+          "description": "Equivalent buckling length of the tubes from the baffle arrangement (figure 8-2 of the standard: half the tube length without baffles, otherwise the largest of the unsupported spans, end spans divided by √2). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_cr",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{cr}"
+        },
+        {
+          "name": "joint_length",
+          "description": "Length of the non-grooved expanded joint or the weld leg of the tube joint; leave out to skip the joint load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "allowable_joint_load",
+          "description": "Allowable tube-joint load from clause 8.4.7; leave out to report the load without a ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[q]",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[q]"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tubesheet_stress_ratio",
+          "description": "Largest radial stress of the tubesheet over 1.5·[σ]_r^t.",
+          "unit": "1",
+          "symbol": "η_r",
+          "symbol_latex": "\\eta_r"
+        },
+        {
+          "name": "tube_stress_ratio",
+          "description": "Governing tube axial stress over its limit: [σ]_t^t in tension, [σ]_cr^t in compression.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "joint_load_ratio",
+          "description": "Tube-joint load over the allowable, if both were asked for.",
+          "unit": "1",
+          "symbol": "η_q",
+          "symbol_latex": "\\eta_q"
+        },
+        {
+          "name": "tubesheet_stress",
+          "description": "Largest radial stress of the tubesheet at the given thickness.",
+          "unit": "MPa",
+          "symbol": "σ_r",
+          "symbol_latex": "\\sigma_{r}"
+        },
+        {
+          "name": "required_thickness",
+          "description": "Thickness that just meets the stress limit.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "tube_stress",
+          "description": "Tube axial stress of the governing pressure case (tension positive).",
+          "unit": "MPa",
+          "symbol": "σ_t",
+          "symbol_latex": "\\sigma_{t}"
+        },
+        {
+          "name": "buckling_allowable",
+          "description": "Allowable buckling stress of the tubes.",
+          "unit": "MPa",
+          "symbol": "[σ]_cr^t",
+          "symbol_latex": "[\\sigma]_{cr}^t"
+        },
+        {
+          "name": "joint_load",
+          "description": "Tube-joint load for the largest tube stress.",
+          "unit": "MPa",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "tube_stress_combined",
+          "description": "Tube axial stress with both pressures.",
+          "unit": "MPa",
+          "symbol": "σ_t,3",
+          "symbol_latex": "\\sigma_{t,3}"
+        },
+        {
+          "name": "tube_stress_shell_only",
+          "description": "Tube axial stress with the shell-side pressure alone.",
+          "unit": "MPa",
+          "symbol": "σ_t,1",
+          "symbol_latex": "\\sigma_{t,1}"
+        },
+        {
+          "name": "tube_stress_tube_only",
+          "description": "Tube axial stress with the tube-side pressure alone.",
+          "unit": "MPa",
+          "symbol": "σ_t,2",
+          "symbol_latex": "\\sigma_{t,2}"
+        },
+        {
+          "name": "design_pressure",
+          "description": "Tubesheet calculation pressure.",
+          "unit": "MPa",
+          "symbol": "p_d",
+          "symbol_latex": "p_{d}"
+        },
+        {
+          "name": "tubed_diameter",
+          "description": "Equivalent diameter of the tubed region.",
+          "unit": "mm",
+          "symbol": "D_t",
+          "symbol_latex": "D_{t}"
+        },
+        {
+          "name": "tubed_ratio",
+          "description": "Tubed-region diameter over the gasket diameter.",
+          "unit": "1",
+          "symbol": "ρ_t",
+          "symbol_latex": "\\rho_{t}"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Tube metal area over the ligament area of the tubed region.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "bundle_modulus",
+          "description": "Tube bundle modulus.",
+          "unit": "MPa",
+          "symbol": "K_t",
+          "symbol_latex": "K_{t}"
+        },
+        {
+          "name": "stiffening_factor",
+          "description": "Tube stiffening factor at the given thickness.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "stress_coefficient",
+          "description": "Coefficient of the largest radial stress.",
+          "unit": "1",
+          "symbol": "G_1",
+          "symbol_latex": "G_{1}"
+        },
+        {
+          "name": "edge_moment_coefficient",
+          "description": "Radial moment coefficient at the edge of the tubed region.",
+          "unit": "1",
+          "symbol": "m_1",
+          "symbol_latex": "m_{1}"
+        },
+        {
+          "name": "tube_load_factor",
+          "description": "Tube load factor at the given thickness.",
+          "unit": "1",
+          "symbol": "G_we",
+          "symbol_latex": "G_{we}"
+        },
+        {
+          "name": "thickness_coefficient",
+          "description": "Coefficient C of the required thickness, as figure 8-11 would give it.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_t = 0.866·n·S² + A_d (triangular) or n·S² + A_d (square);   D_t = √(4·A_t/π);   ρ_t = D_t/D_G;   a = π·δ_t·(d − δ_t);   A_l = A_t − n·π·d²/4;   β = n·a/A_l",
+          "latex": "A_t = 0.866\\, n S^2 + A_d \\text{ (triangular) or } n S^2 + A_d \\text{ (square)}; \\quad D_t = \\sqrt{\\frac{4 A_t}{\\pi}}; \\quad \\rho_t = \\frac{D_t}{D_G}; \\quad a = \\pi \\delta_t (d - \\delta_t); \\quad A_l = A_t - \\frac{n \\pi d^2}{4}; \\quad \\beta = \\frac{n a}{A_l}"
+        },
+        {
+          "text": "K_t = E_t·n·a/(L·D_t);   K̃_t = K_t/(η·E_p);   K = [1.32·(D_t/δ_e)·√(E_t·n·a/(E_p·η·L·δ_e))]^(1/2)",
+          "latex": "K_t = \\frac{E_t n a}{L D_t}; \\quad \\tilde{K}_t = \\frac{K_t}{\\eta E_p}; \\quad K = \\left[1.32\\, \\frac{D_t}{\\delta_e} \\sqrt{\\frac{E_t n a}{E_p \\eta L \\delta_e}}\\right]^{1/2}"
+        },
+        {
+          "text": "Floating head: p_d = |p_s − p_t| (always together, or one negative), else max(|p_s|, |p_t|);   stuffing box: p_d = |p_t|",
+          "latex": "p_d = |p_s - p_t| \\text{ or } \\max(|p_s|, |p_t|) \\text{ (floating head)}; \\quad p_d = |p_t| \\text{ (stuffing box)}"
+        },
+        {
+          "text": "σ_r = p_d/(4·μ)·(D_t/δ_e)²·G_1 ≤ 1.5·[σ]_r^t;   G_1, m_1 and G_we from K and ρ_t (plate on the tube bundle)",
+          "latex": "\\sigma_r = \\frac{p_d}{4\\mu} \\left(\\frac{D_t}{\\delta_e}\\right)^2 G_1 \\le 1.5[\\sigma]_r^t; \\quad G_1,\\ m_1,\\ G_{we} = f(K, \\rho_t)"
+        },
+        {
+          "text": "P̃_a = p_d/(1.5·μ·[σ]_r^t);   δ = C·D_t·√P̃_a, the thickness at which σ_r = 1.5·[σ]_r^t",
+          "latex": "\\tilde{P}_a = \\frac{p_d}{1.5 \\mu [\\sigma]_r^t}; \\quad \\delta = C D_t \\sqrt{\\tilde{P}_a}"
+        },
+        {
+          "text": "P_c = p_s − p_t·(1 + β);   floating head: σ_t = [P_c − (p_s − p_t)·A_t/A_l·G_we]/β;   stuffing box: σ_t = [P_c + p_t·A_t/A_l·G_we]/β (externally sealed: G_we = 0);   for p_s alone, p_t alone and both",
+          "latex": "P_c = p_s - p_t (1 + \\beta); \\quad \\sigma_t = \\frac{1}{\\beta}\\left[P_c - (p_s - p_t) \\frac{A_t}{A_l} G_{we}\\right] \\text{ (floating head)}; \\quad \\sigma_t = \\frac{1}{\\beta}\\left[P_c + p_t \\frac{A_t}{A_l} G_{we}\\right] \\text{ (stuffing box)}"
+        },
+        {
+          "text": "i = 0.25·√(d² + (d − 2·δ_t)²);   C_r = π·√(2·E_t/R_eL^t);   [σ]_cr^t = π²·E_t/[1.5·(l_cr/i)²] if C_r ≤ l_cr/i, else R_eL^t/1.5·[1 − (l_cr/i)/(2·C_r)], not above [σ]_t^t;   σ_t ≤ [σ]_t^t in tension, |σ_t| ≤ [σ]_cr^t in compression",
+          "latex": "i = 0.25 \\sqrt{d^2 + (d - 2\\delta_t)^2}; \\quad C_r = \\pi \\sqrt{\\frac{2 E_t}{R_{eL}^t}}; \\quad [\\sigma]_{cr}^t = \\frac{\\pi^2 E_t}{1.5 (l_{cr}/i)^2} \\ (C_r \\le l_{cr}/i), \\ \\frac{R_{eL}^t}{1.5}\\left[1 - \\frac{l_{cr}/i}{2 C_r}\\right] \\text{ otherwise}; \\quad \\sigma_t \\le [\\sigma]_t^t, \\ |\\sigma_t| \\le [\\sigma]_{cr}^t"
+        },
+        {
+          "text": "q = σ_t·a/(π·d·l) ≤ [q]",
+          "latex": "q = \\frac{\\sigma_t a}{\\pi d l} \\le [q]"
+        }
+      ],
+      "assumptions": [
+        "The stationary tubesheet is a flat circular plate of uniform thickness, gasketed on both sides and simply supported at the gasket circle (connection type a of the standard).",
+        "The tubes support the tubed region as an elastic foundation; the floating tubesheet deflects as the mirror image of the stationary one, so each tube works over half its length.",
+        "The tubed region has η times the bending stiffness of the solid plate and Poisson's ratio is 0.3."
+      ],
+      "limitations": [
+        "A stationary tubesheet integral with the shell or channel, U-tube tubesheets (V-8105) and fixed tubesheets are not covered.",
+        "The minimum tubesheet thickness for the tube joint (clause 8.4.2), shear at the tubed-region edge, pass-partition grooves, the floating head cover and the backing device are not checked.",
+        "Tube stiffening factors above 40 are refused; the standard's chart ends at 20.",
+        "Grooved expanded joints and inner-bore welded joints have their own limits in the standard, not applied here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 151-2026, Heat exchangers, clause 8.4.5 (tubesheets of floating-head and stuffing-box heat exchangers), with clause 8.3.2 (tube buckling), clause 8.4.8 (tubed-region parameters), table 8-16 and figures 8-11 to 8-13",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: the calculation steps of clause 8.4.5.3 (formulas 8-49 to 8-60), the check at a given thickness of clause 8.4.5.4 (formulas 8-61 and 8-62), the tube stiffening factor (formula 8-76; the clause cites it under another number), the allowable buckling stress of the tubes (formulas 8-12 to 8-15) and the tubed-region area and equivalent diameter. The standard's text, table and charts are not reproduced here. The standard gives the thickness coefficient C, the edge moment coefficient m_1 and the tube load factor G_we as charts; this calculation computes them from the plate model behind them: a circular plate simply supported at the gasket circle under uniform pressure, whose tubed inner region has η times the bending stiffness of the solid rim (Poisson's ratio 0.3) and rests on the tube bundle as an elastic foundation that carries no net load beyond the pressure on its own area. With η = 0.4 that model reproduces figure 8-11 at the points read (the left edge of all ten curves; 1/ρ_t = 1.0 at abscissae 1.25, 1.3, 1.6, 2, 3 and 5; 1/ρ_t = 1.5 at 1.3, 2 and 4; 1/ρ_t = 1.1 and 1.25 at 5), figure 8-12 at K = 1 and 20 for ρ_t = 0.7, 0.8 and 0.95, and figure 8-13 at abscissae 1, 1.2, 1.4, 2 and 5, all within reading accuracy. Instead of going through the fixed-tubesheet moment charts as clause 8.4.5.4 does, the largest radial moment of the tubed region is taken from the same model directly. Our reading: the three pressure cases of the tube stress are all checked unless the pressures always act together. Not covered here: a stationary tubesheet integral with the shell or channel (the standard sends those to GB/T 4732.3), the minimum thickness rules of clause 8.4.2, the effective thickness rules of 8.4.3 and the allowable tube-joint load of clause 8.4.7, which is an optional input. No published worked example to this clause was found; the verification cases are separate arithmetic with an independent numerical solution of the plate equations."
+        }
+      ],
+      "related": [
+        "mechanical/V-8105",
+        "mechanical/V-8113",
+        "mechanical/V-8111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 19,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 11,
+          "reject": 6
+        }
+      },
+      "keywords": [
+        "floating head tubesheet",
+        "floating-head heat exchanger",
+        "stuffing box tubesheet",
+        "outside packed floating head",
+        "tubesheet thickness",
+        "tubesheet stress",
+        "tube axial stress",
+        "tube buckling",
+        "tube-to-tubesheet joint load",
+        "GB/T 151",
+        "浮头式换热器管板",
+        "填料函式换热器管板",
+        "管板计算",
+        "管板厚度",
+        "换热管轴向应力",
+        "换热管稳定许用压应力",
+        "拉脱力"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8105-floating-gb-floating-head-tubesheet",
+      "guidance": "Use this to check the stationary tubesheet of a floating-head or stuffing-box heat exchanger to GB/T 151: it gives the radial bending stress at the thickness you enter, the thickness that just meets the limit, the tube axial stress for each pressure case against the tensile and buckling limits, and the tube-joint load. The coefficients the standard gives as charts are computed. It is part of the hosted service.",
+      "updated": "2026-12-18T18:26:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "2d89a4987e42a1d6",
+      "featured_case": "V-8105-floating-V1",
+      "featured_cases": [
+        {
+          "id": "V-8105-floating-V1",
+          "title": "Floating-head tubesheet on a 620 mm gasket circle, 300 tubes 19 x 2 at 25 mm, 46 mm thick, 1.6 and 2.5 MPa",
+          "kind": "hand_calculation",
+          "source": "A_t = 0.866 x 300 x 25^2 + 6000 = 168375 mm^2, D_t = 463.01 mm, rho_t = 0.7468; a = 106.81 mm^2, A_l = 83316 mm^2, beta = 0.3846; K_t = 196000 x 300 x 106.81/(5800 x 463.01) = 2338.8 MPa, K = 2.6914. p_d = max(1.6, 2.5) = 2.5 MPa. Computed G_1 = 1.1981, m_1 = -0.1333, G_we = 2.8546. Stress 2.5/(4 x 0.4) x (463.01/46)^2 x G_1 = 189.66 MPa against 220.5 MPa; the limit is met at 42.24 mm, C = 0.5418; with 1/rho_t = 1.339 and an abscissa of 1.84 the standard's chart reads about 0.54 to 0.55. Tube stresses: shell side alone -19.84 MPa, tube side alone 28.50 MPa, both 8.66 MPa. Buckling: i = 6.052 mm, l_cr/i = 99.1 below C_r = 146.6, [sigma]_cr = 180/1.5 x (1 - 99.1/(2 x 146.6)) = 79.43 MPa. G_1, m_1 and G_we come from a separate Runge-Kutta integration of the plate on its tube-bundle foundation, not from the pack's Kelvin functions.",
+          "inputs": {
+            "rear_head": "floating_head",
+            "shell_design_pressure": {
+              "value": 1.6,
+              "unit": "MPa"
+            },
+            "tube_design_pressure": {
+              "value": 2.5,
+              "unit": "MPa"
+            },
+            "pressure_basis": "independent",
+            "gasket_diameter": {
+              "value": 620,
+              "unit": "mm"
+            },
+            "tubesheet_thickness": {
+              "value": 46,
+              "unit": "mm"
+            },
+            "tubesheet_allowable_stress": {
+              "value": 147,
+              "unit": "MPa"
+            },
+            "tubesheet_modulus": {
+              "value": 198000,
+              "unit": "MPa"
+            },
+            "tube_count": {
+              "value": 300,
+              "unit": "1"
+            },
+            "tube_pitch": {
+              "value": 25,
+              "unit": "mm"
+            },
+            "tube_layout": "triangular",
+            "pass_lane_area": {
+              "value": 6000,
+              "unit": "mm^2"
+            },
+            "tube_outside_diameter": {
+              "value": 19,
+              "unit": "mm"
+            },
+            "tube_wall": {
+              "value": 2,
+              "unit": "mm"
+            },
+            "tube_length": {
+              "value": 5800,
+              "unit": "mm"
+            },
+            "tube_modulus": {
+              "value": 196000,
+              "unit": "MPa"
+            },
+            "tube_allowable_stress": {
+              "value": 108,
+              "unit": "MPa"
+            },
+            "tube_yield_strength": {
+              "value": 180,
+              "unit": "MPa"
+            },
+            "buckling_length": {
+              "value": 600,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "design_pressure": {
+                "value": 2.5,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "tubed_diameter": {
+                "value": 463.01372,
+                "unit": "mm",
+                "rel_tol": 2e-06
+              },
+              "tubed_ratio": {
+                "value": 0.74679633,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "area_ratio": {
+                "value": 0.38460919,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "bundle_modulus": {
+                "value": 2338.7525,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "stiffening_factor": {
+                "value": 2.6914032,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "stress_coefficient": {
+                "value": 1.1980747,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "edge_moment_coefficient": {
+                "value": -0.13328426,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "tube_load_factor": {
+                "value": 2.8546214,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "tubesheet_stress": {
+                "value": 189.6601,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "tubesheet_stress_ratio": {
+                "value": 0.86013651,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "required_thickness": {
+                "value": 42.237838,
+                "unit": "mm",
+                "rel_tol": 2e-06
+              },
+              "thickness_coefficient": {
+                "value": 0.5418413,
+                "unit": "1",
+                "rel_tol": 2e-06
+              },
+              "tube_stress_combined": {
+                "value": 8.6594903,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "tube_stress_shell_only": {
+                "value": -19.839094,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "tube_stress_tube_only": {
+                "value": 28.498584,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "buckling_allowable": {
+                "value": 79.42514,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "tube_stress": {
+                "value": 28.498584,
+                "unit": "MPa",
+                "rel_tol": 2e-06
+              },
+              "tube_stress_ratio": {
+                "value": 0.26387578,
+                "unit": "1",
+                "rel_tol": 2e-06
               }
             }
           }
