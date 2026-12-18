@@ -831,6 +831,18 @@ _PLANNED = (
         keywords=('stiffened rectangular vessel', 'reinforced rectangular vessel', 'stiffener spacing', 'stiffened obround vessel', 'reinforced rounded rectangular vessel', 'effective plate width', 'stiffening frame', 'header box', 'GB/T 150.3 annex A', '外加强矩形截面容器', '外加强长圆形截面容器', '外加强带圆角矩形容器', '加强件间距', '矩形容器加强筋', '非圆形截面容器', '有效宽度'),
         related=('mechanical/V-2405',),
     ),
+    PlannedCalculation(
+        id='mechanical/V-2405-stayed',
+        name='Non-circular vessel with stay plates (GB/T 150.3 annex A)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Membrane and total stresses of the side plates and the membrane stress of the stay plates of a rectangular vessel with one or two stay plates or an obround vessel with one stay plate under internal pressure to GB/T 150.3-2024 annex A.6, checked against the limits of clause A.3.'
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex A (vessels of non-circular cross-section), clauses A.3 and A.6 with table A.1',),
+        keywords=('stayed rectangular vessel', 'stay plate', 'stayed obround vessel', 'partition plate vessel', 'multi-compartment rectangular vessel', 'header box with stay', 'GB/T 150.3 annex A', '拉撑加强矩形截面容器', '拉撑板', '单拉撑', '双拉撑', '拉撑加强长圆形截面容器', '非圆形截面容器'),
+        related=('mechanical/V-2405', 'mechanical/V-2405-stiffened'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
