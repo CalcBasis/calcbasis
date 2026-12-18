@@ -26068,9 +26068,9 @@ Related: `mechanical/V-2007`, `mechanical/V-4012`, `mechanical/V-4001`
 
 Tier `cloud` · available on the hosted service, closed-source
 
-Checks a bolted narrow-face flange under internal pressure to GB/T 150.3-2024 clause 9.5: gasket and bolt loads, required bolt area, seating and operating moments, the flange factors computed from the standard's formulas instead of read from charts, hub, radial and tangential stresses against their limits, and the rigidity index. Integral, hubbed loose, loose and lap joint flanges.
+Checks a bolted narrow-face flange under internal or external pressure to GB/T 150.3-2024 clause 9.5: gasket and bolt loads, required bolt area, seating and operating moments, the flange factors computed from the standard's formulas instead of read from charts, hub, radial and tangential stresses against their limits, and the rigidity index. Integral, hubbed loose, loose and lap joint flanges.
 
-When to use: Use this to check a non-standard vessel flange with a narrow gasket to GB/T 150.3: it works out the bolt loads and moments, finds the flange factors without the charts, and compares the hub, radial and tangential stresses and the rigidity index with their limits. It is part of the hosted service.
+When to use: Use this to check a non-standard vessel flange with a narrow gasket to GB/T 150.3: it works out the bolt loads and moments under internal or external pressure, finds the flange factors without the charts, and compares the hub, radial and tangential stresses and the rigidity index with their limits. It is part of the hosted service.
 
 Methods: GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 9.5, tables 9-4 and 9-7, figure 9-8 Pressure Vessel Engineering Ltd., Loads on Flanges (sample flange sheet to ASME VIII-1 Appendix 2)
 

@@ -17028,7 +17028,7 @@
       "group": "vessel-openings",
       "slug": "v-4013-gb-multiple-openings",
       "guidance": "Use this when two or more nozzles sit close together in a vessel shell designed to GB/T 150.3: it tells whether each opening can still be reinforced on its own and, if not, checks the combined reinforcement areas and the spacing rules for the pair. It is part of the hosted service.",
-      "updated": "2026-12-18T06:00:47+00:00",
+      "updated": "2026-12-18T06:06:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17573,7 +17573,7 @@
       "group": "vessel-openings",
       "slug": "v-4014-gb-nozzle-analysis-method",
       "guidance": "Use this for a large radial nozzle in a cylinder that the equal-area method of GB/T 150.3 does not cover: it gives the parameters to read the stress factor charts with, checks the range of the analysis method and compares the two equivalent stresses with their limits. It is part of the hosted service.",
-      "updated": "2026-12-18T06:00:47+00:00",
+      "updated": "2026-12-18T06:06:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17724,10 +17724,10 @@
     {
       "id": "mechanical/V-5001",
       "name": "Narrow-face flange: bolt loads, stresses and rigidity (GB/T 150.3)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
-      "summary": "Checks a bolted narrow-face flange under internal pressure to GB/T 150.3-2024 clause 9.5: gasket and bolt loads, required bolt area, seating and operating moments, the flange factors computed from the standard's formulas instead of read from charts, hub, radial and tangential stresses against their limits, and the rigidity index. Integral, hubbed loose, loose and lap joint flanges.",
+      "summary": "Checks a bolted narrow-face flange under internal or external pressure to GB/T 150.3-2024 clause 9.5: gasket and bolt loads, required bolt area, seating and operating moments, the flange factors computed from the standard's formulas instead of read from charts, hub, radial and tangential stresses against their limits, and the rigidity index. Integral, hubbed loose, loose and lap joint flanges.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -17743,6 +17743,20 @@
           ]
         },
         {
+          "name": "pressure_direction",
+          "description": "internal, or external for a flange under external pressure (vacuum or a jacket); the pressure is entered as a positive value either way.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "internal",
+            "external"
+          ],
+          "default": {
+            "value": "internal",
+            "reason": "internal pressure is the basic case of the clause; say external for an external pressure flange."
+          }
+        },
+        {
           "name": "hub_stress_limit",
           "description": "Integral flanges only, the limit of the hub stress: tapered_hub for weld neck flanges with a tapered hub (min of 1.5 [σ]f and 2.5 [σ]n), optional_or_welded for optional flanges calculated as integral and for the welded integral flange with fillet welds (min of 1.5 [σ]f and 1.5 [σ]n), straight_hub for an integral flange whose hub has the shell thickness (1.5 [σ]f). No default.",
           "kind": "choice",
@@ -17755,7 +17769,7 @@
         },
         {
           "name": "design_pressure",
-          "description": "Design internal pressure pc.",
+          "description": "Design pressure pc, a positive value for internal and for external pressure.",
           "kind": "quantity",
           "required": true,
           "symbol": "p_c",
@@ -18335,6 +18349,10 @@
           "latex": "M_a = W L_G; \\quad M_p = F_D L_D + F_T L_T + F_G L_G; \\quad M_o = \\max\\left(M_a \\frac{[\\sigma]_f^t}{[\\sigma]_f},\\ M_p\\right)"
         },
         {
+          "text": "external pressure: Am = Wa/[σ]b;   Mp = |FD·(LD − LG) + FT·(LT − LG)|",
+          "latex": "\\text{external pressure: } A_m = \\frac{W_a}{[\\sigma]_b}; \\quad M_p = \\left|F_D (L_D - L_G) + F_T (L_T - L_G)\\right|"
+        },
+        {
           "text": "σH = f·Mo/(λ·δ1²·Di);   σR = (1.33·δf·e + 1)·Mo/(λ·δf²·Di);   σT = Y·Mo/(δf²·Di) − Z·σR",
           "latex": "\\sigma_H = \\frac{f M_o}{\\lambda \\delta_1^2 D_i}; \\quad \\sigma_R = \\frac{(1.33\\,\\delta_f e + 1) M_o}{\\lambda \\delta_f^2 D_i}; \\quad \\sigma_T = \\frac{Y M_o}{\\delta_f^2 D_i} - Z \\sigma_R"
         },
@@ -18360,10 +18378,11 @@
         "F, V and f come from the formulas of table 9-7 (F_L and V_L with f = 1 for hubbed loose flanges; 0.908920, 0.550103 and 1 for a straight integral hub); T, U, Y and Z from the formulas of figure 9-8.",
         "Where Di is below 20·δ1, the hub stress uses Di + δ1 (hubbed loose flanges, and integral flanges with f below 1) or Di + δ0 in place of Di, as the clause says.",
         "The rigidity index uses Ma with the modulus at ambient temperature and Mp with the modulus at the design temperature, with K_I = 0.3 for integral and K_L = 0.2 for loose flanges.",
-        "The gasket factors m, y and the basic width b0 are inputs; the standard's gasket tables are not looked up here."
+        "The gasket factors m, y and the basic width b0 are inputs; the standard's gasket tables are not looked up here.",
+        "External pressure (clause 9.5.4): the flange is calculated as for internal pressure with the pressure entered as a positive value, the bolt area follows from gasket seating alone, and the operating moment is that of formula (9-25), taken by its magnitude."
       ],
       "limitations": [
-        "Narrow-face flanges under internal pressure only: no external pressure, reverse flanges, full-face gaskets, shell-end closures or flat-face metal contact.",
+        "Narrow-face flanges only: no reverse flanges, full-face gaskets, shell-end closures or flat-face metal contact. A flange that sees internal and external pressure in service has to pass both, in two runs.",
         "No external forces or moments on the joint.",
         "The shear check of welds and laps (clause 9.5.3.3.3), the minimum radial bolt distances of table 9-3 and whether an optional flange may be calculated as loose are not checked.",
         "Standard flanges to NB/T 47020 to 47023 or HG/T 20592, 20615 and 20623 need no calculation by this clause."
@@ -18374,7 +18393,7 @@
           "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 9.5, tables 9-4 and 9-7, figure 9-8",
           "license_status": "method_cited",
           "publisher": "SAC (Standardization Administration of China)",
-          "note": "Read from the standard: clauses 9.5.1 to 9.5.3 with formulas (9-1) to (9-24), table 9-4, the factor formulas of table 9-7 and the formulas under figure 9-8. Checked: the factor formulas reproduce F_I and V_I of table 9-8 to the five decimals printed at thirteen points, give 0.908920 and 0.550103 for a straight hub, and T, Z, Y, U for K = 1.05 equal table 9-9; F_L, V_L and f were only compared with the curves of figures 9-5 to 9-7 by eye. The standard's text and tables are not reproduced here."
+          "note": "Read from the standard: clauses 9.5.1 to 9.5.4 with formulas (9-1) to (9-25), table 9-4, the factor formulas of table 9-7 and the formulas under figure 9-8. Checked: the factor formulas reproduce F_I and V_I of table 9-8 to the five decimals printed at thirteen points, give 0.908920 and 0.550103 for a straight hub, and T, Z, Y, U for K = 1.05 equal table 9-9; F_L, V_L and f were only compared with the curves of figures 9-5 to 9-7 by eye. The external pressure cases are separate arithmetic only; no published example of one was found. The standard's text and tables are not reproduced here."
         },
         {
           "title": "Pressure Vessel Engineering Ltd., Loads on Flanges (sample flange sheet to ASME VIII-1 Appendix 2)",
@@ -18390,13 +18409,13 @@
         "mechanical/B-14"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 10,
+        "cases": 12,
         "by_kind": {
           "boundary": 1,
-          "hand_calculation": 5,
+          "hand_calculation": 7,
           "published": 1,
           "reject": 3
         }
@@ -18416,13 +18435,24 @@
         "活套法兰",
         "螺栓载荷",
         "法兰力矩",
-        "法兰刚度"
+        "法兰刚度",
+        "外压法兰",
+        "external pressure flange"
       ],
       "group": "vessel-flanges",
       "slug": "v-5001-gb-flange-stress",
-      "guidance": "Use this to check a non-standard vessel flange with a narrow gasket to GB/T 150.3: it works out the bolt loads and moments, finds the flange factors without the charts, and compares the hub, radial and tangential stresses and the rigidity index with their limits. It is part of the hosted service.",
-      "updated": "2026-12-18T05:02:58+00:00",
+      "guidance": "Use this to check a non-standard vessel flange with a narrow gasket to GB/T 150.3: it works out the bolt loads and moments under internal or external pressure, finds the flange factors without the charts, and compares the hub, radial and tangential stresses and the rigidity index with their limits. It is part of the hosted service.",
+      "updated": "2026-12-18T06:25:47+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-18",
+          "kind": "change",
+          "summary": "Adds flanges under external pressure (clause 9.5.4) through the new input pressure_direction. Results for internal pressure are unchanged.",
+          "reason": "Clause 9.5.4 of the standard covers flanges under external pressure with the same method.",
+          "effect_on_results": "None for existing calls: without pressure_direction the pressure is internal.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-18",
@@ -18431,7 +18461,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "c1532cf372d5b49a",
+      "definition_fingerprint": "17d8e3508b547bd1",
       "featured_case": "V-5001-V1",
       "featured_cases": [
         {
