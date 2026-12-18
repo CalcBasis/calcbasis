@@ -667,3 +667,89 @@ def test_built_up_slenderness_biaxial_exponents_and_rod_strength_bounds():
         available_moment="80 kN*m",
     )
     assert combined["utilization"] == pytest.approx(0.5)
+
+
+def test_continuous_beam_equilibrium_and_handbook_coefficients():
+    from calcbasis_mechanical.steel.g3603_continuous_beam_three_moment import analyse
+
+    lengths = [4000.0, 7000.0, 5500.0, 3000.0]
+    loads = [12.0, 5.0, 20.0, 8.0]
+    r = analyse(lengths, loads)
+    assert sum(r["reactions"]) == pytest.approx(sum(w * length for w, length in zip(loads, lengths, strict=True)))
+    assert r["moments"][0] == r["moments"][-1] == 0.0
+    # moment equilibrium of the whole beam about the left end
+    xs = [0.0]
+    for length in lengths:
+        xs.append(xs[-1] + length)
+    load_moment = sum(w * length * (x + length / 2.0) for w, length, x in zip(loads, lengths, xs, strict=False))
+    assert sum(rx * x for rx, x in zip(r["reactions"], xs, strict=True)) == pytest.approx(load_moment)
+    for count, support, span in (
+        (2, 0.125, 0.0703125),
+        (3, 0.100, 0.080),
+        (4, 3.0 / 28.0, 0.0771684),
+        (5, 0.105263, 0.0779086),
+    ):
+        full = _run("G-3602", span_count=str(count), span="5 m", dead_load="8 kN/m")
+        assert full["support_coefficient"] == pytest.approx(support, rel=1e-5)
+        assert full["span_coefficient"] == pytest.approx(span, rel=1e-5)
+        same = _run("G-3603", spans=[{"length": "5 m", "load": "8 kN/m"}] * count)
+        assert same["max_support_moment"] == pytest.approx(full["max_support_moment"])
+        assert same["max_reaction"] == pytest.approx(full["max_reaction"])
+    dead = _run("G-3602", span_count="3", span="5 m", dead_load="8 kN/m")
+    live = _run("G-3602", span_count="3", span="5 m", dead_load="0 kN/m", live_load="8 kN/m")
+    assert live["max_support_moment"] > dead["max_support_moment"]
+    assert live["max_span_moment"] > dead["max_span_moment"]
+
+
+def test_moving_load_matches_a_brute_force_scan():
+    from calcbasis_mechanical.steel.g3604_moving_load_maximum_moment import maximum_moment
+
+    loads = [40.0e3, 160.0e3, 160.0e3, 90.0e3]
+    positions = [0.0, 4300.0, 5500.0, 9800.0]
+    span = 15000.0
+    best = 0.0
+    for step in range(-9800 * 2, 15000 * 2 + 1):
+        origin = step / 2.0
+        on = [(p, origin + x) for p, x in zip(loads, positions, strict=True) if 0.0 <= origin + x <= span]
+        left = sum(p * (span - x) / span for p, x in on)
+        for _, xw in on:
+            moment = left * xw - sum(p * (xw - x) for p, x in on if x < xw)
+            best = max(best, moment)
+    exact, _, on_span = maximum_moment(loads, positions, span)
+    assert exact == pytest.approx(best, rel=1e-6)
+    assert exact >= best - 1e-6
+    assert on_span >= 3
+
+
+def test_torsion_shear_reduction_flange_analogy_and_shear_interaction():
+    from calcbasis_mechanical.steel.g3504_en_torsion_shear import reduction_factor
+    from calcbasis_mechanical.steel.g4103_en_bending_shear_axial import shear_reduction
+
+    tau_y = 355.0 / math.sqrt(3.0)
+    previous = 1.0
+    for tau in (10.0, 50.0, 100.0, 150.0, 200.0):
+        open_section = reduction_factor("i_section", tau, 0.0, tau_y)
+        hollow = reduction_factor("hollow", tau, 0.0, tau_y)
+        assert hollow < open_section < previous
+        assert reduction_factor("channel", tau, 15.0, tau_y) == pytest.approx(open_section - 15.0 / tau_y)
+        previous = open_section
+    assert shear_reduction(0.5) == 0.0
+    assert shear_reduction(0.75) == pytest.approx(0.25)
+    assert shear_reduction(1.0) == pytest.approx(1.0)
+    flange = {
+        "torque": "6 kN*m",
+        "span": "4 m",
+        "depth": "300 mm",
+        "flange_width": "150 mm",
+        "flange_thickness": "10 mm",
+    }
+    midspan = _run("G-3507", load_case="midspan_torque", **flange)
+    uniform = _run("G-3507", load_case="uniform_torque", **flange)
+    cantilever = _run("G-3507", load_case="cantilever_end_torque", **flange)
+    assert uniform["warping_stress"] == pytest.approx(midspan["warping_stress"] / 2.0)
+    assert cantilever["warping_stress"] == pytest.approx(midspan["warping_stress"] * 4.0)
+    assert midspan["warping_stress"] == pytest.approx(6.0e6 / 290.0 * 4000.0 / 4.0 / (10.0 * 150.0**2 / 6.0))
+    shear = _run("G-3608", max_moment="80 kN*m", shear_area="2500 mm**2", shear_modulus="80000 MPa")
+    assert shear["shear_deflection"] == pytest.approx(80.0e6 / (80000.0 * 2500.0))
+    box = _run("G-3210", depth="500 mm", web_spacing="250 mm", yield_strength="235 MPa")
+    assert box["max_unbraced_length"] == pytest.approx(95.0 * 0.25)

@@ -1,0 +1,308 @@
+calculation: mechanical/G-3602
+cases:
+- id: G-3602-V1
+  title: Three 6 m spans, 10 kN/m on all spans
+  kind: published
+  source: 'Handbook coefficients for three equal spans fully loaded: support moment 0.100·w·L² = 36.0 kN·m, end-span
+    moment 0.080·w·L² = 28.8 kN·m, shear 0.600·w·L = 36.0 kN, interior reaction 1.100·w·L = 66.0 kN.'
+  inputs:
+    span_count: '3'
+    span:
+      value: 6
+      unit: m
+    dead_load:
+      value: 10
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      min_reaction:
+        value: 24.0
+        unit: kN
+        rel_tol: 1.0e-05
+      support_coefficient:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_coefficient:
+        value: 0.08
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_support_moment:
+        value: 36.0
+        unit: kN*m
+        rel_tol: 0.001
+      max_span_moment:
+        value: 28.8
+        unit: kN*m
+        rel_tol: 0.001
+      max_shear:
+        value: 36.0
+        unit: kN
+        rel_tol: 0.001
+      max_reaction:
+        value: 66.0
+        unit: kN
+        rel_tol: 0.001
+- id: G-3602-V2
+  title: Three 6 m spans, 10 kN/m live load in its worst patterns
+  kind: published
+  source: 'Handbook coefficients with pattern loading: support moment 0.1167·q·L² = 42.0 kN·m (two adjacent spans
+    loaded), end-span moment 0.1013·q·L² = 36.45 kN·m (alternate spans), shear 0.617·q·L = 37.0 kN, reaction 1.200·q·L
+    = 72.0 kN. An end reaction turns negative when only the middle span is loaded.'
+  inputs:
+    span_count: '3'
+    span:
+      value: 6
+      unit: m
+    dead_load:
+      value: 0
+      unit: kN/m
+    live_load:
+      value: 10
+      unit: kN/m
+  expect:
+    warnings:
+    - uplift_at_support
+    results:
+      min_reaction:
+        value: -6.0
+        unit: kN
+        rel_tol: 1.0e-05
+      support_coefficient:
+        value: 0.116667
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_coefficient:
+        value: 0.10125
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_support_moment:
+        value: 42.0
+        unit: kN*m
+        rel_tol: 0.001
+      max_span_moment:
+        value: 36.45
+        unit: kN*m
+        rel_tol: 0.001
+      max_shear:
+        value: 37.0
+        unit: kN
+        rel_tol: 0.001
+      max_reaction:
+        value: 72.0
+        unit: kN
+        rel_tol: 0.001
+- id: G-3602-V3
+  title: Two 5 m spans, dead 5 and live 10 kN/m
+  kind: hand_calculation
+  source: 'Support: 0.125 x 15 x 25 = 46.88 kN·m. Span, with 15 kN/m on one span and 5 kN/m on the other: M_B =
+    -(15 + 5) x 25/16 = -31.25 kN·m; R_A = 37.5 - 6.25 = 31.25 kN; M = 31.25²/(2 x 15) = 32.55 kN·m. Adding the
+    separate handbook maxima (0.0703 and 0.0957) gives 32.71, slightly high because they occur at different sections.'
+  inputs:
+    span_count: '2'
+    span:
+      value: 5
+      unit: m
+    dead_load:
+      value: 5
+      unit: kN/m
+    live_load:
+      value: 10
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      max_shear:
+        value: 46.875
+        unit: kN
+        rel_tol: 1.0e-05
+      max_reaction:
+        value: 93.75
+        unit: kN
+        rel_tol: 1.0e-05
+      min_reaction:
+        value: 6.25
+        unit: kN
+        rel_tol: 1.0e-05
+      support_coefficient:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_coefficient:
+        value: 0.0868056
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_support_moment:
+        value: 46.88
+        unit: kN*m
+        rel_tol: 0.001
+      max_span_moment:
+        value: 32.55
+        unit: kN*m
+        rel_tol: 0.001
+- id: G-3602-V4
+  title: Five 4 m spans fully loaded with 12 kN/m
+  kind: published
+  source: 'Handbook: first interior support 0.105·w·L² = 20.16 kN·m; end span 0.078·w·L² = 14.98 kN·m; reaction
+    1.132·w·L = 54.3 kN.'
+  inputs:
+    span_count: '5'
+    span:
+      value: 4
+      unit: m
+    dead_load:
+      value: 12
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      max_shear:
+        value: 29.0526
+        unit: kN
+        rel_tol: 1.0e-05
+      min_reaction:
+        value: 18.9474
+        unit: kN
+        rel_tol: 1.0e-05
+      support_coefficient:
+        value: 0.105263
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_coefficient:
+        value: 0.0779086
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_support_moment:
+        value: 20.16
+        unit: kN*m
+        rel_tol: 0.005
+      max_span_moment:
+        value: 14.98
+        unit: kN*m
+        rel_tol: 0.005
+      max_reaction:
+        value: 54.3
+        unit: kN
+        rel_tol: 0.005
+- id: G-3602-V5
+  title: Four 6 m spans with the deflection
+  kind: published
+  source: 'Handbook: 0.107·w·L² = 38.52 kN·m at the first interior support; largest deflection 0.0065·w·L⁴/(E·I)
+    = 0.0065 x 10 x 6000⁴/(210,000 x 8.36e7) = 4.80 mm, in the end span.'
+  inputs:
+    span_count: '4'
+    span:
+      value: 6
+      unit: m
+    dead_load:
+      value: 10
+      unit: kN/m
+    elastic_modulus:
+      value: 210000
+      unit: MPa
+    inertia:
+      value: 83600000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      max_span_moment:
+        value: 27.7806
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_shear:
+        value: 36.4286
+        unit: kN
+        rel_tol: 1.0e-05
+      max_reaction:
+        value: 68.5714
+        unit: kN
+        rel_tol: 1.0e-05
+      min_reaction:
+        value: 23.5714
+        unit: kN
+        rel_tol: 1.0e-05
+      support_coefficient:
+        value: 0.107143
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_coefficient:
+        value: 0.0771684
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_support_moment:
+        value: 38.52
+        unit: kN*m
+        rel_tol: 0.005
+      max_deflection:
+        value: 4.8
+        unit: mm
+        rel_tol: 0.01
+- id: G-3602-B1
+  title: Two spans without live load
+  kind: boundary
+  source: 0.125 x 10 x 36 = 45.0 kN·m; 0.0703 x 360 = 25.31 kN·m; R = 1.25 x 60 = 75 kN.
+  inputs:
+    span_count: '2'
+    span:
+      value: 6
+      unit: m
+    dead_load:
+      value: 10
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      max_span_moment:
+        value: 25.3125
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_shear:
+        value: 37.5
+        unit: kN
+        rel_tol: 1.0e-05
+      min_reaction:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-05
+      support_coefficient:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_coefficient:
+        value: 0.0703125
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_support_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      max_reaction:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: G-3602-R1
+  title: Both loads zero
+  kind: reject
+  inputs:
+    span_count: '2'
+    span:
+      value: 6
+      unit: m
+    dead_load:
+      value: 0
+      unit: kN/m
+  expect_error: invalid_value
+- id: G-3602-R2
+  title: Six spans
+  kind: reject
+  inputs:
+    span_count: '6'
+    span:
+      value: 6
+      unit: m
+    dead_load:
+      value: 10
+      unit: kN/m
+  expect_error: invalid_value

@@ -1,0 +1,278 @@
+calculation: mechanical/G-3603
+cases:
+- id: G-3603-V1
+  title: Two equal 6 m spans with 10 kN/m
+  kind: hand_calculation
+  source: M_B = w·L²/8 = 45.0 kN·m. End reaction 30 - 45/6 = 22.5 kN; span moment 22.5²/(2 x 10) = 25.31 kN·m. Shear
+    at B 37.5 kN; R_B = 75 kN.
+  inputs:
+    spans:
+    - length: 6 m
+      load: 10 kN/m
+    - length: 6 m
+      load: 10 kN/m
+  expect:
+    no_warnings: true
+    results:
+      max_shear:
+        value: 37.5
+        unit: kN
+        rel_tol: 1.0e-05
+      min_reaction:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-05
+      first_support_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_support_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      max_span_moment:
+        value: 25.31
+        unit: kN*m
+        rel_tol: 0.001
+      max_reaction:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: G-3603-V2
+  title: Spans of 6 m and 4 m with 10 kN/m
+  kind: hand_calculation
+  source: 2·M_B·(6 + 4) = -10 x (6³ + 4³)/4 = -700, so M_B = -35.0 kN·m. R_A = 30 - 35/6 = 24.17 kN; span moment
+    24.17²/20 = 29.20 kN·m. Shear left of B 35.83 kN, right of B 20 + 8.75 = 28.75 kN; R_B = 64.58 kN.
+  inputs:
+    spans:
+    - length: 6 m
+      load: 10 kN/m
+    - length: 4 m
+      load: 10 kN/m
+  expect:
+    no_warnings: true
+    results:
+      min_reaction:
+        value: 11.25
+        unit: kN
+        rel_tol: 1.0e-05
+      first_support_moment:
+        value: 35.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_support_moment:
+        value: 35.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      max_span_moment:
+        value: 29.2
+        unit: kN*m
+        rel_tol: 0.001
+      max_shear:
+        value: 35.83
+        unit: kN
+        rel_tol: 0.001
+      max_reaction:
+        value: 64.58
+        unit: kN
+        rel_tol: 0.001
+- id: G-3603-V3
+  title: Three spans 5, 6, 5 m with 10 kN/m
+  kind: hand_calculation
+  source: 'By symmetry M_B = M_C = M: 2·M·(5 + 6) + 6·M = -10 x (125 + 216)/4 = -852.5, so M = -30.45 kN·m.'
+  inputs:
+    spans:
+    - length: 5 m
+      load: 10 kN/m
+    - length: 6 m
+      load: 10 kN/m
+    - length: 5 m
+      load: 10 kN/m
+  expect:
+    no_warnings: true
+    results:
+      max_span_moment:
+        value: 17.8808
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_shear:
+        value: 31.0893
+        unit: kN
+        rel_tol: 1.0e-05
+      max_reaction:
+        value: 61.0893
+        unit: kN
+        rel_tol: 1.0e-05
+      min_reaction:
+        value: 18.9107
+        unit: kN
+        rel_tol: 1.0e-05
+      first_support_moment:
+        value: 30.4464
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_support_moment:
+        value: 30.45
+        unit: kN*m
+        rel_tol: 0.001
+- id: G-3603-V4
+  title: Only the first of two spans loaded
+  kind: hand_calculation
+  source: 'M_B = -10 x 216/(4 x 24) = -22.5 kN·m. The far end reaction is -22.5/6 = -3.75 kN: uplift.'
+  inputs:
+    spans:
+    - length: 6 m
+      load: 10 kN/m
+    - length: 6 m
+      load: 0 kN/m
+  expect:
+    warnings:
+    - uplift_at_support
+    results:
+      max_span_moment:
+        value: 34.4531
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_shear:
+        value: 33.75
+        unit: kN
+        rel_tol: 1.0e-05
+      max_reaction:
+        value: 37.5
+        unit: kN
+        rel_tol: 1.0e-05
+      first_support_moment:
+        value: 22.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_support_moment:
+        value: 22.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      min_reaction:
+        value: -3.75
+        unit: kN
+        rel_tol: 1.0e-06
+- id: G-3603-V5
+  title: Two equal spans with the deflection
+  kind: published
+  source: Handbook coefficient 0.00542·w·L⁴/(E·I) = 0.00542 x 10 x 6000⁴/(210,000 x 8.36e7) = 4.00 mm.
+  inputs:
+    spans:
+    - length: 6 m
+      load: 10 kN/m
+    - length: 6 m
+      load: 10 kN/m
+    elastic_modulus:
+      value: 210000
+      unit: MPa
+    inertia:
+      value: 83600000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      max_support_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_span_moment:
+        value: 25.3125
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_shear:
+        value: 37.5
+        unit: kN
+        rel_tol: 1.0e-05
+      max_reaction:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-05
+      min_reaction:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-05
+      first_support_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_deflection:
+        value: 4.0
+        unit: mm
+        rel_tol: 0.005
+- id: G-3603-B1
+  title: Twelve spans, the most this calculation takes
+  kind: boundary
+  source: Interior spans far from the ends approach the fixed-ended values w·L²/12 = 30 kN·m at supports; the first
+    interior support is higher.
+  inputs:
+    spans:
+    - length: 6 m
+      load: 10 kN/m
+    - length: 6 m
+      load: 10 kN/m
+    - length: 6 m
+      load: 10 kN/m
+    - length: 6 m
+      load: 10 kN/m
+    - length: 6 m
+      load: 10 kN/m
+    - length: 6 m
+      load: 10 kN/m
+    - length: 6 m
+      load: 10 kN/m
+    - length: 6 m
+      load: 10 kN/m
+    - length: 6 m
+      load: 10 kN/m
+    - length: 6 m
+      load: 10 kN/m
+    - length: 6 m
+      load: 10 kN/m
+    - length: 6 m
+      load: 10 kN/m
+  expect:
+    no_warnings: true
+    results:
+      max_support_moment:
+        value: 38.0385
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_span_moment:
+        value: 27.9904
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_shear:
+        value: 36.3397
+        unit: kN
+        rel_tol: 1.0e-05
+      max_reaction:
+        value: 68.0385
+        unit: kN
+        rel_tol: 1.0e-05
+      min_reaction:
+        value: 23.6603
+        unit: kN
+        rel_tol: 1.0e-05
+      first_support_moment:
+        value: 38.0385
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-3603-R1
+  title: A single span
+  kind: reject
+  inputs:
+    spans:
+    - length: 6 m
+      load: 10 kN/m
+  expect_error: out_of_scope
+- id: G-3603-R2
+  title: No load on any span
+  kind: reject
+  inputs:
+    spans:
+    - length: 6 m
+      load: 0 kN/m
+    - length: 6 m
+      load: 0 kN/m
+  expect_error: invalid_value

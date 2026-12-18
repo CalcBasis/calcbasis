@@ -1,0 +1,273 @@
+calculation: mechanical/G-3507
+cases:
+- id: G-3507-V1
+  title: IPE 400, 10 kN·m torque at midspan of 6 m
+  kind: hand_calculation
+  source: h_o = 386.5 mm; F_f = 10,000/386.5 = 25.87 kN; M_f = 25.87 x 6/4 = 38.81 kN·m; flange modulus 13.5 x 180²/6
+    = 72,900 mm³; σ_w = 38.81e6/72,900 = 532.4 MPa. The size of the stress shows why open sections suit torsion
+    poorly.
+  inputs:
+    load_case: midspan_torque
+    torque:
+      value: 10
+      unit: kN*m
+    span:
+      value: 6
+      unit: m
+    depth:
+      value: 400
+      unit: mm
+    flange_width:
+      value: 180
+      unit: mm
+    flange_thickness:
+      value: 13.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      flange_force:
+        value: 25.8732
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 38.8098
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 386.5
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_shear_stress:
+        value: 7.98556
+        unit: MPa
+        rel_tol: 1.0e-05
+      warping_stress:
+        value: 532.4
+        unit: MPa
+        rel_tol: 0.001
+- id: G-3507-V2
+  title: The same torque spread evenly
+  kind: hand_calculation
+  source: M_f = 25.87 x 6/8 = 19.40 kN·m; σ_w = 266.2 MPa.
+  inputs:
+    load_case: uniform_torque
+    torque:
+      value: 10
+      unit: kN*m
+    span:
+      value: 6
+      unit: m
+    depth:
+      value: 400
+      unit: mm
+    flange_width:
+      value: 180
+      unit: mm
+    flange_thickness:
+      value: 13.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      flange_force:
+        value: 25.8732
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 19.4049
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 386.5
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_shear_stress:
+        value: 7.98556
+        unit: MPa
+        rel_tol: 1.0e-05
+      warping_stress:
+        value: 266.2
+        unit: MPa
+        rel_tol: 0.001
+- id: G-3507-V3
+  title: 1.5 m cantilever with 2 kN·m at the end
+  kind: hand_calculation
+  source: F_f = 2000/386.5 = 5.175 kN; M_f = 7.762 kN·m; σ_w = 106.5 MPa.
+  inputs:
+    load_case: cantilever_end_torque
+    torque:
+      value: 2
+      unit: kN*m
+    span:
+      value: 1.5
+      unit: m
+    depth:
+      value: 400
+      unit: mm
+    flange_width:
+      value: 180
+      unit: mm
+    flange_thickness:
+      value: 13.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      flange_force:
+        value: 5.17464
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 7.76197
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 386.5
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_shear_stress:
+        value: 3.19422
+        unit: MPa
+        rel_tol: 1.0e-05
+      warping_stress:
+        value: 106.5
+        unit: MPa
+        rel_tol: 0.001
+- id: G-3507-V4
+  title: Added to a bending stress of 120 MPa
+  kind: hand_calculation
+  source: 106.5 + 120 = 226.5 MPa.
+  inputs:
+    load_case: cantilever_end_torque
+    torque:
+      value: 2
+      unit: kN*m
+    span:
+      value: 1.5
+      unit: m
+    bending_stress:
+      value: 120
+      unit: MPa
+    depth:
+      value: 400
+      unit: mm
+    flange_width:
+      value: 180
+      unit: mm
+    flange_thickness:
+      value: 13.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      warping_stress:
+        value: 106.474
+        unit: MPa
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 5.17464
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 7.76197
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 386.5
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_shear_stress:
+        value: 3.19422
+        unit: MPa
+        rel_tol: 1.0e-05
+      combined_stress:
+        value: 226.5
+        unit: MPa
+        rel_tol: 0.001
+- id: G-3507-B1
+  title: No torque
+  kind: boundary
+  source: All stresses are zero.
+  inputs:
+    load_case: midspan_torque
+    torque:
+      value: 0
+      unit: kN*m
+    span:
+      value: 6
+      unit: m
+    depth:
+      value: 400
+      unit: mm
+    flange_width:
+      value: 180
+      unit: mm
+    flange_thickness:
+      value: 13.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      warping_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      flange_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      flange_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      lever_arm:
+        value: 386.5
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_shear_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: G-3507-R1
+  title: Unknown load case
+  kind: reject
+  inputs:
+    load_case: end_torques
+    torque:
+      value: 10
+      unit: kN*m
+    span:
+      value: 6
+      unit: m
+    depth:
+      value: 400
+      unit: mm
+    flange_width:
+      value: 180
+      unit: mm
+    flange_thickness:
+      value: 13.5
+      unit: mm
+  expect_error: invalid_value
+- id: G-3507-R2
+  title: Flange thicker than the section is deep
+  kind: reject
+  inputs:
+    load_case: midspan_torque
+    torque:
+      value: 10
+      unit: kN*m
+    span:
+      value: 6
+      unit: m
+    depth:
+      value: 10
+      unit: mm
+    flange_width:
+      value: 180
+      unit: mm
+    flange_thickness:
+      value: 13.5
+      unit: mm
+  expect_error: out_of_scope

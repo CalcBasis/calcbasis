@@ -1,0 +1,235 @@
+calculation: mechanical/G-3604
+cases:
+- id: G-3604-V1
+  title: One 100 kN wheel on a 10 m span
+  kind: hand_calculation
+  source: M = P·L/4 = 250 kN·m at midspan; V = 100 kN.
+  inputs:
+    span:
+      value: 10
+      unit: m
+    wheels:
+    - load: 100 kN
+      spacing: 0 m
+  expect:
+    no_warnings: true
+    results:
+      moment_position:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-05
+      wheels_on_span:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_load:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 250.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      max_shear:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: G-3604-V2
+  title: Two 100 kN wheels 2 m apart on 10 m
+  kind: hand_calculation
+  source: 'Two equal wheels: M = P/(2·L)·(L - a/2)² = 100/20 x 9² = 405 kN·m, under a wheel 0.5 m from midspan.
+    V = 100 + 100 x 8/10 = 180 kN.'
+  inputs:
+    span:
+      value: 10
+      unit: m
+    wheels:
+    - load: 100 kN
+      spacing: 0 m
+    - load: 100 kN
+      spacing: 2 m
+  expect:
+    no_warnings: true
+    results:
+      moment_position:
+        value: 4.5
+        unit: m
+        rel_tol: 1.0e-05
+      wheels_on_span:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_load:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 405.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      max_shear:
+        value: 180.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: G-3604-V3
+  title: 'Two wheels 8 m apart: one wheel alone governs'
+  kind: hand_calculation
+  source: 'Both on the span: 100/20 x (10 - 4)² = 180 kN·m, less than one wheel at midspan, 250 kN·m.'
+  inputs:
+    span:
+      value: 10
+      unit: m
+    wheels:
+    - load: 100 kN
+      spacing: 0 m
+    - load: 100 kN
+      spacing: 8 m
+  expect:
+    warnings:
+    - not_all_wheels_on_span
+    results:
+      max_shear:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_position:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-05
+      wheels_on_span:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_load:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 250.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: G-3604-V4
+  title: Three wheels 50, 100, 100 kN at 3 m and 1.5 m on 12 m
+  kind: hand_calculation
+  source: Resultant 250 kN at (100 x 3 + 100 x 4.5)/250 = 3.0 m from the first wheel, which is at the second wheel.
+    With that wheel at midspan the left reaction is 125 kN and M = 125 x 6 - 50 x 3 = 600 kN·m.
+  inputs:
+    span:
+      value: 12
+      unit: m
+    wheels:
+    - load: 50 kN
+      spacing: 0 m
+    - load: 100 kN
+      spacing: 3 m
+    - load: 100 kN
+      spacing: 1.5 m
+  expect:
+    no_warnings: true
+    results:
+      max_shear:
+        value: 218.75
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_position:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-05
+      wheels_on_span:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_load:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 600.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: G-3604-B1
+  title: Wheel spacing equal to the span
+  kind: boundary
+  source: 'Only one wheel can load the span usefully: M = 250 kN·m, and V = 100 kN because the second wheel sits
+    over the other support.'
+  inputs:
+    span:
+      value: 10
+      unit: m
+    wheels:
+    - load: 100 kN
+      spacing: 0 m
+    - load: 100 kN
+      spacing: 10 m
+  expect:
+    warnings:
+    - not_all_wheels_on_span
+    results:
+      moment_position:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-05
+      wheels_on_span:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_load:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 250.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      max_shear:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: G-3604-R1
+  title: Zero spacing in the second row
+  kind: reject
+  inputs:
+    span:
+      value: 10
+      unit: m
+    wheels:
+    - load: 100 kN
+      spacing: 0 m
+    - load: 100 kN
+      spacing: 0 m
+  expect_error: invalid_value
+- id: G-3604-R2
+  title: Thirteen wheels
+  kind: reject
+  inputs:
+    span:
+      value: 30
+      unit: m
+    wheels:
+    - load: 100 kN
+      spacing: 0 m
+    - load: 100 kN
+      spacing: 1 m
+    - load: 100 kN
+      spacing: 1 m
+    - load: 100 kN
+      spacing: 1 m
+    - load: 100 kN
+      spacing: 1 m
+    - load: 100 kN
+      spacing: 1 m
+    - load: 100 kN
+      spacing: 1 m
+    - load: 100 kN
+      spacing: 1 m
+    - load: 100 kN
+      spacing: 1 m
+    - load: 100 kN
+      spacing: 1 m
+    - load: 100 kN
+      spacing: 1 m
+    - load: 100 kN
+      spacing: 1 m
+    - load: 100 kN
+      spacing: 1 m
+  expect_error: out_of_scope

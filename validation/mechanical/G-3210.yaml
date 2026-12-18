@@ -1,0 +1,217 @@
+calculation: mechanical/G-3210
+cases:
+- id: G-3210-V1
+  title: 600 x 300 box beam in Q355, 12 m between lateral supports
+  kind: hand_calculation
+  source: ε_k² = 235/355 = 0.6620; limit 95 x 0.6620 = 62.89; l_1,max = 62.89 x 0.3 = 18.87 m. h/b_0 = 2. l_1/b_0
+    = 40; 40/62.89 = 0.636.
+  inputs:
+    yield_strength:
+      value: 355
+      unit: MPa
+    unbraced_length:
+      value: 12
+      unit: m
+    depth:
+      value: 600
+      unit: mm
+    web_spacing:
+      value: 300
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      depth_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_ratio_limit:
+        value: 62.8873
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_unbraced_length:
+        value: 18.87
+        unit: m
+        rel_tol: 0.001
+      utilization:
+        value: 0.636
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3210-V2
+  title: The same box in Q235
+  kind: hand_calculation
+  source: 'ε_k = 1: l_1,max = 95 x 0.3 = 28.5 m.'
+  inputs:
+    yield_strength:
+      value: 235
+      unit: MPa
+    depth:
+      value: 600
+      unit: mm
+    web_spacing:
+      value: 300
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      depth_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_ratio_limit:
+        value: 95.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_unbraced_length:
+        value: 28.5
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-3210-V3
+  title: 20 m unbraced in Q355
+  kind: hand_calculation
+  source: 'l_1/b_0 = 66.67 > 62.89: the stability has to be calculated.'
+  inputs:
+    yield_strength:
+      value: 355
+      unit: MPa
+    unbraced_length:
+      value: 20
+      unit: m
+    depth:
+      value: 600
+      unit: mm
+    web_spacing:
+      value: 300
+      unit: mm
+  expect:
+    warnings:
+    - stability_check_needed
+    results:
+      max_unbraced_length:
+        value: 18.8662
+        unit: m
+        rel_tol: 1.0e-05
+      depth_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 66.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_ratio_limit:
+        value: 62.8873
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.06
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3210-V4
+  title: Narrow deep box, h/b_0 = 7
+  kind: hand_calculation
+  source: '700/100 = 7 > 6: the clause does not apply.'
+  inputs:
+    depth:
+      value: 700
+      unit: mm
+    web_spacing:
+      value: 100
+      unit: mm
+    yield_strength:
+      value: 235
+      unit: MPa
+  expect:
+    warnings:
+    - depth_ratio_exceeded
+    results:
+      max_unbraced_length:
+        value: 9.5
+        unit: m
+        rel_tol: 1.0e-05
+      length_ratio_limit:
+        value: 95.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_ratio:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3210-B1
+  title: Both conditions exactly met
+  kind: boundary
+  source: 'h/b_0 = 1200/200 = 6 and l_1/b_0 = 19,000/200 = 95 with Q235: still exempt.'
+  inputs:
+    depth:
+      value: 1200
+      unit: mm
+    web_spacing:
+      value: 200
+      unit: mm
+    yield_strength:
+      value: 235
+      unit: MPa
+    unbraced_length:
+      value: 19
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      max_unbraced_length:
+        value: 19.0
+        unit: m
+        rel_tol: 1.0e-05
+      depth_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 95.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_ratio_limit:
+        value: 95.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3210-R1
+  title: Zero web spacing
+  kind: reject
+  inputs:
+    depth:
+      value: 600
+      unit: mm
+    web_spacing:
+      value: 0
+      unit: mm
+    yield_strength:
+      value: 235
+      unit: MPa
+  expect_error: out_of_scope

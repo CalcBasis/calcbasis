@@ -1,0 +1,427 @@
+calculation: mechanical/G-4103
+cases:
+- id: G-4103-V1
+  title: IPE 400 in S355 with V_Ed = 0.8·V_pl,Rd
+  kind: hand_calculation
+  source: ρ = (1.6 - 1)² = 0.36. N_V,Rd = (8450 - 0.36 x 4270) x 355 = 2454 kN. A_w²/(4·t_w) = (373 x 8.6)²/34.4
+    = 299,130 mm³; M_y,V,Rd = (1,307,000 - 107,690) x 355 = 425.8 kN·m. 500/2454 + 150/425.8 = 0.204 + 0.352 = 0.556.
+  inputs:
+    design_axial:
+      value: 500
+      unit: kN
+    design_moment:
+      value: 150
+      unit: kN*m
+    design_shear:
+      value: 400
+      unit: kN
+    shear_resistance:
+      value: 500
+      unit: kN
+    area:
+      value: 8450
+      unit: mm**2
+    shear_area:
+      value: 4270
+      unit: mm**2
+    plastic_modulus:
+      value: 1307000
+      unit: mm**3
+    web_depth:
+      value: 373
+      unit: mm
+    web_thickness:
+      value: 8.6
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      rho:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduced_yield_strength:
+        value: 227.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      axial_term:
+        value: 0.203745
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_term:
+        value: 0.352314
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.556
+        unit: '1'
+        rel_tol: 0.002
+      axial_resistance:
+        value: 2454
+        unit: kN
+        rel_tol: 0.001
+      moment_resistance:
+        value: 425.8
+        unit: kN*m
+        rel_tol: 0.001
+- id: G-4103-V2
+  title: Low shear
+  kind: hand_calculation
+  source: 'V_Ed = 200 kN is not above half of 500 kN: ρ = 0. N_Rd = 8450 x 355 = 2999.75 kN; M_Rd = 463.99 kN·m.
+    500/2999.75 + 150/463.99 = 0.490.'
+  inputs:
+    design_axial:
+      value: 500
+      unit: kN
+    design_moment:
+      value: 150
+      unit: kN*m
+    design_shear:
+      value: 200
+      unit: kN
+    shear_resistance:
+      value: 500
+      unit: kN
+    area:
+      value: 8450
+      unit: mm**2
+    shear_area:
+      value: 4270
+      unit: mm**2
+    plastic_modulus:
+      value: 1307000
+      unit: mm**3
+    web_depth:
+      value: 373
+      unit: mm
+    web_thickness:
+      value: 8.6
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    warnings:
+    - shear_has_no_effect
+    results:
+      rho:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      reduced_yield_strength:
+        value: 355.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 2999.75
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_resistance:
+        value: 463.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_term:
+        value: 0.166681
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_term:
+        value: 0.323286
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.49
+        unit: '1'
+        rel_tol: 0.002
+- id: G-4103-V3
+  title: Overloaded section
+  kind: hand_calculation
+  source: 1500/2454 + 250/425.8 = 0.611 + 0.587 = 1.198.
+  inputs:
+    design_axial:
+      value: 1500
+      unit: kN
+    design_moment:
+      value: 250
+      unit: kN*m
+    design_shear:
+      value: 400
+      unit: kN
+    shear_resistance:
+      value: 500
+      unit: kN
+    area:
+      value: 8450
+      unit: mm**2
+    shear_area:
+      value: 4270
+      unit: mm**2
+    plastic_modulus:
+      value: 1307000
+      unit: mm**3
+    web_depth:
+      value: 373
+      unit: mm
+    web_thickness:
+      value: 8.6
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    warnings:
+    - resistance_exceeded
+    results:
+      rho:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduced_yield_strength:
+        value: 227.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 2454.04
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_resistance:
+        value: 425.757
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_term:
+        value: 0.611236
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_term:
+        value: 0.58719
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.198
+        unit: '1'
+        rel_tol: 0.002
+- id: G-4103-B1
+  title: Shear exactly half the resistance
+  kind: boundary
+  source: ρ stays zero at V_Ed = 0.5·V_pl,Rd.
+  inputs:
+    design_axial:
+      value: 500
+      unit: kN
+    design_moment:
+      value: 150
+      unit: kN*m
+    design_shear:
+      value: 250
+      unit: kN
+    shear_resistance:
+      value: 500
+      unit: kN
+    area:
+      value: 8450
+      unit: mm**2
+    shear_area:
+      value: 4270
+      unit: mm**2
+    plastic_modulus:
+      value: 1307000
+      unit: mm**3
+    web_depth:
+      value: 373
+      unit: mm
+    web_thickness:
+      value: 8.6
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    warnings:
+    - shear_has_no_effect
+    results:
+      utilization:
+        value: 0.489967
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduced_yield_strength:
+        value: 355.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 2999.75
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_resistance:
+        value: 463.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_term:
+        value: 0.166681
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_term:
+        value: 0.323286
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      rho:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4103-B2
+  title: Shear equal to the resistance
+  kind: boundary
+  source: 'ρ = 1: the shear area carries no normal stress. N_V,Rd = (8450 - 4270) x 355 = 1483.9 kN.'
+  inputs:
+    design_axial:
+      value: 500
+      unit: kN
+    design_moment:
+      value: 150
+      unit: kN*m
+    design_shear:
+      value: 500
+      unit: kN
+    shear_resistance:
+      value: 500
+      unit: kN
+    area:
+      value: 8450
+      unit: mm**2
+    shear_area:
+      value: 4270
+      unit: mm**2
+    plastic_modulus:
+      value: 1307000
+      unit: mm**3
+    web_depth:
+      value: 373
+      unit: mm
+    web_thickness:
+      value: 8.6
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.756185
+        unit: '1'
+        rel_tol: 1.0e-05
+      rho:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduced_yield_strength:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      moment_resistance:
+        value: 357.795
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_term:
+        value: 0.33695
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_term:
+        value: 0.419235
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_resistance:
+        value: 1483.9
+        unit: kN
+        rel_tol: 0.001
+- id: G-4103-R1
+  title: Shear above the plastic shear resistance
+  kind: reject
+  inputs:
+    design_axial:
+      value: 500
+      unit: kN
+    design_moment:
+      value: 150
+      unit: kN*m
+    design_shear:
+      value: 600
+      unit: kN
+    shear_resistance:
+      value: 500
+      unit: kN
+    area:
+      value: 8450
+      unit: mm**2
+    shear_area:
+      value: 4270
+      unit: mm**2
+    plastic_modulus:
+      value: 1307000
+      unit: mm**3
+    web_depth:
+      value: 373
+      unit: mm
+    web_thickness:
+      value: 8.6
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect_error: out_of_scope
+- id: G-4103-R2
+  title: Shear area larger than the gross area
+  kind: reject
+  inputs:
+    design_axial:
+      value: 500
+      unit: kN
+    design_moment:
+      value: 150
+      unit: kN*m
+    design_shear:
+      value: 400
+      unit: kN
+    shear_resistance:
+      value: 500
+      unit: kN
+    area:
+      value: 8450
+      unit: mm**2
+    shear_area:
+      value: 9000
+      unit: mm**2
+    plastic_modulus:
+      value: 1307000
+      unit: mm**3
+    web_depth:
+      value: 373
+      unit: mm
+    web_thickness:
+      value: 8.6
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect_error: out_of_scope

@@ -93,6 +93,26 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: {},
     caption: 'Axial force and bending cause normal stress in the wall; shear force and torsion both cause shear stress. The check adds each pair and then combines the two kinds.',
   },
+  'mechanical/G-3107': {
+    figure: 'beam-ltb', title: 'Beam between lateral restraints, seen from above',
+    labels: {},
+    caption: 'A short enough segment between restraints cannot buckle sideways before the cross-section reaches its full bending resistance. The slenderness compares the two.',
+  },
+  'mechanical/G-3210': {
+    figure: 'box-section', title: 'Box beam',
+    labels: { h: 'h' },
+    caption: 'A closed box is very stiff in torsion, so it resists lateral-torsional buckling far better than an I-beam. The limits compare the depth and the unbraced length with the width between the two webs.',
+  },
+  'mechanical/G-3507': {
+    figure: 'i-section', title: 'I-beam under torsion',
+    labels: { h: 'h', b: 'b_f', tf: 't_f' },
+    caption: 'The torque is replaced by two equal and opposite sideways forces, one in each flange. Each flange then bends sideways like a flat bar on edge, which puts the largest stress at the flange tips.',
+  },
+  'mechanical/G-4103': {
+    figure: 'i-section', title: 'I-section under bending, shear and axial force',
+    labels: { tw: 't_w' },
+    caption: 'High shear uses up part of the strength of the web, so less of it is left for the normal stresses from bending and axial force.',
+  },
   'mechanical/G-3401': {
     figure: 'i-section', title: 'I shape with the web in shear',
     labels: { h: 'd', tw: 't_w' },
