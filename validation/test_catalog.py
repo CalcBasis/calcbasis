@@ -503,6 +503,8 @@ def test_published_slugs_never_change():
         "mechanical/G-4108": "g-4108-en-equivalent-moment-factor",
         "mechanical/G-4203": "g-4203-gb-out-of-plane",
         "mechanical/G-4204": "g-4204-gb-equivalent-moment-factors",
+        "mechanical/G-5206": "g-5206-en-transverse-force-resistance",
+        "mechanical/G-5207": "g-5207-en-transverse-force-interaction",
         "mechanical/G-5015": "g-5015-en-flange-induced-buckling",
         "mechanical/G-5102": "g-5102-en-flange-shear-contribution",
         "mechanical/G-5103": "g-5103-en-shear-bending-interaction",
