@@ -474,6 +474,9 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 236},
         {"version": "1.0.1", "date": "2026-12-17", "kind": "verification", "summary": "The GB joint efficiencies were checked against GB/T 150.1-2024 clause 5.5.2.2 and agree. Results are unchanged.", "pr": 248},
     ],
+    "mechanical/V-1008": [
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "pr": 318, "summary": "First release."},
+    ],
     "mechanical/V-1009": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 232},
     ],
