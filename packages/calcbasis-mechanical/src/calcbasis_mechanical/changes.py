@@ -1457,6 +1457,7 @@ CATALOG_CHANGES = {
     'mechanical/V-1110': [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
         {"version": "1.1.0", "date": "2026-12-18", "kind": "change", "summary": "Adds carbon and alloy steel pipes (table C.3), forgings (table C.5) and studs (table C.7) through the new inputs product and thread_diameter. Results for plates are unchanged.", "reason": "The standard also tabulates allowable stresses for pipes, forgings and studs.", "effect_on_results": "None for existing calls: without product the calculation still looks up plate."},
+        {"version": "1.2.0", "date": "2026-12-18", "kind": "change", "summary": "Adds stainless steel pipes (table C.4, seamless and welded), forgings (table C.6) and studs (table C.8). stress_basis now also selects the line of austenitic pipes and forgings.", "reason": "Completes annex C of the standard.", "effect_on_results": "None for existing calls; the stainless codes were refused for these products."},
     ],
     'mechanical/V-8302': [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},

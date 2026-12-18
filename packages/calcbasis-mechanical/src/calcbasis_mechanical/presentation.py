@@ -2114,7 +2114,7 @@ PIPING = {
         "group": "vessel-basics",
         "slug": "v-1110-gb-plate-allowable-stress",
         "guidance": (
-            "Use this to get the allowable stress of a plate grade at the design temperature for a vessel designed to GB/T 150, before any thickness calculation. For austenitic stainless plate say whether the part may deform slightly. It is part of the hosted service."
+            "Use this to get the allowable stress of a plate, pipe, forging or stud at the design temperature for a vessel designed to GB/T 150, before any thickness calculation. For austenitic stainless plate, pipe and forgings say whether the part may deform slightly. It is part of the hosted service."
         ),
     },
     "mechanical/V-8302": {

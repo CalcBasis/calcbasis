@@ -21799,11 +21799,11 @@ Related: `mechanical/V-2006`, `mechanical/V-1304`, `mechanical/V-1102`, `mechani
 
 Tier `cloud` · available on the hosted service, closed-source
 
-Looks up the allowable stress of a pressure vessel steel at the design temperature from GB/T 150.2-2024 annex C: carbon, low-alloy and low-temperature plate by thickness (table C.1), stainless plate by its unified numbering code (table C.2), carbon and alloy steel pipes by pipe standard and wall thickness (table C.3), forgings by nominal thickness (table C.5) and studs by thread diameter (table C.7), with linear interpolation between the listed temperatures, and returns the room-temperature strength values of the row.
+Looks up the allowable stress of a pressure vessel steel at the design temperature from GB/T 150.2-2024 annex C: carbon, low-alloy and low-temperature plate by thickness (table C.1), stainless plate by its unified numbering code (table C.2), pipes by pipe standard and wall thickness (tables C.3 and C.4), forgings by nominal thickness (tables C.5 and C.6) and studs by thread diameter (tables C.7 and C.8), with linear interpolation between the listed temperatures, and returns the room-temperature strength values of the row.
 
-When to use: Use this to get the allowable stress of a plate grade at the design temperature for a vessel designed to GB/T 150, before any thickness calculation. For austenitic stainless plate say whether the part may deform slightly. It is part of the hosted service.
+When to use: Use this to get the allowable stress of a plate, pipe, forging or stud at the design temperature for a vessel designed to GB/T 150, before any thickness calculation. For austenitic stainless plate, pipe and forgings say whether the part may deform slightly. It is part of the hosted service.
 
-Methods: GB/T 150.2-2024, Pressure vessels, Part 2: Materials, annex C, tables C.1, C.2, C.3, C.5 and C.7, and 4.2 (interpolation between temperatures)
+Methods: GB/T 150.2-2024, Pressure vessels, Part 2: Materials, annex C, tables C.1 to C.8, and 4.2 (interpolation between temperatures)
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
