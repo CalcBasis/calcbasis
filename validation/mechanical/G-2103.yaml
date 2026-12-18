@@ -1,0 +1,214 @@
+calculation: mechanical/G-2103
+cases:
+- id: G-2103-V1
+  title: L4x4x1/2 web member of a planar truss, 6 ft long, LRFD
+  kind: hand_calculation
+  source: 'r_x = 1.21 in: L/r_a = 72/1.21 = 59.5 ≤ 80, so L_c/r = 72 + 0.75 x 59.5 = 116.6. F_e = π² x 29,000/116.6²
+    = 21.04 ksi; F_y/F_e = 1.711: F_cr = 0.658^1.711 x 36 = 17.59 ksi. P_n = 17.59 x 3.75 = 66.0 kips; φ_c P_n =
+    59.4 kips.'
+  inputs:
+    truss: planar
+    connected_leg: longer_or_equal
+    slenderness_a: 59.5
+    design_basis: LRFD
+    area:
+      value: 3.75
+      unit: in**2
+    yield_strength:
+      value: 36
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 293.46
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_slenderness:
+        value: 116.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 121.297
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 145.089
+        unit: MPa
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 59.4
+        unit: kip
+        rel_tol: 0.003
+- id: G-2103-V2
+  title: The same angle in a space truss
+  kind: hand_calculation
+  source: 'L/r_a = 59.5 ≤ 75: L_c/r = 60 + 0.8 x 59.5 = 107.6.'
+  inputs:
+    truss: space
+    connected_leg: longer_or_equal
+    slenderness_a: 59.5
+    design_basis: LRFD
+    area:
+      value: 3.75
+      unit: in**2
+    yield_strength:
+      value: 36
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 293.804
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 326.449
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_slenderness:
+        value: 107.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 134.933
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 170.448
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-2103-V3
+  title: Long member, L/r_a = 120, planar
+  kind: hand_calculation
+  source: 'L/r_a > 80: L_c/r = 32 + 1.25 x 120 = 182. F_e = π² x 29,000/182² = 8.64 ksi; F_y/F_e = 4.17 > 2.25,
+    so F_cr = 0.877 x 8.64 = 7.58 ksi.'
+  inputs:
+    truss: planar
+    connected_leg: longer_or_equal
+    slenderness_a: 120
+    design_basis: LRFD
+    area:
+      value: 3.75
+      unit: in**2
+    yield_strength:
+      value: 36
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 113.767
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 126.407
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_slenderness:
+        value: 182.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 52.2485
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 59.5764
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-2103-V4
+  title: Unequal-leg angle connected through its shorter leg
+  kind: hand_calculation
+  source: 'b_l/b_s = 1.5, planar: 72 + 0.75 x 60 = 117, plus 4 x (1.5² - 1) = 5 gives 122. The floor 0.95 x L/r_z
+    = 0.95 x 100 = 95 does not govern.'
+  inputs:
+    truss: planar
+    connected_leg: shorter
+    slenderness_a: 60
+    leg_ratio: 1.5
+    slenderness_z: 100
+    design_basis: LRFD
+    area:
+      value: 3.75
+      unit: in**2
+    yield_strength:
+      value: 36
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 246.869
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 274.299
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_slenderness:
+        value: 122.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 113.377
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 132.586
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-2103-B1
+  title: 'L/r_a exactly 80: both planar formulae give 132'
+  kind: boundary
+  source: 72 + 0.75 x 80 = 132 and 32 + 1.25 x 80 = 132.
+  inputs:
+    truss: planar
+    connected_leg: longer_or_equal
+    slenderness_a: 80
+    design_basis: LRFD
+    area:
+      value: 3.75
+      unit: in**2
+    yield_strength:
+      value: 36
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 215.971
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 239.967
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_slenderness:
+        value: 132.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 99.1867
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 113.258
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-2103-R1
+  title: Effective slenderness above 200
+  kind: reject
+  source: 32 + 1.25 x 140 = 207 > 200.
+  inputs:
+    truss: planar
+    connected_leg: longer_or_equal
+    slenderness_a: 140
+    design_basis: LRFD
+    area:
+      value: 3.75
+      unit: in**2
+    yield_strength:
+      value: 36
+      unit: ksi
+  expect_error: out_of_scope

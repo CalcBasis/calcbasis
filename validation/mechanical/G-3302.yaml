@@ -1,0 +1,97 @@
+calculation: mechanical/G-3302
+cases:
+- id: G-3302-V1
+  title: Triangular moment diagram, ψ = 0
+  kind: hand_calculation
+  source: C_1 = 1.88.
+  inputs:
+    loading: end_moments
+    end_moment_ratio: 0.0
+  expect:
+    no_warnings: true
+    results:
+      c1:
+        value: 1.88
+        unit: '1'
+        rel_tol: 1.0e-05
+      c2:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-3302-V2
+  title: ψ = 0.5
+  kind: hand_calculation
+  source: 1.88 - 0.70 + 0.13 = 1.31.
+  inputs:
+    loading: end_moments
+    end_moment_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      c1:
+        value: 1.31
+        unit: '1'
+        rel_tol: 1.0e-05
+      c2:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-3302-V3
+  title: 'Double curvature, ψ = -1: the cap governs'
+  kind: hand_calculation
+  source: 1.88 + 1.40 + 0.52 = 3.80, capped at 2.70.
+  inputs:
+    loading: end_moments
+    end_moment_ratio: -1.0
+  expect:
+    no_warnings: true
+    results:
+      c1:
+        value: 2.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      c2:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-3302-V4
+  title: Uniform load on a simple span
+  kind: published
+  source: ENV 1993-1-1 table F.1.2 gives C_1 = 1.132 and C_2 = 0.459 for k = 1.0 (quoted from memory, not re-read).
+  inputs:
+    loading: uniform_load_simple
+  expect:
+    no_warnings: true
+    results:
+      c1:
+        value: 1.132
+        unit: '1'
+        rel_tol: 1.0e-05
+      c2:
+        value: 0.459
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3302-B1
+  title: Uniform moment
+  kind: boundary
+  source: 'ψ = 1: 1.88 - 1.40 + 0.52 = 1.00.'
+  inputs:
+    loading: end_moments
+    end_moment_ratio: 1.0
+  expect:
+    no_warnings: true
+    results:
+      c1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      c2:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-3302-R1
+  title: End moments without ψ
+  kind: reject
+  inputs:
+    loading: end_moments
+  expect_error: missing_input

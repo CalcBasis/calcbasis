@@ -93,6 +93,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', t: 't' },
     caption: 'The ratio of outside diameter to design wall thickness decides whether the tube reaches its plastic moment or buckles locally first.',
   },
+  'mechanical/G-2102': {
+    figure: 'column-buckling', title: 'Column in axial compression',
+    labels: {},
+    caption: 'Besides bowing sideways, a column can buckle by twisting about its length, or by bending and twisting together when the shear centre is not at the centroid. This check covers those two modes; flexural buckling is checked separately.',
+  },
+  'mechanical/G-3006': {
+    figure: 'box-section', title: 'Rectangular hollow section in bending',
+    labels: {},
+    caption: 'The compression flange and the webs are checked for local buckling by their width-to-thickness ratios, measured on the flat width between the corner radii.',
+  },
+  'mechanical/G-3402': {
+    figure: 'i-section', title: 'I-shaped girder with a slender web',
+    labels: { h: 'd', tw: 't_w' },
+    caption: 'After a slender web buckles in shear, a diagonal band of tension forms between the transverse stiffeners and carries more load. The flanges and stiffeners anchor that band.',
+  },
   'mechanical/G-2101': {
     figure: 'column-buckling', title: 'Column in axial compression',
     labels: { Le: 'L_c', N: 'P_c' },

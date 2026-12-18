@@ -1,0 +1,108 @@
+calculation: mechanical/G-3208
+cases:
+- id: G-3208-V1
+  title: Doubly symmetric section in Q235, λ_y = 80
+  kind: hand_calculation
+  source: 'ε_k = 1: φ_b = 1.07 - 6400/44,000 = 0.9245.'
+  inputs:
+    section: doubly_symmetric
+    slenderness_y: 80
+    yield_strength:
+      value: 235
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 0.924545
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon_k:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3208-V2
+  title: The same slenderness in Q355
+  kind: hand_calculation
+  source: 'ε_k² = 235/355 = 0.6620: φ_b = 1.07 - 6400/(44,000 x 0.6620) = 0.8503.'
+  inputs:
+    section: doubly_symmetric
+    slenderness_y: 80
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 0.850271
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon_k:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3208-V3
+  title: Singly symmetric I section, α_b = 0.8
+  kind: hand_calculation
+  source: W_1x/((2α_b + 0.1)·A·h) = 1,500,000/(1.7 x 10,000 x 500) = 0.1765. φ_b = 1.07 - 0.1765 x 6400/14,000 =
+    0.9893.
+  inputs:
+    section: singly_symmetric
+    slenderness_y: 80
+    yield_strength:
+      value: 235
+      unit: MPa
+    section_modulus_1x:
+      value: 1500000
+      unit: mm**3
+    area:
+      value: 10000
+      unit: mm**2
+    depth:
+      value: 500
+      unit: mm
+    alpha_b: 0.8
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 0.989328
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon_k:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3208-B1
+  title: 'Stocky member: capped at 1.0'
+  kind: boundary
+  source: 'λ_y = 40: 1.07 - 1600/44,000 = 1.034, capped at 1.0.'
+  inputs:
+    section: doubly_symmetric
+    slenderness_y: 40
+    yield_strength:
+      value: 235
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon_k:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3208-R1
+  title: λ_y above 120·ε_k
+  kind: reject
+  source: In Q355 the limit is 120 x 0.8136 = 97.6.
+  inputs:
+    section: doubly_symmetric
+    slenderness_y: 110
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect_error: out_of_scope

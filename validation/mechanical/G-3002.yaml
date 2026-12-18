@@ -1,0 +1,207 @@
+calculation: mechanical/G-3002
+cases:
+- id: G-3002-V1
+  title: W6x15 in 50 ksi steel, noncompact flange, LRFD
+  kind: hand_calculation
+  source: 'Properties quoted from memory of the Manual: Z_x = 10.8, S_x = 10.0 in³, b_f/2t_f = 11.5, h/t_w = 21.2.
+    λ_pf = 0.38 x sqrt(29,000/50) = 9.15; λ_rf = 24.08. M_p = 540 kip-in; 0.7·F_y·S_x = 350 kip-in. M_n = 540 -
+    190 x (11.5 - 9.15)/(24.08 - 9.15) = 510.1 kip-in = 42.5 kip-ft; φ_b M_n = 38.3 kip-ft.'
+  inputs:
+    fabrication: rolled
+    flange_slenderness: 11.5
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus_x:
+      value: 10.8
+      unit: in**3
+    section_modulus_x:
+      value: 10.0
+      unit: in**3
+    web_slenderness: 21.2
+  expect:
+    warnings:
+    - noncompact_flange
+    results:
+      nominal_strength:
+        value: 57.6355
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 61.0118
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 9.15161
+        unit: '1'
+        rel_tol: 1.0e-05
+      noncompact_limit:
+        value: 24.0832
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.76
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 38.3
+        unit: kip*ft
+        rel_tol: 0.003
+- id: G-3002-V2
+  title: 'Compact flange: the plastic moment'
+  kind: hand_calculation
+  source: 'b_f/2t_f = 8 < 9.15: M_n = M_p = 540 kip-in = 45.0 kip-ft; φ_b M_n = 40.5 kip-ft.'
+  inputs:
+    fabrication: rolled
+    flange_slenderness: 8.0
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus_x:
+      value: 10.8
+      unit: in**3
+    section_modulus_x:
+      value: 10.0
+      unit: in**3
+    web_slenderness: 21.2
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 61.0118
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 61.0118
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 9.15161
+        unit: '1'
+        rel_tol: 1.0e-05
+      noncompact_limit:
+        value: 24.0832
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.76
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 40.5
+        unit: kip*ft
+        rel_tol: 0.001
+- id: G-3002-V3
+  title: Built-up girder with a slender flange
+  kind: hand_calculation
+  source: 'h/t_w = 100: k_c = 4/sqrt(100) = 0.40. λ_rf = 0.95 x sqrt(0.40 x 29,000/35) = 17.30. λ = 20 > λ_rf: M_n
+    = 0.9 x 29,000 x 0.40 x 10.0/20² = 261 kip-in = 21.75 kip-ft; φ_b M_n = 19.6 kip-ft.'
+  inputs:
+    fabrication: built_up
+    flange_slenderness: 20.0
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus_x:
+      value: 10.8
+      unit: in**3
+    section_modulus_x:
+      value: 10.0
+      unit: in**3
+    web_slenderness: 100
+  expect:
+    warnings:
+    - slender_flange
+    results:
+      nominal_strength:
+        value: 29.489
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 61.0118
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 9.15161
+        unit: '1'
+        rel_tol: 1.0e-05
+      noncompact_limit:
+        value: 17.2949
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 19.6
+        unit: kip*ft
+        rel_tol: 0.003
+- id: G-3002-B1
+  title: 'Stocky web: k_c capped at 0.76'
+  kind: boundary
+  source: 'h/t_w = 21.2 gives 4/sqrt(21.2) = 0.869, capped at 0.76. Built-up: λ_rf = 0.95 x sqrt(0.76 x 29,000/35)
+    = 23.84.'
+  inputs:
+    fabrication: built_up
+    flange_slenderness: 11.5
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus_x:
+      value: 10.8
+      unit: in**3
+    section_modulus_x:
+      value: 10.0
+      unit: in**3
+    web_slenderness: 21.2
+  expect:
+    warnings:
+    - noncompact_flange
+    results:
+      available_strength:
+        value: 51.8215
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 57.5795
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 61.0118
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 9.15161
+        unit: '1'
+        rel_tol: 1.0e-05
+      noncompact_limit:
+        value: 23.8394
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.76
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3002-R1
+  title: Unknown fabrication
+  kind: reject
+  inputs:
+    fabrication: cast
+    flange_slenderness: 11.5
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus_x:
+      value: 10.8
+      unit: in**3
+    section_modulus_x:
+      value: 10.0
+      unit: in**3
+    web_slenderness: 21.2
+  expect_error: invalid_value

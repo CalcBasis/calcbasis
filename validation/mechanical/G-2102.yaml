@@ -1,0 +1,235 @@
+calculation: mechanical/G-2102
+cases:
+- id: G-2102-V1
+  title: W14x90 with a torsional unbraced length of 30 ft, LRFD
+  kind: hand_calculation
+  source: 'Section properties quoted from memory of the Manual: A = 26.5 in², J = 4.06 in⁴, C_w = 16,000 in⁶, I_x
+    = 999, I_y = 362 in⁴. F_e = [π² x 29,000 x 16,000/360² + 11,200 x 4.06]/(999 + 362) = (35,336 + 45,472)/1361
+    = 59.37 ksi. F_y/F_e = 0.842: F_cr = 0.658^0.842 x 50 = 35.15 ksi. P_n = 35.15 x 26.5 = 931 kips; φ_c P_n =
+    838 kips.'
+  inputs:
+    length_z:
+      value: 30
+      unit: ft
+    design_basis: LRFD
+    symmetry: doubly_symmetric
+    yield_strength:
+      value: 50
+      unit: ksi
+    area:
+      value: 26.5
+      unit: in**2
+    torsion_constant:
+      value: 4.06
+      unit: in**4
+    warping_constant:
+      value: 16000
+      unit: in**6
+    inertia_x:
+      value: 999
+      unit: in**4
+    inertia_y:
+      value: 362
+      unit: in**4
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 4143.11
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 242.333
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 409.367
+        unit: MPa
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 838
+        unit: kip
+        rel_tol: 0.003
+- id: G-2102-V2
+  title: The same column, ASD
+  kind: hand_calculation
+  source: 931.4/1.67 = 558 kips.
+  inputs:
+    length_z:
+      value: 30
+      unit: ft
+    design_basis: ASD
+    symmetry: doubly_symmetric
+    yield_strength:
+      value: 50
+      unit: ksi
+    area:
+      value: 26.5
+      unit: in**2
+    torsion_constant:
+      value: 4.06
+      unit: in**4
+    warping_constant:
+      value: 16000
+      unit: in**6
+    inertia_x:
+      value: 999
+      unit: in**4
+    inertia_y:
+      value: 362
+      unit: in**4
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 4143.11
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 242.333
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 409.367
+        unit: MPa
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 558
+        unit: kip
+        rel_tol: 0.003
+- id: G-2102-V3
+  title: Tee in flexural-torsional buckling
+  kind: hand_calculation
+  source: F_ez = 11,200 x 0.369/(7.33 x 2.6²) = 83.41 ksi (C_w = 0). F_ey = π² x 29,000/80² = 44.72 ksi. F_e = (128.13/1.7)
+    x [1 - sqrt(1 - 4 x 44.72 x 83.41 x 0.85/128.13²)] = 75.37 x (1 - 0.4770) = 39.42 ksi. F_cr = 0.658^(50/39.42)
+    x 50 = 29.40 ksi; P_n = 215.5 kips; φ_c P_n = 194 kips.
+  inputs:
+    length_z:
+      value: 10
+      unit: ft
+    slenderness_y: 80
+    design_basis: LRFD
+    symmetry: singly_symmetric
+    yield_strength:
+      value: 50
+      unit: ksi
+    area:
+      value: 7.33
+      unit: in**2
+    torsion_constant:
+      value: 0.369
+      unit: in**4
+    warping_constant:
+      value: 0
+      unit: in**6
+    polar_radius:
+      value: 2.6
+      unit: in
+    flexural_constant: 0.85
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 958.759
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 202.739
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 271.803
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_stress:
+        value: 575.059
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress_y:
+        value: 308.345
+        unit: MPa
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 194
+        unit: kip
+        rel_tol: 0.003
+- id: G-2102-B1
+  title: 'H = 1: the shear centre is at the centroid and the two modes uncouple'
+  kind: boundary
+  source: 'With H = 1 the flexural-torsional stress is the smaller of F_ey and F_ez: F_e = F_ey = 44.72 ksi.'
+  inputs:
+    length_z:
+      value: 10
+      unit: ft
+    slenderness_y: 80
+    design_basis: LRFD
+    symmetry: singly_symmetric
+    yield_strength:
+      value: 50
+      unit: ksi
+    area:
+      value: 7.33
+      unit: in**2
+    torsion_constant:
+      value: 0.369
+      unit: in**4
+    warping_constant:
+      value: 0
+      unit: in**6
+    polar_radius:
+      value: 2.6
+      unit: in
+    flexural_constant: 1.0
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 918.913
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1021.01
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 215.904
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_stress:
+        value: 575.059
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress_y:
+        value: 308.345
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_stress:
+        value: 44.72
+        unit: ksi
+        rel_tol: 0.001
+- id: G-2102-R1
+  title: Singly symmetric section without H
+  kind: reject
+  inputs:
+    length_z:
+      value: 10
+      unit: ft
+    slenderness_y: 80
+    design_basis: LRFD
+    symmetry: singly_symmetric
+    yield_strength:
+      value: 50
+      unit: ksi
+    area:
+      value: 7.33
+      unit: in**2
+    torsion_constant:
+      value: 0.369
+      unit: in**4
+    warping_constant:
+      value: 0
+      unit: in**6
+    polar_radius:
+      value: 2.6
+      unit: in
+  expect_error: missing_input
