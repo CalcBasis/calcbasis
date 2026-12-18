@@ -699,6 +699,18 @@ _PLANNED = (
         keywords=('flange design', 'flange stress', 'Waters method', 'bolt load', 'flange rigidity', 'gasket seating', 'GB/T 150.3', '法兰计算', '法兰应力校核', '整体法兰', '松式法兰', '活套法兰', '螺栓载荷', '法兰力矩', '法兰刚度'),
         related=('mechanical/V-2302', 'mechanical/V-1110', 'mechanical/B-14'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-5002',
+        name='Reverse flange and full-face flange (GB/T 150.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Two special vessel flanges to GB/T 150.3-2024. Reverse flanges (clause 9.6), where the ring points inward from the shell: bolt loads, moments, the reverse-flange factors, hub, radial and tangential stresses at the outer and the inner edge, and the rigidity index. Full-face flanges with soft gaskets (clause 9.8): gasket and bolt loads with the balancing reaction outside the bolt circle, required bolt area and required flange thickness.'
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, clauses 9.6 and 9.8',),
+        keywords=('reverse flange', 'full-face flange', 'full face gasket', 'flat face flange soft gasket', 'flange thickness', 'GB/T 150.3', '反向法兰', '宽面法兰', '全平面垫片法兰', '法兰厚度', '法兰应力校核'),
+        related=('mechanical/V-5001', 'mechanical/V-2302', 'mechanical/V-1110'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
