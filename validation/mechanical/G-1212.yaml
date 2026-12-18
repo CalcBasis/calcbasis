@@ -1,0 +1,445 @@
+calculation: mechanical/G-1212
+cases:
+- id: G-1212-V1
+  title: Channel 200 x 75 with 8 mm web and 12 mm flanges, by its centre line
+  kind: hand_calculation
+  source: 'Centre line: flanges 71 mm long and 188 mm apart. The closed-form channel formulas (G-1211-V3) give e
+    = 3 x 71² x 12/(6 x 71 x 12 + 188 x 8) = 27.43 mm behind the web and I_w = 1.0638e10 mm⁶. I_t = (2 x 71 x 12³
+    + 188 x 8³)/3 = 113,877 mm⁴.'
+  inputs:
+    points:
+    - x: 71 mm
+      y: 188 mm
+      thickness: 0 mm
+    - x: 0 mm
+      y: 188 mm
+      thickness: 12 mm
+    - x: 0 mm
+      y: 0 mm
+      thickness: 8 mm
+    - x: 71 mm
+      y: 0 mm
+      thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      shear_centre_y:
+        value: 94.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_x0:
+        value: -46.2865
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y0:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      polar_radius_shear_centre:
+        value: 93.5612
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 3208.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 18.8566
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 94.0
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 19486300.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 1722610.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: 0.0
+        unit: mm**4
+        abs_tol: 1.0e-09
+      max_sectorial_coordinate:
+        value: 4095.59
+        unit: mm**2
+        rel_tol: 1.0e-05
+      shear_centre_x:
+        value: -27.43
+        unit: mm
+        rel_tol: 0.001
+      warping_constant:
+        value: 10638000000.0
+        unit: mm**6
+        rel_tol: 0.001
+      torsion_constant:
+        value: 113877
+        unit: mm**4
+        rel_tol: 1.0e-05
+- id: G-1212-V2
+  title: Z section with the same plates
+  kind: hand_calculation
+  source: By point symmetry the shear centre is at the centroid, mid-height of the web. The closed-form Z formula
+    (G-1211-V4) gives I_w = 1.5221e10 mm⁶.
+  inputs:
+    points:
+    - x: -71 mm
+      y: 188 mm
+      thickness: 0 mm
+    - x: 0 mm
+      y: 188 mm
+      thickness: 12 mm
+    - x: 0 mm
+      y: 0 mm
+      thickness: 8 mm
+    - x: 71 mm
+      y: 0 mm
+      thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      shear_centre_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shear_centre_x0:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shear_centre_y0:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      torsion_constant:
+        value: 113877.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      polar_radius_shear_centre:
+        value: 83.4676
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 3208.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      centroid_y:
+        value: 94.0
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 19486300.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 2863290.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: -5686250.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      max_sectorial_coordinate:
+        value: 4901.48
+        unit: mm**2
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 15221000000.0
+        unit: mm**6
+        rel_tol: 0.001
+      shear_centre_y:
+        value: 94
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-1212-V3
+  title: Lipped channel 100 x 50 x 15 x 2 on its centre line
+  kind: hand_calculation
+  source: 'Centre line 98 deep, 48 wide flanges, 15 mm lips, t = 2 mm: A = 2 x (98 + 2 x 48 + 2 x 15) = 448 mm².
+    x_c = 2 x (2 x 48 x 24 + 2 x 15 x 48)/448 = 16.71 mm from the web. The lips move the shear centre further behind
+    the web than the 18.0 mm of the plain channel (3 x 48²/(6 x 48 + 98)).'
+  inputs:
+    points:
+    - x: 48 mm
+      y: 15 mm
+      thickness: 0 mm
+    - x: 48 mm
+      y: 0 mm
+      thickness: 2 mm
+    - x: 0 mm
+      y: 0 mm
+      thickness: 2 mm
+    - x: 0 mm
+      y: 98 mm
+      thickness: 2 mm
+    - x: 48 mm
+      y: 98 mm
+      thickness: 2 mm
+    - x: 48 mm
+      y: 83 mm
+      thickness: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      shear_centre_x:
+        value: -24.5913
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y:
+        value: 49.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_x0:
+        value: -41.3055
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y0:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      warping_constant:
+        value: 361124000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 597.333
+        unit: mm**4
+        rel_tol: 1.0e-05
+      polar_radius_shear_centre:
+        value: 60.6367
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 49.0
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 722317.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 160539.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: 0.0
+        unit: mm**4
+        abs_tol: 1.0e-09
+      max_sectorial_coordinate:
+        value: 2235.9
+        unit: mm**2
+        rel_tol: 1.0e-05
+      area:
+        value: 448
+        unit: mm**2
+        rel_tol: 1.0e-09
+      centroid_x:
+        value: 16.71
+        unit: mm
+        rel_tol: 0.001
+- id: G-1212-V4
+  title: Angle 100 x 75 x 8 on its centre line
+  kind: hand_calculation
+  source: Legs 96 and 71 mm on the centre line. Every wall passes through the corner, so the shear centre is at
+    the corner and the warping constant is zero. I_t = (96 + 71) x 8³/3 = 28,501 mm⁴.
+  inputs:
+    points:
+    - x: 0 mm
+      y: 96 mm
+      thickness: 0 mm
+    - x: 0 mm
+      y: 0 mm
+      thickness: 8 mm
+    - x: 71 mm
+      y: 0 mm
+      thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      shear_centre_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shear_centre_y:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shear_centre_x0:
+        value: -15.0928
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y0:
+        value: -27.5928
+        unit: mm
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 0.0
+        unit: mm**6
+        abs_tol: 1.0e-09
+      polar_radius_shear_centre:
+        value: 49.8029
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 1336.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 15.0928
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 27.5928
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 1342110.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 650098.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: -556382.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      max_sectorial_coordinate:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      torsion_constant:
+        value: 28501
+        unit: mm**4
+        rel_tol: 0.0001
+- id: G-1212-B1
+  title: Wall as thick as the shortest wall is long
+  kind: boundary
+  source: 'A channel with 10 mm lips of 6 mm plate: 6 > 10/2, so thin-wall theory is flagged as approximate.'
+  inputs:
+    points:
+    - x: 60 mm
+      y: 10 mm
+      thickness: 0 mm
+    - x: 60 mm
+      y: 0 mm
+      thickness: 6 mm
+    - x: 0 mm
+      y: 0 mm
+      thickness: 6 mm
+    - x: 0 mm
+      y: 120 mm
+      thickness: 6 mm
+    - x: 60 mm
+      y: 120 mm
+      thickness: 6 mm
+    - x: 60 mm
+      y: 110 mm
+      thickness: 6 mm
+  expect:
+    warnings:
+    - thick_wall
+    results:
+      shear_centre_x:
+        value: -27.0785
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_x0:
+        value: -45.5401
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y0:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      warping_constant:
+        value: 2138200000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 18720.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      polar_radius_shear_centre:
+        value: 70.7994
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 18.4615
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 3820000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 764308.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: 0.0
+        unit: mm**4
+        abs_tol: 1.0e-09
+      max_sectorial_coordinate:
+        value: 2846.07
+        unit: mm**2
+        rel_tol: 1.0e-05
+      area:
+        value: 1560
+        unit: mm**2
+        rel_tol: 1.0e-09
+- id: G-1212-R1
+  title: Only two points
+  kind: reject
+  inputs:
+    points:
+    - x: 0 mm
+      y: 0 mm
+      thickness: 0 mm
+    - x: 100 mm
+      y: 0 mm
+      thickness: 5 mm
+  expect_error: out_of_scope
+- id: G-1212-R2
+  title: All walls on one line
+  kind: reject
+  inputs:
+    points:
+    - x: 0 mm
+      y: 0 mm
+      thickness: 0 mm
+    - x: 50 mm
+      y: 0 mm
+      thickness: 5 mm
+    - x: 100 mm
+      y: 0 mm
+      thickness: 5 mm
+  expect_error: invalid_value
+- id: G-1212-R3
+  title: Wall with zero thickness
+  kind: reject
+  inputs:
+    points:
+    - x: 0 mm
+      y: 96 mm
+      thickness: 0 mm
+    - x: 0 mm
+      y: 0 mm
+      thickness: 8 mm
+    - x: 71 mm
+      y: 0 mm
+      thickness: 0 mm
+  expect_error: invalid_value

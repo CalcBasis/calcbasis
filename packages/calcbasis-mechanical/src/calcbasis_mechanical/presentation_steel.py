@@ -51,6 +51,12 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "Δy": r"\Delta y",
+    "S·L/(E·I)": r"S L/(E I)",
+    "1/λ": r"1/\lambda",
+    "λ·L": r"\lambda L",
+    "P_cr/P_E": r"P_{cr}/P_E",
+    "k/k_id": r"k/k_{id}",
     "W_x,stem": r"W_{x,stem}",
     "W_x,fl": r"W_{x,fl}",
     "β_x,approx": r"\beta_{x,approx}",
@@ -1848,6 +1854,83 @@ STEEL = {
             r"H = 1 - \frac{y_0^2}{r_0^2}",
             r"I_w = \frac{h_0^2 I_1 I_2}{I_1 + I_2}",
             r"\beta_x \approx 0.9\, h_0 (2\rho - 1)\left[1 - \left(\frac{I_y}{I_x}\right)^2\right]",
+        ],
+    },
+    "mechanical/G-1212": {
+        "group": "steel-sections",
+        "slug": "g-1212-open-section-shear-centre",
+        "featured_case": "G-1212-V3",
+        "guidance": (
+            "Use this for cold-formed and other thin-walled open shapes that have no closed formula: lipped channels, lipped Z sections, hats, sigma profiles. List the points of the wall centre line in order from one free edge to the other, with the thickness of each wall. The shear centre comes back in the same coordinates as the points. Sections with branches, such as I sections and tees, are not covered here."
+        ),
+        "formulas_latex": [
+            r"\omega_{i+1} = \omega_i + x_i y_{i+1} - x_{i+1} y_i",
+            r"x_0 = \frac{I_y I_{\omega y} - I_{xy} I_{\omega x}}{I_x I_y - I_{xy}^2}",
+            r"y_0 = \frac{I_{xy} I_{\omega y} - I_x I_{\omega x}}{I_x I_y - I_{xy}^2}",
+            r"\omega_s = \omega - x_0 y + y_0 x - \bar{\omega}",
+            r"I_w = \int_A \omega_s^2\,dA",
+            r"r_0^2 = x_0^2 + y_0^2 + \frac{I_x + I_y}{A}",
+        ],
+    },
+    "mechanical/G-1217": {
+        "group": "steel-sections",
+        "slug": "g-1217-cover-plated-section",
+        "featured_case": "G-1217-V2",
+        "guidance": (
+            "Use this when strengthening an I beam with flange cover plates. Enter the bare section and one or two plates. A plate on one flange only moves the neutral axis towards it, so the opposite flange gains little: compare the top and bottom moduli. Add the shear force to size the plate welds from the shear flow. Loads already on the beam when the plates are added are carried by the bare section."
+        ),
+        "formulas_latex": [
+            r"y_c = \frac{\sum  A_i y_i}{\sum  A_i}",
+            r"I_x = \sum \left[\frac{b_i h_i^3}{12} + A_i (y_i - y_c)^2\right]",
+            r"W_x = \frac{I_x}{c}",
+            r"q = \frac{V A_p d_p}{I_x}",
+        ],
+    },
+    "mechanical/G-2511": {
+        "group": "steel-columns",
+        "slug": "g-2511-spring-braced-column",
+        "featured_case": "G-2511-V2",
+        "guidance": (
+            "Use this to see what a flexible brace at mid-height is worth: a girt, a tie or a diaphragm that is not rigid. The critical load rises from the Euler load of the full length to four times that value at the ideal stiffness, and no further. The result is an elastic critical load for use in the column check of your standard. To design the brace itself, for stiffness and force, use G-4401 or G-4405."
+        ),
+        "formulas_latex": [
+            r"P_E = \frac{\pi^2 E I}{L^2}",
+            r"k = \frac{2 P_{cr} \alpha}{u - \tan u},\quad \alpha = \sqrt{\frac{P_{cr}}{E I}},\quad u = \frac{\alpha L}{2}",
+            r"k_{id} = \frac{16 P_E}{L}",
+            r"P_{cr} = 4 P_E \quad (k \ge k_{id})",
+            r"K = \sqrt{\frac{P_E}{P_{cr}}}",
+            r"P_{cr} \approx P_E + \frac{3 k L}{16}",
+        ],
+    },
+    "mechanical/G-3609": {
+        "group": "steel-beams",
+        "slug": "g-3609-semi-rigid-end-beam",
+        "featured_case": "G-3609-V1",
+        "guidance": (
+            "Use this when the beam end connections are neither pinned nor rigid, such as end plates and flange cleats. Give the rotational stiffness of the connection in kN·m per radian. The end moment relieves the midspan moment and cuts the deflection sharply even at modest stiffness. Check the end moment against what the connection and the column can take."
+        ),
+        "formulas_latex": [
+            r"\lambda = \frac{S L}{2 E I}",
+            r"M_e = \frac{\lambda}{1 + \lambda}\left(\frac{w L^2}{12} + \frac{P L}{8}\right)",
+            r"M_m = \frac{w L^2}{8} + \frac{P L}{4} - M_e",
+            r"\delta = \frac{5 w L^4}{384 E I} + \frac{P L^3}{48 E I} - \frac{M_e L^2}{8 E I}",
+            r"\theta = \frac{M_e}{S}",
+        ],
+    },
+    "mechanical/G-3610": {
+        "group": "steel-beams",
+        "slug": "g-3610-beam-elastic-foundation",
+        "featured_case": "G-3610-V1",
+        "guidance": (
+            "Use this for a beam continuously supported on soil, grout or an elastic pad and loaded by a concentrated force: a grade beam under a column, a rail under a wheel. The characteristic length 1/λ shows how far the load spreads. The beam must be long, about three characteristic lengths on each side of the load. The subgrade modulus is the governing uncertainty, so try a low and a high value."
+        ),
+        "formulas_latex": [
+            r"\lambda = \left(\frac{k_s b}{4 E I}\right)^{1/4}",
+            r"y = \frac{P \lambda}{2 k_s b}\, e^{-\lambda x}(\cos \lambda x + \sin \lambda x)",
+            r"M = \frac{P}{4 \lambda}\, e^{-\lambda x}(\cos \lambda x - \sin \lambda x)",
+            r"y_{end} = \frac{2 P \lambda}{k_s b}\, e^{-\lambda x} \cos \lambda x",
+            r"M_{end} = -\frac{P}{\lambda}\, e^{-\lambda x} \sin \lambda x",
+            r"p = k_s y",
         ],
     },
 }

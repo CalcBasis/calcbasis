@@ -1,0 +1,265 @@
+calculation: mechanical/G-2511
+cases:
+- id: G-2511-V1
+  title: 'No brace: Euler column'
+  kind: hand_calculation
+  source: P_E = π² x 210,000 x 2.0e7/6000² = 1151.5 kN; K = 1.
+  inputs:
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 2.0e7 mm**4
+    length: 6 m
+    spring_stiffness: 0 N/mm
+  expect:
+    no_warnings: true
+    results:
+      load_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ideal_stiffness:
+        value: 3070.54
+        unit: N/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      euler_load:
+        value: 1151.45
+        unit: kN
+        rel_tol: 1.0e-05
+      approximate_load:
+        value: 1151.45
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_load:
+        value: 1151.5
+        unit: kN
+        rel_tol: 0.0001
+      effective_length_factor:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2511-V2
+  title: Brace of 500 N/mm, about one sixth of the ideal stiffness
+  kind: hand_calculation
+  source: k_id = 16 x 1151.5e3/6000 = 3071 N/mm. The linear approximation gives P_E + 3·k·L/16 = 1151.5 + 3 x 500
+    x 6000/16e3 = 1714.0 kN; the exact buckling condition gives 1753.9 kN, 2.3 % more.
+  inputs:
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 2.0e7 mm**4
+    length: 6 m
+    spring_stiffness: 500 N/mm
+  expect:
+    no_warnings: true
+    results:
+      critical_load:
+        value: 1753.87
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 1.52318
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length_factor:
+        value: 0.810259
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.162838
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 1151.45
+        unit: kN
+        rel_tol: 1.0e-05
+      ideal_stiffness:
+        value: 3070.5
+        unit: N/mm
+        rel_tol: 0.0001
+      approximate_load:
+        value: 1714.0
+        unit: kN
+        rel_tol: 0.0001
+- id: G-2511-V3
+  title: Brace of 2000 N/mm, 65 % of the ideal stiffness
+  kind: hand_calculation
+  source: 'Linear approximation: 1151.5 + 3 x 2000 x 6000/16e3 = 3401.5 kN; exact 3479.1 kN, about three times the
+    Euler load.'
+  inputs:
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 2.0e7 mm**4
+    length: 6 m
+    spring_stiffness: 2000 N/mm
+  expect:
+    no_warnings: true
+    results:
+      critical_load:
+        value: 3479.08
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 3.02147
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length_factor:
+        value: 0.575296
+        unit: '1'
+        rel_tol: 1.0e-05
+      ideal_stiffness:
+        value: 3070.54
+        unit: N/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.65135
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 1151.45
+        unit: kN
+        rel_tol: 1.0e-05
+      approximate_load:
+        value: 3401.5
+        unit: kN
+        rel_tol: 0.0001
+- id: G-2511-V4
+  title: Check of the buckling condition at u = 2.2
+  kind: hand_calculation
+  source: 'Choose u = α·L/2 = 2.2: α = 7.3333e-4 /mm, P = E·I·α² = 2258.7 kN. k = 2·P·α/(u − tan u) = 2 x 2,258,667
+    x 7.3333e-4/(2.2 + 1.3738) = 926.9 N/mm. Entering this stiffness must return P_cr = 2258.7 kN.'
+  inputs:
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 2.0e7 mm**4
+    length: 6 m
+    spring_stiffness: 926.93 N/mm
+  expect:
+    no_warnings: true
+    results:
+      load_ratio:
+        value: 1.96157
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length_factor:
+        value: 0.714
+        unit: '1'
+        rel_tol: 1.0e-05
+      ideal_stiffness:
+        value: 3070.54
+        unit: N/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.301878
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 1151.45
+        unit: kN
+        rel_tol: 1.0e-05
+      approximate_load:
+        value: 2194.25
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_load:
+        value: 2258.7
+        unit: kN
+        rel_tol: 0.0001
+- id: G-2511-B1
+  title: Brace exactly at the ideal stiffness
+  kind: boundary
+  source: 'k = k_id: the column buckles in two half-waves at 4·P_E = 4605.8 kN, K = 0.5.'
+  inputs:
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 2.0e7 mm**4
+    length: 6 m
+    spring_stiffness: 3070.5435914500226 N/mm
+  expect:
+    warnings:
+    - brace_fully_effective
+    results:
+      load_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ideal_stiffness:
+        value: 3070.54
+        unit: N/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 1151.45
+        unit: kN
+        rel_tol: 1.0e-05
+      approximate_load:
+        value: 4605.82
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_load:
+        value: 4605.8
+        unit: kN
+        rel_tol: 0.0001
+      effective_length_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2511-B2
+  title: Brace far stiffer than needed
+  kind: boundary
+  source: More stiffness does not raise the load above 4·P_E = 4605.8 kN.
+  inputs:
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 2.0e7 mm**4
+    length: 6 m
+    spring_stiffness: 50000 N/mm
+  expect:
+    warnings:
+    - brace_fully_effective
+    results:
+      critical_load:
+        value: 4605.82
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_length_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      ideal_stiffness:
+        value: 3070.54
+        unit: N/mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 16.2838
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 1151.45
+        unit: kN
+        rel_tol: 1.0e-05
+      approximate_load:
+        value: 4605.82
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 4
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2511-R1
+  title: Negative spring stiffness
+  kind: reject
+  inputs:
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 2.0e7 mm**4
+    length: 6 m
+    spring_stiffness: -10 N/mm
+  expect_error: out_of_scope
+- id: G-2511-R2
+  title: Zero length
+  kind: reject
+  inputs:
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 2.0e7 mm**4
+    length: 0 m
+    spring_stiffness: 100 N/mm
+  expect_error: out_of_scope

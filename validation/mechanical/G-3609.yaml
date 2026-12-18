@@ -1,0 +1,271 @@
+calculation: mechanical/G-3609
+cases:
+- id: G-3609-V1
+  title: Uniform load 20 kN/m on 6 m with S = 20,000 kN·m/rad
+  kind: hand_calculation
+  source: E·I = 1.68e13 N·mm². λ = 2.0e10 x 6000/(2 x 1.68e13) = 3.571; fixity 3.571/4.571 = 0.781. M_F = 20 x 6²/12
+    = 60 kN·m, so M_e = 46.88 kN·m and M_m = 90 − 46.88 = 43.13 kN·m. δ = 5 x 20 x 6000⁴/(384 x 1.68e13) − 46.88e6
+    x 6000²/(8 x 1.68e13) = 20.09 − 12.56 = 7.53 mm.
+  inputs:
+    span: 6 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 8.0e7 mm**4
+    connection_stiffness: 20000 kN*m
+    uniform_load: 20 kN/m
+  expect:
+    no_warnings: true
+    results:
+      end_rotation:
+        value: 0.134287
+        unit: deg
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 7.14286
+        unit: '1'
+        rel_tol: 1.0e-05
+      fixed_end_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      simple_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      fixity_factor:
+        value: 0.781
+        unit: '1'
+        rel_tol: 0.001
+      end_moment:
+        value: 46.88
+        unit: kN*m
+        rel_tol: 0.001
+      midspan_moment:
+        value: 43.13
+        unit: kN*m
+        rel_tol: 0.001
+      midspan_deflection:
+        value: 7.53
+        unit: mm
+        rel_tol: 0.002
+- id: G-3609-V2
+  title: Point load 80 kN at midspan, same connections
+  kind: hand_calculation
+  source: M_F = 80 x 6/8 = 60 kN·m, M_e = 0.78125 x 60 = 46.88 kN·m; M_m = 120 − 46.88 = 73.13 kN·m. δ = 80e3 x
+    6000³/(48 x 1.68e13) − 12.56 = 21.43 − 12.56 = 8.87 mm.
+  inputs:
+    span: 6 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 8.0e7 mm**4
+    connection_stiffness: 20000 kN*m
+    point_load: 80 kN
+  expect:
+    no_warnings: true
+    results:
+      fixity_factor:
+        value: 0.78125
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_rotation:
+        value: 0.134287
+        unit: deg
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 7.14286
+        unit: '1'
+        rel_tol: 1.0e-05
+      fixed_end_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      simple_moment:
+        value: 120.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 0.414062
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 46.88
+        unit: kN*m
+        rel_tol: 0.001
+      midspan_moment:
+        value: 73.13
+        unit: kN*m
+        rel_tol: 0.001
+      midspan_deflection:
+        value: 8.87
+        unit: mm
+        rel_tol: 0.002
+- id: G-3609-V3
+  title: Both loads together
+  kind: hand_calculation
+  source: 'Superposition of V1 and V2: M_e = 93.75 kN·m, M_m = 116.25 kN·m, δ = 16.41 mm.'
+  inputs:
+    span: 6 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 8.0e7 mm**4
+    connection_stiffness: 20000 kN*m
+    uniform_load: 20 kN/m
+    point_load: 80 kN
+  expect:
+    no_warnings: true
+    results:
+      fixity_factor:
+        value: 0.78125
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_rotation:
+        value: 0.268574
+        unit: deg
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 7.14286
+        unit: '1'
+        rel_tol: 1.0e-05
+      fixed_end_moment:
+        value: 120.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      simple_moment:
+        value: 210.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 0.395161
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 93.75
+        unit: kN*m
+        rel_tol: 0.0001
+      midspan_moment:
+        value: 116.25
+        unit: kN*m
+        rel_tol: 0.0001
+      midspan_deflection:
+        value: 16.41
+        unit: mm
+        rel_tol: 0.002
+- id: G-3609-B1
+  title: 'Pinned ends: zero stiffness'
+  kind: boundary
+  source: 'Simply supported: M_m = 90 kN·m, δ = 5·w·L⁴/(384·E·I) = 20.09 mm, end rotation w·L³/(24·E·I) = 0.010714
+    rad = 0.614°.'
+  inputs:
+    span: 6 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 8.0e7 mm**4
+    connection_stiffness: 0 kN*m
+    uniform_load: 20 kN/m
+  expect:
+    no_warnings: true
+    results:
+      end_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      fixity_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      stiffness_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      fixed_end_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      simple_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      midspan_moment:
+        value: 90
+        unit: kN*m
+        rel_tol: 1.0e-09
+      midspan_deflection:
+        value: 20.09
+        unit: mm
+        rel_tol: 0.001
+      end_rotation:
+        value: 0.614
+        unit: deg
+        rel_tol: 0.001
+- id: G-3609-B2
+  title: Very stiff connections
+  kind: boundary
+  source: 'With S = 1e9 kN·m/rad the beam is fixed-ended: M_e = 60, M_m = 30 kN·m, δ = w·L⁴/(384·E·I) = 4.018 mm.'
+  inputs:
+    span: 6 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 8.0e7 mm**4
+    connection_stiffness: 1000000000.0 kN*m
+    uniform_load: 20 kN/m
+  expect:
+    no_warnings: true
+    results:
+      fixity_factor:
+        value: 0.999994
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_rotation:
+        value: 3.43773e-06
+        unit: deg
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 357143.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      fixed_end_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      simple_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 0.200004
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 60
+        unit: kN*m
+        rel_tol: 0.0001
+      midspan_moment:
+        value: 30
+        unit: kN*m
+        rel_tol: 0.0001
+      midspan_deflection:
+        value: 4.018
+        unit: mm
+        rel_tol: 0.001
+- id: G-3609-R1
+  title: No load
+  kind: reject
+  inputs:
+    span: 6 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 8.0e7 mm**4
+    connection_stiffness: 20000 kN*m
+  expect_error: invalid_value
+- id: G-3609-R2
+  title: Negative stiffness
+  kind: reject
+  inputs:
+    span: 6 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 8.0e7 mm**4
+    connection_stiffness: -5 kN*m
+    uniform_load: 20 kN/m
+  expect_error: out_of_scope
