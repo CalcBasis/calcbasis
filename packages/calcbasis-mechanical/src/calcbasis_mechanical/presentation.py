@@ -2159,6 +2159,20 @@ PIPING = {
             "Use this for the tubesheet drawing of an exchanger to GB/T 151: it gives the tube hole diameter with its deviations for the tube material and bundle grade, and the ligament width to hold after drilling. It is part of the hosted service."
         ),
     },
+    "mechanical/V-3009": {
+        "group": "vessel-external-pressure",
+        "slug": "v-3009-gb-external-pressure-cylinder",
+        "guidance": (
+            "Use this to check a cylinder under vacuum or external pressure to GB/T 150.3 when you do not want to read the A and B charts by hand: give the size, the design length, the material and the temperature. It is part of the hosted service."
+        ),
+    },
+    "mechanical/V-3206": {
+        "group": "vessel-external-pressure",
+        "slug": "v-3206-gb-stiffening-ring",
+        "guidance": (
+            "Use this to size a stiffening ring for external pressure to GB/T 150.3: it gives the moment of inertia the ring and shell section must have, with A read from the material's B chart for you. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",
