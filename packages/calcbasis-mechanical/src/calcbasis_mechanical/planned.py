@@ -855,6 +855,18 @@ _PLANNED = (
         keywords=('U-tube tubesheet', 'tubesheet thickness', 'tubesheet stress', 'U-tube heat exchanger', 'integral tubesheet', 'gasketed tubesheet', 'tubesheet extended as flange', 'tube-to-tubesheet joint load', 'GB/T 151', 'U形管式换热器管板', '管板计算', '管板兼作法兰', '管板厚度', '管板应力', '换热管轴向应力', '拉脱力'),
         related=('mechanical/V-8113', 'mechanical/V-8111', 'mechanical/V-5001'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-8105-floating',
+        name='Floating-head and stuffing-box heat exchanger tubesheet (GB/T 151)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Radial bending stress and required thickness of the stationary tubesheet of a floating-head or outside-packed stuffing-box heat exchanger, the tube axial stress for each pressure case against the tensile and buckling limits, and the tube-joint load to GB/T 151-2026 clause 8.4.5; the coefficients of the standard's charts are computed from the plate-on-tube-bundle model."
+        ),
+        methods=('GB/T 151-2026, Heat exchangers, clause 8.4.5 (tubesheets of floating-head and stuffing-box heat exchangers), with clause 8.3.2 (tube buckling), clause 8.4.8 (tubed-region parameters), table 8-16 and figures 8-11 to 8-13',),
+        keywords=('floating head tubesheet', 'floating-head heat exchanger', 'stuffing box tubesheet', 'outside packed floating head', 'tubesheet thickness', 'tubesheet stress', 'tube axial stress', 'tube buckling', 'tube-to-tubesheet joint load', 'GB/T 151', '浮头式换热器管板', '填料函式换热器管板', '管板计算', '管板厚度', '换热管轴向应力', '换热管稳定许用压应力', '拉脱力'),
+        related=('mechanical/V-8105', 'mechanical/V-8113', 'mechanical/V-8111'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
