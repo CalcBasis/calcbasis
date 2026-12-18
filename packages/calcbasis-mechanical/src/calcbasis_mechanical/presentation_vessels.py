@@ -868,6 +868,14 @@ VESSEL_SYMBOLS = {
     "ℓ_s": r"\ell_s",
     "f_w": r"f_w",
     "k/b": r"k/b",
+    "a_g": r"a_g",
+    "S_d": r"S_d",
+    "S_d/g": r"S_d/g",
+    "T_B": r"T_B",
+    "T_C": r"T_C",
+    "T_D": r"T_D",
+    "F_b": r"F_b",
+    "T_1": r"T_1",
 }
 
 _PMAX = r"t = t_n - c"
@@ -2608,6 +2616,25 @@ VESSELS = {
             r"V = C_s W,\quad W = \sum w_i",
             r"F_x = V\,\frac{w_x h_x^{k}}{\sum w_i h_i^{k}},\quad k = 1 + \frac{T - 0.5}{2}\ (1 \le k \le 2)",
             r"M_0 = \sum F_x h_x",
+        ],
+    },
+    "mechanical/V-6403": {
+        "group": "vessel-supports",
+        "slug": "v-6403-en-spectrum-base-shear",
+        "guidance": (
+            "Use this for the seismic base shear of a vessel, column or structure to Eurocode 8 by the "
+            "lateral force method: it reads the design spectrum at the fundamental period for the ground "
+            "type, spectrum type and behaviour factor, and multiplies by the mass. Get the period from the "
+            "natural period calculation, and take the behaviour factor from the part of Eurocode 8 for the "
+            "structure."
+        ),
+        "formulas_latex": [
+            r"0 \le T \le T_B:\quad S_d = a_g S\left[\dfrac{2}{3} + \dfrac{T}{T_B}\left(\dfrac{2.5}{q} - "
+            r"\dfrac{2}{3}\right)\right]",
+            r"T_B \le T \le T_C:\quad S_d = a_g S\,\dfrac{2.5}{q}",
+            r"T_C \le T \le T_D:\quad S_d = \max\left(a_g S\,\dfrac{2.5}{q}\,\dfrac{T_C}{T},\ \beta a_g\right)",
+            r"T_D \le T:\quad S_d = \max\left(a_g S\,\dfrac{2.5}{q}\,\dfrac{T_C T_D}{T^2},\ \beta a_g\right)",
+            r"F_b = S_d(T_1)\,m\,\lambda",
         ],
     },
     "mechanical/V-6502": {

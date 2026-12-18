@@ -296,6 +296,7 @@ def test_published_slugs_never_change():
         "mechanical/V-6308": "v-6308-tower-top-deflection",
         "mechanical/V-6309": "v-6309-helical-strakes-sizing",
         "mechanical/V-6401": "v-6401-seismic-lateral-force",
+        "mechanical/V-6403": "v-6403-en-spectrum-base-shear",
         "mechanical/V-6502": "v-6502-mass-centre-gravity",
         "mechanical/V-6503": "v-6503-eccentric-attached-loads",
         "mechanical/V-6504": "v-6504-tray-support-beam",

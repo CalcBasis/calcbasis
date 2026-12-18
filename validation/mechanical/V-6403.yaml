@@ -1,0 +1,329 @@
+calculation: mechanical/V-6403
+cases:
+  - id: V-6403-V1
+    title: Column on ground C on the constant acceleration branch
+    kind: hand_calculation
+    source: >-
+      S = 1.15, T_B = 0.2 s, T_C = 0.6 s, T_D = 2.0 s. T_1 lies between T_B and T_C, so S_d = a_g S 2.5/q = 2.0 x 1.15 x 2.5/2. S_d = 2.875 m/s2 (0.2932 g); F_b = S_d m lambda = 230000 N.
+    inputs:
+      ground_acceleration: {value: 2.0, unit: m/s**2}
+      ground_type: C
+      spectrum_type: type_1
+      behaviour_factor: {value: 2.0, unit: "1"}
+      fundamental_period: {value: 0.5, unit: s}
+      mass: {value: 80000.0, unit: kg}
+      mass_correction_factor: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        base_shear: {value: 230000.0, unit: N, rel_tol: 1.0e-7}
+        design_spectral_acceleration: {value: 2.875, unit: m/s**2, rel_tol: 1.0e-7}
+        seismic_coefficient: {value: 0.293168411, unit: "1", rel_tol: 1.0e-7}
+        soil_factor: {value: 1.15, unit: "1", rel_tol: 1.0e-7}
+        period_tb: {value: 0.2, unit: s, rel_tol: 1.0e-7}
+        period_tc: {value: 0.6, unit: s, rel_tol: 1.0e-7}
+        period_td: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+        lateral_force_period_limit: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+  - id: V-6403-V2
+    title: Tall column on the T_C/T branch
+    kind: hand_calculation
+    source: >-
+      S = 1.2, T_B = 0.15 s, T_C = 0.5 s, T_D = 2.0 s. Between T_C and T_D, S_d = a_g S (2.5/q) T_C/T, above the lower bound 0.2 a_g. S_d = 2.0833 m/s2 (0.2124 g); F_b = S_d m lambda = 312500 N.
+    inputs:
+      ground_acceleration: {value: 2.5, unit: m/s**2}
+      ground_type: B
+      spectrum_type: type_1
+      behaviour_factor: {value: 1.5, unit: "1"}
+      fundamental_period: {value: 1.2, unit: s}
+      mass: {value: 150000.0, unit: kg}
+      mass_correction_factor: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        base_shear: {value: 312500.0, unit: N, rel_tol: 1.0e-7}
+        design_spectral_acceleration: {value: 2.08333333, unit: m/s**2, rel_tol: 1.0e-7}
+        seismic_coefficient: {value: 0.212440878, unit: "1", rel_tol: 1.0e-7}
+        soil_factor: {value: 1.2, unit: "1", rel_tol: 1.0e-7}
+        period_tb: {value: 0.15, unit: s, rel_tol: 1.0e-7}
+        period_tc: {value: 0.5, unit: s, rel_tol: 1.0e-7}
+        period_td: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+        lateral_force_period_limit: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+  - id: V-6403-V3
+    title: Stiff vessel below T_B
+    kind: hand_calculation
+    source: >-
+      S = 1.35, T_B = 0.2 s, T_C = 0.8 s, T_D = 2.0 s. Below T_B, S_d = a_g S [2/3 + (T/T_B)(2.5/q - 2/3)] with T/T_B = 0.5. S_d = 3.8813 m/s2 (0.3958 g); F_b = S_d m lambda = 155250 N.
+    inputs:
+      ground_acceleration: {value: 3.0, unit: m/s**2}
+      ground_type: D
+      spectrum_type: type_1
+      behaviour_factor: {value: 2.0, unit: "1"}
+      fundamental_period: {value: 0.1, unit: s}
+      mass: {value: 40000.0, unit: kg}
+      mass_correction_factor: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        base_shear: {value: 155250.0, unit: N, rel_tol: 1.0e-7}
+        design_spectral_acceleration: {value: 3.88125, unit: m/s**2, rel_tol: 1.0e-7}
+        seismic_coefficient: {value: 0.395777355, unit: "1", rel_tol: 1.0e-7}
+        soil_factor: {value: 1.35, unit: "1", rel_tol: 1.0e-7}
+        period_tb: {value: 0.2, unit: s, rel_tol: 1.0e-7}
+        period_tc: {value: 0.8, unit: s, rel_tol: 1.0e-7}
+        period_td: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+        lateral_force_period_limit: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+  - id: V-6403-V4
+    title: Building-type frame with the factor 0.85
+    kind: hand_calculation
+    source: >-
+      S = 1.0, T_B = 0.15 s, T_C = 0.4 s, T_D = 2.0 s. Plateau; lambda = 0.85 for more than two storeys and T_1 below 2 T_C. S_d = 1.25 m/s2 (0.1275 g); F_b = S_d m lambda = 531250 N.
+    inputs:
+      ground_acceleration: {value: 1.5, unit: m/s**2}
+      ground_type: A
+      spectrum_type: type_1
+      behaviour_factor: {value: 3.0, unit: "1"}
+      fundamental_period: {value: 0.3, unit: s}
+      mass: {value: 500000.0, unit: kg}
+      mass_correction_factor: {value: 0.85, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        base_shear: {value: 531250.0, unit: N, rel_tol: 1.0e-7}
+        design_spectral_acceleration: {value: 1.25, unit: m/s**2, rel_tol: 1.0e-7}
+        seismic_coefficient: {value: 0.127464527, unit: "1", rel_tol: 1.0e-7}
+        soil_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-7}
+        period_tb: {value: 0.15, unit: s, rel_tol: 1.0e-7}
+        period_tc: {value: 0.4, unit: s, rel_tol: 1.0e-7}
+        period_td: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+        lateral_force_period_limit: {value: 1.6, unit: s, rel_tol: 1.0e-7}
+  - id: V-6403-V5
+    title: Type 2 spectrum on ground E
+    kind: hand_calculation
+    source: >-
+      S = 1.6, T_B = 0.05 s, T_C = 0.25 s, T_D = 1.2 s. Between T_C and T_D of the type 2 spectrum. S_d = 1.1111 m/s2 (0.1133 g); F_b = S_d m lambda = 66666.7 N.
+    inputs:
+      ground_acceleration: {value: 1.0, unit: m/s**2}
+      ground_type: E
+      spectrum_type: type_2
+      behaviour_factor: {value: 1.5, unit: "1"}
+      fundamental_period: {value: 0.6, unit: s}
+      mass: {value: 60000.0, unit: kg}
+      mass_correction_factor: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        base_shear: {value: 66666.6667, unit: N, rel_tol: 1.0e-7}
+        design_spectral_acceleration: {value: 1.11111111, unit: m/s**2, rel_tol: 1.0e-7}
+        seismic_coefficient: {value: 0.113301801, unit: "1", rel_tol: 1.0e-7}
+        soil_factor: {value: 1.6, unit: "1", rel_tol: 1.0e-7}
+        period_tb: {value: 0.05, unit: s, rel_tol: 1.0e-7}
+        period_tc: {value: 0.25, unit: s, rel_tol: 1.0e-7}
+        period_td: {value: 1.2, unit: s, rel_tol: 1.0e-7}
+        lateral_force_period_limit: {value: 1.0, unit: s, rel_tol: 1.0e-7}
+  - id: V-6403-V6
+    title: Zero period
+    kind: boundary
+    source: >-
+      S = 1.2, T_B = 0.15 s, T_C = 0.5 s, T_D = 2.0 s. At T = 0 the ordinate is (2/3) a_g S whatever q is. S_d = 1.6 m/s2 (0.1632 g); F_b = S_d m lambda = 16000 N.
+    inputs:
+      ground_acceleration: {value: 2.0, unit: m/s**2}
+      ground_type: B
+      spectrum_type: type_1
+      behaviour_factor: {value: 4.0, unit: "1"}
+      fundamental_period: {value: 0.0, unit: s}
+      mass: {value: 10000.0, unit: kg}
+      mass_correction_factor: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        base_shear: {value: 16000.0, unit: N, rel_tol: 1.0e-7}
+        design_spectral_acceleration: {value: 1.6, unit: m/s**2, rel_tol: 1.0e-7}
+        seismic_coefficient: {value: 0.163154594, unit: "1", rel_tol: 1.0e-7}
+        soil_factor: {value: 1.2, unit: "1", rel_tol: 1.0e-7}
+        period_tb: {value: 0.15, unit: s, rel_tol: 1.0e-7}
+        period_tc: {value: 0.5, unit: s, rel_tol: 1.0e-7}
+        period_td: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+        lateral_force_period_limit: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+  - id: V-6403-V7
+    title: Period exactly at T_B
+    kind: boundary
+    source: >-
+      S = 1.15, T_B = 0.2 s, T_C = 0.6 s, T_D = 2.0 s. The first branch meets the plateau a_g S 2.5/q. S_d = 2.875 m/s2 (0.2932 g); F_b = S_d m lambda = 28750 N.
+    inputs:
+      ground_acceleration: {value: 2.0, unit: m/s**2}
+      ground_type: C
+      spectrum_type: type_1
+      behaviour_factor: {value: 2.0, unit: "1"}
+      fundamental_period: {value: 0.2, unit: s}
+      mass: {value: 10000.0, unit: kg}
+      mass_correction_factor: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        base_shear: {value: 28750.0, unit: N, rel_tol: 1.0e-7}
+        design_spectral_acceleration: {value: 2.875, unit: m/s**2, rel_tol: 1.0e-7}
+        seismic_coefficient: {value: 0.293168411, unit: "1", rel_tol: 1.0e-7}
+        soil_factor: {value: 1.15, unit: "1", rel_tol: 1.0e-7}
+        period_tb: {value: 0.2, unit: s, rel_tol: 1.0e-7}
+        period_tc: {value: 0.6, unit: s, rel_tol: 1.0e-7}
+        period_td: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+        lateral_force_period_limit: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+  - id: V-6403-V8
+    title: Period exactly at T_C
+    kind: boundary
+    source: >-
+      S = 1.15, T_B = 0.2 s, T_C = 0.6 s, T_D = 2.0 s. End of the plateau. S_d = 2.875 m/s2 (0.2932 g); F_b = S_d m lambda = 28750 N.
+    inputs:
+      ground_acceleration: {value: 2.0, unit: m/s**2}
+      ground_type: C
+      spectrum_type: type_1
+      behaviour_factor: {value: 2.0, unit: "1"}
+      fundamental_period: {value: 0.6, unit: s}
+      mass: {value: 10000.0, unit: kg}
+      mass_correction_factor: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        base_shear: {value: 28750.0, unit: N, rel_tol: 1.0e-7}
+        design_spectral_acceleration: {value: 2.875, unit: m/s**2, rel_tol: 1.0e-7}
+        seismic_coefficient: {value: 0.293168411, unit: "1", rel_tol: 1.0e-7}
+        soil_factor: {value: 1.15, unit: "1", rel_tol: 1.0e-7}
+        period_tb: {value: 0.2, unit: s, rel_tol: 1.0e-7}
+        period_tc: {value: 0.6, unit: s, rel_tol: 1.0e-7}
+        period_td: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+        lateral_force_period_limit: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+  - id: V-6403-V9
+    title: Period exactly at T_D, also the limit of the lateral force method
+    kind: boundary
+    source: >-
+      S = 1.35, T_B = 0.2 s, T_C = 0.8 s, T_D = 2.0 s. S_d = a_g S (2.5/q) T_C/T_D; T_1 equals min(4 T_C, 2.0 s), so no warning. S_d = 3.6 m/s2 (0.3671 g); F_b = S_d m lambda = 36000 N.
+    inputs:
+      ground_acceleration: {value: 4.0, unit: m/s**2}
+      ground_type: D
+      spectrum_type: type_1
+      behaviour_factor: {value: 1.5, unit: "1"}
+      fundamental_period: {value: 2.0, unit: s}
+      mass: {value: 10000.0, unit: kg}
+      mass_correction_factor: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        base_shear: {value: 36000.0, unit: N, rel_tol: 1.0e-7}
+        design_spectral_acceleration: {value: 3.6, unit: m/s**2, rel_tol: 1.0e-7}
+        seismic_coefficient: {value: 0.367097837, unit: "1", rel_tol: 1.0e-7}
+        soil_factor: {value: 1.35, unit: "1", rel_tol: 1.0e-7}
+        period_tb: {value: 0.2, unit: s, rel_tol: 1.0e-7}
+        period_tc: {value: 0.8, unit: s, rel_tol: 1.0e-7}
+        period_td: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+        lateral_force_period_limit: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+  - id: V-6403-V10
+    title: Long period beyond T_D
+    kind: boundary
+    source: >-
+      S = 1.35, T_B = 0.2 s, T_C = 0.8 s, T_D = 2.0 s. S_d = a_g S (2.5/q) T_C T_D/T^2, still above 0.2 a_g; T_1 is above the limit of expression (4.4). S_d = 1.728 m/s2 (0.1762 g); F_b = S_d m lambda = 345600 N.
+    inputs:
+      ground_acceleration: {value: 3.0, unit: m/s**2}
+      ground_type: D
+      spectrum_type: type_1
+      behaviour_factor: {value: 1.5, unit: "1"}
+      fundamental_period: {value: 2.5, unit: s}
+      mass: {value: 200000.0, unit: kg}
+      mass_correction_factor: {value: 1.0, unit: "1"}
+    expect:
+      warnings: [period_above_lateral_force_limit]
+      results:
+        base_shear: {value: 345600.0, unit: N, rel_tol: 1.0e-7}
+        design_spectral_acceleration: {value: 1.728, unit: m/s**2, rel_tol: 1.0e-7}
+        seismic_coefficient: {value: 0.176206962, unit: "1", rel_tol: 1.0e-7}
+        soil_factor: {value: 1.35, unit: "1", rel_tol: 1.0e-7}
+        period_tb: {value: 0.2, unit: s, rel_tol: 1.0e-7}
+        period_tc: {value: 0.8, unit: s, rel_tol: 1.0e-7}
+        period_td: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+        lateral_force_period_limit: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+  - id: V-6403-V11
+    title: Lower bound governs
+    kind: boundary
+    source: >-
+      S = 1.0, T_B = 0.15 s, T_C = 0.4 s, T_D = 2.0 s. a_g S (2.5/q) T_C/T is below 0.2 a_g, so S_d = 0.2 a_g. S_d = 0.4 m/s2 (0.0408 g); F_b = S_d m lambda = 40000 N.
+    inputs:
+      ground_acceleration: {value: 2.0, unit: m/s**2}
+      ground_type: A
+      spectrum_type: type_1
+      behaviour_factor: {value: 4.0, unit: "1"}
+      fundamental_period: {value: 1.5, unit: s}
+      mass: {value: 100000.0, unit: kg}
+      mass_correction_factor: {value: 1.0, unit: "1"}
+    expect:
+      warnings: [lower_bound_governs]
+      results:
+        base_shear: {value: 40000.0, unit: N, rel_tol: 1.0e-7}
+        design_spectral_acceleration: {value: 0.4, unit: m/s**2, rel_tol: 1.0e-7}
+        seismic_coefficient: {value: 0.0407886485, unit: "1", rel_tol: 1.0e-7}
+        soil_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-7}
+        period_tb: {value: 0.15, unit: s, rel_tol: 1.0e-7}
+        period_tc: {value: 0.4, unit: s, rel_tol: 1.0e-7}
+        period_td: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+        lateral_force_period_limit: {value: 1.6, unit: s, rel_tol: 1.0e-7}
+  - id: V-6403-V12
+    title: Lower bound set to zero by a National Annex choice
+    kind: boundary
+    source: >-
+      S = 1.0, T_B = 0.15 s, T_C = 0.4 s, T_D = 2.0 s. With beta = 0 the same inputs give the unbounded branch. S_d = 0.33333 m/s2 (0.0340 g); F_b = S_d m lambda = 33333.3 N.
+    inputs:
+      ground_acceleration: {value: 2.0, unit: m/s**2}
+      ground_type: A
+      spectrum_type: type_1
+      behaviour_factor: {value: 4.0, unit: "1"}
+      fundamental_period: {value: 1.5, unit: s}
+      mass: {value: 100000.0, unit: kg}
+      mass_correction_factor: {value: 1.0, unit: "1"}
+      lower_bound_factor: {value: 0.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        base_shear: {value: 33333.3333, unit: N, rel_tol: 1.0e-7}
+        design_spectral_acceleration: {value: 0.333333333, unit: m/s**2, rel_tol: 1.0e-7}
+        seismic_coefficient: {value: 0.0339905404, unit: "1", rel_tol: 1.0e-7}
+        soil_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-7}
+        period_tb: {value: 0.15, unit: s, rel_tol: 1.0e-7}
+        period_tc: {value: 0.4, unit: s, rel_tol: 1.0e-7}
+        period_td: {value: 2.0, unit: s, rel_tol: 1.0e-7}
+        lateral_force_period_limit: {value: 1.6, unit: s, rel_tol: 1.0e-7}
+  - id: V-6403-V13
+    title: Type 2 spectrum beyond its lateral force limit
+    kind: boundary
+    source: >-
+      S = 1.5, T_B = 0.1 s, T_C = 0.25 s, T_D = 1.2 s. min(4 T_C, 2.0) = 1.0 s; T_1 = 1.1 s is above it and below T_D. S_d = 0.68182 m/s2 (0.0695 g); F_b = S_d m lambda = 20454.5 N.
+    inputs:
+      ground_acceleration: {value: 1.2, unit: m/s**2}
+      ground_type: C
+      spectrum_type: type_2
+      behaviour_factor: {value: 1.5, unit: "1"}
+      fundamental_period: {value: 1.1, unit: s}
+      mass: {value: 30000.0, unit: kg}
+      mass_correction_factor: {value: 1.0, unit: "1"}
+    expect:
+      warnings: [period_above_lateral_force_limit]
+      results:
+        base_shear: {value: 20454.5455, unit: N, rel_tol: 1.0e-7}
+        design_spectral_acceleration: {value: 0.681818182, unit: m/s**2, rel_tol: 1.0e-7}
+        seismic_coefficient: {value: 0.0695261054, unit: "1", rel_tol: 1.0e-7}
+        soil_factor: {value: 1.5, unit: "1", rel_tol: 1.0e-7}
+        period_tb: {value: 0.1, unit: s, rel_tol: 1.0e-7}
+        period_tc: {value: 0.25, unit: s, rel_tol: 1.0e-7}
+        period_td: {value: 1.2, unit: s, rel_tol: 1.0e-7}
+        lateral_force_period_limit: {value: 1.0, unit: s, rel_tol: 1.0e-7}
+  - id: V-6403-X1
+    title: Correction factor above 1
+    kind: reject
+    source: >-
+      The standard gives 0.85 or 1.0 for the correction factor.
+    inputs:
+      ground_acceleration: {value: 2.0, unit: m/s**2}
+      ground_type: C
+      spectrum_type: type_1
+      behaviour_factor: {value: 2.0, unit: "1"}
+      fundamental_period: {value: 0.5, unit: s}
+      mass: {value: 80000.0, unit: kg}
+      mass_correction_factor: {value: 1.2, unit: "1"}
+    expect_error: out_of_scope
