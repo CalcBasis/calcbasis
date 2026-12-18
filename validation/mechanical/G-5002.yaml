@@ -1,0 +1,229 @@
+calculation: mechanical/G-5002
+cases:
+- id: G-5002-V1
+  title: Web 1200 x 10 mm without intermediate stiffeners
+  kind: hand_calculation
+  source: 'k_τ = 5.34. π²·E/(12·(1 − ν²))·(t/d)² = 13.18 MPa: τ_cr = 70.4 MPa, V_cr = 845 kN.'
+  inputs:
+    depth: 1200 mm
+    thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    edges: simply_supported
+  expect:
+    no_warnings: true
+    results:
+      depth_to_thickness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-09
+      critical_shear_stress:
+        value: 70.4
+        unit: MPa
+        rel_tol: 0.001
+      critical_shear_force:
+        value: 845
+        unit: kN
+        rel_tol: 0.001
+- id: G-5002-V2
+  title: Stiffeners at 1800 mm (a/d = 1.5), yield 355 MPa
+  kind: hand_calculation
+  source: k_τ = 5.34 + 4/1.5² = 7.118. τ_cr = 93.8 MPa. λ_w = √(355/(√3 x 93.8)) = 1.478.
+  inputs:
+    depth: 1200 mm
+    thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    edges: simply_supported
+    length: 1800 mm
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_shear_force:
+        value: 1125.8
+        unit: kN
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_to_thickness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 7.118
+        unit: '1'
+        rel_tol: 0.0001
+      critical_shear_stress:
+        value: 93.8
+        unit: MPa
+        rel_tol: 0.001
+      shear_slenderness:
+        value: 1.478
+        unit: '1'
+        rel_tol: 0.001
+- id: G-5002-V3
+  title: Closely spaced stiffeners at 600 mm (a/d = 0.5)
+  kind: hand_calculation
+  source: k_τ = 4 + 5.34/0.5² = 25.36 referred to the depth.
+  inputs:
+    depth: 1200 mm
+    thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    edges: simply_supported
+    length: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_shear_stress:
+        value: 334.259
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_shear_force:
+        value: 4011.11
+        unit: kN
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_to_thickness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 25.36
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5002-V4
+  title: Clamped edges, a/d = 1.5
+  kind: published
+  source: 'Clamped plate: k_τ = 8.98 + 5.60/1.5² = 11.47.'
+  inputs:
+    depth: 1200 mm
+    thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    edges: clamped
+    length: 1800 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_shear_stress:
+        value: 151.166
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_shear_force:
+        value: 1814.0
+        unit: kN
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_to_thickness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 11.47
+        unit: '1'
+        rel_tol: 0.001
+- id: G-5002-B1
+  title: Square panel
+  kind: boundary
+  source: 'a/d = 1: both expressions give k_τ = 9.34.'
+  inputs:
+    depth: 1200 mm
+    thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    edges: simply_supported
+    length: 1200 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_shear_stress:
+        value: 123.106
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_shear_force:
+        value: 1477.28
+        unit: kN
+        rel_tol: 1.0e-05
+      depth_to_thickness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 9.34
+        unit: '1'
+        rel_tol: 1.0e-09
+      aspect_ratio:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5002-B2
+  title: Stocky web that yields first
+  kind: boundary
+  source: '1200 x 30 mm: τ_cr is nine times that of V1, about 633 MPa, above f_y/√3 = 205 MPa.'
+  inputs:
+    depth: 1200 mm
+    thickness: 30 mm
+    elastic_modulus: 210000 MPa
+    edges: simply_supported
+    yield_strength: 355 MPa
+  expect:
+    warnings:
+    - yields_before_buckling
+    results:
+      shear_buckling_factor:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_shear_force:
+        value: 22804.5
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 0.56882
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_to_thickness:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_shear_stress:
+        value: 633
+        unit: MPa
+        rel_tol: 0.001
+- id: G-5002-R1
+  title: Zero thickness
+  kind: reject
+  inputs:
+    depth: 1200 mm
+    thickness: 0 mm
+    elastic_modulus: 210000 MPa
+    edges: simply_supported
+  expect_error: out_of_scope
+- id: G-5002-R2
+  title: Unknown edge condition
+  kind: reject
+  inputs:
+    depth: 1200 mm
+    thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    edges: free
+  expect_error: invalid_value
+- id: G-5002-R3
+  title: Poisson's ratio above 0.5
+  kind: reject
+  inputs:
+    depth: 1200 mm
+    thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    edges: simply_supported
+    poisson_ratio: 0.6
+  expect_error: out_of_scope

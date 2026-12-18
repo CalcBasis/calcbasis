@@ -1398,3 +1398,34 @@ def test_cable_profiles_state_change_and_storey_drift():
         top_connection="rigid",
     )
     assert drift["storey_drift"] == pytest.approx(bent["displacement"], rel=1e-6)
+
+
+def test_plate_buckling_factors_and_interaction():
+    plate = {"width": "800 mm", "thickness": "8 mm", "elastic_modulus": "200000 MPa", "edges": "simply_supported"}
+    # the garland curve: k never falls below 4 and returns to 4 at whole aspect ratios
+    for ratio in (0.6, 1.0, 1.4142, 2.0, 2.4495, 3.0, 5.5):
+        k = _run("G-5001", length=f"{800 * ratio} mm", **plate)["buckling_factor"]
+        assert k >= 4.0 - 1e-12
+        if float(ratio).is_integer():
+            assert k == pytest.approx(4.0)
+    # transition between one and two half-waves at a/b = sqrt(2): k = 4.5
+    assert _run("G-5001", length=f"{800 * math.sqrt(2)} mm", **plate)["buckling_factor"] == pytest.approx(4.5)
+
+    # the stress-gradient expressions join up at psi = 1, 0 and -1
+    def k_at(psi):
+        return _run("G-5001", stress_ratio=psi, **plate)["buckling_factor"]
+
+    assert k_at(0.9999) == pytest.approx(4.0, rel=1e-3)
+    assert k_at(1e-6) == pytest.approx(k_at(0.0), rel=1e-4)
+    assert k_at(-0.9999) == pytest.approx(k_at(-1.0), rel=3e-3)
+    # shear: the two aspect-ratio branches are the same panel turned through 90 degrees
+    web = {"thickness": "8 mm", "elastic_modulus": "200000 MPa", "edges": "simply_supported"}
+    tall = _run("G-5002", depth="1500 mm", length="600 mm", **web)["critical_shear_stress"]
+    wide = _run("G-5002", depth="600 mm", length="1500 mm", **web)["critical_shear_stress"]
+    assert tall == pytest.approx(wide)
+    # interaction: scaling every stress by the load factor lands on the curve
+    stresses = {"compression": 22.0, "bending": 140.0, "shear": 35.0}
+    critical = {"critical_compression": "70 MPa", "critical_bending": "420 MPa", "critical_shear": "95 MPa"}
+    first = _run("G-5003", **{k: f"{x} MPa" for k, x in stresses.items()}, **critical)
+    scaled = {k: f"{x * first['load_factor']} MPa" for k, x in stresses.items()}
+    assert _run("G-5003", **scaled, **critical)["interaction"] == pytest.approx(1.0)

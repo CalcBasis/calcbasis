@@ -112,6 +112,11 @@
       "name_zh": "钢结构桁架、框架与吊装",
       "description": "Whole-structure calculations by structural mechanics: member forces and deflections of trusses, approximate frame analysis, and the forces in slings and lifting points when steelwork is lifted."
     },
+    "steel-plates": {
+      "name": "Steel plate buckling and plate girders",
+      "name_zh": "钢结构板件屈曲与板梁",
+      "description": "Elastic buckling of plate panels under compression, bending and shear and their interaction, as the basis for web and flange slenderness limits, effective widths and plate girder design."
+    },
     "vessel-basics": {
       "name": "Vessel design data, geometry and testing",
       "name_zh": "容器设计基础、几何与试验",
@@ -164,7 +169,7 @@
     }
   },
   "counts": {
-    "available": 643,
+    "available": 646,
     "hosted": 68,
     "planned": 0
   },
@@ -44447,6 +44452,777 @@
       "featured_case": "G-4502-V2"
     },
     {
+      "id": "mechanical/G-5001",
+      "name": "Elastic buckling stress of a rectangular plate",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Elastic critical stress of a flat rectangular plate compressed in its plane, σ_cr = k·π²·E/(12·(1 − ν²))·(t/b)². The buckling factor k covers five conditions of the unloaded edges, the effect of plate length for a plate simply supported all round, and a linear stress gradient from uniform compression through pure bending. Also returns the plate slenderness √(f_y/σ_cr) when the yield strength is given.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "width",
+          "description": "Width of the plate across the direction of stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity. No default, because the value differs between standards.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "edges",
+          "description": "Support of the two unloaded (longitudinal) edges. The loaded edges are simply supported.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "simply_supported",
+            "clamped",
+            "clamped_simply_supported",
+            "simply_supported_free",
+            "clamped_free"
+          ]
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "0.3 is the usual value for steel in the elastic range.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Ratio of the stress at one edge to the larger compressive stress at the other: 1 uniform compression, 0 triangular, −1 pure bending. Compression positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ",
+          "unit": "1",
+          "range": {
+            "hard_min": -3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Uniform compression unless a gradient is given.",
+            "unit": "1"
+          },
+          "symbol_latex": "ψ"
+        },
+        {
+          "name": "length",
+          "description": "Length of the plate in the direction of stress. Leave out for a long plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength, for the plate slenderness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_stress",
+          "description": "Elastic critical buckling stress, at the more compressed edge.",
+          "unit": "MPa",
+          "symbol": "σ_cr",
+          "symbol_latex": "\\sigma_{cr}"
+        },
+        {
+          "name": "buckling_factor",
+          "description": "Buckling factor.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "plate_slenderness",
+          "description": "Plate slenderness √(f_y/σ_cr), when the yield strength is given.",
+          "unit": "1",
+          "symbol": "λ_p",
+          "symbol_latex": "λ_{p}"
+        },
+        {
+          "name": "half_waves",
+          "description": "Number of buckling half-waves along the length.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "reference_stress",
+          "description": "Reference stress π²·E/(12·(1 − ν²))·(t/b)².",
+          "unit": "MPa",
+          "symbol": "σ_E",
+          "symbol_latex": "\\sigma_{E}"
+        },
+        {
+          "name": "width_to_thickness",
+          "description": "Width divided by thickness.",
+          "unit": "1",
+          "symbol": "b/t",
+          "symbol_latex": "b/t"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_E = π²·E/(12·(1 − ν²))·(t/b)²",
+          "latex": "\\sigma_E = \\frac{\\pi^2 E}{12 (1 - \\nu^2)} \\left(\\frac{t}{b}\\right)^2"
+        },
+        {
+          "text": "σ_cr = k·σ_E",
+          "latex": "\\sigma_{cr} = k\\, \\sigma_E"
+        },
+        {
+          "text": "k = (m·b/a + a/(m·b))²",
+          "latex": "k = \\left(\\frac{m b}{a} + \\frac{a}{m b}\\right)^2"
+        },
+        {
+          "text": "k = 8.2/(1.05 + ψ)",
+          "latex": "k = \\frac{8.2}{1.05 + \\psi} \\quad (1 > \\psi > 0)"
+        },
+        {
+          "text": "k = 7.81 − 6.29·ψ + 9.78·ψ²",
+          "latex": "k = 7.81 - 6.29 \\psi + 9.78 \\psi^2 \\quad (0 \\ge \\psi > -1)"
+        },
+        {
+          "text": "k = 5.98·(1 − ψ)²",
+          "latex": "k = 5.98 (1 - \\psi)^2 \\quad (-1 \\ge \\psi \\ge -3)"
+        },
+        {
+          "text": "λ_p = √(f_y/σ_cr)",
+          "latex": "\\lambda_p = \\sqrt{\\frac{f_y}{\\sigma_{cr}}}"
+        }
+      ],
+      "assumptions": [
+        "The plate is flat, isotropic and elastic, and the loaded edges are simply supported.",
+        "k = (m·b/a + a/(m·b))² is for four simply supported edges under uniform compression, with m the number of half-waves that gives the lowest value; for a long plate it is 4.",
+        "The three expressions in ψ apply for 1 > ψ > 0, 0 ≥ ψ > −1 and −1 ≥ ψ ≥ −3 to a long plate simply supported on both edges.",
+        "Long-plate factors for the other edge conditions: 6.97 (clamped), 5.42 (clamped and simply supported), 0.425 (simply supported and free), 1.277 (clamped and free)."
+      ],
+      "limitations": [
+        "This is the elastic critical stress, not a design resistance: post-buckling strength, imperfections and yielding are handled by effective width or reduction factor methods.",
+        "Stress gradients with a free edge, shear and combined loading are not covered here; see G-5002 and G-5003."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Elastic buckling of flat rectangular plates (Timoshenko & Gere, Theory of Elastic Stability; Gerard & Becker, Handbook of Structural Stability Part I, NACA TN 3781, 1957)",
+          "license_status": "public_domain",
+          "note": "σ_cr = k·π²·E/(12·(1 − ν²))·(t/b)². For a plate simply supported on all four edges under uniform compression k = (m·b/a + a/(m·b))². Long-plate coefficients for other edge conditions: 6.97 both edges clamped, 5.42 one clamped and one simply supported, 0.425 one simply supported and one free, 1.277 one clamped and one free."
+        },
+        {
+          "title": "EN 1993-1-5:2006 Table 4.1, buckling factor of internal compression elements under a stress gradient",
+          "license_status": "cited_only",
+          "publisher": "CEN",
+          "note": "The expressions for k_σ as a function of the stress ratio ψ are quoted from memory and have not been checked against the text of the standard. Their end values, 4.0 for uniform compression and 23.9 for pure bending, agree with plate theory."
+        }
+      ],
+      "related": [
+        "mechanical/G-5002",
+        "mechanical/G-5003",
+        "mechanical/G-3408"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 2,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5001.yaml"
+      },
+      "name_zh": "矩形板弹性屈曲应力（屈曲系数 kσ，各种边界与应力梯度）",
+      "keywords": [
+        "plate buckling stress",
+        "buckling coefficient k",
+        "elastic critical stress of plate",
+        "local buckling",
+        "plate slenderness",
+        "stress gradient buckling factor",
+        "板件屈曲",
+        "屈曲系数",
+        "弹性屈曲应力",
+        "局部屈曲",
+        "薄板稳定"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5001-plate-buckling-stress",
+      "guidance": "Use this to find when a flange, web or stiffened panel buckles elastically, and to get the plate slenderness that effective width rules start from. Pick the edge condition of the two long edges: a web between flanges is simply supported, a flange outstand has one free edge. The result is a theoretical buckling stress; thin plates carry more after buckling and stocky plates yield first.",
+      "updated": "2026-12-18T17:48:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 293,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/293"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5001-V1"
+    },
+    {
+      "id": "mechanical/G-5002",
+      "name": "Elastic shear buckling stress of a plate panel",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Elastic critical shear stress of a rectangular plate panel such as a girder web between transverse stiffeners, τ_cr = k_τ·π²·E/(12·(1 − ν²))·(t/d)², with the shear buckling factor for simply supported or clamped edges and any panel aspect ratio. Returns the critical shear stress and force and, when the yield strength is given, the shear slenderness.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "depth",
+          "description": "Depth of the panel (clear web depth).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity. No default, because the value differs between standards.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "length",
+          "description": "Length of the panel between transverse stiffeners. Leave out for a web without intermediate stiffeners.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "edges",
+          "description": "Support of all four edges of the panel.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "simply_supported",
+            "clamped"
+          ]
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "0.3 is the usual value for steel in the elastic range.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength, for the shear slenderness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_shear_stress",
+          "description": "Elastic critical shear stress.",
+          "unit": "MPa",
+          "symbol": "τ_cr",
+          "symbol_latex": "\\tau_{\\mathrm{cr}}"
+        },
+        {
+          "name": "shear_buckling_factor",
+          "description": "Shear buckling factor referred to the panel depth.",
+          "unit": "1",
+          "symbol": "k_τ",
+          "symbol_latex": "k_{\\tau}"
+        },
+        {
+          "name": "critical_shear_force",
+          "description": "Critical shear stress times depth times thickness.",
+          "unit": "kN",
+          "symbol": "V_cr",
+          "symbol_latex": "V_{\\mathrm{cr}}"
+        },
+        {
+          "name": "shear_slenderness",
+          "description": "Shear slenderness √((f_y/√3)/τ_cr), when the yield strength is given.",
+          "unit": "1",
+          "symbol": "λ_w",
+          "symbol_latex": "λ_{w}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "aspect_ratio",
+          "description": "Panel length divided by depth.",
+          "unit": "1",
+          "symbol": "a/d",
+          "symbol_latex": "a/d"
+        },
+        {
+          "name": "depth_to_thickness",
+          "description": "Depth divided by thickness.",
+          "unit": "1",
+          "symbol": "d/t",
+          "symbol_latex": "d/t"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "τ_cr = k_τ·π²·E/(12·(1 − ν²))·(t/d)²",
+          "latex": "\\tau_{cr} = k_\\tau \\frac{\\pi^2 E}{12 (1 - \\nu^2)} \\left(\\frac{t}{d}\\right)^2"
+        },
+        {
+          "text": "k_τ = 5.34 + 4.00·(d/a)²",
+          "latex": "k_\\tau = 5.34 + 4.00 \\left(\\frac{d}{a}\\right)^2 \\quad (a/d \\ge 1)"
+        },
+        {
+          "text": "k_τ = 4.00 + 5.34·(d/a)²",
+          "latex": "k_\\tau = 4.00 + 5.34 \\left(\\frac{d}{a}\\right)^2 \\quad (a/d < 1)"
+        },
+        {
+          "text": "V_cr = τ_cr·d·t",
+          "latex": "V_{cr} = \\tau_{cr}\\, d\\, t"
+        },
+        {
+          "text": "λ_w = √(f_y/(√3·τ_cr))",
+          "latex": "\\lambda_w = \\sqrt{\\frac{f_y}{\\sqrt{3}\\, \\tau_{cr}}}"
+        }
+      ],
+      "assumptions": [
+        "The panel is flat, isotropic and elastic and loaded in pure shear.",
+        "The first expression for k_τ applies when a/d ≥ 1 and the second when a/d < 1, both for simply supported edges. With clamped edges the constants 5.34 and 4.00 become 8.98 and 5.60.",
+        "Without intermediate stiffeners the panel is taken as infinitely long: k_τ = 5.34, or 8.98 with clamped edges."
+      ],
+      "limitations": [
+        "This is the elastic critical stress, not a design shear resistance: post-buckling tension field action can add considerable strength (see G-3402), and stocky webs yield first.",
+        "Longitudinal stiffeners and the rigidity required of transverse stiffeners are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Shear buckling of flat rectangular plates (Timoshenko & Gere, Theory of Elastic Stability; Bleich, Buckling Strength of Metal Structures; Gerard & Becker, NACA TN 3781)",
+          "license_status": "public_domain",
+          "note": "τ_cr = k_τ·π²·E/(12·(1 − ν²))·(t/b)², b the shorter side. Simply supported edges: k_τ = 5.34 + 4.00/α²; clamped edges: k_τ = 8.98 + 5.60/α², with α = longer side / shorter side."
+        }
+      ],
+      "related": [
+        "mechanical/G-5001",
+        "mechanical/G-5003",
+        "mechanical/G-3408",
+        "mechanical/G-3402"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5002.yaml"
+      },
+      "name_zh": "受剪板的弹性屈曲应力（kτ）",
+      "keywords": [
+        "shear buckling stress",
+        "shear buckling coefficient",
+        "web panel shear buckling",
+        "k tau",
+        "stiffener spacing aspect ratio",
+        "web shear slenderness",
+        "剪切屈曲",
+        "受剪板屈曲系数",
+        "腹板剪切屈曲",
+        "临界剪应力",
+        "加劲肋间距"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5002-plate-shear-buckling",
+      "guidance": "Use this for the web of a plate girder: it shows how much transverse stiffeners raise the shear at which the web buckles. Give the clear web depth and, if there are stiffeners, their spacing. Slender webs keep carrying shear after buckling through tension field action, so this is a lower bound for them, not the design strength.",
+      "updated": "2026-12-18T17:48:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 293,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/293"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5002-V2"
+    },
+    {
+      "id": "mechanical/G-5003",
+      "name": "Plate buckling under combined compression, bending and shear",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks a plate panel against elastic buckling when compression, in-plane bending and shear act together, using the classical interaction R_c + R_b² + R_s² ≤ 1 of the ratios of each applied stress to its own critical stress. Returns the interaction sum and the factor by which all stresses can be multiplied before the panel buckles.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "compression",
+          "description": "Uniform compressive stress on the panel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No uniform compression unless a value is given.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "bending",
+          "description": "Largest bending stress at the edge of the panel (pure bending component).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No bending unless a value is given.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_b"
+        },
+        {
+          "name": "shear",
+          "description": "Shear stress on the panel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No shear unless a value is given.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "critical_compression",
+          "description": "Critical stress of the panel under uniform compression alone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_c,cr",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{c,cr}"
+        },
+        {
+          "name": "critical_bending",
+          "description": "Critical stress of the panel under pure bending alone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_b,cr",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{b,cr}"
+        },
+        {
+          "name": "critical_shear",
+          "description": "Critical stress of the panel under shear alone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_cr",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{\\mathrm{cr}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "interaction",
+          "description": "Interaction sum; the panel is stable when it does not exceed 1.",
+          "unit": "1",
+          "symbol": "Σ",
+          "symbol_latex": "Σ"
+        },
+        {
+          "name": "load_factor",
+          "description": "Factor on all three stresses at which the panel buckles.",
+          "unit": "1",
+          "symbol": "α_cr",
+          "symbol_latex": "\\alpha_{\\mathrm{cr}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "compression_ratio",
+          "description": "Compression divided by its critical stress.",
+          "unit": "1",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "bending_ratio",
+          "description": "Bending stress divided by its critical stress.",
+          "unit": "1",
+          "symbol": "R_b",
+          "symbol_latex": "R_b"
+        },
+        {
+          "name": "shear_ratio",
+          "description": "Shear stress divided by its critical stress.",
+          "unit": "1",
+          "symbol": "R_s",
+          "symbol_latex": "R_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_c = σ_c/σ_c,cr",
+          "latex": "R_c = \\frac{\\sigma_c}{\\sigma_{c,cr}}"
+        },
+        {
+          "text": "R_b = σ_b/σ_b,cr",
+          "latex": "R_b = \\frac{\\sigma_b}{\\sigma_{b,cr}}"
+        },
+        {
+          "text": "R_s = τ/τ_cr",
+          "latex": "R_s = \\frac{\\tau}{\\tau_{cr}}"
+        },
+        {
+          "text": "Σ = R_c + R_b² + R_s²",
+          "latex": "\\Sigma = R_c + R_b^2 + R_s^2"
+        },
+        {
+          "text": "α_cr·R_c + α_cr²·(R_b² + R_s²) = 1",
+          "latex": "\\alpha_{cr} R_c + \\alpha_{cr}^2 \\left(R_b^2 + R_s^2\\right) = 1"
+        }
+      ],
+      "assumptions": [
+        "Each critical stress is that of the same panel under that stress component acting alone, with the same edge conditions.",
+        "A linear stress distribution across the panel is split into a uniform part and a pure bending part before entry."
+      ],
+      "limitations": [
+        "Elastic buckling only. Design codes use their own interaction formulas and reduction factors; this is the classical theoretical check.",
+        "Tension is not covered: a tensile stress raises the buckling stresses of the other components and may be ignored conservatively."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Buckling of plates under combined loading (Bleich, Buckling Strength of Metal Structures; Gerard & Becker, Handbook of Structural Stability Part I, NACA TN 3781; Timoshenko & Gere, Theory of Elastic Stability)",
+          "license_status": "public_domain",
+          "note": "Interaction of stress ratios R = applied stress / critical stress of that component alone: compression and shear R_c + R_s² = 1; bending and shear R_b² + R_s² = 1; all three R_c + R_b² + R_s² = 1."
+        }
+      ],
+      "related": [
+        "mechanical/G-5001",
+        "mechanical/G-5002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5003.yaml"
+      },
+      "name_zh": "板在压、弯、剪共同作用下的屈曲相关式",
+      "keywords": [
+        "plate buckling interaction",
+        "combined compression and shear buckling",
+        "bending and shear buckling of web",
+        "stress ratio interaction",
+        "web panel combined loading",
+        "板屈曲相关公式",
+        "压弯剪共同作用",
+        "腹板局部稳定",
+        "屈曲相关方程",
+        "复合应力屈曲"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5003-plate-buckling-interaction",
+      "guidance": "Use this when a web panel carries bending and shear together, with or without axial compression. Work out the critical stress of the panel for each component on its own first (G-5001 for compression and bending, G-5002 for shear), then enter the stresses that act. A sum below 1 means no elastic buckling; the load factor says how far you are from it.",
+      "updated": "2026-12-18T17:48:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 293,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/293"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5003-V3"
+    },
+    {
       "id": "mechanical/G-9001",
       "name": "Member forces of a statically determinate plane truss",
       "version": "1.0.0",
@@ -46204,7 +46980,7 @@
       "group": "steel-systems",
       "slug": "g-9105-frame-storey-drift",
       "guidance": "Use this to estimate the wind or seismic drift of a moment frame storey before a full analysis, or to see whether columns or beams control the stiffness. Add up the column inertias in the storey and the beam inertias at one floor. If the beam share is large, stiffer beams are the efficient fix. Give the four overall-bending inputs to see whether column shortening matters; it does for tall, narrow frames.",
-      "updated": "2026-12-18T17:36:49+00:00",
+      "updated": "2026-12-18T17:45:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -46956,7 +47732,7 @@
       "group": "steel-columns",
       "slug": "g-9502-cable-sag-tension",
       "guidance": "Use this for cables, guys and hanging rods between two supports at the same level. Choose the parabola when the load is spread along the span, the catenary when the load is the cable's own weight. For sags below about one eighth of the span the two agree closely. Enter the sag you can accept to get the tension, or the tension to get the sag.",
-      "updated": "2026-12-18T17:36:49+00:00",
+      "updated": "2026-12-18T17:45:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -47238,7 +48014,7 @@
       "group": "steel-columns",
       "slug": "g-9504-cable-state-change",
       "guidance": "Use this to follow a cable or pretensioned rod from the state in which it was tensioned to another state: hotter or colder, with more load, or with an anchorage that has moved. A short stiff tie loses pretension quickly with temperature and anchorage slip; a long sagging cable is more forgiving. Enter the initial tension and load, then whatever changes.",
-      "updated": "2026-12-18T17:36:49+00:00",
+      "updated": "2026-12-18T17:45:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
