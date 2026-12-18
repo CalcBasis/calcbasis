@@ -711,6 +711,30 @@ _PLANNED = (
         keywords=('reverse flange', 'full-face flange', 'full face gasket', 'flat face flange soft gasket', 'flange thickness', 'GB/T 150.3', '反向法兰', '宽面法兰', '全平面垫片法兰', '法兰厚度', '法兰应力校核'),
         related=('mechanical/V-5001', 'mechanical/V-2302', 'mechanical/V-1110'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-4013',
+        name='Neighbouring openings and combined reinforcement (GB/T 150.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Two or more openings close together in a pressure vessel shell to GB/T 150.3-2024 clauses 8.3.1 and 8.4.1. It tells whether each opening may still be reinforced on its own, and if not it checks the combined reinforcement: total area against the sum of the required areas, the area between the two openings against half of that sum, the least centre distance for three or more openings, how an overlapping area is shared, and the diameter of one assumed opening that encloses both.'
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, clauses 8.3.1 and 8.4.1',),
+        keywords=('multiple openings', 'adjacent nozzles', 'combined reinforcement', 'nozzle spacing', 'opening centre distance', 'GB/T 150.3', '多孔补强', '联合补强', '相邻开孔', '开孔中心距', '接管间距'),
+        related=('mechanical/V-4012', 'mechanical/V-4201', 'mechanical/V-4014', 'mechanical/V-4001'),
+    ),
+    PlannedCalculation(
+        id='mechanical/V-4014',
+        name='Radial nozzle in a cylinder by the analysis method (GB/T 150.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Opening reinforcement of a cylinder with one radial nozzle under internal pressure by the analysis method of GB/T 150.3-2024 clause 8.6. It works out the mid-surface diameters, the opening ratio and the parameter that the charts of the standard are entered with, checks the range of the method, and compares the equivalent membrane stress and the equivalent total stress with their limits. The two stress factors are read from the charts by the user. It also gives the largest factors that would pass, for adjusting the thicknesses.'
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 8.6',),
+        keywords=('nozzle reinforcement analysis method', 'large opening cylinder', 'radial nozzle stress', 'opening ratio', 'equivalent membrane stress', 'GB/T 150.3', '开孔补强分析法', '圆筒径向接管', '大开孔补强', '应力分析法补强', '开孔率'),
+        related=('mechanical/V-4012', 'mechanical/V-4013', 'mechanical/V-2002'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

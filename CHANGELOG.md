@@ -21,6 +21,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-2113` 1.0.0 · added · First release.
 - `mechanical/V-3009` 1.0.0 · added · First release.
 - `mechanical/V-3206` 1.0.0 · added · First release.
+- `mechanical/V-4013` 1.0.0 · added · First release.
+- `mechanical/V-4014` 1.0.0 · added · First release.
 - `mechanical/V-5001` 1.0.0 · added · First release.
 - `mechanical/V-5002` 1.0.0 · added · First release.
 - `mechanical/V-8113` 1.0.0 · added · First release.
