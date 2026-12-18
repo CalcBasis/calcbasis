@@ -1,0 +1,258 @@
+calculation: mechanical/G-8605
+cases:
+- id: G-8605-V1
+  title: I-section of 57.1 kg/m with 1353 mm of perimeter, 120 m, two coats of 80 µm
+  kind: hand_calculation
+  source: Surface 1.353 m²/m; per tonne 1353/57.1 = 23.70 m²/t; area 1.353 x 120 = 162.36 m². Theoretical spreading
+    rate 1000 x 0.6/80 = 7.5 m²/l; with 30 % loss 5.25 m²/l. Volume 2 x 162.36/5.25 = 61.85 l. Wet film 80/0.6 =
+    133.3 µm. Section factor 1.353/(57.1/7850) = 186.0 per metre.
+  inputs:
+    painted_perimeter: 1353 mm
+    mass_per_length: 57.1 kg/m
+    total_length: 120 m
+    dry_film_thickness: 80 um
+    volume_solids: 0.6
+    loss_fraction: 0.3
+    coats: 2
+  expect:
+    no_warnings: true
+    results:
+      surface_per_length:
+        value: 1.353
+        unit: m**2/m
+        rel_tol: 1.0e-05
+      theoretical_spreading_rate:
+        value: 7.5
+        unit: m**2/l
+        rel_tol: 1.0e-05
+      total_mass:
+        value: 6852.0
+        unit: kg
+        rel_tol: 1.0e-05
+      paint_per_tonne:
+        value: 9.02677
+        unit: l/t
+        rel_tol: 1.0e-05
+      surface_per_tonne:
+        value: 23.7
+        unit: m**2/t
+        rel_tol: 0.0003
+      total_area:
+        value: 162.36
+        unit: m**2
+        rel_tol: 1.0e-09
+      practical_spreading_rate:
+        value: 5.25
+        unit: m**2/l
+        rel_tol: 1.0e-09
+      paint_volume:
+        value: 61.85
+        unit: l
+        rel_tol: 0.0002
+      wet_film_thickness:
+        value: 133.3
+        unit: um
+        rel_tol: 0.0003
+      section_factor:
+        value: 186.0
+        unit: 1/m
+        rel_tol: 0.0003
+- id: G-8605-V2
+  title: Tube 219.1 x 8, theoretical quantity for one coat of 120 µm
+  kind: hand_calculation
+  source: Perimeter π x 219.1 = 688.3 mm; mass π x 211.1 x 8 x 7850e-6 = 41.65 kg/m. Area 0.6883 x 50 = 34.42 m².
+    Spreading rate 1000 x 0.75/120 = 6.25 m²/l, so 34.42/6.25 = 5.507 l. Per tonne 688.3/41.65 = 16.53 m²/t. With
+    no loss the result is flagged as theoretical.
+  inputs:
+    painted_perimeter: 688.3 mm
+    mass_per_length: 41.65 kg/m
+    total_length: 50 m
+    dry_film_thickness: 120 um
+    volume_solids: 0.75
+  expect:
+    warnings:
+    - theoretical_quantity
+    results:
+      surface_per_length:
+        value: 0.6883
+        unit: m**2/m
+        rel_tol: 1.0e-05
+      practical_spreading_rate:
+        value: 6.25
+        unit: m**2/l
+        rel_tol: 1.0e-05
+      wet_film_thickness:
+        value: 160.0
+        unit: um
+        rel_tol: 1.0e-05
+      section_factor:
+        value: 129.728
+        unit: 1/m
+        rel_tol: 1.0e-05
+      theoretical_spreading_rate:
+        value: 6.25
+        unit: m**2/l
+        rel_tol: 1.0e-05
+      total_mass:
+        value: 2082.5
+        unit: kg
+        rel_tol: 1.0e-05
+      paint_per_tonne:
+        value: 2.64413
+        unit: l/t
+        rel_tol: 1.0e-05
+      total_area:
+        value: 34.42
+        unit: m**2
+        rel_tol: 0.0003
+      paint_volume:
+        value: 5.507
+        unit: l
+        rel_tol: 0.0003
+      surface_per_tonne:
+        value: 16.53
+        unit: m**2/t
+        rel_tol: 0.0003
+- id: G-8605-V3
+  title: Plate 1000 x 10 painted all round, three coats of 60 µm
+  kind: hand_calculation
+  source: 'Perimeter 2020 mm, mass 78.5 kg/m: 2020/78.5 = 25.73 m²/t. Area 2.02 x 10 = 20.2 m². Spreading rate 1000
+    x 0.5/60 = 8.333 m²/l, with 20 % loss 6.667 m²/l. Volume 3 x 20.2/6.667 = 9.09 l. Section factor 2.02/0.01 =
+    202 per metre.'
+  inputs:
+    painted_perimeter: 2020 mm
+    mass_per_length: 78.5 kg/m
+    total_length: 10 m
+    dry_film_thickness: 60 um
+    volume_solids: 0.5
+    loss_fraction: 0.2
+    coats: 3
+  expect:
+    no_warnings: true
+    results:
+      surface_per_length:
+        value: 2.02
+        unit: m**2/m
+        rel_tol: 1.0e-05
+      total_area:
+        value: 20.2
+        unit: m**2
+        rel_tol: 1.0e-05
+      practical_spreading_rate:
+        value: 6.66667
+        unit: m**2/l
+        rel_tol: 1.0e-05
+      wet_film_thickness:
+        value: 120.0
+        unit: um
+        rel_tol: 1.0e-05
+      theoretical_spreading_rate:
+        value: 8.33333
+        unit: m**2/l
+        rel_tol: 1.0e-05
+      total_mass:
+        value: 785.0
+        unit: kg
+        rel_tol: 1.0e-05
+      paint_per_tonne:
+        value: 11.5796
+        unit: l/t
+        rel_tol: 1.0e-05
+      surface_per_tonne:
+        value: 25.73
+        unit: m**2/t
+        rel_tol: 0.0003
+      paint_volume:
+        value: 9.09
+        unit: l
+        rel_tol: 0.0003
+      section_factor:
+        value: 202
+        unit: 1/m
+        rel_tol: 1.0e-09
+- id: G-8605-B1
+  title: 'Solid round bar of 50 mm: the least surface a section can have'
+  kind: boundary
+  source: Circumference π x 50 = 157.08 mm; mass π/4 x 0.05² x 7850 = 15.413 kg/m. Section factor 4/d = 80 per metre.
+    A smaller perimeter for this mass would be rejected.
+  inputs:
+    painted_perimeter: 157.08 mm
+    mass_per_length: 15.413 kg/m
+    total_length: 6 m
+    dry_film_thickness: 100 um
+    volume_solids: 0.5
+    loss_fraction: 0.1
+  expect:
+    no_warnings: true
+    results:
+      surface_per_length:
+        value: 0.15708
+        unit: m**2/m
+        rel_tol: 1.0e-05
+      surface_per_tonne:
+        value: 10.1914
+        unit: m**2/t
+        rel_tol: 1.0e-05
+      total_area:
+        value: 0.94248
+        unit: m**2
+        rel_tol: 1.0e-05
+      paint_volume:
+        value: 0.20944
+        unit: l
+        rel_tol: 1.0e-05
+      practical_spreading_rate:
+        value: 4.5
+        unit: m**2/l
+        rel_tol: 1.0e-05
+      wet_film_thickness:
+        value: 200.0
+        unit: um
+        rel_tol: 1.0e-05
+      theoretical_spreading_rate:
+        value: 5.0
+        unit: m**2/l
+        rel_tol: 1.0e-05
+      total_mass:
+        value: 92.478
+        unit: kg
+        rel_tol: 1.0e-05
+      paint_per_tonne:
+        value: 2.26475
+        unit: l/t
+        rel_tol: 1.0e-05
+      section_factor:
+        value: 80
+        unit: 1/m
+        rel_tol: 0.0003
+- id: G-8605-R1
+  title: Perimeter smaller than a round bar of the same mass
+  kind: reject
+  inputs:
+    painted_perimeter: 100 mm
+    mass_per_length: 15.413 kg/m
+    total_length: 6 m
+    dry_film_thickness: 100 um
+    volume_solids: 0.5
+  expect_error: invalid_value
+- id: G-8605-R2
+  title: Volume solids above 1
+  kind: reject
+  inputs:
+    painted_perimeter: 1353 mm
+    mass_per_length: 57.1 kg/m
+    total_length: 120 m
+    dry_film_thickness: 80 um
+    volume_solids: 1.2
+  expect_error: out_of_scope
+- id: G-8605-R3
+  title: Zero coats
+  kind: reject
+  inputs:
+    painted_perimeter: 1353 mm
+    mass_per_length: 57.1 kg/m
+    total_length: 120 m
+    dry_film_thickness: 80 um
+    volume_solids: 0.6
+    coats: 0
+  expect_error: out_of_scope

@@ -1,0 +1,322 @@
+calculation: mechanical/G-6506
+cases:
+- id: G-6506-V1
+  title: 'Shape parameter 1: closed-form intersection'
+  kind: hand_calculation
+  source: 'M_F = 20 x 6²/12 = 60 kN·m; beam-line slope 2·E·I/L = 2 x 2e13/6000 N·mm = 6666.7 kN·m/rad. With n =
+    1 the connection curve is M = 20,000·θ x 60/(60 + 20,000·θ), and equating gives 1.3333e8·θ² + 4e5·θ − 3600 =
+    0: θ = 3.908e-3 rad = 0.2239°. M_e = 60 − 6666.7 x 3.908e-3 = 33.94 kN·m; M_m = 90 − 33.94 = 56.06 kN·m; secant
+    stiffness 33.94/3.908e-3 = 8685 kN·m/rad. A linear spring of the initial stiffness would give 60 x 20,000/26,667
+    = 45 kN·m.'
+  inputs:
+    span: 6 m
+    elastic_modulus: 200000 MPa
+    moment_of_inertia: 1.0e8 mm**4
+    initial_stiffness: 20000 kN*m
+    ultimate_moment: 60 kN*m
+    shape_parameter: 1
+    uniform_load: 20 kN/m
+  expect:
+    no_warnings: true
+    results:
+      fixity_factor:
+        value: 0.565741
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.565741
+        unit: '1'
+        rel_tol: 1.0e-05
+      fixed_end_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      simple_rotation:
+        value: 0.515662
+        unit: deg
+        rel_tol: 1.0e-05
+      simple_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 33.94
+        unit: kN*m
+        rel_tol: 0.0003
+      end_rotation:
+        value: 0.2239
+        unit: deg
+        rel_tol: 0.0003
+      midspan_moment:
+        value: 56.06
+        unit: kN*m
+        rel_tol: 0.0003
+      secant_stiffness:
+        value: 8685
+        unit: kN*m
+        rel_tol: 0.0005
+      linear_end_moment:
+        value: 45
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-6506-V2
+  title: Shape parameter 1.5, checked by substitution
+  kind: hand_calculation
+  source: 'Result θ = 3.1728e-3 rad. Beam line: 60 − 6666.7 x 3.1728e-3 = 38.85 kN·m. Connection: θ/θ_0 = 3.1728e-3
+    x 20,000/60 = 1.0576; 1.0576^1.5 = 1.0876; 2.0876^(2/3) = 1.6335; 20,000 x 3.1728e-3/1.6335 = 38.85 kN·m. Both
+    agree.'
+  inputs:
+    span: 6 m
+    elastic_modulus: 200000 MPa
+    moment_of_inertia: 1.0e8 mm**4
+    initial_stiffness: 20000 kN*m
+    ultimate_moment: 60 kN*m
+    shape_parameter: 1.5
+    uniform_load: 20 kN/m
+  expect:
+    no_warnings: true
+    results:
+      end_rotation:
+        value: 0.181788
+        unit: deg
+        rel_tol: 1.0e-05
+      midspan_moment:
+        value: 51.1519
+        unit: kN*m
+        rel_tol: 1.0e-05
+      secant_stiffness:
+        value: 12244.1
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.647468
+        unit: '1'
+        rel_tol: 1.0e-05
+      linear_end_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fixed_end_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      simple_rotation:
+        value: 0.515662
+        unit: deg
+        rel_tol: 1.0e-05
+      simple_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 38.85
+        unit: kN*m
+        rel_tol: 0.0003
+      fixity_factor:
+        value: 0.6475
+        unit: '1'
+        rel_tol: 0.0003
+- id: G-6506-V3
+  title: Connection far below its ultimate moment behaves as a linear spring
+  kind: hand_calculation
+  source: With M_u = 6000 kN·m and a sharp knee the curve is the straight line S_i·θ at this load, so M_e = 60 x
+    20,000/(20,000 + 6666.7) = 45 kN·m, the same as the linear semi-rigid beam.
+  inputs:
+    span: 6 m
+    elastic_modulus: 200000 MPa
+    moment_of_inertia: 1.0e8 mm**4
+    initial_stiffness: 20000 kN*m
+    ultimate_moment: 6000 kN*m
+    shape_parameter: 50
+    uniform_load: 20 kN/m
+  expect:
+    no_warnings: true
+    results:
+      end_rotation:
+        value: 0.128916
+        unit: deg
+        rel_tol: 1.0e-05
+      midspan_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fixity_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.0075
+        unit: '1'
+        rel_tol: 1.0e-05
+      linear_end_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fixed_end_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      simple_rotation:
+        value: 0.515662
+        unit: deg
+        rel_tol: 1.0e-05
+      simple_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 45
+        unit: kN*m
+        rel_tol: 1.0e-06
+      secant_stiffness:
+        value: 20000
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: G-6506-V4
+  title: Point load at midspan with the same fixed-end moment
+  kind: hand_calculation
+  source: M_F = 80 x 6/8 = 60 kN·m as in V1, so M_e = 33.94 kN·m again. M_0 = 80 x 6/4 = 120 kN·m; M_m = 86.06 kN·m.
+  inputs:
+    span: 6 m
+    elastic_modulus: 200000 MPa
+    moment_of_inertia: 1.0e8 mm**4
+    initial_stiffness: 20000 kN*m
+    ultimate_moment: 60 kN*m
+    shape_parameter: 1
+    point_load: 80 kN
+  expect:
+    no_warnings: true
+    results:
+      end_rotation:
+        value: 0.223931
+        unit: deg
+        rel_tol: 1.0e-05
+      secant_stiffness:
+        value: 8685.17
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fixity_factor:
+        value: 0.565741
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.565741
+        unit: '1'
+        rel_tol: 1.0e-05
+      linear_end_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fixed_end_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      simple_rotation:
+        value: 0.515662
+        unit: deg
+        rel_tol: 1.0e-05
+      simple_moment:
+        value: 120.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 33.94
+        unit: kN*m
+        rel_tol: 0.0003
+      midspan_moment:
+        value: 86.06
+        unit: kN*m
+        rel_tol: 0.0003
+- id: G-6506-B1
+  title: Connection on its plateau
+  kind: boundary
+  source: 'With M_u = 30 kN·m and a sharp knee (n = 50) the linear answer of 45 kN·m is not available: the connection
+    sits at 30 kN·m and rotates (60 − 30)/6666.7 = 4.5e-3 rad = 0.2578°. The result is flagged as close to the ultimate
+    moment.'
+  inputs:
+    span: 6 m
+    elastic_modulus: 200000 MPa
+    moment_of_inertia: 1.0e8 mm**4
+    initial_stiffness: 20000 kN*m
+    ultimate_moment: 30 kN*m
+    shape_parameter: 50
+    uniform_load: 20 kN/m
+  expect:
+    warnings:
+    - near_ultimate_moment
+    results:
+      secant_stiffness:
+        value: 6666.67
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fixity_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      linear_end_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      fixed_end_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      simple_rotation:
+        value: 0.515662
+        unit: deg
+        rel_tol: 1.0e-05
+      simple_moment:
+        value: 90.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_moment:
+        value: 30
+        unit: kN*m
+        rel_tol: 1.0e-06
+      end_rotation:
+        value: 0.2578
+        unit: deg
+        rel_tol: 0.0003
+      midspan_moment:
+        value: 60
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: G-6506-R1
+  title: No load
+  kind: reject
+  inputs:
+    span: 6 m
+    elastic_modulus: 200000 MPa
+    moment_of_inertia: 1.0e8 mm**4
+    initial_stiffness: 20000 kN*m
+    ultimate_moment: 60 kN*m
+    shape_parameter: 1
+  expect_error: invalid_value
+- id: G-6506-R2
+  title: Shape parameter below the supported range
+  kind: reject
+  inputs:
+    span: 6 m
+    elastic_modulus: 200000 MPa
+    moment_of_inertia: 1.0e8 mm**4
+    initial_stiffness: 20000 kN*m
+    ultimate_moment: 60 kN*m
+    shape_parameter: 0.05
+    uniform_load: 20 kN/m
+  expect_error: out_of_scope
+- id: G-6506-R3
+  title: Zero ultimate moment
+  kind: reject
+  inputs:
+    span: 6 m
+    elastic_modulus: 200000 MPa
+    moment_of_inertia: 1.0e8 mm**4
+    initial_stiffness: 20000 kN*m
+    ultimate_moment: 0 kN*m
+    shape_parameter: 1
+    uniform_load: 20 kN/m
+  expect_error: out_of_scope
