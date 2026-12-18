@@ -1,0 +1,271 @@
+calculation: mechanical/G-3109
+cases:
+- id: G-3109-V1
+  title: H section with n = 0.3
+  kind: hand_calculation
+  source: 'Ratios 0.6 and 0.4. α = 2, β = 5 x 0.3 = 1.5: 0.6² + 0.4^1.5 = 0.360 + 0.253 = 0.613.'
+  inputs:
+    section: i_or_h
+    axial_ratio: 0.3
+    design_moment_y:
+      value: 120
+      unit: kN*m
+    design_moment_z:
+      value: 20
+      unit: kN*m
+    moment_resistance_y:
+      value: 200
+      unit: kN*m
+    moment_resistance_z:
+      value: 50
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      alpha:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_y:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_z:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.613
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3109-V2
+  title: H section without axial force
+  kind: hand_calculation
+  source: 'β = 1 (5n = 0 is raised to the minimum): 0.36 + 0.40 = 0.76.'
+  inputs:
+    section: i_or_h
+    design_moment_y:
+      value: 120
+      unit: kN*m
+    design_moment_z:
+      value: 20
+      unit: kN*m
+    moment_resistance_y:
+      value: 200
+      unit: kN*m
+    moment_resistance_z:
+      value: 50
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      alpha:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_y:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_z:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.76
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-3109-V3
+  title: Circular hollow section
+  kind: hand_calculation
+  source: 'α = β = 2: 0.36 + 0.16 = 0.52.'
+  inputs:
+    section: circular_hollow
+    design_moment_y:
+      value: 120
+      unit: kN*m
+    design_moment_z:
+      value: 20
+      unit: kN*m
+    moment_resistance_y:
+      value: 200
+      unit: kN*m
+    moment_resistance_z:
+      value: 50
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      alpha:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_y:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_z:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.52
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-3109-V4
+  title: Rectangular hollow section with n = 0.5
+  kind: hand_calculation
+  source: α = β = 1.66/(1 - 1.13 x 0.25) = 2.314. 0.6^2.314 + 0.4^2.314 = 0.3067 + 0.1200 = 0.427.
+  inputs:
+    section: rectangular_hollow
+    axial_ratio: 0.5
+    design_moment_y:
+      value: 120
+      unit: kN*m
+    design_moment_z:
+      value: 20
+      unit: kN*m
+    moment_resistance_y:
+      value: 200
+      unit: kN*m
+    moment_resistance_z:
+      value: 50
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      alpha:
+        value: 2.31359
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 2.31359
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_y:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_z:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.427
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3109-V5
+  title: Criterion exceeded
+  kind: hand_calculation
+  source: 'Ratios 0.8 and 0.5 on an H section without axial force: 0.64 + 0.50 = 1.14.'
+  inputs:
+    section: i_or_h
+    design_moment_y:
+      value: 160
+      unit: kN*m
+    design_moment_z:
+      value: 25
+      unit: kN*m
+    moment_resistance_y:
+      value: 200
+      unit: kN*m
+    moment_resistance_z:
+      value: 50
+      unit: kN*m
+  expect:
+    warnings:
+    - resistance_exceeded
+    results:
+      alpha:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_y:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_z:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.14
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-3109-B1
+  title: 'Rectangular hollow section at n = 0.95: exponent capped at 6'
+  kind: boundary
+  source: 1 - 1.13 x 0.9025 is negative, so α = β = 6.
+  inputs:
+    section: rectangular_hollow
+    axial_ratio: 0.95
+    design_moment_y:
+      value: 120
+      unit: kN*m
+    design_moment_z:
+      value: 20
+      unit: kN*m
+    moment_resistance_y:
+      value: 200
+      unit: kN*m
+    moment_resistance_z:
+      value: 50
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.050752
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_y:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_z:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3109-R1
+  title: n above 1
+  kind: reject
+  inputs:
+    section: i_or_h
+    axial_ratio: 1.2
+    design_moment_y:
+      value: 120
+      unit: kN*m
+    design_moment_z:
+      value: 20
+      unit: kN*m
+    moment_resistance_y:
+      value: 200
+      unit: kN*m
+    moment_resistance_z:
+      value: 50
+      unit: kN*m
+  expect_error: out_of_scope

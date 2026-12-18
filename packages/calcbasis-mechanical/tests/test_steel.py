@@ -597,3 +597,73 @@ def test_biaxial_bending_and_linear_interaction_reduce_to_one_axis_and_weak_axis
     assert _run("G-3408", rule="gb_unstiffened_web", yield_strength="235 MPa")["slenderness_limit"] == pytest.approx(
         80.0
     )
+
+
+def test_beam_formulae_satisfy_statics_and_superposition():
+    from calcbasis_mechanical.steel.g3601_single_span_beam_formulas import beam_case
+
+    span, w, p = 5000.0, 12.0, 40000.0
+    # Fixed and propped beams: support moment plus the span moment at midspan equals the simple-span moment.
+    assert beam_case("fixed_uniform", span, w=w)["support"] + beam_case("fixed_uniform", span, w=w)[
+        "span"
+    ] == pytest.approx(beam_case("simple_uniform", span, w=w)["span"])
+    fixed_point = beam_case("fixed_point_midspan", span, p=p)
+    assert fixed_point["support"] + fixed_point["span"] == pytest.approx(p * span / 4)
+    propped = beam_case("propped_point_midspan", span, p=p)
+    assert propped["span"] + propped["support"] / 2 == pytest.approx(p * span / 4)
+    # Propped cantilever under uniform load: numerical integration of the deflection curve finds the same maximum.
+    best = max(w * x * (span**3 - 3 * span * x**2 + 2 * x**3) / 48 for x in (span * i / 20000 for i in range(20001)))
+    assert beam_case("propped_uniform", span, w=w)["defl_ei"] == pytest.approx(best, rel=1e-6)
+    # A point load anywhere: the deflection is symmetric in a and L − a and peaks for the load at midspan.
+    left = beam_case("simple_point_anywhere", span, p=p, a=1500.0)
+    right = beam_case("simple_point_anywhere", span, p=p, a=3500.0)
+    assert left["defl_ei"] == pytest.approx(right["defl_ei"])
+    assert left["defl_ei"] < beam_case("simple_point_midspan", span, p=p)["defl_ei"]
+
+
+def test_bar_flexure_never_exceeds_the_plastic_moment_and_falls_with_unbraced_length():
+    base = {
+        "shape": "rectangular_major_axis",
+        "yield_strength": "250 MPa",
+        "depth": "150 mm",
+        "thickness": "12 mm",
+        "design_basis": "LRFD",
+    }
+    strengths = [
+        _run("G-3010", unbraced_length=f"{length} mm", **base)["nominal_strength"]
+        for length in (50, 200, 600, 1500, 3000, 6000)
+    ]
+    assert strengths == sorted(strengths, reverse=True)
+    plastic = 250.0 * 12.0 * 150.0**2 / 4.0 / 1.0e6
+    assert strengths[0] == pytest.approx(plastic)
+    boosted = _run("G-3010", unbraced_length="600 mm", moment_gradient_factor=2.5, **base)["nominal_strength"]
+    assert boosted == pytest.approx(plastic)
+
+
+def test_built_up_slenderness_biaxial_exponents_and_rod_strength_bounds():
+    from calcbasis_mechanical.steel.g2104_aisc_built_up_slenderness import modified_slenderness
+    from calcbasis_mechanical.steel.g3109_en_biaxial_bending import exponents
+
+    for shape in ("angles_back_to_back", "channels_back_to_back", "other"):
+        welded = modified_slenderness(90.0, 55.0, "welded_or_pretensioned", shape)
+        snug = modified_slenderness(90.0, 55.0, "snug_tight_bolts", shape)
+        assert 90.0 < welded < snug
+    assert exponents("i_or_h", 0.1) == (2.0, 1.0)
+    assert exponents("i_or_h", 0.6) == (2.0, 3.0)
+    alpha, beta = exponents("rectangular_hollow", 0.0)
+    assert alpha == beta == pytest.approx(1.66)
+    rod = {"diameter": "24 mm", "yield_strength": "250 MPa", "tensile_strength": "400 MPa", "design_basis": "LRFD"}
+    threaded = _run("G-2005", threaded="threaded", **rod)
+    plain = _run("G-2005", threaded="plain_or_upset", **rod)
+    assert threaded["available_strength"] <= plain["available_strength"]
+    assert plain["available_strength"] == pytest.approx(0.9 * 250.0 * math.pi * 24.0**2 / 4.0 / 1000.0)
+    combined = _run(
+        "G-3502",
+        required_torsion="0 kN*m",
+        available_torsion="20 kN*m",
+        required_shear="0 kN",
+        available_shear="300 kN",
+        required_moment="40 kN*m",
+        available_moment="80 kN*m",
+    )
+    assert combined["utilization"] == pytest.approx(0.5)

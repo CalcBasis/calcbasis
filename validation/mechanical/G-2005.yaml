@@ -1,0 +1,198 @@
+calculation: mechanical/G-2005
+cases:
+- id: G-2005-V1
+  title: 3/4 in threaded rod in 36 ksi steel, LRFD
+  kind: hand_calculation
+  source: 'A_b = π x 0.75²/4 = 0.4418 in². Threads: 0.75 x (0.75 x 58 x 0.4418) = 14.41 kips. Yielding: 0.90 x 36
+    x 0.4418 = 14.31 kips, which governs.'
+  inputs:
+    threaded: threaded
+    design_basis: LRFD
+    diameter:
+      value: 0.75
+      unit: in
+    yield_strength:
+      value: 36
+      unit: ksi
+    tensile_strength:
+      value: 58
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      yield_strength_available:
+        value: 63.6713
+        unit: kN
+        rel_tol: 1.0e-05
+      thread_strength_available:
+        value: 64.1135
+        unit: kN
+        rel_tol: 1.0e-05
+      body_area:
+        value: 285.023
+        unit: mm**2
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 14.31
+        unit: kip
+        rel_tol: 0.002
+- id: G-2005-V2
+  title: The same rod, ASD
+  kind: hand_calculation
+  source: 'Threads: 0.75 x 58 x 0.4418/2.00 = 9.61 kips. Yielding: 36 x 0.4418/1.67 = 9.52 kips, which governs.'
+  inputs:
+    threaded: threaded
+    design_basis: ASD
+    diameter:
+      value: 0.75
+      unit: in
+    yield_strength:
+      value: 36
+      unit: ksi
+    tensile_strength:
+      value: 58
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      yield_strength_available:
+        value: 42.3628
+        unit: kN
+        rel_tol: 1.0e-05
+      thread_strength_available:
+        value: 42.7423
+        unit: kN
+        rel_tol: 1.0e-05
+      body_area:
+        value: 285.023
+        unit: mm**2
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 9.52
+        unit: kip
+        rel_tol: 0.002
+- id: G-2005-V3
+  title: 'High-strength rod (F_y = 105, F_u = 125 ksi): the threads govern'
+  kind: hand_calculation
+  source: 'Threads: 0.75 x 0.75 x 125 x 0.4418 = 31.06 kips. Yielding: 0.90 x 105 x 0.4418 = 41.75 kips.'
+  inputs:
+    threaded: threaded
+    design_basis: LRFD
+    diameter:
+      value: 0.75
+      unit: in
+    yield_strength:
+      value: 105
+      unit: ksi
+    tensile_strength:
+      value: 125
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      yield_strength_available:
+        value: 185.708
+        unit: kN
+        rel_tol: 1.0e-05
+      thread_strength_available:
+        value: 138.176
+        unit: kN
+        rel_tol: 1.0e-05
+      body_area:
+        value: 285.023
+        unit: mm**2
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 31.06
+        unit: kip
+        rel_tol: 0.002
+- id: G-2005-V4
+  title: Required tension above the strength
+  kind: hand_calculation
+  source: 16/14.31 = 1.118.
+  inputs:
+    threaded: threaded
+    design_basis: LRFD
+    required_strength:
+      value: 16
+      unit: kip
+    diameter:
+      value: 0.75
+      unit: in
+    yield_strength:
+      value: 36
+      unit: ksi
+    tensile_strength:
+      value: 58
+      unit: ksi
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      available_strength:
+        value: 63.6713
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_strength_available:
+        value: 63.6713
+        unit: kN
+        rel_tol: 1.0e-05
+      thread_strength_available:
+        value: 64.1135
+        unit: kN
+        rel_tol: 1.0e-05
+      body_area:
+        value: 285.023
+        unit: mm**2
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.118
+        unit: '1'
+        rel_tol: 0.002
+- id: G-2005-B1
+  title: 'Upset ends: only the body is checked'
+  kind: boundary
+  source: 'High-strength rod without the thread check: 0.90 x 105 x 0.4418 = 41.75 kips.'
+  inputs:
+    threaded: plain_or_upset
+    design_basis: LRFD
+    diameter:
+      value: 0.75
+      unit: in
+    yield_strength:
+      value: 105
+      unit: ksi
+    tensile_strength:
+      value: 125
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      yield_strength_available:
+        value: 185.708
+        unit: kN
+        rel_tol: 1.0e-05
+      body_area:
+        value: 285.023
+        unit: mm**2
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 41.75
+        unit: kip
+        rel_tol: 0.002
+- id: G-2005-R1
+  title: Unknown thread condition
+  kind: reject
+  inputs:
+    threaded: rolled
+    design_basis: LRFD
+    diameter:
+      value: 0.75
+      unit: in
+    yield_strength:
+      value: 36
+      unit: ksi
+    tensile_strength:
+      value: 58
+      unit: ksi
+  expect_error: invalid_value
