@@ -1,0 +1,165 @@
+calculation: mechanical/G-9601
+cases:
+- id: G-9601-V1
+  title: Ten beams of 57.1 kg/m x 6 m and one of 30.7 kg/m x 4.5 m, 8 % for connections
+  kind: hand_calculation
+  source: 10 x 57.1 x 6 = 3426 kg; 30.7 x 4.5 = 138.15 kg; net 3564.15 kg. Allowance 0.08 x 3564.15 = 285.13 kg;
+    total 3849.3 kg = 37.75 kN. Length 64.5 m in 11 pieces; heaviest piece 342.6 kg.
+  inputs:
+    members:
+    - mass_per_length: 57.1 kg/m
+      length: 6 m
+      quantity: 10
+    - mass_per_length: 30.7 kg/m
+      length: 4.5 m
+    connection_allowance: 0.08
+  expect:
+    no_warnings: true
+    results:
+      average_mass_per_length:
+        value: 55.2581
+        unit: kg/m
+        rel_tol: 1.0e-05
+      net_mass:
+        value: 3564.15
+        unit: kg
+        rel_tol: 1.0e-09
+      allowance_mass:
+        value: 285.13
+        unit: kg
+        rel_tol: 0.0001
+      total_mass:
+        value: 3849.3
+        unit: kg
+        rel_tol: 0.0001
+      total_weight:
+        value: 37.75
+        unit: kN
+        rel_tol: 0.0002
+      total_length:
+        value: 64.5
+        unit: m
+        rel_tol: 1.0e-09
+      piece_count:
+        value: 11
+        unit: '1'
+        rel_tol: 1.0e-09
+      heaviest_piece:
+        value: 342.6
+        unit: kg
+        rel_tol: 1.0e-09
+- id: G-9601-V2
+  title: 'Plate strips: 12 mm x 300 mm, 2.4 m long, 20 off'
+  kind: hand_calculation
+  source: Mass per metre 7.85 x 12 x 0.3 = 28.26 kg/m. 28.26 x 2.4 x 20 = 1356.5 kg.
+  inputs:
+    members:
+    - mass_per_length: 28.26 kg/m
+      length: 2.4 m
+      quantity: 20
+  expect:
+    no_warnings: true
+    results:
+      net_mass:
+        value: 1356.48
+        unit: kg
+        rel_tol: 1.0e-05
+      allowance_mass:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-09
+      total_length:
+        value: 48.0
+        unit: m
+        rel_tol: 1.0e-05
+      piece_count:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      heaviest_piece:
+        value: 67.824
+        unit: kg
+        rel_tol: 1.0e-05
+      total_weight:
+        value: 13.3025
+        unit: kN
+        rel_tol: 1.0e-05
+      total_mass:
+        value: 1356.5
+        unit: kg
+        rel_tol: 0.0001
+      average_mass_per_length:
+        value: 28.26
+        unit: kg/m
+        rel_tol: 1.0e-09
+- id: G-9601-B1
+  title: Single piece with the default quantity
+  kind: boundary
+  source: One column of 97.6 kg/m x 9 m = 878.4 kg; the heaviest piece is the whole list.
+  inputs:
+    members:
+    - mass_per_length: 97.6 kg/m
+      length: 9 m
+  expect:
+    no_warnings: true
+    results:
+      net_mass:
+        value: 878.4
+        unit: kg
+        rel_tol: 1.0e-05
+      allowance_mass:
+        value: 0.0
+        unit: kg
+        abs_tol: 1.0e-09
+      total_length:
+        value: 9.0
+        unit: m
+        rel_tol: 1.0e-05
+      average_mass_per_length:
+        value: 97.6
+        unit: kg/m
+        rel_tol: 1.0e-05
+      total_weight:
+        value: 8.61416
+        unit: kN
+        rel_tol: 1.0e-05
+      total_mass:
+        value: 878.4
+        unit: kg
+        rel_tol: 1.0e-09
+      heaviest_piece:
+        value: 878.4
+        unit: kg
+        rel_tol: 1.0e-09
+      piece_count:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9601-R1
+  title: Quantity of zero
+  kind: reject
+  inputs:
+    members:
+    - mass_per_length: 57.1 kg/m
+      length: 6 m
+      quantity: 0
+  expect_error: out_of_scope
+- id: G-9601-R2
+  title: Allowance above one half
+  kind: reject
+  inputs:
+    members:
+    - mass_per_length: 57.1 kg/m
+      length: 6 m
+      quantity: 2
+    connection_allowance: 0.8
+  expect_error: out_of_scope
+- id: G-9601-R3
+  title: Zero length
+  kind: reject
+  inputs:
+    members:
+    - mass_per_length: 57.1 kg/m
+      length: 0 m
+      quantity: 2
+  expect_error: out_of_scope

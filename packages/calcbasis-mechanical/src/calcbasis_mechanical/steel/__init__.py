@@ -128,7 +128,9 @@ from . import (  # noqa: F401
     g5002_plate_shear_buckling,
     g5003_plate_buckling_interaction,
     g6506_beam_line_connection,
+    g7301_purlin_biaxial_bending,
     g8006_beam_deflection_check,
+    g8205_crane_girder_forces,
     g8605_surface_area_paint,
     g9001_plane_truss_forces,
     g9003_truss_deflection,
@@ -140,4 +142,5 @@ from . import (  # noqa: F401
     g9307_multi_point_lift,
     g9502_cable_sag_tension,
     g9504_cable_state_change,
+    g9601_member_weight_summary,
 )

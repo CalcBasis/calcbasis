@@ -5,7 +5,9 @@ import pytest
 from calcbasis import api
 from calcbasis_mechanical.steel import g2202_en_flexural_buckling as en
 from calcbasis_mechanical.steel import g2302_gb_axial_stability as gb
+from calcbasis_mechanical.steel import g3603_continuous_beam_three_moment as g3603
 from calcbasis_mechanical.steel import g6506_beam_line_connection as g6506
+from calcbasis_mechanical.steel import g7301_purlin_biaxial_bending as g7301
 
 
 def _values(result):
@@ -1479,3 +1481,50 @@ def test_beam_line_deflection_check_and_paint_quantity():
     assert one["paint_volume"] * 0.75 * 0.6 * 1e-3 == pytest.approx(one["total_area"] * 80e-6)
     assert one["wet_film_thickness"] * 0.6 == pytest.approx(80.0)
     assert one["surface_per_tonne"] * one["total_mass"] / 1000.0 == pytest.approx(one["total_area"])
+
+
+def test_purlin_sag_rods_crane_girder_and_weight_summary():
+    # weak-axis purlin moments agree with the three-moment solution of the continuous beam over the rods
+    for rods, spans in (("one_at_midspan", 2), ("two_at_third_points", 3)):
+        length = 6.0 / spans
+        inner = g3603.support_moments([length] * spans, [1.0] * spans)[1]
+        at_rod, between, rod = g7301.minor_axis(rods, 1.0, 6.0)
+        assert at_rod == pytest.approx(-inner)
+        assert between == pytest.approx((length / 2.0 - at_rod / length) ** 2 / 2.0)
+        assert rod == pytest.approx(length + 2.0 * at_rod / length if spans == 2 else length + at_rod / length)
+    purlin = {"span": "6 m", "vertical_load": "2 kN/m", "roof_slope": "15 deg"}
+    moduli = {"section_modulus_major": "6.0e4 mm**3", "section_modulus_minor": "1.2e4 mm**3"}
+    stresses = [
+        _run("G-7301", sag_rods=rods, **purlin, **moduli)["max_stress"]
+        for rods in ("none", "one_at_midspan", "two_at_third_points")
+    ]
+    assert stresses[0] > stresses[1] > stresses[2]
+    # crane girder: the wheel effects equal the moving-load calculation, and the column reaction is found by
+    # brute force over train positions
+    wheels = [
+        {"load": "140 kN", "spacing": "0 m"},
+        {"load": "140 kN", "spacing": "3.6 m"},
+        {"load": "90 kN", "spacing": "1.2 m"},
+        {"load": "90 kN", "spacing": "3.2 m"},
+    ]
+    crane = _run("G-8205", span="7.5 m", wheels=wheels, dynamic_factor=1.25, lateral_fraction=0.08)
+    moving = _run("G-3604", span="7.5 m", wheels=wheels)
+    assert crane["wheel_moment"] == pytest.approx(moving["max_moment"])
+    assert crane["max_moment"] == pytest.approx(1.25 * moving["max_moment"])
+    assert crane["lateral_moment"] == pytest.approx(0.08 * moving["max_moment"])
+    loads, xs = [140.0, 140.0, 90.0, 90.0], [0.0, 3.6, 4.8, 8.0]
+    brute = max(
+        sum(p * max(0.0, 1.0 - abs(x - 0.001 * k) / 7.5) for p, x in zip(loads, xs, strict=True)) for k in range(8001)
+    )
+    assert crane["wheel_column_reaction"] == pytest.approx(brute)
+    assert crane["wheel_column_reaction"] >= crane["wheel_shear"]
+    # weight summary: doubling every quantity doubles the mass and leaves the heaviest piece alone
+    rows = [
+        {"mass_per_length": "42.2 kg/m", "length": "7.5 m", "quantity": 4},
+        {"mass_per_length": "66.3 kg/m", "length": "5 m", "quantity": 3},
+    ]
+    once = _run("G-9601", members=rows, connection_allowance=0.1)
+    twice = _run("G-9601", members=[{**r, "quantity": 2 * r["quantity"]} for r in rows], connection_allowance=0.1)
+    assert twice["total_mass"] == pytest.approx(2.0 * once["total_mass"])
+    assert twice["heaviest_piece"] == pytest.approx(once["heaviest_piece"]) == pytest.approx(331.5)
+    assert once["total_mass"] == pytest.approx(1.1 * (42.2 * 7.5 * 4 + 66.3 * 5 * 3))
