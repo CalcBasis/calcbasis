@@ -35265,11 +35265,11 @@ Related: `mechanical/P-602`, `mechanical/V-9012`
 
 Tier `cloud` · available on the hosted service, closed-source
 
-Radial bending stresses of a U-tube heat exchanger tubesheet at its centre, at the edge of the tubed region and at its rim, the tube axial stress and the tube-joint load to GB/T 151-2026 clause 8.4.4, for a tubesheet gasketed on both sides or integral with the shell, the channel or both; the coefficients of the standard's charts are computed from the plate model.
+Radial bending stresses of a U-tube heat exchanger tubesheet at its centre, at the edge of the tubed region and at its rim, the tube axial stress and the tube-joint load to GB/T 151-2026 clause 8.4.4, for a tubesheet gasketed on both sides, integral with the shell, the channel or both, or extended as a bolted flange; the coefficients of the standard's charts are computed from the plate model.
 
-When to use: Use this to check the tubesheet of a U-tube heat exchanger to GB/T 151: it gives the radial bending stresses at the centre, at the edge of the tubed region and at the rim for a tubesheet clamped between gaskets or welded to the shell, the channel or both, with the tube axial stress and the tube-joint load. The coefficients the standard gives as charts are computed. It is part of the hosted service.
+When to use: Use this to check the tubesheet of a U-tube heat exchanger to GB/T 151: it gives the radial bending stresses at the centre, at the edge of the tubed region and at the rim for a tubesheet clamped between gaskets, welded to the shell, the channel or both, or extended as a bolted flange, with the stress of that extension, the tube axial stress and the tube-joint load. The coefficients the standard gives as charts are computed. It is part of the hosted service.
 
-Methods: GB/T 151-2026, Heat exchangers, clause 8.4 (tubesheet calculation): 8.4.4 U-tube heat exchanger tubesheets, 8.4.8 tubed-region parameters, with table 8-7 and figures 8-3 and 8-7 to 8-9
+Methods: GB/T 151-2026, Heat exchangers, clause 8.4 (tubesheet calculation): 8.4.4 U-tube heat exchanger tubesheets, 8.4.8 tubed-region parameters, with tables 8-7 to 8-10 and figures 8-3 and 8-7 to 8-10
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 

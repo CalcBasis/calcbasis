@@ -2268,7 +2268,7 @@ PIPING = {
         "group": "exchanger-mechanical",
         "slug": "v-8105-gb-u-tube-tubesheet",
         "guidance": (
-            "Use this to check the tubesheet of a U-tube heat exchanger to GB/T 151: it gives the radial bending stresses at the centre, at the edge of the tubed region and at the rim for a tubesheet clamped between gaskets or welded to the shell, the channel or both, with the tube axial stress and the tube-joint load. The coefficients the standard gives as charts are computed. It is part of the hosted service."
+            "Use this to check the tubesheet of a U-tube heat exchanger to GB/T 151: it gives the radial bending stresses at the centre, at the edge of the tubed region and at the rim for a tubesheet clamped between gaskets, welded to the shell, the channel or both, or extended as a bolted flange, with the stress of that extension, the tube axial stress and the tube-joint load. The coefficients the standard gives as charts are computed. It is part of the hosted service."
         ),
     },
     "mechanical/W-900": {
