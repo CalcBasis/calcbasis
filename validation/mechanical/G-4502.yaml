@@ -1,0 +1,285 @@
+calculation: mechanical/G-4502
+cases:
+- id: G-4502-V1
+  title: Fixed-base portal, mainly vertical load
+  kind: hand_calculation
+  source: 'Beam: 4 x 200/(150 x 8/2) = 1.333. Sway: 4 x 200/(60 x 4) = 3.333. Combined: 6 x 200/(240 + 600) = 1.429.
+    The beam mechanism governs; M_p needed = 200/1.333 = 150 kN·m.'
+  inputs:
+    base: fixed
+    vertical_load:
+      value: 150
+      unit: kN
+    horizontal_load:
+      value: 60
+      unit: kN
+    plastic_moment:
+      value: 200
+      unit: kN*m
+    span:
+      value: 8
+      unit: m
+    height:
+      value: 4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      beam_load_factor:
+        value: 1.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_load_factor:
+        value: 3.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.3333
+        unit: '1'
+        rel_tol: 0.0001
+      combined_load_factor:
+        value: 1.4286
+        unit: '1'
+        rel_tol: 0.0001
+      required_plastic_moment:
+        value: 150
+        unit: kN*m
+        rel_tol: 1.0e-09
+      governing_mechanism:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4502-V2
+  title: 'Fixed-base portal with equal loads: combined mechanism'
+  kind: hand_calculation
+  source: Beam 800/400 = 2.0; sway 800/400 = 2.0; combined 1200/800 = 1.5.
+  inputs:
+    base: fixed
+    vertical_load:
+      value: 100
+      unit: kN
+    horizontal_load:
+      value: 100
+      unit: kN
+    plastic_moment:
+      value: 200
+      unit: kN*m
+    span:
+      value: 8
+      unit: m
+    height:
+      value: 4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      required_plastic_moment:
+        value: 133.333
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_load_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_load_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_load_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-09
+      governing_mechanism:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4502-V3
+  title: Pinned-base portal overloaded sideways
+  kind: hand_calculation
+  source: Beam 800/400 = 2.0; sway 2 x 200/(120 x 4) = 0.833; combined 4 x 200/(480 + 400) = 0.909. The sway mechanism
+    governs and the frame fails.
+  inputs:
+    base: pinned
+    vertical_load:
+      value: 100
+      unit: kN
+    horizontal_load:
+      value: 120
+      unit: kN
+    plastic_moment:
+      value: 200
+      unit: kN*m
+    span:
+      value: 8
+      unit: m
+    height:
+      value: 4
+      unit: m
+  expect:
+    warnings:
+    - collapse_load_exceeded
+    results:
+      required_plastic_moment:
+        value: 240.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_load_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_load_factor:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_load_factor:
+        value: 0.909091
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 0.8333
+        unit: '1'
+        rel_tol: 0.0001
+      governing_mechanism:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4502-V4
+  title: Fixed-base portal with horizontal load only
+  kind: hand_calculation
+  source: 'Only the sway mechanism does work: 4 x 200/(150 x 4) = 1.333.'
+  inputs:
+    base: fixed
+    horizontal_load:
+      value: 150
+      unit: kN
+    plastic_moment:
+      value: 200
+      unit: kN*m
+    span:
+      value: 8
+      unit: m
+    height:
+      value: 4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      required_plastic_moment:
+        value: 150.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      sway_load_factor:
+        value: 1.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.3333
+        unit: '1'
+        rel_tol: 0.0001
+      governing_mechanism:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4502-B1
+  title: Pinned-base portal exactly at collapse
+  kind: boundary
+  source: 'Combined: 4 x 200/(50 x 4 + 150 x 4) = 1.0; beam 1.333; sway 2.0.'
+  inputs:
+    base: pinned
+    vertical_load:
+      value: 150
+      unit: kN
+    horizontal_load:
+      value: 50
+      unit: kN
+    plastic_moment:
+      value: 200
+      unit: kN*m
+    span:
+      value: 8
+      unit: m
+    height:
+      value: 4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      required_plastic_moment:
+        value: 200.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_load_factor:
+        value: 1.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_load_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_load_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      governing_mechanism:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4502-R1
+  title: No load
+  kind: reject
+  inputs:
+    base: fixed
+    plastic_moment:
+      value: 200
+      unit: kN*m
+    span:
+      value: 8
+      unit: m
+    height:
+      value: 4
+      unit: m
+  expect_error: invalid_value
+- id: G-4502-R2
+  title: Unknown base condition
+  kind: reject
+  inputs:
+    base: roller
+    vertical_load:
+      value: 100
+      unit: kN
+    plastic_moment:
+      value: 200
+      unit: kN*m
+    span:
+      value: 8
+      unit: m
+    height:
+      value: 4
+      unit: m
+  expect_error: invalid_value
+- id: G-4502-R3
+  title: Zero span
+  kind: reject
+  inputs:
+    base: fixed
+    vertical_load:
+      value: 100
+      unit: kN
+    plastic_moment:
+      value: 200
+      unit: kN*m
+    span:
+      value: 0
+      unit: m
+    height:
+      value: 4
+      unit: m
+  expect_error: out_of_scope
