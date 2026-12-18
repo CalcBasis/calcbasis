@@ -1,0 +1,393 @@
+calculation: mechanical/G-1207
+cases:
+- id: G-1207-V1
+  title: Rectangle 100 x 50
+  kind: hand_calculation
+  source: 'A = 5000 mm². I_x = 100 x 50³/12 = 1.0417e6 mm⁴; I_y = 50 x 100³/12 = 4.1667e6 mm⁴. The major axis is
+    the y axis: α = 90°.'
+  inputs:
+    corners:
+    - x: 0 mm
+      y: 0 mm
+    - x: 100 mm
+      y: 0 mm
+    - x: 100 mm
+      y: 50 mm
+    - x: 0 mm
+      y: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      centroid_x:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: 0.0
+        unit: mm**4
+        abs_tol: 1.0e-09
+      principal_inertia_major:
+        value: 4166670.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_inertia_minor:
+        value: 1041670.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      elastic_modulus_x_top:
+        value: 41666.7
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_x_bottom:
+        value: 41666.7
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_y:
+        value: 83333.3
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 14.4338
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 28.8675
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 5000
+        unit: mm**2
+        rel_tol: 1.0e-09
+      moment_of_inertia_x:
+        value: 1041670.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 4166670.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_angle:
+        value: 90
+        unit: deg
+        rel_tol: 1.0e-09
+- id: G-1207-V2
+  title: Right triangle, base 120 and height 90
+  kind: hand_calculation
+  source: A = 5400 mm²; centroid at (40, 30). I_x = b·h³/36 = 120 x 90³/36 = 2.43e6 mm⁴; I_y = 90 x 120³/36 = 4.32e6
+    mm⁴; I_xy = -b²·h²/72 = -1.62e6 mm⁴.
+  inputs:
+    corners:
+    - x: 0 mm
+      y: 0 mm
+    - x: 120 mm
+      y: 0 mm
+    - x: 0 mm
+      y: 90 mm
+  expect:
+    no_warnings: true
+    results:
+      principal_inertia_major:
+        value: 5250480.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_inertia_minor:
+        value: 1499520.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_angle:
+        value: 60.1282
+        unit: deg
+        rel_tol: 1.0e-05
+      elastic_modulus_x_top:
+        value: 40500.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_x_bottom:
+        value: 81000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_y:
+        value: 54000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 21.2132
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 28.2843
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 5400
+        unit: mm**2
+        rel_tol: 1.0e-09
+      centroid_x:
+        value: 40
+        unit: mm
+        rel_tol: 1.0e-09
+      centroid_y:
+        value: 30
+        unit: mm
+        rel_tol: 1.0e-09
+      moment_of_inertia_x:
+        value: 2430000.0
+        unit: mm**4
+        rel_tol: 1.0e-09
+      moment_of_inertia_y:
+        value: 4320000.0
+        unit: mm**4
+        rel_tol: 1.0e-09
+      product_of_inertia:
+        value: -1620000.0
+        unit: mm**4
+        rel_tol: 1.0e-09
+- id: G-1207-V3
+  title: 'Trapezoid: base 200, top 100, height 100'
+  kind: hand_calculation
+  source: A = 15,000 mm². y_c = h·(2a + b)/(3·(a + b)) = 100 x 400/900 = 44.44 mm. I_x = h³·(a² + 4ab + b²)/(36·(a
+    + b)) = 1e6 x 130,000/10,800 = 12.037e6 mm⁴.
+  inputs:
+    corners:
+    - x: 0 mm
+      y: 0 mm
+    - x: 200 mm
+      y: 0 mm
+    - x: 150 mm
+      y: 100 mm
+    - x: 50 mm
+      y: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      centroid_x:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 31250000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: 0.0
+        unit: mm**4
+        abs_tol: 1.0e-09
+      principal_inertia_major:
+        value: 31250000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_inertia_minor:
+        value: 12037000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-05
+      elastic_modulus_x_top:
+        value: 216667.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_x_bottom:
+        value: 270833.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_y:
+        value: 312500.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 28.3279
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 45.6435
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 15000
+        unit: mm**2
+        rel_tol: 1.0e-09
+      centroid_y:
+        value: 44.444
+        unit: mm
+        rel_tol: 0.0001
+      moment_of_inertia_x:
+        value: 12037000.0
+        unit: mm**4
+        rel_tol: 0.0001
+- id: G-1207-V4
+  title: Equal angle 100 x 100 x 10 by its outline
+  kind: hand_calculation
+  source: 'Same section as G-1206-V3: A = 1900 mm², I_x = I_y = 1.800e6 mm⁴, I_xy = -1.066e6 mm⁴. I_1 = 1.800e6
+    + 1.066e6 = 2.866e6; I_2 = 0.734e6 mm⁴; α = 45°.'
+  inputs:
+    corners:
+    - x: 0 mm
+      y: 0 mm
+    - x: 100 mm
+      y: 0 mm
+    - x: 100 mm
+      y: 10 mm
+    - x: 10 mm
+      y: 10 mm
+    - x: 10 mm
+      y: 100 mm
+    - x: 0 mm
+      y: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      centroid_x:
+        value: 28.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 28.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 1800040.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 1800040.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: -1065790.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      elastic_modulus_x_top:
+        value: 25240.5
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_x_bottom:
+        value: 62753.8
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_y:
+        value: 25240.5
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 30.7797
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 30.7797
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 1900
+        unit: mm**2
+        rel_tol: 1.0e-09
+      principal_inertia_major:
+        value: 2866000.0
+        unit: mm**4
+        rel_tol: 0.001
+      principal_inertia_minor:
+        value: 734000.0
+        unit: mm**4
+        rel_tol: 0.001
+      principal_angle:
+        value: 45
+        unit: deg
+        rel_tol: 1.0e-06
+- id: G-1207-B1
+  title: Same triangle listed clockwise
+  kind: boundary
+  source: 'The sense of rotation does not change the results: A = 5400 mm², I_x = 2.43e6 mm⁴, I_xy = -1.62e6 mm⁴.'
+  inputs:
+    corners:
+    - x: 0 mm
+      y: 90 mm
+    - x: 120 mm
+      y: 0 mm
+    - x: 0 mm
+      y: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      centroid_x:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 4320000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_inertia_major:
+        value: 5250480.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_inertia_minor:
+        value: 1499520.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_angle:
+        value: 60.1282
+        unit: deg
+        rel_tol: 1.0e-05
+      elastic_modulus_x_top:
+        value: 40500.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_x_bottom:
+        value: 81000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_y:
+        value: 54000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 21.2132
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 28.2843
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 5400
+        unit: mm**2
+        rel_tol: 1.0e-09
+      moment_of_inertia_x:
+        value: 2430000.0
+        unit: mm**4
+        rel_tol: 1.0e-09
+      product_of_inertia:
+        value: -1620000.0
+        unit: mm**4
+        rel_tol: 1.0e-09
+- id: G-1207-R1
+  title: Only two corners
+  kind: reject
+  inputs:
+    corners:
+    - x: 0 mm
+      y: 0 mm
+    - x: 100 mm
+      y: 0 mm
+  expect_error: out_of_scope
+- id: G-1207-R2
+  title: Corners on one line
+  kind: reject
+  inputs:
+    corners:
+    - x: 0 mm
+      y: 0 mm
+    - x: 50 mm
+      y: 50 mm
+    - x: 100 mm
+      y: 100 mm
+  expect_error: invalid_value

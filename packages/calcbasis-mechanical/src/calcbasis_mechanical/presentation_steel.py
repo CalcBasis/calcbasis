@@ -51,6 +51,10 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "W_x,top": r"W_{x,top}",
+    "W_x,bot": r"W_{x,bot}",
+    "M_pl,x": r"M_{pl,x}",
+    "M_pl,y": r"M_{pl,y}",
     "M_p,req": r"M_{p,req}",
     "M_cx,p": r"M_{cx,p}",
     "Δ_2nd/Δ_1st": r"\Delta_{2nd}/\Delta_{1st}",
@@ -1688,6 +1692,81 @@ STEEL = {
             r"\text{sway:}\quad \lambda\,H h = 4 M_p\ \text{(fixed)},\qquad 2 M_p\ \text{(pinned)}",
             r"\text{combined:}\quad \lambda\left(H h + \frac{V L}{2}\right) = 6 M_p\ \text{(fixed)},\qquad 4 M_p\ \text{(pinned)}",
             r"\lambda = \min(\lambda_{beam},\ \lambda_{sway},\ \lambda_{combined})",
+        ],
+    },
+    "mechanical/G-1206": {
+        "group": "steel-sections",
+        "slug": "g-1206-built-up-section-properties",
+        "featured_case": "G-1206-V2",
+        "guidance": (
+            "Use this for the elastic properties of a welded or reinforced section that is not in a table: a plate girder, a tee, a section with cover plates. Split it into rectangular plates and give each one's width, height and the position of its centre from any convenient datum. Check that the plates do not overlap."
+        ),
+        "formulas_latex": [
+            r"A = \sum b_i h_i",
+            r"y_c = \frac{\sum A_i y_i}{A},\qquad x_c = \frac{\sum A_i x_i}{A}",
+            r"I_x = \sum\left[\frac{b_i h_i^3}{12} + A_i (y_i - y_c)^2\right]",
+            r"I_y = \sum\left[\frac{h_i b_i^3}{12} + A_i (x_i - x_c)^2\right]",
+            r"I_{xy} = \sum A_i (x_i - x_c)(y_i - y_c)",
+            r"W_x = \frac{I_x}{c}",
+        ],
+    },
+    "mechanical/G-1207": {
+        "group": "steel-sections",
+        "slug": "g-1207-polygon-section-properties",
+        "featured_case": "G-1207-V3",
+        "guidance": (
+            "Use this when the section has inclined sides and cannot be split into upright rectangles. List the corners of the outline in order, going round once in either direction. The principal axes are returned as well, which matters for sections with no axis of symmetry."
+        ),
+        "formulas_latex": [
+            r"c_i = x_i y_{i+1} - x_{i+1} y_i",
+            r"A = \frac{1}{2}\sum c_i",
+            r"x_c = \frac{\sum (x_i + x_{i+1})\,c_i}{6A},\qquad y_c = \frac{\sum (y_i + y_{i+1})\,c_i}{6A}",
+            r"I_x = \frac{1}{12}\sum (y_i^2 + y_i y_{i+1} + y_{i+1}^2)\,c_i - A y_c^2",
+            r"I_y = \frac{1}{12}\sum (x_i^2 + x_i x_{i+1} + x_{i+1}^2)\,c_i - A x_c^2",
+            r"I_{xy} = \frac{1}{24}\sum (x_i y_{i+1} + 2 x_i y_i + 2 x_{i+1} y_{i+1} + x_{i+1} y_i)\,c_i - A x_c y_c",
+        ],
+    },
+    "mechanical/G-1208": {
+        "group": "steel-sections",
+        "slug": "g-1208-plastic-modulus-plates",
+        "featured_case": "G-1208-V2",
+        "guidance": (
+            "Use this for the plastic modulus of a section built from plates, especially one that is not symmetric about the bending axis, where the plastic neutral axis is not at the centroid. Enter the plates as for G-1206. Add the yield strength to get the plastic moments."
+        ),
+        "formulas_latex": [
+            r"A_{above} = A_{below} = \frac{A}{2}",
+            r"W_{pl} = \sum A_i\,|d_i|",
+            r"k = \frac{W_{pl}}{W_{el}}",
+            r"M_{pl} = f_y W_{pl}",
+        ],
+    },
+    "mechanical/G-1209": {
+        "group": "steel-sections",
+        "slug": "g-1209-shape-factor-plastic-moment",
+        "featured_case": "G-1209-V1",
+        "guidance": (
+            "Use this to see how much moment a section carries beyond first yield. Pick the shape, give its dimensions and the yield strength, and read the yield moment, the plastic moment and their ratio. For shapes not listed, build the section from plates in G-1208."
+        ),
+        "formulas_latex": [
+            r"k = \frac{W_{pl}}{W_{el}} = \frac{M_p}{M_y}",
+            r"\text{rectangle:}\quad W_{el} = \frac{b h^2}{6},\quad W_{pl} = \frac{b h^2}{4},\quad k = 1.5",
+            r"\text{solid circle:}\quad W_{el} = \frac{\pi d^3}{32},\quad W_{pl} = \frac{d^3}{6},\quad k = \frac{16}{3\pi}",
+            r"\text{tube:}\quad W_{el} = \frac{\pi (d^4 - d_i^4)}{32 d},\quad W_{pl} = \frac{d^3 - d_i^3}{6}",
+            r"\text{diamond:}\quad W_{el} = \frac{b h^2}{24},\quad W_{pl} = \frac{b h^2}{12},\quad k = 2.0",
+            r"\text{I section:}\quad W_{pl} = b t_f (h - t_f) + \frac{t_w (h - 2 t_f)^2}{4}",
+        ],
+    },
+    "mechanical/G-1214": {
+        "group": "steel-sections",
+        "slug": "g-1214-principal-axes",
+        "featured_case": "G-1214-V1",
+        "guidance": (
+            "Use this for sections with no axis of symmetry, such as unequal-leg angles and Z sections, which bend and buckle about their principal axes. Give the second moments and the product of inertia about any pair of centroidal axes (from G-1206 or G-1207, or a section table). Add the area to get the least radius of gyration for column checks."
+        ),
+        "formulas_latex": [
+            r"I_{1,2} = \frac{I_x + I_y}{2} \pm \sqrt{\left(\frac{I_x - I_y}{2}\right)^2 + I_{xy}^2}",
+            r"\tan 2\alpha = -\frac{2 I_{xy}}{I_x - I_y}",
+            r"i_2 = \sqrt{\frac{I_2}{A}}",
         ],
     },
 }
