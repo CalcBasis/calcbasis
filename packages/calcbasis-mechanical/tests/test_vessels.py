@@ -4303,3 +4303,34 @@ def test_honeycomb_jacket_reduces_to_stayed_plate_and_cylinder():
     )
     assert out["inner_shell_thickness"] == pytest.approx(1.0 * 1000 / (2 * 100), rel=1e-3)
     assert out["jacket_plate_thickness"] == pytest.approx(200 * math.sqrt(1e-6 / (2.2 * 100)))
+
+
+def test_gb_stay_load_scales_with_area_and_pressure():
+    # V-2407: the stay load is pressure times supported area; the plate thickness goes with the pitch.
+    base = dict(
+        arrangement="regular",
+        attachment="welded_stay",
+        allowable_stress_plate="120 MPa",
+        allowable_stress_stay="100 MPa",
+    )
+    one = _run("V-2407", pressure="0.5 MPa", horizontal_pitch="200 mm", vertical_pitch="200 mm", **base)
+    two = _run("V-2407", pressure="0.5 MPa", horizontal_pitch="400 mm", vertical_pitch="400 mm", **base)
+    assert one["stay_load"] == pytest.approx(0.5 * 200 * 200)
+    assert two["stay_load"] == pytest.approx(4.0 * one["stay_load"])
+    assert two["plate_thickness"] == pytest.approx(2.0 * one["plate_thickness"])
+    assert one["stay_area"] == pytest.approx(1.1 * 20000 / 100)
+
+
+def test_jacket_penetration_flexible_element_is_a_membrane_formula():
+    # V-2503: at low pressure the flexible element tends to P·r/(φ·S).
+    out = _run(
+        "V-2503",
+        closure_type="flexible_torus",
+        jacket_shell_thickness="6 mm",
+        jacket_pressure="0.001 MPa",
+        allowable_stress="100 MPa",
+        joint_efficiency=1.0,
+        torus_radius="50 mm",
+    )
+    assert out["required_closure_thickness"] == pytest.approx(0.001 * 50 / 100, rel=1e-4)
+    assert out["minimum_weld_a"] == pytest.approx(12.0)

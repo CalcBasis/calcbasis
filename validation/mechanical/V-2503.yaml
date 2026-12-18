@@ -1,0 +1,100 @@
+calculation: mechanical/V-2503
+cases:
+  - id: V-2503-V1
+    title: Jacket welded to the nozzle wall
+    kind: hand_calculation
+    source: >-
+      The nozzle wall is the closure; only the weld is sized. a at least 2 x 8 = 16 mm, b at least 8 mm.
+    inputs:
+      closure_type: nozzle_wall
+      jacket_shell_thickness: {value: 8, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_weld_a: {value: 16.0, unit: mm, rel_tol: 1.0e-6}
+        minimum_weld_b: {value: 8.0, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2503-V2
+    title: Radiused closure
+    kind: hand_calculation
+    source: >-
+      The closure needs the required jacket thickness, 5.2 mm; with 8 mm the ratio is 0.65. Corner radius at least 3 x 8 = 24 mm.
+    inputs:
+      closure_type: radiused
+      jacket_shell_thickness: {value: 8, unit: mm}
+      jacket_required_thickness: {value: 5.2, unit: mm}
+      closure_thickness: {value: 8, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_closure_thickness: {value: 5.2, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.65, unit: "1", rel_tol: 1.0e-6}
+        minimum_corner_radius: {value: 24.0, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2503-V3
+    title: Flexible toroidal element joined directly to the jacket
+    kind: hand_calculation
+    source: >-
+      t_rc = 0.6 x 40/(0.85 x 137 - 0.3) = 0.2066 mm. Welds a at least 16 mm, b at least 8 mm, c at least 1.25 x 10 = 12.5 mm.
+    inputs:
+      closure_type: flexible_torus
+      jacket_shell_thickness: {value: 8, unit: mm}
+      jacket_pressure: {value: 0.6, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: 0.85
+      torus_radius: {value: 40, unit: mm}
+      inner_closure_thickness: {value: 10, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_weld_a: {value: 16.0, unit: mm, rel_tol: 1.0e-6}
+        minimum_weld_b: {value: 8.0, unit: mm, rel_tol: 1.0e-6}
+        minimum_weld_c: {value: 12.5, unit: mm, rel_tol: 1.0e-6}
+        required_closure_thickness: {value: 0.2066293586, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2503-V4
+    title: Flexible element with a cylindrical part, too thin
+    kind: hand_calculation
+    source: >-
+      The opening radius is used: t_rc = 1.0 x 150/(0.85 x 137 - 0.5) = 1.2937 mm, above the 1.2 mm provided (ratio 1.0781), which is flagged.
+    inputs:
+      closure_type: flexible_with_cylinder
+      jacket_shell_thickness: {value: 8, unit: mm}
+      jacket_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: 0.85
+      opening_radius: {value: 150, unit: mm}
+      closure_thickness: {value: 1.2, unit: mm}
+    expect:
+      warnings: [closure_too_thin]
+      results:
+        minimum_weld_a: {value: 16.0, unit: mm, rel_tol: 1.0e-6}
+        minimum_weld_b: {value: 8.0, unit: mm, rel_tol: 1.0e-6}
+        required_closure_thickness: {value: 1.293661061, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 1.078050884, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2503-B1
+    title: Jacket pressure at the thin-wall limit
+    kind: boundary
+    source: >-
+      0.4 x 0.85 x 137 = 46.58 MPa is the highest pressure the formula is used for: t_rc = 46.58 x 40/(116.45 - 23.29) = 20.0000 mm.
+    inputs:
+      closure_type: flexible_torus
+      jacket_shell_thickness: {value: 8, unit: mm}
+      jacket_pressure: {value: 46.58, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: 0.85
+      torus_radius: {value: 40, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        minimum_weld_a: {value: 16.0, unit: mm, rel_tol: 1.0e-6}
+        minimum_weld_b: {value: 8.0, unit: mm, rel_tol: 1.0e-6}
+        required_closure_thickness: {value: 20.0, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2503-R1
+    title: Jacket pressure above the thin-wall limit is refused
+    kind: reject
+    inputs:
+      closure_type: flexible_torus
+      jacket_shell_thickness: {value: 8, unit: mm}
+      jacket_pressure: {value: 50, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: 0.85
+      torus_radius: {value: 40, unit: mm}
+    expect_error: out_of_scope
