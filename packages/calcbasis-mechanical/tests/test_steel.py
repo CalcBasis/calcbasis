@@ -820,3 +820,67 @@ def test_bracing_requirements_scale_as_the_formulae_say():
     )
     assert b1["moment_factor"] == pytest.approx(0.6)
     assert b1["b1"] == 1.0
+
+
+def test_frame_column_effective_lengths_limits_and_trends():
+    from calcbasis_mechanical.steel.g2502_alignment_chart_k_factor import k_factor
+    from calcbasis_mechanical.steel.g2504_en_wood_effective_length import length_ratio
+
+    # classical limits of the chart equations
+    assert k_factor("sway_inhibited", 1.0e6, 1.0e6) == pytest.approx(1.0, rel=1e-4)
+    assert k_factor("sway_inhibited", 0.0, 1.0e6) == pytest.approx(0.6992, rel=1e-3)
+    assert k_factor("sway_uninhibited", 0.0, 1.0e6) == pytest.approx(2.0, rel=1e-4)
+    previous_braced, previous_sway = 0.5, 1.0
+    for g in (0.1, 0.5, 1.0, 3.0, 10.0, 50.0):
+        braced = k_factor("sway_inhibited", g, g)
+        sway = k_factor("sway_uninhibited", g, g)
+        assert previous_braced < braced < 1.0
+        assert sway > previous_sway
+        assert k_factor("sway_inhibited", g, 2.0 * g) == pytest.approx(k_factor("sway_inhibited", 2.0 * g, g))
+        previous_braced, previous_sway = braced, sway
+        # the solution satisfies the sway equation
+        x = math.pi / sway
+        assert (g * g * x * x - 36.0) / (12.0 * g) == pytest.approx(x / math.tan(x), abs=1e-7)
+    for eta in (0.0, 0.2, 0.5, 0.8):
+        assert 0.5 <= length_ratio("non_sway", eta, eta) <= 1.0
+        assert length_ratio("sway", eta, eta) >= 1.0
+    assert length_ratio("sway", 0.0, 1.0) == pytest.approx(2.0)
+    assert length_ratio("non_sway", 0.0, 1.0) == pytest.approx(0.695)
+
+
+def test_stepped_beam_deflection_matches_an_independent_integration_and_collapse_loads():
+    from calcbasis_mechanical.steel.g3607_stepped_beam_deflection import deflection_ei
+    from calcbasis_mechanical.steel.g4501_plastic_collapse_load import collapse_coefficients
+
+    lengths, inertias = [1500.0, 2500.0, 3000.0, 2000.0], [0.8e8, 2.4e8, 1.6e8, 0.9e8]
+    span, w, p = 9000.0, 18.0, 40.0e3
+    for a in (2000.0, 4500.0, 6300.0):
+        n, total = 90000, 0.0
+        dx = span / n
+        for k in range(n):
+            x = (k + 0.5) * dx
+            inertia = (
+                inertias[0] if x < 1500.0 else inertias[1] if x < 4000.0 else inertias[2] if x < 7000.0 else inertias[3]
+            )
+            moment = w * x * (span - x) / 2.0 + (p * x / 2.0 if x <= span / 2.0 else p * (span - x) / 2.0)
+            unit = x * (span - a) / span if x <= a else a * (span - x) / span
+            total += moment * unit / inertia * dx
+        assert deflection_ei(lengths, inertias, w, p, a) == pytest.approx(total, rel=1e-6)
+    # upper-bound check of the propped span: minimise over the hinge position
+    best = min(
+        2.0 * (span_l + x) / (x * span_l * (span_l - x))
+        for span_l in (1.0,)
+        for x in (i / 10000.0 for i in range(1, 10000))
+    )
+    assert collapse_coefficients("one_end_continuous")[0] == pytest.approx(best, rel=1e-6)
+    assert collapse_coefficients("both_ends_continuous") == (16.0, 8.0, 3)
+    theta = _run(
+        "G-4312",
+        vertical_load="12000 kN",
+        design_drift="40 mm",
+        story_shear="900 kN",
+        story_height="3.5 m",
+        deflection_amplification=4,
+    )
+    assert theta["stability_coefficient"] == pytest.approx(12000.0 * 40.0 / (900.0 * 3500.0 * 4.0))
+    assert theta["limit"] == pytest.approx(0.125)

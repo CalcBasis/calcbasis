@@ -1,0 +1,243 @@
+calculation: mechanical/G-4312
+cases:
+- id: G-4312-V1
+  title: Story with 50 mm design drift, C_d = 5.5
+  kind: hand_calculation
+  source: θ = 20,000 x 50/(1500 x 4000 x 5.5) = 0.0303. θ_max = 0.5/5.5 = 0.0909. 0.0303/0.0909 = 0.333.
+  inputs:
+    design_drift:
+      value: 50
+      unit: mm
+    vertical_load:
+      value: 20000
+      unit: kN
+    story_shear:
+      value: 1500
+      unit: kN
+    story_height:
+      value: 4
+      unit: m
+    deflection_amplification: 5.5
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.333333
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplifier:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_coefficient:
+        value: 0.0303
+        unit: '1'
+        rel_tol: 0.002
+      limit:
+        value: 0.0909
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4312-V2
+  title: Stiff low-ductility system, C_d = 2, drift 60 mm
+  kind: hand_calculation
+  source: 'θ = 20,000 x 60/(1500 x 4000 x 2) = 0.10: exactly at the threshold, no P-delta needed. θ_max = 0.25.'
+  inputs:
+    vertical_load:
+      value: 20000
+      unit: kN
+    story_shear:
+      value: 1500
+      unit: kN
+    story_height:
+      value: 4
+      unit: m
+    deflection_amplification: 2
+    design_drift:
+      value: 60
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplifier:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_coefficient:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-09
+      limit:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4312-V3
+  title: C_d = 3 with 150 mm drift
+  kind: hand_calculation
+  source: 'θ = 20,000 x 150/(1500 x 4000 x 3) = 0.1667 ≤ θ_max = 0.1667 (0.5/3): amplifier 1/(1 - 0.1667) = 1.2.'
+  inputs:
+    vertical_load:
+      value: 20000
+      unit: kN
+    story_shear:
+      value: 1500
+      unit: kN
+    story_height:
+      value: 4
+      unit: m
+    deflection_amplification: 3
+    design_drift:
+      value: 150
+      unit: mm
+  expect:
+    warnings:
+    - p_delta_required
+    results:
+      stability_coefficient:
+        value: 0.166667
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 0.166667
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplifier:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-4312-V4
+  title: Too flexible
+  kind: hand_calculation
+  source: 'Drift 200 mm with C_d = 5.5: θ = 0.1212 > 0.0909.'
+  inputs:
+    design_drift:
+      value: 200
+      unit: mm
+    vertical_load:
+      value: 20000
+      unit: kN
+    story_shear:
+      value: 1500
+      unit: kN
+    story_height:
+      value: 4
+      unit: m
+    deflection_amplification: 5.5
+  expect:
+    warnings:
+    - potentially_unstable
+    results:
+      stability_coefficient:
+        value: 0.121212
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 0.0909091
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.333
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4312-V5
+  title: Importance factor 1.25 and β = 0.8
+  kind: hand_calculation
+  source: θ = 0.0303 x 1.25 = 0.0379. θ_max = 0.5/(0.8 x 5.5) = 0.1136.
+  inputs:
+    design_drift:
+      value: 50
+      unit: mm
+    importance_factor: 1.25
+    shear_ratio: 0.8
+    vertical_load:
+      value: 20000
+      unit: kN
+    story_shear:
+      value: 1500
+      unit: kN
+    story_height:
+      value: 4
+      unit: m
+    deflection_amplification: 5.5
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.333333
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplifier:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_coefficient:
+        value: 0.0379
+        unit: '1'
+        rel_tol: 0.002
+      limit:
+        value: 0.1136
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4312-B1
+  title: 'Low C_d: θ_max capped at 0.25'
+  kind: boundary
+  source: 0.5/1.5 = 0.333 is cut to 0.25.
+  inputs:
+    vertical_load:
+      value: 20000
+      unit: kN
+    story_shear:
+      value: 1500
+      unit: kN
+    story_height:
+      value: 4
+      unit: m
+    deflection_amplification: 1.5
+    design_drift:
+      value: 20
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      stability_coefficient:
+        value: 0.0444444
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.177778
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplifier:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4312-R1
+  title: β above 1
+  kind: reject
+  inputs:
+    design_drift:
+      value: 50
+      unit: mm
+    shear_ratio: 1.2
+    vertical_load:
+      value: 20000
+      unit: kN
+    story_shear:
+      value: 1500
+      unit: kN
+    story_height:
+      value: 4
+      unit: m
+    deflection_amplification: 5.5
+  expect_error: out_of_scope

@@ -51,6 +51,7 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "l/L": r"l/L",
     "B_1·M_nt": r"B_1 M_{nt}",
     "B_2·M_lt": r"B_2 M_{lt}",
     "ΣN_Ed": r"\Sigma N_{Ed}",
@@ -1477,6 +1478,72 @@ STEEL = {
             r"e_0 = \alpha_m\,\frac{L}{500}",
             r"\alpha_m = \sqrt{0.5\left(1 + \frac{1}{m}\right)}",
             r"q_d = \Sigma N_{Ed}\,\frac{8\,(e_0 + \delta_q)}{L^2}",
+        ],
+    },
+    "mechanical/G-2502": {
+        "group": "steel-columns",
+        "slug": "g-2502-alignment-chart-k-factor",
+        "featured_case": "G-2502-V1",
+        "guidance": (
+            "Use this to find the effective length factor of a column in a frame, as you would read it from the alignment charts. Say whether sidesway is inhibited or not and give the stiffness ratio G at each end of the column. Use the result as K in the column check (G-2101)."
+        ),
+        "formulas_latex": [
+            r"\frac{G_A G_B}{4}\left(\frac{\pi}{K}\right)^2 + \frac{G_A + G_B}{2}\left(1 - \frac{\pi/K}{\tan(\pi/K)}\right) + \frac{2\tan(\pi/2K)}{\pi/K} = 1",
+            r"\frac{G_A G_B\,(\pi/K)^2 - 36}{6\,(G_A + G_B)} = \frac{\pi/K}{\tan(\pi/K)}",
+            r"G = \frac{\sum (EI/L)_{columns}}{\sum (EI/L)_{girders}}",
+        ],
+    },
+    "mechanical/G-2504": {
+        "group": "steel-columns",
+        "slug": "g-2504-wood-effective-length",
+        "featured_case": "G-2504-V1",
+        "guidance": (
+            "Use this for the buckling length of a column in a multi-storey frame by Wood's method. Work out the distribution factor at each end from the stiffnesses of the columns and beams meeting there, choose the sway or non-sway mode, and use the buckling length in the column check (G-2201)."
+        ),
+        "formulas_latex": [
+            r"\eta = \frac{K_c + K_1}{K_c + K_1 + K_{11} + K_{12}}",
+            r"\text{non-sway:}\quad \frac{l}{L} = 0.5 + 0.14\,(\eta_1 + \eta_2) + 0.055\,(\eta_1 + \eta_2)^2",
+            r"\text{sway:}\quad \frac{l}{L} = \sqrt{\frac{1 - 0.2\,(\eta_1 + \eta_2) - 0.12\,\eta_1\eta_2}{1 - 0.8\,(\eta_1 + \eta_2) + 0.6\,\eta_1\eta_2}}",
+        ],
+    },
+    "mechanical/G-3607": {
+        "group": "steel-beams",
+        "slug": "g-3607-stepped-beam-deflection",
+        "featured_case": "G-3607-V1",
+        "guidance": (
+            "Use this for the deflection of a simply supported beam whose stiffness changes along its length, for example a beam with cover plates or a tapered girder taken in steps. List the segments from left to right with their lengths and second moments of area, and give the uniform load, a midspan point load if any, and E."
+        ),
+        "formulas_latex": [
+            r"\delta(a) = \sum_k \int \frac{M(x)\,m(x,a)}{E I_k}\,dx",
+            r"M(x) = \frac{w x (L - x)}{2} + \frac{P x}{2}\quad (x \le L/2)",
+            r"m(x,a) = \frac{x (L - a)}{L}\ \text{for}\ x \le a;\qquad \frac{a (L - x)}{L}\ \text{for}\ x > a",
+            r"I_{eq} = \frac{5 w L^4/384 + P L^3/48}{E\,\delta_{mid}}",
+        ],
+    },
+    "mechanical/G-4312": {
+        "group": "steel-stability",
+        "slug": "g-4312-seismic-stability-coefficient",
+        "featured_case": "G-4312-V1",
+        "guidance": (
+            "Use this to check a story of a building for P-delta effects under seismic design forces to ASCE 7. Give the vertical load at and above the level, the design story drift, the story shear and height, and the deflection amplification factor of the system. A utilization above 1.0 means the story has to be stiffened."
+        ),
+        "formulas_latex": [
+            r"\theta = \frac{P_x\,\Delta\,I_e}{V_x\,h_{sx}\,C_d}",
+            r"\theta_{max} = \frac{0.5}{\beta\,C_d} \le 0.25",
+            r"0.10 < \theta \le \theta_{max}:\quad \text{multiply displacements and member forces by}\ \frac{1}{1 - \theta}",
+        ],
+    },
+    "mechanical/G-4501": {
+        "group": "steel-beams",
+        "slug": "g-4501-plastic-collapse-load",
+        "featured_case": "G-4501-V1",
+        "guidance": (
+            "Use this for the plastic collapse load of a beam span: a simple span, an end span of a continuous beam, or an interior span. Give the plastic moment of the section and the span; add the applied factored load to get the load factor against collapse. The section has to be compact and braced well enough for plastic design."
+        ),
+        "formulas_latex": [
+            r"\text{simple span:}\quad w_c = \frac{8 M_p}{L^2},\qquad P_c = \frac{4 M_p}{L}",
+            r"\text{one end continuous:}\quad w_c = \frac{(6 + 4\sqrt{2})\,M_p}{L^2} = \frac{11.66\,M_p}{L^2},\qquad P_c = \frac{6 M_p}{L}",
+            r"\text{both ends continuous:}\quad w_c = \frac{16 M_p}{L^2},\qquad P_c = \frac{8 M_p}{L}",
         ],
     },
 }
