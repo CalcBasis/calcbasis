@@ -421,6 +421,8 @@ def test_published_slugs_never_change():
         "mechanical/V-3206": "v-3206-gb-stiffening-ring",
         "mechanical/V-5001": "v-5001-gb-flange-stress",
         "mechanical/V-5002": "v-5002-gb-reverse-fullface-flange",
+        "mechanical/V-4013": "v-4013-gb-multiple-openings",
+        "mechanical/V-4014": "v-4014-gb-nozzle-analysis-method",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",
         "mechanical/G-1201": "g-1201-welded-i-section-properties",

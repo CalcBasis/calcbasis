@@ -16705,6 +16705,1023 @@
       ]
     },
     {
+      "id": "mechanical/V-4013",
+      "name": "Neighbouring openings and combined reinforcement (GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Two or more openings close together in a pressure vessel shell to GB/T 150.3-2024 clauses 8.3.1 and 8.4.1. It tells whether each opening may still be reinforced on its own, and if not it checks the combined reinforcement: total area against the sum of the required areas, the area between the two openings against half of that sum, the least centre distance for three or more openings, how an overlapping area is shared, and the diameter of one assumed opening that encloses both.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "opening_group",
+          "description": "two_openings: the pair stands alone. three_or_more: the pair belongs to a group of three or more neighbouring openings; run each neighbouring pair. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "two_openings",
+            "three_or_more"
+          ]
+        },
+        {
+          "name": "opening_diameter_1",
+          "description": "Diameter of the first opening, as used for its reinforcement.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "opening_diameter_2",
+          "description": "Diameter of the second opening.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "centre_distance",
+          "description": "Distance between the centres of the two openings; on a curved surface the arc length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "required_area_1",
+          "description": "Required reinforcement area of the first opening in the section through both centres, from the single-opening calculation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_1",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000000.0,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{1}"
+        },
+        {
+          "name": "required_area_2",
+          "description": "Required reinforcement area of the second opening in the same section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_2",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000000.0,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{2}"
+        },
+        {
+          "name": "combined_available_area",
+          "description": "Reinforcement area available to both openings together in the section through both centres, with no part counted twice.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_e",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000000.0,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{e}"
+        },
+        {
+          "name": "area_between",
+          "description": "Part of the available reinforcement area that lies between the two openings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_b",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000000.0,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{b}"
+        },
+        {
+          "name": "shell",
+          "description": "Kind of shell, to compare one assumed opening that encloses both with the size limit of the equal-area method. Give it together with shell_inside_diameter.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "cylinder",
+            "formed_head_or_sphere",
+            "cone"
+          ]
+        },
+        {
+          "name": "shell_inside_diameter",
+          "description": "Inside diameter of the shell (for a cone at the centre of the openings).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{i}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "spacing_ratio",
+          "description": "Centre distance over the distance for separate design; 1 or more means each opening is reinforced on its own.",
+          "unit": "1",
+          "symbol": "S/S_0",
+          "symbol_latex": "S/S_0"
+        },
+        {
+          "name": "single_design_distance",
+          "description": "Least centre distance for reinforcing each opening on its own.",
+          "unit": "mm",
+          "symbol": "S_0",
+          "symbol_latex": "S_{0}"
+        },
+        {
+          "name": "governing_area_ratio",
+          "description": "Larger of the two area ratios; 1 or less passes.",
+          "unit": "1",
+          "symbol": "r_max",
+          "symbol_latex": "r_{\\max}"
+        },
+        {
+          "name": "combined_area_ratio",
+          "description": "Sum of the required areas over the combined available area.",
+          "unit": "1",
+          "symbol": "r_A",
+          "symbol_latex": "r_{A}"
+        },
+        {
+          "name": "between_area_ratio",
+          "description": "Half the total required area over the area between the openings.",
+          "unit": "1",
+          "symbol": "r_b",
+          "symbol_latex": "r_{b}"
+        },
+        {
+          "name": "total_required_area",
+          "description": "Sum of the two required areas.",
+          "unit": "mm^2",
+          "symbol": "ΣA",
+          "symbol_latex": "\\Sigma A"
+        },
+        {
+          "name": "required_area_between",
+          "description": "Area required between the two openings.",
+          "unit": "mm^2",
+          "symbol": "A_b,req",
+          "symbol_latex": "A_{b,\\mathrm{req}}"
+        },
+        {
+          "name": "minimum_centre_distance",
+          "description": "Three or more openings: least centre distance for metal between them to count.",
+          "unit": "mm",
+          "symbol": "S_min",
+          "symbol_latex": "S_{\\min}"
+        },
+        {
+          "name": "ligament_width",
+          "description": "Width of shell left between the two openings.",
+          "unit": "mm",
+          "symbol": "l",
+          "symbol_latex": "l"
+        },
+        {
+          "name": "assumed_opening_diameter",
+          "description": "Diameter of one assumed opening that encloses both.",
+          "unit": "mm",
+          "symbol": "d_a",
+          "symbol_latex": "d_{a}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "opening_diameter_limit",
+          "description": "Largest opening the equal-area method covers in this shell.",
+          "unit": "mm",
+          "symbol": "d_max",
+          "symbol_latex": "d_{\\max}"
+        },
+        {
+          "name": "assumed_opening_ratio",
+          "description": "Assumed opening over the size limit; 1 or less is covered.",
+          "unit": "1",
+          "symbol": "d_a/d_max",
+          "symbol_latex": "d_a/d_{max}"
+        },
+        {
+          "name": "overlap_share_1",
+          "description": "Share of an overlapping reinforcement area that goes to the first opening.",
+          "unit": "1",
+          "symbol": "x_1",
+          "symbol_latex": "x_{1}"
+        },
+        {
+          "name": "overlap_share_2",
+          "description": "Share that goes to the second opening.",
+          "unit": "1",
+          "symbol": "x_2",
+          "symbol_latex": "x_{2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S0 = d1 + d2 (two openings);   S0 = 2·(d1 + d2) (three or more);   separate design when S ≥ S0",
+          "latex": "S_0 = d_1 + d_2 \\ \\text{(two openings)}; \\quad S_0 = 2\\,(d_1 + d_2) \\ \\text{(three or more)}; \\quad \\text{separate design when } S \\ge S_0"
+        },
+        {
+          "text": "ΣA = A1 + A2 ≤ Ae;   A_b,req = 0.5·ΣA ≤ Ab",
+          "latex": "\\Sigma A = A_1 + A_2 \\le A_e; \\quad A_{b,\\mathrm{req}} = 0.5\\,\\Sigma A \\le A_b"
+        },
+        {
+          "text": "S_min = 4/3·(d1 + d2)/2 (three or more);   below it no metal between the two openings counts",
+          "latex": "S_{min} = \\frac{4}{3} \\cdot \\frac{d_1 + d_2}{2} \\ \\text{(three or more)}"
+        },
+        {
+          "text": "l = S − (d1 + d2)/2;   d_a = S + (d1 + d2)/2;   x1 = d1/(d1 + d2),   x2 = d2/(d1 + d2)",
+          "latex": "l = S - \\frac{d_1 + d_2}{2}; \\quad d_a = S + \\frac{d_1 + d_2}{2}; \\quad x_1 = \\frac{d_1}{d_1 + d_2}, \\quad x_2 = \\frac{d_2}{d_1 + d_2}"
+        }
+      ],
+      "assumptions": [
+        "The required areas and the available areas are worked out by the user in the shell section through the two centres, with the single-opening rules; this calculation applies the rules for the pair.",
+        "The assumed opening is the smallest circle on the line of centres that encloses the two openings. A group that is not on one line needs the circle that encloses all of it.",
+        "For three or more openings with a centre distance between the sum of the diameters and twice that sum the clause for separate design is not met and the combined rule is not written for it; the combined checks are applied and a warning says so."
+      ],
+      "limitations": [
+        "One pair at a time; in a row or a group run each neighbouring pair, and share overlapping areas in the ratio of the diameters.",
+        "Shells only: openings in flat heads follow other spacing rules and are not covered.",
+        "Regular rows of holes that cannot be reinforced one by one are checked by ligament efficiency, see the related calculation.",
+        "The reinforcement areas themselves are not calculated here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, clauses 8.3.1 and 8.4.1",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: clause 8.3.1 a) (when openings count as single) and clause 8.4.1 a) to c) (combined reinforcement, the 50 % rule, the 4/3 rule and the assumed opening). The size limit of an opening is that of clause 8.1.2, taken from the open calculation V-4012. The verification cases are separate arithmetic on these rules; no published worked example was found to compare with. The standard's text and figures are not reproduced here."
+        }
+      ],
+      "related": [
+        "mechanical/V-4012",
+        "mechanical/V-4201",
+        "mechanical/V-4014",
+        "mechanical/V-4001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "multiple openings",
+        "adjacent nozzles",
+        "combined reinforcement",
+        "nozzle spacing",
+        "opening centre distance",
+        "GB/T 150.3",
+        "多孔补强",
+        "联合补强",
+        "相邻开孔",
+        "开孔中心距",
+        "接管间距"
+      ],
+      "group": "vessel-openings",
+      "slug": "v-4013-gb-multiple-openings",
+      "guidance": "Use this when two or more nozzles sit close together in a vessel shell designed to GB/T 150.3: it tells whether each opening can still be reinforced on its own and, if not, checks the combined reinforcement areas and the spacing rules for the pair. It is part of the hosted service.",
+      "updated": "2026-12-18T06:00:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ac7b9e4bc5768867",
+      "featured_case": "V-4013-V1",
+      "featured_cases": [
+        {
+          "id": "V-4013-V1",
+          "title": "Two nozzles closer than the sum of their diameters, combined reinforcement sufficient",
+          "kind": "hand_calculation",
+          "source": "d1 + d2 = 500 mm is more than the centre distance 400 mm, so the pair needs combined reinforcement. ΣA = 3000 + 2000 = 5000 mm² against 5600 mm² available (ratio 0.8929); between the openings 0.5 × 5000 = 2500 mm² against 2600 mm² (ratio 0.9615). Ligament 400 − 250 = 150 mm. One assumed opening would be 400 + 250 = 650 mm, within min(2000/3, 1000) = 666.67 mm for a cylinder above 1500 mm. Shares of an overlap 0.6 and 0.4.",
+          "inputs": {
+            "opening_group": "two_openings",
+            "opening_diameter_1": {
+              "value": 300,
+              "unit": "mm"
+            },
+            "opening_diameter_2": {
+              "value": 200,
+              "unit": "mm"
+            },
+            "centre_distance": {
+              "value": 400,
+              "unit": "mm"
+            },
+            "required_area_1": {
+              "value": 3000,
+              "unit": "mm^2"
+            },
+            "required_area_2": {
+              "value": 2000,
+              "unit": "mm^2"
+            },
+            "combined_available_area": {
+              "value": 5600,
+              "unit": "mm^2"
+            },
+            "area_between": {
+              "value": 2600,
+              "unit": "mm^2"
+            },
+            "shell": "cylinder",
+            "shell_inside_diameter": {
+              "value": 2000,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "spacing_ratio": {
+                "value": 0.8,
+                "rel_tol": 1e-06
+              },
+              "single_design_distance": {
+                "value": 500.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "governing_area_ratio": {
+                "value": 0.9615384615,
+                "rel_tol": 1e-06
+              },
+              "combined_area_ratio": {
+                "value": 0.8928571429,
+                "rel_tol": 1e-06
+              },
+              "between_area_ratio": {
+                "value": 0.9615384615,
+                "rel_tol": 1e-06
+              },
+              "total_required_area": {
+                "value": 5000.0,
+                "unit": "mm^2",
+                "rel_tol": 1e-06
+              },
+              "required_area_between": {
+                "value": 2500.0,
+                "unit": "mm^2",
+                "rel_tol": 1e-06
+              },
+              "ligament_width": {
+                "value": 150.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "assumed_opening_diameter": {
+                "value": 650.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "opening_diameter_limit": {
+                "value": 666.6666667,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "assumed_opening_ratio": {
+                "value": 0.975,
+                "rel_tol": 1e-06
+              },
+              "overlap_share_1": {
+                "value": 0.6,
+                "rel_tol": 1e-06
+              },
+              "overlap_share_2": {
+                "value": 0.4,
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-4014",
+      "name": "Radial nozzle in a cylinder by the analysis method (GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Opening reinforcement of a cylinder with one radial nozzle under internal pressure by the analysis method of GB/T 150.3-2024 clause 8.6. It works out the mid-surface diameters, the opening ratio and the parameter that the charts of the standard are entered with, checks the range of the method, and compares the equivalent membrane stress and the equivalent total stress with their limits. The two stress factors are read from the charts by the user. It also gives the largest factors that would pass, for adjusting the thicknesses.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Design internal pressure p.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "shell_inside_diameter",
+          "description": "Inside diameter of the cylinder Di.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{i}"
+        },
+        {
+          "name": "shell_effective_thickness",
+          "description": "Effective thickness of the cylinder δe at the opening.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{e}"
+        },
+        {
+          "name": "shell_allowance",
+          "description": "Thickness allowance of the cylinder Cs (corrosion allowance plus negative tolerance). Give 0 when there is none. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "C_{s}"
+        },
+        {
+          "name": "nozzle_outside_diameter",
+          "description": "Outside diameter of the nozzle do.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "nozzle_effective_thickness",
+          "description": "Effective thickness of the nozzle δet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_et",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{et}"
+        },
+        {
+          "name": "membrane_stress_factor",
+          "description": "Factor Km of the equivalent membrane stress, read from the charts of figure 8-13 of the standard for the opening ratio, the opening parameter and the thickness ratio given in the results. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_m",
+          "unit": "",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50.0,
+            "unit": ""
+          },
+          "symbol_latex": "K_{m}"
+        },
+        {
+          "name": "total_stress_factor",
+          "description": "Factor K of the equivalent total stress, read from the same charts. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50.0,
+            "unit": ""
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress at the design temperature; the smallest of the cylinder, the nozzle and the reinforcement when their materials differ.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "membrane_limit_factor",
+          "description": "Factor n_II of the membrane stress limit; 1.5 to 2.2 may be chosen for vessels with special needs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_II",
+          "unit": "",
+          "range": {
+            "hard_min": 1.5,
+            "hard_min_exclusive": false,
+            "hard_max": 2.2,
+            "unit": ""
+          },
+          "default": {
+            "value": 2.2,
+            "reason": "2.2 is the value the standard sets for the general case.",
+            "unit": ""
+          },
+          "symbol_latex": "n_{II}"
+        },
+        {
+          "name": "yield_ratio",
+          "description": "Largest ratio of yield strength to tensile strength of the materials, to check the limit of 0.8.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_eL/R_m",
+          "unit": "",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": ""
+          },
+          "symbol_latex": "R_{eL}/R_m"
+        },
+        {
+          "name": "shell_nominal_thickness",
+          "description": "Nominal thickness of the cylinder δn, for the least distance to the next opening and the least length of a thickened shell course.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{n}"
+        },
+        {
+          "name": "nozzle_nominal_thickness",
+          "description": "Nominal thickness of the nozzle δnt, for the least length of the thickened part of the nozzle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_nt",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{nt}"
+        },
+        {
+          "name": "adjacent_opening_distance",
+          "description": "Distance from the edge of this opening to the edge of the next one; needs shell_nominal_thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "governing_stress_ratio",
+          "description": "Larger of the two stress ratios; 1 or less passes.",
+          "unit": "1",
+          "symbol": "r_max",
+          "symbol_latex": "r_{\\max}"
+        },
+        {
+          "name": "membrane_stress",
+          "description": "Equivalent membrane stress.",
+          "unit": "MPa",
+          "symbol": "S_II",
+          "symbol_latex": "S_{II}"
+        },
+        {
+          "name": "total_stress",
+          "description": "Equivalent total stress.",
+          "unit": "MPa",
+          "symbol": "S_IV",
+          "symbol_latex": "S_{IV}"
+        },
+        {
+          "name": "membrane_stress_limit",
+          "description": "Limit of the membrane stress.",
+          "unit": "MPa",
+          "symbol": "S_II,lim",
+          "symbol_latex": "S_{II,\\mathrm{lim}}"
+        },
+        {
+          "name": "total_stress_limit",
+          "description": "Limit of the total stress, 2.6 times the allowable stress.",
+          "unit": "MPa",
+          "symbol": "S_IV,lim",
+          "symbol_latex": "S_{IV,\\mathrm{lim}}"
+        },
+        {
+          "name": "membrane_stress_ratio",
+          "description": "Membrane stress over its limit.",
+          "unit": "1",
+          "symbol": "r_II",
+          "symbol_latex": "r_{II}"
+        },
+        {
+          "name": "total_stress_ratio",
+          "description": "Total stress over its limit.",
+          "unit": "1",
+          "symbol": "r_IV",
+          "symbol_latex": "r_{IV}"
+        },
+        {
+          "name": "opening_ratio",
+          "description": "Opening ratio ρ = d/D, to enter the charts.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "opening_parameter",
+          "description": "Parameter λ = d/√(D·δe), to enter the charts.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "Thickness ratio δet/δe, to enter the charts.",
+          "unit": "1",
+          "symbol": "δ_et/δ_e",
+          "symbol_latex": "\\delta_{et}/\\delta_e"
+        },
+        {
+          "name": "allowable_membrane_factor",
+          "description": "Largest Km that would pass.",
+          "unit": "1",
+          "symbol": "K'_m",
+          "symbol_latex": "K'_m"
+        },
+        {
+          "name": "allowable_total_factor",
+          "description": "Largest K that would pass.",
+          "unit": "1",
+          "symbol": "K'",
+          "symbol_latex": "K'"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shell_mid_diameter",
+          "description": "Mid-surface diameter of the cylinder.",
+          "unit": "mm",
+          "symbol": "D",
+          "symbol_latex": "D"
+        },
+        {
+          "name": "nozzle_mid_diameter",
+          "description": "Mid-surface diameter of the nozzle.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "shell_membrane_stress",
+          "description": "Hoop membrane stress of the plain cylinder, p·D/(2·δe).",
+          "unit": "MPa",
+          "symbol": "σ_θ",
+          "symbol_latex": "\\sigma_\\theta"
+        },
+        {
+          "name": "minimum_opening_distance",
+          "description": "Least edge distance to the next opening.",
+          "unit": "mm",
+          "symbol": "l_a,min",
+          "symbol_latex": "l_{a,\\mathrm{min}}"
+        },
+        {
+          "name": "minimum_shell_reinforcement_length",
+          "description": "Least length of a thickened shell course each side.",
+          "unit": "mm",
+          "symbol": "l_min",
+          "symbol_latex": "l_{\\min}"
+        },
+        {
+          "name": "minimum_nozzle_reinforcement_length",
+          "description": "Least length of the thickened part of the nozzle.",
+          "unit": "mm",
+          "symbol": "l_t,min",
+          "symbol_latex": "l_{t,\\mathrm{min}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "D = Di + δe + 2·Cs;   d = do − δet;   ρ = d/D;   λ = d/√(D·δe)",
+          "latex": "D = D_i + \\delta_e + 2 C_s; \\quad d = d_o - \\delta_{et}; \\quad \\rho = \\frac{d}{D}; \\quad \\lambda = \\frac{d}{\\sqrt{D \\delta_e}}"
+        },
+        {
+          "text": "S_II = Km·p·D/(2·δe) ≤ n_II·[σ]^t;   S_IV = K·p·D/(2·δe) ≤ 2.6·[σ]^t",
+          "latex": "S_{II} = K_m \\frac{p D}{2 \\delta_e} \\le n_{II} [\\sigma]^t; \\quad S_{IV} = K \\frac{p D}{2 \\delta_e} \\le 2.6\\,[\\sigma]^t"
+        },
+        {
+          "text": "K'm = n_II·[σ]^t·2·δe/(p·D);   K' = 2.6·[σ]^t·2·δe/(p·D)",
+          "latex": "K'_m = n_{II} [\\sigma]^t \\frac{2 \\delta_e}{p D}; \\quad K' = 2.6\\,[\\sigma]^t \\frac{2 \\delta_e}{p D}"
+        },
+        {
+          "text": "l_a,min = 2·√(Di·δn);   l_min = √(Di·δn);   l_t,min = √(do·δnt)",
+          "latex": "l_{a,min} = 2\\sqrt{D_i \\delta_n}; \\quad l_{min} = \\sqrt{D_i \\delta_n}; \\quad l_{t,min} = \\sqrt{d_o \\delta_{nt}}"
+        }
+      ],
+      "assumptions": [
+        "Km and K are taken as given; the calculation cannot check that they were read from the right chart.",
+        "K'm and K' are the factors at which the stresses equal their limits. They are the standard's adjustment formula (8-43) with the calculated shell thickness of (8-42) put in: with a shell of the same allowable stress the two forms are identical. To thicken the nozzle, find on the chart the thickness ratio that gives these factors; do not read beyond the family of curves.",
+        "The allowable stress is the smallest of the parts, as the standard asks."
+      ],
+      "limitations": [
+        "One radial nozzle in a cylinder under internal pressure only; no external nozzle loads, no external pressure, no fatigue assessment.",
+        "Range of the method: opening ratio 0.1 to 0.9, d/√(D·δe) of 12 or less, thickness ratio between max(0.5, d/D) and 2, yield-to-tensile ratio of 0.8 or less. Inputs outside it are refused.",
+        "The charts of the standard are not included: the two stress factors are inputs.",
+        "The weld details the method requires (full penetration, fillet sizes, inside corner radius) are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 8.6",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: clause 8.6.2 (range of the method) and clause 8.6.3 with formulas (8-36) to (8-43). The verification cases are separate arithmetic on these formulas. The stress factor charts of figure 8-13 are not reproduced or digitised, and no published worked example of this method was found to compare a whole result with. The standard's text and figures are not reproduced here."
+        }
+      ],
+      "related": [
+        "mechanical/V-4012",
+        "mechanical/V-4013",
+        "mechanical/V-2002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "nozzle reinforcement analysis method",
+        "large opening cylinder",
+        "radial nozzle stress",
+        "opening ratio",
+        "equivalent membrane stress",
+        "GB/T 150.3",
+        "开孔补强分析法",
+        "圆筒径向接管",
+        "大开孔补强",
+        "应力分析法补强",
+        "开孔率"
+      ],
+      "group": "vessel-openings",
+      "slug": "v-4014-gb-nozzle-analysis-method",
+      "guidance": "Use this for a large radial nozzle in a cylinder that the equal-area method of GB/T 150.3 does not cover: it gives the parameters to read the stress factor charts with, checks the range of the analysis method and compares the two equivalent stresses with their limits. It is part of the hosted service.",
+      "updated": "2026-12-18T06:00:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "c6c8857b9058ee0f",
+      "featured_case": "V-4014-V1",
+      "featured_cases": [
+        {
+          "id": "V-4014-V1",
+          "title": "DN 2000 cylinder with a DN 1000 radial nozzle, both stresses within their limits",
+          "kind": "hand_calculation",
+          "source": "D = 2000 + 16 + 2 × 2 = 2020 mm; d = 1020 − 16 = 1004 mm; ρ = 0.4970; λ = 1004/√(2020 × 16) = 5.5847; δet/δe = 1. p·D/(2·δe) = 1.6 × 2020/32 = 101 MPa. With Km = 3.0 and K = 4.0 entered as the chart readings: S_II = 303 MPa against 2.2 × 170 = 374 MPa, S_IV = 404 MPa against 2.6 × 170 = 442 MPa. Largest factors that pass: 3.7030 and 4.3762. Least distance to the next opening 2·√(2000 × 18) = 379.47 mm; least reinforcement lengths √(2000 × 18) = 189.74 mm and √(1020 × 18) = 135.50 mm.",
+          "inputs": {
+            "design_pressure": {
+              "value": 1.6,
+              "unit": "MPa"
+            },
+            "shell_inside_diameter": {
+              "value": 2000,
+              "unit": "mm"
+            },
+            "shell_effective_thickness": {
+              "value": 16,
+              "unit": "mm"
+            },
+            "shell_allowance": {
+              "value": 2,
+              "unit": "mm"
+            },
+            "nozzle_outside_diameter": {
+              "value": 1020,
+              "unit": "mm"
+            },
+            "nozzle_effective_thickness": {
+              "value": 16,
+              "unit": "mm"
+            },
+            "membrane_stress_factor": 3.0,
+            "total_stress_factor": 4.0,
+            "allowable_stress": {
+              "value": 170,
+              "unit": "MPa"
+            },
+            "shell_nominal_thickness": {
+              "value": 18,
+              "unit": "mm"
+            },
+            "nozzle_nominal_thickness": {
+              "value": 18,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "governing_stress_ratio": {
+                "value": 0.9140271493,
+                "rel_tol": 1e-06
+              },
+              "membrane_stress": {
+                "value": 303.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress": {
+                "value": 404.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "membrane_stress_limit": {
+                "value": 374.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress_limit": {
+                "value": 442.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "membrane_stress_ratio": {
+                "value": 0.8101604278,
+                "rel_tol": 1e-06
+              },
+              "total_stress_ratio": {
+                "value": 0.9140271493,
+                "rel_tol": 1e-06
+              },
+              "opening_ratio": {
+                "value": 0.497029703,
+                "rel_tol": 1e-06
+              },
+              "opening_parameter": {
+                "value": 5.584676702,
+                "rel_tol": 1e-06
+              },
+              "thickness_ratio": {
+                "value": 1.0,
+                "rel_tol": 1e-06
+              },
+              "allowable_membrane_factor": {
+                "value": 3.702970297,
+                "rel_tol": 1e-06
+              },
+              "allowable_total_factor": {
+                "value": 4.376237624,
+                "rel_tol": 1e-06
+              },
+              "shell_mid_diameter": {
+                "value": 2020.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "nozzle_mid_diameter": {
+                "value": 1004.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "shell_membrane_stress": {
+                "value": 101.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "minimum_opening_distance": {
+                "value": 379.4733192,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "minimum_shell_reinforcement_length": {
+                "value": 189.7366596,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "minimum_nozzle_reinforcement_length": {
+                "value": 135.4990775,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/V-5001",
       "name": "Narrow-face flange: bolt loads, stresses and rigidity (GB/T 150.3)",
       "version": "1.0.0",
@@ -17280,7 +18297,7 @@
           "description": "Factor λ of formula (9-16).",
           "unit": "1",
           "symbol": "λ",
-          "symbol_latex": "λ"
+          "symbol_latex": "\\lambda"
         },
         {
           "name": "hub_stress_allowable",
@@ -18552,7 +19569,7 @@
       "group": "vessel-flanges",
       "slug": "v-5002-gb-reverse-fullface-flange",
       "guidance": "Use this for two special vessel flanges to GB/T 150.3: a reverse flange, whose ring points inward from the shell, checked for stresses and rigidity, or a full-face flange with a soft gasket, for which it gives the bolt area and the flange thickness needed. It is part of the hosted service.",
-      "updated": "2026-12-18T05:26:50+00:00",
+      "updated": "2026-12-18T05:30:54+00:00",
       "changes": [
         {
           "version": "1.0.0",

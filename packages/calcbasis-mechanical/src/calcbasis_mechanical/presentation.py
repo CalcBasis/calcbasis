@@ -2187,6 +2187,20 @@ PIPING = {
             "Use this for two special vessel flanges to GB/T 150.3: a reverse flange, whose ring points inward from the shell, checked for stresses and rigidity, or a full-face flange with a soft gasket, for which it gives the bolt area and the flange thickness needed. It is part of the hosted service."
         ),
     },
+    "mechanical/V-4013": {
+        "group": "vessel-openings",
+        "slug": "v-4013-gb-multiple-openings",
+        "guidance": (
+            "Use this when two or more nozzles sit close together in a vessel shell designed to GB/T 150.3: it tells whether each opening can still be reinforced on its own and, if not, checks the combined reinforcement areas and the spacing rules for the pair. It is part of the hosted service."
+        ),
+    },
+    "mechanical/V-4014": {
+        "group": "vessel-openings",
+        "slug": "v-4014-gb-nozzle-analysis-method",
+        "guidance": (
+            "Use this for a large radial nozzle in a cylinder that the equal-area method of GB/T 150.3 does not cover: it gives the parameters to read the stress factor charts with, checks the range of the analysis method and compares the two equivalent stresses with their limits. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",
