@@ -1,0 +1,241 @@
+calculation: mechanical/G-5103
+cases:
+- id: G-5103-V1
+  title: M_Ed = 6000 kN·m with V_Ed = 1300 kN on a girder with M_pl,Rd = 7400, M_f,Rd = 5414 kN·m, V_bw,Rd = 1692
+    kN
+  kind: hand_calculation
+  source: 'η1 = 6000/7400 = 0.8108, η3 = 1300/1692 = 0.7683, M_f,Rd/M_pl,Rd = 0.7316. η1 is above 0.7316 and η3
+    above 0.5: 0.8108 + (1 − 0.7316) x (2 x 0.7683 − 1)² = 0.8108 + 0.2684 x 0.2880 = 0.8881. Moment that can be
+    carried at this shear: 7400 x (1 − 0.0773) = 6828 kN·m.'
+  inputs:
+    design_moment: 6000 kN*m
+    design_shear: 1300 kN
+    plastic_moment_resistance: 7400 kN*m
+    flange_moment_resistance: 5414 kN*m
+    web_shear_resistance: 1692 kN
+  expect:
+    no_warnings: true
+    results:
+      flange_share:
+        value: 0.731622
+        unit: '1'
+        rel_tol: 1.0e-05
+      eta_1:
+        value: 0.8108
+        unit: '1'
+        rel_tol: 0.0001
+      eta_3:
+        value: 0.7683
+        unit: '1'
+        rel_tol: 0.0001
+      interaction:
+        value: 0.8881
+        unit: '1'
+        rel_tol: 0.0002
+      moment_resistance_with_shear:
+        value: 6828
+        unit: kN*m
+        rel_tol: 0.0001
+- id: G-5103-V2
+  title: Same moment with 800 kN of shear
+  kind: hand_calculation
+  source: 'η3 = 800/1692 = 0.473, not above 0.5: no reduction for shear, and the check is η1 = 0.8108.'
+  inputs:
+    design_moment: 6000 kN*m
+    design_shear: 800 kN
+    plastic_moment_resistance: 7400 kN*m
+    flange_moment_resistance: 5414 kN*m
+    web_shear_resistance: 1692 kN
+  expect:
+    warnings:
+    - low_shear
+    results:
+      eta_1:
+        value: 0.810811
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_share:
+        value: 0.731622
+        unit: '1'
+        rel_tol: 1.0e-05
+      eta_3:
+        value: 0.4728
+        unit: '1'
+        rel_tol: 0.0001
+      interaction:
+        value: 0.8108
+        unit: '1'
+        rel_tol: 0.0001
+      moment_resistance_with_shear:
+        value: 7400
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-5103-V3
+  title: High shear and a moment above what it leaves
+  kind: hand_calculation
+  source: 'η1 = 7000/7400 = 0.9459, η3 = 1500/1692 = 0.8865. 0.9459 + 0.2684 x (0.7730)² = 0.9459 + 0.1604 = 1.1063:
+    not satisfied. At this shear the section carries 7400 x (1 − 0.1604) = 6213 kN·m.'
+  inputs:
+    design_moment: 7000 kN*m
+    design_shear: 1500 kN
+    plastic_moment_resistance: 7400 kN*m
+    flange_moment_resistance: 5414 kN*m
+    web_shear_resistance: 1692 kN
+  expect:
+    warnings:
+    - resistance_exceeded
+    results:
+      eta_1:
+        value: 0.945946
+        unit: '1'
+        rel_tol: 1.0e-05
+      eta_3:
+        value: 0.886525
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_share:
+        value: 0.731622
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction:
+        value: 1.1063
+        unit: '1'
+        rel_tol: 0.0002
+      moment_resistance_with_shear:
+        value: 6213
+        unit: kN*m
+        rel_tol: 0.0001
+- id: G-5103-V4
+  title: Moment below the flange resistance
+  kind: hand_calculation
+  source: M_Ed = 4000 kN·m is less than M_f,Rd = 5414 kN·m (η1 = 0.5405 < 0.7316), so the flanges carry it alone
+    and expression (7.1) does not apply. The value returned is 4000/5414 = 0.7388.
+  inputs:
+    design_moment: 4000 kN*m
+    design_shear: 1500 kN
+    plastic_moment_resistance: 7400 kN*m
+    flange_moment_resistance: 5414 kN*m
+    web_shear_resistance: 1692 kN
+  expect:
+    warnings:
+    - flanges_carry_moment
+    results:
+      eta_3:
+        value: 0.886525
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_resistance_with_shear:
+        value: 6213.15
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_share:
+        value: 0.731622
+        unit: '1'
+        rel_tol: 1.0e-05
+      eta_1:
+        value: 0.5405
+        unit: '1'
+        rel_tol: 0.0001
+      interaction:
+        value: 0.7388
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-5103-B1
+  title: 'Corner of the diagram: full web shear with the flange moment'
+  kind: boundary
+  source: 'η3 = 1 and M_Ed = M_f,Rd: 0.7316 + (1 − 0.7316) x 1 = 1.000 exactly. With the web fully used in shear
+    the flanges alone carry the moment.'
+  inputs:
+    design_moment: 5414 kN*m
+    design_shear: 1692 kN
+    plastic_moment_resistance: 7400 kN*m
+    flange_moment_resistance: 5414 kN*m
+    web_shear_resistance: 1692 kN
+  expect:
+    no_warnings: true
+    results:
+      eta_1:
+        value: 0.731622
+        unit: '1'
+        rel_tol: 1.0e-05
+      eta_3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_share:
+        value: 0.731622
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      moment_resistance_with_shear:
+        value: 5414
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-5103-B2
+  title: η3 exactly 0.5
+  kind: boundary
+  source: 'V_Ed = 846 kN is half of V_bw,Rd: the reduction term (2 x 0.5 − 1)² is zero, so both branches give η1
+    = 0.8108 and the full M_pl,Rd.'
+  inputs:
+    design_moment: 6000 kN*m
+    design_shear: 846 kN
+    plastic_moment_resistance: 7400 kN*m
+    flange_moment_resistance: 5414 kN*m
+    web_shear_resistance: 1692 kN
+  expect:
+    warnings:
+    - low_shear
+    results:
+      eta_1:
+        value: 0.810811
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_resistance_with_shear:
+        value: 7400.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_share:
+        value: 0.731622
+        unit: '1'
+        rel_tol: 1.0e-05
+      eta_3:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-09
+      interaction:
+        value: 0.8108
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-5103-R1
+  title: Flange resistance above the plastic resistance
+  kind: reject
+  inputs:
+    design_moment: 6000 kN*m
+    design_shear: 1300 kN
+    plastic_moment_resistance: 7400 kN*m
+    flange_moment_resistance: 8000 kN*m
+    web_shear_resistance: 1692 kN
+  expect_error: invalid_value
+- id: G-5103-R2
+  title: Zero web shear resistance
+  kind: reject
+  inputs:
+    design_moment: 6000 kN*m
+    design_shear: 1300 kN
+    plastic_moment_resistance: 7400 kN*m
+    flange_moment_resistance: 5414 kN*m
+    web_shear_resistance: 0 kN
+  expect_error: out_of_scope
+- id: G-5103-R3
+  title: Negative shear
+  kind: reject
+  inputs:
+    design_moment: 6000 kN*m
+    design_shear: -10 kN
+    plastic_moment_resistance: 7400 kN*m
+    flange_moment_resistance: 5414 kN*m
+    web_shear_resistance: 1692 kN
+  expect_error: out_of_scope

@@ -1,0 +1,318 @@
+calculation: mechanical/G-5102
+cases:
+- id: G-5102-V1
+  title: 1500 x 10 web, 400 x 25 flanges, S355, stiffeners at 2000 mm, M_Ed = 3000 kN·m
+  kind: hand_calculation
+  source: 15·ε·t_f = 15 x 0.8136 x 25 = 305 mm each side, so the full 400 mm counts. c = 2000 x (0.25 + 1.6 x 400
+    x 25² x 355/(10 x 1500² x 355)) = 2000 x (0.25 + 0.01778) = 535.6 mm. M_f,Rd = 400 x 25 x 355 x 1525 = 5413.75
+    kN·m; M_Ed/M_f,Rd = 0.5541. V_bf,Rd = 400 x 25² x 355/535.6 x (1 − 0.5541²) = 165.7 x 0.6929 = 114.8 kN.
+  inputs:
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    flange_yield_strength: 355 MPa
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    web_yield_strength: 355 MPa
+    stiffener_spacing: 2000 mm
+    design_moment: 3000 kN*m
+  expect:
+    no_warnings: true
+    results:
+      flange_width_used:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      anchorage_length:
+        value: 535.6
+        unit: mm
+        rel_tol: 0.0001
+      flange_moment_resistance_used:
+        value: 5413.75
+        unit: kN*m
+        rel_tol: 1.0e-09
+      moment_ratio:
+        value: 0.5541
+        unit: '1'
+        rel_tol: 0.0001
+      unreduced_contribution:
+        value: 165.7
+        unit: kN
+        rel_tol: 0.0001
+      flange_shear_contribution:
+        value: 114.8
+        unit: kN
+        rel_tol: 0.0003
+- id: G-5102-V2
+  title: Same panel with 1000 kN of axial force
+  kind: hand_calculation
+  source: 'Flanges: 2 x 400 x 25 x 355 = 7100 kN. Factor 1 − 1000/7100 = 0.8592, so M_f,Rd = 4651 kN·m and the ratio
+    is 0.6450. V_bf,Rd = 165.7 x (1 − 0.6450²) = 96.78 kN.'
+  inputs:
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    flange_yield_strength: 355 MPa
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    web_yield_strength: 355 MPa
+    stiffener_spacing: 2000 mm
+    design_moment: 3000 kN*m
+    axial_force: 1000 kN
+  expect:
+    no_warnings: true
+    results:
+      anchorage_length:
+        value: 535.556
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.644988
+        unit: '1'
+        rel_tol: 1.0e-05
+      unreduced_contribution:
+        value: 165.716
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_width_used:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_factor:
+        value: 0.8592
+        unit: '1'
+        rel_tol: 0.0001
+      flange_moment_resistance_used:
+        value: 4651
+        unit: kN*m
+        rel_tol: 0.0001
+      flange_shear_contribution:
+        value: 96.78
+        unit: kN
+        rel_tol: 0.0001
+- id: G-5102-V3
+  title: 'Wide thin flanges: 700 x 20'
+  kind: hand_calculation
+  source: 30·ε·t_f = 30 x 0.8136 x 20 = 488.2 mm, less than 700 mm, so 488.2 mm counts. c = 2000 x (0.25 + 1.6 x
+    488.2 x 20²/(10 x 1500²)) = 527.8 mm. Unreduced 488.2 x 400 x 355/527.8 = 131.3 kN. M_f,Rd = 700 x 20 x 355
+    x 1520 = 7554.4 kN·m, ratio 2000/7554.4 = 0.2647; V_bf,Rd = 131.3 x (1 − 0.0701) = 122.1 kN.
+  inputs:
+    flange_width: 700 mm
+    flange_thickness: 20 mm
+    flange_yield_strength: 355 MPa
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    web_yield_strength: 355 MPa
+    stiffener_spacing: 2000 mm
+    design_moment: 2000 kN*m
+  expect:
+    warnings:
+    - flange_width_limited
+    results:
+      flange_moment_resistance_used:
+        value: 7554.4
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.264746
+        unit: '1'
+        rel_tol: 1.0e-05
+      unreduced_contribution:
+        value: 131.345
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_width_used:
+        value: 488.2
+        unit: mm
+        rel_tol: 0.0001
+      anchorage_length:
+        value: 527.8
+        unit: mm
+        rel_tol: 0.0001
+      flange_shear_contribution:
+        value: 122.1
+        unit: kN
+        rel_tol: 0.0004
+- id: G-5102-V4
+  title: Flange moment resistance entered, γ_M1 = 1.1
+  kind: hand_calculation
+  source: With M_f,Rd = 5000 kN·m the ratio is 0.6. V_bf,Rd = 400 x 625 x 355/(535.6 x 1.1) x (1 − 0.36) = 150.65
+    x 0.64 = 96.42 kN.
+  inputs:
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    flange_yield_strength: 355 MPa
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    web_yield_strength: 355 MPa
+    stiffener_spacing: 2000 mm
+    design_moment: 3000 kN*m
+    flange_moment_resistance: 5000 kN*m
+    gamma_m1: 1.1
+  expect:
+    no_warnings: true
+    results:
+      anchorage_length:
+        value: 535.556
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_moment_resistance_used:
+        value: 5000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_width_used:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-09
+      unreduced_contribution:
+        value: 150.65
+        unit: kN
+        rel_tol: 0.0001
+      flange_shear_contribution:
+        value: 96.42
+        unit: kN
+        rel_tol: 0.0001
+- id: G-5102-B1
+  title: No bending moment
+  kind: boundary
+  source: With M_Ed = 0 the bracket is 1 and the flanges give their full 165.7 kN.
+  inputs:
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    flange_yield_strength: 355 MPa
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    web_yield_strength: 355 MPa
+    stiffener_spacing: 2000 mm
+    design_moment: 0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      anchorage_length:
+        value: 535.556
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_moment_resistance_used:
+        value: 5413.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      unreduced_contribution:
+        value: 165.716
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_width_used:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_shear_contribution:
+        value: 165.7
+        unit: kN
+        rel_tol: 0.0001
+      moment_ratio:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5102-B2
+  title: Moment above the flange resistance
+  kind: boundary
+  source: 'M_Ed = 6000 kN·m is 1.108 times M_f,Rd = 5413.75 kN·m: clause 5.4 applies only while the flanges are
+    not fully used, so the contribution is zero and the result points to the interaction check.'
+  inputs:
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    flange_yield_strength: 355 MPa
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    web_yield_strength: 355 MPa
+    stiffener_spacing: 2000 mm
+    design_moment: 6000 kN*m
+  expect:
+    warnings:
+    - flanges_fully_used
+    results:
+      anchorage_length:
+        value: 535.556
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_moment_resistance_used:
+        value: 5413.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      unreduced_contribution:
+        value: 165.716
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_width_used:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      axial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_shear_contribution:
+        value: 0
+        unit: kN
+        rel_tol: 1.0e-09
+      moment_ratio:
+        value: 1.1083
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-5102-R1
+  title: Axial force above the flange resistance
+  kind: reject
+  inputs:
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    flange_yield_strength: 355 MPa
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    web_yield_strength: 355 MPa
+    stiffener_spacing: 2000 mm
+    design_moment: 3000 kN*m
+    axial_force: 8000 kN
+  expect_error: out_of_scope
+- id: G-5102-R2
+  title: Zero stiffener spacing
+  kind: reject
+  inputs:
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    flange_yield_strength: 355 MPa
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    web_yield_strength: 355 MPa
+    stiffener_spacing: 0 mm
+    design_moment: 3000 kN*m
+  expect_error: out_of_scope
+- id: G-5102-R3
+  title: Negative moment
+  kind: reject
+  inputs:
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    flange_yield_strength: 355 MPa
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    web_yield_strength: 355 MPa
+    stiffener_spacing: 2000 mm
+    design_moment: -5 kN*m
+  expect_error: out_of_scope
