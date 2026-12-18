@@ -65,6 +65,7 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "L/h": r"L/h",
     "M_y,r": r"M_{y,r}",
     "M_y,s": r"M_{y,s}",
     "ΣL": r"\Sigma L",
@@ -2304,6 +2305,54 @@ STEEL = {
             r"M_a = a M_0",
             r"M = M_0 + M_a",
             r"W = M g",
+        ],
+    },
+    "mechanical/G-5401": {
+        "group": "steel-plates",
+        "slug": "g-5401-plate-girder-sizing",
+        "featured_case": "G-5401-V1",
+        "guidance": (
+            "Use this to start the design of a welded plate girder before any code check. Enter the design moment, the bending stress you intend to work at, and the web slenderness you are aiming for. The result gives a depth, a web thickness and a flange area to round to real plates. If deflection governs the depth, the girder is deeper than the least-weight one but only slightly heavier. Then check the rounded section to your design standard."
+        ),
+        "formulas_latex": [
+            r"W = \frac{M}{f}",
+            r"h_{opt} = \left(1.5\, W \lambda\right)^{1/3}",
+            r"h_{min} = \frac{5 \sigma_s L n}{24 E}",
+            r"t_w = \frac{h}{\lambda}",
+            r"A_f = \frac{W}{h} - \frac{t_w h}{6}",
+            r"A = 2 A_f + t_w h",
+        ],
+    },
+    "mechanical/G-9002": {
+        "group": "steel-systems",
+        "slug": "g-9002-parallel-chord-truss",
+        "featured_case": "G-9002-V1",
+        "guidance": (
+            "Use this for a quick sizing of a parallel-chord roof or floor truss with equal purlin or beam loads at the panel points. Choose the layout, the number of panels and which chord is loaded. The outputs are the largest force in each member type, enough to size chords, diagonals and verticals. For unequal loads, partial loading or other shapes, enter the truss in the general plane truss calculation."
+        ),
+        "formulas_latex": [
+            r"R = \frac{(n - 1) P}{2}",
+            r"M_j = \frac{P p\, j (n - j)}{2}",
+            r"N = \frac{M_j}{h}",
+            r"V_k = \frac{P (n + 1 - 2k)}{2}",
+            r"D = \frac{V_k}{\sin\theta}",
+            r"\tan\theta = \frac{h}{p}",
+        ],
+    },
+    "mechanical/G-9006": {
+        "group": "steel-systems",
+        "slug": "g-9006-vierendeel-girder-approximate",
+        "featured_case": "G-9006-V1",
+        "guidance": (
+            "Use this for a first sizing of a Vierendeel girder with equal chords and equal panels. The largest chord moment is in the end panels, where it acts with a small axial force; the largest chord force is at midspan. The posts next to the supports carry the largest moments, and their joints usually govern. Follow up with a frame analysis, and check deflection, before final sizes."
+        ),
+        "formulas_latex": [
+            r"V_k = \frac{P (n + 1 - 2k)}{2}",
+            r"M_c = \frac{V_k p}{4}",
+            r"V_c = \frac{V_k}{2}",
+            r"N_c = \frac{M_{mid}}{h}",
+            r"M_p = \frac{(V_j + V_{j+1}) p}{4}",
+            r"V_p = \frac{2 M_p}{h}",
         ],
     },
 }

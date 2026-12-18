@@ -169,7 +169,7 @@
     }
   },
   "counts": {
-    "available": 652,
+    "available": 655,
     "hosted": 69,
     "planned": 0
   },
@@ -45223,6 +45223,284 @@
       "featured_case": "G-5003-V3"
     },
     {
+      "id": "mechanical/G-5401",
+      "name": "Plate girder: preliminary depth, web and flange sizes",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "First proportions of a doubly symmetric welded plate girder: the section modulus needed for the design moment, the depth that gives the least steel for a chosen web slenderness, the least depth that meets a deflection limit, and for the governing depth the web thickness, the area of each flange and the mass per metre.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_moment",
+          "description": "Design bending moment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "design_stress",
+          "description": "Bending stress to design for under the design moment: the design strength of the steel, reduced if buckling is expected to govern.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "web_slenderness",
+          "description": "Target ratio of web depth to web thickness. Its limit depends on the design standard and on the stiffeners intended.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 400.0,
+            "unit": "1"
+          },
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "span",
+          "description": "Span of the simply supported girder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "service_stress",
+          "description": "Bending stress at midspan under the unfactored loads that the deflection limit applies to.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{s}"
+        },
+        {
+          "name": "limit_ratio",
+          "description": "The n of the deflection limit span/n.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity. No default, because the value differs between standards.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "depth",
+          "description": "Depth to start from: the larger of the two depths below.",
+          "unit": "mm",
+          "symbol": "h",
+          "symbol_latex": "h"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness at the target slenderness.",
+          "unit": "mm",
+          "symbol": "t_w",
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "flange_area",
+          "description": "Area of each flange.",
+          "unit": "mm**2",
+          "symbol": "A_f",
+          "symbol_latex": "A_f"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Mass per metre of the three plates, steel at 7850 kg/m³.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "required_modulus",
+          "description": "Section modulus needed, M/f.",
+          "unit": "mm**3",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "optimum_depth",
+          "description": "Depth for the least steel area.",
+          "unit": "mm",
+          "symbol": "h_opt",
+          "symbol_latex": "h_{\\mathrm{opt}}"
+        },
+        {
+          "name": "deflection_depth",
+          "description": "Least depth that meets the deflection limit.",
+          "unit": "mm",
+          "symbol": "h_min",
+          "symbol_latex": "h_{\\min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "total_area",
+          "description": "Area of the cross-section.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "span_to_depth",
+          "description": "Span divided by depth.",
+          "unit": "1",
+          "symbol": "L/h",
+          "symbol_latex": "L/h"
+        },
+        {
+          "name": "area_over_least",
+          "description": "Area relative to the least-weight girder (1 when the least-weight depth governs).",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "W = M/f",
+          "latex": "W = \\frac{M}{f}"
+        },
+        {
+          "text": "h_opt = (1.5·W·λ)^(1/3)",
+          "latex": "h_{opt} = \\left(1.5\\, W \\lambda\\right)^{1/3}"
+        },
+        {
+          "text": "h_min = 5·σ_s·L·n/(24·E)",
+          "latex": "h_{min} = \\frac{5 \\sigma_s L n}{24 E}"
+        },
+        {
+          "text": "t_w = h/λ",
+          "latex": "t_w = \\frac{h}{\\lambda}"
+        },
+        {
+          "text": "A_f = W/h − t_w·h/6",
+          "latex": "A_f = \\frac{W}{h} - \\frac{t_w h}{6}"
+        },
+        {
+          "text": "A = 2·A_f + t_w·h",
+          "latex": "A = 2 A_f + t_w h"
+        }
+      ],
+      "assumptions": [
+        "Doubly symmetric I-section; the depth is taken as both the web depth and the distance between flange centroids, which is accurate enough for first proportions.",
+        "The deflection depth is for a simply supported girder under uniform load with constant section.",
+        "The steel area changes little near the optimum: a depth 10 % either side costs under 2 %."
+      ],
+      "limitations": [
+        "These are starting proportions. Round the plates to available thicknesses and then check bending, shear, web buckling, flange slenderness, lateral-torsional buckling and deflection to the design standard.",
+        "Web slenderness limits, minimum web thickness and stiffener rules are not built in.",
+        "Hybrid girders, unequal flanges and tapered girders are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Least-weight depth of a doubly symmetric plate girder for a given section modulus and web slenderness, and least depth for a deflection limit (derived from beam theory; the same reasoning is given in steel design texts such as Salmon, Johnson & Malhas, Steel Structures, and Bresler, Lin & Scalzi)",
+          "license_status": "public_domain",
+          "note": "With W ≈ A_f·h + t_w·h²/6 and t_w = h/λ, the area A = 2·W/h + 2·h²/(3·λ) is least when h³ = 1.5·W·λ; the web and the two flanges then have the same area. For a simply supported girder under uniform load, δ = 5·σ·L²/(24·E·h), which gives the least depth for a deflection limit L/n. No coefficients from a design standard are used."
+        }
+      ],
+      "related": [
+        "mechanical/G-5002",
+        "mechanical/G-1201",
+        "mechanical/G-8006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5401.yaml"
+      },
+      "name_zh": "焊接工字梁（板梁）截面初选：经济梁高、腹板与翼缘尺寸",
+      "keywords": [
+        "plate girder sizing",
+        "economic depth",
+        "optimum girder depth",
+        "welded I girder",
+        "preliminary girder design",
+        "flange area",
+        "板梁截面初选",
+        "经济梁高",
+        "最小梁高",
+        "焊接工字梁",
+        "腹板厚度",
+        "翼缘面积"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5401-plate-girder-sizing",
+      "guidance": "Use this to start the design of a welded plate girder before any code check. Enter the design moment, the bending stress you intend to work at, and the web slenderness you are aiming for. The result gives a depth, a web thickness and a flange area to round to real plates. If deflection governs the depth, the girder is deeper than the least-weight one but only slightly heavier. Then check the rounded section to your design standard.",
+      "updated": "2026-12-18T18:32:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 299,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/299"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5401-V1"
+    },
+    {
       "id": "mechanical/G-6506",
       "name": "Beam-line method with a non-linear connection curve",
       "version": "1.0.0",
@@ -45769,7 +46047,7 @@
       "group": "steel-beams",
       "slug": "g-7301-purlin-biaxial-bending",
       "guidance": "Use this for roof purlins and side rails that span simply between frames. Enter the vertical load per metre of purlin and the roof slope; choose the sag rod arrangement to see how much weak-axis bending it removes. The sag rod force is what this one purlin adds to the rod, so sum it down the slope for the top rod. Check the resistance, including uplift, to your design standard.",
-      "updated": "2026-12-18T18:20:05+00:00",
+      "updated": "2026-12-18T18:28:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -46313,7 +46591,7 @@
       "group": "steel-beams",
       "slug": "g-8205-crane-girder-forces",
       "guidance": "Use this for simply supported crane runway girders. List the wheels of one crane, or of two cranes with the gap between them, in order along the runway. Take the dynamic factor and the lateral force fraction from your design standard for the crane class. The column reaction is the largest load from the two girders meeting at a column, which is the crane load for the column and bracket design.",
-      "updated": "2026-12-18T18:20:05+00:00",
+      "updated": "2026-12-18T18:28:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -46933,6 +47211,273 @@
       "featured_case": "G-9001-V2"
     },
     {
+      "id": "mechanical/G-9002",
+      "name": "Parallel-chord truss forces: Pratt, Howe and Warren",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest member forces of a simply supported parallel-chord truss with equal panels and an equal load on every interior joint of the top or bottom chord. Covers the Pratt and Howe layouts and the Warren layout with verticals, and returns the largest top and bottom chord forces, the largest diagonal tension and compression, and the largest forces in the verticals.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "truss_type",
+          "description": "Layout of the diagonals. Pratt: diagonals fall towards midspan. Howe: diagonals rise towards midspan. Warren: diagonals alternate, starting upward from the support, with verticals at every joint.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "pratt",
+            "howe",
+            "warren"
+          ]
+        },
+        {
+          "name": "panels",
+          "description": "Number of equal panels (even).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 2,
+            "hard_min_exclusive": false,
+            "hard_max": 18,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "panel_length",
+          "description": "Length of one panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "depth",
+          "description": "Depth between the chord centre lines.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "panel_load",
+          "description": "Downward load on each interior joint of the loaded chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "loaded_chord",
+          "description": "Chord whose joints carry the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "top",
+            "bottom"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "top_chord_force",
+          "description": "Largest compression in the top chord.",
+          "unit": "kN",
+          "symbol": "N_t",
+          "symbol_latex": "N_t"
+        },
+        {
+          "name": "bottom_chord_force",
+          "description": "Largest tension in the bottom chord.",
+          "unit": "kN",
+          "symbol": "N_b",
+          "symbol_latex": "N_{b}"
+        },
+        {
+          "name": "diagonal_tension",
+          "description": "Largest tension in a diagonal (zero if none is in tension).",
+          "unit": "kN",
+          "symbol": "D_t",
+          "symbol_latex": "D_t"
+        },
+        {
+          "name": "diagonal_compression",
+          "description": "Largest compression in a diagonal (zero if none).",
+          "unit": "kN",
+          "symbol": "D_c",
+          "symbol_latex": "D_c"
+        },
+        {
+          "name": "vertical_compression",
+          "description": "Largest compression in a vertical, end posts included.",
+          "unit": "kN",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "vertical_tension",
+          "description": "Largest tension in a vertical (zero if none).",
+          "unit": "kN",
+          "symbol": "V_t",
+          "symbol_latex": "V_t"
+        },
+        {
+          "name": "reaction",
+          "description": "Reaction at each support.",
+          "unit": "kN",
+          "symbol": "R",
+          "symbol_latex": "R"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "midspan_moment",
+          "description": "Bending moment of the equivalent beam at midspan.",
+          "unit": "kN*m",
+          "symbol": "M_0",
+          "symbol_latex": "M_{0}"
+        },
+        {
+          "name": "diagonal_angle",
+          "description": "Slope of the diagonals to the chords.",
+          "unit": "deg",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "diagonal_length",
+          "description": "Length of a diagonal.",
+          "unit": "m",
+          "symbol": "l_d",
+          "symbol_latex": "l_d"
+        },
+        {
+          "name": "span",
+          "description": "Span of the truss.",
+          "unit": "m",
+          "symbol": "L",
+          "symbol_latex": "L"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R = (n − 1)·P/2",
+          "latex": "R = \\frac{(n - 1) P}{2}"
+        },
+        {
+          "text": "M_j = P·p·j·(n − j)/2 at joint j",
+          "latex": "M_j = \\frac{P p\\, j (n - j)}{2}"
+        },
+        {
+          "text": "chord force = M_j/h at the joint opposite the panel",
+          "latex": "N = \\frac{M_j}{h}"
+        },
+        {
+          "text": "V_k = P·(n + 1 − 2·k)/2 in panel k",
+          "latex": "V_k = \\frac{P (n + 1 - 2k)}{2}"
+        },
+        {
+          "text": "diagonal force = V_k/sin θ",
+          "latex": "D = \\frac{V_k}{\\sin\\theta}"
+        },
+        {
+          "text": "tan θ = h/p",
+          "latex": "\\tan\\theta = \\frac{h}{p}"
+        }
+      ],
+      "assumptions": [
+        "Pin-jointed members, loads at the joints only, supports at the ends of the bottom chord.",
+        "Every interior joint of the loaded chord carries the same load. Loads on the end joints go straight to the supports (through the end posts if on the top chord) and are not included.",
+        "The Warren layout has verticals at every joint; those not needed to carry a load are zero-force members."
+      ],
+      "limitations": [
+        "Only gravity loading with equal panel loads. Unequal or partial loading, which can reverse the force in the diagonals near midspan, needs the general plane truss calculation.",
+        "Pitched, bowstring and fink trusses are not covered.",
+        "Member resistance, buckling lengths and self-weight are not considered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Member forces of parallel-chord trusses by the methods of joints and sections (Timoshenko & Young, Theory of Structures; Hibbeler, Structural Analysis)",
+          "license_status": "public_domain",
+          "note": "A section through a panel gives the chord forces as the bending moment at the opposite joint divided by the depth, and the diagonal force as the panel shear divided by the sine of its slope. The forces here are found by joint equilibrium of the whole truss and agree with those expressions."
+        }
+      ],
+      "related": [
+        "mechanical/G-9001",
+        "mechanical/G-9003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-9002.yaml"
+      },
+      "name_zh": "平行弦桁架内力（Pratt、Howe、Warren，等节间荷载）",
+      "keywords": [
+        "Pratt truss",
+        "Howe truss",
+        "Warren truss",
+        "parallel chord truss",
+        "truss member forces",
+        "truss force coefficients",
+        "lattice girder",
+        "平行弦桁架",
+        "桁架内力系数",
+        "普拉特桁架",
+        "豪式桁架",
+        "华伦桁架",
+        "桁架杆件内力"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9002-parallel-chord-truss",
+      "guidance": "Use this for a quick sizing of a parallel-chord roof or floor truss with equal purlin or beam loads at the panel points. Choose the layout, the number of panels and which chord is loaded. The outputs are the largest force in each member type, enough to size chords, diagonals and verticals. For unequal loads, partial loading or other shapes, enter the truss in the general plane truss calculation.",
+      "updated": "2026-12-18T18:32:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 299,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/299"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9002-V1"
+    },
+    {
       "id": "mechanical/G-9003",
       "name": "Truss deflection by virtual work and camber",
       "version": "1.0.0",
@@ -47263,6 +47808,236 @@
         }
       ],
       "featured_case": "G-9003-V2"
+    },
+    {
+      "id": "mechanical/G-9006",
+      "name": "Vierendeel girder: approximate analysis",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Approximate chord and post forces of a simply supported Vierendeel girder with parallel chords of equal stiffness, equal panels and an equal load on every interior joint, taking points of contraflexure at the middle of every chord segment and post. Returns the largest chord moment, chord axial force and chord shear, and the largest post moment and shear.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "panels",
+          "description": "Number of equal panels (even).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 2,
+            "hard_min_exclusive": false,
+            "hard_max": 40,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "panel_length",
+          "description": "Length of one panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "depth",
+          "description": "Depth between the chord centre lines.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "joint_load",
+          "description": "Downward load on each interior joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "chord_moment",
+          "description": "Largest bending moment in a chord, at the ends of the end panel.",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_{c}"
+        },
+        {
+          "name": "chord_axial_force",
+          "description": "Largest chord axial force, in the panels next to midspan.",
+          "unit": "kN",
+          "symbol": "N_c",
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "chord_shear",
+          "description": "Largest shear in one chord, in the end panel.",
+          "unit": "kN",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "post_moment",
+          "description": "Largest end moment in a post.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_{p}"
+        },
+        {
+          "name": "post_shear",
+          "description": "Shear in that post.",
+          "unit": "kN",
+          "symbol": "V_p",
+          "symbol_latex": "V_{p}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "chord_axial_end_panel",
+          "description": "Chord axial force in the end panel, which acts with the largest chord moment.",
+          "unit": "kN",
+          "symbol": "N_c1",
+          "symbol_latex": "N_{\\mathrm{c1}}"
+        },
+        {
+          "name": "end_post_moment",
+          "description": "End moment of the post over the support.",
+          "unit": "kN*m",
+          "symbol": "M_p0",
+          "symbol_latex": "M_{\\mathrm{p0}}"
+        },
+        {
+          "name": "reaction",
+          "description": "Reaction at each support.",
+          "unit": "kN",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "midspan_moment",
+          "description": "Bending moment of the equivalent beam at midspan.",
+          "unit": "kN*m",
+          "symbol": "M_0",
+          "symbol_latex": "M_{0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_k = P·(n + 1 − 2·k)/2 in panel k",
+          "latex": "V_k = \\frac{P (n + 1 - 2k)}{2}"
+        },
+        {
+          "text": "chord moment = V_k·p/4",
+          "latex": "M_c = \\frac{V_k p}{4}"
+        },
+        {
+          "text": "chord shear = V_k/2",
+          "latex": "V_c = \\frac{V_k}{2}"
+        },
+        {
+          "text": "chord axial force = M at the middle of the panel / h",
+          "latex": "N_c = \\frac{M_{mid}}{h}"
+        },
+        {
+          "text": "post moment at joint j = (V_j + V_j+1)·p/4",
+          "latex": "M_p = \\frac{(V_j + V_{j+1}) p}{4}"
+        },
+        {
+          "text": "post shear = 2 × post moment / h",
+          "latex": "V_p = \\frac{2 M_p}{h}"
+        }
+      ],
+      "assumptions": [
+        "Top and bottom chords have the same stiffness, so each takes half of the panel shear.",
+        "Points of contraflexure lie at the middle of every chord segment and every post.",
+        "Loads act at the interior joints; half goes to each chord through the posts, and the axial forces in the posts are not reported."
+      ],
+      "limitations": [
+        "The method is a preliminary sizing tool. With chords of different stiffness, stiff or slender posts, or unequal panels the contraflexure points move and a frame analysis is needed.",
+        "Deflection, which is often what governs a Vierendeel girder, is not calculated.",
+        "Joint design for the post-to-chord moments is a separate check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Approximate analysis of Vierendeel girders with points of contraflexure at the middle of the chords and posts (structural analysis texts, e.g. Norris, Wilbur & Utku, Elementary Structural Analysis)",
+          "license_status": "public_domain",
+          "note": "With equal chords, the panel shear divides equally between them and each chord segment bends in double curvature about its midpoint. The chord axial force is the girder moment at the middle of the panel divided by the depth, and each post balances the chord moments at its joint."
+        }
+      ],
+      "related": [
+        "mechanical/G-9103",
+        "mechanical/G-9002",
+        "mechanical/G-9101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-9006.yaml"
+      },
+      "name_zh": "空腹桁架（Vierendeel）近似分析",
+      "keywords": [
+        "Vierendeel girder",
+        "Vierendeel truss",
+        "open web girder",
+        "rigid jointed frame girder",
+        "contraflexure",
+        "空腹桁架",
+        "空腹梁",
+        "费伦迪尔桁架",
+        "反弯点法",
+        "弦杆弯矩"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9006-vierendeel-girder-approximate",
+      "guidance": "Use this for a first sizing of a Vierendeel girder with equal chords and equal panels. The largest chord moment is in the end panels, where it acts with a small axial force; the largest chord force is at midspan. The posts next to the supports carry the largest moments, and their joints usually govern. Follow up with a frame analysis, and check deflection, before final sizes.",
+      "updated": "2026-12-18T18:32:22+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 299,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/299"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9006-V1"
     },
     {
       "id": "mechanical/G-9101",
@@ -49644,7 +50419,7 @@
       "group": "steel-sections",
       "slug": "g-9601-member-weight-summary",
       "guidance": "Use this to total the steel in a member list for estimating, transport and lifting. Enter one row per member type with its mass per metre, length and number. Add an allowance for connections if the list holds main members only. The heaviest piece tells you what the crane and the truck have to take.",
-      "updated": "2026-12-18T18:20:05+00:00",
+      "updated": "2026-12-18T18:28:36+00:00",
       "changes": [
         {
           "version": "1.0.0",

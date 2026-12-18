@@ -6,8 +6,10 @@ from calcbasis import api
 from calcbasis_mechanical.steel import g2202_en_flexural_buckling as en
 from calcbasis_mechanical.steel import g2302_gb_axial_stability as gb
 from calcbasis_mechanical.steel import g3603_continuous_beam_three_moment as g3603
+from calcbasis_mechanical.steel import g5401_plate_girder_initial_sizing as g5401
 from calcbasis_mechanical.steel import g6506_beam_line_connection as g6506
 from calcbasis_mechanical.steel import g7301_purlin_biaxial_bending as g7301
+from calcbasis_mechanical.steel import g9006_vierendeel_girder_approximate as g9006
 
 
 def _values(result):
@@ -1528,3 +1530,52 @@ def test_purlin_sag_rods_crane_girder_and_weight_summary():
     assert twice["total_mass"] == pytest.approx(2.0 * once["total_mass"])
     assert twice["heaviest_piece"] == pytest.approx(once["heaviest_piece"]) == pytest.approx(331.5)
     assert once["total_mass"] == pytest.approx(1.1 * (42.2 * 7.5 * 4 + 66.3 * 5 * 3))
+
+
+def test_parallel_chord_truss_vierendeel_and_plate_girder_sizing():
+    # truss: the solver's largest forces equal the method of sections for every layout and size
+    for panels in (2, 4, 8, 12, 18):
+        for kind in ("pratt", "howe", "warren"):
+            r = _run(
+                "G-9002",
+                truss_type=kind,
+                panels=panels,
+                panel_length="2.5 m",
+                depth="2 m",
+                panel_load="10 kN",
+                loaded_chord="top",
+            )
+            half = panels // 2
+            moments = [10.0 * 2.5 * j * (panels - j) / 2.0 for j in range(panels + 1)]
+            chords = sorted([moments[half] / 2.0, moments[half - 1] / 2.0])
+            assert sorted([r["top_chord_force"], r["bottom_chord_force"]]) == pytest.approx(chords, abs=1e-9)
+            end_diagonal = (panels - 1) * 10.0 / 2.0 * math.hypot(2.5, 2.0) / 2.0
+            assert max(r["diagonal_tension"], r["diagonal_compression"]) == pytest.approx(end_diagonal)
+            if kind == "pratt":
+                assert r["diagonal_compression"] == 0.0
+                assert r["top_chord_force"] >= r["bottom_chord_force"]
+            if kind == "howe":
+                assert r["diagonal_tension"] == 0.0
+    # Vierendeel: chord moments and post moments are in equilibrium at every joint, and the chord forces
+    # times the depth plus the two chord moments make up the girder moment at the panel ends
+    shears = g9006.panel_shears(8, 12.0)
+    posts = g9006.post_moments(8, 2.0, 12.0)
+    assert sum(shears) == pytest.approx(0.0)
+    assert posts[4] == pytest.approx(0.0)
+    assert posts[1] == pytest.approx((shears[0] + shears[1]) * 2.0 / 4.0)
+    mids = g9006.panel_mid_moments(8, 2.0, 12.0)
+    for k in range(1, 9):
+        x = (k - 0.5) * 2.0
+        beam = 42.0 * x - 12.0 * sum(x - 2.0 * j for j in range(1, k))
+        assert mids[k - 1] == pytest.approx(beam)
+    # plate girder: at the least-weight depth the web area equals the two flanges, and the area is a minimum
+    modulus, lam = 2.4e7, 140.0
+    depth = (1.5 * modulus * lam) ** (1.0 / 3.0)
+    web, flange, area = g5401.proportions(modulus, depth, lam)
+    assert web * depth == pytest.approx(2.0 * flange)
+    for factor in (0.9, 0.97, 1.03, 1.1):
+        other = g5401.proportions(modulus, factor * depth, lam)[2]
+        assert area < other < 1.02 * area
+    # and the proportions deliver the modulus asked for, by the exact thin-walled expression
+    inertia = 2.0 * flange * (depth / 2.0) ** 2 + web * depth**3 / 12.0
+    assert inertia / (depth / 2.0) == pytest.approx(modulus)
