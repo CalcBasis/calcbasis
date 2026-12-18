@@ -1550,6 +1550,9 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release."},
         {"version": "1.1.0", "date": "2026-12-18", "kind": "change", "summary": "Adds connection types e and f of GB/T 151 figure 8-3, where the tubesheet extension is a bolted flange: flange moments as inputs, the reduction factors of figure 8-10 computed, combined tubesheet stresses and the stress of the extension. Results for types a to d are unchanged.", "reason": "Clause 8.4.4.5 of the standard covers these two connection types.", "effect_on_results": "None for existing calls."},
     ],
+    'mechanical/V-8105-floating': [
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release."},
+    ],
     'mechanical/W-900': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
         {

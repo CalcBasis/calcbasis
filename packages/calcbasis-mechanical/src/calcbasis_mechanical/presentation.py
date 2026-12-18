@@ -2271,6 +2271,13 @@ PIPING = {
             "Use this to check the tubesheet of a U-tube heat exchanger to GB/T 151: it gives the radial bending stresses at the centre, at the edge of the tubed region and at the rim for a tubesheet clamped between gaskets, welded to the shell, the channel or both, or extended as a bolted flange, with the stress of that extension, the tube axial stress and the tube-joint load. The coefficients the standard gives as charts are computed. It is part of the hosted service."
         ),
     },
+    "mechanical/V-8105-floating": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8105-floating-gb-floating-head-tubesheet",
+        "guidance": (
+            "Use this to check the stationary tubesheet of a floating-head or stuffing-box heat exchanger to GB/T 151: it gives the radial bending stress at the thickness you enter, the thickness that just meets the limit, the tube axial stress for each pressure case against the tensile and buckling limits, and the tube-joint load. The coefficients the standard gives as charts are computed. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",
