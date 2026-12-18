@@ -1,0 +1,170 @@
+calculation: mechanical/G-3301
+cases:
+- id: G-3301-V1
+  title: IPE 300 over 5 m, uniform moment
+  kind: hand_calculation
+  source: π²·E·I_z/L² = π² x 210,000 x 6.04e6/5000² = 500.7 kN. I_w/I_z = 20,844 mm²; L²·G·I_t/(π²·E·I_z) = 25e6
+    x 80,770 x 201,000/(π² x 210,000 x 6.04e6) = 32,421 mm². M_cr = 500.7 x sqrt(53,265) = 500.7 x 230.8 mm = 115.6
+    kN·m.
+  inputs:
+    length:
+      value: 5
+      unit: m
+    inertia_z:
+      value: 6040000
+      unit: mm**4
+    torsion_constant:
+      value: 201000
+      unit: mm**4
+    warping_constant:
+      value: 125900000000.0
+      unit: mm**6
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 115.569
+        unit: kN*m
+        rel_tol: 1.0e-05
+      euler_force_z:
+        value: 500.744
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-3301-V2
+  title: The same beam under uniform load at the shear centre, C_1 = 1.13
+  kind: hand_calculation
+  source: 1.13 x 115.57 = 130.6 kN·m.
+  inputs:
+    length:
+      value: 5
+      unit: m
+    c1: 1.13
+    inertia_z:
+      value: 6040000
+      unit: mm**4
+    torsion_constant:
+      value: 201000
+      unit: mm**4
+    warping_constant:
+      value: 125900000000.0
+      unit: mm**6
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 130.592
+        unit: kN*m
+        rel_tol: 1.0e-05
+      euler_force_z:
+        value: 500.744
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-3301-V3
+  title: Uniform load on the top flange
+  kind: hand_calculation
+  source: 'z_g = 150 mm, C_2 = 0.45: s = 67.5 mm. M_cr = 1.13 x 500.7 x (sqrt(53,265 + 67.5²) - 67.5) = 1.13 x 500.7
+    x (240.5 - 67.5) = 97.9 kN·m.'
+  inputs:
+    length:
+      value: 5
+      unit: m
+    c1: 1.13
+    c2: 0.45
+    load_height:
+      value: 150
+      unit: mm
+    inertia_z:
+      value: 6040000
+      unit: mm**4
+    torsion_constant:
+      value: 201000
+      unit: mm**4
+    warping_constant:
+      value: 125900000000.0
+      unit: mm**6
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 97.8689
+        unit: kN*m
+        rel_tol: 1.0e-05
+      euler_force_z:
+        value: 500.744
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-3301-V4
+  title: Warping prevented at both ends, k_w = 0.5
+  kind: hand_calculation
+  source: 'The warping term becomes 4 x 20,844 = 83,377 mm²: M_cr = 500.7 x sqrt(83,377 + 32,421) = 170.4 kN·m.'
+  inputs:
+    length:
+      value: 5
+      unit: m
+    k_w: 0.5
+    inertia_z:
+      value: 6040000
+      unit: mm**4
+    torsion_constant:
+      value: 201000
+      unit: mm**4
+    warping_constant:
+      value: 125900000000.0
+      unit: mm**6
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 170.399
+        unit: kN*m
+        rel_tol: 1.0e-05
+      euler_force_z:
+        value: 500.744
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-3301-B1
+  title: 'No warping stiffness: pure St Venant torsion'
+  kind: boundary
+  source: With I_w = 0, M_cr = (π/L)·sqrt(E·I_z·G·I_t) = (π/5000) x sqrt(210,000 x 6.04e6 x 80,770 x 201,000) =
+    90.2 kN·m.
+  inputs:
+    length:
+      value: 5
+      unit: m
+    inertia_z:
+      value: 6040000
+      unit: mm**4
+    torsion_constant:
+      value: 201000
+      unit: mm**4
+    warping_constant:
+      value: 0
+      unit: mm**6
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 90.1636
+        unit: kN*m
+        rel_tol: 1.0e-05
+      euler_force_z:
+        value: 500.744
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-3301-R1
+  title: Zero length
+  kind: reject
+  inputs:
+    length:
+      value: 0
+      unit: m
+    inertia_z:
+      value: 6040000
+      unit: mm**4
+    torsion_constant:
+      value: 201000
+      unit: mm**4
+    warping_constant:
+      value: 125900000000.0
+      unit: mm**6
+  expect_error: out_of_scope

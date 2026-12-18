@@ -354,3 +354,76 @@ def test_aisc_web_shear_coefficient_falls_with_slenderness():
         assert r["cv1"] <= previous
         previous = r["cv1"]
     assert previous < 0.5
+
+
+def test_en_reduced_moment_is_continuous_and_falls_to_zero_at_the_plastic_force():
+    from calcbasis_mechanical.steel.g4101_en_reduced_moment_resistance import reduced_moments
+
+    # I section: at n = a the z-z rule switches without a step, and n -> 1 leaves no moment.
+    a = 0.3
+    at, above = (reduced_moments("i_section", n, a, 0.0, 100.0, 50.0, False, False) for n in (a, a + 1e-9))
+    assert at[1] == pytest.approx(above[1], rel=1e-6) == 50.0
+    assert reduced_moments("i_section", 1.0 - 1e-12, a, 0.0, 100.0, 50.0, False, False)[0] == pytest.approx(
+        0.0, abs=1e-6
+    )
+    # Hollow section: no reduction until n exceeds half the web area ratio.
+    assert reduced_moments("rectangular_hollow", 0.2, 0.4, 0.4, 100.0, 100.0, False, False) == (100.0, 100.0)
+
+
+def test_en_interaction_factors_stay_within_the_bounds_of_annex_b():
+    from calcbasis_mechanical.steel.g4107_en_interaction_factors import factors
+
+    for lam in (0.1, 0.5, 1.0, 3.0):
+        kyy, kyz, kzy, kzz = factors("i_section", True, True, 0.4, 0.6, lam, lam, 0.9, 0.9, 0.9)
+        assert 0.9 * (1 - 0.2 * 0.4) <= kyy <= 0.9 * (1 + 0.8 * 0.4) + 1e-12
+        assert kzz <= 0.9 * (1 + 1.4 * 0.6) + 1e-12
+        if lam >= 0.4:
+            assert 1 - 0.1 * 0.6 / 0.65 - 1e-12 <= kzy <= 1.0
+        else:
+            assert kzy == pytest.approx(0.6 + lam)
+        assert kyz == pytest.approx(0.6 * kzz)
+
+
+def test_en_and_gb_moment_factors_agree_for_end_moments():
+    from calcbasis_mechanical.steel.g4108_en_equivalent_moment_factor import moment_factor
+
+    for psi in (1.0, 0.5, 0.0, -0.5):
+        c_m = _run("G-4108", loading="end_moments", end_moment_ratio=psi)["c_m"]
+        beta_mx = _run("G-4204", loading="end_moments", end_moment_ratio=psi)["beta_mx"]
+        assert c_m == pytest.approx(max(beta_mx, 0.4))
+    # The two branches of table B.3 meet where |M_s| = |M_h| with the same sign.
+    assert moment_factor("uniform_load", 1.0, 100.0, 100.0)[0] == pytest.approx(1.0)
+    assert moment_factor("concentrated_load", 1.0, 100.0, 100.0 + 1e-9)[0] == pytest.approx(1.0)
+
+
+def test_critical_moment_reduces_to_the_classic_closed_form():
+    import math
+
+    from calcbasis_mechanical.steel.g3301_elastic_critical_moment import critical_moment
+
+    e, g, iz, it, iw, length = 210000.0, 80770.0, 6.04e6, 2.01e5, 1.259e11, 5000.0
+    classic = math.pi / length * math.sqrt(e * iz * g * it) * math.sqrt(1 + math.pi**2 * e * iw / (length**2 * g * it))
+    assert critical_moment(e, g, iz, it, iw, length, 1.0, 0.0, 0.0, 0.0, 0.0, 1.0, 1.0) == pytest.approx(classic)
+    # A load above the shear centre lowers M_cr; one below raises it.
+    top = critical_moment(e, g, iz, it, iw, length, 1.13, 0.45, 150.0, 0.0, 0.0, 1.0, 1.0)
+    bottom = critical_moment(e, g, iz, it, iw, length, 1.13, 0.45, -150.0, 0.0, 0.0, 1.0, 1.0)
+    assert top < 1.13 * classic < bottom
+
+
+def test_aisc_hss_shear_coefficient_is_continuous_and_round_flexure_has_no_step():
+    import math
+
+    from calcbasis_mechanical.steel.g3404_aisc_hss_shear import web_coefficient
+
+    e, fy = 199947.96, 345.0
+    root = math.sqrt(5.0 * e / fy)
+    assert web_coefficient(1.10 * root + 1e-9, e, fy) == pytest.approx(1.0)
+    # The standard's own rounded constants leave a step of well under 1 % at 1.37·√(k_v·E/F_y).
+    assert web_coefficient(1.37 * root + 1e-9, e, fy) == pytest.approx(web_coefficient(1.37 * root, e, fy), rel=5e-3)
+    # Round HSS at the slender limit D/t = 0.31·E/F_y: both formulae give about the same moment.
+    d = 1000.0
+    t = d / (0.31 * e / 355.0)
+    base = {"yield_strength": "355 MPa", "outside_diameter": f"{d} mm", "design_basis": "LRFD"}
+    below = _run("G-3007", wall_thickness=f"{t * 1.0001} mm", **base)["nominal_strength"]
+    above = _run("G-3007", wall_thickness=f"{t * 0.9999} mm", **base)["nominal_strength"]
+    assert below == pytest.approx(above, rel=0.02)

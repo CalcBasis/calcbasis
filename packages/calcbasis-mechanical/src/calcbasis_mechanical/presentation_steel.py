@@ -41,6 +41,11 @@ STEEL_SYMBOLS = {
     "λ̄_LT,0": r"\bar{\lambda}_{LT,0}",
     "a/h": r"a/h",
     "N'_Ex": r"N'_{Ex}",
+    "M_2/M_1": r"M_2/M_1",
+    "b/t_f": r"b/t_f",
+    "D/t": r"D/t",
+    "λ̄_y": r"\bar{\lambda}_y",
+    "λ̄_z": r"\bar{\lambda}_z",
 }
 
 STEEL = {
@@ -636,6 +641,175 @@ STEEL = {
         "formulas_latex": [
             r"\frac{N}{\varphi_x A f} + \frac{\beta_{mx} M_x}{\gamma_x W_{1x}\left(1 - 0.8\,\frac{N}{N'_{Ex}}\right) f} \le 1.0",
             r"N'_{Ex} = \frac{\pi^2 E A}{1.1\,\lambda_x^2}",
+        ],
+    },
+    "mechanical/G-3005": {
+        "group": "steel-beams",
+        "slug": "g-3005-aisc-minor-axis-flexure",
+        "featured_case": "G-3005-P1",
+        "guidance": (
+            "Use this for an I shape or channel bent about its weak axis to AISC 360, for example a column with a minor-axis moment or a girt. Give the yield stress, the plastic and elastic section moduli about the minor axis, the flange slenderness b/t_f and the design basis. Nearly all rolled W shapes in 50 ksi steel have compact flanges and reach the plastic moment. There is no lateral-torsional buckling about the weak axis."
+        ),
+        "formulas_latex": [
+            r"M_p = F_y Z_y \le 1.6\,F_y S_y,\quad \lambda_{pf} = 0.38\sqrt{E/F_y},\quad \lambda_{rf} = 1.0\sqrt{E/F_y}",
+            r"b/t_f \le \lambda_{pf}:\quad M_n = M_p",
+            r"\lambda_{pf} < b/t_f \le \lambda_{rf}:\quad M_n = M_p - \left(M_p - 0.7\,F_y S_y\right)\frac{b/t_f - \lambda_{pf}}{\lambda_{rf} - \lambda_{pf}}",
+            r"b/t_f > \lambda_{rf}:\quad M_n = F_{cr} S_y,\quad F_{cr} = \frac{0.69\,E}{(b/t_f)^2}",
+            r"\phi_b = 0.90\ \text{(LRFD)},\quad \Omega_b = 1.67\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-3007": {
+        "group": "steel-beams",
+        "slug": "g-3007-aisc-round-hss-flexure",
+        "featured_case": "G-3007-V1",
+        "guidance": (
+            "Use this for the bending strength of a round HSS or pipe to AISC 360. Give the yield stress, the outside diameter, the design wall thickness (0.93 times nominal for A500) and the design basis; the section moduli are worked out for you. Thin walls trigger the local buckling rules, and tubes with D/t of 0.45·E/F_y or more are refused."
+        ),
+        "formulas_latex": [
+            r"D/t < 0.45\,E/F_y,\quad Z = \frac{D^3 - (D - 2t)^3}{6},\quad S = \frac{\pi\left(D^4 - (D - 2t)^4\right)}{32\,D}",
+            r"D/t \le 0.07\,E/F_y:\quad M_n = M_p = F_y Z",
+            r"0.07\,E/F_y < D/t \le 0.31\,E/F_y:\quad M_n = \left(\frac{0.021\,E}{D/t} + F_y\right) S \le M_p",
+            r"D/t > 0.31\,E/F_y:\quad M_n = F_{cr} S,\quad F_{cr} = \frac{0.33\,E}{D/t}",
+            r"\phi_b = 0.90\ \text{(LRFD)},\quad \Omega_b = 1.67\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-3204": {
+        "group": "steel-beams",
+        "slug": "g-3204-gb-beam-overall-stability",
+        "featured_case": "G-3204-V1",
+        "guidance": (
+            "Use this for the overall (lateral-torsional) stability check of a beam to GB 50017 once you have the overall stability factor φ_b from G-3205. Give the major-axis moment, the gross section modulus for the compression fibre, φ_b and the design strength; add the minor-axis moment and modulus for an H or I section bent in both planes. Beams whose compression flange is held by a rigid deck do not need this check."
+        ),
+        "formulas_latex": [
+            r"\frac{M_x}{\varphi_b W_x f} \le 1.0",
+            r"\frac{M_x}{\varphi_b W_x f} + \frac{M_y}{\gamma_y W_y f} \le 1.0",
+        ],
+    },
+    "mechanical/G-3301": {
+        "group": "steel-beams",
+        "slug": "g-3301-elastic-critical-moment",
+        "featured_case": "G-3301-V1",
+        "guidance": (
+            "Use this for the elastic critical moment M_cr of a beam, which Eurocode 3 needs for the lateral-torsional slenderness but does not give a formula for. Give I_z, the torsion constant, the warping constant and the length between lateral restraints. C_1 defaults to 1.0 (uniform moment, safe); set C_1 and, for loads applied above the shear centre, C_2 and the load height. Take the factors from one source consistently."
+        ),
+        "formulas_latex": [
+            r"M_{cr} = C_1 \frac{\pi^2 E I_z}{(kL)^2}\left\{\sqrt{\left(\frac{k}{k_w}\right)^2\frac{I_w}{I_z} + \frac{(kL)^2 G I_t}{\pi^2 E I_z} + s^2} - s\right\}",
+            r"s = C_2 z_g - C_3 z_j",
+            r"M_{cr} = C_1 \frac{\pi^2 E I_z}{L^2}\sqrt{\frac{I_w}{I_z} + \frac{L^2 G I_t}{\pi^2 E I_z}}",
+        ],
+    },
+    "mechanical/G-3404": {
+        "group": "steel-beams",
+        "slug": "g-3404-aisc-hss-shear",
+        "featured_case": "G-3404-V1",
+        "guidance": (
+            "Use this for the shear strength of a rectangular or round HSS, or a box section, to AISC 360. Choose the shape, then give the yield stress, the design wall thickness, the design basis and the depth (rectangular) or outside diameter (round). For a round section add L_v, the distance from maximum to zero shear, if the wall is thin; without it only the length-independent buckling stress is used, which is safe."
+        ),
+        "formulas_latex": [
+            r"V_n = 0.6\,F_y A_w C_{v2},\quad A_w = 2ht,\quad h = H - 3t,\quad k_v = 5",
+            r"h/t \le 1.10\sqrt{k_v E/F_y}:\quad C_{v2} = 1.0",
+            r"1.10\sqrt{k_v E/F_y} < h/t \le 1.37\sqrt{k_v E/F_y}:\quad C_{v2} = \frac{1.10\sqrt{k_v E/F_y}}{h/t}",
+            r"h/t > 1.37\sqrt{k_v E/F_y}:\quad C_{v2} = \frac{1.51\,k_v E}{(h/t)^2 F_y}",
+            r"V_n = \frac{F_{cr} A_g}{2}",
+            r"F_{cr} = \max\left[\frac{1.60\,E}{\sqrt{L_v/D}\,(D/t)^{5/4}},\ \frac{0.78\,E}{(D/t)^{3/2}}\right] \le 0.6\,F_y",
+            r"\phi_v = 0.90\ \text{(LRFD)},\quad \Omega_v = 1.67\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-4101": {
+        "group": "steel-combined",
+        "slug": "g-4101-en-reduced-moment-resistance",
+        "featured_case": "G-4101-V1",
+        "guidance": (
+            "Use this for the cross-section check of a class 1 or 2 I, H or rectangular hollow section under axial force and bending to Eurocode 3. Give the axial force, the area and outline dimensions, the plastic modulus about y-y and the yield strength; add the plastic modulus about z-z for the minor axis and the design moments for the biaxial criterion. Small axial forces cause no reduction. Member buckling is a separate check (G-4105)."
+        ),
+        "formulas_latex": [
+            r"n = \frac{N_{Ed}}{N_{pl,Rd}},\quad N_{pl,Rd} = \frac{A f_y}{\gamma_{M0}},\quad a = \frac{A - 2 b t_f}{A} \le 0.5",
+            r"M_{N,y,Rd} = M_{pl,y,Rd}\,\frac{1 - n}{1 - 0.5a} \le M_{pl,y,Rd}",
+            r"n \le a:\quad M_{N,z,Rd} = M_{pl,z,Rd}",
+            r"n > a:\quad M_{N,z,Rd} = M_{pl,z,Rd}\left[1 - \left(\frac{n - a}{1 - a}\right)^2\right]",
+            r"N_{Ed} \le 0.25\,N_{pl,Rd}\ \text{and}\ N_{Ed} \le \frac{0.5\,h_w t_w f_y}{\gamma_{M0}}:\quad M_{N,y,Rd} = M_{pl,y,Rd}",
+            r"N_{Ed} \le \frac{h_w t_w f_y}{\gamma_{M0}}:\quad M_{N,z,Rd} = M_{pl,z,Rd}",
+            r"M_{N,y,Rd} = M_{pl,y,Rd}\,\frac{1 - n}{1 - 0.5a_w},\quad a_w = \frac{A - 2 b t_f}{A} \le 0.5",
+            r"M_{N,z,Rd} = M_{pl,z,Rd}\,\frac{1 - n}{1 - 0.5a_f},\quad a_f = \frac{A - 2 h t_w}{A} \le 0.5",
+            r"\left(\frac{M_{y,Ed}}{M_{N,y,Rd}}\right)^{\alpha} + \left(\frac{M_{z,Ed}}{M_{N,z,Rd}}\right)^{\beta} \le 1",
+            r"\text{I section: } \alpha = 2,\ \beta = 5n \ge 1",
+            r"\text{hollow section: } \alpha = \beta = \frac{1.66}{1 - 1.13\,n^2} \le 6",
+        ],
+    },
+    "mechanical/G-4105": {
+        "group": "steel-combined",
+        "slug": "g-4105-en-beam-column-interaction",
+        "featured_case": "G-4105-V1",
+        "guidance": (
+            "Use this for the buckling check of a member in compression and bending to Eurocode 3 clause 6.3.3 once you have its parts: the reduction factors χ_y and χ_z (G-2202), χ_LT (G-3104), the characteristic resistances and the interaction factors k (G-4107). It evaluates both formulae and reports the larger. χ_LT defaults to 1.0 for members that cannot buckle laterally."
+        ),
+        "formulas_latex": [
+            r"\frac{N_{Ed}}{\chi_y N_{Rk}/\gamma_{M1}} + k_{yy}\frac{M_{y,Ed}}{\chi_{LT} M_{y,Rk}/\gamma_{M1}} + k_{yz}\frac{M_{z,Ed}}{M_{z,Rk}/\gamma_{M1}} \le 1",
+            r"\frac{N_{Ed}}{\chi_z N_{Rk}/\gamma_{M1}} + k_{zy}\frac{M_{y,Ed}}{\chi_{LT} M_{y,Rk}/\gamma_{M1}} + k_{zz}\frac{M_{z,Ed}}{M_{z,Rk}/\gamma_{M1}} \le 1",
+        ],
+    },
+    "mechanical/G-4107": {
+        "group": "steel-combined",
+        "slug": "g-4107-en-interaction-factors",
+        "featured_case": "G-4107-V1",
+        "guidance": (
+            "Use this for the interaction factors of the Eurocode 3 beam-column check by method 2 (Annex B). Choose the section type, plastic or elastic properties, and whether the member is susceptible to torsional deformations (open sections that can buckle laterally are). Give the axial force and resistance, χ_y, χ_z, the two slendernesses and the C_m factors from G-4108. The results go into G-4105."
+        ),
+        "formulas_latex": [
+            r"n_y = \frac{N_{Ed}}{\chi_y N_{Rk}/\gamma_{M1}},\quad n_z = \frac{N_{Ed}}{\chi_z N_{Rk}/\gamma_{M1}},\quad \bar{\lambda}_y,\ \bar{\lambda}_z \le 1.0",
+            r"k_{yy} = C_{my}\left(1 + (\bar{\lambda}_y - 0.2)\,n_y\right),\quad k_{zy} = 0.6\,k_{yy},\quad k_{yz} = 0.6\,k_{zz}",
+            r"\text{I section: } k_{zz} = C_{mz}\left(1 + (2\bar{\lambda}_z - 0.6)\,n_z\right)",
+            r"\text{hollow section: } k_{zz} = C_{mz}\left(1 + (\bar{\lambda}_z - 0.2)\,n_z\right)",
+            r"k_{yy} = C_{my}\left(1 + 0.6\,\bar{\lambda}_y n_y\right),\quad k_{zz} = C_{mz}\left(1 + 0.6\,\bar{\lambda}_z n_z\right)",
+            r"k_{yz} = k_{zz},\quad k_{zy} = 0.8\,k_{yy}",
+            r"k_{zy} = 1 - \frac{0.1\,\bar{\lambda}_z n_z}{C_{mLT} - 0.25}",
+            r"\bar{\lambda}_z < 0.4:\quad k_{zy} = 0.6 + \bar{\lambda}_z \le 1 - \frac{0.1\,\bar{\lambda}_z n_z}{C_{mLT} - 0.25}",
+            r"k_{zy} = 1 - \frac{0.05\,\bar{\lambda}_z n_z}{C_{mLT} - 0.25}",
+        ],
+    },
+    "mechanical/G-4108": {
+        "group": "steel-combined",
+        "slug": "g-4108-en-equivalent-moment-factor",
+        "featured_case": "G-4108-V1",
+        "guidance": (
+            "Use this for the equivalent uniform moment factor C_m of Eurocode 3 table B.3, which feeds the interaction factors of G-4107. For end moments only, give ψ. With transverse load, give ψ, the larger end moment M_h and the span moment M_s with their signs, and say whether the load is uniform or concentrated. Use the moment diagram between the braced points that matter for the factor you want."
+        ),
+        "formulas_latex": [
+            r"C_m = 0.6 + 0.4\,\psi \ge 0.4;\qquad \text{sway mode: } C_m = 0.9",
+            r"\alpha_s = M_s/M_h,\ 0 \le \alpha_s \le 1:\quad C_m = 0.2 + 0.8\,\alpha_s \ge 0.4",
+            r"-1 \le \alpha_s < 0,\ \psi \ge 0,\ \text{uniform load}:\quad C_m = 0.1 - 0.8\,\alpha_s \ge 0.4",
+            r"-1 \le \alpha_s < 0,\ \psi \ge 0,\ \text{concentrated load}:\quad C_m = -0.8\,\alpha_s \ge 0.4",
+            r"-1 \le \alpha_s < 0,\ \psi < 0,\ \text{uniform load}:\quad C_m = 0.1(1 - \psi) - 0.8\,\alpha_s \ge 0.4",
+            r"-1 \le \alpha_s < 0,\ \psi < 0,\ \text{concentrated load}:\quad C_m = -0.2\,\psi - 0.8\,\alpha_s \ge 0.4",
+            r"\alpha_h = M_h/M_s,\ \text{uniform load}:\quad C_m = 0.95 + 0.05\,\alpha_h",
+            r"\text{concentrated load}:\quad C_m = 0.90 + 0.10\,\alpha_h",
+            r"-1 \le \alpha_h < 0,\ \psi < 0,\ \text{uniform load}:\quad C_m = 0.95 + 0.05\,\alpha_h(1 + 2\psi)",
+            r"-1 \le \alpha_h < 0,\ \psi < 0,\ \text{concentrated load}:\quad C_m = 0.90 + 0.10\,\alpha_h(1 + 2\psi)",
+        ],
+    },
+    "mechanical/G-4203": {
+        "group": "steel-combined",
+        "slug": "g-4203-gb-out-of-plane",
+        "featured_case": "G-4203-V1",
+        "guidance": (
+            "Use this for the stability of a beam-column out of its plane of bending to GB 50017. Give the axial compression, the largest moment in the segment, the gross area, φ_y from G-2302, the beam overall stability factor φ_b from G-3205, the section modulus for the compression fibre, the design strength and whether the section is open or closed. β_tx defaults to 1.0, the safe value; G-4204 gives smaller values for end moments."
+        ),
+        "formulas_latex": [
+            r"\frac{N}{\varphi_y A f} + \eta\,\frac{\beta_{tx} M_x}{\varphi_b W_{1x} f} \le 1.0",
+            r"\eta = 1.0\ \text{(open sections)},\quad \eta = 0.7\ \text{(closed sections)}",
+        ],
+    },
+    "mechanical/G-4204": {
+        "group": "steel-combined",
+        "slug": "g-4204-gb-equivalent-moment-factors",
+        "featured_case": "G-4204-V1",
+        "guidance": (
+            "Use this for the equivalent moment factors of the GB 50017 beam-column checks (G-4202 and G-4203), for members held at both ends or columns of non-sway frames. For end moments only, give the ratio M_2/M_1 (negative for reverse curvature). For a single midspan load or uniform load without end moments, give the axial force and the elastic critical force. Combinations of end moments and transverse load are not covered."
+        ),
+        "formulas_latex": [
+            r"\beta_{mx} = 0.6 + 0.4\,\frac{M_2}{M_1},\quad \beta_{tx} = 0.65 + 0.35\,\frac{M_2}{M_1}",
+            r"\beta_{mx} = 1 - 0.36\,\frac{N}{N_{cr}},\quad \beta_{tx} = 1.0",
+            r"\beta_{mx} = 1 - 0.18\,\frac{N}{N_{cr}},\quad \beta_{tx} = 1.0",
         ],
     },
 }
