@@ -39,7 +39,11 @@ def _formula(v, ctx):
             )
     else:
         if area is None:
-            raise CalcError("missing_input", "area is needed to turn buckling_load into a stress.")
+            raise CalcError(
+                "missing_input",
+                "area is needed to turn buckling_load into a stress.",
+                hint="Give the gross area of the member, or give slenderness instead of buckling_load.",
+            )
         fe = load * 1000.0 / area
         slenderness = math.pi * math.sqrt(e / fe)
     ratio = fy / fe

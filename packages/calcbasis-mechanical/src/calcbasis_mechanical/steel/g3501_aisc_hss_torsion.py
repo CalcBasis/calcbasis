@@ -24,7 +24,11 @@ AISC_H31 = Source(
 
 def _need(v, name, shape):
     if v[name] is None:
-        raise CalcError("missing_input", f"{name} is needed for a {shape} HSS.")
+        raise CalcError(
+            "missing_input",
+            f"{name} is needed for a {shape} HSS.",
+            hint="Round: diameter and length. Rectangular: width, height and wall_slenderness.",
+        )
     return v[name]
 
 
@@ -51,16 +55,28 @@ def _formula(v, ctx):
         d = _need(v, "diameter", "round")
         length = _need(v, "length", "round")
         if t >= d / 2.0:
-            raise CalcError("out_of_scope", "The wall thickness must be less than half the diameter.")
+            raise CalcError(
+                "out_of_scope",
+                "The wall thickness must be less than half the diameter.",
+                hint="Check the diameter and thickness; a solid bar is not an HSS.",
+            )
         fcr = round_critical_stress(fy, e, d, t, length)
         constant = math.pi * (d - t) ** 2 * t / 2.0
     else:
         width, height = _need(v, "width", "rectangular"), _need(v, "height", "rectangular")
         ratio = _need(v, "wall_slenderness", "rectangular")
         if t >= min(width, height) / 2.0:
-            raise CalcError("out_of_scope", "The wall thickness must be less than half the smaller side.")
+            raise CalcError(
+                "out_of_scope",
+                "The wall thickness must be less than half the smaller side.",
+                hint="Check the width, height and thickness.",
+            )
         if ratio > 260.0:
-            raise CalcError("out_of_scope", f"h/t = {ratio:.0f} is above 260, the limit of section H3.1.")
+            raise CalcError(
+                "out_of_scope",
+                f"h/t = {ratio:.0f} is above 260, the limit of section H3.1.",
+                hint="Use a thicker wall; AISC 360 gives no torsional strength beyond h/t = 260.",
+            )
         fcr = rectangular_critical_stress(fy, e, ratio)
         constant = 2.0 * (width - t) * (height - t) * t - 4.5 * (4.0 - math.pi) * t**3
     nominal = fcr * constant / 1.0e6

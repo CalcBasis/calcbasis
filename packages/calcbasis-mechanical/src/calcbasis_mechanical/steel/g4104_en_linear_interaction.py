@@ -24,7 +24,11 @@ def _formula(v, ctx):
     minor = 0.0
     if v["design_moment_z"] > 0.0:
         if v["moment_resistance_z"] is None:
-            raise CalcError("missing_input", "moment_resistance_z is needed when design_moment_z is not zero.")
+            raise CalcError(
+                "missing_input",
+                "moment_resistance_z is needed when design_moment_z is not zero.",
+                hint="Give the design bending resistance about the minor axis.",
+            )
         minor = v["design_moment_z"] / v["moment_resistance_z"]
     total = axial + major + minor
     if total > 1.0 + 1e-9:
