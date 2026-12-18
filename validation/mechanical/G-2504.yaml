@@ -1,0 +1,108 @@
+calculation: mechanical/G-2504
+cases:
+- id: G-2504-V1
+  title: Sway column, fixed base, η = 0.5 at the top, 4 m
+  kind: hand_calculation
+  source: √[(1 - 0.2 x 0.5)/(1 - 0.8 x 0.5)] = √(0.9/0.6) = 1.2247; l = 4.90 m.
+  inputs:
+    mode: sway
+    eta_top: 0.5
+    eta_bottom: 0
+    length:
+      value: 4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      length_ratio:
+        value: 1.2247
+        unit: '1'
+        rel_tol: 0.001
+      effective_length:
+        value: 4.9
+        unit: m
+        rel_tol: 0.001
+- id: G-2504-V2
+  title: Non-sway column, pinned base, η = 0.5 at the top
+  kind: hand_calculation
+  source: 0.5 + 0.14 x 1.5 + 0.055 x 1.5² = 0.5 + 0.21 + 0.1238 = 0.8338.
+  inputs:
+    mode: non_sway
+    eta_top: 0.5
+    eta_bottom: 1
+  expect:
+    no_warnings: true
+    results:
+      length_ratio:
+        value: 0.8338
+        unit: '1'
+        rel_tol: 0.001
+- id: G-2504-V3
+  title: Sway column, pinned base, η = 0.5 at the top
+  kind: hand_calculation
+  source: √[(1 - 0.3 - 0.06)/(1 - 1.2 + 0.3)] = √(0.64/0.10) = 2.530.
+  inputs:
+    mode: sway
+    eta_top: 0.5
+    eta_bottom: 1
+  expect:
+    no_warnings: true
+    results:
+      length_ratio:
+        value: 2.53
+        unit: '1'
+        rel_tol: 0.001
+- id: G-2504-V4
+  title: Sway column with η = 0.9 at both ends
+  kind: hand_calculation
+  source: √[(1 - 0.36 - 0.0972)/(1 - 1.44 + 0.486)] = √(0.5428/0.046) = 3.435.
+  inputs:
+    mode: sway
+    eta_top: 0.9
+    eta_bottom: 0.9
+  expect:
+    warnings:
+    - very_flexible_restraint
+    results:
+      length_ratio:
+        value: 3.435
+        unit: '1'
+        rel_tol: 0.001
+- id: G-2504-B1
+  title: Non-sway, both ends pinned
+  kind: boundary
+  source: 0.5 + 0.28 + 0.22 = 1.0.
+  inputs:
+    mode: non_sway
+    eta_top: 1
+    eta_bottom: 1
+  expect:
+    no_warnings: true
+    results:
+      length_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2504-B2
+  title: Sway, both ends fixed
+  kind: boundary
+  source: √(1/1) = 1.0.
+  inputs:
+    mode: sway
+    eta_top: 0
+    eta_bottom: 0
+  expect:
+    no_warnings: true
+    results:
+      length_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2504-R1
+  title: Sway column pinned at both ends
+  kind: reject
+  inputs:
+    mode: sway
+    eta_top: 1
+    eta_bottom: 1
+  expect_error: out_of_scope

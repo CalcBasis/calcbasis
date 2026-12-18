@@ -1,0 +1,151 @@
+calculation: mechanical/G-2502
+cases:
+- id: G-2502-V1
+  title: Braced frame column with G_A = G_B = 1
+  kind: published
+  source: The sidesway-inhibited alignment chart gives K ≈ 0.77 for G_A = G_B = 1.0.
+  inputs:
+    frame: sway_inhibited
+    g_top: 1
+    g_bottom: 1
+  expect:
+    no_warnings: true
+    results:
+      approximate_k:
+        value: 0.777778
+        unit: '1'
+        rel_tol: 1.0e-05
+      k_factor:
+        value: 0.77
+        unit: '1'
+        rel_tol: 0.01
+- id: G-2502-V2
+  title: Moment frame column with G_A = G_B = 1
+  kind: published
+  source: The sidesway-uninhibited chart gives K ≈ 1.32 for G_A = G_B = 1.0.
+  inputs:
+    frame: sway_uninhibited
+    g_top: 1
+    g_bottom: 1
+  expect:
+    no_warnings: true
+    results:
+      approximate_k:
+        value: 1.34164
+        unit: '1'
+        rel_tol: 1.0e-05
+      k_factor:
+        value: 1.32
+        unit: '1'
+        rel_tol: 0.01
+- id: G-2502-V3
+  title: Moment frame column on a pinned base (G = 10) with G = 1 at the top, 4 m long
+  kind: published
+  source: Chart value K ≈ 1.90; effective length 7.6 m.
+  inputs:
+    frame: sway_uninhibited
+    g_top: 1
+    g_bottom: 10
+    length:
+      value: 4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      approximate_k:
+        value: 1.91014
+        unit: '1'
+        rel_tol: 1.0e-05
+      k_factor:
+        value: 1.9
+        unit: '1'
+        rel_tol: 0.01
+      effective_length:
+        value: 7.6
+        unit: m
+        rel_tol: 0.01
+- id: G-2502-V4
+  title: Braced column, pinned base (G = 10) and G = 1 at the top
+  kind: published
+  source: Chart value K ≈ 0.86.
+  inputs:
+    frame: sway_inhibited
+    g_top: 1
+    g_bottom: 10
+  expect:
+    no_warnings: true
+    results:
+      approximate_k:
+        value: 0.864114
+        unit: '1'
+        rel_tol: 1.0e-05
+      k_factor:
+        value: 0.86
+        unit: '1'
+        rel_tol: 0.01
+- id: G-2502-B1
+  title: Both ends fully fixed against rotation
+  kind: boundary
+  source: 'G_A = G_B = 0: K = 0.5 with sidesway inhibited.'
+  inputs:
+    frame: sway_inhibited
+    g_top: 0
+    g_bottom: 0
+  expect:
+    no_warnings: true
+    results:
+      approximate_k:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      k_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-2502-B2
+  title: Both ends fixed against rotation, free to sway
+  kind: boundary
+  source: 'G_A = G_B = 0: K = 1.0.'
+  inputs:
+    frame: sway_uninhibited
+    g_top: 0
+    g_bottom: 0
+  expect:
+    no_warnings: true
+    results:
+      approximate_k:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-2502-B3
+  title: 'Cantilever-like column: fixed base, nearly pinned top, free to sway'
+  kind: boundary
+  source: 'G_A = 0 and G_B = 1000: K approaches 2.0.'
+  inputs:
+    frame: sway_uninhibited
+    g_top: 1000
+    g_bottom: 0
+  expect:
+    warnings:
+    - nearly_pinned_end
+    results:
+      approximate_k:
+        value: 1.99441
+        unit: '1'
+        rel_tol: 1.0e-05
+      k_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 0.005
+- id: G-2502-R1
+  title: Unknown frame type
+  kind: reject
+  inputs:
+    frame: braced
+    g_top: 1
+    g_bottom: 1
+  expect_error: invalid_value
