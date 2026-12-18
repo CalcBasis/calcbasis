@@ -438,6 +438,7 @@ def test_published_slugs_never_change():
         "mechanical/V-2607-wood": "v-2607-wood-seal-closure-parts",
         "mechanical/V-2607-casale": "v-2607-casale-seal-closure-parts",
         "mechanical/V-2405": "v-2405-gb-noncircular-vessel",
+        "mechanical/V-2405-stiffened": "v-2405-stiffened-gb-rectangular-vessel",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",
         "mechanical/G-1201": "g-1201-welded-i-section-properties",

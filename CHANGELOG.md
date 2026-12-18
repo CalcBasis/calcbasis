@@ -112,6 +112,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-2113` 1.0.0 · added · First release.
 - `mechanical/V-2305` 1.0.0 · added · First release.
 - `mechanical/V-2405` 1.0.0 · added · First release.
+- `mechanical/V-2405-stiffened` 1.0.0 · added · First release.
 - `mechanical/V-2407` 1.0.0 · added · First release. ([#271](https://github.com/CalcBasis/calcbasis/pull/271))
 - `mechanical/V-2501` 1.0.0 · added · First release. ([#268](https://github.com/CalcBasis/calcbasis/pull/268))
 - `mechanical/V-2502` 1.0.0 · added · First release. ([#268](https://github.com/CalcBasis/calcbasis/pull/268))

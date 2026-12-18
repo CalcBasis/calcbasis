@@ -9533,7 +9533,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "e_{s}"
+          "symbol_latex": "e_s"
         },
         {
           "name": "branch_outside_diameter",
@@ -15835,7 +15835,7 @@
             "hard_max": 5000.0,
             "unit": "mm"
           },
-          "symbol_latex": "h_{s}"
+          "symbol_latex": "h_s"
         },
         {
           "name": "nozzle_thickness",
@@ -16843,7 +16843,7 @@
       "group": "vessel-shells",
       "slug": "v-2405-gb-noncircular-vessel",
       "guidance": "Use this to check an unreinforced rectangular, rounded-rectangular, obround or elliptical vessel or header box under internal pressure to GB/T 150.3 annex A: it gives the membrane and total stresses at the annex's points and compares them with the limits. It is part of the hosted service.",
-      "updated": "2026-12-18T16:06:23+00:00",
+      "updated": "2026-12-18T16:08:45+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16933,6 +16933,625 @@
               "total_stress_q_long": {
                 "value": 95.27811005,
                 "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-2405-stiffened",
+      "name": "Rectangular vessel with external stiffeners (GB/T 150.3 annex A)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Largest stiffener spacing, effective plate width, combined section and the membrane and total stresses of a symmetric rectangular vessel with external stiffening frames under internal pressure to GB/T 150.3-2024 annex A.5.1, checked against the limits of clause A.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Calculation pressure (internal).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "short_side",
+          "description": "Inside length of the short side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "long_side",
+          "description": "Inside length of the long side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "thickness_1",
+          "description": "Effective thickness of the short side plates.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{1}"
+        },
+        {
+          "name": "thickness_2",
+          "description": "Effective thickness of the long side plates.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{2}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress of the material at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Welded joint efficiency, applied to both limits. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "material",
+          "description": "Material group, for the effective width coefficient and the total stress limit: carbon steel with C up to 0.30 %, carbon steel above 0.30 % C, carbon-manganese steel, carbon-molybdenum and low chromium-molybdenum steel (to 3Cr), medium chromium-molybdenum steel (5Cr to 9Cr), austenitic steel. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "carbon_steel_low_carbon",
+            "carbon_steel_high_carbon",
+            "carbon_manganese",
+            "low_chromium_molybdenum",
+            "medium_chromium_molybdenum",
+            "austenitic"
+          ]
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength (0.2 % proof strength for austenitic steel) at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_eL^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{eL}^t"
+        },
+        {
+          "name": "yield_strength_room",
+          "description": "Austenitic steel only: 0.2 % proof strength at room temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_p0.2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{p0.2}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus at design temperature, to correct the effective width away from 20 °C; give together with elastic_modulus_room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E^t"
+        },
+        {
+          "name": "elastic_modulus_room",
+          "description": "Elastic modulus at room temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "stiffener_spacing",
+          "description": "Spacing of the stiffening frames (half the sum of the two adjacent spacings where they differ).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "stiffener_area",
+          "description": "Cross-sectional area of one stiffener, without plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{s}"
+        },
+        {
+          "name": "stiffener_inertia",
+          "description": "Moment of inertia of the stiffener alone about its own centroidal axis parallel to the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_s",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_{s}"
+        },
+        {
+          "name": "stiffener_centroid_distance",
+          "description": "Distance from the plate's outside surface to the stiffener's centroid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_s"
+        },
+        {
+          "name": "stiffener_height",
+          "description": "Distance from the plate's outside surface to the stiffener's outer fibre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_s"
+        },
+        {
+          "name": "short_stiffener_length",
+          "description": "Centre-line length of the stiffener on the short side. Leave out to use H + 2·δ_2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H_{1}"
+        },
+        {
+          "name": "long_stiffener_length",
+          "description": "Centre-line length of the stiffener on the long side. Leave out to use h + 2·δ_1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "membrane_stress_ratio",
+          "description": "Largest membrane stress over [σ]^t·φ.",
+          "unit": "1",
+          "symbol": "η_m",
+          "symbol_latex": "η_{m}"
+        },
+        {
+          "name": "total_stress_ratio",
+          "description": "Largest total stress over its limit.",
+          "unit": "1",
+          "symbol": "η_T",
+          "symbol_latex": "\\eta_T"
+        },
+        {
+          "name": "spacing_ratio",
+          "description": "Stiffener spacing over the largest allowed spacing.",
+          "unit": "1",
+          "symbol": "η_s",
+          "symbol_latex": "\\eta_s"
+        },
+        {
+          "name": "max_stiffener_spacing",
+          "description": "Largest allowed stiffener spacing.",
+          "unit": "mm",
+          "symbol": "L_s,max",
+          "symbol_latex": "L_{s,max}"
+        },
+        {
+          "name": "membrane_stress",
+          "description": "Largest membrane stress.",
+          "unit": "MPa",
+          "symbol": "σ_m",
+          "symbol_latex": "\\sigma_{m}"
+        },
+        {
+          "name": "total_stress",
+          "description": "Largest total stress of the four points, as a magnitude.",
+          "unit": "MPa",
+          "symbol": "σ_T",
+          "symbol_latex": "\\sigma_{T}"
+        },
+        {
+          "name": "total_stress_limit",
+          "description": "Limit of the total stress at the combined section.",
+          "unit": "MPa",
+          "symbol": "σ_T,lim",
+          "symbol_latex": "\\sigma_{T,lim}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "total_stress_n",
+          "description": "Middle N of the short side: membrane plus bending stress at the surface where it is larger.",
+          "unit": "MPa",
+          "symbol": "σ_T^N",
+          "symbol_latex": "\\sigma_T^N"
+        },
+        {
+          "name": "total_stress_q_short",
+          "description": "Corner Q on the short side: membrane plus bending stress at the surface where it is larger.",
+          "unit": "MPa",
+          "symbol": "σ_T^Q(1)",
+          "symbol_latex": "\\sigma_{T(1)}^Q"
+        },
+        {
+          "name": "total_stress_m",
+          "description": "Middle M of the long side: membrane plus bending stress at the surface where it is larger.",
+          "unit": "MPa",
+          "symbol": "σ_T^M",
+          "symbol_latex": "\\sigma_T^M"
+        },
+        {
+          "name": "total_stress_q_long",
+          "description": "Corner Q on the long side: membrane plus bending stress at the surface where it is larger.",
+          "unit": "MPa",
+          "symbol": "σ_T^Q(2)",
+          "symbol_latex": "\\sigma_{T(2)}^Q"
+        },
+        {
+          "name": "effective_width_short",
+          "description": "Effective plate width on the short side.",
+          "unit": "mm",
+          "symbol": "W_1",
+          "symbol_latex": "W_1"
+        },
+        {
+          "name": "effective_width_long",
+          "description": "Effective plate width on the long side.",
+          "unit": "mm",
+          "symbol": "W_2",
+          "symbol_latex": "W_2"
+        },
+        {
+          "name": "combined_inertia_short",
+          "description": "Combined section, short side: moment of inertia.",
+          "unit": "mm^4",
+          "symbol": "I_11",
+          "symbol_latex": "I_{11}"
+        },
+        {
+          "name": "combined_inertia_long",
+          "description": "Combined section, long side: moment of inertia.",
+          "unit": "mm^4",
+          "symbol": "I_21",
+          "symbol_latex": "I_{21}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "L_s = δ/√[p_c/([σ]^t·Z)], δ = min(δ_1, δ_2), Z = 2.1 (δ ≤ 11 mm) or 2.2;   β = H/L_s or h/L_s;   L_s1 = δ_1·√([σ]^t·J/p_c) (H ≥ L_s) or (δ_1/β)·√([σ]^t·J/p_c);   L_s2 likewise with δ_2 and h;   spacing ≤ min(L_s, L_s1, L_s2)",
+          "latex": "L_s = \\frac{\\delta}{\\sqrt{p_c/([\\sigma]^t Z)}},\\ \\delta = \\min(\\delta_1, \\delta_2),\\ Z = 2.1\\ (\\delta \\le 11\\ \\text{mm}) \\text{ or } 2.2; \\quad \\beta = \\frac{H}{L_s} \\text{ or } \\frac{h}{L_s}; \\quad L_{s1} = \\delta_1\\sqrt{\\frac{[\\sigma]^t J}{p_c}}\\ (H \\ge L_s) \\text{ or } \\frac{\\delta_1}{\\beta}\\sqrt{\\frac{[\\sigma]^t J}{p_c}}; \\quad p_s \\le \\min(L_s, L_{s1}, L_{s2})"
+        },
+        {
+          "text": "W = δ·Δ/√(R_eL^t), Δ of table A.4 times √(E^t/E);   effective width = min(W, p_s)",
+          "latex": "W = \\frac{\\delta\\,\\Delta}{\\sqrt{R_{eL}^t}},\\ \\Delta \\text{ of table A.4} \\times \\sqrt{E^t/E}; \\quad \\text{effective width} = \\min(W, p_s)"
+        },
+        {
+          "text": "α = H/h;   α_1 = H_1/h_1;   k = (I_21/I_11)·α;   G = (1 + α_1²·k)/(1 + k)",
+          "latex": "\\alpha = \\frac{H}{h}; \\quad \\alpha_1 = \\frac{H_1}{h_1}; \\quad k = \\frac{I_{21}}{I_{11}}\\alpha; \\quad G = \\frac{1 + \\alpha_1^2 k}{1 + k}"
+        },
+        {
+          "text": "Short side: σ_m = p_c·h·p_s/[2·(A_s + δ_1·p_s)];   σ_b^N = p_c·h²·p_s·c/(24·I_11)·(−3·α² + 2·G);   σ_b^Q = p_c·h²·p_s·c/(12·I_11)·G",
+          "latex": "\\sigma_m = \\frac{p_c h p_s}{2(A_s + \\delta_1 p_s)}; \\quad \\sigma_b^N = \\frac{p_c h^2 p_s c}{24 I_{11}}\\left(-3\\alpha^2 + 2G\\right); \\quad \\sigma_b^Q = \\frac{p_c h^2 p_s c}{12 I_{11}} G"
+        },
+        {
+          "text": "Long side: σ_m = p_c·H·p_s/[2·(A_s + δ_2·p_s)];   σ_b^M = p_c·h²·p_s·c/(24·I_21)·(−3 + 2·G);   σ_b^Q = p_c·h²·p_s·c/(12·I_21)·G",
+          "latex": "\\sigma_m = \\frac{p_c H p_s}{2(A_s + \\delta_2 p_s)}; \\quad \\sigma_b^M = \\frac{p_c h^2 p_s c}{24 I_{21}}\\left(-3 + 2G\\right); \\quad \\sigma_b^Q = \\frac{p_c h^2 p_s c}{12 I_{21}} G"
+        },
+        {
+          "text": "σ_m ≤ [σ]^t·φ;   |σ_m + σ_b| ≤ R_eL^t·φ/1.5, or min(0.9·R_p0.2^t, R_p0.2/1.5)·φ for austenitic steel;   c = +c_i at the plate's inside surface, −c_o at the stiffener's outer fibre",
+          "latex": "\\sigma_m \\le [\\sigma]^t\\phi; \\quad |\\sigma_m + \\sigma_b| \\le \\frac{R_{eL}^t\\phi}{1.5} \\text{ or } \\min\\left(0.9R_{p0.2}^t,\\ \\frac{R_{p0.2}}{1.5}\\right)\\phi; \\quad c = +c_i,\\ -c_o"
+        }
+      ],
+      "assumptions": [
+        "The same stiffener section is used on the short and the long sides, as a closed frame.",
+        "The load and the membrane area use the full stiffener spacing; the combined section uses the effective width.",
+        "The stiffener is of the same material as the plates.",
+        "Table A.3 is interpolated linearly between its rows."
+      ],
+      "limitations": [
+        "Symmetric rectangular cross-section with external stiffening frames under internal pressure only.",
+        "Stiffener welds, rows of holes, end plates and local loads are not covered.",
+        "The plate between stiffeners is covered by the spacing rule only."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex A (vessels of non-circular cross-section), clauses A.3 and A.5.1 with tables A.1, A.3 and A.4",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: the strength conditions of clause A.3 and the externally reinforced symmetric rectangular cross-section of clause A.5.1, formulas (A.62) to (A.77), with tables A.3 and A.4. The standard's text is not reproduced here. Four points are our reading. The annex names one width L_s for the combined section and for the load; here the combined section uses the effective width and the load and the membrane area use the full stiffener spacing, which gives the same result when the spacing is the smaller of the two and is on the safe side otherwise. The parameter k is taken with the ratio of the inside lengths, as table A.1 prints it, and the bracket of the bending formulas with the ratio of the stiffener centre-line lengths. The combined section properties are worked out here from the stiffener's own area, moment of inertia, centroid and height. Table A.3 is interpolated linearly between its rows. The stiffener is taken to be of the same material as the plates. Not covered: stiffener welds, rounded corners, obround and elliptical reinforced vessels, stayed vessels, rows of holes. The verification cases are separate arithmetic on the formulas; no published worked example to this annex was found."
+        }
+      ],
+      "related": [
+        "mechanical/V-2405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 7,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "stiffened rectangular vessel",
+        "reinforced rectangular vessel",
+        "stiffener spacing",
+        "effective plate width",
+        "stiffening frame",
+        "header box",
+        "GB/T 150.3 annex A",
+        "外加强矩形截面容器",
+        "加强件间距",
+        "矩形容器加强筋",
+        "非圆形截面容器",
+        "有效宽度"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2405-stiffened-gb-rectangular-vessel",
+      "guidance": "Use this for a rectangular vessel or header box with external stiffening frames to GB/T 150.3 annex A: it gives the largest stiffener spacing, the effective plate width and the stresses of the plate-and-stiffener section at the middles and corners of the sides. It is part of the hosted service.",
+      "updated": "2026-12-18T16:34:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "bd3672e12d57afd7",
+      "featured_case": "V-2405-stiffened-V1",
+      "featured_cases": [
+        {
+          "id": "V-2405-stiffened-V1",
+          "title": "Box 600 by 900 mm, 10 mm plates, 100 by 12 mm flat bar frames at 300 mm, 0.3 MPa",
+          "kind": "hand_calculation",
+          "source": "Spacing: L_s = 10 x sqrt(189 x 2.1/0.3) = 363.73 mm, L_s1 = 423.77 mm, L_s2 = 377.14 mm, so 300 mm is 0.8248 of the limit. W = 10 x 500/sqrt(345) = 269.19 mm, less than the spacing. Combined section: centroid 21.958 mm from the inside surface, I = 3533188 mm4, outer fibre at 88.042 mm. k = 2/3, stiffener length ratio 620/920, G = 0.78166; M_Q = 0.3 x 300 x 900^2/12 x G = 4748606 N mm, M_N = M_Q - 90 x 600^2/8 = 698606, M_M = M_Q - 90 x 900^2/8 = -4363894 N mm. Membrane 90 x 900/(2 x 4200) = 9.643 MPa and 6.429 MPa. Totals at the governing surface: N 13.985, Q short -108.685, M 115.170, Q long -111.900 MPa against 345/1.5 = 230 MPa.",
+          "inputs": {
+            "design_pressure": {
+              "value": 0.3,
+              "unit": "MPa"
+            },
+            "short_side": {
+              "value": 600,
+              "unit": "mm"
+            },
+            "long_side": {
+              "value": 900,
+              "unit": "mm"
+            },
+            "thickness_1": {
+              "value": 10,
+              "unit": "mm"
+            },
+            "thickness_2": {
+              "value": 10,
+              "unit": "mm"
+            },
+            "allowable_stress": {
+              "value": 189,
+              "unit": "MPa"
+            },
+            "joint_efficiency": {
+              "value": 1.0,
+              "unit": "1"
+            },
+            "material": "carbon_manganese",
+            "yield_strength": {
+              "value": 345,
+              "unit": "MPa"
+            },
+            "stiffener_spacing": {
+              "value": 300,
+              "unit": "mm"
+            },
+            "stiffener_area": {
+              "value": 1200,
+              "unit": "mm^2"
+            },
+            "stiffener_inertia": {
+              "value": 1000000,
+              "unit": "mm^4"
+            },
+            "stiffener_centroid_distance": {
+              "value": 50,
+              "unit": "mm"
+            },
+            "stiffener_height": {
+              "value": 100,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "membrane_stress_ratio": {
+                "value": 0.05102040816,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "total_stress_ratio": {
+                "value": 0.5007403317,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "spacing_ratio": {
+                "value": 0.8247860988,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "max_stiffener_spacing": {
+                "value": 363.7306696,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "membrane_stress": {
+                "value": 9.642857143,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress": {
+                "value": 115.1702763,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress_limit": {
+                "value": 230.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress_n": {
+                "value": 13.98459278,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress_q_short": {
+                "value": -108.6852875,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress_m": {
+                "value": 115.1702763,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress_q_long": {
+                "value": -111.8995732,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "effective_width_short": {
+                "value": 269.190951,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "effective_width_long": {
+                "value": 269.190951,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "combined_inertia_short": {
+                "value": 3533187.646,
+                "unit": "mm^4",
+                "rel_tol": 1e-06
+              },
+              "combined_inertia_long": {
+                "value": 3533187.646,
+                "unit": "mm^4",
                 "rel_tol": 1e-06
               }
             }
@@ -20222,7 +20841,7 @@
             "hard_max": 2000.0,
             "unit": "MPa"
           },
-          "symbol_latex": "R_{\\mathrm{eL^t}}"
+          "symbol_latex": "R_{eL}^t"
         }
       ],
       "outputs": [
