@@ -2222,6 +2222,13 @@ PIPING = {
             "Use this for a flat steel ribbon wound high-pressure cylinder designed to GB/T 150.3 annex B: it gives the wall thickness, the inner shell's share, the number of ribbon layers, the winding angle and lead, and the gap between ribbons in each layer. It is part of the hosted service."
         ),
     },
+    "mechanical/V-2607": {
+        "group": "vessel-flanges",
+        "slug": "v-2607-gb-double-cone-seal",
+        "guidance": (
+            "Use this for a high-pressure closure with a double-cone sealing ring designed to GB/T 150.3 annex C: it checks the ring's proportions and gives the main bolt loads for seating and operation, and can check the flat cover's section at the ring. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",
