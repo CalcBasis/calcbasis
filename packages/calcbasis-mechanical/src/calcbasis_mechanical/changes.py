@@ -796,22 +796,22 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 226},
     ],
     "mechanical/V-8402": [
-        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 305},
     ],
     "mechanical/V-8404": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 228},
-        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Source note: the relation checked against GB/T 151-2026 annex C (formulas C-5 and C-6, table C-1), which was read; constants quoted from memory removed. Added the worked example of its clause C.7 as a verification case. No change to results."},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Source note: the relation checked against GB/T 151-2026 annex C (formulas C-5 and C-6, table C-1), which was read; constants quoted from memory removed. Added the worked example of its clause C.7 as a verification case. No change to results.", "pr": 305},
     ],
     "mechanical/V-8405": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 228},
-        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Source note: frequency, amplitude and acceptance values checked against GB/T 151-2026 annex C (formulas C-1, C-24, C-26, clause C.5.1), which was read. Added the worked example of its clause C.7 as a verification case. No change to results."},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Source note: frequency, amplitude and acceptance values checked against GB/T 151-2026 annex C (formulas C-1, C-24, C-26, clause C.5.1), which was read. Added the worked example of its clause C.7 as a verification case. No change to results.", "pr": 305},
     ],
     "mechanical/V-8406": [
-        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release."},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 305},
     ],
     "mechanical/V-8407": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 227},
-        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Source note: sound speed, frequency and resonance band checked against GB/T 151-2026 annex C (formulas C-3, C-4, C-27), which was read; the difference in how the 20 % band is taken is stated. Added the worked example of its clause C.7 as a verification case. No change to results."},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Source note: sound speed, frequency and resonance band checked against GB/T 151-2026 annex C (formulas C-3, C-4, C-27), which was read; the difference in how the 20 % band is taken is stated. Added the worked example of its clause C.7 as a verification case. No change to results.", "pr": 305},
     ],
     "mechanical/V-9007": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 225},
@@ -3106,7 +3106,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/V-8401": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 211},
-        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Source note: formula, mass and axial force factor checked against GB/T 151-2026 annex C (formulas C-7 and C-13, clause C.2.1), which was read. No change to results."},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Source note: formula, mass and axial force factor checked against GB/T 151-2026 annex C (formulas C-7 and C-13, clause C.2.1), which was read. No change to results.", "pr": 305},
     ],
     "mechanical/V-8504": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 205},

@@ -36969,7 +36969,7 @@ Related: `mechanical/V-8314`, `mechanical/V-8008`, `mechanical/V-9201`, `mechani
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Source note: formula, mass and axial force factor checked against GB/T 151-2026 annex C (formulas C-7 and C-13, clause C.2.1), which was read. No change to results.
+- 2026-12-18 · 1.0.0 · verification · Source note: formula, mass and axial force factor checked against GB/T 151-2026 annex C (formulas C-7 and C-13, clause C.2.1), which was read. No change to results. ([#305](https://github.com/CalcBasis/calcbasis/pull/305))
 - 2026-12-17 · 1.0.0 · added · First release. ([#211](https://github.com/CalcBasis/calcbasis/pull/211))
 
 ## mechanical/V-8402
@@ -37041,7 +37041,7 @@ Related: `mechanical/V-8401`, `mechanical/V-8404`, `mechanical/V-8405`, `mechani
 
 **History**
 
-- 2026-12-18 · 1.0.0 · added · First release.
+- 2026-12-18 · 1.0.0 · added · First release. ([#305](https://github.com/CalcBasis/calcbasis/pull/305))
 
 ## mechanical/V-8404
 
@@ -37098,7 +37098,7 @@ Related: `mechanical/V-8401`, `mechanical/V-8314`, `mechanical/V-8407`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Source note: the relation checked against GB/T 151-2026 annex C (formulas C-5 and C-6, table C-1), which was read; constants quoted from memory removed. Added the worked example of its clause C.7 as a verification case. No change to results.
+- 2026-12-18 · 1.0.0 · verification · Source note: the relation checked against GB/T 151-2026 annex C (formulas C-5 and C-6, table C-1), which was read; constants quoted from memory removed. Added the worked example of its clause C.7 as a verification case. No change to results. ([#305](https://github.com/CalcBasis/calcbasis/pull/305))
 - 2026-12-17 · 1.0.0 · added · First release. ([#228](https://github.com/CalcBasis/calcbasis/pull/228))
 
 ## mechanical/V-8405
@@ -37157,7 +37157,7 @@ Related: `mechanical/V-8401`, `mechanical/V-8404`, `mechanical/V-8407`, `mechani
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Source note: frequency, amplitude and acceptance values checked against GB/T 151-2026 annex C (formulas C-1, C-24, C-26, clause C.5.1), which was read. Added the worked example of its clause C.7 as a verification case. No change to results.
+- 2026-12-18 · 1.0.0 · verification · Source note: frequency, amplitude and acceptance values checked against GB/T 151-2026 annex C (formulas C-1, C-24, C-26, clause C.5.1), which was read. Added the worked example of its clause C.7 as a verification case. No change to results. ([#305](https://github.com/CalcBasis/calcbasis/pull/305))
 - 2026-12-17 · 1.0.0 · added · First release. ([#228](https://github.com/CalcBasis/calcbasis/pull/228))
 
 ## mechanical/V-8406
@@ -37222,7 +37222,7 @@ Related: `mechanical/V-8401`, `mechanical/V-8402`, `mechanical/V-8404`, `mechani
 
 **History**
 
-- 2026-12-18 · 1.0.0 · added · First release.
+- 2026-12-18 · 1.0.0 · added · First release. ([#305](https://github.com/CalcBasis/calcbasis/pull/305))
 
 ## mechanical/V-8407
 
@@ -37287,7 +37287,7 @@ Related: `mechanical/V-8401`, `mechanical/V-6306`, `mechanical/V-9203`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Source note: sound speed, frequency and resonance band checked against GB/T 151-2026 annex C (formulas C-3, C-4, C-27), which was read; the difference in how the 20 % band is taken is stated. Added the worked example of its clause C.7 as a verification case. No change to results.
+- 2026-12-18 · 1.0.0 · verification · Source note: sound speed, frequency and resonance band checked against GB/T 151-2026 annex C (formulas C-3, C-4, C-27), which was read; the difference in how the 20 % band is taken is stated. Added the worked example of its clause C.7 as a verification case. No change to results. ([#305](https://github.com/CalcBasis/calcbasis/pull/305))
 - 2026-12-17 · 1.0.0 · added · First release. ([#227](https://github.com/CalcBasis/calcbasis/pull/227))
 
 ## mechanical/V-8408
