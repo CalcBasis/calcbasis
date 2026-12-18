@@ -1,0 +1,267 @@
+calculation: mechanical/G-5401
+cases:
+- id: G-5401-V1
+  title: 3000 kN·m at 300 MPa, web slenderness 120, 20 m span, light deflection demand
+  kind: hand_calculation
+  source: 'W = 3000e6/300 = 1.0e7 mm³. h_opt = (1.5 x 1.0e7 x 120)^(1/3) = 1216 mm. Deflection: 5 x 150 x 20,000
+    x 300/(24 x 210,000) = 893 mm, so the least-weight depth governs. t_w = 1216/120 = 10.14 mm. A_f = 1.0e7/1216.4
+    − 10.137 x 1216.4/6 = 8221 − 2055 = 6166 mm², half the web area of 12,331 mm² as the derivation requires. A
+    = 24,662 mm²: 193.6 kg/m.'
+  inputs:
+    design_moment: 3000 kN*m
+    design_stress: 300 MPa
+    web_slenderness: 120
+    span: 20 m
+    service_stress: 150 MPa
+    limit_ratio: 300
+    elastic_modulus: 210000 MPa
+  expect:
+    no_warnings: true
+    results:
+      depth:
+        value: 1216.44
+        unit: mm
+        rel_tol: 1.0e-05
+      total_area:
+        value: 24662.1
+        unit: mm**2
+        rel_tol: 1.0e-05
+      span_to_depth:
+        value: 16.4414
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_modulus:
+        value: 10000000.0
+        unit: mm**3
+        rel_tol: 1.0e-09
+      optimum_depth:
+        value: 1216
+        unit: mm
+        rel_tol: 0.0005
+      deflection_depth:
+        value: 892.9
+        unit: mm
+        rel_tol: 0.0002
+      web_thickness:
+        value: 10.14
+        unit: mm
+        rel_tol: 0.0005
+      flange_area:
+        value: 6166
+        unit: mm**2
+        rel_tol: 0.0005
+      mass_per_length:
+        value: 193.6
+        unit: kg/m
+        rel_tol: 0.0005
+      area_over_least:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5401-V2
+  title: Same girder with a span/400 limit at 180 MPa of service stress
+  kind: hand_calculation
+  source: h_min = 5 x 180 x 20,000 x 400/(24 x 210,000) = 1428.6 mm, more than 1216 mm, so it governs. t_w = 1428.6/120
+    = 11.90 mm; A_f = 1.0e7/1428.6 − 11.905 x 1428.6/6 = 7000 − 2834.5 = 4165.5 mm²; A = 2 x 4165.5 + 17,007 = 25,338
+    mm², 2.7 % more than the least-weight girder.
+  inputs:
+    design_moment: 3000 kN*m
+    design_stress: 300 MPa
+    web_slenderness: 120
+    span: 20 m
+    service_stress: 180 MPa
+    limit_ratio: 400
+    elastic_modulus: 210000 MPa
+  expect:
+    warnings:
+    - deflection_governs_depth
+    results:
+      mass_per_length:
+        value: 198.902
+        unit: kg/m
+        rel_tol: 1.0e-05
+      required_modulus:
+        value: 10000000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      optimum_depth:
+        value: 1216.44
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_depth:
+        value: 1428.57
+        unit: mm
+        rel_tol: 1.0e-05
+      span_to_depth:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth:
+        value: 1428.6
+        unit: mm
+        rel_tol: 0.0001
+      web_thickness:
+        value: 11.9
+        unit: mm
+        rel_tol: 0.0005
+      flange_area:
+        value: 4165.5
+        unit: mm**2
+        rel_tol: 0.0001
+      total_area:
+        value: 25338
+        unit: mm**2
+        rel_tol: 0.0001
+      area_over_least:
+        value: 1.027
+        unit: '1'
+        rel_tol: 0.0005
+- id: G-5401-V3
+  title: 'Heavier girder: 12,000 kN·m at 280 MPa, slenderness 160, 30 m'
+  kind: hand_calculation
+  source: W = 12,000e6/280 = 4.286e7 mm³. h_opt = (1.5 x 4.286e7 x 160)^(1/3) = 2175 mm; t_w = 13.59 mm. Deflection
+    depth 5 x 160 x 30,000 x 350/(24 x 200,000) = 1750 mm does not govern. Span/depth = 13.8.
+  inputs:
+    design_moment: 12000 kN*m
+    design_stress: 280 MPa
+    web_slenderness: 160
+    span: 30 m
+    service_stress: 160 MPa
+    limit_ratio: 350
+    elastic_modulus: 200000 MPa
+  expect:
+    no_warnings: true
+    results:
+      flange_area:
+        value: 14780.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mass_per_length:
+        value: 464.09
+        unit: kg/m
+        rel_tol: 1.0e-05
+      optimum_depth:
+        value: 2174.76
+        unit: mm
+        rel_tol: 1.0e-05
+      total_area:
+        value: 59119.8
+        unit: mm**2
+        rel_tol: 1.0e-05
+      area_over_least:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_modulus:
+        value: 42860000.0
+        unit: mm**3
+        rel_tol: 0.0003
+      depth:
+        value: 2175
+        unit: mm
+        rel_tol: 0.0005
+      web_thickness:
+        value: 13.59
+        unit: mm
+        rel_tol: 0.0005
+      deflection_depth:
+        value: 1750
+        unit: mm
+        rel_tol: 1.0e-09
+      span_to_depth:
+        value: 13.8
+        unit: '1'
+        rel_tol: 0.003
+- id: G-5401-B1
+  title: 'Slender span: more than 25 depths'
+  kind: boundary
+  source: A small moment on a long span with almost no deflection demand gives h_opt = (1.5 x 1.0e6 x 100)^(1/3)
+    = 531 mm on 16 m, a span-to-depth ratio of 30, which is flagged.
+  inputs:
+    design_moment: 300 kN*m
+    design_stress: 300 MPa
+    web_slenderness: 100
+    span: 16 m
+    service_stress: 30 MPa
+    limit_ratio: 250
+    elastic_modulus: 210000 MPa
+  expect:
+    warnings:
+    - span_to_depth_unusual
+    results:
+      web_thickness:
+        value: 5.31329
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_area:
+        value: 1411.55
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mass_per_length:
+        value: 44.3228
+        unit: kg/m
+        rel_tol: 1.0e-05
+      required_modulus:
+        value: 1000000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      optimum_depth:
+        value: 531.329
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_depth:
+        value: 119.048
+        unit: mm
+        rel_tol: 1.0e-05
+      total_area:
+        value: 5646.22
+        unit: mm**2
+        rel_tol: 1.0e-05
+      area_over_least:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth:
+        value: 531.3
+        unit: mm
+        rel_tol: 0.0003
+      span_to_depth:
+        value: 30.11
+        unit: '1'
+        rel_tol: 0.0005
+- id: G-5401-R1
+  title: Stiffness governs so strongly that the web alone is enough
+  kind: reject
+  inputs:
+    design_moment: 3000 kN*m
+    design_stress: 300 MPa
+    web_slenderness: 120
+    span: 20 m
+    service_stress: 220 MPa
+    limit_ratio: 600
+    elastic_modulus: 210000 MPa
+  expect_error: out_of_scope
+- id: G-5401-R2
+  title: Web slenderness below the supported range
+  kind: reject
+  inputs:
+    design_moment: 3000 kN*m
+    design_stress: 300 MPa
+    web_slenderness: 10
+    span: 20 m
+    service_stress: 180 MPa
+    limit_ratio: 400
+    elastic_modulus: 210000 MPa
+  expect_error: out_of_scope
+- id: G-5401-R3
+  title: Zero design stress
+  kind: reject
+  inputs:
+    design_moment: 3000 kN*m
+    design_stress: 0 MPa
+    web_slenderness: 120
+    span: 20 m
+    service_stress: 180 MPa
+    limit_ratio: 400
+    elastic_modulus: 210000 MPa
+  expect_error: out_of_scope

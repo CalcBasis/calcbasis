@@ -1,0 +1,229 @@
+calculation: mechanical/G-9006
+cases:
+- id: G-9006-V1
+  title: Six panels of 3 m, 2 m deep, 20 kN on each interior joint
+  kind: hand_calculation
+  source: 'R = 50 kN. End panel: each chord takes 25 kN of shear and bends to 25 x 1.5 = 37.5 kN·m. Girder moment
+    at the middle of panel 3 (x = 7.5 m): 50 x 7.5 − 20 x (4.5 + 1.5) = 255 kN·m, so the chord force is 255/2 =
+    127.5 kN. Post at joint 1: (50 + 30) x 3/4 = 60 kN·m, with a shear of 2 x 60/2 = 60 kN. End post: 50 x 3/4 =
+    37.5 kN·m.'
+  inputs:
+    panels: 6
+    panel_length: 3 m
+    depth: 2 m
+    joint_load: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      chord_axial_end_panel:
+        value: 37.5
+        unit: kN
+        rel_tol: 1.0e-05
+      reaction:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-05
+      midspan_moment:
+        value: 270.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_moment:
+        value: 37.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+      chord_axial_force:
+        value: 127.5
+        unit: kN
+        rel_tol: 1.0e-09
+      chord_shear:
+        value: 25
+        unit: kN
+        rel_tol: 1.0e-09
+      post_moment:
+        value: 60
+        unit: kN*m
+        rel_tol: 1.0e-09
+      post_shear:
+        value: 60
+        unit: kN
+        rel_tol: 1.0e-09
+      end_post_moment:
+        value: 37.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-9006-V2
+  title: Ten panels of 2.4 m, 3 m deep, 15 kN joints
+  kind: hand_calculation
+  source: 'R = 9 x 15/2 = 67.5 kN. Chord moment 67.5 x 2.4/4 = 40.5 kN·m. Post at joint 1: (67.5 + 52.5) x 2.4/4
+    = 72 kN·m; shear 2 x 72/3 = 48 kN. Moment at the middle of panel 5 (x = 10.8 m): 67.5 x 10.8 − 15 x (8.4 + 6
+    + 3.6 + 1.2) = 441 kN·m: chord force 147 kN.'
+  inputs:
+    panels: 10
+    panel_length: 2.4 m
+    depth: 3 m
+    joint_load: 15 kN
+  expect:
+    no_warnings: true
+    results:
+      chord_shear:
+        value: 33.75
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_axial_end_panel:
+        value: 27.0
+        unit: kN
+        rel_tol: 1.0e-05
+      end_post_moment:
+        value: 40.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reaction:
+        value: 67.5
+        unit: kN
+        rel_tol: 1.0e-05
+      midspan_moment:
+        value: 450.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_moment:
+        value: 40.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+      post_moment:
+        value: 72
+        unit: kN*m
+        rel_tol: 1.0e-09
+      post_shear:
+        value: 48
+        unit: kN
+        rel_tol: 1.0e-09
+      chord_axial_force:
+        value: 147
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9006-V3
+  title: Four panels of 4 m, 2.5 m deep, 40 kN joints
+  kind: hand_calculation
+  source: 'R = 60 kN. Chord moment 60 x 4/4 = 60 kN·m with a chord force in the end panel of 60 x 2/2.5 = 48 kN.
+    Post at joint 1: (60 + 20) x 4/4 = 80 kN·m. Middle of panel 2 (x = 6 m): 60 x 6 − 40 x 2 = 280 kN·m: chord force
+    112 kN.'
+  inputs:
+    panels: 4
+    panel_length: 4 m
+    depth: 2.5 m
+    joint_load: 40 kN
+  expect:
+    no_warnings: true
+    results:
+      chord_shear:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-05
+      post_shear:
+        value: 64.0
+        unit: kN
+        rel_tol: 1.0e-05
+      end_post_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reaction:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      midspan_moment:
+        value: 320.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_moment:
+        value: 60
+        unit: kN*m
+        rel_tol: 1.0e-09
+      chord_axial_end_panel:
+        value: 48
+        unit: kN
+        rel_tol: 1.0e-09
+      post_moment:
+        value: 80
+        unit: kN*m
+        rel_tol: 1.0e-09
+      chord_axial_force:
+        value: 112
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9006-B1
+  title: Two panels
+  kind: boundary
+  source: 'One 20 kN load at midspan: R = 10 kN. Chord moment 10 x 3/4 = 7.5 kN·m. The shears either side of the
+    middle post are equal and opposite, so that post has no moment; the end posts carry 7.5 kN·m.'
+  inputs:
+    panels: 2
+    panel_length: 3 m
+    depth: 2 m
+    joint_load: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      chord_axial_force:
+        value: 7.5
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_shear:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-05
+      post_shear:
+        value: 7.5
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_axial_end_panel:
+        value: 7.5
+        unit: kN
+        rel_tol: 1.0e-05
+      reaction:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-05
+      midspan_moment:
+        value: 30.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_moment:
+        value: 7.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+      post_moment:
+        value: 7.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+      end_post_moment:
+        value: 7.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-9006-R1
+  title: Odd number of panels
+  kind: reject
+  inputs:
+    panels: 7
+    panel_length: 3 m
+    depth: 2 m
+    joint_load: 20 kN
+  expect_error: invalid_value
+- id: G-9006-R2
+  title: Zero depth
+  kind: reject
+  inputs:
+    panels: 6
+    panel_length: 3 m
+    depth: 0 m
+    joint_load: 20 kN
+  expect_error: out_of_scope
+- id: G-9006-R3
+  title: Zero load
+  kind: reject
+  inputs:
+    panels: 6
+    panel_length: 3 m
+    depth: 2 m
+    joint_load: 0 kN
+  expect_error: out_of_scope
