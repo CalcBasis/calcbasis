@@ -8156,7 +8156,7 @@
           "description": "Total flange moment, operating M_o.",
           "unit": "N*m",
           "symbol": "M_o",
-          "symbol_latex": "M_{o}"
+          "symbol_latex": "M_o"
         },
         {
           "name": "moment_seating",
@@ -15487,6 +15487,467 @@
       ]
     },
     {
+      "id": "mechanical/V-2112",
+      "name": "Bolted spherical cap head with a flange, head forms 2 and 3 (GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Thickness of the spherical cap and of its flange for a bolted dished cover to GB/T 150.3-2024 clause 7.11: head form 2 (cap welded to a flat ring flange) and head form 3 (one-piece cap with a flanged rim), narrow-face or full-face gasket, round or slotted bolt holes, pressure on the concave or the convex side.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "head_form",
+          "description": "Head form of figure 7-28: form_2 (cap welded onto a flat ring flange) or form_3 (cap and flanged rim in one piece). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "form_2",
+            "form_3"
+          ]
+        },
+        {
+          "name": "flange_face",
+          "description": "Gasket arrangement: narrow (gasket inside the bolt circle) or full_face. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "narrow",
+            "full_face"
+          ]
+        },
+        {
+          "name": "bolt_holes",
+          "description": "Head form 3: round bolt holes or slotted ones open to the rim.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "round",
+            "slotted"
+          ]
+        },
+        {
+          "name": "pressure_side",
+          "description": "Side of the cap under pressure: internal (concave side) or external (convex side). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "internal",
+            "external"
+          ]
+        },
+        {
+          "name": "design_pressure",
+          "description": "Calculation pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "crown_radius",
+          "description": "Inside radius of the spherical cap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "R_{i}"
+        },
+        {
+          "name": "flange_inside_diameter",
+          "description": "Inside diameter of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{i}"
+        },
+        {
+          "name": "flange_outside_diameter",
+          "description": "Outside diameter of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "bolt_circle_diameter",
+          "description": "Bolt circle diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "head_allowable_stress",
+          "description": "Allowable stress of the head material at design temperature; needed for pressure on the concave side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "flange_allowable_design",
+          "description": "Allowable stress of the flange material at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_f^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_f^t"
+        },
+        {
+          "name": "flange_allowable_ambient",
+          "description": "Narrow face: allowable stress of the flange material at ambient temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_f"
+        },
+        {
+          "name": "moment_operating",
+          "description": "Narrow face: flange moment in operation from the chapter 9 flange calculation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_p",
+          "unit": "N*mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*mm"
+          },
+          "symbol_latex": "M_{p}"
+        },
+        {
+          "name": "moment_bolt_up",
+          "description": "Narrow face: flange moment at bolt-up from the chapter 9 flange calculation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_a",
+          "unit": "N*mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*mm"
+          },
+          "symbol_latex": "M_{a}"
+        },
+        {
+          "name": "head_thickness",
+          "description": "Effective thickness of the cap, to compare with the required one and, for form 3, as the least flange thickness; leave out to skip.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_eh",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{eh}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Effective thickness of the flange to compare with the required one; leave out to get the required thickness only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_ef",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{ef}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "head_required_thickness",
+          "description": "Calculated thickness of the cap, concave side under pressure.",
+          "unit": "mm",
+          "symbol": "δ_h",
+          "symbol_latex": "\\delta_h"
+        },
+        {
+          "name": "head_thickness_ratio",
+          "description": "Required cap thickness over the thickness entered.",
+          "unit": "1",
+          "symbol": "η_h",
+          "symbol_latex": "\\eta_h"
+        },
+        {
+          "name": "flange_required_thickness",
+          "description": "Required thickness of the flange.",
+          "unit": "mm",
+          "symbol": "δ_f",
+          "symbol_latex": "\\delta_{f}"
+        },
+        {
+          "name": "flange_thickness_ratio",
+          "description": "Required flange thickness over the thickness entered.",
+          "unit": "1",
+          "symbol": "η_f",
+          "symbol_latex": "\\eta_f"
+        },
+        {
+          "name": "flange_thickness_operating",
+          "description": "Form 3, narrow face: flange thickness for operation.",
+          "unit": "mm",
+          "symbol": "δ_fp",
+          "symbol_latex": "\\delta_{fp}"
+        },
+        {
+          "name": "flange_thickness_bolt_up",
+          "description": "Form 3, narrow face: flange thickness for bolt-up.",
+          "unit": "mm",
+          "symbol": "δ_fa",
+          "symbol_latex": "\\delta_{fa}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "design_moment",
+          "description": "Form 2, narrow face: flange design moment.",
+          "unit": "N*mm",
+          "symbol": "M_o",
+          "symbol_latex": "M_o"
+        },
+        {
+          "name": "pressure_term",
+          "description": "Form 3: the term Q of the flange formulas.",
+          "unit": "mm",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "flange_calculated_thickness",
+          "description": "Form 3: flange thickness before the head-thickness minimum.",
+          "unit": "mm",
+          "symbol": "δ_fc",
+          "symbol_latex": "\\delta_{fc}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ_h = 5·p_c·R_i/(6·[σ]^t)",
+          "latex": "\\delta_h = \\frac{5 p_c R_i}{6 [\\sigma]^t}"
+        },
+        {
+          "text": "Form 2, narrow face: M_o = max(M_a·[σ]_f^t/[σ]_f, M_p);   δ_f = √[M_o/([σ]_f^t·D_i)·(D_o + D_i)/(D_o − D_i)]",
+          "latex": "M_o = \\max\\left(M_a \\frac{[\\sigma]_f^t}{[\\sigma]_f},\\ M_p\\right); \\quad \\delta_f = \\sqrt{\\frac{M_o}{[\\sigma]_f^t D_i} \\cdot \\frac{D_o + D_i}{D_o - D_i}} \\quad \\text{(form 2, narrow face)}"
+        },
+        {
+          "text": "Form 2, full face: δ_f = 0.6·√{p_c/[σ]_f^t·[D_i·(D_o + D_i)·(D_b − D_i)/(D_o − D_i)]}",
+          "latex": "\\delta_f = 0.6 \\sqrt{\\frac{p_c}{[\\sigma]_f^t} \\cdot \\frac{D_i (D_o + D_i)(D_b - D_i)}{D_o - D_i}} \\quad \\text{(form 2, full face)}"
+        },
+        {
+          "text": "Form 3: k = 7·D_b − 5·D_i (round holes) or 3·D_b − D_i (slotted holes);   Q = p_c·R_i/(4·[σ]_f^t)·(D_b + D_i)/k",
+          "latex": "k = 7 D_b - 5 D_i \\ \\text{(round holes)},\\ 3 D_b - D_i \\ \\text{(slotted holes)}; \\quad Q = \\frac{p_c R_i}{4 [\\sigma]_f^t} \\cdot \\frac{D_b + D_i}{k} \\quad \\text{(form 3)}"
+        },
+        {
+          "text": "Form 3, narrow face: δ_fp = Q + √[1.875·M_p·(D_b + D_i)/([σ]_f^t·D_i·k)];   δ_fa = √[1.875·M_a·(D_b + D_i)/([σ]_f·D_i·k)];   δ_f = max(δ_fp, δ_fa)",
+          "latex": "\\delta_{fp} = Q + \\sqrt{\\frac{1.875 M_p (D_b + D_i)}{[\\sigma]_f^t D_i k}}; \\quad \\delta_{fa} = \\sqrt{\\frac{1.875 M_a (D_b + D_i)}{[\\sigma]_f D_i k}}; \\quad \\delta_f = \\max(\\delta_{fp}, \\delta_{fa}) \\quad \\text{(form 3, narrow face)}"
+        },
+        {
+          "text": "Form 3, full face: δ_f = Q + √[Q² + 3·D_i·Q·(D_b − D_i)/R_i]",
+          "latex": "\\delta_f = Q + \\sqrt{Q^2 + \\frac{3 D_i Q (D_b - D_i)}{R_i}} \\quad \\text{(form 3, full face)}"
+        },
+        {
+          "text": "Form 3: δ_f not below the head thickness",
+          "latex": "\\delta_f \\ge \\delta_{eh} \\quad \\text{(form 3)}"
+        }
+      ],
+      "assumptions": [
+        "The flange moments at bolt-up and in operation come from a flange calculation to chapter 9 for the same pressure case.",
+        "For form 3 the flange is not thinner than the head: the head thickness entered or, without one, the calculated head thickness."
+      ],
+      "limitations": [
+        "Head forms 2 and 3 of figure 7-28 only. Form 1 is an ordinary dished head on a chapter 9 flange; form 4, the ring flange welded to the edge of the cap, is the floating head cover calculation.",
+        "With pressure on the convex side the cap itself is an external pressure check of a spherical shell and is not done here.",
+        "Gasket and bolt loads, the knuckle and weld details of figure 7-28 are not checked here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 7.11 (dished heads with a flange), with clause 9.5.3 for the flange design moment",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: clauses 7.11.3.3 and 7.11.3.4 with formulas (7-50) to (7-57) for head forms 2 and 3 of figure 7-28, clause 7.11.4 for pressure on the convex side, and formula (9-15) for the flange design moment. The standard's text is not reproduced here. Our reading: the rule that the flange is not thinner than the head is applied to form 3, under which the standard states it; for pressure on the convex side the same flange formulas are used with the moments of chapter 9 for that case, as clause 7.11.4 directs, and the head itself is left to the external pressure rules of clause 6.4. The flange moments at bolt-up and in operation are inputs from a chapter 9 flange calculation. Not covered here: head form 1 (an ordinary dished head on a chapter 9 flange) and head form 4, the ring flange welded to the cap edge, which is table 7-12 and is the same calculation as the floating head cover of GB/T 151 (V-8309). The formulas have the form of ASME VIII-1 appendix 1-6, which was not read for this calculation. No published worked example to this clause was found; the verification cases are separate arithmetic."
+        }
+      ],
+      "related": [
+        "mechanical/V-8309",
+        "mechanical/V-5001",
+        "mechanical/V-2313"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 21,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 12,
+          "reject": 8
+        }
+      },
+      "keywords": [
+        "spherical cap head with flange",
+        "bolted dished cover",
+        "flanged spherical head",
+        "dished cover flange thickness",
+        "spherically dished cover",
+        "GB/T 150.3 7.11",
+        "带法兰凸形封头",
+        "带法兰球冠形封头",
+        "球冠形盖",
+        "带法兰无折边球面封头",
+        "封头法兰厚度"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2112-gb-flanged-cap-head",
+      "guidance": "Use this for a bolted dished cover to GB/T 150.3 clause 7.11 whose spherical cap is welded onto a flat ring flange (form 2) or made in one piece with a flanged rim (form 3): it gives the cap thickness and the flange thickness for a narrow-face or full-face gasket. Take the flange moments from the flange calculation. For a ring flange welded to the edge of the cap (form 4) use the floating head cover calculation. It is part of the hosted service.",
+      "updated": "2026-12-18T20:51:13+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "e29725d4baef0546",
+      "featured_case": "V-2112-V1",
+      "featured_cases": [
+        {
+          "id": "V-2112-V1",
+          "title": "Form 2, narrow face, 800 mm flange at 1.0 MPa, bolt-up governs",
+          "kind": "hand_calculation",
+          "source": "delta_h = 5 x 1.0 x 800/(6 x 150) = 4.4444 mm. M_o = max(4.5e7 x 140/150, 3.5e7) = 4.2e+07 N mm; delta_f = sqrt[M_o/(140 x 800) x 1760/160] = 64.2262 mm.",
+          "inputs": {
+            "head_form": "form_2",
+            "flange_face": "narrow",
+            "pressure_side": "internal",
+            "design_pressure": {
+              "value": 1.0,
+              "unit": "MPa"
+            },
+            "crown_radius": {
+              "value": 800,
+              "unit": "mm"
+            },
+            "flange_inside_diameter": {
+              "value": 800,
+              "unit": "mm"
+            },
+            "flange_outside_diameter": {
+              "value": 960,
+              "unit": "mm"
+            },
+            "bolt_circle_diameter": {
+              "value": 910,
+              "unit": "mm"
+            },
+            "head_allowable_stress": {
+              "value": 150,
+              "unit": "MPa"
+            },
+            "flange_allowable_design": {
+              "value": 140,
+              "unit": "MPa"
+            },
+            "flange_allowable_ambient": {
+              "value": 150,
+              "unit": "MPa"
+            },
+            "moment_operating": {
+              "value": 35000000,
+              "unit": "N*mm"
+            },
+            "moment_bolt_up": {
+              "value": 45000000,
+              "unit": "N*mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "head_required_thickness": {
+                "value": 4.44444444,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "design_moment": {
+                "value": 42000000.0,
+                "unit": "N*mm",
+                "rel_tol": 1e-07
+              },
+              "flange_required_thickness": {
+                "value": 64.2261629,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/V-2113",
       "name": "Thinning of formed heads and blank thickness (GB/T 25198)",
       "version": "1.0.0",
@@ -16041,7 +16502,7 @@
           "description": "Moment on the cover with the shell left out.",
           "unit": "N*mm",
           "symbol": "M_o",
-          "symbol_latex": "M_{o}"
+          "symbol_latex": "M_o"
         },
         {
           "name": "edge_moment",
@@ -16748,7 +17209,7 @@
       "group": "vessel-shells",
       "slug": "v-2313-gb-stiffened-flat-cover",
       "guidance": "Use this for a circular flat cover stiffened by six or more radial ribs and a central ring to GB/T 150.3: it gives the cover thickness from the largest unstiffened panel and, when the rib size is entered, checks the section modulus of the rib acting with the cover. For a plain flat cover use the ordinary flat cover calculation. It is part of the hosted service.",
-      "updated": "2026-12-18T20:35:03+00:00",
+      "updated": "2026-12-18T20:37:47+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -24234,7 +24695,7 @@
           "description": "Flange design moment.",
           "unit": "N*mm",
           "symbol": "M_o",
-          "symbol_latex": "M_{o}"
+          "symbol_latex": "M_o"
         }
       ],
       "intermediates": [
@@ -25392,7 +25853,7 @@
           "description": "Flange design moment.",
           "unit": "N*mm",
           "symbol": "M_o",
-          "symbol_latex": "M_{o}"
+          "symbol_latex": "M_o"
         }
       ],
       "intermediates": [
@@ -26229,7 +26690,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{h}"
+          "symbol_latex": "\\delta_h"
         },
         {
           "name": "channel_modulus",
@@ -27716,7 +28177,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{h}"
+          "symbol_latex": "\\delta_h"
         },
         {
           "name": "channel_modulus",

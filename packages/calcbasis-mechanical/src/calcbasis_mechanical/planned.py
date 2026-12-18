@@ -927,6 +927,18 @@ _PLANNED = (
         keywords=('stiffened flat cover', 'ribbed flat head', 'radial stiffening ribs', 'reinforced flat cover', 'rib section modulus', 'GB/T 150.3 7.9.5', '加筋平盖', '加筋圆形平盖', '加强筋平盖', '筋板抗弯模量', '带筋平盖厚度'),
         related=('mechanical/V-2305',),
     ),
+    PlannedCalculation(
+        id='mechanical/V-2112',
+        name='Bolted spherical cap head with a flange, head forms 2 and 3 (GB/T 150.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Thickness of the spherical cap and of its flange for a bolted dished cover to GB/T 150.3-2024 clause 7.11: head form 2 (cap welded to a flat ring flange) and head form 3 (one-piece cap with a flanged rim), narrow-face or full-face gasket, round or slotted bolt holes, pressure on the concave or the convex side.'
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 7.11 (dished heads with a flange), with clause 9.5.3 for the flange design moment',),
+        keywords=('spherical cap head with flange', 'bolted dished cover', 'flanged spherical head', 'dished cover flange thickness', 'spherically dished cover', 'GB/T 150.3 7.11', '带法兰凸形封头', '带法兰球冠形封头', '球冠形盖', '带法兰无折边球面封头', '封头法兰厚度'),
+        related=('mechanical/V-8309', 'mechanical/V-5001', 'mechanical/V-2313'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
