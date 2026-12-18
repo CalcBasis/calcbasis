@@ -38,6 +38,12 @@ VESSEL_GROUPS = {
         "description": "Openings in pressure vessels and the nozzles attached to them: the minimum thickness of "
         "nozzle necks by the pressure vessel codes.",
     },
+    "vessel-flanges": {
+        "name": "Vessel flanges",
+        "name_zh": "容器法兰",
+        "description": "Bolted flange connections of pressure vessels: gasket and bolt loads, flange moments, "
+        "flange stresses and rigidity by the pressure vessel codes.",
+    },
     "vessel-supports": {
         "name": "Vessel supports, wind and seismic loads",
         "name_zh": "容器支座、风载与地震",
