@@ -1608,7 +1608,7 @@ CATALOG_CHANGES = {
     "mechanical/G-1107": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "E, G and Poisson's ratio of the AISC row were checked against the text of ANSI/AISC 360-16, and E, G, Poisson's ratio and the thermal expansion of the Eurocode row against EN 1993-1-1:2005 (BS EN copy with the corrigenda), clause 3.2.6. No difference was found. The GB 50017 row, the densities and the US thermal expansion are still to be checked.", "pr": 303},
-        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "The GB 50017 row (E, G, thermal expansion, density) was checked against table 4.4.8 of a public online copy of the text of GB 50017-2017. No difference was found.", "pr": 313},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "The GB 50017 row (E, G, thermal expansion, density) was checked against table 4.4.8 of a public online copy of the text of GB 50017-2017. No difference was found. The Eurocode density was compared with table A.4 of EN 1991-1-1:2002: 7850 kg/m³ is 77.0 kN/m³, the lower end of the range 77.0 to 78.5 kN/m³, not the upper end as the description said; the description is corrected and no value changes.", "pr": 313},
     ],
     "mechanical/G-1201": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},

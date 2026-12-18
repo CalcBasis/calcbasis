@@ -17,7 +17,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 ## 2026-12-18
 
 - `mechanical/G-1107` 1.0.0 · verification · E, G and Poisson's ratio of the AISC row were checked against the text of ANSI/AISC 360-16, and E, G, Poisson's ratio and the thermal expansion of the Eurocode row against EN 1993-1-1:2005 (BS EN copy with the corrigenda), clause 3.2.6. No difference was found. The GB 50017 row, the densities and the US thermal expansion are still to be checked. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
-- `mechanical/G-1107` 1.0.0 · verification · The GB 50017 row (E, G, thermal expansion, density) was checked against table 4.4.8 of a public online copy of the text of GB 50017-2017. No difference was found. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
+- `mechanical/G-1107` 1.0.0 · verification · The GB 50017 row (E, G, thermal expansion, density) was checked against table 4.4.8 of a public online copy of the text of GB 50017-2017. No difference was found. The Eurocode density was compared with table A.4 of EN 1991-1-1:2002: 7850 kg/m³ is 77.0 kN/m³, the lower end of the range 77.0 to 78.5 kN/m³, not the upper end as the description said; the description is corrected and no value changes. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - `mechanical/G-1204` 1.0.0 · added · First release. ([#283](https://github.com/CalcBasis/calcbasis/pull/283))
 - `mechanical/G-1205` 1.0.0 · added · First release. ([#283](https://github.com/CalcBasis/calcbasis/pull/283))
 - `mechanical/G-1206` 1.0.0 · added · First release. ([#282](https://github.com/CalcBasis/calcbasis/pull/282))

@@ -4707,12 +4707,12 @@ When to use: Use this to pick up the modulus of elasticity, shear modulus, Poiss
 **Limitations**
 
 - Not for stainless steel, cast iron or aluminium, and not for elevated temperature or fire design.
-- The AISC and EN densities and the US thermal expansion coefficient are written from memory and have not been compared with a text; the other values were checked on 2026-12-18.
+- The AISC density and the US thermal expansion coefficient are written from memory and have not been compared with a text; the other values were checked on 2026-12-18.
 
 **Methods and sources**
 
 - ANSI/AISC 360, Specification for Structural Steel Buildings (AISC). Status: method_cited. Modulus of elasticity and shear modulus of steel as used throughout the Specification. E = 29,000 ksi and G = 11,200 ksi checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the density and the coefficient of thermal expansion are AISC Manual values that were not read.
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Design values of material coefficients. E, G, ν and α checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18; the density is not given in that clause and was not checked.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Design values of material coefficients. E, G, ν and α checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18; the density range was checked against table A.4 of EN 1991-1-1:2002.
 - GB 50017-2017, Standard for design of steel structures (MOHURD). Status: method_cited. E, G, the thermal expansion and the density checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.
 
 **Verification**: 4 cases (1 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/G-1107.yaml`](validation/mechanical/G-1107.yaml).
@@ -4721,7 +4721,7 @@ Related: `mechanical/G-2101`, `mechanical/G-2202`, `mechanical/G-2302`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · The GB 50017 row (E, G, thermal expansion, density) was checked against table 4.4.8 of a public online copy of the text of GB 50017-2017. No difference was found. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
+- 2026-12-18 · 1.0.0 · verification · The GB 50017 row (E, G, thermal expansion, density) was checked against table 4.4.8 of a public online copy of the text of GB 50017-2017. No difference was found. The Eurocode density was compared with table A.4 of EN 1991-1-1:2002: 7850 kg/m³ is 77.0 kN/m³, the lower end of the range 77.0 to 78.5 kN/m³, not the upper end as the description said; the description is corrected and no value changes. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-18 · 1.0.0 · verification · E, G and Poisson's ratio of the AISC row were checked against the text of ANSI/AISC 360-16, and E, G, Poisson's ratio and the thermal expansion of the Eurocode row against EN 1993-1-1:2005 (BS EN copy with the corrigenda), clause 3.2.6. No difference was found. The GB 50017 row, the densities and the US thermal expansion are still to be checked. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 

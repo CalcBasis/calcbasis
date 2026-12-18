@@ -15561,7 +15561,7 @@
       ],
       "limitations": [
         "Not for stainless steel, cast iron or aluminium, and not for elevated temperature or fire design.",
-        "The AISC and EN densities and the US thermal expansion coefficient are written from memory and have not been compared with a text; the other values were checked on 2026-12-18."
+        "The AISC density and the US thermal expansion coefficient are written from memory and have not been compared with a text; the other values were checked on 2026-12-18."
       ],
       "applicability_checks": [],
       "sources": [
@@ -15576,7 +15576,7 @@
           "license_status": "method_cited",
           "publisher": "CEN",
           "section": "3.2.6 (2005 edition)",
-          "note": "Design values of material coefficients. E, G, ν and α checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18; the density is not given in that clause and was not checked."
+          "note": "Design values of material coefficients. E, G, ν and α checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18; the density range was checked against table A.4 of EN 1991-1-1:2002."
         },
         {
           "title": "GB 50017-2017, Standard for design of steel structures",
@@ -15624,13 +15624,13 @@
       "group": "steel-sections",
       "slug": "g-1107-steel-physical-constants",
       "guidance": "Use this to pick up the modulus of elasticity, shear modulus, Poisson's ratio, density and thermal expansion that a design code assumes for structural steel, before a buckling, deflection or thermal calculation. Choose the code the design follows: AISC 360 works with 29,000 ksi (about 200 GPa), EN 1993-1-1 with 210 GPa and GB 50017 with 206 GPa. The values are for carbon and low-alloy structural steel at room temperature, not for stainless steel or fire design.",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:34:12+00:00",
       "changes": [
         {
           "version": "1.0.0",
           "date": "2026-12-18",
           "kind": "verification",
-          "summary": "The GB 50017 row (E, G, thermal expansion, density) was checked against table 4.4.8 of a public online copy of the text of GB 50017-2017. No difference was found.",
+          "summary": "The GB 50017 row (E, G, thermal expansion, density) was checked against table 4.4.8 of a public online copy of the text of GB 50017-2017. No difference was found. The Eurocode density was compared with table A.4 of EN 1991-1-1:2002: 7850 kg/m³ is 77.0 kN/m³, the lower end of the range 77.0 to 78.5 kN/m³, not the upper end as the description said; the description is corrected and no value changes.",
           "references": [
             {
               "type": "pull_request",
@@ -20796,7 +20796,7 @@
       "group": "steel-sections",
       "slug": "g-1405-gb-width-thickness-grade",
       "guidance": "Use this to grade a plate of a steel beam or beam-column to GB 50017 table 3.5.1. Pick the kind of plate, give its width-to-thickness ratio and the nominal yield strength of the steel; for the web of a beam-column also give the stress gradient α_0. Run it for each plate; the section takes the worst grade. Grades S1 and S2 allow plastic design, S3 allows the plasticity factor γ, S4 is elastic and S5 needs an effective section.",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:33:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21302,7 +21302,7 @@
       "group": "steel-columns",
       "slug": "g-2003-gb-tension-strength",
       "guidance": "Use this for a steel member in axial tension to GB 50017-2017. Give the gross area and the design strength f; for a member with holes also give the net area and the tensile strength f_u. For a friction-type high-strength bolted joint add the number of bolts on one side and the number in the first row, and the net-section force is reduced for the load already passed by friction. It returns the yielding and fracture capacities and the governing one.",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:33:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -24239,7 +24239,7 @@
       "group": "steel-columns",
       "slug": "g-2301-gb-compression-strength",
       "guidance": "Use this for the section strength of an axially compressed member to GB 50017. Give the design force, the gross area and the design strength of the steel. If the member has holes that are not filled by bolts, add the net area and the tensile strength for the net-section check. Stability (G-2302) is a separate check and usually governs for anything but a very short member.",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:33:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -24533,7 +24533,7 @@
       "group": "steel-columns",
       "slug": "g-2302-gb-axial-stability",
       "guidance": "Use this for the overall stability of an axially compressed steel member to GB 50017-2017. Give the design strength f and the yield strength of the steel, the effective length and radius of gyration for the axis checked, the area and the section class a, b, c or d from the code's classification tables. It returns the stability factor φ, the capacity φ·A·f and, with the axial force, the ratio N/(φ·A·f), which must not exceed 1. Run it for each axis. For singly symmetric sections the code replaces the slenderness with an equivalent one; enter that through the effective length.",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:33:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30024,7 +30024,7 @@
       "group": "steel-beams",
       "slug": "g-3201-gb-bending-strength",
       "guidance": "Use this for the bending strength of a beam section to GB 50017. Give the design moment, the net section modulus and the design strength; add the weak-axis moment and modulus for biaxial bending. The plasticity factors default to an I section of grade S1 to S3 (1.05 and 1.2). Set them to 1.0 for grade S4 or S5 sections (see G-1405) and for beams that need a fatigue check, and use 1.05 about both axes for a box section.",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:33:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30210,7 +30210,7 @@
       "group": "steel-beams",
       "slug": "g-3202-gb-shear-strength",
       "guidance": "Use this for the shear stress in the web of a beam to GB 50017. Give the design shear, the first moment of area S about the neutral axis of the part of the section beyond the level checked, the second moment of area, the web thickness and the shear design strength f_v. The stress is largest at the neutral axis. Slender webs also need the local stability checks of section 6.3.",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:33:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30387,7 +30387,7 @@
       "group": "steel-beams",
       "slug": "g-3203-gb-equivalent-stress",
       "guidance": "Use this at a point of a beam web where bending stress, shear stress and local compressive stress are large together: the edge of the web at an intermediate support, at a change of section or under a concentrated load. Give the three stresses at that point, with tension positive, and the design strength. The check allows 1.1 times f, or 1.2 times f when the bending and local stresses have opposite signs.",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:33:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30615,7 +30615,7 @@
       "group": "steel-beams",
       "slug": "g-3204-gb-beam-overall-stability",
       "guidance": "Use this for the overall (lateral-torsional) stability check of a beam to GB 50017 once you have the overall stability factor φ_b from G-3205. Give the major-axis moment, the gross section modulus for the compression fibre, φ_b and the design strength; add the minor-axis moment and modulus for an H or I section bent in both planes. Beams whose compression flange is held by a rigid deck do not need this check.",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:33:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30901,7 +30901,7 @@
       "group": "steel-beams",
       "slug": "g-3205-gb-beam-stability-factor",
       "guidance": "Use this for the overall stability of a simply supported welded I or rolled H beam to GB 50017. Give β_b from table C.0.1 for the loading and lateral supports, the weak-axis slenderness l_1/i_y of the unbraced length, the area, depth, strong-axis section modulus, compression flange thickness and the yield strength. It applies the inelastic correction when φ_b is above 0.6. Add the moment and the design strength to get the check of clause 6.2.2.",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:33:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -31123,7 +31123,7 @@
       "group": "steel-beams",
       "slug": "g-3208-gb-approximate-stability-factor",
       "guidance": "Use this for a quick overall stability factor φ_b of an I-section member in uniform bending to GB 50017, mainly for the out-of-plane check of beam-columns (G-4203). Give λ_y about the weak axis and the yield strength of the grade; for unequal flanges add W_1x, the area, the depth and α_b. It applies up to λ_y = 120·ε_k and needs no correction for values above 0.6.",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:33:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -31328,7 +31328,7 @@
       "group": "steel-beams",
       "slug": "g-3210-gb-box-beam-stability",
       "guidance": "Use this for a simply supported box beam to GB 50017, to see whether its overall stability has to be calculated. Give the depth, the width between the webs and the yield strength of the grade; add the unbraced length to get a utilization. Both the depth ratio and the length ratio have to be within their limits. The limits are written from memory of the standard and should be checked against the text.",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:33:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -33783,7 +33783,7 @@
       "group": "steel-beams",
       "slug": "g-3408-web-shear-buckling-limit",
       "guidance": "Use this to see whether a beam web without intermediate stiffeners needs a shear buckling check. Choose the rule (Eurocode 3, AISC 360 for rolled I-shapes or for other webs, or GB 50017) and give the yield strength; add the web slenderness to compare it with the limit. Above the limit, use the shear buckling rules of the same standard.",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:33:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -41289,7 +41289,7 @@
       "group": "steel-combined",
       "slug": "g-4201-gb-combined-section-strength",
       "guidance": "Use this for the section strength of a member with axial force and bending to GB 50017. Give the axial force, the net area, the moment and net section modulus about the x axis and the design strength; add the y-axis moment and modulus for biaxial bending. The plasticity factors default to an I section of grade S1 to S3. A member in compression also needs the stability checks (G-4202 in the plane of bending).",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:33:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -41579,7 +41579,7 @@
       "group": "steel-combined",
       "slug": "g-4202-gb-in-plane-stability",
       "guidance": "Use this for the stability of a beam-column in its plane of bending to GB 50017. Give the axial compression, the largest moment, the gross area, the stability factor φ_x from G-2302, the slenderness λ_x, the section modulus for the compression fibre and the design strength. β_mx defaults to 1.0, the safe value for uniform moment; use 0.6 + 0.4·M_2/M_1 for end moments without transverse load. Out-of-plane stability is a separate check.",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:33:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -41841,7 +41841,7 @@
       "group": "steel-combined",
       "slug": "g-4203-gb-out-of-plane",
       "guidance": "Use this for the stability of a beam-column out of its plane of bending to GB 50017. Give the axial compression, the largest moment in the segment, the gross area, φ_y from G-2302, the beam overall stability factor φ_b from G-3205, the section modulus for the compression fibre, the design strength and whether the section is open or closed. β_tx defaults to 1.0, the safe value; G-4204 gives smaller values for end moments.",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:33:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -42018,7 +42018,7 @@
       "group": "steel-combined",
       "slug": "g-4204-gb-equivalent-moment-factors",
       "guidance": "Use this for the equivalent moment factors of the GB 50017 beam-column checks (G-4202 and G-4203), for members held at both ends or columns of non-sway frames. For end moments only, give the ratio M_2/M_1 (negative for reverse curvature). For a single midspan load or uniform load without end moments, give the axial force and the elastic critical force. Combinations of end moments and transverse load are not covered.",
-      "updated": "2026-12-18T22:28:05+00:00",
+      "updated": "2026-12-18T22:33:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
