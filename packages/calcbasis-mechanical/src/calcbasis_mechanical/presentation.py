@@ -2250,6 +2250,13 @@ PIPING = {
             "Use this to check an unreinforced rectangular, rounded-rectangular, obround or elliptical vessel or header box under internal pressure to GB/T 150.3 annex A: it gives the membrane and total stresses at the annex's points and compares them with the limits. It is part of the hosted service."
         ),
     },
+    "mechanical/V-2405-stiffened": {
+        "group": "vessel-shells",
+        "slug": "v-2405-stiffened-gb-rectangular-vessel",
+        "guidance": (
+            "Use this for a rectangular vessel or header box with external stiffening frames to GB/T 150.3 annex A: it gives the largest stiffener spacing, the effective plate width and the stresses of the plate-and-stiffener section at the middles and corners of the sides. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",
