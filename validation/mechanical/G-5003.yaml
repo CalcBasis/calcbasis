@@ -1,0 +1,184 @@
+calculation: mechanical/G-5003
+cases:
+- id: G-5003-V1
+  title: Compression with shear
+  kind: hand_calculation
+  source: 'R_c = 30/75 = 0.4, R_s = 40/100 = 0.4. Σ = 0.4 + 0.16 = 0.56. Load factor from 0.16·α² + 0.4·α = 1: α
+    = (−0.4 + √(0.16 + 0.64))/0.32 = 1.545.'
+  inputs:
+    compression: 30 MPa
+    shear: 40 MPa
+    critical_compression: 75 MPa
+    critical_shear: 100 MPa
+  expect:
+    no_warnings: true
+    results:
+      compression_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction:
+        value: 0.56
+        unit: '1'
+        rel_tol: 1.0e-09
+      load_factor:
+        value: 1.545
+        unit: '1'
+        rel_tol: 0.001
+- id: G-5003-V2
+  title: Bending with shear
+  kind: hand_calculation
+  source: R_b = 180/450 = 0.4, R_s = 60/100 = 0.6. Σ = 0.16 + 0.36 = 0.52; α = 1/√0.52 = 1.387.
+  inputs:
+    bending: 180 MPa
+    shear: 60 MPa
+    critical_bending: 450 MPa
+    critical_shear: 100 MPa
+  expect:
+    no_warnings: true
+    results:
+      compression_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      bending_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction:
+        value: 0.52
+        unit: '1'
+        rel_tol: 1.0e-09
+      load_factor:
+        value: 1.387
+        unit: '1'
+        rel_tol: 0.001
+- id: G-5003-V3
+  title: All three together
+  kind: hand_calculation
+  source: 'R_c = 15/75 = 0.2, R_b = 0.4, R_s = 0.6: Σ = 0.2 + 0.16 + 0.36 = 0.72. α from 0.52·α² + 0.2·α = 1: α
+    = (−0.2 + √(0.04 + 2.08))/1.04 = 1.208.'
+  inputs:
+    compression: 15 MPa
+    bending: 180 MPa
+    shear: 60 MPa
+    critical_compression: 75 MPa
+    critical_bending: 450 MPa
+    critical_shear: 100 MPa
+  expect:
+    no_warnings: true
+    results:
+      compression_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-09
+      load_factor:
+        value: 1.208
+        unit: '1'
+        rel_tol: 0.001
+- id: G-5003-B1
+  title: Exactly on the interaction curve
+  kind: boundary
+  source: 'R_c = 0.36 and R_s = 0.8: Σ = 0.36 + 0.64 = 1.00 and the load factor is 1.'
+  inputs:
+    compression: 27 MPa
+    shear: 80 MPa
+    critical_compression: 75 MPa
+    critical_shear: 100 MPa
+  expect:
+    no_warnings: true
+    results:
+      compression_ratio:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+      load_factor:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5003-B2
+  title: Beyond elastic buckling
+  kind: boundary
+  source: 'R_s = 1.1 alone: Σ = 1.21, load factor 1/1.1 = 0.909; flagged.'
+  inputs:
+    shear: 110 MPa
+    critical_shear: 100 MPa
+  expect:
+    warnings:
+    - elastic_buckling
+    results:
+      compression_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      bending_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_ratio:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction:
+        value: 1.21
+        unit: '1'
+        rel_tol: 1.0e-09
+      load_factor:
+        value: 0.9091
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-5003-R1
+  title: No stress given
+  kind: reject
+  inputs:
+    critical_compression: 75 MPa
+  expect_error: invalid_value
+- id: G-5003-R2
+  title: Shear without its critical stress
+  kind: reject
+  inputs:
+    shear: 40 MPa
+  expect_error: missing_input
+- id: G-5003-R3
+  title: Negative compression
+  kind: reject
+  inputs:
+    compression: -10 MPa
+    critical_compression: 75 MPa
+  expect_error: out_of_scope

@@ -1,0 +1,253 @@
+calculation: mechanical/G-5001
+cases:
+- id: G-5001-V1
+  title: Long plate 1000 x 10 mm, simply supported, uniform compression
+  kind: hand_calculation
+  source: 'σ_E = π² x 210,000/(12 x 0.91) x (10/1000)² = 18.98 MPa. k = 4: σ_cr = 75.92 MPa.'
+  inputs:
+    width: 1000 mm
+    thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    edges: simply_supported
+  expect:
+    no_warnings: true
+    results:
+      width_to_thickness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      reference_stress:
+        value: 18.98
+        unit: MPa
+        rel_tol: 0.001
+      critical_stress:
+        value: 75.92
+        unit: MPa
+        rel_tol: 0.001
+      buckling_factor:
+        value: 4
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5001-V2
+  title: Same plate in pure bending
+  kind: published
+  source: Plate theory gives k = 23.9 for pure bending; the expression 5.98·(1 − ψ)² gives 23.92 at ψ = −1. σ_cr
+    = 23.92 x 18.98 = 454 MPa.
+  inputs:
+    width: 1000 mm
+    thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    edges: simply_supported
+    stress_ratio: -1
+  expect:
+    no_warnings: true
+    results:
+      reference_stress:
+        value: 18.98
+        unit: MPa
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 23.9
+        unit: '1'
+        rel_tol: 0.001
+      critical_stress:
+        value: 454
+        unit: MPa
+        rel_tol: 0.001
+- id: G-5001-V3
+  title: Plate of length 1.5 times its width
+  kind: hand_calculation
+  source: 'a/b = 1.5: one half-wave gives (1/1.5 + 1.5)² = 4.694, two give (2/1.5 + 1.5/2)² = 4.340. The plate buckles
+    in two half-waves with k = 4.340.'
+  inputs:
+    width: 1000 mm
+    thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    edges: simply_supported
+    length: 1500 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_stress:
+        value: 82.3785
+        unit: MPa
+        rel_tol: 1.0e-05
+      reference_stress:
+        value: 18.98
+        unit: MPa
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 4.34
+        unit: '1'
+        rel_tol: 0.0001
+      half_waves:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5001-V4
+  title: Stress ratio 0.5 with the plate slenderness for 355 MPa
+  kind: hand_calculation
+  source: k = 8.2/(1.05 + 0.5) = 5.290. σ_cr = 5.290 x 18.98 = 100.4 MPa. λ_p = √(355/100.4) = 1.880.
+  inputs:
+    width: 1000 mm
+    thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    edges: simply_supported
+    stress_ratio: 0.5
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      critical_stress:
+        value: 100.41
+        unit: MPa
+        rel_tol: 1.0e-05
+      reference_stress:
+        value: 18.98
+        unit: MPa
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 5.29
+        unit: '1'
+        rel_tol: 0.0001
+      plate_slenderness:
+        value: 1.88
+        unit: '1'
+        rel_tol: 0.001
+- id: G-5001-V5
+  title: 'Outstand flange: one edge simply supported, one free'
+  kind: published
+  source: 'Long-plate coefficient 0.425 (Timoshenko & Gere). For a 150 x 12 mm outstand: σ_E = 1214.7 MPa, σ_cr
+    = 516.3 MPa.'
+  inputs:
+    width: 150 mm
+    thickness: 12 mm
+    elastic_modulus: 210000 MPa
+    edges: simply_supported_free
+  expect:
+    no_warnings: true
+    results:
+      reference_stress:
+        value: 1214.72
+        unit: MPa
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 0.425
+        unit: '1'
+        rel_tol: 1.0e-09
+      critical_stress:
+        value: 516.3
+        unit: MPa
+        rel_tol: 0.001
+- id: G-5001-B1
+  title: Square plate
+  kind: boundary
+  source: 'a/b = 1: k = (1 + 1)² = 4 with one half-wave, the same as the long plate.'
+  inputs:
+    width: 1000 mm
+    thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    edges: simply_supported
+    length: 1000 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_stress:
+        value: 75.92
+        unit: MPa
+        rel_tol: 1.0e-05
+      reference_stress:
+        value: 18.98
+        unit: MPa
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 4
+        unit: '1'
+        rel_tol: 1.0e-09
+      half_waves:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5001-B2
+  title: Stocky plate that yields first
+  kind: boundary
+  source: '1000 x 50 mm: σ_cr = 4 x 474.5 = 1898 MPa, far above 355 MPa, so the result is flagged.'
+  inputs:
+    width: 1000 mm
+    thickness: 50 mm
+    elastic_modulus: 210000 MPa
+    edges: simply_supported
+    yield_strength: 355 MPa
+  expect:
+    warnings:
+    - yields_before_buckling
+    results:
+      buckling_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 0.43248
+        unit: '1'
+        rel_tol: 1.0e-05
+      reference_stress:
+        value: 474.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 1898
+        unit: MPa
+        rel_tol: 0.001
+- id: G-5001-R1
+  title: Stress gradient with clamped edges
+  kind: reject
+  inputs:
+    width: 1000 mm
+    thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    edges: clamped
+    stress_ratio: 0
+  expect_error: out_of_scope
+- id: G-5001-R2
+  title: Unknown edge condition
+  kind: reject
+  inputs:
+    width: 1000 mm
+    thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    edges: free
+  expect_error: invalid_value
+- id: G-5001-R3
+  title: Stress ratio above 1
+  kind: reject
+  inputs:
+    width: 1000 mm
+    thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    edges: simply_supported
+    stress_ratio: 1.5
+  expect_error: out_of_scope

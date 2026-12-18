@@ -43,6 +43,13 @@ STEEL_GROUPS = {
         "of trusses, approximate frame analysis, and the forces in slings and lifting points when steelwork "
         "is lifted.",
     },
+    "steel-plates": {
+        "name": "Steel plate buckling and plate girders",
+        "name_zh": "钢结构板件屈曲与板梁",
+        "description": "Elastic buckling of plate panels under compression, bending and shear and their "
+        "interaction, as the basis for web and flange slenderness limits, effective widths and plate girder "
+        "design.",
+    },
 }
 
 STEEL_SYMBOLS = {
@@ -58,6 +65,10 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "σ_c,cr": r"\sigma_{c,cr}",
+    "σ_b,cr": r"\sigma_{b,cr}",
+    "d/t": r"d/t",
+    "a/d": r"a/d",
     "S − L": r"S - L",
     "f/L": r"f/L",
     "H_2/H_1": r"H_2/H_1",
@@ -2145,6 +2156,53 @@ STEEL = {
             r"H_2^2 \left(H_2 - K\right) = \frac{E A w_2^2 L^2}{24}",
             r"K = H_1 - \frac{E A w_1^2 L^2}{24 H_1^2} - E A \alpha \Delta T + \frac{E A \Delta L}{L}",
             r"f = \frac{w L^2}{8 H}",
+        ],
+    },
+    "mechanical/G-5001": {
+        "group": "steel-plates",
+        "slug": "g-5001-plate-buckling-stress",
+        "featured_case": "G-5001-V1",
+        "guidance": (
+            "Use this to find when a flange, web or stiffened panel buckles elastically, and to get the plate slenderness that effective width rules start from. Pick the edge condition of the two long edges: a web between flanges is simply supported, a flange outstand has one free edge. The result is a theoretical buckling stress; thin plates carry more after buckling and stocky plates yield first."
+        ),
+        "formulas_latex": [
+            r"\sigma_E = \frac{\pi^2 E}{12 (1 - \nu^2)} \left(\frac{t}{b}\right)^2",
+            r"\sigma_{cr} = k\, \sigma_E",
+            r"k = \left(\frac{m b}{a} + \frac{a}{m b}\right)^2",
+            r"k = \frac{8.2}{1.05 + \psi} \quad (1 > \psi > 0)",
+            r"k = 7.81 - 6.29 \psi + 9.78 \psi^2 \quad (0 \ge \psi > -1)",
+            r"k = 5.98 (1 - \psi)^2 \quad (-1 \ge \psi \ge -3)",
+            r"\lambda_p = \sqrt{\frac{f_y}{\sigma_{cr}}}",
+        ],
+    },
+    "mechanical/G-5002": {
+        "group": "steel-plates",
+        "slug": "g-5002-plate-shear-buckling",
+        "featured_case": "G-5002-V2",
+        "guidance": (
+            "Use this for the web of a plate girder: it shows how much transverse stiffeners raise the shear at which the web buckles. Give the clear web depth and, if there are stiffeners, their spacing. Slender webs keep carrying shear after buckling through tension field action, so this is a lower bound for them, not the design strength."
+        ),
+        "formulas_latex": [
+            r"\tau_{cr} = k_\tau \frac{\pi^2 E}{12 (1 - \nu^2)} \left(\frac{t}{d}\right)^2",
+            r"k_\tau = 5.34 + 4.00 \left(\frac{d}{a}\right)^2 \quad (a/d \ge 1)",
+            r"k_\tau = 4.00 + 5.34 \left(\frac{d}{a}\right)^2 \quad (a/d < 1)",
+            r"V_{cr} = \tau_{cr}\, d\, t",
+            r"\lambda_w = \sqrt{\frac{f_y}{\sqrt{3}\, \tau_{cr}}}",
+        ],
+    },
+    "mechanical/G-5003": {
+        "group": "steel-plates",
+        "slug": "g-5003-plate-buckling-interaction",
+        "featured_case": "G-5003-V3",
+        "guidance": (
+            "Use this when a web panel carries bending and shear together, with or without axial compression. Work out the critical stress of the panel for each component on its own first (G-5001 for compression and bending, G-5002 for shear), then enter the stresses that act. A sum below 1 means no elastic buckling; the load factor says how far you are from it."
+        ),
+        "formulas_latex": [
+            r"R_c = \frac{\sigma_c}{\sigma_{c,cr}}",
+            r"R_b = \frac{\sigma_b}{\sigma_{b,cr}}",
+            r"R_s = \frac{\tau}{\tau_{cr}}",
+            r"\Sigma = R_c + R_b^2 + R_s^2",
+            r"\alpha_{cr} R_c + \alpha_{cr}^2 \left(R_b^2 + R_s^2\right) = 1",
         ],
     },
 }
