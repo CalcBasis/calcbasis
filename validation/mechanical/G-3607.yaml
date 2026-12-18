@@ -1,0 +1,375 @@
+calculation: mechanical/G-3607
+cases:
+- id: G-3607-V1
+  title: Prismatic 8 m beam, 20 kN/m, I = 2.0e8 mm⁴
+  kind: hand_calculation
+  source: 'One segment: δ = 5 x 20 x 8000⁴/(384 x 200,000 x 2.0e8) = 26.67 mm, the standard formula.'
+  inputs:
+    segments:
+    - length: 8 m
+      inertia: 200000000.0 mm**4
+    uniform_load:
+      value: 20
+      unit: kN/m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      midspan_deflection:
+        value: 26.6667
+        unit: mm
+        rel_tol: 1.0e-05
+      max_position:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      span:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_deflection:
+        value: 26.67
+        unit: mm
+        rel_tol: 0.001
+      equivalent_inertia:
+        value: 200000000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: G-3607-V2
+  title: Prismatic beam with a 50 kN point load only
+  kind: hand_calculation
+  source: δ = 50,000 x 8000³/(48 x 200,000 x 2.0e8) = 13.33 mm.
+  inputs:
+    segments:
+    - length: 8 m
+      inertia: 200000000.0 mm**4
+    uniform_load:
+      value: 0
+      unit: kN/m
+    point_load:
+      value: 50
+      unit: kN
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      midspan_deflection:
+        value: 13.3333
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_inertia:
+        value: 200000000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      max_position:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      span:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 600.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_deflection:
+        value: 13.33
+        unit: mm
+        rel_tol: 0.001
+- id: G-3607-V3
+  title: Point load, end quarters with half the inertia
+  kind: hand_calculation
+  source: By symmetry δ = 2·∫₀^(L/2) (P·x/2)·(x/2)/(E·I) dx = (P/(2E))·[∫₀²ᵐ x²/I_1 + ∫₂⁴ᵐ x²/I_2] = (50,000/(400,000))
+    x [2.667e9/1.0e8 + 18.667e9/2.0e8] = 0.125 x (26.67 + 93.33) = 15.0 mm.
+  inputs:
+    segments:
+    - length: 2 m
+      inertia: 100000000.0 mm**4
+    - length: 4 m
+      inertia: 200000000.0 mm**4
+    - length: 2 m
+      inertia: 100000000.0 mm**4
+    uniform_load:
+      value: 0
+      unit: kN/m
+    point_load:
+      value: 50
+      unit: kN
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      max_deflection:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_inertia:
+        value: 177778000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      max_position:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      span:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 533.333
+        unit: '1'
+        rel_tol: 1.0e-05
+      midspan_deflection:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: G-3607-V4
+  title: The same stepped beam with 20 kN/m as well
+  kind: hand_calculation
+  source: 'Uniform part: (w/(2E))·∫₀^(L/2) x²·(L - x)/I dx = (20/400,000) x [(8000 x 2.667e9 - 4.0e12)/1.0e8 + (8000
+    x 18.667e9 - 60.0e12)/2.0e8] = 5.0e-5 x (173,333 + 446,667) = 31.0 mm. Total 31.0 + 15.0 = 46.0 mm.'
+  inputs:
+    segments:
+    - length: 2 m
+      inertia: 100000000.0 mm**4
+    - length: 4 m
+      inertia: 200000000.0 mm**4
+    - length: 2 m
+      inertia: 100000000.0 mm**4
+    uniform_load:
+      value: 20
+      unit: kN/m
+    point_load:
+      value: 50
+      unit: kN
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      max_deflection:
+        value: 46.0
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_inertia:
+        value: 173913000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      max_position:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      span:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 173.913
+        unit: '1'
+        rel_tol: 1.0e-05
+      midspan_deflection:
+        value: 46.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: G-3607-V5
+  title: 'Unsymmetric: a weaker left third'
+  kind: hand_calculation
+  source: The largest deflection moves towards the weaker end, away from midspan.
+  inputs:
+    segments:
+    - length: 3 m
+      inertia: 100000000.0 mm**4
+    - length: 6 m
+      inertia: 300000000.0 mm**4
+    uniform_load:
+      value: 15
+      unit: kN/m
+    elastic_modulus:
+      value: 210000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      max_deflection:
+        value: 28.1102
+        unit: mm
+        rel_tol: 1.0e-05
+      midspan_deflection:
+        value: 27.5725
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_inertia:
+        value: 221311000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      max_position:
+        value: 3.825
+        unit: m
+        rel_tol: 1.0e-05
+      span:
+        value: 9.0
+        unit: m
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 320.168
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3607-B1
+  title: Twenty equal segments of the same inertia
+  kind: boundary
+  source: 'Splitting a prismatic beam changes nothing: 26.67 mm.'
+  inputs:
+    segments:
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    uniform_load:
+      value: 20
+      unit: kN/m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      midspan_deflection:
+        value: 26.6667
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_inertia:
+        value: 200000000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      max_position:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      span:
+        value: 8.0
+        unit: m
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_deflection:
+        value: 26.67
+        unit: mm
+        rel_tol: 0.001
+- id: G-3607-R1
+  title: No load
+  kind: reject
+  inputs:
+    segments:
+    - length: 8 m
+      inertia: 200000000.0 mm**4
+    uniform_load:
+      value: 0
+      unit: kN/m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect_error: invalid_value
+- id: G-3607-R2
+  title: Twenty-one segments
+  kind: reject
+  inputs:
+    segments:
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    - length: 0.4 m
+      inertia: 200000000.0 mm**4
+    uniform_load:
+      value: 20
+      unit: kN/m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect_error: out_of_scope

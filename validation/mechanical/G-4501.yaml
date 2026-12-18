@@ -1,0 +1,271 @@
+calculation: mechanical/G-4501
+cases:
+- id: G-4501-V1
+  title: End span of a continuous beam, M_p = 300 kN·m, 8 m
+  kind: hand_calculation
+  source: w_c = (6 + 4√2) x 300/64 = 11.657 x 4.6875 = 54.64 kN/m; hinge at 0.4142 x 8 = 3.314 m from the simple
+    end. Against 40 kN/m the load factor is 1.366.
+  inputs:
+    support: one_end_continuous
+    plastic_moment:
+      value: 300
+      unit: kN*m
+    span:
+      value: 8
+      unit: m
+    uniform_load:
+      value: 40
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      collapse_point_load:
+        value: 225.0
+        unit: kN
+        rel_tol: 1.0e-05
+      uniform_coefficient:
+        value: 11.6569
+        unit: '1'
+        rel_tol: 1.0e-05
+      point_coefficient:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      collapse_uniform_load:
+        value: 54.64
+        unit: kN/m
+        rel_tol: 0.001
+      load_factor:
+        value: 1.366
+        unit: '1'
+        rel_tol: 0.001
+      span_hinge_position:
+        value: 3.314
+        unit: m
+        rel_tol: 0.001
+- id: G-4501-V2
+  title: Interior span
+  kind: hand_calculation
+  source: w_c = 16 x 300/64 = 75 kN/m; P_c = 8 x 300/8 = 300 kN.
+  inputs:
+    support: both_ends_continuous
+    plastic_moment:
+      value: 300
+      unit: kN*m
+    span:
+      value: 8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span_hinge_position:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      uniform_coefficient:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      point_coefficient:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      collapse_uniform_load:
+        value: 75.0
+        unit: kN/m
+        rel_tol: 1.0e-09
+      collapse_point_load:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4501-V3
+  title: Simple span
+  kind: hand_calculation
+  source: w_c = 8 x 300/64 = 37.5 kN/m; P_c = 4 x 300/8 = 150 kN.
+  inputs:
+    support: simple
+    plastic_moment:
+      value: 300
+      unit: kN*m
+    span:
+      value: 8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      span_hinge_position:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      uniform_coefficient:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      point_coefficient:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_count:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      collapse_uniform_load:
+        value: 37.5
+        unit: kN/m
+        rel_tol: 1.0e-09
+      collapse_point_load:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4501-V4
+  title: Propped cantilever with a point load at midspan
+  kind: hand_calculation
+  source: P_c = 6 x 300/8 = 225 kN.
+  inputs:
+    support: one_end_continuous
+    plastic_moment:
+      value: 300
+      unit: kN*m
+    span:
+      value: 8
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      collapse_uniform_load:
+        value: 54.6415
+        unit: kN/m
+        rel_tol: 1.0e-05
+      span_hinge_position:
+        value: 3.31371
+        unit: m
+        rel_tol: 1.0e-05
+      uniform_coefficient:
+        value: 11.6569
+        unit: '1'
+        rel_tol: 1.0e-05
+      point_coefficient:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_count:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      collapse_point_load:
+        value: 225.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4501-V5
+  title: Load above the collapse load
+  kind: hand_calculation
+  source: 37.5/45 = 0.833.
+  inputs:
+    support: simple
+    plastic_moment:
+      value: 300
+      unit: kN*m
+    span:
+      value: 8
+      unit: m
+    uniform_load:
+      value: 45
+      unit: kN/m
+  expect:
+    warnings:
+    - collapse_load_exceeded
+    results:
+      collapse_uniform_load:
+        value: 37.5
+        unit: kN/m
+        rel_tol: 1.0e-05
+      collapse_point_load:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-05
+      span_hinge_position:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      uniform_coefficient:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      point_coefficient:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_count:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 0.8333
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4501-B1
+  title: Load exactly at collapse
+  kind: boundary
+  source: '75/75 = 1.0: no warning.'
+  inputs:
+    support: both_ends_continuous
+    plastic_moment:
+      value: 300
+      unit: kN*m
+    span:
+      value: 8
+      unit: m
+    uniform_load:
+      value: 75
+      unit: kN/m
+  expect:
+    no_warnings: true
+    results:
+      collapse_uniform_load:
+        value: 75.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      collapse_point_load:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-05
+      span_hinge_position:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      uniform_coefficient:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      point_coefficient:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      hinge_count:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4501-R1
+  title: Unknown support condition
+  kind: reject
+  inputs:
+    support: cantilever
+    plastic_moment:
+      value: 300
+      unit: kN*m
+    span:
+      value: 8
+      unit: m
+  expect_error: invalid_value

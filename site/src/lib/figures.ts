@@ -123,6 +123,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: {},
     caption: 'The compression flange behaves like a column that wants to bow sideways. Lateral braces hold it at intervals; each needs enough stiffness and strength to do so.',
   },
+  'mechanical/G-2502': {
+    figure: 'column-buckling', title: 'Column restrained by the frame at its ends',
+    labels: { L: 'L' },
+    caption: 'The girders at each end resist the rotation of the column end. The stiffer they are compared with the columns, the smaller G is and the shorter the effective length.',
+  },
+  'mechanical/G-2504': {
+    figure: 'column-buckling', title: 'Column restrained by the frame at its ends',
+    labels: { L: 'L' },
+    caption: 'Each end of the column shares the stiffness of its joint with the beams. A distribution factor of 0 means the end cannot rotate, and 1 means it is free to rotate.',
+  },
   'mechanical/G-3401': {
     figure: 'i-section', title: 'I shape with the web in shear',
     labels: { h: 'd', tw: 't_w' },
