@@ -1,0 +1,185 @@
+calculation: mechanical/G-4105
+cases:
+- id: G-4105-V1
+  title: HEB 300 column in S355 with a major-axis moment
+  kind: hand_calculation
+  source: '(6.61): 1500/(0.90 x 5293) + 0.95 x 200/(0.85 x 663.5) = 0.3149 + 0.3369 = 0.652. (6.62): 1500/(0.65
+    x 5293) + 0.60 x 200/(0.85 x 663.5) = 0.4360 + 0.2128 = 0.649.'
+  inputs:
+    design_axial:
+      value: 1500
+      unit: kN
+    design_moment_y:
+      value: 200
+      unit: kN*m
+    k_yy: 0.95
+    k_zy: 0.6
+    chi_lt: 0.85
+    axial_resistance:
+      value: 5293
+      unit: kN
+    moment_resistance_y:
+      value: 663.5
+      unit: kN*m
+    chi_y: 0.9
+    chi_z: 0.65
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.651776
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization_y:
+        value: 0.651776
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization_z:
+        value: 0.648765
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4105-V2
+  title: Biaxial bending
+  kind: hand_calculation
+  source: 'M_z,Rk = 308.9 kN·m. (6.61): 0.3149 + 0.3369 + 0.6 x 50/308.9 = 0.749. (6.62): 0.4360 + 0.2128 + 1.0
+    x 50/308.9 = 0.811.'
+  inputs:
+    design_axial:
+      value: 1500
+      unit: kN
+    design_moment_y:
+      value: 200
+      unit: kN*m
+    k_yy: 0.95
+    k_zy: 0.6
+    chi_lt: 0.85
+    design_moment_z:
+      value: 50
+      unit: kN*m
+    moment_resistance_z:
+      value: 308.9
+      unit: kN*m
+    k_yz: 0.6
+    k_zz: 1.0
+    axial_resistance:
+      value: 5293
+      unit: kN
+    moment_resistance_y:
+      value: 663.5
+      unit: kN*m
+    chi_y: 0.9
+    chi_z: 0.65
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.81063
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization_y:
+        value: 0.748894
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization_z:
+        value: 0.81063
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4105-V3
+  title: γ_M1 = 1.1 and a larger axial force, check fails
+  kind: hand_calculation
+  source: '(6.62): 2800 x 1.1/(0.65 x 5293) + 0.60 x 200 x 1.1/(0.85 x 663.5) = 0.8952 + 0.2341 = 1.129.'
+  inputs:
+    design_axial:
+      value: 2800
+      unit: kN
+    design_moment_y:
+      value: 200
+      unit: kN*m
+    k_yy: 0.95
+    k_zy: 0.6
+    chi_lt: 0.85
+    gamma_m1: 1.1
+    axial_resistance:
+      value: 5293
+      unit: kN
+    moment_resistance_y:
+      value: 663.5
+      unit: kN*m
+    chi_y: 0.9
+    chi_z: 0.65
+  expect:
+    warnings:
+    - stability_exceeded
+    results:
+      utilization:
+        value: 1.12928
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization_y:
+        value: 1.01714
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization_z:
+        value: 1.12928
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4105-B1
+  title: 'No moment: the two flexural buckling checks'
+  kind: boundary
+  source: 'With M = 0 the formulae reduce to N_Ed/(χ·N_Rk): 0.3149 about y-y and 0.4360 about z-z.'
+  inputs:
+    design_axial:
+      value: 1500
+      unit: kN
+    design_moment_y:
+      value: 0
+      unit: kN*m
+    k_yy: 0.95
+    k_zy: 0.6
+    axial_resistance:
+      value: 5293
+      unit: kN
+    moment_resistance_y:
+      value: 663.5
+      unit: kN*m
+    chi_y: 0.9
+    chi_z: 0.65
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.435989
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization_y:
+        value: 0.314881
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization_z:
+        value: 0.435989
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4105-R1
+  title: Minor-axis moment without its resistance
+  kind: reject
+  inputs:
+    design_axial:
+      value: 1500
+      unit: kN
+    design_moment_y:
+      value: 200
+      unit: kN*m
+    k_yy: 0.95
+    k_zy: 0.6
+    design_moment_z:
+      value: 50
+      unit: kN*m
+    axial_resistance:
+      value: 5293
+      unit: kN
+    moment_resistance_y:
+      value: 663.5
+      unit: kN*m
+    chi_y: 0.9
+    chi_z: 0.65
+  expect_error: missing_input

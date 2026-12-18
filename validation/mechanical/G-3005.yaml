@@ -1,0 +1,220 @@
+calculation: mechanical/G-3005
+cases:
+- id: G-3005-P1
+  title: W18x50 in ASTM A992 about its minor axis, LRFD
+  kind: published
+  source: 'AISC Manual table 3-4 lists φ_b M_py = 62.3 kip-ft for W18x50 (quoted from memory, not re-read). By hand:
+    M_p = 50 x 16.6 = 830 kip-in = 69.2 kip-ft (1.6·F_y·S_y = 856 kip-in does not govern); b_f/2t_f = 6.57 is below
+    λ_pf = 0.38 x sqrt(29,000/50) = 9.15; 0.90 x 69.2 = 62.3 kip-ft.'
+  inputs:
+    flange_slenderness: 6.57
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus_y:
+      value: 16.6
+      unit: in**3
+    section_modulus_y:
+      value: 10.7
+      unit: in**3
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 93.7774
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 93.7774
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 9.15161
+        unit: '1'
+        rel_tol: 1.0e-05
+      noncompact_limit:
+        value: 24.0832
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 62.3
+        unit: kip*ft
+        rel_tol: 0.002
+- id: G-3005-V1
+  title: The same shape, ASD
+  kind: hand_calculation
+  source: 69.17/1.67 = 41.4 kip-ft.
+  inputs:
+    flange_slenderness: 6.57
+    design_basis: ASD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus_y:
+      value: 16.6
+      unit: in**3
+    section_modulus_y:
+      value: 10.7
+      unit: in**3
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 93.7774
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 93.7774
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 9.15161
+        unit: '1'
+        rel_tol: 1.0e-05
+      noncompact_limit:
+        value: 24.0832
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 41.4
+        unit: kip*ft
+        rel_tol: 0.002
+- id: G-3005-V2
+  title: Noncompact flange, b/t_f = 15
+  kind: hand_calculation
+  source: λ_pf = 9.152, λ_rf = 24.08. M_p = 830 kip-in; 0.7·F_y·S_y = 374.5 kip-in. M_n = 830 - (830 - 374.5) x
+    (15 - 9.152)/(24.08 - 9.152) = 651.6 kip-in = 54.3 kip-ft; φ_b M_n = 48.9 kip-ft.
+  inputs:
+    flange_slenderness: 15.0
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus_y:
+      value: 16.6
+      unit: in**3
+    section_modulus_y:
+      value: 10.7
+      unit: in**3
+  expect:
+    warnings:
+    - noncompact_flange
+    results:
+      nominal_strength:
+        value: 73.6198
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 93.7774
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 9.15161
+        unit: '1'
+        rel_tol: 1.0e-05
+      noncompact_limit:
+        value: 24.0832
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 48.9
+        unit: kip*ft
+        rel_tol: 0.002
+- id: G-3005-V3
+  title: Slender flange, b/t_f = 30
+  kind: hand_calculation
+  source: F_cr = 0.69 x 29,000/30² = 22.23 ksi; M_n = 22.23 x 10.7 = 237.9 kip-in = 19.8 kip-ft; φ_b M_n = 17.8
+    kip-ft.
+  inputs:
+    flange_slenderness: 30.0
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus_y:
+      value: 16.6
+      unit: in**3
+    section_modulus_y:
+      value: 10.7
+      unit: in**3
+  expect:
+    warnings:
+    - slender_flange
+    results:
+      nominal_strength:
+        value: 26.8787
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 93.7774
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 9.15161
+        unit: '1'
+        rel_tol: 1.0e-05
+      noncompact_limit:
+        value: 24.0832
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 17.8
+        unit: kip*ft
+        rel_tol: 0.003
+- id: G-3005-B1
+  title: 'Shape factor above 1.6: the 1.6·F_y·S_y cap governs'
+  kind: boundary
+  source: 'Z_y = 20, S_y = 10.7 in³: F_y·Z_y = 1000 kip-in but 1.6 x 50 x 10.7 = 856 kip-in governs; φ_b M_n = 0.9
+    x 856/12 = 64.2 kip-ft.'
+  inputs:
+    flange_slenderness: 6.57
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus_y:
+      value: 20.0
+      unit: in**3
+    section_modulus_y:
+      value: 10.7
+      unit: in**3
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 96.715
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 96.715
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compact_limit:
+        value: 9.15161
+        unit: '1'
+        rel_tol: 1.0e-05
+      noncompact_limit:
+        value: 24.0832
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 64.2
+        unit: kip*ft
+        rel_tol: 0.001
+- id: G-3005-R1
+  title: Unknown design basis
+  kind: reject
+  inputs:
+    flange_slenderness: 6.57
+    design_basis: LSD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus_y:
+      value: 16.6
+      unit: in**3
+    section_modulus_y:
+      value: 10.7
+      unit: in**3
+  expect_error: invalid_value

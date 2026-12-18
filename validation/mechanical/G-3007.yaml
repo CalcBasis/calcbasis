@@ -1,0 +1,183 @@
+calculation: mechanical/G-3007
+cases:
+- id: G-3007-V1
+  title: HSS 219.1 x 8.0 in 355 MPa steel, compact
+  kind: hand_calculation
+  source: D/t = 27.39, below 0.07 x 199,948/355 = 39.4. Z = (219.1³ - 203.1³)/6 = 356,700 mm³; M_p = 355 x 356,700
+    = 126.6 kN·m; φ_b M_n = 114.0 kN·m.
+  inputs:
+    yield_strength:
+      value: 355
+      unit: MPa
+    outside_diameter:
+      value: 219.1
+      unit: mm
+    wall_thickness:
+      value: 8.0
+      unit: mm
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 113.958
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 126.62
+        unit: kN*m
+        rel_tol: 1.0e-05
+      diameter_ratio:
+        value: 27.3875
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_modulus:
+        value: 356676.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 270163.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+- id: G-3007-V2
+  title: Thin-walled tube 508 x 6.0, noncompact
+  kind: hand_calculation
+  source: D/t = 84.67, between 39.4 and 0.31 x 199,948/355 = 174.6. S = π x (508⁴ - 496⁴)/(32 x 508) = 1.173e6 mm³.
+    M_n = (0.021 x 199,948/84.67 + 355) x 1.173e6 = (49.59 + 355) x 1.1737e6 = 474.9 kN·m.
+  inputs:
+    yield_strength:
+      value: 355
+      unit: MPa
+    outside_diameter:
+      value: 508
+      unit: mm
+    wall_thickness:
+      value: 6.0
+      unit: mm
+    design_basis: LRFD
+  expect:
+    warnings:
+    - noncompact_wall
+    results:
+      available_strength:
+        value: 427.378
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 474.864
+        unit: kN*m
+        rel_tol: 1.0e-05
+      diameter_ratio:
+        value: 84.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_modulus:
+        value: 1512100.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 1173680.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+- id: G-3007-V3
+  title: Very thin tube 1000 x 5.0, slender, ASD
+  kind: hand_calculation
+  source: D/t = 200, above 174.6 and below 0.45 x 199,948/355 = 253.5. F_cr = 0.33 x 199,948/200 = 329.9 MPa. S
+    = 3.868e6 mm³; M_n = 1276 kN·m; M_n/1.67 = 764 kN·m.
+  inputs:
+    yield_strength:
+      value: 355
+      unit: MPa
+    outside_diameter:
+      value: 1000
+      unit: mm
+    wall_thickness:
+      value: 5.0
+      unit: mm
+    design_basis: ASD
+  expect:
+    warnings:
+    - slender_wall
+    results:
+      available_strength:
+        value: 764.231
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1276.27
+        unit: kN*m
+        rel_tol: 1.0e-05
+      diameter_ratio:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_modulus:
+        value: 4950170.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 3868480.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+- id: G-3007-B1
+  title: Required moment just below the available strength
+  kind: boundary
+  source: For the 219.1 x 8.0 tube the available strength is 113.96 kN·m; a required moment of 113.9 kN·m gives
+    a utilization of 0.999.
+  inputs:
+    yield_strength:
+      value: 355
+      unit: MPa
+    outside_diameter:
+      value: 219.1
+      unit: mm
+    wall_thickness:
+      value: 8.0
+      unit: mm
+    design_basis: LRFD
+    required_strength:
+      value: 113.9
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 113.958
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 126.62
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.99949
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_ratio:
+        value: 27.3875
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_modulus:
+        value: 356676.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 270163.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+- id: G-3007-R1
+  title: D/t above 0.45·E/F_y
+  kind: reject
+  source: D/t = 300 is above 253.5.
+  inputs:
+    yield_strength:
+      value: 355
+      unit: MPa
+    outside_diameter:
+      value: 1500
+      unit: mm
+    wall_thickness:
+      value: 5.0
+      unit: mm
+    design_basis: LRFD
+  expect_error: out_of_scope

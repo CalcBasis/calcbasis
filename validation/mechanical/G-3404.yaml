@@ -1,0 +1,200 @@
+calculation: mechanical/G-3404
+cases:
+- id: G-3404-V1
+  title: HSS 8x4x1/4 in 50 ksi steel sheared along its 8 in depth, LRFD
+  kind: hand_calculation
+  source: t = 0.233 in. h = 8 - 3 x 0.233 = 7.301 in; h/t = 31.3, below 1.10 x sqrt(5 x 29,000/50) = 59.2, so C_v2
+    = 1.0. A_w = 2 x 7.301 x 0.233 = 3.402 in². V_n = 0.6 x 50 x 3.402 = 102.1 kips; φ_v V_n = 91.9 kips.
+  inputs:
+    shape: rectangular
+    yield_strength:
+      value: 50
+      unit: ksi
+    wall_thickness:
+      value: 0.233
+      unit: in
+    depth:
+      value: 8
+      unit: in
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 454.021
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 2195.01
+        unit: mm**2
+        rel_tol: 1.0e-05
+      cv2:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 91.9
+        unit: kip
+        rel_tol: 0.001
+- id: G-3404-V2
+  title: Thin box web, h/t = 97
+  kind: hand_calculation
+  source: 'H = 1000 mm, t = 10 mm: h = 970 mm, h/t = 97. With F_y = 345 MPa: sqrt(5 x 199,948/345) = 53.83; 1.37
+    x 53.83 = 73.7 < 97, so C_v2 = 1.51 x 5 x 199,948/(97² x 345) = 0.465. V_n = 0.6 x 345 x 2 x 970 x 10 x 0.465
+    = 1868 kN.'
+  inputs:
+    shape: rectangular
+    yield_strength:
+      value: 345
+      unit: MPa
+    wall_thickness:
+      value: 10
+      unit: mm
+    depth:
+      value: 1000
+      unit: mm
+    design_basis: LRFD
+  expect:
+    warnings:
+    - web_shear_buckling
+    results:
+      available_strength:
+        value: 1680.8
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1867.56
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 19400.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      cv2:
+        value: 0.465052
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3404-V3
+  title: Round HSS 219.1 x 8.0, yielding governs
+  kind: hand_calculation
+  source: 'D/t = 27.39: 0.78 x 199,948/27.39^1.5 = 1088 MPa, capped at 0.6 x 355 = 213 MPa. A_g = π x (219.1² -
+    203.1²)/4 = 5306 mm². V_n = 213 x 5306/2 = 565.1 kN; φ_v V_n = 508.6 kN.'
+  inputs:
+    shape: round
+    yield_strength:
+      value: 355
+      unit: MPa
+    wall_thickness:
+      value: 8.0
+      unit: mm
+    outside_diameter:
+      value: 219.1
+      unit: mm
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 508.534
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 565.038
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 2652.76
+        unit: mm**2
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 213.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-3404-V4
+  title: Thin round tube 1000 x 5.0 with L_v = 3 m
+  kind: hand_calculation
+  source: 'D/t = 200. 0.78 x 199,948/200^1.5 = 55.1 MPa; 1.60 x 199,948/(sqrt(3) x 200^1.25) = 245.6 MPa, capped
+    at 213 MPa: yielding governs with the length given.'
+  inputs:
+    shape: round
+    yield_strength:
+      value: 355
+      unit: MPa
+    wall_thickness:
+      value: 5.0
+      unit: mm
+    outside_diameter:
+      value: 1000
+      unit: mm
+    shear_length:
+      value: 3000
+      unit: mm
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 1498.08
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1664.53
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 7814.71
+        unit: mm**2
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 213.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-3404-B1
+  title: The same thin tube without L_v
+  kind: boundary
+  source: 'Only the length-independent stress is used: F_cr = 55.1 MPa. A_g/2 = 7815 mm²; V_n = 430.9 kN.'
+  inputs:
+    shape: round
+    yield_strength:
+      value: 355
+      unit: MPa
+    wall_thickness:
+      value: 5.0
+      unit: mm
+    outside_diameter:
+      value: 1000
+      unit: mm
+    design_basis: LRFD
+  expect:
+    warnings:
+    - wall_shear_buckling
+    results:
+      available_strength:
+        value: 387.813
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 430.903
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 7814.71
+        unit: mm**2
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 55.14
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-3404-R1
+  title: Rectangular section without its depth
+  kind: reject
+  inputs:
+    shape: rectangular
+    yield_strength:
+      value: 50
+      unit: ksi
+    wall_thickness:
+      value: 0.233
+      unit: in
+    design_basis: LRFD
+  expect_error: missing_input
