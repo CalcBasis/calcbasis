@@ -814,6 +814,23 @@ VESSEL_SYMBOLS = {
     "k_C": r"k_C",
     "k_t": r"k_t",
     "p/p_max": r"p/p_{max}",
+    "P_T2": r"P_{T2}",
+    "P_c1,ext": r"P_{c1,ext}",
+    "P_c1,int": r"P_{c1,int}",
+    "P_c1,T": r"P_{c1,T}",
+    "P_c2": r"P_{c2}",
+    "P_c1": r"P_{c1}",
+    "t_rj": r"t_{rj}",
+    "t_rc": r"t_{rc}",
+    "t_rc/t_c": r"t_{rc}/t_c",
+    "j_max": r"j_{max}",
+    "r_min": r"r_{min}",
+    "Y_min": r"Y_{min}",
+    "p_c2": r"p_{c2}",
+    "p_c1": r"p_{c1}",
+    "[σ]_j^t": r"[\sigma]_j^t",
+    "t_sc": r"t_{sc}",
+    "L_1/L_2": r"L_1/L_2",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1865,6 +1882,58 @@ VESSELS = {
         "formulas_latex": [
             r"t_r = p\,\sqrt{\dfrac{P}{S\,C}}",
             r"P_{max} = \dfrac{t^2\,S\,C}{p^2},\quad p_{max} = t\,\sqrt{\dfrac{S\,C}{P}}",
+        ],
+    },
+    "mechanical/V-2501": {
+        "group": "vessel-shells",
+        "slug": "v-2501-gb-jacket-pressures",
+        "guidance": (
+            "Use this at the start of a jacketed vessel design to GB/T 150.3: from the design pressures of "
+            "the inner vessel and the jacket, vacuum included, it gives the pressures to design the jacket, "
+            "the inner vessel and the wall shared by both chambers for, including the external pressure of "
+            "the jacket test."
+        ),
+        "formulas_latex": [
+            r"P_1 \ge 0,\ P_2 \ge 0:\quad P_{c1,int} = P_1,\quad P_{c1,ext} = P_2",
+            r"P_1 < 0,\ P_2 \ge 0:\quad P_{c1,ext} = P_2 - P_1",
+            r"P_1 \ge 0,\ P_2 < 0:\quad P_{c1,int} = P_1 - P_2",
+            r"P_1 < 0,\ P_2 < 0:\quad P_{c1,int} = -P_2,\quad P_{c1,ext} = -P_1",
+            r"P_{c1,T} = P_{T2};\quad P_{c2} = P_2;\quad P_{c1} = P_1\ \text{(parts outside the jacket)}",
+        ],
+    },
+    "mechanical/V-2502": {
+        "group": "vessel-shells",
+        "slug": "v-2502-gb-jacket-closure",
+        "guidance": (
+            "Use this to size the closure that seals a full jacket to the inner vessel under GB/T 150.3 annex "
+            "G: it gives the required closure thickness for a radiused, knuckle or flat ring closure and, for "
+            "a ring closure, the largest jacket space the inner shell allows."
+        ),
+        "formulas_latex": [
+            r"\text{radiused:}\quad t_{rc} = t_{rj}\ (\le 16\ \mathrm{mm});\quad r \ge 3t_c;\quad Y \ge "
+            r"0.7t_c\ \text{(type 1)},\ 0.83t_c\ \text{(types 2, 4)}",
+            r"\text{knuckle:}\quad t_{rc} = \max\left(t_{rj},\ "
+            r"0.707\,j\sqrt{\dfrac{P_2}{\varphi[\sigma]_c^t}}\right);\quad r \ge 3t_c",
+            r"\text{ring, type 1:}\quad t_{rc} = \max\left(2t_{rj},\ "
+            r"0.707\,j\sqrt{\dfrac{P_2}{\varphi[\sigma]_c^t}}\right)",
+            r"\text{ring, types 2 to 5:}\quad t_{rc} = 1.414\sqrt{\dfrac{P_2 "
+            r"R_s\,j}{\varphi[\sigma]_c^t}};\quad j_{max} = \dfrac{2[\sigma]_c^t\,t_s^2}{P_2 R_j} - \dfrac{t_s"
+            r" + t_j}{2}",
+        ],
+    },
+    "mechanical/V-2505": {
+        "group": "vessel-shells",
+        "slug": "v-2505-gb-honeycomb-jacket",
+        "guidance": (
+            "Use this for a honeycomb jacket tied to the vessel by short stay tubes under GB/T 150.3 annex "
+            "G.5: from the tube pitch and diameter it gives the required thickness of the inner shell and of "
+            "the jacket plate in the stayed zone and checks the pitch limits."
+        ),
+        "formulas_latex": [
+            r"L = \max(L_1,\ L_2,\ L_3)",
+            r"K_1 = \dfrac{\pi}{2}\left[1 + 1.3\,\dfrac{1.8 + 2.3\,d_o/L}{\ln(L/d_o)}\right]",
+            r"t_{sc} = L\sqrt{\dfrac{p_{c2}}{[\sigma]^t K_1} + \left(\dfrac{p_{c1} D_i}{2[\sigma]^t L}\right)^2}",
+            r"\delta_p = L\sqrt{\dfrac{p_{c2}}{[\sigma]_j^t\,K}},\quad K = 2.2",
         ],
     },
     "mechanical/V-2508": {

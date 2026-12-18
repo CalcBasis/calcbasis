@@ -1,0 +1,176 @@
+calculation: mechanical/V-2502
+cases:
+  - id: V-2502-V1
+    title: Radiused closure on a type 1 jacket
+    kind: hand_calculation
+    source: >-
+      The closure needs the required thickness of the jacket shell, 8 mm; with a 10 mm closure the ratio is 0.8. Corner radius at least 3 x 10 = 30 mm, weld throat at least 0.7 x 10 = 7 mm.
+    inputs:
+      closure_type: radiused
+      jacket_type: "1"
+      jacket_pressure: {value: 0.6, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: 0.85
+      jacket_required_thickness: {value: 8, unit: mm}
+      closure_thickness: {value: 10, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_closure_thickness: {value: 8.0, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.8, unit: "1", rel_tol: 1.0e-6}
+        minimum_corner_radius: {value: 30.0, unit: mm, rel_tol: 1.0e-6}
+        minimum_weld_throat: {value: 7.0, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2502-V2
+    title: Radiused closure on a type 2 jacket
+    kind: hand_calculation
+    source: >-
+      As the first case, but for types 2 and 4 the weld throat is at least 0.83 x 10 = 8.3 mm.
+    inputs:
+      closure_type: radiused
+      jacket_type: "2"
+      jacket_pressure: {value: 0.6, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: 0.85
+      jacket_required_thickness: {value: 8, unit: mm}
+      closure_thickness: {value: 10, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_closure_thickness: {value: 8.0, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.8, unit: "1", rel_tol: 1.0e-6}
+        minimum_corner_radius: {value: 30.0, unit: mm, rel_tol: 1.0e-6}
+        minimum_weld_throat: {value: 8.3, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2502-V3
+    title: Knuckle closure governed by the jacket shell thickness
+    kind: hand_calculation
+    source: >-
+      0.707 x 50 x sqrt(0.6/(0.85 x 137)) = 2.5374 mm, below the 4 mm the jacket shell needs, so t_rc = 4 mm.
+    inputs:
+      closure_type: knuckle
+      jacket_type: "3"
+      jacket_pressure: {value: 0.6, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: 0.85
+      jacket_space: {value: 50, unit: mm}
+      jacket_required_thickness: {value: 4, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_closure_thickness: {value: 4.0, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2502-V4
+    title: Knuckle closure governed by the jacket space
+    kind: hand_calculation
+    source: >-
+      0.707 x 100 x sqrt(1.0/(0.85 x 137)) = 6.5516 mm, above 4 mm. With an 8 mm closure the ratio is 0.8190 and the corner radius at least 24 mm.
+    inputs:
+      closure_type: knuckle
+      jacket_type: "3"
+      jacket_pressure: {value: 1.0, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: 0.85
+      jacket_space: {value: 100, unit: mm}
+      jacket_required_thickness: {value: 4, unit: mm}
+      closure_thickness: {value: 8, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_closure_thickness: {value: 6.551634593, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 0.8189543242, unit: "1", rel_tol: 1.0e-6}
+        minimum_corner_radius: {value: 24.0, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2502-V5
+    title: Ring closure on a type 1 jacket
+    kind: hand_calculation
+    source: >-
+      Twice the required jacket thickness, 8 mm, against 0.707 x 50 x sqrt(0.6/116.45) = 2.5374 mm: t_rc = 8 mm.
+    inputs:
+      closure_type: ring
+      jacket_type: "1"
+      jacket_pressure: {value: 0.6, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: 0.85
+      jacket_space: {value: 50, unit: mm}
+      jacket_required_thickness: {value: 4, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_closure_thickness: {value: 8.0, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2502-V6
+    title: Ring closure on a type 2 jacket with too wide a jacket space
+    kind: hand_calculation
+    source: >-
+      t_rc = 1.414 x sqrt(0.6 x 808 x 50/(0.85 x 137)) = 20.4007 mm. Jacket radius 808 + 50 = 858 mm: j_max = 2 x 137 x 8^2/(0.6 x 858) - (8 + 6)/2 = 27.0637 mm, below the 50 mm space, which is flagged.
+    inputs:
+      closure_type: ring
+      jacket_type: "2"
+      jacket_pressure: {value: 0.6, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: 0.85
+      jacket_space: {value: 50, unit: mm}
+      inner_outside_radius: {value: 808, unit: mm}
+      inner_shell_thickness: {value: 8, unit: mm}
+      jacket_shell_thickness: {value: 6, unit: mm}
+    expect:
+      warnings: [jacket_space_above_limit]
+      results:
+        required_closure_thickness: {value: 20.40074234, unit: mm, rel_tol: 1.0e-6}
+        allowable_jacket_space: {value: 27.06371406, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2502-V7
+    title: The same with a 12 mm inner shell and an 18 mm closure
+    kind: hand_calculation
+    source: >-
+      j_max = 2 x 137 x 12^2/(0.6 x 858) - 9 = 67.6434 mm, above 50 mm. The closure needs 20.4007 mm, more than the 18 mm provided: ratio 1.1334, which is flagged.
+    inputs:
+      closure_type: ring
+      jacket_type: "2"
+      jacket_pressure: {value: 0.6, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: 0.85
+      jacket_space: {value: 50, unit: mm}
+      inner_outside_radius: {value: 808, unit: mm}
+      inner_shell_thickness: {value: 12, unit: mm}
+      jacket_shell_thickness: {value: 6, unit: mm}
+      closure_thickness: {value: 18, unit: mm}
+    expect:
+      warnings: [closure_too_thin]
+      results:
+        required_closure_thickness: {value: 20.40074234, unit: mm, rel_tol: 1.0e-6}
+        thickness_ratio: {value: 1.133374574, unit: "1", rel_tol: 1.0e-6}
+        allowable_jacket_space: {value: 67.64335664, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2502-B1
+    title: Radiused closure at the 16 mm limit
+    kind: boundary
+    source: >-
+      A required jacket thickness of exactly 16 mm is still within the limit of the radiused closure: t_rc = 16 mm.
+    inputs:
+      closure_type: radiused
+      jacket_type: "4"
+      jacket_pressure: {value: 0.6, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: 0.85
+      jacket_required_thickness: {value: 16, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        required_closure_thickness: {value: 16.0, unit: mm, rel_tol: 1.0e-6}
+  - id: V-2502-R1
+    title: Radiused closure above 16 mm is refused
+    kind: reject
+    inputs:
+      closure_type: radiused
+      jacket_type: "4"
+      jacket_pressure: {value: 0.6, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: 0.85
+      jacket_required_thickness: {value: 17, unit: mm}
+    expect_error: out_of_scope
+  - id: V-2502-R2
+    title: Radiused closure on a type 3 jacket is refused
+    kind: reject
+    inputs:
+      closure_type: radiused
+      jacket_type: "3"
+      jacket_pressure: {value: 0.6, unit: MPa}
+      allowable_stress: {value: 137, unit: MPa}
+      joint_efficiency: 0.85
+      jacket_required_thickness: {value: 16, unit: mm}
+    expect_error: out_of_scope
