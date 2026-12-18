@@ -16,8 +16,8 @@ EN_1993 = Source(
     section="5.3.2(3), (4), (7) (2005 edition)",
     note="φ = φ_0·α_h·α_m with φ_0 = 1/200, α_h = 2/√h limited to 2/3 ≤ α_h ≤ 1.0 (h in metres) and "
     "α_m = √(0.5·(1 + 1/m)). The imperfection may be replaced by equivalent horizontal forces φ·N_Ed. For "
-    "building frames it may be disregarded where H_Ed ≥ 0.15·V_Ed. Method cited; text not reproduced. Written "
-    "from memory of the 2005 edition.",
+    "building frames it may be disregarded where H_Ed ≥ 0.15·V_Ed. Method cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

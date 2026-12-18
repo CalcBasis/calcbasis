@@ -12,7 +12,8 @@ EN_1993 = Source(
     license_status="method_cited",
     section="6.2.4 (2005 edition)",
     note="N_c,Rd = A·f_y/γ_M0 for class 1, 2 and 3 cross-sections and A_eff·f_y/γ_M0 for class 4. Method "
-    "cited; text not reproduced. Written from memory of the 2005 edition.",
+    "cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

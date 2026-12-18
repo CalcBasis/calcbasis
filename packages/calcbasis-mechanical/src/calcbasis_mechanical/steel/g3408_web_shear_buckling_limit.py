@@ -16,7 +16,8 @@ EN_1993 = Source(
     section="6.2.6(6)",
     note="Webs without intermediate stiffeners need a shear buckling check to EN 1993-1-5 when h_w/t_w > 72·ε/η, "
     "ε = √(235/f_y). η = 1.2 is recommended for grades up to S460 and 1.0 above; the national annex may fix "
-    "another value. Method cited; text not reproduced. Written from memory.",
+    "another value. Method cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 AISC_G2 = Source(
     title="ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G2.1",

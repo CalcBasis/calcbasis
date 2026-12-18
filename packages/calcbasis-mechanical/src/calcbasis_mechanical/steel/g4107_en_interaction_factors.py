@@ -14,7 +14,8 @@ EN_1993 = Source(
     section="Annex B, tables B.1 and B.2",
     note="Interaction factors k_yy, k_yz, k_zy and k_zz of method 2 for members not susceptible (table B.1) and "
     "susceptible (table B.2) to torsional deformations, for plastic (class 1 and 2) and elastic (class 3 and 4) "
-    "cross-section properties. Method cited; text not reproduced. Written from memory.",
+    "cross-section properties. Method cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

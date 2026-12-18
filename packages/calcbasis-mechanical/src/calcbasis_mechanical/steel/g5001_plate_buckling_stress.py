@@ -22,9 +22,9 @@ GRADIENT = Source(
     title="EN 1993-1-5:2006 Table 4.1, buckling factor of internal compression elements under a stress gradient",
     publisher="CEN",
     license_status="cited_only",
-    note="The expressions for k_σ as a function of the stress ratio ψ are quoted from memory and have not "
-    "been checked against the text of the standard. Their end values, 4.0 for uniform compression and "
-    "23.9 for pure bending, agree with plate theory.",
+    note="The expressions for k_σ as a function of the stress ratio ψ, valid for 1 ≥ ψ ≥ −3. Checked against the "
+    "text of EN 1993-1-5:2006 (BS EN copy with the corrigendum) on 2026-12-18. Their end values, 4.0 for uniform "
+    "compression and 23.9 for pure bending, agree with plate theory.",
 )
 
 LONG_PLATE = {

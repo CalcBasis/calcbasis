@@ -29,7 +29,7 @@ AISC_COMMENTARY = Source(
     publisher="AISC",
     license_status="method_cited",
     note="Recommended design values where ideal conditions are approximated (0.65, 0.80, 1.2, 1.0, 2.1, 2.0), "
-    "after the Structural Stability Research Council. Recalled from memory, not compared with the text.",
+    "after the Structural Stability Research Council. Checked against table C-A-7.1 of ANSI/AISC 360-16 on 2026-12-18.",
 )
 
 

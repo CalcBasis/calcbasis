@@ -16,7 +16,8 @@ EN_1993 = Source(
     section="6.3.2.1 and 6.3.2.2, tables 6.3 and 6.4 (2005 edition)",
     note="M_b,Rd = χ_LT·W_y·f_y/γ_M1 with χ_LT from the slenderness λ̄_LT = √(W_y·f_y/M_cr) and the imperfection "
     "factor of the lateral-torsional buckling curve (a 0.21, b 0.34, c 0.49, d 0.76). Method cited; text not "
-    "reproduced. Written from memory of the 2005 edition; the 2022 edition uses a different formulation.",
+    "reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18; the 2022 edition uses a different formulation.",
 )
 
 

@@ -11,7 +11,8 @@ EN_1993 = Source(
     publisher="CEN",
     license_status="method_cited",
     section="6.2.8 (2005 edition)",
-    note="When V_Ed exceeds half of V_pl,Rd the yield strength of the shear area is reduced by (1 − ρ), ρ = (2·V_Ed/V_pl,Rd − 1)²; for I sections with equal flanges bent about the major axis M_y,V,Rd = (W_pl,y − ρ·A_w²/(4·t_w))·f_y/γ_M0, not more than M_y,c,Rd, with A_w = h_w·t_w. Method cited; text not reproduced. Written from memory of the 2005 edition.",
+    note="When V_Ed exceeds half of V_pl,Rd the yield strength of the shear area is reduced by (1 − ρ), ρ = (2·V_Ed/V_pl,Rd − 1)²; for I sections with equal flanges bent about the major axis M_y,V,Rd = (W_pl,y − ρ·A_w²/(4·t_w))·f_y/γ_M0, not more than M_y,c,Rd, with A_w = h_w·t_w. Method cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

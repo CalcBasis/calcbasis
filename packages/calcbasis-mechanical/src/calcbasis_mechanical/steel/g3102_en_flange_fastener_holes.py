@@ -13,7 +13,8 @@ EN_1993 = Source(
     license_status="method_cited",
     section="6.2.5(4)",
     note="Fastener holes in the tension flange may be ignored in the bending resistance when "
-    "A_f,net·0.9·f_u/γ_M2 ≥ A_f·f_y/γ_M0. Method cited; text not reproduced. Written from memory.",
+    "A_f,net·0.9·f_u/γ_M2 ≥ A_f·f_y/γ_M0. Method cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

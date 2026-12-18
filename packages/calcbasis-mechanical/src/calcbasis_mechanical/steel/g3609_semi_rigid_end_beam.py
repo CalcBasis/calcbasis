@@ -14,9 +14,10 @@ MECHANICS = Source(
     "Batho & Rowan beam-line concept; Chen & Lui, Stability Design of Steel Frames)",
     license_status="public_domain",
     note="With equal springs S at both ends, the end moment is the fixed-end moment times λ/(1 + λ), "
-    "λ = S·L/(2·E·I). EN 1993-1-8 5.2.2 classifies a joint as rigid when S ≥ k_b·E·I/L (k_b = 8 in braced "
-    "frames, 25 otherwise) and as nominally pinned when S ≤ 0.5·E·I/L; these limits are quoted from memory "
-    "and were not re-read against the standard.",
+    "λ = S·L/(2·E·I). EN 1993-1-8 figure 5.4 classifies a joint as rigid when S ≥ k_b·E·I/L (k_b = 8 where "
+    "the bracing reduces the horizontal displacement by at least 80 %, 25 for other frames with K_b/K_c ≥ 0.1) and "
+    "as nominally pinned when S ≤ 0.5·E·I/L; these limits were checked against the text of EN 1993-1-8:2005 (BS EN "
+    "copy) on 2026-12-18.",
 )
 
 
@@ -145,7 +146,6 @@ register(
             "Real connections are non-linear: use the secant stiffness at the expected moment, and check "
             "the end moment against the moment resistance of the connection.",
             "Unequal end stiffnesses, flexible columns and other load patterns are not covered.",
-            "The joint classification limits in the source note are quoted from memory.",
         ),
         sources=(MECHANICS,),
         related=("mechanical/G-3601", "mechanical/G-3603", "mechanical/G-3608"),

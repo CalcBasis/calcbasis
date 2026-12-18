@@ -16,7 +16,8 @@ EN_1993 = Source(
     section="6.2.6(4), 6.2.6(5)",
     note="Elastic verification at a point of the cross-section: τ_Ed/(f_y/(√3·γ_M0)) ≤ 1.0 with τ_Ed = "
     "V_Ed·S/(I·t). For I- and H-sections with A_f/A_w ≥ 0.6 the web stress may be taken as V_Ed/A_w. Method "
-    "cited; text not reproduced. Written from memory.",
+    "cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

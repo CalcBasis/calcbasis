@@ -16,7 +16,8 @@ EN_1993 = Source(
     "strength of the shear area reduced to (1 − ρ)·f_y, ρ = (2·V_Ed/V_pl,Rd − 1)². The clause does not give "
     "closed formulae; here the axial resistance is taken as (A − ρ·A_v)·f_y/γ_M0, the moment resistance of an "
     "I section as in 6.2.8, and the two are combined by the linear sum of 6.2.1(7), which is on the safe side. "
-    "Method cited; text not reproduced. Written from memory of the 2005 edition.",
+    "Method cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

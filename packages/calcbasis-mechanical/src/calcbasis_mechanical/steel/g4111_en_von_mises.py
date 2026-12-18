@@ -13,7 +13,8 @@ EN_1993 = Source(
     publisher="CEN",
     license_status="method_cited",
     section="6.2.1(5) (2005 edition)",
-    note="Elastic verification at the critical point of the cross-section: (σ_x/f_yd)² + (σ_z/f_yd)² − (σ_x/f_yd)·(σ_z/f_yd) + 3·(τ/f_yd)² ≤ 1 with f_yd = f_y/γ_M0. Method cited; text not reproduced. Written from memory of the 2005 edition.",
+    note="Elastic verification at the critical point of the cross-section: (σ_x/f_yd)² + (σ_z/f_yd)² − (σ_x/f_yd)·(σ_z/f_yd) + 3·(τ/f_yd)² ≤ 1 with f_yd = f_y/γ_M0. Method cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 
