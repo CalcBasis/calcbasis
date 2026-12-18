@@ -68,13 +68,14 @@ One data point per tool call goes to Workers Analytics Engine (`workers/gateway/
 | `blob17` | MCP protocol revision of the request |
 | `blob18` | version of the caller's program, from the User-Agent |
 | `blob19` | category of a problem report |
+| `blob20` | `tester` for a call that carried the owner's test key (`TESTER_KEY`), otherwise empty |
 | `double1` | duration in ms |
 | `double2` | number of results returned, for `search_calculations`; otherwise -1 |
 | `double3`, `double4` | `strong_matches` and `total_matches` of a search |
 | `double5` | `offset` of a search (0 is the first page) |
 | `double6` | number of defaults a successful run used |
 
-`blob8` to `blob19` and `double3` to `double6` were added in December 2026; data points written before
+`blob8` to `blob20` and `double3` to `double6` were added in December 2026; data points written before
 that have them empty.
 Text columns are empty and number columns -1 where they do not apply. The columns are defined in
 `workers/gateway/src/usage-fields.ts` and checked by `scripts/usage_test.mjs`.
@@ -113,14 +114,14 @@ FROM calcbasis_usage GROUP BY day ORDER BY day
 SELECT blob8 AS search, blob10 AS standard, blob11 AS first_results,
        SUM(_sample_interval) AS times, MIN(double3) AS strong_matches
 FROM calcbasis_usage
-WHERE blob1 = 'search_calculations' AND blob8 != '' AND blob5 != 'selftest'
+WHERE blob1 = 'search_calculations' AND blob8 != '' AND blob5 != 'selftest' AND blob20 = ''
   AND timestamp > NOW() - INTERVAL '7' DAY
 GROUP BY search, standard, first_results ORDER BY times DESC LIMIT 200
 
 -- Searches without a strong match: a missing calculation, keyword or synonym
 SELECT blob8 AS search, blob12 AS standards_not_found, SUM(_sample_interval) AS times
 FROM calcbasis_usage
-WHERE blob1 = 'search_calculations' AND blob5 != 'selftest' AND blob3 = 'ok'
+WHERE blob1 = 'search_calculations' AND blob5 != 'selftest' AND blob20 = '' AND blob3 = 'ok'
   AND (double3 = 0 OR blob12 != '') AND timestamp > NOW() - INTERVAL '30' DAY
 GROUP BY search, standards_not_found ORDER BY times DESC LIMIT 200
 

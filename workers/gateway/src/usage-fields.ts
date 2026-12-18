@@ -25,6 +25,7 @@
  *   blob16  unit conversion, "from>to"
  *   blob17  MCP protocol revision of the request
  *   blob18  client version       blob19  category of a problem report
+ *   blob20  "tester" for a call with the owner's test key, else ""
  *   double1 duration in ms       double2 number of search results returned
  *   double3 strong matches of a search        double4 all matches of a search
  *   double5 offset of a search (0 = first page)
@@ -52,6 +53,8 @@ export interface CallFacts {
 	durationMs: number;
 	/** Product name of the caller, already reduced by usage.ts ("claude-code", "selftest", "unknown"). */
 	client: string;
+	/** The call carried the owner's test key (limits.ts), so it is our own testing, not a visitor. */
+	ownTester?: boolean;
 	userAgent: string;
 	protocol: string;
 	country: unknown;
@@ -195,6 +198,7 @@ export function dataPoint(facts: CallFacts): DataPoint {
 			PROTOCOL.test(facts.protocol) ? facts.protocol : "",
 			facts.client === "selftest" ? "" : (facts.userAgent.match(CLIENT_VERSION)?.[1] ?? ""),
 			tool === "report_issue" && typeof asked.category === "string" && ERROR_CODE.test(asked.category) ? asked.category : "",
+			facts.ownTester ? "tester" : "",
 		],
 		doubles: [
 			facts.durationMs,

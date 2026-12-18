@@ -24,6 +24,7 @@ const base = {
 	environment: "production",
 };
 const B = { tool: 0, id: 1, outcome: 2, code: 3, client: 4, country: 5, env: 6, query: 7, group: 8, standard: 9, top: 10, notFound: 11, unknownId: 12, trouble: 13, warnings: 14, units: 15, protocol: 16, version: 17, category: 18 };
+B.tester = 19;
 const D = { ms: 0, results: 1, strong: 2, total: 3, offset: 4, defaults: 5 };
 
 // Search: the text, the filters and what came back.
@@ -40,7 +41,7 @@ const D = { ms: 0, results: 1, strong: 2, total: 3, offset: 4, defaults: 5 };
 			standards_not_found: ["ISO 99999"],
 		},
 	});
-	check(point.indexes[0] === "search_calculations" && point.blobs.length === 19 && point.doubles.length === 6, "a data point has 19 text and 6 number columns", point);
+	check(point.indexes[0] === "search_calculations" && point.blobs.length === 20 && point.doubles.length === 6, "a data point has 20 text and 6 number columns", point);
 	check(point.blobs[B.query] === "螺栓拧多大扭矩 M16 8.8", "search text is kept on one line", point.blobs[B.query]);
 	check(point.blobs[B.group] === "bolted-joints" && point.blobs[B.standard] === "VDI 2230", "search filters are kept");
 	check(point.blobs[B.top] === "mechanical/B-01,mechanical/B-02-long", "ids of the first results are kept", point.blobs[B.top]);
@@ -130,6 +131,8 @@ const D = { ms: 0, results: 1, strong: 2, total: 3, offset: 4, defaults: 5 };
 	const report = dataPoint({ ...base, tool: "report_issue", requestedId: "mechanical/B-01", asked: { category: "wrong_result" }, result: { status: "ok" } });
 	check(report.blobs[B.category] === "wrong_result", "report category is kept");
 	const self = dataPoint({ ...base, client: "selftest", userAgent: "node/22", protocol: "junk", country: "xx", tool: "ping", result: { status: "ok" } });
+	const own = dataPoint({ ...base, ownTester: true, tool: "ping", result: { status: "ok" } });
+	check(own.blobs[B.tester] === "tester" && self.blobs[B.tester] === "", "calls with the owner's test key are marked");
 	check(self.blobs[B.version] === "" && self.blobs[B.protocol] === "" && self.blobs[B.country] === "", "malformed protocol and country are dropped");
 }
 

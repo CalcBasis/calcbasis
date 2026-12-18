@@ -5,7 +5,7 @@
  *
  * What is NOT recorded: input values, results, report text, network addresses.
  */
-import { type LimitsEnv, selfTest } from "./limits";
+import { type LimitsEnv, selfTest, tester } from "./limits";
 import { type Asked, type CallResult, dataPoint } from "./usage-fields";
 
 interface AnalyticsDataset {
@@ -50,6 +50,7 @@ export function recordCall(
 				limited,
 				durationMs: Date.now() - startedAt,
 				client: clientOf(env, request),
+				ownTester: !selfTest(env, request) && tester(env, request),
 				userAgent: request.headers.get("user-agent") ?? "",
 				protocol: request.headers.get("mcp-protocol-version") ?? "",
 				country: (request as Request & { cf?: { country?: unknown } }).cf?.country,
