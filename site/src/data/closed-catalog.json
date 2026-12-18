@@ -14078,7 +14078,7 @@
             "hard_min_exclusive": true,
             "unit": "kg/m**3"
           },
-          "symbol_latex": "\\rho_{m}"
+          "symbol_latex": "\\rho_m"
         },
         {
           "name": "fill_density",
@@ -15546,7 +15546,7 @@
             "hard_max": 200.0,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{s}"
+          "symbol_latex": "\\delta_s"
         },
         {
           "name": "required_formed_thickness",
@@ -25686,7 +25686,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{t}"
+          "symbol_latex": "\\delta_t"
         },
         {
           "name": "tube_allowable_stress",
@@ -25784,7 +25784,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{s}"
+          "symbol_latex": "\\delta_s"
         },
         {
           "name": "shell_modulus",
@@ -26563,7 +26563,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{t}"
+          "symbol_latex": "\\delta_t"
         },
         {
           "name": "tube_length",
@@ -27242,7 +27242,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{s}"
+          "symbol_latex": "\\delta_s"
         },
         {
           "name": "shell_modulus",
@@ -27393,7 +27393,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{t}"
+          "symbol_latex": "\\delta_t"
         },
         {
           "name": "tube_length",
@@ -30145,7 +30145,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8309-gb-floating-head-cover",
       "guidance": "Use this to check the floating head cover of a floating-head heat exchanger to GB/T 151: it gives the head thickness under tube-side pressure, the bolt area, and the flange thickness needed at bolt-up, under tube-side pressure and under shell-side pressure, including the radial thrust of the spherical cap on the flange. Its bolt loads feed the hook ring calculation. It is part of the hosted service.",
-      "updated": "2026-12-18T19:11:27+00:00",
+      "updated": "2026-12-18T19:14:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30659,7 +30659,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8310-gb-hook-ring",
       "guidance": "Use this for the hook ring (split backing ring) behind the floating tubesheet to GB/T 151: it gives the calculation thickness of a type A or type B ring and, for type B, the shear check of the neck. Take the bolt loads from the floating head cover calculation. It is part of the hosted service.",
-      "updated": "2026-12-18T19:11:27+00:00",
+      "updated": "2026-12-18T19:14:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -30731,6 +30731,1026 @@
                 "value": 85.7590711,
                 "unit": "mm",
                 "rel_tol": 1e-07
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-8408",
+      "name": "Flow-induced vibration check of exchanger tubes by zone (GB/T 151)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Vibration check of a straight exchanger tube in one zone of the bundle to GB/T 151 annex C: the natural frequencies of the tube on its unequal spans, the damping, the vortex shedding and turbulent buffeting frequencies, the critical velocity of fluidelastic instability, the amplitudes against 2 % of the tube diameter and, for a gas, the acoustic resonance check.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tube_outside_diameter",
+          "description": "Outside diameter of the tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "tube_wall",
+          "description": "Wall thickness of the tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_t"
+        },
+        {
+          "name": "tube_pitch",
+          "description": "Centre distance of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "layout",
+          "description": "Tube layout by flow angle: triangular (30°), rotated square (45°), rotated triangular (60°) or square (90°).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "triangular_30",
+            "rotated_square_45",
+            "rotated_triangular_60",
+            "square_90"
+          ]
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the tube material at the metal temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "tube_material_density",
+          "description": "Density of the tube material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_m",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_m"
+        },
+        {
+          "name": "tube_fluid_density",
+          "description": "Density of the fluid inside the tube (0 for an empty tube).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_i",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_i"
+        },
+        {
+          "name": "shell_fluid",
+          "description": "Shell-side fluid: gas (or vapour) or liquid. Two-phase flow is not covered.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "gas",
+            "liquid"
+          ]
+        },
+        {
+          "name": "shell_fluid_density",
+          "description": "Density of the shell-side fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_o",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_o"
+        },
+        {
+          "name": "added_mass_coefficient",
+          "description": "Added mass coefficient C_M read from figure C-5 for the pitch ratio and layout.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_M",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{M}"
+        },
+        {
+          "name": "span_count",
+          "description": "Number of spans of the tube between the tubesheets (number of supports the tube passes plus 1).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "end_span_1",
+          "description": "Span next to the first tubesheet (the only span when there is one).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_{1}"
+        },
+        {
+          "name": "end_span_2",
+          "description": "Span next to the other tubesheet (two spans or more).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_{2}"
+        },
+        {
+          "name": "interior_span",
+          "description": "Span between supports inside the bundle (three spans or more).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "tube_ends",
+          "description": "Support of the tube at its two ends: fixed in both tubesheets, fixed at one end and simply supported at the other, or simply supported at both.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "fixed_fixed",
+            "fixed_pinned",
+            "pinned_pinned"
+          ],
+          "default": {
+            "value": "fixed_fixed",
+            "reason": "clause C.2.2 takes the tube as fixed in the tubesheets and simply supported at the baffles"
+          }
+        },
+        {
+          "name": "crossflow_velocity",
+          "description": "Crossflow velocity on the smallest free area between the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "zone",
+          "description": "Where the span is: at the bundle inlet, or away from it (sets the force coefficient of table C-6).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "inlet",
+            "interior"
+          ]
+        },
+        {
+          "name": "strouhal_number",
+          "description": "Strouhal number read from figure C-1 for the pitch ratio and flow angle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "St",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{St}"
+        },
+        {
+          "name": "log_decrement",
+          "description": "Logarithmic decrement of the tube (optional; computed by clause C.3 from the baffle thickness when left out).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "baffle_thickness",
+          "description": "Baffle thickness, to compute the decrement (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{b}"
+        },
+        {
+          "name": "kinematic_viscosity",
+          "description": "Kinematic viscosity of the shell-side fluid (liquid damping and acoustic check).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "m**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2/s"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "shell_pressure",
+          "description": "Absolute shell-side pressure (acoustic check, gas).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "specific_heat_ratio",
+          "description": "Ratio of specific heats of the gas (acoustic check).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "compressibility",
+          "description": "Compressibility factor of the gas (acoustic check).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "acoustic_width",
+          "description": "Characteristic length of the acoustic mode: the width of the chamber across the flow and the tubes, usually the shell inside diameter (acoustic check).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "velocity_ratio",
+          "description": "Crossflow velocity over the critical velocity.",
+          "unit": "1",
+          "symbol": "V/V_c",
+          "symbol_latex": "V / V_c"
+        },
+        {
+          "name": "amplitude_ratio",
+          "description": "Largest amplitude over 0.02·d_o.",
+          "unit": "1",
+          "symbol": "η_y",
+          "symbol_latex": "\\eta_y"
+        },
+        {
+          "name": "vortex_frequency_ratio",
+          "description": "Vortex shedding frequency over the natural frequency.",
+          "unit": "1",
+          "symbol": "f_V/f_1",
+          "symbol_latex": "f_V / f_1"
+        },
+        {
+          "name": "turbulence_frequency_ratio",
+          "description": "Turbulent buffeting frequency over the natural frequency (gas).",
+          "unit": "1",
+          "symbol": "f_t/f_1",
+          "symbol_latex": "f_t / f_1"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "First natural frequency of the tube.",
+          "unit": "Hz",
+          "symbol": "f_1",
+          "symbol_latex": "f_{1}"
+        },
+        {
+          "name": "natural_frequency_2",
+          "description": "Second natural frequency of the tube.",
+          "unit": "Hz",
+          "symbol": "f_2",
+          "symbol_latex": "f_{2}"
+        },
+        {
+          "name": "critical_velocity",
+          "description": "Critical crossflow velocity of fluidelastic instability.",
+          "unit": "m/s",
+          "symbol": "V_c",
+          "symbol_latex": "V_{c}"
+        },
+        {
+          "name": "vortex_frequency",
+          "description": "Vortex shedding frequency.",
+          "unit": "Hz",
+          "symbol": "f_V",
+          "symbol_latex": "f_{V}"
+        },
+        {
+          "name": "turbulence_frequency",
+          "description": "Dominant turbulent buffeting frequency (gas).",
+          "unit": "Hz",
+          "symbol": "f_t",
+          "symbol_latex": "f_{t}"
+        },
+        {
+          "name": "vortex_amplitude",
+          "description": "Amplitude under vortex shedding.",
+          "unit": "mm",
+          "symbol": "y_V",
+          "symbol_latex": "y_{V}"
+        },
+        {
+          "name": "turbulence_amplitude",
+          "description": "Amplitude under turbulent buffeting (gas).",
+          "unit": "mm",
+          "symbol": "y_t",
+          "symbol_latex": "y_{t}"
+        },
+        {
+          "name": "acoustic_frequency",
+          "description": "Acoustic frequency of the first mode.",
+          "unit": "Hz",
+          "symbol": "f_a",
+          "symbol_latex": "f_{a}"
+        },
+        {
+          "name": "acoustic_frequency_2",
+          "description": "Acoustic frequency of the second mode.",
+          "unit": "Hz",
+          "symbol": "f_a2",
+          "symbol_latex": "f_{a2}"
+        },
+        {
+          "name": "acoustic_ratio_vortex",
+          "description": "First acoustic frequency over the vortex frequency.",
+          "unit": "1",
+          "symbol": "f_a/f_V",
+          "symbol_latex": "f_a / f_V"
+        },
+        {
+          "name": "acoustic_ratio_turbulence",
+          "description": "First acoustic frequency over the buffeting frequency.",
+          "unit": "1",
+          "symbol": "f_a/f_t",
+          "symbol_latex": "f_a / f_t"
+        },
+        {
+          "name": "resonance_parameter",
+          "description": "Acoustic resonance parameter ψ_1 (in-line) or ψ_2 (staggered).",
+          "unit": "1",
+          "symbol": "ψ",
+          "symbol_latex": "ψ"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "resonance_parameter_lower",
+          "description": "Lower end of the resonance range of ψ_1.",
+          "unit": "1",
+          "symbol": "ψ_min",
+          "symbol_latex": "\\psi_{min}"
+        },
+        {
+          "name": "resonance_parameter_upper",
+          "description": "Upper end of the resonance range of ψ_1.",
+          "unit": "1",
+          "symbol": "ψ_max",
+          "symbol_latex": "\\psi_{max}"
+        },
+        {
+          "name": "jet_slenderness",
+          "description": "L/h of the staggered bundle.",
+          "unit": "1",
+          "symbol": "L/h",
+          "symbol_latex": "L / h"
+        },
+        {
+          "name": "jet_slenderness_boundary",
+          "description": "L/h on the boundary of figure C-8 at ψ_2.",
+          "unit": "1",
+          "symbol": "(L/h)_b",
+          "symbol_latex": "(L / h)_b"
+        },
+        {
+          "name": "sound_speed",
+          "description": "Sound speed in the bundle.",
+          "unit": "m/s",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Tube mass per length with both fluids.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "frequency_constant",
+          "description": "(k·l)² of the first mode on the longest span.",
+          "unit": "1",
+          "symbol": "λ_1",
+          "symbol_latex": "λ_{1}"
+        },
+        {
+          "name": "log_decrement_used",
+          "description": "Logarithmic decrement used.",
+          "unit": "1",
+          "symbol": "δ_u",
+          "symbol_latex": "\\delta_u"
+        },
+        {
+          "name": "confinement_function",
+          "description": "C_e of table C-4.",
+          "unit": "1",
+          "symbol": "C_e",
+          "symbol_latex": "C_{e}"
+        },
+        {
+          "name": "mass_damping_parameter",
+          "description": "m·δ/(ρ_o·d_o²).",
+          "unit": "1",
+          "symbol": "δ_s",
+          "symbol_latex": "\\delta_s"
+        },
+        {
+          "name": "instability_coefficient",
+          "description": "K_c of table C-1.",
+          "unit": "1",
+          "symbol": "K_c",
+          "symbol_latex": "K_{c}"
+        },
+        {
+          "name": "instability_exponent",
+          "description": "b of table C-1.",
+          "unit": "1",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "lift_coefficient",
+          "description": "C_L of table C-5.",
+          "unit": "1",
+          "symbol": "C_L",
+          "symbol_latex": "C_{L}"
+        },
+        {
+          "name": "force_coefficient",
+          "description": "C_F of table C-6.",
+          "unit": "1",
+          "symbol": "C_F",
+          "symbol_latex": "C_{F}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "m = π/4·[(d_o² − d_i²)·ρ_m + d_i²·ρ_i + d_o²·ρ_o·C_M]",
+          "latex": "m = \\frac{\\pi}{4} \\left[(d_o^2 - d_i^2) \\rho_m + d_i^2 \\rho_i + d_o^2 \\rho_o C_M\\right]"
+        },
+        {
+          "text": "f_n = 35.3·k_n²·√[E·(d_o⁴ − d_i⁴)/m], k_n from the frequency equation of the spans",
+          "latex": "f_n = 35.3\\, k_n^2 \\sqrt{\\frac{E (d_o^4 - d_i^4)}{m}}"
+        },
+        {
+          "text": "δ = 0.314·(n − 1)/n·(t_b/l_m)^0.5 (gas)",
+          "latex": "\\delta = 0.314\\, \\frac{n - 1}{n} \\left(\\frac{t_b}{l_m}\\right)^{0.5} \\quad \\text{(gas)}"
+        },
+        {
+          "text": "δ = 5.57·(d_o/m)·(ρ_o²·ν/f_1)^0.5·C_e + 138.2·(n − 1)/n·ρ_o·d_o²/(f_1·m)·(t_b/l_m)^0.6 ≥ 0.0377 (liquid)",
+          "latex": "\\delta = 5.57\\, \\frac{d_o}{m} \\left(\\frac{\\rho_o^2 \\nu}{f_1}\\right)^{0.5} C_e + 138.2\\, \\frac{n - 1}{n}\\, \\frac{\\rho_o d_o^2}{f_1 m} \\left(\\frac{t_b}{l_m}\\right)^{0.6} \\ge 0.0377 \\quad \\text{(liquid)}"
+        },
+        {
+          "text": "f_V = St·V/d_o",
+          "latex": "f_V = St\\, \\frac{V}{d_o}"
+        },
+        {
+          "text": "f_t = V·d_o/(l·T)·[3.05·(1 − d_o/T)² + 0.28] (gas)",
+          "latex": "f_t = \\frac{V d_o}{l\\, T} \\left[3.05 \\left(1 - \\frac{d_o}{T}\\right)^2 + 0.28\\right] \\quad \\text{(gas)}"
+        },
+        {
+          "text": "δ_s = m·δ/(ρ_o·d_o²)",
+          "latex": "\\delta_s = \\frac{m\\, \\delta}{\\rho_o d_o^2}"
+        },
+        {
+          "text": "V_c = K_c·f_1·d_o·δ_s^b",
+          "latex": "V_c = K_c f_1 d_o\\, \\delta_s^{\\,b}"
+        },
+        {
+          "text": "y_V = C_L·ρ_o·d_o·V²/(2·π²·δ·f_1²·m)",
+          "latex": "y_V = \\frac{C_L \\rho_o d_o V^2}{2 \\pi^2 \\delta f_1^2 m}"
+        },
+        {
+          "text": "y_t = C_F·ρ_o·d_o·V²/(8·π·δ^0.5·f_1^1.5·m)",
+          "latex": "y_t = \\frac{C_F \\rho_o d_o V^2}{8 \\pi\\, \\delta^{0.5} f_1^{1.5} m}"
+        },
+        {
+          "text": "y ≤ 0.02·d_o",
+          "latex": "y \\le 0.02\\, d_o"
+        },
+        {
+          "text": "c = 1000·√[p_s·Z·γ/(ρ_o·(1 + k·d_o²/S²))], f_a = n·c/(2·D)",
+          "latex": "c = 1000 \\sqrt{\\frac{p_s Z \\gamma}{\\rho_o \\left(1 + k\\, d_o^2 / S^2\\right)}}; \\quad f_a = \\frac{n c}{2 D}"
+        },
+        {
+          "text": "0.8·f_V < f_a < 1.2·f_V or 0.8·f_t < f_a < 1.2·f_t",
+          "latex": "0.8 f_V < f_a < 1.2 f_V \\ \\text{or} \\ 0.8 f_t < f_a < 1.2 f_t"
+        },
+        {
+          "text": "ψ_1 = Re^0.5/[2·M·St·(L/d_o − 1)·T/d_o], 8200·d_o/L − 3000 < ψ_1 < 8200·d_o/L − 700 (in-line)",
+          "latex": "\\psi_1 = \\frac{Re^{0.5}}{2 M\\, St \\left(\\frac{L}{d_o} - 1\\right) \\frac{T}{d_o}}; \\quad 8200 \\frac{d_o}{L} - 3000 < \\psi_1 < 8200 \\frac{d_o}{L} - 700 \\quad \\text{(in-line)}"
+        },
+        {
+          "text": "ψ_2 = (V·d_o/ν)^0.5·[L·(T − d_o)]^0.5/(L − d_o)·ν/(c·d_o) (staggered)",
+          "latex": "\\psi_2 = \\sqrt{\\frac{V d_o}{\\nu}}\\, \\frac{\\sqrt{L (T - d_o)}}{L - d_o}\\, \\frac{\\nu}{c\\, d_o} \\quad \\text{(staggered)}"
+        }
+      ],
+      "assumptions": [
+        "Straight tube of constant section, simply supported at every baffle it passes, with equal spans between its two end spans.",
+        "One zone per run: the crossflow velocity and the zone are those of the span looked at; the natural frequency is that of the whole tube.",
+        "Single-phase shell-side fluid.",
+        "The largest amplitude is the larger of the vortex shedding and turbulent buffeting amplitudes."
+      ],
+      "limitations": [
+        "Two-phase flow, U-bends, finned tubes and tubes under a significant axial force are not covered.",
+        "The pitch ratio must lie between 1.2 and 2.0.",
+        "The Strouhal number and the added mass coefficient are read from the standard's figures.",
+        "The boundary of the resonance region for staggered bundles was read off figure C-8; check a point close to it on the figure.",
+        "Run every zone of the bundle: inlet, outlet, baffle windows and the central spans."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 151-2026, Heat exchangers, annex C (flow-induced vibration): clauses C.1 to C.5, formulas (C-1) to (C-30), tables C-1 to C-6, figure C-8, and the worked example of clause C.7",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: the vortex shedding and turbulent buffeting frequencies, the sound speed in the bundle and the acoustic frequency, the critical crossflow velocity with the coefficients of table C-1, the tube mass with the fluid inside and the added mass, the frequency equation of a straight tube on unequal spans (formulas C-8 to C-11), the logarithmic decrement in a gas and in a liquid with table C-4, the amplitudes with tables C-5 and C-6, and the criteria of clause C.5. The standard's text, tables and figures are not reproduced here. The frequency equation is solved by counting the natural frequencies below a trial value (Wittrick and Williams), which finds the same roots as the standard's matrix product and cannot miss one; it reproduces table C-2 and the two frequencies of the worked example (34.36 and 46.09 Hz) within 0.1 %. Our readings, stated so they can be checked: the tables C-4 and C-5 are interpolated linearly in the pitch ratio, as the worked example does for C_L; the row pitch and transverse pitch follow from the layout angle and the tube pitch; the turbulent buffeting amplitude is computed only for a gas, since the standard gives its frequency only for gases; the largest amplitude of clause C.5.1 d) is the larger of the two amplitudes; an acoustic resonance is reported when a frequency coincidence of formula (C-27) and the resonance parameter of formulas (C-28) to (C-30) are met together, as the worked example concludes, and the coincidence alone is reported as a remark; the boundary of figure C-8 was read off the printed curve and is good to a few percent, so a point close to it should be read on the figure. The Strouhal number (figure C-1) and the added mass coefficient (figure C-5) are inputs read from the standard's figures. Not covered: two-phase flow (clause C.3.4), U-bends (clause C.2.6, charts only), the axial force correction of formula (C-13) and the frequency constants of figures C-11 to C-27. Verification: the worked example of clause C.7 is reproduced for its inlet zone and its baffle window zone."
+        }
+      ],
+      "related": [
+        "mechanical/V-8401",
+        "mechanical/V-8404",
+        "mechanical/V-8405",
+        "mechanical/V-8407"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 19,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 9,
+          "published": 2,
+          "reject": 6
+        }
+      },
+      "keywords": [
+        "flow-induced vibration",
+        "tube vibration",
+        "fluidelastic instability",
+        "vortex shedding",
+        "turbulent buffeting",
+        "acoustic resonance",
+        "natural frequency",
+        "critical velocity",
+        "heat exchanger",
+        "GB/T 151",
+        "流体诱发振动",
+        "管束振动",
+        "换热管固有频率",
+        "临界横流速度",
+        "卡门旋涡",
+        "湍流抖振",
+        "声共振",
+        "流体弹性不稳定"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8408-gb-tube-vibration-check",
+      "guidance": "Use this to check one zone of a shell-and-tube bundle for flow-induced vibration to GB/T 151 annex C: it finds the natural frequencies of the tube on its real spans, then tests fluidelastic instability, vortex shedding and turbulent buffeting amplitudes and, for a gas, acoustic resonance. Run it for the inlet, the outlet, the baffle windows and the central spans, each with its own crossflow velocity. It is part of the hosted service.",
+      "updated": "2026-12-18T19:39:20+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "74174c7cfda79208",
+      "featured_case": "V-8408-V1",
+      "featured_cases": [
+        {
+          "id": "V-8408-V1",
+          "title": "Worked example of GB/T 151 annex C, inlet zone at 9.8 m/s",
+          "kind": "published",
+          "source": "GB/T 151-2026 annex C, clause C.7, worked example: BEM exchanger, shell 1 m, tubes 25 x 2.5 mm on a 32 mm triangular pitch (30 deg), 5.89 m between tubesheets, a window tube on spans 0.495 + 3 x 1.4 + 1.195 m, water in the tubes, ethylene at 0.8829 MPa abs and 9.64 kg/m3 in the shell, St 0.19, C_M 1.57, decrement 0.03. The expected values are the standard's printed results. The standard rounds the tube mass to 1.71 kg/m (here 1.7088 with steel at 7850 kg/m3) and intermediate results to three or four figures, which the tolerance covers. Inlet and outlet zone, V_1 = 9.8 m/s: the standard finds f_1 34.36 and f_2 46.09 Hz, f_V 74.48 Hz, f_t 117.73 Hz, c 271.46 m/s, f_a 135.73 Hz, delta_s 8.51, K_c 2.48, V_c 6.21 m/s, y_V 1.568 mm and y_t 0.340 mm against 0.5 mm, psi_2 0.05E-3, and concludes fluidelastic vibration, a vortex shedding amplitude above the limit, and no acoustic vibration although f_t is close to f_a.",
+          "inputs": {
+            "tube_outside_diameter": {
+              "value": 25,
+              "unit": "mm"
+            },
+            "tube_wall": {
+              "value": 2.5,
+              "unit": "mm"
+            },
+            "tube_pitch": {
+              "value": 32,
+              "unit": "mm"
+            },
+            "layout": "triangular_30",
+            "elastic_modulus": {
+              "value": 203000,
+              "unit": "MPa"
+            },
+            "tube_material_density": {
+              "value": 7850,
+              "unit": "kg/m**3"
+            },
+            "tube_fluid_density": {
+              "value": 1000,
+              "unit": "kg/m**3"
+            },
+            "shell_fluid": "gas",
+            "shell_fluid_density": {
+              "value": 9.64,
+              "unit": "kg/m**3"
+            },
+            "added_mass_coefficient": 1.57,
+            "span_count": 5,
+            "end_span_1": {
+              "value": 0.495,
+              "unit": "m"
+            },
+            "end_span_2": {
+              "value": 1.195,
+              "unit": "m"
+            },
+            "interior_span": {
+              "value": 1.4,
+              "unit": "m"
+            },
+            "tube_ends": "fixed_fixed",
+            "crossflow_velocity": {
+              "value": 9.8,
+              "unit": "m/s"
+            },
+            "zone": "inlet",
+            "strouhal_number": 0.19,
+            "log_decrement": 0.03,
+            "kinematic_viscosity": {
+              "value": 1.1e-06,
+              "unit": "m**2/s"
+            },
+            "shell_pressure": {
+              "value": 0.8829,
+              "unit": "MPa"
+            },
+            "specific_heat_ratio": 1.25,
+            "compressibility": 1.0,
+            "acoustic_width": {
+              "value": 1.0,
+              "unit": "m"
+            }
+          },
+          "expect": {
+            "warnings": [
+              "fluidelastic_instability",
+              "amplitude_exceeded",
+              "acoustic_coincidence"
+            ],
+            "results": {
+              "natural_frequency": {
+                "value": 34.36,
+                "unit": "Hz",
+                "rel_tol": 0.015
+              },
+              "natural_frequency_2": {
+                "value": 46.09,
+                "unit": "Hz",
+                "rel_tol": 0.015
+              },
+              "vortex_frequency": {
+                "value": 74.48,
+                "unit": "Hz",
+                "rel_tol": 0.015
+              },
+              "vortex_frequency_ratio": {
+                "value": 2.17,
+                "unit": "1",
+                "rel_tol": 0.015
+              },
+              "turbulence_frequency": {
+                "value": 117.73,
+                "unit": "Hz",
+                "rel_tol": 0.015
+              },
+              "turbulence_frequency_ratio": {
+                "value": 3.43,
+                "unit": "1",
+                "rel_tol": 0.015
+              },
+              "mass_damping_parameter": {
+                "value": 8.51,
+                "unit": "1",
+                "rel_tol": 0.015
+              },
+              "instability_coefficient": {
+                "value": 2.48,
+                "unit": "1",
+                "rel_tol": 0.015
+              },
+              "critical_velocity": {
+                "value": 6.21,
+                "unit": "m/s",
+                "rel_tol": 0.015
+              },
+              "lift_coefficient": {
+                "value": 0.081,
+                "unit": "1",
+                "rel_tol": 0.015
+              },
+              "vortex_amplitude": {
+                "value": 1.568,
+                "unit": "mm",
+                "rel_tol": 0.015
+              },
+              "turbulence_amplitude": {
+                "value": 0.34,
+                "unit": "mm",
+                "rel_tol": 0.015
+              },
+              "sound_speed": {
+                "value": 271.46,
+                "unit": "m/s",
+                "rel_tol": 0.015
+              },
+              "acoustic_frequency": {
+                "value": 135.73,
+                "unit": "Hz",
+                "rel_tol": 0.015
+              },
+              "resonance_parameter": {
+                "value": 5e-05,
+                "unit": "1",
+                "rel_tol": 0.015
+              }
+            }
+          }
+        },
+        {
+          "id": "V-8408-V3",
+          "title": "Light oil on the shell side, square layout, six equal spans of 0.6 m, damping computed",
+          "kind": "hand_calculation",
+          "source": "Frequencies by a finite element model of the tube (48 elements a span), independent of the module; the rest by direct arithmetic. m = 0.8385 + 0.1502 + 0.4232 = 1.4119 kg/m. Six equal spans fixed at both ends: lambda_1 = 10.631 (table C-2 gives 10.631), f_1 = 109.25 Hz. Liquid damping: C_e = 1.588, delta_l1 = 0.02534, delta_l2 = 0.02011, delta = 0.04545. delta_s = 0.1787, K_c = 2.1, b = 0.15, V_c = 3.367 m/s against 0.6 m/s. f_V = 0.35 x 0.6/0.019 = 11.05 Hz, ratio 0.101; C_L = 0.0700, y_V = 0.0315 mm against 0.38 mm.",
+          "inputs": {
+            "tube_outside_diameter": {
+              "value": 19,
+              "unit": "mm"
+            },
+            "tube_wall": {
+              "value": 2,
+              "unit": "mm"
+            },
+            "tube_pitch": {
+              "value": 25,
+              "unit": "mm"
+            },
+            "layout": "square_90",
+            "elastic_modulus": {
+              "value": 195000,
+              "unit": "MPa"
+            },
+            "tube_material_density": {
+              "value": 7850,
+              "unit": "kg/m**3"
+            },
+            "tube_fluid_density": {
+              "value": 850,
+              "unit": "kg/m**3"
+            },
+            "shell_fluid": "liquid",
+            "shell_fluid_density": {
+              "value": 995,
+              "unit": "kg/m**3"
+            },
+            "added_mass_coefficient": 1.5,
+            "span_count": 6,
+            "end_span_1": {
+              "value": 0.6,
+              "unit": "m"
+            },
+            "end_span_2": {
+              "value": 0.6,
+              "unit": "m"
+            },
+            "interior_span": {
+              "value": 0.6,
+              "unit": "m"
+            },
+            "crossflow_velocity": {
+              "value": 0.6,
+              "unit": "m/s"
+            },
+            "zone": "interior",
+            "strouhal_number": 0.35,
+            "baffle_thickness": {
+              "value": 8,
+              "unit": "mm"
+            },
+            "kinematic_viscosity": {
+              "value": 5e-06,
+              "unit": "m**2/s"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "mass_per_length": {
+                "value": 1.41186512,
+                "unit": "kg/m",
+                "rel_tol": 1e-05
+              },
+              "natural_frequency": {
+                "value": 109.249304,
+                "unit": "Hz",
+                "rel_tol": 1e-05
+              },
+              "natural_frequency_2": {
+                "value": 129.976315,
+                "unit": "Hz",
+                "rel_tol": 1e-05
+              },
+              "frequency_constant": {
+                "value": 10.6310886,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "confinement_function": {
+                "value": 1.58842105,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "log_decrement_used": {
+                "value": 0.0454541121,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "vortex_frequency": {
+                "value": 11.0526316,
+                "unit": "Hz",
+                "rel_tol": 1e-05
+              },
+              "vortex_frequency_ratio": {
+                "value": 0.101168897,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "mass_damping_parameter": {
+                "value": 0.17866361,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "instability_coefficient": {
+                "value": 2.1,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "instability_exponent": {
+                "value": 0.15,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "critical_velocity": {
+                "value": 3.36664241,
+                "unit": "m/s",
+                "rel_tol": 1e-05
+              },
+              "velocity_ratio": {
+                "value": 0.178219106,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "lift_coefficient": {
+                "value": 0.07,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "vortex_amplitude": {
+                "value": 0.0315096615,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "amplitude_ratio": {
+                "value": 0.0829201617,
+                "unit": "1",
+                "rel_tol": 1e-05
               }
             }
           }
