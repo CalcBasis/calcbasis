@@ -63,16 +63,16 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-4108` 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 - `mechanical/G-4203` 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 - `mechanical/G-4204` 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
-- `mechanical/G-4301` 1.0.0 · added · First release. ([#275](https://github.com/CalcBasis/calcbasis/pull/275))
-- `mechanical/G-4302` 1.0.0 · added · First release. ([#275](https://github.com/CalcBasis/calcbasis/pull/275))
-- `mechanical/G-4303` 1.0.0 · added · First release. ([#275](https://github.com/CalcBasis/calcbasis/pull/275))
-- `mechanical/G-4305` 1.0.0 · added · First release. ([#275](https://github.com/CalcBasis/calcbasis/pull/275))
-- `mechanical/G-4306` 1.0.0 · added · First release. ([#275](https://github.com/CalcBasis/calcbasis/pull/275))
-- `mechanical/G-4307` 1.0.0 · added · First release. ([#275](https://github.com/CalcBasis/calcbasis/pull/275))
-- `mechanical/G-4308` 1.0.0 · added · First release. ([#275](https://github.com/CalcBasis/calcbasis/pull/275))
-- `mechanical/G-4401` 1.0.0 · added · First release. ([#275](https://github.com/CalcBasis/calcbasis/pull/275))
-- `mechanical/G-4402` 1.0.0 · added · First release. ([#275](https://github.com/CalcBasis/calcbasis/pull/275))
-- `mechanical/G-4405` 1.0.0 · added · First release. ([#275](https://github.com/CalcBasis/calcbasis/pull/275))
+- `mechanical/G-4301` 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
+- `mechanical/G-4302` 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
+- `mechanical/G-4303` 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
+- `mechanical/G-4305` 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
+- `mechanical/G-4306` 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
+- `mechanical/G-4307` 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
+- `mechanical/G-4308` 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
+- `mechanical/G-4401` 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
+- `mechanical/G-4402` 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
+- `mechanical/G-4405` 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
 - `mechanical/V-1110` 1.1.0 · change · Adds carbon and alloy steel pipes (table C.3), forgings (table C.5) and studs (table C.7) through the new inputs product and thread_diameter. Results for plates are unchanged. Reason: The standard also tabulates allowable stresses for pipes, forgings and studs. Effect on results: None for existing calls: without product the calculation still looks up plate.
 - `mechanical/V-1110` 1.2.0 · change · Adds stainless steel pipes (table C.4, seamless and welded), forgings (table C.6) and studs (table C.8). stress_basis now also selects the line of austenitic pipes and forgings. Reason: Completes annex C of the standard. Effect on results: None for existing calls; the stainless codes were refused for these products.
 - `mechanical/V-1312` 1.0.0 · added · First release. ([#266](https://github.com/CalcBasis/calcbasis/pull/266))
@@ -85,6 +85,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-2505` 1.0.0 · added · First release. ([#268](https://github.com/CalcBasis/calcbasis/pull/268))
 - `mechanical/V-2506` 1.0.0 · added · First release.
 - `mechanical/V-2606` 1.0.0 · added · First release.
+- `mechanical/V-2607` 1.0.0 · added · First release.
 - `mechanical/V-3009` 1.0.0 · added · First release.
 - `mechanical/V-3206` 1.0.0 · added · First release.
 - `mechanical/V-4013` 1.0.0 · added · First release.
