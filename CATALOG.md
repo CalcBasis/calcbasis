@@ -12253,7 +12253,7 @@ Related: `mechanical/G-9003`, `mechanical/G-2101`, `mechanical/G-2201`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · added · First release. ([#288](https://github.com/CalcBasis/calcbasis/pull/288))
+- 2026-12-18 · 1.0.0 · added · First release. ([#289](https://github.com/CalcBasis/calcbasis/pull/289))
 
 ## mechanical/G-9003
 
@@ -12316,7 +12316,7 @@ Related: `mechanical/G-9001`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · added · First release. ([#288](https://github.com/CalcBasis/calcbasis/pull/288))
+- 2026-12-18 · 1.0.0 · added · First release. ([#289](https://github.com/CalcBasis/calcbasis/pull/289))
 
 ## mechanical/G-9306
 
@@ -12385,7 +12385,7 @@ Related: `mechanical/G-9307`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · added · First release. ([#288](https://github.com/CalcBasis/calcbasis/pull/288))
+- 2026-12-18 · 1.0.0 · added · First release. ([#289](https://github.com/CalcBasis/calcbasis/pull/289))
 
 ## mechanical/G-9307
 
@@ -12450,7 +12450,7 @@ Related: `mechanical/G-9306`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · added · First release. ([#288](https://github.com/CalcBasis/calcbasis/pull/288))
+- 2026-12-18 · 1.0.0 · added · First release. ([#289](https://github.com/CalcBasis/calcbasis/pull/289))
 
 ## mechanical/L-1005
 
