@@ -2180,6 +2180,13 @@ PIPING = {
             "Use this to check a non-standard vessel flange with a narrow gasket to GB/T 150.3: it works out the bolt loads and moments, finds the flange factors without the charts, and compares the hub, radial and tangential stresses and the rigidity index with their limits. It is part of the hosted service."
         ),
     },
+    "mechanical/V-5002": {
+        "group": "vessel-flanges",
+        "slug": "v-5002-gb-reverse-fullface-flange",
+        "guidance": (
+            "Use this for two special vessel flanges to GB/T 150.3: a reverse flange, whose ring points inward from the shell, checked for stresses and rigidity, or a full-face flange with a soft gasket, for which it gives the bolt area and the flange thickness needed. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",

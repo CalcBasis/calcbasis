@@ -3900,7 +3900,7 @@
           "description": "b' = b − d_b/2.",
           "unit": "mm",
           "symbol": "b'",
-          "symbol_latex": "\\mathrm{b'}"
+          "symbol_latex": "b'"
         },
         {
           "name": "effective_bolt_to_edge",
@@ -17404,7 +17404,7 @@
       "group": "vessel-flanges",
       "slug": "v-5001-gb-flange-stress",
       "guidance": "Use this to check a non-standard vessel flange with a narrow gasket to GB/T 150.3: it works out the bolt loads and moments, finds the flange factors without the charts, and compares the hub, radial and tangential stresses and the rigidity index with their limits. It is part of the hosted service.",
-      "updated": "2026-12-18T05:00:16+00:00",
+      "updated": "2026-12-18T05:02:58+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17767,6 +17767,1095 @@
               "maximum_bolt_spacing": {
                 "value": 185.1428571,
                 "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-5002",
+      "name": "Reverse flange and full-face flange (GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Two special vessel flanges to GB/T 150.3-2024. Reverse flanges (clause 9.6), where the ring points inward from the shell: bolt loads, moments, the reverse-flange factors, hub, radial and tangential stresses at the outer and the inner edge, and the rigidity index. Full-face flanges with soft gaskets (clause 9.8): gasket and bolt loads with the balancing reaction outside the bolt circle, required bolt area and required flange thickness.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flange_type",
+          "description": "reverse_integral: reverse flange in one piece with the shell, with or without a tapered hub. reverse_loose: reverse ring welded on without counting on the shell. full_face: flange with a non-metallic soft gasket at least 1.5 mm thick that covers the face out beyond the bolts. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "reverse_integral",
+            "reverse_loose",
+            "full_face"
+          ]
+        },
+        {
+          "name": "design_pressure",
+          "description": "Design internal pressure pc.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the shell Di, corroded.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{i}"
+        },
+        {
+          "name": "bolt_circle_diameter",
+          "description": "Bolt circle diameter Db.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Effective thickness of the flange ring δf. Required for reverse flanges; for a full-face flange it is compared with the required thickness when given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{f}"
+        },
+        {
+          "name": "gasket_factor",
+          "description": "Gasket factor m. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": ""
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "gasket_seating_stress",
+          "description": "Gasket seating stress y. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "y"
+        },
+        {
+          "name": "bolt_area",
+          "description": "Total cross-sectional area of the bolts Ab, at the root of the thread or the smallest section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_b",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000000.0,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{b}"
+        },
+        {
+          "name": "bolt_allowable_ambient",
+          "description": "Allowable stress of the bolts at ambient temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_b"
+        },
+        {
+          "name": "bolt_allowable_design",
+          "description": "Allowable stress of the bolts at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_b^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_b^t"
+        },
+        {
+          "name": "flange_allowable_design",
+          "description": "Allowable stress of the flange at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_f^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_f^t"
+        },
+        {
+          "name": "flange_allowable_ambient",
+          "description": "Allowable stress of the flange at ambient temperature; reverse flanges only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_f"
+        },
+        {
+          "name": "ring_inside_diameter",
+          "description": "Reverse flanges: inside diameter of the flange ring Df.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{f}"
+        },
+        {
+          "name": "shell_outside_diameter",
+          "description": "Reverse integral flange: outside diameter of the shell Do.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "hub_small_end",
+          "description": "Reverse integral flange: effective thickness of the shell or of the small end of the hub δ0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{0}"
+        },
+        {
+          "name": "hub_large_end",
+          "description": "Thickness of the hub at the flange ring δ1: required for a reverse integral flange (equal to hub_small_end without a taper); for a full-face flange give it only when the flange is integral with a hub, it shortens the lever arm of the end force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{1}"
+        },
+        {
+          "name": "hub_length",
+          "description": "Reverse integral flange: length of the tapered hub h.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "hub_stress_limit",
+          "description": "Reverse integral flange, the limit of the hub stress as for an ordinary integral flange: tapered_hub (min of 1.5 [σ]f and 2.5 [σ]n), optional_or_welded (min of 1.5 [σ]f and 1.5 [σ]n), straight_hub (1.5 [σ]f). No default.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "tapered_hub",
+            "optional_or_welded",
+            "straight_hub"
+          ]
+        },
+        {
+          "name": "shell_allowable_design",
+          "description": "Reverse integral flange: allowable stress of the shell at the design temperature, for hub_stress_limit tapered_hub and optional_or_welded.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_n^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_n^t"
+        },
+        {
+          "name": "gasket_basic_width",
+          "description": "Reverse flanges: basic gasket seating width b0 from table 9-1 of the standard. No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{0}"
+        },
+        {
+          "name": "gasket_outside_diameter",
+          "description": "Outside diameter of the gasket (of its contact face for reverse flanges).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_go",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{go}"
+        },
+        {
+          "name": "gasket_contact_width",
+          "description": "Reverse flanges: gasket contact width N, needed when b0 is 6.4 mm or less.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "gasket_reaction_diameter",
+          "description": "Reverse flanges: diameter DG of the gasket reaction, to override the value from the gasket dimensions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{G}"
+        },
+        {
+          "name": "elastic_modulus_ambient",
+          "description": "Reverse flanges: elastic modulus at ambient temperature, for the rigidity index at bolt-up.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "elastic_modulus_design",
+          "description": "Reverse flanges: elastic modulus at the design temperature, for the rigidity index in operation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E^t"
+        },
+        {
+          "name": "flange_outside_diameter",
+          "description": "Full-face flange: outside diameter of the flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_fo",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{fo}"
+        },
+        {
+          "name": "bolt_hole_diameter",
+          "description": "Full-face flange: diameter of the bolt holes db.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{b}"
+        },
+        {
+          "name": "bolt_count",
+          "description": "Full-face flange: number of bolts n.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "",
+          "range": {
+            "hard_min": 4.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": ""
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Full-face flange: nominal bolt diameter dB, to compare the spacing with the recommended maximum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 500.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{B}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "governing_stress_ratio",
+          "description": "Reverse flanges: largest stress ratio; 1 or less passes.",
+          "unit": "1",
+          "symbol": "r_max",
+          "symbol_latex": "r_{\\max}"
+        },
+        {
+          "name": "required_flange_thickness",
+          "description": "Full-face flange: required thickness.",
+          "unit": "mm",
+          "symbol": "δ_f,req",
+          "symbol_latex": "\\delta_{f,\\mathrm{req}}"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "Full-face flange: required over given thickness; 1 or less passes.",
+          "unit": "1",
+          "symbol": "r_δ",
+          "symbol_latex": "r_{\\delta}"
+        },
+        {
+          "name": "hub_stress",
+          "description": "Axial stress in the hub.",
+          "unit": "MPa",
+          "symbol": "σ_Hr",
+          "symbol_latex": "\\sigma_{Hr}"
+        },
+        {
+          "name": "radial_stress",
+          "description": "Radial stress at the outer edge of the ring.",
+          "unit": "MPa",
+          "symbol": "σ_Rr",
+          "symbol_latex": "\\sigma_{Rr}"
+        },
+        {
+          "name": "tangential_stress",
+          "description": "Tangential stress at the outer edge of the ring.",
+          "unit": "MPa",
+          "symbol": "σ_Tr",
+          "symbol_latex": "\\sigma_{Tr}"
+        },
+        {
+          "name": "inside_tangential_stress",
+          "description": "Tangential stress at the bore of the ring.",
+          "unit": "MPa",
+          "symbol": "σ'_Tr",
+          "symbol_latex": "\\sigma'_{Tr}"
+        },
+        {
+          "name": "hub_stress_ratio",
+          "description": "σHr over its limit.",
+          "unit": "1",
+          "symbol": "r_H",
+          "symbol_latex": "r_{H}"
+        },
+        {
+          "name": "radial_stress_ratio",
+          "description": "σRr over the flange allowable stress.",
+          "unit": "1",
+          "symbol": "r_R",
+          "symbol_latex": "r_{R}"
+        },
+        {
+          "name": "tangential_stress_ratio",
+          "description": "σTr over the flange allowable stress.",
+          "unit": "1",
+          "symbol": "r_T",
+          "symbol_latex": "r_{T}"
+        },
+        {
+          "name": "inside_tangential_stress_ratio",
+          "description": "Magnitude of σ'Tr over the flange allowable stress.",
+          "unit": "1",
+          "symbol": "r_T'",
+          "symbol_latex": "r_{T'}"
+        },
+        {
+          "name": "combined_stress_ratio",
+          "description": "Larger of (σHr + σRr)/2 and (σHr + σTr)/2 over the allowable.",
+          "unit": "1",
+          "symbol": "r_c",
+          "symbol_latex": "r_{c}"
+        },
+        {
+          "name": "required_bolt_area",
+          "description": "Required total bolt area.",
+          "unit": "mm^2",
+          "symbol": "A_m",
+          "symbol_latex": "A_{m}"
+        },
+        {
+          "name": "bolt_area_ratio",
+          "description": "Required over provided bolt area; 1 or less passes.",
+          "unit": "1",
+          "symbol": "A_m/A_b",
+          "symbol_latex": "A_m/A_b"
+        },
+        {
+          "name": "rigidity_index_seating",
+          "description": "Reverse flanges: rigidity index at bolt-up.",
+          "unit": "1",
+          "symbol": "J_a",
+          "symbol_latex": "J_{a}"
+        },
+        {
+          "name": "rigidity_index_operating",
+          "description": "Reverse flanges: rigidity index in operation.",
+          "unit": "1",
+          "symbol": "J_p",
+          "symbol_latex": "J_{p}"
+        },
+        {
+          "name": "design_moment",
+          "description": "Flange design moment.",
+          "unit": "N*mm",
+          "symbol": "M_o",
+          "symbol_latex": "M_{o}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "moment_seating",
+          "description": "Flange moment at bolt-up.",
+          "unit": "N*mm",
+          "symbol": "M_a",
+          "symbol_latex": "M_{a}"
+        },
+        {
+          "name": "moment_operating",
+          "description": "Flange moment in operation.",
+          "unit": "N*mm",
+          "symbol": "M_p",
+          "symbol_latex": "M_{p}"
+        },
+        {
+          "name": "bolt_load_seating",
+          "description": "Bolt load needed to seat the gasket.",
+          "unit": "N",
+          "symbol": "W_a",
+          "symbol_latex": "W_{a}"
+        },
+        {
+          "name": "bolt_load_operating",
+          "description": "Bolt load needed in operation.",
+          "unit": "N",
+          "symbol": "W_p",
+          "symbol_latex": "W_{p}"
+        },
+        {
+          "name": "design_bolt_load",
+          "description": "Design bolt load at bolt-up.",
+          "unit": "N",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "balancing_reaction",
+          "description": "Full-face flange: reaction outside the bolt circle.",
+          "unit": "N",
+          "symbol": "F_R",
+          "symbol_latex": "F_{R}"
+        },
+        {
+          "name": "effective_gasket_width",
+          "description": "Effective gasket seating width.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "seating_gasket_width",
+          "description": "Full-face flange: effective gasket width at bolt-up.",
+          "unit": "mm",
+          "symbol": "b'",
+          "symbol_latex": "b'"
+        },
+        {
+          "name": "gasket_reaction_diameter_used",
+          "description": "Diameter of the gasket load reaction.",
+          "unit": "mm",
+          "symbol": "D_G",
+          "symbol_latex": "D_{G}"
+        },
+        {
+          "name": "diameter_ratio",
+          "description": "Kr.",
+          "unit": "1",
+          "symbol": "K_r",
+          "symbol_latex": "K_{r}"
+        },
+        {
+          "name": "factor_y",
+          "description": "Factor Y for Kr.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "factor_f",
+          "description": "Factor Fr.",
+          "unit": "1",
+          "symbol": "F_r",
+          "symbol_latex": "F_{r}"
+        },
+        {
+          "name": "factor_v",
+          "description": "Factor Vr.",
+          "unit": "1",
+          "symbol": "V_r",
+          "symbol_latex": "V_{r}"
+        },
+        {
+          "name": "hub_correction_factor",
+          "description": "Hub stress correction factor fr, not below 1.",
+          "unit": "1",
+          "symbol": "f_r",
+          "symbol_latex": "f_{r}"
+        },
+        {
+          "name": "reverse_factor",
+          "description": "Factor ψr that converts T, U and Y.",
+          "unit": "1",
+          "symbol": "ψ_r",
+          "symbol_latex": "ψ_{r}"
+        },
+        {
+          "name": "factor_lambda",
+          "description": "Factor λr.",
+          "unit": "1",
+          "symbol": "λ_r",
+          "symbol_latex": "λ_{r}"
+        },
+        {
+          "name": "hub_stress_allowable",
+          "description": "Limit of the hub stress.",
+          "unit": "MPa",
+          "symbol": "σ_H,lim",
+          "symbol_latex": "\\sigma_{H,\\mathrm{lim}}"
+        },
+        {
+          "name": "bolt_spacing",
+          "description": "Full-face flange: bolt spacing on the bolt circle.",
+          "unit": "mm",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "maximum_bolt_spacing",
+          "description": "Full-face flange: recommended maximum bolt spacing.",
+          "unit": "mm",
+          "symbol": "L_max",
+          "symbol_latex": "L_{\\max}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "reverse: Mp = |FD·LD + FT·LT − FG·LG|,   FD = π/4·Di²·pc,   FT = π/4·(Di² − DG²)·pc,   FG = 2π·DG·b·m·pc;   Mo = max(Mp, Ma·[σ]f^t/[σ]f)",
+          "latex": "\\text{reverse: } M_p = \\left|F_D L_D + F_T L_T - F_G L_G\\right|, \\quad F_D = \\frac{\\pi}{4} D_i^2 p_c, \\quad F_T = \\frac{\\pi}{4}\\left(D_i^2 - D_G^2\\right) p_c, \\quad F_G = 2\\pi D_G b m p_c; \\quad M_o = \\max\\left(M_p,\\ M_a \\frac{[\\sigma]_f^t}{[\\sigma]_f}\\right)"
+        },
+        {
+          "text": "reverse integral: Kr = Do/Df;   ψr = [1 + 0.668·(Kr + 1)/Y]/Kr²;   Tr = (Z + 0.3)/(Z − 0.3)·ψr·T;   Ur = ψr·U;   Yr = ψr·Y;   hor = √(Do·δ0);   er = Fr/hor;   dr = Ur·hor·δ0²/Vr;   λr = (δf·er + 1)/Tr + δf³/dr",
+          "latex": "\\text{reverse integral: } K_r = \\frac{D_o}{D_f}; \\quad \\psi_r = \\frac{1}{K_r^2}\\left[1 + \\frac{0.668\\,(K_r + 1)}{Y}\\right]; \\quad T_r = \\frac{Z + 0.3}{Z - 0.3}\\,\\psi_r T; \\quad U_r = \\psi_r U; \\quad Y_r = \\psi_r Y; \\quad h_{or} = \\sqrt{D_o \\delta_0}; \\quad e_r = \\frac{F_r}{h_{or}}; \\quad d_r = \\frac{U_r h_{or} \\delta_0^2}{V_r}; \\quad \\lambda_r = \\frac{\\delta_f e_r + 1}{T_r} + \\frac{\\delta_f^3}{d_r}"
+        },
+        {
+          "text": "σHr = fr·Mo/(λr·δ1²·Df);   σRr = (1.33·δf·er + 1)·Mo/(λr·δf²·Df);   σTr = Yr·Mo/(δf²·Df) − Z·σRr·(0.67·δf·er + 1)/(1.33·δf·er + 1)",
+          "latex": "\\sigma_{Hr} = \\frac{f_r M_o}{\\lambda_r \\delta_1^2 D_f}; \\quad \\sigma_{Rr} = \\frac{(1.33\\,\\delta_f e_r + 1) M_o}{\\lambda_r \\delta_f^2 D_f}; \\quad \\sigma_{Tr} = \\frac{Y_r M_o}{\\delta_f^2 D_f} - Z \\sigma_{Rr}\\, \\frac{0.67\\,\\delta_f e_r + 1}{1.33\\,\\delta_f e_r + 1}"
+        },
+        {
+          "text": "σ'Tr = Mo/(δf²·Df)·[Y − 2·Kr²·(2·δf·er/3 + 1)/((Kr² − 1)·λr)]",
+          "latex": "\\sigma'_{Tr} = \\frac{M_o}{\\delta_f^2 D_f}\\left[Y - \\frac{2 K_r^2 \\left(\\frac{2 \\delta_f e_r}{3} + 1\\right)}{\\left(K_r^2 - 1\\right) \\lambda_r}\\right]"
+        },
+        {
+          "text": "reverse loose: Kr = Di/Df;   σTr = Y·Mo/(δf²·Df)",
+          "latex": "\\text{reverse loose: } K_r = \\frac{D_i}{D_f}; \\quad \\sigma_{Tr} = \\frac{Y M_o}{\\delta_f^2 D_f}"
+        },
+        {
+          "text": "full face: b' = 4·√(D − Db);   2b″ = 5 mm;   D'G = Db − (db + 2b″);   Wa = π·Db·b'·y;   F'p = 2b″·π·D'G·m·pc;   F' = π/4·(Db − db)²·pc",
+          "latex": "\\text{full face: } b' = 4\\sqrt{D - D_b}; \\quad 2b'' = 5\\ \\text{mm}; \\quad D'_G = D_b - (d_b + 2b''); \\quad W_a = \\pi D_b b' y; \\quad F'_p = 2b'' \\pi D'_G m p_c; \\quad F' = \\frac{\\pi}{4}\\left(D_b - d_b\\right)^2 p_c"
+        },
+        {
+          "text": "full face: FR = (FD·LD + F'p·L'p + F'T·L'T)/LR;   Wp = F' + F'p + FR;   Mo = FR·LR;   δf = √(6·Mo/([σ]f^t·(π·Db − n·db)))",
+          "latex": "\\text{full face: } F_R = \\frac{F_D L_D + F'_p L'_p + F'_T L'_T}{L_R}; \\quad W_p = F' + F'_p + F_R; \\quad M_o = F_R L_R; \\quad \\delta_f = \\sqrt{\\frac{6 M_o}{[\\sigma]_f^t \\left(\\pi D_b - n d_b\\right)}}"
+        }
+      ],
+      "assumptions": [
+        "Reverse flanges: gasket width, bolt loads, bolt area and the seating moment follow clause 9.5 as for ordinary flanges. Lever arms: LG = (Db − DG)/2, LT = (Db − (Di + DG)/2)/2, LD = (Do − Db − δ1)/2 for integral and (Di − Db)/2 for loose reverse flanges.",
+        "Reverse integral flanges: Fr, Vr and fr come from the formulas of table 9-7 with hor in place of ho; T, U, Y, Z from the formulas of figure 9-8 at Kr. The stress limits are those of an ordinary flange, and the tangential stress at the bore is limited to the flange allowable stress in magnitude.",
+        "Rigidity index of reverse flanges: the formulas of clause 9.5.3.5 with hor, λr, Vr and Kr.",
+        "Full-face flanges: D is the smaller of the gasket and the flange outside diameter. Lever arms: L'T = (Db + db + 2b″ − Di)/4, L'p = (db + 2b″)/2, LR = (D − Db − db)/4 + db/2; LD is taken from the figure as (Db − Di − δ1)/2 with a hub and (Db − Di)/2 without.",
+        "The recommended maximum bolt spacing of a full-face flange is 3·dB + 2·δf, with the given thickness or else the required one."
+      ],
+      "limitations": [
+        "Internal pressure only; no external forces or moments.",
+        "Reverse flanges with Kr above 2 are refused.",
+        "Full-face flanges: non-metallic soft gaskets of 1.5 mm or more only; the method gives a thickness from bending at the bolt circle and has no hub or rigidity check.",
+        "Gasket factors m and y and the basic width b0 are inputs; the minimum radial bolt distances of table 9-3 are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, clauses 9.6 and 9.8",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: clause 9.6 with formulas (9-26) to (9-33) and clause 9.8 with formulas (9-45) to (9-54). Checked: the factor formulas used here reproduce values of tables 9-8 and 9-9 (one verification case sits on tabulated points). The lever arm LD of the full-face flange is not written out in the clause and was taken from figure 9-13. No published worked example of a reverse or a full-face flange to this method was found, so whole results were checked by separate arithmetic only. The standard's text and tables are not reproduced here."
+        }
+      ],
+      "related": [
+        "mechanical/V-5001",
+        "mechanical/V-2302",
+        "mechanical/V-1110"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "reverse flange",
+        "full-face flange",
+        "full face gasket",
+        "flat face flange soft gasket",
+        "flange thickness",
+        "GB/T 150.3",
+        "反向法兰",
+        "宽面法兰",
+        "全平面垫片法兰",
+        "法兰厚度",
+        "法兰应力校核"
+      ],
+      "group": "vessel-flanges",
+      "slug": "v-5002-gb-reverse-fullface-flange",
+      "guidance": "Use this for two special vessel flanges to GB/T 150.3: a reverse flange, whose ring points inward from the shell, checked for stresses and rigidity, or a full-face flange with a soft gasket, for which it gives the bolt area and the flange thickness needed. It is part of the hosted service.",
+      "updated": "2026-12-18T05:26:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "cc06bd142300bd38",
+      "featured_case": "V-5002-V1",
+      "featured_cases": [
+        {
+          "id": "V-5002-V1",
+          "title": "Reverse flange whose factors sit on tabulated points of the standard",
+          "kind": "published",
+          "source": "Kr = 1800/1600 = 1.125, for which table 9-9 of GB/T 150.3-2024 prints Y = 16.49 (T 1.87, Z 8.53, U 18.11). hor = √(1800 × 18) = 180 mm, h/hor = 0.10 and δ1/δ0 = 2.00, for which table 9-8 prints F = 0.90382 and V = 0.44156. The expected factors are these printed values; the stresses of the same flange are checked in case V2.",
+          "inputs": {
+            "flange_type": "reverse_integral",
+            "design_pressure": {
+              "value": 0.6,
+              "unit": "MPa"
+            },
+            "inside_diameter": {
+              "value": 1764,
+              "unit": "mm"
+            },
+            "bolt_circle_diameter": {
+              "value": 1670,
+              "unit": "mm"
+            },
+            "ring_inside_diameter": {
+              "value": 1600,
+              "unit": "mm"
+            },
+            "flange_thickness": {
+              "value": 90,
+              "unit": "mm"
+            },
+            "gasket_basic_width": {
+              "value": 10,
+              "unit": "mm"
+            },
+            "gasket_factor": 2,
+            "gasket_seating_stress": {
+              "value": 11,
+              "unit": "MPa"
+            },
+            "bolt_area": {
+              "value": 16000,
+              "unit": "mm^2"
+            },
+            "bolt_allowable_ambient": {
+              "value": 150,
+              "unit": "MPa"
+            },
+            "bolt_allowable_design": {
+              "value": 130,
+              "unit": "MPa"
+            },
+            "flange_allowable_ambient": {
+              "value": 150,
+              "unit": "MPa"
+            },
+            "flange_allowable_design": {
+              "value": 130,
+              "unit": "MPa"
+            },
+            "shell_outside_diameter": {
+              "value": 1800,
+              "unit": "mm"
+            },
+            "hub_small_end": {
+              "value": 18,
+              "unit": "mm"
+            },
+            "hub_large_end": {
+              "value": 36,
+              "unit": "mm"
+            },
+            "hub_length": {
+              "value": 18,
+              "unit": "mm"
+            },
+            "hub_stress_limit": "tapered_hub",
+            "shell_allowable_design": {
+              "value": 130,
+              "unit": "MPa"
+            },
+            "gasket_outside_diameter": {
+              "value": 1640,
+              "unit": "mm"
+            },
+            "elastic_modulus_ambient": {
+              "value": 200000,
+              "unit": "MPa"
+            },
+            "elastic_modulus_design": {
+              "value": 190000,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "diameter_ratio": {
+                "value": 1.125,
+                "rel_tol": 1e-06
+              },
+              "factor_y": {
+                "value": 16.49,
+                "rel_tol": 0.0005
+              },
+              "factor_f": {
+                "value": 0.90382,
+                "rel_tol": 1e-05
+              },
+              "factor_v": {
+                "value": 0.44156,
+                "rel_tol": 2e-05
+              }
+            }
+          }
+        },
+        {
+          "id": "V-5002-V2",
+          "title": "Reverse integral flange DN 1800 with a tapered hub",
+          "kind": "hand_calculation",
+          "source": "b = 2.53·√10 = 8.0006 mm, DG = 1640 − 2b = 1623.999 mm. Wa = 449003 N, Wp = 1340797 N, Am = 10313.8 mm², W = 1973537 N. LG = 23.001, LD = (1800 − 1670 − 36)/2 = 47, LT = (1670 − (1764 + DG)/2)/2 = -12.000 mm (negative). FD = 1466352 N, FT = 223520 N, FG = 97964 N. Ma = W·LG = 4.5392e+07 N·mm; Mp = |FD·LD + FT·LT − FG·LG| = 6.3983e+07 N·mm; Mo = max(Mp, Ma × 130/150) = 6.3983e+07 N·mm. Kr = 1.125: T = 1.8681, U = 18.1258, Y = 16.4945, Z = 8.5294; ψr = (1 + 0.668 × 2.125/Y)/1.125² = 0.85812; Tr = 1.7200, Ur = 15.5541, Yr = 14.1543. F = 0.90382, V = 0.44156, f = 3.2864 from the formulas of table 9-7 at δ1/δ0 = 2 and h/hor = 0.1. er = F/180 = 0.005021 1/mm, dr = Ur × 180 × 18²/V = 2.0543e+06 mm³, λr = 1.19901. σHr = f·Mo/(λr × 36² × 1600) = 84.57 MPa against min(195, 325) = 195 MPa; σRr = 6.59 MPa; σTr = 24.13 MPa; σ'Tr = 30.37 MPa. J = 0.2491 and 0.3696.",
+          "inputs": {
+            "flange_type": "reverse_integral",
+            "design_pressure": {
+              "value": 0.6,
+              "unit": "MPa"
+            },
+            "inside_diameter": {
+              "value": 1764,
+              "unit": "mm"
+            },
+            "bolt_circle_diameter": {
+              "value": 1670,
+              "unit": "mm"
+            },
+            "ring_inside_diameter": {
+              "value": 1600,
+              "unit": "mm"
+            },
+            "flange_thickness": {
+              "value": 90,
+              "unit": "mm"
+            },
+            "gasket_basic_width": {
+              "value": 10,
+              "unit": "mm"
+            },
+            "gasket_factor": 2,
+            "gasket_seating_stress": {
+              "value": 11,
+              "unit": "MPa"
+            },
+            "bolt_area": {
+              "value": 16000,
+              "unit": "mm^2"
+            },
+            "bolt_allowable_ambient": {
+              "value": 150,
+              "unit": "MPa"
+            },
+            "bolt_allowable_design": {
+              "value": 130,
+              "unit": "MPa"
+            },
+            "flange_allowable_ambient": {
+              "value": 150,
+              "unit": "MPa"
+            },
+            "flange_allowable_design": {
+              "value": 130,
+              "unit": "MPa"
+            },
+            "shell_outside_diameter": {
+              "value": 1800,
+              "unit": "mm"
+            },
+            "hub_small_end": {
+              "value": 18,
+              "unit": "mm"
+            },
+            "hub_large_end": {
+              "value": 36,
+              "unit": "mm"
+            },
+            "hub_length": {
+              "value": 18,
+              "unit": "mm"
+            },
+            "hub_stress_limit": "tapered_hub",
+            "shell_allowable_design": {
+              "value": 130,
+              "unit": "MPa"
+            },
+            "gasket_outside_diameter": {
+              "value": 1640,
+              "unit": "mm"
+            },
+            "elastic_modulus_ambient": {
+              "value": 200000,
+              "unit": "MPa"
+            },
+            "elastic_modulus_design": {
+              "value": 190000,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "governing_stress_ratio": {
+                "value": 0.4337142957,
+                "rel_tol": 1e-06
+              },
+              "hub_stress": {
+                "value": 84.57428767,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "radial_stress": {
+                "value": 6.592320983,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "tangential_stress": {
+                "value": 24.12550545,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "inside_tangential_stress": {
+                "value": 30.37401644,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "combined_stress_ratio": {
+                "value": 0.4180761274,
+                "rel_tol": 1e-06
+              },
+              "required_bolt_area": {
+                "value": 10313.82023,
+                "unit": "mm^2",
+                "rel_tol": 1e-06
+              },
+              "design_bolt_load": {
+                "value": 1973536.517,
+                "unit": "N",
+                "rel_tol": 1e-06
+              },
+              "moment_seating": {
+                "value": 45392449.97,
+                "unit": "N*mm",
+                "rel_tol": 1e-06
+              },
+              "moment_operating": {
+                "value": 63983147.4,
+                "unit": "N*mm",
+                "rel_tol": 1e-06
+              },
+              "design_moment": {
+                "value": 63983147.4,
+                "unit": "N*mm",
+                "rel_tol": 1e-06
+              },
+              "effective_gasket_width": {
+                "value": 8.00056248,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "gasket_reaction_diameter_used": {
+                "value": 1623.998875,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "hub_correction_factor": {
+                "value": 3.286414328,
+                "rel_tol": 1e-06
+              },
+              "reverse_factor": {
+                "value": 0.8581207221,
+                "rel_tol": 1e-06
+              },
+              "factor_lambda": {
+                "value": 1.199014906,
+                "rel_tol": 1e-06
+              },
+              "hub_stress_allowable": {
+                "value": 195,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "rigidity_index_seating": {
+                "value": 0.2490882328,
+                "rel_tol": 1e-06
+              },
+              "rigidity_index_operating": {
+                "value": 0.3695826561,
                 "rel_tol": 1e-06
               }
             }
