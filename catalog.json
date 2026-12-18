@@ -107,6 +107,11 @@
       "name_zh": "钢结构二阶效应、初始缺陷与稳定支撑",
       "description": "Amplifiers for second-order effects, the stiffness reductions and notional loads of the direct analysis method, sway and bow imperfections, and the strength and stiffness that stability bracing needs, to AISC 360 and EN 1993-1-1."
     },
+    "steel-systems": {
+      "name": "Steel trusses, frames and lifting",
+      "name_zh": "钢结构桁架、框架与吊装",
+      "description": "Whole-structure calculations by structural mechanics: member forces and deflections of trusses, approximate frame analysis, and the forces in slings and lifting points when steelwork is lifted."
+    },
     "vessel-basics": {
       "name": "Vessel design data, geometry and testing",
       "name_zh": "容器设计基础、几何与试验",
@@ -159,7 +164,7 @@
     }
   },
   "counts": {
-    "available": 633,
+    "available": 637,
     "hosted": 66,
     "planned": 0
   },
@@ -19880,7 +19885,7 @@
       "group": "steel-sections",
       "slug": "g-1218-tapered-member-properties",
       "guidance": "Use this for web-tapered I members such as portal frame rafters, columns and haunches. Give the depths at the two ends and the constant flange and web sizes; the position picks the section to report. The equivalent second moment is a quick way to estimate deflection with prismatic beam formulas. It is not the right property for buckling checks of tapered members.",
-      "updated": "2026-12-18T16:36:59+00:00",
+      "updated": "2026-12-18T16:45:47+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -21675,7 +21680,7 @@
       "group": "steel-columns",
       "slug": "g-2006-tension-rod-sag",
       "guidance": "Use this for long tie rods and rod bracing. A lightly stressed rod sags under its own weight; the sag looks poor and makes the rod soft, because pulling on it first straightens it. Read the sag at your tension, the tension needed for a sag limit such as L/100, and the equivalent modulus to use for the brace stiffness. At working stresses above about 100 MPa the effect is negligible for usual lengths.",
-      "updated": "2026-12-18T16:36:59+00:00",
+      "updated": "2026-12-18T16:45:47+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25079,7 +25084,7 @@
       "group": "steel-columns",
       "slug": "g-2510-varying-axial-force-column",
       "guidance": "Use this for tall, lightly loaded columns, masts and stacks where the weight along the height matters, or for columns that pick up load at many levels. Give the load at the top and the load per metre along the height. The result is the factor on both loads at elastic buckling and an effective length factor to use with the force at the base. A column loaded along its height is more stable than one carrying the same total at the top.",
-      "updated": "2026-12-18T16:36:59+00:00",
+      "updated": "2026-12-18T16:45:47+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -44440,6 +44445,1166 @@
         }
       ],
       "featured_case": "G-4502-V2"
+    },
+    {
+      "id": "mechanical/G-9001",
+      "name": "Member forces of a statically determinate plane truss",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial forces in every member of a pin-jointed plane truss of any shape, with its support reactions, from the equilibrium of the joints. The joints are given with their coordinates, loads and supports, and the members by the joints they connect. Returns the force in a chosen member, the largest tension and compression and the members they occur in, the number of zero-force members and the reactions. Rejects mechanisms and statically indeterminate trusses.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nodes",
+          "description": "Joints of the truss, one per row. Members refer to the joints by row number, starting at 1.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "x",
+              "description": "Horizontal coordinate of the joint, from any datum.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m"
+            },
+            {
+              "name": "y",
+              "description": "Vertical coordinate of the joint, from any datum, positive upward.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m"
+            },
+            {
+              "name": "load_x",
+              "description": "Horizontal load on the joint, positive to the right.",
+              "kind": "quantity",
+              "required": false,
+              "unit": "kN",
+              "default": {
+                "value": 0.0,
+                "reason": "A joint with no entry carries no horizontal load.",
+                "unit": "kN"
+              }
+            },
+            {
+              "name": "load_y",
+              "description": "Vertical load on the joint, positive upward (a downward load is negative).",
+              "kind": "quantity",
+              "required": false,
+              "unit": "kN",
+              "default": {
+                "value": 0.0,
+                "reason": "A joint with no entry carries no vertical load.",
+                "unit": "kN"
+              }
+            },
+            {
+              "name": "restraint_x",
+              "description": "1 if the joint is held horizontally by a support, otherwise 0.",
+              "kind": "quantity",
+              "required": false,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "default": {
+                "value": 0.0,
+                "reason": "A joint with no entry is free horizontally.",
+                "unit": "1"
+              }
+            },
+            {
+              "name": "restraint_y",
+              "description": "1 if the joint is held vertically by a support, otherwise 0.",
+              "kind": "quantity",
+              "required": false,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "default": {
+                "value": 0.0,
+                "reason": "A joint with no entry is free vertically.",
+                "unit": "1"
+              }
+            }
+          ],
+          "min_rows": 3,
+          "max_rows": 200
+        },
+        {
+          "name": "members",
+          "description": "Members of the truss, one per row, each joining two joints.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "start",
+              "description": "Row number of the joint at one end.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "whole_number": true
+            },
+            {
+              "name": "end",
+              "description": "Row number of the joint at the other end.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "whole_number": true
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 200
+        },
+        {
+          "name": "report_member",
+          "description": "Row number of the member whose force is reported.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "j",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "The first member in the table is reported when none is chosen.",
+            "unit": "1"
+          },
+          "symbol_latex": "j"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "member_force",
+          "description": "Axial force in the chosen member; tension positive.",
+          "unit": "kN",
+          "symbol": "N_j",
+          "symbol_latex": "N_{j}"
+        },
+        {
+          "name": "max_tension",
+          "description": "Largest tension in any member.",
+          "unit": "kN",
+          "symbol": "N_t",
+          "symbol_latex": "N_t"
+        },
+        {
+          "name": "max_tension_member",
+          "description": "Row number of the member with the largest tension (0 if none).",
+          "unit": "1"
+        },
+        {
+          "name": "max_compression",
+          "description": "Largest compression in any member, as a magnitude.",
+          "unit": "kN",
+          "symbol": "N_c",
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "max_compression_member",
+          "description": "Row number of the member with the largest compression (0 if none).",
+          "unit": "1"
+        },
+        {
+          "name": "max_vertical_reaction",
+          "description": "Largest vertical reaction component, upward positive.",
+          "unit": "kN",
+          "symbol": "R_max",
+          "symbol_latex": "R_{max}"
+        },
+        {
+          "name": "zero_force_members",
+          "description": "Number of members with no force under this loading.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "member_length",
+          "description": "Length of the chosen member.",
+          "unit": "m",
+          "symbol": "L_j",
+          "symbol_latex": "L_{j}"
+        },
+        {
+          "name": "min_vertical_reaction",
+          "description": "Smallest vertical reaction component; negative means uplift.",
+          "unit": "kN"
+        },
+        {
+          "name": "total_horizontal_reaction",
+          "description": "Sum of the horizontal reactions.",
+          "unit": "kN"
+        },
+        {
+          "name": "total_vertical_reaction",
+          "description": "Sum of the vertical reactions.",
+          "unit": "kN"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "m + r = 2·n",
+          "latex": "m + r = 2 n"
+        },
+        {
+          "text": "Σ N_j·cos α_j + R_x + P_x = 0",
+          "latex": "\\sum N_j \\cos\\alpha_j + R_x + P_x = 0"
+        },
+        {
+          "text": "Σ N_j·sin α_j + R_y + P_y = 0",
+          "latex": "\\sum N_j \\sin\\alpha_j + R_y + P_y = 0"
+        }
+      ],
+      "assumptions": [
+        "Members are straight, pin-ended and loaded only at the joints, so each carries axial force only.",
+        "n is the number of joints, m the number of members and r the number of reaction components; α_j is the direction of member j leaving the joint.",
+        "Loads on a member between joints (self-weight, purlins off the panel points) are shared to its two end joints before entry; the local bending they cause is checked separately."
+      ],
+      "limitations": [
+        "Statically indeterminate trusses (redundant members or supports) and inclined roller supports are not covered.",
+        "At most 40 joints.",
+        "Member design is not included: check tension members with the tension calculations and compression members for buckling over their own length."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Method of joints for statically determinate pin-jointed plane trusses (Timoshenko & Young, Theory of Structures; Hibbeler, Structural Analysis)",
+          "license_status": "public_domain",
+          "note": "Two equilibrium equations at every joint, ΣF_x = 0 and ΣF_y = 0, with the member forces and the support reactions as unknowns; the truss is determinate when members + reactions = 2 × joints and the equations are independent."
+        }
+      ],
+      "related": [
+        "mechanical/G-9003",
+        "mechanical/G-2101",
+        "mechanical/G-2201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-9001.yaml"
+      },
+      "name_zh": "平面静定桁架内力（节点法与截面法，任意几何）",
+      "keywords": [
+        "truss member forces",
+        "method of joints",
+        "method of sections",
+        "pin-jointed truss analysis",
+        "statically determinate truss",
+        "zero force members",
+        "桁架内力",
+        "节点法",
+        "截面法",
+        "静定桁架",
+        "零杆"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9001-plane-truss-forces",
+      "guidance": "Use this to get the member forces of a roof truss, a lattice girder or a bracing truss before you size the members. Number the joints in the order you enter them, give loads at the joints with downward loads negative, and mark which joints are held. A simply supported truss has one joint held both ways and one held vertically. The largest tension and compression tell you which members govern; change the reported member to read any other force.",
+      "updated": "2026-12-18T16:53:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 288,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/288"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9001-V2"
+    },
+    {
+      "id": "mechanical/G-9003",
+      "name": "Truss deflection by virtual work and camber",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Elastic displacement of any joint of a statically determinate pin-jointed plane truss by the unit load method, from the axial shortening and lengthening of its members. Returns the horizontal and vertical displacement of a chosen joint, the largest downward deflection in the truss and where it occurs, the camber that cancels it, the span-to-deflection ratio and the strain energy.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nodes",
+          "description": "Joints of the truss, one per row, with the loads for which the deflection is wanted. Members refer to the joints by row number, starting at 1.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "x",
+              "description": "Horizontal coordinate of the joint, from any datum.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m"
+            },
+            {
+              "name": "y",
+              "description": "Vertical coordinate of the joint, from any datum, positive upward.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m"
+            },
+            {
+              "name": "load_x",
+              "description": "Horizontal load on the joint, positive to the right.",
+              "kind": "quantity",
+              "required": false,
+              "unit": "kN",
+              "default": {
+                "value": 0.0,
+                "reason": "A joint with no entry carries no horizontal load.",
+                "unit": "kN"
+              }
+            },
+            {
+              "name": "load_y",
+              "description": "Vertical load on the joint, positive upward (a downward load is negative).",
+              "kind": "quantity",
+              "required": false,
+              "unit": "kN",
+              "default": {
+                "value": 0.0,
+                "reason": "A joint with no entry carries no vertical load.",
+                "unit": "kN"
+              }
+            },
+            {
+              "name": "restraint_x",
+              "description": "1 if the joint is held horizontally by a support, otherwise 0.",
+              "kind": "quantity",
+              "required": false,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "default": {
+                "value": 0.0,
+                "reason": "A joint with no entry is free horizontally.",
+                "unit": "1"
+              }
+            },
+            {
+              "name": "restraint_y",
+              "description": "1 if the joint is held vertically by a support, otherwise 0.",
+              "kind": "quantity",
+              "required": false,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 1.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "default": {
+                "value": 0.0,
+                "reason": "A joint with no entry is free vertically.",
+                "unit": "1"
+              }
+            }
+          ],
+          "min_rows": 3,
+          "max_rows": 200
+        },
+        {
+          "name": "members",
+          "description": "Members of the truss, one per row, each joining two joints.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "start",
+              "description": "Row number of the joint at one end.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "whole_number": true
+            },
+            {
+              "name": "end",
+              "description": "Row number of the joint at the other end.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "whole_number": true
+            },
+            {
+              "name": "area",
+              "description": "Cross-sectional area of the member.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm**2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm**2"
+              }
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 200
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of the members. No default, because the value differs between standards.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "joint",
+          "description": "Row number of the joint whose displacement is reported.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "k"
+        },
+        {
+          "name": "span",
+          "description": "Span of the truss, for the span-to-deflection ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "deflection_y",
+          "description": "Vertical displacement of the chosen joint; upward positive.",
+          "unit": "mm",
+          "symbol": "δ_y",
+          "symbol_latex": "\\delta_{y}"
+        },
+        {
+          "name": "deflection_x",
+          "description": "Horizontal displacement of the chosen joint; positive to the right.",
+          "unit": "mm",
+          "symbol": "δ_x",
+          "symbol_latex": "\\delta_{x}"
+        },
+        {
+          "name": "deflection",
+          "description": "Resultant displacement of the chosen joint.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "max_downward_deflection",
+          "description": "Largest downward deflection of any joint.",
+          "unit": "mm",
+          "symbol": "δ_max",
+          "symbol_latex": "\\delta_{\\max}"
+        },
+        {
+          "name": "max_deflection_joint",
+          "description": "Row number of the joint that deflects most downward (0 if none).",
+          "unit": "1"
+        },
+        {
+          "name": "camber",
+          "description": "Upward camber that cancels the largest downward deflection under these loads.",
+          "unit": "mm",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "span_over_deflection",
+          "description": "Span divided by the largest downward deflection (when the span is given).",
+          "unit": "1",
+          "symbol": "L/δ",
+          "symbol_latex": "L/\\delta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "strain_energy",
+          "description": "Strain energy stored in the members.",
+          "unit": "J",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "max_member_stress",
+          "description": "Largest axial stress in any member.",
+          "unit": "MPa",
+          "symbol": "σ_max",
+          "symbol_latex": "\\sigma_{\\max}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ = Σ N_j·n_j·L_j/(E·A_j)",
+          "latex": "\\delta = \\sum \\frac{N_j n_j L_j}{E A_j}"
+        },
+        {
+          "text": "U = Σ N_j²·L_j/(2·E·A_j)",
+          "latex": "U = \\sum \\frac{N_j^2 L_j}{2 E A_j}"
+        },
+        {
+          "text": "c = δ_max",
+          "latex": "c = \\delta_{max}"
+        }
+      ],
+      "assumptions": [
+        "Members are pin-ended and carry axial force only; N_j are the forces under the loads entered and n_j those under a unit load at the chosen joint.",
+        "Joints are rigid points: slip in bolted connections is not included and can add noticeably to the deflection of a bolted truss.",
+        "The camber is taken equal to the deflection under the loads entered. Enter the loads the camber is meant to cancel, usually the permanent loads."
+      ],
+      "limitations": [
+        "Statically indeterminate trusses, support settlement and temperature change are not covered.",
+        "Second-order effects and buckling of compression members are not considered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Unit load (virtual work) method for truss deflections (Timoshenko & Young, Theory of Structures; Hibbeler, Structural Analysis)",
+          "license_status": "public_domain",
+          "note": "δ = Σ N·n·L/(E·A), with N the member forces under the real loads and n those under a unit load at the joint and in the direction of the wanted displacement."
+        }
+      ],
+      "related": [
+        "mechanical/G-9001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-9003.yaml"
+      },
+      "name_zh": "桁架挠度（虚功法）与起拱",
+      "keywords": [
+        "truss deflection",
+        "virtual work method",
+        "unit load method",
+        "truss camber",
+        "span to deflection ratio of a truss",
+        "桁架挠度",
+        "虚功法",
+        "单位荷载法",
+        "桁架起拱",
+        "桁架位移"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9003-truss-deflection",
+      "guidance": "Use this to check the deflection of a truss against a span limit and to set its camber. Enter the same joints and members as for the member forces, with the area of each member. For camber, enter the permanent loads only. Bolted trusses deflect more than this because of slip in the connections.",
+      "updated": "2026-12-18T16:53:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 288,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/288"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9003-V2"
+    },
+    {
+      "id": "mechanical/G-9306",
+      "name": "Sling leg tension and compression in the lifted member",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Forces in a two-leg lift with the hook above the centre of gravity: tension in each sling leg, the angle of each leg, and the axial compression the inclined legs put into the lifted beam or spreader between the lifting points. The centre of gravity need not be midway between the lifting points. Takes the hook height or one leg angle, and a dynamic factor on the weight.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "Weight lifted, including rigging below the hook.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "distance_a",
+          "description": "Horizontal distance from the centre of gravity to lifting point A.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "distance_b",
+          "description": "Horizontal distance from the centre of gravity to lifting point B, on the other side.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "hook_height",
+          "description": "Height of the hook above the line through the lifting points. Give this or angle_a.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "angle_a",
+          "description": "Angle of leg A to the horizontal. Give this or hook_height.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_a",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_{a}"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Factor on the weight for dynamic effects during lifting.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "1.0 gives the static forces; the dynamic allowance depends on the crane, the lifting speed and the governing standard, so it is left to the user.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tension_a",
+          "description": "Tension in sling leg A.",
+          "unit": "kN",
+          "symbol": "T_a",
+          "symbol_latex": "T_{a}"
+        },
+        {
+          "name": "tension_b",
+          "description": "Tension in sling leg B.",
+          "unit": "kN",
+          "symbol": "T_b",
+          "symbol_latex": "T_b"
+        },
+        {
+          "name": "max_tension",
+          "description": "Larger of the two leg tensions.",
+          "unit": "kN",
+          "symbol": "T_max",
+          "symbol_latex": "T_{\\max}"
+        },
+        {
+          "name": "member_compression",
+          "description": "Axial compression in the lifted member between the lifting points.",
+          "unit": "kN",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "angle_a_result",
+          "description": "Angle of leg A to the horizontal.",
+          "unit": "deg",
+          "symbol": "θ_a",
+          "symbol_latex": "\\theta_{a}"
+        },
+        {
+          "name": "angle_b",
+          "description": "Angle of leg B to the horizontal.",
+          "unit": "deg",
+          "symbol": "θ_b",
+          "symbol_latex": "\\theta_{b}"
+        },
+        {
+          "name": "included_angle",
+          "description": "Angle between the two legs at the hook.",
+          "unit": "deg",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "tension_factor",
+          "description": "Largest leg tension divided by half the factored weight.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "vertical_share_a",
+          "description": "Vertical force at lifting point A.",
+          "unit": "kN",
+          "symbol": "V_a",
+          "symbol_latex": "V_{a}"
+        },
+        {
+          "name": "vertical_share_b",
+          "description": "Vertical force at lifting point B.",
+          "unit": "kN",
+          "symbol": "V_b",
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "leg_length_a",
+          "description": "Length of leg A from lifting point to hook.",
+          "unit": "mm"
+        },
+        {
+          "name": "leg_length_b",
+          "description": "Length of leg B from lifting point to hook.",
+          "unit": "mm"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_a = φ·W·b/(a + b)",
+          "latex": "V_a = \\frac{\\varphi W b}{a + b}"
+        },
+        {
+          "text": "V_b = φ·W·a/(a + b)",
+          "latex": "V_b = \\frac{\\varphi W a}{a + b}"
+        },
+        {
+          "text": "T_a = V_a/sin θ_a",
+          "latex": "T_a = \\frac{V_a}{\\sin\\theta_a}"
+        },
+        {
+          "text": "T_b = V_b/sin θ_b",
+          "latex": "T_b = \\frac{V_b}{\\sin\\theta_b}"
+        },
+        {
+          "text": "H = φ·W·a·b/((a + b)·h)",
+          "latex": "H = \\frac{\\varphi W a b}{(a + b) h}"
+        }
+      ],
+      "assumptions": [
+        "The load hangs freely with the hook vertically above its centre of gravity, and the two legs and the centre of gravity lie in one vertical plane.",
+        "tan θ_a = h/a and tan θ_b = h/b.",
+        "The lifting points are at the level of the member's axis; if they are above or below it, the horizontal force also bends the member."
+      ],
+      "limitations": [
+        "Slings of three or more legs, where the share of each leg is statically indeterminate, are not covered; for the vertical shares of several lifting points use G-9307.",
+        "The capacity of the slings, shackles and lifting lugs, and the buckling check of the lifted member under the compression, are separate checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics of a two-leg bridle sling with the hook above the centre of gravity",
+          "license_status": "public_domain",
+          "note": "Vertical shares by moments about the lifting points; leg tension = vertical share / sin(angle to the horizontal); the horizontal components of the two legs are equal and compress the lifted member between the lifting points."
+        }
+      ],
+      "related": [
+        "mechanical/G-9307"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-9306.yaml"
+      },
+      "name_zh": "吊索夹角下的吊点力与构件轴压力",
+      "keywords": [
+        "sling angle",
+        "sling leg tension",
+        "lifting point force",
+        "bridle sling",
+        "spreader beam compression",
+        "sling angle factor",
+        "吊索夹角",
+        "吊索拉力",
+        "吊点力",
+        "吊装",
+        "吊梁轴压力"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9306-sling-angle-forces",
+      "guidance": "Use this when a beam, truss or module is lifted on two inclined slings. Flatter slings pull harder: at 30 degrees to the horizontal each leg carries the whole weight. The inclined legs also squeeze the lifted member between the lifting points, and a slender member can buckle under that force. Give the distances from the centre of gravity to each lifting point and the hook height or a leg angle.",
+      "updated": "2026-12-18T16:53:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 288,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/288"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9306-V2"
+    },
+    {
+      "id": "mechanical/G-9307",
+      "name": "Load at each lifting point of a multi-point lift",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Vertical load at each lifting point of a load lifted from two or more points, from the plan position of the points and of the centre of gravity. Two points in line with the centre of gravity and three points are solved by statics; for four or more points the plane distribution for a rigid load on identical slings is given. Returns the load at a chosen point, the largest and smallest point loads and how uneven the distribution is.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "Weight lifted.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "points",
+          "description": "Lifting points in plan, one per row, from any datum.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "x",
+              "description": "Plan coordinate x of the lifting point.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm"
+            },
+            {
+              "name": "y",
+              "description": "Plan coordinate y of the lifting point.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm"
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 12
+        },
+        {
+          "name": "cg_x",
+          "description": "Plan coordinate x of the centre of gravity, same datum as the points.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x_G",
+          "unit": "mm",
+          "symbol_latex": "x_{G}"
+        },
+        {
+          "name": "cg_y",
+          "description": "Plan coordinate y of the centre of gravity, same datum as the points.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_G",
+          "unit": "mm",
+          "symbol_latex": "y_{G}"
+        },
+        {
+          "name": "report_point",
+          "description": "Row number of the lifting point whose load is reported.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "The first lifting point in the table is reported when none is chosen.",
+            "unit": "1"
+          },
+          "symbol_latex": "i"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Factor on the weight for dynamic effects during lifting.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "1.0 gives the static loads; the dynamic allowance depends on the crane, the lifting speed and the governing standard, so it is left to the user.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "point_load",
+          "description": "Vertical load at the chosen lifting point.",
+          "unit": "kN",
+          "symbol": "R_i",
+          "symbol_latex": "R_{i}"
+        },
+        {
+          "name": "max_point_load",
+          "description": "Largest vertical load at any lifting point.",
+          "unit": "kN",
+          "symbol": "R_max",
+          "symbol_latex": "R_{max}"
+        },
+        {
+          "name": "max_load_point",
+          "description": "Row number of the lifting point with the largest load.",
+          "unit": "1"
+        },
+        {
+          "name": "min_point_load",
+          "description": "Smallest vertical load at any lifting point; negative means a slack sling.",
+          "unit": "kN",
+          "symbol": "R_min",
+          "symbol_latex": "R_{min}"
+        },
+        {
+          "name": "max_share",
+          "description": "Largest point load as a fraction of the factored weight.",
+          "unit": "1",
+          "symbol": "R_max/(φ·W)",
+          "symbol_latex": "R_{\\mathrm{max/(\\varphi·W)}}"
+        },
+        {
+          "name": "unevenness",
+          "description": "Largest point load divided by an equal share.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "two_point_load",
+          "description": "Load at each of two diagonally opposite points if they carry everything (four points at the corners of a rectangle with the centre of gravity at its centre).",
+          "unit": "kN",
+          "symbol": "R_2",
+          "symbol_latex": "R_2"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "equal_share",
+          "description": "Factored weight divided by the number of points.",
+          "unit": "kN"
+        },
+        {
+          "name": "factored_load",
+          "description": "Weight times the dynamic factor.",
+          "unit": "kN"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Σ R_i = φ·W",
+          "latex": "\\sum R_i = \\varphi W"
+        },
+        {
+          "text": "Σ R_i·x_i = φ·W·x_G",
+          "latex": "\\sum R_i x_i = \\varphi W x_G"
+        },
+        {
+          "text": "Σ R_i·y_i = φ·W·y_G",
+          "latex": "\\sum R_i y_i = \\varphi W y_G"
+        },
+        {
+          "text": "R_i = a + b·x_i + c·y_i",
+          "latex": "R_i = a + b x_i + c y_i"
+        }
+      ],
+      "assumptions": [
+        "The load is rigid and hangs level, and the point loads are vertical. Inclined slings add a horizontal component at each point: see G-9306.",
+        "With four or more points the slings are taken as identical, which gives the plane distribution R_i = a + b·x_i + c·y_i; a, b and c follow from the three equilibrium equations.",
+        "The two-point value is given only when the centre of gravity is at the centre of the rectangle."
+      ],
+      "limitations": [
+        "The real shares in a lift from four or more points without equalising sheaves or a spreader depend on sling length tolerances and can differ greatly from the plane distribution.",
+        "The height of the centre of gravity and the stability of the load against tilting are not considered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics of a rigid body hung from several points: vertical equilibrium and moments about two horizontal axes; plane distribution for more than three points",
+          "license_status": "public_domain",
+          "note": "Two points in line with the centre of gravity and three points not in line are statically determinate. With more points the shares depend on sling stiffness; the plane distribution R_i = a + b·x_i + c·y_i is the result for a rigid load on identical elastic slings."
+        }
+      ],
+      "related": [
+        "mechanical/G-9306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-9307.yaml"
+      },
+      "name_zh": "多点吊装的荷载分配与重心",
+      "keywords": [
+        "lifting point load",
+        "centre of gravity lift",
+        "multi-point lift",
+        "four point lift load distribution",
+        "lifting lug reaction",
+        "多点吊装",
+        "吊点荷载分配",
+        "吊点反力",
+        "重心",
+        "四点吊"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9307-multi-point-lift",
+      "guidance": "Use this to find how much each lifting lug or sling carries when the centre of gravity is not in the middle. Give the plan position of every lifting point and of the centre of gravity. Two and three points are fixed by statics. With four or more points the answer assumes identical slings, and real lifts can put the whole load on two diagonal points, so design for that unless the rigging equalises the loads.",
+      "updated": "2026-12-18T16:53:29+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 288,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/288"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9307-V3"
     },
     {
       "id": "mechanical/L-1005",

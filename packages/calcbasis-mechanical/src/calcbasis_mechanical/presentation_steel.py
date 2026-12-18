@@ -36,6 +36,13 @@ STEEL_GROUPS = {
         "direct analysis method, sway and bow imperfections, and the strength and stiffness that stability "
         "bracing needs, to AISC 360 and EN 1993-1-1.",
     },
+    "steel-systems": {
+        "name": "Steel trusses, frames and lifting",
+        "name_zh": "钢结构桁架、框架与吊装",
+        "description": "Whole-structure calculations by structural mechanics: member forces and deflections "
+        "of trusses, approximate frame analysis, and the forces in slings and lifting points when steelwork "
+        "is lifted.",
+    },
 }
 
 STEEL_SYMBOLS = {
@@ -51,6 +58,7 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "L/δ": r"L/\delta",
     "L/f": r"L/f",
     "E_eq/E": r"E_{eq}/E",
     "(q·L)_cr": r"(qL)_{cr}",
@@ -1980,6 +1988,61 @@ STEEL = {
             r"N_{cr} = \alpha_{cr} (P + q L)",
             r"K = \sqrt{\frac{\pi^2 E I}{N_{cr} L^2}}",
             r"(q L)_{cr} = 7.837 \frac{E I}{L^2} \quad \text{(cantilever, } q \text{ only)}",
+        ],
+    },
+    "mechanical/G-9001": {
+        "group": "steel-systems",
+        "slug": "g-9001-plane-truss-forces",
+        "featured_case": "G-9001-V2",
+        "guidance": (
+            "Use this to get the member forces of a roof truss, a lattice girder or a bracing truss before you size the members. Number the joints in the order you enter them, give loads at the joints with downward loads negative, and mark which joints are held. A simply supported truss has one joint held both ways and one held vertically. The largest tension and compression tell you which members govern; change the reported member to read any other force."
+        ),
+        "formulas_latex": [
+            r"m + r = 2 n",
+            r"\sum N_j \cos\alpha_j + R_x + P_x = 0",
+            r"\sum N_j \sin\alpha_j + R_y + P_y = 0",
+        ],
+    },
+    "mechanical/G-9003": {
+        "group": "steel-systems",
+        "slug": "g-9003-truss-deflection",
+        "featured_case": "G-9003-V2",
+        "guidance": (
+            "Use this to check the deflection of a truss against a span limit and to set its camber. Enter the same joints and members as for the member forces, with the area of each member. For camber, enter the permanent loads only. Bolted trusses deflect more than this because of slip in the connections."
+        ),
+        "formulas_latex": [
+            r"\delta = \sum \frac{N_j n_j L_j}{E A_j}",
+            r"U = \sum \frac{N_j^2 L_j}{2 E A_j}",
+            r"c = \delta_{max}",
+        ],
+    },
+    "mechanical/G-9306": {
+        "group": "steel-systems",
+        "slug": "g-9306-sling-angle-forces",
+        "featured_case": "G-9306-V2",
+        "guidance": (
+            "Use this when a beam, truss or module is lifted on two inclined slings. Flatter slings pull harder: at 30 degrees to the horizontal each leg carries the whole weight. The inclined legs also squeeze the lifted member between the lifting points, and a slender member can buckle under that force. Give the distances from the centre of gravity to each lifting point and the hook height or a leg angle."
+        ),
+        "formulas_latex": [
+            r"V_a = \frac{\varphi W b}{a + b}",
+            r"V_b = \frac{\varphi W a}{a + b}",
+            r"T_a = \frac{V_a}{\sin\theta_a}",
+            r"T_b = \frac{V_b}{\sin\theta_b}",
+            r"H = \frac{\varphi W a b}{(a + b) h}",
+        ],
+    },
+    "mechanical/G-9307": {
+        "group": "steel-systems",
+        "slug": "g-9307-multi-point-lift",
+        "featured_case": "G-9307-V3",
+        "guidance": (
+            "Use this to find how much each lifting lug or sling carries when the centre of gravity is not in the middle. Give the plan position of every lifting point and of the centre of gravity. Two and three points are fixed by statics. With four or more points the answer assumes identical slings, and real lifts can put the whole load on two diagonal points, so design for that unless the rigging equalises the loads."
+        ),
+        "formulas_latex": [
+            r"\sum R_i = \varphi W",
+            r"\sum R_i x_i = \varphi W x_G",
+            r"\sum R_i y_i = \varphi W y_G",
+            r"R_i = a + b x_i + c y_i",
         ],
     },
 }

@@ -1,0 +1,471 @@
+calculation: mechanical/G-9003
+cases:
+- id: G-9003-V1
+  title: Triangular truss, 10 kN at the apex, all members 1000 mm²
+  kind: hand_calculation
+  source: 'Unit load at the apex gives n = N/10. Σ N·n·L = (2 x 8.333² x 2.5 + 6.667² x 4)/10 = 52.5 kN·m. E·A =
+    200,000 kN: δ = 52.5/200,000 m = 0.2625 mm downward. The tie stretches 6.667 x 4000/200,000 = 0.1333 mm, so
+    the apex moves half of that, 0.0667 mm, toward the roller. Energy check: ½ x 10 kN x 0.2625 mm = 1.3125 J.'
+  inputs:
+    nodes:
+    - x: 0 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 4 m
+      y: 0 m
+      restraint_y: 1
+    - x: 2 m
+      y: 1.5 m
+      load_y: -10 kN
+    members:
+    - start: 1
+      end: 2
+      area: 1000 mm**2
+    - start: 1
+      end: 3
+      area: 1000 mm**2
+    - start: 2
+      end: 3
+      area: 1000 mm**2
+    elastic_modulus: 200000 MPa
+    joint: 3
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.270833
+        unit: mm
+        rel_tol: 1.0e-05
+      max_downward_deflection:
+        value: 0.2625
+        unit: mm
+        rel_tol: 1.0e-05
+      max_deflection_joint:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      camber:
+        value: 0.2625
+        unit: mm
+        rel_tol: 1.0e-05
+      max_member_stress:
+        value: 8.33333
+        unit: MPa
+        rel_tol: 1.0e-05
+      deflection_y:
+        value: -0.2625
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_x:
+        value: 0.06667
+        unit: mm
+        rel_tol: 0.0001
+      strain_energy:
+        value: 1.3125
+        unit: J
+        rel_tol: 1.0e-06
+- id: G-9003-V2
+  title: Four-panel Pratt truss of G-9001 V2, all members 2000 mm², deflection at midspan
+  kind: hand_calculation
+  source: 'Unit load at the centre bottom joint: end diagonals −0.625, bottom chords 0.375, inner diagonals 0.625,
+    top chords −0.75, verticals 0. Half truss: Σ N·n·L = 37.5 x 0.625 x 5 + 2 x 22.5 x 0.375 x 3 + 12.5 x 0.625
+    x 5 + 30 x 0.75 x 3 = 274.375 kN·m; whole truss 548.75 kN·m. E·A = 400,000 kN: δ = 1.3719 mm. Span/δ = 12,000/1.3719
+    = 8747.'
+  inputs:
+    nodes:
+    - x: 0 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 3 m
+      y: 0 m
+      load_y: -20 kN
+    - x: 6 m
+      y: 0 m
+      load_y: -20 kN
+    - x: 9 m
+      y: 0 m
+      load_y: -20 kN
+    - x: 12 m
+      y: 0 m
+      restraint_y: 1
+    - x: 3 m
+      y: 4 m
+    - x: 6 m
+      y: 4 m
+    - x: 9 m
+      y: 4 m
+    members:
+    - start: 1
+      end: 2
+      area: 2000 mm**2
+    - start: 2
+      end: 3
+      area: 2000 mm**2
+    - start: 3
+      end: 4
+      area: 2000 mm**2
+    - start: 4
+      end: 5
+      area: 2000 mm**2
+    - start: 6
+      end: 7
+      area: 2000 mm**2
+    - start: 7
+      end: 8
+      area: 2000 mm**2
+    - start: 1
+      end: 6
+      area: 2000 mm**2
+    - start: 5
+      end: 8
+      area: 2000 mm**2
+    - start: 2
+      end: 6
+      area: 2000 mm**2
+    - start: 3
+      end: 7
+      area: 2000 mm**2
+    - start: 4
+      end: 8
+      area: 2000 mm**2
+    - start: 6
+      end: 3
+      area: 2000 mm**2
+    - start: 8
+      end: 3
+      area: 2000 mm**2
+    elastic_modulus: 200000 MPa
+    joint: 3
+    span: 12 m
+  expect:
+    no_warnings: true
+    results:
+      deflection_x:
+        value: 0.3375
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection:
+        value: 1.41278
+        unit: mm
+        rel_tol: 1.0e-05
+      max_deflection_joint:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_energy:
+        value: 37.875
+        unit: J
+        rel_tol: 1.0e-05
+      max_member_stress:
+        value: 18.75
+        unit: MPa
+        rel_tol: 1.0e-05
+      deflection_y:
+        value: -1.3719
+        unit: mm
+        rel_tol: 0.0001
+      max_downward_deflection:
+        value: 1.3719
+        unit: mm
+        rel_tol: 0.0001
+      span_over_deflection:
+        value: 8747
+        unit: '1'
+        rel_tol: 0.001
+      camber:
+        value: 1.3719
+        unit: mm
+        rel_tol: 0.0001
+- id: G-9003-V3
+  title: Same truss, movement of the roller support
+  kind: hand_calculation
+  source: 'The roller moves outward by the stretch of the bottom chord: (22.5 x 3 x 2 + 22.5 x 3 x 2)/400,000 m
+    = 0.675 mm.'
+  inputs:
+    nodes:
+    - x: 0 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 3 m
+      y: 0 m
+      load_y: -20 kN
+    - x: 6 m
+      y: 0 m
+      load_y: -20 kN
+    - x: 9 m
+      y: 0 m
+      load_y: -20 kN
+    - x: 12 m
+      y: 0 m
+      restraint_y: 1
+    - x: 3 m
+      y: 4 m
+    - x: 6 m
+      y: 4 m
+    - x: 9 m
+      y: 4 m
+    members:
+    - start: 1
+      end: 2
+      area: 2000 mm**2
+    - start: 2
+      end: 3
+      area: 2000 mm**2
+    - start: 3
+      end: 4
+      area: 2000 mm**2
+    - start: 4
+      end: 5
+      area: 2000 mm**2
+    - start: 6
+      end: 7
+      area: 2000 mm**2
+    - start: 7
+      end: 8
+      area: 2000 mm**2
+    - start: 1
+      end: 6
+      area: 2000 mm**2
+    - start: 5
+      end: 8
+      area: 2000 mm**2
+    - start: 2
+      end: 6
+      area: 2000 mm**2
+    - start: 3
+      end: 7
+      area: 2000 mm**2
+    - start: 4
+      end: 8
+      area: 2000 mm**2
+    - start: 6
+      end: 3
+      area: 2000 mm**2
+    - start: 8
+      end: 3
+      area: 2000 mm**2
+    elastic_modulus: 200000 MPa
+    joint: 5
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 0.675
+        unit: mm
+        rel_tol: 1.0e-05
+      max_downward_deflection:
+        value: 1.37188
+        unit: mm
+        rel_tol: 1.0e-05
+      max_deflection_joint:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      camber:
+        value: 1.37188
+        unit: mm
+        rel_tol: 1.0e-05
+      strain_energy:
+        value: 37.875
+        unit: J
+        rel_tol: 1.0e-05
+      max_member_stress:
+        value: 18.75
+        unit: MPa
+        rel_tol: 1.0e-05
+      deflection_x:
+        value: 0.675
+        unit: mm
+        rel_tol: 1.0e-06
+      deflection_y:
+        value: 0
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-9003-B1
+  title: Load applied directly over a support
+  kind: boundary
+  source: No member is stressed, so nothing moves and no camber is needed.
+  inputs:
+    nodes:
+    - x: 0 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 4 m
+      y: 0 m
+      load_y: -10 kN
+      restraint_y: 1
+    - x: 2 m
+      y: 1.5 m
+    members:
+    - start: 1
+      end: 2
+      area: 1000 mm**2
+    - start: 1
+      end: 3
+      area: 1000 mm**2
+    - start: 2
+      end: 3
+      area: 1000 mm**2
+    elastic_modulus: 200000 MPa
+    joint: 3
+  expect:
+    no_warnings: true
+    results:
+      deflection_y:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      deflection_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      max_downward_deflection:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      camber:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      strain_energy:
+        value: 0.0
+        unit: J
+        abs_tol: 1.0e-09
+      max_member_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      deflection:
+        value: 0
+        unit: mm
+        rel_tol: 1.0e-09
+      max_deflection_joint:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9003-B2
+  title: Member stress above common yield strengths
+  kind: boundary
+  source: '500 kN at the apex: rafter force 416.7 kN on 1000 mm² is 417 MPa, above 355 MPa, so the elastic result
+    is flagged.'
+  inputs:
+    nodes:
+    - x: 0 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 4 m
+      y: 0 m
+      restraint_y: 1
+    - x: 2 m
+      y: 1.5 m
+      load_y: -500 kN
+    members:
+    - start: 1
+      end: 2
+      area: 1000 mm**2
+    - start: 1
+      end: 3
+      area: 1000 mm**2
+    - start: 2
+      end: 3
+      area: 1000 mm**2
+    elastic_modulus: 200000 MPa
+    joint: 3
+  expect:
+    warnings:
+    - high_member_stress
+    results:
+      deflection_y:
+        value: -13.125
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_x:
+        value: 3.33333
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection:
+        value: 13.5417
+        unit: mm
+        rel_tol: 1.0e-05
+      max_downward_deflection:
+        value: 13.125
+        unit: mm
+        rel_tol: 1.0e-05
+      max_deflection_joint:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      camber:
+        value: 13.125
+        unit: mm
+        rel_tol: 1.0e-05
+      strain_energy:
+        value: 3281.25
+        unit: J
+        rel_tol: 1.0e-05
+      max_member_stress:
+        value: 416.7
+        unit: MPa
+        rel_tol: 0.0001
+- id: G-9003-R1
+  title: Joint number outside the table
+  kind: reject
+  inputs:
+    nodes:
+    - x: 0 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 4 m
+      y: 0 m
+      restraint_y: 1
+    - x: 2 m
+      y: 1.5 m
+      load_y: -10 kN
+    members:
+    - start: 1
+      end: 2
+      area: 1000 mm**2
+    - start: 1
+      end: 3
+      area: 1000 mm**2
+    - start: 2
+      end: 3
+      area: 1000 mm**2
+    elastic_modulus: 200000 MPa
+    joint: 4
+  expect_error: invalid_value
+- id: G-9003-R2
+  title: Statically indeterminate truss
+  kind: reject
+  inputs:
+    nodes:
+    - x: 0 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 4 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 2 m
+      y: 1.5 m
+      load_y: -10 kN
+    members:
+    - start: 1
+      end: 2
+      area: 1000 mm**2
+    - start: 1
+      end: 3
+      area: 1000 mm**2
+    - start: 2
+      end: 3
+      area: 1000 mm**2
+    elastic_modulus: 200000 MPa
+    joint: 3
+  expect_error: out_of_scope

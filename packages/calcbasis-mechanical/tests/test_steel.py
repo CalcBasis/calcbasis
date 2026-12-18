@@ -1256,3 +1256,48 @@ def test_tapered_member_rod_sag_and_column_with_distributed_axial_load():
     assert top["critical_base_force"] < both["critical_base_force"] < pinned["critical_base_force"]
     # approximate rule P + q·L/2 = P_E for the pin-ended column
     assert both["load_factor"] * (100.0 + 0.5 * 200.0) == pytest.approx(math.pi**2 * unit, rel=0.03)
+
+
+def test_truss_work_energy_and_lifting_point_equilibrium():
+    def node(x, y, py=0.0, rx=0, ry=0):
+        return {"x": f"{x} m", "y": f"{y} m", "load_y": f"{py} kN", "restraint_x": rx, "restraint_y": ry}
+
+    nodes = [
+        node(0, 0, rx=1, ry=1),
+        node(3, 0, py=-20),
+        node(6, 0, py=-35),
+        node(9, 0, py=-10),
+        node(12, 0, ry=1),
+        node(3, 4),
+        node(6, 4),
+        node(9, 4),
+    ]
+    pairs = [(1, 2), (2, 3), (3, 4), (4, 5), (6, 7), (7, 8), (1, 6), (5, 8), (2, 6), (3, 7), (4, 8), (6, 3), (8, 3)]
+    members = [{"start": a, "end": b, "area": f"{1500 + 100 * i} mm**2"} for i, (a, b) in enumerate(pairs)]
+    # Clapeyron: the work of the loads, half of sum P x deflection, equals the strain energy of the members.
+    work = 0.0
+    for joint, load in ((2, 20.0), (3, 35.0), (4, 10.0)):
+        out = _run("G-9003", nodes=nodes, members=members, elastic_modulus="205000 MPa", joint=joint)
+        work += 0.5 * load * -out["deflection_y"]
+    assert work == pytest.approx(out["strain_energy"], rel=1e-9)
+    # Section through the second panel: the diagonal carries the panel shear.
+    forces = _run("G-9001", nodes=nodes, members=[{"start": a, "end": b} for a, b in pairs], report_member=12)
+    left_reaction = (20 * 9 + 35 * 6 + 10 * 3) / 12
+    assert forces["member_force"] == pytest.approx((left_reaction - 20) * 5 / 4, rel=1e-9)
+
+    points = [(0, 0), (5000, 400), (4200, 2600), (-300, 2100), (2500, 3300)]
+    cg, weight = (2300.0, 1500.0), 180.0
+    loads = [
+        _run(
+            "G-9307",
+            load=f"{weight} kN",
+            points=[{"x": f"{x} mm", "y": f"{y} mm"} for x, y in points],
+            cg_x=f"{cg[0]} mm",
+            cg_y=f"{cg[1]} mm",
+            report_point=i,
+        )["point_load"]
+        for i in range(1, 6)
+    ]
+    assert sum(loads) == pytest.approx(weight, rel=1e-9)
+    assert sum(r * x for r, (x, _) in zip(loads, points, strict=True)) == pytest.approx(weight * cg[0], rel=1e-9)
+    assert sum(r * y for r, (_, y) in zip(loads, points, strict=True)) == pytest.approx(weight * cg[1], rel=1e-9)

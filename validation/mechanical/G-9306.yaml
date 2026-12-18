@@ -1,0 +1,335 @@
+calculation: mechanical/G-9306
+cases:
+- id: G-9306-V1
+  title: 100 kN on two legs at 60° to the horizontal, centred
+  kind: hand_calculation
+  source: Each point takes 50 kN. T = 50/sin 60° = 57.74 kN. H = 50/tan 60° = 28.87 kN. The legs include 60° at
+    the hook.
+  inputs:
+    load: 100 kN
+    distance_a: 2000 mm
+    distance_b: 2000 mm
+    angle_a: 60 deg
+  expect:
+    no_warnings: true
+    results:
+      tension_b:
+        value: 57.735
+        unit: kN
+        rel_tol: 1.0e-05
+      max_tension:
+        value: 57.735
+        unit: kN
+        rel_tol: 1.0e-05
+      angle_a_result:
+        value: 60.0
+        unit: deg
+        rel_tol: 1.0e-05
+      angle_b:
+        value: 60.0
+        unit: deg
+        rel_tol: 1.0e-05
+      vertical_share_a:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_share_b:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-05
+      leg_length_a:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      leg_length_b:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tension_a:
+        value: 57.74
+        unit: kN
+        rel_tol: 0.0001
+      member_compression:
+        value: 28.87
+        unit: kN
+        rel_tol: 0.0001
+      included_angle:
+        value: 60
+        unit: deg
+        rel_tol: 1.0e-09
+      tension_factor:
+        value: 1.1547
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-9306-V2
+  title: Centre of gravity 1 m from point A and 3 m from point B, hook 3 m above
+  kind: hand_calculation
+  source: 'V_a = 100 x 3/4 = 75 kN, V_b = 25 kN. Leg A: √(1² + 3²) = 3.162 m, T_a = 75 x 3.162/3 = 79.06 kN. Leg
+    B: √(3² + 3²) = 4.243 m at 45°, T_b = 25 x 4.243/3 = 35.36 kN. H = 100 x 1 x 3/(4 x 3) = 25 kN, the same from
+    both legs.'
+  inputs:
+    load: 100 kN
+    distance_a: 1000 mm
+    distance_b: 3000 mm
+    hook_height: 3000 mm
+  expect:
+    no_warnings: true
+    results:
+      max_tension:
+        value: 79.0569
+        unit: kN
+        rel_tol: 1.0e-05
+      angle_a_result:
+        value: 71.5651
+        unit: deg
+        rel_tol: 1.0e-05
+      included_angle:
+        value: 63.4349
+        unit: deg
+        rel_tol: 1.0e-05
+      tension_factor:
+        value: 1.58114
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_share_a:
+        value: 75.0
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_share_b:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-05
+      leg_length_a:
+        value: 3162.28
+        unit: mm
+        rel_tol: 1.0e-05
+      leg_length_b:
+        value: 4242.64
+        unit: mm
+        rel_tol: 1.0e-05
+      tension_a:
+        value: 79.06
+        unit: kN
+        rel_tol: 0.0001
+      tension_b:
+        value: 35.36
+        unit: kN
+        rel_tol: 0.0002
+      member_compression:
+        value: 25
+        unit: kN
+        rel_tol: 1.0e-09
+      angle_b:
+        value: 45
+        unit: deg
+        rel_tol: 1.0e-09
+- id: G-9306-V3
+  title: Dynamic factor 1.25 on 100 kN, legs at 45°
+  kind: hand_calculation
+  source: Factored weight 125 kN, 62.5 kN per point. T = 62.5/sin 45° = 88.39 kN. H = 62.5 kN.
+  inputs:
+    load: 100 kN
+    distance_a: 2000 mm
+    distance_b: 2000 mm
+    angle_a: 45 deg
+    dynamic_factor: 1.25
+  expect:
+    no_warnings: true
+    results:
+      tension_a:
+        value: 88.3883
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_b:
+        value: 88.3883
+        unit: kN
+        rel_tol: 1.0e-05
+      angle_a_result:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-05
+      angle_b:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-05
+      included_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-05
+      tension_factor:
+        value: 1.41421
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_share_a:
+        value: 62.5
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_share_b:
+        value: 62.5
+        unit: kN
+        rel_tol: 1.0e-05
+      leg_length_a:
+        value: 2828.43
+        unit: mm
+        rel_tol: 1.0e-05
+      leg_length_b:
+        value: 2828.43
+        unit: mm
+        rel_tol: 1.0e-05
+      max_tension:
+        value: 88.39
+        unit: kN
+        rel_tol: 0.0001
+      member_compression:
+        value: 62.5
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9306-B1
+  title: Legs at 30° to the horizontal
+  kind: boundary
+  source: 'At 30° each leg carries the whole weight: T = 50/sin 30° = 100 kN, twice the share of a vertical leg.
+    H = 50/tan 30° = 86.6 kN.'
+  inputs:
+    load: 100 kN
+    distance_a: 2000 mm
+    distance_b: 2000 mm
+    angle_a: 30 deg
+  expect:
+    no_warnings: true
+    results:
+      tension_a:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_b:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      angle_a_result:
+        value: 30.0
+        unit: deg
+        rel_tol: 1.0e-05
+      angle_b:
+        value: 30.0
+        unit: deg
+        rel_tol: 1.0e-05
+      included_angle:
+        value: 120.0
+        unit: deg
+        rel_tol: 1.0e-05
+      vertical_share_a:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_share_b:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-05
+      leg_length_a:
+        value: 2309.4
+        unit: mm
+        rel_tol: 1.0e-05
+      leg_length_b:
+        value: 2309.4
+        unit: mm
+        rel_tol: 1.0e-05
+      max_tension:
+        value: 100
+        unit: kN
+        rel_tol: 1.0e-09
+      tension_factor:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-09
+      member_compression:
+        value: 86.6
+        unit: kN
+        rel_tol: 0.0001
+- id: G-9306-B2
+  title: Legs at 20° to the horizontal
+  kind: boundary
+  source: T = 50/sin 20° = 146.2 kN and H = 50/tan 20° = 137.4 kN; flagged as too flat.
+  inputs:
+    load: 100 kN
+    distance_a: 2000 mm
+    distance_b: 2000 mm
+    angle_a: 20 deg
+  expect:
+    warnings:
+    - flat_sling_angle
+    results:
+      tension_a:
+        value: 146.19
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_b:
+        value: 146.19
+        unit: kN
+        rel_tol: 1.0e-05
+      angle_a_result:
+        value: 20.0
+        unit: deg
+        rel_tol: 1.0e-05
+      angle_b:
+        value: 20.0
+        unit: deg
+        rel_tol: 1.0e-05
+      included_angle:
+        value: 140.0
+        unit: deg
+        rel_tol: 1.0e-05
+      tension_factor:
+        value: 2.9238
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_share_a:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_share_b:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-05
+      leg_length_a:
+        value: 2128.36
+        unit: mm
+        rel_tol: 1.0e-05
+      leg_length_b:
+        value: 2128.36
+        unit: mm
+        rel_tol: 1.0e-05
+      max_tension:
+        value: 146.2
+        unit: kN
+        rel_tol: 0.0001
+      member_compression:
+        value: 137.4
+        unit: kN
+        rel_tol: 0.0003
+- id: G-9306-R1
+  title: Hook height and leg angle both given
+  kind: reject
+  inputs:
+    load: 100 kN
+    distance_a: 2000 mm
+    distance_b: 2000 mm
+    hook_height: 3000 mm
+    angle_a: 60 deg
+  expect_error: invalid_value
+- id: G-9306-R2
+  title: Neither hook height nor leg angle given
+  kind: reject
+  inputs:
+    load: 100 kN
+    distance_a: 2000 mm
+    distance_b: 2000 mm
+  expect_error: missing_input
+- id: G-9306-R3
+  title: Vertical leg
+  kind: reject
+  inputs:
+    load: 100 kN
+    distance_a: 2000 mm
+    distance_b: 2000 mm
+    angle_a: 90 deg
+  expect_error: out_of_scope
