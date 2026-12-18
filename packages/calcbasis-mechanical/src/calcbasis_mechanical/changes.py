@@ -607,11 +607,17 @@ CATALOG_CHANGES = {
     "mechanical/V-2406": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 241},
     ],
+    "mechanical/V-2407": [
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release."},
+    ],
     "mechanical/V-2501": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "pr": 268, "summary": "First release."},
     ],
     "mechanical/V-2502": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "pr": 268, "summary": "First release."},
+    ],
+    "mechanical/V-2503": [
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release."},
     ],
     "mechanical/V-2505": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "pr": 268, "summary": "First release."},

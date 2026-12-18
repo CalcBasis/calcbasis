@@ -831,6 +831,16 @@ VESSEL_SYMBOLS = {
     "[σ]_j^t": r"[\sigma]_j^t",
     "t_sc": r"t_{sc}",
     "L_1/L_2": r"L_1/L_2",
+    "[σ]_p^t": r"[\sigma]_p^t",
+    "[σ]_g^t": r"[\sigma]_g^t",
+    "a_act": r"a_{act}",
+    "a/a_act": r"a/a_{act}",
+    "A_w": r"A_w",
+    "L/d": r"L/d",
+    "t_c1": r"t_{c1}",
+    "a_min": r"a_{min}",
+    "b_min": r"b_{min}",
+    "R_p": r"R_p",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1884,6 +1894,21 @@ VESSELS = {
             r"P_{max} = \dfrac{t^2\,S\,C}{p^2},\quad p_{max} = t\,\sqrt{\dfrac{S\,C}{P}}",
         ],
     },
+    "mechanical/V-2407": {
+        "group": "vessel-shells",
+        "slug": "v-2407-gb-stays",
+        "guidance": (
+            "Use this for a flat plate, head or jacket wall supported by stays under GB/T 150.3 clause 7.12: "
+            "it gives the required plate thickness for the stay pitch and kind of attachment, the load on one "
+            "stay, the stay cross-section needed and the weld shear area."
+        ),
+        "formulas_latex": [
+            r"L = \max(L_1,\ L_2,\ L_3)\ \text{(regular)};\quad L = \dfrac{d_c}{\sqrt{2}}\ \text{(irregular)}",
+            r"\delta_p = L\sqrt{\dfrac{p_c}{[\sigma]_p^t\,K}}",
+            r"W = p_c\,(A_s - A_h)",
+            r"a = \dfrac{1.1\,W}{[\sigma]_g^t};\quad A_w \ge 1.4\,a",
+        ],
+    },
     "mechanical/V-2501": {
         "group": "vessel-shells",
         "slug": "v-2501-gb-jacket-pressures",
@@ -1919,6 +1944,22 @@ VESSELS = {
             r"\text{ring, types 2 to 5:}\quad t_{rc} = 1.414\sqrt{\dfrac{P_2 "
             r"R_s\,j}{\varphi[\sigma]_c^t}};\quad j_{max} = \dfrac{2[\sigma]_c^t\,t_s^2}{P_2 R_j} - \dfrac{t_s"
             r" + t_j}{2}",
+        ],
+    },
+    "mechanical/V-2503": {
+        "group": "vessel-shells",
+        "slug": "v-2503-gb-jacket-penetration",
+        "guidance": (
+            "Use this where a nozzle of the inner vessel passes through a jacket designed to GB/T 150.3 annex "
+            "G: it gives the required thickness of a radiused closure or of a flexible element between jacket "
+            "and nozzle, and the least weld dimensions."
+        ),
+        "formulas_latex": [
+            r"\text{nozzle wall as closure:}\quad a \ge 2t_j,\quad b \ge t_j",
+            r"\text{radiused:}\quad t_{rc} = t_{rj},\quad r \ge 3t_j",
+            r"\text{flexible torus:}\quad t_{rc} = \dfrac{P_2\,r}{\varphi[\sigma]_c^t - 0.5P_2}",
+            r"\text{flexible element with cylinder:}\quad t_{rc} = \dfrac{P_2 R_p}{\varphi[\sigma]_c^t - "
+            r"0.5P_2};\quad a \ge 2t_j,\ b \ge t_j,\ c \ge 1.25\,t_{c1}",
         ],
     },
     "mechanical/V-2505": {
