@@ -291,6 +291,7 @@ def test_published_slugs_never_change():
         "mechanical/V-6108": "v-6108-conical-skirt-stress",
         "mechanical/V-6201": "v-6201-leg-support-loads",
         "mechanical/V-6301": "v-6301-asce-velocity-pressure",
+        "mechanical/V-6303": "v-6303-en-wind-force-cylinder",
         "mechanical/V-6306": "v-6306-vortex-shedding-speed",
         "mechanical/V-6308": "v-6308-tower-top-deflection",
         "mechanical/V-6309": "v-6309-helical-strakes-sizing",

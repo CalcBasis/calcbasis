@@ -861,6 +861,13 @@ VESSEL_SYMBOLS = {
     "A_n": r"A_n",
     "σ_m": r"\sigma_m",
     "F_p": r"F_p",
+    "c_f,0": r"c_{f,0}",
+    "ψ_λ": r"\psi_\lambda",
+    "c_s·c_d": r"c_s c_d",
+    "ℓ": r"\ell",
+    "ℓ_s": r"\ell_s",
+    "f_w": r"f_w",
+    "k/b": r"k/b",
 }
 
 _PMAX = r"t = t_n - c"
@@ -2486,6 +2493,28 @@ VESSELS = {
             r"q_z = 0.613\,K_z K_{zt} K_d K_e V^2",
             r"K_z = 2.01\left(\frac{\max(z,\ 4.6\ \text{m})}{z_g}\right)^{2/\alpha}",
             r"K_e = e^{-0.000119\,z_e}",
+        ],
+    },
+    "mechanical/V-6303": {
+        "group": "vessel-supports",
+        "slug": "v-6303-en-wind-force-cylinder",
+        "guidance": (
+            "Use this for the wind force on a vertical vessel, column or stack to Eurocode 1: it gives the "
+            "force coefficient of the cylinder from the Reynolds number, the surface roughness and the "
+            "slenderness, and the force on the whole cylinder or on one section. Take the peak velocity "
+            "pressure at the top of the section from the Eurocode velocity pressure calculation, and add "
+            "platforms, ladders and piping separately."
+        ),
+        "formulas_latex": [
+            r"v = \sqrt{\dfrac{2 q_p}{\rho}};\quad Re = \dfrac{b\,v}{\nu},\quad \nu = 15\cdot 10^{-6}\ "
+            r"\text{m}^2/\text{s}",
+            r"c_{f,0} = \min\left\{1.2,\ \max\left[\dfrac{0.11}{(Re/10^6)^{1.4}},\ 1.2 + "
+            r"\dfrac{0.18\log(10\,k/b)}{1 + 0.4\log(Re/10^6)},\ 0.4\right]\right\},\quad k/b \ge 10^{-5}",
+            r"\lambda = \min\left(\kappa\,\dfrac{\ell}{b},\ 70\right),\quad \kappa = 1\ (\ell < 15\ "
+            r"\text{m}),\ 0.7\ (\ell \ge 50\ \text{m})",
+            r"\psi_\lambda = 0.60 + 0.10\log\lambda\ (\lambda \le 10);\quad \psi_\lambda = 0.70 + "
+            r"0.215\,\dfrac{\log(\lambda/10)}{\log 7}\ (10 < \lambda \le 70)",
+            r"c_f = c_{f,0}\,\psi_\lambda;\quad F_w = c_s c_d\, c_f\, q_p\, \ell_s\, b",
         ],
     },
     "mechanical/V-6304": {

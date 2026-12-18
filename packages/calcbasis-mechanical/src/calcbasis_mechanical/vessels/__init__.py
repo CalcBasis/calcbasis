@@ -107,6 +107,7 @@ from . import (  # noqa: F401
     v6108_conical_skirt,
     v6201_leg_loads,
     v6301_asce_velocity_pressure,
+    v6303_en_wind_force_cylinder,
     v6304_wind_sections,
     v6305_natural_period,
     v6306_vortex_shedding,
