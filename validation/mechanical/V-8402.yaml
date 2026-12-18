@@ -1,0 +1,244 @@
+calculation: mechanical/V-8402
+cases:
+  - id: V-8402-V1
+    title: Gas, eight spans, 10 mm baffles, mean span 0.633 m
+    kind: hand_calculation
+    source: >-
+      0.314 x 7/8 x sqrt(0.010/0.6333) = 0.03452.
+    inputs:
+      shell_fluid: gas
+      span_count: 8
+      baffle_thickness: {value: 10, unit: mm}
+      mean_span: {value: 0.6333333, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        log_decrement: {value: 0.03452403, unit: "1", rel_tol: 1.0e-6}
+        support_part: {value: 0.03452403, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8402-V2
+    title: Light oil, six spans of 0.6 m, 19 mm tubes at 109 Hz
+    kind: hand_calculation
+    source: >-
+      Viscous: 5.57 x (0.019/1.412) x sqrt(995^2 x 5E-6/109.2) x 1.59 = 0.02537. Squeeze film: 138.2 x 5/6 x 995 x 0.019^2/(109.2 x 1.412) x (0.008/0.6)^0.6 = 0.02012. Sum 0.04549, above 0.0377.
+    inputs:
+      shell_fluid: liquid
+      span_count: 6
+      baffle_thickness: {value: 8, unit: mm}
+      mean_span: {value: 0.6, unit: m}
+      tube_od: {value: 19, unit: mm}
+      mass_per_length: {value: 1.412, unit: kg/m}
+      natural_frequency: {value: 109.2, unit: Hz}
+      density: {value: 995, unit: kg/m**3}
+      kinematic_viscosity: {value: 5.0e-06, unit: m**2/s}
+      confinement_function: 1.59
+    expect:
+      no_warnings: true
+      results:
+        log_decrement: {value: 0.04548977, unit: "1", rel_tol: 1.0e-6}
+        viscous_part: {value: 0.02537278, unit: "1", rel_tol: 1.0e-6}
+        support_part: {value: 0.02011699, unit: "1", rel_tol: 1.0e-6}
+        computed_sum: {value: 0.04548977, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8402-V3
+    title: Water in the same bundle, the sum falls below 0.0377
+    kind: hand_calculation
+    source: >-
+      Viscous 0.01015, squeeze film 0.02012, sum 0.03027: the recommended 0.0377 is used.
+    inputs:
+      shell_fluid: liquid
+      span_count: 6
+      baffle_thickness: {value: 8, unit: mm}
+      mean_span: {value: 0.6, unit: m}
+      tube_od: {value: 19, unit: mm}
+      mass_per_length: {value: 1.412, unit: kg/m}
+      natural_frequency: {value: 109.2, unit: Hz}
+      density: {value: 995, unit: kg/m**3}
+      kinematic_viscosity: {value: 8.0e-07, unit: m**2/s}
+      confinement_function: 1.59
+    expect:
+      no_warnings: true
+      results:
+        log_decrement: {value: 0.0377, unit: "1", rel_tol: 1.0e-6}
+        viscous_part: {value: 0.01014911, unit: "1", rel_tol: 1.0e-6}
+        support_part: {value: 0.02011699, unit: "1", rel_tol: 1.0e-6}
+        computed_sum: {value: 0.0302661, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8402-V4
+    title: Two-phase flow at a void fraction of 0.55
+    kind: hand_calculation
+    source: >-
+      rho_TP = 900 x 0.45 + 12 x 0.55 = 411.60 kg/m3; nu_TP = 1/(0.45/3E-7 + 0.55/1.5E-6) = 5.3571e-07 m2/s; f = 1. delta_TP1 = 0.00635; delta_TP2 = 0.314 x 900 x 0.025^2/1.9 x 1 x 1.93 x 0.8 = 0.14353; delta_V = 0.314 x 4/5 x sqrt(0.012/0.9) = 0.02901; total 0.17889.
+    inputs:
+      shell_fluid: two_phase
+      span_count: 5
+      baffle_thickness: {value: 12, unit: mm}
+      mean_span: {value: 0.9, unit: m}
+      tube_od: {value: 25, unit: mm}
+      mass_per_length: {value: 1.9, unit: kg/m}
+      natural_frequency: {value: 45.0, unit: Hz}
+      density: {value: 900, unit: kg/m**3}
+      kinematic_viscosity: {value: 3.0e-07, unit: m**2/s}
+      confinement_function: 1.93
+      gas_density: {value: 12.0, unit: kg/m**3}
+      gas_kinematic_viscosity: {value: 1.5e-06, unit: m**2/s}
+      void_fraction: 0.55
+      surface_tension_ratio: 0.8
+    expect:
+      no_warnings: true
+      results:
+        log_decrement: {value: 0.1788895, unit: "1", rel_tol: 1.0e-6}
+        viscous_part: {value: 0.006352353, unit: "1", rel_tol: 1.0e-6}
+        two_phase_part: {value: 0.1435311, unit: "1", rel_tol: 1.0e-6}
+        support_part: {value: 0.02900608, unit: "1", rel_tol: 1.0e-6}
+        mixture_density: {value: 411.6, unit: kg/m**3, rel_tol: 1.0e-6}
+        mixture_viscosity: {value: 5.357143e-07, unit: m**2/s, rel_tol: 1.0e-6}
+        void_function: {value: 1.0, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8402-V5
+    title: Two-phase flow at a void fraction of 0.2
+    kind: hand_calculation
+    source: >-
+      f = 0.2/0.4 = 0.5; delta_TP1 = 0.00910, delta_TP2 = 0.07177, total 0.10987.
+    inputs:
+      shell_fluid: two_phase
+      span_count: 5
+      baffle_thickness: {value: 12, unit: mm}
+      mean_span: {value: 0.9, unit: m}
+      tube_od: {value: 25, unit: mm}
+      mass_per_length: {value: 1.9, unit: kg/m}
+      natural_frequency: {value: 45.0, unit: Hz}
+      density: {value: 900, unit: kg/m**3}
+      kinematic_viscosity: {value: 3.0e-07, unit: m**2/s}
+      confinement_function: 1.93
+      gas_density: {value: 12.0, unit: kg/m**3}
+      gas_kinematic_viscosity: {value: 1.5e-06, unit: m**2/s}
+      void_fraction: 0.2
+      surface_tension_ratio: 0.8
+    expect:
+      no_warnings: true
+      results:
+        log_decrement: {value: 0.1098747, unit: "1", rel_tol: 1.0e-6}
+        viscous_part: {value: 0.009103143, unit: "1", rel_tol: 1.0e-6}
+        two_phase_part: {value: 0.07176553, unit: "1", rel_tol: 1.0e-6}
+        support_part: {value: 0.02900608, unit: "1", rel_tol: 1.0e-6}
+        mixture_density: {value: 722.4, unit: kg/m**3, rel_tol: 1.0e-6}
+        mixture_viscosity: {value: 3.571429e-07, unit: m**2/s, rel_tol: 1.0e-6}
+        void_function: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8402-V6
+    title: Two-phase flow at a void fraction of 0.85
+    kind: hand_calculation
+    source: >-
+      f = 1 - 0.15/0.3 = 0.4999999999999999; delta_TP1 = 0.00296, delta_TP2 = 0.07177, total 0.10374.
+    inputs:
+      shell_fluid: two_phase
+      span_count: 5
+      baffle_thickness: {value: 12, unit: mm}
+      mean_span: {value: 0.9, unit: m}
+      tube_od: {value: 25, unit: mm}
+      mass_per_length: {value: 1.9, unit: kg/m}
+      natural_frequency: {value: 45.0, unit: Hz}
+      density: {value: 900, unit: kg/m**3}
+      kinematic_viscosity: {value: 3.0e-07, unit: m**2/s}
+      confinement_function: 1.93
+      gas_density: {value: 12.0, unit: kg/m**3}
+      gas_kinematic_viscosity: {value: 1.5e-06, unit: m**2/s}
+      void_fraction: 0.85
+      surface_tension_ratio: 0.8
+    expect:
+      no_warnings: true
+      results:
+        log_decrement: {value: 0.1037361, unit: "1", rel_tol: 1.0e-6}
+        viscous_part: {value: 0.002964455, unit: "1", rel_tol: 1.0e-6}
+        two_phase_part: {value: 0.07176553, unit: "1", rel_tol: 1.0e-6}
+        support_part: {value: 0.02900608, unit: "1", rel_tol: 1.0e-6}
+        mixture_density: {value: 145.2, unit: kg/m**3, rel_tol: 1.0e-6}
+        mixture_viscosity: {value: 9.375e-07, unit: m**2/s, rel_tol: 1.0e-6}
+        void_function: {value: 0.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8402-B1
+    title: Void fraction at 0.4, where the function reaches 1
+    kind: boundary
+    source: >-
+      f = 1.0; total 0.18017.
+    inputs:
+      shell_fluid: two_phase
+      span_count: 5
+      baffle_thickness: {value: 12, unit: mm}
+      mean_span: {value: 0.9, unit: m}
+      tube_od: {value: 25, unit: mm}
+      mass_per_length: {value: 1.9, unit: kg/m}
+      natural_frequency: {value: 45.0, unit: Hz}
+      density: {value: 900, unit: kg/m**3}
+      kinematic_viscosity: {value: 3.0e-07, unit: m**2/s}
+      confinement_function: 1.93
+      gas_density: {value: 12.0, unit: kg/m**3}
+      gas_kinematic_viscosity: {value: 1.5e-06, unit: m**2/s}
+      void_fraction: 0.4
+      surface_tension_ratio: 0.8
+    expect:
+      no_warnings: true
+      results:
+        log_decrement: {value: 0.1801673, unit: "1", rel_tol: 1.0e-6}
+        viscous_part: {value: 0.0076302, unit: "1", rel_tol: 1.0e-6}
+        two_phase_part: {value: 0.1435311, unit: "1", rel_tol: 1.0e-6}
+        support_part: {value: 0.02900608, unit: "1", rel_tol: 1.0e-6}
+        mixture_density: {value: 544.8, unit: kg/m**3, rel_tol: 1.0e-6}
+        mixture_viscosity: {value: 4.411765e-07, unit: m**2/s, rel_tol: 1.0e-6}
+        void_function: {value: 1.0, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8402-B2
+    title: Two spans, the least the formulas take
+    kind: boundary
+    source: >-
+      0.314 x 1/2 x sqrt(0.010/0.6333) = 0.01973.
+    inputs:
+      shell_fluid: gas
+      span_count: 2
+      baffle_thickness: {value: 10, unit: mm}
+      mean_span: {value: 0.6333333, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        log_decrement: {value: 0.01972802, unit: "1", rel_tol: 1.0e-6}
+        support_part: {value: 0.01972802, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8402-R1
+    title: Liquid without its viscosity
+    kind: reject
+    source: >-
+      The viscous part needs the kinematic viscosity.
+    inputs:
+      shell_fluid: liquid
+      span_count: 6
+      baffle_thickness: {value: 8, unit: mm}
+      mean_span: {value: 0.6, unit: m}
+      tube_od: {value: 19, unit: mm}
+      mass_per_length: {value: 1.412, unit: kg/m}
+      natural_frequency: {value: 109.2, unit: Hz}
+      density: {value: 995, unit: kg/m**3}
+      confinement_function: 1.59
+    expect_error: missing_input
+  - id: V-8402-R2
+    title: Gas with liquid data
+    kind: reject
+    source: >-
+      The gas formula has no fluid properties; a density with a gas is a mistake in the inputs.
+    inputs:
+      shell_fluid: gas
+      span_count: 8
+      baffle_thickness: {value: 10, unit: mm}
+      mean_span: {value: 0.6333333, unit: m}
+      density: {value: 995, unit: kg/m**3}
+    expect_error: out_of_scope
+  - id: V-8402-R3
+    title: Liquid with a void fraction
+    kind: reject
+    source: >-
+      A void fraction belongs to two-phase flow.
+    inputs:
+      shell_fluid: liquid
+      span_count: 6
+      baffle_thickness: {value: 8, unit: mm}
+      mean_span: {value: 0.6, unit: m}
+      tube_od: {value: 19, unit: mm}
+      mass_per_length: {value: 1.412, unit: kg/m}
+      natural_frequency: {value: 109.2, unit: Hz}
+      density: {value: 995, unit: kg/m**3}
+      kinematic_viscosity: {value: 5.0e-06, unit: m**2/s}
+      confinement_function: 1.59
+      void_fraction: 0.3
+    expect_error: out_of_scope

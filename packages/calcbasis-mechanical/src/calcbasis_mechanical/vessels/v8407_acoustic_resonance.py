@@ -17,8 +17,14 @@ ACOUSTIC = Source(
     "Blevins, is c_e = c/√(1 + σ) with σ the fraction of the volume taken by tubes, 0.9069·(d/p)² for "
     "triangular and 0.7854·(d/p)² for square pitch (geometry). The speed of sound in a gas is √(γ·p/ρ). "
     "Resonance is to be expected when a vortex shedding or turbulent buffeting frequency lies within about "
-    "20 % of an acoustic frequency. All of this is restated from memory; neither book nor TEMA was read, and "
-    "TEMA's additional amplitude conditions are not included.",
+    "20 % of an acoustic frequency. Checked against GB/T 151-2026 annex C, which was read: formula (C-3) is "
+    "this effective sound speed with the coefficients 0.907 and 0.785 (it also has the compressibility factor "
+    "under the root, which is taken as 1 here), formula (C-4) is the frequency, and formula (C-27) takes "
+    "resonance as possible when the acoustic frequency lies between 0.8 and 1.2 times the excitation "
+    "frequency, where this calculation tests the excitation frequency against 0.8 to 1.2 times the acoustic "
+    "frequency; the two bands differ by a few percent at their edges. The standard's further resonance "
+    "parameters, formulas (C-28) to (C-30), are in the hosted V-8408. Its worked example (c 271.46 m/s, f_a "
+    "135.73 Hz) is a verification case. Neither Blevins nor TEMA was read.",
 )
 
 SOLIDITY = {"triangular": math.pi / (2.0 * math.sqrt(3.0)), "square": math.pi / 4.0}

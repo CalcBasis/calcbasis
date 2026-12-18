@@ -16,10 +16,13 @@ SHEDDING = Source(
     "single cylinder, 0.1 to 0.8 in arrays depending on layout and pitch; chart values, an input here). The "
     "amplitude is the first-mode resonant response of a pinned span to the lift force ½·C_L·ρ·V²·d per length: "
     "modal force 2·F·L/π, modal mass m·L/2 and the resonant magnification π/δ give "
-    "y = C_L·ρ·d·V²/(2·π²·δ·f_n²·m), derived here from beam vibration theory; it has the same form as the "
-    "TEMA expression as remembered. The acceptance values quoted in the notes (shedding frequency below half "
-    "the natural frequency, amplitude below 2 % of the tube diameter) are TEMA's as remembered; TEMA was not "
-    "read.",
+    "y = C_L·ρ·d·V²/(2·π²·δ·f_n²·m), derived here from beam vibration theory. Checked against GB/T 151-2026 "
+    "annex C, which was read: formula (C-1) is this frequency and formula (C-24) this amplitude; the "
+    "acceptance values quoted in the notes are those of its clause C.5.1 (a shedding frequency above half the "
+    "natural frequency calls for the amplitude check) and formula (C-26) (amplitude at most 2 % of the tube "
+    "diameter). Its figure C-1 gives the Strouhal number and its table C-5 the lift coefficient by layout and "
+    "pitch ratio; both are inputs here. Its worked example (f_V 74.48 Hz, y_V 1.568 mm) is a verification "
+    "case. TEMA was not read.",
 )
 
 BAND = 0.2

@@ -841,6 +841,21 @@ VESSEL_SYMBOLS = {
     "a_min": r"a_{min}",
     "b_min": r"b_{min}",
     "R_p": r"R_p",
+    "ρ_l": r"\rho_l",
+    "ν_l": r"\nu_l",
+    "ρ_g": r"\rho_g",
+    "ν_g": r"\nu_g",
+    "ε_g": r"\varepsilon_g",
+    "σ_t/σ_20": r"\sigma_t/\sigma_{20}",
+    "δ_TP2": r"\delta_{TP2}",
+    "δ_Σ": r"\delta_\Sigma",
+    "ρ_TP": r"\rho_{TP}",
+    "ν_TP": r"\nu_{TP}",
+    "f_ε": r"f_\varepsilon",
+    "f_t/f_1": r"f_t/f_1",
+    "y_t/d_o": r"y_t/d_o",
+    "ρ_o": r"\rho_o",
+    "l_m": r"l_m",
 }
 
 _PMAX = r"t = t_n - c"
@@ -3037,6 +3052,28 @@ VESSELS = {
             r"I = \frac{\pi\,(d_o^4 - d_i^4)}{64}",
         ],
     },
+    "mechanical/V-8402": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8402-gb-tube-damping",
+        "guidance": (
+            "Use this to estimate the logarithmic decrement of a heat exchanger tube for a vibration check to "
+            "GB/T 151 annex C: in a gas it needs only the baffle thickness and the spans; in a liquid or a "
+            "two-phase mixture also the tube mass, its natural frequency and the fluid properties. The result "
+            "feeds the fluidelastic instability and amplitude calculations."
+        ),
+        "formulas_latex": [
+            r"\delta_V = 0.314\,\dfrac{n-1}{n}\left(\dfrac{t_b}{l_m}\right)^{0.5}\ \text{(gas)}",
+            r"\delta = 5.57\,\dfrac{d_o}{m}\left(\dfrac{\rho_l^2\nu_l}{f_1}\right)^{0.5} C_e + "
+            r"138.2\,\dfrac{n-1}{n}\,\dfrac{\rho_l d_o^2}{f_1 m}\left(\dfrac{t_b}{l_m}\right)^{0.6} "
+            r"\ge 0.0377\ \text{(liquid)}",
+            r"\delta_{TP} = 5.57\,\dfrac{d_o}{m}\left(\dfrac{\rho_{TP}^2\nu_{TP}}{f_1}\right)^{0.5} "
+            r"C_e + 0.314\,\dfrac{\rho_l "
+            r"d_o^2}{m}\,f(\varepsilon_g)\,C_e\,\dfrac{\sigma_t}{\sigma_{20}} + \delta_V\ "
+            r"\text{(two-phase)}",
+            r"\rho_{TP} = \rho_l(1-\varepsilon_g) + \rho_g\varepsilon_g;\quad \nu_{TP} = "
+            r"\dfrac{1}{(1-\varepsilon_g)/\nu_l + \varepsilon_g/\nu_g}",
+        ],
+    },
     "mechanical/V-8404": {
         "group": "exchanger-mechanical",
         "slug": "v-8404-fluidelastic-instability-velocity",
@@ -3060,6 +3097,24 @@ VESSELS = {
         "formulas_latex": [
             r"f_{vs} = \frac{S\,V}{d}",
             r"y = \frac{C_L\,\rho\,d\,V^2}{2\pi^2\,\delta\,f_n^2\,m}",
+        ],
+    },
+    "mechanical/V-8406": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8406-gb-turbulent-buffeting",
+        "guidance": (
+            "Use this for the turbulent buffeting check of a tube bundle in gas crossflow to GB/T 151 annex "
+            "C: it gives the dominant buffeting frequency, its ratio to the tube natural frequency and, with "
+            "the damping and tube mass, the amplitude to compare with 2 % of the tube diameter."
+        ),
+        "formulas_latex": [
+            r"f_t = \dfrac{V d_o}{l\,T}\left[3.05\left(1-\dfrac{d_o}{T}\right)^2 + 0.28\right]",
+            r"y_t = \dfrac{C_F\,\rho_o d_o V^2}{8\pi\,\delta^{0.5} f_1^{1.5} m}",
+            r"C_F = 0.022\ (f_1 \le 40),\quad 0.04 - 0.00045 f_1\ (40 < f_1 < 88),\quad 0\ (f_1 \ge "
+            r"88)\ \text{at the inlet}",
+            r"C_F = 0.012\ (f_1 \le 40),\quad 0.022 - 0.00025 f_1\ (40 < f_1 < 88),\quad 0\ (f_1 \ge "
+            r"88)\ \text{away from the inlet}",
+            r"y_t \le 0.02\,d_o",
         ],
     },
     "mechanical/V-8407": {
