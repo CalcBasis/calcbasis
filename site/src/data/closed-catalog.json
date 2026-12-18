@@ -17692,7 +17692,7 @@
       "group": "vessel-flanges",
       "slug": "v-2607-gb-double-cone-seal",
       "guidance": "Use this for a high-pressure closure with a double-cone sealing ring designed to GB/T 150.3 annex C: it checks the ring's proportions and gives the main bolt loads for seating and operation, and can check the flat cover's section at the ring. It is part of the hosted service.",
-      "updated": "2026-12-18T14:37:56+00:00",
+      "updated": "2026-12-18T14:40:10+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17810,6 +17810,807 @@
               "effective_height": {
                 "value": 66.0,
                 "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-2607-wood",
+      "name": "Wood seal: loads and strength of its parts (GB/T 150.3 annex C)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Axial loads of a Wood (pressure-energised wedge gasket) closure and the stress checks of its parts to GB/T 150.3-2024 annex C.4: restraining ring, four-segment ring, cover and vessel end. Each part is checked when its inputs are given.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Calculation pressure, up to 35 MPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "seal_contact_diameter",
+          "description": "Diameter of the sealing contact circle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{c}"
+        },
+        {
+          "name": "line_seating_load",
+          "description": "Line seating load of the gasket; the annex gives 200 to 300 N/mm for carbon and low-alloy steel. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_1",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "q_{1}"
+        },
+        {
+          "name": "gasket_angle",
+          "description": "Cone angle of the gasket's sealing face, 30° to 35°. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "contact",
+          "description": "Materials in contact at the sealing line, which set the friction angle: steel on steel 8°30′, steel on copper 10°31′, steel on aluminium 15°. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel_steel",
+            "steel_copper",
+            "steel_aluminium"
+          ]
+        },
+        {
+          "name": "bolt_circle_diameter",
+          "description": "Bolt circle of the restraining bolts; for the ring and the cover.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "ring_section_diameter",
+          "description": "Restraining ring: diameter of its section a-a.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{a}"
+        },
+        {
+          "name": "ring_inside_diameter",
+          "description": "Restraining ring: inside diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "ring_outside_diameter",
+          "description": "Restraining ring: outside diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{3}"
+        },
+        {
+          "name": "bolt_hole_diameter",
+          "description": "Restraining ring: bolt hole diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_k",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{k}"
+        },
+        {
+          "name": "ring_thickness",
+          "description": "Restraining ring: thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "ring_section_thickness",
+          "description": "Restraining ring: thickness at section a-a.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "ring_allowable_stress",
+          "description": "Restraining ring: allowable stress at design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_r^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_r^t"
+        },
+        {
+          "name": "split_ring_section_diameter",
+          "description": "Four-segment ring: diameter of its shear section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_as",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{as}"
+        },
+        {
+          "name": "split_ring_section_height",
+          "description": "Four-segment ring: height of its shear section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{1}"
+        },
+        {
+          "name": "screw_hole_diameter",
+          "description": "Four-segment ring: diameter of the radial screw holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_ks",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{ks}"
+        },
+        {
+          "name": "screw_count",
+          "description": "Four-segment ring: number of tightening screws.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "split_ring_allowable_stress",
+          "description": "Four-segment ring: allowable stress at design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_s^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_s^t"
+        },
+        {
+          "name": "cover_thickness",
+          "description": "Cover: thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{1}"
+        },
+        {
+          "name": "section_moment_of_inertia",
+          "description": "Cover: moment of inertia of its diametral section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_c",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_{c}"
+        },
+        {
+          "name": "centroid_distance",
+          "description": "Cover: distance from the outer face to the centroid of that section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "Z_{c}"
+        },
+        {
+          "name": "cover_diameter",
+          "description": "Cover: diameter D_6 of the annex's cover figure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_6",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{6}"
+        },
+        {
+          "name": "cover_lip_height",
+          "description": "Cover: height h_2 of the annex's cover figure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{2}"
+        },
+        {
+          "name": "section_length",
+          "description": "Cover: length l of the inclined section a-a.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "lever_length",
+          "description": "Cover: lever L of the load on that section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "cover_allowable_stress",
+          "description": "Cover: allowable stress at design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_c^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_c^t"
+        },
+        {
+          "name": "end_outside_diameter",
+          "description": "Vessel end: outside diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "groove_diameter",
+          "description": "Vessel end: diameter D_7 of the annex's vessel-end figure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_7",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{7}"
+        },
+        {
+          "name": "shoulder_height",
+          "description": "Vessel end: length l_1 of the shoulder above the groove.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{1}"
+        },
+        {
+          "name": "groove_width",
+          "description": "Vessel end: length l_2 of the annex's vessel-end figure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{2}"
+        },
+        {
+          "name": "groove_depth",
+          "description": "Vessel end: depth h_3 of the groove.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{3}"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Vessel end: Poisson's ratio at mean wall temperature. No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "end_allowable_stress",
+          "description": "Vessel end: allowable stress at design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_e^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_e^t"
+        },
+        {
+          "name": "chart_moment_share_3",
+          "description": "Vessel end: reading M_3/M_1 of the annex's first chart at β·l_1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_3/M_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "M_3/M_1"
+        },
+        {
+          "name": "chart_moment_share_4",
+          "description": "Vessel end: reading M_4/M_1 of the same chart.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_4/M_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "M_4/M_1"
+        },
+        {
+          "name": "chart_radial_moment_value",
+          "description": "Vessel end: reading (β·M_r/q_r × 10) of the annex's second chart at β·l_1 and C; may be negative.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_r",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "k_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_force",
+          "description": "Axial force of the pressure.",
+          "unit": "N",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "seating_force",
+          "description": "Axial part of the gasket's seating force; load of the restraining bolts.",
+          "unit": "N",
+          "symbol": "F_a",
+          "symbol_latex": "F_{a}"
+        },
+        {
+          "name": "ring_stress_ratio",
+          "description": "Restraining ring: larger stress over 0.9 times the allowable.",
+          "unit": "1",
+          "symbol": "η_r",
+          "symbol_latex": "\\eta_r"
+        },
+        {
+          "name": "split_ring_stress_ratio",
+          "description": "Four-segment ring: shear stress over 0.9 times the allowable.",
+          "unit": "1",
+          "symbol": "η_s",
+          "symbol_latex": "\\eta_s"
+        },
+        {
+          "name": "cover_stress_ratio",
+          "description": "Cover: larger stress over 0.7 times the allowable.",
+          "unit": "1",
+          "symbol": "η_c",
+          "symbol_latex": "\\eta_c"
+        },
+        {
+          "name": "end_shoulder_ratio",
+          "description": "Vessel end, section b-b: stress over 0.9 times the allowable.",
+          "unit": "1",
+          "symbol": "η_b",
+          "symbol_latex": "\\eta_b"
+        },
+        {
+          "name": "end_section_ratio",
+          "description": "Vessel end, section a-a: stress over 0.9 times the allowable.",
+          "unit": "1",
+          "symbol": "η_a",
+          "symbol_latex": "\\eta_a"
+        },
+        {
+          "name": "chart_abscissa",
+          "description": "Vessel end: β·l_1, with which to read the charts.",
+          "unit": "1",
+          "symbol": "β·l_1",
+          "symbol_latex": "\\beta l_1"
+        },
+        {
+          "name": "groove_ratio",
+          "description": "Vessel end: C = l_2/l_1, for the second chart.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "total_force",
+          "description": "Pressure force plus seating force.",
+          "unit": "N",
+          "symbol": "F+F_a",
+          "symbol_latex": "F + F_a"
+        },
+        {
+          "name": "ring_bending_stress",
+          "description": "Restraining ring: bending stress of the radial section.",
+          "unit": "MPa",
+          "symbol": "σ_m",
+          "symbol_latex": "\\sigma_{m}"
+        },
+        {
+          "name": "ring_section_stress",
+          "description": "Restraining ring: equivalent stress of section a-a.",
+          "unit": "MPa",
+          "symbol": "σ_oa",
+          "symbol_latex": "\\sigma_{oa}"
+        },
+        {
+          "name": "split_ring_shear_stress",
+          "description": "Four-segment ring: shear stress.",
+          "unit": "MPa",
+          "symbol": "τ_a",
+          "symbol_latex": "\\tau_{a}"
+        },
+        {
+          "name": "cover_bending_stress",
+          "description": "Cover: bending stress of the diametral section.",
+          "unit": "MPa",
+          "symbol": "σ_mc",
+          "symbol_latex": "\\sigma_{mc}"
+        },
+        {
+          "name": "cover_section_stress",
+          "description": "Cover: equivalent stress of section a-a.",
+          "unit": "MPa",
+          "symbol": "σ_oc",
+          "symbol_latex": "\\sigma_{oc}"
+        },
+        {
+          "name": "cover_section_diameter",
+          "description": "Cover: mean diameter of section a-a.",
+          "unit": "mm",
+          "symbol": "D_5",
+          "symbol_latex": "D_{5}"
+        },
+        {
+          "name": "end_shoulder_stress",
+          "description": "Vessel end: equivalent stress of section b-b.",
+          "unit": "MPa",
+          "symbol": "σ_ob",
+          "symbol_latex": "\\sigma_{ob}"
+        },
+        {
+          "name": "end_tension_stress",
+          "description": "Vessel end: axial stress of section a-a.",
+          "unit": "MPa",
+          "symbol": "σ_a",
+          "symbol_latex": "\\sigma_{a}"
+        },
+        {
+          "name": "end_section_stress",
+          "description": "Vessel end: equivalent stress of section a-a.",
+          "unit": "MPa",
+          "symbol": "σ_oe",
+          "symbol_latex": "\\sigma_{oe}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F = 0.785·D_c²·p_c;   F_a = 3.14·D_c·q_1·sin(α + ρ)/cos ρ",
+          "latex": "F = 0.785\\,D_c^2 p_c; \\quad F_a = 3.14\\,D_c q_1 \\frac{\\sin(\\alpha + \\rho)}{\\cos\\rho}"
+        },
+        {
+          "text": "Restraining ring: σ_m = 3·F_a·(D_a − D_b)/[3.14·(D_3 − D_1 − 2·d_k)·δ²];   σ_ma = 3·F_a·(D_a − D_b)/(3.14·D_a·h²);   τ = F_a/(3.14·D_a·h);   √(σ_ma² + 3·τ²) and σ_m ≤ 0.9·[σ]^t",
+          "latex": "\\sigma_m = \\frac{3F_a(D_a - D_b)}{3.14(D_3 - D_1 - 2d_k)\\delta^2}; \\quad \\sigma_{ma} = \\frac{3F_a(D_a - D_b)}{3.14\\,D_a h^2}; \\quad \\tau = \\frac{F_a}{3.14\\,D_a h}; \\quad \\sqrt{\\sigma_{ma}^2 + 3\\tau^2},\\ \\sigma_m \\le 0.9[\\sigma]^t"
+        },
+        {
+          "text": "Four-segment ring: τ_a = (F + F_a)/(3.14·D_a·h_1 − 0.785·n·d_k²) ≤ 0.9·[σ]^t",
+          "latex": "\\tau_a = \\frac{F + F_a}{3.14\\,D_a h_1 - 0.785\\,n d_k^2} \\le 0.9[\\sigma]^t"
+        },
+        {
+          "text": "Cover: M = [(D_c − 2/3·D_c)·F + (D_c − D_b)·F_a]/6.28;   Z = I_c/Z_c (Z_c ≥ δ_1/2) or I_c/(δ_1 − Z_c);   M/Z ≤ 0.7·[σ]^t",
+          "latex": "M = \\frac{\\left(D_c - \\frac{2}{3}D_c\\right)F + (D_c - D_b)F_a}{6.28}; \\quad Z = \\frac{I_c}{Z_c}\\ \\left(Z_c \\ge \\frac{\\delta_1}{2}\\right) \\text{ or } \\frac{I_c}{\\delta_1 - Z_c}; \\quad \\frac{M}{Z} \\le 0.7[\\sigma]^t"
+        },
+        {
+          "text": "Cover a-a: D_5 = D_6 − h_2/tan α;   σ_ma = 6·(F + F_a)·L/(3.14·D_5·l²·sin α);   τ = (F + F_a)/(3.14·D_5·l·sin α);   √(σ_ma² + 3·τ²) ≤ 0.7·[σ]^t",
+          "latex": "D_5 = D_6 - \\frac{h_2}{\\tan\\alpha}; \\quad \\sigma_{ma} = \\frac{6(F + F_a)L}{3.14\\,D_5 l^2 \\sin\\alpha}; \\quad \\tau = \\frac{F + F_a}{3.14\\,D_5 l \\sin\\alpha}; \\quad \\sqrt{\\sigma_{ma}^2 + 3\\tau^2} \\le 0.7[\\sigma]^t"
+        },
+        {
+          "text": "Vessel end b-b: σ_mb = 3·(F + F_a)·h_3/(3.14·D_7·l_1²);   τ_b = (F + F_a)/(3.14·D_7·l_1);   √(σ_mb² + 3·τ_b²) ≤ 0.9·[σ]^t",
+          "latex": "\\sigma_{mb} = \\frac{3(F + F_a)h_3}{3.14\\,D_7 l_1^2}; \\quad \\tau_b = \\frac{F + F_a}{3.14\\,D_7 l_1}; \\quad \\sqrt{\\sigma_{mb}^2 + 3\\tau_b^2} \\le 0.9[\\sigma]^t"
+        },
+        {
+          "text": "Vessel end a-a: S = (D_o − D_7)/2;   S_o = (D_o − D_7)/4 (D_o/D_7 ≤ 1.45) or (D_o − D_7)/6·(2·D_o + D_7)/(D_o + D_7);   D_n = D_7 + 2·S_o;   β = [12·(1 − μ²)/(D_n²·S²)]^(1/4)",
+          "latex": "S = \\frac{D_o - D_7}{2}; \\quad S_o = \\frac{D_o - D_7}{4}\\ \\left(\\frac{D_o}{D_7} \\le 1.45\\right) \\text{ or } \\frac{D_o - D_7}{6}\\cdot\\frac{2D_o + D_7}{D_o + D_7}; \\quad D_n = D_7 + 2S_o; \\quad \\beta = \\sqrt[4]{\\frac{12(1 - \\mu^2)}{D_n^2 S^2}}"
+        },
+        {
+          "text": "M_1 = (F + F_a)·(S_o + 0.5·h_3)/(3.14·D_n);   q_r = (F + F_a)/[tan(α + ρ)·3.14·D_n];   M_r = k_r·q_r/(10·β);   M_max = max(|M_r + (M_3/M_1)·M_1|, |M_r − (M_4/M_1)·M_1|)",
+          "latex": "M_1 = \\frac{(F + F_a)(S_o + 0.5h_3)}{3.14\\,D_n}; \\quad q_r = \\frac{F + F_a}{3.14\\,D_n\\tan(\\alpha + \\rho)}; \\quad M_r = \\frac{k_r q_r}{10\\beta}; \\quad M_{max} = \\max\\left(\\left|M_r + \\tfrac{M_3}{M_1}M_1\\right|,\\ \\left|M_r - \\tfrac{M_4}{M_1}M_1\\right|\\right)"
+        },
+        {
+          "text": "σ_a = 4·(F + F_a)/[3.14·(D_o² − D_7²)];   σ_a + 6·M_max/S² ≤ 0.9·[σ]^t",
+          "latex": "\\sigma_a = \\frac{4(F + F_a)}{3.14(D_o^2 - D_7^2)}; \\quad \\sigma_a + \\frac{6M_{max}}{S^2} \\le 0.9[\\sigma]^t"
+        }
+      ],
+      "assumptions": [
+        "The factor of the cover's bending moment is taken as 1/6.28, from the equilibrium of half the cover.",
+        "The constants 0.785 and 3.14 are used as the annex prints them.",
+        "A part is checked only when all of its inputs are given."
+      ],
+      "limitations": [
+        "Wood seals up to 35 MPa with a gasket cone angle of 30° to 35°.",
+        "The readings of the annex's two charts for the vessel end are inputs; without them section a-a of the vessel end is not checked.",
+        "The cover's diametral section properties (moment of inertia and centroid) are inputs.",
+        "The restraining bolts, the gasket itself and the tightening screws are not sized here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex C clause C.4 (Wood seal) and table C.1",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: clauses C.4.1 to C.4.8 with formulas (C.15) to (C.48) and the scope row of table C.1. The standard's text is not reproduced here. Formula (C.23) for the bending moment of the cover is printed with a factor that reads 1/(6.2δ), which does not give a moment; the equilibrium of half the cover about a diametral plane gives the same bracket with 1/(2π), so 1/6.28 is used here. That correction is ours. The two charts of the annex for the vessel end (figures C.11 and C.12) exist only as curves; their readings are inputs here, and the calculation returns β·l_1 and C with which to read them. The constants 0.785 and 3.14 are used as printed. The restraining bolts follow clause 9.7 of the standard with the seating load F_a and are not sized here. The verification cases are separate arithmetic on the formulas; no published worked example was found to compare with."
+        }
+      ],
+      "related": [
+        "mechanical/V-2607"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "Wood seal",
+        "wedge gasket closure",
+        "restraining ring",
+        "four-segment ring",
+        "split ring",
+        "high pressure closure",
+        "GB/T 150.3 annex C",
+        "伍德密封",
+        "牵制环",
+        "四合环",
+        "压垫",
+        "高压密封"
+      ],
+      "group": "vessel-flanges",
+      "slug": "v-2607-wood-seal-closure-parts",
+      "guidance": "Use this for a high-pressure closure with a Wood seal designed to GB/T 150.3 annex C: it gives the axial loads and checks the restraining ring, the four-segment ring, the cover and the vessel end, each when its dimensions are given. It is part of the hosted service.",
+      "updated": "2026-12-18T15:04:43+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "3c39336df5dae917",
+      "featured_case": "V-2607-wood-V1",
+      "featured_cases": [
+        {
+          "id": "V-2607-wood-V1",
+          "title": "Loads of a 32 MPa closure with an 800 mm sealing circle",
+          "kind": "hand_calculation",
+          "source": "F = 0.785 x 800^2 x 32 = 16076800 N. With sin(a + r)/cos r written as sin 30 + cos 30 x tan 8.5 = 0.62943, F_a = 3.14 x 800 x 250 x 0.62943 = 395281 N; together 16472081 N.",
+          "inputs": {
+            "design_pressure": {
+              "value": 32,
+              "unit": "MPa"
+            },
+            "seal_contact_diameter": {
+              "value": 800,
+              "unit": "mm"
+            },
+            "line_seating_load": {
+              "value": 250,
+              "unit": "N/mm"
+            },
+            "gasket_angle": {
+              "value": 30,
+              "unit": "deg"
+            },
+            "contact": "steel_steel"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "pressure_force": {
+                "value": 16076800.0,
+                "unit": "N",
+                "rel_tol": 1e-06
+              },
+              "seating_force": {
+                "value": 395281.0125,
+                "unit": "N",
+                "rel_tol": 1e-06
+              },
+              "total_force": {
+                "value": 16472081.01,
+                "unit": "N",
                 "rel_tol": 1e-06
               }
             }
