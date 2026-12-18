@@ -1,0 +1,497 @@
+calculation: mechanical/G-9001
+cases:
+- id: G-9001-V1
+  title: Triangular truss, 4 m span and 1.5 m rise, 10 kN at the apex
+  kind: hand_calculation
+  source: 'Reactions 5 kN each. Rafters are 2.5 m long with sin α = 0.6: N = −5/0.6 = −8.333 kN. Bottom tie: 8.333
+    x 0.8 = 6.667 kN tension.'
+  inputs:
+    nodes:
+    - x: 0 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 4 m
+      y: 0 m
+      restraint_y: 1
+    - x: 2 m
+      y: 1.5 m
+      load_y: -10 kN
+    members:
+    - start: 1
+      end: 2
+    - start: 1
+      end: 3
+    - start: 2
+      end: 3
+  expect:
+    no_warnings: true
+    results:
+      max_tension:
+        value: 6.66667
+        unit: kN
+        rel_tol: 1.0e-05
+      max_tension_member:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_compression_member:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      zero_force_members:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      member_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      min_vertical_reaction:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-05
+      total_horizontal_reaction:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      total_vertical_reaction:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-05
+      member_force:
+        value: 6.667
+        unit: kN
+        rel_tol: 0.0001
+      max_compression:
+        value: 8.333
+        unit: kN
+        rel_tol: 0.0001
+      max_vertical_reaction:
+        value: 5
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9001-V2
+  title: Four-panel Pratt truss, 12 m span and 4 m deep, 20 kN at each interior bottom joint
+  kind: hand_calculation
+  source: 'Reactions 30 kN. End diagonal (5 m long): −30 x 5/4 = −37.5 kN. Bottom chord in the end panels: 37.5
+    x 3/5 = 22.5 kN. Shear in the second panel 30 − 20 = 10 kN: diagonal 10 x 5/4 = 12.5 kN tension. Top chord by
+    moments about the centre bottom joint: (30 x 6 − 20 x 3)/4 = 30 kN compression. The centre vertical carries
+    nothing.'
+  inputs:
+    nodes:
+    - x: 0 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 3 m
+      y: 0 m
+      load_y: -20 kN
+    - x: 6 m
+      y: 0 m
+      load_y: -20 kN
+    - x: 9 m
+      y: 0 m
+      load_y: -20 kN
+    - x: 12 m
+      y: 0 m
+      restraint_y: 1
+    - x: 3 m
+      y: 4 m
+    - x: 6 m
+      y: 4 m
+    - x: 9 m
+      y: 4 m
+    members:
+    - start: 1
+      end: 2
+    - start: 2
+      end: 3
+    - start: 3
+      end: 4
+    - start: 4
+      end: 5
+    - start: 6
+      end: 7
+    - start: 7
+      end: 8
+    - start: 1
+      end: 6
+    - start: 5
+      end: 8
+    - start: 2
+      end: 6
+    - start: 3
+      end: 7
+    - start: 4
+      end: 8
+    - start: 6
+      end: 3
+    - start: 8
+      end: 3
+    report_member: 12
+  expect:
+    no_warnings: true
+    results:
+      max_tension_member:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_compression_member:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_vertical_reaction:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-05
+      member_length:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-05
+      min_vertical_reaction:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-05
+      total_horizontal_reaction:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      total_vertical_reaction:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      member_force:
+        value: 12.5
+        unit: kN
+        rel_tol: 1.0e-09
+      max_tension:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-09
+      max_compression:
+        value: 37.5
+        unit: kN
+        rel_tol: 1.0e-09
+      zero_force_members:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9001-V3
+  title: Same Pratt truss, force in the top chord
+  kind: hand_calculation
+  source: 'Member 5 is the top chord left of centre: −30 kN, from the moment about the centre bottom joint.'
+  inputs:
+    nodes:
+    - x: 0 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 3 m
+      y: 0 m
+      load_y: -20 kN
+    - x: 6 m
+      y: 0 m
+      load_y: -20 kN
+    - x: 9 m
+      y: 0 m
+      load_y: -20 kN
+    - x: 12 m
+      y: 0 m
+      restraint_y: 1
+    - x: 3 m
+      y: 4 m
+    - x: 6 m
+      y: 4 m
+    - x: 9 m
+      y: 4 m
+    members:
+    - start: 1
+      end: 2
+    - start: 2
+      end: 3
+    - start: 3
+      end: 4
+    - start: 4
+      end: 5
+    - start: 6
+      end: 7
+    - start: 7
+      end: 8
+    - start: 1
+      end: 6
+    - start: 5
+      end: 8
+    - start: 2
+      end: 6
+    - start: 3
+      end: 7
+    - start: 4
+      end: 8
+    - start: 6
+      end: 3
+    - start: 8
+      end: 3
+    report_member: 5
+  expect:
+    no_warnings: true
+    results:
+      max_tension:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-05
+      max_tension_member:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_compression:
+        value: 37.5
+        unit: kN
+        rel_tol: 1.0e-05
+      max_compression_member:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_vertical_reaction:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-05
+      zero_force_members:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      member_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-05
+      min_vertical_reaction:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-05
+      total_horizontal_reaction:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      total_vertical_reaction:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      member_force:
+        value: -30
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9001-V4
+  title: Triangular truss with a horizontal load of 10 kN at the apex
+  kind: hand_calculation
+  source: 'Moments about the pinned support: the roller reaction is 10 x 1.5/4 = 3.75 kN upward, and the pin is
+    pulled down by 3.75 kN, which is flagged. The horizontal reaction is −10 kN.'
+  inputs:
+    nodes:
+    - x: 0 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 4 m
+      y: 0 m
+      restraint_y: 1
+    - x: 2 m
+      y: 1.5 m
+      load_x: 10 kN
+    members:
+    - start: 1
+      end: 2
+    - start: 1
+      end: 3
+    - start: 2
+      end: 3
+  expect:
+    warnings:
+    - uplift_at_support
+    results:
+      member_force:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-05
+      max_tension:
+        value: 6.25
+        unit: kN
+        rel_tol: 1.0e-05
+      max_tension_member:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_compression:
+        value: 6.25
+        unit: kN
+        rel_tol: 1.0e-05
+      max_compression_member:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      zero_force_members:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      member_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      total_vertical_reaction:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      max_vertical_reaction:
+        value: 3.75
+        unit: kN
+        rel_tol: 1.0e-09
+      min_vertical_reaction:
+        value: -3.75
+        unit: kN
+        rel_tol: 1.0e-09
+      total_horizontal_reaction:
+        value: -10
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9001-B1
+  title: Load applied directly over a support
+  kind: boundary
+  source: 'A load on the roller joint goes straight into the support: every member is a zero-force member.'
+  inputs:
+    nodes:
+    - x: 0 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 4 m
+      y: 0 m
+      load_y: -10 kN
+      restraint_y: 1
+    - x: 2 m
+      y: 1.5 m
+    members:
+    - start: 1
+      end: 2
+    - start: 1
+      end: 3
+    - start: 2
+      end: 3
+  expect:
+    no_warnings: true
+    results:
+      member_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      max_tension:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      max_tension_member:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      max_compression:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      max_compression_member:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      member_length:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      min_vertical_reaction:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      total_horizontal_reaction:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      total_vertical_reaction:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-05
+      zero_force_members:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-09
+      max_vertical_reaction:
+        value: 10
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9001-R1
+  title: A member is missing
+  kind: reject
+  inputs:
+    nodes:
+    - x: 0 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 4 m
+      y: 0 m
+      restraint_y: 1
+    - x: 2 m
+      y: 1.5 m
+      load_y: -10 kN
+    members:
+    - start: 1
+      end: 2
+    - start: 1
+      end: 3
+  expect_error: out_of_scope
+- id: G-9001-R2
+  title: 'Both supports pinned: one reaction too many'
+  kind: reject
+  inputs:
+    nodes:
+    - x: 0 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 4 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 2 m
+      y: 1.5 m
+      load_y: -10 kN
+    members:
+    - start: 1
+      end: 2
+    - start: 1
+      end: 3
+    - start: 2
+      end: 3
+  expect_error: out_of_scope
+- id: G-9001-R3
+  title: Rectangular panel without a diagonal
+  kind: reject
+  inputs:
+    nodes:
+    - x: 0 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 4 m
+      y: 0 m
+      restraint_x: 1
+      restraint_y: 1
+    - x: 4 m
+      y: 3 m
+      load_x: 5 kN
+    - x: 0 m
+      y: 3 m
+    members:
+    - start: 1
+      end: 2
+    - start: 2
+      end: 3
+    - start: 3
+      end: 4
+    - start: 4
+      end: 1
+  expect_error: invalid_value
