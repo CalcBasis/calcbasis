@@ -879,6 +879,30 @@ _PLANNED = (
         keywords=('fixed tubesheet', 'fixed tubesheet heat exchanger', 'tubesheet thickness', 'tubesheet stress', 'differential thermal expansion', 'expansion joint', 'shell axial stress', 'tube axial stress', 'tube buckling', 'tube-to-tubesheet joint load', 'GB/T 151', '固定管板式换热器', '固定管板', '管板计算', '管板应力', '膨胀节', '热膨胀差', '壳程圆筒轴向应力', '换热管轴向应力', '拉脱力'),
         related=('mechanical/V-8105', 'mechanical/V-8105-floating', 'mechanical/V-8113', 'mechanical/V-5001'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-8309',
+        name='Floating head cover: spherical cap head and floating flange (GB/T 151)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Checks the floating head cover of a floating-head heat exchanger to GB/T 151-2026 clause 8.2: the thickness of the spherical cap head under tube-side pressure, the bolt loads and bolt area, the flange moments at bolt-up, under tube-side pressure and under shell-side pressure with the radial thrust of the head, and the flange thickness each of them needs.'
+        ),
+        methods=('GB/T 151-2026, Heat exchangers, clauses 8.2.1 to 8.2.3 (floating head cover: spherical cap head and floating flange) and table 8-5, with GB/T 150.3-2024 chapter 9 for the gasket and bolt loads',),
+        keywords=('floating head cover', 'floating head flange', 'spherical cap head', 'spherically dished cover', 'dished cover with ring flange', 'floating head heat exchanger', 'GB/T 151', '浮头盖', '浮头法兰', '球冠形封头', '浮头式换热器', '浮头法兰厚度'),
+        related=('mechanical/V-8310', 'mechanical/V-8105-floating', 'mechanical/V-5001', 'mechanical/V-3010'),
+    ),
+    PlannedCalculation(
+        id='mechanical/V-8310',
+        name='Hook ring of a floating head (GB/T 151)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Calculation thickness of the hook ring (split backing ring) behind the floating tubesheet to GB/T 151-2026 clause 8.2.4: type A from the bolt load in operation and the ring factor Y, type B from the thickness of the tubesheet rim, with the shear check of the type B neck in operation and at bolt-up.'
+        ),
+        methods=('GB/T 151-2026, Heat exchangers, clause 8.2.4 (hook ring), table 8-6, figure 8-1 and formulas (8-9) and (8-10), with the ring factor Y of GB/T 150.3-2024 chapter 9',),
+        keywords=('hook ring', 'backing ring', 'split backing ring', 'floating head backing device', 'floating head heat exchanger', 'GB/T 151', '钩圈', '浮头钩圈', '钩圈厚度', 'A 型钩圈', 'B 型钩圈'),
+        related=('mechanical/V-8309', 'mechanical/V-8105-floating', 'mechanical/V-5001'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

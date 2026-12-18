@@ -19414,7 +19414,7 @@
           "description": "Shear stress of the cover's section.",
           "unit": "MPa",
           "symbol": "τ_a",
-          "symbol_latex": "\\tau_{a}"
+          "symbol_latex": "\\tau_a"
         }
       ],
       "formulas": [
@@ -21050,7 +21050,7 @@
           "description": "Four-segment ring: shear stress.",
           "unit": "MPa",
           "symbol": "τ_a",
-          "symbol_latex": "\\tau_{a}"
+          "symbol_latex": "\\tau_a"
         },
         {
           "name": "cover_bending_stress",
@@ -27748,7 +27748,7 @@
           "description": "Shear stress at the edge of the tubed region of the governing load case.",
           "unit": "MPa",
           "symbol": "τ_p",
-          "symbol_latex": "\\tau_{p}"
+          "symbol_latex": "\\tau_p"
         },
         {
           "name": "shell_stress_ratio",
@@ -28078,7 +28078,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8106-gb-fixed-tubesheet",
       "guidance": "Use this to check a fixed tubesheet heat exchanger to GB/T 151 at the tubesheet thickness you enter: for each load case of pressure and differential thermal expansion it gives the tubesheet bending and shear stress, the shell axial stress, the tube axial stress against the tensile and buckling limits and the tube-joint load, with or without a shell expansion joint, and reports the governing case of each. The coefficients the standard gives as charts are computed. It is part of the hosted service.",
-      "updated": "2026-12-18T18:51:48+00:00",
+      "updated": "2026-12-18T18:54:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -29622,6 +29622,1115 @@
                 "value": 22,
                 "unit": "mm",
                 "rel_tol": 1e-12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-8309",
+      "name": "Floating head cover: spherical cap head and floating flange (GB/T 151)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Checks the floating head cover of a floating-head heat exchanger to GB/T 151-2026 clause 8.2: the thickness of the spherical cap head under tube-side pressure, the bolt loads and bolt area, the flange moments at bolt-up, under tube-side pressure and under shell-side pressure with the radial thrust of the head, and the flange thickness each of them needs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tube_design_pressure",
+          "description": "Tube-side calculation pressure, acting on the concave side of the head; 0 if not to be checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{t}"
+        },
+        {
+          "name": "shell_design_pressure",
+          "description": "Shell-side calculation pressure, acting on the convex side of the head; 0 if not to be checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "flange_inside_diameter",
+          "description": "Inside diameter of the floating flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_fi",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{fi}"
+        },
+        {
+          "name": "flange_outside_diameter",
+          "description": "Outside diameter of the floating flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_fo",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{fo}"
+        },
+        {
+          "name": "bolt_circle_diameter",
+          "description": "Bolt circle diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "gasket_reaction_diameter",
+          "description": "Diameter of the gasket load reaction (GB/T 150.3 chapter 9).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{G}"
+        },
+        {
+          "name": "gasket_basic_width",
+          "description": "Basic gasket seating width b0 from GB/T 150.3 table 9-1 for the facing and the contact width. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{0}"
+        },
+        {
+          "name": "gasket_factor",
+          "description": "Gasket factor m (GB/T 150.3 table 9-2 or the gasket maker). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "gasket_seating_stress",
+          "description": "Gasket seating stress y (GB/T 150.3 table 9-2 or the gasket maker). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "y"
+        },
+        {
+          "name": "crown_radius",
+          "description": "Inside radius of the spherical cap head.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "R_{i}"
+        },
+        {
+          "name": "head_thickness",
+          "description": "Effective thickness of the spherical cap head.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{e}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Effective thickness of the floating flange, to be checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{f}"
+        },
+        {
+          "name": "weld_distance",
+          "description": "Distance l from the intersection of the flange bore with the outside of the head to the edge of the flange, without the shell-side corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "head_allowable_stress",
+          "description": "Allowable stress of the head at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "head_joint_efficiency",
+          "description": "Joint efficiency of the head. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "flange_allowable_ambient",
+          "description": "Allowable stress of the flange at ambient temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_f"
+        },
+        {
+          "name": "flange_allowable_design",
+          "description": "Allowable stress of the flange at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_f^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_f^t"
+        },
+        {
+          "name": "bolt_allowable_ambient",
+          "description": "Allowable stress of the bolts at ambient temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_b"
+        },
+        {
+          "name": "bolt_allowable_design",
+          "description": "Allowable stress of the bolts at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_b^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_b^t"
+        },
+        {
+          "name": "bolt_area",
+          "description": "Total root area of the bolts fitted.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_b",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{b}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flange_thickness_ratio",
+          "description": "Required flange thickness over the thickness entered.",
+          "unit": "1",
+          "symbol": "η_f",
+          "symbol_latex": "\\eta_f"
+        },
+        {
+          "name": "flange_required_thickness",
+          "description": "Flange thickness required: the largest of the bolt-up and pressure cases and twice the head thickness.",
+          "unit": "mm",
+          "symbol": "δ_f,req",
+          "symbol_latex": "\\delta_{f,\\mathrm{req}}"
+        },
+        {
+          "name": "head_thickness_ratio",
+          "description": "Required head thickness over the thickness entered (tube-side pressure).",
+          "unit": "1",
+          "symbol": "η_h",
+          "symbol_latex": "\\eta_h"
+        },
+        {
+          "name": "head_required_thickness",
+          "description": "Head thickness required under tube-side pressure.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "bolt_area_ratio",
+          "description": "Required bolt area over the area fitted.",
+          "unit": "1",
+          "symbol": "η_b",
+          "symbol_latex": "\\eta_b"
+        },
+        {
+          "name": "bolt_area_required",
+          "description": "Required bolt area.",
+          "unit": "mm^2",
+          "symbol": "A_m",
+          "symbol_latex": "A_{m}"
+        },
+        {
+          "name": "flange_thickness_tube_side",
+          "description": "Flange thickness for the tube-side pressure case.",
+          "unit": "mm",
+          "symbol": "δ_fp",
+          "symbol_latex": "\\delta_{fp}"
+        },
+        {
+          "name": "flange_thickness_shell_side",
+          "description": "Flange thickness for the shell-side pressure case.",
+          "unit": "mm",
+          "symbol": "δ_fs",
+          "symbol_latex": "\\delta_{fs}"
+        },
+        {
+          "name": "flange_thickness_bolt_up",
+          "description": "Flange thickness for bolt-up.",
+          "unit": "mm",
+          "symbol": "δ_fa",
+          "symbol_latex": "\\delta_{fa}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "moment_tube_side",
+          "description": "Flange moment under tube-side pressure.",
+          "unit": "N*mm",
+          "symbol": "M_p",
+          "symbol_latex": "M_{p}"
+        },
+        {
+          "name": "moment_shell_side",
+          "description": "Flange moment under shell-side pressure.",
+          "unit": "N*mm",
+          "symbol": "M_ps",
+          "symbol_latex": "M_{ps}"
+        },
+        {
+          "name": "moment_bolt_up",
+          "description": "Flange moment at bolt-up.",
+          "unit": "N*mm",
+          "symbol": "M_a",
+          "symbol_latex": "M_{a}"
+        },
+        {
+          "name": "bolt_load_operating",
+          "description": "Bolt load in operation under tube-side pressure.",
+          "unit": "N",
+          "symbol": "W_p",
+          "symbol_latex": "W_{p}"
+        },
+        {
+          "name": "bolt_load_seating",
+          "description": "Bolt load to seat the gasket.",
+          "unit": "N",
+          "symbol": "W_a",
+          "symbol_latex": "W_{a}"
+        },
+        {
+          "name": "bolt_load_bolt_up",
+          "description": "Bolt load at bolt-up.",
+          "unit": "N",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "edge_angle",
+          "description": "Angle between the tangent to the head at its edge and the plane of the flange.",
+          "unit": "deg",
+          "symbol": "β_1",
+          "symbol_latex": "\\beta_1"
+        },
+        {
+          "name": "radial_lever_arm",
+          "description": "Lever arm of the radial force about the centroid of the ring.",
+          "unit": "mm",
+          "symbol": "L_r",
+          "symbol_latex": "L_{r}"
+        },
+        {
+          "name": "effective_gasket_width",
+          "description": "Effective gasket seating width.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ = 5·p_t·R_i/(6·[σ]^t·φ);   β_1 = arcsin[0.5·D_fi/(R_i + 0.5·δ_e)]",
+          "latex": "\\delta = \\frac{5 p_t R_i}{6 [\\sigma]^t \\varphi}; \\quad \\beta_1 = \\arcsin \\frac{0.5 D_{fi}}{R_i + 0.5 \\delta_e}"
+        },
+        {
+          "text": "b = b_0 (b_0 ≤ 6.4 mm), 2.53·√b_0 otherwise;   F = π/4·D_G²·p_c;   F_p = 2π·D_G·b·m·p_c;   W_p = F + F_p;   W_a = π·D_G·y·b;   A_m = max(W_p/[σ]_b^t, W_a/[σ]_b);   W = 0.5·(A_m + A_b)·[σ]_b",
+          "latex": "b = b_0 \\ (b_0 \\le 6.4\\ \\text{mm}),\\ 2.53 \\sqrt{b_0}; \\quad F = \\frac{\\pi}{4} D_G^2 p_c; \\quad F_p = 2\\pi D_G b m p_c; \\quad W_p = F + F_p; \\quad W_a = \\pi D_G y b; \\quad A_m = \\max\\left(\\frac{W_p}{[\\sigma]_b^t}, \\frac{W_a}{[\\sigma]_b}\\right); \\quad W = 0.5 (A_m + A_b) [\\sigma]_b"
+        },
+        {
+          "text": "F_D = π/4·D_fi²·p_c;   F_T = F − F_D;   F_r = F_D·cot β_1;   L_D = (D_b − D_fi)/2;   L_G = (D_b − D_G)/2;   L_T = (L_D + L_G)/2;   L_r = δ_f/2 − δ_e/(2·cos β_1) − l",
+          "latex": "F_D = \\frac{\\pi}{4} D_{fi}^2 p_c; \\quad F_T = F - F_D; \\quad F_r = F_D \\cot \\beta_1; \\quad L_D = \\frac{D_b - D_{fi}}{2}; \\quad L_G = \\frac{D_b - D_G}{2}; \\quad L_T = \\frac{L_D + L_G}{2}; \\quad L_r = \\frac{\\delta_f}{2} - \\frac{\\delta_e}{2 \\cos \\beta_1} - l"
+        },
+        {
+          "text": "Tube side (p_c = p_t): M_p = F_D·L_D + F_p·L_G + F_T·L_T − F_r·L_r;   shell side (p_c = p_s): M_ps = F_D·(L_D − L_G) + F_T·(L_T − L_G) − F_r·L_r;   bolt-up: M_a = W·L_G",
+          "latex": "M_p = F_D L_D + F_p L_G + F_T L_T - F_r L_r \\ (p_c = p_t); \\quad M_{ps} = F_D (L_D - L_G) + F_T (L_T - L_G) - F_r L_r \\ (p_c = p_s); \\quad M_a = W L_G"
+        },
+        {
+          "text": "L = p_c·D_fi·√(4·R_i² − D_fi²)/[8·[σ]_f^t·(D_fo − D_fi)];   J = |M|/([σ]_f^t·D_fi)·(D_fo + D_fi)/(D_fo − D_fi);   δ_fp = L + √(J + L²);   δ_fa = √{M_a/([σ]_f·D_fi)·(D_fo + D_fi)/(D_fo − D_fi)}",
+          "latex": "L = \\frac{p_c D_{fi} \\sqrt{4 R_i^2 - D_{fi}^2}}{8 [\\sigma]_f^t (D_{fo} - D_{fi})}; \\quad J = \\frac{|M|}{[\\sigma]_f^t D_{fi}} \\cdot \\frac{D_{fo} + D_{fi}}{D_{fo} - D_{fi}}; \\quad \\delta_{fp} = L + \\sqrt{J + L^2}; \\quad \\delta_{fa} = \\sqrt{\\frac{M_a}{[\\sigma]_f D_{fi}} \\cdot \\frac{D_{fo} + D_{fi}}{D_{fo} - D_{fi}}}"
+        },
+        {
+          "text": "δ_f,req = max(δ_fp, δ_fs, δ_fa, 2·δ_e)",
+          "latex": "\\delta_{f,req} = \\max(\\delta_{fp},\\ \\delta_{fs},\\ \\delta_{fa},\\ 2 \\delta_e)"
+        }
+      ],
+      "assumptions": [
+        "The head is welded into the bore of a ring flange; its membrane force enters the ring as an axial force F_D and a radial force F_r at the weld.",
+        "The flange thickness entered fixes the lever arm of the radial force; change it and run again until the required thickness is met."
+      ],
+      "limitations": [
+        "The head under shell-side pressure needs an external pressure check of a spherical shell to GB/T 150.3, which is not part of this calculation.",
+        "The gasket reaction diameter, basic seating width, m and y are inputs; the gasket tables of GB/T 150.3 are not reproduced.",
+        "Bolt spacing, the hook ring and the structural dimensions of clause 7.9 are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 151-2026, Heat exchangers, clauses 8.2.1 to 8.2.3 (floating head cover: spherical cap head and floating flange) and table 8-5, with GB/T 150.3-2024 chapter 9 for the gasket and bolt loads",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: the head thickness under tube-side pressure (formula 8-8), the bolt loads, forces, lever arms, moments and the flange thickness of table 8-5, and the shell-side (external) moment of clause 8.2.3.2. The standard's text and tables are not reproduced here. Our reading: the lever arm L_r of the radial force keeps its sign, so the term F_r·L_r adds when the head meets the ring beyond the ring's centroid, which is how we read the clause's remark on the sign under shell-side pressure; the magnitude of the resulting moment is used; the bolts are sized from the tube-side case and gasket seating, and under shell-side pressure alone from gasket seating; the gasket reaction diameter and the basic seating width are inputs. Not covered here: the head under shell-side pressure (an external pressure check of a spherical shell to GB/T 150.3), the crown radius recommended by table 8-4, the hook ring (V-8310) and the structural dimensions of clause 7.9. The flange formula has the same form as the dished cover with a ring flange of ASME VIII-1 appendix 1-6, which was not read for this calculation. No published worked example to this clause was found; the verification cases are separate arithmetic."
+        }
+      ],
+      "related": [
+        "mechanical/V-8310",
+        "mechanical/V-8105-floating",
+        "mechanical/V-5001",
+        "mechanical/V-3010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 8,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "floating head cover",
+        "floating head flange",
+        "spherical cap head",
+        "spherically dished cover",
+        "dished cover with ring flange",
+        "floating head heat exchanger",
+        "GB/T 151",
+        "浮头盖",
+        "浮头法兰",
+        "球冠形封头",
+        "浮头式换热器",
+        "浮头法兰厚度"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8309-gb-floating-head-cover",
+      "guidance": "Use this to check the floating head cover of a floating-head heat exchanger to GB/T 151: it gives the head thickness under tube-side pressure, the bolt area, and the flange thickness needed at bolt-up, under tube-side pressure and under shell-side pressure, including the radial thrust of the spherical cap on the flange. Its bolt loads feed the hook ring calculation. It is part of the hosted service.",
+      "updated": "2026-12-18T19:11:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "1406c7889c799bf7",
+      "featured_case": "V-8309-V1",
+      "featured_cases": [
+        {
+          "id": "V-8309-V1",
+          "title": "Floating head cover on a 750 mm bore, crown radius 600 mm, 1.6 MPa tube side and 1.0 MPa shell side",
+          "kind": "hand_calculation",
+          "source": "Head: 5 x 1.6 x 600/(6 x 170 x 0.85) = 5.536 mm. beta_1 = arcsin(375/607) = 38.155 deg. b = b_0 = 6 mm; W_a = pi x 772 x 6 x 69 = 1004078 N; F = 748936 N, F_p = 139698 N, W_p = 888633 N; A_m = max(W_p/190, W_a/212) = 4736.2 mm^2; W = 0.5 x (A_m + 6577) x 212 = 1199201 N. L_D = 48.0, L_G = 37.0, L_T = 42.50 mm; L_r = 105/2 - 14/(2 cos beta_1) - 16 = 27.598 mm. Tube side: F_D = 706858 N, F_T = 42077 N, F_r = F_D cot beta_1 = 899707 N; M_p = 1.606e+07 N mm; L = 7.169 mm, J = 1791.3 mm^2, flange 50.10 mm. Shell side: F_D = 441786 N, F_r = 562317 N, M = -1.051e+07 N mm, L = 4.481 mm, flange 39.02 mm. Bolt-up: M_a = W x L_G = 4.437e+07 N mm, flange 67.97 mm. Required 67.97 mm against 105 mm.",
+          "inputs": {
+            "tube_design_pressure": {
+              "value": 1.6,
+              "unit": "MPa"
+            },
+            "shell_design_pressure": {
+              "value": 1.0,
+              "unit": "MPa"
+            },
+            "flange_inside_diameter": {
+              "value": 750,
+              "unit": "mm"
+            },
+            "flange_outside_diameter": {
+              "value": 890,
+              "unit": "mm"
+            },
+            "bolt_circle_diameter": {
+              "value": 846,
+              "unit": "mm"
+            },
+            "gasket_reaction_diameter": {
+              "value": 772,
+              "unit": "mm"
+            },
+            "gasket_basic_width": {
+              "value": 6,
+              "unit": "mm"
+            },
+            "gasket_factor": {
+              "value": 3.0,
+              "unit": "1"
+            },
+            "gasket_seating_stress": {
+              "value": 69,
+              "unit": "MPa"
+            },
+            "crown_radius": {
+              "value": 600,
+              "unit": "mm"
+            },
+            "head_thickness": {
+              "value": 14,
+              "unit": "mm"
+            },
+            "flange_thickness": {
+              "value": 105,
+              "unit": "mm"
+            },
+            "weld_distance": {
+              "value": 16,
+              "unit": "mm"
+            },
+            "head_allowable_stress": {
+              "value": 170,
+              "unit": "MPa"
+            },
+            "head_joint_efficiency": {
+              "value": 0.85,
+              "unit": "1"
+            },
+            "flange_allowable_ambient": {
+              "value": 150,
+              "unit": "MPa"
+            },
+            "flange_allowable_design": {
+              "value": 140,
+              "unit": "MPa"
+            },
+            "bolt_allowable_ambient": {
+              "value": 212,
+              "unit": "MPa"
+            },
+            "bolt_allowable_design": {
+              "value": 190,
+              "unit": "MPa"
+            },
+            "bolt_area": {
+              "value": 6577,
+              "unit": "mm^2"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "edge_angle": {
+                "value": 38.155104,
+                "unit": "deg",
+                "rel_tol": 1e-07
+              },
+              "effective_gasket_width": {
+                "value": 6.0,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "bolt_load_seating": {
+                "value": 1004078.14,
+                "unit": "N",
+                "rel_tol": 1e-07
+              },
+              "bolt_load_operating": {
+                "value": 888633.411,
+                "unit": "N",
+                "rel_tol": 1e-07
+              },
+              "bolt_area_required": {
+                "value": 4736.21766,
+                "unit": "mm^2",
+                "rel_tol": 1e-07
+              },
+              "bolt_area_ratio": {
+                "value": 0.72011824,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "bolt_load_bolt_up": {
+                "value": 1199201.07,
+                "unit": "N",
+                "rel_tol": 1e-07
+              },
+              "radial_lever_arm": {
+                "value": 27.5980122,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "moment_bolt_up": {
+                "value": 44370439.7,
+                "unit": "N*mm",
+                "rel_tol": 1e-07
+              },
+              "flange_thickness_bolt_up": {
+                "value": 67.9717593,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "head_required_thickness": {
+                "value": 5.53633218,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "head_thickness_ratio": {
+                "value": 0.395452299,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "moment_tube_side": {
+                "value": 16056191.8,
+                "unit": "N*mm",
+                "rel_tol": 1e-07
+              },
+              "flange_thickness_tube_side": {
+                "value": 50.0956569,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "moment_shell_side": {
+                "value": -10514527.8,
+                "unit": "N*mm",
+                "rel_tol": 1e-07
+              },
+              "flange_thickness_shell_side": {
+                "value": 39.0222737,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "flange_required_thickness": {
+                "value": 67.9717593,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "flange_thickness_ratio": {
+                "value": 0.647350089,
+                "unit": "1",
+                "rel_tol": 1e-07
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-8310",
+      "name": "Hook ring of a floating head (GB/T 151)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Calculation thickness of the hook ring (split backing ring) behind the floating tubesheet to GB/T 151-2026 clause 8.2.4: type A from the bolt load in operation and the ring factor Y, type B from the thickness of the tubesheet rim, with the shear check of the type B neck in operation and at bolt-up.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "hook_ring_type",
+          "description": "Hook ring type of GB/T 151: A (plain split ring, table 8-6) or B (ring with a neck gripping the tubesheet rim, figure 8-1). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "name": "ring_inside_diameter",
+          "description": "Inside diameter of the hook ring and the floating flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_fi",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{fi}"
+        },
+        {
+          "name": "ring_outside_diameter",
+          "description": "Outside diameter of the hook ring and the floating flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_fo",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{fo}"
+        },
+        {
+          "name": "bolt_circle_diameter",
+          "description": "Bolt circle diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "tubesheet_outside_diameter",
+          "description": "Outside diameter of the floating tubesheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{e}"
+        },
+        {
+          "name": "allowable_stress_design",
+          "description": "Allowable stress of the hook ring at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_g^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_g^t"
+        },
+        {
+          "name": "bolt_load_operating",
+          "description": "Bolt load in operation W_p from the floating flange calculation (V-8309); needed for type A and for the shear check of type B.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_p",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "W_{p}"
+        },
+        {
+          "name": "tubesheet_rim_thickness",
+          "description": "Type B: thickness of the rim of the floating tubesheet that the hook ring grips.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{1}"
+        },
+        {
+          "name": "neck_thickness",
+          "description": "Type B: thickness of the neck of the hook ring, for the shear check; leave out to skip it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "bolt_load_seating",
+          "description": "Type B shear check: bolt load to seat the gasket W_a (V-8309).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_a",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "W_{a}"
+        },
+        {
+          "name": "allowable_stress_ambient",
+          "description": "Type B shear check: allowable stress of the hook ring at ambient temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_g",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_g"
+        },
+        {
+          "name": "hook_ring_thickness",
+          "description": "Thickness of the hook ring to compare with the required one; leave out to get the required thickness only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_g,a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{g,a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Calculation thickness of the hook ring.",
+          "unit": "mm",
+          "symbol": "δ_g",
+          "symbol_latex": "\\delta_g"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "Required thickness over the thickness entered.",
+          "unit": "1",
+          "symbol": "η_g",
+          "symbol_latex": "\\eta_g"
+        },
+        {
+          "name": "shear_ratio_operating",
+          "description": "Type B: neck shear in operation over 0.8 times the allowable stress.",
+          "unit": "1",
+          "symbol": "η_τp",
+          "symbol_latex": "\\eta_{\\tau p}"
+        },
+        {
+          "name": "shear_stress_operating",
+          "description": "Type B: shear stress of the neck in operation.",
+          "unit": "MPa",
+          "symbol": "τ_p",
+          "symbol_latex": "\\tau_p"
+        },
+        {
+          "name": "shear_ratio_bolt_up",
+          "description": "Type B: neck shear at bolt-up over 0.8 times the allowable stress.",
+          "unit": "1",
+          "symbol": "η_τa",
+          "symbol_latex": "\\eta_{\\tau a}"
+        },
+        {
+          "name": "shear_stress_bolt_up",
+          "description": "Type B: shear stress of the neck at bolt-up.",
+          "unit": "MPa",
+          "symbol": "τ_a",
+          "symbol_latex": "\\tau_a"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "diameter_ratio",
+          "description": "Type A: outside over inside diameter of the ring.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "ring_factor",
+          "description": "Type A: ring factor Y for K.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "lever_arm",
+          "description": "Type A: lever arm of the bolt load.",
+          "unit": "mm",
+          "symbol": "L_G",
+          "symbol_latex": "L_{G}"
+        },
+        {
+          "name": "moment",
+          "description": "Type A: moment on the hook ring.",
+          "unit": "N*mm",
+          "symbol": "M",
+          "symbol_latex": "M"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Type A: K = D_fo/D_fi;   Y = [0.66845 + 5.7169·K²·lg K/(K² − 1)]/(K − 1);   L_G = 0.5·[D_b − 0.5·(D_e + D_fi)];   M = W_p·L_G;   δ_g = √[2·Y·M/(D_fi·[σ]_g^t)]",
+          "latex": "K = \\frac{D_{fo}}{D_{fi}}; \\quad Y = \\frac{1}{K - 1}\\left(0.66845 + 5.7169\\, \\frac{K^2 \\lg K}{K^2 - 1}\\right); \\quad L_G = 0.5 \\left[D_b - 0.5 (D_e + D_{fi})\\right]; \\quad M = W_p L_G; \\quad \\delta_g = \\sqrt{\\frac{2 Y M}{D_{fi} [\\sigma]_g^t}} \\quad \\text{(type A)}"
+        },
+        {
+          "text": "Type B: δ_g = δ_1 + 16 mm;   τ = F_Z/(π·t·D_e) with F_Z = W_p (operation, τ ≤ 0.8·[σ]_g^t) and F_Z = W_a (bolt-up, τ ≤ 0.8·[σ]_g);   t ≥ 30 mm",
+          "latex": "\\delta_g = \\delta_1 + 16\\ \\text{mm}; \\quad \\tau = \\frac{F_Z}{\\pi t D_e} \\le 0.8 [\\sigma]_g^t \\ (F_Z = W_p) \\text{ and } \\le 0.8 [\\sigma]_g \\ (F_Z = W_a); \\quad t \\ge 30\\ \\text{mm} \\quad \\text{(type B)}"
+        }
+      ],
+      "assumptions": [
+        "Type A: the ring is a loose ring loaded by the bolt load at the bolt circle and supported at the middle of its bearing on the tubesheet.",
+        "The bolt loads are those of the floating flange calculation."
+      ],
+      "limitations": [
+        "Structural dimensions of clause 7.9.1 are not checked.",
+        "For shells of DN 2000 and above the standard allows the type B thickness to be adjusted for the assembly gap; that adjustment is not made here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 151-2026, Heat exchangers, clause 8.2.4 (hook ring), table 8-6, figure 8-1 and formulas (8-9) and (8-10), with the ring factor Y of GB/T 150.3-2024 chapter 9",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: the thickness of the type A hook ring from the bolt load in operation and the ring factor Y for the diameter ratio (table 8-6), the thickness of the type B hook ring from the thickness of the floating tubesheet rim (formula 8-9), and the shear check of its neck in operation and at bolt-up with the 30 mm minimum neck thickness (formula 8-10). The standard's text, table and figures are not reproduced here. Y is computed from the expression of GB/T 150.3 figure 9-8, the same one V-5001 uses. The bolt loads W_p and W_a are inputs, taken from the floating flange calculation (V-8309). Not covered here: the structural dimensions of clause 7.9.1 and the adjustment of the type B thickness for the assembly gap on shells of DN 2000 and above. No published worked example to this clause was found; the verification cases are separate arithmetic."
+        }
+      ],
+      "related": [
+        "mechanical/V-8309",
+        "mechanical/V-8105-floating",
+        "mechanical/V-5001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 5
+        }
+      },
+      "keywords": [
+        "hook ring",
+        "backing ring",
+        "split backing ring",
+        "floating head backing device",
+        "floating head heat exchanger",
+        "GB/T 151",
+        "钩圈",
+        "浮头钩圈",
+        "钩圈厚度",
+        "A 型钩圈",
+        "B 型钩圈"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8310-gb-hook-ring",
+      "guidance": "Use this for the hook ring (split backing ring) behind the floating tubesheet to GB/T 151: it gives the calculation thickness of a type A or type B ring and, for type B, the shear check of the neck. Take the bolt loads from the floating head cover calculation. It is part of the hosted service.",
+      "updated": "2026-12-18T19:11:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "1e47652e70ea3059",
+      "featured_case": "V-8310-V1",
+      "featured_cases": [
+        {
+          "id": "V-8310-V1",
+          "title": "Type A hook ring 890/750 mm behind a 790 mm tubesheet, bolt load of the V-8309 case V1",
+          "kind": "hand_calculation",
+          "source": "K = 890/750 = 1.1867; Y = [0.66845 + 5.7169 K^2 lg K/(K^2 - 1)]/(K - 1) = 11.4344; L_G = 0.5 x [846 - 0.5 x (790 + 750)] = 38.0 mm; M = W_p L_G = 3.3768e+07 N mm; delta_g = sqrt(2 Y M/(750 x 140)) = 85.759 mm.",
+          "inputs": {
+            "hook_ring_type": "A",
+            "ring_inside_diameter": {
+              "value": 750,
+              "unit": "mm"
+            },
+            "ring_outside_diameter": {
+              "value": 890,
+              "unit": "mm"
+            },
+            "bolt_circle_diameter": {
+              "value": 846,
+              "unit": "mm"
+            },
+            "tubesheet_outside_diameter": {
+              "value": 790,
+              "unit": "mm"
+            },
+            "allowable_stress_design": {
+              "value": 140,
+              "unit": "MPa"
+            },
+            "bolt_load_operating": {
+              "value": 888633,
+              "unit": "N"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "diameter_ratio": {
+                "value": 1.18666667,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "ring_factor": {
+                "value": 11.4344007,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "lever_arm": {
+                "value": 38.0,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "moment": {
+                "value": 33768054.0,
+                "unit": "N*mm",
+                "rel_tol": 1e-07
+              },
+              "required_thickness": {
+                "value": 85.7590711,
+                "unit": "mm",
+                "rel_tol": 1e-07
               }
             }
           }
