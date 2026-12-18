@@ -1,0 +1,187 @@
+calculation: mechanical/G-3006
+cases:
+- id: G-3006-V1
+  title: Compact rectangular HSS, LRFD
+  kind: hand_calculation
+  source: 'b/t = 14, h/t = 31: limits 1.12 x 24.08 = 26.97 and 2.42 x 24.08 = 58.28, both compact. M_n = M_p = 50
+    x 20.0 = 1000 kip-in = 83.3 kip-ft; φ_b M_n = 75.0 kip-ft.'
+  inputs:
+    flange_slenderness: 14.0
+    web_slenderness: 31.0
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus:
+      value: 20.0
+      unit: in**3
+    section_modulus:
+      value: 17.0
+      unit: in**3
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 112.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 112.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_buckling_moment:
+        value: 112.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_buckling_moment:
+        value: 112.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 75.0
+        unit: kip*ft
+        rel_tol: 0.001
+- id: G-3006-V2
+  title: Noncompact flange, b/t = 31
+  kind: hand_calculation
+  source: 3.57 x 31/24.08 - 4.0 = 0.5955. M_n = 1000 - (1000 - 850) x 0.5955 = 910.7 kip-in = 75.9 kip-ft; φ_b M_n
+    = 68.3 kip-ft.
+  inputs:
+    flange_slenderness: 31.0
+    web_slenderness: 31.0
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus:
+      value: 20.0
+      unit: in**3
+    section_modulus:
+      value: 17.0
+      unit: in**3
+  expect:
+    warnings:
+    - noncompact_flange
+    results:
+      nominal_strength:
+        value: 102.895
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 112.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_buckling_moment:
+        value: 102.895
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_buckling_moment:
+        value: 112.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 68.3
+        unit: kip*ft
+        rel_tol: 0.003
+- id: G-3006-V3
+  title: Noncompact web, h/t = 80, ASD
+  kind: hand_calculation
+  source: 0.305 x 80/24.08 - 0.738 = 0.2752. M_n = 1000 - 150 x 0.2752 = 958.7 kip-in = 79.9 kip-ft; M_n/1.67 =
+    47.8 kip-ft.
+  inputs:
+    flange_slenderness: 14.0
+    web_slenderness: 80.0
+    design_basis: ASD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus:
+      value: 20.0
+      unit: in**3
+    section_modulus:
+      value: 17.0
+      unit: in**3
+  expect:
+    warnings:
+    - noncompact_web
+    results:
+      nominal_strength:
+        value: 108.322
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 112.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_buckling_moment:
+        value: 112.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_buckling_moment:
+        value: 108.322
+        unit: kN*m
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 47.8
+        unit: kip*ft
+        rel_tol: 0.003
+- id: G-3006-B1
+  title: 'Flange at the slender limit: the strength falls to about F_y·S'
+  kind: boundary
+  source: At b/t = 1.40·√(E/F_y) = 33.71 the bracket is 3.57 x 1.40 - 4.0 = 0.998, so M_n is within 0.1 % of F_y·S
+    = 850 kip-in.
+  inputs:
+    flange_slenderness: 33.7
+    web_slenderness: 31.0
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus:
+      value: 20.0
+      unit: in**3
+    section_modulus:
+      value: 17.0
+      unit: in**3
+  expect:
+    warnings:
+    - noncompact_flange
+    results:
+      available_strength:
+        value: 86.5011
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 96.1124
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 112.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_buckling_moment:
+        value: 96.1124
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_buckling_moment:
+        value: 112.985
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-3006-R1
+  title: Slender flange
+  kind: reject
+  source: b/t = 40 is above 33.7.
+  inputs:
+    flange_slenderness: 40.0
+    web_slenderness: 31.0
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    plastic_modulus:
+      value: 20.0
+      unit: in**3
+    section_modulus:
+      value: 17.0
+      unit: in**3
+  expect_error: out_of_scope

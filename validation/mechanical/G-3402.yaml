@@ -1,0 +1,189 @@
+calculation: mechanical/G-3402
+cases:
+- id: G-3402-V1
+  title: Plate girder web, h/t_w = 160, stiffeners at a/h = 1.5, LRFD
+  kind: hand_calculation
+  source: k_v = 5 + 5/1.5² = 7.222; sqrt(7.222 x 29,000/50) = 64.72; 1.37 x 64.72 = 88.7 < 160, so C_v2 = 1.51 x
+    7.222 x 29,000/(160² x 50) = 0.2471. A_w = 52 x 0.3125 = 16.25 in²; 0.6·F_y·A_w = 487.5 kips. V_n = 487.5 x
+    [0.2471 + 0.7529/(1.15 x sqrt(3.25))] = 487.5 x 0.6103 = 297.5 kips; φ_v V_n = 267.8 kips.
+  inputs:
+    stiffener_spacing_ratio: 1.5
+    flange_proportions: within_limits
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    depth:
+      value: 52
+      unit: in
+    web_thickness:
+      value: 0.3125
+      unit: in
+    web_slenderness: 160
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 1323.33
+        unit: kN
+        rel_tol: 1.0e-05
+      cv2:
+        value: 0.247079
+        unit: '1'
+        rel_tol: 1.0e-05
+      kv:
+        value: 7.22222
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_strength:
+        value: 535.793
+        unit: kN
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 267.8
+        unit: kip
+        rel_tol: 0.002
+- id: G-3402-V2
+  title: The same panel with flanges outside the limits
+  kind: hand_calculation
+  source: V_n = 487.5 x [0.2471 + 0.7529/(1.15 x (1.5 + 1.8028))] = 487.5 x 0.4453 = 217.1 kips; φ_v V_n = 195.4
+    kips.
+  inputs:
+    stiffener_spacing_ratio: 1.5
+    flange_proportions: outside_limits
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    depth:
+      value: 52
+      unit: in
+    web_thickness:
+      value: 0.3125
+      unit: in
+    web_slenderness: 160
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 965.659
+        unit: kN
+        rel_tol: 1.0e-05
+      cv2:
+        value: 0.247079
+        unit: '1'
+        rel_tol: 1.0e-05
+      kv:
+        value: 7.22222
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_strength:
+        value: 535.793
+        unit: kN
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 195.4
+        unit: kip
+        rel_tol: 0.002
+- id: G-3402-V3
+  title: Closer stiffeners, a/h = 0.75, ASD
+  kind: hand_calculation
+  source: 'k_v = 5 + 5/0.5625 = 13.89; sqrt(13.89 x 580) = 89.75; 1.37 x 89.75 = 123.0 < 160: C_v2 = 1.51 x 13.89
+    x 29,000/(160² x 50) = 0.4752. V_n = 487.5 x [0.4752 + 0.5248/(1.15 x 1.25)] = 487.5 x 0.8403 = 409.6 kips;
+    V_n/1.67 = 245.3 kips.'
+  inputs:
+    stiffener_spacing_ratio: 0.75
+    flange_proportions: within_limits
+    design_basis: ASD
+    yield_strength:
+      value: 50
+      unit: ksi
+    depth:
+      value: 52
+      unit: in
+    web_thickness:
+      value: 0.3125
+      unit: in
+    web_slenderness: 160
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 1822.12
+        unit: kN
+        rel_tol: 1.0e-05
+      cv2:
+        value: 0.475152
+        unit: '1'
+        rel_tol: 1.0e-05
+      kv:
+        value: 13.8889
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_strength:
+        value: 1030.37
+        unit: kN
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 245.3
+        unit: kip
+        rel_tol: 0.002
+- id: G-3402-B1
+  title: 'Stocky web: shear yielding, no tension field needed'
+  kind: boundary
+  source: 'h/t_w = 60 is below 1.10 x 64.72 = 71.2: V_n = 0.6·F_y·A_w = 487.5 kips.'
+  inputs:
+    stiffener_spacing_ratio: 1.5
+    flange_proportions: within_limits
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    depth:
+      value: 52
+      unit: in
+    web_thickness:
+      value: 0.3125
+      unit: in
+    web_slenderness: 60
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 1951.66
+        unit: kN
+        rel_tol: 1.0e-05
+      cv2:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      kv:
+        value: 7.22222
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_strength:
+        value: 2168.51
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 487.5
+        unit: kip
+        rel_tol: 0.001
+- id: G-3402-R1
+  title: Stiffener spacing above a/h = 3
+  kind: reject
+  inputs:
+    stiffener_spacing_ratio: 3.5
+    flange_proportions: within_limits
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    depth:
+      value: 52
+      unit: in
+    web_thickness:
+      value: 0.3125
+      unit: in
+    web_slenderness: 160
+  expect_error: out_of_scope

@@ -427,3 +427,73 @@ def test_aisc_hss_shear_coefficient_is_continuous_and_round_flexure_has_no_step(
     below = _run("G-3007", wall_thickness=f"{t * 1.0001} mm", **base)["nominal_strength"]
     above = _run("G-3007", wall_thickness=f"{t * 0.9999} mm", **base)["nominal_strength"]
     assert below == pytest.approx(above, rel=0.02)
+
+
+def test_aisc_flexural_torsional_stress_lies_below_both_uncoupled_stresses():
+    from calcbasis_mechanical.steel.g2102_aisc_torsional_buckling import flexural_torsional_stress
+
+    for h in (0.5, 0.85, 0.99):
+        coupled = flexural_torsional_stress(300.0, 500.0, h)
+        assert coupled < 300.0
+        # The coupled stress is a root of H·F² − (F_ey + F_ez)·F + F_ey·F_ez = 0.
+        assert h * coupled**2 - 800.0 * coupled + 150000.0 == pytest.approx(0.0, abs=1e-6)
+    assert flexural_torsional_stress(300.0, 500.0, 1.0) == pytest.approx(300.0)
+
+
+def test_aisc_single_angle_slenderness_is_continuous_and_never_below_the_plain_ratio():
+    from calcbasis_mechanical.steel.g2103_aisc_single_angle_compression import effective_slenderness
+
+    assert effective_slenderness("planar", 80.0, None, None) == pytest.approx(
+        effective_slenderness("planar", 80.0001, None, None), rel=1e-5
+    )
+    assert effective_slenderness("space", 75.0, None, None) == pytest.approx(
+        effective_slenderness("space", 75.0001, None, None), rel=1e-5
+    )
+    for ratio in (20.0, 60.0, 100.0, 150.0):
+        assert effective_slenderness("planar", ratio, None, None) > ratio
+        assert effective_slenderness("space", ratio, None, None) > ratio
+    # The floor on the minor-axis slenderness governs for a slender short-leg-connected angle.
+    assert effective_slenderness("planar", 40.0, 1.2, 200.0) == pytest.approx(190.0)
+
+
+def test_aisc_flange_buckling_and_tension_field_are_continuous_at_their_limits():
+    base = {
+        "yield_strength": "345 MPa",
+        "plastic_modulus_x": "2.0e6 mm**3",
+        "section_modulus_x": "1.8e6 mm**3",
+        "web_slenderness": 50,
+        "design_basis": "LRFD",
+    }
+    for fabrication, step in (("rolled", 1e-3), ("built_up", 0.03)):
+        limits = _run("G-3002", fabrication=fabrication, flange_slenderness=5, **base)
+        for key, tol in (("compact_limit", 1e-3), ("noncompact_limit", step)):
+            lam = limits[key]
+            below = _run("G-3002", fabrication=fabrication, flange_slenderness=lam * 0.9999, **base)
+            above = _run("G-3002", fabrication=fabrication, flange_slenderness=lam * 1.0001, **base)
+            if fabrication == "rolled" and key == "noncompact_limit":
+                # Rolled shapes: 0.9·E·k_c/λ_rf² is not 0.7·F_y, so the standard itself has a step here.
+                assert above["nominal_strength"] < below["nominal_strength"] * 1.5
+            else:
+                assert below["nominal_strength"] == pytest.approx(above["nominal_strength"], rel=tol)
+    # Tension field: more stiffeners never lower the strength, and it never exceeds shear yielding.
+    web = {
+        "yield_strength": "345 MPa",
+        "depth": "1500 mm",
+        "web_thickness": "10 mm",
+        "web_slenderness": 150,
+        "flange_proportions": "within_limits",
+        "design_basis": "LRFD",
+    }
+    strengths = [_run("G-3402", stiffener_spacing_ratio=a, **web)["nominal_strength"] for a in (3.0, 2.0, 1.0, 0.5)]
+    assert strengths == sorted(strengths)
+    assert strengths[-1] <= 0.6 * 345 * 15000 / 1000 + 1e-9
+    assert all(_run("G-3402", stiffener_spacing_ratio=1.0, **web)[k] > 0 for k in ("cv2", "buckling_strength"))
+
+
+def test_gb_approximate_stability_factor_stays_in_the_inelastic_range_and_c1_is_one_for_uniform_moment():
+    for lam in (60.0, 90.0, 120.0):
+        approx = _run("G-3208", section="doubly_symmetric", slenderness_y=lam, yield_strength="235 MPa")[
+            "stability_factor"
+        ]
+        assert 0.6 < approx <= 1.0
+    assert _run("G-3302", loading="end_moments", end_moment_ratio=1.0)["c1"] == pytest.approx(1.0)

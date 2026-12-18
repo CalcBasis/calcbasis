@@ -44,6 +44,13 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "L_cy/r_y": r"L_{cy}/r_y",
+    "L/r_a": r"L/r_a",
+    "L/r_z": r"L/r_z",
+    "L_c/r": r"L_c/r",
+    "b_l/b_s": r"b_l/b_s",
+    "b_f/2t_f": r"b_f/2t_f",
+    "r̄_o": r"\bar{r}_o",
     "λ̄_y": r"\bar{\lambda}_y",
     "λ̄_z": r"\bar{\lambda}_z",
 }
@@ -810,6 +817,138 @@ STEEL = {
             r"\beta_{mx} = 0.6 + 0.4\,\frac{M_2}{M_1},\quad \beta_{tx} = 0.65 + 0.35\,\frac{M_2}{M_1}",
             r"\beta_{mx} = 1 - 0.36\,\frac{N}{N_{cr}},\quad \beta_{tx} = 1.0",
             r"\beta_{mx} = 1 - 0.18\,\frac{N}{N_{cr}},\quad \beta_{tx} = 1.0",
+        ],
+    },
+    "mechanical/G-2102": {
+        "group": "steel-columns",
+        "slug": "g-2102-aisc-torsional-buckling",
+        "featured_case": "G-2102-V1",
+        "guidance": (
+            "Use this for a column that can twist: a doubly symmetric member whose torsional unbraced length is longer than its lateral one, a cruciform or built-up section, or a tee or double angle, which buckle by bending and twisting together. Give the torsion and warping constants, the torsional effective length and, by symmetry type, the second moments of area or r̄_o, H and L_cy/r_y. Check flexural buckling too (G-2101) and use the smaller strength."
+        ),
+        "formulas_latex": [
+            r"F_e = \frac{\pi^2 E C_w/L_{cz}^2 + G J}{I_x + I_y}",
+            r"F_e = \frac{F_{ey} + F_{ez}}{2H}\left[1 - \sqrt{1 - \frac{4 F_{ey} F_{ez} H}{(F_{ey} + F_{ez})^2}}\right]",
+            r"F_{ey} = \frac{\pi^2 E}{(L_{cy}/r_y)^2},\quad F_{ez} = \frac{\pi^2 E C_w/L_{cz}^2 + G J}{A_g \bar{r}_o^2}",
+            r"\frac{F_y}{F_e} \le 2.25:\ F_{cr} = 0.658^{F_y/F_e} F_y;\qquad \text{otherwise } F_{cr} = 0.877\,F_e",
+            r"P_n = F_{cr} A_g,\quad \phi_c = 0.90\ \text{(LRFD)},\quad \Omega_c = 1.67\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-2103": {
+        "group": "steel-columns",
+        "slug": "g-2103-aisc-single-angle-compression",
+        "featured_case": "G-2103-V1",
+        "guidance": (
+            "Use this for a single angle used as a truss web member and connected through one leg at each end, to AISC 360. Give L/r_a about the axis parallel to the connected leg, the area, the yield stress, the kind of truss and which leg is connected. The modified slenderness covers the end eccentricity, so no separate bending check is needed. Members with an effective slenderness above 200 are refused."
+        ),
+        "formulas_latex": [
+            r"L/r_a \le 80:\ \frac{L_c}{r} = 72 + 0.75\,\frac{L}{r_a};\qquad L/r_a > 80:\ \frac{L_c}{r} = 32 + 1.25\,\frac{L}{r_a}",
+            r"L/r_a \le 75:\ \frac{L_c}{r} = 60 + 0.8\,\frac{L}{r_a};\qquad L/r_a > 75:\ \frac{L_c}{r} = 45 + \frac{L}{r_a}",
+            r"+\,4\left[\left(\frac{b_l}{b_s}\right)^2 - 1\right],\quad \frac{L_c}{r} \ge 0.95\,\frac{L}{r_z}",
+            r"+\,6\left[\left(\frac{b_l}{b_s}\right)^2 - 1\right],\quad \frac{L_c}{r} \ge 0.82\,\frac{L}{r_z}",
+            r"F_e = \frac{\pi^2 E}{(L_c/r)^2}",
+            r"\frac{F_y}{F_e} \le 2.25:\ F_{cr} = 0.658^{F_y/F_e} F_y;\qquad \text{otherwise } F_{cr} = 0.877\,F_e",
+            r"P_n = F_{cr} A_g,\quad \phi_c = 0.90\ \text{(LRFD)},\quad \Omega_c = 1.67\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-3002": {
+        "group": "steel-beams",
+        "slug": "g-3002-aisc-flange-local-buckling",
+        "featured_case": "G-3002-V1",
+        "guidance": (
+            "Use this for an I-shaped beam whose flanges are not compact, to AISC 360: a few light rolled W shapes in 50 ksi steel and many welded girders. Give the yield stress, Z_x, S_x, the flange slenderness b_f/2t_f, the web slenderness and whether the shape is rolled or built-up. The result is the strength for flange local buckling only; compare it with lateral-torsional buckling from G-3001 and use the smaller."
+        ),
+        "formulas_latex": [
+            r"\lambda = \frac{b_f}{2 t_f},\quad \lambda_{pf} = 0.38\sqrt{E/F_y},\quad k_c = \frac{4}{\sqrt{h/t_w}},\ 0.35 \le k_c \le 0.76",
+            r"\text{rolled: } \lambda_{rf} = 1.0\sqrt{E/F_y};\qquad \text{built-up: } \lambda_{rf} = 0.95\sqrt{\frac{k_c E}{0.7\,F_y}}",
+            r"\lambda \le \lambda_{pf}:\quad M_n = M_p = F_y Z_x",
+            r"\lambda_{pf} < \lambda \le \lambda_{rf}:\quad M_n = M_p - \left(M_p - 0.7\,F_y S_x\right)\frac{\lambda - \lambda_{pf}}{\lambda_{rf} - \lambda_{pf}}",
+            r"\lambda > \lambda_{rf}:\quad M_n = \frac{0.9\,E k_c S_x}{\lambda^2}",
+            r"\phi_b = 0.90\ \text{(LRFD)},\quad \Omega_b = 1.67\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-3006": {
+        "group": "steel-beams",
+        "slug": "g-3006-aisc-box-flexure",
+        "featured_case": "G-3006-V1",
+        "guidance": (
+            "Use this for the bending strength of a square or rectangular HSS or a welded box to AISC 360. Give the yield stress, the plastic and elastic moduli about the axis of bending, and the b/t of the compression flange and h/t of the webs (both tabulated in the Manual). Compact walls reach the plastic moment; noncompact walls are reduced. Sections with slender walls are refused."
+        ),
+        "formulas_latex": [
+            r"M_p = F_y Z",
+            r"b/t_f \le 1.12\sqrt{E/F_y}:\quad M_n = M_p",
+            r"M_n = M_p - \left(M_p - F_y S\right)\left(3.57\,\frac{b}{t_f}\sqrt{\frac{F_y}{E}} - 4.0\right) \le M_p",
+            r"h/t_w \le 2.42\sqrt{E/F_y}:\quad M_n = M_p",
+            r"M_n = M_p - \left(M_p - F_y S\right)\left(0.305\,\frac{h}{t_w}\sqrt{\frac{F_y}{E}} - 0.738\right) \le M_p",
+            r"\phi_b = 0.90\ \text{(LRFD)},\quad \Omega_b = 1.67\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-3102": {
+        "group": "steel-beams",
+        "slug": "g-3102-en-flange-fastener-holes",
+        "featured_case": "G-3102-V1",
+        "guidance": (
+            "Use this to decide whether bolt holes in the tension flange of a beam reduce its bending resistance to Eurocode 3. Give the gross and net areas of the tension flange and the yield and ultimate strengths. A ratio of 1.0 or more means the holes may be ignored. Higher grades, with a low f_u/f_y, fail this check with very little hole area."
+        ),
+        "formulas_latex": [
+            r"\frac{A_{f,net}\,0.9\,f_u}{\gamma_{M2}} \ge \frac{A_f f_y}{\gamma_{M0}}",
+        ],
+    },
+    "mechanical/G-3208": {
+        "group": "steel-beams",
+        "slug": "g-3208-gb-approximate-stability-factor",
+        "featured_case": "G-3208-V1",
+        "guidance": (
+            "Use this for a quick overall stability factor φ_b of an I-section member in uniform bending to GB 50017, mainly for the out-of-plane check of beam-columns (G-4203). Give λ_y about the weak axis and the yield strength of the grade; for unequal flanges add W_1x, the area, the depth and α_b. It applies up to λ_y = 120·ε_k and needs no correction for values above 0.6."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_k = \sqrt{235/f_y},\quad \lambda_y \le 120\,\varepsilon_k",
+            r"\varphi_b = 1.07 - \frac{\lambda_y^2}{44000\,\varepsilon_k^2} \le 1.0",
+            r"\varphi_b = 1.07 - \frac{W_{1x}}{(2\alpha_b + 0.1) A h}\cdot\frac{\lambda_y^2}{14000\,\varepsilon_k^2} \le 1.0",
+        ],
+    },
+    "mechanical/G-3302": {
+        "group": "steel-beams",
+        "slug": "g-3302-c1-moment-factor",
+        "featured_case": "G-3302-V1",
+        "guidance": (
+            "Use this for the factors C_1 and C_2 that go into the elastic critical moment (G-3301). For a segment with end moments only, give ψ; for uniform load or a central point load, choose the support condition. The values are those of ENV 1993-1-1 Annex F for ends free to rotate in plan; other sources differ by a percent or so."
+        ),
+        "formulas_latex": [
+            r"C_1 = 1.88 - 1.40\,\psi + 0.52\,\psi^2 \le 2.70,\quad C_2 = 0",
+            r"\text{uniform load, simple span: } C_1 = 1.132,\ C_2 = 0.459",
+            r"\text{central point load, simple span: } C_1 = 1.365,\ C_2 = 0.553",
+            r"\text{uniform load, fixed ends: } C_1 = 1.285,\ C_2 = 1.562",
+            r"\text{central point load, fixed ends: } C_1 = 1.565,\ C_2 = 1.267",
+        ],
+    },
+    "mechanical/G-3402": {
+        "group": "steel-beams",
+        "slug": "g-3402-aisc-tension-field-shear",
+        "featured_case": "G-3402-V1",
+        "guidance": (
+            "Use this for an interior web panel of a plate girder with transverse stiffeners at a/h of 3 or less, to AISC 360, when you want to count the post-buckling strength. Give the yield stress, depth, web thickness, h/t_w, a/h and whether the flange proportions meet the three limits. End panels cannot use tension field action; check those with G-3401."
+        ),
+        "formulas_latex": [
+            r"A_w = d\,t_w,\quad k_v = 5 + \frac{5}{(a/h)^2}",
+            r"h/t_w \le 1.10\sqrt{k_v E/F_y}:\quad V_n = 0.6\,F_y A_w",
+            r"V_n = 0.6\,F_y A_w\left[C_{v2} + \frac{1 - C_{v2}}{1.15\sqrt{1 + (a/h)^2}}\right]",
+            r"V_n = 0.6\,F_y A_w\left[C_{v2} + \frac{1 - C_{v2}}{1.15\left(a/h + \sqrt{1 + (a/h)^2}\right)}\right]",
+            r"C_{v2} = \frac{1.10\sqrt{k_v E/F_y}}{h/t_w}",
+            r"C_{v2} = \frac{1.51\,k_v E}{(h/t_w)^2 F_y}",
+            r"\phi_v = 0.90\ \text{(LRFD)},\quad \Omega_v = 1.67\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-4102": {
+        "group": "steel-combined",
+        "slug": "g-4102-en-elastic-interaction",
+        "featured_case": "G-4102-V1",
+        "guidance": (
+            "Use this for the cross-section check of a class 3 section under axial force and bending to Eurocode 3. Give the axial force, the moments, the area, the elastic section moduli and the yield strength. The stresses are added at the worst corner. Class 1 and 2 sections can use the plastic rules of G-4101 instead; member buckling is a separate check."
+        ),
+        "formulas_latex": [
+            r"\sigma_{x,Ed} = \frac{N_{Ed}}{A} + \frac{M_{y,Ed}}{W_{el,y}} + \frac{M_{z,Ed}}{W_{el,z}}",
+            r"\sigma_{x,Ed} \le \frac{f_y}{\gamma_{M0}}",
         ],
     },
 }
