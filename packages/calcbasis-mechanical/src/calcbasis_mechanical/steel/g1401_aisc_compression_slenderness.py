@@ -27,7 +27,9 @@ AISC_B4 = Source(
     publisher="AISC",
     license_status="method_cited",
     note="Limiting ratios λ_r between nonslender and slender elements. Method cited; the table is not "
-    "reproduced. Coefficients written from memory of the 2016 and 2022 editions.",
+    "reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

@@ -16,7 +16,9 @@ AISC_E3 = Source(
     license_status="method_cited",
     note="F_e = π²·E/(L_c/r)², or the elastic buckling stress from an elastic buckling analysis. F_y/F_e ≤ 2.25: "
     "F_cr = 0.658^(F_y/F_e)·F_y; otherwise F_cr = 0.877·F_e. The user note recommends L_c/r ≤ 200. Method cited; "
-    "text not reproduced. Written from memory of the 2016 and 2022 editions.",
+    "text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

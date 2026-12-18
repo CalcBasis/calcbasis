@@ -12,7 +12,9 @@ AISC_F1 = Source(
     publisher="AISC",
     license_status="method_cited",
     note="C_b from the absolute moments at the quarter, centre and three-quarter points of the unbraced "
-    "segment and the largest moment in it. Method cited; text not reproduced. Written from memory.",
+    "segment and the largest moment in it. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

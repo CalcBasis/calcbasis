@@ -17,8 +17,9 @@ AISC_F7 = Source(
     note="Yielding M_p = F_y·Z; flange local buckling of noncompact flanges, M_n = M_p − (M_p − F_y·S)·"
     "(3.57·(b/t_f)·√(F_y/E) − 4.0) ≤ M_p; web local buckling of noncompact webs, M_n = M_p − (M_p − F_y·S)·"
     "(0.305·(h/t_w)·√(F_y/E) − 0.738) ≤ M_p. Limits: flanges 1.12 and 1.40 times √(E/F_y), webs 2.42 and 5.70 "
-    "times √(E/F_y). φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Written from memory of the 2016 "
-    "and 2022 editions.",
+    "times √(E/F_y). φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

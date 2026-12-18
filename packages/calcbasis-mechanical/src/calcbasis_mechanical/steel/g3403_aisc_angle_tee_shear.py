@@ -14,7 +14,9 @@ AISC_G3 = Source(
     publisher="AISC",
     license_status="method_cited",
     note="V_n = 0.6·F_y·b·t·C_v2, with C_v2 from section G2.2 for h/t_w = b/t and k_v = 1.2. φ_v = 0.90, "
-    "Ω_v = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.",
+    "Ω_v = 1.67. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

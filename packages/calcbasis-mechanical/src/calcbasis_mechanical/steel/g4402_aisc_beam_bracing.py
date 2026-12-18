@@ -15,7 +15,9 @@ AISC_APP6 = Source(
     note="Panel bracing: V_br = 0.01·(M_r·C_d/h_o) and β_br = (1/φ)·(4·M_r·C_d/(L_br·h_o)). Point bracing: "
     "P_br = 0.02·(M_r·C_d/h_o) and β_br = (1/φ)·(10·M_r·C_d/(L_br·h_o)). φ = 0.75 (LRFD); Ω = 2.00 replaces "
     "1/φ for ASD. C_d = 1.0, or 2.0 for the brace closest to the inflection point of a beam in reverse "
-    "curvature. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.",
+    "curvature. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 KINDS = {"panel": (0.01, 4.0), "point": (0.02, 10.0)}

@@ -13,8 +13,9 @@ AISC_APP8 = Source(
     publisher="AISC",
     license_status="method_cited",
     note="B2 = 1/(1 − α·P_story/P_e,story) ≥ 1, with P_e,story = R_M·H·L/Δ_H and R_M = 1 − 0.15·(P_mf/P_story). "
-    "α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text not reproduced. Written from memory of the 2016 and 2022 "
-    "editions.",
+    "α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

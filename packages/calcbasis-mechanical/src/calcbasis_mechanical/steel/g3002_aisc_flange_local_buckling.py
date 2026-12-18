@@ -17,8 +17,9 @@ AISC_F3 = Source(
     note="Compression flange local buckling: M_n = M_p − (M_p − 0.7·F_y·S_x)·(λ − λ_pf)/(λ_rf − λ_pf) for "
     "noncompact flanges and M_n = 0.9·E·k_c·S_x/λ² for slender flanges, with k_c = 4/√(h/t_w) between 0.35 and "
     "0.76, λ_pf = 0.38·√(E/F_y), and λ_rf = 1.0·√(E/F_y) for rolled shapes or 0.95·√(k_c·E/(0.7·F_y)) for "
-    "built-up shapes. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Written from memory of the "
-    "2016 and 2022 editions.",
+    "built-up shapes. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

@@ -15,8 +15,9 @@ AISC_C2 = Source(
     note="All stiffnesses that contribute to stability are multiplied by 0.80, and flexural stiffnesses also by "
     "τ_b: τ_b = 1.0 when α·P_r/P_ns ≤ 0.5, otherwise 4·(α·P_r/P_ns)·(1 − α·P_r/P_ns). Notional load "
     "N_i = 0.002·α·Y_i at each level. τ_b may be taken as 1.0 if an extra notional load of 0.001·α·Y_i is "
-    "applied. α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text not reproduced. Written from memory of the 2016 "
-    "and 2022 editions.",
+    "applied. α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

@@ -12,8 +12,9 @@ AISC_H1 = Source(
     publisher="AISC",
     license_status="method_cited",
     note="Equation H1-1a for P_r/P_c ≥ 0.2 and H1-1b for P_r/P_c < 0.2, with required and available strengths "
-    "on the same basis (LRFD or ASD). Method cited; text not reproduced. Written from memory of the 2016 and "
-    "2022 editions.",
+    "on the same basis (LRFD or ASD). Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

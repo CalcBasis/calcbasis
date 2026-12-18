@@ -107,7 +107,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-1217`](#mechanicalg-1217) | I section reinforced with cover plates | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-1218`](#mechanicalg-1218) | Section properties along a web-tapered I member | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-1401`](#mechanicalg-1401) | Slender element limit λr in compression (AISC 360 B4.1a) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/G-1402`](#mechanicalg-1402) | Compact and noncompact limits λp, λr in flexure (AISC 360 B4.1b) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/G-1402`](#mechanicalg-1402) | Compact and noncompact limits λp, λr in flexure (AISC 360 B4.1b) | `open` | available | 1.1.0 | 9 |
 | [`mechanical/G-1403`](#mechanicalg-1403) | Cross-section classification, classes 1 to 4 (EN 1993-1-1) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-1405`](#mechanicalg-1405) | Width-to-thickness grade S1 to S5 (GB 50017) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-2002`](#mechanicalg-2002) | Tension resistance N_t,Rd (EN 1993-1-1) | `open` | available | 1.0.0 | 4 |
@@ -207,7 +207,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-4312`](#mechanicalg-4312) | Seismic stability coefficient θ for P-delta effects (ASCE 7 12.8.7) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-4401`](#mechanicalg-4401) | Column bracing: required strength and stiffness (AISC 360 appendix 6.2) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-4402`](#mechanicalg-4402) | Lateral bracing of beams: required strength and stiffness (AISC 360 appendix 6.3.1) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/G-4403`](#mechanicalg-4403) | Point torsional bracing of beams (AISC 360 appendix 6.3.2) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/G-4403`](#mechanicalg-4403) | Point torsional bracing of beams (AISC 360 appendix 6.3.2) | `open` | available | 1.1.0 | 8 |
 | [`mechanical/G-4405`](#mechanicalg-4405) | Equivalent stabilizing force on a bracing system (EN 1993-1-1 5.3.3) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/G-4410`](#mechanicalg-4410) | Member forces in a bracing panel under a horizontal force | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-4501`](#mechanicalg-4501) | Plastic collapse load of beams and continuous-beam spans | `open` | available | 1.0.0 | 7 |
@@ -5851,7 +5851,7 @@ When to use: Use this before an AISC 360 column check to see whether a flange, w
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, section B4.1 and table B4.1a (width-to-thickness ratios of compression elements, members subject to axial compression) (AISC). Status: method_cited. Limiting ratios λ_r between nonslender and slender elements. Method cited; the table is not reproduced. Coefficients written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, section B4.1 and table B4.1a (width-to-thickness ratios of compression elements, members subject to axial compression) (AISC). Status: method_cited. Limiting ratios λ_r between nonslender and slender elements. Method cited; the table is not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 2 hand_calculation, 2 published, 1 reject), in [`validation/mechanical/G-1401.yaml`](validation/mechanical/G-1401.yaml).
 
@@ -5859,13 +5859,14 @@ Related: `mechanical/G-2101`, `mechanical/G-1403`, `mechanical/G-1201`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-17 · 1.0.0 · added · First release. ([#196](https://github.com/CalcBasis/calcbasis/pull/196))
 
 ## mechanical/G-1402
 
 **Compact and noncompact limits λp, λr in flexure (AISC 360 B4.1b)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Limiting width-to-thickness ratios λ_p and λ_r of a compression element of a steel beam by AISC 360 table B4.1b, and whether the element is compact, noncompact or slender. It covers flanges of rolled and built-up I shapes, angle legs, flanges bent about the minor axis, tee stems, webs of doubly symmetric I shapes, flanges and webs of rectangular HSS and box sections, and round HSS. A beam whose flange and web are both compact can reach the plastic moment (section F2).
 
@@ -5875,7 +5876,7 @@ When to use: Use this to find out whether a flange, web or wall of a steel beam 
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `element` | — | yes | one of: `rolled_flange`, `built_up_flange`, `angle_leg`, `minor_axis_flange`, `tee_stem`, `i_web`, `hss_flange`, `box_flange`, `hss_web`, `round_hss` | Type of element. rolled_flange: flanges of rolled I shapes, channels and tees (b/t, with b half the flange width of an I shape). built_up_flange: flanges of doubly symmetric built-up I shapes (needs web_slenderness). angle_leg: legs of single angles. minor_axis_flange: flanges of I shapes and channels bent about the minor axis. tee_stem: stems of tees (d/t). i_web: webs of doubly symmetric I shapes and channels (h/t_w). hss_flange: flanges of rectangular HSS (b/t). box_flange: flanges of box sections and cover plates between lines of fasteners or welds. hss_web: webs of rectangular HSS and boxes (h/t). round_hss: round HSS (D/t). |
+| `element` | — | yes | one of: `rolled_flange`, `built_up_flange`, `angle_leg`, `minor_axis_flange`, `tee_stem`, `i_web`, `hss_flange`, `cover_plate`, `box_flange`, `hss_web`, `round_hss` | Type of element. rolled_flange: flanges of rolled I shapes, channels and tees (b/t, with b half the flange width of an I shape). built_up_flange: flanges of doubly symmetric built-up I shapes (needs web_slenderness). angle_leg: legs of single angles. minor_axis_flange: flanges of I shapes and channels bent about the minor axis. tee_stem: stems of tees (d/t). i_web: webs of doubly symmetric I shapes and channels (h/t_w). hss_flange: flanges of rectangular HSS (b/t). cover_plate: flange cover plates and diaphragm plates between lines of fasteners or welds (b/t). box_flange: flanges of box sections (b/t). hss_web: webs of rectangular HSS and boxes (h/t). round_hss: round HSS (D/t). |
 | `width_to_thickness` | — | yes | > 0 | Width-to-thickness ratio of the element as defined in section B4.1 (D/t for round HSS). |
 | `yield_strength` | MPa | yes | > 0; warns unless ≥ 200, ≤ 700 | Specified minimum yield stress, for example 50 ksi (345 MPa) for ASTM A992. No default: it depends on the steel. |
 | `web_slenderness` | — | no | > 0 | h/t_w of the web, for a built-up flange only: it sets k_c = 4/√(h/t_w), kept between 0.35 and 0.76. |
@@ -5899,6 +5900,7 @@ When to use: Use this to find out whether a flange, web or wall of a steel beam 
 - `stem of a tee: 0.84·√(E/F_y), 1.52·√(E/F_y)`
 - `web of a doubly symmetric I shape or channel: 3.76·√(E/F_y), 5.70·√(E/F_y)`
 - `flange of a rectangular HSS: 1.12·√(E/F_y), 1.40·√(E/F_y)`
+- `flange cover plate or diaphragm plate: 1.12·√(E/F_y), 1.40·√(E/F_y)`
 - `flange of a box: 1.12·√(E/F_y), 1.49·√(E/F_y)`
 - `web of a rectangular HSS or box: 2.42·√(E/F_y), 5.70·√(E/F_y)`
 - `round HSS: λ_p = 0.07·E/F_y, λ_r = 0.31·E/F_y`
@@ -5914,14 +5916,15 @@ When to use: Use this to find out whether a flange, web or wall of a steel beam 
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, section B4.1 and table B4.1b (width-to-thickness ratios of compression elements, members subject to flexure) (AISC). Status: method_cited. Limiting ratios λ_p (compact to noncompact) and λ_r (noncompact to slender). Method cited; the table is not reproduced. Coefficients written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, section B4.1 and table B4.1b (width-to-thickness ratios of compression elements, members subject to flexure) (AISC). Status: method_cited. Limiting ratios λ_p (compact to noncompact) and λ_r (noncompact to slender). Method cited; the table is not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
-**Verification**: 8 cases (1 boundary, 4 hand_calculation, 2 published, 1 reject), in [`validation/mechanical/G-1402.yaml`](validation/mechanical/G-1402.yaml).
+**Verification**: 9 cases (1 boundary, 5 hand_calculation, 2 published, 1 reject), in [`validation/mechanical/G-1402.yaml`](validation/mechanical/G-1402.yaml).
 
 Related: `mechanical/G-1401`, `mechanical/G-3001`, `mechanical/G-1201`
 
 **History**
 
+- 2026-12-18 · 1.1.0 · correction · New element type cover_plate for flange cover plates and diaphragm plates between lines of fasteners or welds (λ_r = 1.40·√(E/F_y)). The type box_flange (λ_r = 1.49·√(E/F_y)) now covers flanges of box sections only. All other coefficients were checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016), table B4.1b, and agree. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-17 · 1.0.0 · added · First release. ([#200](https://github.com/CalcBasis/calcbasis/pull/200))
 
 ## mechanical/G-1403
@@ -6215,7 +6218,7 @@ When to use: Use this for a round rod in tension to AISC 360: hangers, sag rods,
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, section J3.6 and table J3.2 (tensile strength of threaded parts) and section D2 (tensile yielding) (AISC). Status: method_cited. Threaded parts: R_n = F_nt·A_b with F_nt = 0.75·F_u on the nominal unthreaded body area, φ = 0.75, Ω = 2.00. Tensile yielding of the body: P_n = F_y·A_g, φ_t = 0.90, Ω_t = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, section J3.6 and table J3.2 (tensile strength of threaded parts) and section D2 (tensile yielding) (AISC). Status: method_cited. Threaded parts: R_n = F_nt·A_b with F_nt = 0.75·F_u on the nominal unthreaded body area, φ = 0.75, Ω = 2.00. Tensile yielding of the body: P_n = F_y·A_g, φ_t = 0.90, Ω_t = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-2005.yaml`](validation/mechanical/G-2005.yaml).
 
@@ -6223,6 +6226,7 @@ Related: `mechanical/G-2002`, `mechanical/G-2003`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#272](https://github.com/CalcBasis/calcbasis/pull/272))
 
 ## mechanical/G-2006
@@ -6349,7 +6353,7 @@ When to use: Use this for the compressive strength of a steel column or brace to
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E3 (flexural buckling of members without slender elements) (AISC). Status: method_cited. Critical stress F_cr from the elastic buckling stress F_e, with the inelastic branch 0.658^(F_y/F_e) and the elastic branch 0.877·F_e; φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions, which state the same equations.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E3 (flexural buckling of members without slender elements) (AISC). Status: method_cited. Critical stress F_cr from the elastic buckling stress F_e, with the inelastic branch 0.658^(F_y/F_e) and the elastic branch 0.877·F_e; φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 7 cases (2 boundary, 2 hand_calculation, 2 published, 1 reject), in [`validation/mechanical/G-2101.yaml`](validation/mechanical/G-2101.yaml).
 
@@ -6357,6 +6361,7 @@ Related: `mechanical/G-2501`, `mechanical/G-2202`, `mechanical/G-2302`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
 ## mechanical/G-2102
@@ -6418,7 +6423,7 @@ When to use: Use this for a column that can twist: a doubly symmetric member who
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E4 (torsional and flexural-torsional buckling of single angles and members without slender elements) (AISC). Status: method_cited. Doubly symmetric members twisting about the shear centre: F_e = [π²·E·C_w/L_cz² + G·J]/(I_x + I_y). Singly symmetric members with y the axis of symmetry: F_e = (F_ey + F_ez)/(2·H)·[1 − √(1 − 4·F_ey·F_ez·H/(F_ey + F_ez)²)] with F_ez = [π²·E·C_w/L_cz² + G·J]/(A_g·r̄_o²). The critical stress follows section E3 with this F_e. φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E4 (torsional and flexural-torsional buckling of single angles and members without slender elements) (AISC). Status: method_cited. Doubly symmetric members twisting about the shear centre: F_e = [π²·E·C_w/L_cz² + G·J]/(I_x + I_y). Singly symmetric members with y the axis of symmetry: F_e = (F_ey + F_ez)/(2·H)·[1 − √(1 − 4·F_ey·F_ez·H/(F_ey + F_ez)²)] with F_ez = [π²·E·C_w/L_cz² + G·J]/(A_g·r̄_o²). The critical stress follows section E3 with this F_e. φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-2102.yaml`](validation/mechanical/G-2102.yaml).
 
@@ -6426,6 +6431,7 @@ Related: `mechanical/G-2101`, `mechanical/G-2103`, `mechanical/G-1401`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
 
 ## mechanical/G-2103
@@ -6483,7 +6489,7 @@ When to use: Use this for a single angle used as a truss web member and connecte
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E5 (single-angle compression members) (AISC). Status: method_cited. Effective slenderness L_c/r of single angles loaded through one leg. Planar trusses: 72 + 0.75·L/r_a for L/r_a ≤ 80, otherwise 32 + 1.25·L/r_a. Box and space trusses: 60 + 0.8·L/r_a for L/r_a ≤ 75, otherwise 45 + L/r_a. Unequal-leg angles connected through the shorter leg add 4·[(b_l/b_s)² − 1] or 6·[(b_l/b_s)² − 1] and are not taken below 0.95·L/r_z or 0.82·L/r_z. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E5 (single-angle compression members) (AISC). Status: method_cited. Effective slenderness L_c/r of single angles loaded through one leg. Planar trusses: 72 + 0.75·L/r_a for L/r_a ≤ 80, otherwise 32 + 1.25·L/r_a. Box and space trusses: 60 + 0.8·L/r_a for L/r_a ≤ 75, otherwise 45 + L/r_a. Unequal-leg angles connected through the shorter leg add 4·[(b_l/b_s)² − 1] or 6·[(b_l/b_s)² − 1] and are not taken below 0.95·L/r_z or 0.82·L/r_z. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-2103.yaml`](validation/mechanical/G-2103.yaml).
 
@@ -6491,6 +6497,7 @@ Related: `mechanical/G-2101`, `mechanical/G-2102`, `mechanical/G-1401`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
 
 ## mechanical/G-2104
@@ -6541,7 +6548,7 @@ When to use: Use this for a double angle, double channel or other built-up strut
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E6 (built-up members) (AISC). Status: method_cited. For the buckling mode that shears the connectors. Snug-tight bolts: (L_c/r)_m = √((L_c/r)_o² + (a/r_i)²). Welds or pretensioned bolts: (L_c/r)_m = (L_c/r)_o when a/r_i ≤ 40, otherwise √((L_c/r)_o² + (K_i·a/r_i)²), K_i = 0.50 for angles back-to-back, 0.75 for channels back-to-back, 0.86 otherwise. The slenderness a/r_i of each component between connectors must not exceed three-quarters of the governing slenderness of the member. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E6 (built-up members) (AISC). Status: method_cited. For the buckling mode that shears the connectors. Snug-tight bolts: (L_c/r)_m = √((L_c/r)_o² + (a/r_i)²). Welds or pretensioned bolts: (L_c/r)_m = (L_c/r)_o when a/r_i ≤ 40, otherwise √((L_c/r)_o² + (K_i·a/r_i)²), K_i = 0.50 for angles back-to-back, 0.75 for channels back-to-back, 0.86 otherwise. The slenderness a/r_i of each component between connectors must not exceed three-quarters of the governing slenderness of the member. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-2104.yaml`](validation/mechanical/G-2104.yaml).
 
@@ -6549,6 +6556,7 @@ Related: `mechanical/G-2101`, `mechanical/G-2102`, `mechanical/G-2108`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#272](https://github.com/CalcBasis/calcbasis/pull/272))
 
 ## mechanical/G-2108
@@ -6599,7 +6607,7 @@ When to use: Use this when you have the elastic buckling load of a column from a
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E3 (flexural buckling of members without slender elements) (AISC). Status: method_cited. F_e = π²·E/(L_c/r)², or the elastic buckling stress from an elastic buckling analysis. F_y/F_e ≤ 2.25: F_cr = 0.658^(F_y/F_e)·F_y; otherwise F_cr = 0.877·F_e. The user note recommends L_c/r ≤ 200. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E3 (flexural buckling of members without slender elements) (AISC). Status: method_cited. F_e = π²·E/(L_c/r)², or the elastic buckling stress from an elastic buckling analysis. F_y/F_e ≤ 2.25: F_cr = 0.658^(F_y/F_e)·F_y; otherwise F_cr = 0.877·F_e. The user note recommends L_c/r ≤ 200. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-2108.yaml`](validation/mechanical/G-2108.yaml).
 
@@ -6607,6 +6615,7 @@ Related: `mechanical/G-2101`, `mechanical/G-2102`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#269](https://github.com/CalcBasis/calcbasis/pull/269))
 
 ## mechanical/G-2201
@@ -7071,7 +7080,8 @@ When to use: Use this to find the effective length factor of a column in a frame
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, commentary to appendix 7 (alignment charts for effective length of columns in sidesway-inhibited and sidesway-uninhibited frames) (AISC). Status: method_cited. The alignment charts plot the solutions of two transcendental equations in π/K with the joint stiffness ratios G_A and G_B = Σ(EI/L)_columns/Σ(EI/L)_girders. The commentary recommends G = 10 for a pinned base and G = 1.0 for a fixed base. Equations cited; written from memory of the commentary.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, commentary to appendix 7 (alignment charts for effective length of columns in sidesway-inhibited and sidesway-uninhibited frames) (AISC). Status: method_cited. The alignment charts plot the solutions of two transcendental equations in π/K with the joint stiffness ratios G_A and G_B = Σ(EI/L)_columns/Σ(EI/L)_girders. The commentary recommends G = 10 for a pinned base and G = 1.0 for a fixed base. Equations cited. Checked against equations C-A-7-1 and C-A-7-2 of the commentary to ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18.
+- Dumonteil, P., Simple Equations for Effective Length Factors, Engineering Journal, AISC, third quarter 1992, pp. 111-115 (AISC). Status: method_cited. Closed-form approximations of the two chart equations, from the French design rules, used for the output approximate_k. The paper states an accuracy of -0.5 % to +1.5 % for braced frames and within 2 % for sway frames. The braced-frame equation was read in the paper; the sway-frame equation is illegible in the scan that could be read, and was checked on 2026-12-18 by comparing it with the exact chart solution for G from 0 to 50, where it stays within 2 %.
 
 **Verification**: 8 cases (3 boundary, 4 published, 1 reject), in [`validation/mechanical/G-2502.yaml`](validation/mechanical/G-2502.yaml).
 
@@ -7079,6 +7089,7 @@ Related: `mechanical/G-2101`, `mechanical/G-4302`, `mechanical/G-4303`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · The two chart equations were checked against equations C-A-7-1 and C-A-7-2 of the commentary to ANSI/AISC 360-16 (printing of July 7, 2016), and the closed-form approximations against Dumonteil (1992), which is now cited. No difference was found. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#277](https://github.com/CalcBasis/calcbasis/pull/277))
 
 ## mechanical/G-2504
@@ -7324,7 +7335,7 @@ When to use: Use this for the bending strength of a rolled W shape or other comp
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F2 (doubly symmetric compact I-shaped members bent about their major axis) (AISC). Status: method_cited. Yielding (M_p = F_y·Z_x) and lateral-torsional buckling with the limiting lengths L_p and L_r; φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions, which state the same equations.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F2 (doubly symmetric compact I-shaped members bent about their major axis) (AISC). Status: method_cited. Yielding (M_p = F_y·Z_x) and lateral-torsional buckling with the limiting lengths L_p and L_r; φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 5 cases (1 boundary, 2 hand_calculation, 1 published, 1 reject), in [`validation/mechanical/G-3001.yaml`](validation/mechanical/G-3001.yaml).
 
@@ -7332,6 +7343,7 @@ Related: `mechanical/G-3013`, `mechanical/G-1201`, `mechanical/G-2101`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-17 · 1.0.0 · added · First release. ([#196](https://github.com/CalcBasis/calcbasis/pull/196))
 
 ## mechanical/G-3002
@@ -7390,7 +7402,7 @@ When to use: Use this for an I-shaped beam whose flanges are not compact, to AIS
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F3 (doubly symmetric I-shaped members with compact webs and noncompact or slender flanges bent about their major axis) (AISC). Status: method_cited. Compression flange local buckling: M_n = M_p − (M_p − 0.7·F_y·S_x)·(λ − λ_pf)/(λ_rf − λ_pf) for noncompact flanges and M_n = 0.9·E·k_c·S_x/λ² for slender flanges, with k_c = 4/√(h/t_w) between 0.35 and 0.76, λ_pf = 0.38·√(E/F_y), and λ_rf = 1.0·√(E/F_y) for rolled shapes or 0.95·√(k_c·E/(0.7·F_y)) for built-up shapes. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F3 (doubly symmetric I-shaped members with compact webs and noncompact or slender flanges bent about their major axis) (AISC). Status: method_cited. Compression flange local buckling: M_n = M_p − (M_p − 0.7·F_y·S_x)·(λ − λ_pf)/(λ_rf − λ_pf) for noncompact flanges and M_n = 0.9·E·k_c·S_x/λ² for slender flanges, with k_c = 4/√(h/t_w) between 0.35 and 0.76, λ_pf = 0.38·√(E/F_y), and λ_rf = 1.0·√(E/F_y) for rolled shapes or 0.95·√(k_c·E/(0.7·F_y)) for built-up shapes. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-3002.yaml`](validation/mechanical/G-3002.yaml).
 
@@ -7398,6 +7410,7 @@ Related: `mechanical/G-3001`, `mechanical/G-1402`, `mechanical/G-3005`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
 
 ## mechanical/G-3005
@@ -7451,7 +7464,7 @@ When to use: Use this for an I shape or channel bent about its weak axis to AISC
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F6 (I-shaped members and channels bent about their minor axis) (AISC). Status: method_cited. Yielding, M_p = F_y·Z_y ≤ 1.6·F_y·S_y, and flange local buckling: a linear transition to 0.7·F_y·S_y for noncompact flanges and F_cr = 0.69·E/(b/t_f)² for slender flanges, with λ_pf = 0.38·√(E/F_y) and λ_rf = 1.0·√(E/F_y). φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F6 (I-shaped members and channels bent about their minor axis) (AISC). Status: method_cited. Yielding, M_p = F_y·Z_y ≤ 1.6·F_y·S_y, and flange local buckling: a linear transition to 0.7·F_y·S_y for noncompact flanges and F_cr = 0.69·E/(b/t_f)² for slender flanges, with λ_pf = 0.38·√(E/F_y) and λ_rf = 1.0·√(E/F_y). φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 3 hand_calculation, 1 published, 1 reject), in [`validation/mechanical/G-3005.yaml`](validation/mechanical/G-3005.yaml).
 
@@ -7459,6 +7472,7 @@ Related: `mechanical/G-3001`, `mechanical/G-1402`, `mechanical/G-4001`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 
 ## mechanical/G-3006
@@ -7515,7 +7529,7 @@ When to use: Use this for the bending strength of a square or rectangular HSS or
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F7 (square and rectangular HSS and box sections) (AISC). Status: method_cited. Yielding M_p = F_y·Z; flange local buckling of noncompact flanges, M_n = M_p − (M_p − F_y·S)·(3.57·(b/t_f)·√(F_y/E) − 4.0) ≤ M_p; web local buckling of noncompact webs, M_n = M_p − (M_p − F_y·S)·(0.305·(h/t_w)·√(F_y/E) − 0.738) ≤ M_p. Limits: flanges 1.12 and 1.40 times √(E/F_y), webs 2.42 and 5.70 times √(E/F_y). φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F7 (square and rectangular HSS and box sections) (AISC). Status: method_cited. Yielding M_p = F_y·Z; flange local buckling of noncompact flanges, M_n = M_p − (M_p − F_y·S)·(3.57·(b/t_f)·√(F_y/E) − 4.0) ≤ M_p; web local buckling of noncompact webs, M_n = M_p − (M_p − F_y·S)·(0.305·(h/t_w)·√(F_y/E) − 0.738) ≤ M_p. Limits: flanges 1.12 and 1.40 times √(E/F_y), webs 2.42 and 5.70 times √(E/F_y). φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-3006.yaml`](validation/mechanical/G-3006.yaml).
 
@@ -7523,6 +7537,7 @@ Related: `mechanical/G-1202`, `mechanical/G-3404`, `mechanical/G-3007`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
 
 ## mechanical/G-3007
@@ -7575,7 +7590,7 @@ When to use: Use this for the bending strength of a round HSS or pipe to AISC 36
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F8 (round HSS) (AISC). Status: method_cited. For D/t below 0.45·E/F_y: yielding M_p = F_y·Z; noncompact walls (D/t above 0.07·E/F_y) M_n = (0.021·E/(D/t) + F_y)·S; slender walls (D/t above 0.31·E/F_y) M_n = 0.33·E/(D/t)·S. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F8 (round HSS) (AISC). Status: method_cited. For D/t below 0.45·E/F_y: yielding M_p = F_y·Z; noncompact walls (D/t above 0.07·E/F_y) M_n = (0.021·E/(D/t) + F_y)·S; slender walls (D/t above 0.31·E/F_y) M_n = 0.33·E/(D/t)·S. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-3007.yaml`](validation/mechanical/G-3007.yaml).
 
@@ -7583,6 +7598,7 @@ Related: `mechanical/G-1203`, `mechanical/G-3404`, `mechanical/G-4001`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 
 ## mechanical/G-3009
@@ -7651,7 +7667,7 @@ When to use: Use this for the bending strength of a single angle to AISC 360. Ch
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F10 (single angles) (AISC). Status: method_cited. Yielding M_n = 1.5·M_y. Lateral-torsional buckling: M_n = (1.92 − 1.17·√(M_y/M_cr))·M_y ≤ 1.5·M_y when M_y/M_cr ≤ 1.0, and (0.92 − 0.17·M_cr/M_y)·M_cr otherwise. M_cr about the major principal axis: 9·E·A·r_z·t·C_b/(8·L_b)·[√(1 + (4.4·β_w·r_z/(L_b·t))²) + 4.4·β_w·r_z/(L_b·t)]. Equal-leg angle bent about a geometric axis without restraint: M_cr = 0.58·E·b⁴·t·C_b/L_b²·[√(1 + 0.88·(L_b·t/b²)²) ∓ 1] (minus with the toe in compression) and M_y taken as 0.80 of the geometric-axis yield moment. Leg local buckling with the toe in compression: compact to 0.54·√(E/F_y), M_n = F_y·S_c·(2.43 − 1.72·(b/t)·√(F_y/E)) to 0.91·√(E/F_y), then F_cr = 0.71·E/(b/t)². C_b not above 1.5. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Written from memory of the 2016 edition.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F10 (single angles) (AISC). Status: method_cited. Yielding M_n = 1.5·M_y. Lateral-torsional buckling: M_n = (1.92 − 1.17·√(M_y/M_cr))·M_y ≤ 1.5·M_y when M_y/M_cr ≤ 1.0, and (0.92 − 0.17·M_cr/M_y)·M_cr otherwise. M_cr about the major principal axis: 9·E·A·r_z·t·C_b/(8·L_b)·[√(1 + (4.4·β_w·r_z/(L_b·t))²) + 4.4·β_w·r_z/(L_b·t)]. Equal-leg angle bent about a geometric axis without restraint: M_cr = 0.58·E·b⁴·t·C_b/L_b²·[√(1 + 0.88·(L_b·t/b²)²) ∓ 1] (minus with the toe in compression) and M_y taken as 0.80 of the geometric-axis yield moment. Leg local buckling with the toe in compression: compact to 0.54·√(E/F_y), M_n = F_y·S_c·(2.43 − 1.72·(b/t)·√(F_y/E)) to 0.91·√(E/F_y), then F_cr = 0.71·E/(b/t)². C_b not above 1.5. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 10 cases (1 boundary, 6 hand_calculation, 3 reject), in [`validation/mechanical/G-3009.yaml`](validation/mechanical/G-3009.yaml).
 
@@ -7659,6 +7675,7 @@ Related: `mechanical/G-2103`, `mechanical/G-3403`, `mechanical/G-4003`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#280](https://github.com/CalcBasis/calcbasis/pull/280))
 
 ## mechanical/G-3010
@@ -7717,7 +7734,7 @@ When to use: Use this for a solid rectangular bar or round in bending to AISC 36
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F11 (rectangular bars and rounds) (AISC). Status: method_cited. Yielding: M_n = M_p = F_y·Z ≤ 1.6·F_y·S_x. Lateral-torsional buckling of rectangular bars bent about the major axis: none for L_b·d/t² ≤ 0.08·E/F_y; M_n = C_b·[1.52 − 0.274·(L_b·d/t²)·F_y/E]·M_y ≤ M_p up to 1.9·E/F_y; beyond that M_n = F_cr·S_x ≤ M_p with F_cr = 1.9·E·C_b/(L_b·d/t²). Rounds and bars bent about the minor axis do not buckle laterally. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F11 (rectangular bars and rounds) (AISC). Status: method_cited. Yielding: M_n = M_p = F_y·Z ≤ 1.6·F_y·S_x. Lateral-torsional buckling of rectangular bars bent about the major axis: none for L_b·d/t² ≤ 0.08·E/F_y; M_n = C_b·[1.52 − 0.274·(L_b·d/t²)·F_y/E]·M_y ≤ M_p up to 1.9·E/F_y; beyond that M_n = F_cr·S_x ≤ M_p with F_cr = 1.9·E·C_b/(L_b·d/t²). Rounds and bars bent about the minor axis do not buckle laterally. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 7 cases (1 boundary, 5 hand_calculation, 1 reject), in [`validation/mechanical/G-3010.yaml`](validation/mechanical/G-3010.yaml).
 
@@ -7725,6 +7742,7 @@ Related: `mechanical/G-3013`, `mechanical/G-3001`, `mechanical/G-3005`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#272](https://github.com/CalcBasis/calcbasis/pull/272))
 
 ## mechanical/G-3012
@@ -7775,7 +7793,7 @@ When to use: Use this when a beam has bolt holes in its tension flange, to AISC 
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F13.1 (strength reductions for members with holes in the tension flange) (AISC). Status: method_cited. If F_u·A_fn ≥ Y_t·F_y·A_fg the limit state of tensile rupture does not apply. Otherwise the nominal flexural strength at the holes is limited to M_n = F_u·A_fn/A_fg·S_x. Y_t = 1.0 for F_y/F_u ≤ 0.8 and 1.1 otherwise. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F13.1 (strength reductions for members with holes in the tension flange) (AISC). Status: method_cited. If F_u·A_fn ≥ Y_t·F_y·A_fg the limit state of tensile rupture does not apply. Otherwise the nominal flexural strength at the holes is limited to M_n = F_u·A_fn/A_fg·S_x. Y_t = 1.0 for F_y/F_u ≤ 0.8 and 1.1 otherwise. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-3012.yaml`](validation/mechanical/G-3012.yaml).
 
@@ -7783,6 +7801,7 @@ Related: `mechanical/G-3001`, `mechanical/G-3102`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#272](https://github.com/CalcBasis/calcbasis/pull/272))
 
 ## mechanical/G-3013
@@ -7826,7 +7845,7 @@ When to use: Use this to get C_b for an AISC 360 beam check. Take the unbraced s
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F1 (lateral-torsional buckling modification factor) (AISC). Status: method_cited. C_b from the absolute moments at the quarter, centre and three-quarter points of the unbraced segment and the largest moment in it. Method cited; text not reproduced. Written from memory.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F1 (lateral-torsional buckling modification factor) (AISC). Status: method_cited. C_b from the absolute moments at the quarter, centre and three-quarter points of the unbraced segment and the largest moment in it. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 1 hand_calculation, 3 published, 1 reject), in [`validation/mechanical/G-3013.yaml`](validation/mechanical/G-3013.yaml).
 
@@ -7834,6 +7853,7 @@ Related: `mechanical/G-3001`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-17 · 1.0.0 · added · First release. ([#196](https://github.com/CalcBasis/calcbasis/pull/196))
 
 ## mechanical/G-3101
@@ -8812,7 +8832,7 @@ When to use: Use this for the shear strength of a W shape, channel or plate gird
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G2.1 (shear strength of webs without tension field action) (AISC). Status: method_cited. V_n = 0.6·F_y·A_w·C_v1. Webs of rolled I shapes with h/t_w ≤ 2.24·√(E/F_y): C_v1 = 1.0 with φ_v = 1.00 and Ω_v = 1.50. Other webs: C_v1 from h/t_w and the plate buckling coefficient k_v, with φ_v = 0.90 and Ω_v = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G2.1 (shear strength of webs without tension field action) (AISC). Status: method_cited. V_n = 0.6·F_y·A_w·C_v1. Webs of rolled I shapes with h/t_w ≤ 2.24·√(E/F_y): C_v1 = 1.0 with φ_v = 1.00 and Ω_v = 1.50. Other webs: C_v1 from h/t_w and the plate buckling coefficient k_v, with φ_v = 0.90 and Ω_v = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 3 hand_calculation, 1 published, 1 reject), in [`validation/mechanical/G-3401.yaml`](validation/mechanical/G-3401.yaml).
 
@@ -8820,6 +8840,7 @@ Related: `mechanical/G-3001`, `mechanical/G-1402`, `mechanical/G-3406`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-3402
@@ -8878,7 +8899,7 @@ When to use: Use this for an interior web panel of a plate girder with transvers
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G2.2 (shear strength of interior web panels with a/h ≤ 3 considering tension field action) (AISC). Status: method_cited. For h/t_w ≤ 1.10·√(k_v·E/F_y): V_n = 0.6·F_y·A_w. Otherwise V_n = 0.6·F_y·A_w·[C_v2 + (1 − C_v2)/(1.15·√(1 + (a/h)²))] when 2·A_w/(A_fc + A_ft) ≤ 2.5, h/b_fc ≤ 6.0 and h/b_ft ≤ 6.0, and V_n = 0.6·F_y·A_w·[C_v2 + (1 − C_v2)/(1.15·(a/h + √(1 + (a/h)²)))] if not. k_v = 5 + 5/(a/h)². φ_v = 0.90, Ω_v = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G2.2 (shear strength of interior web panels with a/h ≤ 3 considering tension field action) (AISC). Status: method_cited. For h/t_w ≤ 1.10·√(k_v·E/F_y): V_n = 0.6·F_y·A_w. Otherwise V_n = 0.6·F_y·A_w·[C_v2 + (1 − C_v2)/(1.15·√(1 + (a/h)²))] when 2·A_w/(A_fc + A_ft) ≤ 2.5, h/b_fc ≤ 6.0 and h/b_ft ≤ 6.0, and V_n = 0.6·F_y·A_w·[C_v2 + (1 − C_v2)/(1.15·(a/h + √(1 + (a/h)²)))] if not. k_v = 5 + 5/(a/h)². φ_v = 0.90, Ω_v = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-3402.yaml`](validation/mechanical/G-3402.yaml).
 
@@ -8886,6 +8907,7 @@ Related: `mechanical/G-3401`, `mechanical/G-3404`, `mechanical/G-1402`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
 
 ## mechanical/G-3403
@@ -8938,7 +8960,7 @@ When to use: Use this for the shear strength of a single angle or of a tee stem 
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G3 (single angles and tees) (AISC). Status: method_cited. V_n = 0.6·F_y·b·t·C_v2, with C_v2 from section G2.2 for h/t_w = b/t and k_v = 1.2. φ_v = 0.90, Ω_v = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G3 (single angles and tees) (AISC). Status: method_cited. V_n = 0.6·F_y·b·t·C_v2, with C_v2 from section G2.2 for h/t_w = b/t and k_v = 1.2. φ_v = 0.90, Ω_v = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 7 cases (1 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/G-3403.yaml`](validation/mechanical/G-3403.yaml).
 
@@ -8946,6 +8968,7 @@ Related: `mechanical/G-3401`, `mechanical/G-3404`, `mechanical/G-3405`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#279](https://github.com/CalcBasis/calcbasis/pull/279))
 
 ## mechanical/G-3404
@@ -9004,7 +9027,7 @@ When to use: Use this for the shear strength of a rectangular or round HSS, or a
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, sections G4 (rectangular HSS, box sections) and G5 (round HSS) (AISC). Status: method_cited. Rectangular: V_n = 0.6·F_y·A_w·C_v2 with A_w = 2·h·t, k_v = 5 and h = H − 3·t when the corner radius is unknown. Round: V_n = F_cr·A_g/2 with F_cr the larger of 1.60·E/(√(L_v/D)·(D/t)^1.25) and 0.78·E/(D/t)^1.5, not above 0.6·F_y. φ_v = 0.90, Ω_v = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, sections G4 (rectangular HSS, box sections) and G5 (round HSS) (AISC). Status: method_cited. Rectangular: V_n = 0.6·F_y·A_w·C_v2 with A_w = 2·h·t, k_v = 5 and h = H − 3·t when the corner radius is unknown. Round: V_n = F_cr·A_g/2 with F_cr the larger of 1.60·E/(√(L_v/D)·(D/t)^1.25) and 0.78·E/(D/t)^1.5, not above 0.6·F_y. φ_v = 0.90, Ω_v = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-3404.yaml`](validation/mechanical/G-3404.yaml).
 
@@ -9012,6 +9035,7 @@ Related: `mechanical/G-3401`, `mechanical/G-3007`, `mechanical/G-1202`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 
 ## mechanical/G-3405
@@ -9064,7 +9088,7 @@ When to use: Use this for an I-shaped member or a tee that carries shear across 
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G6 (weak-axis shear in doubly symmetric and singly symmetric shapes) (AISC). Status: method_cited. For each shear-resisting element V_n = 0.6·F_y·b_f·t_f·C_v2, with C_v2 from section G2.2 using h/t_w = b_f/(2·t_f) for I-shapes and tees and k_v = 1.2. φ_v = 0.90, Ω_v = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G6 (weak-axis shear in doubly symmetric and singly symmetric shapes) (AISC). Status: method_cited. For each shear-resisting element V_n = 0.6·F_y·b_f·t_f·C_v2, with C_v2 from section G2.2 using h/t_w = b_f/(2·t_f) for I-shapes and tees and k_v = 1.2. φ_v = 0.90, Ω_v = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-3405.yaml`](validation/mechanical/G-3405.yaml).
 
@@ -9072,6 +9096,7 @@ Related: `mechanical/G-3401`, `mechanical/G-3404`, `mechanical/G-3005`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#269](https://github.com/CalcBasis/calcbasis/pull/269))
 
 ## mechanical/G-3406
@@ -9227,7 +9252,7 @@ When to use: Use this to see whether a beam web without intermediate stiffeners 
 **Methods and sources**
 
 - EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1, with EN 1993-1-5 for η (CEN). Status: method_cited. Webs without intermediate stiffeners need a shear buckling check to EN 1993-1-5 when h_w/t_w > 72·ε/η, ε = √(235/f_y). η = 1.2 is recommended for grades up to S460 and 1.0 above; the national annex may fix another value. Method cited; text not reproduced. Written from memory.
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G2.1 (AISC). Status: method_cited. Rolled I-shapes with h/t_w ≤ 2.24·√(E/F_y): C_v1 = 1.0 with φ_v = 1.00. Other webs: C_v1 = 1.0 while h/t_w ≤ 1.10·√(k_v·E/F_y), with k_v = 5.34 for webs without transverse stiffeners. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G2.1 (AISC). Status: method_cited. Rolled I-shapes with h/t_w ≤ 2.24·√(E/F_y): C_v1 = 1.0 with φ_v = 1.00. Other webs: C_v1 = 1.0 while h/t_w ≤ 1.10·√(k_v·E/F_y), with k_v = 5.34 for webs without transverse stiffeners. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 - GB 50017-2017, Standard for design of steel structures (MOHURD). Status: method_cited. Webs with h_0/t_w > 80·ε_k, ε_k = √(235/f_y), need transverse stiffeners or a buckling check. Method cited; text not reproduced. Written from memory, not checked against the text.
 
 **Verification**: 7 cases (1 boundary, 5 hand_calculation, 1 reject), in [`validation/mechanical/G-3408.yaml`](validation/mechanical/G-3408.yaml).
@@ -9236,6 +9261,7 @@ Related: `mechanical/G-3401`, `mechanical/G-3406`, `mechanical/G-3202`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · The AISC limits were checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016), section G2.1. No difference was found. The Eurocode and GB 50017 limits are still to be checked. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#269](https://github.com/CalcBasis/calcbasis/pull/269))
 
 ## mechanical/G-3409
@@ -9353,7 +9379,7 @@ When to use: Use this for the torsional strength of a round or rectangular HSS t
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H3.1 (round and rectangular HSS subjected to torsion) (AISC). Status: method_cited. T_n = F_cr·C. Round: F_cr = larger of 1.23·E/(√(L/D)·(D/t)^(5/4)) and 0.60·E/(D/t)^(3/2), not above 0.6·F_y; C = π·(D − t)²·t/2. Rectangular: F_cr = 0.6·F_y for h/t ≤ 2.45·√(E/F_y); 0.6·F_y·2.45·√(E/F_y)/(h/t) up to 3.07·√(E/F_y); 0.458·π²·E/(h/t)² up to 260; C = 2·(B − t)·(H − t)·t − 4.5·(4 − π)·t³. φ_T = 0.90, Ω_T = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H3.1 (round and rectangular HSS subjected to torsion) (AISC). Status: method_cited. T_n = F_cr·C. Round: F_cr = larger of 1.23·E/(√(L/D)·(D/t)^(5/4)) and 0.60·E/(D/t)^(3/2), not above 0.6·F_y; C = π·(D − t)²·t/2. Rectangular: F_cr = 0.6·F_y for h/t ≤ 2.45·√(E/F_y); 0.6·F_y·2.45·√(E/F_y)/(h/t) up to 3.07·√(E/F_y); 0.458·π²·E/(h/t)² up to 260; C = 2·(B − t)·(H − t)·t − 4.5·(4 − π)·t³. φ_T = 0.90, Ω_T = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 8 cases (1 boundary, 5 hand_calculation, 2 reject), in [`validation/mechanical/G-3501.yaml`](validation/mechanical/G-3501.yaml).
 
@@ -9361,6 +9387,7 @@ Related: `mechanical/G-3404`, `mechanical/G-3509`, `mechanical/G-1202`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#269](https://github.com/CalcBasis/calcbasis/pull/269))
 
 ## mechanical/G-3502
@@ -9412,7 +9439,7 @@ When to use: Use this for an HSS that carries torsion together with shear, bendi
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H3.2 (HSS subjected to combined torsion, shear, flexure and axial force) (AISC). Status: method_cited. When T_r ≤ 0.20·T_c the torsion may be neglected and section H1 used. Otherwise (P_r/P_c + M_r/M_c) + (V_r/V_c + T_r/T_c)² ≤ 1.0. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H3.2 (HSS subjected to combined torsion, shear, flexure and axial force) (AISC). Status: method_cited. When T_r ≤ 0.20·T_c the torsion may be neglected and section H1 used. Otherwise (P_r/P_c + M_r/M_c) + (V_r/V_c + T_r/T_c)² ≤ 1.0. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-3502.yaml`](validation/mechanical/G-3502.yaml).
 
@@ -9420,6 +9447,7 @@ Related: `mechanical/G-3501`, `mechanical/G-3404`, `mechanical/G-4001`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#272](https://github.com/CalcBasis/calcbasis/pull/272))
 
 ## mechanical/G-3503
@@ -9474,7 +9502,7 @@ When to use: Use this to check the stresses in a W-shape, channel, tee or angle 
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H3.3 (non-HSS members under torsion and combined stress) (AISC). Status: method_cited. Available stress φ_T·F_n or F_n/Ω_T with φ_T = 0.90 and Ω_T = 1.67. F_n = F_y for the limit state of yielding under normal stress, 0.6·F_y for shear yielding under shear stress, and F_cr for buckling, with F_cr found by analysis. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H3.3 (non-HSS members under torsion and combined stress) (AISC). Status: method_cited. Available stress φ_T·F_n or F_n/Ω_T with φ_T = 0.90 and Ω_T = 1.67. F_n = F_y for the limit state of yielding under normal stress, 0.6·F_y for shear yielding under shear stress, and F_cr for buckling, with F_cr found by analysis. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 7 cases (1 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/G-3503.yaml`](validation/mechanical/G-3503.yaml).
 
@@ -9482,6 +9510,7 @@ Related: `mechanical/G-3506`, `mechanical/G-3507`, `mechanical/G-3501`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#279](https://github.com/CalcBasis/calcbasis/pull/279))
 
 ## mechanical/G-3504
@@ -10406,7 +10435,7 @@ When to use: Use this for a beam-column or a tension member with bending to AISC
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, sections H1.1 and H1.2 (doubly and singly symmetric members subject to flexure and axial force) (AISC). Status: method_cited. Equation H1-1a for P_r/P_c ≥ 0.2 and H1-1b for P_r/P_c < 0.2, with required and available strengths on the same basis (LRFD or ASD). Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, sections H1.1 and H1.2 (doubly and singly symmetric members subject to flexure and axial force) (AISC). Status: method_cited. Equation H1-1a for P_r/P_c ≥ 0.2 and H1-1b for P_r/P_c < 0.2, with required and available strengths on the same basis (LRFD or ASD). Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-4001.yaml`](validation/mechanical/G-4001.yaml).
 
@@ -10414,6 +10443,7 @@ Related: `mechanical/G-2101`, `mechanical/G-3001`, `mechanical/G-4202`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-4002
@@ -10469,7 +10499,7 @@ When to use: Use this for a rolled compact W-shape bent about its major axis and
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H1.3 (doubly symmetric rolled compact members under single-axis flexure and compression) (AISC). Status: method_cited. In-plane instability: equations H1-1 with P_c the in-plane compressive strength and M_cx the flexural strength for yielding. Out-of-plane buckling: P_r/P_cy·(1.5 − 0.5·P_r/P_cy) + (M_rx/(C_b·M_cx))² ≤ 1.0, with P_cy the out-of-plane compressive strength and M_cx the lateral-torsional strength found with C_b = 1.0. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions (equation H1-3; H1-2 in the 2010 edition).
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H1.3 (doubly symmetric rolled compact members under single-axis flexure and compression) (AISC). Status: method_cited. In-plane instability: equations H1-1 with P_c the in-plane compressive strength and M_cx the flexural strength for yielding. Out-of-plane buckling: P_r/P_cy·(1.5 − 0.5·P_r/P_cy) + (M_rx/(C_b·M_cx))² ≤ 1.0, with P_cy the out-of-plane compressive strength and M_cx the lateral-torsional strength found with C_b = 1.0. Method cited; text not reproduced. Equation H1-3. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 8 cases (2 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/G-4002.yaml`](validation/mechanical/G-4002.yaml).
 
@@ -10477,6 +10507,7 @@ Related: `mechanical/G-4001`, `mechanical/G-2101`, `mechanical/G-3001`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#279](https://github.com/CalcBasis/calcbasis/pull/279))
 
 ## mechanical/G-4003
@@ -10525,7 +10556,7 @@ When to use: Use this for members that the AISC 360 H1 equations do not cover, s
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H2 (unsymmetric and other members under flexure and axial force) (AISC). Status: method_cited. |f_ra/F_ca + f_rbw/F_cbw + f_rbz/F_cbz| ≤ 1.0, evaluated at a point of the cross-section with the principal bending axes w (major) and z (minor), and with the signs of the stresses at that point. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H2 (unsymmetric and other members under flexure and axial force) (AISC). Status: method_cited. |f_ra/F_ca + f_rbw/F_cbw + f_rbz/F_cbz| ≤ 1.0, evaluated at a point of the cross-section with the principal bending axes w (major) and z (minor), and with the signs of the stresses at that point. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 8 cases (2 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/G-4003.yaml`](validation/mechanical/G-4003.yaml).
 
@@ -10533,6 +10564,7 @@ Related: `mechanical/G-4001`, `mechanical/G-4002`, `mechanical/G-2103`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#279](https://github.com/CalcBasis/calcbasis/pull/279))
 
 ## mechanical/G-4101
@@ -11325,7 +11357,7 @@ When to use: Use this in the approximate second-order analysis of AISC 360 to am
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 8 (Approximate analysis), section 8.2.1 (Multiplier B1 for P-δ effects) (AISC). Status: method_cited. B1 = C_m/(1 − α·P_r/P_e1) ≥ 1, with α = 1.0 (LRFD) or 1.6 (ASD). Without transverse loading between supports C_m = 0.6 − 0.4·(M_1/M_2), M_1/M_2 positive in reverse curvature; with transverse loading C_m may be taken as 1.0. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 8 (Approximate analysis), section 8.2.1 (Multiplier B1 for P-δ effects) (AISC). Status: method_cited. B1 = C_m/(1 − α·P_r/P_e1) ≥ 1, with α = 1.0 (LRFD) or 1.6 (ASD). Without transverse loading between supports C_m = 0.6 − 0.4·(M_1/M_2), M_1/M_2 positive in reverse curvature; with transverse loading C_m may be taken as 1.0. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-4301.yaml`](validation/mechanical/G-4301.yaml).
 
@@ -11333,6 +11365,7 @@ Related: `mechanical/G-4302`, `mechanical/G-4001`, `mechanical/G-4303`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
 
 ## mechanical/G-4302
@@ -11386,7 +11419,7 @@ When to use: Use this in the approximate second-order analysis of AISC 360 to am
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 8 (Approximate analysis), section 8.2.2 (Multiplier B2 for P-Δ effects) (AISC). Status: method_cited. B2 = 1/(1 − α·P_story/P_e,story) ≥ 1, with P_e,story = R_M·H·L/Δ_H and R_M = 1 − 0.15·(P_mf/P_story). α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 8 (Approximate analysis), section 8.2.2 (Multiplier B2 for P-Δ effects) (AISC). Status: method_cited. B2 = 1/(1 − α·P_story/P_e,story) ≥ 1, with P_e,story = R_M·H·L/Δ_H and R_M = 1 − 0.15·(P_mf/P_story). α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-4302.yaml`](validation/mechanical/G-4302.yaml).
 
@@ -11394,6 +11427,7 @@ Related: `mechanical/G-4301`, `mechanical/G-4303`, `mechanical/G-4305`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
 
 ## mechanical/G-4303
@@ -11445,7 +11479,7 @@ When to use: Use this when setting up a model for the direct analysis method of 
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter C, sections C2.2b (notional loads) and C2.3 (adjustments to stiffness) (AISC). Status: method_cited. All stiffnesses that contribute to stability are multiplied by 0.80, and flexural stiffnesses also by τ_b: τ_b = 1.0 when α·P_r/P_ns ≤ 0.5, otherwise 4·(α·P_r/P_ns)·(1 − α·P_r/P_ns). Notional load N_i = 0.002·α·Y_i at each level. τ_b may be taken as 1.0 if an extra notional load of 0.001·α·Y_i is applied. α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, chapter C, sections C2.2b (notional loads) and C2.3 (adjustments to stiffness) (AISC). Status: method_cited. All stiffnesses that contribute to stability are multiplied by 0.80, and flexural stiffnesses also by τ_b: τ_b = 1.0 when α·P_r/P_ns ≤ 0.5, otherwise 4·(α·P_r/P_ns)·(1 − α·P_r/P_ns). Notional load N_i = 0.002·α·Y_i at each level. τ_b may be taken as 1.0 if an extra notional load of 0.001·α·Y_i is applied. α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-4303.yaml`](validation/mechanical/G-4303.yaml).
 
@@ -11453,6 +11487,7 @@ Related: `mechanical/G-4301`, `mechanical/G-4302`, `mechanical/G-4307`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
 
 ## mechanical/G-4304
@@ -11506,7 +11541,7 @@ When to use: Use this to see whether a frame may be designed by the effective le
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 7 (alternative methods of design for stability), sections 7.2 and 7.3 (AISC). Status: method_cited. Both alternative methods require the ratio of maximum second-order drift to maximum first-order drift (B_2) to be 1.5 or less in every story. The first-order analysis method also requires α·P_r ≤ 0.5·P_ns in all members whose flexural stiffness contributes to lateral stability, and applies an additional lateral load N_i = 2.1·α·(Δ/L)·Y_i ≥ 0.0042·Y_i at each level. α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 7 (alternative methods of design for stability), sections 7.2 and 7.3 (AISC). Status: method_cited. Both alternative methods require the ratio of maximum second-order drift to maximum first-order drift (B_2) to be 1.5 or less in every story. The first-order analysis method also requires α·P_r ≤ 0.5·P_ns in all members whose flexural stiffness contributes to lateral stability, and applies an additional lateral load N_i = 2.1·α·(Δ/L)·Y_i ≥ 0.0042·Y_i at each level. α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 7 cases (1 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/G-4304.yaml`](validation/mechanical/G-4304.yaml).
 
@@ -11514,6 +11549,7 @@ Related: `mechanical/G-4302`, `mechanical/G-4303`, `mechanical/G-4301`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#279](https://github.com/CalcBasis/calcbasis/pull/279))
 
 ## mechanical/G-4305
@@ -11839,7 +11875,7 @@ When to use: Use this to size a brace that shortens the buckling length of a col
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 6 (Member stability bracing), section 6.2 (Column bracing) (AISC). Status: method_cited. Panel bracing: V_br = 0.005·P_r and β_br = (1/φ)·(2·P_r/L_br) (LRFD) or Ω·(2·P_r/L_br) (ASD). Point bracing: P_br = 0.01·P_r and β_br = (1/φ)·(8·P_r/L_br) or Ω·(8·P_r/L_br). φ = 0.75, Ω = 2.00. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 6 (Member stability bracing), section 6.2 (Column bracing) (AISC). Status: method_cited. Panel bracing: V_br = 0.005·P_r and β_br = (1/φ)·(2·P_r/L_br) (LRFD) or Ω·(2·P_r/L_br) (ASD). Point bracing: P_br = 0.01·P_r and β_br = (1/φ)·(8·P_r/L_br) or Ω·(8·P_r/L_br). φ = 0.75, Ω = 2.00. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-4401.yaml`](validation/mechanical/G-4401.yaml).
 
@@ -11847,6 +11883,7 @@ Related: `mechanical/G-4402`, `mechanical/G-2101`, `mechanical/G-4303`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
 
 ## mechanical/G-4402
@@ -11898,7 +11935,7 @@ When to use: Use this to size a lateral brace for the compression flange of a be
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 6 (Member stability bracing), section 6.3.1 (Lateral bracing of beams) (AISC). Status: method_cited. Panel bracing: V_br = 0.01·(M_r·C_d/h_o) and β_br = (1/φ)·(4·M_r·C_d/(L_br·h_o)). Point bracing: P_br = 0.02·(M_r·C_d/h_o) and β_br = (1/φ)·(10·M_r·C_d/(L_br·h_o)). φ = 0.75 (LRFD); Ω = 2.00 replaces 1/φ for ASD. C_d = 1.0, or 2.0 for the brace closest to the inflection point of a beam in reverse curvature. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 6 (Member stability bracing), section 6.3.1 (Lateral bracing of beams) (AISC). Status: method_cited. Panel bracing: V_br = 0.01·(M_r·C_d/h_o) and β_br = (1/φ)·(4·M_r·C_d/(L_br·h_o)). Point bracing: P_br = 0.02·(M_r·C_d/h_o) and β_br = (1/φ)·(10·M_r·C_d/(L_br·h_o)). φ = 0.75 (LRFD); Ω = 2.00 replaces 1/φ for ASD. C_d = 1.0, or 2.0 for the brace closest to the inflection point of a beam in reverse curvature. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-4402.yaml`](validation/mechanical/G-4402.yaml).
 
@@ -11906,13 +11943,14 @@ Related: `mechanical/G-4401`, `mechanical/G-3001`, `mechanical/G-4405`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found; the source note no longer says that the method was written from memory. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
 
 ## mechanical/G-4403
 
 **Point torsional bracing of beams (AISC 360 appendix 6.3.2)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Required moment and stiffness of point torsional braces of a beam (cross-frames, diaphragms, or a deck or floor beam attached to the flange) by AISC 360 appendix 6.3.2a, 2016 edition. The brace moment is M_br = 0.02·M_r. The required brace stiffness is β_br = β_T/(1 − β_T/β_sec), where β_T is the required overall system stiffness and β_sec the distortional stiffness of the beam web with its stiffener.
 
@@ -11949,7 +11987,7 @@ When to use: Use this to size cross-frames or diaphragms that brace a beam again
 
 - `M_br = 0.02·M_r`
 - `β_br = β_T/(1 − β_T/β_sec)`
-- `β_T = (1/φ)·3.6·L/(n·E·I_yeff)·(M_r/C_b)²,   φ = 0.75`
+- `β_T = (1/φ)·2.4·L/(n·E·I_yeff)·(M_r/C_b)²,   φ = 0.75`
 - `β_sec = 3.3·E/h_o·(1.5·h_o·t_w³/12 + t_st·b_s³/12)`
 
 **Assumptions**
@@ -11961,12 +11999,12 @@ When to use: Use this to size cross-frames or diaphragms that brace a beam again
 **Limitations**
 
 - Point bracing only; continuous torsional bracing (6.3.2b) is not covered.
-- 2016 edition equations. The 2010 and 2022 editions give different brace moments.
+- Equations of the 2016 edition as printed on July 7, 2016. Later printings and the 2022 edition were not read: check the coefficient of β_T against the edition the design must follow.
 - The stiffness of the brace itself (for example 6·E·I/S of a diaphragm) is an input.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 6, section 6.3.2a (point torsional bracing of beams) (AISC). Status: method_cited. 2016 edition: M_br = 0.02·M_r; β_br = β_T/(1 − β_T/β_sec); β_T = (1/φ)·3.6·L/(n·E·I_yeff)·(M_r/C_b)² (LRFD) or Ω·3.6·L/(n·E·I_yeff)·(M_r/C_b)² (ASD), φ = 0.75, Ω = 3.00; β_sec = 3.3·E/h_o·(1.5·h_o·t_w³/12 + t_st·b_s³/12). The 2010 edition used 0.024·M_r·L/(n·C_b·L_b) and a 2.4 coefficient, and the 2022 edition differs again in the brace moment. Method cited; text not reproduced. Written from memory.
+- ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 6, section 6.3.2a (point torsional bracing of beams) (AISC). Status: method_cited. 2016 edition: M_br = 0.02·M_r (A-6-9); β_br = β_T/(1 − β_T/β_sec) (A-6-10); β_T = (1/φ)·2.4·L/(n·E·I_yeff)·(M_r/C_b)² (LRFD, A-6-11a) or Ω·2.4·L/(n·E·I_yeff)·(M_r/C_b)² (ASD, A-6-11b), φ = 0.75, Ω = 3.00; β_sec = 3.3·E/h_o·(1.5·h_o·t_w³/12 + t_st·b_s³/12) (A-6-12). Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18. Later printings of the 2016 edition and the 2022 edition were not read and may give a different coefficient in β_T.
 
 **Verification**: 8 cases (1 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/G-4403.yaml`](validation/mechanical/G-4403.yaml).
 
@@ -11974,6 +12012,7 @@ Related: `mechanical/G-4402`, `mechanical/G-4401`, `mechanical/G-3001`
 
 **History**
 
+- 2026-12-18 · 1.1.0 · correction · The required system stiffness β_T uses the coefficient 2.4 of equations A-6-11a and A-6-11b as printed in ANSI/AISC 360-16 (printing of July 7, 2016). Every result now carries a note that later printings and the 2022 edition were not read. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#279](https://github.com/CalcBasis/calcbasis/pull/279))
 
 ## mechanical/G-4405

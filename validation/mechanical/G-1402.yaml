@@ -91,6 +91,22 @@ cases:
       results:
         element_class: {value: 2, unit: "1", abs_tol: 1.0e-9}
         limit_noncompact: {value: 36.606, unit: "1", rel_tol: 1.0e-4}
+  - id: G-1402-V5
+    title: Flange cover plate between lines of bolts
+    kind: hand_calculation
+    source: >-
+      AISC 360-16 table B4.1b case 18: λ_p = 1.12 x 24.08 = 26.97, λ_r = 1.40 x 24.08 = 33.72. b/t = 34 is
+      slender. (A box flange, case 21, has λ_r = 1.49 x 24.08 = 35.88 and would be noncompact.)
+    inputs:
+      element: cover_plate
+      width_to_thickness: 34
+      yield_strength: {value: 50, unit: ksi}
+    expect:
+      warnings: [slender_element]
+      results:
+        element_class: {value: 2, unit: "1", abs_tol: 1.0e-9}
+        limit_compact: {value: 26.973, unit: "1", rel_tol: 1.0e-4}
+        limit_noncompact: {value: 33.716, unit: "1", rel_tol: 1.0e-4}
   - id: G-1402-B1
     title: Just inside the compact limit
     kind: boundary

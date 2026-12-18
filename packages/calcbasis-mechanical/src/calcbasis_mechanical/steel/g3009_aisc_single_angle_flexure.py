@@ -20,7 +20,8 @@ AISC_F10 = Source(
     "toe in compression) and M_y taken as 0.80 of the geometric-axis yield moment. Leg local buckling with the "
     "toe in compression: compact to 0.54·√(E/F_y), M_n = F_y·S_c·(2.43 − 1.72·(b/t)·√(F_y/E)) to 0.91·√(E/F_y), "
     "then F_cr = 0.71·E/(b/t)². C_b not above 1.5. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. "
-    "Written from memory of the 2016 edition.",
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 AXES = ("geometric_restrained", "geometric_unrestrained", "principal_major", "principal_minor")

@@ -18,7 +18,9 @@ AISC_E6 = Source(
     "Welds or pretensioned bolts: (L_c/r)_m = (L_c/r)_o when a/r_i ≤ 40, otherwise √((L_c/r)_o² + (K_i·a/r_i)²), "
     "K_i = 0.50 for angles back-to-back, 0.75 for channels back-to-back, 0.86 otherwise. The slenderness a/r_i of "
     "each component between connectors must not exceed three-quarters of the governing slenderness of the "
-    "member. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.",
+    "member. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

@@ -16,7 +16,9 @@ AISC_G6 = Source(
     license_status="method_cited",
     note="For each shear-resisting element V_n = 0.6·F_y·b_f·t_f·C_v2, with C_v2 from section G2.2 using "
     "h/t_w = b_f/(2·t_f) for I-shapes and tees and k_v = 1.2. φ_v = 0.90, Ω_v = 1.67. Method cited; text not "
-    "reproduced. Written from memory of the 2016 and 2022 editions.",
+    "reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

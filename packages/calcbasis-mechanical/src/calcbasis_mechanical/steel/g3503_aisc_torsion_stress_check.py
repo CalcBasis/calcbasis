@@ -14,7 +14,9 @@ AISC_H33 = Source(
     license_status="method_cited",
     note="Available stress φ_T·F_n or F_n/Ω_T with φ_T = 0.90 and Ω_T = 1.67. F_n = F_y for the limit state of "
     "yielding under normal stress, 0.6·F_y for shear yielding under shear stress, and F_cr for buckling, with "
-    "F_cr found by analysis. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.",
+    "F_cr found by analysis. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

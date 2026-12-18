@@ -15,7 +15,20 @@ AISC_COMM = Source(
     license_status="method_cited",
     note="The alignment charts plot the solutions of two transcendental equations in π/K with the joint "
     "stiffness ratios G_A and G_B = Σ(EI/L)_columns/Σ(EI/L)_girders. The commentary recommends G = 10 for a "
-    "pinned base and G = 1.0 for a fixed base. Equations cited; written from memory of the commentary.",
+    "pinned base and G = 1.0 for a fixed base. Equations cited. Checked against "
+    "equations C-A-7-1 and C-A-7-2 of the commentary to ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18.",
+)
+
+DUMONTEIL = Source(
+    title="Dumonteil, P., Simple Equations for Effective Length Factors, Engineering Journal, AISC, third quarter "
+    "1992, pp. 111-115",
+    publisher="AISC",
+    license_status="method_cited",
+    note="Closed-form approximations of the two chart equations, from the French design rules, used for the "
+    "output approximate_k. The paper states an accuracy of -0.5 % to +1.5 % for braced frames and within 2 % for "
+    "sway frames. The braced-frame equation was read in the paper; the sway-frame equation is illegible in the "
+    "scan that could be read, and was checked on 2026-12-18 by comparing it with the exact chart solution for G "
+    "from 0 to 50, where it stays within 2 %.",
 )
 
 FRAMES = ("sway_inhibited", "sway_uninhibited")
@@ -149,7 +162,7 @@ register(
             "Leaning columns and inelastic stiffness reduction need separate corrections.",
             "The approximations are within about 2 % of the chart; the exact solution is the reported K.",
         ),
-        sources=(AISC_COMM,),
+        sources=(AISC_COMM, DUMONTEIL),
         related=("mechanical/G-2101", "mechanical/G-4302", "mechanical/G-4303"),
         formula=_formula,
     )

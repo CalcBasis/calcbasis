@@ -24,7 +24,9 @@ AISC_G2 = Source(
     license_status="method_cited",
     note="Rolled I-shapes with h/t_w ≤ 2.24·√(E/F_y): C_v1 = 1.0 with φ_v = 1.00. Other webs: C_v1 = 1.0 while "
     "h/t_w ≤ 1.10·√(k_v·E/F_y), with k_v = 5.34 for webs without transverse stiffeners. Method cited; text not "
-    "reproduced. Written from memory of the 2016 and 2022 editions.",
+    "reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 GB_50017 = Source(
     title="GB 50017-2017, Standard for design of steel structures",

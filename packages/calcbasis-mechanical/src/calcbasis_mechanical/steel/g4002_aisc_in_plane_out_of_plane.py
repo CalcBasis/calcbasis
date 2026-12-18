@@ -15,8 +15,9 @@ AISC_H13 = Source(
     note="In-plane instability: equations H1-1 with P_c the in-plane compressive strength and M_cx the flexural "
     "strength for yielding. Out-of-plane buckling: P_r/P_cy·(1.5 − 0.5·P_r/P_cy) + (M_rx/(C_b·M_cx))² ≤ 1.0, "
     "with P_cy the out-of-plane compressive strength and M_cx the lateral-torsional strength found with "
-    "C_b = 1.0. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions "
-    "(equation H1-3; H1-2 in the 2010 edition).",
+    "C_b = 1.0. Method cited; text not reproduced. Equation H1-3. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

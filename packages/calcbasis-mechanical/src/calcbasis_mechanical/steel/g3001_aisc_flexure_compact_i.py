@@ -15,8 +15,9 @@ AISC_F2 = Source(
     publisher="AISC",
     license_status="method_cited",
     note="Yielding (M_p = F_y·Z_x) and lateral-torsional buckling with the limiting lengths L_p and L_r; "
-    "φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 "
-    "editions, which state the same equations.",
+    "φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

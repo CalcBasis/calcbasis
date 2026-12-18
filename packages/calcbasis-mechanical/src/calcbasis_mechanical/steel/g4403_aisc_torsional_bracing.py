@@ -12,17 +12,18 @@ AISC_A6 = Source(
     "torsional bracing of beams)",
     publisher="AISC",
     license_status="method_cited",
-    note="2016 edition: M_br = 0.02·M_r; β_br = β_T/(1 − β_T/β_sec); β_T = (1/φ)·3.6·L/(n·E·I_yeff)·(M_r/C_b)² "
-    "(LRFD) or Ω·3.6·L/(n·E·I_yeff)·(M_r/C_b)² (ASD), φ = 0.75, Ω = 3.00; β_sec = 3.3·E/h_o·(1.5·h_o·t_w³/12 + "
-    "t_st·b_s³/12). The 2010 edition used 0.024·M_r·L/(n·C_b·L_b) and a 2.4 coefficient, and the 2022 edition "
-    "differs again in the brace moment. Method cited; text not reproduced. Written from memory.",
+    note="2016 edition: M_br = 0.02·M_r (A-6-9); β_br = β_T/(1 − β_T/β_sec) (A-6-10); β_T = (1/φ)·2.4·L/"
+    "(n·E·I_yeff)·(M_r/C_b)² (LRFD, A-6-11a) or Ω·2.4·L/(n·E·I_yeff)·(M_r/C_b)² (ASD, A-6-11b), φ = 0.75, "
+    "Ω = 3.00; β_sec = 3.3·E/h_o·(1.5·h_o·t_w³/12 + t_st·b_s³/12) (A-6-12). Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18. Later printings of "
+    "the 2016 edition and the 2022 edition were not read and may give a different coefficient in β_T.",
 )
 
 
 def system_stiffness(moment_nmm, span, count, e, iy_eff, cb, basis):
     """Required overall brace system stiffness β_T in N·mm/rad."""
     factor = 1.0 / 0.75 if basis == "LRFD" else 3.00
-    return factor * 3.6 * span / (count * e * iy_eff) * (moment_nmm / cb) ** 2
+    return factor * 2.4 * span / (count * e * iy_eff) * (moment_nmm / cb) ** 2
 
 
 def web_stiffness(e, ho, tw, tst, bs):
@@ -42,6 +43,12 @@ def _formula(v, ctx):
     span = v["span"] * 1000.0
     beta_t = system_stiffness(mr, span, count, v["elastic_modulus"], v["effective_inertia"], v["cb"], v["design_basis"])
     out = {"brace_moment": 0.02 * v["required_moment"], "system_stiffness": beta_t / 1.0e6}
+    ctx.warn(
+        "edition_2016_first_printing",
+        "β_T uses the coefficient 2.4 of equation A-6-11 as printed in ANSI/AISC 360-16 on July 7, 2016. Later "
+        "printings and the 2022 edition were not read and may require a larger stiffness; check the edition "
+        "that governs the design.",
+    )
     web = (v["flange_centroid_distance"], v["web_thickness"])
     if (web[0] is None) != (web[1] is None):
         raise CalcError(
@@ -82,7 +89,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Point torsional bracing of beams (AISC 360 appendix 6.3.2)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Required moment and stiffness of point torsional braces of a beam (cross-frames, diaphragms, or "
             "a deck or floor beam attached to the flange) by AISC 360 appendix 6.3.2a, 2016 edition. The brace "
@@ -201,7 +208,7 @@ register(
         formulas=(
             "M_br = 0.02·M_r",
             "β_br = β_T/(1 − β_T/β_sec)",
-            "β_T = (1/φ)·3.6·L/(n·E·I_yeff)·(M_r/C_b)²,   φ = 0.75",
+            "β_T = (1/φ)·2.4·L/(n·E·I_yeff)·(M_r/C_b)²,   φ = 0.75",
             "β_sec = 3.3·E/h_o·(1.5·h_o·t_w³/12 + t_st·b_s³/12)",
         ),
         assumptions=(
@@ -211,7 +218,8 @@ register(
         ),
         limitations=(
             "Point bracing only; continuous torsional bracing (6.3.2b) is not covered.",
-            "2016 edition equations. The 2010 and 2022 editions give different brace moments.",
+            "Equations of the 2016 edition as printed on July 7, 2016. Later printings and the 2022 edition were not "
+            "read: check the coefficient of β_T against the edition the design must follow.",
             "The stiffness of the brace itself (for example 6·E·I/S of a diaphragm) is an input.",
         ),
         sources=(AISC_A6,),

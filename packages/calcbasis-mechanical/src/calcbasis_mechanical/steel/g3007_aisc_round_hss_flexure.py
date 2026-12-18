@@ -15,7 +15,9 @@ AISC_F8 = Source(
     license_status="method_cited",
     note="For D/t below 0.45·E/F_y: yielding M_p = F_y·Z; noncompact walls (D/t above 0.07·E/F_y) "
     "M_n = (0.021·E/(D/t) + F_y)·S; slender walls (D/t above 0.31·E/F_y) M_n = 0.33·E/(D/t)·S. φ_b = 0.90, "
-    "Ω_b = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.",
+    "Ω_b = 1.67. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 
