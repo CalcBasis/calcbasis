@@ -1,0 +1,393 @@
+calculation: mechanical/G-3510
+cases:
+- id: G-3510-V1
+  title: 400 x 200 x 16 x 10 beam on 6 m, 10 kN·m torque at midspan with 120 kN·m of bending
+  kind: hand_calculation
+  source: h_0 = 384 mm. J = (2 x 200 x 16³ + 384 x 10³)/3 = 674,133 mm⁴. I_w = 16 x 200³ x 384²/24 = 7.864e11 mm⁶.
+    a = √(210,000 x 7.864e11/(81,000 x 674,133)) = 1739 mm; L/(2a) = 1.725, tanh = 0.9383. B = 10e6 x 1739/2 x 0.9383
+    = 8.16e9 N·mm². σ_w = 6 x 8.16e9/(16 x 200² x 384) = 199.2 MPa. I_x = (200 x 400³ − 190 x 368³)/12 = 2.776e8
+    mm⁴, so σ_b = 120e6 x 200/2.776e8 = 86.46 MPa. Sum 285.7 MPa.
+  inputs:
+    span: 6 m
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    shear_modulus: 81000 MPa
+    point_torque: 10 kN*m
+    uniform_torque: 0 kN
+    bending_moment: 120 kN*m
+  expect:
+    warnings:
+    - twist_large
+    results:
+      st_venant_shear_stress:
+        value: 77.6852
+        unit: MPa
+        rel_tol: 1.0e-05
+      warping_shear_stress:
+        value: 6.10352
+        unit: MPa
+        rel_tol: 1.0e-05
+      twist:
+        value: 7.17663
+        unit: deg
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 3.45006
+        unit: '1'
+        rel_tol: 1.0e-05
+      bimoment:
+        value: 8.16043
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 21.2511
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 674133
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 786400000000.0
+        unit: mm**6
+        rel_tol: 0.0001
+      characteristic_length:
+        value: 1739
+        unit: mm
+        rel_tol: 0.0002
+      warping_stress:
+        value: 199.2
+        unit: MPa
+        rel_tol: 0.0005
+      bending_stress:
+        value: 86.46
+        unit: MPa
+        rel_tol: 0.0002
+      combined_stress:
+        value: 285.7
+        unit: MPa
+        rel_tol: 0.0005
+- id: G-3510-V2
+  title: Same beam on 8 m with a uniform torque of 2 kN·m per metre
+  kind: hand_calculation
+  source: 'L/(2a) = 4000/1739.1 = 2.300; cosh = 5.037. B = 2000 x 1739.1² x (1 − 1/5.037) = 4.848e9 N·mm². σ_w =
+    6 x 4.848e9/(16 x 200² x 384) = 118.4 MPa. At a support the total torque is 8 kN·m: the warping part is m·a·tanh(2.300)
+    = 2000 x 1739.1 x 0.9801 = 3.409 kN·m and St Venant carries the other 4.591 kN·m, giving 4.591e6 x 16/674,133
+    = 109.0 MPa in the flange.'
+  inputs:
+    span: 8 m
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    shear_modulus: 81000 MPa
+    point_torque: 0 kN*m
+    uniform_torque: 2 kN
+    bending_moment: 0 kN*m
+  expect:
+    warnings:
+    - twist_large
+    results:
+      bending_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      combined_stress:
+        value: 118.363
+        unit: MPa
+        rel_tol: 1.0e-05
+      warping_shear_stress:
+        value: 4.16135
+        unit: MPa
+        rel_tol: 1.0e-05
+      twist:
+        value: 11.7014
+        unit: deg
+        rel_tol: 1.0e-05
+      characteristic_length:
+        value: 1739.1
+        unit: mm
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 4.60008
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 12.6254
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 674133.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 786432000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+      warping_stress:
+        value: 118.4
+        unit: MPa
+        rel_tol: 0.001
+      st_venant_shear_stress:
+        value: 109.0
+        unit: MPa
+        rel_tol: 0.001
+      bimoment:
+        value: 4.848
+        unit: kN*m**2
+        rel_tol: 0.001
+- id: G-3510-V3
+  title: Heavier section, both torques and bending
+  kind: hand_calculation
+  source: '600 x 300 x 25 x 12 on 9 m: h_0 = 575 mm, J = (2 x 300 x 25³ + 575 x 12³)/3 = 3,456,200 mm⁴, I_w = 25
+    x 300³ x 575²/24 = 9.299e12 mm⁶, a = √(210,000 x 9.299e12/(81,000 x 3,456,200)) = 2641 mm. L/(2a) = 1.704: tanh
+    = 0.9358, 1/cosh = 0.3526. B = 15e6 x 2641/2 x 0.9358 + 1000 x 2641² x 0.6474 = 1.854e10 + 4.516e9 = 2.305e10
+    N·mm². σ_w = 6 x 2.305e10/(25 x 300² x 575) = 106.9 MPa.'
+  inputs:
+    span: 9 m
+    depth: 600 mm
+    flange_width: 300 mm
+    flange_thickness: 25 mm
+    web_thickness: 12 mm
+    elastic_modulus: 210000 MPa
+    shear_modulus: 81000 MPa
+    point_torque: 15 kN*m
+    uniform_torque: 1 kN
+    bending_moment: 400 kN*m
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 85.2878
+        unit: MPa
+        rel_tol: 1.0e-05
+      combined_stress:
+        value: 192.215
+        unit: MPa
+        rel_tol: 1.0e-05
+      st_venant_shear_stress:
+        value: 49.8092
+        unit: MPa
+        rel_tol: 1.0e-05
+      warping_shear_stress:
+        value: 2.6087
+        unit: MPa
+        rel_tol: 1.0e-05
+      twist:
+        value: 4.26085
+        unit: deg
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 3.40769
+        unit: '1'
+        rel_tol: 1.0e-05
+      bimoment:
+        value: 23.0561
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 40.0976
+        unit: kN*m
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 9298830000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 3456200
+        unit: mm**4
+        rel_tol: 1.0e-05
+      characteristic_length:
+        value: 2641
+        unit: mm
+        rel_tol: 0.0003
+      warping_stress:
+        value: 106.9
+        unit: MPa
+        rel_tol: 0.002
+- id: G-3510-B1
+  title: 'Very short span: the flanges carry the torque in bending'
+  kind: boundary
+  source: 'With L = 0.5 m and a = 1739 mm, L/(2a) = 0.144 and tanh x is almost x, so B is close to T·L/4 = 10e6
+    x 500/4 = 1.25e9 N·mm²; the exact value is 0.7 % lower. Each flange bends under T/h_0 as a simply supported
+    beam: M_f = B/h_0 = 3.23 kN·m.'
+  inputs:
+    span: 0.5 m
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    shear_modulus: 81000 MPa
+    point_torque: 10 kN*m
+    uniform_torque: 0 kN
+    bending_moment: 0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      warping_stress:
+        value: 30.3091
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      combined_stress:
+        value: 30.3091
+        unit: MPa
+        rel_tol: 1.0e-05
+      st_venant_shear_stress:
+        value: 1.21568
+        unit: MPa
+        rel_tol: 1.0e-05
+      warping_shear_stress:
+        value: 6.10352
+        unit: MPa
+        rel_tol: 1.0e-05
+      twist:
+        value: 0.00896058
+        unit: deg
+        rel_tol: 1.0e-05
+      characteristic_length:
+        value: 1739.1
+        unit: mm
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 0.287505
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 674133.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 786432000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+      bimoment:
+        value: 1.2415
+        unit: kN*m**2
+        rel_tol: 0.001
+      flange_moment:
+        value: 3.233
+        unit: kN*m
+        rel_tol: 0.001
+- id: G-3510-B2
+  title: 'Very long span: the bimoment no longer grows with the span'
+  kind: boundary
+  source: 'With L = 40 m, tanh(L/(2a)) = 1 and B = T·a/2 = 10e6 x 1739.1/2 = 8.696e9 N·mm², the upper bound for
+    a torque at midspan. Nearly all the torque reaches the supports as St Venant torsion: 5e6 x 16/674,133 = 118.7
+    MPa. The twist of such a member is far beyond small-angle theory and the result is flagged.'
+  inputs:
+    span: 40 m
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    shear_modulus: 81000 MPa
+    point_torque: 10 kN*m
+    uniform_torque: 0 kN
+    bending_moment: 0 kN*m
+  expect:
+    warnings:
+    - twist_large
+    results:
+      warping_stress:
+        value: 212.293
+        unit: MPa
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      combined_stress:
+        value: 212.293
+        unit: MPa
+        rel_tol: 1.0e-05
+      warping_shear_stress:
+        value: 6.10352
+        unit: MPa
+        rel_tol: 1.0e-05
+      twist:
+        value: 95.8041
+        unit: deg
+        rel_tol: 1.0e-05
+      characteristic_length:
+        value: 1739.1
+        unit: mm
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 23.0004
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 22.6445
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 674133.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 786432000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+      bimoment:
+        value: 8.696
+        unit: kN*m**2
+        rel_tol: 0.0002
+      st_venant_shear_stress:
+        value: 118.7
+        unit: MPa
+        rel_tol: 0.001
+- id: G-3510-R1
+  title: No torque given
+  kind: reject
+  inputs:
+    span: 6 m
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    shear_modulus: 81000 MPa
+    point_torque: 0 kN*m
+    uniform_torque: 0 kN
+    bending_moment: 100 kN*m
+  expect_error: invalid_value
+- id: G-3510-R2
+  title: Flanges thicker than half the depth
+  kind: reject
+  inputs:
+    span: 6 m
+    depth: 100 mm
+    flange_width: 200 mm
+    flange_thickness: 50 mm
+    web_thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    shear_modulus: 81000 MPa
+    point_torque: 5 kN*m
+    uniform_torque: 0 kN
+    bending_moment: 0 kN*m
+  expect_error: invalid_value
+- id: G-3510-R3
+  title: Zero span
+  kind: reject
+  inputs:
+    span: 0 m
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    elastic_modulus: 210000 MPa
+    shear_modulus: 81000 MPa
+    point_torque: 5 kN*m
+    uniform_torque: 0 kN
+    bending_moment: 0 kN*m
+  expect_error: out_of_scope

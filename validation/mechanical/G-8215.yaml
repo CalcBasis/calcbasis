@@ -1,0 +1,440 @@
+calculation: mechanical/G-8215
+cases:
+- id: G-8215-V1
+  title: 50 kN at the top of a 12 m bent, upper columns 4 m
+  kind: hand_calculation
+  source: Identical columns share the force equally, so the top member carries 25 kN and each base takes 25 kN and
+    25 x 12 = 300 kN·m. δ = 4000³/(3 x 206,000 x 2e9) + (12,000³ − 4000³)/(3 x 206,000 x 1e10) = 5.178e-5 + 2.6926e-4
+    = 3.2104e-4 mm/N, so the sway is 25,000 x 3.2104e-4 = 8.026 mm.
+  inputs:
+    height: 12 m
+    upper_height: 4 m
+    upper_inertia: 2e9 mm**4
+    lower_inertia: 1e10 mm**4
+    elastic_modulus: 206000 MPa
+    top_force: 50 kN
+    left_moment: 0 kN*m
+    right_moment: 0 kN*m
+    left_force: 0 kN
+    right_force: 0 kN
+    crane_force_level: 0 m
+  expect:
+    no_warnings: true
+    results:
+      left_base_shear:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-05
+      right_base_shear:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-05
+      left_moment_above_step:
+        value: 100.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      left_moment_below_step:
+        value: 100.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      right_moment_above_step:
+        value: 100.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      right_moment_below_step:
+        value: 100.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      strut_force:
+        value: 25
+        unit: kN
+        rel_tol: 1.0e-09
+      left_base_moment:
+        value: 300
+        unit: kN*m
+        rel_tol: 1.0e-09
+      right_base_moment:
+        value: 300
+        unit: kN*m
+        rel_tol: 1.0e-09
+      top_displacement:
+        value: 8.026
+        unit: mm
+        rel_tol: 0.0002
+      top_stiffness:
+        value: 3.115
+        unit: kN/mm
+        rel_tol: 0.0002
+- id: G-8215-V2
+  title: 'Crane couples at the steps: 200 kN·m on the left, −80 kN·m on the right'
+  kind: hand_calculation
+  source: 'A couple M at the step moves the free top by M·(H² − H_u²)/(2·E·I_l) = M x (144 − 16)e6/(2 x 2.06e15)
+    = 3.1068e-8·M (mm for M in N·mm): 6.214 mm on the left and −2.485 mm on the right. X = (6.214 + 2.485)/(2 x
+    3.2104e-4) = 13,548 N. Left base: 200 − 13.548 x 12 = 37.4 kN·m; right base: −80 + 13.548 x 12 = 82.6 kN·m.
+    Their sum is the 120 kN·m applied.'
+  inputs:
+    height: 12 m
+    upper_height: 4 m
+    upper_inertia: 2e9 mm**4
+    lower_inertia: 1e10 mm**4
+    elastic_modulus: 206000 MPa
+    top_force: 0 kN
+    left_moment: 200 kN*m
+    right_moment: -80 kN*m
+    left_force: 0 kN
+    right_force: 0 kN
+    crane_force_level: 0 m
+  expect:
+    no_warnings: true
+    results:
+      right_base_shear:
+        value: 13.5484
+        unit: kN
+        rel_tol: 1.0e-05
+      top_displacement:
+        value: 1.86408
+        unit: mm
+        rel_tol: 1.0e-05
+      left_moment_above_step:
+        value: -54.1935
+        unit: kN*m
+        rel_tol: 1.0e-05
+      left_moment_below_step:
+        value: 145.806
+        unit: kN*m
+        rel_tol: 1.0e-05
+      right_moment_above_step:
+        value: 54.1935
+        unit: kN*m
+        rel_tol: 1.0e-05
+      right_moment_below_step:
+        value: -25.8065
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_stiffness:
+        value: 3.11492
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      strut_force:
+        value: 13.548
+        unit: kN
+        rel_tol: 0.0003
+      left_base_moment:
+        value: 37.4
+        unit: kN*m
+        rel_tol: 0.002
+      right_base_moment:
+        value: 82.6
+        unit: kN*m
+        rel_tol: 0.001
+      left_base_shear:
+        value: -13.548
+        unit: kN
+        rel_tol: 0.0003
+- id: G-8215-V3
+  title: Lateral crane force of 30 kN on the left column, 3 m below the top
+  kind: hand_calculation
+  source: 'Free top displacement of the left column: 30,000 x [∫ from 3000 to 4000 of (x − 3000)·x dx/E·I_u + ∫
+    from 4000 to 12,000 of (x − 3000)·x dx/E·I_l] = 30,000 x [1.8333e9/4.12e14 + 3.6267e11/2.06e15] = 30,000 x 1.8050e-4
+    = 5.415 mm. X = 5.415/(2 x 3.2104e-4) = 8434 N. Left base: 30 x 9 − 8.434 x 12 = 168.8 kN·m; right base: 8.434
+    x 12 = 101.2 kN·m; together 270 kN·m.'
+  inputs:
+    height: 12 m
+    upper_height: 4 m
+    upper_inertia: 2e9 mm**4
+    lower_inertia: 1e10 mm**4
+    elastic_modulus: 206000 MPa
+    top_force: 0 kN
+    left_moment: 0 kN*m
+    right_moment: 0 kN*m
+    left_force: 30 kN
+    right_force: 0 kN
+    crane_force_level: 3 m
+  expect:
+    no_warnings: true
+    results:
+      left_base_shear:
+        value: 21.5663
+        unit: kN
+        rel_tol: 1.0e-05
+      top_displacement:
+        value: 2.70752
+        unit: mm
+        rel_tol: 1.0e-05
+      left_moment_above_step:
+        value: -3.73488
+        unit: kN*m
+        rel_tol: 1.0e-05
+      left_moment_below_step:
+        value: -3.73488
+        unit: kN*m
+        rel_tol: 1.0e-05
+      right_moment_above_step:
+        value: 33.7349
+        unit: kN*m
+        rel_tol: 1.0e-05
+      right_moment_below_step:
+        value: 33.7349
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_stiffness:
+        value: 3.11492
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      strut_force:
+        value: 8.434
+        unit: kN
+        rel_tol: 0.0005
+      left_base_moment:
+        value: 168.8
+        unit: kN*m
+        rel_tol: 0.001
+      right_base_moment:
+        value: 101.2
+        unit: kN*m
+        rel_tol: 0.001
+      right_base_shear:
+        value: 8.434
+        unit: kN
+        rel_tol: 0.0005
+- id: G-8215-V4
+  title: Uniform columns with a couple on one of them
+  kind: hand_calculation
+  source: With I_u = I_l the flexibility is H³/(3·E·I) and the couple moves the top by M·(H² − H_u²)/(2·E·I), so
+    X = 3·M·(H² − H_u²)/(4·H³) = 3 x 100 x (100 − 9)/(4 x 1000) = 6.825 kN for H = 10 m, H_u = 3 m, whatever E·I
+    is. Left base 100 − 68.25 = 31.75 kN·m.
+  inputs:
+    height: 10 m
+    upper_height: 3 m
+    upper_inertia: 5e9 mm**4
+    lower_inertia: 5e9 mm**4
+    elastic_modulus: 206000 MPa
+    top_force: 0 kN
+    left_moment: 100 kN*m
+    right_moment: 0 kN*m
+    left_force: 0 kN
+    right_force: 0 kN
+    crane_force_level: 0 m
+  expect:
+    no_warnings: true
+    results:
+      left_base_shear:
+        value: -6.825
+        unit: kN
+        rel_tol: 1.0e-05
+      right_base_shear:
+        value: 6.825
+        unit: kN
+        rel_tol: 1.0e-05
+      top_displacement:
+        value: 2.20874
+        unit: mm
+        rel_tol: 1.0e-05
+      left_moment_above_step:
+        value: -20.475
+        unit: kN*m
+        rel_tol: 1.0e-05
+      left_moment_below_step:
+        value: 79.525
+        unit: kN*m
+        rel_tol: 1.0e-05
+      right_moment_above_step:
+        value: 20.475
+        unit: kN*m
+        rel_tol: 1.0e-05
+      right_moment_below_step:
+        value: 20.475
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_stiffness:
+        value: 3.09
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      strut_force:
+        value: 6.825
+        unit: kN
+        rel_tol: 1.0e-09
+      left_base_moment:
+        value: 31.75
+        unit: kN*m
+        rel_tol: 1.0e-09
+      right_base_moment:
+        value: 68.25
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-8215-B1
+  title: Crane force at the column top
+  kind: boundary
+  source: 'With the level at zero the lateral crane force acts like a top force: 40 kN splits into 20 kN per column
+    and 240 kN·m per base.'
+  inputs:
+    height: 12 m
+    upper_height: 4 m
+    upper_inertia: 2e9 mm**4
+    lower_inertia: 1e10 mm**4
+    elastic_modulus: 206000 MPa
+    top_force: 0 kN
+    left_moment: 0 kN*m
+    right_moment: 0 kN*m
+    left_force: 40 kN
+    right_force: 0 kN
+    crane_force_level: 0 m
+  expect:
+    no_warnings: true
+    results:
+      left_base_shear:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-05
+      right_base_shear:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-05
+      top_displacement:
+        value: 6.42071
+        unit: mm
+        rel_tol: 1.0e-05
+      left_moment_above_step:
+        value: 80.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      left_moment_below_step:
+        value: 80.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      right_moment_above_step:
+        value: 80.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      right_moment_below_step:
+        value: 80.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_stiffness:
+        value: 3.11492
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      strut_force:
+        value: 20
+        unit: kN
+        rel_tol: 1.0e-09
+      left_base_moment:
+        value: 240
+        unit: kN*m
+        rel_tol: 1.0e-09
+      right_base_moment:
+        value: 240
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-8215-B2
+  title: Crane force at the base level
+  kind: boundary
+  source: 'A force applied at the base goes straight into the foundation: no sway, no force in the top member and
+    no column moments; only the left base shear of 40 kN.'
+  inputs:
+    height: 12 m
+    upper_height: 4 m
+    upper_inertia: 2e9 mm**4
+    lower_inertia: 1e10 mm**4
+    elastic_modulus: 206000 MPa
+    top_force: 0 kN
+    left_moment: 0 kN*m
+    right_moment: 0 kN*m
+    left_force: 40 kN
+    right_force: 0 kN
+    crane_force_level: 12 m
+  expect:
+    no_warnings: true
+    results:
+      right_base_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      right_base_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      left_moment_above_step:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      left_moment_below_step:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      right_moment_above_step:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      right_moment_below_step:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      top_stiffness:
+        value: 3.11492
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      strut_force:
+        value: 0
+        unit: kN
+        rel_tol: 1.0e-09
+      left_base_moment:
+        value: 0
+        unit: kN*m
+        rel_tol: 1.0e-09
+      left_base_shear:
+        value: 40
+        unit: kN
+        rel_tol: 1.0e-09
+      top_displacement:
+        value: 0
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-8215-R1
+  title: Upper column as long as the whole column
+  kind: reject
+  inputs:
+    height: 12 m
+    upper_height: 12 m
+    upper_inertia: 2e9 mm**4
+    lower_inertia: 1e10 mm**4
+    elastic_modulus: 206000 MPa
+    top_force: 10 kN
+    left_moment: 0 kN*m
+    right_moment: 0 kN*m
+    left_force: 0 kN
+    right_force: 0 kN
+    crane_force_level: 0 m
+  expect_error: invalid_value
+- id: G-8215-R2
+  title: Crane force level below the base
+  kind: reject
+  inputs:
+    height: 12 m
+    upper_height: 4 m
+    upper_inertia: 2e9 mm**4
+    lower_inertia: 1e10 mm**4
+    elastic_modulus: 206000 MPa
+    top_force: 0 kN
+    left_moment: 0 kN*m
+    right_moment: 0 kN*m
+    left_force: 10 kN
+    right_force: 0 kN
+    crane_force_level: 13 m
+  expect_error: invalid_value
+- id: G-8215-R3
+  title: No load
+  kind: reject
+  inputs:
+    height: 12 m
+    upper_height: 4 m
+    upper_inertia: 2e9 mm**4
+    lower_inertia: 1e10 mm**4
+    elastic_modulus: 206000 MPa
+    top_force: 0 kN
+    left_moment: 0 kN*m
+    right_moment: 0 kN*m
+    left_force: 0 kN
+    right_force: 0 kN
+    crane_force_level: 0 m
+  expect_error: invalid_value
