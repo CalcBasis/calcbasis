@@ -17292,7 +17292,7 @@
       "group": "vessel-shells",
       "slug": "v-2405-stayed-gb-stayed-vessel",
       "guidance": "Use this for a rectangular vessel or header box divided by one or two stay plates, or an obround vessel with one stay plate, to GB/T 150.3 annex A: it gives the stresses of the side plates at the annex's points and the tension in the stay plate. It is part of the hosted service.",
-      "updated": "2026-12-18T17:17:34+00:00",
+      "updated": "2026-12-18T17:19:53+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25510,6 +25510,704 @@
       ]
     },
     {
+      "id": "mechanical/V-8105",
+      "name": "U-tube heat exchanger tubesheet (GB/T 151)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Radial bending stresses of a U-tube heat exchanger tubesheet at its centre, at the edge of the tubed region and at its rim, the tube axial stress and the tube-joint load to GB/T 151-2026 clause 8.4.4, for a tubesheet gasketed on both sides or integral with the shell, the channel or both; the coefficients of the standard's charts are computed from the plate model.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "connection",
+          "description": "How the tubesheet is held (figure 8-3): gasketed (type a, clamped between the shell and channel flanges by gaskets), integral_both (type b, welded to shell and channel), integral_shell (type c, integral with the shell, its collar clamped against the channel flange) or integral_channel (type d, integral with the channel, its collar clamped against the shell flange). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "gasketed",
+            "integral_both",
+            "integral_shell",
+            "integral_channel"
+          ]
+        },
+        {
+          "name": "shell_design_pressure",
+          "description": "Shell-side design pressure; negative for vacuum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_s",
+          "unit": "MPa",
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "tube_design_pressure",
+          "description": "Tube-side design pressure; negative for vacuum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_t",
+          "unit": "MPa",
+          "symbol_latex": "p_{t}"
+        },
+        {
+          "name": "pressure_basis",
+          "description": "differential if the two pressures are certain to act together at all times, so that the tubesheet is designed for their difference; independent otherwise, which takes the larger of the two. If one pressure is negative the difference is used either way. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "differential",
+            "independent"
+          ]
+        },
+        {
+          "name": "tubesheet_thickness",
+          "description": "Calculation thickness of the tubesheet (after deducting corrosion allowances and groove depths as clause 8.4.3 requires).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "tubesheet_allowable_stress",
+          "description": "Allowable stress of the tubesheet at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_r^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_r^t"
+        },
+        {
+          "name": "strength_reduction",
+          "description": "Strength reduction factor of the tubed region.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "GB/T 151 clause 8.4.4.2: 0.4 unless otherwise specified",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "tube_count",
+          "description": "Number of U-tubes (the tubesheet has twice as many holes).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "tube_pitch",
+          "description": "Centre distance of the tube holes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "tube_layout",
+          "description": "Hole pattern: triangular (30° or 60°) or square (90° or 45°). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "triangular",
+            "square"
+          ]
+        },
+        {
+          "name": "pass_lane_area",
+          "description": "Area inside the tubed region left without tubes for pass partitions and tie rods (A_d of clause 8.4.8.1); 0 if there is none.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_d",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{d}"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Tube outside diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "tube_wall",
+          "description": "Tube wall thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{t}"
+        },
+        {
+          "name": "tube_allowable_stress",
+          "description": "Allowable stress of the tubes at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_t^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_t^t"
+        },
+        {
+          "name": "joint_length",
+          "description": "Expanded length without grooves, or weld leg height, of the tube-to-tubesheet joint; give it to get the joint load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "allowable_joint_load",
+          "description": "Allowable tube-joint load from clause 8.4.7 for the joint type; give it to get the ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[q]",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[q]"
+        },
+        {
+          "name": "gasket_diameter",
+          "description": "Gasketed: diameter of the gasket load reaction (GB/T 150.3 chapter 9).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{G}"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Integral: inside diameter of the shell and channel cylinders.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{i}"
+        },
+        {
+          "name": "tubesheet_modulus",
+          "description": "Integral: elastic modulus of the tubesheet at design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{p}"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Integral with the shell: shell cylinder thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{s}"
+        },
+        {
+          "name": "shell_modulus",
+          "description": "Integral with the shell: elastic modulus of the shell cylinder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{s}"
+        },
+        {
+          "name": "channel_thickness",
+          "description": "Integral with the channel: channel cylinder thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{h}"
+        },
+        {
+          "name": "channel_modulus",
+          "description": "Integral with the channel: elastic modulus of the channel cylinder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_h",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{h}"
+        },
+        {
+          "name": "collar_width",
+          "description": "Types c and d: radial width of the tubesheet extension clamped between the flanges.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{f}"
+        },
+        {
+          "name": "collar_thickness",
+          "description": "Types c and d: thickness of that extension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{f}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tubesheet_stress_ratio",
+          "description": "Largest radial stress of the tubesheet over 1.5·[σ]_r^t.",
+          "unit": "1",
+          "symbol": "η_r",
+          "symbol_latex": "\\eta_r"
+        },
+        {
+          "name": "tube_stress_ratio",
+          "description": "Largest tube axial stress (magnitude) over [σ]_t^t.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "joint_load_ratio",
+          "description": "Tube-joint load over the allowable, if both were asked for.",
+          "unit": "1",
+          "symbol": "η_q",
+          "symbol_latex": "\\eta_q"
+        },
+        {
+          "name": "tubesheet_stress",
+          "description": "Largest radial stress of the tubesheet.",
+          "unit": "MPa",
+          "symbol": "σ_r",
+          "symbol_latex": "\\sigma_{r}"
+        },
+        {
+          "name": "required_thickness",
+          "description": "Gasketed: calculation thickness that just meets the limit.",
+          "unit": "mm",
+          "symbol": "δ_min",
+          "symbol_latex": "\\delta_{min}"
+        },
+        {
+          "name": "tube_stress",
+          "description": "Tube axial stress of the governing pressure case (tension positive).",
+          "unit": "MPa",
+          "symbol": "σ_t",
+          "symbol_latex": "\\sigma_{t}"
+        },
+        {
+          "name": "joint_load",
+          "description": "Tube-joint load of the governing pressure case.",
+          "unit": "MPa",
+          "symbol": "q",
+          "symbol_latex": "q"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "design_pressure",
+          "description": "Tubesheet calculation pressure.",
+          "unit": "MPa",
+          "symbol": "p_d",
+          "symbol_latex": "p_{d}"
+        },
+        {
+          "name": "tubed_diameter",
+          "description": "Equivalent diameter of the tubed region.",
+          "unit": "mm",
+          "symbol": "D_t",
+          "symbol_latex": "D_{t}"
+        },
+        {
+          "name": "tubed_ratio",
+          "description": "Tubed-region diameter over the calculation diameter.",
+          "unit": "1",
+          "symbol": "ρ_t",
+          "symbol_latex": "\\rho_{t}"
+        },
+        {
+          "name": "edge_stiffness",
+          "description": "Integral: rotational stiffness parameter of the edge.",
+          "unit": "MPa",
+          "symbol": "K_f",
+          "symbol_latex": "K_{f}"
+        },
+        {
+          "name": "restraint_parameter",
+          "description": "Integral: dimensionless restraint parameter of formula 8-31.",
+          "unit": "1",
+          "symbol": "K̃_f",
+          "symbol_latex": "\\tilde{K}_f"
+        },
+        {
+          "name": "coefficient_centre",
+          "description": "Coefficient of the centre stress.",
+          "unit": "1",
+          "symbol": "C_c",
+          "symbol_latex": "C_{c}"
+        },
+        {
+          "name": "coefficient_tubed_edge",
+          "description": "Coefficient of the stress at the edge of the tubed region.",
+          "unit": "1",
+          "symbol": "C_e",
+          "symbol_latex": "C_{e}"
+        },
+        {
+          "name": "coefficient_rim",
+          "description": "Coefficient of the stress at the rim.",
+          "unit": "1",
+          "symbol": "C_M",
+          "symbol_latex": "C_{M}"
+        },
+        {
+          "name": "stress_centre",
+          "description": "Radial stress at the centre (magnitude).",
+          "unit": "MPa",
+          "symbol": "σ_r(0)",
+          "symbol_latex": "\\sigma_r(0)"
+        },
+        {
+          "name": "stress_tubed_edge",
+          "description": "Radial stress at the edge of the tubed region (magnitude).",
+          "unit": "MPa",
+          "symbol": "σ_r(R_t)",
+          "symbol_latex": "\\sigma_r(R_t)"
+        },
+        {
+          "name": "stress_rim",
+          "description": "Radial stress at the rim (magnitude).",
+          "unit": "MPa",
+          "symbol": "σ_r(R)",
+          "symbol_latex": "\\sigma_r(R)"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_t = 1.732·n·S² + A_d (triangular) or 2·n·S² + A_d (square);   D_t = √(4·A_t/π);   ρ_t = D_t/D_G (gasketed) or D_t/D_i;   p_d = |p_s − p_t| (always together, or one negative), else max(|p_s|, |p_t|)",
+          "latex": "A_t = 1.732\\, n S^2 + A_d \\text{ (triangular) or } 2 n S^2 + A_d \\text{ (square)}; \\quad D_t = \\sqrt{\\frac{4 A_t}{\\pi}}; \\quad \\rho_t = \\frac{D_t}{D_G} \\text{ or } \\frac{D_t}{D_i}; \\quad p_d = |p_s - p_t| \\text{ or } \\max(|p_s|, |p_t|)"
+        },
+        {
+          "text": "D = E_p·δ³/[12·(1 − ν²)];   k_s = 1.82/√(D_i·δ_s);   ω' = 4.4·k_s·D_i·[1 + (1 + k_s·δ_f)²]·(δ_s/D_i)³;   K_f' = [2·E_p·b_f/(D_i + b_f)·(2·δ_f/D_i)³ + ω'·E_s]/12, likewise K_f'' with the channel;   K_f = K_f' + K_f'';   K̃_f = D_i²·D_t·K_f/(8·D)",
+          "latex": "D = \\frac{E_p \\delta^3}{12(1 - \\nu^2)}; \\quad k_s = \\frac{1.82}{\\sqrt{D_i \\delta_s}}; \\quad \\omega' = 4.4\\, k_s D_i \\left[1 + (1 + k_s \\delta_f)^2\\right]\\left(\\frac{\\delta_s}{D_i}\\right)^3; \\quad K_f' = \\frac{1}{12}\\left[\\frac{2 E_p b_f}{D_i + b_f}\\left(\\frac{2\\delta_f}{D_i}\\right)^3 + \\omega' E_s\\right]; \\quad K_f = K_f' + K_f''; \\quad \\tilde{K}_f = \\frac{D_i^2 D_t}{8 D} K_f"
+        },
+        {
+          "text": "σ_r(0) = C_c/μ·p_d·(D_i/δ)²;   σ_r(R_t) = C_e/μ·p_d·(D_i/δ)²;   σ_r(R) = C_M·p_d·(D_i/δ)²;   each ≤ 1.5·[σ]_r^t;   C_c, C_e, C_M from ρ_t and K̃_f (gasketed: K̃_f = 0, D_G in place of D_i)",
+          "latex": "\\sigma_r(0) = \\frac{C_c}{\\mu}\\, p_d \\left(\\frac{D_i}{\\delta}\\right)^2; \\quad \\sigma_r(R_t) = \\frac{C_e}{\\mu}\\, p_d \\left(\\frac{D_i}{\\delta}\\right)^2; \\quad \\sigma_r(R) = C_M\\, p_d \\left(\\frac{D_i}{\\delta}\\right)^2; \\quad |\\sigma_r| \\le 1.5[\\sigma]_r^t; \\quad C_c,\\ C_e,\\ C_M = f(\\rho_t, \\tilde{K}_f)"
+        },
+        {
+          "text": "Gasketed: δ_min = 0.82·D_G·√(C_c·p_d/(μ·[σ]_r^t))",
+          "latex": "\\delta_{min} = 0.82\\, D_G \\sqrt{\\frac{C_c\\, p_d}{\\mu [\\sigma]_r^t}} \\quad \\text{(gasketed)}"
+        },
+        {
+          "text": "a = π·δ_t·(d − δ_t);   σ_t = −(p_s − p_t)·π·d²/(4·a) − p_t for p_s alone, p_t alone and both;   |σ_t| ≤ [σ]_t^t;   q = σ_t·a/(π·d·l) ≤ [q]",
+          "latex": "a = \\pi \\delta_t (d - \\delta_t); \\quad \\sigma_t = -(p_s - p_t)\\frac{\\pi d^2}{4a} - p_t; \\quad |\\sigma_t| \\le [\\sigma]_t^t; \\quad q = \\frac{\\sigma_t a}{\\pi d l} \\le [q]"
+        }
+      ],
+      "assumptions": [
+        "The tubesheet is a flat circular plate of uniform thickness; the tubed region has 0.4 times the bending stiffness of the solid plate and Poisson's ratio is 0.3, as in the standard's charts.",
+        "U-tubes do not support the tubesheet; the pressure acts on the whole plate.",
+        "Types b, c and d: the cylinders restrain the rotation of the rim elastically; type a is simply supported at the gasket."
+      ],
+      "limitations": [
+        "Connection types e and f (tubesheet extended as a bolted flange) are not covered.",
+        "Floating-head, stuffing-box and fixed tubesheets are not covered.",
+        "The minimum tubesheet thickness for the tube joint (clause 8.4.2), shear at the tubed-region edge, pass-partition grooves and the stresses in the shell and channel cylinders are not checked.",
+        "For types b, c and d a thickness is checked, not solved for: the restraint depends on the thickness."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 151-2026, Heat exchangers, clause 8.4 (tubesheet calculation): 8.4.4 U-tube heat exchanger tubesheets, 8.4.8 tubed-region parameters, with table 8-7 and figures 8-3 and 8-7 to 8-9",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: the calculation steps for connection types a, b, c and d of figure 8-3 (formulas 8-17 to 8-36) and the tubed-region area, equivalent diameter and ratio (8-130, 8-131, 8-134 to 8-137). The standard's text, table and charts are not reproduced here. The standard gives the coefficients C_c, C_e and C_M as a table and three charts; this calculation computes them from the plate model behind them: a circular plate under uniform pressure whose tubed inner region has 0.4 times the bending stiffness of the solid rim, Poisson's ratio 0.3, with an elastic rotational restraint at the edge. That model reproduces every value of table 8-7 to four decimals and the charts at the points read (C_e at ρ_t = 1.0, 0.8, 0.7 and 0.5 for restraint parameters 1, 10 and 100, the clamped and simply supported limits of all three charts) within reading accuracy; the charts are entered with the restraint parameter of formula 8-31, which contains the tubed-region diameter, and the comparison shows that the plate model uses that parameter divided by ρ_t. Not covered here: connection types e and f, where the tubesheet extension is a bolted flange (flange moments, figure 8-10), floating-head and stuffing-box tubesheets (clause 8.4.5), the minimum thickness rules of clause 8.4.2, the effective thickness rules of 8.4.3 and the allowable tube-joint load of clause 8.4.7, which is an optional input. No published worked example to this clause was found; the verification cases are separate arithmetic with an independent solution of the plate equations."
+        }
+      ],
+      "related": [
+        "mechanical/V-8113",
+        "mechanical/V-8111",
+        "mechanical/V-5001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 5
+        }
+      },
+      "keywords": [
+        "U-tube tubesheet",
+        "tubesheet thickness",
+        "tubesheet stress",
+        "U-tube heat exchanger",
+        "integral tubesheet",
+        "gasketed tubesheet",
+        "tube-to-tubesheet joint load",
+        "GB/T 151",
+        "U形管式换热器管板",
+        "管板计算",
+        "管板厚度",
+        "管板应力",
+        "换热管轴向应力",
+        "拉脱力"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8105-gb-u-tube-tubesheet",
+      "guidance": "Use this to check the tubesheet of a U-tube heat exchanger to GB/T 151: it gives the radial bending stresses at the centre, at the edge of the tubed region and at the rim for a tubesheet clamped between gaskets or welded to the shell, the channel or both, with the tube axial stress and the tube-joint load. The coefficients the standard gives as charts are computed. It is part of the hosted service.",
+      "updated": "2026-12-18T17:41:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "7efff83c6cbe3a8e",
+      "featured_case": "V-8105-V1",
+      "featured_cases": [
+        {
+          "id": "V-8105-V1",
+          "title": "Gasketed tubesheet on a 620 mm gasket circle, 120 U-tubes at 25 mm, 42 mm thick, 1.6 and 1.0 MPa",
+          "kind": "hand_calculation",
+          "source": "A_t = 1.732 x 120 x 25^2 + 6000 = 135900 mm^2, D_t = 415.97 mm, rho_t = 0.6709; computed C_c = 0.2524, which sits between the entries of table 8-7 for 0.65 and 0.70. p_d = 1.6 MPa (pressures independent). Centre stress 0.2524/0.4 x 1.6 x (620/42)^2 = 219.97 MPa against 225 MPa; required thickness 0.82 x 620 x sqrt(C_c x 1.6/(0.4 x 150)) = 41.71 mm. Tube metal area 106.81 mm^2; governing tube stress -4.247 MPa. The plate coefficients come from a separate Runge-Kutta solution of the plate equations with the tubed region at 0.4 times the rim stiffness, not from the pack's constants.",
+          "inputs": {
+            "connection": "gasketed",
+            "shell_design_pressure": {
+              "value": 1.6,
+              "unit": "MPa"
+            },
+            "tube_design_pressure": {
+              "value": 1.0,
+              "unit": "MPa"
+            },
+            "pressure_basis": "independent",
+            "tubesheet_thickness": {
+              "value": 42,
+              "unit": "mm"
+            },
+            "tubesheet_allowable_stress": {
+              "value": 150,
+              "unit": "MPa"
+            },
+            "tube_count": {
+              "value": 120,
+              "unit": "1"
+            },
+            "tube_pitch": {
+              "value": 25,
+              "unit": "mm"
+            },
+            "tube_layout": "triangular",
+            "pass_lane_area": {
+              "value": 6000,
+              "unit": "mm^2"
+            },
+            "tube_outside_diameter": {
+              "value": 19,
+              "unit": "mm"
+            },
+            "tube_wall": {
+              "value": 2,
+              "unit": "mm"
+            },
+            "tube_allowable_stress": {
+              "value": 110,
+              "unit": "MPa"
+            },
+            "gasket_diameter": {
+              "value": 620,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "design_pressure": {
+                "value": 1.6,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "tubed_diameter": {
+                "value": 415.97266,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "tubed_ratio": {
+                "value": 0.67092365,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "coefficient_centre": {
+                "value": 0.2523611,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "coefficient_tubed_edge": {
+                "value": 0.11309949,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "coefficient_rim": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 0.0001
+              },
+              "stress_centre": {
+                "value": 219.9719,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "stress_tubed_edge": {
+                "value": 98.583776,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "stress_rim": {
+                "value": 0.0,
+                "unit": "MPa",
+                "abs_tol": 0.0001
+              },
+              "tubesheet_stress": {
+                "value": 219.9719,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "tubesheet_stress_ratio": {
+                "value": 0.97765289,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "required_thickness": {
+                "value": 41.706248,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "tube_stress": {
+                "value": -4.2470588,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "tube_stress_ratio": {
+                "value": 0.038609626,
+                "unit": "1",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/V-8113",
       "name": "Tubesheet tube hole diameter, tolerance and ligament width (GB/T 151)",
       "version": "1.0.0",
@@ -25875,7 +26573,7 @@
           "description": "Minimum nominal thickness of the baffle or support plate.",
           "unit": "mm",
           "symbol": "δ_min",
-          "symbol_latex": "\\delta_{\\min}"
+          "symbol_latex": "\\delta_{min}"
         },
         {
           "name": "thickness_margin",
