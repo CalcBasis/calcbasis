@@ -1,0 +1,319 @@
+calculation: mechanical/G-1209
+cases:
+- id: G-1209-V1
+  title: Rectangle 50 x 200, S355
+  kind: hand_calculation
+  source: W_el = 50 x 200²/6 = 333,333 mm³; W_pl = 50 x 200²/4 = 500,000 mm³; k = 1.5. M_y = 118.3 kN·m; M_p = 177.5
+    kN·m.
+  inputs:
+    shape: rectangle
+    yield_strength:
+      value: 355
+      unit: MPa
+    width:
+      value: 50
+      unit: mm
+    depth:
+      value: 200
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      plastic_modulus:
+        value: 500000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus:
+        value: 333333.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-09
+      plastic_moment:
+        value: 177.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+      yield_moment:
+        value: 118.33
+        unit: kN*m
+        rel_tol: 0.0001
+- id: G-1209-V2
+  title: Solid round bar, 100 mm, S235
+  kind: published
+  source: Shape factor of a solid circle 16/(3π) = 1.698 (Horne). W_pl = 100³/6 = 166,667 mm³; M_p = 235 x 166,667
+    = 39.17 kN·m.
+  inputs:
+    shape: solid_circle
+    yield_strength:
+      value: 235
+      unit: MPa
+    diameter:
+      value: 100
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      yield_moment:
+        value: 23.0711
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_modulus:
+        value: 166667.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus:
+        value: 98174.8
+        unit: mm**3
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 1.698
+        unit: '1'
+        rel_tol: 0.001
+      plastic_moment:
+        value: 39.17
+        unit: kN*m
+        rel_tol: 0.001
+- id: G-1209-V3
+  title: Circular tube 200 x 8, S355
+  kind: hand_calculation
+  source: d_i = 184 mm. W_pl = (200³ - 184³)/6 = 295,083 mm³. W_el = π x (200⁴ - 184⁴)/(32 x 200) = 222,744 mm³.
+    k = 1.325.
+  inputs:
+    shape: circular_tube
+    yield_strength:
+      value: 355
+      unit: MPa
+    diameter:
+      value: 200
+      unit: mm
+    thickness:
+      value: 8
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      plastic_moment:
+        value: 104.754
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 79.0743
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_modulus:
+        value: 295083
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus:
+        value: 222744
+        unit: mm**3
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 1.325
+        unit: '1'
+        rel_tol: 0.001
+- id: G-1209-V4
+  title: I section 400 x 200 x 16 x 10 about the major axis
+  kind: hand_calculation
+  source: 'W_pl = 1,567,360 mm³ and W_el = 1,387,980 mm³ (see G-1208-V1): k = 1.129. M_p = 556.4 kN·m.'
+  inputs:
+    shape: i_section_major
+    yield_strength:
+      value: 355
+      unit: MPa
+    depth:
+      value: 400
+      unit: mm
+    width:
+      value: 200
+      unit: mm
+    flange_thickness:
+      value: 16
+      unit: mm
+    web_thickness:
+      value: 10
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      yield_moment:
+        value: 492.733
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_modulus:
+        value: 1567360.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus:
+        value: 1387980.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 1.129
+        unit: '1'
+        rel_tol: 0.001
+      plastic_moment:
+        value: 556.4
+        unit: kN*m
+        rel_tol: 0.001
+- id: G-1209-V5
+  title: Same I section about the minor axis
+  kind: hand_calculation
+  source: W_pl = 329,200 mm³; W_el = 21.364e6/100 = 213,640 mm³; k = 1.541.
+  inputs:
+    shape: i_section_minor
+    yield_strength:
+      value: 355
+      unit: MPa
+    depth:
+      value: 400
+      unit: mm
+    width:
+      value: 200
+      unit: mm
+    flange_thickness:
+      value: 16
+      unit: mm
+    web_thickness:
+      value: 10
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      plastic_moment:
+        value: 116.866
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 75.8422
+        unit: kN*m
+        rel_tol: 1.0e-05
+      elastic_modulus:
+        value: 213640.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 1.541
+        unit: '1'
+        rel_tol: 0.001
+      plastic_modulus:
+        value: 329200
+        unit: mm**3
+        rel_tol: 1.0e-09
+- id: G-1209-V6
+  title: Diamond 100 x 100
+  kind: published
+  source: Shape factor of a diamond 2.0 (Horne). W_pl = 100 x 100²/12 = 83,333 mm³.
+  inputs:
+    shape: diamond
+    yield_strength:
+      value: 250
+      unit: MPa
+    width:
+      value: 100
+      unit: mm
+    depth:
+      value: 100
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      plastic_moment:
+        value: 20.8333
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 10.4167
+        unit: kN*m
+        rel_tol: 1.0e-05
+      elastic_modulus:
+        value: 41666.7
+        unit: mm**3
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      plastic_modulus:
+        value: 83333.3
+        unit: mm**3
+        rel_tol: 1.0e-05
+- id: G-1209-B1
+  title: 'Very thin tube: shape factor tends to 4/π'
+  kind: boundary
+  source: 'd/t = 1000: k is within 0.2 % of 4/π = 1.2732.'
+  inputs:
+    shape: circular_tube
+    yield_strength:
+      value: 355
+      unit: MPa
+    diameter:
+      value: 1000
+      unit: mm
+    thickness:
+      value: 1
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      plastic_moment:
+        value: 354.29
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 277.981
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_modulus:
+        value: 998001.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus:
+        value: 783045.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      shape_factor:
+        value: 1.2732
+        unit: '1'
+        rel_tol: 0.002
+- id: G-1209-R1
+  title: Tube wall thicker than the radius
+  kind: reject
+  inputs:
+    shape: circular_tube
+    yield_strength:
+      value: 355
+      unit: MPa
+    diameter:
+      value: 100
+      unit: mm
+    thickness:
+      value: 50
+      unit: mm
+  expect_error: out_of_scope
+- id: G-1209-R2
+  title: Rectangle without its depth
+  kind: reject
+  inputs:
+    shape: rectangle
+    yield_strength:
+      value: 355
+      unit: MPa
+    width:
+      value: 50
+      unit: mm
+  expect_error: missing_input
+- id: G-1209-R3
+  title: Unknown shape
+  kind: reject
+  inputs:
+    shape: hexagon
+    yield_strength:
+      value: 355
+      unit: MPa
+    width:
+      value: 50
+      unit: mm
+  expect_error: invalid_value

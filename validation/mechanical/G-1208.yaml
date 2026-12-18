@@ -1,0 +1,485 @@
+calculation: mechanical/G-1208
+cases:
+- id: G-1208-V1
+  title: Welded I section 400 x 200 x 16 x 10, S355
+  kind: hand_calculation
+  source: W_pl,x = 200 x 16 x 384 + 10 x 368²/4 = 1,567,360 mm³. W_pl,y = 2 x 16 x 200²/4 + 368 x 10²/4 = 329,200
+    mm³. M_pl,x = 355 x 1,567,360 = 556.4 kN·m. Shape factor 1,567,360/1,387,980 = 1.129.
+  inputs:
+    plates:
+    - width: 200 mm
+      height: 16 mm
+      x: 0 mm
+      y: 8 mm
+    - width: 10 mm
+      height: 368 mm
+      x: 0 mm
+      y: 200 mm
+    - width: 200 mm
+      height: 16 mm
+      x: 0 mm
+      y: 392 mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      plastic_axis_y:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_axis_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shape_factor_y:
+        value: 1.54091
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_moment_y:
+        value: 116.866
+        unit: kN*m
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      area:
+        value: 10080.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      plastic_modulus_x:
+        value: 1567360
+        unit: mm**3
+        rel_tol: 1.0e-09
+      plastic_modulus_y:
+        value: 329200
+        unit: mm**3
+        rel_tol: 1.0e-09
+      plastic_moment_x:
+        value: 556.4
+        unit: kN*m
+        rel_tol: 0.001
+      shape_factor_x:
+        value: 1.129
+        unit: '1'
+        rel_tol: 0.001
+- id: G-1208-V2
+  title: 'Tee: 200 x 20 flange on a 12 x 180 stem'
+  kind: hand_calculation
+  source: 'Half the area is 3080 mm², which lies in the flange: 3080/200 = 15.4 mm below the top, so y_p = 184.6
+    mm (the centroid is at 154.9 mm). W_pl,x = 200 x 15.4²/2 + 200 x 4.6²/2 + 2160 x (184.6 - 90) = 23,716 + 2116
+    + 204,336 = 230,168 mm³.'
+  inputs:
+    plates:
+    - width: 200 mm
+      height: 20 mm
+      x: 0 mm
+      y: 190 mm
+    - width: 12 mm
+      height: 180 mm
+      x: 0 mm
+      y: 90 mm
+  expect:
+    no_warnings: true
+    results:
+      plastic_modulus_y:
+        value: 206480.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      plastic_axis_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shape_factor_x:
+        value: 1.78383
+        unit: '1'
+        rel_tol: 1.0e-05
+      shape_factor_y:
+        value: 1.5456
+        unit: '1'
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 154.935
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      area:
+        value: 6160.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      plastic_axis_y:
+        value: 184.6
+        unit: mm
+        rel_tol: 1.0e-09
+      plastic_modulus_x:
+        value: 230168
+        unit: mm**3
+        rel_tol: 1.0e-09
+- id: G-1208-V3
+  title: 'Monosymmetric I: 300 x 20 top flange, 10 x 360 web, 150 x 20 bottom flange'
+  kind: hand_calculation
+  source: 'A = 6000 + 3600 + 3000 = 12,600 mm²; half is 6300, so the axis is 30 mm into the web below the top flange:
+    y_p = 350 mm. W_pl,x = 6000 x 40 + 10 x 30²/2 + 10 x 330²/2 + 3000 x 340 = 1,809,000 mm³.'
+  inputs:
+    plates:
+    - width: 300 mm
+      height: 20 mm
+      x: 0 mm
+      y: 390 mm
+    - width: 10 mm
+      height: 360 mm
+      x: 0 mm
+      y: 200 mm
+    - width: 150 mm
+      height: 20 mm
+      x: 0 mm
+      y: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      plastic_modulus_y:
+        value: 571500.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      plastic_axis_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shape_factor_x:
+        value: 1.31139
+        unit: '1'
+        rel_tol: 1.0e-05
+      shape_factor_y:
+        value: 1.69233
+        unit: '1'
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 245.238
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      area:
+        value: 12600.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      plastic_axis_y:
+        value: 350
+        unit: mm
+        rel_tol: 1.0e-09
+      plastic_modulus_x:
+        value: 1809000
+        unit: mm**3
+        rel_tol: 1.0e-09
+- id: G-1208-V4
+  title: 'Equal angle as two plates: no axis of symmetry along x or y'
+  kind: hand_calculation
+  source: 'Half the area is 950 mm², inside the horizontal leg: 950/100 = 9.5 mm, so y_p = 9.5 mm.'
+  inputs:
+    plates:
+    - width: 100 mm
+      height: 10 mm
+      x: 50 mm
+      y: 5 mm
+    - width: 10 mm
+      height: 90 mm
+      x: 5 mm
+      y: 55 mm
+  expect:
+    warnings:
+    - axes_not_principal
+    results:
+      plastic_modulus_x:
+        value: 45475.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      plastic_modulus_y:
+        value: 45475.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      plastic_axis_x:
+        value: 9.5
+        unit: mm
+        rel_tol: 1.0e-05
+      shape_factor_x:
+        value: 1.80167
+        unit: '1'
+        rel_tol: 1.0e-05
+      shape_factor_y:
+        value: 1.80167
+        unit: '1'
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 28.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 28.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 1900.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      plastic_axis_y:
+        value: 9.5
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-1208-B1
+  title: Single rectangle 100 x 200
+  kind: boundary
+  source: W_pl,x = 100 x 200²/4 = 1.0e6 mm³; shape factor 1.5 about both axes.
+  inputs:
+    plates:
+    - width: 100 mm
+      height: 200 mm
+      x: 0 mm
+      y: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      plastic_modulus_y:
+        value: 500000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      plastic_axis_y:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_axis_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      centroid_y:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      area:
+        value: 20000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      plastic_modulus_x:
+        value: 1000000.0
+        unit: mm**3
+        rel_tol: 1.0e-09
+      shape_factor_x:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-09
+      shape_factor_y:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1208-B2
+  title: 'Two flanges with no web: the axis falls in the gap'
+  kind: boundary
+  source: Each 200 x 16 flange is half the area, so the axis is reported at mid-gap, y_p = 200 mm. W_pl,x = 2 x
+    3200 x 192 = 1,228,800 mm³.
+  inputs:
+    plates:
+    - width: 200 mm
+      height: 16 mm
+      x: 0 mm
+      y: 8 mm
+    - width: 200 mm
+      height: 16 mm
+      x: 0 mm
+      y: 392 mm
+  expect:
+    no_warnings: true
+    results:
+      plastic_modulus_y:
+        value: 320000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      plastic_axis_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shape_factor_x:
+        value: 1.04106
+        unit: '1'
+        rel_tol: 1.0e-05
+      shape_factor_y:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      area:
+        value: 6400.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      plastic_axis_y:
+        value: 200
+        unit: mm
+        rel_tol: 1.0e-09
+      plastic_modulus_x:
+        value: 1228800
+        unit: mm**3
+        rel_tol: 1.0e-09
+- id: G-1208-R1
+  title: Plate with zero height
+  kind: reject
+  inputs:
+    plates:
+    - width: 200 mm
+      height: 0 mm
+      x: 0 mm
+      y: 8 mm
+    - width: 10 mm
+      height: 368 mm
+      x: 0 mm
+      y: 200 mm
+  expect_error: out_of_scope
+- id: G-1208-R2
+  title: Thirty-one plates
+  kind: reject
+  inputs:
+    plates:
+    - width: 10 mm
+      height: 10 mm
+      x: 0 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 20 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 40 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 60 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 80 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 100 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 120 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 140 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 160 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 180 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 200 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 220 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 240 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 260 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 280 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 300 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 320 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 340 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 360 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 380 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 400 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 420 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 440 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 460 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 480 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 500 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 520 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 540 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 560 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 580 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 600 mm
+      y: 0 mm
+  expect_error: out_of_scope

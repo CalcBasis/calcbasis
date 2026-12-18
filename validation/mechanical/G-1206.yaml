@@ -1,0 +1,602 @@
+calculation: mechanical/G-1206
+cases:
+- id: G-1206-V1
+  title: Welded I section 400 x 200 x 16 x 10
+  kind: hand_calculation
+  source: A = 2 x 200 x 16 + 368 x 10 = 10,080 mm². I_x = (200 x 400³ - 190 x 368³)/12 = 277.596e6 mm⁴. I_y = (2
+    x 16 x 200³ + 368 x 10³)/12 = 21.364e6 mm⁴. W_x = 277.596e6/200 = 1.388e6 mm³.
+  inputs:
+    plates:
+    - width: 200 mm
+      height: 16 mm
+      x: 0 mm
+      y: 8 mm
+    - width: 10 mm
+      height: 368 mm
+      x: 0 mm
+      y: 200 mm
+    - width: 200 mm
+      height: 16 mm
+      x: 0 mm
+      y: 392 mm
+  expect:
+    no_warnings: true
+    results:
+      mass_per_length:
+        value: 79.128
+        unit: kg/m
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      product_of_inertia:
+        value: 0.0
+        unit: mm**4
+        abs_tol: 1.0e-09
+      elastic_modulus_x_bottom:
+        value: 1387980.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_y:
+        value: 213640.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 165.95
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 46.0374
+        unit: mm
+        rel_tol: 1.0e-05
+      top_distance:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bottom_distance:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 10080
+        unit: mm**2
+        rel_tol: 1.0e-09
+      moment_of_inertia_x:
+        value: 277596000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      moment_of_inertia_y:
+        value: 21364000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+      elastic_modulus_x_top:
+        value: 1387980.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+- id: G-1206-V2
+  title: 'Tee: 200 x 20 flange on a 12 x 180 stem'
+  kind: hand_calculation
+  source: A = 4000 + 2160 = 6160 mm². y_c = (4000 x 190 + 2160 x 90)/6160 = 154.94 mm. I_x = 200 x 20³/12 + 4000
+    x 35.06² + 12 x 180³/12 + 2160 x 64.94² = 19.99e6 mm⁴. W to the stem tip = 19.99e6/154.94 = 129.0e3 mm³.
+  inputs:
+    plates:
+    - width: 200 mm
+      height: 20 mm
+      x: 0 mm
+      y: 190 mm
+    - width: 12 mm
+      height: 180 mm
+      x: 0 mm
+      y: 90 mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 6160.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mass_per_length:
+        value: 48.356
+        unit: kg/m
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      moment_of_inertia_y:
+        value: 13359300.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: 0.0
+        unit: mm**4
+        abs_tol: 1.0e-09
+      elastic_modulus_x_top:
+        value: 443611.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_y:
+        value: 133593.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 56.9679
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 46.5694
+        unit: mm
+        rel_tol: 1.0e-05
+      top_distance:
+        value: 45.0649
+        unit: mm
+        rel_tol: 1.0e-05
+      bottom_distance:
+        value: 154.935
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 154.94
+        unit: mm
+        rel_tol: 0.0001
+      moment_of_inertia_x:
+        value: 19990000.0
+        unit: mm**4
+        rel_tol: 0.001
+      elastic_modulus_x_bottom:
+        value: 129000.0
+        unit: mm**3
+        rel_tol: 0.001
+- id: G-1206-V3
+  title: Equal angle 100 x 100 x 10 as two plates
+  kind: hand_calculation
+  source: A = 1000 + 900 = 1900 mm². x_c = y_c = (1000 x 50 + 900 x 5)/1900 = 28.68 mm. I_x = 100 x 10³/12 + 1000
+    x 23.68² + 10 x 90³/12 + 900 x 26.32² = 1.800e6 mm⁴. I_xy = 1000 x 21.32 x (-23.68) + 900 x (-23.68) x 26.32
+    = -1.066e6 mm⁴.
+  inputs:
+    plates:
+    - width: 100 mm
+      height: 10 mm
+      x: 50 mm
+      y: 5 mm
+    - width: 10 mm
+      height: 90 mm
+      x: 5 mm
+      y: 55 mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 1900.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mass_per_length:
+        value: 14.915
+        unit: kg/m
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 1800040.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      elastic_modulus_x_top:
+        value: 25240.5
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_x_bottom:
+        value: 62753.8
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_y:
+        value: 25240.5
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 30.7797
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 30.7797
+        unit: mm
+        rel_tol: 1.0e-05
+      top_distance:
+        value: 71.3158
+        unit: mm
+        rel_tol: 1.0e-05
+      bottom_distance:
+        value: 28.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 28.68
+        unit: mm
+        rel_tol: 0.001
+      centroid_y:
+        value: 28.68
+        unit: mm
+        rel_tol: 0.001
+      moment_of_inertia_x:
+        value: 1800000.0
+        unit: mm**4
+        rel_tol: 0.001
+      product_of_inertia:
+        value: -1066000.0
+        unit: mm**4
+        rel_tol: 0.001
+- id: G-1206-V4
+  title: Box 300 x 200 x 10 from four plates
+  kind: hand_calculation
+  source: A = 2 x 2000 + 2 x 2800 = 9600 mm². I_x = (200 x 300³ - 180 x 280³)/12 = 120.72e6 mm⁴.
+  inputs:
+    plates:
+    - width: 200 mm
+      height: 10 mm
+      x: 0 mm
+      y: 5 mm
+    - width: 200 mm
+      height: 10 mm
+      x: 0 mm
+      y: 295 mm
+    - width: 10 mm
+      height: 280 mm
+      x: -95 mm
+      y: 150 mm
+    - width: 10 mm
+      height: 280 mm
+      x: 95 mm
+      y: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      mass_per_length:
+        value: 75.36
+        unit: kg/m
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      moment_of_inertia_y:
+        value: 63920000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: 0.0
+        unit: mm**4
+        abs_tol: 1.0e-09
+      elastic_modulus_x_top:
+        value: 804800.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_x_bottom:
+        value: 804800.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_y:
+        value: 639200.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 112.138
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 81.5986
+        unit: mm
+        rel_tol: 1.0e-05
+      top_distance:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bottom_distance:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 9600
+        unit: mm**2
+        rel_tol: 1.0e-09
+      moment_of_inertia_x:
+        value: 120720000.0
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: G-1206-V5
+  title: 'I section entered with a full-depth web: plates overlap'
+  kind: hand_calculation
+  source: The 10 x 400 web overlaps each flange by 10 x 16 = 160 mm², 320 mm² in all, so A = 6400 + 4000 = 10,400
+    mm² instead of 10,080.
+  inputs:
+    plates:
+    - width: 200 mm
+      height: 16 mm
+      x: 0 mm
+      y: 8 mm
+    - width: 10 mm
+      height: 400 mm
+      x: 0 mm
+      y: 200 mm
+    - width: 200 mm
+      height: 16 mm
+      x: 0 mm
+      y: 392 mm
+  expect:
+    warnings:
+    - plates_overlap
+    results:
+      mass_per_length:
+        value: 81.64
+        unit: kg/m
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      moment_of_inertia_x:
+        value: 289399000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 21366700.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: 0.0
+        unit: mm**4
+        abs_tol: 1.0e-09
+      elastic_modulus_x_top:
+        value: 1447000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_x_bottom:
+        value: 1447000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_y:
+        value: 213667.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 166.814
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 45.3265
+        unit: mm
+        rel_tol: 1.0e-05
+      top_distance:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bottom_distance:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 10400
+        unit: mm**2
+        rel_tol: 1.0e-09
+- id: G-1206-B1
+  title: Single plate 100 x 20
+  kind: boundary
+  source: I_x = 100 x 20³/12 = 66,667 mm⁴; W_x = 100 x 20²/6 = 6667 mm³; i_x = 20/√12 = 5.774 mm.
+  inputs:
+    plates:
+    - width: 100 mm
+      height: 20 mm
+      x: 0 mm
+      y: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 2000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mass_per_length:
+        value: 15.7
+        unit: kg/m
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      centroid_x:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      moment_of_inertia_y:
+        value: 1666670.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: 0.0
+        unit: mm**4
+        abs_tol: 1.0e-09
+      elastic_modulus_x_bottom:
+        value: 6666.67
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_y:
+        value: 33333.3
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 28.8675
+        unit: mm
+        rel_tol: 1.0e-05
+      top_distance:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bottom_distance:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 66666.7
+        unit: mm**4
+        rel_tol: 1.0e-05
+      elastic_modulus_x_top:
+        value: 6666.67
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 5.774
+        unit: mm
+        rel_tol: 0.001
+- id: G-1206-R1
+  title: Plate with zero width
+  kind: reject
+  inputs:
+    plates:
+    - width: 0 mm
+      height: 16 mm
+      x: 0 mm
+      y: 8 mm
+    - width: 10 mm
+      height: 368 mm
+      x: 0 mm
+      y: 200 mm
+  expect_error: out_of_scope
+- id: G-1206-R2
+  title: Thirty-one plates
+  kind: reject
+  inputs:
+    plates:
+    - width: 10 mm
+      height: 10 mm
+      x: 0 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 20 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 40 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 60 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 80 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 100 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 120 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 140 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 160 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 180 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 200 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 220 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 240 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 260 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 280 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 300 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 320 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 340 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 360 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 380 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 400 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 420 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 440 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 460 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 480 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 500 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 520 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 540 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 560 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 580 mm
+      y: 0 mm
+    - width: 10 mm
+      height: 10 mm
+      x: 600 mm
+      y: 0 mm
+  expect_error: out_of_scope

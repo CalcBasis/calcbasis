@@ -986,3 +986,60 @@ def test_influence_lines_reciprocity_portal_mechanisms_and_single_angle_branches
     assert local_buckling_stress_factor(0.91 * root + 1e-9, 200000.0, 345.0)[0] == pytest.approx(
         2.43 - 1.72 * 0.91, abs=1e-2
     )
+
+
+def test_section_properties_from_plates_and_polygons_agree_with_closed_forms():
+    from calcbasis_mechanical.steel.g1201_i_section_properties import properties
+    from calcbasis_mechanical.steel.g1206_built_up_section_properties import elastic_properties, overlap_area
+    from calcbasis_mechanical.steel.g1207_polygon_section_properties import polygon_properties
+    from calcbasis_mechanical.steel.g1208_plastic_modulus_plates import plastic_properties
+    from calcbasis_mechanical.steel.g1214_principal_axes import principal
+
+    for h, b, tf, tw in ((400.0, 200.0, 16.0, 10.0), (900.0, 350.0, 30.0, 14.0), (150.0, 150.0, 10.0, 7.0)):
+        plates = [(b, tf, 0.0, tf / 2.0), (tw, h - 2.0 * tf, 0.0, h / 2.0), (b, tf, 0.0, h - tf / 2.0)]
+        closed = properties(h, b, tf, tw)
+        elastic, plastic = elastic_properties(plates), plastic_properties(plates)
+        assert elastic["ix"] == pytest.approx(closed["moment_of_inertia_x"])
+        assert elastic["iy"] == pytest.approx(closed["moment_of_inertia_y"])
+        assert plastic["zx"] == pytest.approx(closed["plastic_modulus_x"])
+        assert plastic["zy"] == pytest.approx(closed["plastic_modulus_y"])
+        assert overlap_area(plates) == 0.0
+        # the same I section as a 12-corner outline
+        outline = [
+            (-b / 2, 0.0),
+            (b / 2, 0.0),
+            (b / 2, tf),
+            (tw / 2, tf),
+            (tw / 2, h - tf),
+            (b / 2, h - tf),
+            (b / 2, h),
+            (-b / 2, h),
+            (-b / 2, h - tf),
+            (-tw / 2, h - tf),
+            (-tw / 2, tf),
+            (-b / 2, tf),
+        ]
+        poly = polygon_properties(outline)
+        assert poly["area"] == pytest.approx(closed["area"])
+        assert poly["ix"] == pytest.approx(closed["moment_of_inertia_x"])
+        assert poly["iy"] == pytest.approx(closed["moment_of_inertia_y"])
+        assert poly["ixy"] == pytest.approx(0.0, abs=1e-6 * closed["moment_of_inertia_y"])
+    # moving the datum changes nothing but the centroid coordinates
+    angle = [(100.0, 10.0, 50.0, 5.0), (10.0, 90.0, 5.0, 55.0)]
+    moved = [(w, h, x + 37.0, y - 12.0) for w, h, x, y in angle]
+    first, second = elastic_properties(angle), elastic_properties(moved)
+    for key in ("ix", "iy", "ixy", "area"):
+        assert first[key] == pytest.approx(second[key])
+    # rotating the axes by the principal angle removes the product of inertia and keeps the trace
+    ix, iy, ixy = first["ix"] * 1.3, first["iy"], first["ixy"]
+    major, minor, degrees = principal(ix, iy, ixy)
+    assert major + minor == pytest.approx(ix + iy)
+    assert major * minor == pytest.approx(ix * iy - ixy**2)
+    alpha = math.radians(degrees)
+    rotated = (ix - iy) / 2.0 * math.sin(2.0 * alpha) + ixy * math.cos(2.0 * alpha)
+    assert rotated == pytest.approx(0.0, abs=1e-9 * major)
+    assert (ix + iy) / 2.0 + (ix - iy) / 2.0 * math.cos(2.0 * alpha) - ixy * math.sin(2.0 * alpha) == pytest.approx(
+        major
+    )
+    solid = _run("G-1209", shape="solid_circle", yield_strength="235 MPa", diameter="80 mm")
+    assert solid["shape_factor"] == pytest.approx(16.0 / (3.0 * math.pi))
