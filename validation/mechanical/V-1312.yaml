@@ -1,0 +1,186 @@
+calculation: mechanical/V-1312
+cases:
+  - id: V-1312-V1
+    title: Shell-like part burst at 16 MPa, specimens tested, design at elevated temperature
+    kind: hand_calculation
+    source: >-
+      p'' = 16 x 490 x 0.85/(4 x 545) = 3.05688 MPa. Corrosion allowance 1.5 mm on 10 mm, exponent 1: factor 0.85, p' = 2.59835 MPa. Allowable stress 150 MPa at design temperature over 181 MPa at test temperature: p_max = 2.15333 MPa.
+    inputs:
+      burst_pressure: {value: 16, unit: MPa}
+      joint_efficiency: 0.85
+      tensile_strength_minimum: {value: 490, unit: MPa}
+      specimen_tensile_strength: {value: 545, unit: MPa}
+      minimum_thickness: {value: 10, unit: mm}
+      corrosion_allowance: {value: 1.5, unit: mm}
+      stress_type: membrane
+      allowable_stress_design: {value: 150, unit: MPa}
+      allowable_stress_test: {value: 181, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        maximum_allowable_pressure: {value: 2.153327589, unit: MPa, rel_tol: 1.0e-6}
+        test_temperature_pressure: {value: 3.056880734, unit: MPa, rel_tol: 1.0e-6}
+        corroded_pressure: {value: 2.598348624, unit: MPa, rel_tol: 1.0e-6}
+        strength_ratio: {value: 0.8990825688, unit: "1", rel_tol: 1.0e-6}
+        thickness_factor: {value: 0.85, unit: "1", rel_tol: 1.0e-6}
+        temperature_factor: {value: 0.8287292818, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1312-V2
+    title: Flat part without tested specimens, design at test temperature
+    kind: hand_calculation
+    source: >-
+      No specimens, so the upper strength limit 630 MPa is used: p'' = 16 x 490 x 0.85/(4 x 630) = 2.64444 MPa. Flat part, exponent 2: (8.5/10)^2 = 0.7225, p' = p_max = 1.91061 MPa.
+    inputs:
+      burst_pressure: {value: 16, unit: MPa}
+      joint_efficiency: 0.85
+      tensile_strength_minimum: {value: 490, unit: MPa}
+      tensile_strength_maximum: {value: 630, unit: MPa}
+      minimum_thickness: {value: 10, unit: mm}
+      corrosion_allowance: {value: 1.5, unit: mm}
+      stress_type: bending
+    expect:
+      warnings: [upper_strength_limit_used]
+      results:
+        maximum_allowable_pressure: {value: 1.910611111, unit: MPa, rel_tol: 1.0e-6}
+        test_temperature_pressure: {value: 2.644444444, unit: MPa, rel_tol: 1.0e-6}
+        corroded_pressure: {value: 1.910611111, unit: MPa, rel_tol: 1.0e-6}
+        strength_ratio: {value: 0.7777777778, unit: "1", rel_tol: 1.0e-6}
+        thickness_factor: {value: 0.7225, unit: "1", rel_tol: 1.0e-6}
+        temperature_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1312-V3
+    title: First case with an intended design pressure of 2.0 MPa
+    kind: hand_calculation
+    source: >-
+      p_max = 2.15333 MPa as in the first case; 2.0/p_max = 0.92880. Pressure test before the burst test at most 1.25 x 2.0 = 2.5 MPa. A burst or stop pressure of 16 x 0.92880 = 14.8607 MPa would just support 2.0 MPa.
+    inputs:
+      burst_pressure: {value: 16, unit: MPa}
+      joint_efficiency: 0.85
+      tensile_strength_minimum: {value: 490, unit: MPa}
+      specimen_tensile_strength: {value: 545, unit: MPa}
+      minimum_thickness: {value: 10, unit: mm}
+      corrosion_allowance: {value: 1.5, unit: mm}
+      stress_type: membrane
+      allowable_stress_design: {value: 150, unit: MPa}
+      allowable_stress_test: {value: 181, unit: MPa}
+      design_pressure: {value: 2.0, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        maximum_allowable_pressure: {value: 2.153327589, unit: MPa, rel_tol: 1.0e-6}
+        test_temperature_pressure: {value: 3.056880734, unit: MPa, rel_tol: 1.0e-6}
+        corroded_pressure: {value: 2.598348624, unit: MPa, rel_tol: 1.0e-6}
+        strength_ratio: {value: 0.8990825688, unit: "1", rel_tol: 1.0e-6}
+        thickness_factor: {value: 0.85, unit: "1", rel_tol: 1.0e-6}
+        temperature_factor: {value: 0.8287292818, unit: "1", rel_tol: 1.0e-6}
+        design_pressure_ratio: {value: 0.9287950474, unit: "1", rel_tol: 1.0e-6}
+        maximum_prior_test_pressure: {value: 2.5, unit: MPa, rel_tol: 1.0e-6}
+        required_burst_pressure: {value: 14.86072076, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1312-V4
+    title: First case with an intended design pressure the test does not support
+    kind: hand_calculation
+    source: >-
+      2.4 MPa against p_max = 2.15333 MPa: ratio 1.11455, above 1.
+    inputs:
+      burst_pressure: {value: 16, unit: MPa}
+      joint_efficiency: 0.85
+      tensile_strength_minimum: {value: 490, unit: MPa}
+      specimen_tensile_strength: {value: 545, unit: MPa}
+      minimum_thickness: {value: 10, unit: mm}
+      corrosion_allowance: {value: 1.5, unit: mm}
+      stress_type: membrane
+      allowable_stress_design: {value: 150, unit: MPa}
+      allowable_stress_test: {value: 181, unit: MPa}
+      design_pressure: {value: 2.4, unit: MPa}
+    expect:
+      warnings: [design_pressure_above_proof]
+      results:
+        maximum_allowable_pressure: {value: 2.153327589, unit: MPa, rel_tol: 1.0e-6}
+        test_temperature_pressure: {value: 3.056880734, unit: MPa, rel_tol: 1.0e-6}
+        corroded_pressure: {value: 2.598348624, unit: MPa, rel_tol: 1.0e-6}
+        strength_ratio: {value: 0.8990825688, unit: "1", rel_tol: 1.0e-6}
+        thickness_factor: {value: 0.85, unit: "1", rel_tol: 1.0e-6}
+        temperature_factor: {value: 0.8287292818, unit: "1", rel_tol: 1.0e-6}
+        design_pressure_ratio: {value: 1.114554057, unit: "1", rel_tol: 1.0e-6}
+        maximum_prior_test_pressure: {value: 3.0, unit: MPa, rel_tol: 1.0e-6}
+        required_burst_pressure: {value: 17.83286491, unit: MPa, rel_tol: 1.0e-6}
+  - id: V-1312-V5
+    title: Specimens weaker than the minimum of the material standard
+    kind: hand_calculation
+    source: >-
+      Mean specimen strength 470 MPa below the minimum 490 MPa: ratio 490/470 = 1.04255, p'' = 3.54468 MPa; a warning says the material does not meet its standard.
+    inputs:
+      burst_pressure: {value: 16, unit: MPa}
+      joint_efficiency: 0.85
+      tensile_strength_minimum: {value: 490, unit: MPa}
+      specimen_tensile_strength: {value: 470, unit: MPa}
+      minimum_thickness: {value: 10, unit: mm}
+      corrosion_allowance: {value: 1.5, unit: mm}
+      stress_type: membrane
+      allowable_stress_design: {value: 150, unit: MPa}
+      allowable_stress_test: {value: 181, unit: MPa}
+    expect:
+      warnings: [specimen_strength_below_minimum]
+      results:
+        maximum_allowable_pressure: {value: 2.496943693, unit: MPa, rel_tol: 1.0e-6}
+        test_temperature_pressure: {value: 3.544680851, unit: MPa, rel_tol: 1.0e-6}
+        corroded_pressure: {value: 3.012978723, unit: MPa, rel_tol: 1.0e-6}
+        strength_ratio: {value: 1.042553191, unit: "1", rel_tol: 1.0e-6}
+        thickness_factor: {value: 0.85, unit: "1", rel_tol: 1.0e-6}
+        temperature_factor: {value: 0.8287292818, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1312-B1
+    title: No corrosion allowance
+    kind: boundary
+    source: >-
+      C2 = 0: the thickness factor is exactly 1 and p' = p'' = 2.64444 MPa.
+    inputs:
+      burst_pressure: {value: 16, unit: MPa}
+      joint_efficiency: 0.85
+      tensile_strength_minimum: {value: 490, unit: MPa}
+      tensile_strength_maximum: {value: 630, unit: MPa}
+      minimum_thickness: {value: 10, unit: mm}
+      corrosion_allowance: {value: 0, unit: mm}
+      stress_type: bending
+    expect:
+      warnings: [upper_strength_limit_used]
+      results:
+        maximum_allowable_pressure: {value: 2.644444444, unit: MPa, rel_tol: 1.0e-6}
+        test_temperature_pressure: {value: 2.644444444, unit: MPa, rel_tol: 1.0e-6}
+        corroded_pressure: {value: 2.644444444, unit: MPa, rel_tol: 1.0e-6}
+        strength_ratio: {value: 0.7777777778, unit: "1", rel_tol: 1.0e-6}
+        thickness_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-6}
+        temperature_factor: {value: 1.0, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1312-B2
+    title: Specimen strength equal to the minimum of the standard
+    kind: boundary
+    source: >-
+      R_mave = R_m = 490 MPa: strength ratio exactly 1, p'' = 16 x 0.85/4 = 3.40000 MPa.
+    inputs:
+      burst_pressure: {value: 16, unit: MPa}
+      joint_efficiency: 0.85
+      tensile_strength_minimum: {value: 490, unit: MPa}
+      specimen_tensile_strength: {value: 490, unit: MPa}
+      minimum_thickness: {value: 10, unit: mm}
+      corrosion_allowance: {value: 1.5, unit: mm}
+      stress_type: membrane
+      allowable_stress_design: {value: 150, unit: MPa}
+      allowable_stress_test: {value: 181, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        maximum_allowable_pressure: {value: 2.395027624, unit: MPa, rel_tol: 1.0e-6}
+        test_temperature_pressure: {value: 3.4, unit: MPa, rel_tol: 1.0e-6}
+        corroded_pressure: {value: 2.89, unit: MPa, rel_tol: 1.0e-6}
+        strength_ratio: {value: 1.0, unit: "1", rel_tol: 1.0e-6}
+        thickness_factor: {value: 0.85, unit: "1", rel_tol: 1.0e-6}
+        temperature_factor: {value: 0.8287292818, unit: "1", rel_tol: 1.0e-6}
+  - id: V-1312-R1
+    title: Corrosion allowance not below the thickness is refused
+    kind: reject
+    inputs:
+      burst_pressure: {value: 16, unit: MPa}
+      joint_efficiency: 0.85
+      tensile_strength_minimum: {value: 490, unit: MPa}
+      tensile_strength_maximum: {value: 630, unit: MPa}
+      minimum_thickness: {value: 10, unit: mm}
+      corrosion_allowance: {value: 10, unit: mm}
+      stress_type: bending
+    expect_error: out_of_scope

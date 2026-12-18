@@ -37,6 +37,7 @@ from . import (  # noqa: F401
     v1309_component_mawp,
     v1310_component_map,
     v1311_vessel_mawp_summary,
+    v1312_gb_proof_burst_test,
     v1313_overpressure_limits,
     v1314_remaining_life,
     v2001_membrane_stress,

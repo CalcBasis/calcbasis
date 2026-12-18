@@ -233,6 +233,7 @@ def test_published_slugs_never_change():
         "mechanical/V-1307": "v-1307-test-stress-check",
         "mechanical/V-1308": "v-1308-leak-test-pressure",
         "mechanical/V-1311": "v-1311-vessel-mawp-summary",
+        "mechanical/V-1312": "v-1312-gb-proof-burst-test",
         "mechanical/V-1313": "v-1313-overpressure-set-limits",
         "mechanical/V-1314": "v-1314-corrosion-remaining-life",
         "mechanical/V-2005": "v-2005-division-2-shells",
