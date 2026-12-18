@@ -360,6 +360,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/V-1309",
         "mechanical/V-1310",
         "mechanical/V-1311",
+        "mechanical/V-1312",
         "mechanical/V-1313",
         "mechanical/V-1314",
         "mechanical/V-2001",

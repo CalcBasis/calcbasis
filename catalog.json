@@ -154,7 +154,7 @@
     }
   },
   "counts": {
-    "available": 537,
+    "available": 538,
     "hosted": 60,
     "planned": 0
   },
@@ -53739,7 +53739,7 @@
             "reason": "discharge straight to atmosphere at sea level; a vent or flare header raises it",
             "unit": "kPa"
           },
-          "symbol_latex": "p_{b}"
+          "symbol_latex": "p_b"
         },
         {
           "name": "temperature",
@@ -73141,7 +73141,7 @@
             "reason": "discharge to atmosphere at sea level with a short outlet",
             "unit": "kPa"
           },
-          "symbol_latex": "p_{b}"
+          "symbol_latex": "p_b"
         },
         {
           "name": "heat_capacity_ratio",
@@ -76260,7 +76260,7 @@
             "hard_min_exclusive": true,
             "unit": "kPa"
           },
-          "symbol_latex": "p_{b}"
+          "symbol_latex": "p_b"
         }
       ],
       "outputs": [
@@ -85136,6 +85136,316 @@
       "featured_case": "V-1311-V1"
     },
     {
+      "id": "mechanical/V-1312",
+      "name": "Design pressure from a proof burst test (GB/T 150.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Maximum allowable working pressure of a pressure vessel or pressure part that cannot be calculated, from the pressure reached in a proof burst test, to GB/T 150.1-2024 annex C: a factor of 4 on the burst pressure, corrected for the strength of the tested material, the weld joint efficiency, the corrosion allowance and the design temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "burst_pressure",
+          "description": "Pressure at which the test vessel burst, or the pressure at which the test was stopped.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Weld joint efficiency of the part. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "tensile_strength_minimum",
+          "description": "Lower limit of the tensile strength in the material standard.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_m"
+        },
+        {
+          "name": "specimen_tensile_strength",
+          "description": "Mean room-temperature tensile strength of three specimens machined from the material of the test vessel. Give this or tensile_strength_maximum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_mave",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{mave}"
+        },
+        {
+          "name": "tensile_strength_maximum",
+          "description": "Upper limit of the tensile strength in the material standard, used when no specimens were tested.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_mh",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{mh}"
+        },
+        {
+          "name": "minimum_thickness",
+          "description": "Material thickness at the weakest place of the tested part.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_min",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{min}"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance of the vessel to be built; 0 when there is none. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "C_2"
+        },
+        {
+          "name": "stress_type",
+          "description": "membrane: cylinders, spheres, cones with a half apex angle up to 60° and parts whose bending stress is at most 2/3 of the total stress (exponent 1). bending: flat or nearly flat parts such as flat covers and flanges, cones above 60° and parts with more bending (exponent 2). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "membrane",
+            "bending"
+          ]
+        },
+        {
+          "name": "allowable_stress_design",
+          "description": "Allowable stress of the material at the design temperature. Give it with allowable_stress_test.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "allowable_stress_test",
+          "description": "Allowable stress of the material at the test temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]^T",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^T"
+        },
+        {
+          "name": "design_pressure",
+          "description": "Intended design pressure (optional): compared with the result, and gives the highest pressure test allowed before the burst test.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "maximum_allowable_pressure",
+          "description": "Maximum allowable working pressure at the design temperature.",
+          "unit": "MPa",
+          "symbol": "p_max",
+          "symbol_latex": "p_{max}"
+        },
+        {
+          "name": "design_pressure_ratio",
+          "description": "Intended design pressure over p_max; 1 or less passes.",
+          "unit": "1",
+          "symbol": "p/p_max",
+          "symbol_latex": "p/p_{max}"
+        },
+        {
+          "name": "test_temperature_pressure",
+          "description": "Maximum allowable working pressure at the test temperature, new.",
+          "unit": "MPa",
+          "symbol": "p''",
+          "symbol_latex": "p''"
+        },
+        {
+          "name": "corroded_pressure",
+          "description": "The same with the corrosion allowance taken off.",
+          "unit": "MPa",
+          "symbol": "p'",
+          "symbol_latex": "p'"
+        },
+        {
+          "name": "required_burst_pressure",
+          "description": "Burst or stop pressure that would just support the intended design pressure.",
+          "unit": "MPa",
+          "symbol": "p_b,req",
+          "symbol_latex": "p_{b,req}"
+        },
+        {
+          "name": "maximum_prior_test_pressure",
+          "description": "Highest pressure test of the test vessel before the burst test.",
+          "unit": "MPa",
+          "symbol": "p_T,max",
+          "symbol_latex": "p_{T,max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "strength_ratio",
+          "description": "Minimum tensile strength over the strength used for the test vessel.",
+          "unit": "1",
+          "symbol": "k_R",
+          "symbol_latex": "k_R"
+        },
+        {
+          "name": "thickness_factor",
+          "description": "Reduction for the corrosion allowance.",
+          "unit": "1",
+          "symbol": "k_C",
+          "symbol_latex": "k_C"
+        },
+        {
+          "name": "temperature_factor",
+          "description": "Allowable stress at design temperature over that at test temperature.",
+          "unit": "1",
+          "symbol": "k_t",
+          "symbol_latex": "k_t"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p'' = p_b·R_m·φ/(4·R_mave)   (specimens tested);   p'' = p_b·R_m·φ/(4·R_mh)   (otherwise)",
+          "latex": "p'' = \\dfrac{p_b\\,R_m\\,\\varphi}{4\\,R_{mave}}\\ \\text{(specimens tested)};\\quad p'' = \\dfrac{p_b\\,R_m\\,\\varphi}{4\\,R_{mh}}\\ \\text{(otherwise)}"
+        },
+        {
+          "text": "p' = p''·[(t_min − C_2)/t_min]^n,   n = 1 (membrane) or 2 (bending)",
+          "latex": "p' = p''\\left(\\dfrac{t_{min} - C_2}{t_{min}}\\right)^n;\\quad n = 1\\ \\text{(membrane)},\\ 2\\ \\text{(bending)}"
+        },
+        {
+          "text": "p_max = p'·[σ]^t/[σ]^T",
+          "latex": "p_{max} = p'\\,\\dfrac{[\\sigma]^t}{[\\sigma]^T}"
+        },
+        {
+          "text": "p_T,max = 1.25·p",
+          "latex": "p_{T,max} = 1.25\\,p"
+        }
+      ],
+      "assumptions": [
+        "The vessel to be built has the same design, shape, material standard, grade and heat treatment, nominal thickness and dimensions as the test vessel, as the annex requires.",
+        "Without the two allowable stresses the design temperature is taken as the test temperature."
+      ],
+      "limitations": [
+        "Only for vessels and parts whose thickness cannot be calculated by GB/T 150.3; parts that can be calculated are not to be designed this way.",
+        "Not for vessels holding extremely or highly toxic media.",
+        "The test procedure itself (medium, pressure steps, holding times, witnessing, the test report) is in the annex and is not checked here.",
+        "When only some parts of a vessel are proof tested, the design pressure of the vessel follows from all its parts."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.1-2024, Pressure vessels, Part 1: General requirements, annex C",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: clauses C.4.1 and C.4.2 with formulas (C.1) to (C.4), the shape exponent of C.4.1 b), and the limits of C.1.5 and C.3.2. The verification cases are separate arithmetic on these formulas; no published worked example was found to compare with. ASME VIII-1 UG-101, which has comparable proof-test rules, was not read and is not covered. The standard's text is not reproduced here."
+        }
+      ],
+      "related": [
+        "mechanical/V-1305",
+        "mechanical/V-1309",
+        "mechanical/V-1311"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/V-1312.yaml"
+      },
+      "name_zh": "验证性爆破试验确定设计压力（GB/T 150.1-2024 附录 C）",
+      "keywords": [
+        "proof test",
+        "burst test",
+        "proof burst test",
+        "maximum allowable working pressure",
+        "GB/T 150.1 annex C",
+        "验证性爆破试验",
+        "爆破试验",
+        "验证性试验",
+        "最高允许工作压力",
+        "设计压力确定"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1312-gb-proof-burst-test",
+      "guidance": "Use this when a vessel or pressure part cannot be calculated by the design rules and a proof burst test to GB/T 150.1 annex C is made instead: from the burst or stop pressure it gives the maximum allowable working pressure, corrected for material strength, joint efficiency, corrosion allowance and design temperature.",
+      "updated": "2026-12-18T12:48:10+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "V-1312-V1"
+    },
+    {
       "id": "mechanical/V-1313",
       "name": "Overpressure limits and relief device set pressures",
       "version": "1.0.0",
@@ -93915,7 +94225,7 @@
           "description": "Faupel burst pressure.",
           "unit": "MPa",
           "symbol": "p_b",
-          "symbol_latex": "p_{b}"
+          "symbol_latex": "p_b"
         },
         {
           "name": "burst_pressure_svensson",
@@ -127289,7 +127599,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9604-jacket-side-coefficient",
       "guidance": "Use this for the heating or cooling side of a jacketed vessel with a plain annular jacket: it gives the film coefficient of the liquid in the jacket from the flow, the jacket gap and the inlet nozzle, ready to combine with the inside coefficient into an overall coefficient.",
-      "updated": "2026-12-18T12:41:17+00:00",
+      "updated": "2026-12-18T12:46:11+00:00",
       "changes": [
         {
           "version": "1.0.0",

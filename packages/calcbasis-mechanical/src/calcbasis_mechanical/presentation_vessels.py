@@ -803,6 +803,17 @@ VESSEL_SYMBOLS = {
     "d_g": r"d_g",
     "v_S": r"v_S",
     "v_A": r"v_A",
+    "p_b": r"p_b",
+    "R_mave": r"R_{mave}",
+    "R_mh": r"R_{mh}",
+    "[σ]^T": r"[\sigma]^T",
+    "p''": r"p''",
+    "p'": r"p'",
+    "p_b,req": r"p_{b,req}",
+    "k_R": r"k_R",
+    "k_C": r"k_C",
+    "k_t": r"k_t",
+    "p/p_max": r"p/p_{max}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1214,6 +1225,24 @@ VESSELS = {
         ),
         "formulas_latex": [
             r"MAWP = \min_i\left(MAWP_i - p_{h,i}\right)",
+        ],
+    },
+    "mechanical/V-1312": {
+        "group": "vessel-basics",
+        "slug": "v-1312-gb-proof-burst-test",
+        "guidance": (
+            "Use this when a vessel or pressure part cannot be calculated by the design rules and a proof "
+            "burst test to GB/T 150.1 annex C is made instead: from the burst or stop pressure it gives the "
+            "maximum allowable working pressure, corrected for material strength, joint efficiency, corrosion "
+            "allowance and design temperature."
+        ),
+        "formulas_latex": [
+            r"p'' = \dfrac{p_b\,R_m\,\varphi}{4\,R_{mave}}\ \text{(specimens tested)};\quad p'' = "
+            r"\dfrac{p_b\,R_m\,\varphi}{4\,R_{mh}}\ \text{(otherwise)}",
+            r"p' = p''\left(\dfrac{t_{min} - C_2}{t_{min}}\right)^n;\quad n = 1\ \text{(membrane)},\ 2\ "
+            r"\text{(bending)}",
+            r"p_{max} = p'\,\dfrac{[\sigma]^t}{[\sigma]^T}",
+            r"p_{T,max} = 1.25\,p",
         ],
     },
     "mechanical/V-1313": {
