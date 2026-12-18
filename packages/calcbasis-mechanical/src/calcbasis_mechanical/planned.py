@@ -807,6 +807,18 @@ _PLANNED = (
         keywords=('Casale seal', 'wedge gasket closure', 'press ring', 'threaded sleeve', 'interrupted sawtooth thread', 'buttress thread closure', 'high pressure closure', 'GB/T 150.3 annex C', '卡扎里密封', '压环', '螺纹套筒', '锯齿形螺纹', '高压密封'),
         related=('mechanical/V-2607', 'mechanical/V-2607-wood'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-2405',
+        name='Unreinforced vessel of non-circular cross-section (GB/T 150.3 annex A)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Membrane and bending stresses under internal pressure in an unreinforced vessel of rectangular (equal or unequal long plates), rounded-rectangular, obround or elliptical cross-section to GB/T 150.3-2024 annex A.4, checked against the limits of clause A.3.'
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex A (vessels of non-circular cross-section), clauses A.3 and A.4 with tables A.1 and A.2',),
+        keywords=('non-circular vessel', 'rectangular vessel', 'obround vessel', 'elliptical vessel', 'rounded rectangular cross-section', 'header box', 'GB/T 150.3 annex A', '非圆形截面容器', '矩形截面容器', '长圆形截面容器', '椭圆形截面容器', '矩形容器'),
+        related=('mechanical/V-2406', 'mechanical/V-2407'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

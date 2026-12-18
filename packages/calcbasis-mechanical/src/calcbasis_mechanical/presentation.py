@@ -2243,6 +2243,13 @@ PIPING = {
             "Use this for a high-pressure closure with a Casale seal designed to GB/T 150.3 annex C: it gives the axial loads and checks the press ring, the cover and its interrupted thread, the vessel end and the threaded sleeve, each when its dimensions are given. It is part of the hosted service."
         ),
     },
+    "mechanical/V-2405": {
+        "group": "vessel-shells",
+        "slug": "v-2405-gb-noncircular-vessel",
+        "guidance": (
+            "Use this to check an unreinforced rectangular, rounded-rectangular, obround or elliptical vessel or header box under internal pressure to GB/T 150.3 annex A: it gives the membrane and total stresses at the annex's points and compares them with the limits. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",

@@ -16398,6 +16398,549 @@
       ]
     },
     {
+      "id": "mechanical/V-2405",
+      "name": "Unreinforced vessel of non-circular cross-section (GB/T 150.3 annex A)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Membrane and bending stresses under internal pressure in an unreinforced vessel of rectangular (equal or unequal long plates), rounded-rectangular, obround or elliptical cross-section to GB/T 150.3-2024 annex A.4, checked against the limits of clause A.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "Cross-section: rectangular (opposite plates equal), rectangular_unequal (the two long plates differ), rounded_rectangular, obround or elliptical. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rectangular",
+            "rectangular_unequal",
+            "rounded_rectangular",
+            "obround",
+            "elliptical"
+          ]
+        },
+        {
+          "name": "design_pressure",
+          "description": "Calculation pressure (internal).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress of the material at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Welded joint efficiency, applied to both limits. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "thickness_1",
+          "description": "Effective thickness δ_1: short side plates (rectangular), the whole wall (rounded rectangular), the semicircular parts (obround), the small arcs (elliptical).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{1}"
+        },
+        {
+          "name": "thickness_2",
+          "description": "Effective thickness δ_2: long side plates (rectangular; the thinner one if unequal), the flat plates (obround), the large arcs (elliptical). Not used for the rounded rectangle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{2}"
+        },
+        {
+          "name": "thickness_22",
+          "description": "Rectangular with unequal long plates: the thicker long plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_22",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{22}"
+        },
+        {
+          "name": "short_side",
+          "description": "Rectangular: inside length of the short side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "long_side",
+          "description": "Rectangular: inside length of the long side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "vessel_length",
+          "description": "Rectangular: axial length of the vessel, to take the stiffening of the ends into account when it is below twice a side. Leave out to take no reduction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{1}"
+        },
+        {
+          "name": "straight_half_length",
+          "description": "Rounded rectangular and obround: half length of the long straight side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "short_half_length",
+          "description": "Rounded rectangular: half length of the short straight side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{1}"
+        },
+        {
+          "name": "corner_radius",
+          "description": "Rounded rectangular: corner radius, at least 3 times the thickness. Obround: inside radius of the semicircular parts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "semi_major_axis",
+          "description": "Elliptical: semi-major axis of the mid-surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "semi_minor_axis",
+          "description": "Elliptical: semi-minor axis of the mid-surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "membrane_stress_ratio",
+          "description": "Largest membrane stress over [σ]^t·φ.",
+          "unit": "1",
+          "symbol": "η_m",
+          "symbol_latex": "η_{m}"
+        },
+        {
+          "name": "total_stress_ratio",
+          "description": "Largest total stress over 1.5·[σ]^t·φ.",
+          "unit": "1",
+          "symbol": "η_T",
+          "symbol_latex": "\\eta_T"
+        },
+        {
+          "name": "membrane_stress",
+          "description": "Largest membrane stress.",
+          "unit": "MPa",
+          "symbol": "σ_m",
+          "symbol_latex": "\\sigma_{m}"
+        },
+        {
+          "name": "total_stress",
+          "description": "Largest total stress of the listed points.",
+          "unit": "MPa",
+          "symbol": "σ_T",
+          "symbol_latex": "\\sigma_{T}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "total_stress_n",
+          "description": "Rectangular, middle N of the short side: membrane plus bending stress, larger of the two surfaces.",
+          "unit": "MPa",
+          "symbol": "σ_T^N",
+          "symbol_latex": "\\sigma_T^N"
+        },
+        {
+          "name": "total_stress_q_short",
+          "description": "Rectangular, corner Q on the short side: membrane plus bending stress, larger of the two surfaces.",
+          "unit": "MPa",
+          "symbol": "σ_T^Q(1)",
+          "symbol_latex": "\\sigma_{T(1)}^Q"
+        },
+        {
+          "name": "total_stress_m",
+          "description": "Rectangular, middle M of the long side (the thicker one if unequal): membrane plus bending stress, larger of the two surfaces.",
+          "unit": "MPa",
+          "symbol": "σ_T^M",
+          "symbol_latex": "\\sigma_T^M"
+        },
+        {
+          "name": "total_stress_q_long",
+          "description": "Rectangular, corner Q on the long side: membrane plus bending stress, larger of the two surfaces.",
+          "unit": "MPa",
+          "symbol": "σ_T^Q(2)",
+          "symbol_latex": "\\sigma_{T(2)}^Q"
+        },
+        {
+          "name": "total_stress_q1_short",
+          "description": "Unequal rectangular, corner Q_1 on the short side: membrane plus bending stress, larger of the two surfaces.",
+          "unit": "MPa",
+          "symbol": "σ_T^Q1(1)",
+          "symbol_latex": "\\sigma_{T(1)}^{Q_1}"
+        },
+        {
+          "name": "total_stress_m1",
+          "description": "Unequal rectangular, middle M_1 of the thinner long side: membrane plus bending stress, larger of the two surfaces.",
+          "unit": "MPa",
+          "symbol": "σ_T^M1",
+          "symbol_latex": "\\sigma_T^{M_1}"
+        },
+        {
+          "name": "total_stress_q1_long",
+          "description": "Unequal rectangular, corner Q_1 on the thinner long side: membrane plus bending stress, larger of the two surfaces.",
+          "unit": "MPa",
+          "symbol": "σ_T^Q1(2)",
+          "symbol_latex": "\\sigma_{T(2)}^{Q_1}"
+        },
+        {
+          "name": "total_stress_a",
+          "description": "Point A (middle of the long straight side; end of the major axis): membrane plus bending stress, larger of the two surfaces.",
+          "unit": "MPa",
+          "symbol": "σ_T^A",
+          "symbol_latex": "\\sigma_T^A"
+        },
+        {
+          "name": "total_stress_b",
+          "description": "Point B (end of the long straight side; end of the minor axis): membrane plus bending stress, larger of the two surfaces.",
+          "unit": "MPa",
+          "symbol": "σ_T^B",
+          "symbol_latex": "\\sigma_T^B"
+        },
+        {
+          "name": "total_stress_b_arc",
+          "description": "Obround, point B on the semicircular part: membrane plus bending stress, larger of the two surfaces.",
+          "unit": "MPa",
+          "symbol": "σ_T^B(1)",
+          "symbol_latex": "\\sigma_{T(1)}^B"
+        },
+        {
+          "name": "total_stress_c",
+          "description": "Point C (end of the short straight side; crown; arc junction, small arc): membrane plus bending stress, larger of the two surfaces.",
+          "unit": "MPa",
+          "symbol": "σ_T^C",
+          "symbol_latex": "\\sigma_T^C"
+        },
+        {
+          "name": "total_stress_c_large",
+          "description": "Elliptical, arc junction C on the large arc: membrane plus bending stress, larger of the two surfaces.",
+          "unit": "MPa",
+          "symbol": "σ_T^C(2)",
+          "symbol_latex": "\\sigma_{T(2)}^C"
+        },
+        {
+          "name": "total_stress_d",
+          "description": "Rounded rectangular, middle D of the short side: membrane plus bending stress, larger of the two surfaces.",
+          "unit": "MPa",
+          "symbol": "σ_T^D",
+          "symbol_latex": "\\sigma_T^D"
+        },
+        {
+          "name": "total_stress_corner",
+          "description": "Rounded rectangular, corner at its largest bending moment: membrane plus bending stress, larger of the two surfaces.",
+          "unit": "MPa",
+          "symbol": "σ_T^r",
+          "symbol_latex": "\\sigma_T^r"
+        },
+        {
+          "name": "large_arc_radius",
+          "description": "Elliptical: mid-surface radius of the large arcs.",
+          "unit": "mm",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "small_arc_radius",
+          "description": "Elliptical: mid-surface radius of the small arcs.",
+          "unit": "mm",
+          "symbol": "r_s",
+          "symbol_latex": "r_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Limits: σ_m ≤ [σ]^t·φ;   σ_T = σ_m + σ_b ≤ 1.5·[σ]^t·φ;   σ_b = M·c/I with I = δ³/12 and c = ±δ/2",
+          "latex": "\\sigma_m \\le [\\sigma]^t\\phi; \\quad \\sigma_T = \\sigma_m + \\sigma_b \\le 1.5[\\sigma]^t\\phi; \\quad \\sigma_b = \\frac{Mc}{I},\\ I = \\frac{\\delta^3}{12},\\ c = \\pm\\frac{\\delta}{2}"
+        },
+        {
+          "text": "Rectangular: α = H/h;   K = (I_2/I_1)·α;   M_Q = p_c·h²/12·(1 + α²·K)/(1 + K);   M_N = M_Q − p_c·H²/8;   M_M = M_Q − p_c·h²/8;   σ_m = p_c·h/(2·δ_1) (short side), p_c·H/(2·δ_2) (long side)",
+          "latex": "\\alpha = \\frac{H}{h}; \\quad K = \\frac{I_2}{I_1}\\alpha; \\quad M_Q = \\frac{p_c h^2}{12}\\cdot\\frac{1 + \\alpha^2 K}{1 + K}; \\quad M_N = M_Q - \\frac{p_c H^2}{8}; \\quad M_M = M_Q - \\frac{p_c h^2}{8}; \\quad \\sigma_m = \\frac{p_c h}{2\\delta_1},\\ \\frac{p_c H}{2\\delta_2}"
+        },
+        {
+          "text": "Unequal long plates: k_1 = I_22/I_2;   k_2 = (I_22/I_1)·α;   K_1 = 2·k_2 + 3;   K_2 = 3·k_1 + 2·k_2;   N = K_1·K_2 − k_2²;   M_Q = p_c·h²/(4·N)·[(K_2 − k_1·k_2) + α²·k_2·(K_2 − k_2)];   M_Q1 = p_c·h²/(4·N)·[(K_1·k_1 − k_2) + α²·k_2·(K_1 − k_2)];   M_M = M_Q − p_c·h²/8;   M_M1 = M_Q1 − p_c·h²/8",
+          "latex": "k_1 = \\frac{I_{22}}{I_2}; \\quad k_2 = \\frac{I_{22}}{I_1}\\alpha; \\quad K_1 = 2k_2 + 3; \\quad K_2 = 3k_1 + 2k_2; \\quad N = K_1 K_2 - k_2^2; \\quad M_Q = \\frac{p_c h^2}{4N}\\left[(K_2 - k_1 k_2) + \\alpha^2 k_2 (K_2 - k_2)\\right]; \\quad M_{Q1} = \\frac{p_c h^2}{4N}\\left[(K_1 k_1 - k_2) + \\alpha^2 k_2 (K_1 - k_2)\\right]; \\quad M_M = M_Q - \\frac{p_c h^2}{8}; \\quad M_{M1} = M_{Q1} - \\frac{p_c h^2}{8}"
+        },
+        {
+          "text": "Short vessel: the mid-side moments are multiplied by J_2 and the corner moments by J_3 of table A.2 for L_1/H or L_1/h below 2",
+          "latex": "\\text{mid-side moments} \\times J_2, \\quad \\text{corner moments} \\times J_3 \\quad \\text{(table A.2, } L_1/H \\text{ or } L_1/h < 2\\text{)}"
+        },
+        {
+          "text": "Rounded rectangular: α_3 = L/l_1;   φ_r = r/l_1;   M_A = p_c·K_3 with K_3 of the annex;   M_B = M_A + p_c·L²/2;   M_C = M_A + p_c·(L² + 2·r·L − 2·r·l_1)/2;   M_D = M_C − p_c·l_1²/2;   σ_m = p_c·(r + l_1)/δ_1 (long side), p_c·(r + L)/δ_1 (short side), p_c·[√(L² + l_1²) + r]/δ_1 (corner)",
+          "latex": "\\alpha_3 = \\frac{L}{l_1}; \\quad \\varphi_r = \\frac{r}{l_1}; \\quad M_A = p_c K_3; \\quad M_B = M_A + \\frac{p_c L^2}{2}; \\quad M_C = M_A + \\frac{p_c (L^2 + 2rL - 2rl_1)}{2}; \\quad M_D = M_C - \\frac{p_c l_1^2}{2}; \\quad \\sigma_m = \\frac{p_c (r + l_1)}{\\delta_1},\\ \\frac{p_c (r + L)}{\\delta_1},\\ \\frac{p_c\\left(\\sqrt{L^2 + l_1^2} + r\\right)}{\\delta_1}"
+        },
+        {
+          "text": "Obround: γ = L/r;   α_2 = I_2/I_1;   A = r·(2·γ + π·α_2);   C_1 = r²·(2·γ² + 3·π·γ·α_2 + 12·α_2);   M_A = p_c·L/6·C_1/A;   M_B = p_c·L/6·(3·L − C_1/A);   M_C = p_c·L/6·[3·(L + 2·r) − C_1/A];   σ_m = p_c·r/δ_2 (plates), p_c·r/δ_1 and p_c·(r + L)/δ_1 (semicircle)",
+          "latex": "\\gamma = \\frac{L}{r}; \\quad \\alpha_2 = \\frac{I_2}{I_1}; \\quad A = r(2\\gamma + \\pi\\alpha_2); \\quad C_1 = r^2(2\\gamma^2 + 3\\pi\\gamma\\alpha_2 + 12\\alpha_2); \\quad M_A = \\frac{p_c L}{6}\\cdot\\frac{C_1}{A}; \\quad M_B = \\frac{p_c L}{6}\\left(3L - \\frac{C_1}{A}\\right); \\quad M_C = \\frac{p_c L}{6}\\left[3(L + 2r) - \\frac{C_1}{A}\\right]; \\quad \\sigma_m = \\frac{p_c r}{\\delta_2},\\ \\frac{p_c r}{\\delta_1},\\ \\frac{p_c (r + L)}{\\delta_1}"
+        },
+        {
+          "text": "Elliptical: R, r of table A.1;   θ = arctan(b/a);   M_A of the annex;   M_B = M_A − p_c·(a² − b²)/2;   M_C = M_A − p_c·(a² − R²·sin²θ − r²·cos²θ)/2;   σ_m = p_c·a/δ_1 (A), p_c·b/δ_2 (B), p_c·(R·sin²θ + r·cos²θ)/δ (C)",
+          "latex": "\\theta = \\arctan\\frac{b}{a}; \\quad M_B = M_A - \\frac{p_c (a^2 - b^2)}{2}; \\quad M_C = M_A - \\frac{p_c (a^2 - R^2\\sin^2\\theta - r^2\\cos^2\\theta)}{2}; \\quad \\sigma_m = \\frac{p_c a}{\\delta_1},\\ \\frac{p_c b}{\\delta_2},\\ \\frac{p_c (R\\sin^2\\theta + r\\cos^2\\theta)}{\\delta}"
+        }
+      ],
+      "assumptions": [
+        "Each point's total stress is the larger of its inside-surface and outside-surface values.",
+        "The joint efficiency is applied to the limits at every point.",
+        "Between the rows of table A.2 the end factors are interpolated linearly."
+      ],
+      "limitations": [
+        "Unreinforced cross-sections under internal pressure only; reinforced and stayed vessels are not covered.",
+        "No weakening factors for rows of holes; no stresses at a weld away from the listed points.",
+        "The annex's formulas are for a vessel longer than 4 times its cross-section; for a shorter one they are on the safe side.",
+        "End plates, supports and local loads are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex A (vessels of non-circular cross-section), clauses A.3 and A.4 with tables A.1 and A.2",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: the strength conditions of clause A.3 and the unreinforced cross-sections of clause A.4, formulas (A.1) to (A.61), with the parameters of table A.1 and the end factors of table A.2. The standard's text is not reproduced here. The bending moments of all five cross-sections were checked against a separate numerical frame analysis of the cross-section (bending energy only), which they match to six figures; that analysis also shows that the corner parameter of the rounded rectangle is r/l_1 and the length ratio of the obround section is L/r, where table A.1 prints products. Each point's total stress is reported as the larger of its inside-surface and outside-surface values, so the sign convention of the annex does not enter. The end factors of a side are taken at the vessel length over that side's length, which is our reading of the annex's 'L_1/H or L_1/h'. Between the rows of table A.2 the factors are interpolated linearly, which is our choice too. Not covered: reinforced and stayed vessels (clauses A.5 onward), the weakening factors for rows of holes, stresses at a weld away from the listed points, and end plates. No published worked example to this annex was found to compare with."
+        }
+      ],
+      "related": [
+        "mechanical/V-2406",
+        "mechanical/V-2407"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 7,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "non-circular vessel",
+        "rectangular vessel",
+        "obround vessel",
+        "elliptical vessel",
+        "rounded rectangular cross-section",
+        "header box",
+        "GB/T 150.3 annex A",
+        "非圆形截面容器",
+        "矩形截面容器",
+        "长圆形截面容器",
+        "椭圆形截面容器",
+        "矩形容器"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2405-gb-noncircular-vessel",
+      "guidance": "Use this to check an unreinforced rectangular, rounded-rectangular, obround or elliptical vessel or header box under internal pressure to GB/T 150.3 annex A: it gives the membrane and total stresses at the annex's points and compares them with the limits. It is part of the hosted service.",
+      "updated": "2026-12-18T16:06:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "3c664b925eff1498",
+      "featured_case": "V-2405-V1",
+      "featured_cases": [
+        {
+          "id": "V-2405-V1",
+          "title": "Rectangular 400 by 600 mm box, 12 and 16 mm plates, 0.2 MPa",
+          "kind": "hand_calculation",
+          "source": "alpha = 2/3, K = (16/12)^3 x 2/3 = 1.5802; M_Q = 0.2 x 600^2/12 x (1 + alpha^2 K)/(1 + K) = 3958.5 N; M_N = M_Q - 0.2 x 400^2/8 = -41.5 N; M_M = M_Q - 0.2 x 600^2/8 = -5041.5 N. Membrane 0.2 x 600/24 = 5 MPa (short side) and 0.2 x 400/32 = 2.5 MPa. Totals: N 6.728, Q on the short side 169.939, M 120.659, Q on the long side 95.278 MPa; the largest is 0.8270 of 1.5 x 137 MPa. The moments were also obtained from a separate numerical frame analysis of the cross-section and agree.",
+          "inputs": {
+            "section": "rectangular",
+            "design_pressure": {
+              "value": 0.2,
+              "unit": "MPa"
+            },
+            "allowable_stress": {
+              "value": 137,
+              "unit": "MPa"
+            },
+            "joint_efficiency": {
+              "value": 1.0,
+              "unit": "1"
+            },
+            "thickness_1": {
+              "value": 12,
+              "unit": "mm"
+            },
+            "thickness_2": {
+              "value": 16,
+              "unit": "mm"
+            },
+            "short_side": {
+              "value": 400,
+              "unit": "mm"
+            },
+            "long_side": {
+              "value": 600,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "membrane_stress_ratio": {
+                "value": 0.03649635036,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "total_stress_ratio": {
+                "value": 0.8269531013,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "membrane_stress": {
+                "value": 5.0,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress": {
+                "value": 169.9388623,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress_n": {
+                "value": 6.727804359,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress_q_short": {
+                "value": 169.9388623,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress_m": {
+                "value": 120.65939,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress_q_long": {
+                "value": 95.27811005,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/V-2506",
       "name": "Half-pipe jacket: thickness and allowable jacket pressure (GB/T 150.3 annex G)",
       "version": "1.0.0",
@@ -18571,7 +19114,7 @@
       "group": "vessel-flanges",
       "slug": "v-2607-casale-seal-closure-parts",
       "guidance": "Use this for a high-pressure closure with a Casale seal designed to GB/T 150.3 annex C: it gives the axial loads and checks the press ring, the cover and its interrupted thread, the vessel end and the threaded sleeve, each when its dimensions are given. It is part of the hosted service.",
-      "updated": "2026-12-18T15:37:03+00:00",
+      "updated": "2026-12-18T15:39:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
