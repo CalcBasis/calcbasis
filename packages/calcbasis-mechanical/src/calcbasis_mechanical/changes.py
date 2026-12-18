@@ -719,6 +719,9 @@ CATALOG_CHANGES = {
     "mechanical/V-6401": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 239},
     ],
+    "mechanical/V-6403": [
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "pr": 315, "summary": "First release."},
+    ],
     "mechanical/V-6502": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 218},
     ],
