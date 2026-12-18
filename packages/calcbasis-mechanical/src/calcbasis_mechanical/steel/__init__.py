@@ -134,6 +134,8 @@ from . import (  # noqa: F401
     g5101_en_web_shear_buckling_resistance,
     g5102_en_flange_shear_contribution,
     g5103_en_shear_bending_interaction,
+    g5206_en_transverse_force_resistance,
+    g5207_en_transverse_force_interaction,
     g5401_plate_girder_initial_sizing,
     g6506_beam_line_connection,
     g7301_purlin_biaxial_bending,

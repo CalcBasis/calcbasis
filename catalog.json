@@ -169,7 +169,7 @@
     }
   },
   "counts": {
-    "available": 669,
+    "available": 671,
     "hosted": 78,
     "planned": 0
   },
@@ -47429,7 +47429,7 @@
       "group": "steel-plates",
       "slug": "g-5015-en-flange-induced-buckling",
       "guidance": "Use this early, when you choose the web thickness of a plate girder. A very thin web cannot hold a heavy compression flange in line, and the flange buckles into it. Pick the factor from what your design relies on: plastic rotation, the plastic moment or only the elastic moment. For a girder curved in elevation with the compression flange on the inside of the curve, enter the radius; the limit drops sharply.",
-      "updated": "2026-12-18T23:23:58+00:00",
+      "updated": "2026-12-18T23:36:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -48056,7 +48056,7 @@
       "group": "steel-plates",
       "slug": "g-5102-en-flange-shear-contribution",
       "guidance": "Use this after G-5101 when the web alone falls a little short in shear and the flanges are not fully used in bending. The flanges anchor the tension field in the web and add a modest amount; the more moment they already carry, the less they add. Add the result to the web contribution and keep the total below the limit that G-5101 returns.",
-      "updated": "2026-12-18T23:23:58+00:00",
+      "updated": "2026-12-18T23:36:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -48262,7 +48262,7 @@
       "group": "steel-plates",
       "slug": "g-5103-en-shear-bending-interaction",
       "guidance": "Use this at sections of a plate girder where a large moment and a large shear occur together, typically over an interior support. Take the web shear resistance from G-5101. Below half of it the moment resistance is untouched. Above it, the part of the moment that the web would carry is cut back; the flanges keep theirs. Sections closer than half the web depth to a stiffened support need not be checked.",
-      "updated": "2026-12-18T23:23:58+00:00",
+      "updated": "2026-12-18T23:36:16+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -48279,6 +48279,561 @@
         }
       ],
       "featured_case": "G-5103-V1"
+    },
+    {
+      "id": "mechanical/G-5206",
+      "name": "EN 1993-1-5 web resistance to a transverse force (patch loading)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design resistance of the web of a rolled beam or welded girder to a concentrated transverse force applied through a flange, EN 1993-1-5 section 6: F_Rd = f_yw·χ_F·ℓ_y·t_w/γ_M1. Covers the three types of load application of figure 6.1: a force on one flange resisted by shear in the web, opposite forces on both flanges, and a force next to an unstiffened end. Returns the resistance with k_F, F_cr, ℓ_y, λ_F and χ_F.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_depth",
+          "description": "Clear depth of the web between the flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "web_yield_strength",
+          "description": "Yield strength of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{yw}}"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the loaded flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{f}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the loaded flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "flange_yield_strength",
+          "description": "Yield strength of the loaded flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yf",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{yf}}"
+        },
+        {
+          "name": "stiff_bearing_length",
+          "description": "Length over which the load is effectively spread on the flange at a slope of 1:1 (figure 6.2). Zero for a knife-edge load or a bearing that rests at an angle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "s_{s}"
+        },
+        {
+          "name": "load_application",
+          "description": "Type of load application of figure 6.1: one_flange (type a, resisted by shear in the web), both_flanges (type b, carried straight through the web to the other flange) or unstiffened_end (type c, next to an end without a stiffener).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "one_flange",
+            "both_flanges",
+            "unstiffened_end"
+          ]
+        },
+        {
+          "name": "stiffener_spacing",
+          "description": "Distance between the transverse stiffeners on either side of the load, for types a and b. Leave out when there are none nearby; h_w/a is then taken as zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "end_distance",
+          "description": "Distance from the end of the girder to the stiff bearing, for type c.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "the value of EN 1993-1-1 clause 3.2.6 for structural steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor γ_M1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value recommended by EN 1993-1-1 for buildings; the National Annex and the application part (for bridges, EN 1993-2) may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M1}}"
+        },
+        {
+          "name": "design_force",
+          "description": "Design transverse force, for the utilization η_2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{\\mathrm{Ed}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "force_resistance",
+          "description": "Design resistance to the transverse force.",
+          "unit": "kN",
+          "symbol": "F_Rd",
+          "symbol_latex": "F_{\\mathrm{Rd}}"
+        },
+        {
+          "name": "utilization",
+          "description": "Design force divided by the resistance, when given.",
+          "unit": "1",
+          "symbol": "η_2",
+          "symbol_latex": "η_{2}"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "Reduction factor for local buckling.",
+          "unit": "1",
+          "symbol": "χ_F",
+          "symbol_latex": "χ_{F}"
+        },
+        {
+          "name": "effective_loaded_length",
+          "description": "Effective loaded length.",
+          "unit": "mm",
+          "symbol": "ℓ_y",
+          "symbol_latex": "ℓ_{y}"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length for resistance.",
+          "unit": "mm",
+          "symbol": "L_eff",
+          "symbol_latex": "L_{\\mathrm{eff}}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness for the transverse force.",
+          "unit": "1",
+          "symbol": "λ_F",
+          "symbol_latex": "λ_{F}"
+        },
+        {
+          "name": "critical_force",
+          "description": "Critical force.",
+          "unit": "kN",
+          "symbol": "F_cr",
+          "symbol_latex": "F_{cr}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "buckling_coefficient",
+          "description": "Buckling coefficient of figure 6.1.",
+          "unit": "1",
+          "symbol": "k_F",
+          "symbol_latex": "k_{F}"
+        },
+        {
+          "name": "m1",
+          "description": "Parameter m_1.",
+          "unit": "1",
+          "symbol": "m_1",
+          "symbol_latex": "m_{1}"
+        },
+        {
+          "name": "m2",
+          "description": "Parameter m_2.",
+          "unit": "1",
+          "symbol": "m_2",
+          "symbol_latex": "m_{2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_Rd = f_yw·L_eff·t_w/γ_M1",
+          "latex": "F_{Rd} = \\frac{f_{yw} L_{eff} t_w}{\\gamma_{M1}}"
+        },
+        {
+          "text": "L_eff = χ_F·ℓ_y",
+          "latex": "L_{eff} = \\chi_F\\, \\ell_y"
+        },
+        {
+          "text": "χ_F = 0.5/λ_F ≤ 1.0",
+          "latex": "\\chi_F = \\frac{0.5}{\\bar{\\lambda}_F} \\le 1.0"
+        },
+        {
+          "text": "λ_F = √(ℓ_y·t_w·f_yw/F_cr)",
+          "latex": "\\bar{\\lambda}_F = \\sqrt{\\frac{\\ell_y t_w f_{yw}}{F_{cr}}}"
+        },
+        {
+          "text": "F_cr = 0.9·k_F·E·t_w³/h_w",
+          "latex": "F_{cr} = 0.9\\, k_F E \\frac{t_w^3}{h_w}"
+        },
+        {
+          "text": "m_1 = f_yf·b_f/(f_yw·t_w)",
+          "latex": "m_1 = \\frac{f_{yf} b_f}{f_{yw} t_w}"
+        },
+        {
+          "text": "m_2 = 0.02·(h_w/t_f)²",
+          "latex": "m_2 = 0.02 \\left(\\frac{h_w}{t_f}\\right)^2"
+        },
+        {
+          "text": "ℓ_y = s_s + 2·t_f·(1 + √(m_1 + m_2))",
+          "latex": "\\ell_y = s_s + 2 t_f \\left(1 + \\sqrt{m_1 + m_2}\\right)"
+        }
+      ],
+      "assumptions": [
+        "k_F: 6 + 2·(h_w/a)² for a force on one flange; 3.5 + 2·(h_w/a)² for opposite forces on both flanges; 2 + 6·(s_s + c)/h_w, not more than 6, next to an unstiffened end.",
+        "m_2 = 0 when λ_F ≤ 0.5. The calculation starts with m_2 from the expression above and repeats with m_2 = 0 if the slenderness comes out at 0.5 or less.",
+        "For a force on one or both flanges ℓ_y is not taken larger than the distance between the adjacent transverse stiffeners. Next to an unstiffened end ℓ_y is the smaller of ℓ_e + t_f·√(m_1/2 + (ℓ_e/t_f)² + m_2) and ℓ_e + t_f·√(m_1 + m_2), with ℓ_e = k_F·E·t_w²/(2·f_yw·h_w) ≤ s_s + c.",
+        "The stiff bearing length is not taken larger than h_w. The compression flange is adequately restrained laterally."
+      ],
+      "limitations": [
+        "Webs with longitudinal stiffeners, box girders (where b_f is limited to 15·ε·t_f on each side of the web) and inclined webs are not covered.",
+        "The interaction with bending moment and axial force of clause 7.2 is a separate check (G-5207). Several closely spaced forces have to be checked one by one and together."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-5, Eurocode 3: Design of steel structures — Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.1 to 6.6, figure 6.1 (2006 edition with corrigendum AC:2009)",
+          "note": "F_Rd = f_yw·L_eff·t_w/γ_M1 with L_eff = χ_F·ℓ_y, χ_F = 0.5/λ_F ≤ 1.0, λ_F = √(ℓ_y·t_w·f_yw/F_cr), F_cr = 0.9·k_F·E·t_w³/h_w. k_F from figure 6.1 for the three types of load application; ℓ_y from expressions (6.8) to (6.13). Method cited; text not reproduced. Checked against the text of EN 1993-1-5:2006 (BS EN copy with the corrigendum) on 2026-12-18."
+        }
+      ],
+      "related": [
+        "mechanical/G-5207",
+        "mechanical/G-5101",
+        "mechanical/G-5015"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5206.yaml"
+      },
+      "name_zh": "欧标横向集中力下腹板承载力（patch loading，三种加载类型，χF、ℓy）",
+      "keywords": [
+        "patch loading",
+        "transverse force resistance of web",
+        "web crippling Eurocode",
+        "EN 1993-1-5 section 6",
+        "effective loaded length",
+        "stiff bearing length",
+        "concentrated load on girder without stiffener",
+        "横向集中力腹板承载力",
+        "局部承压 欧标",
+        "腹板压屈",
+        "集中荷载无加劲肋",
+        "有效荷载长度"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5206-en-transverse-force-resistance",
+      "guidance": "Use this where a concentrated load or a reaction enters a girder through its flange and there is no stiffener under it: a crane wheel, a beam resting on the top flange, a support during launching. Choose the load type from how the force leaves the web. The stiff bearing length is the width of the load after spreading at 45 degrees through any plates on the flange. If the resistance is too low, a longer bearing or a stiffener under the load is the usual answer.",
+      "updated": "2026-12-18T23:39:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 318,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/318"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5206-V1"
+    },
+    {
+      "id": "mechanical/G-5207",
+      "name": "EN 1993-1-5 interaction of transverse force with bending and axial force",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Interaction check for a girder that carries a concentrated transverse force on its compression flange together with bending moment and axial force, EN 1993-1-5 clause 7.2: η2 + 0.8·η1 ≤ 1.4. Returns the interaction value, the governing utilization of the three checks, and the transverse force and η1 that the interaction still allows.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_force",
+          "description": "Design transverse force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "force_resistance",
+          "description": "Resistance of the web to the transverse force, from G-5206.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_Rd",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{\\mathrm{Rd}}"
+        },
+        {
+          "name": "eta_1",
+          "description": "Utilization in bending and axial force with the effective section, expression (4.14): N_Ed/(f_y·A_eff/γ_M0) + (M_Ed + N_Ed·e_N)/(f_y·W_eff/γ_M0).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "η_{1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "interaction",
+          "description": "η_2 + 0.8·η_1; it should not exceed 1.4.",
+          "unit": "1",
+          "symbol": "η_2 + 0.8·η_1",
+          "symbol_latex": "η_{\\mathrm{2 + 0.8·η_1}}"
+        },
+        {
+          "name": "utilization",
+          "description": "Largest of the interaction value over 1.4, η_1 and η_2.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        },
+        {
+          "name": "eta_2",
+          "description": "Design transverse force divided by its resistance.",
+          "unit": "1",
+          "symbol": "η_2",
+          "symbol_latex": "η_{2}"
+        },
+        {
+          "name": "allowable_eta_1",
+          "description": "Largest η_1 that the interaction allows at this force.",
+          "unit": "1",
+          "symbol": "η_1,max",
+          "symbol_latex": "η_{1,\\max}"
+        },
+        {
+          "name": "allowable_force",
+          "description": "Largest transverse force that the interaction allows at this η_1.",
+          "unit": "kN",
+          "symbol": "F_max",
+          "symbol_latex": "F_{\\max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "η_2 + 0.8·η_1 ≤ 1.4",
+          "latex": "\\eta_2 + 0.8\\, \\eta_1 \\le 1.4"
+        },
+        {
+          "text": "η_2 = F_Ed/F_Rd",
+          "latex": "\\eta_2 = \\frac{F_{Ed}}{F_{Rd}}"
+        },
+        {
+          "text": "η_1,max = (1.4 − η_2)/0.8 ≤ 1.0",
+          "latex": "\\eta_{1,max} = \\frac{1.4 - \\eta_2}{0.8} \\le 1.0"
+        },
+        {
+          "text": "F_max = F_Rd·(1.4 − 0.8·η_1) ≤ F_Rd",
+          "latex": "F_{max} = F_{Rd} \\left(1.4 - 0.8\\, \\eta_1\\right) \\le F_{Rd}"
+        }
+      ],
+      "assumptions": [
+        "The transverse force acts on the compression flange. η_1 ≤ 1.0 and η_2 ≤ 1.0 have to be met as well, so the interaction only governs when η_1 is above 0.5 and η_2 above 0.6."
+      ],
+      "limitations": [
+        "With the force on the tension flange the web is checked by section 6 alone, together with the yield criterion of EN 1993-1-1 clause 6.2.1(5) (G-4111).",
+        "η_1 has to be worked out with the effective section beforehand; it is an input here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-5, Eurocode 3: Design of steel structures — Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.2(1), with 4.6(1) and 6.6(1) (2006 edition with corrigendum AC:2009)",
+          "note": "η2 + 0.8·η1 ≤ 1.4 for a concentrated transverse force on the compression flange together with bending and axial force, in addition to η1 ≤ 1.0 (expression 4.14) and η2 ≤ 1.0 (expression 6.14). Method cited; text not reproduced. Checked against the text of EN 1993-1-5:2006 (BS EN copy with the corrigendum) on 2026-12-18."
+        }
+      ],
+      "related": [
+        "mechanical/G-5206",
+        "mechanical/G-5103",
+        "mechanical/G-4111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5207.yaml"
+      },
+      "name_zh": "欧标横向力与弯矩、轴力的相互作用",
+      "keywords": [
+        "patch loading bending interaction",
+        "transverse force bending interaction",
+        "EN 1993-1-5 clause 7.2",
+        "eta 2 plus 0.8 eta 1",
+        "launching girder web check",
+        "横向力与弯矩相互作用",
+        "局部承压与弯矩相关",
+        "欧标集中力弯矩相关"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5207-en-transverse-force-interaction",
+      "guidance": "Use this after G-5206 when the concentrated force acts where the girder is also heavily bent, with the force on the compression flange. Enter the bending utilization of the effective section as a number. The check only bites when both utilizations are high; the result also tells you how much force or bending the other one still leaves room for.",
+      "updated": "2026-12-18T23:39:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 318,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/318"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5207-V1"
     },
     {
       "id": "mechanical/G-5401",

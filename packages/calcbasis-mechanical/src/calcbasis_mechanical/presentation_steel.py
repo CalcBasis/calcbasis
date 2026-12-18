@@ -2494,4 +2494,36 @@ STEEL = {
             r"M_{V,Rd} = M_{pl,Rd} \left(1 - \left(1 - \frac{M_{f,Rd}}{M_{pl,Rd}}\right) \left(2 \bar{\eta}_3 - 1\right)^2\right)",
         ],
     },
+    "mechanical/G-5206": {
+        "group": "steel-plates",
+        "slug": "g-5206-en-transverse-force-resistance",
+        "featured_case": "G-5206-V1",
+        "guidance": (
+            "Use this where a concentrated load or a reaction enters a girder through its flange and there is no stiffener under it: a crane wheel, a beam resting on the top flange, a support during launching. Choose the load type from how the force leaves the web. The stiff bearing length is the width of the load after spreading at 45 degrees through any plates on the flange. If the resistance is too low, a longer bearing or a stiffener under the load is the usual answer."
+        ),
+        "formulas_latex": [
+            r"F_{Rd} = \frac{f_{yw} L_{eff} t_w}{\gamma_{M1}}",
+            r"L_{eff} = \chi_F\, \ell_y",
+            r"\chi_F = \frac{0.5}{\bar{\lambda}_F} \le 1.0",
+            r"\bar{\lambda}_F = \sqrt{\frac{\ell_y t_w f_{yw}}{F_{cr}}}",
+            r"F_{cr} = 0.9\, k_F E \frac{t_w^3}{h_w}",
+            r"m_1 = \frac{f_{yf} b_f}{f_{yw} t_w}",
+            r"m_2 = 0.02 \left(\frac{h_w}{t_f}\right)^2",
+            r"\ell_y = s_s + 2 t_f \left(1 + \sqrt{m_1 + m_2}\right)",
+        ],
+    },
+    "mechanical/G-5207": {
+        "group": "steel-plates",
+        "slug": "g-5207-en-transverse-force-interaction",
+        "featured_case": "G-5207-V1",
+        "guidance": (
+            "Use this after G-5206 when the concentrated force acts where the girder is also heavily bent, with the force on the compression flange. Enter the bending utilization of the effective section as a number. The check only bites when both utilizations are high; the result also tells you how much force or bending the other one still leaves room for."
+        ),
+        "formulas_latex": [
+            r"\eta_2 + 0.8\, \eta_1 \le 1.4",
+            r"\eta_2 = \frac{F_{Ed}}{F_{Rd}}",
+            r"\eta_{1,max} = \frac{1.4 - \eta_2}{0.8} \le 1.0",
+            r"F_{max} = F_{Rd} \left(1.4 - 0.8\, \eta_1\right) \le F_{Rd}",
+        ],
+    },
 }

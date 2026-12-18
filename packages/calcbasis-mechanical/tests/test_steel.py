@@ -1737,3 +1737,36 @@ def test_steel_batch_27_en_shear_interaction_and_flange_checks():
         }
         thin = _run("G-5015", web_thickness="10 mm", **base)["minimum_web_thickness"]
         assert _run("G-5015", web_thickness=f"{thin} mm", **base)["utilization"] == pytest.approx(1.0)
+
+
+def test_steel_batch_28_en_transverse_force_limits():
+    web = {
+        "web_depth": "1200 mm",
+        "web_yield_strength": "355 MPa",
+        "flange_width": "300 mm",
+        "flange_thickness": "20 mm",
+        "flange_yield_strength": "355 MPa",
+        "stiff_bearing_length": "150 mm",
+    }
+    previous = 0.0
+    for thickness in (6, 8, 10, 14, 20, 30, 40):
+        r = _run("G-5206", web_thickness=f"{thickness} mm", load_application="one_flange", **web)
+        # resistance = χ_F·ℓ_y·t_w·f_yw never exceeds yielding over the loaded length, and for a slender web
+        # equals 0.5·√(F_cr·F_y) with F_y = ℓ_y·t_w·f_yw
+        yield_force = r["effective_loaded_length"] * thickness * 355.0 / 1e3
+        assert r["force_resistance"] <= yield_force * (1 + 1e-12)
+        if r["slenderness"] > 0.5:
+            assert r["force_resistance"] == pytest.approx(0.5 * math.sqrt(r["critical_force"] * yield_force))
+        else:
+            assert r["m2"] == 0.0
+        assert r["force_resistance"] > previous
+        previous = r["force_resistance"]
+    both = _run("G-5206", web_thickness="10 mm", load_application="both_flanges", **web)
+    one = _run("G-5206", web_thickness="10 mm", load_application="one_flange", **web)
+    assert both["force_resistance"] == pytest.approx(one["force_resistance"] * math.sqrt(3.5 / 6.0))
+    # interaction: the allowable force and the allowable η1 both land on 1.4
+    r = _run("G-5207", design_force="500 kN", force_resistance="800 kN", eta_1=0.9)
+    at_force = _run("G-5207", design_force=f"{r['allowable_force']} kN", force_resistance="800 kN", eta_1=0.9)
+    assert at_force["interaction"] == pytest.approx(1.4)
+    at_eta = _run("G-5207", design_force="500 kN", force_resistance="800 kN", eta_1=r["allowable_eta_1"])
+    assert at_eta["interaction"] <= 1.4 + 1e-12
