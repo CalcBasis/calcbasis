@@ -1,0 +1,277 @@
+calculation: mechanical/G-9405
+cases:
+- id: G-9405-V1
+  title: 200 kN on four legs, 40 kN at 5 m, leg circle 3 m
+  kind: hand_calculation
+  source: 'M = 40 x 5 = 200 kN·m. W/n = 50 kN and 4·M/(n·D) = 800/12 = 66.67 kN: the legs carry 116.67 kN and −16.67
+    kN, so each leg needs a 16.67 kN anchor. Tipping line at 1.5 x cos 45° = 1.0607 m: resisting moment 212.1 kN·m,
+    ratio 1.061. Leg shear 10 kN; as a 2 m cantilever from the equipment the leg bends to 20 kN·m.'
+  inputs:
+    weight: 200 kN
+    lateral_force: 40 kN
+    force_height: 5 m
+    legs: 4
+    leg_circle_diameter: 3 m
+    leg_length: 2 m
+    leg_base: pinned
+  expect:
+    warnings:
+    - uplift_at_leg
+    results:
+      overturning_moment:
+        value: 200.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      resisting_moment:
+        value: 212.132
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_leg_compression:
+        value: 116.67
+        unit: kN
+        rel_tol: 0.0001
+      min_leg_force:
+        value: -16.67
+        unit: kN
+        rel_tol: 0.0003
+      anchor_tension:
+        value: 16.67
+        unit: kN
+        rel_tol: 0.0003
+      stability_ratio:
+        value: 1.0607
+        unit: '1'
+        rel_tol: 0.0001
+      leg_shear:
+        value: 10
+        unit: kN
+        rel_tol: 1.0e-09
+      leg_moment:
+        value: 20
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-9405-V2
+  title: Three legs with fixed bases under a heavy vessel
+  kind: hand_calculation
+  source: 'M = 25 x 4 = 100 kN·m. W/n = 150 kN, 4·M/(n·D) = 400/(3 x 2.4) = 55.56 kN: 205.56 kN and 94.44 kN, no
+    uplift. Tipping line at 1.2 x cos 60° = 0.6 m: 450 x 0.6 = 270 kN·m, ratio 2.70. Shear 8.333 kN per leg; in
+    double curvature over 1.8 m the moment is 8.333 x 0.9 = 7.5 kN·m.'
+  inputs:
+    weight: 450 kN
+    lateral_force: 25 kN
+    force_height: 4 m
+    legs: 3
+    leg_circle_diameter: 2.4 m
+    leg_length: 1.8 m
+    leg_base: fixed
+  expect:
+    no_warnings: true
+    results:
+      leg_shear:
+        value: 8.33333
+        unit: kN
+        rel_tol: 1.0e-05
+      overturning_moment:
+        value: 100.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      resisting_moment:
+        value: 270.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_leg_compression:
+        value: 205.56
+        unit: kN
+        rel_tol: 0.0001
+      min_leg_force:
+        value: 94.44
+        unit: kN
+        rel_tol: 0.0001
+      anchor_tension:
+        value: 0
+        unit: kN
+        rel_tol: 1.0e-09
+      stability_ratio:
+        value: 2.7
+        unit: '1'
+        rel_tol: 1.0e-09
+      leg_moment:
+        value: 7.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-9405-V3
+  title: Eight legs on a 6 m circle
+  kind: hand_calculation
+  source: 'M = 120 x 9 = 1080 kN·m. W/n = 100 kN; 4 x 1080/(8 x 6) = 90 kN: 190 kN and 10 kN. Tipping line at 3
+    x cos 22.5° = 2.772 m: 800 x 2.772 = 2217 kN·m, ratio 2.053.'
+  inputs:
+    weight: 800 kN
+    lateral_force: 120 kN
+    force_height: 9 m
+    legs: 8
+    leg_circle_diameter: 6 m
+    leg_length: 3 m
+    leg_base: pinned
+  expect:
+    no_warnings: true
+    results:
+      anchor_tension:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      leg_shear:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-05
+      leg_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      overturning_moment:
+        value: 1080.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_leg_compression:
+        value: 190
+        unit: kN
+        rel_tol: 1.0e-09
+      min_leg_force:
+        value: 10
+        unit: kN
+        rel_tol: 1.0e-09
+      resisting_moment:
+        value: 2217
+        unit: kN*m
+        rel_tol: 0.0003
+      stability_ratio:
+        value: 2.053
+        unit: '1'
+        rel_tol: 0.0003
+- id: G-9405-B1
+  title: No lateral force
+  kind: boundary
+  source: Each leg carries W/n = 50 kN, there is no shear or moment, and the stability ratio is left out because
+    nothing overturns the equipment.
+  inputs:
+    weight: 200 kN
+    lateral_force: 0 kN
+    force_height: 5 m
+    legs: 4
+    leg_circle_diameter: 3 m
+    leg_length: 2 m
+    leg_base: pinned
+  expect:
+    no_warnings: true
+    results:
+      anchor_tension:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      leg_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      overturning_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      resisting_moment:
+        value: 212.132
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_leg_compression:
+        value: 50
+        unit: kN
+        rel_tol: 1.0e-09
+      min_leg_force:
+        value: 50
+        unit: kN
+        rel_tol: 1.0e-09
+      leg_moment:
+        value: 0
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-9405-B2
+  title: Windward leg just unloaded
+  kind: boundary
+  source: 'With M = 30 x 5 = 150 kN·m the bending part 4 x 150/(4 x 3) = 50 kN equals W/n, so the windward leg carries
+    exactly nothing: no anchor force and no uplift note. The equipment is still stable, ratio 212.1/150 = 1.414.'
+  inputs:
+    weight: 200 kN
+    lateral_force: 30 kN
+    force_height: 5 m
+    legs: 4
+    leg_circle_diameter: 3 m
+    leg_length: 2 m
+    leg_base: pinned
+  expect:
+    no_warnings: true
+    results:
+      leg_shear:
+        value: 7.5
+        unit: kN
+        rel_tol: 1.0e-05
+      leg_moment:
+        value: 15.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      overturning_moment:
+        value: 150.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      resisting_moment:
+        value: 212.132
+        unit: kN*m
+        rel_tol: 1.0e-05
+      min_leg_force:
+        value: 0
+        unit: kN
+        rel_tol: 1.0e-09
+      anchor_tension:
+        value: 0
+        unit: kN
+        rel_tol: 1.0e-09
+      max_leg_compression:
+        value: 100
+        unit: kN
+        rel_tol: 1.0e-09
+      stability_ratio:
+        value: 1.4142
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-9405-R1
+  title: Two legs
+  kind: reject
+  inputs:
+    weight: 200 kN
+    lateral_force: 40 kN
+    force_height: 5 m
+    legs: 2
+    leg_circle_diameter: 3 m
+    leg_length: 2 m
+    leg_base: pinned
+  expect_error: out_of_scope
+- id: G-9405-R2
+  title: Zero leg circle diameter
+  kind: reject
+  inputs:
+    weight: 200 kN
+    lateral_force: 40 kN
+    force_height: 5 m
+    legs: 4
+    leg_circle_diameter: 0 m
+    leg_length: 2 m
+    leg_base: pinned
+  expect_error: out_of_scope
+- id: G-9405-R3
+  title: Zero weight
+  kind: reject
+  inputs:
+    weight: 0 kN
+    lateral_force: 40 kN
+    force_height: 5 m
+    legs: 4
+    leg_circle_diameter: 3 m
+    leg_length: 2 m
+    leg_base: pinned
+  expect_error: out_of_scope

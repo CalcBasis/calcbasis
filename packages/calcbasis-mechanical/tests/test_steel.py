@@ -5,10 +5,12 @@ import pytest
 from calcbasis import api
 from calcbasis_mechanical.steel import g2202_en_flexural_buckling as en
 from calcbasis_mechanical.steel import g2302_gb_axial_stability as gb
+from calcbasis_mechanical.steel import g3510_i_section_warping_torsion as g3510
 from calcbasis_mechanical.steel import g3603_continuous_beam_three_moment as g3603
 from calcbasis_mechanical.steel import g5401_plate_girder_initial_sizing as g5401
 from calcbasis_mechanical.steel import g6506_beam_line_connection as g6506
 from calcbasis_mechanical.steel import g7301_purlin_biaxial_bending as g7301
+from calcbasis_mechanical.steel import g8215_stepped_column_bent as g8215
 from calcbasis_mechanical.steel import g9006_vierendeel_girder_approximate as g9006
 
 
@@ -1581,3 +1583,89 @@ def test_parallel_chord_truss_vierendeel_and_plate_girder_sizing():
     # and the proportions deliver the modulus asked for, by the exact thin-walled expression
     inertia = 2.0 * flange * (depth / 2.0) ** 2 + web * depth**3 / 12.0
     assert inertia / (depth / 2.0) == pytest.approx(modulus)
+
+
+def test_steel_batch_25_independent_checks():
+    # warping torsion: solve E·I_w·ψ″ − G·J·ψ = m for ψ = φ″ by finite differences (ψ = 0 at fork supports)
+    # and compare the bimoment −E·I_w·ψ at midspan with the closed forms
+    def bimoment_fd(span, a, torque, uniform, cells=4000):
+        h = span / cells
+        load = [uniform] * (cells + 1)
+        load[cells // 2] += torque / h
+        # unknowns ψ_1..ψ_{n-1}; a²·(ψ_{i-1} − 2ψ_i + ψ_{i+1})/h² − ψ_i = m_i   (ψ scaled by G·J)
+        lower = upper = a**2 / h**2
+        diag = -2.0 * a**2 / h**2 - 1.0
+        c, d = [0.0] * (cells + 1), [0.0] * (cells + 1)
+        for i in range(1, cells):
+            denom = diag - lower * c[i - 1]
+            c[i] = upper / denom
+            d[i] = (load[i] - lower * d[i - 1]) / denom
+        psi = [0.0] * (cells + 1)
+        for i in range(cells - 1, 0, -1):
+            psi[i] = d[i] - c[i] * psi[i + 1]
+        return -(a**2) * psi[cells // 2]
+
+    for span, a in ((6000.0, 1700.0), (3000.0, 4000.0), (12000.0, 900.0)):
+        point = g3510.torsion_response(span, a, 5.0e6, 0.0)
+        assert point["bimoment"] == pytest.approx(bimoment_fd(span, a, 5.0e6, 0.0), rel=2e-3)
+        spread = g3510.torsion_response(span, a, 0.0, 2.0e3)
+        assert spread["bimoment"] == pytest.approx(bimoment_fd(span, a, 0.0, 2.0e3), rel=1e-4)
+        # the St Venant and warping torques at a support add up to the reaction torque
+        both = g3510.torsion_response(span, a, 5.0e6, 2.0e3)
+        assert both["st_venant_end"] + both["warping_end"] == pytest.approx(5.0e6 / 2.0 + 2.0e3 * span / 2.0)
+    # short member: the flanges carry everything in bending, B = T·L/4; long member: B = T·a/2
+    assert g3510.torsion_response(100.0, 5000.0, 4.0e6, 0.0)["bimoment"] == pytest.approx(4.0e6 * 100.0 / 4.0, rel=1e-3)
+    assert g3510.torsion_response(50000.0, 500.0, 4.0e6, 0.0)["bimoment"] == pytest.approx(4.0e6 * 500.0 / 2.0)
+    # stepped column: top displacement of the free cantilever by numerical integration of M·m̄/(E·I)
+    height, upper, ei_u, ei_l, level = 12000.0, 4000.0, 4.0e14, 2.0e15, 3000.0
+    steps = 24000
+    moment, force = 2.0e8, 3.0e4
+
+    def integrate(fn):
+        h = height / steps
+        return sum(fn((i + 0.5) * h) for i in range(steps)) * h
+
+    def stiff(x):
+        return ei_u if x < upper else ei_l
+
+    flexibility = integrate(lambda x: x * x / stiff(x))
+    delta = integrate(lambda x: ((moment if x > upper else 0.0) + force * max(0.0, x - level)) * x / stiff(x))
+    got_f, got_d = g8215.top_displacements(height, upper, ei_u, ei_l, moment, force, level)
+    assert got_f == pytest.approx(flexibility, rel=1e-6)
+    assert got_d == pytest.approx(delta, rel=1e-6)
+    # bent: horizontal and moment equilibrium of the whole frame, and equal sway of the two tops
+    r = _run(
+        "G-8215",
+        height="12 m",
+        upper_height="4 m",
+        upper_inertia="2e9 mm**4",
+        lower_inertia="1e10 mm**4",
+        elastic_modulus="206000 MPa",
+        top_force="20 kN",
+        left_moment="200 kN*m",
+        right_moment="-80 kN*m",
+        left_force="30 kN",
+        right_force="12 kN",
+        crane_force_level="3 m",
+    )
+    assert r["left_base_shear"] + r["right_base_shear"] == pytest.approx(20.0 + 30.0 + 12.0)
+    total = 20.0 * 12.0 + 200.0 - 80.0 + (30.0 + 12.0) * 9.0
+    assert r["left_base_moment"] + r["right_base_moment"] == pytest.approx(total)
+    # equipment legs: with the force along a diameter through a leg, the leg forces W/n + 4M·cos θ/(n·D)
+    # are in vertical and moment equilibrium
+    for n in (3, 4, 6, 8):
+        r = _run(
+            "G-9405",
+            weight="300 kN",
+            lateral_force="50 kN",
+            force_height="4 m",
+            legs=n,
+            leg_circle_diameter="2.4 m",
+            leg_length="1.5 m",
+            leg_base="fixed",
+        )
+        forces = [300.0 / n + 4.0 * 200.0 / (n * 2.4) * math.cos(2.0 * math.pi * i / n) for i in range(n)]
+        assert sum(forces) == pytest.approx(300.0)
+        assert sum(f * 1.2 * math.cos(2.0 * math.pi * i / n) for i, f in enumerate(forces)) == pytest.approx(200.0)
+        assert r["max_leg_compression"] == pytest.approx(max(forces))
+        assert r["leg_moment"] == pytest.approx(50.0 / n * 1.5 / 2.0)

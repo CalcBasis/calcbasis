@@ -2356,4 +2356,52 @@ STEEL = {
             r"V_p = \frac{2 M_p}{h}",
         ],
     },
+    "mechanical/G-3510": {
+        "group": "steel-beams",
+        "slug": "g-3510-i-section-warping-torsion",
+        "featured_case": "G-3510-V3",
+        "guidance": (
+            "Use this when a load sits off the web line of an I-beam, so the beam twists as well as bends. Enter the torque as load times eccentricity, at midspan or per metre. The warping stress at the flange tips adds to the bending stress and often exceeds it, and the twist shows quickly whether an open section is workable at all. The ends must be fork supports: twist prevented, flanges free to warp."
+        ),
+        "formulas_latex": [
+            r"a = \sqrt{\frac{E I_w}{G J}}",
+            r"B = \frac{T a}{2} \tanh\frac{L}{2a} + m_t a^2 \left(1 - \frac{1}{\cosh\frac{L}{2a}}\right)",
+            r"\sigma_w = \frac{6 B}{t_f b^2 h_0}",
+            r"\sigma = \frac{M_x}{W_x} + \sigma_w",
+            r"\varphi = \frac{1}{G J}\left[\frac{T}{2}\left(\frac{L}{2} - a \tanh\frac{L}{2a}\right) + m_t \left(\frac{L^2}{8} - a^2 \left(1 - \frac{1}{\cosh\frac{L}{2a}}\right)\right)\right]",
+            r"J = \frac{2 b t_f^3 + h_0 t_w^3}{3}",
+            r"I_w = \frac{t_f b^3 h_0^2}{24}",
+        ],
+    },
+    "mechanical/G-8215": {
+        "group": "steel-systems",
+        "slug": "g-8215-stepped-column-bent",
+        "featured_case": "G-8215-V2",
+        "guidance": (
+            "Use this for the transverse bent of a single-bay crane building with stepped columns. Enter the couples that the crane girder reactions put on the columns at the steps, the lateral crane forces and any force at the top, one load case at a time. The results are the force in the roof member and the column moments at the step and at the base. Combine the cases with their load factors afterwards, and take the sign convention from the assumptions."
+        ),
+        "formulas_latex": [
+            r"\delta = \frac{H_u^3}{3 E I_u} + \frac{H^3 - H_u^3}{3 E I_l}",
+            r"\Delta_M = \frac{M \left(H^2 - H_u^2\right)}{2 E I_l}",
+            r"X = \frac{\Delta_{left} - \Delta_{right}}{2 \delta}",
+            r"M_A = M_1 + T_1 (H - c) + (F - X) H",
+            r"M_B = M_2 + T_2 (H - c) + X H",
+        ],
+    },
+    "mechanical/G-9405": {
+        "group": "steel-systems",
+        "slug": "g-9405-equipment-support-legs",
+        "featured_case": "G-9405-V1",
+        "guidance": (
+            "Use this for a tank, vessel or machine standing on three or more legs on a circle. Run the lightest load case to find uplift and the anchor force, and the heaviest to find the leg compression. The stability ratio compares the weight moment about the tipping line with the overturning moment; the value you need comes from your design standard. Size the legs for the compression together with the leg moment."
+        ),
+        "formulas_latex": [
+            r"M = H h_H",
+            r"N_{max} = \frac{W}{n} + \frac{4 M}{n D}",
+            r"N_{min} = \frac{W}{n} - \frac{4 M}{n D}",
+            r"V = \frac{H}{n}",
+            r"M_l = V l \ \text{(pinned)}, \quad \frac{V l}{2} \ \text{(fixed)}",
+            r"k = \frac{W \frac{D}{2} \cos\frac{\pi}{n}}{M}",
+        ],
+    },
 }
