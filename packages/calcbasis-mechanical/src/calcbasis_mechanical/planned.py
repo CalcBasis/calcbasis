@@ -693,10 +693,10 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            "Checks a bolted narrow-face flange under internal pressure to GB/T 150.3-2024 clause 9.5: gasket and bolt loads, required bolt area, seating and operating moments, the flange factors computed from the standard's formulas instead of read from charts, hub, radial and tangential stresses against their limits, and the rigidity index. Integral, hubbed loose, loose and lap joint flanges."
+            "Checks a bolted narrow-face flange under internal or external pressure to GB/T 150.3-2024 clause 9.5: gasket and bolt loads, required bolt area, seating and operating moments, the flange factors computed from the standard's formulas instead of read from charts, hub, radial and tangential stresses against their limits, and the rigidity index. Integral, hubbed loose, loose and lap joint flanges."
         ),
         methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 9.5, tables 9-4 and 9-7, figure 9-8', 'Pressure Vessel Engineering Ltd., Loads on Flanges (sample flange sheet to ASME VIII-1 Appendix 2)'),
-        keywords=('flange design', 'flange stress', 'Waters method', 'bolt load', 'flange rigidity', 'gasket seating', 'GB/T 150.3', '法兰计算', '法兰应力校核', '整体法兰', '松式法兰', '活套法兰', '螺栓载荷', '法兰力矩', '法兰刚度'),
+        keywords=('flange design', 'flange stress', 'Waters method', 'bolt load', 'flange rigidity', 'gasket seating', 'GB/T 150.3', '法兰计算', '法兰应力校核', '整体法兰', '松式法兰', '活套法兰', '螺栓载荷', '法兰力矩', '法兰刚度', '外压法兰', 'external pressure flange'),
         related=('mechanical/V-2302', 'mechanical/V-1110', 'mechanical/B-14'),
     ),
     PlannedCalculation(

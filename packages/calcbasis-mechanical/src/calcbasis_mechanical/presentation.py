@@ -2177,7 +2177,7 @@ PIPING = {
         "group": "vessel-flanges",
         "slug": "v-5001-gb-flange-stress",
         "guidance": (
-            "Use this to check a non-standard vessel flange with a narrow gasket to GB/T 150.3: it works out the bolt loads and moments, finds the flange factors without the charts, and compares the hub, radial and tangential stresses and the rigidity index with their limits. It is part of the hosted service."
+            "Use this to check a non-standard vessel flange with a narrow gasket to GB/T 150.3: it works out the bolt loads and moments under internal or external pressure, finds the flange factors without the charts, and compares the hub, radial and tangential stresses and the rigidity index with their limits. It is part of the hosted service."
         ),
     },
     "mechanical/V-5002": {

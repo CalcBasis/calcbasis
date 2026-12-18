@@ -1485,6 +1485,7 @@ CATALOG_CHANGES = {
     ],
     'mechanical/V-5001': [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release."},
+        {"version": "1.1.0", "date": "2026-12-18", "kind": "change", "summary": "Adds flanges under external pressure (clause 9.5.4) through the new input pressure_direction. Results for internal pressure are unchanged.", "reason": "Clause 9.5.4 of the standard covers flanges under external pressure with the same method.", "effect_on_results": "None for existing calls: without pressure_direction the pressure is internal."},
     ],
     'mechanical/V-5002': [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release."},
