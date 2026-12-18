@@ -2229,6 +2229,13 @@ PIPING = {
             "Use this for a high-pressure closure with a double-cone sealing ring designed to GB/T 150.3 annex C: it checks the ring's proportions and gives the main bolt loads for seating and operation, and can check the flat cover's section at the ring. It is part of the hosted service."
         ),
     },
+    "mechanical/V-2607-wood": {
+        "group": "vessel-flanges",
+        "slug": "v-2607-wood-seal-closure-parts",
+        "guidance": (
+            "Use this for a high-pressure closure with a Wood seal designed to GB/T 150.3 annex C: it gives the axial loads and checks the restraining ring, the four-segment ring, the cover and the vessel end, each when its dimensions are given. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",

@@ -783,6 +783,18 @@ _PLANNED = (
         keywords=('double-cone seal', 'double cone ring', 'high pressure closure', 'self-energised seal', 'bolt load', 'GB/T 150.3 annex C', '双锥密封', '双锥环', '高压密封', '主螺栓载荷', '自紧密封'),
         related=('mechanical/V-5001', 'mechanical/V-2606'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-2607-wood',
+        name='Wood seal: loads and strength of its parts (GB/T 150.3 annex C)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Axial loads of a Wood (pressure-energised wedge gasket) closure and the stress checks of its parts to GB/T 150.3-2024 annex C.4: restraining ring, four-segment ring, cover and vessel end. Each part is checked when its inputs are given.'
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex C clause C.4 (Wood seal) and table C.1',),
+        keywords=('Wood seal', 'wedge gasket closure', 'restraining ring', 'four-segment ring', 'split ring', 'high pressure closure', 'GB/T 150.3 annex C', '伍德密封', '牵制环', '四合环', '压垫', '高压密封'),
+        related=('mechanical/V-2607',),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
