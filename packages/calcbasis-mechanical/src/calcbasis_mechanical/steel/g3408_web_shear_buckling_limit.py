@@ -35,7 +35,8 @@ GB_50017 = Source(
     license_status="method_cited",
     section="6.3.1, 6.3.2",
     note="Webs with h_0/t_w > 80·ε_k, ε_k = √(235/f_y), need transverse stiffeners or a buckling check. Method "
-    "cited; text not reproduced. Written from memory, not checked against the text.",
+    "cited; text not reproduced. "
+    "Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.",
 )
 
 
@@ -155,7 +156,6 @@ register(
         assumptions=("The web has no transverse stiffeners between supports.",),
         limitations=(
             "Stiffened webs have higher limits that depend on the panel aspect ratio; they are not given here.",
-            "The GB 50017 limit is written from memory and has not been checked against the text.",
             "Each standard measures the web depth in its own way; use the matching definition.",
         ),
         sources=(EN_1993, AISC_G2, GB_50017),

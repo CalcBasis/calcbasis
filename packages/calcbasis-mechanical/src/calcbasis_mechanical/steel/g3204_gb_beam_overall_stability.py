@@ -14,7 +14,7 @@ GB_50017 = Source(
     section="6.2.2, 6.2.3",
     note="Overall stability of a beam bent in its major plane, M_x/(φ_b·W_x·f) ≤ 1.0, and of an H or I section "
     "bent in both principal planes, M_x/(φ_b·W_x·f) + M_y/(γ_y·W_y·f) ≤ 1.0. Method cited; text not reproduced. "
-    "Written from memory of the 2017 edition.",
+    "Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.",
 )
 
 

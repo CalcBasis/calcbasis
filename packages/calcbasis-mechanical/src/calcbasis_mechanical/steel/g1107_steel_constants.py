@@ -59,8 +59,9 @@ GB = Source(
     title="GB 50017-2017, Standard for design of steel structures",
     publisher="MOHURD",
     license_status="method_cited",
-    section="chapter 4, physical properties of steel",
-    note="Written here from memory and not compared with the text.",
+    section="table 4.4.8",
+    note="E, G, the thermal expansion and the density checked against a public online copy of the text of "
+    "GB 50017-2017 on 2026-12-18.",
 )
 
 
@@ -136,8 +137,8 @@ register(
         assumptions=("Structural carbon and low-alloy steel at room temperature.",),
         limitations=(
             "Not for stainless steel, cast iron or aluminium, and not for elevated temperature or fire design.",
-            "The GB 50017 values, the AISC and EN densities and the US thermal expansion coefficient are written from memory and have "
-            "not been compared with a text; the other AISC and EN values were checked on 2026-12-18.",
+            "The AISC and EN densities and the US thermal expansion coefficient are written from memory and have "
+            "not been compared with a text; the other values were checked on 2026-12-18.",
         ),
         sources=(AISC, EN, GB),
         related=("mechanical/G-2101", "mechanical/G-2202", "mechanical/G-2302"),

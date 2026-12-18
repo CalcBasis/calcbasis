@@ -16,8 +16,9 @@ GB_50017 = Source(
     section="Appendix C, C.0.5",
     note="Approximate overall stability factor of uniformly bent I-section members with λ_y ≤ 120·ε_k: doubly "
     "symmetric, φ_b = 1.07 − λ_y²/(44000·ε_k²); singly symmetric, φ_b = 1.07 − W_1x/((2·α_b + 0.1)·A·h)·"
-    "λ_y²/(14000·ε_k²); not above 1.0, and used without the correction for values above 0.6. Method cited; text "
-    "not reproduced. Written from memory of the 2017 edition.",
+    "λ_y²/(14000·ε_k²); not above 1.0; the clause asks for no further correction of values above 0.6. Method cited; text "
+    "not reproduced. "
+    "Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.",
 )
 
 

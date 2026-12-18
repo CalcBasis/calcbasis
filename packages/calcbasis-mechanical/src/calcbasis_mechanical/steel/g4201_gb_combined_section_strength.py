@@ -11,7 +11,8 @@ GB_50017 = Source(
     publisher="Ministry of Housing and Urban-Rural Development of the PRC",
     license_status="method_cited",
     section="8.1.1 and table 8.1.1",
-    note="Section strength of members in tension or compression with bending, N/A_n ± M_x/(γ_x·W_nx) ± M_y/(γ_y·W_ny) ≤ f, with the section plasticity factors of table 8.1.1. Method cited; text not reproduced. Written from memory of the 2017 edition.",
+    note="Section strength of members in tension or compression with bending, N/A_n ± M_x/(γ_x·W_nx) ± M_y/(γ_y·W_ny) ≤ f, with the section plasticity factors of table 8.1.1. Method cited; text not reproduced. "
+    "Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.",
 )
 
 

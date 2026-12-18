@@ -15,8 +15,8 @@ GB_50017 = Source(
     license_status="method_cited",
     section="6.2.4",
     note="A simply supported box beam needs no overall stability calculation when h/b_0 ≤ 6 and "
-    "l_1/b_0 ≤ 95·ε_k², with ε_k = √(235/f_y). Method cited; text not reproduced. Written from memory of the "
-    "2017 edition, not checked against the text.",
+    "l_1/b_0 ≤ 95·ε_k², with ε_k = √(235/f_y). Method cited; text not reproduced. "
+    "Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.",
 )
 
 
@@ -126,10 +126,7 @@ register(
             "Simply supported box beam with two webs, with twist prevented at the supports.",
             "Both conditions have to hold; local stability of the plates is checked separately.",
         ),
-        limitations=(
-            "Limits are written from memory of the 2017 edition and were not checked against the text.",
-            "Cantilevers and continuous beams are outside the clause.",
-        ),
+        limitations=("Cantilevers and continuous beams are outside the clause.",),
         sources=(GB_50017,),
         related=("mechanical/G-3204", "mechanical/G-3205", "mechanical/G-3107"),
         formula=_formula,
