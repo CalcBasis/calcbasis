@@ -119,6 +119,7 @@ def test_schema_2_fields_for_the_website():
         "vessel-supports",
         "exchanger-mechanical",
         "vessel-openings",
+        "vessel-flanges",
     }
     entries = {e["id"]: e for e in built["calculations"]}
     slugs = [e["slug"] for e in entries.values()]
