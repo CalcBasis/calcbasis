@@ -1,0 +1,184 @@
+calculation: mechanical/V-2407
+cases:
+  - id: V-2407-V1
+    title: Welded 25 mm bar stays on a 250 mm square pitch at 0.6 MPa
+    kind: hand_calculation
+    source: >-
+      Plate 250 x sqrt(0.6/(137 x 2.2)) = 11.1543 mm. One stay carries 0.6 x 250 x 250 = 37500 N and needs 1.1 x 37500/113 = 365.044 mm2, 0.7436 of the 490.9 mm2 of a 25 mm bar; weld shear area 1.4 times that, 511.062 mm2. Pitch 10 bar diameters.
+    inputs:
+      pressure: {value: 0.6, unit: MPa}
+      arrangement: regular
+      attachment: welded_stay
+      allowable_stress_plate: {value: 137, unit: MPa}
+      allowable_stress_stay: {value: 113, unit: MPa}
+      horizontal_pitch: {value: 250, unit: mm}
+      vertical_pitch: {value: 250, unit: mm}
+      stay_section_area: {value: 490.9, unit: mm^2}
+      stay_diameter: {value: 25, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        plate_thickness: {value: 11.15434338, unit: mm, rel_tol: 1.0e-6}
+        stay_area: {value: 365.0442478, unit: mm^2, rel_tol: 1.0e-6}
+        stay_load: {value: 37500.0, unit: N, rel_tol: 1.0e-6}
+        weld_shear_area: {value: 511.0619469, unit: mm^2, rel_tol: 1.0e-6}
+        calculation_pitch: {value: 250.0, unit: mm, rel_tol: 1.0e-6}
+        stay_constant_used: {value: 2.2, unit: "1", rel_tol: 1.0e-6}
+        stay_area_ratio: {value: 0.7436224237, unit: "1", rel_tol: 1.0e-6}
+        pitch_to_diameter: {value: 10.0, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2407-V2
+    title: Threaded stays in a staggered pattern
+    kind: hand_calculation
+    source: >-
+      The largest centre distance, 320 mm, is the pitch; K = 3.2. Plate 320 x sqrt(0.3/(137 x 3.2)) = 8.3710 mm. Stay load 0.3 x 300 x 260 = 23400 N, area 1.1 x 23400/100 = 257.40 mm2.
+    inputs:
+      pressure: {value: 0.3, unit: MPa}
+      arrangement: regular
+      attachment: threaded_nuts_washers_both_sides
+      allowable_stress_plate: {value: 137, unit: MPa}
+      allowable_stress_stay: {value: 100, unit: MPa}
+      horizontal_pitch: {value: 300, unit: mm}
+      vertical_pitch: {value: 260, unit: mm}
+      diagonal_pitch: {value: 320, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        plate_thickness: {value: 8.370961277, unit: mm, rel_tol: 1.0e-6}
+        stay_area: {value: 257.4, unit: mm^2, rel_tol: 1.0e-6}
+        stay_load: {value: 23400.0, unit: N, rel_tol: 1.0e-6}
+        weld_shear_area: {value: 360.36, unit: mm^2, rel_tol: 1.0e-6}
+        calculation_pitch: {value: 320.0, unit: mm, rel_tol: 1.0e-6}
+        stay_constant_used: {value: 3.2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2407-V3
+    title: Irregular pattern with an averaged stay constant
+    kind: hand_calculation
+    source: >-
+      L = 400/sqrt(2) = 282.8427 mm; with the averaged K = 2.6 the plate needs L x sqrt(0.4/(137 x 2.6)) = 9.4782 mm. Stay load 0.4 x 70000 = 28000 N, area 272.566 mm2.
+    inputs:
+      pressure: {value: 0.4, unit: MPa}
+      arrangement: irregular
+      attachment: welded_stay
+      allowable_stress_plate: {value: 137, unit: MPa}
+      allowable_stress_stay: {value: 113, unit: MPa}
+      circle_diameter: {value: 400, unit: mm}
+      support_area: {value: 70000, unit: mm^2}
+      stay_constant: 2.6
+    expect:
+      no_warnings: true
+      results:
+        plate_thickness: {value: 9.478247208, unit: mm, rel_tol: 1.0e-6}
+        stay_area: {value: 272.5663717, unit: mm^2, rel_tol: 1.0e-6}
+        stay_load: {value: 28000.0, unit: N, rel_tol: 1.0e-6}
+        weld_shear_area: {value: 381.5929204, unit: mm^2, rel_tol: 1.0e-6}
+        calculation_pitch: {value: 282.8427125, unit: mm, rel_tol: 1.0e-6}
+        stay_constant_used: {value: 2.6, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2407-V4
+    title: Stay tubes in a jacket with the tube bore taken off
+    kind: hand_calculation
+    source: >-
+      Plate 200 x sqrt(0.6/(137 x 2.2)) = 8.9235 mm. Supported area 40000 mm2 less the 1963.5 mm2 bore of a 50 mm tube: load 0.6 x 38036.5 = 22821.9 N, area 222.160 mm2.
+    inputs:
+      pressure: {value: 0.6, unit: MPa}
+      arrangement: regular
+      attachment: stay_tube_in_jacket
+      allowable_stress_plate: {value: 137, unit: MPa}
+      allowable_stress_stay: {value: 113, unit: MPa}
+      horizontal_pitch: {value: 200, unit: mm}
+      vertical_pitch: {value: 200, unit: mm}
+      hole_area: {value: 1963.5, unit: mm^2}
+    expect:
+      no_warnings: true
+      results:
+        plate_thickness: {value: 8.923474704, unit: mm, rel_tol: 1.0e-6}
+        stay_area: {value: 222.1600885, unit: mm^2, rel_tol: 1.0e-6}
+        stay_load: {value: 22821.9, unit: N, rel_tol: 1.0e-6}
+        weld_shear_area: {value: 311.0241239, unit: mm^2, rel_tol: 1.0e-6}
+        calculation_pitch: {value: 200.0, unit: mm, rel_tol: 1.0e-6}
+        stay_constant_used: {value: 2.2, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2407-V5
+    title: First case with 20 mm bars, too small
+    kind: hand_calculation
+    source: >-
+      The stay needs 365.044 mm2 but a 20 mm bar has 314.2 mm2: ratio 1.1618, which is flagged.
+    inputs:
+      pressure: {value: 0.6, unit: MPa}
+      arrangement: regular
+      attachment: welded_stay
+      allowable_stress_plate: {value: 137, unit: MPa}
+      allowable_stress_stay: {value: 113, unit: MPa}
+      horizontal_pitch: {value: 250, unit: mm}
+      vertical_pitch: {value: 250, unit: mm}
+      stay_section_area: {value: 314.2, unit: mm^2}
+      stay_diameter: {value: 20, unit: mm}
+    expect:
+      warnings: [stay_too_small]
+      results:
+        plate_thickness: {value: 11.15434338, unit: mm, rel_tol: 1.0e-6}
+        stay_area: {value: 365.0442478, unit: mm^2, rel_tol: 1.0e-6}
+        stay_load: {value: 37500.0, unit: N, rel_tol: 1.0e-6}
+        weld_shear_area: {value: 511.0619469, unit: mm^2, rel_tol: 1.0e-6}
+        calculation_pitch: {value: 250.0, unit: mm, rel_tol: 1.0e-6}
+        stay_constant_used: {value: 2.2, unit: "1", rel_tol: 1.0e-6}
+        stay_area_ratio: {value: 1.161821285, unit: "1", rel_tol: 1.0e-6}
+        pitch_to_diameter: {value: 12.5, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2407-B1
+    title: Low pressure, the 8 mm minimum for stays that are not welded governs
+    kind: boundary
+    source: >-
+      200 x sqrt(0.05/(137 x 2.8)) = 2.283 mm, below the 8 mm minimum for threaded stays, so 8 mm is returned. Stay load 0.05 x 40000 = 2000 N, area 22 mm2.
+    inputs:
+      pressure: {value: 0.05, unit: MPa}
+      arrangement: regular
+      attachment: threaded_nuts_washer_outside
+      allowable_stress_plate: {value: 137, unit: MPa}
+      allowable_stress_stay: {value: 100, unit: MPa}
+      horizontal_pitch: {value: 200, unit: mm}
+      vertical_pitch: {value: 200, unit: mm}
+    expect:
+      warnings: [minimum_thickness_governs]
+      results:
+        plate_thickness: {value: 8.0, unit: mm, rel_tol: 1.0e-6}
+        stay_area: {value: 22.0, unit: mm^2, rel_tol: 1.0e-6}
+        stay_load: {value: 2000.0, unit: N, rel_tol: 1.0e-6}
+        weld_shear_area: {value: 30.8, unit: mm^2, rel_tol: 1.0e-6}
+        calculation_pitch: {value: 200.0, unit: mm, rel_tol: 1.0e-6}
+        stay_constant_used: {value: 2.8, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2407-B2
+    title: Pitch above 30 stay diameters
+    kind: boundary
+    source: >-
+      250 mm on 8 mm stays is 31.25 diameters, above 30, which is flagged; the other results are as in the first case.
+    inputs:
+      pressure: {value: 0.6, unit: MPa}
+      arrangement: regular
+      attachment: welded_stay
+      allowable_stress_plate: {value: 137, unit: MPa}
+      allowable_stress_stay: {value: 113, unit: MPa}
+      horizontal_pitch: {value: 250, unit: mm}
+      vertical_pitch: {value: 250, unit: mm}
+      stay_section_area: {value: 520, unit: mm^2}
+      stay_diameter: {value: 8, unit: mm}
+    expect:
+      warnings: [pitch_above_limit]
+      results:
+        plate_thickness: {value: 11.15434338, unit: mm, rel_tol: 1.0e-6}
+        stay_area: {value: 365.0442478, unit: mm^2, rel_tol: 1.0e-6}
+        stay_load: {value: 37500.0, unit: N, rel_tol: 1.0e-6}
+        weld_shear_area: {value: 511.0619469, unit: mm^2, rel_tol: 1.0e-6}
+        calculation_pitch: {value: 250.0, unit: mm, rel_tol: 1.0e-6}
+        stay_constant_used: {value: 2.2, unit: "1", rel_tol: 1.0e-6}
+        stay_area_ratio: {value: 0.7020081688, unit: "1", rel_tol: 1.0e-6}
+        pitch_to_diameter: {value: 31.25, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2407-R1
+    title: Hole area not below the supported area is refused
+    kind: reject
+    inputs:
+      pressure: {value: 0.6, unit: MPa}
+      arrangement: regular
+      attachment: stay_tube_in_jacket
+      allowable_stress_plate: {value: 137, unit: MPa}
+      allowable_stress_stay: {value: 113, unit: MPa}
+      horizontal_pitch: {value: 200, unit: mm}
+      vertical_pitch: {value: 200, unit: mm}
+      hole_area: {value: 40000, unit: mm^2}
+    expect_error: out_of_scope
