@@ -65,6 +65,9 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "M_y,r": r"M_{y,r}",
+    "M_y,s": r"M_{y,s}",
+    "ΣL": r"\Sigma L",
     "δ/δ_lim": r"\delta/\delta_{lim}",
     "M_e/M_u": r"M_e/M_u",
     "P/A_s": r"P/A_s",
@@ -2255,6 +2258,52 @@ STEEL = {
             r"q = q_0 (1 - k)",
             r"V = \frac{n A}{q}",
             r"WFT = \frac{DFT}{VS}",
+        ],
+    },
+    "mechanical/G-7301": {
+        "group": "steel-beams",
+        "slug": "g-7301-purlin-biaxial-bending",
+        "featured_case": "G-7301-V1",
+        "guidance": (
+            "Use this for roof purlins and side rails that span simply between frames. Enter the vertical load per metre of purlin and the roof slope; choose the sag rod arrangement to see how much weak-axis bending it removes. The sag rod force is what this one purlin adds to the rod, so sum it down the slope for the top rod. Check the resistance, including uplift, to your design standard."
+        ),
+        "formulas_latex": [
+            r"q_n = q \cos\alpha",
+            r"q_p = q \sin\alpha",
+            r"M_x = \frac{q_n L^2}{8}",
+            r"M_y = \frac{q_p L^2}{8} \quad \text{(no rod)}",
+            r"M_{y,r} = \frac{q_p L^2}{32}, \quad M_{y,s} = \frac{9 q_p L^2}{512}, \quad N_r = 0.625\, q_p L",
+            r"M_{y,r} = \frac{q_p L^2}{90}, \quad M_{y,s} = \frac{q_p L^2}{112.5}, \quad N_r = 0.367\, q_p L",
+            r"\sigma = \frac{M_x}{W_x} + \frac{M_y}{W_y}",
+        ],
+    },
+    "mechanical/G-8205": {
+        "group": "steel-beams",
+        "slug": "g-8205-crane-girder-forces",
+        "featured_case": "G-8205-V1",
+        "guidance": (
+            "Use this for simply supported crane runway girders. List the wheels of one crane, or of two cranes with the gap between them, in order along the runway. Take the dynamic factor and the lateral force fraction from your design standard for the crane class. The column reaction is the largest load from the two girders meeting at a column, which is the crane load for the column and bracket design."
+        ),
+        "formulas_latex": [
+            r"M_{max} = \varphi M_{wheels} + \frac{g L^2}{8}",
+            r"V_{max} = \varphi V_{wheels} + \frac{g L}{2}",
+            r"R_{max} = \varphi \sum P_i \left(1 - \frac{|x_i|}{L}\right) + g L",
+            r"M_H = \eta M_{wheels}",
+            r"H_{max} = \eta \sum P_i \left(1 - \frac{|x_i|}{L}\right)",
+        ],
+    },
+    "mechanical/G-9601": {
+        "group": "steel-sections",
+        "slug": "g-9601-member-weight-summary",
+        "featured_case": "G-9601-V1",
+        "guidance": (
+            "Use this to total the steel in a member list for estimating, transport and lifting. Enter one row per member type with its mass per metre, length and number. Add an allowance for connections if the list holds main members only. The heaviest piece tells you what the crane and the truck have to take."
+        ),
+        "formulas_latex": [
+            r"M_0 = \sum m_i L_i n_i",
+            r"M_a = a M_0",
+            r"M = M_0 + M_a",
+            r"W = M g",
         ],
     },
 }
