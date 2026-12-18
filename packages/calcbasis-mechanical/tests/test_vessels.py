@@ -4255,3 +4255,51 @@ def test_proof_burst_test_scaling():
     assert one["maximum_allowable_pressure"] == pytest.approx(20.0 / 4.0 * 0.9)
     assert two["maximum_allowable_pressure"] == pytest.approx(2.0 * one["maximum_allowable_pressure"])
     assert flat["thickness_factor"] == pytest.approx(one["thickness_factor"] ** 2)
+
+
+def test_jacket_pressures_are_symmetric_in_vacuum():
+    # V-2501: evacuating the inner vessel adds as much external pressure as evacuating the jacket adds internal pressure.
+    a = _run(
+        "V-2501", inner_design_pressure="-0.1 MPa", jacket_design_pressure="0.5 MPa", jacket_test_pressure="0.7 MPa"
+    )
+    b = _run(
+        "V-2501", inner_design_pressure="0.5 MPa", jacket_design_pressure="-0.1 MPa", jacket_test_pressure="0.7 MPa"
+    )
+    assert a["common_external_pressure"] == pytest.approx(0.6)
+    assert b["common_internal_pressure"] == pytest.approx(a["common_external_pressure"])
+    assert a["common_internal_pressure"] == 0.0 and b["common_external_pressure"] == 0.0
+
+
+def test_ring_closure_scales_with_root_of_pressure():
+    # V-2502: the ring closure thickness goes with the square root of pressure and of jacket space.
+    ring = dict(
+        closure_type="ring",
+        jacket_type="2",
+        allowable_stress="137 MPa",
+        joint_efficiency=1.0,
+        inner_outside_radius="800 mm",
+        inner_shell_thickness="12 mm",
+        jacket_shell_thickness="6 mm",
+    )
+    one = _run("V-2502", jacket_pressure="0.4 MPa", jacket_space="40 mm", **ring)
+    four = _run("V-2502", jacket_pressure="1.6 MPa", jacket_space="40 mm", **ring)
+    assert four["required_closure_thickness"] == pytest.approx(2.0 * one["required_closure_thickness"])
+    assert one["required_closure_thickness"] == pytest.approx(1.414 * math.sqrt(0.4 * 800 * 40 / 137))
+
+
+def test_honeycomb_jacket_reduces_to_stayed_plate_and_cylinder():
+    # V-2505: with no jacket-side bending term the inner shell tends to the plain cylinder p·D/(2·S); the jacket
+    # plate is the stayed flat plate formula with K = 2.2.
+    out = _run(
+        "V-2505",
+        jacket_pressure="0.000001 MPa",
+        inner_pressure="1 MPa",
+        inner_diameter="1000 mm",
+        tube_outside_diameter="50 mm",
+        circumferential_pitch="200 mm",
+        axial_pitch="200 mm",
+        allowable_stress_inner="100 MPa",
+        allowable_stress_jacket="100 MPa",
+    )
+    assert out["inner_shell_thickness"] == pytest.approx(1.0 * 1000 / (2 * 100), rel=1e-3)
+    assert out["jacket_plate_thickness"] == pytest.approx(200 * math.sqrt(1e-6 / (2.2 * 100)))
