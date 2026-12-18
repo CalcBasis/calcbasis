@@ -5,6 +5,7 @@ import pytest
 from calcbasis import api
 from calcbasis_mechanical.steel import g2202_en_flexural_buckling as en
 from calcbasis_mechanical.steel import g2302_gb_axial_stability as gb
+from calcbasis_mechanical.steel import g6506_beam_line_connection as g6506
 
 
 def _values(result):
@@ -1429,3 +1430,52 @@ def test_plate_buckling_factors_and_interaction():
     first = _run("G-5003", **{k: f"{x} MPa" for k, x in stresses.items()}, **critical)
     scaled = {k: f"{x * first['load_factor']} MPa" for k, x in stresses.items()}
     assert _run("G-5003", **scaled, **critical)["interaction"] == pytest.approx(1.0)
+
+
+def test_beam_line_deflection_check_and_paint_quantity():
+    beam = {
+        "span": "6 m",
+        "elastic_modulus": "200000 MPa",
+        "moment_of_inertia": "1.0e8 mm**4",
+        "uniform_load": "20 kN/m",
+    }
+    # a connection far below its ultimate moment is the linear spring of G-3609
+    linear = _run("G-3609", connection_stiffness="20000 kN*m", **beam)
+    strong = _run("G-6506", initial_stiffness="20000 kN*m", ultimate_moment="1e6 kN*m", shape_parameter=2, **beam)
+    assert strong["end_moment"] == pytest.approx(linear["end_moment"], rel=1e-6)
+    # the working point lies on both the beam line and the connection curve, and softens with a rounder knee
+    previous = linear["end_moment"]
+    for shape in (8.0, 3.0, 1.5, 0.8):
+        r = _run("G-6506", initial_stiffness="20000 kN*m", ultimate_moment="60 kN*m", shape_parameter=shape, **beam)
+        theta = math.radians(r["end_rotation"])
+        assert r["end_moment"] == pytest.approx(60.0 - 2.0 * 200000 * 1.0e8 / 6000 * theta / 1e6, rel=1e-9)
+        assert r["end_moment"] == pytest.approx(g6506.connection_moment(theta, 20000.0, 60.0, shape), rel=1e-9)
+        assert r["end_moment"] < previous
+        assert r["end_moment"] + r["midspan_moment"] == pytest.approx(90.0)
+        previous = r["end_moment"]
+    # deflection check: the required inertia, put back in, sits exactly on the limit; and G-3601 agrees
+    case = {"support": "simply_supported", "span": "7 m", "elastic_modulus": "210000 MPa", "limit_ratio": 300}
+    first = _run("G-8006", moment_of_inertia="9.0e7 mm**4", uniform_load="14 kN/m", point_load="25 kN", **case)
+    again = _run(
+        "G-8006",
+        moment_of_inertia=f"{first['required_inertia']} mm**4",
+        uniform_load="14 kN/m",
+        point_load="25 kN",
+        **case,
+    )
+    assert again["utilisation"] == pytest.approx(1.0)
+    assert first["deflection"] == pytest.approx(first["deflection_uniform"] + first["deflection_point"])
+    # paint: volume scales with coats and inversely with (1 - loss); wet film times solids is the dry film
+    paint = {
+        "painted_perimeter": "1353 mm",
+        "mass_per_length": "57.1 kg/m",
+        "total_length": "120 m",
+        "dry_film_thickness": "80 um",
+        "volume_solids": 0.6,
+    }
+    one = _run("G-8605", loss_fraction=0.25, **paint)
+    three = _run("G-8605", loss_fraction=0.25, coats=3, **paint)
+    assert three["paint_volume"] == pytest.approx(3.0 * one["paint_volume"])
+    assert one["paint_volume"] * 0.75 * 0.6 * 1e-3 == pytest.approx(one["total_area"] * 80e-6)
+    assert one["wet_film_thickness"] * 0.6 == pytest.approx(80.0)
+    assert one["surface_per_tonne"] * one["total_mass"] / 1000.0 == pytest.approx(one["total_area"])

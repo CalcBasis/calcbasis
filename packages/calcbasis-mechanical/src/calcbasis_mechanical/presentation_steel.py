@@ -65,6 +65,9 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "δ/δ_lim": r"\delta/\delta_{lim}",
+    "M_e/M_u": r"M_e/M_u",
+    "P/A_s": r"P/A_s",
     "σ_c,cr": r"\sigma_{c,cr}",
     "σ_b,cr": r"\sigma_{b,cr}",
     "d/t": r"d/t",
@@ -2203,6 +2206,55 @@ STEEL = {
             r"R_s = \frac{\tau}{\tau_{cr}}",
             r"\Sigma = R_c + R_b^2 + R_s^2",
             r"\alpha_{cr} R_c + \alpha_{cr}^2 \left(R_b^2 + R_s^2\right) = 1",
+        ],
+    },
+    "mechanical/G-6506": {
+        "group": "steel-beams",
+        "slug": "g-6506-beam-line-connection",
+        "featured_case": "G-6506-V1",
+        "guidance": (
+            "Use this when the connection is too soft or too weak to be treated as a linear spring: flush end plates, angle cleats and similar partially restrained connections. Enter the three parameters of the connection curve from tests or a published fit. Compare the end moment with the linear value to see how much the connection has softened, and use the secant stiffness in a frame analysis at this load level."
+        ),
+        "formulas_latex": [
+            r"M = M_F - \frac{2 E I}{L} \theta",
+            r"M_F = \frac{w L^2}{12} + \frac{P L}{8}",
+            r"M = \frac{S_i \theta}{\left[1 + \left(\theta / \theta_0\right)^n\right]^{1/n}}",
+            r"\theta_0 = \frac{M_u}{S_i}",
+            r"M_m = \frac{w L^2}{8} + \frac{P L}{4} - M_e",
+            r"S_s = \frac{M_e}{\theta}",
+        ],
+    },
+    "mechanical/G-8006": {
+        "group": "steel-beams",
+        "slug": "g-8006-beam-deflection-check",
+        "featured_case": "G-8006-V1",
+        "guidance": (
+            "Use this as the quick serviceability check of a beam: pick the support condition, enter the unfactored loads and the limit from your design standard as the n of span/n. If the beam fails, the required second moment of area tells you how much stiffer the section has to be. For other load positions or continuous beams use the beam formula and continuous beam calculations."
+        ),
+        "formulas_latex": [
+            r"\delta = \frac{k_w w L^4}{E I} + \frac{k_P P L^3}{E I}",
+            r"k_w = \frac{5}{384}, \quad k_P = \frac{1}{48} \quad \text{(simply supported)}",
+            r"k_w = \frac{1}{384}, \quad k_P = \frac{1}{192} \quad \text{(fixed both ends)}",
+            r"k_w = \frac{1}{8}, \quad k_P = \frac{1}{3} \quad \text{(cantilever)}",
+            r"\delta_{lim} = \frac{L}{n}",
+            r"I_{req} = I \frac{\delta}{\delta_{lim}}",
+        ],
+    },
+    "mechanical/G-8605": {
+        "group": "steel-sections",
+        "slug": "g-8605-surface-area-paint",
+        "featured_case": "G-8605-V1",
+        "guidance": (
+            "Use this to price or order paint for steelwork and to convert between tonnage and painted area. Take the painted perimeter and mass per metre from the section table, and the volume solids from the paint data sheet. Run it once per section size and once per coat type, then add the volumes. Set a loss fraction that suits the application method; with zero loss the answer is the theoretical minimum."
+        ),
+        "formulas_latex": [
+            r"A_m = P",
+            r"A_t = \frac{1000 P}{m}",
+            r"A = P L",
+            r"q_0 = \frac{1000\, VS}{DFT}",
+            r"q = q_0 (1 - k)",
+            r"V = \frac{n A}{q}",
+            r"WFT = \frac{DFT}{VS}",
         ],
     },
 }

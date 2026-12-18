@@ -1,0 +1,251 @@
+calculation: mechanical/G-8006
+cases:
+- id: G-8006-V1
+  title: Simply supported beam, 6 m, 10 kN/m, limit span/250
+  kind: hand_calculation
+  source: δ = 5 x 10 x 6000⁴/(384 x 210,000 x 8.36e7) = 9.612 mm. Limit 6000/250 = 24 mm; utilisation 0.4005; span/δ
+    = 624. Required I = 8.36e7 x 0.4005 = 3.348e7 mm⁴.
+  inputs:
+    support: simply_supported
+    span: 6 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 8.36e7 mm**4
+    limit_ratio: 250
+    uniform_load: 10 kN/m
+  expect:
+    no_warnings: true
+    results:
+      span_over_deflection:
+        value: 624.213
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_uniform:
+        value: 9.6121
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_point:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      deflection:
+        value: 9.612
+        unit: mm
+        rel_tol: 0.0002
+      allowable_deflection:
+        value: 24
+        unit: mm
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 0.4005
+        unit: '1'
+        rel_tol: 0.0002
+      required_inertia:
+        value: 33480000.0
+        unit: mm**4
+        rel_tol: 0.0002
+- id: G-8006-V2
+  title: Cantilever of 2 m with 2 kN/m and 10 kN at the tip, limit length/180
+  kind: hand_calculation
+  source: δ_w = 2 x 2000⁴/(8 x 210,000 x 2e7) = 0.952 mm; δ_P = 10,000 x 2000³/(3 x 210,000 x 2e7) = 6.349 mm; total
+    7.302 mm. Limit 2000/180 = 11.11 mm; utilisation 0.657.
+  inputs:
+    support: cantilever
+    span: 2 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 2.0e7 mm**4
+    limit_ratio: 180
+    uniform_load: 2 kN/m
+    point_load: 10 kN
+  expect:
+    no_warnings: true
+    results:
+      allowable_deflection:
+        value: 11.1111
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 273.913
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 13142900.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      deflection_uniform:
+        value: 0.9524
+        unit: mm
+        rel_tol: 0.0002
+      deflection_point:
+        value: 6.349
+        unit: mm
+        rel_tol: 0.0002
+      deflection:
+        value: 7.302
+        unit: mm
+        rel_tol: 0.0002
+      utilisation:
+        value: 0.6571
+        unit: '1'
+        rel_tol: 0.0003
+- id: G-8006-V3
+  title: Fixed-ended beam, 8 m, 15 kN/m and 40 kN at midspan, limit span/360
+  kind: hand_calculation
+  source: δ_w = 15 x 8000⁴/(384 x 200,000 x 2e8) = 4.000 mm; δ_P = 40,000 x 8000³/(192 x 200,000 x 2e8) = 2.667
+    mm; total 6.667 mm. Limit 8000/360 = 22.22 mm; utilisation 0.300.
+  inputs:
+    support: fixed_both_ends
+    span: 8 m
+    elastic_modulus: 200000 MPa
+    moment_of_inertia: 2.0e8 mm**4
+    limit_ratio: 360
+    uniform_load: 15 kN/m
+    point_load: 40 kN
+  expect:
+    no_warnings: true
+    results:
+      allowable_deflection:
+        value: 22.2222
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 1200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 60000000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      deflection_uniform:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-09
+      deflection_point:
+        value: 2.667
+        unit: mm
+        rel_tol: 0.0002
+      deflection:
+        value: 6.667
+        unit: mm
+        rel_tol: 0.0002
+      utilisation:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8006-V4
+  title: 'Beam that fails the limit: 9 m, 12 kN/m, span/360'
+  kind: hand_calculation
+  source: 'δ = 5 x 12 x 9000⁴/(384 x 210,000 x 1.2e8) = 40.68 mm against 9000/360 = 25 mm: utilisation 1.627. Required
+    I = 1.2e8 x 1.627 = 1.953e8 mm⁴.'
+  inputs:
+    support: simply_supported
+    span: 9 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 1.2e8 mm**4
+    limit_ratio: 360
+    uniform_load: 12 kN/m
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      allowable_deflection:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 221.235
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_uniform:
+        value: 40.6808
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_point:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      deflection:
+        value: 40.68
+        unit: mm
+        rel_tol: 0.0002
+      utilisation:
+        value: 1.627
+        unit: '1'
+        rel_tol: 0.0003
+      required_inertia:
+        value: 195300000.0
+        unit: mm**4
+        rel_tol: 0.0003
+- id: G-8006-B1
+  title: Deflection exactly at the limit
+  kind: boundary
+  source: δ = 150,000 x 4000³/(48 x 200,000 x 5e7) = 20 mm = 4000/200. Utilisation 1.0 passes without a warning.
+  inputs:
+    support: simply_supported
+    span: 4 m
+    elastic_modulus: 200000 MPa
+    moment_of_inertia: 5.0e7 mm**4
+    limit_ratio: 200
+    point_load: 150 kN
+  expect:
+    no_warnings: true
+    results:
+      allowable_deflection:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 50000000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      deflection_uniform:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      deflection_point:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection:
+        value: 20
+        unit: mm
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8006-R1
+  title: No load
+  kind: reject
+  inputs:
+    support: simply_supported
+    span: 6 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 8.36e7 mm**4
+    limit_ratio: 250
+  expect_error: invalid_value
+- id: G-8006-R2
+  title: Zero limit ratio
+  kind: reject
+  inputs:
+    support: simply_supported
+    span: 6 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 8.36e7 mm**4
+    limit_ratio: 0
+    uniform_load: 10 kN/m
+  expect_error: out_of_scope
+- id: G-8006-R3
+  title: Zero span
+  kind: reject
+  inputs:
+    support: cantilever
+    span: 0 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 2.0e7 mm**4
+    limit_ratio: 180
+    point_load: 10 kN
+  expect_error: out_of_scope
