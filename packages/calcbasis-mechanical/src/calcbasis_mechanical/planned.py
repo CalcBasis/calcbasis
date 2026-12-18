@@ -951,6 +951,18 @@ _PLANNED = (
         keywords=('minimum allowable temperature', 'brittle fracture', 'low temperature', 'impact test exemption', 'stress ratio reduction', 'governing thickness', 'GB/T 150.3 annex F', '防脆断校核', '低温脆断', '最低允许使用温度', '控制厚度', '应力比', '免做冲击试验'),
         related=('mechanical/V-1208', 'mechanical/V-1110'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-6307',
+        name='Vortex-induced cross-wind amplitude of a vertical vessel or stack (EN 1991-1-4 annex E)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Largest cross-wind displacement of a cantilevered circular cylinder at vortex resonance, with the critical velocity, Scruton number, lateral force coefficient, correlation length and the inertia force per unit length, to EN 1991-1-4 annex E, approach 1.'
+        ),
+        methods=('EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures, Part 1-4: Wind actions, annex E (informative): clauses E.1.2 to E.1.5.2 (approach 1), tables E.1 and E.3 to E.5, figure E.2',),
+        keywords=('vortex shedding amplitude', 'cross-wind vibration', 'vortex-induced vibration', 'Scruton number', 'lateral force coefficient', 'correlation length', 'EN 1991-1-4 annex E', 'stack vibration', '涡激共振振幅', '横风向共振', '横风向振幅', '斯克拉顿数', '塔器涡激振动'),
+        related=('mechanical/V-6306', 'mechanical/V-6305', 'mechanical/V-6303', 'mechanical/V-6309'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
