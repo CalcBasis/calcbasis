@@ -795,6 +795,18 @@ _PLANNED = (
         keywords=('Wood seal', 'wedge gasket closure', 'restraining ring', 'four-segment ring', 'split ring', 'high pressure closure', 'GB/T 150.3 annex C', '伍德密封', '牵制环', '四合环', '压垫', '高压密封'),
         related=('mechanical/V-2607',),
     ),
+    PlannedCalculation(
+        id='mechanical/V-2607-casale',
+        name='Casale seal: loads and strength of its parts (GB/T 150.3 annex C)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Axial loads of a Casale (wedge gasket with press ring and threaded sleeve) closure and the stress checks of its parts to GB/T 150.3-2024 annex C.5: press ring, cover and its interrupted thread, vessel end and threaded sleeve. Each part is checked when its inputs are given.'
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex C clause C.5 (Casale seal)',),
+        keywords=('Casale seal', 'wedge gasket closure', 'press ring', 'threaded sleeve', 'interrupted sawtooth thread', 'buttress thread closure', 'high pressure closure', 'GB/T 150.3 annex C', '卡扎里密封', '压环', '螺纹套筒', '锯齿形螺纹', '高压密封'),
+        related=('mechanical/V-2607', 'mechanical/V-2607-wood'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
