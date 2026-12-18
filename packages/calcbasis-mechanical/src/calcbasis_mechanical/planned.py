@@ -639,6 +639,30 @@ _PLANNED = (
         keywords=('tie rod', 'tie rods and spacers', 'number of tie rods', 'tie rod diameter', 'GB/T 151', '拉杆', '拉杆数量', '拉杆直径', '定距管'),
         related=('mechanical/V-8302', 'mechanical/V-8303', 'mechanical/V-8304'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-2113',
+        name='Thinning of formed heads and blank thickness (GB/T 25198)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Looks up the typical thinning of an ellipsoidal or torispherical head in forming from the informative table I.1 of GB/T 25198-2023, by diameter, plate thickness and forming method, and returns the thickness left after forming for a given plate, or the plate thickness that leaves a required thickness after forming.'
+        ),
+        methods=('GB/T 25198-2023, Heads for pressure vessels, annex I (informative), table I.1',),
+        keywords=('head thinning', 'forming thinning', 'blank thickness', 'minimum formed thickness', 'dished head forming', 'GB/T 25198', '封头减薄率', '封头成形减薄量', '下料厚度', '投料厚度', '成形厚度'),
+        related=('mechanical/V-1110',),
+    ),
+    PlannedCalculation(
+        id='mechanical/V-8113',
+        name='Tubesheet tube hole diameter, tolerance and ligament width (GB/T 151)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Looks up the tube hole diameter in the tubesheet and its permitted deviations from GB/T 151-2026 tables 7-12 to 7-25 for steel, aluminium, copper, titanium, nickel and zirconium tubes and the bundle grade, and with the tube pitch gives the nominal ligament width with its tolerance (table 9-2) or, for steel grade II bundles, the permitted and the minimum ligament width after drilling.'
+        ),
+        methods=('GB/T 151-2026, Heat exchangers, 7.5.1.1 to 7.5.1.6 with tables 7-12 to 7-25, and 9.4.5 with table 9-2 and formulas (9-1), (9-2)',),
+        keywords=('tubesheet hole', 'tube hole diameter', 'tube hole tolerance', 'ligament width', 'tubesheet drilling', 'drill drift', 'GB/T 151', '管板管孔', '管孔直径', '管孔允许偏差', '孔桥宽度', '管桥宽度'),
+        related=('mechanical/V-8304', 'mechanical/V-8305', 'mechanical/V-8302'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
