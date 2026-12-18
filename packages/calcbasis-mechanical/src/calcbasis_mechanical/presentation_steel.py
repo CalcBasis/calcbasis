@@ -1211,4 +1211,131 @@ STEEL = {
             r"\text{propped, point at midspan:}\quad \delta = \frac{PL^3}{48\sqrt{5}\,EI}",
         ],
     },
+    "mechanical/G-3107": {
+        "group": "steel-beams",
+        "slug": "g-3107-en-ltb-exemption",
+        "featured_case": "G-3107-V1",
+        "guidance": (
+            "Use this before a lateral-torsional buckling check to Eurocode 3, to see whether the check is needed at all. Give the section modulus used for the bending resistance, the yield strength and the elastic critical moment of the segment (G-3301); add the design moment to use the second condition. A slenderness ratio of 1.0 or less, or a moment ratio of 1.0 or less, means only the cross-section check applies."
+        ),
+        "formulas_latex": [
+            r"\bar{\lambda}_{LT} = \sqrt{\frac{W_y f_y}{M_{cr}}}",
+            r"\bar{\lambda}_{LT} \le \bar{\lambda}_{LT,0}",
+            r"\text{or}\quad \frac{M_{Ed}}{M_{cr}} \le \bar{\lambda}_{LT,0}^{\,2}",
+        ],
+    },
+    "mechanical/G-3210": {
+        "group": "steel-beams",
+        "slug": "g-3210-gb-box-beam-stability",
+        "featured_case": "G-3210-V1",
+        "guidance": (
+            "Use this for a simply supported box beam to GB 50017, to see whether its overall stability has to be calculated. Give the depth, the width between the webs and the yield strength of the grade; add the unbraced length to get a utilization. Both the depth ratio and the length ratio have to be within their limits. The limits are written from memory of the standard and should be checked against the text."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_k = \sqrt{\frac{235}{f_y}}",
+            r"\frac{h}{b_0} \le 6",
+            r"\frac{l_1}{b_0} \le 95\,\varepsilon_k^2,\qquad l_{1,max} = 95\,\varepsilon_k^2\,b_0",
+        ],
+    },
+    "mechanical/G-3504": {
+        "group": "steel-beams",
+        "slug": "g-3504-en-torsion-shear",
+        "featured_case": "G-3504-V1",
+        "guidance": (
+            "Use this for a member under torsion to Eurocode 3. Give the kind of section, the shear stress from St Venant torsion (and from warping torsion for a channel), the plastic shear resistance and the yield strength. It returns the shear resistance left after torsion; add the design shear and the torsional moment with its resistance to get the utilizations."
+        ),
+        "formulas_latex": [
+            r"\tau_y = \frac{f_y/\sqrt{3}}{\gamma_{M0}},\qquad \frac{T_{Ed}}{T_{Rd}} \le 1.0,\qquad \frac{V_{Ed}}{V_{pl,T,Rd}} \le 1.0",
+            r"\text{I or H section:}\quad V_{pl,T,Rd} = \sqrt{1 - \frac{\tau_{t,Ed}}{1.25\,\tau_y}}\;V_{pl,Rd}",
+            r"\text{channel:}\quad V_{pl,T,Rd} = \left[\sqrt{1 - \frac{\tau_{t,Ed}}{1.25\,\tau_y}} - \frac{\tau_{w,Ed}}{\tau_y}\right] V_{pl,Rd}",
+            r"\text{hollow section:}\quad V_{pl,T,Rd} = \left[1 - \frac{\tau_{t,Ed}}{\tau_y}\right] V_{pl,Rd}",
+        ],
+    },
+    "mechanical/G-3507": {
+        "group": "steel-beams",
+        "slug": "g-3507-flange-equivalent-bending",
+        "featured_case": "G-3507-V1",
+        "guidance": (
+            "Use this for a first, safe-side estimate of the stress that torsion causes in an I-beam, for example under a load that sits off the web. Choose the load case, give the torque, the span and the flange dimensions, and add the stress from vertical bending to get the total at the flange tip. For long beams the estimate is very conservative."
+        ),
+        "formulas_latex": [
+            r"h_o = h - t_f,\qquad F_f = \frac{T}{h_o}",
+            r"\text{torque at midspan:}\quad M_f = \frac{F_f L}{4}",
+            r"\text{uniform torque (total } T\text{):}\quad M_f = \frac{F_f L}{8}",
+            r"\text{cantilever, torque at the end:}\quad M_f = F_f L",
+            r"\sigma_w = \frac{M_f}{t_f b_f^2/6}",
+        ],
+    },
+    "mechanical/G-3602": {
+        "group": "steel-beams",
+        "slug": "g-3602-equal-span-continuous-beam",
+        "featured_case": "G-3602-V1",
+        "guidance": (
+            "Use this for a continuous beam of 2 to 5 equal spans under uniform load. Give the number of spans, the span, the dead load on all spans and the live load, which is placed on whichever spans give the worst value of each result. Add E and I to get the largest deflection. For unequal spans use G-3603."
+        ),
+        "formulas_latex": [
+            r"\text{envelope of all live-load patterns}",
+            r"\text{two spans, all loaded:}\quad M_s = 0.125\,wL^2,\quad M_f = 0.0703\,wL^2",
+            r"\text{three spans, all loaded:}\quad M_s = 0.100\,wL^2,\quad M_f = 0.080\,wL^2",
+            r"\text{largest reaction, all loaded:}\quad 1.25\,wL\ \text{(two spans)},\quad 1.10\,wL\ \text{(three spans)}",
+        ],
+    },
+    "mechanical/G-3603": {
+        "group": "steel-beams",
+        "slug": "g-3603-three-moment-continuous-beam",
+        "featured_case": "G-3603-V1",
+        "guidance": (
+            "Use this for a continuous beam with unequal spans or different uniform loads on each span. List the spans from one end to the other with the length and the load of each. Add E and I to get the largest deflection. A negative smallest reaction means the beam lifts off a support. Loads stay where you put them: run the patterns yourself, or use G-3602 for equal spans."
+        ),
+        "formulas_latex": [
+            r"M_{k-1} L_k + 2 M_k (L_k + L_{k+1}) + M_{k+1} L_{k+1} = -\frac{w_k L_k^3 + w_{k+1} L_{k+1}^3}{4}",
+            r"M_0 = M_n = 0",
+            r"\text{left shear of span } k:\quad V = \frac{w_k L_k}{2} + \frac{M_k - M_{k-1}}{L_k}",
+            r"\text{span moment:}\quad M_{k-1} + \frac{V^2}{2 w_k}",
+        ],
+    },
+    "mechanical/G-3604": {
+        "group": "steel-beams",
+        "slug": "g-3604-moving-load-moment",
+        "featured_case": "G-3604-V1",
+        "guidance": (
+            "Use this for a simply supported beam under a group of wheels that travels along it, such as a crane runway girder or a bridge stringer. Give the span and list the wheels in order with the load of each and its spacing from the wheel before. It returns the absolute maximum moment and where it occurs, and the largest shear. Impact factors are not applied."
+        ),
+        "formulas_latex": [
+            r"\text{one wheel:}\quad M_{max} = \frac{PL}{4}",
+            r"\text{two equal wheels } P \text{ at spacing } d \le 0.586\,L:\quad M_{max} = \frac{P\,(L - d/2)^2}{2L}",
+            r"\text{general: critical wheel at } \frac{L}{2} - \frac{e}{2} \text{ from a support}",
+            r"e = \text{distance from that wheel to the resultant of the wheels on the span}",
+            r"\text{largest reaction: a wheel at the support, the others on the span}",
+        ],
+    },
+    "mechanical/G-3608": {
+        "group": "steel-beams",
+        "slug": "g-3608-beam-shear-deflection",
+        "featured_case": "G-3608-V1",
+        "guidance": (
+            "Use this to add the shear part to the deflection of a short deep beam, a castellated or cellular beam, or a truss treated as a beam. Give the largest moment of the simple span or cantilever and the shear area; add the bending deflection to get the total and the share from shear."
+        ),
+        "formulas_latex": [
+            r"\delta_s = \frac{M_{max}}{G A_v}",
+            r"\text{simple span, uniform load:}\quad \delta_s = \frac{wL^2}{8 G A_v}",
+            r"\text{simple span, point load at midspan:}\quad \delta_s = \frac{PL}{4 G A_v}",
+            r"\text{cantilever, point load at the end:}\quad \delta_s = \frac{PL}{G A_v}",
+            r"\delta = \delta_b + \delta_s",
+        ],
+    },
+    "mechanical/G-4103": {
+        "group": "steel-combined",
+        "slug": "g-4103-en-bending-shear-axial",
+        "featured_case": "G-4103-V1",
+        "guidance": (
+            "Use this for the cross-section check of an I or H section to Eurocode 3 when high shear acts together with bending and axial force. Give the three design forces, the plastic shear resistance (G-3406), the section properties and the yield strength. Up to half the shear resistance the shear has no effect and G-4101 gives a less conservative answer."
+        ),
+        "formulas_latex": [
+            r"\rho = \left(\frac{2 V_{Ed}}{V_{pl,Rd}} - 1\right)^2\ \text{when}\ V_{Ed} > 0.5\,V_{pl,Rd},\ \text{otherwise}\ 0",
+            r"N_{V,Rd} = \frac{(A - \rho A_v)\,f_y}{\gamma_{M0}}",
+            r"M_{y,V,Rd} = \left(W_{pl,y} - \frac{\rho\,(h_w t_w)^2}{4 t_w}\right)\frac{f_y}{\gamma_{M0}}",
+            r"\frac{N_{Ed}}{N_{V,Rd}} + \frac{M_{y,Ed}}{M_{y,V,Rd}} \le 1.0",
+        ],
+    },
 }

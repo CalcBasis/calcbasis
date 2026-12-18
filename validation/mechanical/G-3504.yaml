@@ -1,0 +1,241 @@
+calculation: mechanical/G-3504
+cases:
+- id: G-3504-V1
+  title: I section in S355 with τ_t,Ed = 40 MPa
+  kind: hand_calculation
+  source: τ_y = 355/√3 = 204.96 MPa. √(1 - 40/(1.25 x 204.96)) = √0.8439 = 0.9186. V_pl,T,Rd = 459.3 kN. 300/459.3
+    = 0.653.
+  inputs:
+    section_type: i_section
+    torsion_shear_stress:
+      value: 40
+      unit: MPa
+    design_shear:
+      value: 300
+      unit: kN
+    shear_resistance:
+      value: 500
+      unit: kN
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.918625
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_yield_stress:
+        value: 204.959
+        unit: MPa
+        rel_tol: 1.0e-05
+      reduced_shear_resistance:
+        value: 459.3
+        unit: kN
+        rel_tol: 0.001
+      shear_utilization:
+        value: 0.653
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3504-V2
+  title: Hollow section with the same stress
+  kind: hand_calculation
+  source: 1 - 40/204.96 = 0.8048; V_pl,T,Rd = 402.4 kN.
+  inputs:
+    section_type: hollow
+    torsion_shear_stress:
+      value: 40
+      unit: MPa
+    shear_resistance:
+      value: 500
+      unit: kN
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.804839
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_yield_stress:
+        value: 204.959
+        unit: MPa
+        rel_tol: 1.0e-05
+      reduced_shear_resistance:
+        value: 402.4
+        unit: kN
+        rel_tol: 0.001
+- id: G-3504-V3
+  title: Channel with St Venant and warping shear stresses
+  kind: hand_calculation
+  source: √(1 - 30/256.2) = 0.9396; less 20/204.96 = 0.0976 gives 0.8421; V_pl,T,Rd = 421.0 kN.
+  inputs:
+    section_type: channel
+    torsion_shear_stress:
+      value: 30
+      unit: MPa
+    warping_shear_stress:
+      value: 20
+      unit: MPa
+    shear_resistance:
+      value: 500
+      unit: kN
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.842049
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_yield_stress:
+        value: 204.959
+        unit: MPa
+        rel_tol: 1.0e-05
+      reduced_shear_resistance:
+        value: 421.0
+        unit: kN
+        rel_tol: 0.001
+- id: G-3504-V4
+  title: Torsional moment above the resistance
+  kind: hand_calculation
+  source: 30/25 = 1.2.
+  inputs:
+    section_type: hollow
+    torsion_shear_stress:
+      value: 40
+      unit: MPa
+    design_torsion:
+      value: 30
+      unit: kN*m
+    torsion_resistance:
+      value: 25
+      unit: kN*m
+    shear_resistance:
+      value: 500
+      unit: kN
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    warnings:
+    - torsion_resistance_exceeded
+    results:
+      reduced_shear_resistance:
+        value: 402.42
+        unit: kN
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.804839
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_yield_stress:
+        value: 204.959
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsion_utilization:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3504-V5
+  title: Warping shear stress given for an I section
+  kind: hand_calculation
+  source: The warping term belongs to channels only; the result equals V1.
+  inputs:
+    section_type: i_section
+    torsion_shear_stress:
+      value: 40
+      unit: MPa
+    warping_shear_stress:
+      value: 20
+      unit: MPa
+    shear_resistance:
+      value: 500
+      unit: kN
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    warnings:
+    - warping_stress_not_used
+    results:
+      reduction_factor:
+        value: 0.918625
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_yield_stress:
+        value: 204.959
+        unit: MPa
+        rel_tol: 1.0e-05
+      reduced_shear_resistance:
+        value: 459.3
+        unit: kN
+        rel_tol: 0.001
+- id: G-3504-B1
+  title: No torsion
+  kind: boundary
+  source: With τ_t,Ed = 0 the resistance is not reduced.
+  inputs:
+    section_type: i_section
+    torsion_shear_stress:
+      value: 0
+      unit: MPa
+    shear_resistance:
+      value: 500
+      unit: kN
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_yield_stress:
+        value: 204.959
+        unit: MPa
+        rel_tol: 1.0e-05
+      reduced_shear_resistance:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-3504-R1
+  title: Torsional stress above the shear yield stress
+  kind: reject
+  inputs:
+    section_type: hollow
+    torsion_shear_stress:
+      value: 210
+      unit: MPa
+    shear_resistance:
+      value: 500
+      unit: kN
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect_error: out_of_scope
+- id: G-3504-R2
+  title: Design torsion without a resistance
+  kind: reject
+  inputs:
+    section_type: hollow
+    torsion_shear_stress:
+      value: 40
+      unit: MPa
+    design_torsion:
+      value: 30
+      unit: kN*m
+    shear_resistance:
+      value: 500
+      unit: kN
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect_error: missing_input

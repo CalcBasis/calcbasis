@@ -1,0 +1,173 @@
+calculation: mechanical/G-3107
+cases:
+- id: G-3107-V1
+  title: IPE 400 segment in S355 with M_cr = 4000 kN·m
+  kind: hand_calculation
+  source: 'λ̄_LT = sqrt(1,307,000 x 355/4.0e9) = sqrt(0.1160) = 0.3406, below 0.4: no lateral-torsional buckling
+    check.'
+  inputs:
+    critical_moment:
+      value: 4000
+      unit: kN*m
+    section_modulus_y:
+      value: 1307000
+      unit: mm**3
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness_ratio:
+        value: 0.851456
+        unit: '1'
+        rel_tol: 1.0e-05
+      segment_length_factor:
+        value: 1.17446
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.3406
+        unit: '1'
+        rel_tol: 0.001
+- id: G-3107-V2
+  title: Longer segment, M_cr = 1500 kN·m
+  kind: hand_calculation
+  source: λ̄_LT = sqrt(463.985/1500) = 0.5562 > 0.4.
+  inputs:
+    critical_moment:
+      value: 1500
+      unit: kN*m
+    section_modulus_y:
+      value: 1307000
+      unit: mm**3
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    warnings:
+    - ltb_check_needed
+    results:
+      slenderness_ratio:
+        value: 1.39042
+        unit: '1'
+        rel_tol: 1.0e-05
+      segment_length_factor:
+        value: 0.719207
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.5562
+        unit: '1'
+        rel_tol: 0.001
+- id: G-3107-V3
+  title: The same segment with a small design moment
+  kind: hand_calculation
+  source: M_Ed/M_cr = 200/1500 = 0.1333 ≤ 0.4² = 0.16, so the check may still be left out. Ratio 0.1333/0.16 = 0.8333.
+  inputs:
+    critical_moment:
+      value: 1500
+      unit: kN*m
+    design_moment:
+      value: 200
+      unit: kN*m
+    section_modulus_y:
+      value: 1307000
+      unit: mm**3
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness_ratio:
+        value: 1.39042
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.556168
+        unit: '1'
+        rel_tol: 1.0e-05
+      segment_length_factor:
+        value: 0.719207
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.8333
+        unit: '1'
+        rel_tol: 0.001
+- id: G-3107-V4
+  title: Plateau of 0.2
+  kind: hand_calculation
+  source: λ̄_LT = 0.3406 is above 0.2; ratio 1.703.
+  inputs:
+    critical_moment:
+      value: 4000
+      unit: kN*m
+    plateau_slenderness: 0.2
+    section_modulus_y:
+      value: 1307000
+      unit: mm**3
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    warnings:
+    - ltb_check_needed
+    results:
+      slenderness:
+        value: 0.340582
+        unit: '1'
+        rel_tol: 1.0e-05
+      segment_length_factor:
+        value: 0.58723
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_ratio:
+        value: 1.703
+        unit: '1'
+        rel_tol: 0.001
+- id: G-3107-B1
+  title: Slenderness exactly at the plateau
+  kind: boundary
+  source: 'W_y·f_y = 1.0e6 x 320 = 320 kN·m and M_cr = 2000 kN·m give λ̄_LT = sqrt(0.16) = 0.4 exactly: still exempt.'
+  inputs:
+    section_modulus_y:
+      value: 1000000
+      unit: mm**3
+    yield_strength:
+      value: 320
+      unit: MPa
+    critical_moment:
+      value: 2000
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      slenderness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      segment_length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3107-R1
+  title: Plateau above the recommended maximum
+  kind: reject
+  inputs:
+    critical_moment:
+      value: 4000
+      unit: kN*m
+    plateau_slenderness: 0.5
+    section_modulus_y:
+      value: 1307000
+      unit: mm**3
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect_error: out_of_scope
