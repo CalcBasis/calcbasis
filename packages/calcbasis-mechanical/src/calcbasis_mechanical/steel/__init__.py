@@ -126,6 +126,9 @@ from . import (  # noqa: F401
     g4502_portal_frame_collapse,
     g9001_plane_truss_forces,
     g9003_truss_deflection,
+    g9101_portal_frame_forces,
+    g9103_portal_method_frame,
+    g9104_bent_shear_distribution,
     g9306_sling_angle_forces,
     g9307_multi_point_lift,
 )

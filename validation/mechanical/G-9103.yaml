@@ -1,0 +1,298 @@
+calculation: mechanical/G-9103
+cases:
+- id: G-9103-V1
+  title: Three storeys, three bays of 6 m, bottom storey
+  kind: hand_calculation
+  source: 'Loads 30, 60, 60 kN from the roof down; storeys 3.5, 3.5 and 4.5 m. Bottom storey shear 150 kN: exterior
+    columns 150/6 = 25 kN, interior 50 kN. Column moments 25 x 2.25 = 56.25 and 112.5 kN·m. Storey above: 90/6 x
+    1.75 = 26.25 kN·m, so the first-floor beam moment is 56.25 + 26.25 = 82.5 kN·m and its shear 2 x 82.5/6 = 27.5
+    kN. Beam shears above: roof 2 x 8.75/6 = 2.917, second floor 2 x 35/6 = 11.667 kN. Exterior column axial force
+    2.917 + 11.667 + 27.5 = 42.08 kN. Check: overturning about mid-height of the storey 30 x 9.25 + 60 x 5.75 +
+    60 x 2.25 = 757.5 kN·m = 42.08 x 18.'
+  inputs:
+    storeys:
+    - height: 3.5 m
+      load: 30 kN
+    - height: 3.5 m
+      load: 60 kN
+    - height: 4.5 m
+      load: 60 kN
+    bays: 3
+    bay_width: 6 m
+  expect:
+    no_warnings: true
+    results:
+      interior_column_shear:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-05
+      exterior_column_moment:
+        value: 56.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      storey_shear:
+        value: 150
+        unit: kN
+        rel_tol: 1.0e-09
+      exterior_column_shear:
+        value: 25
+        unit: kN
+        rel_tol: 1.0e-09
+      interior_column_moment:
+        value: 112.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+      beam_end_moment:
+        value: 82.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+      beam_shear:
+        value: 27.5
+        unit: kN
+        rel_tol: 1.0e-09
+      exterior_column_axial:
+        value: 42.08
+        unit: kN
+        rel_tol: 0.0002
+      overturning_moment:
+        value: 757.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-9103-V2
+  title: Same frame, middle storey
+  kind: hand_calculation
+  source: 'Storey shear 90 kN: exterior 15 kN, moment 15 x 1.75 = 26.25 kN·m. Beam moment at the second floor 26.25
+    + 8.75 = 35 kN·m, shear 11.667 kN. Axial 2.917 + 11.667 = 14.58 kN.'
+  inputs:
+    storeys:
+    - height: 3.5 m
+      load: 30 kN
+    - height: 3.5 m
+      load: 60 kN
+    - height: 4.5 m
+      load: 60 kN
+    bays: 3
+    bay_width: 6 m
+    report_storey: 2
+  expect:
+    no_warnings: true
+    results:
+      storey_shear:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-05
+      exterior_column_shear:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-05
+      interior_column_shear:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-05
+      interior_column_moment:
+        value: 52.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_shear:
+        value: 11.6667
+        unit: kN
+        rel_tol: 1.0e-05
+      overturning_moment:
+        value: 262.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      exterior_column_moment:
+        value: 26.25
+        unit: kN*m
+        rel_tol: 1.0e-09
+      beam_end_moment:
+        value: 35
+        unit: kN*m
+        rel_tol: 1.0e-09
+      exterior_column_axial:
+        value: 14.58
+        unit: kN
+        rel_tol: 0.0003
+- id: G-9103-V3
+  title: Single bay, top storey
+  kind: hand_calculation
+  source: Storey shear 30 kN, 15 kN per column, column moment 15 x 1.75 = 26.25 kN·m, equal to the roof beam moment.
+    Beam shear 2 x 26.25/6 = 8.75 kN, which is the column axial force.
+  inputs:
+    storeys:
+    - height: 3.5 m
+      load: 30 kN
+    - height: 3.5 m
+      load: 60 kN
+    - height: 4.5 m
+      load: 60 kN
+    bays: 1
+    bay_width: 6 m
+    report_storey: 1
+  expect:
+    no_warnings: true
+    results:
+      storey_shear:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-05
+      exterior_column_moment:
+        value: 26.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_shear:
+        value: 8.75
+        unit: kN
+        rel_tol: 1.0e-05
+      overturning_moment:
+        value: 52.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      exterior_column_shear:
+        value: 15
+        unit: kN
+        rel_tol: 1.0e-09
+      beam_end_moment:
+        value: 26.25
+        unit: kN*m
+        rel_tol: 1.0e-09
+      exterior_column_axial:
+        value: 8.75
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9103-B1
+  title: One storey, one bay
+  kind: boundary
+  source: '40 kN on a 4 m high, 8 m wide portal: 20 kN per column, column and beam moments 20 x 2 = 40 kN·m, beam
+    shear and column axial force 2 x 40/8 = 10 kN. Check: 40 x 2 = 80 kN·m = 10 x 8.'
+  inputs:
+    storeys:
+    - height: 4 m
+      load: 40 kN
+    bays: 1
+    bay_width: 8 m
+  expect:
+    no_warnings: true
+    results:
+      storey_shear:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-05
+      exterior_column_shear:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_end_moment:
+        value: 40.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_shear:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-05
+      overturning_moment:
+        value: 80.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      exterior_column_moment:
+        value: 40
+        unit: kN*m
+        rel_tol: 1.0e-09
+      exterior_column_axial:
+        value: 10
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9103-B2
+  title: Tall single-bay frame
+  kind: boundary
+  source: 'Six storeys of 3.5 m on one 5 m bay: height/width = 4.2, above 4, so the method is flagged. Bottom storey:
+    60/2 = 30 kN per column, moment 30 x 1.75 = 52.5 kN·m.'
+  inputs:
+    storeys:
+    - height: 3.5 m
+      load: 10 kN
+    - height: 3.5 m
+      load: 10 kN
+    - height: 3.5 m
+      load: 10 kN
+    - height: 3.5 m
+      load: 10 kN
+    - height: 3.5 m
+      load: 10 kN
+    - height: 3.5 m
+      load: 10 kN
+    bays: 1
+    bay_width: 5 m
+  expect:
+    warnings:
+    - slender_frame
+    results:
+      storey_shear:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      exterior_column_shear:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_end_moment:
+        value: 96.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_shear:
+        value: 38.5
+        unit: kN
+        rel_tol: 1.0e-05
+      exterior_column_axial:
+        value: 126.0
+        unit: kN
+        rel_tol: 1.0e-05
+      overturning_moment:
+        value: 630.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      exterior_column_moment:
+        value: 52.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-9103-R1
+  title: No lateral load
+  kind: reject
+  inputs:
+    storeys:
+    - height: 3.5 m
+      load: 0 kN
+    - height: 3.5 m
+      load: 0 kN
+    bays: 2
+    bay_width: 6 m
+  expect_error: invalid_value
+- id: G-9103-R2
+  title: Reported storey not in the table
+  kind: reject
+  inputs:
+    storeys:
+    - height: 3.5 m
+      load: 30 kN
+    - height: 3.5 m
+      load: 60 kN
+    - height: 4.5 m
+      load: 60 kN
+    bays: 3
+    bay_width: 6 m
+    report_storey: 5
+  expect_error: invalid_value
+- id: G-9103-R3
+  title: No bays
+  kind: reject
+  inputs:
+    storeys:
+    - height: 3.5 m
+      load: 30 kN
+    - height: 3.5 m
+      load: 60 kN
+    - height: 4.5 m
+      load: 60 kN
+    bays: 0
+    bay_width: 6 m
+  expect_error: out_of_scope

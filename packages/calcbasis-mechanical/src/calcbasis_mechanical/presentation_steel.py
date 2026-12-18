@@ -2045,4 +2045,52 @@ STEEL = {
             r"R_i = a + b x_i + c y_i",
         ],
     },
+    "mechanical/G-9101": {
+        "group": "steel-systems",
+        "slug": "g-9101-portal-frame-forces",
+        "featured_case": "G-9101-V1",
+        "guidance": (
+            "Use this for a first analysis of a flat-roofed single-bay portal: the thrust at the bases, the eaves moments that size the connection and the sway under wind. Pick pinned or fixed bases and enter any mix of roof load, eaves point load and wind on the windward column. Signs matter with horizontal loads: a positive eaves moment puts the outside of the corner in tension."
+        ),
+        "formulas_latex": [
+            r"k = \frac{I_b / L}{I_c / h}",
+            r"H = \frac{w L^2}{4 h (2k + 3)} \quad \text{(pinned bases)}",
+            r"H = \frac{w L^2}{4 h (k + 2)} \quad \text{(fixed bases)}",
+            r"M_A = \frac{P h (3k + 1)}{2 (6k + 1)} \quad \text{(fixed bases)}",
+            r"M_s = \frac{w L^2}{8} - \frac{M_B + M_C}{2}",
+        ],
+    },
+    "mechanical/G-9103": {
+        "group": "steel-systems",
+        "slug": "g-9103-portal-method-frame",
+        "featured_case": "G-9103-V1",
+        "guidance": (
+            "Use this for a quick hand check of a regular low-rise frame under wind or seismic storey forces, or to get starting member sizes before a frame analysis. List the storeys from the roof down with the load at each floor. The method is good for frames that are wider than they are tall; treat the bottom storey moments with care because the real contraflexure point is not at mid-height there."
+        ),
+        "formulas_latex": [
+            r"V_s = \sum F",
+            r"V_e = \frac{V_s}{2n}",
+            r"V_i = \frac{V_s}{n}",
+            r"M_e = \frac{V_e h}{2}",
+            r"M_b = M_e + M_{e,\text{above}}",
+            r"V_b = \frac{2 M_b}{L}",
+            r"N_e = \sum V_b",
+        ],
+    },
+    "mechanical/G-9104": {
+        "group": "steel-systems",
+        "slug": "g-9104-bent-shear-distribution",
+        "featured_case": "G-9104-V1",
+        "guidance": (
+            "Use this for single-storey buildings where roof trusses or pinned girders tie a row of columns together. The force at roof level goes to the columns in proportion to their stiffness, so a short stiff column attracts much more than a tall slender one. Choose pinned tops for a truss or simply connected girder, rigid tops when a deep girder is rigidly connected."
+        ),
+        "formulas_latex": [
+            r"K_i = \frac{3 E I_i}{h_i^3} \quad \text{(pinned tops)}",
+            r"K_i = \frac{12 E I_i}{h_i^3} \quad \text{(rigid tops)}",
+            r"\eta_i = \frac{K_i}{\sum K}",
+            r"V_i = \eta_i F",
+            r"\Delta = \frac{F}{\sum K}",
+            r"M_i = V_i h_i",
+        ],
+    },
 }

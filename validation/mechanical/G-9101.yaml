@@ -1,0 +1,485 @@
+calculation: mechanical/G-9101
+cases:
+- id: G-9101-V1
+  title: Two-hinged frame, 12 m span and 6 m high, 10 kN/m on the beam
+  kind: published
+  source: 'k = (4e8/12)/(2e8/6) = 1. Kleinlogel: H = w·L²/(4·h·(2k + 3)) = 10 x 144/(4 x 6 x 5) = 12 kN. Eaves moment
+    12 x 6 = 72 kN·m. Midspan: 10 x 144/8 − 72 = 108 kN·m. Vertical reactions 60 kN.'
+  inputs:
+    span: 12 m
+    height: 6 m
+    column_inertia: 2e8 mm**4
+    beam_inertia: 4e8 mm**4
+    elastic_modulus: 210000 MPa
+    base: pinned
+    beam_load: 10 kN/m
+  expect:
+    no_warnings: true
+    results:
+      eaves_moment_left:
+        value: 72.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      eaves_moment_right:
+        value: 72.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_moment_left:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      base_moment_right:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      horizontal_reaction_right:
+        value: -12.0
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_reaction_right:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      sway:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_reaction_left:
+        value: 12
+        unit: kN
+        rel_tol: 1.0e-09
+      max_eaves_moment:
+        value: 72
+        unit: kN*m
+        rel_tol: 1.0e-09
+      beam_sagging_moment:
+        value: 108
+        unit: kN*m
+        rel_tol: 1.0e-09
+      vertical_reaction_left:
+        value: 60
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9101-V2
+  title: Fixed-base frame, same geometry and load
+  kind: published
+  source: 'Kleinlogel: H = w·L²/(4·h·(k + 2)) = 1440/(24 x 3) = 20 kN; base moment w·L²/(12·(k + 2)) = 40 kN·m;
+    eaves moment w·L²/(6·(k + 2)) = 80 kN·m; midspan 180 − 80 = 100 kN·m.'
+  inputs:
+    span: 12 m
+    height: 6 m
+    column_inertia: 2e8 mm**4
+    beam_inertia: 4e8 mm**4
+    elastic_modulus: 210000 MPa
+    base: fixed
+    beam_load: 10 kN/m
+  expect:
+    no_warnings: true
+    results:
+      eaves_moment_left:
+        value: 80.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      eaves_moment_right:
+        value: 80.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_moment_right:
+        value: -40.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      horizontal_reaction_right:
+        value: -20.0
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_reaction_left:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_reaction_right:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      sway:
+        value: 6.50521e-16
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_reaction_left:
+        value: 20
+        unit: kN
+        rel_tol: 1.0e-09
+      base_moment_left:
+        value: 40
+        unit: kN*m
+        rel_tol: 1.0e-09
+      max_eaves_moment:
+        value: 80
+        unit: kN*m
+        rel_tol: 1.0e-09
+      beam_sagging_moment:
+        value: 100
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-9101-V3
+  title: Fixed-base frame, 20 kN at the eaves
+  kind: published
+  source: 'Kleinlogel: base moment P·h·(3k + 1)/(2·(6k + 1)) = 120 x 4/14 = 34.29 kN·m; eaves moment P·h·3k/(2·(6k
+    + 1)) = 25.71 kN·m. Each base takes 10 kN. Vertical reactions ±(120 − 2 x 34.29)/12 = ±4.286 kN.'
+  inputs:
+    span: 12 m
+    height: 6 m
+    column_inertia: 2e8 mm**4
+    beam_inertia: 4e8 mm**4
+    elastic_modulus: 210000 MPa
+    base: fixed
+    eaves_load: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      max_eaves_moment:
+        value: 25.7143
+        unit: kN*m
+        rel_tol: 1.0e-05
+      eaves_moment_left:
+        value: -25.7143
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_sagging_moment:
+        value: 25.7143
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_moment_left:
+        value: -34.2857
+        unit: kN*m
+        rel_tol: 1.0e-05
+      horizontal_reaction_left:
+        value: -10.0
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_reaction_left:
+        value: -4.28571
+        unit: kN
+        rel_tol: 1.0e-05
+      sway:
+        value: 6.12245
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      base_moment_right:
+        value: -34.29
+        unit: kN*m
+        rel_tol: 0.0002
+      eaves_moment_right:
+        value: 25.71
+        unit: kN*m
+        rel_tol: 0.0002
+      horizontal_reaction_right:
+        value: -10
+        unit: kN
+        rel_tol: 1.0e-09
+      vertical_reaction_right:
+        value: 4.286
+        unit: kN
+        rel_tol: 0.0002
+- id: G-9101-V4
+  title: Two-hinged frame, 20 kN at the eaves
+  kind: hand_calculation
+  source: Each base takes 10 kN, so the eaves moments are 10 x 6 = 60 kN·m and the vertical reactions ±20 x 6/12
+    = ±10 kN. Sway = P·h³·(2k + 1)/(12·E·I_c·k) = 20,000 x 6000³ x 3/(12 x 210,000 x 2e8) = 25.71 mm.
+  inputs:
+    span: 12 m
+    height: 6 m
+    column_inertia: 2e8 mm**4
+    beam_inertia: 4e8 mm**4
+    elastic_modulus: 210000 MPa
+    base: pinned
+    eaves_load: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      eaves_moment_left:
+        value: -60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      eaves_moment_right:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_sagging_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_moment_left:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      base_moment_right:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      horizontal_reaction_left:
+        value: -10.0
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_reaction_right:
+        value: -10.0
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_reaction_left:
+        value: -10.0
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_eaves_moment:
+        value: 60
+        unit: kN*m
+        rel_tol: 1.0e-09
+      vertical_reaction_right:
+        value: 10
+        unit: kN
+        rel_tol: 1.0e-09
+      sway:
+        value: 25.71
+        unit: mm
+        rel_tol: 0.0002
+- id: G-9101-V5
+  title: Two-hinged frame, wind of 5 kN/m on the left column
+  kind: published
+  source: 'Kleinlogel: reaction at the leeward base q·h·(5k + 6)/(8·(2k + 3)) = 30 x 11/40 = 8.25 kN; windward base
+    30 − 8.25 = 21.75 kN. Leeward eaves moment 8.25 x 6 = 49.5 kN·m; windward 21.75 x 6 − 5 x 6²/2 = 40.5 kN·m.'
+  inputs:
+    span: 12 m
+    height: 6 m
+    column_inertia: 2e8 mm**4
+    beam_inertia: 4e8 mm**4
+    elastic_modulus: 210000 MPa
+    base: pinned
+    column_load: 5 kN/m
+  expect:
+    no_warnings: true
+    results:
+      max_eaves_moment:
+        value: 49.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_sagging_moment:
+        value: 40.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_moment_left:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      base_moment_right:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      vertical_reaction_left:
+        value: -7.5
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_reaction_right:
+        value: 7.5
+        unit: kN
+        rel_tol: 1.0e-05
+      sway:
+        value: 22.5
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_reaction_right:
+        value: -8.25
+        unit: kN
+        rel_tol: 1.0e-09
+      horizontal_reaction_left:
+        value: -21.75
+        unit: kN
+        rel_tol: 1.0e-09
+      eaves_moment_right:
+        value: 49.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+      eaves_moment_left:
+        value: -40.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-9101-B1
+  title: Very stiff beam on fixed columns
+  kind: boundary
+  source: 'With a beam ten thousand times stiffer the columns bend in double curvature with the contraflexure point
+    at mid-height: base and eaves moments both tend to P·h/4 = 30 kN·m.'
+  inputs:
+    span: 12 m
+    height: 6 m
+    column_inertia: 2e8 mm**4
+    beam_inertia: 4e12 mm**4
+    elastic_modulus: 210000 MPa
+    base: fixed
+    eaves_load: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      eaves_moment_left:
+        value: -29.9995
+        unit: kN*m
+        rel_tol: 1.0e-05
+      eaves_moment_right:
+        value: 29.9995
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_sagging_moment:
+        value: 29.9995
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_moment_left:
+        value: -30.0005
+        unit: kN*m
+        rel_tol: 1.0e-05
+      horizontal_reaction_left:
+        value: -10.0
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_reaction_right:
+        value: -10.0
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_reaction_left:
+        value: -4.99992
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_reaction_right:
+        value: 4.99992
+        unit: kN
+        rel_tol: 1.0e-05
+      sway:
+        value: 4.28593
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 10000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      base_moment_right:
+        value: -30
+        unit: kN*m
+        rel_tol: 0.001
+      max_eaves_moment:
+        value: 30
+        unit: kN*m
+        rel_tol: 0.001
+- id: G-9101-B2
+  title: Sway beyond height/150
+  kind: boundary
+  source: Ten times the load of V4 gives 257 mm of sway against 6000/150 = 40 mm, so the result is flagged.
+  inputs:
+    span: 12 m
+    height: 6 m
+    column_inertia: 2e8 mm**4
+    beam_inertia: 4e8 mm**4
+    elastic_modulus: 210000 MPa
+    base: pinned
+    eaves_load: 200 kN
+  expect:
+    warnings:
+    - large_sway
+    results:
+      max_eaves_moment:
+        value: 600.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      eaves_moment_left:
+        value: -600.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      eaves_moment_right:
+        value: 600.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_sagging_moment:
+        value: 600.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      base_moment_left:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      base_moment_right:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      horizontal_reaction_left:
+        value: -100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_reaction_right:
+        value: -100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_reaction_left:
+        value: -100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      vertical_reaction_right:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway:
+        value: 257.1
+        unit: mm
+        rel_tol: 0.0002
+- id: G-9101-R1
+  title: No load
+  kind: reject
+  inputs:
+    span: 12 m
+    height: 6 m
+    column_inertia: 2e8 mm**4
+    beam_inertia: 4e8 mm**4
+    elastic_modulus: 210000 MPa
+    base: pinned
+  expect_error: invalid_value
+- id: G-9101-R2
+  title: Unknown base condition
+  kind: reject
+  inputs:
+    span: 12 m
+    height: 6 m
+    column_inertia: 2e8 mm**4
+    beam_inertia: 4e8 mm**4
+    elastic_modulus: 210000 MPa
+    base: hinged
+    beam_load: 10 kN/m
+  expect_error: invalid_value
+- id: G-9101-R3
+  title: Upward beam load
+  kind: reject
+  inputs:
+    span: 12 m
+    height: 6 m
+    column_inertia: 2e8 mm**4
+    beam_inertia: 4e8 mm**4
+    elastic_modulus: 210000 MPa
+    base: pinned
+    beam_load: -10 kN/m
+  expect_error: out_of_scope
