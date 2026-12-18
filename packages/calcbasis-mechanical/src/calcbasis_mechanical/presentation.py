@@ -2201,6 +2201,13 @@ PIPING = {
             "Use this for a large radial nozzle in a cylinder that the equal-area method of GB/T 150.3 does not cover: it gives the parameters to read the stress factor charts with, checks the range of the analysis method and compares the two equivalent stresses with their limits. It is part of the hosted service."
         ),
     },
+    "mechanical/V-2305": {
+        "group": "vessel-flat-covers",
+        "slug": "v-2305-gb-cover-large-opening",
+        "guidance": (
+            "Use this for a welded flat cover with one central opening larger than half its diameter, with or without a nozzle, to GB/T 150.3: it gives the stresses where the cover meets the shell and at the opening and compares them with their limits. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",

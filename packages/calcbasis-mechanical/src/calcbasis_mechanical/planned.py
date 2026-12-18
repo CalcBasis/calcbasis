@@ -735,6 +735,18 @@ _PLANNED = (
         keywords=('nozzle reinforcement analysis method', 'large opening cylinder', 'radial nozzle stress', 'opening ratio', 'equivalent membrane stress', 'GB/T 150.3', '开孔补强分析法', '圆筒径向接管', '大开孔补强', '应力分析法补强', '开孔率'),
         related=('mechanical/V-4012', 'mechanical/V-4013', 'mechanical/V-2002'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-2305',
+        name='Welded flat cover with a large central opening (GB/T 150.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'A circular flat cover welded to (or in one piece with) a cylinder, with one central opening larger than half the cover diameter, with or without a nozzle, to GB/T 150.3-2024 clause 8.5.2. The cover is treated as a flange loaded by pressure; the calculation finds the moment the shell takes at the edge and gives the stresses at the shell junction and at the opening against their limits. The flange factors are computed, not read from charts.'
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 8.5.2',),
+        keywords=('flat head large opening', 'flat cover central opening', 'integral flat head with opening', 'annular flat cover', 'GB/T 150.3', '平盖大开孔', '平盖中心开孔', '带开孔平盖', '平盖开孔补强', '环形平盖'),
+        related=('mechanical/V-2308', 'mechanical/V-5001', 'mechanical/V-5002', 'mechanical/V-4012'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
