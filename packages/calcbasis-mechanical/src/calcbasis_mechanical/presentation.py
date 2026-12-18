@@ -2306,6 +2306,13 @@ PIPING = {
             "Use this to check one zone of a shell-and-tube bundle for flow-induced vibration to GB/T 151 annex C: it finds the natural frequencies of the tube on its real spans, then tests fluidelastic instability, vortex shedding and turbulent buffeting amplitudes and, for a gas, acoustic resonance. Run it for the inlet, the outlet, the baffle windows and the central spans, each with its own crossflow velocity. It is part of the hosted service."
         ),
     },
+    "mechanical/V-2313": {
+        "group": "vessel-shells",
+        "slug": "v-2313-gb-stiffened-flat-cover",
+        "guidance": (
+            "Use this for a circular flat cover stiffened by six or more radial ribs and a central ring to GB/T 150.3: it gives the cover thickness from the largest unstiffened panel and, when the rib size is entered, checks the section modulus of the rib acting with the cover. For a plain flat cover use the ordinary flat cover calculation. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",

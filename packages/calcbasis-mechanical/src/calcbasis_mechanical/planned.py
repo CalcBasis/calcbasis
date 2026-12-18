@@ -915,6 +915,18 @@ _PLANNED = (
         keywords=('flow-induced vibration', 'tube vibration', 'fluidelastic instability', 'vortex shedding', 'turbulent buffeting', 'acoustic resonance', 'natural frequency', 'critical velocity', 'heat exchanger', 'GB/T 151', '流体诱发振动', '管束振动', '换热管固有频率', '临界横流速度', '卡门旋涡', '湍流抖振', '声共振', '流体弹性不稳定'),
         related=('mechanical/V-8401', 'mechanical/V-8404', 'mechanical/V-8405', 'mechanical/V-8407'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-2313',
+        name='Circular flat cover with radial stiffening ribs (GB/T 150.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Thickness of a circular flat cover stiffened by six or more radial ribs and a central ring, and the section modulus the rib needs together with the cover, to GB/T 150.3-2024 clause 7.9.5.'
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 7.9.5 (stiffened circular flat covers)',),
+        keywords=('stiffened flat cover', 'ribbed flat head', 'radial stiffening ribs', 'reinforced flat cover', 'rib section modulus', 'GB/T 150.3 7.9.5', '加筋平盖', '加筋圆形平盖', '加强筋平盖', '筋板抗弯模量', '带筋平盖厚度'),
+        related=('mechanical/V-2305',),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

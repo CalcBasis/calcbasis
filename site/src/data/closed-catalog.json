@@ -1857,7 +1857,7 @@
           "description": "y of the centroid of the bolt group.",
           "unit": "mm",
           "symbol": "y_c",
-          "symbol_latex": "y_{c}"
+          "symbol_latex": "y_c"
         },
         {
           "name": "polar_second_moment",
@@ -5008,7 +5008,7 @@
           "description": "y of the centroid of the bolt group.",
           "unit": "mm",
           "symbol": "y_c",
-          "symbol_latex": "y_{c}"
+          "symbol_latex": "y_c"
         },
         {
           "name": "polar_second_moment",
@@ -16391,6 +16391,423 @@
                 "value": 53.03974147,
                 "unit": "MPa",
                 "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-2313",
+      "name": "Circular flat cover with radial stiffening ribs (GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Thickness of a circular flat cover stiffened by six or more radial ribs and a central ring, and the section modulus the rib needs together with the cover, to GB/T 150.3-2024 clause 7.9.5.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Calculation pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "cover_diameter",
+          "description": "Calculation diameter of the cover.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{c}"
+        },
+        {
+          "name": "rib_count",
+          "description": "Number of radial ribs, evenly spaced; at least 6. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "ring_diameter",
+          "description": "Diameter of the cover panel inside the central stiffening ring (d_2 of figure 7-25).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress of the cover material at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Weld joint efficiency of the cover; 1 for a cover without a butt weld. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "cover_thickness",
+          "description": "Effective thickness of the cover, to compare with the required one and to build the rib section; leave out to get the required thickness only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{e}"
+        },
+        {
+          "name": "rib_height",
+          "description": "Rib check: height of the rectangular rib above the cover.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "rib_thickness",
+          "description": "Rib check: thickness of the rectangular rib.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "effective_width",
+          "description": "Rib check: width of cover acting with one rib, the smallest spacing of adjacent ribs (L_3 of figure 7-25).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{3}"
+        },
+        {
+          "name": "rib_allowable_stress",
+          "description": "Rib check: allowable stress of the rib material at design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_r^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_r^t"
+        },
+        {
+          "name": "ring_section_modulus",
+          "description": "Section modulus of the central stiffening ring, to compare with that of the rib section; leave out to skip the comparison.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_ring",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{ring}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Required thickness of the cover, not below 6 mm.",
+          "unit": "mm",
+          "symbol": "δ_p",
+          "symbol_latex": "\\delta_p"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "Required thickness over the thickness entered.",
+          "unit": "1",
+          "symbol": "η_δ",
+          "symbol_latex": "\\eta_\\delta"
+        },
+        {
+          "name": "required_section_modulus",
+          "description": "Section modulus the rib needs together with the cover.",
+          "unit": "mm**3",
+          "symbol": "W_req",
+          "symbol_latex": "W_{req}"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Smaller section modulus of the rib with its strip of cover.",
+          "unit": "mm**3",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "modulus_ratio",
+          "description": "Required section modulus over the one provided.",
+          "unit": "1",
+          "symbol": "η_W",
+          "symbol_latex": "\\eta_W"
+        },
+        {
+          "name": "ring_modulus_ratio",
+          "description": "Rib section modulus over that of the central ring.",
+          "unit": "1",
+          "symbol": "η_ring",
+          "symbol_latex": "\\eta_{ring}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "equivalent_diameter",
+          "description": "Equivalent diameter, the larger of d_1 and d_2.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "inscribed_diameter",
+          "description": "Circle between two adjacent ribs and the rim.",
+          "unit": "mm",
+          "symbol": "d_1",
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "calculated_thickness",
+          "description": "Thickness by the formula before the 6 mm minimum.",
+          "unit": "mm",
+          "symbol": "δ_c",
+          "symbol_latex": "\\delta_c"
+        },
+        {
+          "name": "section_inertia",
+          "description": "Second moment of area of the rib with its strip of cover.",
+          "unit": "mm**4",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "centroid_height",
+          "description": "Centroid of that section from the outer face of the cover.",
+          "unit": "mm",
+          "symbol": "y_c",
+          "symbol_latex": "y_c"
+        },
+        {
+          "name": "section_area",
+          "description": "Area of that section.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "rib_aspect",
+          "description": "Rib height over thickness.",
+          "unit": "1",
+          "symbol": "h/b",
+          "symbol_latex": "h/b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "d_1 = sin(180°/n)/[1 + sin(180°/n)]·D_c;   d = max(d_1, d_2);   δ_p = 0.55·d·√(p_c/([σ]^t·φ)) ≥ 6 mm",
+          "latex": "d_1 = \\frac{\\sin(180^\\circ/n)}{1 + \\sin(180^\\circ/n)} D_c; \\quad d = \\max(d_1, d_2); \\quad \\delta_p = 0.55\\, d \\sqrt{\\frac{p_c}{[\\sigma]^t \\varphi}} \\ge 6\\ \\text{mm}"
+        },
+        {
+          "text": "W_req = 0.08·p_c·D_c³/(n·[σ]_r^t)",
+          "latex": "W_{req} = \\frac{0.08\\, p_c D_c^3}{n [\\sigma]_r^t}"
+        },
+        {
+          "text": "A = L_3·δ_e + b·h;   y_c = [L_3·δ_e²/2 + b·h·(δ_e + h/2)]/A;   I = L_3·δ_e³/12 + L_3·δ_e·(y_c − δ_e/2)² + b·h³/12 + b·h·(δ_e + h/2 − y_c)²;   W = I/max(y_c, δ_e + h − y_c) ≥ W_req",
+          "latex": "A = L_3 \\delta_e + b h; \\quad y_c = \\frac{L_3 \\delta_e^2/2 + b h (\\delta_e + h/2)}{A}; \\quad I = \\frac{L_3 \\delta_e^3}{12} + L_3 \\delta_e \\left(y_c - \\frac{\\delta_e}{2}\\right)^2 + \\frac{b h^3}{12} + b h \\left(\\delta_e + \\frac{h}{2} - y_c\\right)^2; \\quad W = \\frac{I}{\\max(y_c,\\ \\delta_e + h - y_c)} \\ge W_{req}"
+        },
+        {
+          "text": "W_ring ≥ W",
+          "latex": "W_{ring} \\ge W"
+        }
+      ],
+      "assumptions": [
+        "Ribs are radial, evenly spaced and welded to the cover on both sides, so that rib and cover bend as one section.",
+        "The rib section is a T: the rectangular rib on a strip of cover as wide as the smallest spacing of adjacent ribs; the smaller of its two section moduli is used."
+      ],
+      "limitations": [
+        "Circular covers with at least six ribs and a central stiffening ring; rectangular ribs only for the section check.",
+        "The clause expects the panel inside the ring and the panel between ribs to be of similar size.",
+        "Welds, bolting, the gasket and openings in the cover are not checked here.",
+        "Internal pressure only."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 7.9.5 (stiffened circular flat covers)",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: clause 7.9.5 with formulas (7-43) to (7-45) and figure 7-25, for a cover with at least six radial ribs and a central stiffening ring. The standard's text is not reproduced here. Three points are our reading. The section modulus of the rib with the cover is worked out here for a T-section made of the rectangular rib and a strip of the cover as wide as the smallest spacing of adjacent ribs, and the smaller of its two moduli (the one at the free edge of the rib) is compared with the requirement; the standard names the combined section and the strip width but not which fibre. The cover thickness in that section is the thickness entered. The modulus of the central ring is compared with that same combined modulus. The verification cases are separate arithmetic on the formulas; no published worked example was found to compare with. Welds between ribs and cover, the bolting and the gasket are not covered."
+        }
+      ],
+      "related": [
+        "mechanical/V-2305"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 19,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 11,
+          "reject": 6
+        }
+      },
+      "keywords": [
+        "stiffened flat cover",
+        "ribbed flat head",
+        "radial stiffening ribs",
+        "reinforced flat cover",
+        "rib section modulus",
+        "GB/T 150.3 7.9.5",
+        "加筋平盖",
+        "加筋圆形平盖",
+        "加强筋平盖",
+        "筋板抗弯模量",
+        "带筋平盖厚度"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2313-gb-stiffened-flat-cover",
+      "guidance": "Use this for a circular flat cover stiffened by six or more radial ribs and a central ring to GB/T 150.3: it gives the cover thickness from the largest unstiffened panel and, when the rib size is entered, checks the section modulus of the rib acting with the cover. For a plain flat cover use the ordinary flat cover calculation. It is part of the hosted service.",
+      "updated": "2026-12-18T20:35:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ef3137de7b896f20",
+      "featured_case": "V-2313-V1",
+      "featured_cases": [
+        {
+          "id": "V-2313-V1",
+          "title": "Cover of 1200 mm with 8 ribs at 0.6 MPa, thickness only",
+          "kind": "hand_calculation",
+          "source": "sin(180/8) = 0.382683; d_1 = s/(1 + s) x 1200 = 332.122 mm, above d_2 = 300 mm, so d = d_1; delta_p = 0.55 d sqrt(0.6/137) = 12.0886 mm.",
+          "inputs": {
+            "design_pressure": {
+              "value": 0.6,
+              "unit": "MPa"
+            },
+            "cover_diameter": {
+              "value": 1200,
+              "unit": "mm"
+            },
+            "rib_count": 8,
+            "ring_diameter": {
+              "value": 300,
+              "unit": "mm"
+            },
+            "allowable_stress": {
+              "value": 137,
+              "unit": "MPa"
+            },
+            "joint_efficiency": 1.0
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "inscribed_diameter": {
+                "value": 332.122385,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "equivalent_diameter": {
+                "value": 332.122385,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "calculated_thickness": {
+                "value": 12.0886048,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "required_thickness": {
+                "value": 12.0886048,
+                "unit": "mm",
+                "rel_tol": 1e-07
               }
             }
           }
@@ -31433,7 +31850,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8408-gb-tube-vibration-check",
       "guidance": "Use this to check one zone of a shell-and-tube bundle for flow-induced vibration to GB/T 151 annex C: it finds the natural frequencies of the tube on its real spans, then tests fluidelastic instability, vortex shedding and turbulent buffeting amplitudes and, for a gas, acoustic resonance. Run it for the inlet, the outlet, the baffle windows and the central spans, each with its own crossflow velocity. It is part of the hosted service.",
-      "updated": "2026-12-18T19:39:20+00:00",
+      "updated": "2026-12-18T19:43:04+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -32873,7 +33290,7 @@
           "description": "y of the centroid of the weld group.",
           "unit": "mm",
           "symbol": "y_c",
-          "symbol_latex": "y_{c}"
+          "symbol_latex": "y_c"
         },
         {
           "name": "polar_moment_line",
