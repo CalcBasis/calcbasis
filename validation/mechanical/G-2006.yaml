@@ -1,0 +1,224 @@
+calculation: mechanical/G-2006
+cases:
+- id: G-2006-V1
+  title: 20 mm rod, 12 m long, 10 kN
+  kind: hand_calculation
+  source: 'A = π x 20²/4 = 314.16 mm²; w = 7850 x 9.80665 x 314.16e-6 = 24.185 N/m. f = w·L²/(8·T) = 24.185 x 12²/(8
+    x 10,000) = 43.53 mm, L/276. σ = 10,000/314.16 = 31.83 MPa. E_eq/E = 1/(1 + (7.698e-5 x 12,000)² x 210,000/(12
+    x 31.83³)) = 0.684. For L/100: T = w·L x 100/8 = 3.628 kN.'
+  inputs:
+    diameter: 20 mm
+    length: 12 m
+    tension: 10 kN
+    elastic_modulus: 210000 MPa
+    target_span_over_sag: 100
+  expect:
+    no_warnings: true
+    results:
+      span_over_sag:
+        value: 275.657
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_modulus:
+        value: 143535.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      slack:
+        value: 0.421127
+        unit: mm
+        rel_tol: 1.0e-05
+      elastic_elongation:
+        value: 1.81891
+        unit: mm
+        rel_tol: 1.0e-05
+      weight_per_length:
+        value: 2.46615
+        unit: kg/m
+        rel_tol: 1.0e-05
+      area:
+        value: 314.159
+        unit: mm**2
+        rel_tol: 1.0e-05
+      sag:
+        value: 43.53
+        unit: mm
+        rel_tol: 0.001
+      stress:
+        value: 31.83
+        unit: MPa
+        rel_tol: 0.001
+      modulus_ratio:
+        value: 0.684
+        unit: '1'
+        rel_tol: 0.002
+      required_tension:
+        value: 3.628
+        unit: kN
+        rel_tol: 0.001
+- id: G-2006-V2
+  title: Same rod at 50 kN
+  kind: hand_calculation
+  source: 'f = 8.71 mm. σ = 159.2 MPa; E_eq/E = 1/(1 + 0.8533 x 210,000/(12 x 159.2³)) = 0.996: the sag effect has
+    gone.'
+  inputs:
+    diameter: 20 mm
+    length: 12 m
+    tension: 50 kN
+    elastic_modulus: 210000 MPa
+  expect:
+    no_warnings: true
+    results:
+      span_over_sag:
+        value: 1378.28
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress:
+        value: 159.155
+        unit: MPa
+        rel_tol: 1.0e-05
+      equivalent_modulus:
+        value: 209225.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      slack:
+        value: 0.0168451
+        unit: mm
+        rel_tol: 1.0e-05
+      elastic_elongation:
+        value: 9.09457
+        unit: mm
+        rel_tol: 1.0e-05
+      weight_per_length:
+        value: 2.46615
+        unit: kg/m
+        rel_tol: 1.0e-05
+      area:
+        value: 314.159
+        unit: mm**2
+        rel_tol: 1.0e-05
+      sag:
+        value: 8.706
+        unit: mm
+        rel_tol: 0.001
+      modulus_ratio:
+        value: 0.996
+        unit: '1'
+        rel_tol: 0.001
+- id: G-2006-V3
+  title: Inclined bracing rod at 45°, 10 kN
+  kind: hand_calculation
+  source: 'The sag is the same as for the horizontal rod of V1. The horizontal projection is 12 x cos 45° = 8.485
+    m, so (γ·l)² halves: E_eq/E = 1/(1 + 0.4267 x 210,000/(12 x 31.83³)) = 0.812.'
+  inputs:
+    diameter: 20 mm
+    length: 12 m
+    tension: 10 kN
+    elastic_modulus: 210000 MPa
+    inclination: 45 deg
+  expect:
+    no_warnings: true
+    results:
+      span_over_sag:
+        value: 275.657
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress:
+        value: 31.831
+        unit: MPa
+        rel_tol: 1.0e-05
+      equivalent_modulus:
+        value: 170520.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      slack:
+        value: 0.421127
+        unit: mm
+        rel_tol: 1.0e-05
+      elastic_elongation:
+        value: 1.81891
+        unit: mm
+        rel_tol: 1.0e-05
+      weight_per_length:
+        value: 2.46615
+        unit: kg/m
+        rel_tol: 1.0e-05
+      area:
+        value: 314.159
+        unit: mm**2
+        rel_tol: 1.0e-05
+      sag:
+        value: 43.53
+        unit: mm
+        rel_tol: 0.001
+      modulus_ratio:
+        value: 0.812
+        unit: '1'
+        rel_tol: 0.002
+- id: G-2006-B1
+  title: 'Nearly slack rod: 0.5 kN'
+  kind: boundary
+  source: f = 871 mm = L/13.8, deeper than L/20, so the shallow-parabola result is flagged.
+  inputs:
+    diameter: 20 mm
+    length: 12 m
+    tension: 0.5 kN
+    elastic_modulus: 210000 MPa
+  expect:
+    warnings:
+    - large_sag
+    results:
+      span_over_sag:
+        value: 13.7828
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress:
+        value: 1.59155
+        unit: MPa
+        rel_tol: 1.0e-05
+      equivalent_modulus:
+        value: 56.6737
+        unit: MPa
+        rel_tol: 1.0e-05
+      modulus_ratio:
+        value: 0.000269875
+        unit: '1'
+        rel_tol: 1.0e-05
+      slack:
+        value: 168.451
+        unit: mm
+        rel_tol: 1.0e-05
+      elastic_elongation:
+        value: 0.0909457
+        unit: mm
+        rel_tol: 1.0e-05
+      weight_per_length:
+        value: 2.46615
+        unit: kg/m
+        rel_tol: 1.0e-05
+      area:
+        value: 314.159
+        unit: mm**2
+        rel_tol: 1.0e-05
+      sag:
+        value: 870.6
+        unit: mm
+        rel_tol: 0.001
+- id: G-2006-R1
+  title: Zero tension
+  kind: reject
+  inputs:
+    diameter: 20 mm
+    length: 12 m
+    tension: 0 kN
+    elastic_modulus: 210000 MPa
+  expect_error: out_of_scope
+- id: G-2006-R2
+  title: Inclination above 90°
+  kind: reject
+  inputs:
+    diameter: 20 mm
+    length: 12 m
+    tension: 10 kN
+    elastic_modulus: 210000 MPa
+    inclination: 120 deg
+  expect_error: out_of_scope

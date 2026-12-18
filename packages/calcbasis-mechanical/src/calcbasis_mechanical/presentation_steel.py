@@ -51,6 +51,10 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "L/f": r"L/f",
+    "E_eq/E": r"E_{eq}/E",
+    "(q·L)_cr": r"(qL)_{cr}",
+    "ΔL": r"\Delta L",
     "Δy": r"\Delta y",
     "S·L/(E·I)": r"S L/(E I)",
     "1/λ": r"1/\lambda",
@@ -1931,6 +1935,51 @@ STEEL = {
             r"y_{end} = \frac{2 P \lambda}{k_s b}\, e^{-\lambda x} \cos \lambda x",
             r"M_{end} = -\frac{P}{\lambda}\, e^{-\lambda x} \sin \lambda x",
             r"p = k_s y",
+        ],
+    },
+    "mechanical/G-1218": {
+        "group": "steel-sections",
+        "slug": "g-1218-tapered-member-properties",
+        "featured_case": "G-1218-V1",
+        "guidance": (
+            "Use this for web-tapered I members such as portal frame rafters, columns and haunches. Give the depths at the two ends and the constant flange and web sizes; the position picks the section to report. The equivalent second moment is a quick way to estimate deflection with prismatic beam formulas. It is not the right property for buckling checks of tapered members."
+        ),
+        "formulas_latex": [
+            r"h(\xi) = h_1 + (h_2 - h_1)\,\xi",
+            r"I_x = \frac{b h^3 - (b - t_w)(h - 2 t_f)^3}{12}",
+            r"W_x = \frac{2 I_x}{h}",
+            r"\gamma = \frac{h_{max}}{h_{min}} - 1",
+            r"I_{eq} = \frac{5 w L^4}{384 E \delta_{mid}}",
+        ],
+    },
+    "mechanical/G-2006": {
+        "group": "steel-columns",
+        "slug": "g-2006-tension-rod-sag",
+        "featured_case": "G-2006-V1",
+        "guidance": (
+            "Use this for long tie rods and rod bracing. A lightly stressed rod sags under its own weight; the sag looks poor and makes the rod soft, because pulling on it first straightens it. Read the sag at your tension, the tension needed for a sag limit such as L/100, and the equivalent modulus to use for the brace stiffness. At working stresses above about 100 MPa the effect is negligible for usual lengths."
+        ),
+        "formulas_latex": [
+            r"f = \frac{w L^2}{8 T}",
+            r"T_{req} = \frac{w L n}{8}",
+            r"E_{eq} = \frac{E}{1 + \frac{(\gamma L \cos\theta)^2 E}{12 \sigma^3}}",
+            r"\Delta L = \frac{8 f^2}{3 L}",
+            r"\delta = \frac{T L}{E A}",
+        ],
+    },
+    "mechanical/G-2510": {
+        "group": "steel-columns",
+        "slug": "g-2510-varying-axial-force-column",
+        "featured_case": "G-2510-V1",
+        "guidance": (
+            "Use this for tall, lightly loaded columns, masts and stacks where the weight along the height matters, or for columns that pick up load at many levels. Give the load at the top and the load per metre along the height. The result is the factor on both loads at elastic buckling and an effective length factor to use with the force at the base. A column loaded along its height is more stable than one carrying the same total at the top."
+        ),
+        "formulas_latex": [
+            r"N(x) = P + q (L - x)",
+            r"E I y'''' + \left(N(x)\, y'\right)' = 0",
+            r"N_{cr} = \alpha_{cr} (P + q L)",
+            r"K = \sqrt{\frac{\pi^2 E I}{N_{cr} L^2}}",
+            r"(q L)_{cr} = 7.837 \frac{E I}{L^2} \quad \text{(cantilever, } q \text{ only)}",
         ],
     },
 }

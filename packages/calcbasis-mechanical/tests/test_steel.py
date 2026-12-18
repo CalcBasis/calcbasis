@@ -1210,3 +1210,49 @@ def test_general_open_section_spring_column_semi_rigid_beam_and_winkler_beam():
     inside = _run("G-3610", load_position="interior", **common)
     assert end["max_deflection"] == pytest.approx(4.0 * inside["max_deflection"])
     assert end["shear"] == pytest.approx(-100.0)
+
+
+def test_tapered_member_rod_sag_and_column_with_distributed_axial_load():
+    # tapered member: the equivalent inertia matches a direct numerical double integration of M/EI
+    length, h1, h2, b, tf, tw = 12000.0, 300.0, 700.0, 200.0, 12.0, 8.0
+    tapered = _run(
+        "G-1218",
+        length="12 m",
+        depth_start=f"{h1} mm",
+        depth_end=f"{h2} mm",
+        flange_width=f"{b} mm",
+        flange_thickness=f"{tf} mm",
+        web_thickness=f"{tw} mm",
+    )
+    n, total = 4000, 0.0
+    for k in range(n):
+        x = (k + 0.5) * length / n
+        h = h1 + (h2 - h1) * x / length
+        inertia = (b * h**3 - (b - tw) * (h - 2.0 * tf) ** 3) / 12.0
+        moment = x * (length - x) / 2.0  # unit uniform load
+        unit = x / 2.0 if x <= length / 2.0 else (length - x) / 2.0
+        total += moment * unit / inertia * length / n
+    assert tapered["equivalent_inertia"] == pytest.approx(5.0 * length**4 / 384.0 / total, rel=2e-3)
+    assert tapered["inertia_start"] < tapered["equivalent_inertia"] < tapered["inertia_end"]
+    # rod sag: the parabola of that sag has the stated extra length, and the Ernst modulus tends to E
+    rod = {"diameter": "20 mm", "length": "12 m", "elastic_modulus": "210000 MPa"}
+    slack = _run("G-2006", tension="10 kN", **rod)
+    f, chord = slack["sag"], 12000.0
+    arc = sum(math.hypot(chord / 2000.0, 4.0 * f * (1.0 - 2.0 * (i + 0.5) / 2000.0) / 2000.0) for i in range(2000))
+    assert arc - chord == pytest.approx(slack["slack"], rel=1e-3)
+    assert _run("G-2006", tension="80 kN", **rod)["modulus_ratio"] == pytest.approx(1.0, abs=2e-3)
+    again = _run("G-2006", tension="10 kN", target_span_over_sag=slack["span_over_sag"], **rod)
+    assert again["required_tension"] == pytest.approx(10.0)
+    # column: Timoshenko's coefficients, Euler limits, and loading along the height is more favourable
+    col = {"length": "10 m", "elastic_modulus": "210000 MPa", "moment_of_inertia": "1.0e8 mm**4"}
+    unit = 210000.0 * 1.0e8 / 10000.0**2 / 1.0e3
+    own = _run("G-2510", end_conditions="cantilever", distributed_load="10 kN/m", **col)
+    assert own["critical_distributed_total"] / unit == pytest.approx(7.837, rel=1e-4)
+    pinned = _run("G-2510", end_conditions="pinned", distributed_load="10 kN/m", **col)
+    assert pinned["critical_distributed_total"] / unit == pytest.approx(18.57, rel=1e-3)
+    top = _run("G-2510", end_conditions="pinned", top_load="100 kN", **col)
+    assert top["critical_top_load"] / unit == pytest.approx(math.pi**2, rel=1e-6)
+    both = _run("G-2510", end_conditions="pinned", top_load="100 kN", distributed_load="20 kN/m", **col)
+    assert top["critical_base_force"] < both["critical_base_force"] < pinned["critical_base_force"]
+    # approximate rule P + q·L/2 = P_E for the pin-ended column
+    assert both["load_factor"] * (100.0 + 0.5 * 200.0) == pytest.approx(math.pi**2 * unit, rel=0.03)
