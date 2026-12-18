@@ -11010,7 +11010,7 @@
           "description": "v_sl + v_sg.",
           "unit": "m/s",
           "symbol": "v_m",
-          "symbol_latex": "v_{m}"
+          "symbol_latex": "v_m"
         },
         {
           "name": "slip_density",
@@ -15782,7 +15782,7 @@
       "group": "vessel-basics",
       "slug": "v-1208-fracture-gb-minimum-allowable-temperature",
       "guidance": "Use this to check a carbon or low-alloy steel vessel component against low-temperature brittle fracture to GB/T 150.3 annex F: it gives the minimum allowable temperature for the steel grade, heat treatment condition and governing thickness, and lowers it for a load case with a low stress ratio. Run it for each component; the vessel takes the highest result. For the low-stress rule of annex E use the low-temperature low-stress calculation. It is part of the hosted service.",
-      "updated": "2026-12-18T21:26:51+00:00",
+      "updated": "2026-12-18T21:31:58+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -26730,6 +26730,425 @@
       ]
     },
     {
+      "id": "mechanical/V-6307",
+      "name": "Vortex-induced cross-wind amplitude of a vertical vessel or stack (EN 1991-1-4 annex E)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Largest cross-wind displacement of a cantilevered circular cylinder at vortex resonance, with the critical velocity, Scruton number, lateral force coefficient, correlation length and the inertia force per unit length, to EN 1991-1-4 annex E, approach 1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Outside diameter where the vortices are shed, in the top part; insulation included.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "height",
+          "description": "Height of the cantilever above its fixed base.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ℓ",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "\\ell"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "Natural frequency of the first cross-wind bending mode.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "equivalent_mass",
+          "description": "Equivalent mass per unit length of the mode; for a cantilever, the mean over the top third (annex F.4 of the standard).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_e",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "m_e"
+        },
+        {
+          "name": "log_decrement",
+          "description": "Structural damping as logarithmic decrement (annex F.5 of the standard). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\delta_s"
+        },
+        {
+          "name": "mean_wind_velocity",
+          "description": "Characteristic 10 minute mean wind velocity at the centre of the correlation length, near the top.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_m",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_m"
+        },
+        {
+          "name": "air_density",
+          "description": "Air density under vortex shedding conditions; 1.25 kg/m³ is the value the standard recommends.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value of EN 1991-1-4 clause E.1.3.3.",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Vibrating mass per unit length at the point where the inertia force is wanted; leave out to skip that result.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m(s)",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "\\mathrm{m(s)}"
+        },
+        {
+          "name": "mode_shape_ordinate",
+          "description": "Mode shape at that point, 1 at the tip.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Φ(s)",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "The tip, where the mode shape is 1.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\Phi(s)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_displacement",
+          "description": "Largest cross-wind displacement at the tip.",
+          "unit": "mm",
+          "symbol": "y_F,max",
+          "symbol_latex": "y_{F,max}"
+        },
+        {
+          "name": "displacement_ratio",
+          "description": "Displacement over diameter.",
+          "unit": "1",
+          "symbol": "y_F,max/b",
+          "symbol_latex": "y_{F,max}/b"
+        },
+        {
+          "name": "critical_velocity",
+          "description": "Critical wind velocity of the mode.",
+          "unit": "m/s",
+          "symbol": "v_crit",
+          "symbol_latex": "v_{crit}"
+        },
+        {
+          "name": "velocity_ratio",
+          "description": "Critical over mean wind velocity.",
+          "unit": "1",
+          "symbol": "v_crit/v_m",
+          "symbol_latex": "v_{crit}/v_m"
+        },
+        {
+          "name": "scruton_number",
+          "description": "Scruton number.",
+          "unit": "1",
+          "symbol": "Sc",
+          "symbol_latex": "\\mathrm{Sc}"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number at the critical velocity.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        },
+        {
+          "name": "lateral_force_coefficient",
+          "description": "Lateral force coefficient.",
+          "unit": "1",
+          "symbol": "c_lat",
+          "symbol_latex": "c_{lat}"
+        },
+        {
+          "name": "correlation_length_factor",
+          "description": "Effective correlation length factor.",
+          "unit": "1",
+          "symbol": "K_w",
+          "symbol_latex": "K_w"
+        },
+        {
+          "name": "correlation_length",
+          "description": "Correlation length at the top.",
+          "unit": "m",
+          "symbol": "L_j",
+          "symbol_latex": "L_j"
+        },
+        {
+          "name": "inertia_force_per_length",
+          "description": "Inertia force per unit length at the point entered, across the wind.",
+          "unit": "N/m",
+          "symbol": "F_w(s)",
+          "symbol_latex": "F_w(s)"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "basic_lateral_coefficient",
+          "description": "Basic value from figure E.2.",
+          "unit": "1",
+          "symbol": "c_lat,0",
+          "symbol_latex": "c_{lat,0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v_crit = b·n/St,   St = 0.18;   Re = b·v_crit/ν;   Sc = 2·δ_s·m_e/(ρ·b²)",
+          "latex": "v_{crit} = \\frac{b\\, n}{St},\\ St = 0.18; \\quad Re = \\frac{b\\, v_{crit}}{\\nu}; \\quad Sc = \\frac{2 \\delta_s m_e}{\\rho b^2}"
+        },
+        {
+          "text": "c_lat = c_lat,0 (v_crit/v_m ≤ 0.83);   (3 − 2.4·v_crit/v_m)·c_lat,0 (to 1.25);   0 (v_crit/v_m ≥ 1.25)",
+          "latex": "c_{lat} = c_{lat,0}\\ \\left(\\frac{v_{crit}}{v_m} \\le 0.83\\right); \\quad \\left(3 - 2.4 \\frac{v_{crit}}{v_m}\\right) c_{lat,0}\\ \\left(0.83 \\text{ to } 1.25\\right); \\quad 0\\ \\left(\\frac{v_{crit}}{v_m} \\ge 1.25\\right)"
+        },
+        {
+          "text": "L_j/b = 6 (y/b < 0.1);   4.8 + 12·y/b (0.1 to 0.6);   12 (y/b > 0.6);   λ = ℓ/b",
+          "latex": "\\frac{L_j}{b} = 6\\ \\left(\\frac{y}{b} < 0.1\\right); \\quad 4.8 + 12 \\frac{y}{b}\\ (0.1 \\text{ to } 0.6); \\quad 12\\ \\left(\\frac{y}{b} > 0.6\\right); \\quad \\lambda = \\frac{\\ell}{b}"
+        },
+        {
+          "text": "K_w = 3·x·(1 − x + x²/3) ≤ 0.6,   x = (L_j/b)/λ;   K = 0.13",
+          "latex": "K_w = 3x\\left(1 - x + \\frac{x^2}{3}\\right) \\le 0.6,\\ x = \\frac{L_j / b}{\\lambda}; \\quad K = 0.13"
+        },
+        {
+          "text": "y_F,max/b = K·K_w·c_lat/(St²·Sc)",
+          "latex": "\\frac{y_{F,max}}{b} = \\frac{1}{St^2} \\cdot \\frac{1}{Sc} \\cdot K\\, K_w\\, c_{lat}"
+        },
+        {
+          "text": "F_w(s) = m(s)·(2π·n)²·Φ(s)·y_F,max",
+          "latex": "F_w(s) = m(s)\\, (2\\pi n)^2\\, \\Phi(s)\\, y_{F,max}"
+        }
+      ],
+      "assumptions": [
+        "A single cantilevered circular cylinder vibrating in its first mode, the vortices shed over the correlation length at the top.",
+        "The mode shape of the standard for a cantilever, with the mode shape factor 0.13."
+      ],
+      "limitations": [
+        "Approach 1 only; approach 2, which the annex prefers for very cold stratified flow, is not included.",
+        "Cylinders in a row or coupled, ovalling of the shell, galloping and the number of load cycles are not covered.",
+        "The natural frequency, equivalent mass and damping are inputs."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures, Part 1-4: Wind actions, annex E (informative): clauses E.1.2 to E.1.5.2 (approach 1), tables E.1 and E.3 to E.5, figure E.2",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "Read from the standard (the BS EN print with corrigendum and amendment A1): the critical wind velocity (E.2) with a Strouhal number of 0.18 for a circular cylinder, the rule that vortex shedding need not be investigated above 1.25 times the mean wind velocity (E.1), the Scruton number (E.4), the Reynolds number at the critical velocity (E.5), the basic lateral force coefficient of figure E.2 (three levels joined by straight lines on a logarithmic scale, with break points at 3·10⁵, 5·10⁵, 5·10⁶ and 10⁷), its reduction with the velocity ratio (table E.3), the correlation length as a function of the amplitude (table E.4), the correlation length factor and the mode shape factor of a cantilever (table E.5), the largest displacement (E.7) and the inertia force per unit length (E.6). The correlation length depends on the amplitude it produces, so the two are solved together. Approach 2 of the annex, cylinders in a row and the number of load cycles are not included. The annex is informative and a National Annex may choose the approach and the values; none was read. No published worked example was found; the verification cases are separate arithmetic."
+        }
+      ],
+      "related": [
+        "mechanical/V-6306",
+        "mechanical/V-6305",
+        "mechanical/V-6303",
+        "mechanical/V-6309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 7,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "vortex shedding amplitude",
+        "cross-wind vibration",
+        "vortex-induced vibration",
+        "Scruton number",
+        "lateral force coefficient",
+        "correlation length",
+        "EN 1991-1-4 annex E",
+        "stack vibration",
+        "涡激共振振幅",
+        "横风向共振",
+        "横风向振幅",
+        "斯克拉顿数",
+        "塔器涡激振动"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6307-en-vortex-shedding-amplitude",
+      "guidance": "Use this when the critical wind speed of a tall vertical vessel, column or stack falls within the wind speeds of the site and you need the size of the vibration: it gives the largest cross-wind displacement at the tip to Eurocode 1 annex E (approach 1), the Scruton number and the inertia force per unit length for the cross-wind bending moment. Get the natural frequency from the period calculation first. It is part of the hosted service.",
+      "updated": "2026-12-18T22:02:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "4b10f738580ef07a",
+      "featured_case": "V-6307-V1",
+      "featured_cases": [
+        {
+          "id": "V-6307-V1",
+          "title": "Steel stack 2 m by 40 m, small amplitude",
+          "kind": "hand_calculation",
+          "source": "v_crit = b n/0.18 = 13.333 m/s, ratio to v_m 0.5333; Re = 1.778e+06, c_lat,0 = 0.2000, c_lat = 0.2000; Sc = 7.2000; lambda = 20. With L_j/b = 6 the ratio is below 0.1, so 6 stands. L_j/b = 6.0000, K_w = 0.6000; y/b = 0.13 K_w c_lat/(0.18^2 Sc) = 0.06687, y = 133.745 mm.",
+          "inputs": {
+            "diameter": {
+              "value": 2000,
+              "unit": "mm"
+            },
+            "height": {
+              "value": 40.0,
+              "unit": "m"
+            },
+            "natural_frequency": {
+              "value": 1.2,
+              "unit": "Hz"
+            },
+            "equivalent_mass": {
+              "value": 600.0,
+              "unit": "kg/m"
+            },
+            "log_decrement": {
+              "value": 0.03,
+              "unit": "1"
+            },
+            "mean_wind_velocity": {
+              "value": 25.0,
+              "unit": "m/s"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "max_displacement": {
+                "value": 133.744856,
+                "unit": "mm",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "displacement_ratio": {
+                "value": 0.066872428,
+                "unit": "1",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "critical_velocity": {
+                "value": 13.3333333,
+                "unit": "m/s",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "velocity_ratio": {
+                "value": 0.533333333,
+                "unit": "1",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "scruton_number": {
+                "value": 7.2,
+                "unit": "1",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "reynolds_number": {
+                "value": 1777777.78,
+                "unit": "1",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "lateral_force_coefficient": {
+                "value": 0.2,
+                "unit": "1",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "basic_lateral_coefficient": {
+                "value": 0.2,
+                "unit": "1",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "correlation_length_factor": {
+                "value": 0.6,
+                "unit": "1",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "correlation_length": {
+                "value": 12.0,
+                "unit": "m",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/V-8105",
       "name": "U-tube heat exchanger tubesheet (GB/T 151)",
       "version": "1.1.0",
@@ -35970,7 +36389,7 @@
           "description": "Notch stress divided by structural stress (when both are given).",
           "unit": "1",
           "symbol": "K_w",
-          "symbol_latex": "K_{w}"
+          "symbol_latex": "K_w"
         },
         {
           "name": "design_fat_class",
