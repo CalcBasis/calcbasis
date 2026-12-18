@@ -1541,6 +1541,7 @@ CATALOG_CHANGES = {
     ],
     'mechanical/V-2405-stiffened': [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release."},
+        {"version": "1.1.0", "date": "2026-12-18", "kind": "change", "summary": "Adds the reinforced rectangular section with rounded corners (clause A.5.2) and the reinforced obround section (clause A.5.3) through the new input section. Results for the rectangular section are unchanged.", "reason": "Clauses A.5.2 and A.5.3 of the standard cover these two reinforced cross-sections.", "effect_on_results": "None for existing calls: without section the calculation is the rectangular one."},
     ],
     'mechanical/W-900': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},

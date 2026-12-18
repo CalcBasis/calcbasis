@@ -117,6 +117,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-2305` 1.0.0 · added · First release.
 - `mechanical/V-2405` 1.0.0 · added · First release.
 - `mechanical/V-2405-stiffened` 1.0.0 · added · First release.
+- `mechanical/V-2405-stiffened` 1.1.0 · change · Adds the reinforced rectangular section with rounded corners (clause A.5.2) and the reinforced obround section (clause A.5.3) through the new input section. Results for the rectangular section are unchanged. Reason: Clauses A.5.2 and A.5.3 of the standard cover these two reinforced cross-sections. Effect on results: None for existing calls: without section the calculation is the rectangular one.
 - `mechanical/V-2407` 1.0.0 · added · First release. ([#271](https://github.com/CalcBasis/calcbasis/pull/271))
 - `mechanical/V-2501` 1.0.0 · added · First release. ([#268](https://github.com/CalcBasis/calcbasis/pull/268))
 - `mechanical/V-2502` 1.0.0 · added · First release. ([#268](https://github.com/CalcBasis/calcbasis/pull/268))
