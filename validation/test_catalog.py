@@ -447,6 +447,7 @@ def test_published_slugs_never_change():
         "mechanical/V-8106": "v-8106-gb-fixed-tubesheet",
         "mechanical/V-8309": "v-8309-gb-floating-head-cover",
         "mechanical/V-8310": "v-8310-gb-hook-ring",
+        "mechanical/V-8408": "v-8408-gb-tube-vibration-check",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",
         "mechanical/G-1201": "g-1201-welded-i-section-properties",

@@ -2299,6 +2299,13 @@ PIPING = {
             "Use this for the hook ring (split backing ring) behind the floating tubesheet to GB/T 151: it gives the calculation thickness of a type A or type B ring and, for type B, the shear check of the neck. Take the bolt loads from the floating head cover calculation. It is part of the hosted service."
         ),
     },
+    "mechanical/V-8408": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8408-gb-tube-vibration-check",
+        "guidance": (
+            "Use this to check one zone of a shell-and-tube bundle for flow-induced vibration to GB/T 151 annex C: it finds the natural frequencies of the tube on its real spans, then tests fluidelastic instability, vortex shedding and turbulent buffeting amplitudes and, for a gas, acoustic resonance. Run it for the inlet, the outlet, the baffle windows and the central spans, each with its own crossflow velocity. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",

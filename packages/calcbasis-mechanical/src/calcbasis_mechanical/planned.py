@@ -903,6 +903,18 @@ _PLANNED = (
         keywords=('hook ring', 'backing ring', 'split backing ring', 'floating head backing device', 'floating head heat exchanger', 'GB/T 151', '钩圈', '浮头钩圈', '钩圈厚度', 'A 型钩圈', 'B 型钩圈'),
         related=('mechanical/V-8309', 'mechanical/V-8105-floating', 'mechanical/V-5001'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-8408',
+        name='Flow-induced vibration check of exchanger tubes by zone (GB/T 151)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Vibration check of a straight exchanger tube in one zone of the bundle to GB/T 151 annex C: the natural frequencies of the tube on its unequal spans, the damping, the vortex shedding and turbulent buffeting frequencies, the critical velocity of fluidelastic instability, the amplitudes against 2 % of the tube diameter and, for a gas, the acoustic resonance check.'
+        ),
+        methods=('GB/T 151-2026, Heat exchangers, annex C (flow-induced vibration): clauses C.1 to C.5, formulas (C-1) to (C-30), tables C-1 to C-6, figure C-8, and the worked example of clause C.7',),
+        keywords=('flow-induced vibration', 'tube vibration', 'fluidelastic instability', 'vortex shedding', 'turbulent buffeting', 'acoustic resonance', 'natural frequency', 'critical velocity', 'heat exchanger', 'GB/T 151', '流体诱发振动', '管束振动', '换热管固有频率', '临界横流速度', '卡门旋涡', '湍流抖振', '声共振', '流体弹性不稳定'),
+        related=('mechanical/V-8401', 'mechanical/V-8404', 'mechanical/V-8405', 'mechanical/V-8407'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

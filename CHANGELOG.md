@@ -199,6 +199,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-8113` 1.0.0 · added · First release.
 - `mechanical/V-8309` 1.0.0 · added · First release.
 - `mechanical/V-8310` 1.0.0 · added · First release.
+- `mechanical/V-8408` 1.0.0 · added · First release.
 - `mechanical/V-9604` 1.0.0 · added · First release. ([#264](https://github.com/CalcBasis/calcbasis/pull/264))
 
 ## 2026-12-17
