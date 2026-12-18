@@ -1608,6 +1608,7 @@ CATALOG_CHANGES = {
     "mechanical/G-1107": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "E, G and Poisson's ratio of the AISC row were checked against the text of ANSI/AISC 360-16, and E, G, Poisson's ratio and the thermal expansion of the Eurocode row against EN 1993-1-1:2005 (BS EN copy with the corrigenda), clause 3.2.6. No difference was found. The GB 50017 row, the densities and the US thermal expansion are still to be checked.", "pr": 303},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "The GB 50017 row (E, G, thermal expansion, density) was checked against table 4.4.8 of a public online copy of the text of GB 50017-2017. No difference was found. The Eurocode density was compared with table A.4 of EN 1991-1-1:2002: 7850 kg/m³ is 77.0 kN/m³, the lower end of the range 77.0 to 78.5 kN/m³, not the upper end as the description said; the description is corrected and no value changes.", "pr": 313},
     ],
     "mechanical/G-1201": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
@@ -1631,6 +1632,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-2003": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 196},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory.", "pr": 313},
     ],
     "mechanical/G-2101": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
@@ -1646,6 +1648,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-2302": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Formula D.0.5-3 and the coefficients α1, α2, α3 of table D.0.5 checked against a public online copy of the text of GB 50017-2017. No difference was found. The expression for λ_n ≤ 0.215 is not legible in that copy; the calculation keeps 1 − α1·λ_n², which is continuous with D.0.5-3.", "pr": 313},
     ],
     "mechanical/G-2501": [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release.", "pr": 194},
@@ -1665,6 +1668,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-1405": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 200},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory.", "pr": 313},
     ],
     "mechanical/G-2203": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 200},
@@ -1672,6 +1676,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-2301": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 200},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory.", "pr": 313},
     ],
     "mechanical/G-3101": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 200},
@@ -1687,9 +1692,11 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-3201": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 200},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory.", "pr": 313},
     ],
     "mechanical/G-3205": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 200},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Formulae C.0.1-1 to C.0.1-7 checked against a public online copy of the text of GB 50017-2017. The coefficients agree. The copy prints the steel grade factor of C.0.1-1 as ε_k; the calculation keeps ε_k² = 235/f_y, which the rest of appendix C uses and which gives the lower φ_b for grades above Q235. The source note and the limitations now say so.", "pr": 313},
     ],
     "mechanical/G-3103": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 213},
@@ -1697,9 +1704,11 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-3202": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 213},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory.", "pr": 313},
     ],
     "mechanical/G-3203": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 213},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory.", "pr": 313},
     ],
     "mechanical/G-3401": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 213},
@@ -1719,9 +1728,11 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-4201": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 213},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory.", "pr": 313},
     ],
     "mechanical/G-4202": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 213},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory.", "pr": 313},
     ],
     "mechanical/G-3005": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 265},
@@ -1733,6 +1744,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-3204": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 265},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory.", "pr": 313},
     ],
     "mechanical/G-3301": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 265},
@@ -1759,9 +1771,11 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-4203": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 265},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory.", "pr": 313},
     ],
     "mechanical/G-4204": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 265},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory.", "pr": 313},
     ],
     "mechanical/G-5401": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 299},
@@ -1984,6 +1998,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-3210": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 274},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory.", "pr": 313},
     ],
     "mechanical/G-3504": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 274},
@@ -2057,6 +2072,7 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 269},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "The AISC limits were checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016), section G2.1. No difference was found. The Eurocode and GB 50017 limits are still to be checked.", "pr": 301},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "The Eurocode limit 72·ε/η was checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda), clause 6.2.6(6). No difference was found. The GB 50017 limit is still to be checked.", "pr": 303},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "The GB 50017 limit 80·ε_k was checked against a public online copy of the text of GB 50017-2017, clauses 6.3.1 and 6.3.2. No difference was found.", "pr": 313},
     ],
     "mechanical/G-3409": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 269},
@@ -2097,6 +2113,7 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-3208": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 267},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory.", "pr": 313},
     ],
     "mechanical/G-3302": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 267},

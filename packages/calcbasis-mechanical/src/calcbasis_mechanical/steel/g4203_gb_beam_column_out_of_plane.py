@@ -14,7 +14,8 @@ GB_50017 = Source(
     section="8.2.1",
     note="Stability out of the plane of bending of a solid-web member in compression and bending, "
     "N/(φ_y·A·f) + η·β_tx·M_x/(φ_b·W_1x·f) ≤ 1.0, with η = 1.0 for open sections and 0.7 for closed sections. "
-    "Method cited; text not reproduced. Written from memory of the 2017 edition.",
+    "Method cited; text not reproduced. "
+    "Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.",
 )
 
 

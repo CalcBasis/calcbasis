@@ -13,7 +13,8 @@ GB_50017 = Source(
     publisher="Ministry of Housing and Urban-Rural Development of the PRC",
     license_status="method_cited",
     section="6.1.5",
-    note="Equivalent stress √(σ² + σ_c² − σ·σ_c + 3·τ²) ≤ β_1·f at a point of the web with large normal, shear and local compressive stresses; β_1 = 1.2 when σ and σ_c have opposite signs and 1.1 when they have the same sign or σ_c = 0. Method cited; text not reproduced. Written from memory of the 2017 edition.",
+    note="Equivalent stress √(σ² + σ_c² − σ·σ_c + 3·τ²) ≤ β_1·f at a point of the web with large normal, shear and local compressive stresses; β_1 = 1.2 when σ and σ_c have opposite signs and 1.1 when they have the same sign or σ_c = 0. Method cited; text not reproduced. "
+    "Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.",
 )
 
 

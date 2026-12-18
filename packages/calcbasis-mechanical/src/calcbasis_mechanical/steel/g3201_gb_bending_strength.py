@@ -13,7 +13,8 @@ GB_50017 = Source(
     section="6.1.1, 6.1.2 and table 8.1.1",
     note="Bending strength M_x/(γ_x·W_nx) + M_y/(γ_y·W_ny) ≤ f with the section plasticity factors γ_x, γ_y "
     "(1.05 and 1.2 for I sections, 1.05 for box sections, 1.0 for grades S4 and S5 and for members needing a "
-    "fatigue check). Method cited; text not reproduced. Written from memory of the 2017 edition.",
+    "fatigue check). Method cited; text not reproduced. "
+    "Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.",
 )
 
 

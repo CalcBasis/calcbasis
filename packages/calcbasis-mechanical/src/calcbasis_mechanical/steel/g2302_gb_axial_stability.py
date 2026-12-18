@@ -23,7 +23,9 @@ GB_50017 = Source(
     section="7.2.1 and appendix D",
     note="Stability check N/(φ·A·f) ≤ 1 with the stability factor φ of section classes a, b, c and d from the "
     "closed-form expressions behind the appendix D tables. Method cited; text and tables not reproduced. "
-    "Coefficients written from memory; the results agree with the tabulated φ values recalled for λ/ε_k = 100.",
+    "Formula D.0.5-3 and the coefficients of table D.0.5 checked against a public online copy of the text of "
+    "GB 50017-2017 on 2026-12-18. The expression for λ_n ≤ 0.215 is not legible in that copy; 1 − α_1·λ_n² is used, "
+    "which takes α_1 from the table and joins D.0.5-3 without a step at λ_n = 0.215.",
 )
 
 

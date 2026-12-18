@@ -16,7 +16,11 @@ GB_50017 = Source(
     note="Overall stability factor of simply supported welded I-section and rolled H-section beams of uniform "
     "section, φ_b = β_b·(4320/λ_y²)·(A·h/W_x)·[√(1 + (λ_y·t_1/(4.4·h))²) + η_b]·ε_k², replaced by "
     "φ_b' = 1.07 − 0.282/φ_b ≤ 1.0 when φ_b > 0.6, and the check M_x/(φ_b·W_x·f) ≤ 1. Method cited; text not "
-    "reproduced. Written from memory of the 2017 edition.",
+    "reproduced. "
+    "Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18. The copy read prints the last factor of C.0.1-1 as ε_k; this "
+    "calculation uses ε_k² = 235/f_y, as the note to table C.0.2 and formulae C.0.3 and C.0.5 of the same appendix "
+    "do and as an elastic critical moment that does not depend on the yield strength requires. The two agree for "
+    "Q235; for higher grades ε_k² gives the lower φ_b.",
 )
 
 
@@ -190,6 +194,8 @@ register(
             "β_b is taken from table C.0.1 by the user; rolled ordinary I beams, channels and cantilevers use "
             "other parts of appendix C.",
             "The check is for bending about the strong axis only.",
+            "The steel grade enters as ε_k² = 235/f_y. The public copy of the standard that was read prints ε_k in "
+            "formula C.0.1-1; for grades above Q235 that reading gives a higher φ_b than this calculation.",
         ),
         sources=(GB_50017,),
         related=("mechanical/G-3201", "mechanical/G-1405", "mechanical/G-3104", "mechanical/G-3001"),

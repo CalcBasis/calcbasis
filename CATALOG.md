@@ -4707,13 +4707,13 @@ When to use: Use this to pick up the modulus of elasticity, shear modulus, Poiss
 **Limitations**
 
 - Not for stainless steel, cast iron or aluminium, and not for elevated temperature or fire design.
-- The GB 50017 values, the AISC and EN densities and the US thermal expansion coefficient are written from memory and have not been compared with a text; the other AISC and EN values were checked on 2026-12-18.
+- The AISC density and the US thermal expansion coefficient are written from memory and have not been compared with a text; the other values were checked on 2026-12-18.
 
 **Methods and sources**
 
 - ANSI/AISC 360, Specification for Structural Steel Buildings (AISC). Status: method_cited. Modulus of elasticity and shear modulus of steel as used throughout the Specification. E = 29,000 ksi and G = 11,200 ksi checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the density and the coefficient of thermal expansion are AISC Manual values that were not read.
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Design values of material coefficients. E, G, ν and α checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18; the density is not given in that clause and was not checked.
-- GB 50017-2017, Standard for design of steel structures (MOHURD). Status: method_cited. Written here from memory and not compared with the text.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Design values of material coefficients. E, G, ν and α checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18; the density range was checked against table A.4 of EN 1991-1-1:2002.
+- GB 50017-2017, Standard for design of steel structures (MOHURD). Status: method_cited. E, G, the thermal expansion and the density checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.
 
 **Verification**: 4 cases (1 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/G-1107.yaml`](validation/mechanical/G-1107.yaml).
 
@@ -4721,6 +4721,7 @@ Related: `mechanical/G-2101`, `mechanical/G-2202`, `mechanical/G-2302`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · The GB 50017 row (E, G, thermal expansion, density) was checked against table 4.4.8 of a public online copy of the text of GB 50017-2017. No difference was found. The Eurocode density was compared with table A.4 of EN 1991-1-1:2002: 7850 kg/m³ is 77.0 kN/m³, the lower end of the range 77.0 to 78.5 kN/m³, not the upper end as the description said; the description is corrected and no value changes. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-18 · 1.0.0 · verification · E, G and Poisson's ratio of the AISC row were checked against the text of ANSI/AISC 360-16, and E, G, Poisson's ratio and the thermal expansion of the Eurocode row against EN 1993-1-1:2005 (BS EN copy with the corrigenda), clause 3.2.6. No difference was found. The GB 50017 row, the densities and the US thermal expansion are still to be checked. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
@@ -6050,7 +6051,7 @@ When to use: Use this to grade a plate of a steel beam or beam-column to GB 5001
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Width-to-thickness grades S1 to S5 of the plates of beams and of beam-columns, as multiples of the steel grade correction factor ε_k = √(235/f_y). Method cited; the table is not reproduced. Limits written from memory of the 2017 edition.
+- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Width-to-thickness grades S1 to S5 of the plates of beams and of beam-columns, as multiples of the steel grade correction factor ε_k = √(235/f_y). Method cited; the table is not reproduced. Limits checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.
 
 **Verification**: 7 cases (1 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/G-1405.yaml`](validation/mechanical/G-1405.yaml).
 
@@ -6058,6 +6059,7 @@ Related: `mechanical/G-3201`, `mechanical/G-1403`, `mechanical/G-1402`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-17 · 1.0.0 · added · First release. ([#200](https://github.com/CalcBasis/calcbasis/pull/200))
 
 ## mechanical/G-2002
@@ -6172,7 +6174,7 @@ When to use: Use this for a steel member in axial tension to GB 50017-2017. Give
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures (MOHURD). Status: method_cited. Gross-section yielding N/A ≤ f and net-section fracture N/A_n ≤ 0.7·f_u; for friction-type high-strength bolted connections the net-section force is reduced by (1 − 0.5·n_1/n) for the load already passed by friction ahead of the holes. Method cited; text not reproduced. Written from memory.
+- GB 50017-2017, Standard for design of steel structures (MOHURD). Status: method_cited. Gross-section yielding N/A ≤ f and net-section fracture N/A_n ≤ 0.7·f_u; for friction-type high-strength bolted connections the net-section force is reduced by (1 − 0.5·n_1/n) for the load already passed by friction ahead of the holes. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.
 
 **Verification**: 4 cases (1 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/G-2003.yaml`](validation/mechanical/G-2003.yaml).
 
@@ -6180,6 +6182,7 @@ Related: `mechanical/G-2002`, `mechanical/G-2302`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-17 · 1.0.0 · added · First release. ([#196](https://github.com/CalcBasis/calcbasis/pull/196))
 
 ## mechanical/G-2005
@@ -6916,7 +6919,7 @@ When to use: Use this for the section strength of an axially compressed member t
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Section strength of an axially compressed member: gross-section check N/A ≤ f, and for members with unfilled holes a net-section check N/A_n ≤ 0.7·f_u at the holes. Method cited; text not reproduced. Written from memory of the 2017 edition.
+- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Section strength of an axially compressed member: gross-section check N/A ≤ f, and for members with unfilled holes a net-section check N/A_n ≤ 0.7·f_u at the holes. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-2301.yaml`](validation/mechanical/G-2301.yaml).
 
@@ -6924,6 +6927,7 @@ Related: `mechanical/G-2302`, `mechanical/G-2003`, `mechanical/G-2201`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-17 · 1.0.0 · added · First release. ([#200](https://github.com/CalcBasis/calcbasis/pull/200))
 
 ## mechanical/G-2302
@@ -6982,7 +6986,7 @@ When to use: Use this for the overall stability of an axially compressed steel m
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures (MOHURD). Status: method_cited. Stability check N/(φ·A·f) ≤ 1 with the stability factor φ of section classes a, b, c and d from the closed-form expressions behind the appendix D tables. Method cited; text and tables not reproduced. Coefficients written from memory; the results agree with the tabulated φ values recalled for λ/ε_k = 100.
+- GB 50017-2017, Standard for design of steel structures (MOHURD). Status: method_cited. Stability check N/(φ·A·f) ≤ 1 with the stability factor φ of section classes a, b, c and d from the closed-form expressions behind the appendix D tables. Method cited; text and tables not reproduced. Formula D.0.5-3 and the coefficients of table D.0.5 checked against a public online copy of the text of GB 50017-2017 on 2026-12-18. The expression for λ_n ≤ 0.215 is not legible in that copy; 1 − α_1·λ_n² is used, which takes α_1 from the table and joins D.0.5-3 without a step at λ_n = 0.215.
 
 **Verification**: 7 cases (1 boundary, 1 hand_calculation, 4 published, 1 reject), in [`validation/mechanical/G-2302.yaml`](validation/mechanical/G-2302.yaml).
 
@@ -6990,6 +6994,7 @@ Related: `mechanical/G-2501`, `mechanical/G-2101`, `mechanical/G-2202`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Formula D.0.5-3 and the coefficients α1, α2, α3 of table D.0.5 checked against a public online copy of the text of GB 50017-2017. No difference was found. The expression for λ_n ≤ 0.215 is not legible in that copy; the calculation keeps 1 − α1·λ_n², which is continuous with D.0.5-3. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
 ## mechanical/G-2501
@@ -8340,7 +8345,7 @@ When to use: Use this for the bending strength of a beam section to GB 50017. Gi
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Bending strength M_x/(γ_x·W_nx) + M_y/(γ_y·W_ny) ≤ f with the section plasticity factors γ_x, γ_y (1.05 and 1.2 for I sections, 1.05 for box sections, 1.0 for grades S4 and S5 and for members needing a fatigue check). Method cited; text not reproduced. Written from memory of the 2017 edition.
+- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Bending strength M_x/(γ_x·W_nx) + M_y/(γ_y·W_ny) ≤ f with the section plasticity factors γ_x, γ_y (1.05 and 1.2 for I sections, 1.05 for box sections, 1.0 for grades S4 and S5 and for members needing a fatigue check). Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.
 
 **Verification**: 4 cases (1 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/G-3201.yaml`](validation/mechanical/G-3201.yaml).
 
@@ -8348,6 +8353,7 @@ Related: `mechanical/G-3205`, `mechanical/G-1405`, `mechanical/G-1201`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-17 · 1.0.0 · added · First release. ([#200](https://github.com/CalcBasis/calcbasis/pull/200))
 
 ## mechanical/G-3202
@@ -8392,7 +8398,7 @@ When to use: Use this for the shear stress in the web of a beam to GB 50017. Giv
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Shear stress in the web of a solid-web member bent in a principal plane, τ = V·S/(I·t_w) ≤ f_v. Method cited; text not reproduced. Written from memory of the 2017 edition.
+- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Shear stress in the web of a solid-web member bent in a principal plane, τ = V·S/(I·t_w) ≤ f_v. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.
 
 **Verification**: 4 cases (1 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/G-3202.yaml`](validation/mechanical/G-3202.yaml).
 
@@ -8400,6 +8406,7 @@ Related: `mechanical/G-3203`, `mechanical/G-3201`, `mechanical/G-1201`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-3203
@@ -8445,7 +8452,7 @@ When to use: Use this at a point of a beam web where bending stress, shear stres
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Equivalent stress √(σ² + σ_c² − σ·σ_c + 3·τ²) ≤ β_1·f at a point of the web with large normal, shear and local compressive stresses; β_1 = 1.2 when σ and σ_c have opposite signs and 1.1 when they have the same sign or σ_c = 0. Method cited; text not reproduced. Written from memory of the 2017 edition.
+- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Equivalent stress √(σ² + σ_c² − σ·σ_c + 3·τ²) ≤ β_1·f at a point of the web with large normal, shear and local compressive stresses; β_1 = 1.2 when σ and σ_c have opposite signs and 1.1 when they have the same sign or σ_c = 0. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-3203.yaml`](validation/mechanical/G-3203.yaml).
 
@@ -8453,6 +8460,7 @@ Related: `mechanical/G-3202`, `mechanical/G-3201`, `mechanical/G-4111`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-3204
@@ -8501,7 +8509,7 @@ When to use: Use this for the overall (lateral-torsional) stability check of a b
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Overall stability of a beam bent in its major plane, M_x/(φ_b·W_x·f) ≤ 1.0, and of an H or I section bent in both principal planes, M_x/(φ_b·W_x·f) + M_y/(γ_y·W_y·f) ≤ 1.0. Method cited; text not reproduced. Written from memory of the 2017 edition.
+- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Overall stability of a beam bent in its major plane, M_x/(φ_b·W_x·f) ≤ 1.0, and of an H or I section bent in both principal planes, M_x/(φ_b·W_x·f) + M_y/(γ_y·W_y·f) ≤ 1.0. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-3204.yaml`](validation/mechanical/G-3204.yaml).
 
@@ -8509,6 +8517,7 @@ Related: `mechanical/G-3205`, `mechanical/G-3201`, `mechanical/G-3202`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-18 · 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 
 ## mechanical/G-3205
@@ -8559,10 +8568,11 @@ When to use: Use this for the overall stability of a simply supported welded I o
 
 - β_b is taken from table C.0.1 by the user; rolled ordinary I beams, channels and cantilevers use other parts of appendix C.
 - The check is for bending about the strong axis only.
+- The steel grade enters as ε_k² = 235/f_y. The public copy of the standard that was read prints ε_k in formula C.0.1-1; for grades above Q235 that reading gives a higher φ_b than this calculation.
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Overall stability factor of simply supported welded I-section and rolled H-section beams of uniform section, φ_b = β_b·(4320/λ_y²)·(A·h/W_x)·[√(1 + (λ_y·t_1/(4.4·h))²) + η_b]·ε_k², replaced by φ_b' = 1.07 − 0.282/φ_b ≤ 1.0 when φ_b > 0.6, and the check M_x/(φ_b·W_x·f) ≤ 1. Method cited; text not reproduced. Written from memory of the 2017 edition.
+- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Overall stability factor of simply supported welded I-section and rolled H-section beams of uniform section, φ_b = β_b·(4320/λ_y²)·(A·h/W_x)·[√(1 + (λ_y·t_1/(4.4·h))²) + η_b]·ε_k², replaced by φ_b' = 1.07 − 0.282/φ_b ≤ 1.0 when φ_b > 0.6, and the check M_x/(φ_b·W_x·f) ≤ 1. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18. The copy read prints the last factor of C.0.1-1 as ε_k; this calculation uses ε_k² = 235/f_y, as the note to table C.0.2 and formulae C.0.3 and C.0.5 of the same appendix do and as an elastic critical moment that does not depend on the yield strength requires. The two agree for Q235; for higher grades ε_k² gives the lower φ_b.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-3205.yaml`](validation/mechanical/G-3205.yaml).
 
@@ -8570,6 +8580,7 @@ Related: `mechanical/G-3201`, `mechanical/G-1405`, `mechanical/G-3104`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Formulae C.0.1-1 to C.0.1-7 checked against a public online copy of the text of GB 50017-2017. The coefficients agree. The copy prints the steel grade factor of C.0.1-1 as ε_k; the calculation keeps ε_k² = 235/f_y, which the rest of appendix C uses and which gives the lower φ_b for grades above Q235. The source note and the limitations now say so. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-17 · 1.0.0 · added · First release. ([#200](https://github.com/CalcBasis/calcbasis/pull/200))
 
 ## mechanical/G-3208
@@ -8618,7 +8629,7 @@ When to use: Use this for a quick overall stability factor φ_b of an I-section 
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Approximate overall stability factor of uniformly bent I-section members with λ_y ≤ 120·ε_k: doubly symmetric, φ_b = 1.07 − λ_y²/(44000·ε_k²); singly symmetric, φ_b = 1.07 − W_1x/((2·α_b + 0.1)·A·h)·λ_y²/(14000·ε_k²); not above 1.0, and used without the correction for values above 0.6. Method cited; text not reproduced. Written from memory of the 2017 edition.
+- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Approximate overall stability factor of uniformly bent I-section members with λ_y ≤ 120·ε_k: doubly symmetric, φ_b = 1.07 − λ_y²/(44000·ε_k²); singly symmetric, φ_b = 1.07 − W_1x/((2·α_b + 0.1)·A·h)·λ_y²/(14000·ε_k²); not above 1.0; the clause asks for no further correction of values above 0.6. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-3208.yaml`](validation/mechanical/G-3208.yaml).
 
@@ -8626,6 +8637,7 @@ Related: `mechanical/G-3205`, `mechanical/G-4203`, `mechanical/G-3204`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-18 · 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
 
 ## mechanical/G-3210
@@ -8671,12 +8683,11 @@ When to use: Use this for a simply supported box beam to GB 50017, to see whethe
 
 **Limitations**
 
-- Limits are written from memory of the 2017 edition and were not checked against the text.
 - Cantilevers and continuous beams are outside the clause.
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. A simply supported box beam needs no overall stability calculation when h/b_0 ≤ 6 and l_1/b_0 ≤ 95·ε_k², with ε_k = √(235/f_y). Method cited; text not reproduced. Written from memory of the 2017 edition, not checked against the text.
+- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. A simply supported box beam needs no overall stability calculation when h/b_0 ≤ 6 and l_1/b_0 ≤ 95·ε_k², with ε_k = √(235/f_y). Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-3210.yaml`](validation/mechanical/G-3210.yaml).
 
@@ -8684,6 +8695,7 @@ Related: `mechanical/G-3204`, `mechanical/G-3205`, `mechanical/G-3107`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-18 · 1.0.0 · added · First release. ([#274](https://github.com/CalcBasis/calcbasis/pull/274))
 
 ## mechanical/G-3301
@@ -9272,14 +9284,13 @@ When to use: Use this to see whether a beam web without intermediate stiffeners 
 **Limitations**
 
 - Stiffened webs have higher limits that depend on the panel aspect ratio; they are not given here.
-- The GB 50017 limit is written from memory and has not been checked against the text.
 - Each standard measures the web depth in its own way; use the matching definition.
 
 **Methods and sources**
 
 - EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1, with EN 1993-1-5 for η (CEN). Status: method_cited. Webs without intermediate stiffeners need a shear buckling check to EN 1993-1-5 when h_w/t_w > 72·ε/η, ε = √(235/f_y). η = 1.2 is recommended for grades up to S460 and 1.0 above; the national annex may fix another value. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 - ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G2.1 (AISC). Status: method_cited. Rolled I-shapes with h/t_w ≤ 2.24·√(E/F_y): C_v1 = 1.0 with φ_v = 1.00. Other webs: C_v1 = 1.0 while h/t_w ≤ 1.10·√(k_v·E/F_y), with k_v = 5.34 for webs without transverse stiffeners. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
-- GB 50017-2017, Standard for design of steel structures (MOHURD). Status: method_cited. Webs with h_0/t_w > 80·ε_k, ε_k = √(235/f_y), need transverse stiffeners or a buckling check. Method cited; text not reproduced. Written from memory, not checked against the text.
+- GB 50017-2017, Standard for design of steel structures (MOHURD). Status: method_cited. Webs with h_0/t_w > 80·ε_k, ε_k = √(235/f_y), need transverse stiffeners or a buckling check. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.
 
 **Verification**: 7 cases (1 boundary, 5 hand_calculation, 1 reject), in [`validation/mechanical/G-3408.yaml`](validation/mechanical/G-3408.yaml).
 
@@ -9287,6 +9298,7 @@ Related: `mechanical/G-3401`, `mechanical/G-3406`, `mechanical/G-3202`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · The GB 50017 limit 80·ε_k was checked against a public online copy of the text of GB 50017-2017, clauses 6.3.1 and 6.3.2. No difference was found. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-18 · 1.0.0 · verification · The Eurocode limit 72·ε/η was checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda), clause 6.2.6(6). No difference was found. The GB 50017 limit is still to be checked. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · verification · The AISC limits were checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016), section G2.1. No difference was found. The Eurocode and GB 50017 limits are still to be checked. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#269](https://github.com/CalcBasis/calcbasis/pull/269))
@@ -11160,7 +11172,7 @@ When to use: Use this for the section strength of a member with axial force and 
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Section strength of members in tension or compression with bending, N/A_n ± M_x/(γ_x·W_nx) ± M_y/(γ_y·W_ny) ≤ f, with the section plasticity factors of table 8.1.1. Method cited; text not reproduced. Written from memory of the 2017 edition.
+- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Section strength of members in tension or compression with bending, N/A_n ± M_x/(γ_x·W_nx) ± M_y/(γ_y·W_ny) ≤ f, with the section plasticity factors of table 8.1.1. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.
 
 **Verification**: 4 cases (1 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/G-4201.yaml`](validation/mechanical/G-4201.yaml).
 
@@ -11168,6 +11180,7 @@ Related: `mechanical/G-4202`, `mechanical/G-3201`, `mechanical/G-2301`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-4202
@@ -11220,7 +11233,7 @@ When to use: Use this for the stability of a beam-column in its plane of bending
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Stability in the plane of bending of a solid-web member in compression and bending, N/(φ_x·A·f) + β_mx·M_x/(γ_x·W_1x·(1 − 0.8·N/N'_Ex)·f) ≤ 1.0 with N'_Ex = π²·E·A/(1.1·λ_x²). Method cited; text not reproduced. Written from memory of the 2017 edition.
+- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Stability in the plane of bending of a solid-web member in compression and bending, N/(φ_x·A·f) + β_mx·M_x/(γ_x·W_1x·(1 − 0.8·N/N'_Ex)·f) ≤ 1.0 with N'_Ex = π²·E·A/(1.1·λ_x²). Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-4202.yaml`](validation/mechanical/G-4202.yaml).
 
@@ -11228,6 +11241,7 @@ Related: `mechanical/G-4201`, `mechanical/G-2302`, `mechanical/G-3205`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-4203
@@ -11279,7 +11293,7 @@ When to use: Use this for the stability of a beam-column out of its plane of ben
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Stability out of the plane of bending of a solid-web member in compression and bending, N/(φ_y·A·f) + η·β_tx·M_x/(φ_b·W_1x·f) ≤ 1.0, with η = 1.0 for open sections and 0.7 for closed sections. Method cited; text not reproduced. Written from memory of the 2017 edition.
+- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Stability out of the plane of bending of a solid-web member in compression and bending, N/(φ_y·A·f) + η·β_tx·M_x/(φ_b·W_1x·f) ≤ 1.0, with η = 1.0 for open sections and 0.7 for closed sections. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-4203.yaml`](validation/mechanical/G-4203.yaml).
 
@@ -11287,6 +11301,7 @@ Related: `mechanical/G-4202`, `mechanical/G-4204`, `mechanical/G-2302`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-18 · 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 
 ## mechanical/G-4204
@@ -11333,7 +11348,7 @@ When to use: Use this for the equivalent moment factors of the GB 50017 beam-col
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Equivalent moment factors for members supported at both ends and columns of non-sway frames. End moments only: β_mx = 0.6 + 0.4·M_2/M_1, β_tx = 0.65 + 0.35·M_2/M_1. Transverse load only: β_mx = 1 − 0.36·N/N_cr (one concentrated load at midspan) or 1 − 0.18·N/N_cr (uniform load over the span), β_tx = 1.0. Method cited; text not reproduced. Written from memory of the 2017 edition.
+- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Equivalent moment factors for members supported at both ends and columns of non-sway frames. End moments only: β_mx = 0.6 + 0.4·M_2/M_1, β_tx = 0.65 + 0.35·M_2/M_1. Transverse load only: β_mx = 1 − 0.36·N/N_cr (one concentrated load at midspan) or 1 − 0.18·N/N_cr (uniform load over the span), β_tx = 1.0. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.
 
 **Verification**: 7 cases (1 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/G-4204.yaml`](validation/mechanical/G-4204.yaml).
 
@@ -11341,6 +11356,7 @@ Related: `mechanical/G-4202`, `mechanical/G-4203`, `mechanical/G-4108`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory. ([#313](https://github.com/CalcBasis/calcbasis/pull/313))
 - 2026-12-18 · 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 
 ## mechanical/G-4301

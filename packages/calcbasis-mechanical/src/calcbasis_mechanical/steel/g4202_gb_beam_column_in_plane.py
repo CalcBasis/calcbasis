@@ -13,7 +13,8 @@ GB_50017 = Source(
     publisher="Ministry of Housing and Urban-Rural Development of the PRC",
     license_status="method_cited",
     section="8.2.1",
-    note="Stability in the plane of bending of a solid-web member in compression and bending, N/(φ_x·A·f) + β_mx·M_x/(γ_x·W_1x·(1 − 0.8·N/N'_Ex)·f) ≤ 1.0 with N'_Ex = π²·E·A/(1.1·λ_x²). Method cited; text not reproduced. Written from memory of the 2017 edition.",
+    note="Stability in the plane of bending of a solid-web member in compression and bending, N/(φ_x·A·f) + β_mx·M_x/(γ_x·W_1x·(1 − 0.8·N/N'_Ex)·f) ≤ 1.0 with N'_Ex = π²·E·A/(1.1·λ_x²). Method cited; text not reproduced. "
+    "Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.",
 )
 
 

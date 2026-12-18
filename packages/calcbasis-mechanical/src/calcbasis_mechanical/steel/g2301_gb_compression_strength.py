@@ -13,7 +13,7 @@ GB_50017 = Source(
     section="7.1.2 (with 7.1.1)",
     note="Section strength of an axially compressed member: gross-section check N/A ≤ f, and for members with "
     "unfilled holes a net-section check N/A_n ≤ 0.7·f_u at the holes. Method cited; text not reproduced. "
-    "Written from memory of the 2017 edition.",
+    "Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.",
 )
 
 

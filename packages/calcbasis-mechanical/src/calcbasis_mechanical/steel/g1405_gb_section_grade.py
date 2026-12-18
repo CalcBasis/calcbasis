@@ -25,7 +25,7 @@ GB_50017 = Source(
     section="3.5.1 and table 3.5.1",
     note="Width-to-thickness grades S1 to S5 of the plates of beams and of beam-columns, as multiples of the "
     "steel grade correction factor ε_k = √(235/f_y). Method cited; the table is not reproduced. Limits "
-    "written from memory of the 2017 edition.",
+    "checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.",
 )
 
 

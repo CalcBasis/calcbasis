@@ -14,7 +14,8 @@ GB_50017 = Source(
     note="Equivalent moment factors for members supported at both ends and columns of non-sway frames. "
     "End moments only: β_mx = 0.6 + 0.4·M_2/M_1, β_tx = 0.65 + 0.35·M_2/M_1. Transverse load only: "
     "β_mx = 1 − 0.36·N/N_cr (one concentrated load at midspan) or 1 − 0.18·N/N_cr (uniform load over the "
-    "span), β_tx = 1.0. Method cited; text not reproduced. Written from memory of the 2017 edition.",
+    "span), β_tx = 1.0. Method cited; text not reproduced. "
+    "Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.",
 )
 
 

@@ -13,7 +13,8 @@ GB_50017 = Source(
     section="7.1.1",
     note="Gross-section yielding N/A ≤ f and net-section fracture N/A_n ≤ 0.7·f_u; for friction-type "
     "high-strength bolted connections the net-section force is reduced by (1 − 0.5·n_1/n) for the load "
-    "already passed by friction ahead of the holes. Method cited; text not reproduced. Written from memory.",
+    "already passed by friction ahead of the holes. Method cited; text not reproduced. "
+    "Checked against a public online copy of the text of GB 50017-2017 on 2026-12-18.",
 )
 
 
