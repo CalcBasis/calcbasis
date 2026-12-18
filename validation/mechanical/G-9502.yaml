@@ -1,0 +1,254 @@
+calculation: mechanical/G-9502
+cases:
+- id: G-9502-V1
+  title: Parabolic cable, 100 m span, 2 kN/m, sag 10 m
+  kind: hand_calculation
+  source: 'H = 2 x 100²/(8 x 10) = 250 kN. Vertical reaction 2 x 100/2 = 100 kN, so T_max = √(250² + 100²) = 269.3
+    kN. End slope 4f/L = 0.4: 21.80°. Length by the series: 100 x (1 + 8 x 0.01/3 − 32 x 0.0001/5) = 102.60 m.'
+  inputs:
+    span: 100 m
+    load: 2 kN/m
+    profile: parabola
+    sag: 10 m
+  expect:
+    no_warnings: true
+    results:
+      sag:
+        value: 10000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      excess_length:
+        value: 2606.06
+        unit: mm
+        rel_tol: 1.0e-05
+      sag_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_reaction:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_tension:
+        value: 250
+        unit: kN
+        rel_tol: 1.0e-09
+      max_tension:
+        value: 269.3
+        unit: kN
+        rel_tol: 0.0002
+      end_angle:
+        value: 21.8
+        unit: deg
+        rel_tol: 0.0002
+      cable_length:
+        value: 102.6
+        unit: m
+        rel_tol: 0.0002
+- id: G-9502-V2
+  title: Catenary with horizontal tension 250 kN, 2 kN/m of cable
+  kind: hand_calculation
+  source: a = 250/2 = 125 m; L/(2a) = 0.4. f = 125 x (cosh 0.4 − 1) = 10.134 m. S = 250 x sinh 0.4 = 102.69 m. T_max
+    = H + w·f = 250 + 2 x 10.134 = 270.27 kN.
+  inputs:
+    span: 100 m
+    load: 2 kN/m
+    profile: catenary
+    horizontal_tension: 250 kN
+  expect:
+    no_warnings: true
+    results:
+      horizontal_tension:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-05
+      excess_length:
+        value: 2688.08
+        unit: mm
+        rel_tol: 1.0e-05
+      sag_ratio:
+        value: 0.10134
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_angle:
+        value: 22.3305
+        unit: deg
+        rel_tol: 1.0e-05
+      vertical_reaction:
+        value: 102.688
+        unit: kN
+        rel_tol: 1.0e-05
+      sag:
+        value: 10134
+        unit: mm
+        rel_tol: 0.0001
+      cable_length:
+        value: 102.69
+        unit: m
+        rel_tol: 0.0001
+      max_tension:
+        value: 270.27
+        unit: kN
+        rel_tol: 0.0001
+- id: G-9502-V3
+  title: Catenary with a given sag of 10 m
+  kind: hand_calculation
+  source: Solving 10 = a·(cosh(50/a) − 1) gives a = 126.63 m, so H = 2 x 126.63 = 253.3 kN, 1.3 % more than the
+    parabola of V1. T_max = H + w·f = 273.3 kN.
+  inputs:
+    span: 100 m
+    load: 2 kN/m
+    profile: catenary
+    sag: 10 m
+  expect:
+    no_warnings: true
+    results:
+      sag:
+        value: 10000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      cable_length:
+        value: 102.619
+        unit: m
+        rel_tol: 1.0e-05
+      excess_length:
+        value: 2618.69
+        unit: mm
+        rel_tol: 1.0e-05
+      sag_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_angle:
+        value: 22.057
+        unit: deg
+        rel_tol: 1.0e-05
+      vertical_reaction:
+        value: 102.619
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_tension:
+        value: 253.3
+        unit: kN
+        rel_tol: 0.0002
+      max_tension:
+        value: 273.3
+        unit: kN
+        rel_tol: 0.0002
+- id: G-9502-V4
+  title: Parabola from a given tension
+  kind: hand_calculation
+  source: f = 2 x 100²/(8 x 500) = 5 m.
+  inputs:
+    span: 100 m
+    load: 2 kN/m
+    profile: parabola
+    horizontal_tension: 500 kN
+  expect:
+    no_warnings: true
+    results:
+      horizontal_tension:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-05
+      max_tension:
+        value: 509.902
+        unit: kN
+        rel_tol: 1.0e-05
+      cable_length:
+        value: 100.663
+        unit: m
+        rel_tol: 1.0e-05
+      excess_length:
+        value: 662.723
+        unit: mm
+        rel_tol: 1.0e-05
+      end_angle:
+        value: 11.3099
+        unit: deg
+        rel_tol: 1.0e-05
+      vertical_reaction:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      sag:
+        value: 5000
+        unit: mm
+        rel_tol: 1.0e-09
+      sag_ratio:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9502-B1
+  title: 'Deep parabola: sag one fifth of the span'
+  kind: boundary
+  source: H = 2 x 100²/(8 x 20) = 125 kN. The sag ratio 0.2 is above 1/8, so the parabola is flagged in case the
+    load is self-weight.
+  inputs:
+    span: 100 m
+    load: 2 kN/m
+    profile: parabola
+    sag: 20 m
+  expect:
+    warnings:
+    - deep_parabola
+    results:
+      sag:
+        value: 20000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      max_tension:
+        value: 160.078
+        unit: kN
+        rel_tol: 1.0e-05
+      cable_length:
+        value: 109.823
+        unit: m
+        rel_tol: 1.0e-05
+      excess_length:
+        value: 9823.01
+        unit: mm
+        rel_tol: 1.0e-05
+      sag_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_angle:
+        value: 38.6598
+        unit: deg
+        rel_tol: 1.0e-05
+      vertical_reaction:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_tension:
+        value: 125
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9502-R1
+  title: Sag and tension both given
+  kind: reject
+  inputs:
+    span: 100 m
+    load: 2 kN/m
+    profile: parabola
+    sag: 10 m
+    horizontal_tension: 250 kN
+  expect_error: invalid_value
+- id: G-9502-R2
+  title: Neither sag nor tension given
+  kind: reject
+  inputs:
+    span: 100 m
+    load: 2 kN/m
+    profile: parabola
+  expect_error: missing_input
+- id: G-9502-R3
+  title: Sag above half the span
+  kind: reject
+  inputs:
+    span: 100 m
+    load: 2 kN/m
+    profile: catenary
+    sag: 60 m
+  expect_error: out_of_scope

@@ -129,6 +129,9 @@ from . import (  # noqa: F401
     g9101_portal_frame_forces,
     g9103_portal_method_frame,
     g9104_bent_shear_distribution,
+    g9105_frame_storey_drift,
     g9306_sling_angle_forces,
     g9307_multi_point_lift,
+    g9502_cable_sag_tension,
+    g9504_cable_state_change,
 )
