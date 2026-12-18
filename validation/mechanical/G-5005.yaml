@@ -1,0 +1,311 @@
+calculation: mechanical/G-5005
+cases:
+- id: G-5005-V1
+  title: 200 x 10 flange outstand in S355 under uniform compression
+  kind: hand_calculation
+  source: k_σ = 0.43, ε = 0.8136. λ_p = 20/(28.4 x 0.8136 x √0.43) = 1.3200, above 0.748. ρ = (1.3200 − 0.188)/1.3200²
+    = 0.6497. b_eff = 129.9 mm.
+  inputs:
+    width: 200 mm
+    thickness: 10 mm
+    yield_strength: 355 MPa
+    stress_ratio: 1
+    largest_compression: free_edge
+  expect:
+    warnings:
+    - class_4_element
+    results:
+      ineffective_width:
+        value: 70.0602
+        unit: mm
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 0.43
+        unit: '1'
+        rel_tol: 1.0e-05
+      compressed_width:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tension_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 1.32
+        unit: '1'
+        rel_tol: 0.0001
+      reduction_factor:
+        value: 0.6497
+        unit: '1'
+        rel_tol: 0.0002
+      effective_width:
+        value: 129.9
+        unit: mm
+        rel_tol: 0.0004
+- id: G-5005-V2
+  title: 180 x 8 outstand in S355, largest compression at the free edge, ψ = −0.5
+  kind: hand_calculation
+  source: k_σ = 0.57 + 0.21 x 0.5 + 0.07 x 0.25 = 0.6925. b_c = 180/1.5 = 120 mm, 60 mm in tension. λ_p = 22.5/(28.4
+    x 0.8136 x √0.6925) = 1.1701. ρ = (1.1701 − 0.188)/1.1701² = 0.7173. b_eff = 0.7173 x 120 = 86.08 mm.
+  inputs:
+    width: 180 mm
+    thickness: 8 mm
+    yield_strength: 355 MPa
+    stress_ratio: -0.5
+    largest_compression: free_edge
+  expect:
+    warnings:
+    - class_4_element
+    results:
+      ineffective_width:
+        value: 33.9241
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 1.17013
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_width:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 0.6925
+        unit: '1'
+        rel_tol: 1.0e-09
+      compressed_width:
+        value: 120
+        unit: mm
+        rel_tol: 1.0e-09
+      reduction_factor:
+        value: 0.7173
+        unit: '1'
+        rel_tol: 0.0002
+      effective_width:
+        value: 86.08
+        unit: mm
+        rel_tol: 0.0002
+- id: G-5005-V3
+  title: 180 x 8 outstand in S355, largest compression at the supported edge, ψ = 0.4
+  kind: hand_calculation
+  source: k_σ = 0.578/(0.4 + 0.34) = 0.7811. λ_p = 22.5/(28.4 x 0.8136 x √0.7811) = 1.1018. ρ = (1.1018 − 0.188)/1.1018²
+    = 0.7527. b_eff = 135.5 mm.
+  inputs:
+    width: 180 mm
+    thickness: 8 mm
+    yield_strength: 355 MPa
+    stress_ratio: 0.4
+    largest_compression: supported_edge
+  expect:
+    warnings:
+    - class_4_element
+    results:
+      ineffective_width:
+        value: 44.505
+        unit: mm
+        rel_tol: 1.0e-05
+      compressed_width:
+        value: 180.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tension_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 0.7811
+        unit: '1'
+        rel_tol: 0.0001
+      plate_slenderness:
+        value: 1.1018
+        unit: '1'
+        rel_tol: 0.0001
+      reduction_factor:
+        value: 0.7527
+        unit: '1'
+        rel_tol: 0.0002
+      effective_width:
+        value: 135.5
+        unit: mm
+        rel_tol: 0.0002
+- id: G-5005-V4
+  title: 150 x 8 outstand in S275 with zero stress at the free edge
+  kind: hand_calculation
+  source: 'Largest compression at the supported edge, ψ = 0: k_σ = 1.70. λ_p = 18.75/(28.4 x 0.9244 x √1.70) = 0.5478,
+    below 0.748, so ρ = 1 and the outstand is fully effective.'
+  inputs:
+    width: 150 mm
+    thickness: 8 mm
+    yield_strength: 275 MPa
+    stress_ratio: 0
+    largest_compression: supported_edge
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      ineffective_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      compressed_width:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tension_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      epsilon:
+        value: 0.924416
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-09
+      plate_slenderness:
+        value: 0.5478
+        unit: '1'
+        rel_tol: 0.0001
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5005-B1
+  title: Slenderness just at the limit
+  kind: boundary
+  source: '139.3 x 10 in S235, uniform compression: λ_p = 13.93/(28.4 x √0.43) = 0.7480, at the limit 0.748, so
+    ρ = 1. The expression (0.748 − 0.188)/0.748² = 1.001 is capped at 1, so there is no jump.'
+  inputs:
+    width: 139.3 mm
+    thickness: 10 mm
+    yield_strength: 235 MPa
+    stress_ratio: 1
+    largest_compression: free_edge
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 139.3
+        unit: mm
+        rel_tol: 1.0e-05
+      ineffective_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      buckling_factor:
+        value: 0.43
+        unit: '1'
+        rel_tol: 1.0e-05
+      compressed_width:
+        value: 139.3
+        unit: mm
+        rel_tol: 1.0e-05
+      tension_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      epsilon:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 0.748
+        unit: '1'
+        rel_tol: 0.0001
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5005-B2
+  title: Pure bending of the outstand with the supported edge in compression
+  kind: boundary
+  source: 'ψ = −1 with the largest compression at the supported edge: k_σ = 23.8, the end value of 1.7 + 5 + 17.1.
+    Half the width, 90 mm, is in compression and it is fully effective (λ_p = 0.1996).'
+  inputs:
+    width: 180 mm
+    thickness: 8 mm
+    yield_strength: 355 MPa
+    stress_ratio: -1
+    largest_compression: supported_edge
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-05
+      ineffective_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      plate_slenderness:
+        value: 0.199598
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 23.8
+        unit: '1'
+        rel_tol: 1.0e-09
+      compressed_width:
+        value: 90
+        unit: mm
+        rel_tol: 1.0e-09
+      tension_width:
+        value: 90
+        unit: mm
+        rel_tol: 1.0e-09
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5005-R1
+  title: Supported edge in compression with ψ below −1
+  kind: reject
+  inputs:
+    width: 180 mm
+    thickness: 8 mm
+    yield_strength: 355 MPa
+    stress_ratio: -2
+    largest_compression: supported_edge
+  expect_error: out_of_scope
+- id: G-5005-R2
+  title: Zero thickness
+  kind: reject
+  inputs:
+    width: 180 mm
+    thickness: 0 mm
+    yield_strength: 355 MPa
+    stress_ratio: 1
+    largest_compression: free_edge
+  expect_error: out_of_scope
+- id: G-5005-R3
+  title: Unknown edge
+  kind: reject
+  inputs:
+    width: 180 mm
+    thickness: 8 mm
+    yield_strength: 355 MPa
+    stress_ratio: 1
+    largest_compression: both
+  expect_error: invalid_value

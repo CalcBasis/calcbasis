@@ -1,0 +1,359 @@
+calculation: mechanical/G-5101
+cases:
+- id: G-5101-V1
+  title: 1500 x 10 web in S355, stiffeners at 2000 mm, rigid end post
+  kind: hand_calculation
+  source: 'a/h_w = 1.333: k_τ = 5.34 + 4.00 x (1500/2000)² = 7.59. ε = 0.8136. λ_w = 1500/(37.4 x 10 x 0.8136 x
+    √7.59) = 1.7893, above 1.08: χ_w = 1.37/(0.7 + 1.7893) = 0.5504. V_bw,Rd = 0.5504 x 355 x 1500 x 10/√3 = 1692
+    kN. h_w/t = 150 exceeds 31 x 0.8136 x √7.59/1.2 = 57.9, so the check is required.'
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    yield_strength: 355 MPa
+    end_post: rigid
+    stiffener_spacing: 2000 mm
+  expect:
+    no_warnings: true
+    results:
+      resistance_limit:
+        value: 3689.27
+        unit: kN
+        rel_tol: 1.0e-05
+      depth_to_thickness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 7.59
+        unit: '1'
+        rel_tol: 1.0e-09
+      web_slenderness:
+        value: 1.7893
+        unit: '1'
+        rel_tol: 0.0001
+      web_factor:
+        value: 0.5504
+        unit: '1'
+        rel_tol: 0.0002
+      web_shear_resistance:
+        value: 1692
+        unit: kN
+        rel_tol: 0.0002
+      depth_to_thickness_limit:
+        value: 57.9
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-5101-V2
+  title: Same web without intermediate stiffeners, non-rigid end post, 1000 kN of shear
+  kind: hand_calculation
+  source: 'λ_w = 1500/(86.4 x 10 x 0.8136) = 2.1338. χ_w = 0.83/2.1338 = 0.3890. V_bw,Rd = 0.3890 x 355 x 15,000/√3
+    = 1196 kN; utilization 1000/1196 = 0.836. Limit of h_w/t: 72 x 0.8136/1.2 = 48.8.'
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    yield_strength: 355 MPa
+    end_post: non_rigid
+    design_shear: 1000 kN
+  expect:
+    no_warnings: true
+    results:
+      resistance_limit:
+        value: 3689.27
+        unit: kN
+        rel_tol: 1.0e-05
+      depth_to_thickness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 2.1338
+        unit: '1'
+        rel_tol: 0.0001
+      web_factor:
+        value: 0.389
+        unit: '1'
+        rel_tol: 0.0002
+      web_shear_resistance:
+        value: 1196
+        unit: kN
+        rel_tol: 0.0002
+      utilization:
+        value: 0.836
+        unit: '1'
+        rel_tol: 0.0005
+      depth_to_thickness_limit:
+        value: 48.8
+        unit: '1'
+        rel_tol: 0.0005
+- id: G-5101-V3
+  title: 2000 x 12 web in S355 with stiffeners closer than the depth
+  kind: hand_calculation
+  source: 'a/h_w = 0.75: k_τ = 4.00 + 5.34 x (2000/1500)² = 13.493. λ_w = 2000/(37.4 x 12 x 0.8136 x √13.493) =
+    1.4911. χ_w = 1.37/(0.7 + 1.4911) = 0.6253. V_bw,Rd = 0.6253 x 355 x 24,000/√3 = 3076 kN.'
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 12 mm
+    yield_strength: 355 MPa
+    end_post: rigid
+    stiffener_spacing: 1500 mm
+  expect:
+    no_warnings: true
+    results:
+      resistance_limit:
+        value: 5902.83
+        unit: kN
+        rel_tol: 1.0e-05
+      depth_to_thickness:
+        value: 166.667
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_to_thickness_limit:
+        value: 77.2076
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 13.493
+        unit: '1'
+        rel_tol: 0.0001
+      web_slenderness:
+        value: 1.4911
+        unit: '1'
+        rel_tol: 0.0001
+      web_factor:
+        value: 0.6253
+        unit: '1'
+        rel_tol: 0.0002
+      web_shear_resistance:
+        value: 3076
+        unit: kN
+        rel_tol: 0.0002
+- id: G-5101-V4
+  title: 1200 x 12 web in S275 with η = 1.0 and γ_M1 = 1.1
+  kind: hand_calculation
+  source: 'ε = 0.9244. λ_w = 1200/(86.4 x 12 x 0.9244) = 1.2520, above 1.08 with a rigid end post: χ_w = 1.37/1.9520
+    = 0.7018. V_bw,Rd = 0.7018 x 275 x 14,400/(√3 x 1.1) = 1459 kN. Limit of the total: 1.0 x 275 x 14,400/(√3 x
+    1.1) = 2078 kN.'
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 12 mm
+    yield_strength: 275 MPa
+    end_post: rigid
+    eta: 1.0
+    gamma_m1: 1.1
+  expect:
+    no_warnings: true
+    results:
+      depth_to_thickness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_to_thickness_limit:
+        value: 66.558
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.924416
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 1.252
+        unit: '1'
+        rel_tol: 0.0001
+      web_factor:
+        value: 0.7018
+        unit: '1'
+        rel_tol: 0.0002
+      web_shear_resistance:
+        value: 1459
+        unit: kN
+        rel_tol: 0.0003
+      resistance_limit:
+        value: 2078
+        unit: kN
+        rel_tol: 0.0003
+- id: G-5101-V5
+  title: 1000 x 10 web in S235 without intermediate stiffeners, rigid end post
+  kind: hand_calculation
+  source: '1000 x 10 web in S235 without intermediate stiffeners: λ_w = 1000/(86.4 x 10) = 1.1574. That is above
+    1.08, so with a rigid end post χ_w = 1.37/1.8574 = 0.7376 and V_bw,Rd = 0.7376 x 235 x 10,000/√3 = 1001 kN.'
+  inputs:
+    web_depth: 1000 mm
+    web_thickness: 10 mm
+    yield_strength: 235 MPa
+    end_post: rigid
+  expect:
+    no_warnings: true
+    results:
+      resistance_limit:
+        value: 1628.13
+        unit: kN
+        rel_tol: 1.0e-05
+      depth_to_thickness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_to_thickness_limit:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 1.1574
+        unit: '1'
+        rel_tol: 0.0001
+      web_factor:
+        value: 0.7376
+        unit: '1'
+        rel_tol: 0.0002
+      web_shear_resistance:
+        value: 1001
+        unit: kN
+        rel_tol: 0.0004
+- id: G-5101-B1
+  title: 'Stocky web: χ_w = η and no buckling check needed'
+  kind: boundary
+  source: '600 x 12 web in S235: λ_w = 600/(86.4 x 12) = 0.5787, below 0.83/1.2 = 0.692, so χ_w = η = 1.2 and the
+    web contribution equals the limit 1.2 x 235 x 7200/√3 = 1172 kN. h_w/t = 50 is below 72/1.2 = 60 and the result
+    says a shear buckling check is not required.'
+  inputs:
+    web_depth: 600 mm
+    web_thickness: 12 mm
+    yield_strength: 235 MPa
+    end_post: rigid
+  expect:
+    warnings:
+    - shear_buckling_check_not_required
+    results:
+      web_slenderness:
+        value: 0.578704
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance_limit:
+        value: 1172.25
+        unit: kN
+        rel_tol: 1.0e-05
+      depth_to_thickness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 5.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-09
+      web_shear_resistance:
+        value: 1172
+        unit: kN
+        rel_tol: 0.0003
+      depth_to_thickness_limit:
+        value: 60
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5101-B2
+  title: Non-rigid end post on the stiffened web of V1
+  kind: boundary
+  source: 'Same slenderness 1.7893, but the last row of Table 5.1 gives χ_w = 0.83/1.7893 = 0.4639 instead of 0.5504:
+    V_bw,Rd = 1426 kN, 16 % less than with a rigid end post.'
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    yield_strength: 355 MPa
+    end_post: non_rigid
+    stiffener_spacing: 2000 mm
+  expect:
+    no_warnings: true
+    results:
+      web_slenderness:
+        value: 1.78928
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance_limit:
+        value: 3689.27
+        unit: kN
+        rel_tol: 1.0e-05
+      depth_to_thickness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_to_thickness_limit:
+        value: 57.9057
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 7.59
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_factor:
+        value: 0.4639
+        unit: '1'
+        rel_tol: 0.0002
+      web_shear_resistance:
+        value: 1426
+        unit: kN
+        rel_tol: 0.0002
+- id: G-5101-R1
+  title: Zero web thickness
+  kind: reject
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 0 mm
+    yield_strength: 355 MPa
+    end_post: rigid
+  expect_error: out_of_scope
+- id: G-5101-R2
+  title: η above 1.2
+  kind: reject
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    yield_strength: 355 MPa
+    end_post: rigid
+    eta: 1.3
+  expect_error: out_of_scope
+- id: G-5101-R3
+  title: Unknown end post
+  kind: reject
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    yield_strength: 355 MPa
+    end_post: none
+  expect_error: invalid_value

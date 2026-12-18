@@ -169,7 +169,7 @@
     }
   },
   "counts": {
-    "available": 663,
+    "available": 666,
     "hosted": 78,
     "planned": 0
   },
@@ -46711,6 +46711,788 @@
         }
       ],
       "featured_case": "G-5003-V3"
+    },
+    {
+      "id": "mechanical/G-5004",
+      "name": "EN 1993-1-5 effective width of an internal compression element",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective width of a plate element supported on both longitudinal edges, such as a web or the flange of a box section, to EN 1993-1-5 clause 4.4 and Table 4.1. From the width, thickness, yield strength and stress ratio ψ it returns the buckling factor k_σ, the plate slenderness, the reduction factor ρ and the effective width with its split between the two edges.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "width",
+          "description": "Width of the element as EN 1993-1-1 Table 5.2 defines it: the clear web depth, the flange width between webs, or b − 3t for a rectangular hollow section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the element.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the element.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Ratio of the stress at the less compressed edge to the largest compressive stress, compression positive: 1 for uniform compression, −1 for pure bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ",
+          "unit": "1",
+          "range": {
+            "hard_min": -3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform compression, the most severe case",
+            "unit": "1"
+          },
+          "symbol_latex": "ψ"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reduction_factor",
+          "description": "Reduction factor for plate buckling.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective width of the compressed part.",
+          "unit": "mm",
+          "symbol": "b_eff",
+          "symbol_latex": "b_{\\mathrm{eff}}"
+        },
+        {
+          "name": "effective_width_edge_1",
+          "description": "Effective width next to the more compressed edge.",
+          "unit": "mm",
+          "symbol": "b_e1",
+          "symbol_latex": "b_{\\mathrm{e1}}"
+        },
+        {
+          "name": "effective_width_edge_2",
+          "description": "Effective width at the other edge or, with ψ < 0, next to the neutral axis.",
+          "unit": "mm",
+          "symbol": "b_e2",
+          "symbol_latex": "b_{\\mathrm{e2}}"
+        },
+        {
+          "name": "ineffective_width",
+          "description": "Compressed width left out of the effective section.",
+          "unit": "mm",
+          "symbol": "b_c − b_eff",
+          "symbol_latex": "b_{\\mathrm{c − b_eff}}"
+        },
+        {
+          "name": "plate_slenderness",
+          "description": "Plate slenderness.",
+          "unit": "1",
+          "symbol": "λ_p",
+          "symbol_latex": "λ_{p}"
+        },
+        {
+          "name": "slenderness_limit",
+          "description": "Slenderness up to which the element is fully effective.",
+          "unit": "1",
+          "symbol": "λ_p,lim",
+          "symbol_latex": "λ_{p,\\mathrm{lim}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "buckling_factor",
+          "description": "Buckling factor of Table 4.1.",
+          "unit": "1",
+          "symbol": "k_σ",
+          "symbol_latex": "k_{\\sigma}"
+        },
+        {
+          "name": "compressed_width",
+          "description": "Width of the part in compression.",
+          "unit": "mm",
+          "symbol": "b_c",
+          "symbol_latex": "b_{c}"
+        },
+        {
+          "name": "epsilon",
+          "description": "Material factor √(235/f_y).",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "ε"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ε = √(235/f_y)",
+          "latex": "\\varepsilon = \\sqrt{\\frac{235}{f_y}}"
+        },
+        {
+          "text": "λ_p = (b/t)/(28.4·ε·√k_σ)",
+          "latex": "\\bar{\\lambda}_p = \\frac{b/t}{28.4\\, \\varepsilon \\sqrt{k_\\sigma}}"
+        },
+        {
+          "text": "ρ = (λ_p − 0.055·(3 + ψ))/λ_p² ≤ 1",
+          "latex": "\\rho = \\frac{\\bar{\\lambda}_p - 0.055 (3 + \\psi)}{\\bar{\\lambda}_p^2} \\le 1"
+        },
+        {
+          "text": "b_eff = ρ·b_c",
+          "latex": "b_{eff} = \\rho\\, b_c"
+        },
+        {
+          "text": "b_c = b/(1 − ψ)",
+          "latex": "b_c = \\frac{b}{1 - \\psi}"
+        },
+        {
+          "text": "b_e1 = 2·b_eff/(5 − ψ)",
+          "latex": "b_{e1} = \\frac{2\\, b_{eff}}{5 - \\psi}"
+        }
+      ],
+      "assumptions": [
+        "ρ = 1 when λ_p ≤ 0.5 + √(0.085 − 0.055·ψ).",
+        "k_σ from Table 4.1: 4.0 for ψ = 1; 8.2/(1.05 + ψ) for 1 > ψ > 0; 7.81 for ψ = 0; 7.81 − 6.29·ψ + 9.78·ψ² for 0 > ψ > −1; 23.9 for ψ = −1; 5.98·(1 − ψ)² for −1 > ψ ≥ −3.",
+        "The compressed width b_c equals b when ψ ≥ 0 and b/(1 − ψ) when ψ < 0. With ψ < 0 the split is b_e1 = 0.4·b_eff and b_e2 = 0.6·b_eff.",
+        "The element is long (a/b ≥ 1) and has no longitudinal stiffeners."
+      ],
+      "limitations": [
+        "This gives the effective width of one element. The effective area, section modulus and shift of the neutral axis of a whole class 4 section need the element widths combined, with ψ of a web taken from the section with effective flanges (clause 4.4(3)).",
+        "The reduced slenderness of clause 4.4(4), column-type buckling of short plates (4.4(6)) and shear lag are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-5, Eurocode 3: Design of steel structures — Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.4(1) and (2), Table 4.1 (2006 edition with corrigendum AC:2009)",
+          "note": "ρ = 1 for λ_p ≤ 0.5 + √(0.085 − 0.055·ψ), otherwise ρ = (λ_p − 0.055·(3 + ψ))/λ_p² ≤ 1, with λ_p = (b/t)/(28.4·ε·√k_σ) and ε = √(235/f_y). Table 4.1 gives k_σ and the split of the effective width between the two edges. Method cited; text not reproduced. Checked against the text of EN 1993-1-5:2006 (BS EN copy with the corrigendum) on 2026-12-18."
+        }
+      ],
+      "related": [
+        "mechanical/G-5005",
+        "mechanical/G-5001",
+        "mechanical/G-2201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5004.yaml"
+      },
+      "name_zh": "欧标内部受压板件有效宽度（ρ，表 4.1）",
+      "keywords": [
+        "effective width",
+        "class 4 section",
+        "plate buckling reduction factor rho",
+        "internal compression element",
+        "EN 1993-1-5 table 4.1",
+        "Winter formula",
+        "slender web effective section",
+        "有效宽度",
+        "4 类截面",
+        "板件屈曲折减系数",
+        "内部受压板件",
+        "腹板有效截面"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5004-en-internal-effective-width",
+      "guidance": "Use this for a web, a box flange or any plate held along both long edges when its width-to-thickness ratio is beyond the class 3 limit. Enter the stress ratio from the stress distribution on the element: 1 for a flange in uniform compression, about -1 for a web in bending. The effective widths at the two edges are what you keep when you build the effective section; the strip between them is left out.",
+      "updated": "2026-12-18T23:12:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 316,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/316"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5004-V2"
+    },
+    {
+      "id": "mechanical/G-5005",
+      "name": "EN 1993-1-5 effective width of an outstand compression element",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective width of a plate element supported on one longitudinal edge and free on the other, such as the outstand of an I-section flange or an angle leg, to EN 1993-1-5 clause 4.4 and Table 4.2. Covers the largest compression at the free edge or at the supported edge and returns the buckling factor k_σ, the plate slenderness, the reduction factor ρ and the effective width.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "width",
+          "description": "Width of the outstand as EN 1993-1-1 Table 5.2 defines it: the flange outstand clear of the root radius or weld, or the full leg of an angle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the element.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the element.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Ratio of the stress at the other edge to the largest compressive stress, compression positive: 1 for uniform compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ",
+          "unit": "1",
+          "range": {
+            "hard_min": -3.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform compression, the usual case for a flange outstand",
+            "unit": "1"
+          },
+          "symbol_latex": "ψ"
+        },
+        {
+          "name": "largest_compression",
+          "description": "Edge at which the largest compressive stress acts. It makes no difference when ψ = 1.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "free_edge",
+            "supported_edge"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reduction_factor",
+          "description": "Reduction factor for plate buckling.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective width of the compressed part.",
+          "unit": "mm",
+          "symbol": "b_eff",
+          "symbol_latex": "b_{\\mathrm{eff}}"
+        },
+        {
+          "name": "ineffective_width",
+          "description": "Compressed width left out of the effective section.",
+          "unit": "mm",
+          "symbol": "b_c − b_eff",
+          "symbol_latex": "b_{\\mathrm{c − b_eff}}"
+        },
+        {
+          "name": "plate_slenderness",
+          "description": "Plate slenderness.",
+          "unit": "1",
+          "symbol": "λ_p",
+          "symbol_latex": "λ_{p}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "buckling_factor",
+          "description": "Buckling factor of Table 4.2.",
+          "unit": "1",
+          "symbol": "k_σ",
+          "symbol_latex": "k_{\\sigma}"
+        },
+        {
+          "name": "compressed_width",
+          "description": "Width of the part in compression.",
+          "unit": "mm",
+          "symbol": "b_c",
+          "symbol_latex": "b_{c}"
+        },
+        {
+          "name": "tension_width",
+          "description": "Width of the part in tension.",
+          "unit": "mm",
+          "symbol": "b_t",
+          "symbol_latex": "b_{t}"
+        },
+        {
+          "name": "epsilon",
+          "description": "Material factor √(235/f_y).",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "ε"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ε = √(235/f_y)",
+          "latex": "\\varepsilon = \\sqrt{\\frac{235}{f_y}}"
+        },
+        {
+          "text": "λ_p = (c/t)/(28.4·ε·√k_σ)",
+          "latex": "\\bar{\\lambda}_p = \\frac{c/t}{28.4\\, \\varepsilon \\sqrt{k_\\sigma}}"
+        },
+        {
+          "text": "ρ = (λ_p − 0.188)/λ_p² ≤ 1",
+          "latex": "\\rho = \\frac{\\bar{\\lambda}_p - 0.188}{\\bar{\\lambda}_p^2} \\le 1"
+        },
+        {
+          "text": "b_eff = ρ·b_c",
+          "latex": "b_{eff} = \\rho\\, b_c"
+        },
+        {
+          "text": "b_c = c/(1 − ψ)",
+          "latex": "b_c = \\frac{c}{1 - \\psi}"
+        },
+        {
+          "text": "k_σ = 0.57 − 0.21·ψ + 0.07·ψ²",
+          "latex": "k_\\sigma = 0.57 - 0.21 \\psi + 0.07 \\psi^2"
+        }
+      ],
+      "assumptions": [
+        "ρ = 1 when λ_p ≤ 0.748.",
+        "Largest compression at the free edge: k_σ = 0.57 − 0.21·ψ + 0.07·ψ² for 1 ≥ ψ ≥ −3, which gives 0.43 at ψ = 1, 0.57 at ψ = 0 and 0.85 at ψ = −1.",
+        "Largest compression at the supported edge: k_σ = 0.43 for ψ = 1; 0.578/(ψ + 0.34) for 1 > ψ > 0; 1.70 for ψ = 0; 1.7 − 5·ψ + 17.1·ψ² for 0 > ψ > −1; 23.8 for ψ = −1.",
+        "The compressed width b_c equals c when ψ ≥ 0 and c/(1 − ψ) when ψ < 0. The effective width lies next to the supported edge when the free edge is in compression, and next to the neutral axis side of the supported edge otherwise, as drawn in Table 4.2."
+      ],
+      "limitations": [
+        "This gives the effective width of one element; the effective properties of the whole section need the element widths combined.",
+        "The reduced slenderness of clause 4.4(4), edge stiffeners (lips) and shear lag are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-5, Eurocode 3: Design of steel structures — Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.4(1) and (2), Table 4.2 (2006 edition with corrigendum AC:2009)",
+          "note": "ρ = 1 for λ_p ≤ 0.748, otherwise ρ = (λ_p − 0.188)/λ_p² ≤ 1, with λ_p = (c/t)/(28.4·ε·√k_σ). Table 4.2 gives k_σ for the largest compression at the free edge and at the supported edge. Method cited; text not reproduced. Checked against the text of EN 1993-1-5:2006 (BS EN copy with the corrigendum) on 2026-12-18."
+        }
+      ],
+      "related": [
+        "mechanical/G-5004",
+        "mechanical/G-5001",
+        "mechanical/G-2201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5005.yaml"
+      },
+      "name_zh": "欧标外伸受压板件有效宽度（ρ，表 4.2）",
+      "keywords": [
+        "outstand flange effective width",
+        "class 4 flange",
+        "outstand compression element",
+        "EN 1993-1-5 table 4.2",
+        "plate buckling reduction factor outstand",
+        "angle leg local buckling",
+        "外伸板件有效宽度",
+        "外伸翼缘",
+        "4 类截面翼缘",
+        "悬伸板件屈曲",
+        "角钢肢局部屈曲"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5005-en-outstand-effective-width",
+      "guidance": "Use this for a flange outstand, an angle leg or any plate held along one long edge only. Say where the largest compression acts: at the free edge, as in a flange bent about the weak axis with its tip in compression, or at the supported edge. Under uniform compression the two give the same answer. The effective width is the part you keep in the effective section.",
+      "updated": "2026-12-18T23:12:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 316,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/316"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5005-V1"
+    },
+    {
+      "id": "mechanical/G-5101",
+      "name": "EN 1993-1-5 shear buckling resistance of a web",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Contribution of the web to the shear buckling resistance of a plate girder, V_bw,Rd = χ_w·f_yw·h_w·t/(√3·γ_M1), to EN 1993-1-5 clauses 5.2 and 5.3. Covers webs with transverse stiffeners at the supports only or with intermediate transverse stiffeners, and rigid or non-rigid end posts. Returns the web slenderness, χ_w, the resistance and the h_w/t limit above which the check is required.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_depth",
+          "description": "Clear depth of the web between the flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{yw}}"
+        },
+        {
+          "name": "stiffener_spacing",
+          "description": "Distance between rigid transverse stiffeners. Leave out for a web with transverse stiffeners at the supports only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "end_post",
+          "description": "End support of the girder (figure 5.1). Use rigid also for a panel at an intermediate support of a continuous girder.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rigid",
+            "non_rigid"
+          ]
+        },
+        {
+          "name": "eta",
+          "description": "Factor η for strain hardening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "the value recommended by EN 1993-1-5 for grades up to S460; 1.0 is recommended for higher grades and the National Annex may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "η"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor γ_M1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value recommended by EN 1993-1-1 for buildings; the National Annex and the application part (for bridges, EN 1993-2) may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M1}}"
+        },
+        {
+          "name": "design_shear",
+          "description": "Design shear force, for the utilization.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{Ed}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "web_shear_resistance",
+          "description": "Contribution of the web to the shear buckling resistance.",
+          "unit": "kN",
+          "symbol": "V_bw,Rd",
+          "symbol_latex": "V_{\\mathrm{bw},\\mathrm{Rd}}"
+        },
+        {
+          "name": "web_factor",
+          "description": "Factor for the contribution of the web.",
+          "unit": "1",
+          "symbol": "χ_w",
+          "symbol_latex": "χ_{w}"
+        },
+        {
+          "name": "web_slenderness",
+          "description": "Modified slenderness of the web.",
+          "unit": "1",
+          "symbol": "λ_w",
+          "symbol_latex": "λ_{w}"
+        },
+        {
+          "name": "utilization",
+          "description": "Design shear divided by the web contribution, when given.",
+          "unit": "1",
+          "symbol": "V_Ed/V_bw,Rd",
+          "symbol_latex": "V_{\\mathrm{Ed/V_bw},\\mathrm{Rd}}"
+        },
+        {
+          "name": "resistance_limit",
+          "description": "Upper limit of the total shear resistance, η·f_yw·h_w·t/(√3·γ_M1).",
+          "unit": "kN",
+          "symbol": "V_max",
+          "symbol_latex": "V_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "depth_to_thickness",
+          "description": "Web depth divided by thickness.",
+          "unit": "1",
+          "symbol": "h_w/t",
+          "symbol_latex": "h_{\\mathrm{w/t}}"
+        },
+        {
+          "name": "depth_to_thickness_limit",
+          "description": "Value of h_w/t above which shear buckling has to be checked.",
+          "unit": "1",
+          "symbol": "(h_w/t)_lim",
+          "symbol_latex": "\\mathrm{(h}_{\\mathrm{w/t)_lim}}"
+        },
+        {
+          "name": "shear_buckling_factor",
+          "description": "Shear buckling coefficient.",
+          "unit": "1",
+          "symbol": "k_τ",
+          "symbol_latex": "k_{\\tau}"
+        },
+        {
+          "name": "epsilon",
+          "description": "Material factor √(235/f_yw).",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "ε"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_bw,Rd = χ_w·f_yw·h_w·t/(√3·γ_M1)",
+          "latex": "V_{bw,Rd} = \\frac{\\chi_w f_{yw} h_w t}{\\sqrt{3}\\, \\gamma_{M1}}"
+        },
+        {
+          "text": "λ_w = h_w/(86.4·t·ε)",
+          "latex": "\\bar{\\lambda}_w = \\frac{h_w}{86.4\\, t\\, \\varepsilon}"
+        },
+        {
+          "text": "λ_w = h_w/(37.4·t·ε·√k_τ)",
+          "latex": "\\bar{\\lambda}_w = \\frac{h_w}{37.4\\, t\\, \\varepsilon \\sqrt{k_\\tau}}"
+        },
+        {
+          "text": "k_τ = 5.34 + 4.00·(h_w/a)²",
+          "latex": "k_\\tau = 5.34 + 4.00 \\left(\\frac{h_w}{a}\\right)^2"
+        },
+        {
+          "text": "k_τ = 4.00 + 5.34·(h_w/a)²",
+          "latex": "k_\\tau = 4.00 + 5.34 \\left(\\frac{h_w}{a}\\right)^2"
+        },
+        {
+          "text": "ε = √(235/f_yw)",
+          "latex": "\\varepsilon = \\sqrt{\\frac{235}{f_{yw}}}"
+        }
+      ],
+      "assumptions": [
+        "The first expression for λ_w is for transverse stiffeners at the supports only, the second for intermediate transverse stiffeners. The first expression for k_τ applies when a/h_w ≥ 1 and the second when a/h_w < 1.",
+        "χ_w from Table 5.1: η for λ_w < 0.83/η; 0.83/λ_w for 0.83/η ≤ λ_w < 1.08; for λ_w ≥ 1.08, 1.37/(0.7 + λ_w) with a rigid end post and 0.83/λ_w with a non-rigid end post.",
+        "Shear buckling has to be checked when h_w/t exceeds 72·ε/η without intermediate stiffeners or 31·ε·√k_τ/η with them (clause 5.1(2)).",
+        "The transverse stiffeners are rigid and the panel is rectangular, of uniform section and without large openings."
+      ],
+      "limitations": [
+        "Only the contribution of the web is given. The contribution of the flanges V_bf,Rd of clause 5.4 is left out, which is on the safe side; the total may not exceed the resistance limit returned.",
+        "Longitudinal stiffeners, non-rigid intermediate stiffeners, the design of the stiffeners and end posts (section 9) and the interaction with bending (clause 7.1) are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-5, Eurocode 3: Design of steel structures — Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.1(2), 5.2(1), 5.3(1) and (3), Table 5.1, Annex A.3(1) (2006 edition with corrigendum AC:2009)",
+          "note": "V_bw,Rd = χ_w·f_yw·h_w·t/(√3·γ_M1). χ_w from Table 5.1 with λ_w = h_w/(86.4·t·ε) for stiffeners at supports only and h_w/(37.4·t·ε·√k_τ) with intermediate transverse stiffeners; k_τ from expression (A.5) without longitudinal stiffeners. Method cited; text not reproduced. Checked against the text of EN 1993-1-5:2006 (BS EN copy with the corrigendum) on 2026-12-18."
+        }
+      ],
+      "related": [
+        "mechanical/G-5002",
+        "mechanical/G-3406",
+        "mechanical/G-3408",
+        "mechanical/G-3402"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5101.yaml"
+      },
+      "name_zh": "欧标腹板受剪屈曲承载力（χw，刚性与非刚性端柱）",
+      "keywords": [
+        "shear buckling resistance",
+        "plate girder web shear",
+        "chi w",
+        "EN 1993-1-5 shear",
+        "rigid end post",
+        "non-rigid end post",
+        "transverse stiffener spacing",
+        "腹板受剪屈曲承载力",
+        "欧标腹板抗剪",
+        "板梁腹板",
+        "端柱",
+        "横向加劲肋间距"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5101-en-web-shear-buckling",
+      "guidance": "Use this for the web of a plate girder or a deep welded beam whose depth-to-thickness ratio is too large for the plastic shear resistance. Leave the stiffener spacing out when there are stiffeners only at the supports. Choose the end post that matches the detail at the girder end; a panel at an interior support counts as rigid. The result is the web part only; the flange part of clause 5.4 may be added but is usually small.",
+      "updated": "2026-12-18T23:12:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 316,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/316"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5101-V1"
     },
     {
       "id": "mechanical/G-5401",
@@ -135767,7 +136549,7 @@
       "group": "vessel-supports",
       "slug": "v-6403-en-spectrum-base-shear",
       "guidance": "Use this for the seismic base shear of a vessel, column or structure to Eurocode 8 by the lateral force method: it reads the design spectrum at the fundamental period for the ground type, spectrum type and behaviour factor, and multiplies by the mass. Get the period from the natural period calculation, and take the behaviour factor from the part of Eurocode 8 for the structure.",
-      "updated": "2026-12-18T23:03:52+00:00",
+      "updated": "2026-12-18T23:12:54+00:00",
       "changes": [
         {
           "version": "1.0.0",
