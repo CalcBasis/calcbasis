@@ -856,6 +856,11 @@ VESSEL_SYMBOLS = {
     "y_t/d_o": r"y_t/d_o",
     "ρ_o": r"\rho_o",
     "l_m": r"l_m",
+    "I_s": r"I_s",
+    "L_n": r"L_n",
+    "A_n": r"A_n",
+    "σ_m": r"\sigma_m",
+    "F_p": r"F_p",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1769,6 +1774,25 @@ VESSELS = {
             r"f = \dfrac{1 - \dfrac{2r}{D_{iL}}(1 - \cos\alpha)}{2\cos\alpha},\quad K = \dfrac{f}{4}\left(3 + "
             r"\sqrt{\dfrac{f D_{iL}}{r}}\right)",
             r"L_1 = \sqrt{\dfrac{2 D_i \delta_r}{\cos\alpha}},\quad L = \sqrt{2 D_i \delta_r}",
+        ],
+    },
+    "mechanical/V-2208": {
+        "group": "vessel-shells",
+        "slug": "v-2208-gb-forged-reducing-head",
+        "guidance": (
+            "Use this to check a forged reducing closure head, the thick end of a high-pressure vessel that "
+            "necks in to a small bolted opening, to GB/T 150.3: it gives the bending moment on the section "
+            "through the axis, the section modulus and the bending stress against 0.8 times the allowable "
+            "stress. Work out the centroid and second moment of the section from its simple parts first. A "
+            "conical reducer is checked with the cone calculations."
+        ),
+        "formulas_latex": [
+            r"F_D = \dfrac{\pi}{4} D_i^2 p_c;\quad F = \dfrac{\pi}{4} D_G^2 p_c;\quad F_p = 2\pi D_G\,"
+            r" b\, m\, p_c;\quad L_o = L_c - L_n",
+            r"M = \dfrac{1}{2\pi}\left[\left(\delta_e + \dfrac{D_i}{3}\right) F_D - \left(D_b - "
+            r"\dfrac{2 D_G}{3}\right) F - (D_b - D_G) F_p\right] - p_c A_n L_o",
+            r"I = 2 I_s;\quad Z = \dfrac{I}{L_c}\ (L_c \ge H/2),\quad \dfrac{I}{H - L_c}\ (L_c < H/2)",
+            r"\sigma_m = \dfrac{|M|}{Z} \le 0.8\,[\sigma]^t",
         ],
     },
     "mechanical/V-2211": {

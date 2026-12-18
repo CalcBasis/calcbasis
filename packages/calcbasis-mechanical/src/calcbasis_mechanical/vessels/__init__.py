@@ -63,6 +63,7 @@ from . import (  # noqa: F401
     v2109_gb_spherical_cap_head,
     v2201_conical_shell,
     v2207_gb_conical_shell,
+    v2208_gb_forged_reducing_head,
     v2211_gb_eccentric_cone,
     v2212_cone_development,
     v2301_flat_head,
