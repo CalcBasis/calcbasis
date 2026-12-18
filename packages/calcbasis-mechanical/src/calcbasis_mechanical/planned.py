@@ -579,6 +579,66 @@ _PLANNED = (
         keywords=('HDD pullback force', 'horizontal directional drilling', 'pulling load', 'capstan effect', '定向钻回拖力', '水平定向钻', '回拖', '穿越'),
         related=('mechanical/P-719', 'mechanical/P-220', 'mechanical/P-603'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-1110',
+        name='Allowable stress of pressure vessel steel plates (GB/T 150.2)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Looks up the allowable stress of a pressure vessel steel plate at the design temperature from GB/T 150.2-2024 annex C: carbon, low-alloy and low-temperature plate grades by thickness (table C.1) and stainless plate by its unified numbering code (table C.2), with linear interpolation between the listed temperatures, and returns the room-temperature strength values of the row.'
+        ),
+        methods=('GB/T 150.2-2024, Pressure vessels, Part 2: Materials, annex C, tables C.1 and C.2, and 4.2 (interpolation between temperatures)',),
+        keywords=('allowable stress', 'GB/T 150.2', 'Q345R', 'Q245R', 'S30408', 'S31603', '15CrMoR', '16MnDR', 'pressure vessel plate', '许用应力', '国标许用应力', '钢板许用应力', '压力容器钢板'),
+        related=('mechanical/V-1111', 'mechanical/V-1115', 'mechanical/V-1004', 'mechanical/V-1305'),
+    ),
+    PlannedCalculation(
+        id='mechanical/V-8302',
+        name='Minimum thickness of baffles and support plates (GB/T 151)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Looks up the minimum nominal thickness of a baffle or support plate of a shell-and-tube heat exchanger from GB/T 151-2026 table 7-29, by the nominal diameter and the unsupported tube span between plates, and compares a chosen thickness with it.'
+        ),
+        methods=('GB/T 151-2026, Heat exchangers, 7.8.2.2.3, 7.8.2.2.4 and table 7-29',),
+        keywords=('baffle thickness', 'support plate thickness', 'GB/T 151', 'shell and tube', 'minimum baffle thickness', '折流板厚度', '支持板厚度', '折流板最小厚度'),
+        related=('mechanical/V-8303', 'mechanical/V-8304', 'mechanical/V-8305', 'mechanical/V-8401'),
+    ),
+    PlannedCalculation(
+        id='mechanical/V-8303',
+        name='Baffle spacing limits and maximum unsupported tube span (GB/T 151)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Gives the maximum unsupported span of straight heat exchanger tubes from GB/T 151-2026 table 7-40 for the tube diameter and material group, with linear interpolation between the listed diameters and the reduction with the fourth root of the elastic modulus ratio above the temperature limit, and the minimum baffle spacing (one fifth of the shell inside diameter, at least 50 mm).'
+        ),
+        methods=('GB/T 151-2026, Heat exchangers, 7.8.2.3 and table 7-40',),
+        keywords=('maximum unsupported span', 'baffle spacing', 'unsupported tube length', 'GB/T 151', 'tube support', '最大无支撑跨距', '折流板间距', '无支撑跨距', '换热管跨距'),
+        related=('mechanical/V-8302', 'mechanical/V-8304', 'mechanical/V-8401', 'mechanical/V-8404', 'mechanical/V-8405'),
+    ),
+    PlannedCalculation(
+        id='mechanical/V-8304',
+        name='Baffle outside diameter and tube hole diameter with tolerances (GB/T 151)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Looks up the nominal outside diameter of baffles and support plates and its tolerance from GB/T 151-2026 table 7-28, and the tube hole diameter and tolerance in the plates of steel tube bundles from tables 7-30 to 7-32, and returns the nominal and largest diametral clearances between plate and shell and between tube and hole.'
+        ),
+        methods=('GB/T 151-2026, Heat exchangers, 7.8.2.2.1, 7.8.2.2.5 and tables 7-28, 7-30, 7-31 and 7-32',),
+        keywords=('baffle clearance', 'baffle outside diameter', 'baffle tube hole', 'shell to baffle clearance', 'tube to baffle clearance', 'GB/T 151', '折流板外径', '折流板管孔', '折流板间隙', '管孔直径'),
+        related=('mechanical/V-8302', 'mechanical/V-8303', 'mechanical/V-9207', 'mechanical/V-9205'),
+    ),
+    PlannedCalculation(
+        id='mechanical/V-8305',
+        name='Diameter and number of tie rods (GB/T 151)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Looks up the tie rod diameter for the tube size and the number of tie rods for the nominal diameter of a shell-and-tube heat exchanger from GB/T 151-2026 tables 7-41 and 7-42, gives their total cross-section, and converts to another rod diameter with at least the same total cross-section (not under 10 mm, not fewer than 4 rods).'
+        ),
+        methods=('GB/T 151-2026, Heat exchangers, 7.8.5.1 to 7.8.5.3 and tables 7-41, 7-42 and 7-43',),
+        keywords=('tie rod', 'tie rods and spacers', 'number of tie rods', 'tie rod diameter', 'GB/T 151', '拉杆', '拉杆数量', '拉杆直径', '定距管'),
+        related=('mechanical/V-8302', 'mechanical/V-8303', 'mechanical/V-8304'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
