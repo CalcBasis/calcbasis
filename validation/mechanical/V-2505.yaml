@@ -1,0 +1,191 @@
+calculation: mechanical/V-2505
+cases:
+  - id: V-2505-V1
+    title: Square pattern of 60 mm stay tubes at 200 mm, jacket at 0.6 MPa
+    kind: hand_calculation
+    source: >-
+      d_o/L = 60/200 = 0.3, ln(L/d_o) = 1.20397: K_1 = (pi/2) x [1 + 1.3 x (1.8 + 0.69)/1.20397] = 5.7940. Jacket term 0.6/(137 x K_1) = 7.559e-4; inner-pressure term (0.3 x 1600/(2 x 137 x 200))^2 = 7.672e-5. t_sc = 200 x sqrt(8.326e-4) = 5.7709 mm. Jacket plate 200 x sqrt(0.6/(137 x 2.2)) = 8.9235 mm.
+    inputs:
+      jacket_pressure: {value: 0.6, unit: MPa}
+      inner_pressure: {value: 0.3, unit: MPa}
+      inner_diameter: {value: 1600, unit: mm}
+      tube_outside_diameter: {value: 60, unit: mm}
+      circumferential_pitch: {value: 200, unit: mm}
+      axial_pitch: {value: 200, unit: mm}
+      allowable_stress_inner: {value: 137, unit: MPa}
+      allowable_stress_jacket: {value: 137, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        inner_shell_thickness: {value: 5.770948586, unit: mm, rel_tol: 1.0e-6}
+        jacket_plate_thickness: {value: 8.923474704, unit: mm, rel_tol: 1.0e-6}
+        calculation_pitch: {value: 200.0, unit: mm, rel_tol: 1.0e-6}
+        inner_shell_constant: {value: 5.794037659, unit: "1", rel_tol: 1.0e-6}
+        pitch_ratio: {value: 1.0, unit: "1", rel_tol: 1.0e-6}
+        pitch_to_diameter: {value: 3.333333333, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2505-V2
+    title: Staggered pattern with a 220 mm diagonal and an unpressurised inner vessel
+    kind: hand_calculation
+    source: >-
+      The largest centre distance, 220 mm, is the pitch. K_1 = 5.3857; with no inner pressure t_sc = 220 x sqrt(0.6/(137 x K_1)) = 6.2736 mm and the jacket plate 220 x sqrt(0.6/301.4) = 9.8158 mm.
+    inputs:
+      jacket_pressure: {value: 0.6, unit: MPa}
+      inner_pressure: {value: 0, unit: MPa}
+      inner_diameter: {value: 1600, unit: mm}
+      tube_outside_diameter: {value: 60, unit: mm}
+      circumferential_pitch: {value: 200, unit: mm}
+      axial_pitch: {value: 200, unit: mm}
+      allowable_stress_inner: {value: 137, unit: MPa}
+      allowable_stress_jacket: {value: 137, unit: MPa}
+      diagonal_pitch: {value: 220, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        inner_shell_thickness: {value: 6.27362996, unit: mm, rel_tol: 1.0e-6}
+        jacket_plate_thickness: {value: 9.815822175, unit: mm, rel_tol: 1.0e-6}
+        calculation_pitch: {value: 220.0, unit: mm, rel_tol: 1.0e-6}
+        inner_shell_constant: {value: 5.385651497, unit: "1", rel_tol: 1.0e-6}
+        pitch_ratio: {value: 1.0, unit: "1", rel_tol: 1.0e-6}
+        pitch_to_diameter: {value: 3.666666667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2505-V3
+    title: Circumferential pitch too small against the axial pitch
+    kind: hand_calculation
+    source: >-
+      Pitches 150 and 200 mm: ratio 0.75, below 0.8, which is flagged. The pitch used stays 200 mm, so the thicknesses are those of the first case: 5.7709 and 8.9235 mm.
+    inputs:
+      jacket_pressure: {value: 0.6, unit: MPa}
+      inner_pressure: {value: 0.3, unit: MPa}
+      inner_diameter: {value: 1600, unit: mm}
+      tube_outside_diameter: {value: 60, unit: mm}
+      circumferential_pitch: {value: 150, unit: mm}
+      axial_pitch: {value: 200, unit: mm}
+      allowable_stress_inner: {value: 137, unit: MPa}
+      allowable_stress_jacket: {value: 137, unit: MPa}
+    expect:
+      warnings: [pitch_ratio_out_of_range]
+      results:
+        inner_shell_thickness: {value: 5.770948586, unit: mm, rel_tol: 1.0e-6}
+        jacket_plate_thickness: {value: 8.923474704, unit: mm, rel_tol: 1.0e-6}
+        calculation_pitch: {value: 200.0, unit: mm, rel_tol: 1.0e-6}
+        inner_shell_constant: {value: 5.794037659, unit: "1", rel_tol: 1.0e-6}
+        pitch_ratio: {value: 0.75, unit: "1", rel_tol: 1.0e-6}
+        pitch_to_diameter: {value: 3.333333333, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2505-V4
+    title: Pitch above 15 tube diameters
+    kind: hand_calculation
+    source: >-
+      12 mm tubes at 200 mm: L/d_o = 16.667, above 15, which is flagged. K_1 = 2.9774, t_sc = 7.8680 mm.
+    inputs:
+      jacket_pressure: {value: 0.6, unit: MPa}
+      inner_pressure: {value: 0.3, unit: MPa}
+      inner_diameter: {value: 1600, unit: mm}
+      tube_outside_diameter: {value: 12, unit: mm}
+      circumferential_pitch: {value: 200, unit: mm}
+      axial_pitch: {value: 200, unit: mm}
+      allowable_stress_inner: {value: 137, unit: MPa}
+      allowable_stress_jacket: {value: 137, unit: MPa}
+    expect:
+      warnings: [pitch_above_limit]
+      results:
+        inner_shell_thickness: {value: 7.868005909, unit: mm, rel_tol: 1.0e-6}
+        jacket_plate_thickness: {value: 8.923474704, unit: mm, rel_tol: 1.0e-6}
+        calculation_pitch: {value: 200.0, unit: mm, rel_tol: 1.0e-6}
+        inner_shell_constant: {value: 2.977439247, unit: "1", rel_tol: 1.0e-6}
+        pitch_ratio: {value: 1.0, unit: "1", rel_tol: 1.0e-6}
+        pitch_to_diameter: {value: 16.66666667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2505-B1
+    title: Jacket pressure at the 1.6 MPa limit
+    kind: boundary
+    source: >-
+      1.6 MPa is still accepted. Jacket plate 200 x sqrt(1.6/(113 x 2.2)) = 16.0450 mm, above the 12 mm for which the stay constant 2.2 is given, which is flagged. t_sc = 9.1485 mm.
+    inputs:
+      jacket_pressure: {value: 1.6, unit: MPa}
+      inner_pressure: {value: 0.3, unit: MPa}
+      inner_diameter: {value: 1600, unit: mm}
+      tube_outside_diameter: {value: 60, unit: mm}
+      circumferential_pitch: {value: 200, unit: mm}
+      axial_pitch: {value: 200, unit: mm}
+      allowable_stress_inner: {value: 137, unit: MPa}
+      allowable_stress_jacket: {value: 113, unit: MPa}
+    expect:
+      warnings: [jacket_plate_above_stay_limit]
+      results:
+        inner_shell_thickness: {value: 9.148521369, unit: mm, rel_tol: 1.0e-6}
+        jacket_plate_thickness: {value: 16.04498904, unit: mm, rel_tol: 1.0e-6}
+        calculation_pitch: {value: 200.0, unit: mm, rel_tol: 1.0e-6}
+        inner_shell_constant: {value: 5.794037659, unit: "1", rel_tol: 1.0e-6}
+        pitch_ratio: {value: 1.0, unit: "1", rel_tol: 1.0e-6}
+        pitch_to_diameter: {value: 3.333333333, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2505-B2
+    title: Pitch ratio exactly 0.8
+    kind: boundary
+    source: >-
+      Pitches 160 and 200 mm: ratio exactly 0.8, still allowed, no warning. Thicknesses as in the first case.
+    inputs:
+      jacket_pressure: {value: 0.6, unit: MPa}
+      inner_pressure: {value: 0.3, unit: MPa}
+      inner_diameter: {value: 1600, unit: mm}
+      tube_outside_diameter: {value: 60, unit: mm}
+      circumferential_pitch: {value: 160, unit: mm}
+      axial_pitch: {value: 200, unit: mm}
+      allowable_stress_inner: {value: 137, unit: MPa}
+      allowable_stress_jacket: {value: 137, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        inner_shell_thickness: {value: 5.770948586, unit: mm, rel_tol: 1.0e-6}
+        jacket_plate_thickness: {value: 8.923474704, unit: mm, rel_tol: 1.0e-6}
+        calculation_pitch: {value: 200.0, unit: mm, rel_tol: 1.0e-6}
+        inner_shell_constant: {value: 5.794037659, unit: "1", rel_tol: 1.0e-6}
+        pitch_ratio: {value: 0.8, unit: "1", rel_tol: 1.0e-6}
+        pitch_to_diameter: {value: 3.333333333, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2505-V5
+    title: Thick jacket plate with a pitch above 500 mm
+    kind: hand_calculation
+    source: >-
+      A 20 mm jacket plate limits the pitch to 500 mm; 520 mm is flagged. Jacket plate needed 520 x sqrt(0.1/301.4) = 9.4718 mm, t_sc = 7.6863 mm.
+    inputs:
+      jacket_pressure: {value: 0.1, unit: MPa}
+      inner_pressure: {value: 0.3, unit: MPa}
+      inner_diameter: {value: 1600, unit: mm}
+      tube_outside_diameter: {value: 60, unit: mm}
+      circumferential_pitch: {value: 520, unit: mm}
+      axial_pitch: {value: 520, unit: mm}
+      allowable_stress_inner: {value: 137, unit: MPa}
+      allowable_stress_jacket: {value: 137, unit: MPa}
+      jacket_plate_nominal: {value: 20, unit: mm}
+    expect:
+      warnings: [pitch_above_thick_plate_limit]
+      results:
+        inner_shell_thickness: {value: 7.686305882, unit: mm, rel_tol: 1.0e-6}
+        jacket_plate_thickness: {value: 9.471782562, unit: mm, rel_tol: 1.0e-6}
+        calculation_pitch: {value: 520.0, unit: mm, rel_tol: 1.0e-6}
+        inner_shell_constant: {value: 3.523849765, unit: "1", rel_tol: 1.0e-6}
+        pitch_ratio: {value: 1.0, unit: "1", rel_tol: 1.0e-6}
+        pitch_to_diameter: {value: 8.666666667, unit: "1", rel_tol: 1.0e-6}
+  - id: V-2505-R1
+    title: Jacket pressure above 1.6 MPa is refused
+    kind: reject
+    inputs:
+      jacket_pressure: {value: 1.7, unit: MPa}
+      inner_pressure: {value: 0.3, unit: MPa}
+      inner_diameter: {value: 1600, unit: mm}
+      tube_outside_diameter: {value: 60, unit: mm}
+      circumferential_pitch: {value: 200, unit: mm}
+      axial_pitch: {value: 200, unit: mm}
+      allowable_stress_inner: {value: 137, unit: MPa}
+      allowable_stress_jacket: {value: 137, unit: MPa}
+    expect_error: out_of_scope
+  - id: V-2505-R2
+    title: Pitch not larger than the tube diameter is refused
+    kind: reject
+    inputs:
+      jacket_pressure: {value: 0.6, unit: MPa}
+      inner_pressure: {value: 0.3, unit: MPa}
+      inner_diameter: {value: 1600, unit: mm}
+      tube_outside_diameter: {value: 200, unit: mm}
+      circumferential_pitch: {value: 200, unit: mm}
+      axial_pitch: {value: 200, unit: mm}
+      allowable_stress_inner: {value: 137, unit: MPa}
+      allowable_stress_jacket: {value: 137, unit: MPa}
+    expect_error: out_of_scope
