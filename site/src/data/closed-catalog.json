@@ -16941,6 +16941,469 @@
       ]
     },
     {
+      "id": "mechanical/V-2405-stayed",
+      "name": "Non-circular vessel with stay plates (GB/T 150.3 annex A)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Membrane and total stresses of the side plates and the membrane stress of the stay plates of a rectangular vessel with one or two stay plates or an obround vessel with one stay plate under internal pressure to GB/T 150.3-2024 annex A.6, checked against the limits of clause A.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "Cross-section: single_stay_rectangular (one stay plate at the middle of the long sides, A.6.1), double_stay_rectangular (two stay plates at the third points, A.6.2) or single_stay_obround (one stay plate at the middle of the straight sides, A.6.3). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "single_stay_rectangular",
+            "double_stay_rectangular",
+            "single_stay_obround"
+          ]
+        },
+        {
+          "name": "design_pressure",
+          "description": "Calculation pressure (internal).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress of the material at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Welded joint efficiency, applied to all limits. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "thickness_1",
+          "description": "Effective thickness of the short side plates (rectangular) or of the semicircular ends (obround).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{1}"
+        },
+        {
+          "name": "thickness_2",
+          "description": "Effective thickness of the long side plates (rectangular) or of the straight side plates (obround).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{2}"
+        },
+        {
+          "name": "stay_thickness",
+          "description": "Effective thickness of the stay plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{3}"
+        },
+        {
+          "name": "stay_thickness_2",
+          "description": "Two stay plates: effective thickness of the second stay plate, if it differs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_4",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{4}"
+        },
+        {
+          "name": "short_side",
+          "description": "Rectangular: inside length of the short side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "compartment_height",
+          "description": "Rectangular: inside height of one compartment, from the short side to the stay plate or between the stay plates.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "straight_half_length",
+          "description": "Obround: length of the straight side from the stay plate to the semicircular end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "corner_radius",
+          "description": "Obround: inside radius of the semicircular ends.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "membrane_stress_ratio",
+          "description": "Largest membrane stress of the side plates over [σ]^t·φ.",
+          "unit": "1",
+          "symbol": "η_m",
+          "symbol_latex": "η_{m}"
+        },
+        {
+          "name": "total_stress_ratio",
+          "description": "Largest total stress over 1.5·[σ]^t·φ.",
+          "unit": "1",
+          "symbol": "η_T",
+          "symbol_latex": "\\eta_T"
+        },
+        {
+          "name": "stay_stress_ratio",
+          "description": "Membrane stress of the stay plate over [σ]^t·φ.",
+          "unit": "1",
+          "symbol": "η_st",
+          "symbol_latex": "\\eta_{st}"
+        },
+        {
+          "name": "membrane_stress",
+          "description": "Largest membrane stress of the side plates.",
+          "unit": "MPa",
+          "symbol": "σ_m",
+          "symbol_latex": "\\sigma_{m}"
+        },
+        {
+          "name": "total_stress",
+          "description": "Largest total stress of the points.",
+          "unit": "MPa",
+          "symbol": "σ_T",
+          "symbol_latex": "\\sigma_{T}"
+        },
+        {
+          "name": "stay_stress",
+          "description": "Membrane stress of the stay plate (the thinner one of two).",
+          "unit": "MPa",
+          "symbol": "σ_m,st",
+          "symbol_latex": "\\sigma_{m,st}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "total_stress_n",
+          "description": "Rectangular, middle N of the short side: membrane plus bending stress.",
+          "unit": "MPa",
+          "symbol": "σ_T^N",
+          "symbol_latex": "\\sigma_T^N"
+        },
+        {
+          "name": "total_stress_q_short",
+          "description": "Rectangular, corner Q on the short side: membrane plus bending stress.",
+          "unit": "MPa",
+          "symbol": "σ_T^Q(1)",
+          "symbol_latex": "\\sigma_{T(1)}^Q"
+        },
+        {
+          "name": "total_stress_m",
+          "description": "Rectangular, long side at the stay plate M: membrane plus bending stress.",
+          "unit": "MPa",
+          "symbol": "σ_T^M",
+          "symbol_latex": "\\sigma_T^M"
+        },
+        {
+          "name": "total_stress_q_long",
+          "description": "Rectangular, corner Q on the long side: membrane plus bending stress.",
+          "unit": "MPa",
+          "symbol": "σ_T^Q(2)",
+          "symbol_latex": "\\sigma_{T(2)}^Q"
+        },
+        {
+          "name": "total_stress_a",
+          "description": "Obround, side plate at the stay plate A: membrane plus bending stress.",
+          "unit": "MPa",
+          "symbol": "σ_T^A",
+          "symbol_latex": "\\sigma_T^A"
+        },
+        {
+          "name": "total_stress_b",
+          "description": "Obround, side plate at its end B: membrane plus bending stress.",
+          "unit": "MPa",
+          "symbol": "σ_T^B",
+          "symbol_latex": "\\sigma_T^B"
+        },
+        {
+          "name": "total_stress_b_arc",
+          "description": "Obround, semicircular end at B: membrane plus bending stress.",
+          "unit": "MPa",
+          "symbol": "σ_T^B(1)",
+          "symbol_latex": "\\sigma_{T(1)}^B"
+        },
+        {
+          "name": "total_stress_c",
+          "description": "Obround, crown C of the semicircular end: membrane plus bending stress.",
+          "unit": "MPa",
+          "symbol": "σ_T^C",
+          "symbol_latex": "\\sigma_T^C"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_m ≤ [σ]^t·φ;   σ_T = σ_m + σ_b ≤ 1.5·[σ]^t·φ;   σ_b = M·c/I, I = δ³/12, c = δ/2;   α = H/h;   K = (I_2/I_1)·α",
+          "latex": "\\sigma_m \\le [\\sigma]^t\\phi; \\quad \\sigma_T = \\sigma_m + \\sigma_b \\le 1.5[\\sigma]^t\\phi; \\quad \\sigma_b = \\frac{Mc}{I},\\ I = \\frac{\\delta^3}{12},\\ c = \\frac{\\delta}{2}; \\quad \\alpha = \\frac{H}{h}; \\quad K = \\frac{I_2}{I_1}\\alpha"
+        },
+        {
+          "text": "One stay: M_Q = p_c·h²/12·(1 + 2·α²·K)/(1 + 2·K);   M_N = p_c·h²/24·[−3·α² + 2·(1 + 2·α²·K)/(1 + 2·K)];   M_M = p_c·h²/12·[1 + K·(3 − α²)]/(1 + 2·K);   σ_m = p_c·h/(4·δ_1)·[4 − (2 + K·(5 − α²))/(1 + 2·K)] and p_c·H/(2·δ_2);   stay: σ_m = p_c·h/(2·δ_3)·[2 + K·(5 − α²)]/(1 + 2·K)",
+          "latex": "M_Q = \\frac{p_c h^2}{12}\\cdot\\frac{1 + 2\\alpha^2 K}{1 + 2K}; \\quad M_N = \\frac{p_c h^2}{24}\\left[-3\\alpha^2 + 2\\,\\frac{1 + 2\\alpha^2 K}{1 + 2K}\\right]; \\quad M_M = \\frac{p_c h^2}{12}\\cdot\\frac{1 + K(3 - \\alpha^2)}{1 + 2K}; \\quad \\sigma_m = \\frac{p_c h}{4\\delta_1}\\left[4 - \\frac{2 + K(5 - \\alpha^2)}{1 + 2K}\\right],\\ \\frac{p_c H}{2\\delta_2}; \\quad \\sigma_{m,st} = \\frac{p_c h}{2\\delta_3}\\cdot\\frac{2 + K(5 - \\alpha^2)}{1 + 2K}"
+        },
+        {
+          "text": "Two stays: M_Q = p_c·h²/12·(3 + 5·α²·K)/(3 + 5·K);   M_N = p_c·h²/24·[−3·α² + 2·(3 + 5·α²·K)/(3 + 5·K)];   M_M = p_c·h²/12·[3 + K·(6 − α²)]/(3 + 5·K);   σ_m = p_c·h/(2·δ_1)·{3 − [6 + K·(11 − α²)]/(3 + 5·K)} and p_c·H/(2·δ_2);   stay: σ_m = p_c·h/(2·δ)·[6 + K·(11 − α²)]/(3 + 5·K), δ = min(δ_3, δ_4)",
+          "latex": "M_Q = \\frac{p_c h^2}{12}\\cdot\\frac{3 + 5\\alpha^2 K}{3 + 5K}; \\quad M_N = \\frac{p_c h^2}{24}\\left[-3\\alpha^2 + 2\\,\\frac{3 + 5\\alpha^2 K}{3 + 5K}\\right]; \\quad M_M = \\frac{p_c h^2}{12}\\cdot\\frac{3 + K(6 - \\alpha^2)}{3 + 5K}; \\quad \\sigma_m = \\frac{p_c h}{2\\delta_1}\\left[3 - \\frac{6 + K(11 - \\alpha^2)}{3 + 5K}\\right],\\ \\frac{p_c H}{2\\delta_2}; \\quad \\sigma_{m,st} = \\frac{p_c h}{2\\delta}\\cdot\\frac{6 + K(11 - \\alpha^2)}{3 + 5K}"
+        },
+        {
+          "text": "Obround, one stay: γ = L/r, α_2 = I_2/I_1, A, B, C_1 and F of table A.1;   M_A = p_c·L/(2·A)·(B·F − C_1/3);   M_B = p_c·L/(2·A)·[F·(B − A·L) − C_1/3 + A·L];   M_C = p_c·L/(2·A)·[F·(B − A·L − A·r) + A·(L + 2·r) − C_1/3]",
+          "latex": "\\gamma = \\frac{L}{r}; \\quad \\alpha_2 = \\frac{I_2}{I_1}; \\quad M_A = \\frac{p_c L}{2A}\\left(BF - \\frac{C_1}{3}\\right); \\quad M_B = \\frac{p_c L}{2A}\\left[F(B - AL) - \\frac{C_1}{3} + AL\\right]; \\quad M_C = \\frac{p_c L}{2A}\\left[F(B - AL - Ar) + A(L + 2r) - \\frac{C_1}{3}\\right]"
+        },
+        {
+          "text": "Obround, one stay: σ_m = p_c·r/δ_2 (side plate), p_c·r/δ_1 (semicircle at B), p_c·[2·(r + L) − L·F]/(2·δ_1) (crown);   stay: σ_m = p_c·L·F/δ_3",
+          "latex": "\\sigma_m = \\frac{p_c r}{\\delta_2},\\ \\frac{p_c r}{\\delta_1},\\ \\frac{p_c\\left[2(r + L) - LF\\right]}{2\\delta_1}; \\quad \\sigma_{m,st} = \\frac{p_c L F}{\\delta_3}"
+        }
+      ],
+      "assumptions": [
+        "The stay plates carry tension only and are not loaded by pressure across them.",
+        "Rectangular sections: equal compartments, the two short side plates alike and the two long side plates alike.",
+        "The stay plate's limit uses the same joint efficiency as the side plates."
+      ],
+      "limitations": [
+        "Internal pressure only; unevenly spaced stay plates (clause A.7) are not covered.",
+        "Welds of the stay plates, rows of holes, end plates and local loads are not covered.",
+        "The long plate's bending moment between its supports is not checked, as in the annex."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex A (vessels of non-circular cross-section), clauses A.3 and A.6 with table A.1",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: the strength conditions of clause A.3 and the stayed cross-sections of clause A.6: the symmetric rectangular section with one stay plate (formulas A.114 to A.124) and with two stay plates (A.125 to A.135), and the obround section with one stay plate (A.136 to A.147), with the parameters of table A.1. The standard's text is not reproduced here. The rectangular formulas were checked against a separate slope-deflection solution of the frame with rigid stays, and the obround formulas against a separate numerical solution of the ring with its two redundants; both agree. Our readings: each point's total stress is the membrane stress plus the magnitude of the bending stress, held to 1.5 times the allowable stress times the joint efficiency as for unreinforced plates; the stay plate's membrane stress is held to the allowable stress times the same joint efficiency, which is on the safe side for a stay without a butt weld; with two stay plates of different thickness the thinner one is used, as the annex says. Not covered: unevenly spaced stays (clause A.7), the welds of the stay plates, rows of holes, the bending moment of the long plate between its supports, which the annex does not ask for. The verification cases are separate arithmetic; no published worked example to this annex was found."
+        }
+      ],
+      "related": [
+        "mechanical/V-2405",
+        "mechanical/V-2405-stiffened"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "stayed rectangular vessel",
+        "stay plate",
+        "stayed obround vessel",
+        "partition plate vessel",
+        "multi-compartment rectangular vessel",
+        "header box with stay",
+        "GB/T 150.3 annex A",
+        "拉撑加强矩形截面容器",
+        "拉撑板",
+        "单拉撑",
+        "双拉撑",
+        "拉撑加强长圆形截面容器",
+        "非圆形截面容器"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2405-stayed-gb-stayed-vessel",
+      "guidance": "Use this for a rectangular vessel or header box divided by one or two stay plates, or an obround vessel with one stay plate, to GB/T 150.3 annex A: it gives the stresses of the side plates at the annex's points and the tension in the stay plate. It is part of the hosted service.",
+      "updated": "2026-12-18T17:17:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "810ac28f82f4bd96",
+      "featured_case": "V-2405-stayed-V1",
+      "featured_cases": [
+        {
+          "id": "V-2405-stayed-V1",
+          "title": "Box 400 mm wide with one stay plate, two compartments 300 mm high, 12 mm plates, 0.35 MPa",
+          "kind": "hand_calculation",
+          "source": "Equal plates, so the joint stiffnesses are 2 EI/400 (short side, symmetric) and 4 EI/300 (long span, clamped at the stay by symmetry). Fixed-end moments 0.35 x 400^2/12 = 4666.7 and 0.35 x 300^2/12 = 2625 N. Corner moment 4109.8 N, at the stay 1882.6 N, mid short side -2890.2 N. Shear at the stay 52.5 + (M_M - M_Q)/300, so the stay carries 90.15 N/mm and each short side 59.92 N/mm. Totals: N 125.417, Q short 176.237, M 84.274, Q long 177.077 MPa; stay 11.269 MPa. The moments come from a slope-deflection solution of the frame with rigid stay plates, not from the annex's closed forms.",
+          "inputs": {
+            "section": "single_stay_rectangular",
+            "design_pressure": {
+              "value": 0.35,
+              "unit": "MPa"
+            },
+            "allowable_stress": {
+              "value": 137,
+              "unit": "MPa"
+            },
+            "joint_efficiency": {
+              "value": 1.0,
+              "unit": "1"
+            },
+            "thickness_1": {
+              "value": 12,
+              "unit": "mm"
+            },
+            "thickness_2": {
+              "value": 12,
+              "unit": "mm"
+            },
+            "stay_thickness": {
+              "value": 8,
+              "unit": "mm"
+            },
+            "short_side": {
+              "value": 400,
+              "unit": "mm"
+            },
+            "compartment_height": {
+              "value": 300,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "membrane_stress_ratio": {
+                "value": 0.04257907543,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "total_stress_ratio": {
+                "value": 0.8616886628,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "stay_stress_ratio": {
+                "value": 0.08225503207,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "membrane_stress": {
+                "value": 5.833333333,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress": {
+                "value": 177.0770202,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "stay_stress": {
+                "value": 11.26893939,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress_n": {
+                "value": 125.4166667,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress_q_short": {
+                "value": 176.2373737,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress_m": {
+                "value": 84.2739899,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "total_stress_q_long": {
+                "value": 177.0770202,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/V-2405-stiffened",
       "name": "Non-circular vessel with external stiffeners (GB/T 150.3 annex A)",
       "version": "1.1.0",
@@ -17569,7 +18032,7 @@
       "group": "vessel-shells",
       "slug": "v-2405-stiffened-gb-rectangular-vessel",
       "guidance": "Use this for a rectangular, rounded rectangular or obround vessel or header box with external stiffeners to GB/T 150.3 annex A: it gives the largest stiffener spacing, the effective plate width and the stresses of the plate-and-stiffener section at the annex's points. It is part of the hosted service.",
-      "updated": "2026-12-18T17:02:08+00:00",
+      "updated": "2026-12-18T17:04:26+00:00",
       "changes": [
         {
           "version": "1.1.0",

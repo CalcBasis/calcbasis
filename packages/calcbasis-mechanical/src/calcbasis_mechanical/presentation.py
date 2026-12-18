@@ -2257,6 +2257,13 @@ PIPING = {
             "Use this for a rectangular, rounded rectangular or obround vessel or header box with external stiffeners to GB/T 150.3 annex A: it gives the largest stiffener spacing, the effective plate width and the stresses of the plate-and-stiffener section at the annex's points. It is part of the hosted service."
         ),
     },
+    "mechanical/V-2405-stayed": {
+        "group": "vessel-shells",
+        "slug": "v-2405-stayed-gb-stayed-vessel",
+        "guidance": (
+            "Use this for a rectangular vessel or header box divided by one or two stay plates, or an obround vessel with one stay plate, to GB/T 150.3 annex A: it gives the stresses of the side plates at the annex's points and the tension in the stay plate. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",

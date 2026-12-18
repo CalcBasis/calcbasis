@@ -108,9 +108,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-4502` 1.0.0 · added · First release. ([#280](https://github.com/CalcBasis/calcbasis/pull/280))
 - `mechanical/G-9001` 1.0.0 · added · First release. ([#289](https://github.com/CalcBasis/calcbasis/pull/289))
 - `mechanical/G-9003` 1.0.0 · added · First release. ([#289](https://github.com/CalcBasis/calcbasis/pull/289))
-- `mechanical/G-9101` 1.0.0 · added · First release. ([#290](https://github.com/CalcBasis/calcbasis/pull/290))
-- `mechanical/G-9103` 1.0.0 · added · First release. ([#290](https://github.com/CalcBasis/calcbasis/pull/290))
-- `mechanical/G-9104` 1.0.0 · added · First release. ([#290](https://github.com/CalcBasis/calcbasis/pull/290))
+- `mechanical/G-9101` 1.0.0 · added · First release. ([#291](https://github.com/CalcBasis/calcbasis/pull/291))
+- `mechanical/G-9103` 1.0.0 · added · First release. ([#291](https://github.com/CalcBasis/calcbasis/pull/291))
+- `mechanical/G-9104` 1.0.0 · added · First release. ([#291](https://github.com/CalcBasis/calcbasis/pull/291))
 - `mechanical/G-9306` 1.0.0 · added · First release. ([#289](https://github.com/CalcBasis/calcbasis/pull/289))
 - `mechanical/G-9307` 1.0.0 · added · First release. ([#289](https://github.com/CalcBasis/calcbasis/pull/289))
 - `mechanical/V-1110` 1.1.0 · change · Adds carbon and alloy steel pipes (table C.3), forgings (table C.5) and studs (table C.7) through the new inputs product and thread_diameter. Results for plates are unchanged. Reason: The standard also tabulates allowable stresses for pipes, forgings and studs. Effect on results: None for existing calls: without product the calculation still looks up plate.
@@ -119,6 +119,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-2113` 1.0.0 · added · First release.
 - `mechanical/V-2305` 1.0.0 · added · First release.
 - `mechanical/V-2405` 1.0.0 · added · First release.
+- `mechanical/V-2405-stayed` 1.0.0 · added · First release.
 - `mechanical/V-2405-stiffened` 1.0.0 · added · First release.
 - `mechanical/V-2405-stiffened` 1.1.0 · change · Adds the reinforced rectangular section with rounded corners (clause A.5.2) and the reinforced obround section (clause A.5.3) through the new input section. Results for the rectangular section are unchanged. Reason: Clauses A.5.2 and A.5.3 of the standard cover these two reinforced cross-sections. Effect on results: None for existing calls: without section the calculation is the rectangular one.
 - `mechanical/V-2407` 1.0.0 · added · First release. ([#271](https://github.com/CalcBasis/calcbasis/pull/271))
