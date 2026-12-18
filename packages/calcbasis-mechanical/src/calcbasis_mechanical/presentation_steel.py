@@ -2404,4 +2404,52 @@ STEEL = {
             r"k = \frac{W \frac{D}{2} \cos\frac{\pi}{n}}{M}",
         ],
     },
+    "mechanical/G-5004": {
+        "group": "steel-plates",
+        "slug": "g-5004-en-internal-effective-width",
+        "featured_case": "G-5004-V2",
+        "guidance": (
+            "Use this for a web, a box flange or any plate held along both long edges when its width-to-thickness ratio is beyond the class 3 limit. Enter the stress ratio from the stress distribution on the element: 1 for a flange in uniform compression, about -1 for a web in bending. The effective widths at the two edges are what you keep when you build the effective section; the strip between them is left out."
+        ),
+        "formulas_latex": [
+            r"\varepsilon = \sqrt{\frac{235}{f_y}}",
+            r"\bar{\lambda}_p = \frac{b/t}{28.4\, \varepsilon \sqrt{k_\sigma}}",
+            r"\rho = \frac{\bar{\lambda}_p - 0.055 (3 + \psi)}{\bar{\lambda}_p^2} \le 1",
+            r"b_{eff} = \rho\, b_c",
+            r"b_c = \frac{b}{1 - \psi}",
+            r"b_{e1} = \frac{2\, b_{eff}}{5 - \psi}",
+        ],
+    },
+    "mechanical/G-5005": {
+        "group": "steel-plates",
+        "slug": "g-5005-en-outstand-effective-width",
+        "featured_case": "G-5005-V1",
+        "guidance": (
+            "Use this for a flange outstand, an angle leg or any plate held along one long edge only. Say where the largest compression acts: at the free edge, as in a flange bent about the weak axis with its tip in compression, or at the supported edge. Under uniform compression the two give the same answer. The effective width is the part you keep in the effective section."
+        ),
+        "formulas_latex": [
+            r"\varepsilon = \sqrt{\frac{235}{f_y}}",
+            r"\bar{\lambda}_p = \frac{c/t}{28.4\, \varepsilon \sqrt{k_\sigma}}",
+            r"\rho = \frac{\bar{\lambda}_p - 0.188}{\bar{\lambda}_p^2} \le 1",
+            r"b_{eff} = \rho\, b_c",
+            r"b_c = \frac{c}{1 - \psi}",
+            r"k_\sigma = 0.57 - 0.21 \psi + 0.07 \psi^2",
+        ],
+    },
+    "mechanical/G-5101": {
+        "group": "steel-plates",
+        "slug": "g-5101-en-web-shear-buckling",
+        "featured_case": "G-5101-V1",
+        "guidance": (
+            "Use this for the web of a plate girder or a deep welded beam whose depth-to-thickness ratio is too large for the plastic shear resistance. Leave the stiffener spacing out when there are stiffeners only at the supports. Choose the end post that matches the detail at the girder end; a panel at an interior support counts as rigid. The result is the web part only; the flange part of clause 5.4 may be added but is usually small."
+        ),
+        "formulas_latex": [
+            r"V_{bw,Rd} = \frac{\chi_w f_{yw} h_w t}{\sqrt{3}\, \gamma_{M1}}",
+            r"\bar{\lambda}_w = \frac{h_w}{86.4\, t\, \varepsilon}",
+            r"\bar{\lambda}_w = \frac{h_w}{37.4\, t\, \varepsilon \sqrt{k_\tau}}",
+            r"k_\tau = 5.34 + 4.00 \left(\frac{h_w}{a}\right)^2",
+            r"k_\tau = 4.00 + 5.34 \left(\frac{h_w}{a}\right)^2",
+            r"\varepsilon = \sqrt{\frac{235}{f_{yw}}}",
+        ],
+    },
 }

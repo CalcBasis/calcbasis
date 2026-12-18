@@ -1669,3 +1669,32 @@ def test_steel_batch_25_independent_checks():
         assert sum(f * 1.2 * math.cos(2.0 * math.pi * i / n) for i, f in enumerate(forces)) == pytest.approx(200.0)
         assert r["max_leg_compression"] == pytest.approx(max(forces))
         assert r["leg_moment"] == pytest.approx(50.0 / n * 1.5 / 2.0)
+
+
+def test_steel_batch_26_en_plate_slenderness_agrees_with_elastic_critical_stresses():
+    # EN 1993-1-5 writes the slendernesses with the constants 28.4, 37.4 and 86.4; they must equal
+    # √(f_y/σ_cr) and 0.76·√(f_yw/τ_cr) with the elastic critical stresses of G-5001 and G-5002 for E = 210 GPa
+    steel = {"elastic_modulus": "210000 MPa", "yield_strength": "355 MPa"}
+    for psi in (1.0, 0.5, 0.0, -0.5, -2.0):
+        plate = _run("G-5001", width="900 mm", thickness="8 mm", edges="simply_supported", stress_ratio=psi, **steel)
+        en = _run("G-5004", width="900 mm", thickness="8 mm", yield_strength="355 MPa", stress_ratio=psi)
+        assert en["plate_slenderness"] == pytest.approx(plate["plate_slenderness"], rel=2e-3)
+        assert en["effective_width"] == pytest.approx(en["reduction_factor"] * en["compressed_width"])
+        assert en["effective_width_edge_1"] + en["effective_width_edge_2"] == pytest.approx(en["effective_width"])
+    for spacing in (None, "900 mm", "3000 mm"):
+        extra = {} if spacing is None else {"length": spacing}
+        panel = _run("G-5002", depth="1500 mm", thickness="10 mm", edges="simply_supported", **extra, **steel)
+        extra = {} if spacing is None else {"stiffener_spacing": spacing}
+        web = _run(
+            "G-5101", web_depth="1500 mm", web_thickness="10 mm", yield_strength="355 MPa", end_post="rigid", **extra
+        )
+        tau_cr = panel["critical_shear_stress"]
+        assert web["web_slenderness"] == pytest.approx(0.76 * math.sqrt(355.0 / tau_cr), rel=3e-3)
+        assert web["shear_buckling_factor"] == pytest.approx(panel["shear_buckling_factor"])
+    # outstand: uniform compression gives the same k_σ whichever edge is named, and ρ never exceeds 1
+    free = _run("G-5005", width="160 mm", thickness="8 mm", yield_strength="355 MPa", largest_compression="free_edge")
+    fixed = _run(
+        "G-5005", width="160 mm", thickness="8 mm", yield_strength="355 MPa", largest_compression="supported_edge"
+    )
+    assert free["reduction_factor"] == pytest.approx(fixed["reduction_factor"])
+    assert 0.0 < free["reduction_factor"] <= 1.0

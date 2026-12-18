@@ -1,0 +1,355 @@
+calculation: mechanical/G-5004
+cases:
+- id: G-5004-V1
+  title: 400 x 6 internal element in S355 under uniform compression
+  kind: hand_calculation
+  source: ε = √(235/355) = 0.8136, k_σ = 4.0. λ_p = (400/6)/(28.4 x 0.8136 x 2) = 1.4426, above the limit 0.5 +
+    √(0.085 − 0.055) = 0.673. ρ = (1.4426 − 0.055 x 4)/1.4426² = 0.5875. b_eff = 0.5875 x 400 = 235.0 mm, half at
+    each edge.
+  inputs:
+    width: 400 mm
+    thickness: 6 mm
+    yield_strength: 355 MPa
+    stress_ratio: 1
+  expect:
+    warnings:
+    - class_4_element
+    results:
+      effective_width_edge_2:
+        value: 117.497
+        unit: mm
+        rel_tol: 1.0e-05
+      ineffective_width:
+        value: 165.006
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 0.673205
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compressed_width:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 1.4426
+        unit: '1'
+        rel_tol: 0.0001
+      reduction_factor:
+        value: 0.5875
+        unit: '1'
+        rel_tol: 0.0002
+      effective_width:
+        value: 235.0
+        unit: mm
+        rel_tol: 0.0002
+      effective_width_edge_1:
+        value: 117.5
+        unit: mm
+        rel_tol: 0.0002
+- id: G-5004-V2
+  title: 1200 x 10 web in S355 in pure bending
+  kind: hand_calculation
+  source: 'ψ = −1: k_σ = 23.9, b_c = 1200/2 = 600 mm. λ_p = 120/(28.4 x 0.8136 x √23.9) = 1.0623; limit 0.5 + √(0.085
+    + 0.055) = 0.874. ρ = (1.0623 − 0.055 x 2)/1.0623² = 0.8439. b_eff = 0.8439 x 600 = 506.3 mm: 0.4 x 506.3 =
+    202.5 mm at the compressed edge and 303.8 mm next to the neutral axis.'
+  inputs:
+    width: 1200 mm
+    thickness: 10 mm
+    yield_strength: 355 MPa
+    stress_ratio: -1
+  expect:
+    warnings:
+    - class_4_element
+    results:
+      ineffective_width:
+        value: 93.6704
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 0.874166
+        unit: '1'
+        rel_tol: 1.0e-05
+      compressed_width:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 23.9
+        unit: '1'
+        rel_tol: 1.0e-09
+      plate_slenderness:
+        value: 1.0623
+        unit: '1'
+        rel_tol: 0.0001
+      reduction_factor:
+        value: 0.8439
+        unit: '1'
+        rel_tol: 0.0002
+      effective_width:
+        value: 506.3
+        unit: mm
+        rel_tol: 0.0002
+      effective_width_edge_1:
+        value: 202.5
+        unit: mm
+        rel_tol: 0.0002
+      effective_width_edge_2:
+        value: 303.8
+        unit: mm
+        rel_tol: 0.0002
+- id: G-5004-V3
+  title: 800 x 8 element in S275 with ψ = 0.5
+  kind: hand_calculation
+  source: ε = √(235/275) = 0.9244. k_σ = 8.2/(1.05 + 0.5) = 5.290. λ_p = 100/(28.4 x 0.9244 x √5.290) = 1.6560.
+    ρ = (1.6560 − 0.055 x 3.5)/1.6560² = 0.5337. b_eff = 426.9 mm; b_e1 = 2 x 426.9/(5 − 0.5) = 189.7 mm, b_e2 =
+    237.2 mm.
+  inputs:
+    width: 800 mm
+    thickness: 8 mm
+    yield_strength: 275 MPa
+    stress_ratio: 0.5
+  expect:
+    warnings:
+    - class_4_element
+    results:
+      effective_width:
+        value: 426.924
+        unit: mm
+        rel_tol: 1.0e-05
+      ineffective_width:
+        value: 373.076
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 0.739792
+        unit: '1'
+        rel_tol: 1.0e-05
+      compressed_width:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.924416
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 5.29
+        unit: '1'
+        rel_tol: 0.0001
+      plate_slenderness:
+        value: 1.656
+        unit: '1'
+        rel_tol: 0.0001
+      reduction_factor:
+        value: 0.5337
+        unit: '1'
+        rel_tol: 0.0002
+      effective_width_edge_1:
+        value: 189.7
+        unit: mm
+        rel_tol: 0.0003
+      effective_width_edge_2:
+        value: 237.2
+        unit: mm
+        rel_tol: 0.0002
+- id: G-5004-V4
+  title: 1000 x 8 web in S355 with ψ = −0.5
+  kind: hand_calculation
+  source: k_σ = 7.81 + 6.29 x 0.5 + 9.78 x 0.25 = 13.40. b_c = 1000/1.5 = 666.7 mm. λ_p = 125/(28.4 x 0.8136 x √13.40)
+    = 1.4778. ρ = (1.4778 − 0.055 x 2.5)/1.4778² = 0.6137. b_eff = 0.6137 x 666.7 = 409.1 mm.
+  inputs:
+    width: 1000 mm
+    thickness: 8 mm
+    yield_strength: 355 MPa
+    stress_ratio: -0.5
+  expect:
+    warnings:
+    - class_4_element
+    results:
+      effective_width_edge_1:
+        value: 163.658
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width_edge_2:
+        value: 245.486
+        unit: mm
+        rel_tol: 1.0e-05
+      ineffective_width:
+        value: 257.523
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 1.47781
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 0.83541
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 13.4
+        unit: '1'
+        rel_tol: 1.0e-09
+      compressed_width:
+        value: 666.7
+        unit: mm
+        rel_tol: 0.0001
+      reduction_factor:
+        value: 0.6137
+        unit: '1'
+        rel_tol: 0.0002
+      effective_width:
+        value: 409.1
+        unit: mm
+        rel_tol: 0.0002
+- id: G-5004-B1
+  title: Slenderness just at the limit
+  kind: boundary
+  source: '382 x 10 in S235 under uniform compression: λ_p = 38.2/(28.4 x 2) = 0.6725, just below the limit 0.6732,
+    so ρ = 1 and the whole width is effective. The expression for ρ gives 1.000 at the limit, so there is no jump.'
+  inputs:
+    width: 382 mm
+    thickness: 10 mm
+    yield_strength: 235 MPa
+    stress_ratio: 1
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 382.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width_edge_1:
+        value: 191.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width_edge_2:
+        value: 191.0
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 0.673205
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compressed_width:
+        value: 382.0
+        unit: mm
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 0.6725
+        unit: '1'
+        rel_tol: 0.0001
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      ineffective_width:
+        value: 0
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-5004-B2
+  title: Stress ratio at the lower end of Table 4.1
+  kind: boundary
+  source: 'ψ = −3: k_σ = 5.98 x 16 = 95.68 and the limit slenderness is 0.5 + √(0.085 + 0.165) = 1.0. Only a quarter
+    of the width, 250 mm, is in compression. For 1000 x 6 in S355, λ_p = 166.7/(28.4 x 0.8136 x √95.68) = 0.7374,
+    so the element is fully effective.'
+  inputs:
+    width: 1000 mm
+    thickness: 6 mm
+    yield_strength: 355 MPa
+    stress_ratio: -3
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width_edge_1:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width_edge_2:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      ineffective_width:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      plate_slenderness:
+        value: 0.737395
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 95.68
+        unit: '1'
+        rel_tol: 1.0e-09
+      slenderness_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      compressed_width:
+        value: 250
+        unit: mm
+        rel_tol: 1.0e-09
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5004-R1
+  title: Stress ratio below −3
+  kind: reject
+  inputs:
+    width: 400 mm
+    thickness: 6 mm
+    yield_strength: 355 MPa
+    stress_ratio: -3.5
+  expect_error: out_of_scope
+- id: G-5004-R2
+  title: Stress ratio above 1
+  kind: reject
+  inputs:
+    width: 400 mm
+    thickness: 6 mm
+    yield_strength: 355 MPa
+    stress_ratio: 1.2
+  expect_error: out_of_scope
+- id: G-5004-R3
+  title: Zero width
+  kind: reject
+  inputs:
+    width: 0 mm
+    thickness: 6 mm
+    yield_strength: 355 MPa
+    stress_ratio: 1
+  expect_error: out_of_scope
