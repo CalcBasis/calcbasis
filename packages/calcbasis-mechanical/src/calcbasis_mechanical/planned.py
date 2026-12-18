@@ -849,10 +849,10 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            "Radial bending stresses of a U-tube heat exchanger tubesheet at its centre, at the edge of the tubed region and at its rim, the tube axial stress and the tube-joint load to GB/T 151-2026 clause 8.4.4, for a tubesheet gasketed on both sides or integral with the shell, the channel or both; the coefficients of the standard's charts are computed from the plate model."
+            "Radial bending stresses of a U-tube heat exchanger tubesheet at its centre, at the edge of the tubed region and at its rim, the tube axial stress and the tube-joint load to GB/T 151-2026 clause 8.4.4, for a tubesheet gasketed on both sides, integral with the shell, the channel or both, or extended as a bolted flange; the coefficients of the standard's charts are computed from the plate model."
         ),
-        methods=('GB/T 151-2026, Heat exchangers, clause 8.4 (tubesheet calculation): 8.4.4 U-tube heat exchanger tubesheets, 8.4.8 tubed-region parameters, with table 8-7 and figures 8-3 and 8-7 to 8-9',),
-        keywords=('U-tube tubesheet', 'tubesheet thickness', 'tubesheet stress', 'U-tube heat exchanger', 'integral tubesheet', 'gasketed tubesheet', 'tube-to-tubesheet joint load', 'GB/T 151', 'U形管式换热器管板', '管板计算', '管板厚度', '管板应力', '换热管轴向应力', '拉脱力'),
+        methods=('GB/T 151-2026, Heat exchangers, clause 8.4 (tubesheet calculation): 8.4.4 U-tube heat exchanger tubesheets, 8.4.8 tubed-region parameters, with tables 8-7 to 8-10 and figures 8-3 and 8-7 to 8-10',),
+        keywords=('U-tube tubesheet', 'tubesheet thickness', 'tubesheet stress', 'U-tube heat exchanger', 'integral tubesheet', 'gasketed tubesheet', 'tubesheet extended as flange', 'tube-to-tubesheet joint load', 'GB/T 151', 'U形管式换热器管板', '管板计算', '管板兼作法兰', '管板厚度', '管板应力', '换热管轴向应力', '拉脱力'),
         related=('mechanical/V-8113', 'mechanical/V-8111', 'mechanical/V-5001'),
     ),
 )  # fmt: skip
