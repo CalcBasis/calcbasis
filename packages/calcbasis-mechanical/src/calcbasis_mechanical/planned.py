@@ -663,6 +663,30 @@ _PLANNED = (
         keywords=('tubesheet hole', 'tube hole diameter', 'tube hole tolerance', 'ligament width', 'tubesheet drilling', 'drill drift', 'GB/T 151', '管板管孔', '管孔直径', '管孔允许偏差', '孔桥宽度', '管桥宽度'),
         related=('mechanical/V-8304', 'mechanical/V-8305', 'mechanical/V-8302'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-3009',
+        name='Cylinder under external pressure with A and B looked up (GB/T 150.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Allowable external pressure of a cylinder to GB/T 150.3-2024 clause 6.3 without reading charts: finds the strain factor A from the standard's table for L/Do and Do/δe, picks the B chart of the material and design temperature from table 6-1, reads the stress factor B and returns [p], for Do/δe of 20 and more and for thicker cylinders."
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 6.3 and tables 6-1 to 6-14',),
+        keywords=('external pressure cylinder', 'vacuum vessel', 'factor A', 'factor B', 'allowable external pressure', 'GB/T 150.3', '外压圆筒', '外压计算', '外压应变系数', '外压应力系数', '许用外压力', '真空容器'),
+        related=('mechanical/V-3206', 'mechanical/V-3013', 'mechanical/V-3001', 'mechanical/V-1110'),
+    ),
+    PlannedCalculation(
+        id='mechanical/V-3206',
+        name='Stiffening ring for external pressure (GB/T 150.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Required moment of inertia of a stiffening ring on a cylinder under external pressure to GB/T 150.3-2024 clause 6.5.1: computes B from the pressure and the ring, reads A back from the B chart of the shell material without a chart, returns the required moment of inertia of the ring and shell section and the shell width that may be counted, and compares a given section.'
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 6.5.1 and tables 6-1, 6-3 to 6-14',),
+        keywords=('stiffening ring', 'stiffener ring', 'required moment of inertia', 'external pressure', 'vacuum ring', 'GB/T 150.3', '加强圈', '外压加强圈', '加强圈惯性矩', '所需惯性矩', '真空加强圈'),
+        related=('mechanical/V-3009', 'mechanical/V-3201', 'mechanical/V-3013'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

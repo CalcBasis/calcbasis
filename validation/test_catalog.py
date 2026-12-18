@@ -416,6 +416,8 @@ def test_published_slugs_never_change():
         "mechanical/V-8305": "v-8305-gb-tie-rods",
         "mechanical/V-2113": "v-2113-gb-head-thinning",
         "mechanical/V-8113": "v-8113-gb-tubesheet-holes",
+        "mechanical/V-3009": "v-3009-gb-external-pressure-cylinder",
+        "mechanical/V-3206": "v-3206-gb-stiffening-ring",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",
         "mechanical/G-1201": "g-1201-welded-i-section-properties",

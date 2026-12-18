@@ -15369,7 +15369,7 @@
       "group": "vessel-basics",
       "slug": "v-1110-gb-plate-allowable-stress",
       "guidance": "Use this to get the allowable stress of a plate, pipe, forging or stud at the design temperature for a vessel designed to GB/T 150, before any thickness calculation. For austenitic stainless plate, pipe and forgings say whether the part may deform slightly. It is part of the hosted service.",
-      "updated": "2026-12-18T03:40:01+00:00",
+      "updated": "2026-12-18T03:44:14+00:00",
       "changes": [
         {
           "version": "1.2.0",
@@ -15697,6 +15697,1002 @@
                 "value": 8.5,
                 "unit": "mm",
                 "rel_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-3009",
+      "name": "Cylinder under external pressure with A and B looked up (GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Allowable external pressure of a cylinder to GB/T 150.3-2024 clause 6.3 without reading charts: finds the strain factor A from the standard's table for L/Do and Do/δe, picks the B chart of the material and design temperature from table 6-1, reads the stress factor B and returns [p], for Do/δe of 20 and more and for thicker cylinders.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the cylinder Do.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "effective_thickness",
+          "description": "Effective thickness of the cylinder δe: nominal thickness less the corrosion allowance and the negative thickness tolerance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{e}"
+        },
+        {
+          "name": "design_length",
+          "description": "Design length L between lines of support, as clause 6.3.1 defines it (for example between stiffening rings, or to one third of the head depth past each tangent line).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "material",
+          "description": "Material of the shell as GB/T 150.3-2024 table 6-1 names it: a plate grade (for example Q345R), a stainless unified numbering code (for example S30408), or a tube or forging grade with its product form (for example 20 (tube), 16Mn (forging)). The grades taken from ASME are written SA-516 Gr.70, SA-537 Cl.1 and SA-387 Gr.12 Cl.2. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "Q245R",
+            "Q345R",
+            "SA-516 Gr.70",
+            "SA-537 Cl.1",
+            "Q370R",
+            "Q420R",
+            "Q460R",
+            "18MnMoNbR",
+            "13MnNiMoR",
+            "15CrMoR",
+            "SA-387 Gr.12 Cl.2",
+            "14Cr1MoR",
+            "12Cr2Mo1R",
+            "12Cr1MoVR",
+            "12Cr2Mo1VR",
+            "16MnDR",
+            "15MnNiNbDR",
+            "Q420DR",
+            "Q460DR",
+            "13MnNiDR",
+            "09MnNiDR",
+            "11MnNiMoDR",
+            "08Ni3DR",
+            "07Ni5DR",
+            "06Ni7DR",
+            "06Ni9DR",
+            "Q400GMDR",
+            "Q490R",
+            "Q490DRL1",
+            "Q490DRL2",
+            "Q490RW",
+            "Q580R",
+            "Q580DR",
+            "Q690R",
+            "Q690DR",
+            "10 (tube)",
+            "20 (tube)",
+            "Q345D (tube)",
+            "Q345E (tube)",
+            "12CrMo (tube)",
+            "15CrMo (tube)",
+            "12Cr1MoV (tube)",
+            "12Cr2Mo (tube)",
+            "12Cr5Mo (tube)",
+            "12Cr5MoI (tube)",
+            "08Cr2AlMo (tube)",
+            "09CrCuSb (tube)",
+            "16MnD (tube)",
+            "09MnD (tube)",
+            "09MnNiD (tube)",
+            "08Ni3MoD (tube)",
+            "20 (forging)",
+            "16Mn (forging)",
+            "08Cr2AlMo (forging)",
+            "09CrCuSb (forging)",
+            "20MnMo (forging)",
+            "20MnMoNb (forging)",
+            "20MnNiMo (forging)",
+            "15NiCuMoNb (forging)",
+            "12CrMo (forging)",
+            "15CrMo (forging)",
+            "14Cr1Mo (forging)",
+            "12Cr2Mo1 (forging)",
+            "12Cr1MoV (forging)",
+            "12Cr2Mo1V (forging)",
+            "12Cr3Mo1V (forging)",
+            "12Cr5Mo (forging)",
+            "10Cr9Mo1VNbN (forging)",
+            "10Cr9MoW2VNbBN (forging)",
+            "16MnD (forging)",
+            "20MnMoD (forging)",
+            "08MnNiMoVD (forging)",
+            "10Ni3MoVD (forging)",
+            "09MnNiD (forging)",
+            "08Ni3D (forging)",
+            "06Ni9D (forging)",
+            "S11306",
+            "S11348",
+            "S11972",
+            "S21953",
+            "S22153",
+            "S22253",
+            "S22053",
+            "S22294",
+            "S23043",
+            "S25554",
+            "S25073",
+            "S27603",
+            "S30408",
+            "S30403",
+            "S30409",
+            "S30450",
+            "S30458",
+            "S30453",
+            "S30478",
+            "S30859",
+            "S30908",
+            "S31008",
+            "S31252",
+            "S31608",
+            "S31603",
+            "S31609",
+            "S31653",
+            "S31658",
+            "S31668",
+            "S31708",
+            "S31703",
+            "S31782",
+            "S32168",
+            "S32169",
+            "S34778",
+            "S34779",
+            "S35656",
+            "S39042",
+            "S41008"
+          ]
+        },
+        {
+          "name": "design_temperature",
+          "description": "Design temperature t. Below the lowest curve of a chart the lowest curve is used.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -270.0,
+            "hard_min_exclusive": false,
+            "hard_max": 650.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "design_pressure",
+          "description": "Design external pressure pc, to compare with the allowable pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress of the material at the design temperature [σ]^t. Needed only when Do/δe is below 20.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength or 0.2 % proof strength of the material at the design temperature. Needed only when Do/δe is below 20.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_eL^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{\\mathrm{eL^t}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_external_pressure",
+          "description": "Allowable external pressure.",
+          "unit": "MPa",
+          "symbol": "[p]",
+          "symbol_latex": "\\mathrm{[p]}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Design external pressure over the allowable pressure.",
+          "unit": "1",
+          "symbol": "p_c/[p]",
+          "symbol_latex": "p_{\\mathrm{c/[p]}}"
+        },
+        {
+          "name": "strain_factor",
+          "description": "External pressure strain factor.",
+          "unit": "1",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "stress_factor",
+          "description": "External pressure stress factor.",
+          "unit": "MPa",
+          "symbol": "B",
+          "symbol_latex": "B"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "diameter_thickness_ratio",
+          "description": "Do/δe.",
+          "unit": "1",
+          "symbol": "D_o/δ_e",
+          "symbol_latex": "D_{\\mathrm{o/\\delta_e}}"
+        },
+        {
+          "name": "length_diameter_ratio",
+          "description": "L/Do before the limits 0.05 and 50.",
+          "unit": "1",
+          "symbol": "L/D_o",
+          "symbol_latex": "\\mathrm{L/D}_{o}"
+        },
+        {
+          "name": "chart_number",
+          "description": "Number n of the B chart used, figure 6-n of the standard.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "chart_elastic_modulus",
+          "description": "Elastic modulus of the straight part of the B curve used.",
+          "unit": "MPa",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "reference_stress",
+          "description": "σ0 of formula (6-4), for Do/δe below 20.",
+          "unit": "MPa",
+          "symbol": "σ_0",
+          "symbol_latex": "\\sigma_{0}"
+        },
+        {
+          "name": "pressure_by_buckling",
+          "description": "First term of formula (6-4).",
+          "unit": "MPa",
+          "symbol": "p_1",
+          "symbol_latex": "p_{1}"
+        },
+        {
+          "name": "pressure_by_yield",
+          "description": "Second term of formula (6-4).",
+          "unit": "MPa",
+          "symbol": "p_2",
+          "symbol_latex": "p_{2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = value of GB/T 150.3-2024 table 6-2 for L/Do and Do/δe (Do/δe ≥ 4);   A = 1.1/(Do/δe)², not above 0.1 (Do/δe < 4)",
+          "latex": "A = \\text{value of GB/T 150.3-2024 table 6-2 for } L/D_o \\text{ and } D_o/\\delta_e \\ (D_o/\\delta_e \\ge 4); \\quad A = \\min\\left(\\frac{1.1}{(D_o/\\delta_e)^2},\\ 0.1\\right) \\ (D_o/\\delta_e < 4)"
+        },
+        {
+          "text": "B = value of the B chart that table 6-1 gives for the material and t (tables 6-3 to 6-14), at A",
+          "latex": "B = \\text{value at } A \\text{ of the chart that table 6-1 gives for the material and } t \\text{ (tables 6-3 to 6-14)}"
+        },
+        {
+          "text": "B = 2·A·E/3 where A is left of the curve;   B = value at the right end where A is right of it",
+          "latex": "B = \\frac{2}{3} A E \\ \\text{(left of the curve)}; \\quad B = B_{end} \\ \\text{(right of the curve)}"
+        },
+        {
+          "text": "[p] = B/(Do/δe)   (Do/δe ≥ 20)",
+          "latex": "[p] = \\frac{B}{D_o/\\delta_e} \\quad (D_o/\\delta_e \\ge 20)"
+        },
+        {
+          "text": "[p] = min{(2.25/(Do/δe) − 0.0625)·B,  2·σ0/(Do/δe)·(1 − 1/(Do/δe))},  σ0 = min(2·[σ]^t, 0.9·R_eL^t)   (Do/δe < 20)",
+          "latex": "[p] = \\min\\left\\{\\left(\\frac{2.25}{D_o/\\delta_e} - 0.0625\\right) B,\\ \\frac{2\\sigma_0}{D_o/\\delta_e}\\left(1 - \\frac{1}{D_o/\\delta_e}\\right)\\right\\}, \\quad \\sigma_0 = \\min\\left(2[\\sigma]^t,\\ 0.9 R_{eL}^t\\right) \\quad (D_o/\\delta_e < 20)"
+        }
+      ],
+      "assumptions": [
+        "Between tabulated points, A and B are interpolated along straight lines on logarithmic scales, which is how the charts are drawn; between two Do/δe lines A is interpolated the same way.",
+        "Between two temperature curves B is interpolated linearly in temperature. Charts 6-6 and 6-7 have one curve per yield strength; B is interpolated linearly between them with the room-temperature yield strength of table 6-1, the lowest curve is used at 275 MPa and below, and the highest curve above the highest strength, as the table's footnote says.",
+        "Left of a curve, B follows the elastic line through its first tabulated point, so E is the modulus the chart is drawn with, not a separately entered value.",
+        "L/Do above 50 is read at 50 and below 0.05 at 0.05. Where L/Do is shorter than the first tabulated point of a Do/δe line, the line is extended and A is limited to 0.1. For Do/δe of 400 and more the tabulated lines stop at A near 1E-05; beyond that the line is extended, not below 1.1/(Do/δe)².",
+        "Six evident misprints of the tables were corrected or left out; the source note lists them."
+      ],
+      "limitations": [
+        "Cylinders only; spherical shells, heads and cones under external pressure are not covered here.",
+        "Do/δe up to 1000 and materials of table 6-1 only, inside the temperature range the table gives.",
+        "The design length is an input; the calculation does not derive it from the vessel's layout.",
+        "The B curves do not cover creep buckling. For long service at high temperature the standard limits the design temperature further (footnote a of table 6-1); that limit is not checked here.",
+        "Out-of-roundness and other fabrication tolerances that the allowable pressure presumes are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 6.3 and tables 6-1 to 6-14",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: the rules of 6.3.2 and 6.3.3 with formulas (6-1) to (6-4), all 107 rows of table 6-1 (read from the printed pages; every number compared with the document's text layer), table 6-2 (24 lines) and tables 6-3 to 6-14 (55 curves) from the text layer. Checked: A falls and B rises along every line; the long-cylinder end of each A line equals 1.1/(Do/δe)² within 0.2 % for Do/δe from 20 to 300; the first point of each B curve gives a modulus between 1.4E5 and 2.1E5 MPa that falls with temperature. Corrected as evident misprints: table 6-2, L/Do printed 2 for 0.2 at Do/δe = 30 and an exponent at Do/δe = 150, L/Do = 1; table 6-4, the two cells of the first row at 30 °C are swapped; table 6-5, first point at 370 °C printed off the elastic line; table 6-13, an exponent at 510 °C; table 6-14, the first point of each curve is off the elastic line and is left out. The tables were not compared number by number with the charts (figures 6-2 to 6-14), and no published worked example was available to compare a result with. The values are held in the calculation; the standard's text and tables are not reproduced here."
+        }
+      ],
+      "related": [
+        "mechanical/V-3206",
+        "mechanical/V-3013",
+        "mechanical/V-3001",
+        "mechanical/V-1110"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "published": 1,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "external pressure cylinder",
+        "vacuum vessel",
+        "factor A",
+        "factor B",
+        "allowable external pressure",
+        "GB/T 150.3",
+        "外压圆筒",
+        "外压计算",
+        "外压应变系数",
+        "外压应力系数",
+        "许用外压力",
+        "真空容器"
+      ],
+      "group": "vessel-external-pressure",
+      "slug": "v-3009-gb-external-pressure-cylinder",
+      "guidance": "Use this to check a cylinder under vacuum or external pressure to GB/T 150.3 when you do not want to read the A and B charts by hand: give the size, the design length, the material and the temperature. It is part of the hosted service.",
+      "updated": "2026-12-18T04:21:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "22d4c9feb0751f3c",
+      "featured_case": "V-3009-V7",
+      "featured_cases": [
+        {
+          "id": "V-3009-V7",
+          "title": "Duplex S22053 at 20 °C, both A and B are tabulated points",
+          "kind": "published",
+          "source": "GB/T 150.3-2024, read from the standard: table 6-2 lists A = 1.34E-03 at Do/δe = 100 and L/Do = 1; table 6-1 sends S22053 to figure 6-12, and the room temperature curve of table 6-12 lists B = 175 MPa at A = 1.34E-03. [p] = 175/100 = 1.75 MPa.",
+          "inputs": {
+            "outside_diameter": {
+              "value": 1500,
+              "unit": "mm"
+            },
+            "effective_thickness": {
+              "value": 15,
+              "unit": "mm"
+            },
+            "design_length": {
+              "value": 1500,
+              "unit": "mm"
+            },
+            "material": "S22053",
+            "design_temperature": {
+              "value": 20,
+              "unit": "degC"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "strain_factor": {
+                "value": 0.00134,
+                "rel_tol": 1e-06
+              },
+              "stress_factor": {
+                "value": 175,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "allowable_external_pressure": {
+                "value": 1.75,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "chart_number": {
+                "value": 12,
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "V-3009-V1",
+          "title": "Q345R cylinder, Do/δe = 100, L/Do = 1, at 20 °C",
+          "kind": "hand_calculation",
+          "source": "GB/T 150.3-2024 table 6-2 lists A = 0.00134 at Do/δe = 100 and L/Do = 1. Table 6-1 sends Q345R to figure 6-4; the 30 °C curve of table 6-4 has the points (1.00E-03, 133) and (1.50E-03, 182), read from the standard. On logarithmic scales B = 133·(A/0.001)^(ln(182/133)/ln 1.5) = 166.7926 MPa and [p] = B/100 = 1.667926 MPa.",
+          "inputs": {
+            "outside_diameter": {
+              "value": 2000,
+              "unit": "mm"
+            },
+            "effective_thickness": {
+              "value": 20,
+              "unit": "mm"
+            },
+            "design_length": {
+              "value": 2000,
+              "unit": "mm"
+            },
+            "material": "Q345R",
+            "design_temperature": {
+              "value": 20,
+              "unit": "degC"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "strain_factor": {
+                "value": 0.00134,
+                "rel_tol": 1e-06
+              },
+              "stress_factor": {
+                "value": 166.7925699,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "allowable_external_pressure": {
+                "value": 1.667925699,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "chart_number": {
+                "value": 4,
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-3206",
+      "name": "Stiffening ring for external pressure (GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Required moment of inertia of a stiffening ring on a cylinder under external pressure to GB/T 150.3-2024 clause 6.5.1: computes B from the pressure and the ring, reads A back from the B chart of the shell material without a chart, returns the required moment of inertia of the ring and shell section and the shell width that may be counted, and compares a given section.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "outside_diameter",
+          "description": "Outside diameter of the cylinder Do.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 50000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "effective_thickness",
+          "description": "Effective thickness of the cylinder δe: nominal thickness less the corrosion allowance and the negative thickness tolerance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{e}"
+        },
+        {
+          "name": "ring_spacing",
+          "description": "Ls: half the distance from the ring's centre line to the next line of support on one side plus half the distance on the other side, as clause 6.5.1 defines it. For equally spaced rings, the ring spacing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{s}"
+        },
+        {
+          "name": "ring_area",
+          "description": "Cross-sectional area of the ring alone As.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 10000000.0,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{s}"
+        },
+        {
+          "name": "design_pressure",
+          "description": "Design external pressure pc.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "material",
+          "description": "Material of the shell as GB/T 150.3-2024 table 6-1 names it: a plate grade (for example Q345R), a stainless unified numbering code (for example S30408), or a tube or forging grade with its product form (for example 20 (tube), 16Mn (forging)). The grades taken from ASME are written SA-516 Gr.70, SA-537 Cl.1 and SA-387 Gr.12 Cl.2. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "Q245R",
+            "Q345R",
+            "SA-516 Gr.70",
+            "SA-537 Cl.1",
+            "Q370R",
+            "Q420R",
+            "Q460R",
+            "18MnMoNbR",
+            "13MnNiMoR",
+            "15CrMoR",
+            "SA-387 Gr.12 Cl.2",
+            "14Cr1MoR",
+            "12Cr2Mo1R",
+            "12Cr1MoVR",
+            "12Cr2Mo1VR",
+            "16MnDR",
+            "15MnNiNbDR",
+            "Q420DR",
+            "Q460DR",
+            "13MnNiDR",
+            "09MnNiDR",
+            "11MnNiMoDR",
+            "08Ni3DR",
+            "07Ni5DR",
+            "06Ni7DR",
+            "06Ni9DR",
+            "Q400GMDR",
+            "Q490R",
+            "Q490DRL1",
+            "Q490DRL2",
+            "Q490RW",
+            "Q580R",
+            "Q580DR",
+            "Q690R",
+            "Q690DR",
+            "10 (tube)",
+            "20 (tube)",
+            "Q345D (tube)",
+            "Q345E (tube)",
+            "12CrMo (tube)",
+            "15CrMo (tube)",
+            "12Cr1MoV (tube)",
+            "12Cr2Mo (tube)",
+            "12Cr5Mo (tube)",
+            "12Cr5MoI (tube)",
+            "08Cr2AlMo (tube)",
+            "09CrCuSb (tube)",
+            "16MnD (tube)",
+            "09MnD (tube)",
+            "09MnNiD (tube)",
+            "08Ni3MoD (tube)",
+            "20 (forging)",
+            "16Mn (forging)",
+            "08Cr2AlMo (forging)",
+            "09CrCuSb (forging)",
+            "20MnMo (forging)",
+            "20MnMoNb (forging)",
+            "20MnNiMo (forging)",
+            "15NiCuMoNb (forging)",
+            "12CrMo (forging)",
+            "15CrMo (forging)",
+            "14Cr1Mo (forging)",
+            "12Cr2Mo1 (forging)",
+            "12Cr1MoV (forging)",
+            "12Cr2Mo1V (forging)",
+            "12Cr3Mo1V (forging)",
+            "12Cr5Mo (forging)",
+            "10Cr9Mo1VNbN (forging)",
+            "10Cr9MoW2VNbBN (forging)",
+            "16MnD (forging)",
+            "20MnMoD (forging)",
+            "08MnNiMoVD (forging)",
+            "10Ni3MoVD (forging)",
+            "09MnNiD (forging)",
+            "08Ni3D (forging)",
+            "06Ni9D (forging)",
+            "S11306",
+            "S11348",
+            "S11972",
+            "S21953",
+            "S22153",
+            "S22253",
+            "S22053",
+            "S22294",
+            "S23043",
+            "S25554",
+            "S25073",
+            "S27603",
+            "S30408",
+            "S30403",
+            "S30409",
+            "S30450",
+            "S30458",
+            "S30453",
+            "S30478",
+            "S30859",
+            "S30908",
+            "S31008",
+            "S31252",
+            "S31608",
+            "S31603",
+            "S31609",
+            "S31653",
+            "S31658",
+            "S31668",
+            "S31708",
+            "S31703",
+            "S31782",
+            "S32168",
+            "S32169",
+            "S34778",
+            "S34779",
+            "S35656",
+            "S39042",
+            "S41008"
+          ]
+        },
+        {
+          "name": "design_temperature",
+          "description": "Design temperature t. Below the lowest curve of a chart the lowest curve is used.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -270.0,
+            "hard_min_exclusive": false,
+            "hard_max": 650.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "combined_moment_of_inertia",
+          "description": "Moment of inertia Is of the ring together with the effective shell width, about their common neutral axis parallel to the cylinder axis, to compare with the required value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_s",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000000000000.0,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_{s}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_moment_of_inertia",
+          "description": "Required moment of inertia of the combined ring and shell section.",
+          "unit": "mm^4",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "inertia_ratio",
+          "description": "Required over provided moment of inertia; 1 or less is adequate.",
+          "unit": "1",
+          "symbol": "I/I_s",
+          "symbol_latex": "\\mathrm{I/I}_{s}"
+        },
+        {
+          "name": "effective_shell_width",
+          "description": "Shell width that counts with the ring, both sides together.",
+          "unit": "mm",
+          "symbol": "b_e",
+          "symbol_latex": "b_{e}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stress_factor",
+          "description": "External pressure stress factor of formula (6-7).",
+          "unit": "MPa",
+          "symbol": "B",
+          "symbol_latex": "B"
+        },
+        {
+          "name": "strain_factor",
+          "description": "External pressure strain factor read back from the B curve.",
+          "unit": "1",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "chart_number",
+          "description": "Number n of the B chart used, figure 6-n of the standard.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "chart_elastic_modulus",
+          "description": "Elastic modulus of the straight part of the B curve used.",
+          "unit": "MPa",
+          "symbol": "E",
+          "symbol_latex": "E"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "B = pc·Do/(δe + As/Ls)",
+          "latex": "B = \\frac{p_c D_o}{\\delta_e + A_s/L_s}"
+        },
+        {
+          "text": "A = value at B on the B chart that GB/T 150.3-2024 table 6-1 gives for the shell material and t (tables 6-3 to 6-14);   A = 3·B/(2·E) where B is below the curve;   A at the right end where B is above it",
+          "latex": "A = \\text{value at } B \\text{ on the chart that GB/T 150.3-2024 table 6-1 gives for the shell material and } t; \\quad A = \\frac{3B}{2E} \\ \\text{(below the curve)}; \\quad A = A_{end} \\ \\text{(above the curve)}"
+        },
+        {
+          "text": "I = Do²·Ls·(δe + As/Ls)·A/10.9;   required: Is ≥ I",
+          "latex": "I = \\frac{D_o^2 L_s \\left(\\delta_e + A_s/L_s\\right) A}{10.9}, \\quad I_s \\ge I"
+        },
+        {
+          "text": "b_e = 2 × 0.55·√(Do·δe), not more than Ls",
+          "latex": "b_e = \\min\\left(2 \\times 0.55\\sqrt{D_o \\delta_e},\\ L_s\\right)"
+        }
+      ],
+      "assumptions": [
+        "The B chart is that of the shell material, as the clause says; a ring of another material is not treated separately.",
+        "Between tabulated points the curves are straight lines on logarithmic scales, as the charts are drawn; between temperature curves, and between the yield strength curves of charts 6-6 and 6-7, B is interpolated linearly. Where a curve is flat, the smallest A that gives B is taken.",
+        "Below a curve, A follows the elastic line through its first tabulated point, so E is the modulus the chart is drawn with."
+      ],
+      "limitations": [
+        "Gives the required moment of inertia only. The combined moment of inertia of a chosen ring and the shell strip is an input (V-3201 computes it from the section).",
+        "The shell between rings is a separate check (V-3009 with the ring spacing as design length).",
+        "Ring arrangement, permitted gaps, intermittent welds and the width-to-thickness limits of the ring section (clauses 6.5.2 and 6.5.3) are not checked.",
+        "Materials of table 6-1 only, inside the temperature range the table gives; creep is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 6.5.1 and tables 6-1, 6-3 to 6-14",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: clause 6.5.1 with formulas (6-7) to (6-9) and the effective shell width, table 6-1 and the B curve tables as described for V-3009, including the misprints corrected there. No published worked example was available to compare a result with. The values are held in the calculation; the standard's text and tables are not reproduced here."
+        }
+      ],
+      "related": [
+        "mechanical/V-3009",
+        "mechanical/V-3201",
+        "mechanical/V-3013"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 1,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "stiffening ring",
+        "stiffener ring",
+        "required moment of inertia",
+        "external pressure",
+        "vacuum ring",
+        "GB/T 150.3",
+        "加强圈",
+        "外压加强圈",
+        "加强圈惯性矩",
+        "所需惯性矩",
+        "真空加强圈"
+      ],
+      "group": "vessel-external-pressure",
+      "slug": "v-3206-gb-stiffening-ring",
+      "guidance": "Use this to size a stiffening ring for external pressure to GB/T 150.3: it gives the moment of inertia the ring and shell section must have, with A read from the material's B chart for you. It is part of the hosted service.",
+      "updated": "2026-12-18T04:21:41+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "52eaf90cff4e60be",
+      "featured_case": "V-3206-V6",
+      "featured_cases": [
+        {
+          "id": "V-3206-V6",
+          "title": "B on a tabulated point of the Q345R curve",
+          "kind": "published",
+          "source": "B = 0.798 × 2000/(10 + 3000/1500) = 133 MPa. GB/T 150.3-2024 table 6-1 sends Q345R to figure 6-4, and the 30 °C curve of table 6-4 lists A = 1.00E-03 at B = 133 MPa, read from the standard. I = 2000² × 1500 × 12 × 0.001/10.9 = 6.6055e+06 mm⁴.",
+          "inputs": {
+            "outside_diameter": {
+              "value": 2000,
+              "unit": "mm"
+            },
+            "effective_thickness": {
+              "value": 10,
+              "unit": "mm"
+            },
+            "ring_spacing": {
+              "value": 1500,
+              "unit": "mm"
+            },
+            "ring_area": {
+              "value": 3000,
+              "unit": "mm^2"
+            },
+            "design_pressure": {
+              "value": 0.798,
+              "unit": "MPa"
+            },
+            "material": "Q345R",
+            "design_temperature": {
+              "value": 20,
+              "unit": "degC"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "stress_factor": {
+                "value": 133,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "strain_factor": {
+                "value": 0.001,
+                "rel_tol": 1e-06
+              },
+              "required_moment_of_inertia": {
+                "value": 6605504.587,
+                "unit": "mm^4",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        },
+        {
+          "id": "V-3206-V1",
+          "title": "Ring on a 2000 mm Q345R shell at 0.1 MPa",
+          "kind": "hand_calculation",
+          "source": "B = 0.1 × 2000/(10 + 2000/1500) = 17.6471 MPa. Table 6-1 sends Q345R to figure 6-4; on the 30 °C curve of table 6-4 between (1.00E-05, 1.38) and (1.00E-03, 133), read from the standard, A = 1E-05·(B/1.38)^(ln 100/ln(133/1.38)) = 0.000130537. I = 2000² × 1500 × 11.3333 × A/10.9 = 814361 mm⁴; shell width 2 × 0.55·√(2000 × 10) = 155.563 mm.",
+          "inputs": {
+            "outside_diameter": {
+              "value": 2000,
+              "unit": "mm"
+            },
+            "effective_thickness": {
+              "value": 10,
+              "unit": "mm"
+            },
+            "ring_spacing": {
+              "value": 1500,
+              "unit": "mm"
+            },
+            "ring_area": {
+              "value": 2000,
+              "unit": "mm^2"
+            },
+            "design_pressure": {
+              "value": 0.1,
+              "unit": "MPa"
+            },
+            "material": "Q345R",
+            "design_temperature": {
+              "value": 20,
+              "unit": "degC"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "stress_factor": {
+                "value": 17.64705882,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "strain_factor": {
+                "value": 0.0001305372422,
+                "rel_tol": 1e-06
+              },
+              "required_moment_of_inertia": {
+                "value": 814360.777,
+                "unit": "mm^4",
+                "rel_tol": 1e-06
+              },
+              "effective_shell_width": {
+                "value": 155.5634919,
+                "unit": "mm",
+                "rel_tol": 1e-06
               }
             }
           }
