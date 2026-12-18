@@ -1043,3 +1043,82 @@ def test_section_properties_from_plates_and_polygons_agree_with_closed_forms():
     )
     solid = _run("G-1209", shape="solid_circle", yield_strength="235 MPa", diameter="80 mm")
     assert solid["shape_factor"] == pytest.approx(16.0 / (3.0 * math.pi))
+
+
+def test_thin_walled_section_constants_agree_with_sectorial_integration():
+    def warping(nodes, thicknesses, pole):
+        """Warping constant of an unbranched thin-walled section about a pole, by sectorial coordinates."""
+        omega = [0.0]
+        for (x1, y1), (x2, y2) in zip(nodes, nodes[1:], strict=False):
+            omega.append(omega[-1] + (x1 - pole[0]) * (y2 - pole[1]) - (x2 - pole[0]) * (y1 - pole[1]))
+        area = first = second = 0.0
+        for i, t in enumerate(thicknesses):
+            length = math.dist(nodes[i], nodes[i + 1])
+            w1, w2 = omega[i], omega[i + 1]
+            area += t * length
+            first += t * length * (w1 + w2) / 2.0
+            second += t * length * (w1**2 + w1 * w2 + w2**2) / 3.0
+        return second - first**2 / area
+
+    h, b, tf, tw = 200.0, 75.0, 12.0, 8.0
+    b0, h0 = b - tw / 2.0, h - tf
+    dims = {"depth": f"{h} mm", "width": f"{b} mm", "flange_thickness": f"{tf} mm", "web_thickness": f"{tw} mm"}
+    # channel: the shear centre is the pole that makes the warping constant smallest
+    nodes = [(b0, h0 / 2.0), (0.0, h0 / 2.0), (0.0, -h0 / 2.0), (b0, -h0 / 2.0)]
+    f0, f1, f2 = (warping(nodes, [tf, tw, tf], (-e, 0.0)) for e in (0.0, 20.0, 40.0))
+    best = 20.0 * (3.0 * f0 - 4.0 * f1 + f2) / (2.0 * (f0 - 2.0 * f1 + f2))
+    channel = _run("G-1211", shape="channel", **dims)
+    assert channel["shear_centre_offset"] == pytest.approx(best)
+    assert channel["warping_constant"] == pytest.approx(warping(nodes, [tf, tw, tf], (-best, 0.0)))
+    same = _run(
+        "G-1204", shape="channel", depth=f"{h} mm", width=f"{b} mm", thickness=f"{tw} mm", flange_thickness=f"{tf} mm"
+    )
+    assert same["warping_constant"] == pytest.approx(channel["warping_constant"])
+    assert same["torsion_constant"] == pytest.approx(channel["torsion_constant"])
+    # Z section: the shear centre is at the centroid by point symmetry
+    nodes = [(-b0, h0 / 2.0), (0.0, h0 / 2.0), (0.0, -h0 / 2.0), (b0, -h0 / 2.0)]
+    z = _run("G-1211", shape="z_section", **dims)
+    assert z["warping_constant"] == pytest.approx(warping(nodes, [tf, tw, tf], (0.0, 0.0)))
+    # doubly symmetric I agrees with G-1201
+    i_dims = {"depth": "400 mm", "width": "200 mm", "flange_thickness": "16 mm", "web_thickness": "10 mm"}
+    assert _run("G-1211", shape="i_section", **i_dims)["warping_constant"] == pytest.approx(
+        _run("G-1201", depth="400 mm", flange_width="200 mm", flange_thickness="16 mm", web_thickness="10 mm")[
+            "warping_constant"
+        ]
+    )
+    # monosymmetry: the exact integral is close to the Kitipornchai-Trahair approximation and flips with the section
+    mono = {"depth": "400 mm", "web_thickness": "8 mm"}
+    top = {"top_flange_width": "250 mm", "top_flange_thickness": "16 mm"}
+    bottom = {"bottom_flange_width": "150 mm", "bottom_flange_thickness": "12 mm"}
+    flipped = {
+        "top_flange_width": "150 mm",
+        "top_flange_thickness": "12 mm",
+        "bottom_flange_width": "250 mm",
+        "bottom_flange_thickness": "16 mm",
+    }
+    up, down = _run("G-1213", **mono, **top, **bottom), _run("G-1213", **mono, **flipped)
+    assert up["monosymmetry_parameter"] > 0.0
+    assert up["monosymmetry_parameter"] == pytest.approx(up["approximate_parameter"], rel=0.03)
+    assert down["monosymmetry_parameter"] == pytest.approx(-up["monosymmetry_parameter"])
+    assert down["polar_radius_shear_centre"] == pytest.approx(up["polar_radius_shear_centre"])
+    # a tee gives the same shear centre distance and polar radius in G-1205 and G-1213
+    tee = _run("G-1205", shape="tee", depth="200 mm", width="200 mm", thickness="10 mm", flange_thickness="16 mm")
+    as_mono = _run(
+        "G-1213", depth="200 mm", top_flange_width="200 mm", top_flange_thickness="16 mm", web_thickness="10 mm"
+    )
+    assert as_mono["shear_centre_y0"] == pytest.approx(tee["shear_centre_y0"])
+    assert as_mono["polar_radius_shear_centre"] == pytest.approx(tee["polar_radius_shear_centre"])
+    # two angles back to back have twice the I_x of one angle
+    one = _run("G-1204", shape="angle", depth="100 mm", width="75 mm", thickness="8 mm")
+    pair = _run("G-1205", shape="double_angle", depth="100 mm", width="75 mm", thickness="8 mm", gap="10 mm")
+    assert pair["moment_of_inertia_x"] == pytest.approx(2.0 * one["moment_of_inertia_x"])
+    # Bredt for a thin circular tube equals 2·π·r³·t
+    r, t = 95.0, 10.0
+    half = f"{math.pi * r} mm"
+    tube = _run(
+        "G-1210",
+        section_type="closed",
+        walls=[{"length": half, "thickness": f"{t} mm"}] * 2,
+        enclosed_area=f"{math.pi * r**2} mm**2",
+    )
+    assert tube["torsion_constant"] == pytest.approx(2.0 * math.pi * r**3 * t)

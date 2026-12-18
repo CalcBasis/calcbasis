@@ -1,0 +1,244 @@
+calculation: mechanical/G-1210
+cases:
+- id: G-1210-V1
+  title: 'Open I section: two 200 x 12 flanges and a 288 x 8 web, 2 kN·m'
+  kind: hand_calculation
+  source: I_t = (2 x 200 x 12³ + 288 x 8³)/3 = 279,552 mm⁴. τ_max = 2e6 x 12/279,552 = 85.85 MPa in the flanges.
+    Twist = 2e6/(77,000 x 279,552) = 9.291e-5 rad/mm = 5.324°/m.
+  inputs:
+    section_type: open
+    walls:
+    - length: 200 mm
+      thickness: 12 mm
+    - length: 200 mm
+      thickness: 12 mm
+    - length: 288 mm
+      thickness: 8 mm
+    torque:
+      value: 2
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      torsional_modulus:
+        value: 23296.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 279552
+        unit: mm**4
+        rel_tol: 1.0e-09
+      max_shear_stress:
+        value: 85.85
+        unit: MPa
+        rel_tol: 0.001
+      twist_rate:
+        value: 5.324
+        unit: deg/m
+        rel_tol: 0.001
+- id: G-1210-V2
+  title: Square box 200 x 200 x 10, 50 kN·m
+  kind: hand_calculation
+  source: 'Centre line 190 x 190 mm: A_m = 36,100 mm². I_t = 4 x 36,100²/(760/10) = 68.59e6 mm⁴. τ = 50e6/(2 x 36,100
+    x 10) = 69.25 MPa.'
+  inputs:
+    section_type: closed
+    walls:
+    - length: 190 mm
+      thickness: 10 mm
+    - length: 190 mm
+      thickness: 10 mm
+    - length: 190 mm
+      thickness: 10 mm
+    - length: 190 mm
+      thickness: 10 mm
+    enclosed_area:
+      value: 36100
+      unit: mm**2
+    torque:
+      value: 50
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      torsional_modulus:
+        value: 722000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      twist_rate:
+        value: 0.542427
+        unit: deg/m
+        rel_tol: 1.0e-05
+      perimeter:
+        value: 760.0
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 68590000.0
+        unit: mm**4
+        rel_tol: 1.0e-09
+      max_shear_stress:
+        value: 69.25
+        unit: MPa
+        rel_tol: 0.001
+- id: G-1210-V3
+  title: Box girder with 10 mm flanges and 6 mm webs
+  kind: hand_calculation
+  source: 'Centre line 190 wide x 290 deep: A_m = 55,100 mm². Σ(l/t) = 2 x 190/10 + 2 x 290/6 = 134.67. I_t = 4
+    x 55,100²/134.67 = 9.0179e+07 mm⁴. The largest stress is in the 6 mm webs: W_t = 2 x 55,100 x 6 = 661,200 mm³.'
+  inputs:
+    section_type: closed
+    walls:
+    - length: 190 mm
+      thickness: 10 mm
+    - length: 290 mm
+      thickness: 6 mm
+    - length: 190 mm
+      thickness: 10 mm
+    - length: 290 mm
+      thickness: 6 mm
+    enclosed_area:
+      value: 55100
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      perimeter:
+        value: 960.0
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 90179000.0
+        unit: mm**4
+        rel_tol: 0.0001
+      torsional_modulus:
+        value: 661200
+        unit: mm**3
+        rel_tol: 1.0e-09
+- id: G-1210-V4
+  title: Solid flat bar 100 x 50
+  kind: published
+  source: 'Timoshenko & Goodier tabulate I_t = 0.229·b·t³ for b/t = 2: 0.229 x 100 x 50³ = 2.863e6 mm⁴. The formula
+    gives 0.2289.'
+  inputs:
+    section_type: open
+    walls:
+    - length: 100 mm
+      thickness: 50 mm
+    rectangle_model: thick
+  expect:
+    no_warnings: true
+    results:
+      torsional_modulus:
+        value: 57220.1
+        unit: mm**3
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 2863000.0
+        unit: mm**4
+        rel_tol: 0.002
+- id: G-1210-V5
+  title: Circular tube 200 x 10 as a closed cell
+  kind: hand_calculation
+  source: 'Mean radius 95 mm: A_m = π x 95² = 28,353 mm², perimeter 596.9 mm. I_t = 4·A_m²·t/perimeter = 2π·r³·t
+    = 2π x 857,375 x 10 = 53.87e6 mm⁴.'
+  inputs:
+    section_type: closed
+    walls:
+    - length: 298.4513 mm
+      thickness: 10 mm
+    - length: 298.4513 mm
+      thickness: 10 mm
+    enclosed_area:
+      value: 28352.87
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      torsional_modulus:
+        value: 567057.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      perimeter:
+        value: 596.903
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 53870000.0
+        unit: mm**4
+        rel_tol: 0.001
+- id: G-1210-B1
+  title: Square bar 50 x 50 with the thick-rectangle formula
+  kind: published
+  source: 'The exact coefficient for a square is 0.1406: I_t = 0.1406 x 50⁴ = 878,750 mm⁴. The formula gives 0.1408.'
+  inputs:
+    section_type: open
+    walls:
+    - length: 50 mm
+      thickness: 50 mm
+    rectangle_model: thick
+  expect:
+    no_warnings: true
+    results:
+      torsional_modulus:
+        value: 17604.2
+        unit: mm**3
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 878750
+        unit: mm**4
+        rel_tol: 0.003
+- id: G-1210-B2
+  title: Stocky plate treated as thin
+  kind: boundary
+  source: A 40 x 12 plate has t > b/4, so b·t³/3 = 23,040 mm⁴ is flagged as an overestimate.
+  inputs:
+    section_type: open
+    walls:
+    - length: 40 mm
+      thickness: 12 mm
+  expect:
+    warnings:
+    - thick_wall
+    results:
+      torsional_modulus:
+        value: 1920.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 23040
+        unit: mm**4
+        rel_tol: 1.0e-09
+- id: G-1210-R1
+  title: Closed section without the enclosed area
+  kind: reject
+  inputs:
+    section_type: closed
+    walls:
+    - length: 190 mm
+      thickness: 10 mm
+    - length: 190 mm
+      thickness: 10 mm
+    - length: 190 mm
+      thickness: 10 mm
+    - length: 190 mm
+      thickness: 10 mm
+  expect_error: missing_input
+- id: G-1210-R2
+  title: Enclosed area larger than the perimeter allows
+  kind: reject
+  inputs:
+    section_type: closed
+    walls:
+    - length: 190 mm
+      thickness: 10 mm
+    - length: 190 mm
+      thickness: 10 mm
+    - length: 190 mm
+      thickness: 10 mm
+    - length: 190 mm
+      thickness: 10 mm
+    enclosed_area:
+      value: 50000
+      unit: mm**2
+  expect_error: invalid_value

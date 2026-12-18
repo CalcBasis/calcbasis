@@ -1,0 +1,190 @@
+calculation: mechanical/G-1211
+cases:
+- id: G-1211-V1
+  title: Welded I section 400 x 200 x 16 x 10
+  kind: hand_calculation
+  source: h_0 = 384 mm. I_w = 16 x 200³ x 384²/24 = 7.864e11 mm⁶. I_t = (2 x 200 x 16³ + 384 x 10³)/3 = 674,133
+    mm⁴. a = √(2.6 x 7.864e11/674,133) = 1742 mm.
+  inputs:
+    shape: i_section
+    depth: 400 mm
+    width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      flange_distance:
+        value: 384.0
+        unit: mm
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 786432000000.0
+        unit: mm**6
+        rel_tol: 1.0e-09
+      torsion_constant:
+        value: 674133
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_bending_constant:
+        value: 1742
+        unit: mm
+        rel_tol: 0.001
+- id: G-1211-V2
+  title: 'Singly symmetric I: 250 x 16 top flange, 150 x 12 bottom flange, 400 deep'
+  kind: hand_calculation
+  source: h_0 = 400 - 8 - 6 = 386 mm. I_1 = 16 x 250³/12 = 20.833e6; I_2 = 12 x 150³/12 = 3.375e6 mm⁴. I_w = 386²
+    x 20.833e6 x 3.375e6/24.208e6 = 4.328e11 mm⁶. Shear centre 386 x 3.375/24.208 = 53.81 mm below the top flange
+    centre line.
+  inputs:
+    shape: mono_i_section
+    depth: 400 mm
+    width: 250 mm
+    flange_thickness: 16 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 150 mm
+    bottom_flange_thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 493611.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_bending_constant:
+        value: 1509.79
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_distance:
+        value: 386.0
+        unit: mm
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 432800000000.0
+        unit: mm**6
+        rel_tol: 0.001
+      shear_centre_offset:
+        value: 53.81
+        unit: mm
+        rel_tol: 0.001
+- id: G-1211-V3
+  title: Channel 200 x 75 with 8 mm web and 12 mm flanges
+  kind: hand_calculation
+  source: b_0 = 71, h_0 = 188 mm. I_w = 12 x 71³ x 188²/12 x (3 x 71 x 12 + 2 x 188 x 8)/(6 x 71 x 12 + 188 x 8)
+    = 1.2650e10 x 5564/6616 = 1.064e+10 mm⁶. Checked by numerical integration of the sectorial coordinate in the
+    unit tests.
+  inputs:
+    shape: channel
+    depth: 200 mm
+    width: 75 mm
+    flange_thickness: 12 mm
+    web_thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 113877.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_bending_constant:
+        value: 492.844
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_distance:
+        value: 188.0
+        unit: mm
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 10639000000.0
+        unit: mm**6
+        rel_tol: 0.0001
+      shear_centre_offset:
+        value: 27.43
+        unit: mm
+        rel_tol: 0.001
+- id: G-1211-V4
+  title: Z section 200 x 75 with 8 mm web and 12 mm flanges
+  kind: hand_calculation
+  source: b_0 = 71, h_0 = 188 mm. I_w = 12 x 71³ x 188²/12 x (71 x 12 + 2 x 188 x 8)/(2 x 71 x 12 + 188 x 8) = 1.2650e10
+    x 3860/3208 = 1.522e+10 mm⁶. Checked by numerical integration of the sectorial coordinate in the unit tests.
+  inputs:
+    shape: z_section
+    depth: 200 mm
+    width: 75 mm
+    flange_thickness: 12 mm
+    web_thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 113877.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_bending_constant:
+        value: 589.508
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_distance:
+        value: 188.0
+        unit: mm
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 15221000000.0
+        unit: mm**6
+        rel_tol: 0.0001
+- id: G-1211-B1
+  title: Singly symmetric formula with equal flanges
+  kind: boundary
+  source: 'With I_1 = I_2 the result equals the doubly symmetric value of V1 (web thickness does not enter): I_w
+    = 7.864e11 mm⁶, shear centre at mid-depth, 192 mm.'
+  inputs:
+    shape: mono_i_section
+    depth: 400 mm
+    width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 16 mm
+  expect:
+    no_warnings: true
+    results:
+      torsion_constant:
+        value: 674133.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_bending_constant:
+        value: 1741.58
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_distance:
+        value: 384.0
+        unit: mm
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 786432000000.0
+        unit: mm**6
+        rel_tol: 1.0e-09
+      shear_centre_offset:
+        value: 192
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-1211-R1
+  title: Singly symmetric I without the bottom flange
+  kind: reject
+  inputs:
+    shape: mono_i_section
+    depth: 400 mm
+    width: 250 mm
+    flange_thickness: 16 mm
+    web_thickness: 8 mm
+  expect_error: missing_input
+- id: G-1211-R2
+  title: Flanges thicker than half the depth
+  kind: reject
+  inputs:
+    shape: i_section
+    depth: 100 mm
+    width: 200 mm
+    flange_thickness: 50 mm
+    web_thickness: 10 mm
+  expect_error: out_of_scope

@@ -51,6 +51,9 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "W_x,stem": r"W_{x,stem}",
+    "W_x,fl": r"W_{x,fl}",
+    "β_x,approx": r"\beta_{x,approx}",
     "W_x,top": r"W_{x,top}",
     "W_x,bot": r"W_{x,bot}",
     "M_pl,x": r"M_{pl,x}",
@@ -1767,6 +1770,84 @@ STEEL = {
             r"I_{1,2} = \frac{I_x + I_y}{2} \pm \sqrt{\left(\frac{I_x - I_y}{2}\right)^2 + I_{xy}^2}",
             r"\tan 2\alpha = -\frac{2 I_{xy}}{I_x - I_y}",
             r"i_2 = \sqrt{\frac{I_2}{A}}",
+        ],
+    },
+    "mechanical/G-1204": {
+        "group": "steel-sections",
+        "slug": "g-1204-channel-angle-properties",
+        "featured_case": "G-1204-V1",
+        "guidance": (
+            "Use this for the properties of a channel or an angle made of flat plates: a welded or cold-formed shape, or a quick check of a rolled one. Besides the usual area and second moments it gives what buckling checks need and tables often leave out: the principal axes and least radius of gyration of an angle, the shear centre, and the polar radius about the shear centre. Rolled shapes have root fillets, so their tabulated values are a few percent higher."
+        ),
+        "formulas_latex": [
+            r"I_x = \sum \left[\frac{b_i h_i^3}{12} + A_i (y_i - y_c)^2\right]",
+            r"I_{1,2} = \frac{I_x + I_y}{2} \pm \sqrt{\left(\frac{I_x - I_y}{2}\right)^2 + I_{xy}^2}",
+            r"e = \frac{3 b_0^2 t_f}{6 b_0 t_f + h_0 t_w}",
+            r"r_0^2 = x_0^2 + y_0^2 + \frac{I_x + I_y}{A}",
+            r"I_t = \sum  \frac{b_i t_i^3}{3}",
+            r"I_w = \frac{t_f b_0^3 h_0^2}{12}\cdot \frac{3 b_0 t_f + 2 h_0 t_w}{6 b_0 t_f + h_0 t_w}",
+        ],
+    },
+    "mechanical/G-1205": {
+        "group": "steel-sections",
+        "slug": "g-1205-tee-double-angle-properties",
+        "featured_case": "G-1205-V1",
+        "guidance": (
+            "Use this for a tee or for two angles back to back acting as one member, as in truss chords and bracing. Depth is always the direction of the stem or of the legs that are back to back. The outputs include r_0 and H, which the flexural-torsional buckling check of these singly symmetric sections needs (G-2102). For angles joined only at intervals, also check the modified slenderness in G-2104."
+        ),
+        "formulas_latex": [
+            r"y_c = \frac{\sum  A_i y_i}{\sum  A_i}",
+            r"I_x = \sum \left[\frac{b_i h_i^3}{12} + A_i (y_i - y_c)^2\right]",
+            r"y_0 = y_c - \frac{t_f}{2}",
+            r"r_0^2 = y_0^2 + \frac{I_x + I_y}{A}",
+            r"H = 1 - \frac{y_0^2}{r_0^2}",
+            r"I_t = \sum  \frac{b_i t_i^3}{3}",
+        ],
+    },
+    "mechanical/G-1210": {
+        "group": "steel-sections",
+        "slug": "g-1210-torsion-constant",
+        "featured_case": "G-1210-V1",
+        "guidance": (
+            "Use this for the St Venant torsion constant of any section made of thin walls. For an open section list every plate with its length and thickness. For a box or a tube choose closed, list the walls around the cell with centre-line lengths, and give the area the centre line encloses. A closed section is typically hundreds of times stiffer in torsion than an open one of the same size. Add a torque to get the largest shear stress and the twist per metre."
+        ),
+        "formulas_latex": [
+            r"I_t = \sum  \frac{b_i t_i^3}{3}",
+            r"I_t = \frac{4 A_m^2}{\sum  l_i / t_i}",
+            r"\tau_{max} = \frac{T\, t_{max}}{I_t}",
+            r"\tau_{max} = \frac{T}{2 A_m t_{min}}",
+            r"\theta' = \frac{T}{G I_t}",
+        ],
+    },
+    "mechanical/G-1211": {
+        "group": "steel-sections",
+        "slug": "g-1211-warping-constant",
+        "featured_case": "G-1211-V1",
+        "guidance": (
+            "Use this for the warping constant needed by lateral-torsional buckling, torsional buckling and warping torsion calculations, for the four shapes where it matters: I sections with equal or unequal flanges, channels and Z sections. Dimensions are overall; the formulas work on the plate centre lines. The torsion bending constant a tells how far a warping restraint is felt along the member."
+        ),
+        "formulas_latex": [
+            r"I_w = \frac{t_f b^3 h_0^2}{24}",
+            r"I_w = \frac{h_0^2 I_1 I_2}{I_1 + I_2}",
+            r"I_w = \frac{t_f b_0^3 h_0^2}{12}\cdot \frac{3 b_0 t_f + 2 h_0 t_w}{6 b_0 t_f + h_0 t_w}",
+            r"I_w = \frac{t_f b_0^3 h_0^2}{12}\cdot \frac{b_0 t_f + 2 h_0 t_w}{2 b_0 t_f + h_0 t_w}",
+            r"a = \sqrt{\frac{E I_w}{G I_t}}",
+        ],
+    },
+    "mechanical/G-1213": {
+        "group": "steel-sections",
+        "slug": "g-1213-monosymmetry-parameter",
+        "featured_case": "G-1213-V1",
+        "guidance": (
+            "Use this for I sections with unequal flanges and for tees, whose lateral-torsional buckling moment depends on which flange is in compression. The monosymmetry parameter is positive when the top flange is the larger one; check the sign convention of the critical-moment formula you put it into. The shear centre offset, r_0 and H are the inputs of flexural-torsional column buckling."
+        ),
+        "formulas_latex": [
+            r"\beta_x = \frac{1}{I_x}\int_A y\,(x^2 + y^2)\,dA - 2 y_0",
+            r"\rho = \frac{I_1}{I_1 + I_2}",
+            r"r_0^2 = y_0^2 + \frac{I_x + I_y}{A}",
+            r"H = 1 - \frac{y_0^2}{r_0^2}",
+            r"I_w = \frac{h_0^2 I_1 I_2}{I_1 + I_2}",
+            r"\beta_x \approx 0.9\, h_0 (2\rho - 1)\left[1 - \left(\frac{I_y}{I_x}\right)^2\right]",
         ],
     },
 }

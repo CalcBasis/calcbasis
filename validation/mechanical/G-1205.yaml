@@ -1,0 +1,371 @@
+calculation: mechanical/G-1205
+cases:
+- id: G-1205-V1
+  title: Tee 150 deep with a 200 x 12 flange and an 8 mm stem
+  kind: hand_calculation
+  source: A = 200 x 12 + 138 x 8 = 3504 mm². y_c = (2400 x 6 + 1104 x 81)/3504 = 29.63 mm from the flange face.
+    I_x = 200 x 12³/12 + 2400 x 23.63² + 8 x 138³/12 + 1104 x 51.37² = 6.034e6 mm⁴. I_y = (12 x 200³ + 138 x 8³)/12
+    = 8.006e6 mm⁴. y_0 = 29.63 - 6 = 23.63 mm; r_0² = 23.63² + (6.034e6 + 8.006e6)/3504 = 4565 mm², r_0 = 67.57
+    mm; H = 1 - 558.4/4565 = 0.878.
+  inputs:
+    shape: tee
+    depth: 150 mm
+    width: 200 mm
+    thickness: 8 mm
+    flange_thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      mass_per_length:
+        value: 27.5064
+        unit: kg/m
+        rel_tol: 1.0e-05
+      elastic_modulus_x_stem:
+        value: 50131.1
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_x_flange:
+        value: 203653.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_y:
+        value: 80058.9
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 41.4983
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 47.7994
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y0:
+        value: 23.6301
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 139776.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      area:
+        value: 3504
+        unit: mm**2
+        rel_tol: 1.0e-09
+      centroid_y:
+        value: 29.63
+        unit: mm
+        rel_tol: 0.001
+      moment_of_inertia_x:
+        value: 6034000.0
+        unit: mm**4
+        rel_tol: 0.001
+      moment_of_inertia_y:
+        value: 8006000.0
+        unit: mm**4
+        rel_tol: 0.001
+      polar_radius_shear_centre:
+        value: 67.57
+        unit: mm
+        rel_tol: 0.001
+      flexural_constant:
+        value: 0.878
+        unit: '1'
+        rel_tol: 0.001
+- id: G-1205-V2
+  title: Two angles 100 x 75 x 8, long legs back to back, 10 mm gap
+  kind: hand_calculation
+  source: 'One angle (G-1204-V2): A = 1336 mm², I_x = 1.3487e6, I_y = 0.6561e6 mm⁴, centroid 19.04 mm from the back.
+    I_x = 2 x 1.3487e6 = 2.697e6 mm⁴. I_y = 2 x (0.6561e6 + 1336 x (5 + 19.04)²) = 2.857e6 mm⁴.'
+  inputs:
+    shape: double_angle
+    depth: 100 mm
+    width: 75 mm
+    thickness: 8 mm
+    gap: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      mass_per_length:
+        value: 20.9752
+        unit: kg/m
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 31.5449
+        unit: mm
+        rel_tol: 1.0e-05
+      elastic_modulus_x_stem:
+        value: 39403.1
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_x_flange:
+        value: 85508.1
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_y:
+        value: 35713.5
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 31.7724
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 32.6997
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y0:
+        value: 27.5449
+        unit: mm
+        rel_tol: 1.0e-05
+      polar_radius_shear_centre:
+        value: 53.268
+        unit: mm
+        rel_tol: 1.0e-05
+      flexural_constant:
+        value: 0.732607
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 57002.7
+        unit: mm**4
+        rel_tol: 1.0e-05
+      area:
+        value: 2672
+        unit: mm**2
+        rel_tol: 1.0e-09
+      moment_of_inertia_x:
+        value: 2697000.0
+        unit: mm**4
+        rel_tol: 0.001
+      moment_of_inertia_y:
+        value: 2857000.0
+        unit: mm**4
+        rel_tol: 0.001
+- id: G-1205-V3
+  title: Two angles 100 x 100 x 10 in contact
+  kind: hand_calculation
+  source: 'One angle: A = 1900 mm², I = 1.800e6 mm⁴, centroid at 28.68 mm. I_x = 3.600e6 mm⁴; I_y = 2 x (1.800e6
+    + 1900 x 28.68²) = 6.726e6 mm⁴; i_y = √(6.726e6/3800) = 42.07 mm.'
+  inputs:
+    shape: double_angle
+    depth: 100 mm
+    width: 100 mm
+    thickness: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 3800.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mass_per_length:
+        value: 29.83
+        unit: kg/m
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 28.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      elastic_modulus_x_stem:
+        value: 50480.9
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_x_flange:
+        value: 125508.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_y:
+        value: 67266.7
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 30.7797
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y0:
+        value: 23.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      polar_radius_shear_centre:
+        value: 57.2583
+        unit: mm
+        rel_tol: 1.0e-05
+      flexural_constant:
+        value: 0.828903
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 126667.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 3600000.0
+        unit: mm**4
+        rel_tol: 0.001
+      moment_of_inertia_y:
+        value: 6726000.0
+        unit: mm**4
+        rel_tol: 0.001
+      radius_of_gyration_y:
+        value: 42.07
+        unit: mm
+        rel_tol: 0.001
+- id: G-1205-V4
+  title: Tee 200 deep with a 200 x 16 flange and a 10 mm stem
+  kind: hand_calculation
+  source: A = 3200 + 1840 = 5040 mm². y_c = (3200 x 8 + 1840 x 108)/5040 = 44.51 mm. I_t = (200 x 16³ + 192 x 10³)/3
+    = 337,067 mm⁴. W at the stem tip = I_x/(200 - 44.51).
+  inputs:
+    shape: tee
+    depth: 200 mm
+    width: 200 mm
+    thickness: 10 mm
+    flange_thickness: 16 mm
+  expect:
+    no_warnings: true
+    results:
+      mass_per_length:
+        value: 39.564
+        unit: kg/m
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 16942100.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 10682000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      elastic_modulus_x_stem:
+        value: 108958.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_x_flange:
+        value: 380653.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_y:
+        value: 106820.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 57.9786
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 46.0374
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y0:
+        value: 36.5079
+        unit: mm
+        rel_tol: 1.0e-05
+      polar_radius_shear_centre:
+        value: 82.5457
+        unit: mm
+        rel_tol: 1.0e-05
+      flexural_constant:
+        value: 0.804392
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 5040
+        unit: mm**2
+        rel_tol: 1.0e-09
+      centroid_y:
+        value: 44.51
+        unit: mm
+        rel_tol: 0.001
+      torsion_constant:
+        value: 337067
+        unit: mm**4
+        rel_tol: 1.0e-05
+- id: G-1205-B1
+  title: Double angle with the gap given as zero
+  kind: boundary
+  source: 'Same as the default (angles in contact): identical to V3, I_y = 6.726e6 mm⁴.'
+  inputs:
+    shape: double_angle
+    depth: 100 mm
+    width: 100 mm
+    thickness: 10 mm
+    gap: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 3800.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mass_per_length:
+        value: 29.83
+        unit: kg/m
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 28.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 3600090.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      elastic_modulus_x_stem:
+        value: 50480.9
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_x_flange:
+        value: 125508.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_y:
+        value: 67266.7
+        unit: mm**3
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 30.7797
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 42.0735
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y0:
+        value: 23.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      polar_radius_shear_centre:
+        value: 57.2583
+        unit: mm
+        rel_tol: 1.0e-05
+      flexural_constant:
+        value: 0.828903
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 126667.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 6726000.0
+        unit: mm**4
+        rel_tol: 0.001
+- id: G-1205-R1
+  title: Tee without a flange thickness
+  kind: reject
+  inputs:
+    shape: tee
+    depth: 150 mm
+    width: 200 mm
+    thickness: 8 mm
+  expect_error: missing_input
+- id: G-1205-R2
+  title: Stem thicker than the flange is wide
+  kind: reject
+  inputs:
+    shape: tee
+    depth: 150 mm
+    width: 20 mm
+    thickness: 25 mm
+    flange_thickness: 12 mm
+  expect_error: out_of_scope
