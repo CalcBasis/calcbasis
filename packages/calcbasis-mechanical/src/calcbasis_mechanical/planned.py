@@ -747,6 +747,18 @@ _PLANNED = (
         keywords=('flat head large opening', 'flat cover central opening', 'integral flat head with opening', 'annular flat cover', 'GB/T 150.3', '平盖大开孔', '平盖中心开孔', '带开孔平盖', '平盖开孔补强', '环形平盖'),
         related=('mechanical/V-2308', 'mechanical/V-5001', 'mechanical/V-5002', 'mechanical/V-4012'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-2506',
+        name='Half-pipe jacket: thickness and allowable jacket pressure (GB/T 150.3 annex G)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Required thickness of a half-pipe (limpet coil) jacket and the largest jacket pressure the inner shell allows under it, to GB/T 150.3-2024 annex G.6, with the jacket factor taken from the standard's coefficient table for DN50, DN80 and DN100 half pipes."
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex G clause G.6 (half-pipe jackets) and table G.4',),
+        keywords=('half-pipe jacket', 'half pipe coil', 'limpet coil', 'jacket maximum pressure', 'GB/T 150.3 annex G', '半管夹套', '半圆管夹套', '半管夹套最大允许压力', '外盘管', '夹套容器'),
+        related=('mechanical/V-2508',),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

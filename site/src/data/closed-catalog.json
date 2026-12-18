@@ -3361,7 +3361,7 @@
           "description": "Tensile stress at the largest bolt force.",
           "unit": "MPa",
           "symbol": "σ_z",
-          "symbol_latex": "\\sigma_{z}"
+          "symbol_latex": "\\sigma_z"
         },
         {
           "name": "working_equivalent_stress",
@@ -16398,6 +16398,344 @@
       ]
     },
     {
+      "id": "mechanical/V-2506",
+      "name": "Half-pipe jacket: thickness and allowable jacket pressure (GB/T 150.3 annex G)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Required thickness of a half-pipe (limpet coil) jacket and the largest jacket pressure the inner shell allows under it, to GB/T 150.3-2024 annex G.6, with the jacket factor taken from the standard's coefficient table for DN50, DN80 and DN100 half pipes.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_size",
+          "description": "Nominal size of the pipe the half pipe is made from. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "DN50",
+            "DN80",
+            "DN100"
+          ]
+        },
+        {
+          "name": "inner_diameter",
+          "description": "Inside diameter of the inner vessel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{i}"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Thickness of the inner shell under the jacket. The standard reads the table by shell thickness without saying nominal or effective; the effective (corroded) thickness is the cautious choice and is also what the axial stress uses.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{e}"
+        },
+        {
+          "name": "inner_design_pressure",
+          "description": "Design pressure of the inner vessel, gauge; negative for vacuum, 0 when unpressurised. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": -0.1,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{1}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress of the inner shell material at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "jacket_pressure",
+          "description": "Design pressure of the jacket.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{2}"
+        },
+        {
+          "name": "half_pipe_radius",
+          "description": "Inside radius of the half pipe.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_j",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_j"
+        },
+        {
+          "name": "jacket_allowable_stress",
+          "description": "Allowable stress of the half-pipe material at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_j^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_j^t"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Weld joint efficiency of the half pipe; for seamless pipe that of its girth welds. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "maximum_jacket_pressure",
+          "description": "Largest jacket pressure the inner shell allows.",
+          "unit": "MPa",
+          "symbol": "P_2max",
+          "symbol_latex": "P_{2max}"
+        },
+        {
+          "name": "pressure_ratio",
+          "description": "Jacket pressure over the allowable; 1 or less passes.",
+          "unit": "1",
+          "symbol": "P_2/P_2max",
+          "symbol_latex": "P_2 / P_{2max}"
+        },
+        {
+          "name": "jacket_required_thickness",
+          "description": "Required thickness of the half pipe, without allowances.",
+          "unit": "mm",
+          "symbol": "t_rj",
+          "symbol_latex": "t_{rj}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "jacket_factor",
+          "description": "Half-pipe jacket factor.",
+          "unit": "1",
+          "symbol": "K_j",
+          "symbol_latex": "K_j"
+        },
+        {
+          "name": "stress_limit",
+          "description": "Bending stress the jacket may cause in the shell.",
+          "unit": "MPa",
+          "symbol": "F_j",
+          "symbol_latex": "F_j"
+        },
+        {
+          "name": "axial_stress",
+          "description": "Axial stress of the inner shell from its own pressure.",
+          "unit": "MPa",
+          "symbol": "σ_z",
+          "symbol_latex": "\\sigma_z"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_z = P_1·D_i/(4·t_e)",
+          "latex": "\\sigma_z = \\frac{P_1 D_i}{4 t_e}"
+        },
+        {
+          "text": "F_j = min(1.5·[σ]^t − σ_z, 1.5·[σ]^t)",
+          "latex": "F_j = \\min\\left(1.5[\\sigma]^t - \\sigma_z,\\ 1.5[\\sigma]^t\\right)"
+        },
+        {
+          "text": "K_j = C_1 + C_2·D_i^0.5 + C_3·D_i + … + C_10·D_i^4.5   (coefficients by nominal size and shell thickness)",
+          "latex": "K_j = C_1 + C_2 D_i^{0.5} + C_3 D_i + \\dots + C_{10} D_i^{4.5} \\quad \\text{(coefficients by nominal size and shell thickness)}"
+        },
+        {
+          "text": "P_2max = F_j/K_j;   P_2 ≤ P_2max",
+          "latex": "P_{2max} = \\frac{F_j}{K_j}; \\quad P_2 \\le P_{2max}"
+        },
+        {
+          "text": "t_rj = P_2·r_j/(φ·[σ]_j^t − 0.5·P_2),   for P_2 ≤ 0.4·φ·[σ]_j^t",
+          "latex": "t_{rj} = \\frac{P_2 r_j}{\\varphi[\\sigma]_j^t - 0.5 P_2}, \\quad P_2 \\le 0.4\\,\\varphi[\\sigma]_j^t"
+        }
+      ],
+      "assumptions": [
+        "Only pressure acts axially on the inner shell; other axial loads would add to the axial stress.",
+        "The inner vessel itself is designed as if it had no jacket, as the annex prescribes."
+      ],
+      "limitations": [
+        "Half pipes of DN50, DN80 and DN100 with a semicircular section; inside diameter 760 to 4320 mm and shell thickness 5 to 50 mm.",
+        "Materials with a yield-to-tensile ratio of at most 0.625 and no pressure cycling; not checked here.",
+        "The fillet welds of the half pipe and thermal stress from a large temperature difference between jacket and vessel are not checked here.",
+        "Thicknesses are without corrosion and forming allowances."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex G clause G.6 (half-pipe jackets) and table G.4",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: clauses G.6.1 to G.6.4 with formulas (G.1) and (G.5) to (G.9), and the coefficients of table G.4 for half pipes of DN50, DN80 and DN100. The table's values are not reproduced in this description. The standard does not print a diameter range for the polynomials; evaluated, they run smoothly only between about 760 and 4320 mm inside diameter and turn over or go negative outside, so this calculation refuses diameters outside that span, which is our limit, not the standard's. Between two tabulated shell thicknesses the factor is interpolated linearly, as the table allows; there is no extrapolation. The verification cases are separate arithmetic on the formulas with the factor evaluated independently; no published worked example was found to compare with. ASME VIII-1 appendix EE, which has a comparable method, was not read and is not covered."
+        }
+      ],
+      "related": [
+        "mechanical/V-2508"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "half-pipe jacket",
+        "half pipe coil",
+        "limpet coil",
+        "jacket maximum pressure",
+        "GB/T 150.3 annex G",
+        "半管夹套",
+        "半圆管夹套",
+        "半管夹套最大允许压力",
+        "外盘管",
+        "夹套容器"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2506-gb-half-pipe-jacket",
+      "guidance": "Use this for a vessel with a half-pipe (limpet coil) jacket designed to GB/T 150.3 annex G: it gives the largest jacket pressure the inner shell allows under the half pipe and the required thickness of the half pipe itself. It is part of the hosted service.",
+      "updated": "2026-12-18T13:21:07+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "f4e3f7820e0aeb17",
+      "featured_case": "V-2506-V1",
+      "featured_cases": [
+        {
+          "id": "V-2506-V1",
+          "title": "DN80 half pipe on a 2000 mm vessel with a 13 mm shell",
+          "kind": "hand_calculation",
+          "source": "Axial stress 0.6 x 2000/(4 x 13) = 23.0769 MPa; F_j = 1.5 x 137 - 23.0769 = 182.4231 MPa. The polynomial of the table for DN80 and 13 mm, evaluated by Horner's rule in the square root of the diameter, gives K_j = 25.1495; P_2max = F_j/K_j = 7.2536 MPa and 1.0 MPa uses 0.1379 of it. Half pipe 1.0 x 40/(0.85 x 137 - 0.5) = 0.3450 mm.",
+          "inputs": {
+            "nominal_size": "DN80",
+            "inner_diameter": {
+              "value": 2000,
+              "unit": "mm"
+            },
+            "shell_thickness": {
+              "value": 13,
+              "unit": "mm"
+            },
+            "inner_design_pressure": {
+              "value": 0.6,
+              "unit": "MPa"
+            },
+            "allowable_stress": {
+              "value": 137,
+              "unit": "MPa"
+            },
+            "jacket_pressure": {
+              "value": 1.0,
+              "unit": "MPa"
+            },
+            "half_pipe_radius": {
+              "value": 40,
+              "unit": "mm"
+            },
+            "jacket_allowable_stress": {
+              "value": 137,
+              "unit": "MPa"
+            },
+            "joint_efficiency": 0.85
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "maximum_jacket_pressure": {
+                "value": 7.253553122,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "pressure_ratio": {
+                "value": 0.1378634695,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "jacket_required_thickness": {
+                "value": 0.3449762829,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "jacket_factor": {
+                "value": 25.14947831,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "stress_limit": {
+                "value": 182.4230769,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "axial_stress": {
+                "value": 23.07692308,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/V-3009",
       "name": "Cylinder under external pressure with A and B looked up (GB/T 150.3)",
       "version": "1.0.0",
@@ -17771,7 +18109,7 @@
       "group": "vessel-openings",
       "slug": "v-4013-gb-multiple-openings",
       "guidance": "Use this when two or more nozzles sit close together in a vessel shell or a flat cover designed to GB/T 150.3: it tells whether each opening can still be reinforced on its own and, if not, checks the combined reinforcement areas and the spacing rules for the pair. It is part of the hosted service.",
-      "updated": "2026-12-18T12:19:33+00:00",
+      "updated": "2026-12-18T12:22:09+00:00",
       "changes": [
         {
           "version": "1.1.0",
