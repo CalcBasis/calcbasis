@@ -16,6 +16,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 
 ## 2026-12-18
 
+- `mechanical/V-1110` 1.1.0 · change · Adds carbon and alloy steel pipes (table C.3), forgings (table C.5) and studs (table C.7) through the new inputs product and thread_diameter. Results for plates are unchanged. Reason: The standard also tabulates allowable stresses for pipes, forgings and studs. Effect on results: None for existing calls: without product the calculation still looks up plate.
 - `mechanical/V-2113` 1.0.0 · added · First release.
 - `mechanical/V-8113` 1.0.0 · added · First release.
 

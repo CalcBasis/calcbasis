@@ -14922,16 +14922,28 @@
     },
     {
       "id": "mechanical/V-1110",
-      "name": "Allowable stress of pressure vessel steel plates (GB/T 150.2)",
-      "version": "1.0.0",
+      "name": "Allowable stress of pressure vessel steels: plates, pipes, forgings and studs (GB/T 150.2)",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
-      "summary": "Looks up the allowable stress of a pressure vessel steel plate at the design temperature from GB/T 150.2-2024 annex C: carbon, low-alloy and low-temperature plate grades by thickness (table C.1) and stainless plate by its unified numbering code (table C.2), with linear interpolation between the listed temperatures, and returns the room-temperature strength values of the row.",
+      "summary": "Looks up the allowable stress of a pressure vessel steel at the design temperature from GB/T 150.2-2024 annex C: carbon, low-alloy and low-temperature plate by thickness (table C.1), stainless plate by its unified numbering code (table C.2), carbon and alloy steel pipes by pipe standard and wall thickness (table C.3), forgings by nominal thickness (table C.5) and studs by thread diameter (table C.7), with linear interpolation between the listed temperatures, and returns the room-temperature strength values of the row.",
       "review_status": "community_verification",
       "inputs": [
         {
+          "name": "product",
+          "description": "Product form: plate, pipe, forging or stud. Plate when left out.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "plate",
+            "pipe",
+            "forging",
+            "stud"
+          ]
+        },
+        {
           "name": "grade",
-          "description": "Plate grade as the standard names it (spaces left out for the grades taken from ASME), or the unified numbering code of a stainless plate, for example S30408. No default.",
+          "description": "Grade as the standard names it. Plates: the grade (spaces left out for the grades taken from ASME) or the unified numbering code of a stainless plate, for example S30408. Pipes: grade and pipe standard, for example 20 (GB/T 9948). Forgings and studs: the grade, for example 16Mn or 35CrMo. No default.",
           "kind": "choice",
           "required": true,
           "choices": [
@@ -15002,23 +15014,98 @@
             "S34778",
             "S34779",
             "S35656",
-            "S39042"
+            "S39042",
+            "10 (GB/T 8163)",
+            "20 (GB/T 8163)",
+            "Q345D (GB/T 8163)",
+            "10 (GB/T 6479)",
+            "10 (GB/T 9948)",
+            "20 (GB/T 6479)",
+            "20 (GB/T 9948)",
+            "Q345D (GB/T 6479)",
+            "Q345E (GB/T 6479)",
+            "12CrMo (GB/T 6479)",
+            "12CrMo (GB/T 9948)",
+            "15CrMo (GB/T 6479)",
+            "15CrMo (GB/T 9948)",
+            "12Cr1MoV (GB/T 9948)",
+            "12Cr2Mo (GB/T 6479)",
+            "12Cr2Mo (GB/T 9948)",
+            "12Cr5Mo (GB/T 6479)",
+            "12Cr5MoI (GB/T 9948)",
+            "08Cr2AlMo (GB/T 150.2 annex A)",
+            "09CrCuSb (GB/T 150.2 annex A)",
+            "16MnD (NB/T 47019.4)",
+            "09MnD (NB/T 47019.4)",
+            "09MnNiD (NB/T 47019.4)",
+            "08Ni3MoD (NB/T 47019.4)",
+            "20",
+            "35",
+            "16Mn",
+            "08Cr2AlMo",
+            "09CrCuSb",
+            "20MnMo",
+            "20MnMoNb",
+            "20MnNiMo",
+            "15NiCuMoNb",
+            "12CrMo",
+            "15CrMo",
+            "14Cr1Mo",
+            "12Cr2Mo1",
+            "12Cr1MoV",
+            "12Cr2Mo1V",
+            "12Cr3Mo1V",
+            "12Cr5Mo",
+            "10Cr9Mo1VNbN",
+            "10Cr9MoW2VNbBN",
+            "30CrMo",
+            "35CrMo",
+            "35CrNi3MoV",
+            "36CrNi3MoV",
+            "16MnD",
+            "20MnMoD",
+            "08MnNiMoVD",
+            "10Ni3MoVD",
+            "09MnNiD",
+            "08Ni3D",
+            "06Ni9D",
+            "40MnB",
+            "40MnVB",
+            "40Cr",
+            "35CrMoV",
+            "25Cr2MoV",
+            "40CrNiMo"
           ]
         },
         {
           "name": "thickness",
-          "description": "Nominal thickness of the plate; it selects the row of the grade.",
+          "description": "Nominal thickness of the plate, wall thickness of the pipe or nominal thickness of the forging; it selects the row of the grade. Not for studs.",
           "kind": "quantity",
-          "required": true,
+          "required": false,
           "symbol": "δ",
           "unit": "mm",
           "range": {
             "hard_min": 0.0,
             "hard_min_exclusive": true,
-            "hard_max": 300.0,
+            "hard_max": 850.0,
             "unit": "mm"
           },
           "symbol_latex": "\\delta"
+        },
+        {
+          "name": "thread_diameter",
+          "description": "Studs only: nominal thread diameter, for example 30 mm for M30; it selects the row of the grade.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 180.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
         },
         {
           "name": "temperature",
@@ -15094,8 +15181,8 @@
       ],
       "formulas": [
         {
-          "text": "[σ]^t = value of GB/T 150.2-2024 table C.1 or C.2 for the grade, the thickness row and t",
-          "latex": "[\\sigma]^t = \\text{value of GB/T 150.2-2024 table C.1 or C.2 for the grade, the thickness row and } t"
+          "text": "[σ]^t = value of GB/T 150.2-2024 table C.1, C.2, C.3, C.5 or C.7 for the product, the grade, the size row and t",
+          "latex": "[\\sigma]^t = \\text{value of GB/T 150.2-2024 table C.1, C.2, C.3, C.5 or C.7 for the product, the grade, the size row and } t"
         },
         {
           "text": "between listed temperatures:  [σ]^t = [σ]_1 + ([σ]_2 − [σ]_1)·(t − t_1)/(t_2 − t_1)",
@@ -15107,12 +15194,14 @@
         }
       ],
       "assumptions": [
-        "The plate is in the delivery condition the standard lists for the grade and meets its other requirements (examination, impact tests, heat treatment).",
-        "A thickness on the boundary of two rows belongs to the thinner row.",
+        "The material is in the delivery condition the standard lists for the grade and meets its other requirements (examination, impact tests, heat treatment).",
+        "A thickness or diameter on the boundary of two rows belongs to the smaller row; a stud size between two listed ranges (for example above M22 and below M24) takes the row of the larger range.",
+        "Pipe grade 12Cr2Mo has one line of values for both pipe standards, with a wall thickness up to 60 mm to GB/T 6479 and up to 80 mm to GB/T 9948.",
         "Two rows of 16MnDR (above 36 to 60 mm and above 60 to 100 mm) are printed at 20 °C with R_eL/1.5 although R_m/2.7 is lower; the lower value is used there and a note says so."
       ],
       "limitations": [
-        "Plates only: pipes, forgings and bolting (tables C.3 to C.8) are not covered.",
+        "Stainless steel pipes, forgings and studs (tables C.4, C.6 and C.8) are not covered; stainless plate is.",
+        "Nuts, and the choice of stud material for a flange, are not covered.",
         "The lowest temperature of use, impact testing and the conditions of use of each grade (clause 5) are not checked.",
         "Above the temperature marked in the tables the values come from creep rupture strength; the calculation does not say which criterion governs.",
         "Not the allowable stresses of ASME II-D or EN 13445; for the criteria behind the values see mechanical/V-1111."
@@ -15120,10 +15209,10 @@
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB/T 150.2-2024, Pressure vessels, Part 2: Materials, annex C, tables C.1 and C.2, and 4.2 (interpolation between temperatures)",
+          "title": "GB/T 150.2-2024, Pressure vessels, Part 2: Materials, annex C, tables C.1, C.2, C.3, C.5 and C.7, and 4.2 (interpolation between temperatures)",
           "license_status": "method_cited",
           "publisher": "SAC (Standardization Administration of China)",
-          "note": "The allowable stresses of all plate grades of tables C.1 and C.2 were read from the 2024 edition (every value decoded from the document and compared with the page images; the ≤20 °C values were also checked against min(R_m/2.7, R_eL/1.5)). The values are held in the calculation and are not reproduced here. Pipes, forgings and bolting (tables C.3 to C.8) and the 2011 edition were not compared."
+          "note": "The allowable stresses of all plate grades of tables C.1 and C.2, of the carbon and alloy steel pipes of table C.3, the forgings of table C.5 and the studs of table C.7 were read from the 2024 edition (decoded from the document and compared with the page images; the ≤20 °C values of plates, pipes and forgings were also checked against min(R_m/2.7, R_eL/1.5), and those of studs give the yield strength over a constant factor per size range). The values are held in the calculation and are not reproduced here. Stainless pipes, forgings and studs (tables C.4, C.6 and C.8) and the 2011 edition were not compared."
         }
       ],
       "related": [
@@ -15133,15 +15222,15 @@
         "mechanical/V-1305"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 11,
+        "cases": 17,
         "by_kind": {
-          "boundary": 2,
+          "boundary": 3,
           "hand_calculation": 2,
-          "published": 4,
-          "reject": 3
+          "published": 7,
+          "reject": 5
         }
       },
       "keywords": [
@@ -15154,6 +15243,14 @@
         "15CrMoR",
         "16MnDR",
         "pressure vessel plate",
+        "pipe allowable stress",
+        "forging allowable stress",
+        "stud allowable stress",
+        "16Mn forging",
+        "35CrMo stud",
+        "钢管许用应力",
+        "锻件许用应力",
+        "螺柱许用应力",
         "许用应力",
         "国标许用应力",
         "钢板许用应力",
@@ -15162,8 +15259,17 @@
       "group": "vessel-basics",
       "slug": "v-1110-gb-plate-allowable-stress",
       "guidance": "Use this to get the allowable stress of a plate grade at the design temperature for a vessel designed to GB/T 150, before any thickness calculation. For austenitic stainless plate say whether the part may deform slightly. It is part of the hosted service.",
-      "updated": "2026-12-18T02:03:11+00:00",
+      "updated": "2026-12-18T03:14:41+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-18",
+          "kind": "change",
+          "summary": "Adds carbon and alloy steel pipes (table C.3), forgings (table C.5) and studs (table C.7) through the new inputs product and thread_diameter. Results for plates are unchanged.",
+          "reason": "The standard also tabulates allowable stresses for pipes, forgings and studs.",
+          "effect_on_results": "None for existing calls: without product the calculation still looks up plate.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-17",
@@ -15172,7 +15278,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "c2c33863eb1b6a72",
+      "definition_fingerprint": "240df2797040b27e",
       "featured_case": "V-1110-V1",
       "featured_cases": [
         {
@@ -15430,7 +15536,7 @@
       "group": "vessel-shells",
       "slug": "v-2113-gb-head-thinning",
       "guidance": "Use this when ordering or checking a formed head to GB/T 25198: it gives the typical loss of thickness in forming and the plate thickness that still leaves the minimum thickness the design needs. Confirm the figure with the head manufacturer. It is part of the hosted service.",
-      "updated": "2026-12-18T02:28:46+00:00",
+      "updated": "2026-12-18T02:33:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -15706,7 +15812,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8113-gb-tubesheet-holes",
       "guidance": "Use this for the tubesheet drawing of an exchanger to GB/T 151: it gives the tube hole diameter with its deviations for the tube material and bundle grade, and the ligament width to hold after drilling. It is part of the hosted service.",
-      "updated": "2026-12-18T02:28:46+00:00",
+      "updated": "2026-12-18T02:33:19+00:00",
       "changes": [
         {
           "version": "1.0.0",

@@ -581,14 +581,14 @@ _PLANNED = (
     ),
     PlannedCalculation(
         id='mechanical/V-1110',
-        name='Allowable stress of pressure vessel steel plates (GB/T 150.2)',
+        name='Allowable stress of pressure vessel steels: plates, pipes, forgings and studs (GB/T 150.2)',
         tier="cloud",
         availability="hosted",
         summary=(
-            'Looks up the allowable stress of a pressure vessel steel plate at the design temperature from GB/T 150.2-2024 annex C: carbon, low-alloy and low-temperature plate grades by thickness (table C.1) and stainless plate by its unified numbering code (table C.2), with linear interpolation between the listed temperatures, and returns the room-temperature strength values of the row.'
+            'Looks up the allowable stress of a pressure vessel steel at the design temperature from GB/T 150.2-2024 annex C: carbon, low-alloy and low-temperature plate by thickness (table C.1), stainless plate by its unified numbering code (table C.2), carbon and alloy steel pipes by pipe standard and wall thickness (table C.3), forgings by nominal thickness (table C.5) and studs by thread diameter (table C.7), with linear interpolation between the listed temperatures, and returns the room-temperature strength values of the row.'
         ),
-        methods=('GB/T 150.2-2024, Pressure vessels, Part 2: Materials, annex C, tables C.1 and C.2, and 4.2 (interpolation between temperatures)',),
-        keywords=('allowable stress', 'GB/T 150.2', 'Q345R', 'Q245R', 'S30408', 'S31603', '15CrMoR', '16MnDR', 'pressure vessel plate', '许用应力', '国标许用应力', '钢板许用应力', '压力容器钢板'),
+        methods=('GB/T 150.2-2024, Pressure vessels, Part 2: Materials, annex C, tables C.1, C.2, C.3, C.5 and C.7, and 4.2 (interpolation between temperatures)',),
+        keywords=('allowable stress', 'GB/T 150.2', 'Q345R', 'Q245R', 'S30408', 'S31603', '15CrMoR', '16MnDR', 'pressure vessel plate', 'pipe allowable stress', 'forging allowable stress', 'stud allowable stress', '16Mn forging', '35CrMo stud', '钢管许用应力', '锻件许用应力', '螺柱许用应力', '许用应力', '国标许用应力', '钢板许用应力', '压力容器钢板'),
         related=('mechanical/V-1111', 'mechanical/V-1115', 'mechanical/V-1004', 'mechanical/V-1305'),
     ),
     PlannedCalculation(
