@@ -109,9 +109,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-5001` 1.0.0 · added · First release. ([#294](https://github.com/CalcBasis/calcbasis/pull/294))
 - `mechanical/G-5002` 1.0.0 · added · First release. ([#294](https://github.com/CalcBasis/calcbasis/pull/294))
 - `mechanical/G-5003` 1.0.0 · added · First release. ([#294](https://github.com/CalcBasis/calcbasis/pull/294))
-- `mechanical/G-6506` 1.0.0 · added · First release. ([#295](https://github.com/CalcBasis/calcbasis/pull/295))
-- `mechanical/G-8006` 1.0.0 · added · First release. ([#295](https://github.com/CalcBasis/calcbasis/pull/295))
-- `mechanical/G-8605` 1.0.0 · added · First release. ([#295](https://github.com/CalcBasis/calcbasis/pull/295))
+- `mechanical/G-6506` 1.0.0 · added · First release. ([#296](https://github.com/CalcBasis/calcbasis/pull/296))
+- `mechanical/G-8006` 1.0.0 · added · First release. ([#296](https://github.com/CalcBasis/calcbasis/pull/296))
+- `mechanical/G-8605` 1.0.0 · added · First release. ([#296](https://github.com/CalcBasis/calcbasis/pull/296))
 - `mechanical/G-9001` 1.0.0 · added · First release. ([#289](https://github.com/CalcBasis/calcbasis/pull/289))
 - `mechanical/G-9003` 1.0.0 · added · First release. ([#289](https://github.com/CalcBasis/calcbasis/pull/289))
 - `mechanical/G-9101` 1.0.0 · added · First release. ([#291](https://github.com/CalcBasis/calcbasis/pull/291))
@@ -150,6 +150,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-5001` 1.1.0 · change · Adds flanges under external pressure (clause 9.5.4) through the new input pressure_direction. Results for internal pressure are unchanged. Reason: Clause 9.5.4 of the standard covers flanges under external pressure with the same method. Effect on results: None for existing calls: without pressure_direction the pressure is internal.
 - `mechanical/V-5002` 1.0.0 · added · First release.
 - `mechanical/V-8105` 1.0.0 · added · First release.
+- `mechanical/V-8105` 1.1.0 · change · Adds connection types e and f of GB/T 151 figure 8-3, where the tubesheet extension is a bolted flange: flange moments as inputs, the reduction factors of figure 8-10 computed, combined tubesheet stresses and the stress of the extension. Results for types a to d are unchanged. Reason: Clause 8.4.4.5 of the standard covers these two connection types. Effect on results: None for existing calls.
 - `mechanical/V-8113` 1.0.0 · added · First release.
 - `mechanical/V-9604` 1.0.0 · added · First release. ([#264](https://github.com/CalcBasis/calcbasis/pull/264))
 

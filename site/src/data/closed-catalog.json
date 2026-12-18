@@ -25512,22 +25512,24 @@
     {
       "id": "mechanical/V-8105",
       "name": "U-tube heat exchanger tubesheet (GB/T 151)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
-      "summary": "Radial bending stresses of a U-tube heat exchanger tubesheet at its centre, at the edge of the tubed region and at its rim, the tube axial stress and the tube-joint load to GB/T 151-2026 clause 8.4.4, for a tubesheet gasketed on both sides or integral with the shell, the channel or both; the coefficients of the standard's charts are computed from the plate model.",
+      "summary": "Radial bending stresses of a U-tube heat exchanger tubesheet at its centre, at the edge of the tubed region and at its rim, the tube axial stress and the tube-joint load to GB/T 151-2026 clause 8.4.4, for a tubesheet gasketed on both sides, integral with the shell, the channel or both, or extended as a bolted flange; the coefficients of the standard's charts are computed from the plate model.",
       "review_status": "community_verification",
       "inputs": [
         {
           "name": "connection",
-          "description": "How the tubesheet is held (figure 8-3): gasketed (type a, clamped between the shell and channel flanges by gaskets), integral_both (type b, welded to shell and channel), integral_shell (type c, integral with the shell, its collar clamped against the channel flange) or integral_channel (type d, integral with the channel, its collar clamped against the shell flange). No default.",
+          "description": "How the tubesheet is held (figure 8-3): gasketed (type a, clamped between the shell and channel flanges by gaskets), integral_both (type b, welded to shell and channel), integral_shell (type c, integral with the shell, its collar clamped against the channel flange), integral_channel (type d, integral with the channel, its collar clamped against the shell flange), integral_shell_flanged (type e, integral with the shell, its extension bolted as a flange to the channel flange) or integral_channel_flanged (type f, integral with the channel, its extension bolted to the shell flange). No default.",
           "kind": "choice",
           "required": true,
           "choices": [
             "gasketed",
             "integral_both",
             "integral_shell",
-            "integral_channel"
+            "integral_channel",
+            "integral_shell_flanged",
+            "integral_channel_flanged"
           ]
         },
         {
@@ -25550,7 +25552,7 @@
         },
         {
           "name": "pressure_basis",
-          "description": "differential if the two pressures are certain to act together at all times, so that the tubesheet is designed for their difference; independent otherwise, which takes the larger of the two. If one pressure is negative the difference is used either way. No default.",
+          "description": "differential if the two pressures are certain to act together at all times, so that the tubesheet is designed for their difference; independent otherwise, which takes the larger of the two (types e and f: each pressure alone). If one pressure is negative the difference is used either way. No default.",
           "kind": "choice",
           "required": true,
           "choices": [
@@ -25772,7 +25774,7 @@
         },
         {
           "name": "shell_thickness",
-          "description": "Integral with the shell: shell cylinder thickness.",
+          "description": "Shell cylinder thickness (types b, c, e, f); type f with a welding-neck shell flange: mean hub thickness.",
           "kind": "quantity",
           "required": false,
           "symbol": "δ_s",
@@ -25786,7 +25788,7 @@
         },
         {
           "name": "shell_modulus",
-          "description": "Integral with the shell: elastic modulus of the shell cylinder.",
+          "description": "Elastic modulus of the shell cylinder or shell flange hub (types b, c, e, f).",
           "kind": "quantity",
           "required": false,
           "symbol": "E_s",
@@ -25800,7 +25802,7 @@
         },
         {
           "name": "channel_thickness",
-          "description": "Integral with the channel: channel cylinder thickness.",
+          "description": "Channel cylinder thickness (types b, d, e, f); type e with a welding-neck channel flange: mean hub thickness.",
           "kind": "quantity",
           "required": false,
           "symbol": "δ_h",
@@ -25814,7 +25816,7 @@
         },
         {
           "name": "channel_modulus",
-          "description": "Integral with the channel: elastic modulus of the channel cylinder.",
+          "description": "Elastic modulus of the channel cylinder or channel flange hub (types b, d, e, f).",
           "kind": "quantity",
           "required": false,
           "symbol": "E_h",
@@ -25828,7 +25830,7 @@
         },
         {
           "name": "collar_width",
-          "description": "Types c and d: radial width of the tubesheet extension clamped between the flanges.",
+          "description": "Types c to f: radial width of the tubesheet extension (clamped collar or flange).",
           "kind": "quantity",
           "required": false,
           "symbol": "b_f",
@@ -25842,7 +25844,7 @@
         },
         {
           "name": "collar_thickness",
-          "description": "Types c and d: thickness of that extension.",
+          "description": "Types c to f: thickness of that extension.",
           "kind": "quantity",
           "required": false,
           "symbol": "δ_f",
@@ -25853,6 +25855,76 @@
             "unit": "mm"
           },
           "symbol_latex": "\\delta_{f}"
+        },
+        {
+          "name": "mating_flange_thickness",
+          "description": "Types e and f: thickness of the flange bolted to the tubesheet (channel flange for e, shell flange for f).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_f2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{f2}"
+        },
+        {
+          "name": "mating_flange_modulus",
+          "description": "Types e and f: elastic modulus of that flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{f}"
+        },
+        {
+          "name": "flange_moment_bolt_up",
+          "description": "Types e and f: basic flange moment A_m·L_G·[σ]_b of GB/T 150.3 chapter 9.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_m",
+          "unit": "N*mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*mm"
+          },
+          "symbol_latex": "M_{m}"
+        },
+        {
+          "name": "flange_moment_operating",
+          "description": "Types e and f: flange moment in operation of GB/T 150.3 chapter 9, with the tube-side pressure for type e and the shell-side pressure for type f.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_p",
+          "unit": "N*mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*mm"
+          },
+          "symbol_latex": "M_{p}"
+        },
+        {
+          "name": "flange_allowable_stress",
+          "description": "Types e and f: allowable stress of the tubesheet extension at design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_f^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_f^t"
         }
       ],
       "outputs": [
@@ -25876,6 +25948,13 @@
           "unit": "1",
           "symbol": "η_q",
           "symbol_latex": "\\eta_q"
+        },
+        {
+          "name": "flange_stress_ratio",
+          "description": "Types e and f: stress of the tubesheet extension over 1.5·[σ]_f^t.",
+          "unit": "1",
+          "symbol": "η_f",
+          "symbol_latex": "η_{f}"
         },
         {
           "name": "tubesheet_stress",
@@ -25904,6 +25983,13 @@
           "unit": "MPa",
           "symbol": "q",
           "symbol_latex": "q"
+        },
+        {
+          "name": "flange_stress",
+          "description": "Types e and f: stress of the tubesheet extension.",
+          "unit": "MPa",
+          "symbol": "σ_f",
+          "symbol_latex": "\\sigma_{f}"
         }
       ],
       "intermediates": [
@@ -25943,6 +26029,34 @@
           "symbol_latex": "\\tilde{K}_f"
         },
         {
+          "name": "flange_restraint_parameter",
+          "description": "Types e and f: parameter of figure 8-10.",
+          "unit": "1",
+          "symbol": "K̃_f°",
+          "symbol_latex": "\\tilde{K}_f^{\\circ}"
+        },
+        {
+          "name": "reduction_rim",
+          "description": "Types e and f: flange moment reduction factor at the rim.",
+          "unit": "1",
+          "symbol": "ξ_R",
+          "symbol_latex": "ξ_{R}"
+        },
+        {
+          "name": "reduction_tubed",
+          "description": "Types e and f: flange moment reduction factor in the tubed region.",
+          "unit": "1",
+          "symbol": "ξ_T",
+          "symbol_latex": "ξ_{T}"
+        },
+        {
+          "name": "flange_factor",
+          "description": "Types e and f: flange factor Y for (D_i + 2·b_f)/D_i.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        },
+        {
           "name": "coefficient_centre",
           "description": "Coefficient of the centre stress.",
           "unit": "1",
@@ -25965,21 +26079,21 @@
         },
         {
           "name": "stress_centre",
-          "description": "Radial stress at the centre (magnitude).",
+          "description": "Radial stress at the centre (magnitude; types e and f: pressure and flange moment combined, worst case).",
           "unit": "MPa",
           "symbol": "σ_r(0)",
           "symbol_latex": "\\sigma_r(0)"
         },
         {
           "name": "stress_tubed_edge",
-          "description": "Radial stress at the edge of the tubed region (magnitude).",
+          "description": "Radial stress at the edge of the tubed region (magnitude; combined for types e and f).",
           "unit": "MPa",
           "symbol": "σ_r(R_t)",
           "symbol_latex": "\\sigma_r(R_t)"
         },
         {
           "name": "stress_rim",
-          "description": "Radial stress at the rim (magnitude).",
+          "description": "Radial stress at the rim (magnitude; combined for types e and f).",
           "unit": "MPa",
           "symbol": "σ_r(R)",
           "symbol_latex": "\\sigma_r(R)"
@@ -26003,6 +26117,14 @@
           "latex": "\\delta_{min} = 0.82\\, D_G \\sqrt{\\frac{C_c\\, p_d}{\\mu [\\sigma]_r^t}} \\quad \\text{(gasketed)}"
         },
         {
+          "text": "Types e and f: K̃_f° = K̃_f·K_f'/K_f (e) or K̃_f·K_f''/K_f (f);   ξ_R = ξ(K̃_f°, 1), ξ_T = ξ(K̃_f°, ρ_t);   M_fo per unit length from M_m/(π·D_i) or M_p/(π·D_i) and the edge moment share C_M/1.5·R²·p of the other side (table 8-8);   |C_c/μ·p·(D_i/δ)² + ξ_T·6·M_fo/(μ·δ²)|, |C_e/μ·p·(D_i/δ)² + ξ_T·6·M_fo/(μ·δ²)|, |C_M·p·(D_i/δ)² + ξ_R·6·M_fo/δ²| ≤ 1.5·[σ]_r^t, p = p_s, −p_t or p_s − p_t",
+          "latex": "\\tilde{K}_f^{\\circ} = \\tilde{K}_f \\frac{K_f'}{K_f} \\text{ (e) or } \\tilde{K}_f \\frac{K_f''}{K_f} \\text{ (f)}; \\quad \\xi_R = \\xi(\\tilde{K}_f^{\\circ}, 1),\\ \\xi_T = \\xi(\\tilde{K}_f^{\\circ}, \\rho_t); \\quad \\left|\\frac{C_c}{\\mu}\\, p \\left(\\frac{D_i}{\\delta}\\right)^2 + \\xi_T \\frac{6 M_{fo}}{\\mu \\delta^2}\\right|,\\ \\left|\\frac{C_e}{\\mu}\\, p \\left(\\frac{D_i}{\\delta}\\right)^2 + \\xi_T \\frac{6 M_{fo}}{\\mu \\delta^2}\\right|,\\ \\left|C_M\\, p \\left(\\frac{D_i}{\\delta}\\right)^2 + \\xi_R \\frac{6 M_{fo}}{\\delta^2}\\right| \\le 1.5[\\sigma]_r^t"
+        },
+        {
+          "text": "Types e and f: Y = [0.66845 + 5.7169·X²·lg X/(X² − 1)]/(X − 1), X = (D_i + 2·b_f)/D_i;   M_ws = (1 − ξ_R)·M_fo − K_f'/K_f·C_M/1.5·R²·p (e), −(1 − ξ_R)·M_fo + K_f''/K_f·C_M/1.5·R²·p (f);   σ_f = π·Y·M_ws/δ_f² ≤ 1.5·[σ]_f^t",
+          "latex": "Y = \\frac{1}{X - 1}\\left(0.66845 + 5.7169\\, \\frac{X^2 \\lg X}{X^2 - 1}\\right),\\ X = \\frac{D_i + 2 b_f}{D_i}; \\quad M_{ws} = (1 - \\xi_R) M_{fo} - \\frac{K_f'}{K_f} \\frac{C_M}{1.5} R^2 p \\text{ (e)}; \\quad \\sigma_f = \\frac{\\pi Y M_{ws}}{\\delta_f^2} \\le 1.5[\\sigma]_f^t"
+        },
+        {
           "text": "a = π·δ_t·(d − δ_t);   σ_t = −(p_s − p_t)·π·d²/(4·a) − p_t for p_s alone, p_t alone and both;   |σ_t| ≤ [σ]_t^t;   q = σ_t·a/(π·d·l) ≤ [q]",
           "latex": "a = \\pi \\delta_t (d - \\delta_t); \\quad \\sigma_t = -(p_s - p_t)\\frac{\\pi d^2}{4a} - p_t; \\quad |\\sigma_t| \\le [\\sigma]_t^t; \\quad q = \\frac{\\sigma_t a}{\\pi d l} \\le [q]"
         }
@@ -26010,21 +26132,22 @@
       "assumptions": [
         "The tubesheet is a flat circular plate of uniform thickness; the tubed region has 0.4 times the bending stiffness of the solid plate and Poisson's ratio is 0.3, as in the standard's charts.",
         "U-tubes do not support the tubesheet; the pressure acts on the whole plate.",
-        "Types b, c and d: the cylinders restrain the rotation of the rim elastically; type a is simply supported at the gasket."
+        "Types b to f: the cylinders and flange rings restrain the rotation of the rim elastically; type a is simply supported at the gasket.",
+        "Types e and f: the flange moments are those of GB/T 150.3 chapter 9 for the gasket and bolting used."
       ],
       "limitations": [
-        "Connection types e and f (tubesheet extended as a bolted flange) are not covered.",
         "Floating-head, stuffing-box and fixed tubesheets are not covered.",
         "The minimum tubesheet thickness for the tube joint (clause 8.4.2), shear at the tubed-region edge, pass-partition grooves and the stresses in the shell and channel cylinders are not checked.",
-        "For types b, c and d a thickness is checked, not solved for: the restraint depends on the thickness."
+        "Types e and f: the bolting and the mating flange themselves are not checked here.",
+        "For types b to f a thickness is checked, not solved for: the restraint depends on the thickness."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB/T 151-2026, Heat exchangers, clause 8.4 (tubesheet calculation): 8.4.4 U-tube heat exchanger tubesheets, 8.4.8 tubed-region parameters, with table 8-7 and figures 8-3 and 8-7 to 8-9",
+          "title": "GB/T 151-2026, Heat exchangers, clause 8.4 (tubesheet calculation): 8.4.4 U-tube heat exchanger tubesheets, 8.4.8 tubed-region parameters, with tables 8-7 to 8-10 and figures 8-3 and 8-7 to 8-10",
           "license_status": "method_cited",
           "publisher": "SAC (Standardization Administration of China)",
-          "note": "Read from the standard: the calculation steps for connection types a, b, c and d of figure 8-3 (formulas 8-17 to 8-36) and the tubed-region area, equivalent diameter and ratio (8-130, 8-131, 8-134 to 8-137). The standard's text, table and charts are not reproduced here. The standard gives the coefficients C_c, C_e and C_M as a table and three charts; this calculation computes them from the plate model behind them: a circular plate under uniform pressure whose tubed inner region has 0.4 times the bending stiffness of the solid rim, Poisson's ratio 0.3, with an elastic rotational restraint at the edge. That model reproduces every value of table 8-7 to four decimals and the charts at the points read (C_e at ρ_t = 1.0, 0.8, 0.7 and 0.5 for restraint parameters 1, 10 and 100, the clamped and simply supported limits of all three charts) within reading accuracy; the charts are entered with the restraint parameter of formula 8-31, which contains the tubed-region diameter, and the comparison shows that the plate model uses that parameter divided by ρ_t. Not covered here: connection types e and f, where the tubesheet extension is a bolted flange (flange moments, figure 8-10), floating-head and stuffing-box tubesheets (clause 8.4.5), the minimum thickness rules of clause 8.4.2, the effective thickness rules of 8.4.3 and the allowable tube-joint load of clause 8.4.7, which is an optional input. No published worked example to this clause was found; the verification cases are separate arithmetic with an independent solution of the plate equations."
+          "note": "Read from the standard: the calculation steps for connection types a, b, c and d of figure 8-3 (formulas 8-17 to 8-36), for types e and f with the tubesheet extended as a bolted flange (8-37 to 8-46, tables 8-8 to 8-10), and the tubed-region area, equivalent diameter and ratio (8-130, 8-131, 8-134 to 8-137). The standard's text, table and charts are not reproduced here. The standard gives the coefficients C_c, C_e and C_M as a table and three charts; this calculation computes them from the plate model behind them: a circular plate under uniform pressure whose tubed inner region has 0.4 times the bending stiffness of the solid rim, Poisson's ratio 0.3, with an elastic rotational restraint at the edge. That model reproduces every value of table 8-7 to four decimals and the charts at the points read (C_e at ρ_t = 1.0, 0.8, 0.7 and 0.5 for restraint parameters 1, 10 and 100, the clamped and simply supported limits of all three charts) within reading accuracy; the charts are entered with the restraint parameter of formula 8-31, which contains the tubed-region diameter, and the comparison shows that the plate model uses that parameter divided by ρ_t. The reduction factors of figure 8-10 are computed as the share of an edge moment that a fully tubed plate takes against the restraint, times the ratio of centre moment to edge moment of the two-zone plate; that reproduces the chart at its left edge for all eleven curves and at parameters 0.1 and 1 for the outer curves, within reading accuracy. The flange moments at bolt-up and in operation come from GB/T 150.3 chapter 9 and are inputs. Our reading for types e and f: with pressures that may act alone the two single-pressure rows of table 8-8 are used, with pressures that always act together or one negative pressure the differential row. Not covered here: floating-head and stuffing-box tubesheets (clause 8.4.5), the minimum thickness rules of clause 8.4.2, the effective thickness rules of 8.4.3 and the allowable tube-joint load of clause 8.4.7, which is an optional input. No published worked example to this clause was found; the verification cases are separate arithmetic with an independent solution of the plate equations."
         }
       ],
       "related": [
@@ -26033,14 +26156,14 @@
         "mechanical/V-5001"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 13,
+        "cases": 20,
         "by_kind": {
           "boundary": 2,
-          "hand_calculation": 6,
-          "reject": 5
+          "hand_calculation": 11,
+          "reject": 7
         }
       },
       "keywords": [
@@ -26050,10 +26173,12 @@
         "U-tube heat exchanger",
         "integral tubesheet",
         "gasketed tubesheet",
+        "tubesheet extended as flange",
         "tube-to-tubesheet joint load",
         "GB/T 151",
         "U形管式换热器管板",
         "管板计算",
+        "管板兼作法兰",
         "管板厚度",
         "管板应力",
         "换热管轴向应力",
@@ -26061,9 +26186,18 @@
       ],
       "group": "exchanger-mechanical",
       "slug": "v-8105-gb-u-tube-tubesheet",
-      "guidance": "Use this to check the tubesheet of a U-tube heat exchanger to GB/T 151: it gives the radial bending stresses at the centre, at the edge of the tubed region and at the rim for a tubesheet clamped between gaskets or welded to the shell, the channel or both, with the tube axial stress and the tube-joint load. The coefficients the standard gives as charts are computed. It is part of the hosted service.",
-      "updated": "2026-12-18T17:41:28+00:00",
+      "guidance": "Use this to check the tubesheet of a U-tube heat exchanger to GB/T 151: it gives the radial bending stresses at the centre, at the edge of the tubed region and at the rim for a tubesheet clamped between gaskets, welded to the shell, the channel or both, or extended as a bolted flange, with the stress of that extension, the tube axial stress and the tube-joint load. The coefficients the standard gives as charts are computed. It is part of the hosted service.",
+      "updated": "2026-12-18T18:01:08+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-18",
+          "kind": "change",
+          "summary": "Adds connection types e and f of GB/T 151 figure 8-3, where the tubesheet extension is a bolted flange: flange moments as inputs, the reduction factors of figure 8-10 computed, combined tubesheet stresses and the stress of the extension. Results for types a to d are unchanged.",
+          "reason": "Clause 8.4.4.5 of the standard covers these two connection types.",
+          "effect_on_results": "None for existing calls.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-18",
@@ -26072,7 +26206,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "7efff83c6cbe3a8e",
+      "definition_fingerprint": "f186e578d78ae224",
       "featured_case": "V-8105-V1",
       "featured_cases": [
         {
