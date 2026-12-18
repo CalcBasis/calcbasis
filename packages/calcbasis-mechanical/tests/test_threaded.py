@@ -542,6 +542,7 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/V-6108",
         "mechanical/V-6201",
         "mechanical/V-6301",
+        "mechanical/V-6303",
         "mechanical/V-6304",
         "mechanical/V-6305",
         "mechanical/V-6306",
