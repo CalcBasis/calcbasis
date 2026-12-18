@@ -216,6 +216,7 @@ def test_published_slugs_never_change():
         "mechanical/V-1001": "v-1001-design-pressure-basis",
         "mechanical/V-1004": "v-1004-minimum-shell-thickness",
         "mechanical/V-1005": "v-1005-weld-joint-efficiency",
+        "mechanical/V-1008": "v-1008-ped-equipment-category",
         "mechanical/V-1009": "v-1009-asme-scope-limits",
         "mechanical/V-1010": "v-1010-corrosion-allowance-life",
         "mechanical/V-1016": "v-1016-din-head-dimensions",
