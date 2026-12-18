@@ -2254,7 +2254,7 @@ PIPING = {
         "group": "vessel-shells",
         "slug": "v-2405-stiffened-gb-rectangular-vessel",
         "guidance": (
-            "Use this for a rectangular vessel or header box with external stiffening frames to GB/T 150.3 annex A: it gives the largest stiffener spacing, the effective plate width and the stresses of the plate-and-stiffener section at the middles and corners of the sides. It is part of the hosted service."
+            "Use this for a rectangular, rounded rectangular or obround vessel or header box with external stiffeners to GB/T 150.3 annex A: it gives the largest stiffener spacing, the effective plate width and the stresses of the plate-and-stiffener section at the annex's points. It is part of the hosted service."
         ),
     },
     "mechanical/W-900": {

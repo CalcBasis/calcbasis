@@ -821,14 +821,14 @@ _PLANNED = (
     ),
     PlannedCalculation(
         id='mechanical/V-2405-stiffened',
-        name='Rectangular vessel with external stiffeners (GB/T 150.3 annex A)',
+        name='Non-circular vessel with external stiffeners (GB/T 150.3 annex A)',
         tier="cloud",
         availability="hosted",
         summary=(
-            'Largest stiffener spacing, effective plate width, combined section and the membrane and total stresses of a symmetric rectangular vessel with external stiffening frames under internal pressure to GB/T 150.3-2024 annex A.5.1, checked against the limits of clause A.3.'
+            'Largest stiffener spacing, effective plate width, combined section and the membrane and total stresses of a rectangular, rounded rectangular or obround vessel with external stiffeners under internal pressure to GB/T 150.3-2024 annex A.5.1 to A.5.3, checked against the limits of clause A.3.'
         ),
-        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex A (vessels of non-circular cross-section), clauses A.3 and A.5.1 with tables A.1, A.3 and A.4',),
-        keywords=('stiffened rectangular vessel', 'reinforced rectangular vessel', 'stiffener spacing', 'effective plate width', 'stiffening frame', 'header box', 'GB/T 150.3 annex A', '外加强矩形截面容器', '加强件间距', '矩形容器加强筋', '非圆形截面容器', '有效宽度'),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex A (vessels of non-circular cross-section), clauses A.3 and A.5.1 to A.5.3 with tables A.1, A.3 and A.4',),
+        keywords=('stiffened rectangular vessel', 'reinforced rectangular vessel', 'stiffener spacing', 'stiffened obround vessel', 'reinforced rounded rectangular vessel', 'effective plate width', 'stiffening frame', 'header box', 'GB/T 150.3 annex A', '外加强矩形截面容器', '外加强长圆形截面容器', '外加强带圆角矩形容器', '加强件间距', '矩形容器加强筋', '非圆形截面容器', '有效宽度'),
         related=('mechanical/V-2405',),
     ),
 )  # fmt: skip

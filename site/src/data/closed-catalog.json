@@ -16942,13 +16942,28 @@
     },
     {
       "id": "mechanical/V-2405-stiffened",
-      "name": "Rectangular vessel with external stiffeners (GB/T 150.3 annex A)",
-      "version": "1.0.0",
+      "name": "Non-circular vessel with external stiffeners (GB/T 150.3 annex A)",
+      "version": "1.1.0",
       "tier": "cloud",
       "availability": "hosted",
-      "summary": "Largest stiffener spacing, effective plate width, combined section and the membrane and total stresses of a symmetric rectangular vessel with external stiffening frames under internal pressure to GB/T 150.3-2024 annex A.5.1, checked against the limits of clause A.3.",
+      "summary": "Largest stiffener spacing, effective plate width, combined section and the membrane and total stresses of a rectangular, rounded rectangular or obround vessel with external stiffeners under internal pressure to GB/T 150.3-2024 annex A.5.1 to A.5.3, checked against the limits of clause A.3.",
       "review_status": "community_verification",
       "inputs": [
+        {
+          "name": "section",
+          "description": "Cross-section: rectangular with sharp corners and closed stiffening frames (A.5.1), rounded_rectangular with stiffeners on the straight sides only (A.5.2), or obround with stiffening rings (A.5.3).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rectangular",
+            "rounded_rectangular",
+            "obround"
+          ],
+          "default": {
+            "value": "rectangular",
+            "reason": "version 1.0.0 covered only the rectangular section; calls without section keep their meaning."
+          }
+        },
         {
           "name": "design_pressure",
           "description": "Calculation pressure (internal).",
@@ -16965,9 +16980,9 @@
         },
         {
           "name": "short_side",
-          "description": "Inside length of the short side.",
+          "description": "Rectangular: inside length of the short side.",
           "kind": "quantity",
-          "required": true,
+          "required": false,
           "symbol": "H",
           "unit": "mm",
           "range": {
@@ -16979,9 +16994,9 @@
         },
         {
           "name": "long_side",
-          "description": "Inside length of the long side.",
+          "description": "Rectangular: inside length of the long side.",
           "kind": "quantity",
-          "required": true,
+          "required": false,
           "symbol": "h",
           "unit": "mm",
           "range": {
@@ -16993,7 +17008,7 @@
         },
         {
           "name": "thickness_1",
-          "description": "Effective thickness of the short side plates.",
+          "description": "Effective thickness of the short side plates; the one wall thickness of the rounded rectangular and obround sections.",
           "kind": "quantity",
           "required": true,
           "symbol": "δ_1",
@@ -17007,9 +17022,9 @@
         },
         {
           "name": "thickness_2",
-          "description": "Effective thickness of the long side plates.",
+          "description": "Rectangular: effective thickness of the long side plates.",
           "kind": "quantity",
-          "required": true,
+          "required": false,
           "symbol": "δ_2",
           "unit": "mm",
           "range": {
@@ -17018,6 +17033,90 @@
             "unit": "mm"
           },
           "symbol_latex": "\\delta_{2}"
+        },
+        {
+          "name": "long_stiffener_half_length",
+          "description": "Rounded rectangular: half length of the stiffener on the long side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{0}"
+        },
+        {
+          "name": "long_plate_length",
+          "description": "Rounded rectangular: distance on the long side from the stiffener's end to the start of the corner; 0 if the stiffener runs to the corner.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_11",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{11}}"
+        },
+        {
+          "name": "short_stiffener_half_length",
+          "description": "Rounded rectangular: half length of the stiffener on the short side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{0}"
+        },
+        {
+          "name": "short_plate_length",
+          "description": "Rounded rectangular: distance on the short side from the stiffener's end to the start of the corner; 0 if the stiffener runs to the corner.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_11",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{\\mathrm{11}}"
+        },
+        {
+          "name": "corner_radius",
+          "description": "Rounded rectangular: inside corner radius. Obround: inside radius of the semicircular ends.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "straight_half_length",
+          "description": "Obround: half length of the straight sides.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
         },
         {
           "name": "allowable_stress",
@@ -17190,7 +17289,7 @@
         },
         {
           "name": "short_stiffener_length",
-          "description": "Centre-line length of the stiffener on the short side. Leave out to use H + 2·δ_2.",
+          "description": "Rectangular: centre-line length of the stiffener on the short side. Leave out to use H + 2·δ_2.",
           "kind": "quantity",
           "required": false,
           "symbol": "H_1",
@@ -17204,7 +17303,7 @@
         },
         {
           "name": "long_stiffener_length",
-          "description": "Centre-line length of the stiffener on the long side. Leave out to use h + 2·δ_1.",
+          "description": "Rectangular: centre-line length of the stiffener on the long side. Leave out to use h + 2·δ_1.",
           "kind": "quantity",
           "required": false,
           "symbol": "h_1",
@@ -17227,7 +17326,7 @@
         },
         {
           "name": "total_stress_ratio",
-          "description": "Largest total stress over its limit.",
+          "description": "Largest ratio of a point's total stress to that point's limit.",
           "unit": "1",
           "symbol": "η_T",
           "symbol_latex": "\\eta_T"
@@ -17255,7 +17354,7 @@
         },
         {
           "name": "total_stress",
-          "description": "Largest total stress of the four points, as a magnitude.",
+          "description": "Largest total stress of the points, as a magnitude.",
           "unit": "MPa",
           "symbol": "σ_T",
           "symbol_latex": "\\sigma_{T}"
@@ -17296,6 +17395,55 @@
           "unit": "MPa",
           "symbol": "σ_T^Q(2)",
           "symbol_latex": "\\sigma_{T(2)}^Q"
+        },
+        {
+          "name": "total_stress_a",
+          "description": "Point A, middle of the long (obround: straight) side: membrane plus bending stress at the surface where it is larger.",
+          "unit": "MPa",
+          "symbol": "σ_T^A",
+          "symbol_latex": "\\sigma_T^A"
+        },
+        {
+          "name": "total_stress_b",
+          "description": "Point B, end of the long side's stiffener (obround: end of the straight side): membrane plus bending stress at the surface where it is larger.",
+          "unit": "MPa",
+          "symbol": "σ_T^B",
+          "symbol_latex": "\\sigma_T^B"
+        },
+        {
+          "name": "total_stress_c",
+          "description": "Point C, long side at the corner (obround: crown of the semicircle): membrane plus bending stress at the surface where it is larger.",
+          "unit": "MPa",
+          "symbol": "σ_T^C",
+          "symbol_latex": "\\sigma_T^C"
+        },
+        {
+          "name": "total_stress_d",
+          "description": "Point D, short side at the corner: membrane plus bending stress at the surface where it is larger.",
+          "unit": "MPa",
+          "symbol": "σ_T^D",
+          "symbol_latex": "\\sigma_T^D"
+        },
+        {
+          "name": "total_stress_e",
+          "description": "Point E, end of the short side's stiffener: membrane plus bending stress at the surface where it is larger.",
+          "unit": "MPa",
+          "symbol": "σ_T^E",
+          "symbol_latex": "\\sigma_T^E"
+        },
+        {
+          "name": "total_stress_f",
+          "description": "Point F, middle of the short side: membrane plus bending stress at the surface where it is larger.",
+          "unit": "MPa",
+          "symbol": "σ_T^F",
+          "symbol_latex": "\\sigma_T^F"
+        },
+        {
+          "name": "total_stress_corner",
+          "description": "Corner, at the annex's angle: membrane plus bending stress at the surface where it is larger.",
+          "unit": "MPa",
+          "symbol": "σ_T^r",
+          "symbol_latex": "\\sigma_T^r"
         },
         {
           "name": "effective_width_short",
@@ -17350,51 +17498,69 @@
         {
           "text": "σ_m ≤ [σ]^t·φ;   |σ_m + σ_b| ≤ R_eL^t·φ/1.5, or min(0.9·R_p0.2^t, R_p0.2/1.5)·φ for austenitic steel;   c = +c_i at the plate's inside surface, −c_o at the stiffener's outer fibre",
           "latex": "\\sigma_m \\le [\\sigma]^t\\phi; \\quad |\\sigma_m + \\sigma_b| \\le \\frac{R_{eL}^t\\phi}{1.5} \\text{ or } \\min\\left(0.9R_{p0.2}^t,\\ \\frac{R_{p0.2}}{1.5}\\right)\\phi; \\quad c = +c_i,\\ -c_o"
+        },
+        {
+          "text": "Rounded rectangular: M_A = p_c·p_s·K_4, K_4 of clause A.5.2 from L_0, L_11, l_0, l_11, r, I_1/I_11 and I_1/I_21;   M_B = M_A + p_c·p_s·L_0²/2;   M_C = M_A + p_c·p_s·(L_0 + L_11)²/2;   M_D, M_E, M_F and the corner moment follow by statics;   I_1 = p_s·δ³/12",
+          "latex": "M_A = p_c p_s K_4; \\quad M_B = M_A + \\frac{p_c p_s L_0^2}{2}; \\quad M_C = M_A + \\frac{p_c p_s (L_0 + L_{11})^2}{2}; \\quad I_1 = \\frac{p_s\\delta^3}{12}"
+        },
+        {
+          "text": "Rounded rectangular: σ_b = M·c/I with I_21 at A and B, I_11 at F, I_1 at C, D, E and the corner;   σ_m^A = p_c·(l_0 + l_11 + r)·p_s/(A_s + δ·p_s);   σ_m^F = p_c·(L_0 + L_11 + r)·p_s/(A_s + δ·p_s);   plate points p_c·(l_0 + l_11 + r)/δ, p_c·(L_0 + L_11 + r)/δ and p_c·[√((L_0 + L_11)² + (l_0 + l_11)²) + r]/δ, limit 1.5·[σ]^t·φ",
+          "latex": "\\sigma_b = \\frac{Mc}{I}; \\quad \\sigma_m^A = \\frac{p_c (l_0 + l_{11} + r) p_s}{A_s + \\delta p_s}; \\quad \\sigma_m^F = \\frac{p_c (L_0 + L_{11} + r) p_s}{A_s + \\delta p_s}; \\quad \\sigma_m^{B,C} = \\frac{p_c (l_0 + l_{11} + r)}{\\delta}; \\quad \\sigma_m^{D,E} = \\frac{p_c (L_0 + L_{11} + r)}{\\delta}; \\quad \\sigma_m^r = \\frac{p_c\\left[\\sqrt{(L_0 + L_{11})^2 + (l_0 + l_{11})^2} + r\\right]}{\\delta}"
+        },
+        {
+          "text": "Obround: r_1 = r + c_i;   γ_1 = L/r_1;   C_2/A_3 = r_1·(2·γ_1² + 3·π·γ_1 + 12)/(2·γ_1 + π);   σ_b^A = p_c·L·p_s·c/(6·I_11)·(−C_2/A_3);   σ_b^B = p_c·L·p_s·c/(6·I_11)·(3·L − C_2/A_3);   σ_b^C = p_c·L·p_s·c/(6·I_11)·[3·(L + 2·r_1) − C_2/A_3];   σ_m^A = σ_m^B = p_c·r·p_s/(A_s + δ·p_s);   σ_m^C = p_c·(r + L)·p_s/(A_s + δ·p_s)",
+          "latex": "r_1 = r + c_i; \\quad \\gamma_1 = \\frac{L}{r_1}; \\quad \\frac{C_2}{A_3} = \\frac{r_1(2\\gamma_1^2 + 3\\pi\\gamma_1 + 12)}{2\\gamma_1 + \\pi}; \\quad \\sigma_b^A = \\frac{p_c L p_s c}{6 I_{11}}\\left(-\\frac{C_2}{A_3}\\right); \\quad \\sigma_b^B = \\frac{p_c L p_s c}{6 I_{11}}\\left(3L - \\frac{C_2}{A_3}\\right); \\quad \\sigma_b^C = \\frac{p_c L p_s c}{6 I_{11}}\\left[3(L + 2r_1) - \\frac{C_2}{A_3}\\right]"
         }
       ],
       "assumptions": [
-        "The same stiffener section is used on the short and the long sides, as a closed frame.",
+        "The same stiffener section is used on the short and the long sides.",
+        "Rounded rectangular and obround sections have one wall thickness.",
+        "Spacing rule for the rounded rectangular and obround sections: the inside widths replace H and h.",
         "The load and the membrane area use the full stiffener spacing; the combined section uses the effective width.",
         "The stiffener is of the same material as the plates.",
         "Table A.3 is interpolated linearly between its rows."
       ],
       "limitations": [
-        "Symmetric rectangular cross-section with external stiffening frames under internal pressure only.",
+        "Symmetric rectangular, rounded rectangular and obround cross-sections with external stiffeners under internal pressure only; the reinforced elliptical section is not covered.",
         "Stiffener welds, rows of holes, end plates and local loads are not covered.",
         "The plate between stiffeners is covered by the spacing rule only."
       ],
       "applicability_checks": [],
       "sources": [
         {
-          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex A (vessels of non-circular cross-section), clauses A.3 and A.5.1 with tables A.1, A.3 and A.4",
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex A (vessels of non-circular cross-section), clauses A.3 and A.5.1 to A.5.3 with tables A.1, A.3 and A.4",
           "license_status": "method_cited",
           "publisher": "SAC (Standardization Administration of China)",
-          "note": "Read from the standard: the strength conditions of clause A.3 and the externally reinforced symmetric rectangular cross-section of clause A.5.1, formulas (A.62) to (A.77), with tables A.3 and A.4. The standard's text is not reproduced here. Four points are our reading. The annex names one width L_s for the combined section and for the load; here the combined section uses the effective width and the load and the membrane area use the full stiffener spacing, which gives the same result when the spacing is the smaller of the two and is on the safe side otherwise. The parameter k is taken with the ratio of the inside lengths, as table A.1 prints it, and the bracket of the bending formulas with the ratio of the stiffener centre-line lengths. The combined section properties are worked out here from the stiffener's own area, moment of inertia, centroid and height. Table A.3 is interpolated linearly between its rows. The stiffener is taken to be of the same material as the plates. Not covered: stiffener welds, rounded corners, obround and elliptical reinforced vessels, stayed vessels, rows of holes. The verification cases are separate arithmetic on the formulas; no published worked example to this annex was found."
+          "note": "Read from the standard: the strength conditions of clause A.3 and the externally reinforced symmetric rectangular cross-section of clause A.5.1, formulas (A.62) to (A.77), the reinforced rectangular cross-section with rounded corners of clause A.5.2, formulas (A.78) to (A.95), and the reinforced obround cross-section of clause A.5.3, formulas (A.96) to (A.104), with tables A.3 and A.4. The standard's text is not reproduced here. These points are our reading. The annex names one width L_s for the combined section and for the load; here the combined section uses the effective width and the load and the membrane area use the full stiffener spacing, which gives the same result when the spacing is the smaller of the two and is on the safe side otherwise. The parameter k is taken with the ratio of the inside lengths, as table A.1 prints it, and the bracket of the bending formulas with the ratio of the stiffener centre-line lengths. The combined section properties are worked out here from the stiffener's own area, moment of inertia, centroid and height. Table A.3 is interpolated linearly between its rows. The stiffener is taken to be of the same material as the plates. For the section with rounded corners, points on the plate alone (C, D, E and the corner) are held to 1.5 times the allowable stress as for an unreinforced plate, and points on a plate-and-stiffener section to the yield-based limit; the plate strip between stiffener and corner is one stiffener spacing wide. Formula (A.82) prints a mixed pair of lengths in its last term; statics gives the short side's half length there, which is used. For the obround section the frame radius is the inside radius plus the distance to the centroid of the combined section. The annex's closed form for the mid-side moment of the section with rounded corners and the obround formulas were checked against a separate numerical integration of the frame equations and agree. Not covered: stiffener welds, reinforced elliptical vessels, stayed vessels, rows of holes. The verification cases are separate arithmetic on the formulas; no published worked example to this annex was found."
         }
       ],
       "related": [
         "mechanical/V-2405"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 13,
+        "cases": 19,
         "by_kind": {
-          "boundary": 2,
-          "hand_calculation": 7,
-          "reject": 4
+          "boundary": 3,
+          "hand_calculation": 9,
+          "reject": 7
         }
       },
       "keywords": [
         "stiffened rectangular vessel",
         "reinforced rectangular vessel",
         "stiffener spacing",
+        "stiffened obround vessel",
+        "reinforced rounded rectangular vessel",
         "effective plate width",
         "stiffening frame",
         "header box",
         "GB/T 150.3 annex A",
         "外加强矩形截面容器",
+        "外加强长圆形截面容器",
+        "外加强带圆角矩形容器",
         "加强件间距",
         "矩形容器加强筋",
         "非圆形截面容器",
@@ -17402,9 +17568,18 @@
       ],
       "group": "vessel-shells",
       "slug": "v-2405-stiffened-gb-rectangular-vessel",
-      "guidance": "Use this for a rectangular vessel or header box with external stiffening frames to GB/T 150.3 annex A: it gives the largest stiffener spacing, the effective plate width and the stresses of the plate-and-stiffener section at the middles and corners of the sides. It is part of the hosted service.",
-      "updated": "2026-12-18T16:34:06+00:00",
+      "guidance": "Use this for a rectangular, rounded rectangular or obround vessel or header box with external stiffeners to GB/T 150.3 annex A: it gives the largest stiffener spacing, the effective plate width and the stresses of the plate-and-stiffener section at the annex's points. It is part of the hosted service.",
+      "updated": "2026-12-18T17:02:08+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-18",
+          "kind": "change",
+          "summary": "Adds the reinforced rectangular section with rounded corners (clause A.5.2) and the reinforced obround section (clause A.5.3) through the new input section. Results for the rectangular section are unchanged.",
+          "reason": "Clauses A.5.2 and A.5.3 of the standard cover these two reinforced cross-sections.",
+          "effect_on_results": "None for existing calls: without section the calculation is the rectangular one.",
+          "references": []
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-18",
@@ -17413,7 +17588,7 @@
           "references": []
         }
       ],
-      "definition_fingerprint": "bd3672e12d57afd7",
+      "definition_fingerprint": "e4e8f4a206ad56d2",
       "featured_case": "V-2405-stiffened-V1",
       "featured_cases": [
         {
