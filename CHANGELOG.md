@@ -196,9 +196,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-5001` 1.0.0 · verification · The buckling factor k_σ for a stress gradient was checked against table 4.1 of EN 1993-1-5:2006 (BS EN copy with the corrigendum). No difference was found; the source note no longer says that the expressions were quoted from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - `mechanical/G-5002` 1.0.0 · added · First release. ([#294](https://github.com/CalcBasis/calcbasis/pull/294))
 - `mechanical/G-5003` 1.0.0 · added · First release. ([#294](https://github.com/CalcBasis/calcbasis/pull/294))
-- `mechanical/G-5004` 1.0.0 · added · First release. ([#315](https://github.com/CalcBasis/calcbasis/pull/315))
-- `mechanical/G-5005` 1.0.0 · added · First release. ([#315](https://github.com/CalcBasis/calcbasis/pull/315))
-- `mechanical/G-5101` 1.0.0 · added · First release. ([#315](https://github.com/CalcBasis/calcbasis/pull/315))
+- `mechanical/G-5004` 1.0.0 · added · First release. ([#316](https://github.com/CalcBasis/calcbasis/pull/316))
+- `mechanical/G-5005` 1.0.0 · added · First release. ([#316](https://github.com/CalcBasis/calcbasis/pull/316))
+- `mechanical/G-5101` 1.0.0 · added · First release. ([#316](https://github.com/CalcBasis/calcbasis/pull/316))
 - `mechanical/G-5401` 1.0.0 · added · First release. ([#299](https://github.com/CalcBasis/calcbasis/pull/299))
 - `mechanical/G-6506` 1.0.0 · added · First release. ([#296](https://github.com/CalcBasis/calcbasis/pull/296))
 - `mechanical/G-7301` 1.0.0 · added · First release. ([#297](https://github.com/CalcBasis/calcbasis/pull/297))
@@ -253,6 +253,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-5002` 1.0.0 · added · First release.
 - `mechanical/V-6303` 1.0.0 · added · First release. ([#310](https://github.com/CalcBasis/calcbasis/pull/310))
 - `mechanical/V-6307` 1.0.0 · added · First release.
+- `mechanical/V-6403` 1.0.0 · added · First release. ([#315](https://github.com/CalcBasis/calcbasis/pull/315))
 - `mechanical/V-8105` 1.0.0 · added · First release.
 - `mechanical/V-8105` 1.1.0 · change · Adds connection types e and f of GB/T 151 figure 8-3, where the tubesheet extension is a bolted flange: flange moments as inputs, the reduction factors of figure 8-10 computed, combined tubesheet stresses and the stress of the extension. Results for types a to d are unchanged. Reason: Clause 8.4.4.5 of the standard covers these two connection types. Effect on results: None for existing calls.
 - `mechanical/V-8105-floating` 1.0.0 · added · First release.

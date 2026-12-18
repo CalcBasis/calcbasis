@@ -114,6 +114,7 @@ from . import (  # noqa: F401
     v6308_tower_deflection,
     v6309_helical_strakes,
     v6401_seismic_lateral_force,
+    v6403_en_design_spectrum_base_shear,
     v6502_mass_centre_of_gravity,
     v6503_eccentric_loads,
     v6504_tray_support,

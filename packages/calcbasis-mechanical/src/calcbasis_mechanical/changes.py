@@ -719,6 +719,9 @@ CATALOG_CHANGES = {
     "mechanical/V-6401": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 239},
     ],
+    "mechanical/V-6403": [
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "pr": 315, "summary": "First release."},
+    ],
     "mechanical/V-6502": [
         {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release.", "pr": 218},
     ],
@@ -1778,13 +1781,13 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory.", "pr": 313},
     ],
     "mechanical/G-5004": [
-        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 315},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 316},
     ],
     "mechanical/G-5005": [
-        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 315},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 316},
     ],
     "mechanical/G-5101": [
-        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 315},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 316},
     ],
     "mechanical/G-3510": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 314},
