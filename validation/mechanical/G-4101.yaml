@@ -1,0 +1,350 @@
+calculation: mechanical/G-4101
+cases:
+- id: G-4101-V1
+  title: HEB 300 in S355 with N_Ed = 2000 kN
+  kind: hand_calculation
+  source: N_pl,Rd = 14,910 x 355 = 5293 kN; n = 0.3779. a = (14,910 - 2 x 300 x 19)/14,910 = 0.2354. M_pl,y,Rd =
+    1,869,000 x 355 = 663.5 kN·m. M_N,y,Rd = 663.5 x (1 - 0.3779)/(1 - 0.1177) = 467.8 kN·m.
+  inputs:
+    design_axial:
+      value: 2000
+      unit: kN
+    section: i_section
+    area:
+      value: 14910
+      unit: mm**2
+    width:
+      value: 300
+      unit: mm
+    depth:
+      value: 300
+      unit: mm
+    flange_thickness:
+      value: 19
+      unit: mm
+    web_thickness:
+      value: 11
+      unit: mm
+    plastic_modulus_y:
+      value: 1869000
+      unit: mm**3
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      reduced_moment_y:
+        value: 467.861
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.377854
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_axial_resistance:
+        value: 5293.05
+        unit: kN
+        rel_tol: 1.0e-05
+      web_area_ratio:
+        value: 0.235412
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4101-V2
+  title: The same section, biaxial bending
+  kind: hand_calculation
+  source: 'W_pl,z = 870,100 mm³: M_pl,z,Rd = 308.9 kN·m. n > a: M_N,z,Rd = 308.9 x [1 - ((0.3779 - 0.2354)/(1 -
+    0.2354))²] = 298.2 kN·m. α = 2, β = 5 x 0.3779 = 1.889. (300/467.8)² + (100/298.2)^1.889 = 0.4112 + 0.1269 =
+    0.538.'
+  inputs:
+    design_axial:
+      value: 2000
+      unit: kN
+    plastic_modulus_z:
+      value: 870100
+      unit: mm**3
+    design_moment_y:
+      value: 300
+      unit: kN*m
+    design_moment_z:
+      value: 100
+      unit: kN*m
+    section: i_section
+    area:
+      value: 14910
+      unit: mm**2
+    width:
+      value: 300
+      unit: mm
+    depth:
+      value: 300
+      unit: mm
+    flange_thickness:
+      value: 19
+      unit: mm
+    web_thickness:
+      value: 11
+      unit: mm
+    plastic_modulus_y:
+      value: 1869000
+      unit: mm**3
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      reduced_moment_y:
+        value: 467.861
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reduced_moment_z:
+        value: 298.165
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.538105
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.377854
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_axial_resistance:
+        value: 5293.05
+        unit: kN
+        rel_tol: 1.0e-05
+      web_area_ratio:
+        value: 0.235412
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 1.88927
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4101-V3
+  title: SHS 200x200x10 in S355 with N_Ed = 1000 kN
+  kind: hand_calculation
+  source: N_pl,Rd = 7570 x 355 = 2687 kN; n = 0.3721. a_w = a_f = (7570 - 4000)/7570 = 0.4716. M_pl,Rd = 531,000
+    x 355 = 188.5 kN·m. M_N,Rd = 188.5 x 0.6279/(1 - 0.2358) = 154.9 kN·m about both axes. α = β = 1.66/(1 - 1.13
+    x 0.3721²) = 1.968. (100/154.9)^1.968 + (60/154.9)^1.968 = 0.4227 + 0.1547 = 0.577.
+  inputs:
+    design_axial:
+      value: 1000
+      unit: kN
+    design_moment_y:
+      value: 100
+      unit: kN*m
+    design_moment_z:
+      value: 60
+      unit: kN*m
+    section: rectangular_hollow
+    area:
+      value: 7570
+      unit: mm**2
+    width:
+      value: 200
+      unit: mm
+    depth:
+      value: 200
+      unit: mm
+    flange_thickness:
+      value: 10
+      unit: mm
+    web_thickness:
+      value: 10
+      unit: mm
+    plastic_modulus_y:
+      value: 531000
+      unit: mm**3
+    plastic_modulus_z:
+      value: 531000
+      unit: mm**3
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      reduced_moment_y:
+        value: 154.88
+        unit: kN*m
+        rel_tol: 1.0e-05
+      reduced_moment_z:
+        value: 154.88
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.57748
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.372114
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_axial_resistance:
+        value: 2687.35
+        unit: kN
+        rel_tol: 1.0e-05
+      web_area_ratio:
+        value: 0.471598
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha:
+        value: 1.96792
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 1.96792
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4101-V4
+  title: HEB 300, moment above the reduced resistance
+  kind: hand_calculation
+  source: (500/467.8)² = 1.142, which fails.
+  inputs:
+    design_axial:
+      value: 2000
+      unit: kN
+    design_moment_y:
+      value: 500
+      unit: kN*m
+    section: i_section
+    area:
+      value: 14910
+      unit: mm**2
+    width:
+      value: 300
+      unit: mm
+    depth:
+      value: 300
+      unit: mm
+    flange_thickness:
+      value: 19
+      unit: mm
+    web_thickness:
+      value: 11
+      unit: mm
+    plastic_modulus_y:
+      value: 1869000
+      unit: mm**3
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    warnings:
+    - resistance_exceeded
+    results:
+      reduced_moment_y:
+        value: 467.861
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.14211
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.377854
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_axial_resistance:
+        value: 5293.05
+        unit: kN
+        rel_tol: 1.0e-05
+      web_area_ratio:
+        value: 0.235412
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 1.88927
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4101-B1
+  title: 'Small axial force: no reduction about y-y'
+  kind: boundary
+  source: 'N_Ed = 500 kN: n = 0.0945 ≤ 0.25 and 500 ≤ 0.5 x 262 x 11 x 355 = 511.6 kN, so M_N,y,Rd = M_pl,y,Rd =
+    663.5 kN·m.'
+  inputs:
+    design_axial:
+      value: 500
+      unit: kN
+    section: i_section
+    area:
+      value: 14910
+      unit: mm**2
+    width:
+      value: 300
+      unit: mm
+    depth:
+      value: 300
+      unit: mm
+    flange_thickness:
+      value: 19
+      unit: mm
+    web_thickness:
+      value: 11
+      unit: mm
+    plastic_modulus_y:
+      value: 1869000
+      unit: mm**3
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      reduced_moment_y:
+        value: 663.495
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0944635
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_axial_resistance:
+        value: 5293.05
+        unit: kN
+        rel_tol: 1.0e-05
+      web_area_ratio:
+        value: 0.235412
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4101-R1
+  title: Axial force above the plastic resistance
+  kind: reject
+  source: N_pl,Rd = 5293 kN.
+  inputs:
+    design_axial:
+      value: 5500
+      unit: kN
+    section: i_section
+    area:
+      value: 14910
+      unit: mm**2
+    width:
+      value: 300
+      unit: mm
+    depth:
+      value: 300
+      unit: mm
+    flange_thickness:
+      value: 19
+      unit: mm
+    web_thickness:
+      value: 11
+      unit: mm
+    plastic_modulus_y:
+      value: 1869000
+      unit: mm**3
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect_error: out_of_scope

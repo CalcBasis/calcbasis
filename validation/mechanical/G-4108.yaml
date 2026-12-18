@@ -1,0 +1,152 @@
+calculation: mechanical/G-4108
+cases:
+- id: G-4108-V1
+  title: End moments, ψ = 0.5
+  kind: hand_calculation
+  source: C_m = 0.6 + 0.4 x 0.5 = 0.80.
+  inputs:
+    loading: end_moments
+    end_moment_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      c_m:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4108-V2
+  title: End moments in double curvature, ψ = -1
+  kind: hand_calculation
+  source: 0.6 - 0.4 = 0.2, raised to the floor of 0.4.
+  inputs:
+    loading: end_moments
+    end_moment_ratio: -1.0
+  expect:
+    no_warnings: true
+    results:
+      c_m:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4108-V3
+  title: Simply supported member under uniform load
+  kind: hand_calculation
+  source: M_h = 0, so α_h = 0 and C_m = 0.95.
+  inputs:
+    loading: uniform_load
+    end_moment_ratio: 1.0
+    end_moment:
+      value: 0
+      unit: kN*m
+    span_moment:
+      value: 120
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      c_m:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha_h:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-4108-V4
+  title: Fixed-ended member under uniform load
+  kind: hand_calculation
+  source: 'M_h = -w·L²/12 = -100, M_s = +w·L²/24 = 50, ψ = 1. α_s = -0.5: C_m = 0.1 + 0.8 x 0.5 = 0.50.'
+  inputs:
+    loading: uniform_load
+    end_moment_ratio: 1.0
+    end_moment:
+      value: -100
+      unit: kN*m
+    span_moment:
+      value: 50
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      c_m:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha_s:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4108-V5
+  title: Concentrated load with a small hogging end moment, ψ = 0
+  kind: hand_calculation
+  source: 'M_h = -40, M_s = 100: α_h = -0.4 with ψ ≥ 0: C_m = 0.90 + 0.10 x (-0.4) = 0.86.'
+  inputs:
+    loading: concentrated_load
+    end_moment_ratio: 0.0
+    end_moment:
+      value: -40
+      unit: kN*m
+    span_moment:
+      value: 100
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      c_m:
+        value: 0.86
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha_h:
+        value: -0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4108-V6
+  title: Uniform load, hogging end moment, ψ = -0.5
+  kind: hand_calculation
+  source: 'M_h = -40, M_s = 100: α_h = -0.4 with ψ < 0: C_m = 0.95 + 0.05 x (-0.4) x (1 + 2 x (-0.5)) = 0.95.'
+  inputs:
+    loading: uniform_load
+    end_moment_ratio: -0.5
+    end_moment:
+      value: -40
+      unit: kN*m
+    span_moment:
+      value: 100
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      c_m:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha_h:
+        value: -0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4108-B1
+  title: Sway mode
+  kind: boundary
+  source: C_m = 0.9 whatever the moment diagram.
+  inputs:
+    loading: sway_mode
+  expect:
+    no_warnings: true
+    results:
+      c_m:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4108-R1
+  title: Both moments zero
+  kind: reject
+  inputs:
+    loading: uniform_load
+    end_moment_ratio: 1.0
+    end_moment:
+      value: 0
+      unit: kN*m
+    span_moment:
+      value: 0
+      unit: kN*m
+  expect_error: out_of_scope

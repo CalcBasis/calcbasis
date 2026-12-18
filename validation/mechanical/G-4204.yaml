@@ -1,0 +1,123 @@
+calculation: mechanical/G-4204
+cases:
+- id: G-4204-V1
+  title: End moments with M_2/M_1 = 0.5, single curvature
+  kind: hand_calculation
+  source: β_mx = 0.6 + 0.4 x 0.5 = 0.80; β_tx = 0.65 + 0.35 x 0.5 = 0.825.
+  inputs:
+    loading: end_moments
+    end_moment_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      beta_mx:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_tx:
+        value: 0.825
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4204-V2
+  title: Equal end moments in reverse curvature
+  kind: hand_calculation
+  source: 'M_2/M_1 = -1: β_mx = 0.6 - 0.4 = 0.20; β_tx = 0.65 - 0.35 = 0.30.'
+  inputs:
+    loading: end_moments
+    end_moment_ratio: -1.0
+  expect:
+    no_warnings: true
+    results:
+      beta_mx:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_tx:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4204-V3
+  title: Concentrated load at midspan, N/N_cr = 0.25
+  kind: hand_calculation
+  source: β_mx = 1 - 0.36 x 500/2000 = 0.91; β_tx = 1.0.
+  inputs:
+    loading: point_load_midspan
+    axial_force:
+      value: 500
+      unit: kN
+    critical_force:
+      value: 2000
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      beta_mx:
+        value: 0.91
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_tx:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4204-V4
+  title: Uniform load, N/N_cr = 0.25
+  kind: hand_calculation
+  source: β_mx = 1 - 0.18 x 0.25 = 0.955; β_tx = 1.0.
+  inputs:
+    loading: uniform_load
+    axial_force:
+      value: 500
+      unit: kN
+    critical_force:
+      value: 2000
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      beta_mx:
+        value: 0.955
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_tx:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4204-B1
+  title: Uniform moment
+  kind: boundary
+  source: M_2/M_1 = 1 gives β_mx = β_tx = 1.0, the largest value.
+  inputs:
+    loading: end_moments
+    end_moment_ratio: 1.0
+  expect:
+    no_warnings: true
+    results:
+      beta_mx:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_tx:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4204-R1
+  title: Transverse load without the critical force
+  kind: reject
+  inputs:
+    loading: uniform_load
+    axial_force:
+      value: 500
+      unit: kN
+  expect_error: missing_input
+- id: G-4204-R2
+  title: Axial force above the critical force
+  kind: reject
+  inputs:
+    loading: uniform_load
+    axial_force:
+      value: 2500
+      unit: kN
+    critical_force:
+      value: 2000
+      unit: kN
+  expect_error: out_of_scope

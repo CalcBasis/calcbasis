@@ -63,6 +63,36 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { N: 'N' },
     caption: 'The axial force acts on the deflection caused by the moment and amplifies it; the term 1 − 0.8·N/N\'_Ex in the check allows for that.',
   },
+  'mechanical/G-4203': {
+    figure: 'column-buckling', title: 'Beam-column buckling out of the plane of bending',
+    labels: { N: 'N' },
+    caption: 'Bent about its strong axis and compressed, the member can bow sideways and twist between the points that hold it out of plane. The check adds the column term about the weak axis to the beam term with the overall stability factor.',
+  },
+  'mechanical/G-4105': {
+    figure: 'column-buckling', title: 'Member in compression and bending',
+    labels: { N: 'N_Ed' },
+    caption: 'The axial force amplifies the bending deflection, and the bending brings buckling forward. The two interaction formulae check buckling about the y-y and z-z axes with the interaction factors k.',
+  },
+  'mechanical/G-3204': {
+    figure: 'beam-ltb', title: 'Beam between lateral supports, seen from above',
+    labels: {},
+    caption: 'Between lateral supports the compression flange can bow sideways while the section twists. The overall stability factor reduces the bending resistance for that.',
+  },
+  'mechanical/G-3301': {
+    figure: 'beam-ltb', title: 'Beam between lateral restraints, seen from above',
+    labels: { Lb: 'L' },
+    caption: 'At the critical moment a perfectly straight elastic beam starts to bow sideways and twist between its lateral restraints. L is the distance between those restraints.',
+  },
+  'mechanical/G-4101': {
+    figure: 'i-section', title: 'I section under axial force and bending',
+    labels: { h: 'h', b: 'b', tf: 't_f', tw: 't_w' },
+    caption: 'The axial force uses up part of the section, starting with the web for bending about the strong axis, so less is left to carry moment. The ratio a is the share of the area that is not in the two flanges.',
+  },
+  'mechanical/G-3007': {
+    figure: 'pipe-section', title: 'Round hollow section',
+    labels: { D: 'D', t: 't' },
+    caption: 'The ratio of outside diameter to design wall thickness decides whether the tube reaches its plastic moment or buckles locally first.',
+  },
   'mechanical/G-2101': {
     figure: 'column-buckling', title: 'Column in axial compression',
     labels: { Le: 'L_c', N: 'P_c' },

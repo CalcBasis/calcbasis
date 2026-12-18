@@ -1,0 +1,147 @@
+calculation: mechanical/G-3204
+cases:
+- id: G-3204-V1
+  title: Q235 beam bent in its major plane
+  kind: hand_calculation
+  source: 200e6/(0.75 x 1,500,000 x 215) = 0.827.
+  inputs:
+    moment_x:
+      value: 200
+      unit: kN*m
+    section_modulus_x:
+      value: 1500000
+      unit: mm**3
+    beam_stability_factor: 0.75
+    design_strength:
+      value: 215
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.826873
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_term:
+        value: 0.826873
+        unit: '1'
+        rel_tol: 1.0e-05
+      minor_term:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-3204-V2
+  title: The same beam with a minor-axis moment
+  kind: hand_calculation
+  source: Minor term 10e6/(1.2 x 200,000 x 215) = 0.1938; sum 0.8269 + 0.1938 = 1.021, which fails.
+  inputs:
+    moment_x:
+      value: 200
+      unit: kN*m
+    section_modulus_x:
+      value: 1500000
+      unit: mm**3
+    beam_stability_factor: 0.75
+    design_strength:
+      value: 215
+      unit: MPa
+    moment_y:
+      value: 10
+      unit: kN*m
+    section_modulus_y:
+      value: 200000
+      unit: mm**3
+  expect:
+    warnings:
+    - stability_exceeded
+    results:
+      utilization:
+        value: 1.02067
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_term:
+        value: 0.826873
+        unit: '1'
+        rel_tol: 1.0e-05
+      minor_term:
+        value: 0.193798
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3204-V3
+  title: Q355 beam, φ_b = 0.9
+  kind: hand_calculation
+  source: 300e6/(0.9 x 1,500,000 x 305) = 0.729.
+  inputs:
+    moment_x:
+      value: 300
+      unit: kN*m
+    section_modulus_x:
+      value: 1500000
+      unit: mm**3
+    beam_stability_factor: 0.9
+    design_strength:
+      value: 305
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.728597
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_term:
+        value: 0.728597
+        unit: '1'
+        rel_tol: 1.0e-05
+      minor_term:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-3204-B1
+  title: 'φ_b = 1.0: the check equals the elastic bending stress ratio'
+  kind: boundary
+  source: 322.5e6/(1.0 x 1,500,000 x 215) = 1.000 exactly.
+  inputs:
+    moment_x:
+      value: 322.5
+      unit: kN*m
+    section_modulus_x:
+      value: 1500000
+      unit: mm**3
+    beam_stability_factor: 1.0
+    design_strength:
+      value: 215
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_term:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minor_term:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-3204-R1
+  title: Minor-axis moment without its section modulus
+  kind: reject
+  inputs:
+    moment_x:
+      value: 200
+      unit: kN*m
+    section_modulus_x:
+      value: 1500000
+      unit: mm**3
+    beam_stability_factor: 0.75
+    design_strength:
+      value: 215
+      unit: MPa
+    moment_y:
+      value: 10
+      unit: kN*m
+  expect_error: missing_input
