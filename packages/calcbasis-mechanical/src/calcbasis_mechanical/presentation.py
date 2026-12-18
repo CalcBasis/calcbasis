@@ -2173,6 +2173,13 @@ PIPING = {
             "Use this to size a stiffening ring for external pressure to GB/T 150.3: it gives the moment of inertia the ring and shell section must have, with A read from the material's B chart for you. It is part of the hosted service."
         ),
     },
+    "mechanical/V-5001": {
+        "group": "vessel-flanges",
+        "slug": "v-5001-gb-flange-stress",
+        "guidance": (
+            "Use this to check a non-standard vessel flange with a narrow gasket to GB/T 150.3: it works out the bolt loads and moments, finds the flange factors without the charts, and compares the hub, radial and tangential stresses and the rigidity index with their limits. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",
