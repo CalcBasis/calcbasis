@@ -167,6 +167,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-9601` 1.0.0 · added · First release. ([#297](https://github.com/CalcBasis/calcbasis/pull/297))
 - `mechanical/V-1110` 1.1.0 · change · Adds carbon and alloy steel pipes (table C.3), forgings (table C.5) and studs (table C.7) through the new inputs product and thread_diameter. Results for plates are unchanged. Reason: The standard also tabulates allowable stresses for pipes, forgings and studs. Effect on results: None for existing calls: without product the calculation still looks up plate.
 - `mechanical/V-1110` 1.2.0 · change · Adds stainless steel pipes (table C.4, seamless and welded), forgings (table C.6) and studs (table C.8). stress_basis now also selects the line of austenitic pipes and forgings. Reason: Completes annex C of the standard. Effect on results: None for existing calls; the stainless codes were refused for these products.
+- `mechanical/V-1208-fracture` 1.0.0 · added · First release.
 - `mechanical/V-1312` 1.0.0 · added · First release. ([#266](https://github.com/CalcBasis/calcbasis/pull/266))
 - `mechanical/V-2112` 1.0.0 · added · First release.
 - `mechanical/V-2113` 1.0.0 · added · First release.

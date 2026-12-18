@@ -2403,7 +2403,7 @@
             "reason": "room temperature, the usual assembly condition.",
             "unit": "degC"
           },
-          "symbol_latex": "T_{0}"
+          "symbol_latex": "T_0"
         },
         {
           "name": "assembly_preload",
@@ -3113,7 +3113,7 @@
             "reason": "room temperature, the usual assembly condition.",
             "unit": "degC"
           },
-          "symbol_latex": "T_{0}"
+          "symbol_latex": "T_0"
         },
         {
           "name": "thread_rolling",
@@ -14218,7 +14218,7 @@
             "reason": "roller friction above ground neglected",
             "unit": "kN"
           },
-          "symbol_latex": "T_{0}"
+          "symbol_latex": "T_0"
         },
         {
           "name": "elastic_modulus",
@@ -15487,6 +15487,348 @@
       ]
     },
     {
+      "id": "mechanical/V-1208-fracture",
+      "name": "Minimum allowable temperature of a vessel component against brittle fracture (GB/T 150.3 annex F)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Minimum allowable temperature of a pressure vessel component of carbon or low-alloy steel plate by grade, heat treatment condition and governing thickness, and its reduction for a low stress ratio, to GB/T 150.3-2024 annex F.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "material",
+          "description": "Steel grade of table F.2. Pipe and forgings take the plate grade of matching chemistry and delivery condition.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "Q245R",
+            "Q345R",
+            "Q370R",
+            "Q420R",
+            "16MnDR",
+            "07MnMoVR",
+            "07MnNiVDR",
+            "07MnNiMoDR"
+          ]
+        },
+        {
+          "name": "condition",
+          "description": "Condition of the component: as_welded (no post-weld heat treatment), local_pwht (local or site heat treatment) or furnace_pwht (heat treated as a whole in a furnace; also for parts without welds). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "as_welded",
+            "local_pwht",
+            "furnace_pwht"
+          ]
+        },
+        {
+          "name": "governing_thickness",
+          "description": "Governing thickness of the component from table F.1 of the annex.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_g"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Standard room-temperature yield strength of the material; needed for the adjustment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_eL",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{\\mathrm{eL}}"
+        },
+        {
+          "name": "design_thickness",
+          "description": "Thickness form: design thickness of a component under general membrane stress, at the temperature considered.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{d}"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Thickness form: weld joint efficiency.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Thickness form: nominal thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{n}"
+        },
+        {
+          "name": "thickness_allowance",
+          "description": "Thickness form: negative tolerance plus corrosion allowance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "membrane_stress",
+          "description": "Stress form: general primary membrane stress at the temperature considered.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_m^P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_m^P"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Stress form: allowable stress of the material at the minimum allowable temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "design_pressure",
+          "description": "Pressure form (flat covers, tubesheets, flanges): calculation pressure at the temperature considered.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{c}"
+        },
+        {
+          "name": "allowable_working_pressure",
+          "description": "Pressure form: maximum allowable working pressure of the component.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[P_w]",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[P_w]"
+        },
+        {
+          "name": "minimum_design_temperature",
+          "description": "Minimum design temperature of the load case, to compare with the result.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_d",
+          "unit": "degC",
+          "symbol_latex": "T_d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_allowable_temperature",
+          "description": "Minimum allowable temperature of the component.",
+          "unit": "degC",
+          "symbol": "T_MAT",
+          "symbol_latex": "T_{MAT}"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Stress ratio of the load case.",
+          "unit": "1",
+          "symbol": "R_ts",
+          "symbol_latex": "R_{ts}"
+        },
+        {
+          "name": "temperature_margin",
+          "description": "Minimum design temperature less the result.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_d",
+          "symbol_latex": "\\Delta T_d"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "table_temperature",
+          "description": "Value of table F.2 before any adjustment.",
+          "unit": "degC",
+          "symbol": "T_0",
+          "symbol_latex": "T_0"
+        },
+        {
+          "name": "temperature_reduction",
+          "description": "Reduction read from the figure for that ratio.",
+          "unit": "delta_degC",
+          "symbol": "ΔT",
+          "symbol_latex": "\\Delta T"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_0 from table F.2 by grade, condition and δ_g (linear between tabulated thicknesses)",
+          "latex": "T_0 = f(\\text{grade},\\ \\text{condition},\\ \\delta_g) \\quad \\text{(table F.2, linear between tabulated thicknesses)}"
+        },
+        {
+          "text": "R_ts = max[δ_d·φ/(δ_n − C), σ_m^P/[σ]^t];   R_ts = P_c/[P_w] for components without general membrane stress;   R_ts not below 0.27",
+          "latex": "R_{ts} = \\max\\left(\\frac{\\delta_d \\varphi}{\\delta_n - C},\\ \\frac{\\sigma_m^P}{[\\sigma]^t}\\right); \\quad R_{ts} = \\frac{P_c}{[P_w]} \\ \\text{(no general membrane stress)}; \\quad R_{ts} \\ge 0.27"
+        },
+        {
+          "text": "ΔT from figure F.1 (as welded), F.2 (local heat treatment) or F.3 (furnace heat treatment, no welds) for R_ts and R_eL;   ΔT ≤ 50 °C",
+          "latex": "\\Delta T = f(R_{ts},\\ R_{eL}) \\quad \\text{(figure F.1, F.2 or F.3)}; \\quad \\Delta T \\le 50\\ ^\\circ\\text{C}"
+        },
+        {
+          "text": "T_MAT = T_0 − ΔT, not below −100 °C;   with R_ts < 0.27: −70 °C if that is colder",
+          "latex": "T_{MAT} = \\max\\left(T_0 - \\Delta T,\\ -100\\ ^\\circ\\text{C}\\right); \\quad R_{ts} < 0.27:\\ T_{MAT} = \\min\\left(T_{MAT},\\ -70\\ ^\\circ\\text{C}\\right)"
+        }
+      ],
+      "assumptions": [
+        "Plates in the normalized or quenched and tempered delivery condition, as table F.2 requires.",
+        "Between the curves for a yield strength of 245 MPa and 490 MPa the reduction is interpolated linearly."
+      ],
+      "limitations": [
+        "Eight plate grades of table F.2 and their thickness ranges; a thickness without a value in the table is refused.",
+        "One component and one load case per run; the vessel's minimum allowable temperature is the highest of its components'.",
+        "The governing thickness is not worked out here.",
+        "The curves of the figures are digitised and good to about 0.3 °C."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex F (check against low-temperature brittle fracture): clauses F.3 to F.6, table F.2 and figures F.1 to F.3",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: the minimum allowable temperature of a component by steel grade, condition and governing thickness (table F.2, with linear interpolation between its thicknesses as clause F.5 allows), the stress ratio of formulas (F.1) and (F.2) with its lower value of 0.27, the reduction of the temperature with the stress ratio (figures F.1 to F.3, interpolated between the two yield strength curves as clause F.6.2 allows), its cap of 50 °C and the lower limit of -100 °C for the adjusted temperature. The table is held as data and is not reproduced in the output. The three figures give curves only; they were read off a 300 dpi rendering and are good to about 0.3 °C. Our reading: where the stress ratio is below 0.27, clause F.6.5 gives -70 °C as the temperature down to which the base metal needs no impact test; it is applied here as an alternative, so the result is the colder of -70 °C and the adjusted temperature, and a remark is raised when it governs. A thickness for which the table shows no value, or outside the thickness range the table gives for the grade, is refused. The governing thickness of table F.1 is an input; that table is a set of sketches and is not reproduced. No published worked example was found; the verification cases are separate arithmetic on the same data."
+        }
+      ],
+      "related": [
+        "mechanical/V-1208",
+        "mechanical/V-1110"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 21,
+        "by_kind": {
+          "boundary": 6,
+          "hand_calculation": 8,
+          "reject": 7
+        }
+      },
+      "keywords": [
+        "minimum allowable temperature",
+        "brittle fracture",
+        "low temperature",
+        "impact test exemption",
+        "stress ratio reduction",
+        "governing thickness",
+        "GB/T 150.3 annex F",
+        "防脆断校核",
+        "低温脆断",
+        "最低允许使用温度",
+        "控制厚度",
+        "应力比",
+        "免做冲击试验"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1208-fracture-gb-minimum-allowable-temperature",
+      "guidance": "Use this to check a carbon or low-alloy steel vessel component against low-temperature brittle fracture to GB/T 150.3 annex F: it gives the minimum allowable temperature for the steel grade, heat treatment condition and governing thickness, and lowers it for a load case with a low stress ratio. Run it for each component; the vessel takes the highest result. For the low-stress rule of annex E use the low-temperature low-stress calculation. It is part of the hosted service.",
+      "updated": "2026-12-18T21:26:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "960e860a81f7349f",
+      "featured_case": "V-1208-fracture-V1",
+      "featured_cases": [
+        {
+          "id": "V-1208-fracture-V1",
+          "title": "Q345R as welded at a tabulated thickness, no adjustment",
+          "kind": "hand_calculation",
+          "source": "Table F.2 gives -21 degC. No stress ratio is entered, so that is the result.",
+          "inputs": {
+            "material": "Q345R",
+            "condition": "as_welded",
+            "governing_thickness": {
+              "value": 20,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "table_temperature": {
+                "value": -21.0,
+                "unit": "degC",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-09
+              },
+              "minimum_allowable_temperature": {
+                "value": -21.0,
+                "unit": "degC",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/V-2112",
       "name": "Bolted spherical cap head with a flange, head forms 2 and 3 (GB/T 150.3)",
       "version": "1.0.0",
@@ -15861,7 +16203,7 @@
       "group": "vessel-shells",
       "slug": "v-2112-gb-flanged-cap-head",
       "guidance": "Use this for a bolted dished cover to GB/T 150.3 clause 7.11 whose spherical cap is welded onto a flat ring flange (form 2) or made in one piece with a flanged rim (form 3): it gives the cap thickness and the flange thickness for a narrow-face or full-face gasket. Take the flange moments from the flange calculation. For a ring flange welded to the edge of the cap (form 4) use the floating head cover calculation. It is part of the hosted service.",
-      "updated": "2026-12-18T20:51:13+00:00",
+      "updated": "2026-12-18T20:53:46+00:00",
       "changes": [
         {
           "version": "1.0.0",
