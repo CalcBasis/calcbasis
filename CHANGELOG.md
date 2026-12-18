@@ -73,6 +73,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-1102` 1.0.0 · added · First release. ([#230](https://github.com/CalcBasis/calcbasis/pull/230))
 - `mechanical/V-1103` 1.0.0 · added · First release. ([#232](https://github.com/CalcBasis/calcbasis/pull/232))
 - `mechanical/V-1107` 1.0.0 · added · First release. ([#240](https://github.com/CalcBasis/calcbasis/pull/240))
+- `mechanical/V-1110` 1.0.0 · added · First release.
 - `mechanical/V-1111` 1.0.0 · added · First release. ([#231](https://github.com/CalcBasis/calcbasis/pull/231))
 - `mechanical/V-1111` 1.0.1 · verification · The safety factors and the cap of note 1 were checked against Table 1 of GB/T 150.1-2024 and agree. Results are unchanged. ([#248](https://github.com/CalcBasis/calcbasis/pull/248))
 - `mechanical/V-1115` 1.0.0 · added · First release. ([#250](https://github.com/CalcBasis/calcbasis/pull/250))
@@ -171,6 +172,10 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-8008` 1.0.0 · added · First release. ([#205](https://github.com/CalcBasis/calcbasis/pull/205))
 - `mechanical/V-8111` 1.0.0 · added · First release. ([#251](https://github.com/CalcBasis/calcbasis/pull/251))
 - `mechanical/V-8112` 1.0.0 · added · First release. ([#207](https://github.com/CalcBasis/calcbasis/pull/207))
+- `mechanical/V-8302` 1.0.0 · added · First release.
+- `mechanical/V-8303` 1.0.0 · added · First release.
+- `mechanical/V-8304` 1.0.0 · added · First release.
+- `mechanical/V-8305` 1.0.0 · added · First release.
 - `mechanical/V-8306` 1.0.0 · added · First release. ([#250](https://github.com/CalcBasis/calcbasis/pull/250))
 - `mechanical/V-8307` 1.0.0 · added · First release. ([#249](https://github.com/CalcBasis/calcbasis/pull/249))
 - `mechanical/V-8308` 1.0.0 · added · First release. ([#249](https://github.com/CalcBasis/calcbasis/pull/249))

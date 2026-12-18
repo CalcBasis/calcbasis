@@ -2110,6 +2110,41 @@ PIPING = {
             "Use this to estimate the rig pull for a directionally drilled crossing and to compare path and ballast options: it adds friction, fluid drag and submerged weight segment by segment with the capstan effect in curves. It is a flexible-pipe estimate, not the PRCI or ASTM F1962 procedure. It is part of the hosted service."
         ),
     },
+    "mechanical/V-1110": {
+        "group": "vessel-basics",
+        "slug": "v-1110-gb-plate-allowable-stress",
+        "guidance": (
+            "Use this to get the allowable stress of a plate grade at the design temperature for a vessel designed to GB/T 150, before any thickness calculation. For austenitic stainless plate say whether the part may deform slightly. It is part of the hosted service."
+        ),
+    },
+    "mechanical/V-8302": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8302-gb-baffle-thickness",
+        "guidance": (
+            "Use this when fixing the baffle and support plate thickness of a shell-and-tube exchanger built to GB/T 151: it returns the minimum the standard asks for the diameter and the tube span. It is a rule minimum, not a strength check. It is part of the hosted service."
+        ),
+    },
+    "mechanical/V-8303": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8303-gb-unsupported-span",
+        "guidance": (
+            "Use this when laying out baffles for an exchanger to GB/T 151: it gives the longest tube span the standard allows without support and the smallest usual baffle spacing. Check flow-induced vibration separately. It is part of the hosted service."
+        ),
+    },
+    "mechanical/V-8304": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8304-gb-baffle-clearances",
+        "guidance": (
+            "Use this for the baffle drawing of a steel tube bundle to GB/T 151, or to get the shell-to-baffle and tube-to-baffle clearances that a shell-side leakage calculation needs. It is part of the hosted service."
+        ),
+    },
+    "mechanical/V-8305": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8305-gb-tie-rods",
+        "guidance": (
+            "Use this to pick the diameter and number of tie rods of a tube bundle to GB/T 151, or to change to another rod size while keeping the total cross-section. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",

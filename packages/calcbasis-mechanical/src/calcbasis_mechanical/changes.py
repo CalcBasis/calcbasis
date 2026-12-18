@@ -1454,6 +1454,21 @@ CATALOG_CHANGES = {
     'mechanical/P-721': [
         {"version": "1.0.0", "date": "2026-12-16", "kind": "added", "summary": "First release."},
     ],
+    'mechanical/V-1110': [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+    ],
+    'mechanical/V-8302': [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+    ],
+    'mechanical/V-8303': [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+    ],
+    'mechanical/V-8304': [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+    ],
+    'mechanical/V-8305': [
+        {"version": "1.0.0", "date": "2026-12-17", "kind": "added", "summary": "First release."},
+    ],
     'mechanical/W-900': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
         {
