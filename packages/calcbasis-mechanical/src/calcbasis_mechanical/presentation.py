@@ -2313,6 +2313,13 @@ PIPING = {
             "Use this for a circular flat cover stiffened by six or more radial ribs and a central ring to GB/T 150.3: it gives the cover thickness from the largest unstiffened panel and, when the rib size is entered, checks the section modulus of the rib acting with the cover. For a plain flat cover use the ordinary flat cover calculation. It is part of the hosted service."
         ),
     },
+    "mechanical/V-2112": {
+        "group": "vessel-shells",
+        "slug": "v-2112-gb-flanged-cap-head",
+        "guidance": (
+            "Use this for a bolted dished cover to GB/T 150.3 clause 7.11 whose spherical cap is welded onto a flat ring flange (form 2) or made in one piece with a flanged rim (form 3): it gives the cap thickness and the flange thickness for a narrow-face or full-face gasket. Take the flange moments from the flange calculation. For a ring flange welded to the edge of the cap (form 4) use the floating head cover calculation. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",
