@@ -169,7 +169,7 @@
     }
   },
   "counts": {
-    "available": 671,
+    "available": 672,
     "hosted": 78,
     "planned": 0
   },
@@ -56210,7 +56210,7 @@
           "description": "DN designation that corresponds to the NPS.",
           "unit": "1",
           "symbol": "DN",
-          "symbol_latex": "\\mathrm{DN}"
+          "symbol_latex": "DN"
         }
       ],
       "intermediates": [
@@ -56460,7 +56460,7 @@
           "description": "DN designation that corresponds to the NPS.",
           "unit": "1",
           "symbol": "DN",
-          "symbol_latex": "\\mathrm{DN}"
+          "symbol_latex": "DN"
         }
       ],
       "intermediates": [
@@ -56820,7 +56820,7 @@
           "description": "Usual DN designation for this outside diameter.",
           "unit": "1",
           "symbol": "DN",
-          "symbol_latex": "\\mathrm{DN}"
+          "symbol_latex": "DN"
         }
       ],
       "intermediates": [
@@ -58607,7 +58607,7 @@
           "description": "Allowable gauge pressure of the flange at the temperature.",
           "unit": "bar",
           "symbol": "PS",
-          "symbol_latex": "\\mathrm{PS}"
+          "symbol_latex": "PS"
         },
         {
           "name": "pressure_ratio",
@@ -109723,6 +109723,246 @@
       "featured_case": "V-1005-P1"
     },
     {
+      "id": "mechanical/V-1008",
+      "name": "Category of pressure equipment under the EU Pressure Equipment Directive (2014/68/EU)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Finds the conformity assessment category (I to IV, or Article 4(3) sound engineering practice) of a vessel, steam generator or piping from the maximum allowable pressure, the volume or nominal size, the fluid state and the fluid group, using the nine charts of Annex II of Directive 2014/68/EU.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "equipment",
+          "description": "vessel; steam_generator for fired or otherwise heated equipment with a risk of overheating that makes steam or superheated water above 110 °C; or piping.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "vessel",
+            "steam_generator",
+            "piping"
+          ]
+        },
+        {
+          "name": "max_allowable_pressure",
+          "description": "Maximum allowable pressure PS, gauge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "PS",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "PS"
+        },
+        {
+          "name": "volume",
+          "description": "Internal volume of the vessel or steam generator (of each chamber).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "nominal_size",
+          "description": "Nominal size DN of the piping.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "DN",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "DN"
+        },
+        {
+          "name": "fluid_state",
+          "description": "gas covers gases, liquefied gases, gases dissolved under pressure, vapours and liquids whose vapour pressure at the maximum allowable temperature is more than 0.5 bar above atmospheric; liquid covers other liquids. Not used for a steam generator.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "gas",
+            "liquid"
+          ]
+        },
+        {
+          "name": "fluid_group",
+          "description": "Fluid group of Article 13: group_1 for the hazardous classes listed there (explosive, flammable, pyrophoric, oxidising, acutely toxic and others), group_2 for all other fluids. Not used for a steam generator.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "group_1",
+            "group_2"
+          ]
+        },
+        {
+          "name": "special_case",
+          "description": "Exception printed under a chart: unstable_gas (tables 1 and 6), portable_extinguisher_or_breathing_bottle (table 2), above_350_degC for piping carrying fluid hotter than 350 °C (table 7).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "unstable_gas",
+            "portable_extinguisher_or_breathing_bottle",
+            "above_350_degC"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "the exceptions apply only to the cases named"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "category",
+          "description": "Category: 1 to 4 for I to IV; 0 for Article 4(3), sound engineering practice.",
+          "unit": "1",
+          "symbol": "cat",
+          "symbol_latex": "\\text{cat}"
+        },
+        {
+          "name": "annex_table",
+          "description": "Number of the Annex II table used.",
+          "unit": "1",
+          "symbol": "table",
+          "symbol_latex": "\\text{table}"
+        },
+        {
+          "name": "pressure_size_product",
+          "description": "PS·V in bar·L for a vessel or steam generator, PS·DN in bar for piping.",
+          "unit": "1",
+          "symbol": "PS·V",
+          "symbol_latex": "PS\\cdot V"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "chart_category",
+          "description": "Category read from the chart before any exception.",
+          "unit": "1",
+          "symbol": "cat_0",
+          "symbol_latex": "\\text{cat}_0"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "table 1 (vessel, gas, group 1), V > 1 L: PS·V ≤ 25 → Art. 4(3); ≤ 50 → I; ≤ 200 → II; ≤ 1000 → III; above → IV.   V ≤ 1 L: PS ≤ 200 → Art. 4(3); ≤ 1000 → III; above → IV",
+          "latex": "\\text{Table 1, } V > 1\\ \\text{L}:\\ PS\\cdot V \\le 25 \\to \\text{Art. 4(3)};\\ \\le 50 \\to \\text{I};\\ \\le 200 \\to \\text{II};\\ \\le 1000 \\to \\text{III};\\ \\text{else IV}.\\quad V \\le 1\\ \\text{L}:\\ PS \\le 200 \\to \\text{Art. 4(3)};\\ \\le 1000 \\to \\text{III};\\ \\text{else IV}"
+        },
+        {
+          "text": "table 2 (vessel, gas, group 2), V > 1 L: PS·V ≤ 50 → Art. 4(3); ≤ 200 → I; ≤ 1000 → II; ≤ 3000 or PS ≤ 4 → III; otherwise IV.   V ≤ 1 L: PS ≤ 1000 → Art. 4(3); ≤ 3000 → III; above → IV",
+          "latex": "\\text{Table 2, } V > 1\\ \\text{L}:\\ PS\\cdot V \\le 50 \\to \\text{Art. 4(3)};\\ \\le 200 \\to \\text{I};\\ \\le 1000 \\to \\text{II};\\ \\le 3000 \\text{ or } PS \\le 4 \\to \\text{III};\\ \\text{else IV}.\\quad V \\le 1\\ \\text{L}:\\ PS \\le 1000 \\to \\text{Art. 4(3)};\\ \\le 3000 \\to \\text{III};\\ \\text{else IV}"
+        },
+        {
+          "text": "table 3 (vessel, liquid, group 1), V > 1 L: PS·V ≤ 200 → Art. 4(3); else PS ≤ 10 → I; ≤ 500 → II; above → III.   V ≤ 1 L: PS ≤ 500 → Art. 4(3); above → II",
+          "latex": "\\text{Table 3, } V > 1\\ \\text{L}:\\ PS\\cdot V \\le 200 \\to \\text{Art. 4(3)};\\ \\text{else } PS \\le 10 \\to \\text{I};\\ \\le 500 \\to \\text{II};\\ \\text{else III}.\\quad V \\le 1\\ \\text{L}:\\ PS \\le 500 \\to \\text{Art. 4(3)};\\ \\text{else II}"
+        },
+        {
+          "text": "table 4 (vessel, liquid, group 2), V > 10 L: PS ≤ 10 or PS·V ≤ 10000 → Art. 4(3); else PS ≤ 500 → I; above → II.   V ≤ 10 L: PS ≤ 1000 → Art. 4(3); above → I",
+          "latex": "\\text{Table 4, } V > 10\\ \\text{L}:\\ PS \\le 10 \\text{ or } PS\\cdot V \\le 10000 \\to \\text{Art. 4(3)};\\ \\text{else } PS \\le 500 \\to \\text{I};\\ \\text{else II}.\\quad V \\le 10\\ \\text{L}:\\ PS \\le 1000 \\to \\text{Art. 4(3)};\\ \\text{else I}"
+        },
+        {
+          "text": "table 5 (steam generator): V ≤ 2 L → Art. 4(3); PS > 32 or V > 1000 L → IV; else PS·V ≤ 50 → I; ≤ 200 → II; ≤ 3000 → III; above → IV",
+          "latex": "\\text{Table 5}:\\ V \\le 2\\ \\text{L} \\to \\text{Art. 4(3)};\\ PS > 32 \\text{ or } V > 1000\\ \\text{L} \\to \\text{IV};\\ \\text{else } PS\\cdot V \\le 50 \\to \\text{I};\\ \\le 200 \\to \\text{II};\\ \\le 3000 \\to \\text{III};\\ \\text{else IV}"
+        },
+        {
+          "text": "table 6 (piping, gas, group 1): DN ≤ 25 → Art. 4(3); DN ≤ 100: PS·DN ≤ 1000 → I, above → II; DN ≤ 350 and PS·DN ≤ 3500 → II; otherwise III",
+          "latex": "\\text{Table 6}:\\ DN \\le 25 \\to \\text{Art. 4(3)};\\ DN \\le 100:\\ PS\\cdot DN \\le 1000 \\to \\text{I},\\ \\text{else II};\\ DN \\le 350 \\text{ and } PS\\cdot DN \\le 3500 \\to \\text{II};\\ \\text{else III}"
+        },
+        {
+          "text": "table 7 (piping, gas, group 2): DN ≤ 32 or PS·DN ≤ 1000 → Art. 4(3); DN ≤ 100 or PS·DN ≤ 3500 → I; DN ≤ 250 or PS·DN ≤ 5000 → II; otherwise III",
+          "latex": "\\text{Table 7}:\\ DN \\le 32 \\text{ or } PS\\cdot DN \\le 1000 \\to \\text{Art. 4(3)};\\ DN \\le 100 \\text{ or } PS\\cdot DN \\le 3500 \\to \\text{I};\\ DN \\le 250 \\text{ or } PS\\cdot DN \\le 5000 \\to \\text{II};\\ \\text{else III}"
+        },
+        {
+          "text": "table 8 (piping, liquid, group 1): DN ≤ 25 or PS·DN ≤ 2000 → Art. 4(3); else PS ≤ 10 → I; ≤ 500 → II; above → III",
+          "latex": "\\text{Table 8}:\\ DN \\le 25 \\text{ or } PS\\cdot DN \\le 2000 \\to \\text{Art. 4(3)};\\ \\text{else } PS \\le 10 \\to \\text{I};\\ \\le 500 \\to \\text{II};\\ \\text{else III}"
+        },
+        {
+          "text": "table 9 (piping, liquid, group 2): PS ≤ 10 or DN ≤ 200 or PS·DN ≤ 5000 → Art. 4(3); else PS ≤ 500 → I; above → II",
+          "latex": "\\text{Table 9}:\\ PS \\le 10 \\text{ or } DN \\le 200 \\text{ or } PS\\cdot DN \\le 5000 \\to \\text{Art. 4(3)};\\ \\text{else } PS \\le 500 \\to \\text{I};\\ \\text{else II}"
+        }
+      ],
+      "assumptions": [
+        "The equipment is within the Directive and not one of the exclusions of Article 1(2).",
+        "A point on a demarcation line takes the lower category."
+      ],
+      "limitations": [
+        "Safety accessories (category IV unless made for specific equipment), pressure accessories (use the vessel or piping table, the higher of the two where both apply), assemblies and pressure cookers are not worked out here.",
+        "A vessel with several chambers takes the highest category of its chambers; run each chamber.",
+        "The fluid group must be found from Article 13 and the classification of the fluid; this calculation does not classify fluids."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Directive 2014/68/EU of the European Parliament and of the Council of 15 May 2014 on the making available on the market of pressure equipment (Official Journal L 189, 27.6.2014): Article 1, Article 4, Article 13 and Annex II, tables 1 to 9",
+          "license_status": "method_cited",
+          "publisher": "European Union",
+          "note": "Read from the Official Journal text as adopted: the limits of Article 4(1) above which the essential safety requirements apply, and the nine conformity assessment charts of Annex II, whose demarcation lines are labelled with their values (PS, V, PS·V, DN and PS·DN) and mark the upper limit of each category, so a point on a line takes the lower category. The exceptions printed under tables 1, 2, 6 and 7 are applied through special_case. The fluid group (Article 13) and whether the fluid counts as a gas or a liquid (Article 4) are inputs. Later amendments, the guidelines of the Commission working group and national transpositions were not read. No published worked example was found; the verification cases are read off the charts point by point."
+        }
+      ],
+      "related": [
+        "mechanical/V-1009",
+        "mechanical/V-1004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 33,
+        "by_kind": {
+          "boundary": 9,
+          "hand_calculation": 20,
+          "reject": 4
+        },
+        "file": "validation/mechanical/V-1008.yaml"
+      },
+      "name_zh": "欧盟承压设备指令分类：类别 I~IV 与第 4(3) 条判定（PED 2014/68/EU 附录 II）",
+      "keywords": [
+        "PED category",
+        "Pressure Equipment Directive",
+        "2014/68/EU",
+        "conformity assessment",
+        "sound engineering practice",
+        "SEP",
+        "fluid group",
+        "PS·V",
+        "CE marking pressure vessel",
+        "欧盟承压设备指令",
+        "承压设备分类",
+        "PED 类别",
+        "流体组别"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1008-ped-equipment-category",
+      "guidance": "Use this to find which conformity assessment category of the EU Pressure Equipment Directive a vessel, steam generator or pipe falls in, or whether it stays under Article 4(3) and needs only sound engineering practice. Give the maximum allowable pressure, the volume or nominal size, whether the fluid counts as a gas or a liquid and its fluid group. Classify the fluid first; this calculation does not do that.",
+      "updated": "2026-12-18T23:49:30+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 318,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/318"
+            }
+          ]
+        }
+      ],
+      "featured_case": "V-1008-V1"
+    },
+    {
       "id": "mechanical/V-1009",
       "name": "Scope of ASME VIII-1: pressure, size and volume limits (U-1)",
       "version": "1.0.0",
@@ -115186,7 +115426,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "\\mathrm{PS}"
+          "symbol_latex": "PS"
         },
         {
           "name": "design_stress_test",
@@ -143714,7 +143954,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "\\mathrm{DN}"
+          "symbol_latex": "DN"
         },
         {
           "name": "elastic_modulus",

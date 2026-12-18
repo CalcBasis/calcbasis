@@ -876,6 +876,12 @@ VESSEL_SYMBOLS = {
     "T_D": r"T_D",
     "F_b": r"F_b",
     "T_1": r"T_1",
+    "PS": r"PS",
+    "DN": r"DN",
+    "PS·V": r"PS\cdot V",
+    "cat": r"\text{cat}",
+    "cat_0": r"\text{cat}_0",
+    "table": r"\text{table}",
 }
 
 _PMAX = r"t = t_n - c"
@@ -935,6 +941,45 @@ VESSELS = {
         ),
         "formulas_latex": [
             r"E = E(\text{code},\ \text{joint type},\ \text{examination})",
+        ],
+    },
+    "mechanical/V-1008": {
+        "group": "vessel-basics",
+        "slug": "v-1008-ped-equipment-category",
+        "guidance": (
+            "Use this to find which conformity assessment category of the EU Pressure Equipment Directive a "
+            "vessel, steam generator or pipe falls in, or whether it stays under Article 4(3) and needs only "
+            "sound engineering practice. Give the maximum allowable pressure, the volume or nominal size, "
+            "whether the fluid counts as a gas or a liquid and its fluid group. Classify the fluid first; "
+            "this calculation does not do that."
+        ),
+        "formulas_latex": [
+            r"\text{Table 1, } V > 1\ \text{L}:\ PS\cdot V \le 25 \to \text{Art. 4(3)};\ \le 50 \to \text{I};"
+            r"\ \le 200 \to \text{II};\ \le 1000 \to \text{III};\ \text{else IV}.\quad V \le 1\ \text{L}:\ PS "
+            r"\le 200 \to \text{Art. 4(3)};\ \le 1000 \to \text{III};\ \text{else IV}",
+            r"\text{Table 2, } V > 1\ \text{L}:\ PS\cdot V \le 50 \to \text{Art. 4(3)};\ \le 200 \to "
+            r"\text{I};\ \le 1000 \to \text{II};\ \le 3000 \text{ or } PS \le 4 \to \text{III};\ \text{else "
+            r"IV}.\quad V \le 1\ \text{L}:\ PS \le 1000 \to \text{Art. 4(3)};\ \le 3000 \to \text{III};\ "
+            r"\text{else IV}",
+            r"\text{Table 3, } V > 1\ \text{L}:\ PS\cdot V \le 200 \to \text{Art. 4(3)};\ \text{else } PS \le "
+            r"10 \to \text{I};\ \le 500 \to \text{II};\ \text{else III}.\quad V \le 1\ \text{L}:\ PS \le 500 "
+            r"\to \text{Art. 4(3)};\ \text{else II}",
+            r"\text{Table 4, } V > 10\ \text{L}:\ PS \le 10 \text{ or } PS\cdot V \le 10000 \to \text{Art. "
+            r"4(3)};\ \text{else } PS \le 500 \to \text{I};\ \text{else II}.\quad V \le 10\ \text{L}:\ PS \le "
+            r"1000 \to \text{Art. 4(3)};\ \text{else I}",
+            r"\text{Table 5}:\ V \le 2\ \text{L} \to \text{Art. 4(3)};\ PS > 32 \text{ or } V > 1000\ \text{L}"
+            r" \to \text{IV};\ \text{else } PS\cdot V \le 50 \to \text{I};\ \le 200 \to \text{II};\ \le 3000 "
+            r"\to \text{III};\ \text{else IV}",
+            r"\text{Table 6}:\ DN \le 25 \to \text{Art. 4(3)};\ DN \le 100:\ PS\cdot DN \le 1000 \to "
+            r"\text{I},\ \text{else II};\ DN \le 350 \text{ and } PS\cdot DN \le 3500 \to \text{II};\ "
+            r"\text{else III}",
+            r"\text{Table 7}:\ DN \le 32 \text{ or } PS\cdot DN \le 1000 \to \text{Art. 4(3)};\ DN \le 100 "
+            r"\text{ or } PS\cdot DN \le 3500 \to \text{I};\ DN \le 250 \text{ or } PS\cdot DN \le 5000 \to "
+            r"\text{II};\ \text{else III}",
+            r"\text{Table 8}:\ DN \le 25 \text{ or } PS\cdot DN \le 2000 \to \text{Art. 4(3)};\ \text{else } "
+            r"PS \le 10 \to \text{I};\ \le 500 \to \text{II};\ \text{else III}",
+            r"\text{Table 9}:\ PS \le 10 \text{ or } DN \le 200 \text{ or } PS\cdot DN \le 5000 \to \text{Art."
+            r" 4(3)};\ \text{else } PS \le 500 \to \text{I};\ \text{else II}",
         ],
     },
     "mechanical/V-1009": {

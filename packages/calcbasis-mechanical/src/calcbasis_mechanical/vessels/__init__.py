@@ -6,6 +6,7 @@ from . import (  # noqa: F401
     v1003_thickness_chain,
     v1004_minimum_thickness,
     v1005_joint_efficiency,
+    v1008_ped_category,
     v1009_scope_asme_viii_1,
     v1010_corrosion_allowance,
     v1011_head_geometry,
