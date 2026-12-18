@@ -193,6 +193,7 @@ from . import (  # noqa: F401
     v9601_double_pipe_annulus,
     v9602_batch_heating_time,
     v9603_agitated_vessel_coefficient,
+    v9604_jacket_side_coefficient,
     v9605_vessel_coil,
     v9606_tank_heating_coil,
     v9607_tank_heat_loss,

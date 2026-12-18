@@ -343,6 +343,7 @@ def test_published_slugs_never_change():
         "mechanical/V-9504": "v-9504-offset-strip-fin",
         "mechanical/V-9505": "v-9505-plate-fin-geometry",
         "mechanical/V-9603": "v-9603-agitated-vessel-coefficient",
+        "mechanical/V-9604": "v-9604-jacket-side-coefficient",
         "mechanical/V-9605": "v-9605-vessel-coil-coefficients",
         "mechanical/V-9606": "v-9606-tank-heating-coil",
         "mechanical/V-9607": "v-9607-tank-heat-loss",
