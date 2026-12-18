@@ -939,6 +939,18 @@ _PLANNED = (
         keywords=('spherical cap head with flange', 'bolted dished cover', 'flanged spherical head', 'dished cover flange thickness', 'spherically dished cover', 'GB/T 150.3 7.11', '带法兰凸形封头', '带法兰球冠形封头', '球冠形盖', '带法兰无折边球面封头', '封头法兰厚度'),
         related=('mechanical/V-8309', 'mechanical/V-5001', 'mechanical/V-2313'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-1208-fracture',
+        name='Minimum allowable temperature of a vessel component against brittle fracture (GB/T 150.3 annex F)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Minimum allowable temperature of a pressure vessel component of carbon or low-alloy steel plate by grade, heat treatment condition and governing thickness, and its reduction for a low stress ratio, to GB/T 150.3-2024 annex F.'
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex F (check against low-temperature brittle fracture): clauses F.3 to F.6, table F.2 and figures F.1 to F.3',),
+        keywords=('minimum allowable temperature', 'brittle fracture', 'low temperature', 'impact test exemption', 'stress ratio reduction', 'governing thickness', 'GB/T 150.3 annex F', '防脆断校核', '低温脆断', '最低允许使用温度', '控制厚度', '应力比', '免做冲击试验'),
+        related=('mechanical/V-1208', 'mechanical/V-1110'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
