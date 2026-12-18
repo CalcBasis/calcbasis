@@ -1,0 +1,456 @@
+calculation: mechanical/G-1204
+cases:
+- id: G-1204-V1
+  title: Channel 200 x 75 with 8 mm web and 12 mm flanges
+  kind: hand_calculation
+  source: 'A = 200 x 8 + 2 x 67 x 12 = 3208 mm². x_c = (1600 x 4 + 1608 x 41.5)/3208 = 22.80 mm. I_x = (75 x 200³
+    - 67 x 176³)/12 = 19.561e6 mm⁴. With b_0 = 71 and h_0 = 188 mm: e = 3 x 71² x 12/(6 x 71 x 12 + 188 x 8) = 181,476/6616
+    = 27.43 mm behind the web centre line. I_t = (2 x 71 x 12³ + 188 x 8³)/3 = 113,877 mm⁴.'
+  inputs:
+    shape: channel
+    depth: 200 mm
+    width: 75 mm
+    thickness: 8 mm
+    flange_thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      mass_per_length:
+        value: 25.1828
+        unit: kg/m
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 1737860.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: 0.0
+        unit: mm**4
+        abs_tol: 1.0e-09
+      principal_inertia_major:
+        value: 19560900.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_inertia_minor:
+        value: 1737860.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_angle:
+        value: -0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      radius_of_gyration_x:
+        value: 78.0868
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 23.2751
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_min:
+        value: 23.2751
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_x0:
+        value: 46.2266
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y0:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      polar_radius_shear_centre:
+        value: 93.6812
+        unit: mm
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 10638500000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+      area:
+        value: 3208
+        unit: mm**2
+        rel_tol: 1.0e-09
+      centroid_x:
+        value: 22.8
+        unit: mm
+        rel_tol: 0.001
+      moment_of_inertia_x:
+        value: 19561000.0
+        unit: mm**4
+        rel_tol: 0.0001
+      shear_centre_from_web:
+        value: 27.43
+        unit: mm
+        rel_tol: 0.001
+      torsion_constant:
+        value: 113877
+        unit: mm**4
+        rel_tol: 1.0e-05
+- id: G-1204-V2
+  title: Unequal angle 100 x 75 x 8
+  kind: hand_calculation
+  source: A = 100 x 8 + 67 x 8 = 1336 mm². x_c = (800 x 4 + 536 x 41.5)/1336 = 19.04 mm; y_c = (800 x 50 + 536 x
+    4)/1336 = 31.54 mm. I_x = 8 x 100³/12 + 800 x 18.46² + 67 x 8³/12 + 536 x 27.54² = 1.349e6 mm⁴. tan 2α = 2 x
+    553,653/(1,348,673 - 656,123) = 1.599, α = 28.99°. i_min = √(349,376/1336) = 16.17 mm.
+  inputs:
+    shape: angle
+    depth: 100 mm
+    width: 75 mm
+    thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      mass_per_length:
+        value: 10.4876
+        unit: kg/m
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 656123.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: -553653.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_inertia_major:
+        value: 1655420.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_inertia_minor:
+        value: 349376.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 31.7724
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 22.161
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_x0:
+        value: 15.0449
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y0:
+        value: 27.5449
+        unit: mm
+        rel_tol: 1.0e-05
+      polar_radius_shear_centre:
+        value: 49.8565
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 28501.3
+        unit: mm**4
+        rel_tol: 1.0e-05
+      area:
+        value: 1336
+        unit: mm**2
+        rel_tol: 1.0e-09
+      centroid_x:
+        value: 19.04
+        unit: mm
+        rel_tol: 0.001
+      centroid_y:
+        value: 31.54
+        unit: mm
+        rel_tol: 0.001
+      moment_of_inertia_x:
+        value: 1349000.0
+        unit: mm**4
+        rel_tol: 0.001
+      principal_angle:
+        value: 28.99
+        unit: deg
+        rel_tol: 0.001
+      radius_of_gyration_min:
+        value: 16.17
+        unit: mm
+        rel_tol: 0.001
+- id: G-1204-V3
+  title: Equal angle 100 x 100 x 10
+  kind: hand_calculation
+  source: 'Same section as G-1206-V3 and G-1207-V4: A = 1900 mm², x_c = y_c = 28.68 mm, I_1 = 2.866e6 and I_2 =
+    0.734e6 mm⁴, major axis at 45°. i_min = √(0.734e6/1900) = 19.65 mm. Shear centre at the heel centre lines: x_0
+    = y_0 = 28.68 - 5 = 23.68 mm.'
+  inputs:
+    shape: angle
+    depth: 100 mm
+    width: 100 mm
+    thickness: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      mass_per_length:
+        value: 14.915
+        unit: kg/m
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 28.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 28.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 1800040.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 1800040.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: -1065790.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 30.7797
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 30.7797
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y0:
+        value: 23.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      polar_radius_shear_centre:
+        value: 54.9242
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 63333.3
+        unit: mm**4
+        rel_tol: 1.0e-05
+      area:
+        value: 1900
+        unit: mm**2
+        rel_tol: 1.0e-09
+      principal_inertia_major:
+        value: 2866000.0
+        unit: mm**4
+        rel_tol: 0.001
+      principal_inertia_minor:
+        value: 734000.0
+        unit: mm**4
+        rel_tol: 0.001
+      principal_angle:
+        value: 45
+        unit: deg
+        rel_tol: 1.0e-06
+      radius_of_gyration_min:
+        value: 19.65
+        unit: mm
+        rel_tol: 0.001
+      shear_centre_x0:
+        value: 23.68
+        unit: mm
+        rel_tol: 0.001
+- id: G-1204-V4
+  title: Thin cold-formed channel 100 x 50 x 2
+  kind: hand_calculation
+  source: 'Uniform thickness, b_0 = 49 and h_0 = 98 mm: e = 3·b_0²/(6·b_0 + h_0) = 7203/392 = 18.375 mm. I_w = t·b_0³·h_0²·(3·b_0
+    + 2·h_0)/(12·(6·b_0 + h_0)) = 2 x 117,649 x 9604 x 343/(12 x 392) = 1.648e+08 mm⁶.'
+  inputs:
+    shape: channel
+    depth: 100 mm
+    width: 50 mm
+    thickness: 2 mm
+    flange_thickness: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 392.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mass_per_length:
+        value: 3.0772
+        unit: kg/m
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 13.2449
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 627723.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 98155.2
+        unit: mm**4
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: 0.0
+        unit: mm**4
+        abs_tol: 1.0e-09
+      principal_inertia_major:
+        value: 627723.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_inertia_minor:
+        value: 98155.2
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_angle:
+        value: -0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      radius_of_gyration_x:
+        value: 40.0167
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 15.8239
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_min:
+        value: 15.8239
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_x0:
+        value: 30.6199
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y0:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      polar_radius_shear_centre:
+        value: 52.8139
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 522.667
+        unit: mm**4
+        rel_tol: 1.0e-05
+      shear_centre_from_web:
+        value: 18.375
+        unit: mm
+        rel_tol: 0.0001
+      warping_constant:
+        value: 164780000.0
+        unit: mm**6
+        rel_tol: 0.0001
+- id: G-1204-B1
+  title: 'Stocky channel: web thicker than a quarter of the flange width'
+  kind: boundary
+  source: 'Channel 100 x 50 with a 13 mm web: 13 > 50/4 = 12.5 mm, so the thin-wall results are flagged. A = 100
+    x 13 + 2 x 37 x 10 = 2040 mm².'
+  inputs:
+    shape: channel
+    depth: 100 mm
+    width: 50 mm
+    thickness: 13 mm
+    flange_thickness: 10 mm
+  expect:
+    warnings:
+    - thick_wall
+    results:
+      mass_per_length:
+        value: 16.014
+        unit: kg/m
+        rel_tol: 1.0e-05
+      centroid_x:
+        value: 15.5686
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 2588000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 397460.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      product_of_inertia:
+        value: 0.0
+        unit: mm**4
+        abs_tol: 1.0e-09
+      principal_inertia_major:
+        value: 2588000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_inertia_minor:
+        value: 397460.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      principal_angle:
+        value: -0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      radius_of_gyration_x:
+        value: 35.6178
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 13.9583
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration_min:
+        value: 13.9583
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_from_web:
+        value: 15.0179
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_x0:
+        value: 24.0865
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y0:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      polar_radius_shear_centre:
+        value: 45.2064
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 94910.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 535769000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+      area:
+        value: 2040
+        unit: mm**2
+        rel_tol: 1.0e-09
+- id: G-1204-R1
+  title: Channel without a flange thickness
+  kind: reject
+  inputs:
+    shape: channel
+    depth: 200 mm
+    width: 75 mm
+    thickness: 8 mm
+  expect_error: missing_input
+- id: G-1204-R2
+  title: Angle thicker than its short leg
+  kind: reject
+  inputs:
+    shape: angle
+    depth: 100 mm
+    width: 50 mm
+    thickness: 50 mm
+  expect_error: out_of_scope

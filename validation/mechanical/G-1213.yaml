@@ -1,0 +1,358 @@
+calculation: mechanical/G-1213
+cases:
+- id: G-1213-V1
+  title: 'Larger top flange: 250 x 16 top, 150 x 12 bottom, 400 deep, 8 mm web'
+  kind: hand_calculation
+  source: 'ρ = 20.833e6/(20.833e6 + 3.375e6) = 0.8606. Shear centre 53.81 mm below the top flange centre line, 338.19
+    mm above the bottom; centroid at 247.04 mm: y_0 = 91.14 mm. r_0² = 91.14² + (230.22e6 + 24.22e6)/8776 = 37,300
+    mm², r_0 = 193.1 mm. The approximation gives 0.9 x 386 x (2 x 0.8606 - 1) x (1 - (24.22/230.22)²) = 247.8 mm;
+    the exact integral gives 252.6 mm.'
+  inputs:
+    depth: 400 mm
+    top_flange_width: 250 mm
+    top_flange_thickness: 16 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 150 mm
+    bottom_flange_thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      monosymmetry_parameter:
+        value: 252.648
+        unit: mm
+        rel_tol: 1.0e-05
+      flexural_constant:
+        value: 0.77729
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 432755000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 493611.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 247.043
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_height:
+        value: 338.186
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 230217000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 24224200.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      area:
+        value: 8776.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      flange_ratio:
+        value: 0.8606
+        unit: '1'
+        rel_tol: 0.001
+      shear_centre_y0:
+        value: 91.14
+        unit: mm
+        rel_tol: 0.001
+      polar_radius_shear_centre:
+        value: 193.1
+        unit: mm
+        rel_tol: 0.001
+      approximate_parameter:
+        value: 247.8
+        unit: mm
+        rel_tol: 0.001
+- id: G-1213-V2
+  title: Same section upside down
+  kind: hand_calculation
+  source: 'Turning the section over changes the sign only: β_x = -252.6 mm, y_0 = -91.14 mm, ρ = 0.1394.'
+  inputs:
+    depth: 400 mm
+    top_flange_width: 150 mm
+    top_flange_thickness: 12 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 250 mm
+    bottom_flange_thickness: 16 mm
+  expect:
+    no_warnings: true
+    results:
+      monosymmetry_parameter:
+        value: -252.648
+        unit: mm
+        rel_tol: 1.0e-05
+      polar_radius_shear_centre:
+        value: 193.132
+        unit: mm
+        rel_tol: 1.0e-05
+      flexural_constant:
+        value: 0.77729
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 432755000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 493611.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      approximate_parameter:
+        value: -247.761
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 152.957
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_height:
+        value: 61.8141
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 230217000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 24224200.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      area:
+        value: 8776.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      flange_ratio:
+        value: 0.1394
+        unit: '1'
+        rel_tol: 0.001
+      shear_centre_y0:
+        value: -91.14
+        unit: mm
+        rel_tol: 0.001
+- id: G-1213-V3
+  title: Tee 200 deep with a 200 x 16 flange and a 10 mm stem
+  kind: hand_calculation
+  source: 'Section of G-1205-V4: centroid 44.51 mm below the flange face, shear centre at the flange centre line,
+    so y_0 = 44.51 - 8 = 36.51 mm. r_0² = 36.51² + (16.942e6 + 10.682e6)/5040 = 6814 mm², r_0 = 82.55 mm, H = 1
+    - 1333/6814 = 0.804. ρ = 1 and I_w = 0.'
+  inputs:
+    depth: 200 mm
+    top_flange_width: 200 mm
+    top_flange_thickness: 16 mm
+    web_thickness: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      monosymmetry_parameter:
+        value: 126.618
+        unit: mm
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 0.0
+        unit: mm**6
+        abs_tol: 1.0e-09
+      torsion_constant:
+        value: 337067.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      approximate_parameter:
+        value: 104.106
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 155.492
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_height:
+        value: 192.0
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 16942100.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 10682000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      area:
+        value: 5040.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      shear_centre_y0:
+        value: 36.51
+        unit: mm
+        rel_tol: 0.001
+      polar_radius_shear_centre:
+        value: 82.55
+        unit: mm
+        rel_tol: 0.001
+      flexural_constant:
+        value: 0.804
+        unit: '1'
+        rel_tol: 0.001
+      flange_ratio:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1213-V4
+  title: 'Wide shallow section: I_y above I_x'
+  kind: hand_calculation
+  source: '300 x 10 top flange and 200 x 10 bottom flange on a 100 mm deep section: I_y = (10 x 300³ + 10 x 200³)/12
+    = 29.17e6 mm⁴ is above I_x, so lateral buckling does not occur about x and the result is flagged.'
+  inputs:
+    depth: 100 mm
+    top_flange_width: 300 mm
+    top_flange_thickness: 10 mm
+    web_thickness: 6 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 10 mm
+  expect:
+    warnings:
+    - minor_axis_bending
+    results:
+      monosymmetry_parameter:
+        value: 1.14635
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_y0:
+        value: 16.2169
+        unit: mm
+        rel_tol: 1.0e-05
+      polar_radius_shear_centre:
+        value: 86.1403
+        unit: mm
+        rel_tol: 1.0e-05
+      flexural_constant:
+        value: 0.964558
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_ratio:
+        value: 0.771429
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 41657100000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 173147.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      approximate_parameter:
+        value: -326.183
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_y:
+        value: 58.2117
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_height:
+        value: 74.4286
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 10053100.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      area:
+        value: 5480.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 29170000.0
+        unit: mm**4
+        rel_tol: 0.001
+- id: G-1213-B1
+  title: Equal flanges
+  kind: boundary
+  source: A doubly symmetric section has ρ = 0.5, y_0 = 0, β_x = 0 and H = 1.
+  inputs:
+    depth: 400 mm
+    top_flange_width: 200 mm
+    top_flange_thickness: 16 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 16 mm
+  expect:
+    no_warnings: true
+    results:
+      monosymmetry_parameter:
+        value: -0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      shear_centre_y0:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      polar_radius_shear_centre:
+        value: 176.364
+        unit: mm
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 786432000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 611669.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      approximate_parameter:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      centroid_y:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_centre_height:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 269290000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 21349000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      area:
+        value: 9344.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      flange_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-09
+      flexural_constant:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1213-R1
+  title: Bottom flange width without its thickness
+  kind: reject
+  inputs:
+    depth: 400 mm
+    top_flange_width: 250 mm
+    top_flange_thickness: 16 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 150 mm
+  expect_error: missing_input
+- id: G-1213-R2
+  title: Web thicker than the top flange is wide
+  kind: reject
+  inputs:
+    depth: 400 mm
+    top_flange_width: 20 mm
+    top_flange_thickness: 16 mm
+    web_thickness: 25 mm
+    bottom_flange_width: 150 mm
+    bottom_flange_thickness: 12 mm
+  expect_error: out_of_scope
