@@ -13065,7 +13065,7 @@ Related: `mechanical/G-5207`, `mechanical/G-5101`, `mechanical/G-5015`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · added · First release. ([#318](https://github.com/CalcBasis/calcbasis/pull/318))
+- 2026-12-18 · 1.0.0 · added · First release. ([#319](https://github.com/CalcBasis/calcbasis/pull/319))
 
 ## mechanical/G-5207
 
@@ -13121,7 +13121,7 @@ Related: `mechanical/G-5206`, `mechanical/G-5103`, `mechanical/G-4111`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · added · First release. ([#318](https://github.com/CalcBasis/calcbasis/pull/318))
+- 2026-12-18 · 1.0.0 · added · First release. ([#319](https://github.com/CalcBasis/calcbasis/pull/319))
 
 ## mechanical/G-5401
 
