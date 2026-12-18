@@ -2452,4 +2452,46 @@ STEEL = {
             r"\varepsilon = \sqrt{\frac{235}{f_{yw}}}",
         ],
     },
+    "mechanical/G-5015": {
+        "group": "steel-plates",
+        "slug": "g-5015-en-flange-induced-buckling",
+        "featured_case": "G-5015-V1",
+        "guidance": (
+            "Use this early, when you choose the web thickness of a plate girder. A very thin web cannot hold a heavy compression flange in line, and the flange buckles into it. Pick the factor from what your design relies on: plastic rotation, the plastic moment or only the elastic moment. For a girder curved in elevation with the compression flange on the inside of the curve, enter the radius; the limit drops sharply."
+        ),
+        "formulas_latex": [
+            r"\left(\frac{h_w}{t_w}\right)_{max} = \frac{k}{k_r} \frac{E}{f_{yf}} \sqrt{\frac{A_w}{A_{fc}}}",
+            r"A_w = h_w t_w",
+            r"k_r = \sqrt{1 + \frac{h_w E}{3 r f_{yf}}}",
+            r"t_{w,min} = \left(h_w A_{fc} \left(\frac{f_{yf}}{k E}\right)^2\right)^{1/3}",
+        ],
+    },
+    "mechanical/G-5102": {
+        "group": "steel-plates",
+        "slug": "g-5102-en-flange-shear-contribution",
+        "featured_case": "G-5102-V1",
+        "guidance": (
+            "Use this after G-5101 when the web alone falls a little short in shear and the flanges are not fully used in bending. The flanges anchor the tension field in the web and add a modest amount; the more moment they already carry, the less they add. Add the result to the web contribution and keep the total below the limit that G-5101 returns."
+        ),
+        "formulas_latex": [
+            r"V_{bf,Rd} = \frac{b_f t_f^2 f_{yf}}{c\, \gamma_{M1}} \left(1 - \left(\frac{M_{Ed}}{M_{f,Rd}}\right)^2\right)",
+            r"c = a \left(0.25 + \frac{1.6\, b_f t_f^2 f_{yf}}{t\, h_w^2 f_{yw}}\right)",
+            r"k_N = 1 - \frac{N_{Ed}}{2 b_f t_f f_{yf} / \gamma_{M0}}",
+            r"M_{f,Rd} = \frac{b_f t_f f_{yf} (h_w + t_f)}{\gamma_{M0}}",
+        ],
+    },
+    "mechanical/G-5103": {
+        "group": "steel-plates",
+        "slug": "g-5103-en-shear-bending-interaction",
+        "featured_case": "G-5103-V1",
+        "guidance": (
+            "Use this at sections of a plate girder where a large moment and a large shear occur together, typically over an interior support. Take the web shear resistance from G-5101. Below half of it the moment resistance is untouched. Above it, the part of the moment that the web would carry is cut back; the flanges keep theirs. Sections closer than half the web depth to a stiffened support need not be checked."
+        ),
+        "formulas_latex": [
+            r"\eta_{MV} = \bar{\eta}_1 + \left(1 - \frac{M_{f,Rd}}{M_{pl,Rd}}\right) \left(2 \bar{\eta}_3 - 1\right)^2",
+            r"\bar{\eta}_1 = \frac{M_{Ed}}{M_{pl,Rd}}",
+            r"\bar{\eta}_3 = \frac{V_{Ed}}{V_{bw,Rd}}",
+            r"M_{V,Rd} = M_{pl,Rd} \left(1 - \left(1 - \frac{M_{f,Rd}}{M_{pl,Rd}}\right) \left(2 \bar{\eta}_3 - 1\right)^2\right)",
+        ],
+    },
 }

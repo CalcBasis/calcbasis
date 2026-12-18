@@ -1,0 +1,282 @@
+calculation: mechanical/G-5015
+cases:
+- id: G-5015-V1
+  title: 2000 x 10 web with a 400 x 30 compression flange in S355, elastic resistance used
+  kind: hand_calculation
+  source: 'A_w = 20,000 mm², A_fc = 12,000 mm². Limit = 0.55 x (210,000/355) x √(20,000/12,000) = 0.55 x 591.5 x
+    1.291 = 420.0. h_w/t_w = 200, so the web passes with a ratio of 0.476. Thinnest web: (2000 x 12,000 x (355/(0.55
+    x 210,000))²)^(1/3) = 6.10 mm.'
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 10 mm
+    compression_flange_area: 12000 mm**2
+    flange_yield_strength: 355 MPa
+    resistance_utilized: elastic_moment
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_area:
+        value: 20000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 420.0
+        unit: '1'
+        rel_tol: 0.0001
+      web_slenderness:
+        value: 200
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.476
+        unit: '1'
+        rel_tol: 0.0005
+      minimum_web_thickness:
+        value: 6.1
+        unit: mm
+        rel_tol: 0.0005
+- id: G-5015-V2
+  title: Same girder designed to its plastic moment resistance
+  kind: hand_calculation
+  source: 'k = 0.4: limit = 0.4 x 591.5 x 1.291 = 305.5; ratio 200/305.5 = 0.655. Thinnest web (2000 x 12,000 x
+    (355/84,000)²)^(1/3) = 7.54 mm.'
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 10 mm
+    compression_flange_area: 12000 mm**2
+    flange_yield_strength: 355 MPa
+    resistance_utilized: plastic_moment
+  expect:
+    no_warnings: true
+    results:
+      web_slenderness:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      factor:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_area:
+        value: 20000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 305.5
+        unit: '1'
+        rel_tol: 0.0001
+      utilization:
+        value: 0.655
+        unit: '1'
+        rel_tol: 0.0005
+      minimum_web_thickness:
+        value: 7.54
+        unit: mm
+        rel_tol: 0.0001
+- id: G-5015-V3
+  title: 3000 x 8 web with a 40,000 mm² flange and plastic rotation
+  kind: hand_calculation
+  source: 'k = 0.3, A_w = 24,000 mm²: limit = 0.3 x 591.5 x √(24,000/40,000) = 137.5. h_w/t_w = 375, 2.73 times
+    the limit. A web of (3000 x 40,000 x (355/63,000)²)^(1/3) = 15.62 mm would be needed.'
+  inputs:
+    web_depth: 3000 mm
+    web_thickness: 8 mm
+    compression_flange_area: 40000 mm**2
+    flange_yield_strength: 355 MPa
+    resistance_utilized: plastic_rotation
+  expect:
+    warnings:
+    - flange_induced_buckling
+    results:
+      web_slenderness:
+        value: 375.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      factor:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_area:
+        value: 24000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 137.5
+        unit: '1'
+        rel_tol: 0.0003
+      utilization:
+        value: 2.728
+        unit: '1'
+        rel_tol: 0.0001
+      minimum_web_thickness:
+        value: 15.62
+        unit: mm
+        rel_tol: 0.0001
+- id: G-5015-V4
+  title: Girder of V1 curved in elevation with a radius of 50 m
+  kind: hand_calculation
+  source: Divisor √(1 + 2000 x 210,000/(3 x 50,000 x 355)) = √8.887 = 2.981. Limit 420.0/2.981 = 140.9, so h_w/t_w
+    = 200 no longer passes.
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 10 mm
+    compression_flange_area: 12000 mm**2
+    flange_yield_strength: 355 MPa
+    resistance_utilized: elastic_moment
+    radius: 50 m
+  expect:
+    warnings:
+    - flange_induced_buckling
+    results:
+      web_slenderness:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_area:
+        value: 20000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 2.981
+        unit: '1'
+        rel_tol: 0.0001
+      slenderness_limit:
+        value: 140.9
+        unit: '1'
+        rel_tol: 0.0001
+      utilization:
+        value: 1.4195
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-5015-B1
+  title: Web at its minimum thickness
+  kind: boundary
+  source: 'With the thinnest web of V1, 6.09773 mm, A_w = 12,195 mm² and the limit 0.55 x 591.5 x √(12,195/12,000)
+    = 328.0 equals h_w/t_w = 2000/6.09773 = 328.0: the ratio is 1.000.'
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 6.09773 mm
+    compression_flange_area: 12000 mm**2
+    flange_yield_strength: 355 MPa
+    resistance_utilized: elastic_moment
+  expect:
+    no_warnings: true
+    results:
+      web_slenderness:
+        value: 327.991
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_web_thickness:
+        value: 6.09773
+        unit: mm
+        rel_tol: 1.0e-05
+      factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_area:
+        value: 12195.5
+        unit: mm**2
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 328.0
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-5015-B2
+  title: Very large radius
+  kind: boundary
+  source: 'With r = 100 km the divisor is √(1 + 2000 x 210,000/(3 x 1e8 x 355)) = 1.002 and the limit of the straight
+    girder, 420.0, is all but recovered: 419.2.'
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 10 mm
+    compression_flange_area: 12000 mm**2
+    flange_yield_strength: 355 MPa
+    resistance_utilized: elastic_moment
+    radius: 100000 m
+  expect:
+    no_warnings: true
+    results:
+      web_slenderness:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.477097
+        unit: '1'
+        rel_tol: 1.0e-05
+      factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_area:
+        value: 20000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      curvature_factor:
+        value: 1.00197
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 419.2
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-5015-R1
+  title: Zero web thickness
+  kind: reject
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 0 mm
+    compression_flange_area: 12000 mm**2
+    flange_yield_strength: 355 MPa
+    resistance_utilized: elastic_moment
+  expect_error: out_of_scope
+- id: G-5015-R2
+  title: Unknown utilization
+  kind: reject
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 10 mm
+    compression_flange_area: 12000 mm**2
+    flange_yield_strength: 355 MPa
+    resistance_utilized: none
+  expect_error: invalid_value
+- id: G-5015-R3
+  title: Zero radius
+  kind: reject
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 10 mm
+    compression_flange_area: 12000 mm**2
+    flange_yield_strength: 355 MPa
+    resistance_utilized: elastic_moment
+    radius: 0 m
+  expect_error: out_of_scope

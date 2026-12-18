@@ -1698,3 +1698,42 @@ def test_steel_batch_26_en_plate_slenderness_agrees_with_elastic_critical_stress
     )
     assert free["reduction_factor"] == pytest.approx(fixed["reduction_factor"])
     assert 0.0 < free["reduction_factor"] <= 1.0
+
+
+def test_steel_batch_27_en_shear_interaction_and_flange_checks():
+    # interaction (7.1): the moment returned as M_V,Rd must give an interaction value of exactly 1
+    girder = {
+        "plastic_moment_resistance": "7400 kN*m",
+        "flange_moment_resistance": "5414 kN*m",
+        "web_shear_resistance": "1692 kN",
+    }
+    for shear in (900.0, 1200.0, 1500.0, 1692.0):
+        first = _run("G-5103", design_moment="6500 kN*m", design_shear=f"{shear} kN", **girder)
+        limit = first["moment_resistance_with_shear"]
+        at_limit = _run("G-5103", design_moment=f"{limit} kN*m", design_shear=f"{shear} kN", **girder)
+        assert at_limit["interaction"] == pytest.approx(1.0)
+        assert 5414.0 - 1e-9 <= limit <= 7400.0
+    # flange contribution: parabolic in M_Ed/M_f,Rd, and the anchorage length is at least a quarter of a
+    panel = {
+        "flange_width": "400 mm",
+        "flange_thickness": "25 mm",
+        "flange_yield_strength": "355 MPa",
+        "web_depth": "1500 mm",
+        "web_thickness": "10 mm",
+        "web_yield_strength": "355 MPa",
+        "stiffener_spacing": "2000 mm",
+    }
+    zero = _run("G-5102", design_moment="0 kN*m", **panel)
+    half = _run("G-5102", design_moment=f"{zero['flange_moment_resistance_used'] / 2} kN*m", **panel)
+    assert half["flange_shear_contribution"] == pytest.approx(0.75 * zero["flange_shear_contribution"])
+    assert zero["anchorage_length"] > 0.25 * 2000.0
+    # flange induced buckling: a web of the minimum thickness sits exactly on the limit
+    for use in ("plastic_rotation", "plastic_moment", "elastic_moment"):
+        base = {
+            "web_depth": "1800 mm",
+            "compression_flange_area": "15000 mm**2",
+            "flange_yield_strength": "355 MPa",
+            "resistance_utilized": use,
+        }
+        thin = _run("G-5015", web_thickness="10 mm", **base)["minimum_web_thickness"]
+        assert _run("G-5015", web_thickness=f"{thin} mm", **base)["utilization"] == pytest.approx(1.0)
