@@ -15162,7 +15162,7 @@
       "group": "vessel-basics",
       "slug": "v-1110-gb-plate-allowable-stress",
       "guidance": "Use this to get the allowable stress of a plate grade at the design temperature for a vessel designed to GB/T 150, before any thickness calculation. For austenitic stainless plate say whether the part may deform slightly. It is part of the hosted service.",
-      "updated": "2026-12-17T22:23:33+00:00",
+      "updated": "2026-12-18T02:03:11+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -15250,6 +15250,533 @@
                 "value": 300,
                 "unit": "degC",
                 "rel_tol": 1e-12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-2113",
+      "name": "Thinning of formed heads and blank thickness (GB/T 25198)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Looks up the typical thinning of an ellipsoidal or torispherical head in forming from the informative table I.1 of GB/T 25198-2023, by diameter, plate thickness and forming method, and returns the thickness left after forming for a given plate, or the plate thickness that leaves a required thickness after forming.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "head_type",
+          "description": "ellipsoidal for EHA and EHB heads, torispherical for THA and THB heads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "ellipsoidal",
+            "torispherical"
+          ]
+        },
+        {
+          "name": "forming_method",
+          "description": "How the head is formed: cold or hot pressing, cold or hot spinning, or segmented (formed in petals and welded). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cold_pressing",
+            "hot_pressing",
+            "cold_spinning",
+            "hot_spinning",
+            "segmented"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Nominal diameter of the head D.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 150.0,
+            "hard_min_exclusive": false,
+            "hard_max": 10000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "blank_thickness",
+          "description": "Thickness of the plate the head is formed from δ_s. Give this or required_formed_thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{s}"
+        },
+        {
+          "name": "required_formed_thickness",
+          "description": "Thickness that must be left after forming. Give this or blank_thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_req",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{\\mathrm{req}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "thinning_rate",
+          "description": "Thinning in forming, as a share of the plate thickness.",
+          "unit": "percent",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "formed_thickness",
+          "description": "Thickness left after forming δ_s·(1 − r).",
+          "unit": "mm",
+          "symbol": "δ_f",
+          "symbol_latex": "\\delta_{f}"
+        },
+        {
+          "name": "blank_thickness_required",
+          "description": "Smallest plate thickness that leaves δ_req.",
+          "unit": "mm",
+          "symbol": "δ_s,req",
+          "symbol_latex": "\\delta_{s,req}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "thinning",
+          "description": "Loss of thickness r·δ_s.",
+          "unit": "mm",
+          "symbol": "Δδ",
+          "symbol_latex": "\\Delta\\delta"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "r = value of GB/T 25198-2023 table I.1 for the head type, forming method, band of D and band of δ_s",
+          "latex": "r = \\text{value of GB/T 25198-2023 table I.1 for the head type, forming method, band of } D \\text{ and band of } \\delta_s"
+        },
+        {
+          "text": "Δδ = r·δ_s;   δ_f = δ_s·(1 − r)",
+          "latex": "\\Delta\\delta = r\\, \\delta_s; \\quad \\delta_f = \\delta_s (1 - r)"
+        },
+        {
+          "text": "δ_s,req = smallest δ_s in the bands of the table with δ_s·(1 − r) ≥ δ_req",
+          "latex": "\\delta_{s,req} = \\min\\{\\delta_s \\text{ in the bands of the table}: \\delta_s (1 - r) \\ge \\delta_{req}\\}"
+        }
+      ],
+      "assumptions": [
+        "The thinning is applied to the actual plate thickness, as the table's note says; the negative thickness tolerance of the plate is not deducted here.",
+        "Diameter bands include their lower end and end below their upper end; the last includes 10 000 mm.",
+        "Where two thickness bands of the table overlap, the larger thinning is used.",
+        "The plate thickness returned is not rounded up to a standard plate thickness."
+      ],
+      "limitations": [
+        "The table is informative and gives typical values; the thinning of a real head depends on the manufacturer's tooling and process and is settled with the manufacturer.",
+        "Only ellipsoidal (EHA, EHB) and torispherical (THA, THB) heads; hemispherical, conical, flat and other heads of the standard are not in the table.",
+        "Combinations of size and forming method that the table does not list are refused."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 25198-2023, Heads for pressure vessels, annex I (informative), table I.1",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: all 84 rows of table I.1, taken from the document's text layer and compared row by row with the printed pages. The values are held in the calculation; the standard's text and table are not reproduced here. Earlier editions were not compared."
+        }
+      ],
+      "related": [
+        "mechanical/V-1110"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "published": 4,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "head thinning",
+        "forming thinning",
+        "blank thickness",
+        "minimum formed thickness",
+        "dished head forming",
+        "GB/T 25198",
+        "封头减薄率",
+        "封头成形减薄量",
+        "下料厚度",
+        "投料厚度",
+        "成形厚度"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2113-gb-head-thinning",
+      "guidance": "Use this when ordering or checking a formed head to GB/T 25198: it gives the typical loss of thickness in forming and the plate thickness that still leaves the minimum thickness the design needs. Confirm the figure with the head manufacturer. It is part of the hosted service.",
+      "updated": "2026-12-18T02:28:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "f7172f8679e3497a",
+      "featured_case": "V-2113-V1",
+      "featured_cases": [
+        {
+          "id": "V-2113-V1",
+          "title": "Cold-pressed ellipsoidal head, 1200 mm, from 10 mm plate",
+          "kind": "published",
+          "source": "GB/T 25198-2023 table I.1, diameter 1000 to below 1800 mm, plate 8 to below 14 mm, cold pressing, column EHA/EHB, read from the standard. 10 × 15 % = 1.5 mm, leaving 8.5 mm.",
+          "inputs": {
+            "head_type": "ellipsoidal",
+            "forming_method": "cold_pressing",
+            "diameter": {
+              "value": 1200,
+              "unit": "mm"
+            },
+            "blank_thickness": {
+              "value": 10,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "thinning_rate": {
+                "value": 15,
+                "unit": "percent",
+                "rel_tol": 1e-12
+              },
+              "formed_thickness": {
+                "value": 8.5,
+                "unit": "mm",
+                "rel_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-8113",
+      "name": "Tubesheet tube hole diameter, tolerance and ligament width (GB/T 151)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Looks up the tube hole diameter in the tubesheet and its permitted deviations from GB/T 151-2026 tables 7-12 to 7-25 for steel, aluminium, copper, titanium, nickel and zirconium tubes and the bundle grade, and with the tube pitch gives the nominal ligament width with its tolerance (table 9-2) or, for steel grade II bundles, the permitted and the minimum ligament width after drilling.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tube_material",
+          "description": "Tube material group. aluminium is unalloyed aluminium; copper_alloy_high_precision is for copper alloy tubes ordered to the high-precision outside diameter tolerance of GB/T 8890.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel",
+            "aluminium_alloy",
+            "aluminium",
+            "copper",
+            "copper_alloy_high_precision",
+            "titanium",
+            "nickel",
+            "zirconium"
+          ]
+        },
+        {
+          "name": "bundle_grade",
+          "description": "Grade of the tube bundle to GB/T 151: TI, I or II (set by the tolerance class of the tubes). Needed for steel, titanium and nickel (TI, I, II) and copper (TI, I); no default.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "TI",
+            "I",
+            "II"
+          ]
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Outside diameter of the tubes d.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 57.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "tube_pitch",
+          "description": "Optional. Centre-to-centre distance of neighbouring tubes S, to get the ligament width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 200.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "tubesheet_thickness",
+          "description": "Optional. Tubesheet thickness δ; used for the permitted ligament width of steel grade II bundles.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "hole_diameter",
+          "description": "Nominal tube hole diameter in the tubesheet.",
+          "unit": "mm",
+          "symbol": "d_h",
+          "symbol_latex": "d_{h}"
+        },
+        {
+          "name": "upper_deviation",
+          "description": "Permitted upper deviation of d_h.",
+          "unit": "mm",
+          "symbol": "es",
+          "symbol_latex": "\\mathrm{es}"
+        },
+        {
+          "name": "lower_deviation",
+          "description": "Permitted lower deviation of d_h (zero or negative).",
+          "unit": "mm",
+          "symbol": "ei",
+          "symbol_latex": "\\mathrm{ei}"
+        },
+        {
+          "name": "largest_clearance",
+          "description": "Largest diametral clearance d_h + es − d on the nominal tube.",
+          "unit": "mm",
+          "symbol": "c_max",
+          "symbol_latex": "c_{\\max}"
+        },
+        {
+          "name": "nominal_ligament",
+          "description": "Nominal ligament width S − d_h.",
+          "unit": "mm",
+          "symbol": "B_0",
+          "symbol_latex": "B_{0}"
+        },
+        {
+          "name": "ligament_deviation",
+          "description": "Permitted ± deviation of the nominal ligament width.",
+          "unit": "mm",
+          "symbol": "Δ_B",
+          "symbol_latex": "\\Delta_B"
+        },
+        {
+          "name": "permitted_ligament",
+          "description": "Permitted ligament width, steel grade II.",
+          "unit": "mm",
+          "symbol": "B",
+          "symbol_latex": "B"
+        },
+        {
+          "name": "minimum_ligament",
+          "description": "Minimum ligament width, steel grade II.",
+          "unit": "mm",
+          "symbol": "B_min",
+          "symbol_latex": "B_{\\min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "largest_hole",
+          "description": "Largest permitted hole d_h + es.",
+          "unit": "mm",
+          "symbol": "d_h,max",
+          "symbol_latex": "d_{h,max}"
+        },
+        {
+          "name": "smallest_hole",
+          "description": "Smallest permitted hole d_h + ei.",
+          "unit": "mm",
+          "symbol": "d_h,min",
+          "symbol_latex": "d_{h,min}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "d_h, es, ei = values of GB/T 151-2026 tables 7-12 to 7-25 for the tube material, bundle grade and d",
+          "latex": "d_h,\\ es,\\ ei = \\text{values of GB/T 151-2026 tables 7-12 to 7-25 for the tube material, bundle grade and } d"
+        },
+        {
+          "text": "B_0 = S − d_h;   Δ_B = value of table 9-2 for the grade and the band of B_0 (grades TI and I)",
+          "latex": "B_0 = S - d_h; \\quad \\Delta_B = \\text{value of table 9-2 for the grade and the band of } B_0 \\text{ (grades TI and I)}"
+        },
+        {
+          "text": "B = B_0 − Δ_1,  Δ_1 = 2·Δ_2 + 0.51 for d < 16 mm, 2·Δ_2 + 0.76 otherwise,  Δ_2 = 0.041·δ/d (steel grade II, δ taken as at most 160 mm)",
+          "latex": "B = B_0 - \\Delta_1, \\quad \\Delta_1 = 2\\Delta_2 + 0.51 \\ (d < 16\\ \\text{mm}),\\ 2\\Delta_2 + 0.76 \\text{ otherwise}, \\quad \\Delta_2 = 0.041\\, \\frac{\\delta}{d} \\quad (\\text{steel grade II},\\ \\delta \\le 160\\ \\text{mm})"
+        },
+        {
+          "text": "B_min = 0.6·B_0 (steel grade II)",
+          "latex": "B_{min} = 0.6\\, B_0 \\quad (\\text{steel grade II})"
+        }
+      ],
+      "assumptions": [
+        "Only the tube diameters printed in the table for the material are accepted; nothing is interpolated.",
+        "For unalloyed aluminium tubes the upper deviation of the aluminium table is reduced by 0.07 mm.",
+        "Grade II bundles of titanium and nickel take the ligament tolerance of grade I, as the table's footnote says.",
+        "The largest clearance is taken on the nominal tube diameter; the tolerance of the tube is not included."
+      ],
+      "limitations": [
+        "The acceptance sampling of holes and ligaments (share of holes checked, share allowed outside the deviation) is not evaluated.",
+        "The relaxations for strength-welded tube joints and the recommendation of grade TI holes for strength-expanded joints are not applied.",
+        "Grooves, surface roughness and the holes for tie rods are not covered.",
+        "TEMA and other codes give different values; they are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 151-2026, Heat exchangers, 7.5.1.1 to 7.5.1.6 with tables 7-12 to 7-25, and 9.4.5 with table 9-2 and formulas (9-1), (9-2)",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard, twice (the second time enlarged): all fourteen hole tables and table 9-2. Formulas (9-1) and (9-2) reproduce all 96 permitted and all 12 minimum ligament widths printed in table 9-3 to the printed 0.01 mm. The values were read from the 2026 edition and are held in the calculation; the standard's text and tables are not reproduced here. Editions before 2026 were not compared."
+        }
+      ],
+      "related": [
+        "mechanical/V-8304",
+        "mechanical/V-8305",
+        "mechanical/V-8302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "published": 5,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "tubesheet hole",
+        "tube hole diameter",
+        "tube hole tolerance",
+        "ligament width",
+        "tubesheet drilling",
+        "drill drift",
+        "GB/T 151",
+        "管板管孔",
+        "管孔直径",
+        "管孔允许偏差",
+        "孔桥宽度",
+        "管桥宽度"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8113-gb-tubesheet-holes",
+      "guidance": "Use this for the tubesheet drawing of an exchanger to GB/T 151: it gives the tube hole diameter with its deviations for the tube material and bundle grade, and the ligament width to hold after drilling. It is part of the hosted service.",
+      "updated": "2026-12-18T02:28:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "9ffda9bc31ef8dda",
+      "featured_case": "V-8113-V1",
+      "featured_cases": [
+        {
+          "id": "V-8113-V1",
+          "title": "Steel grade II bundle, 25 mm tubes on 32 mm pitch in a 100 mm tubesheet",
+          "kind": "published",
+          "source": "GB/T 151-2026 table 7-14 (hole 25.30 mm, +0.10/−0.10) and the row of table 9-3 for 25 mm tubes on 32 mm pitch, which prints nominal ligament 6.70, permitted ligament 5.61 at 100 mm and minimum ligament 4.02 mm. By formula (9-1), Δ2 = 0.041 × 100/25 = 0.164, Δ1 = 2 × 0.164 + 0.76 = 1.088, B = 6.70 − 1.088 = 5.612.",
+          "inputs": {
+            "tube_material": "steel",
+            "bundle_grade": "II",
+            "tube_outside_diameter": {
+              "value": 25,
+              "unit": "mm"
+            },
+            "tube_pitch": {
+              "value": 32,
+              "unit": "mm"
+            },
+            "tubesheet_thickness": {
+              "value": 100,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "hole_diameter": {
+                "value": 25.3,
+                "unit": "mm",
+                "rel_tol": 1e-12
+              },
+              "upper_deviation": {
+                "value": 0.1,
+                "unit": "mm",
+                "rel_tol": 1e-12
+              },
+              "lower_deviation": {
+                "value": -0.1,
+                "unit": "mm",
+                "rel_tol": 1e-12
+              },
+              "largest_clearance": {
+                "value": 0.4,
+                "unit": "mm",
+                "rel_tol": 1e-09
+              },
+              "nominal_ligament": {
+                "value": 6.7,
+                "unit": "mm",
+                "rel_tol": 1e-09
+              },
+              "permitted_ligament": {
+                "value": 5.61,
+                "unit": "mm",
+                "abs_tol": 0.005
+              },
+              "minimum_ligament": {
+                "value": 4.02,
+                "unit": "mm",
+                "rel_tol": 1e-09
               }
             }
           }
@@ -15402,7 +15929,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8302-gb-baffle-thickness",
       "guidance": "Use this when fixing the baffle and support plate thickness of a shell-and-tube exchanger built to GB/T 151: it returns the minimum the standard asks for the diameter and the tube span. It is a rule minimum, not a strength check. It is part of the hosted service.",
-      "updated": "2026-12-17T22:18:39+00:00",
+      "updated": "2026-12-18T02:03:11+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -15652,7 +16179,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8303-gb-unsupported-span",
       "guidance": "Use this when laying out baffles for an exchanger to GB/T 151: it gives the longest tube span the standard allows without support and the smallest usual baffle spacing. Check flow-induced vibration separately. It is part of the hosted service.",
-      "updated": "2026-12-17T22:18:39+00:00",
+      "updated": "2026-12-18T02:03:11+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -15938,7 +16465,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8304-gb-baffle-clearances",
       "guidance": "Use this for the baffle drawing of a steel tube bundle to GB/T 151, or to get the shell-to-baffle and tube-to-baffle clearances that a shell-side leakage calculation needs. It is part of the hosted service.",
-      "updated": "2026-12-17T22:18:39+00:00",
+      "updated": "2026-12-18T02:03:11+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16165,7 +16692,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8305-gb-tie-rods",
       "guidance": "Use this to pick the diameter and number of tie rods of a tube bundle to GB/T 151, or to change to another rod size while keeping the total cross-section. It is part of the hosted service.",
-      "updated": "2026-12-17T22:18:39+00:00",
+      "updated": "2026-12-18T02:03:11+00:00",
       "changes": [
         {
           "version": "1.0.0",

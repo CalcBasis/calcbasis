@@ -2145,6 +2145,20 @@ PIPING = {
             "Use this to pick the diameter and number of tie rods of a tube bundle to GB/T 151, or to change to another rod size while keeping the total cross-section. It is part of the hosted service."
         ),
     },
+    "mechanical/V-2113": {
+        "group": "vessel-shells",
+        "slug": "v-2113-gb-head-thinning",
+        "guidance": (
+            "Use this when ordering or checking a formed head to GB/T 25198: it gives the typical loss of thickness in forming and the plate thickness that still leaves the minimum thickness the design needs. Confirm the figure with the head manufacturer. It is part of the hosted service."
+        ),
+    },
+    "mechanical/V-8113": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8113-gb-tubesheet-holes",
+        "guidance": (
+            "Use this for the tubesheet drawing of an exchanger to GB/T 151: it gives the tube hole diameter with its deviations for the tube material and bundle grade, and the ligament width to hold after drilling. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",
