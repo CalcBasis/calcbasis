@@ -1,0 +1,179 @@
+calculation: mechanical/G-4102
+cases:
+- id: G-4102-V1
+  title: Class 3 section in S355 with axial force and major-axis bending
+  kind: hand_calculation
+  source: 500,000/10,000 + 150e6/800,000 = 50 + 187.5 = 237.5 MPa; 237.5/355 = 0.669.
+  inputs:
+    design_axial:
+      value: 500
+      unit: kN
+    design_moment_y:
+      value: 150
+      unit: kN*m
+    area:
+      value: 10000
+      unit: mm**2
+    elastic_modulus_y:
+      value: 800000
+      unit: mm**3
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.669014
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_stress:
+        value: 237.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      design_yield:
+        value: 355.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-4102-V2
+  title: Biaxial bending
+  kind: hand_calculation
+  source: 237.5 + 20e6/200,000 = 337.5 MPa; 337.5/355 = 0.951.
+  inputs:
+    design_axial:
+      value: 500
+      unit: kN
+    design_moment_y:
+      value: 150
+      unit: kN*m
+    area:
+      value: 10000
+      unit: mm**2
+    elastic_modulus_y:
+      value: 800000
+      unit: mm**3
+    yield_strength:
+      value: 355
+      unit: MPa
+    design_moment_z:
+      value: 20
+      unit: kN*m
+    elastic_modulus_z:
+      value: 200000
+      unit: mm**3
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.950704
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_stress:
+        value: 337.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      design_yield:
+        value: 355.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-4102-V3
+  title: 'γ_M0 = 1.1: the same stresses fail'
+  kind: hand_calculation
+  source: 337.5/(355/1.1) = 1.046.
+  inputs:
+    design_axial:
+      value: 500
+      unit: kN
+    design_moment_y:
+      value: 150
+      unit: kN*m
+    area:
+      value: 10000
+      unit: mm**2
+    elastic_modulus_y:
+      value: 800000
+      unit: mm**3
+    yield_strength:
+      value: 355
+      unit: MPa
+    design_moment_z:
+      value: 20
+      unit: kN*m
+    elastic_modulus_z:
+      value: 200000
+      unit: mm**3
+    gamma_m0: 1.1
+  expect:
+    warnings:
+    - yield_exceeded
+    results:
+      utilization:
+        value: 1.04577
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_stress:
+        value: 337.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      design_yield:
+        value: 322.727
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-4102-B1
+  title: Axial force alone at the squash load
+  kind: boundary
+  source: '3550 kN on 10,000 mm² is 355 MPa: utilization 1.000.'
+  inputs:
+    design_axial:
+      value: 3550
+      unit: kN
+    design_moment_y:
+      value: 0
+      unit: kN*m
+    area:
+      value: 10000
+      unit: mm**2
+    elastic_modulus_y:
+      value: 800000
+      unit: mm**3
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_stress:
+        value: 355.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      design_yield:
+        value: 355.0
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-4102-R1
+  title: Minor-axis moment without its modulus
+  kind: reject
+  inputs:
+    design_axial:
+      value: 500
+      unit: kN
+    design_moment_y:
+      value: 150
+      unit: kN*m
+    area:
+      value: 10000
+      unit: mm**2
+    elastic_modulus_y:
+      value: 800000
+      unit: mm**3
+    yield_strength:
+      value: 355
+      unit: MPa
+    design_moment_z:
+      value: 20
+      unit: kN*m
+  expect_error: missing_input

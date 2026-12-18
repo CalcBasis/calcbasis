@@ -1,0 +1,153 @@
+calculation: mechanical/G-3102
+cases:
+- id: G-3102-V1
+  title: S355 flange 300 x 20 with two 24 mm holes
+  kind: hand_calculation
+  source: 'A_f = 6000 mm², A_f,net = 6000 - 2 x 24 x 20 = 5040 mm². Net: 5040 x 0.9 x 490/1.25 = 1778 kN. Gross:
+    6000 x 355 = 2130 kN. Ratio 0.835: the holes cannot be ignored.'
+  inputs:
+    flange_area:
+      value: 6000
+      unit: mm**2
+    net_flange_area:
+      value: 5040
+      unit: mm**2
+    yield_strength:
+      value: 355
+      unit: MPa
+    ultimate_strength:
+      value: 490
+      unit: MPa
+  expect:
+    warnings:
+    - holes_reduce_resistance
+    results:
+      resistance_ratio:
+        value: 0.834794
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_resistance:
+        value: 1778.11
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 2130.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-3102-V2
+  title: S235 flange with the same holes
+  kind: hand_calculation
+  source: 'Net: 5040 x 0.9 x 360/1.25 = 1306 kN. Gross: 6000 x 235 = 1410 kN. Ratio 0.926.'
+  inputs:
+    flange_area:
+      value: 6000
+      unit: mm**2
+    net_flange_area:
+      value: 5040
+      unit: mm**2
+    yield_strength:
+      value: 235
+      unit: MPa
+    ultimate_strength:
+      value: 360
+      unit: MPa
+  expect:
+    warnings:
+    - holes_reduce_resistance
+    results:
+      resistance_ratio:
+        value: 0.926502
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_resistance:
+        value: 1306.37
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 1410.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-3102-V3
+  title: S235 flange with one small hole
+  kind: hand_calculation
+  source: 'A_f,net = 6000 - 18 x 20 = 5640 mm². Net: 5640 x 0.9 x 360/1.25 = 1462 kN ≥ 1410 kN. Ratio 1.037: the
+    hole may be ignored.'
+  inputs:
+    flange_area:
+      value: 6000
+      unit: mm**2
+    net_flange_area:
+      value: 5640
+      unit: mm**2
+    yield_strength:
+      value: 235
+      unit: MPa
+    ultimate_strength:
+      value: 360
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      resistance_ratio:
+        value: 1.0368
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_resistance:
+        value: 1461.89
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 1410.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-3102-B1
+  title: No holes
+  kind: boundary
+  source: 'With A_f,net = A_f the ratio is 0.9·f_u·γ_M0/(f_y·γ_M2) = 0.9 x 490/(355 x 1.25) = 0.994: for S355 with
+    these strengths the ratio is just below 1 even without holes, which shows how sensitive the check is to f_u/f_y.'
+  inputs:
+    flange_area:
+      value: 6000
+      unit: mm**2
+    net_flange_area:
+      value: 6000
+      unit: mm**2
+    yield_strength:
+      value: 355
+      unit: MPa
+    ultimate_strength:
+      value: 490
+      unit: MPa
+  expect:
+    warnings:
+    - holes_reduce_resistance
+    results:
+      resistance_ratio:
+        value: 0.993803
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_resistance:
+        value: 2116.8
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_resistance:
+        value: 2130.0
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-3102-R1
+  title: Net area larger than gross
+  kind: reject
+  inputs:
+    flange_area:
+      value: 6000
+      unit: mm**2
+    net_flange_area:
+      value: 6500
+      unit: mm**2
+    yield_strength:
+      value: 355
+      unit: MPa
+    ultimate_strength:
+      value: 490
+      unit: MPa
+  expect_error: out_of_scope

@@ -16,12 +16,21 @@ A calculation's version changes whenever a result or the accepted input range ca
 
 ## 2026-12-18
 
+- `mechanical/G-2102` 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
+- `mechanical/G-2103` 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
+- `mechanical/G-3002` 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
 - `mechanical/G-3005` 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
+- `mechanical/G-3006` 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
 - `mechanical/G-3007` 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
+- `mechanical/G-3102` 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
 - `mechanical/G-3204` 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
+- `mechanical/G-3208` 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
 - `mechanical/G-3301` 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
+- `mechanical/G-3302` 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
+- `mechanical/G-3402` 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
 - `mechanical/G-3404` 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 - `mechanical/G-4101` 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
+- `mechanical/G-4102` 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
 - `mechanical/G-4105` 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 - `mechanical/G-4107` 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 - `mechanical/G-4108` 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
