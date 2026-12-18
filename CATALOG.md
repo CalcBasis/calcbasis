@@ -4710,7 +4710,7 @@ Related: `mechanical/G-2101`, `mechanical/G-2202`, `mechanical/G-2302`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · E, G and Poisson's ratio of the AISC row were checked against the text of ANSI/AISC 360-16, and E, G, Poisson's ratio and the thermal expansion of the Eurocode row against EN 1993-1-1:2005 (BS EN copy with the corrigenda), clause 3.2.6. No difference was found. The GB 50017 row, the densities and the US thermal expansion are still to be checked. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · E, G and Poisson's ratio of the AISC row were checked against the text of ANSI/AISC 360-16, and E, G, Poisson's ratio and the thermal expansion of the Eurocode row against EN 1993-1-1:2005 (BS EN copy with the corrigenda), clause 3.2.6. No difference was found. The GB 50017 row, the densities and the US thermal expansion are still to be checked. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
 ## mechanical/G-1201
@@ -6105,7 +6105,7 @@ Related: `mechanical/G-2003`, `mechanical/G-2201`, `mechanical/G-2202`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-17 · 1.0.0 · added · First release. ([#196](https://github.com/CalcBasis/calcbasis/pull/196))
 
 ## mechanical/G-2003
@@ -6672,7 +6672,7 @@ Related: `mechanical/G-2202`, `mechanical/G-1403`, `mechanical/G-2002`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-17 · 1.0.0 · added · First release. ([#196](https://github.com/CalcBasis/calcbasis/pull/196))
 
 ## mechanical/G-2202
@@ -6741,7 +6741,7 @@ Related: `mechanical/G-2501`, `mechanical/G-2101`, `mechanical/G-2302`, `mechani
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
 ## mechanical/G-2203
@@ -6802,7 +6802,7 @@ Related: `mechanical/G-2202`, `mechanical/G-2201`, `mechanical/G-1403`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-17 · 1.0.0 · added · First release. ([#200](https://github.com/CalcBasis/calcbasis/pull/200))
 
 ## mechanical/G-2205
@@ -7038,7 +7038,7 @@ Related: `mechanical/G-2101`, `mechanical/G-2202`, `mechanical/G-2302`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · The recommended design values of K were checked against table C-A-7.1 of the commentary to ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · The recommended design values of K were checked against table C-A-7.1 of the commentary to ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
 ## mechanical/G-2502
@@ -7918,7 +7918,7 @@ Related: `mechanical/G-3104`, `mechanical/G-3105`, `mechanical/G-1403`, `mechani
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-17 · 1.0.0 · added · First release. ([#200](https://github.com/CalcBasis/calcbasis/pull/200))
 
 ## mechanical/G-3102
@@ -7972,7 +7972,7 @@ Related: `mechanical/G-3101`, `mechanical/G-2002`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
 
 ## mechanical/G-3103
@@ -8033,7 +8033,7 @@ Related: `mechanical/G-3406`, `mechanical/G-3101`, `mechanical/G-3104`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-3104
@@ -8094,7 +8094,7 @@ Related: `mechanical/G-3105`, `mechanical/G-3101`, `mechanical/G-1403`, `mechani
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-17 · 1.0.0 · added · First release. ([#200](https://github.com/CalcBasis/calcbasis/pull/200))
 
 ## mechanical/G-3105
@@ -8161,7 +8161,7 @@ Related: `mechanical/G-3104`, `mechanical/G-3101`, `mechanical/G-1403`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-17 · 1.0.0 · added · First release. ([#200](https://github.com/CalcBasis/calcbasis/pull/200))
 
 ## mechanical/G-3107
@@ -8218,7 +8218,7 @@ Related: `mechanical/G-3301`, `mechanical/G-3104`, `mechanical/G-3105`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#274](https://github.com/CalcBasis/calcbasis/pull/274))
 
 ## mechanical/G-3109
@@ -8278,7 +8278,7 @@ Related: `mechanical/G-4101`, `mechanical/G-4102`, `mechanical/G-4104`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#272](https://github.com/CalcBasis/calcbasis/pull/272))
 
 ## mechanical/G-3201
@@ -9161,7 +9161,7 @@ Related: `mechanical/G-3103`, `mechanical/G-3101`, `mechanical/G-3401`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-3407
@@ -9217,7 +9217,7 @@ Related: `mechanical/G-3406`, `mechanical/G-3409`, `mechanical/G-4111`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#269](https://github.com/CalcBasis/calcbasis/pull/269))
 
 ## mechanical/G-3408
@@ -9276,7 +9276,7 @@ Related: `mechanical/G-3401`, `mechanical/G-3406`, `mechanical/G-3202`, `mechani
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · The Eurocode limit 72·ε/η was checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda), clause 6.2.6(6). No difference was found. The GB 50017 limit is still to be checked. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · The Eurocode limit 72·ε/η was checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda), clause 6.2.6(6). No difference was found. The GB 50017 limit is still to be checked. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · verification · The AISC limits were checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016), section G2.1. No difference was found. The Eurocode and GB 50017 limits are still to be checked. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#269](https://github.com/CalcBasis/calcbasis/pull/269))
 
@@ -9590,7 +9590,7 @@ Related: `mechanical/G-3406`, `mechanical/G-3509`, `mechanical/G-3507`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#274](https://github.com/CalcBasis/calcbasis/pull/274))
 
 ## mechanical/G-3506
@@ -10333,7 +10333,7 @@ Related: `mechanical/G-3601`, `mechanical/G-3603`, `mechanical/G-3608`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · The joint classification limits quoted in the source note were checked against figure 5.4 of EN 1993-1-8:2005. No difference was found; the note now states the conditions attached to k_b = 8 and k_b = 25. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · The joint classification limits quoted in the source note were checked against figure 5.4 of EN 1993-1-8:2005. No difference was found; the note now states the conditions attached to k_b = 8 and k_b = 25. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#285](https://github.com/CalcBasis/calcbasis/pull/285))
 
 ## mechanical/G-3610
@@ -10660,7 +10660,7 @@ Related: `mechanical/G-3101`, `mechanical/G-2201`, `mechanical/G-4105`, `mechani
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 
 ## mechanical/G-4102
@@ -10719,7 +10719,7 @@ Related: `mechanical/G-4101`, `mechanical/G-4111`, `mechanical/G-4105`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
 
 ## mechanical/G-4103
@@ -10788,7 +10788,7 @@ Related: `mechanical/G-3103`, `mechanical/G-4101`, `mechanical/G-4104`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#274](https://github.com/CalcBasis/calcbasis/pull/274))
 
 ## mechanical/G-4104
@@ -10844,7 +10844,7 @@ Related: `mechanical/G-4101`, `mechanical/G-4102`, `mechanical/G-4105`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#269](https://github.com/CalcBasis/calcbasis/pull/269))
 
 ## mechanical/G-4105
@@ -10908,7 +10908,7 @@ Related: `mechanical/G-4107`, `mechanical/G-4108`, `mechanical/G-2202`, `mechani
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 
 ## mechanical/G-4107
@@ -10981,7 +10981,7 @@ Related: `mechanical/G-4105`, `mechanical/G-4108`, `mechanical/G-2202`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 
 ## mechanical/G-4108
@@ -11042,7 +11042,7 @@ Related: `mechanical/G-4107`, `mechanical/G-4105`, `mechanical/G-4204`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 
 ## mechanical/G-4111
@@ -11096,7 +11096,7 @@ Related: `mechanical/G-3406`, `mechanical/G-3101`, `mechanical/G-3203`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-4201
@@ -11631,7 +11631,7 @@ Related: `mechanical/G-4306`, `mechanical/G-4307`, `mechanical/G-4302`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
 
 ## mechanical/G-4306
@@ -11682,7 +11682,7 @@ Related: `mechanical/G-4305`, `mechanical/G-4307`, `mechanical/G-4302`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
 
 ## mechanical/G-4307
@@ -11741,7 +11741,7 @@ Related: `mechanical/G-4308`, `mechanical/G-4305`, `mechanical/G-4303`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
 
 ## mechanical/G-4308
@@ -11797,7 +11797,7 @@ Related: `mechanical/G-4307`, `mechanical/G-2203`, `mechanical/G-4405`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
 
 ## mechanical/G-4312
@@ -12099,7 +12099,7 @@ Related: `mechanical/G-4308`, `mechanical/G-4401`, `mechanical/G-4402`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
 
 ## mechanical/G-4410
@@ -12349,7 +12349,7 @@ Related: `mechanical/G-5002`, `mechanical/G-5003`, `mechanical/G-3408`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · verification · The buckling factor k_σ for a stress gradient was checked against table 4.1 of EN 1993-1-5:2006 (BS EN copy with the corrigendum). No difference was found; the source note no longer says that the expressions were quoted from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
+- 2026-12-18 · 1.0.0 · verification · The buckling factor k_σ for a stress gradient was checked against table 4.1 of EN 1993-1-5:2006 (BS EN copy with the corrigendum). No difference was found; the source note no longer says that the expressions were quoted from memory. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
 - 2026-12-18 · 1.0.0 · added · First release. ([#294](https://github.com/CalcBasis/calcbasis/pull/294))
 
 ## mechanical/G-5002
