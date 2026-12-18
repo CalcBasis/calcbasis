@@ -1,0 +1,354 @@
+calculation: mechanical/G-4002
+cases:
+- id: G-4002-V1
+  title: Beam-column with C_b = 1.3
+  kind: hand_calculation
+  source: 'In plane: 800/2500 = 0.32 ≥ 0.2, so 0.32 + (8/9) x 200/450 = 0.715. Out of plane: 800/1600 = 0.5; 0.5
+    x (1.5 - 0.25) = 0.625; (200/(1.3 x 350))^2 = 0.193; total 0.818.'
+  inputs:
+    required_axial:
+      value: 800
+      unit: kN
+    required_moment:
+      value: 200
+      unit: kN*m
+    cb: 1.3
+    available_axial_in_plane:
+      value: 2500
+      unit: kN
+    available_axial_out_of_plane:
+      value: 1600
+      unit: kN
+    available_moment_in_plane:
+      value: 450
+      unit: kN*m
+    available_moment_ltb:
+      value: 350
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      in_plane_axial_ratio:
+        value: 0.32
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_axial_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_bending_ratio:
+        value: 0.43956
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_interaction:
+        value: 0.715
+        unit: '1'
+        rel_tol: 0.001
+      out_of_plane_interaction:
+        value: 0.818
+        unit: '1'
+        rel_tol: 0.001
+      utilization:
+        value: 0.818
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4002-V2
+  title: Low axial force, C_b = 1.0
+  kind: hand_calculation
+  source: 'In plane: 300/2500 = 0.12 < 0.2, so 0.06 + 300/450 = 0.727. Out of plane: 0.1875 x (1.5 - 0.09375) =
+    0.2637; (300/350)^2 = 0.7347; total 0.998.'
+  inputs:
+    required_axial:
+      value: 300
+      unit: kN
+    required_moment:
+      value: 300
+      unit: kN*m
+    available_axial_in_plane:
+      value: 2500
+      unit: kN
+    available_axial_out_of_plane:
+      value: 1600
+      unit: kN
+    available_moment_in_plane:
+      value: 450
+      unit: kN*m
+    available_moment_ltb:
+      value: 350
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.998366
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_axial_ratio:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_axial_ratio:
+        value: 0.1875
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_bending_ratio:
+        value: 0.857143
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_interaction:
+        value: 0.727
+        unit: '1'
+        rel_tol: 0.001
+      out_of_plane_interaction:
+        value: 0.998
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4002-V3
+  title: Overloaded out of plane
+  kind: hand_calculation
+  source: 'In plane: 0.48 + (8/9) x 250/450 = 0.974. Out of plane: 0.75 x (1.5 - 0.375) = 0.844; (250/350)^2 = 0.510;
+    total 1.354.'
+  inputs:
+    required_axial:
+      value: 1200
+      unit: kN
+    required_moment:
+      value: 250
+      unit: kN*m
+    available_axial_in_plane:
+      value: 2500
+      unit: kN
+    available_axial_out_of_plane:
+      value: 1600
+      unit: kN
+    available_moment_in_plane:
+      value: 450
+      unit: kN*m
+    available_moment_ltb:
+      value: 350
+      unit: kN*m
+  expect:
+    warnings:
+    - interaction_exceeded
+    results:
+      out_of_plane_interaction:
+        value: 1.35395
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_axial_ratio:
+        value: 0.48
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_axial_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_bending_ratio:
+        value: 0.714286
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_interaction:
+        value: 0.974
+        unit: '1'
+        rel_tol: 0.001
+      utilization:
+        value: 1.354
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4002-V4
+  title: Axial force only
+  kind: hand_calculation
+  source: In plane 1000/2500 = 0.4. Out of plane 0.625 x (1.5 - 0.3125) = 0.742.
+  inputs:
+    required_axial:
+      value: 1000
+      unit: kN
+    required_moment:
+      value: 0
+      unit: kN*m
+    available_axial_in_plane:
+      value: 2500
+      unit: kN
+    available_axial_out_of_plane:
+      value: 1600
+      unit: kN
+    available_moment_in_plane:
+      value: 450
+      unit: kN*m
+    available_moment_ltb:
+      value: 350
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.742188
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_axial_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_axial_ratio:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_bending_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      in_plane_interaction:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-09
+      out_of_plane_interaction:
+        value: 0.7422
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4002-B1
+  title: Moment only, equal to the lateral-torsional strength
+  kind: boundary
+  source: Out of plane (350/350)^2 = 1.0; in plane 350/450 = 0.778.
+  inputs:
+    required_axial:
+      value: 0
+      unit: kN
+    required_moment:
+      value: 350
+      unit: kN*m
+    available_axial_in_plane:
+      value: 2500
+      unit: kN
+    available_axial_out_of_plane:
+      value: 1600
+      unit: kN
+    available_moment_in_plane:
+      value: 450
+      unit: kN*m
+    available_moment_ltb:
+      value: 350
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      out_of_plane_axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      out_of_plane_bending_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_interaction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      in_plane_interaction:
+        value: 0.7778
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4002-B2
+  title: Axial force equal to the out-of-plane column strength
+  kind: boundary
+  source: 1.0 x (1.5 - 0.5) = 1.0; in plane 1600/2500 = 0.64.
+  inputs:
+    required_axial:
+      value: 1600
+      unit: kN
+    required_moment:
+      value: 0
+      unit: kN*m
+    available_axial_in_plane:
+      value: 2500
+      unit: kN
+    available_axial_out_of_plane:
+      value: 1600
+      unit: kN
+    available_moment_in_plane:
+      value: 450
+      unit: kN*m
+    available_moment_ltb:
+      value: 350
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_axial_ratio:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_axial_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_bending_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      out_of_plane_interaction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      in_plane_interaction:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4002-R1
+  title: C_b below 1.0
+  kind: reject
+  inputs:
+    required_axial:
+      value: 800
+      unit: kN
+    required_moment:
+      value: 200
+      unit: kN*m
+    cb: 0.9
+    available_axial_in_plane:
+      value: 2500
+      unit: kN
+    available_axial_out_of_plane:
+      value: 1600
+      unit: kN
+    available_moment_in_plane:
+      value: 450
+      unit: kN*m
+    available_moment_ltb:
+      value: 350
+      unit: kN*m
+  expect_error: out_of_scope
+- id: G-4002-R2
+  title: Zero lateral-torsional strength
+  kind: reject
+  inputs:
+    required_axial:
+      value: 800
+      unit: kN
+    required_moment:
+      value: 200
+      unit: kN*m
+    available_axial_in_plane:
+      value: 2500
+      unit: kN
+    available_axial_out_of_plane:
+      value: 1600
+      unit: kN
+    available_moment_in_plane:
+      value: 450
+      unit: kN*m
+    available_moment_ltb:
+      value: 0
+      unit: kN*m
+  expect_error: out_of_scope

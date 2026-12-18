@@ -1,0 +1,308 @@
+calculation: mechanical/G-4403
+cases:
+- id: G-4403-V1
+  title: Three cross-frames on a 12 m beam, stiffened web, LRFD
+  kind: hand_calculation
+  source: M_br = 0.02 x 600 = 12 kN·m. β_T = (1/0.75) x 3.6 x 12,000/(3 x 200,000 x 2.0e7) x (6.0e8)^2 = 1.728e9
+    N·mm/rad = 1728 kN·m/rad. β_sec = 3.3 x 200,000/500 x (1.5 x 500 x 10^3/12 + 12 x 150^3/12) = 1320 x 3,437,500
+    = 4537.5 kN·m/rad. β_br = 1728/(1 - 1728/4537.5) = 2791 kN·m/rad.
+  inputs:
+    required_moment:
+      value: 600
+      unit: kN*m
+    design_basis: LRFD
+    stiffener_thickness:
+      value: 12
+      unit: mm
+    stiffener_width:
+      value: 150
+      unit: mm
+    span:
+      value: 12
+      unit: m
+    brace_count: 3
+    effective_inertia:
+      value: 20000000.0
+      unit: mm**4
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    flange_centroid_distance:
+      value: 500
+      unit: mm
+    web_thickness:
+      value: 10
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      brace_moment:
+        value: 12
+        unit: kN*m
+        rel_tol: 1.0e-09
+      system_stiffness:
+        value: 1728
+        unit: kN*m
+        rel_tol: 1.0e-06
+      web_stiffness:
+        value: 4537.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      brace_stiffness:
+        value: 2791
+        unit: kN*m
+        rel_tol: 0.001
+- id: G-4403-V2
+  title: ASD, web distortion prevented
+  kind: hand_calculation
+  source: M_br = 0.02 x 400 = 8 kN·m. β_T = 3.00 x 3.6 x 12,000/(3 x 200,000 x 2.0e7) x (4.0e8)^2 = 1728 kN·m/rad,
+    the same as LRFD with 1.5 times the moment.
+  inputs:
+    required_moment:
+      value: 400
+      unit: kN*m
+    design_basis: ASD
+    span:
+      value: 12
+      unit: m
+    brace_count: 3
+    effective_inertia:
+      value: 20000000.0
+      unit: mm**4
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect:
+    warnings:
+    - web_distortion_not_included
+    results:
+      system_stiffness:
+        value: 1728.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      brace_moment:
+        value: 8
+        unit: kN*m
+        rel_tol: 1.0e-09
+      brace_stiffness:
+        value: 1728
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: G-4403-V3
+  title: C_b = 1.5 with a lighter stiffener and a brace of 3000 kN·m/rad
+  kind: hand_calculation
+  source: β_T = 1728/1.5^2 = 768. β_sec = 1320 x (62,500 + 10 x 100^3/12) = 1182.5. β_br = 768/(1 - 768/1182.5)
+    = 2191 kN·m/rad. 2191/3000 = 0.730.
+  inputs:
+    required_moment:
+      value: 600
+      unit: kN*m
+    design_basis: LRFD
+    cb: 1.5
+    stiffener_thickness:
+      value: 10
+      unit: mm
+    stiffener_width:
+      value: 100
+      unit: mm
+    provided_stiffness:
+      value: 3000
+      unit: kN*m
+    span:
+      value: 12
+      unit: m
+    brace_count: 3
+    effective_inertia:
+      value: 20000000.0
+      unit: mm**4
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    flange_centroid_distance:
+      value: 500
+      unit: mm
+    web_thickness:
+      value: 10
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      brace_moment:
+        value: 12.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      system_stiffness:
+        value: 768
+        unit: kN*m
+        rel_tol: 1.0e-06
+      web_stiffness:
+        value: 1182.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      brace_stiffness:
+        value: 2191
+        unit: kN*m
+        rel_tol: 0.001
+      stiffness_utilization:
+        value: 0.73
+        unit: '1'
+        rel_tol: 0.002
+- id: G-4403-V4
+  title: Case V1 with a brace of only 2000 kN·m/rad
+  kind: hand_calculation
+  source: '2791/2000 = 1.395: the brace is too flexible.'
+  inputs:
+    required_moment:
+      value: 600
+      unit: kN*m
+    design_basis: LRFD
+    stiffener_thickness:
+      value: 12
+      unit: mm
+    stiffener_width:
+      value: 150
+      unit: mm
+    provided_stiffness:
+      value: 2000
+      unit: kN*m
+    span:
+      value: 12
+      unit: m
+    brace_count: 3
+    effective_inertia:
+      value: 20000000.0
+      unit: mm**4
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    flange_centroid_distance:
+      value: 500
+      unit: mm
+    web_thickness:
+      value: 10
+      unit: mm
+  expect:
+    warnings:
+    - brace_too_flexible
+    results:
+      brace_moment:
+        value: 12.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 2790.82
+        unit: kN*m
+        rel_tol: 1.0e-05
+      system_stiffness:
+        value: 1728.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_stiffness:
+        value: 4537.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stiffness_utilization:
+        value: 1.395
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4403-B1
+  title: Single brace at midspan
+  kind: boundary
+  source: 'n = 1: β_T = (1/0.75) x 3.6 x 8000/(200,000 x 5.0e7) x (3.0e8)^2 = 345.6 kN·m/rad. M_br = 6 kN·m.'
+  inputs:
+    required_moment:
+      value: 300
+      unit: kN*m
+    span:
+      value: 8
+      unit: m
+    brace_count: 1
+    effective_inertia:
+      value: 50000000.0
+      unit: mm**4
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    design_basis: LRFD
+  expect:
+    warnings:
+    - web_distortion_not_included
+    results:
+      system_stiffness:
+        value: 345.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      brace_stiffness:
+        value: 345.6
+        unit: kN*m
+        rel_tol: 1.0e-06
+      brace_moment:
+        value: 6
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-4403-R1
+  title: Unstiffened web too flexible for any brace
+  kind: reject
+  inputs:
+    required_moment:
+      value: 600
+      unit: kN*m
+    design_basis: LRFD
+    span:
+      value: 12
+      unit: m
+    brace_count: 3
+    effective_inertia:
+      value: 20000000.0
+      unit: mm**4
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    flange_centroid_distance:
+      value: 500
+      unit: mm
+    web_thickness:
+      value: 10
+      unit: mm
+  expect_error: out_of_scope
+- id: G-4403-R2
+  title: Fractional number of braces
+  kind: reject
+  inputs:
+    required_moment:
+      value: 600
+      unit: kN*m
+    design_basis: LRFD
+    span:
+      value: 12
+      unit: m
+    brace_count: 2.5
+    effective_inertia:
+      value: 20000000.0
+      unit: mm**4
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect_error: invalid_value
+- id: G-4403-R3
+  title: Web thickness without the flange centroid distance
+  kind: reject
+  inputs:
+    required_moment:
+      value: 600
+      unit: kN*m
+    design_basis: LRFD
+    web_thickness:
+      value: 10
+      unit: mm
+    span:
+      value: 12
+      unit: m
+    brace_count: 3
+    effective_inertia:
+      value: 20000000.0
+      unit: mm**4
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect_error: missing_input

@@ -884,3 +884,62 @@ def test_stepped_beam_deflection_matches_an_independent_integration_and_collapse
     )
     assert theta["stability_coefficient"] == pytest.approx(12000.0 * 40.0 / (900.0 * 3500.0 * 4.0))
     assert theta["limit"] == pytest.approx(0.125)
+
+
+def test_aisc_shear_of_angles_stress_checks_and_stability_method_limits():
+    from calcbasis_mechanical.steel.g4002_aisc_in_plane_out_of_plane import in_plane
+    from calcbasis_mechanical.steel.g4403_aisc_torsional_bracing import system_stiffness, web_stiffness
+
+    # G3: C_v2 is continuous across both slenderness limits and never above 1
+    previous = 1.0
+    for width in range(100, 400, 2):
+        shear = _run("G-3403", leg_width=f"{width} mm", thickness="5 mm", yield_strength="345 MPa", design_basis="LRFD")
+        assert shear["cv2"] <= previous + 1e-12
+        assert previous - shear["cv2"] < 0.05
+        assert shear["available_strength"] == pytest.approx(0.9 * shear["nominal_strength"])
+        previous = shear["cv2"]
+    # H1-1a and H1-1b meet at P_r/P_c = 0.2
+    assert in_plane(0.2 - 1e-12, 0.9) == pytest.approx(in_plane(0.2, 0.9), abs=1e-9)
+    # H1.3 out-of-plane equals 1.0 on the curve M = C_b·M_cx·sqrt(1 − p·(1.5 − 0.5·p))
+    for p in (0.1, 0.4, 0.7, 0.95):
+        moment = 1.2 * 350.0 * (1.0 - p * (1.5 - 0.5 * p)) ** 0.5
+        check = _run(
+            "G-4002",
+            required_axial=f"{p * 1600.0} kN",
+            required_moment=f"{moment} kN*m",
+            available_axial_in_plane="1.0e6 kN",
+            available_axial_out_of_plane="1600 kN",
+            available_moment_in_plane="1.0e6 kN*m",
+            available_moment_ltb="350 kN*m",
+            cb=1.2,
+        )
+        assert check["out_of_plane_interaction"] == pytest.approx(1.0)
+    # H2: reversing every sign leaves the result unchanged
+    one = _run(
+        "G-4003",
+        required_axial_stress="-60 MPa",
+        available_axial_stress="150 MPa",
+        required_major_stress="90 MPa",
+        available_major_stress="220 MPa",
+        required_minor_stress="-30 MPa",
+        available_minor_stress="250 MPa",
+    )
+    other = _run(
+        "G-4003",
+        required_axial_stress="60 MPa",
+        available_axial_stress="150 MPa",
+        required_major_stress="-90 MPa",
+        available_major_stress="220 MPa",
+        required_minor_stress="30 MPa",
+        available_minor_stress="250 MPa",
+    )
+    assert one["interaction"] == pytest.approx(other["interaction"])
+    assert one["interaction"] == pytest.approx(abs(-60 / 150 + 90 / 220 - 30 / 250))
+    # torsional bracing: ASD at M/1.5 needs the same system stiffness as LRFD at M
+    lrfd = system_stiffness(6.0e8, 12000.0, 3, 200000.0, 2.0e7, 1.0, "LRFD")
+    asd = system_stiffness(4.0e8, 12000.0, 3, 200000.0, 2.0e7, 1.0, "ASD")
+    assert lrfd == pytest.approx(asd)
+    assert web_stiffness(200000.0, 500.0, 10.0, 0.0, 0.0) == pytest.approx(3.3 * 200000.0 / 500.0 * 62500.0)
+    limits = _run("G-4304", drift_ratio=1.5000001, design_basis="LRFD", required_axial="10 kN", yield_axial="100 kN")
+    assert limits["effective_length_method_permitted"] == 0.0
+    assert limits["first_order_method_permitted"] == 0.0
