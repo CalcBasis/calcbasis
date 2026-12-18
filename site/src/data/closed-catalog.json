@@ -15790,7 +15790,7 @@
             "hard_max": 2000.0,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{p}"
+          "symbol_latex": "\\delta_p"
         },
         {
           "name": "shell_thickness",
@@ -17818,6 +17818,832 @@
       ]
     },
     {
+      "id": "mechanical/V-2607-casale",
+      "name": "Casale seal: loads and strength of its parts (GB/T 150.3 annex C)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Axial loads of a Casale (wedge gasket with press ring and threaded sleeve) closure and the stress checks of its parts to GB/T 150.3-2024 annex C.5: press ring, cover and its interrupted thread, vessel end and threaded sleeve. Each part is checked when its inputs are given.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Calculation pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "gasket_mean_diameter",
+          "description": "Mean diameter of the gasket's sealing face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{G}"
+        },
+        {
+          "name": "gasket_inside_diameter",
+          "description": "Inside diameter of the gasket.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{i}"
+        },
+        {
+          "name": "gasket_width",
+          "description": "Width of the gasket.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "gasket_height",
+          "description": "Height of the gasket.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "seating_stress",
+          "description": "Seating stress of the gasket material. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "y"
+        },
+        {
+          "name": "wedge_angle",
+          "description": "Wedge angle of the gasket; the annex names 30°, 45° and 60°. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "contact",
+          "description": "Materials in contact at the gasket, which set the friction angle: steel on steel 8°30′, steel on copper 10°31′, steel on aluminium 15°. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel_steel",
+            "steel_copper",
+            "steel_aluminium"
+          ]
+        },
+        {
+          "name": "bolt_circle_diameter",
+          "description": "Bolt circle of the jack bolts; for the press ring and the cover.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "ring_inside_diameter",
+          "description": "Inside diameter of the press ring; for the press ring and the cover.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "thread_major_diameter",
+          "description": "Major diameter of the cover's thread; for the cover, the sleeve and the threads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "thread_minor_diameter",
+          "description": "Minor diameter of the cover's thread, which the annex also uses as the vessel end's outside diameter; for the threads and the vessel end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{i}"
+        },
+        {
+          "name": "thread_tooth_thickness",
+          "description": "Thickness of a thread tooth at its root.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{1}"
+        },
+        {
+          "name": "thread_turns",
+          "description": "Number of thread turns that carry the load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "thread_tooth_height",
+          "description": "Height of a thread tooth; for the vessel end and the sleeve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{1}"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio at mean wall temperature; for the vessel end and the sleeve. No default.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "ring_outside_diameter",
+          "description": "Press ring: outside diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{2}"
+        },
+        {
+          "name": "ring_thickness",
+          "description": "Press ring: thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "ring_allowable_stress",
+          "description": "Press ring: allowable stress at design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_r^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_r^t"
+        },
+        {
+          "name": "cover_thickness",
+          "description": "Cover: thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_p"
+        },
+        {
+          "name": "holes_total_diameter",
+          "description": "Cover: sum of the diameters of the holes that the diametral section crosses inside the press ring's inside diameter; 0 when there are none.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Σd_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\sum d_i"
+        },
+        {
+          "name": "bolt_hole_diameter",
+          "description": "Cover: diameter of the jack bolt holes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_k",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{k}"
+        },
+        {
+          "name": "cover_rim_thickness",
+          "description": "Cover: thickness h_2 of its rim in the annex's cover figure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{2}"
+        },
+        {
+          "name": "cover_allowable_stress",
+          "description": "Cover: allowable stress at design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_c^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_c^t"
+        },
+        {
+          "name": "end_inside_diameter",
+          "description": "Vessel end: inside diameter of the hoop section a-a.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_ie",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{ie}"
+        },
+        {
+          "name": "end_wall_thickness",
+          "description": "Vessel end: thickness S of the annex's vessel-end figure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "end_length",
+          "description": "Vessel end: length l_1 of the annex's vessel-end figure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{1}"
+        },
+        {
+          "name": "end_allowable_stress",
+          "description": "Vessel end: allowable stress at design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_e^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_e^t"
+        },
+        {
+          "name": "chart_end_moment_value",
+          "description": "Vessel end: reading (β/m)·M_max of the annex's first vessel-end chart at β·l_1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_3",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{3}"
+        },
+        {
+          "name": "chart_end_factor",
+          "description": "Vessel end: factor φ of the annex's second vessel-end chart at β·l_1; 0 above β·l_1 = 2.35.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "sleeve_outside_diameter",
+          "description": "Threaded sleeve: outside diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "sleeve_lower_length",
+          "description": "Threaded sleeve: length l_1 of the annex's sleeve figure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_1s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{1s}"
+        },
+        {
+          "name": "sleeve_gap_length",
+          "description": "Threaded sleeve: length l_2 of the annex's sleeve figure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{2}"
+        },
+        {
+          "name": "sleeve_upper_length",
+          "description": "Threaded sleeve: length l_3 of the annex's sleeve figure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{3}"
+        },
+        {
+          "name": "sleeve_allowable_stress",
+          "description": "Threaded sleeve: allowable stress at design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_s^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_s^t"
+        },
+        {
+          "name": "chart_sleeve_moment_value",
+          "description": "Threaded sleeve: reading (β/m)·M_max of the annex's sleeve chart at β·l_1, k and C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_5",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{5}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "pressure_force",
+          "description": "Axial force of the pressure.",
+          "unit": "N",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "seating_force",
+          "description": "Axial part of the gasket's seating force; load of the jack bolts.",
+          "unit": "N",
+          "symbol": "F_a",
+          "symbol_latex": "F_{a}"
+        },
+        {
+          "name": "ring_stress_ratio",
+          "description": "Press ring: bending stress over 0.9 times the allowable.",
+          "unit": "1",
+          "symbol": "η_r",
+          "symbol_latex": "\\eta_r"
+        },
+        {
+          "name": "cover_stress_ratio",
+          "description": "Cover: larger stress over 0.7 times the allowable.",
+          "unit": "1",
+          "symbol": "η_c",
+          "symbol_latex": "\\eta_c"
+        },
+        {
+          "name": "end_stress_ratio",
+          "description": "Vessel end, section a-a: stress over 0.9 times the allowable.",
+          "unit": "1",
+          "symbol": "η_a",
+          "symbol_latex": "\\eta_a"
+        },
+        {
+          "name": "sleeve_section_ratio",
+          "description": "Threaded sleeve, hoop section: stress over 0.9 times the allowable.",
+          "unit": "1",
+          "symbol": "η_s",
+          "symbol_latex": "\\eta_s"
+        },
+        {
+          "name": "sleeve_thread_ratio",
+          "description": "Threaded sleeve, lower thread: stress over 0.9 times the allowable.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "end_chart_abscissa",
+          "description": "Vessel end: β·l_1, with which to read its charts.",
+          "unit": "1",
+          "symbol": "β·l_1",
+          "symbol_latex": "\\beta l_1"
+        },
+        {
+          "name": "sleeve_chart_abscissa",
+          "description": "Threaded sleeve: β·l_1, with which to read its chart.",
+          "unit": "1",
+          "symbol": "(β·l_1)_s",
+          "symbol_latex": "(\\beta l_1)_s"
+        },
+        {
+          "name": "sleeve_length_ratio",
+          "description": "Threaded sleeve: k = l_3/l_1, for its chart.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "sleeve_gap_ratio",
+          "description": "Threaded sleeve: C = l_2/l_1, for its chart.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "total_force",
+          "description": "Pressure force plus seating force.",
+          "unit": "N",
+          "symbol": "F+F_a",
+          "symbol_latex": "F + F_a"
+        },
+        {
+          "name": "ring_bending_stress",
+          "description": "Press ring: bending stress.",
+          "unit": "MPa",
+          "symbol": "σ_m",
+          "symbol_latex": "\\sigma_{m}"
+        },
+        {
+          "name": "cover_bending_stress",
+          "description": "Cover: bending stress of the diametral section.",
+          "unit": "MPa",
+          "symbol": "σ_mc",
+          "symbol_latex": "\\sigma_{mc}"
+        },
+        {
+          "name": "cover_thread_stress",
+          "description": "Cover: equivalent stress of the interrupted thread.",
+          "unit": "MPa",
+          "symbol": "σ_oc",
+          "symbol_latex": "\\sigma_{oc}"
+        },
+        {
+          "name": "end_tension_stress",
+          "description": "Vessel end: axial stress of section a-a.",
+          "unit": "MPa",
+          "symbol": "σ_a",
+          "symbol_latex": "\\sigma_{a}"
+        },
+        {
+          "name": "end_section_stress",
+          "description": "Vessel end: equivalent stress of section a-a.",
+          "unit": "MPa",
+          "symbol": "σ_oa",
+          "symbol_latex": "\\sigma_{oa}"
+        },
+        {
+          "name": "sleeve_tension_stress",
+          "description": "Threaded sleeve: axial stress.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "sleeve_section_stress",
+          "description": "Threaded sleeve: equivalent stress of the hoop section.",
+          "unit": "MPa",
+          "symbol": "σ_os",
+          "symbol_latex": "\\sigma_{os}"
+        },
+        {
+          "name": "sleeve_thread_stress",
+          "description": "Threaded sleeve: equivalent stress of the lower thread.",
+          "unit": "MPa",
+          "symbol": "σ_ot",
+          "symbol_latex": "\\sigma_{ot}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F = 0.785·D_G²·p_c;   F_a = max{3.14·y·(D_G·b + D_i·h·tan ρ), 3.14·y·(D_i·h + D_G·b·tan ρ)·tan(α + ρ)}",
+          "latex": "F = 0.785\\,D_G^2 p_c; \\quad F_a = \\max\\left\\{3.14\\,y(D_G b + D_i h \\tan\\rho),\\ 3.14\\,y(D_i h + D_G b \\tan\\rho)\\tan(\\alpha + \\rho)\\right\\}"
+        },
+        {
+          "text": "Press ring: σ_m = 3·F_a·(D_b − D_G)/[3.14·(D_2 − D_1)·H²] ≤ 0.9·[σ]^t",
+          "latex": "\\sigma_m = \\frac{3F_a(D_b - D_G)}{3.14(D_2 - D_1)H^2} \\le 0.9[\\sigma]^t"
+        },
+        {
+          "text": "Cover: σ_m = 3·[(D_o − 2/3·D_1)·F + (D_o − D_b)·F_a]/{3.14·[(D_1 − Σd_i)·δ_p² + (D_o − D_1 − 2·d_k)·h_2²]} ≤ 0.7·[σ]^t",
+          "latex": "\\sigma_m = \\frac{3\\left[\\left(D_o - \\frac{2}{3}D_1\\right)F + (D_o - D_b)F_a\\right]}{3.14\\left[(D_1 - \\sum d_i)\\delta_p^2 + (D_o - D_1 - 2d_k)h_2^2\\right]} \\le 0.7[\\sigma]^t"
+        },
+        {
+          "text": "Cover thread: σ_m = 3·(F + F_a)·(D_o − d_i)/(3.14·d_i·t_1²·n);   τ = 2·(F + F_a)/(3.14·d_i·t_1·n);   √(σ_m² + 3·τ²) ≤ 0.7·[σ]^t",
+          "latex": "\\sigma_m = \\frac{3(F + F_a)(D_o - d_i)}{3.14\\,d_i t_1^2 n}; \\quad \\tau = \\frac{2(F + F_a)}{3.14\\,d_i t_1 n}; \\quad \\sqrt{\\sigma_m^2 + 3\\tau^2} \\le 0.7[\\sigma]^t"
+        },
+        {
+          "text": "Vessel end: S_o = (d_i − D_ie)/4 (d_i/D_ie ≤ 1.45) or (d_i − D_ie)/6·(d_i + 2·D_ie)/(d_i + D_ie);   D_n = d_i − 2·S_o;   β = [12·(1 − μ²)/(D_n²·S²)]^(1/4)",
+          "latex": "S_o = \\frac{d_i - D_{ie}}{4}\\ \\left(\\frac{d_i}{D_{ie}} \\le 1.45\\right) \\text{ or } \\frac{d_i - D_{ie}}{6}\\cdot\\frac{d_i + 2D_{ie}}{d_i + D_{ie}}; \\quad D_n = d_i - 2S_o; \\quad \\beta = \\sqrt[4]{\\frac{12(1 - \\mu^2)}{D_n^2 S^2}}"
+        },
+        {
+          "text": "m = (F + F_a)·(S_o + 0.5·h_1)/(π·D_n·l_1);   M_max = k_3·m/β;   M_5 = φ·F_a·(D_n − D_G)/(2·3.14·D_n)",
+          "latex": "m = \\frac{(F + F_a)(S_o + 0.5h_1)}{\\pi D_n l_1}; \\quad M_{max} = \\frac{k_3 m}{\\beta}; \\quad M_5 = \\varphi\\,\\frac{F_a(D_n - D_G)}{2 \\cdot 3.14\\,D_n}"
+        },
+        {
+          "text": "σ_a = 4·(F + F_a)/[3.14·(d_i² − D_ie²)];   6·(M_max + M_5)/S² + σ_a ≤ 0.9·[σ]^t",
+          "latex": "\\sigma_a = \\frac{4(F + F_a)}{3.14(d_i^2 - D_{ie}^2)}; \\quad \\frac{6(M_{max} + M_5)}{S^2} + \\sigma_a \\le 0.9[\\sigma]^t"
+        },
+        {
+          "text": "Sleeve: S_1 = (D − D_o)/2;   S_o1 = (D − D_o)/4 (D/D_o ≤ 1.45) or (D − D_o)/6·(2·D + D_o)/(D + D_o);   D_n = D_o + 2·S_o1;   β = [12·(1 − μ²)/(D_n²·S_1²)]^(1/4)",
+          "latex": "S_1 = \\frac{D - D_o}{2}; \\quad S_{o1} = \\frac{D - D_o}{4}\\ \\left(\\frac{D}{D_o} \\le 1.45\\right) \\text{ or } \\frac{D - D_o}{6}\\cdot\\frac{2D + D_o}{D + D_o}; \\quad D_n = D_o + 2S_{o1}; \\quad \\beta = \\sqrt[4]{\\frac{12(1 - \\mu^2)}{D_n^2 S_1^2}}"
+        },
+        {
+          "text": "m = (F + F_a)·(S_o1 + 0.5·h_1)/(3.14·D_n·l_1);   M_max = k_5·m/β;   σ = 4·(F + F_a)/[3.14·(D² − D_o²)];   6·M_max/S_1² + σ ≤ 0.9·[σ]^t",
+          "latex": "m = \\frac{(F + F_a)(S_{o1} + 0.5h_1)}{3.14\\,D_n l_1}; \\quad M_{max} = \\frac{k_5 m}{\\beta}; \\quad \\sigma = \\frac{4(F + F_a)}{3.14(D^2 - D_o^2)}; \\quad \\frac{6M_{max}}{S_1^2} + \\sigma \\le 0.9[\\sigma]^t"
+        },
+        {
+          "text": "Sleeve thread: σ_m = 3·(F + F_a)·(D_o − d_i)/(6.28·D_o·t_1²·n);   τ = (F + F_a)/(3.14·D_o·t_1·n);   √(σ_m² + 3·τ²) ≤ 0.9·[σ]^t",
+          "latex": "\\sigma_m = \\frac{3(F + F_a)(D_o - d_i)}{6.28\\,D_o t_1^2 n}; \\quad \\tau = \\frac{F + F_a}{3.14\\,D_o t_1 n}; \\quad \\sqrt{\\sigma_m^2 + 3\\tau^2} \\le 0.9[\\sigma]^t"
+        }
+      ],
+      "assumptions": [
+        "The sleeve's neutral-surface offset for a diameter ratio above 1.45 uses 2·D + D_o, not the printed 2·D + 2·D_o.",
+        "One set of thread dimensions serves the cover's thread and the sleeve's lower thread, as in the annex.",
+        "The constants 0.785, 3.14 and 6.28 are used as the annex prints them.",
+        "A part is checked only when all of its inputs are given."
+      ],
+      "limitations": [
+        "Casale seals with a wedge angle of 30° to 60°.",
+        "The readings of the annex's three charts are inputs; without them the hoop sections of the vessel end and of the sleeve are not checked.",
+        "The jack bolts and the gasket itself are not sized here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex C clause C.5 (Casale seal)",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: clauses C.5.1 to C.5.8 with formulas (C.49) to (C.87). The standard's text is not reproduced here. Formula (C.80), the neutral-surface offset of the threaded sleeve for a diameter ratio above 1.45, is printed with the numerator 2D + 2D_o, which reduces to (D − D_o)/3 and does not match the same quantity elsewhere in the annex; 2D + D_o is used here, as in the annex's formula for the vessel end of the Wood seal. That correction is ours. The three charts of the clause (figures C.19, C.20 and C.23) exist only as curves; their readings are inputs here, and the calculation returns β·l_1, k and C with which to read them. The annex writes the vessel end's outside diameter and the cover thread's minor diameter with one symbol, and one set of thread dimensions for the cover's thread and the sleeve's lower thread; so does this calculation. The wedge angle is limited here to the 30° to 60° spanned by the three values the annex names. The constants 0.785, 3.14 and 6.28 are used as printed. The jack bolts follow clause 9.7 of the standard with the seating load F_a and are not sized here. The verification cases are separate arithmetic on the formulas; no published worked example was found to compare with."
+        }
+      ],
+      "related": [
+        "mechanical/V-2607",
+        "mechanical/V-2607-wood"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 9,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "Casale seal",
+        "wedge gasket closure",
+        "press ring",
+        "threaded sleeve",
+        "interrupted sawtooth thread",
+        "buttress thread closure",
+        "high pressure closure",
+        "GB/T 150.3 annex C",
+        "卡扎里密封",
+        "压环",
+        "螺纹套筒",
+        "锯齿形螺纹",
+        "高压密封"
+      ],
+      "group": "vessel-flanges",
+      "slug": "v-2607-casale-seal-closure-parts",
+      "guidance": "Use this for a high-pressure closure with a Casale seal designed to GB/T 150.3 annex C: it gives the axial loads and checks the press ring, the cover and its interrupted thread, the vessel end and the threaded sleeve, each when its dimensions are given. It is part of the hosted service.",
+      "updated": "2026-12-18T15:37:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "80c3b9631e0deb53",
+      "featured_case": "V-2607-casale-V1",
+      "featured_cases": [
+        {
+          "id": "V-2607-casale-V1",
+          "title": "Loads of a 32 MPa closure with a 45 degree copper gasket",
+          "kind": "hand_calculation",
+          "source": "F = 0.785 x 820^2 x 32 = 16890688 N. tan 10.5167 = 0.18564. Axial expression 3.14 x 90 x (820 x 20 + 800 x 20 x 0.18564) = 5473970 N; wedge expression 3.14 x 90 x (800 x 20 + 820 x 20 x 0.18564) x tan 55.5167 = 7835703 N, the larger. Together 24726391 N.",
+          "inputs": {
+            "design_pressure": {
+              "value": 32,
+              "unit": "MPa"
+            },
+            "gasket_mean_diameter": {
+              "value": 820,
+              "unit": "mm"
+            },
+            "gasket_inside_diameter": {
+              "value": 800,
+              "unit": "mm"
+            },
+            "gasket_width": {
+              "value": 20,
+              "unit": "mm"
+            },
+            "gasket_height": {
+              "value": 20,
+              "unit": "mm"
+            },
+            "seating_stress": {
+              "value": 90,
+              "unit": "MPa"
+            },
+            "wedge_angle": {
+              "value": 45,
+              "unit": "deg"
+            },
+            "contact": "steel_copper"
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "pressure_force": {
+                "value": 16890688.0,
+                "unit": "N",
+                "rel_tol": 1e-06
+              },
+              "seating_force": {
+                "value": 7835703.172,
+                "unit": "N",
+                "rel_tol": 1e-06
+              },
+              "total_force": {
+                "value": 24726391.17,
+                "unit": "N",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/V-2607-wood",
       "name": "Wood seal: loads and strength of its parts (GB/T 150.3 annex C)",
       "version": "1.0.0",
@@ -18558,7 +19384,7 @@
       "group": "vessel-flanges",
       "slug": "v-2607-wood-seal-closure-parts",
       "guidance": "Use this for a high-pressure closure with a Wood seal designed to GB/T 150.3 annex C: it gives the axial loads and checks the restraining ring, the four-segment ring, the cover and the vessel end, each when its dimensions are given. It is part of the hosted service.",
-      "updated": "2026-12-18T15:04:43+00:00",
+      "updated": "2026-12-18T15:07:01+00:00",
       "changes": [
         {
           "version": "1.0.0",
