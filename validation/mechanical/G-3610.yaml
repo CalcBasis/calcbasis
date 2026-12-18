@@ -1,0 +1,290 @@
+calculation: mechanical/G-3610
+cases:
+- id: G-3610-V1
+  title: 100 kN on a long beam, load away from the ends
+  kind: hand_calculation
+  source: k = 0.05 N/mm³ x 300 mm = 15 N/mm². λ = (15/(4 x 210,000 x 5.0e7))^¼ = 7.7306e-04 /mm, 1/λ = 1294 mm.
+    y_max = P·λ/(2k) = 100e3 x 7.7306e-04/30 = 2.577 mm. M_max = P/(4λ) = 32.34 kN·m. p_max = 0.05 x 2.577 = 0.1288
+    MPa.
+  inputs:
+    load: 100 kN
+    load_position: interior
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 5.0e7 mm**4
+    subgrade_modulus: 50 MPa/m
+    width: 300 mm
+    length: 20 m
+  expect:
+    no_warnings: true
+    results:
+      max_pressure:
+        value: 0.128843
+        unit: MPa
+        rel_tol: 1.0e-05
+      deflection:
+        value: 2.57685
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 32.3392
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: -50.0
+        unit: kN
+        rel_tol: 1.0e-05
+      pressure:
+        value: 0.128843
+        unit: MPa
+        rel_tol: 1.0e-05
+      relative_length:
+        value: 15.4611
+        unit: '1'
+        rel_tol: 1.0e-05
+      characteristic_length:
+        value: 1293.6
+        unit: mm
+        rel_tol: 0.0001
+      max_deflection:
+        value: 2.5769
+        unit: mm
+        rel_tol: 0.0001
+      max_moment:
+        value: 32.339
+        unit: kN*m
+        rel_tol: 0.0001
+- id: G-3610-V2
+  title: Same beam, 1 m from the load
+  kind: hand_calculation
+  source: 'λx = 0.7731: e^(−λx) = 0.4616, cos = 0.7158, sin = 0.6983. y = 2.577 x 0.4616 x 1.4141 = 1.682 mm. M
+    = 32.34 x 0.4616 x 0.0175 = 0.261 kN·m.'
+  inputs:
+    load: 100 kN
+    load_position: interior
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 5.0e7 mm**4
+    subgrade_modulus: 50 MPa/m
+    width: 300 mm
+    length: 20 m
+    distance: 1 m
+  expect:
+    no_warnings: true
+    results:
+      max_deflection:
+        value: 2.57685
+        unit: mm
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 32.3392
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_pressure:
+        value: 0.128843
+        unit: MPa
+        rel_tol: 1.0e-05
+      characteristic_length:
+        value: 1293.57
+        unit: mm
+        rel_tol: 1.0e-05
+      shear:
+        value: -16.5202
+        unit: kN
+        rel_tol: 1.0e-05
+      pressure:
+        value: 0.0841022
+        unit: MPa
+        rel_tol: 1.0e-05
+      relative_length:
+        value: 15.4611
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 1.682
+        unit: mm
+        rel_tol: 0.0001
+      moment:
+        value: 0.26057
+        unit: kN*m
+        rel_tol: 0.001
+- id: G-3610-V3
+  title: Load at a free end
+  kind: hand_calculation
+  source: y_end = 2·P·λ/k = four times the interior value = 10.307 mm. Largest moment 0.3224·P/λ = 41.70 kN·m (hogging)
+    at λx = π/4, 1016 mm from the end.
+  inputs:
+    load: 100 kN
+    load_position: end
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 5.0e7 mm**4
+    subgrade_modulus: 50 MPa/m
+    width: 300 mm
+    length: 20 m
+  expect:
+    no_warnings: true
+    results:
+      max_pressure:
+        value: 0.51537
+        unit: MPa
+        rel_tol: 1.0e-05
+      characteristic_length:
+        value: 1293.57
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection:
+        value: 10.3074
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: -0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      shear:
+        value: -100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      pressure:
+        value: 0.51537
+        unit: MPa
+        rel_tol: 1.0e-05
+      relative_length:
+        value: 15.4611
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_deflection:
+        value: 10.307
+        unit: mm
+        rel_tol: 0.0001
+      max_moment:
+        value: 41.705
+        unit: kN*m
+        rel_tol: 0.0001
+- id: G-3610-V4
+  title: Force balance far from the load
+  kind: hand_calculation
+  source: 'At 6 m from an interior load λx = 4.64: the deflection and the moment have decayed to under 1 % of their
+    peak values.'
+  inputs:
+    load: 100 kN
+    load_position: interior
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 5.0e7 mm**4
+    subgrade_modulus: 50 MPa/m
+    width: 300 mm
+    length: 20 m
+    distance: 6 m
+  expect:
+    no_warnings: true
+    results:
+      max_deflection:
+        value: 2.57685
+        unit: mm
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 32.3392
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_pressure:
+        value: 0.128843
+        unit: MPa
+        rel_tol: 1.0e-05
+      characteristic_length:
+        value: 1293.57
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection:
+        value: -0.0267041
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 0.288839
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: 0.0357885
+        unit: kN
+        rel_tol: 1.0e-05
+      pressure:
+        value: -0.00133521
+        unit: MPa
+        rel_tol: 1.0e-05
+      relative_length:
+        value: 15.4611
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3610-B1
+  title: Beam too short for the long-beam solution
+  kind: boundary
+  source: 'A 6 m beam has 3 m on each side of the load: λ x 3000 = 2.32, below π, so the result is flagged.'
+  inputs:
+    load: 100 kN
+    load_position: interior
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 5.0e7 mm**4
+    subgrade_modulus: 50 MPa/m
+    width: 300 mm
+    length: 6 m
+  expect:
+    warnings:
+    - short_beam
+    results:
+      max_deflection:
+        value: 2.57685
+        unit: mm
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 32.3392
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_pressure:
+        value: 0.128843
+        unit: MPa
+        rel_tol: 1.0e-05
+      characteristic_length:
+        value: 1293.57
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection:
+        value: 2.57685
+        unit: mm
+        rel_tol: 1.0e-05
+      moment:
+        value: 32.3392
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear:
+        value: -50.0
+        unit: kN
+        rel_tol: 1.0e-05
+      pressure:
+        value: 0.128843
+        unit: MPa
+        rel_tol: 1.0e-05
+      relative_length:
+        value: 4.63833
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3610-R1
+  title: Distance beyond the end of the beam
+  kind: reject
+  inputs:
+    load: 100 kN
+    load_position: interior
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 5.0e7 mm**4
+    subgrade_modulus: 50 MPa/m
+    width: 300 mm
+    length: 20 m
+    distance: 25 m
+  expect_error: invalid_value
+- id: G-3610-R2
+  title: Unknown load position
+  kind: reject
+  inputs:
+    load: 100 kN
+    load_position: quarter
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 5.0e7 mm**4
+    subgrade_modulus: 50 MPa/m
+    width: 300 mm
+    length: 20 m
+  expect_error: invalid_value

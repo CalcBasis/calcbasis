@@ -1,0 +1,309 @@
+calculation: mechanical/G-1217
+cases:
+- id: G-1217-V1
+  title: I 400 x 200 x 16 x 10 with 180 x 12 plates on both flanges
+  kind: hand_calculation
+  source: 'Bare section: I_x = 277.596e6 mm⁴ (G-1206-V1). Each plate: 2160 mm² at 206 mm from the centroid: I_x
+    = 277.596e6 + 2 x (180 x 12³/12 + 2160 x 206²) = 460.97e6 mm⁴. W_x = 460.97e6/212 = 2.1744e6 mm³; gain in I_x
+    = 1.661.'
+  inputs:
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    top_plate_width: 180 mm
+    top_plate_thickness: 12 mm
+    bottom_plate_width: 180 mm
+    bottom_plate_thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      elastic_modulus_x_bottom:
+        value: 2174390.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      plastic_modulus_x:
+        value: 2457280.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      modulus_gain:
+        value: 1.56659
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 14400.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mass_per_length:
+        value: 113.04
+        unit: kg/m
+        rel_tol: 1.0e-05
+      centroid_shift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      moment_of_inertia_y:
+        value: 33028000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 47.8917
+        unit: mm
+        rel_tol: 1.0e-05
+      top_plate_first_moment:
+        value: 444960.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      bottom_plate_first_moment:
+        value: 444960.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      base_moment_of_inertia_x:
+        value: 277596000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 460970000.0
+        unit: mm**4
+        rel_tol: 0.0001
+      elastic_modulus_x_top:
+        value: 2174400.0
+        unit: mm**3
+        rel_tol: 0.0001
+      inertia_gain:
+        value: 1.661
+        unit: '1'
+        rel_tol: 0.001
+- id: G-1217-V2
+  title: Bottom plate only, 180 x 12, with a 200 kN shear
+  kind: hand_calculation
+  source: A = 10,080 + 2160 = 12,240 mm². The centroid drops by 2160 x 206/12,240 = 36.35 mm. I_x = 277.596e6 +
+    10,080 x 36.35² + 25,920 + 2160 x 169.65² = 353.11e6 mm⁴. First moment of the plate 2160 x 169.65 = 366,440
+    mm³; q = 200e3 x 366,440/353.11e6 = 207.6 N/mm. The top fibre is now further from the neutral axis, so the top
+    modulus rises by only 7.6 %.
+  inputs:
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    bottom_plate_width: 180 mm
+    bottom_plate_thickness: 12 mm
+    shear_force: 200 kN
+  expect:
+    no_warnings: true
+    results:
+      elastic_modulus_x_top:
+        value: 1493990.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_x_bottom:
+        value: 2010330.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      plastic_modulus_x:
+        value: 1895680.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      inertia_gain:
+        value: 1.27202
+        unit: '1'
+        rel_tol: 1.0e-05
+      mass_per_length:
+        value: 96.084
+        unit: kg/m
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 27196000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 47.137
+        unit: mm
+        rel_tol: 1.0e-05
+      bottom_plate_first_moment:
+        value: 366438.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      base_moment_of_inertia_x:
+        value: 277596000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      area:
+        value: 12240
+        unit: mm**2
+        rel_tol: 1.0e-09
+      centroid_shift:
+        value: -36.35
+        unit: mm
+        rel_tol: 0.001
+      moment_of_inertia_x:
+        value: 353110000.0
+        unit: mm**4
+        rel_tol: 0.0001
+      bottom_plate_shear_flow:
+        value: 207.6
+        unit: N/mm
+        rel_tol: 0.001
+      modulus_gain:
+        value: 1.076
+        unit: '1'
+        rel_tol: 0.001
+- id: G-1217-V3
+  title: Plastic modulus with both plates
+  kind: hand_calculation
+  source: 'Bare section W_pl = 1,567,360 mm³ (G-1208-V1). Two plates of 2160 mm² with their centres 412 mm apart
+    add 2160 x 412 = 889,920 mm³: W_pl,x = 2,457,280 mm³.'
+  inputs:
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    top_plate_width: 180 mm
+    top_plate_thickness: 12 mm
+    bottom_plate_width: 180 mm
+    bottom_plate_thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      moment_of_inertia_x:
+        value: 460972000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      elastic_modulus_x_top:
+        value: 2174390.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_x_bottom:
+        value: 2174390.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      inertia_gain:
+        value: 1.66058
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_gain:
+        value: 1.56659
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 14400.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mass_per_length:
+        value: 113.04
+        unit: kg/m
+        rel_tol: 1.0e-05
+      centroid_shift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      moment_of_inertia_y:
+        value: 33028000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 47.8917
+        unit: mm
+        rel_tol: 1.0e-05
+      top_plate_first_moment:
+        value: 444960.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      bottom_plate_first_moment:
+        value: 444960.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      base_moment_of_inertia_x:
+        value: 277596000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      plastic_modulus_x:
+        value: 2457280
+        unit: mm**3
+        rel_tol: 1.0e-09
+- id: G-1217-B1
+  title: Cover plate wider than the flange
+  kind: boundary
+  source: A 240 x 10 top plate on a 200 mm flange is flagged for its outstand. A = 10,080 + 2400 = 12,480 mm².
+  inputs:
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    top_plate_width: 240 mm
+    top_plate_thickness: 10 mm
+  expect:
+    warnings:
+    - top_plate_wider_than_flange
+    results:
+      moment_of_inertia_x:
+        value: 359080000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      elastic_modulus_x_top:
+        value: 2105090.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      elastic_modulus_x_bottom:
+        value: 1499770.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      plastic_modulus_x:
+        value: 1915360.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      inertia_gain:
+        value: 1.29353
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_gain:
+        value: 1.08054
+        unit: '1'
+        rel_tol: 1.0e-05
+      mass_per_length:
+        value: 97.968
+        unit: kg/m
+        rel_tol: 1.0e-05
+      centroid_shift:
+        value: 39.4231
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 32884000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 51.3316
+        unit: mm
+        rel_tol: 1.0e-05
+      top_plate_first_moment:
+        value: 397385.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      base_moment_of_inertia_x:
+        value: 277596000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      area:
+        value: 12480
+        unit: mm**2
+        rel_tol: 1.0e-09
+- id: G-1217-R1
+  title: No cover plate
+  kind: reject
+  inputs:
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+  expect_error: missing_input
+- id: G-1217-R2
+  title: Plate width without its thickness
+  kind: reject
+  inputs:
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    top_plate_width: 180 mm
+  expect_error: missing_input

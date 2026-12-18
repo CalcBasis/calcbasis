@@ -1122,3 +1122,91 @@ def test_thin_walled_section_constants_agree_with_sectorial_integration():
         enclosed_area=f"{math.pi * r**2} mm**2",
     )
     assert tube["torsion_constant"] == pytest.approx(2.0 * math.pi * r**3 * t)
+
+
+def test_general_open_section_spring_column_semi_rigid_beam_and_winkler_beam():
+    def points(*rows):
+        return [{"x": f"{x} mm", "y": f"{y} mm", "thickness": f"{t} mm"} for x, y, t in rows]
+
+    # the general sectorial routine reproduces the closed-form channel and Z results
+    dims = {"depth": "200 mm", "width": "75 mm", "flange_thickness": "12 mm", "web_thickness": "8 mm"}
+    channel = _run("G-1212", points=points((71, 188, 0), (0, 188, 12), (0, 0, 8), (71, 0, 12)))
+    closed = _run("G-1211", shape="channel", **dims)
+    assert channel["warping_constant"] == pytest.approx(closed["warping_constant"])
+    assert -channel["shear_centre_x"] == pytest.approx(closed["shear_centre_offset"])
+    z = _run("G-1212", points=points((-71, 188, 0), (0, 188, 12), (0, 0, 8), (71, 0, 12)))
+    assert z["warping_constant"] == pytest.approx(_run("G-1211", shape="z_section", **dims)["warping_constant"])
+    assert z["shear_centre_x0"] == 0.0 and z["shear_centre_y0"] == 0.0
+    # rotating and shifting the section does not change the warping constant or the shear centre offset
+    lipped = [(48, 15, 0), (48, 0, 2), (0, 0, 2), (0, 98, 2), (48, 98, 2), (48, 83, 2)]
+    turned = [(-y + 30.0, x - 7.0, t) for x, y, t in lipped]
+    first, second = _run("G-1212", points=points(*lipped)), _run("G-1212", points=points(*turned))
+    assert second["warping_constant"] == pytest.approx(first["warping_constant"])
+    assert math.hypot(second["shear_centre_x0"], second["shear_centre_y0"]) == pytest.approx(
+        math.hypot(first["shear_centre_x0"], first["shear_centre_y0"])
+    )
+    # cover plates on both flanges: parallel-axis theorem by hand
+    plated = _run(
+        "G-1217",
+        depth="400 mm",
+        flange_width="200 mm",
+        flange_thickness="16 mm",
+        web_thickness="10 mm",
+        top_plate_width="180 mm",
+        top_plate_thickness="12 mm",
+        bottom_plate_width="180 mm",
+        bottom_plate_thickness="12 mm",
+    )
+    bare = (200.0 * 400.0**3 - 190.0 * 368.0**3) / 12.0
+    assert plated["moment_of_inertia_x"] == pytest.approx(bare + 2.0 * (180.0 * 12.0**3 / 12.0 + 2160.0 * 206.0**2))
+    # spring-braced column: the critical load satisfies the buckling determinant of the two half-columns
+    e, inertia, length = 210000.0, 2.0e7, 6000.0
+    for k in (100.0, 500.0, 2000.0):
+        col = _run(
+            "G-2511",
+            elastic_modulus=f"{e} MPa",
+            moment_of_inertia=f"{inertia} mm**4",
+            length="6 m",
+            spring_stiffness=f"{k} N/mm",
+        )
+        p = col["critical_load"] * 1.0e3
+        alpha = math.sqrt(p / (e * inertia))
+        # midspan deflection under a unit lateral load at midspan of a beam-column, times k, equals one at buckling
+        u = alpha * length / 2.0
+        flexibility = (math.tan(u) - u) / (2.0 * p * alpha)
+        assert k * flexibility == pytest.approx(-1.0, rel=1e-6)
+        assert 1.0 < col["load_ratio"] < 4.0
+        assert col["critical_load"] >= col["approximate_load"]
+    # semi-rigid beam: the spring moment and the end rotation of the beam are compatible
+    beam = _run(
+        "G-3609",
+        span="6 m",
+        elastic_modulus="210000 MPa",
+        moment_of_inertia="8.0e7 mm**4",
+        connection_stiffness="20000 kN*m",
+        uniform_load="20 kN/m",
+        point_load="80 kN",
+    )
+    ei, span = 210000.0 * 8.0e7, 6000.0
+    free = 20.0 * span**3 / (24.0 * ei) + 80.0e3 * span**2 / (16.0 * ei)
+    rotation = free - beam["end_moment"] * 1.0e6 * span / (2.0 * ei)
+    assert math.radians(beam["end_rotation"]) == pytest.approx(rotation)
+    assert beam["end_moment"] * 1.0e6 == pytest.approx(20000.0e6 * rotation)
+    # Winkler beam: the foundation reaction under an interior load integrates to the load
+    common = {
+        "load": "100 kN",
+        "elastic_modulus": "210000 MPa",
+        "moment_of_inertia": "5.0e7 mm**4",
+        "subgrade_modulus": "50 MPa/m",
+        "width": "300 mm",
+        "length": "60 m",
+    }
+    step, total = 0.02, 0.0
+    for i in range(1500):
+        here = _run("G-3610", load_position="interior", distance=f"{(i + 0.5) * step} m", **common)
+        total += 2.0 * here["pressure"] * 300.0 * step * 1.0e3
+    assert total == pytest.approx(100.0e3, rel=1e-3)
+    end = _run("G-3610", load_position="end", **common)
+    inside = _run("G-3610", load_position="interior", **common)
+    assert end["max_deflection"] == pytest.approx(4.0 * inside["max_deflection"])
+    assert end["shear"] == pytest.approx(-100.0)
