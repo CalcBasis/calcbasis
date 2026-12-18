@@ -15709,6 +15709,695 @@
       ]
     },
     {
+      "id": "mechanical/V-2305",
+      "name": "Welded flat cover with a large central opening (GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "A circular flat cover welded to (or in one piece with) a cylinder, with one central opening larger than half the cover diameter, with or without a nozzle, to GB/T 150.3-2024 clause 8.5.2. The cover is treated as a flange loaded by pressure; the calculation finds the moment the shell takes at the edge and gives the stresses at the shell junction and at the opening against their limits. The flange factors are computed, not read from charts.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Design internal pressure pc.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "shell_inside_diameter",
+          "description": "Inside diameter of the cylinder Di.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{i}"
+        },
+        {
+          "name": "cover_outside_diameter",
+          "description": "Outside diameter of the cover Do.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "opening_diameter",
+          "description": "Diameter of the central opening dop; above half of Do.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_op",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{op}"
+        },
+        {
+          "name": "cover_thickness",
+          "description": "Thickness of the cover δp.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{p}"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Thickness of the cylinder δ0 away from the cover.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_0s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{0s}"
+        },
+        {
+          "name": "shell_hub_thickness",
+          "description": "Thickness of the cylinder at the cover δ1, when it is thickened there; left out, the cylinder has constant thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_1s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{1s}"
+        },
+        {
+          "name": "shell_hub_length",
+          "description": "Length of the taper of the cylinder h; with shell_hub_thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{s}"
+        },
+        {
+          "name": "nozzle_thickness",
+          "description": "Thickness of the nozzle in the opening δ0 away from the cover. Leave out for an opening without a nozzle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_0n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{0n}"
+        },
+        {
+          "name": "nozzle_hub_thickness",
+          "description": "Thickness of the nozzle at the cover δ1, when thickened there.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_1n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{1n}"
+        },
+        {
+          "name": "nozzle_hub_length",
+          "description": "Length of the taper of the nozzle h; with nozzle_hub_thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{n}"
+        },
+        {
+          "name": "cover_allowable_stress",
+          "description": "Allowable stress of the cover at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_p^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_p^t"
+        },
+        {
+          "name": "shell_allowable_stress",
+          "description": "Allowable stress of the cylinder at the design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_s^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_s^t"
+        },
+        {
+          "name": "nozzle_allowable_stress",
+          "description": "Allowable stress of the nozzle at the design temperature; with a nozzle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_n^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_n^t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "governing_stress_ratio",
+          "description": "Largest of the stress ratios below; 1 or less passes.",
+          "unit": "1",
+          "symbol": "r_max",
+          "symbol_latex": "r_{\\max}"
+        },
+        {
+          "name": "shell_hub_stress",
+          "description": "Axial stress in the cylinder at the cover.",
+          "unit": "MPa",
+          "symbol": "σ_Hs",
+          "symbol_latex": "\\sigma_{Hs}"
+        },
+        {
+          "name": "shell_radial_stress",
+          "description": "Radial stress in the cover at its outside diameter.",
+          "unit": "MPa",
+          "symbol": "σ_Rs",
+          "symbol_latex": "\\sigma_{Rs}"
+        },
+        {
+          "name": "shell_tangential_stress",
+          "description": "Tangential stress in the cover at its outside diameter.",
+          "unit": "MPa",
+          "symbol": "σ_Ts",
+          "symbol_latex": "\\sigma_{Ts}"
+        },
+        {
+          "name": "opening_hub_stress",
+          "description": "Axial stress in the nozzle at the cover.",
+          "unit": "MPa",
+          "symbol": "σ_Ho",
+          "symbol_latex": "\\sigma_{Ho}"
+        },
+        {
+          "name": "opening_radial_stress",
+          "description": "Radial stress in the cover at the opening.",
+          "unit": "MPa",
+          "symbol": "σ_Ro",
+          "symbol_latex": "\\sigma_{Ro}"
+        },
+        {
+          "name": "opening_tangential_stress",
+          "description": "Tangential stress in the cover at the opening.",
+          "unit": "MPa",
+          "symbol": "σ_To",
+          "symbol_latex": "\\sigma_{To}"
+        },
+        {
+          "name": "shell_hub_stress_ratio",
+          "description": "σHs over its limit.",
+          "unit": "1",
+          "symbol": "r_Hs",
+          "symbol_latex": "r_{Hs}"
+        },
+        {
+          "name": "shell_radial_stress_ratio",
+          "description": "σRs over the cover allowable stress.",
+          "unit": "1",
+          "symbol": "r_Rs",
+          "symbol_latex": "r_{Rs}"
+        },
+        {
+          "name": "shell_tangential_stress_ratio",
+          "description": "σTs over the cover allowable stress.",
+          "unit": "1",
+          "symbol": "r_Ts",
+          "symbol_latex": "r_{Ts}"
+        },
+        {
+          "name": "shell_combined_stress_ratio",
+          "description": "Larger of (σHs + σRs)/2 and (σHs + σTs)/2 over the allowable.",
+          "unit": "1",
+          "symbol": "r_cs",
+          "symbol_latex": "r_{cs}"
+        },
+        {
+          "name": "opening_hub_stress_ratio",
+          "description": "σHo over its limit.",
+          "unit": "1",
+          "symbol": "r_Ho",
+          "symbol_latex": "r_{Ho}"
+        },
+        {
+          "name": "opening_radial_stress_ratio",
+          "description": "σRo over the cover allowable stress.",
+          "unit": "1",
+          "symbol": "r_Ro",
+          "symbol_latex": "r_{Ro}"
+        },
+        {
+          "name": "opening_tangential_stress_ratio",
+          "description": "σTo over the cover allowable stress.",
+          "unit": "1",
+          "symbol": "r_To",
+          "symbol_latex": "r_{To}"
+        },
+        {
+          "name": "opening_combined_stress_ratio",
+          "description": "Larger of (σHo + σRo)/2 and (σHo + σTo)/2 over the allowable.",
+          "unit": "1",
+          "symbol": "r_co",
+          "symbol_latex": "r_{co}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "design_moment",
+          "description": "Moment on the cover with the shell left out.",
+          "unit": "N*mm",
+          "symbol": "M_o",
+          "symbol_latex": "M_{o}"
+        },
+        {
+          "name": "edge_moment",
+          "description": "Moment at the junction of the cover with the cylinder.",
+          "unit": "N*mm",
+          "symbol": "M_H",
+          "symbol_latex": "M_{H}"
+        },
+        {
+          "name": "moment_share",
+          "description": "Factor x1: share of the stresses of the free cover that remains.",
+          "unit": "1",
+          "symbol": "x_1",
+          "symbol_latex": "x_{1}"
+        },
+        {
+          "name": "rotation_parameter",
+          "description": "Parameter (Eθ) of the free cover.",
+          "unit": "MPa",
+          "symbol": "Eθ",
+          "symbol_latex": "(E\\theta)"
+        },
+        {
+          "name": "diameter_ratio",
+          "description": "K = Do/dop.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "factor_y",
+          "description": "Factor Y for K.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "shell_factor_f",
+          "description": "Factor F_I of the cylinder.",
+          "unit": "1",
+          "symbol": "F_s",
+          "symbol_latex": "F_{s}"
+        },
+        {
+          "name": "shell_factor_v",
+          "description": "Factor V_I of the cylinder.",
+          "unit": "1",
+          "symbol": "V_s",
+          "symbol_latex": "V_{s}"
+        },
+        {
+          "name": "nozzle_factor_f",
+          "description": "Factor F_I of the nozzle.",
+          "unit": "1",
+          "symbol": "F_n",
+          "symbol_latex": "F_{n}"
+        },
+        {
+          "name": "nozzle_factor_v",
+          "description": "Factor V_I of the nozzle.",
+          "unit": "1",
+          "symbol": "V_n",
+          "symbol_latex": "V_{n}"
+        },
+        {
+          "name": "factor_lambda",
+          "description": "Factor λ of the cover with the nozzle.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "free_hub_stress",
+          "description": "σH of the cover without the shell.",
+          "unit": "MPa",
+          "symbol": "σ_H",
+          "symbol_latex": "\\sigma_{H}"
+        },
+        {
+          "name": "free_radial_stress",
+          "description": "σR of the cover without the shell.",
+          "unit": "MPa",
+          "symbol": "σ_R",
+          "symbol_latex": "\\sigma_{R}"
+        },
+        {
+          "name": "free_tangential_stress",
+          "description": "σT of the cover without the shell.",
+          "unit": "MPa",
+          "symbol": "σ_T",
+          "symbol_latex": "\\sigma_{T}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Mo = FD·SD + FT·ST;   FD = π/4·dop²·pc;   SD = (Di − dop − δ1)/2;   FT = π/4·(Di² − dop²)·pc;   ST = (Di − dop)/4",
+          "latex": "M_o = F_D S_D + F_T S_T; \\quad F_D = \\frac{\\pi}{4} d_{op}^2 p_c; \\quad S_D = \\frac{D_i - d_{op} - \\delta_1}{2}; \\quad F_T = \\frac{\\pi}{4}\\left(D_i^2 - d_{op}^2\\right) p_c; \\quad S_T = \\frac{D_i - d_{op}}{4}"
+        },
+        {
+          "text": "K = Do/dop;   σH = f·Mo/(λ·δ1²·dop);   σR = (1.33·δp·e + 1)·Mo/(λ·δp²·dop);   σT = Y·Mo/(δp²·dop) − Z·σR   (nozzle factors; without a nozzle σH = σR = 0)",
+          "latex": "K = \\frac{D_o}{d_{op}}; \\quad \\sigma_H = \\frac{f M_o}{\\lambda \\delta_1^2 d_{op}}; \\quad \\sigma_R = \\frac{(1.33\\,\\delta_p e + 1) M_o}{\\lambda \\delta_p^2 d_{op}}; \\quad \\sigma_T = \\frac{Y M_o}{\\delta_p^2 d_{op}} - Z \\sigma_R"
+        },
+        {
+          "text": "(Eθ) = 0.91·(δ1/δ0)²·D1·V/(f·ho)·σH (with nozzle);   (Eθ) = dop/δp·σT (without)",
+          "latex": "(E\\theta) = \\frac{0.91 \\left(\\delta_1/\\delta_0\\right)^2 D_1 V}{f h_o}\\,\\sigma_H \\ \\text{(with nozzle)}; \\quad (E\\theta) = \\frac{d_{op}}{\\delta_p}\\,\\sigma_T \\ \\text{(without)}"
+        },
+        {
+          "text": "M_H = (Eθ)/[1.74·ho·V/(δ0³·D1) + (Eθ)/Mo·(1 + F·δp/ho)];   x1 = [Mo − M_H·(1 + F·δp/ho)]/Mo   (shell factors)",
+          "latex": "M_H = \\frac{(E\\theta)}{\\dfrac{1.74\\,h_o V}{\\delta_0^3 D_1} + \\dfrac{(E\\theta)}{M_o}\\left(1 + \\dfrac{F \\delta_p}{h_o}\\right)}; \\quad x_1 = \\frac{M_o - M_H\\left(1 + \\dfrac{F \\delta_p}{h_o}\\right)}{M_o}"
+        },
+        {
+          "text": "σHs = 1.1·x1·(Eθ)·ho·f/((δ1/δ0)²·Di·V);   σRs = 1.91·M_H·(1 + F·δp/ho)/(Di·δp²) + 0.64·F·M_H/(Di·ho·δp)",
+          "latex": "\\sigma_{Hs} = \\frac{1.1\\,x_1 (E\\theta)\\, h_o f}{\\left(\\delta_1/\\delta_0\\right)^2 D_i V}; \\quad \\sigma_{Rs} = \\frac{1.91\\,M_H \\left(1 + \\frac{F \\delta_p}{h_o}\\right)}{D_i \\delta_p^2} + \\frac{0.64\\,F M_H}{D_i h_o \\delta_p}"
+        },
+        {
+          "text": "σTs = x1·(Eθ)·δp/Di − 0.57·(1 + F·δp/ho)·M_H/(Di·δp²) + 0.64·F·Z1·M_H/(Di·ho·δp);   Z1 = (K² + 1)/(K² − 1)",
+          "latex": "\\sigma_{Ts} = \\frac{x_1 (E\\theta)\\, \\delta_p}{D_i} - \\frac{0.57 \\left(1 + \\frac{F \\delta_p}{h_o}\\right) M_H}{D_i \\delta_p^2} + \\frac{0.64\\,F Z_1 M_H}{D_i h_o \\delta_p}; \\quad Z_1 = \\frac{K^2 + 1}{K^2 - 1}"
+        },
+        {
+          "text": "σHo = x1·σH;   σRo = x1·σR;   σTo = x1·σT + 0.64·F·Z2·M_H/(Di·ho·δp);   Z2 = 2·K²/(K² − 1)",
+          "latex": "\\sigma_{Ho} = x_1 \\sigma_H; \\quad \\sigma_{Ro} = x_1 \\sigma_R; \\quad \\sigma_{To} = x_1 \\sigma_T + \\frac{0.64\\,F Z_2 M_H}{D_i h_o \\delta_p}; \\quad Z_2 = \\frac{2 K^2}{K^2 - 1}"
+        }
+      ],
+      "assumptions": [
+        "F, V and f of the nozzle and of the cylinder come from the formulas of table 9-7 of the standard with ho = √(dop·δ0) for the nozzle and √(Di·δ0) for the cylinder (0.908920, 0.550103 and 1 for constant thickness); T, U, Y and Z from the formulas of figure 9-8 at K = Do/dop.",
+        "D1 is the diameter plus δ1 where f is below 1 and plus δ0 otherwise; for the nozzle the diameter is that of the opening, as the method treats the nozzle as the hub of a flange whose bore is the opening.",
+        "Limits as for flanges (clause 9.5.3.4): the axial stress in the cylinder or nozzle up to the smaller of 1.5 times the cover allowable and 2.5 times the allowable of that part; radial and tangential stresses and the two averages up to the cover allowable. Ratios use magnitudes."
+      ],
+      "limitations": [
+        "One central circular opening above half the cover outside diameter; smaller or off-centre openings and several openings follow other rules.",
+        "Covers welded to the cylinder with full penetration or forged in one piece. Bolted covers with a large opening are calculated as flanges, see the related calculations.",
+        "Internal pressure only; no loads from the nozzle.",
+        "The thickness of the cylinder and the nozzle for pressure and the weld details are not checked here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 8.5.2",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: clause 8.5.2 with formulas (8-15) to (8-35); the factor formulas are those of table 9-7 and figure 9-8, checked against tables 9-8 and 9-9 for the flange calculation V-5001. The verification cases are separate arithmetic on these formulas. The method is the one of ASME VIII-1 Appendix 14, which was not read. No published worked example was found to compare a whole result with. The standard's text and figures are not reproduced here."
+        }
+      ],
+      "related": [
+        "mechanical/V-2308",
+        "mechanical/V-5001",
+        "mechanical/V-5002",
+        "mechanical/V-4012"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "flat head large opening",
+        "flat cover central opening",
+        "integral flat head with opening",
+        "annular flat cover",
+        "GB/T 150.3",
+        "平盖大开孔",
+        "平盖中心开孔",
+        "带开孔平盖",
+        "平盖开孔补强",
+        "环形平盖"
+      ],
+      "group": "vessel-flat-covers",
+      "slug": "v-2305-gb-cover-large-opening",
+      "guidance": "Use this for a welded flat cover with one central opening larger than half its diameter, with or without a nozzle, to GB/T 150.3: it gives the stresses where the cover meets the shell and at the opening and compares them with their limits. It is part of the hosted service.",
+      "updated": "2026-12-18T06:45:59+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "6049a286660a7574",
+      "featured_case": "V-2305-V1",
+      "featured_cases": [
+        {
+          "id": "V-2305-V1",
+          "title": "Cover on a DN 1000 cylinder with a 600 mm nozzle, constant thicknesses",
+          "kind": "hand_calculation",
+          "source": "FD = π/4 × 600² × 1 = 282743 N, SD = (1000 − 620)/2 = 190 mm; FT = π/4 × (1000² − 600²) = 502655 N, ST = 100 mm; Mo = 1.0399e+08 N·mm. K = 1050/600 = 1.75: T = 1.6046, U = 4.0022, Y = 3.6420, Z = 1.9697. Nozzle: ho = √(600 × 20) = 109.545 mm, F = 0.90892, V = 0.550103, f = 1, e = 0.008297 1/mm, λ = 3.37531; σH = 128.37, σR = 12.63, σT = 53.04 MPa; (Eθ) = 0.91 × 620 × V/ho × σH = 363.7 MPa. Cylinder: ho = √(1000 × 25) = 158.114 mm, 1 + F·δp/ho = 1.51737; M_H = 2.4646e+07 N·mm; x1 = 0.64037. σHs = 73.64 MPa against min(225, 375) = 225 MPa; σRs = 9.83, σTs = 20.31 MPa (Z1 = 1.9697); σHo = 82.20, σRo = 8.09, σTo = 36.96 MPa (Z2 = 2.9697).",
+          "inputs": {
+            "design_pressure": {
+              "value": 1.0,
+              "unit": "MPa"
+            },
+            "shell_inside_diameter": {
+              "value": 1000,
+              "unit": "mm"
+            },
+            "cover_outside_diameter": {
+              "value": 1050,
+              "unit": "mm"
+            },
+            "opening_diameter": {
+              "value": 600,
+              "unit": "mm"
+            },
+            "cover_thickness": {
+              "value": 90,
+              "unit": "mm"
+            },
+            "shell_thickness": {
+              "value": 25,
+              "unit": "mm"
+            },
+            "shell_allowable_stress": {
+              "value": 150,
+              "unit": "MPa"
+            },
+            "cover_allowable_stress": {
+              "value": 150,
+              "unit": "MPa"
+            },
+            "nozzle_thickness": {
+              "value": 20,
+              "unit": "mm"
+            },
+            "nozzle_allowable_stress": {
+              "value": 150,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "governing_stress_ratio": {
+                "value": 0.3971950707,
+                "rel_tol": 1e-06
+              },
+              "shell_hub_stress": {
+                "value": 73.6353036,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "shell_radial_stress": {
+                "value": 9.825830619,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "shell_tangential_stress": {
+                "value": 20.31370022,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "opening_hub_stress": {
+                "value": 82.20172541,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "opening_radial_stress": {
+                "value": 8.091015542,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "opening_tangential_stress": {
+                "value": 36.95679581,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "shell_hub_stress_ratio": {
+                "value": 0.327268016,
+                "rel_tol": 1e-06
+              },
+              "shell_combined_stress_ratio": {
+                "value": 0.3131633461,
+                "rel_tol": 1e-06
+              },
+              "opening_tangential_stress_ratio": {
+                "value": 0.2463786387,
+                "rel_tol": 1e-06
+              },
+              "opening_hub_stress_ratio": {
+                "value": 0.3653410018,
+                "rel_tol": 1e-06
+              },
+              "design_moment": {
+                "value": 103986716.8,
+                "unit": "N*mm",
+                "rel_tol": 1e-06
+              },
+              "edge_moment": {
+                "value": 24646090.06,
+                "unit": "N*mm",
+                "rel_tol": 1e-06
+              },
+              "moment_share": {
+                "value": 0.6403661116,
+                "rel_tol": 1e-06
+              },
+              "rotation_parameter": {
+                "value": 363.6964523,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "diameter_ratio": {
+                "value": 1.75,
+                "rel_tol": 1e-06
+              },
+              "factor_y": {
+                "value": 3.642045932,
+                "rel_tol": 1e-06
+              },
+              "shell_factor_f": {
+                "value": 0.90892,
+                "rel_tol": 1e-06
+              },
+              "shell_factor_v": {
+                "value": 0.550103,
+                "rel_tol": 1e-06
+              },
+              "nozzle_factor_f": {
+                "value": 0.90892,
+                "rel_tol": 1e-06
+              },
+              "nozzle_factor_v": {
+                "value": 0.550103,
+                "rel_tol": 1e-06
+              },
+              "factor_lambda": {
+                "value": 3.375312845,
+                "rel_tol": 1e-06
+              },
+              "free_hub_stress": {
+                "value": 128.3667638,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "free_radial_stress": {
+                "value": 12.63498395,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "free_tangential_stress": {
+                "value": 53.03974147,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/V-3009",
       "name": "Cylinder under external pressure with A and B looked up (GB/T 150.3)",
       "version": "1.0.0",
@@ -18442,7 +19131,7 @@
       "group": "vessel-flanges",
       "slug": "v-5001-gb-flange-stress",
       "guidance": "Use this to check a non-standard vessel flange with a narrow gasket to GB/T 150.3: it works out the bolt loads and moments under internal or external pressure, finds the flange factors without the charts, and compares the hub, radial and tangential stresses and the rigidity index with their limits. It is part of the hosted service.",
-      "updated": "2026-12-18T06:25:47+00:00",
+      "updated": "2026-12-18T06:30:39+00:00",
       "changes": [
         {
           "version": "1.1.0",
