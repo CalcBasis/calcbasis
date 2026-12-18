@@ -1546,6 +1546,9 @@ CATALOG_CHANGES = {
     'mechanical/V-2405-stayed': [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release."},
     ],
+    'mechanical/V-8105': [
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release."},
+    ],
     'mechanical/W-900': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
         {

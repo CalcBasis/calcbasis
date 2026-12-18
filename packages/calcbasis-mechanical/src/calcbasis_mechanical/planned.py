@@ -843,6 +843,18 @@ _PLANNED = (
         keywords=('stayed rectangular vessel', 'stay plate', 'stayed obround vessel', 'partition plate vessel', 'multi-compartment rectangular vessel', 'header box with stay', 'GB/T 150.3 annex A', '拉撑加强矩形截面容器', '拉撑板', '单拉撑', '双拉撑', '拉撑加强长圆形截面容器', '非圆形截面容器'),
         related=('mechanical/V-2405', 'mechanical/V-2405-stiffened'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-8105',
+        name='U-tube heat exchanger tubesheet (GB/T 151)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Radial bending stresses of a U-tube heat exchanger tubesheet at its centre, at the edge of the tubed region and at its rim, the tube axial stress and the tube-joint load to GB/T 151-2026 clause 8.4.4, for a tubesheet gasketed on both sides or integral with the shell, the channel or both; the coefficients of the standard's charts are computed from the plate model."
+        ),
+        methods=('GB/T 151-2026, Heat exchangers, clause 8.4 (tubesheet calculation): 8.4.4 U-tube heat exchanger tubesheets, 8.4.8 tubed-region parameters, with table 8-7 and figures 8-3 and 8-7 to 8-9',),
+        keywords=('U-tube tubesheet', 'tubesheet thickness', 'tubesheet stress', 'U-tube heat exchanger', 'integral tubesheet', 'gasketed tubesheet', 'tube-to-tubesheet joint load', 'GB/T 151', 'U形管式换热器管板', '管板计算', '管板厚度', '管板应力', '换热管轴向应力', '拉脱力'),
+        related=('mechanical/V-8113', 'mechanical/V-8111', 'mechanical/V-5001'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

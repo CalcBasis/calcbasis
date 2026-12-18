@@ -2264,6 +2264,13 @@ PIPING = {
             "Use this for a rectangular vessel or header box divided by one or two stay plates, or an obround vessel with one stay plate, to GB/T 150.3 annex A: it gives the stresses of the side plates at the annex's points and the tension in the stay plate. It is part of the hosted service."
         ),
     },
+    "mechanical/V-8105": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8105-gb-u-tube-tubesheet",
+        "guidance": (
+            "Use this to check the tubesheet of a U-tube heat exchanger to GB/T 151: it gives the radial bending stresses at the centre, at the edge of the tubed region and at the rim for a tubesheet clamped between gaskets or welded to the shell, the channel or both, with the tube axial stress and the tube-joint load. The coefficients the standard gives as charts are computed. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",
