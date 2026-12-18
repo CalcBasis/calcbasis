@@ -1,0 +1,196 @@
+calculation: mechanical/G-4305
+cases:
+- id: G-4305-V1
+  title: Storey with 16 mm drift
+  kind: hand_calculation
+  source: α_cr = (60/2400) x (4000/16) = 0.025 x 250 = 6.25, below 10. Amplifier 1/(1 - 1/6.25) = 1.1905.
+  inputs:
+    storey_drift:
+      value: 16
+      unit: mm
+    analysis: elastic
+    horizontal_load:
+      value: 60
+      unit: kN
+    vertical_load:
+      value: 2400
+      unit: kN
+    storey_height:
+      value: 4
+      unit: m
+  expect:
+    warnings:
+    - second_order_effects_needed
+    results:
+      ratio:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha_cr:
+        value: 6.25
+        unit: '1'
+        rel_tol: 1.0e-09
+      amplification:
+        value: 1.1905
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4305-V2
+  title: Stiffer storey, 8 mm drift
+  kind: hand_calculation
+  source: 'α_cr = 0.025 x 500 = 12.5 ≥ 10: first-order analysis is enough.'
+  inputs:
+    storey_drift:
+      value: 8
+      unit: mm
+    analysis: elastic
+    horizontal_load:
+      value: 60
+      unit: kN
+    vertical_load:
+      value: 2400
+      unit: kN
+    storey_height:
+      value: 4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha_cr:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4305-V3
+  title: The same storey with plastic analysis
+  kind: hand_calculation
+  source: 12.5 is below 15.
+  inputs:
+    storey_drift:
+      value: 8
+      unit: mm
+    analysis: plastic
+    horizontal_load:
+      value: 60
+      unit: kN
+    vertical_load:
+      value: 2400
+      unit: kN
+    storey_height:
+      value: 4
+      unit: m
+  expect:
+    warnings:
+    - second_order_effects_needed
+    results:
+      alpha_cr:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.08696
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4305-V4
+  title: Very flexible storey
+  kind: hand_calculation
+  source: α_cr = 0.025 x 4000/40 = 2.5 < 3.
+  inputs:
+    storey_drift:
+      value: 40
+      unit: mm
+    analysis: elastic
+    horizontal_load:
+      value: 60
+      unit: kN
+    vertical_load:
+      value: 2400
+      unit: kN
+    storey_height:
+      value: 4
+      unit: m
+  expect:
+    warnings:
+    - second_order_analysis_needed
+    results:
+      ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha_cr:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4305-B1
+  title: α_cr exactly 10
+  kind: boundary
+  source: 'Drift 10 mm: 0.025 x 400 = 10.0, which still allows first-order analysis.'
+  inputs:
+    storey_drift:
+      value: 10
+      unit: mm
+    analysis: elastic
+    horizontal_load:
+      value: 60
+      unit: kN
+    vertical_load:
+      value: 2400
+      unit: kN
+    storey_height:
+      value: 4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha_cr:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4305-R1
+  title: Zero drift
+  kind: reject
+  inputs:
+    storey_drift:
+      value: 0
+      unit: mm
+    analysis: elastic
+    horizontal_load:
+      value: 60
+      unit: kN
+    vertical_load:
+      value: 2400
+      unit: kN
+    storey_height:
+      value: 4
+      unit: m
+  expect_error: out_of_scope

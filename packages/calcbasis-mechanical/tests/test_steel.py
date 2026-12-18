@@ -753,3 +753,70 @@ def test_torsion_shear_reduction_flange_analogy_and_shear_interaction():
     assert shear["shear_deflection"] == pytest.approx(80.0e6 / (80000.0 * 2500.0))
     box = _run("G-3210", depth="500 mm", web_spacing="250 mm", yield_strength="235 MPa")
     assert box["max_unbraced_length"] == pytest.approx(95.0 * 0.25)
+
+
+def test_second_order_amplifiers_agree_and_imperfections_are_bounded():
+    from calcbasis_mechanical.steel.g4303_aisc_direct_analysis import tau_b
+    from calcbasis_mechanical.steel.g4306_en_sway_amplification import amplification
+    from calcbasis_mechanical.steel.g4307_en_sway_imperfection import sway_imperfection
+    from calcbasis_mechanical.steel.g4308_en_bow_imperfection import BOW
+
+    # AISC B2 for a braced frame and the Eurocode amplifier are the same expression:
+    # alpha_cr = H·h/(V·δ) = P_e,story/P_story.
+    story = {"story_load": "9000 kN", "story_shear": "300 kN", "story_height": "3.6 m", "story_drift": "12 mm"}
+    b2 = _run("G-4302", design_basis="LRFD", **story)["b2"]
+    alpha = _run(
+        "G-4305",
+        horizontal_load="300 kN",
+        vertical_load="9000 kN",
+        storey_height="3.6 m",
+        storey_drift="12 mm",
+        analysis="elastic",
+    )["alpha_cr"]
+    assert alpha == pytest.approx(300.0 * 3600.0 / (9000.0 * 12.0))
+    assert b2 == pytest.approx(amplification(alpha))
+    assert tau_b(0.5) == 1.0
+    assert tau_b(0.5 + 1e-9) == pytest.approx(1.0)
+    values = [tau_b(x / 100.0) for x in range(50, 100)]
+    assert values == sorted(values, reverse=True)
+    for height in (1.0, 4.0, 6.5, 9.0, 50.0):
+        for columns in (1, 2, 10, 1000):
+            phi, alpha_h, alpha_m = sway_imperfection(height, columns)
+            assert 2.0 / 3.0 <= alpha_h <= 1.0
+            assert math.sqrt(0.5) < alpha_m <= 1.0
+            assert 1.0 / 200.0 * 2.0 / 3.0 * math.sqrt(0.5) < phi <= 1.0 / 200.0
+    order = [BOW[c] for c in ("a0", "a", "b", "c", "d")]
+    assert order == sorted(order, reverse=True)
+    assert all(elastic > plastic for elastic, plastic in order)
+
+
+def test_bracing_requirements_scale_as_the_formulae_say():
+    column = {"required_axial": "1500 kN", "unbraced_length": "5 m"}
+    point = _run("G-4401", bracing_type="point", design_basis="LRFD", **column)
+    panel = _run("G-4401", bracing_type="panel", design_basis="LRFD", **column)
+    assert point["required_strength"] == pytest.approx(2.0 * panel["required_strength"])
+    assert point["required_stiffness"] == pytest.approx(4.0 * panel["required_stiffness"])
+    asd = _run("G-4401", bracing_type="point", design_basis="ASD", **column)
+    assert asd["required_stiffness"] == pytest.approx(point["required_stiffness"] * 2.0 * 0.75)
+    beam = {"required_moment": "300 kN*m", "flange_centroid_distance": "400 mm", "unbraced_length": "2.5 m"}
+    b_point = _run("G-4402", bracing_type="point", design_basis="LRFD", **beam)
+    b_panel = _run("G-4402", bracing_type="panel", design_basis="LRFD", **beam)
+    assert b_point["required_strength"] == pytest.approx(0.02 * 750.0)
+    assert b_point["required_stiffness"] == pytest.approx(2.5 * b_panel["required_stiffness"])
+    one = _run("G-4405", span="20 m", total_axial_force="1000 kN")
+    many = _run("G-4405", span="20 m", members=100, total_axial_force="1000 kN")
+    assert one["stabilizing_load"] == pytest.approx(1000.0 * 8.0 * 0.04 / 400.0)
+    assert many["stabilizing_load"] < one["stabilizing_load"]
+    bow = _run("G-4308", buckling_curve="c", analysis="plastic", length="6 m", axial_force="500 kN")
+    assert bow["bow_imperfection"] == pytest.approx(40.0)
+    assert bow["equivalent_load"] * 6.0 / 2.0 == pytest.approx(bow["end_force"])
+    b1 = _run(
+        "G-4301",
+        required_axial="900 kN",
+        euler_load="4500 kN",
+        transverse_load="none",
+        end_moment_ratio=0.0,
+        design_basis="LRFD",
+    )
+    assert b1["moment_factor"] == pytest.approx(0.6)
+    assert b1["b1"] == 1.0
