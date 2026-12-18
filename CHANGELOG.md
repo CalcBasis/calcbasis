@@ -106,6 +106,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-2506` 1.0.0 · added · First release.
 - `mechanical/V-2606` 1.0.0 · added · First release.
 - `mechanical/V-2607` 1.0.0 · added · First release.
+- `mechanical/V-2607-casale` 1.0.0 · added · First release.
 - `mechanical/V-2607-wood` 1.0.0 · added · First release.
 - `mechanical/V-3009` 1.0.0 · added · First release.
 - `mechanical/V-3206` 1.0.0 · added · First release.

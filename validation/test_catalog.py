@@ -436,6 +436,7 @@ def test_published_slugs_never_change():
         "mechanical/V-2606": "v-2606-gb-ribbon-wound-cylinder",
         "mechanical/V-2607": "v-2607-gb-double-cone-seal",
         "mechanical/V-2607-wood": "v-2607-wood-seal-closure-parts",
+        "mechanical/V-2607-casale": "v-2607-casale-seal-closure-parts",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",
         "mechanical/G-1201": "g-1201-welded-i-section-properties",

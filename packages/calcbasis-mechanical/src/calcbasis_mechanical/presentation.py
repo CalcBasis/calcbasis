@@ -2236,6 +2236,13 @@ PIPING = {
             "Use this for a high-pressure closure with a Wood seal designed to GB/T 150.3 annex C: it gives the axial loads and checks the restraining ring, the four-segment ring, the cover and the vessel end, each when its dimensions are given. It is part of the hosted service."
         ),
     },
+    "mechanical/V-2607-casale": {
+        "group": "vessel-flanges",
+        "slug": "v-2607-casale-seal-closure-parts",
+        "guidance": (
+            "Use this for a high-pressure closure with a Casale seal designed to GB/T 150.3 annex C: it gives the axial loads and checks the press ring, the cover and its interrupted thread, the vessel end and the threaded sleeve, each when its dimensions are given. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",
