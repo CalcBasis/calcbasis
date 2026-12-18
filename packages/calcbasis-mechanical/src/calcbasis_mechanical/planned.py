@@ -717,10 +717,10 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Two or more openings close together in a pressure vessel shell to GB/T 150.3-2024 clauses 8.3.1 and 8.4.1. It tells whether each opening may still be reinforced on its own, and if not it checks the combined reinforcement: total area against the sum of the required areas, the area between the two openings against half of that sum, the least centre distance for three or more openings, how an overlapping area is shared, and the diameter of one assumed opening that encloses both.'
+            'Two or more openings close together in a pressure vessel shell or in a flat cover, to GB/T 150.3-2024 clauses 8.3.1, 8.4.1 and 8.4.3. It tells whether each opening may still be reinforced on its own, and if not it checks the combined reinforcement: total area against the sum of the required areas, the area between the two openings against half of that sum, the least centre distance for three or more openings, how an overlapping area is shared, and the diameter of one assumed opening that encloses both. For a flat cover it applies the size limits, the spacing band for combined reinforcement and the least distance to the cylinder wall.'
         ),
-        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, clauses 8.3.1 and 8.4.1',),
-        keywords=('multiple openings', 'adjacent nozzles', 'combined reinforcement', 'nozzle spacing', 'opening centre distance', 'GB/T 150.3', '多孔补强', '联合补强', '相邻开孔', '开孔中心距', '接管间距'),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, clauses 8.3.1, 8.4.1 and 8.4.3',),
+        keywords=('multiple openings', 'adjacent nozzles', 'combined reinforcement', 'nozzle spacing', 'opening centre distance', 'GB/T 150.3', '多孔补强', '联合补强', '相邻开孔', '开孔中心距', '接管间距', 'flat cover openings', '平盖多孔', '平盖开孔间距'),
         related=('mechanical/V-4012', 'mechanical/V-4201', 'mechanical/V-4014', 'mechanical/V-4001'),
     ),
     PlannedCalculation(

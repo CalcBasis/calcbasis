@@ -23,6 +23,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-3009` 1.0.0 · added · First release.
 - `mechanical/V-3206` 1.0.0 · added · First release.
 - `mechanical/V-4013` 1.0.0 · added · First release.
+- `mechanical/V-4013` 1.1.0 · change · Adds several openings in a flat cover (clause 8.4.3) through the new opening_group choice flat_cover and the inputs edge_distance_1 and edge_distance_2. Results for shells are unchanged. Reason: Clause 8.4.3 of the standard gives the spacing and position rules for openings in a flat cover. Effect on results: None for existing calls: the two shell choices of opening_group work as before.
 - `mechanical/V-4014` 1.0.0 · added · First release.
 - `mechanical/V-5001` 1.0.0 · added · First release.
 - `mechanical/V-5001` 1.1.0 · change · Adds flanges under external pressure (clause 9.5.4) through the new input pressure_direction. Results for internal pressure are unchanged. Reason: Clause 9.5.4 of the standard covers flanges under external pressure with the same method. Effect on results: None for existing calls: without pressure_direction the pressure is internal.

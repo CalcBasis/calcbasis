@@ -25992,11 +25992,11 @@ Related: `mechanical/V-4001`, `mechanical/V-4006`, `mechanical/V-2007`, `mechani
 
 Tier `cloud` · available on the hosted service, closed-source
 
-Two or more openings close together in a pressure vessel shell to GB/T 150.3-2024 clauses 8.3.1 and 8.4.1. It tells whether each opening may still be reinforced on its own, and if not it checks the combined reinforcement: total area against the sum of the required areas, the area between the two openings against half of that sum, the least centre distance for three or more openings, how an overlapping area is shared, and the diameter of one assumed opening that encloses both.
+Two or more openings close together in a pressure vessel shell or in a flat cover, to GB/T 150.3-2024 clauses 8.3.1, 8.4.1 and 8.4.3. It tells whether each opening may still be reinforced on its own, and if not it checks the combined reinforcement: total area against the sum of the required areas, the area between the two openings against half of that sum, the least centre distance for three or more openings, how an overlapping area is shared, and the diameter of one assumed opening that encloses both. For a flat cover it applies the size limits, the spacing band for combined reinforcement and the least distance to the cylinder wall.
 
-When to use: Use this when two or more nozzles sit close together in a vessel shell designed to GB/T 150.3: it tells whether each opening can still be reinforced on its own and, if not, checks the combined reinforcement areas and the spacing rules for the pair. It is part of the hosted service.
+When to use: Use this when two or more nozzles sit close together in a vessel shell or a flat cover designed to GB/T 150.3: it tells whether each opening can still be reinforced on its own and, if not, checks the combined reinforcement areas and the spacing rules for the pair. It is part of the hosted service.
 
-Methods: GB/T 150.3-2024, Pressure vessels, Part 3: Design, clauses 8.3.1 and 8.4.1
+Methods: GB/T 150.3-2024, Pressure vessels, Part 3: Design, clauses 8.3.1, 8.4.1 and 8.4.3
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
