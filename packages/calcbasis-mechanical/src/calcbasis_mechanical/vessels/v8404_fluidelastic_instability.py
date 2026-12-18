@@ -9,16 +9,17 @@ from calcbasis import Calculation, Output, Param, Source, register
 CALC_ID = "mechanical/V-8404"
 
 CONNORS = Source(
-    title="Fluidelastic instability of tube arrays in crossflow: Connors' relation (H. J. Connors, 1970; "
-    "Pettigrew and Taylor design guidelines; TEMA Standards, section 6, V-10)",
+    title="Fluidelastic instability of tube arrays in crossflow: Connors' relation, as given in GB/T 151-2026, "
+    "Heat exchangers, annex C, clause C.1.5, formulas (C-5) and (C-6)",
     license_status="method_cited",
     note="Above a critical gap velocity the tubes of an array feed on the flow and their amplitude grows "
     "without limit. Connors' relation is V_c/(f_n·d) = K·[m·δ/(ρ·d²)]^0.5, with m the tube mass per length "
     "including the fluid inside and the added mass of the shell-side fluid, δ the logarithmic decrement and K "
-    "an instability constant that depends on layout and pitch. The relation is restated from memory. The "
-    "constant is an input with no default: Connors measured 9.9 for a single row, Pettigrew and Taylor "
-    "recommend 3.0 for design of all bundles, and TEMA tabulates expressions by layout angle that were not "
-    "read (all from memory).",
+    "an instability constant that depends on layout and pitch. Checked against GB/T 151-2026 annex C, which "
+    "was read: its formulas (C-5) and (C-6) are this relation with an exponent b, and its table C-1 gives K "
+    "and b by layout angle, pitch ratio and range of the mass damping parameter; b is 0.5 over the upper "
+    "range of every layout and smaller below it, which this calculation does not cover (the hosted V-8408 "
+    "applies the table). The constant is an input with no default. TEMA and the original papers were not read.",
 )
 
 
@@ -107,7 +108,7 @@ register(
                 hard_max=15.0,
                 soft_min=2.0,
                 soft_max=10.0,
-                range_reason="published constants lie between about 2.4 and 9.9; 3.0 is a common design value.",
+                range_reason="GB/T 151 table C-1 gives constants between about 2 and 7 for pitch ratios of 1.2 to 2.0.",
             ),
             _positive(
                 "crossflow_velocity",

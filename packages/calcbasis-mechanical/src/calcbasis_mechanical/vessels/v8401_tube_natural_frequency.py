@@ -26,9 +26,13 @@ BEAM = Source(
     "effective mass per length is the tube metal, the fluid inside and the shell-side fluid displaced by the "
     "tube times an added mass coefficient. An axial force F changes the frequency by √(1 + F/F_cr) with the "
     "Euler load F_cr = K²·E·I/L² of the same span (K = π, 4.4934, 2π), exact for the simply supported span "
-    "and a close approximation for the others. The eigenvalues are textbook values (e.g. Blevins, Formulas "
-    "for Natural Frequency and Mode Shape); the form of the TEMA rule is restated from memory and neither "
-    "standard was read. The added mass coefficient rises with tighter pitch and is an input.",
+    "and a close approximation for the others. Checked against GB/T 151-2026 annex C, which was read: "
+    "formula (C-7) is this frequency with the constant 35.3 for megapascals and metres, the mass is that of "
+    "clause C.2.1, and the axial force factor is formula (C-13), whose K_r = 2π, π and 4.49 are the K above. "
+    "The eigenvalues are the exact roots of the beam frequency equations; table C-2 prints 9.870, 15.434 and "
+    "22.396 for a single span, and the exact 15.418 and 22.373 for two equal spans, which contain the same "
+    "modes. TEMA was not read. The added mass coefficient rises with tighter pitch (figure C-5 of the annex) "
+    "and is an input.",
 )
 
 

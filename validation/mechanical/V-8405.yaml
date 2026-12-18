@@ -66,6 +66,26 @@ cases:
       results:
         vortex_frequency: {value: 18.89764, unit: Hz, rel_tol: 1.0e-6}
         frequency_ratio: {value: 0.6299213, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8405-P1
+    title: Worked example of GB/T 151 annex C, inlet zone
+    kind: published
+    source: >-
+      GB/T 151-2026 annex C, clause C.7, worked example (tubes 25 x 2.5 mm on a 32 mm triangular pitch, ethylene at 9.64 kg/m3 and 0.8829 MPa abs in a 1 m shell, m 1.71 kg/m, f_1 34.36 Hz, decrement 0.03): with St = 0.19 and C_L = 0.081 the standard finds f_V1 = 74.48 Hz, f_V1/f_1 = 2.17 and y_V1 = 1.568 mm, above 0.02 d_o = 0.5 mm. The expected values are the standard's.
+    inputs:
+      crossflow_velocity: {value: 9.8, unit: m/s}
+      tube_od: {value: 25, unit: mm}
+      strouhal_number: 0.19
+      natural_frequency: {value: 34.36, unit: Hz}
+      lift_coefficient: 0.081
+      density: {value: 9.64, unit: kg/m**3}
+      log_decrement: 0.03
+      mass_per_length: {value: 1.71, unit: kg/m}
+    expect:
+      warnings: [frequency_margin_small, amplitude_above_limit]
+      results:
+        vortex_frequency: {value: 74.48, unit: Hz, rel_tol: 2.0e-3}
+        frequency_ratio: {value: 2.17, unit: "1", rel_tol: 2.0e-3}
+        resonant_amplitude: {value: 1.568, unit: mm, rel_tol: 2.0e-3}
   - id: V-8405-B1
     title: Shedding frequency equal to the natural frequency
     kind: boundary

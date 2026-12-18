@@ -80,6 +80,24 @@ cases:
         critical_velocity: {value: 14.4, unit: m/s, rel_tol: 1.0e-6}
         mass_damping_parameter: {value: 5.580011, unit: "1", rel_tol: 1.0e-6}
         reduced_critical_velocity: {value: 9.448819, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8404-P1
+    title: Worked example of GB/T 151 annex C, inlet zone
+    kind: published
+    source: >-
+      GB/T 151-2026 annex C, clause C.7, worked example (tubes 25 x 2.5 mm on a 32 mm triangular pitch, ethylene at 9.64 kg/m3 and 0.8829 MPa abs in a 1 m shell, m 1.71 kg/m, f_1 34.36 Hz, decrement 0.03): with K_c = 2.48 and b = 0.5 from its table C-1 the standard finds delta_s = 8.51 and V_c1 = 6.21 m/s, below the 9.8 m/s at the inlet. The expected values are the standard's.
+    inputs:
+      natural_frequency: {value: 34.36, unit: Hz}
+      tube_od: {value: 25, unit: mm}
+      mass_per_length: {value: 1.71, unit: kg/m}
+      log_decrement: 0.03
+      density: {value: 9.64, unit: kg/m**3}
+      instability_constant: 2.48
+      crossflow_velocity: {value: 9.8, unit: m/s}
+    expect:
+      warnings: [fluidelastic_instability]
+      results:
+        critical_velocity: {value: 6.21, unit: m/s, rel_tol: 2.0e-3}
+        mass_damping_parameter: {value: 8.51, unit: "1", rel_tol: 2.0e-3}
   - id: V-8404-B1
     title: Velocity equal to the critical velocity
     kind: boundary
