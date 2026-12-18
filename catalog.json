@@ -154,7 +154,7 @@
     }
   },
   "counts": {
-    "available": 572,
+    "available": 581,
     "hosted": 61,
     "planned": 0
   },
@@ -17785,6 +17785,211 @@
       "featured_case": "G-2003-V2"
     },
     {
+      "id": "mechanical/G-2005",
+      "name": "Tensile strength of round and threaded rods (AISC 360 D2, J3.6)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Available tensile strength of a round steel rod used as a hanger, tie or bracing rod, by AISC 360. For a rod with cut or rolled threads the threaded part is checked with the nominal stress 0.75·F_u on the body area, alongside yielding of the body. Rods with upset ends, whose threads are larger than the body, are governed by the body.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Nominal diameter of the rod body.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress of the rod. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Specified minimum tensile strength of the rod. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{u}"
+        },
+        {
+          "name": "threaded",
+          "description": "threaded: threads cut or rolled into a rod of this diameter, so the thread check applies. plain_or_upset: no threads in the load path, or upset ends whose threaded part is stronger than the body.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "threaded",
+            "plain_or_upset"
+          ]
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: design strength, to compare with factored loads. ASD: allowable strength, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "required_strength",
+          "description": "Required tensile strength on the same basis. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "Governing available tensile strength.",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_{c}"
+        },
+        {
+          "name": "utilization",
+          "description": "required_strength / available strength (when the tension is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "yield_strength_available",
+          "description": "Tensile yielding of the body: 0.90·F_y·A_b or F_y·A_b/1.67.",
+          "unit": "kN"
+        },
+        {
+          "name": "thread_strength_available",
+          "description": "Threaded part: 0.75·(0.75·F_u·A_b) or 0.75·F_u·A_b/2.00.",
+          "unit": "kN"
+        },
+        {
+          "name": "body_area",
+          "description": "Nominal area of the unthreaded body.",
+          "unit": "mm**2",
+          "symbol": "A_b",
+          "symbol_latex": "A_b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_b = π·d²/4",
+          "latex": "A_b = \\frac{\\pi d^2}{4}"
+        },
+        {
+          "text": "yielding: P_n = F_y·A_b,   φ_t = 0.90,   Ω_t = 1.67",
+          "latex": "\\text{yielding:}\\quad P_n = F_y A_b,\\quad \\phi_t = 0.90,\\quad \\Omega_t = 1.67"
+        },
+        {
+          "text": "threads: R_n = 0.75·F_u·A_b,   φ = 0.75,   Ω = 2.00",
+          "latex": "\\text{threads:}\\quad R_n = 0.75\\,F_u A_b,\\quad \\phi = 0.75,\\quad \\Omega = 2.00"
+        }
+      ],
+      "assumptions": [
+        "The rod carries tension only and is straight; the 0.75 factor on F_u allows for the thread root area."
+      ],
+      "limitations": [
+        "Clevises, turnbuckles, nuts and the connected plates must be at least as strong; they are rated by their makers or checked separately.",
+        "Rods that also bend or carry shear, and anchor rods in concrete, are not covered.",
+        "Fatigue is not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, section J3.6 and table J3.2 (tensile strength of threaded parts) and section D2 (tensile yielding)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Threaded parts: R_n = F_nt·A_b with F_nt = 0.75·F_u on the nominal unthreaded body area, φ = 0.75, Ω = 2.00. Tensile yielding of the body: P_n = F_y·A_g, φ_t = 0.90, Ω_t = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions."
+        }
+      ],
+      "related": [
+        "mechanical/G-2002",
+        "mechanical/G-2003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-2005.yaml"
+      },
+      "name_zh": "受拉圆钢与带螺纹拉杆的受拉承载力（AISC 360 D2、J3.6）",
+      "keywords": [
+        "AISC 360",
+        "threaded rod",
+        "tension rod",
+        "hanger rod",
+        "tie rod",
+        "sag rod",
+        "J3.6",
+        "turnbuckle",
+        "LRFD",
+        "ASD",
+        "美标",
+        "受拉圆钢",
+        "带螺纹拉杆",
+        "拉杆",
+        "花篮螺栓"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2005-aisc-threaded-rod-tension",
+      "guidance": "Use this for a round rod in tension to AISC 360: hangers, sag rods, tie rods and rod bracing. Give the body diameter, the yield and tensile strengths, whether the rod is threaded, and the design basis. For a threaded rod the smaller of body yielding and the threaded-part strength governs. Fittings such as clevises and turnbuckles are rated separately.",
+      "updated": "2026-12-18T14:15:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 272,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/272"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2005-V1"
+    },
+    {
       "id": "mechanical/G-2101",
       "name": "Column flexural buckling strength (AISC 360 E3)",
       "version": "1.0.0",
@@ -18676,6 +18881,194 @@
         }
       ],
       "featured_case": "G-2103-V1"
+    },
+    {
+      "id": "mechanical/G-2104",
+      "name": "Modified slenderness of built-up compression members (AISC 360 E6)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Slenderness to use for a compression member made of two or more shapes joined at intervals, such as double angles or double channels, by AISC 360 section E6. When the member buckles about the axis that makes the components slide past each other, shear in the connectors makes it more flexible, and the slenderness is increased. It also checks the spacing rule for the connectors.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "overall_slenderness",
+          "description": "(L_c/r)_o of the built-up member acting as a unit, about the axis whose buckling shears the connectors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "(L_c/r)_o",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "(L_c/r)_o"
+        },
+        {
+          "name": "component_slenderness",
+          "description": "a/r_i: distance between connectors over the least radius of gyration of one component.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a/r_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "a/r_i"
+        },
+        {
+          "name": "connectors",
+          "description": "snug_tight_bolts, or welded_or_pretensioned (welds or pretensioned bolts).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "snug_tight_bolts",
+            "welded_or_pretensioned"
+          ]
+        },
+        {
+          "name": "shape",
+          "description": "Sets K_i for welded or pretensioned connectors: angles_back_to_back 0.50, channels_back_to_back 0.75, other 0.86.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "angles_back_to_back",
+            "channels_back_to_back",
+            "other"
+          ]
+        },
+        {
+          "name": "other_axis_slenderness",
+          "description": "L_c/r about the other axis, which the connectors do not affect. Optional; used for the spacing rule, which refers to the governing slenderness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_c/r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "L_c/r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "modified_slenderness",
+          "description": "Slenderness to use in place of (L_c/r)_o.",
+          "unit": "1",
+          "symbol": "(L_c/r)_m",
+          "symbol_latex": "(L_c/r)_m"
+        },
+        {
+          "name": "component_ratio",
+          "description": "a/r_i over its limit of 0.75 times the governing slenderness; must not exceed 1.0.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "component_limit",
+          "description": "Largest a/r_i allowed.",
+          "unit": "1"
+        },
+        {
+          "name": "increase",
+          "description": "(L_c/r)_m/(L_c/r)_o.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "snug-tight bolts: (L_c/r)_m = √((L_c/r)_o² + (a/r_i)²)",
+          "latex": "\\text{snug-tight bolts:}\\quad \\left(\\frac{L_c}{r}\\right)_m = \\sqrt{\\left(\\frac{L_c}{r}\\right)_o^2 + \\left(\\frac{a}{r_i}\\right)^2}"
+        },
+        {
+          "text": "welded or pretensioned, a/r_i ≤ 40: (L_c/r)_m = (L_c/r)_o",
+          "latex": "\\text{welded or pretensioned},\\ \\frac{a}{r_i} \\le 40:\\quad \\left(\\frac{L_c}{r}\\right)_m = \\left(\\frac{L_c}{r}\\right)_o"
+        },
+        {
+          "text": "welded or pretensioned, a/r_i > 40: (L_c/r)_m = √((L_c/r)_o² + (K_i·a/r_i)²)",
+          "latex": "\\frac{a}{r_i} > 40:\\quad \\left(\\frac{L_c}{r}\\right)_m = \\sqrt{\\left(\\frac{L_c}{r}\\right)_o^2 + \\left(\\frac{K_i\\,a}{r_i}\\right)^2}"
+        },
+        {
+          "text": "a/r_i ≤ 0.75 × governing slenderness of the member",
+          "latex": "\\frac{a}{r_i} \\le 0.75 \\times \\text{governing slenderness of the member}"
+        }
+      ],
+      "assumptions": [
+        "The end connections are welded or made with pretensioned bolts, as section E6 requires."
+      ],
+      "limitations": [
+        "Buckling about the axis that does not shear the connectors uses the unmodified slenderness.",
+        "Laced and battened columns with open sides are not covered.",
+        "The strength itself follows from sections E3 or E4 with the modified slenderness (G-2101, G-2102)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E6 (built-up members)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "For the buckling mode that shears the connectors. Snug-tight bolts: (L_c/r)_m = √((L_c/r)_o² + (a/r_i)²). Welds or pretensioned bolts: (L_c/r)_m = (L_c/r)_o when a/r_i ≤ 40, otherwise √((L_c/r)_o² + (K_i·a/r_i)²), K_i = 0.50 for angles back-to-back, 0.75 for channels back-to-back, 0.86 otherwise. The slenderness a/r_i of each component between connectors must not exceed three-quarters of the governing slenderness of the member. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions."
+        }
+      ],
+      "related": [
+        "mechanical/G-2101",
+        "mechanical/G-2102",
+        "mechanical/G-2108"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-2104.yaml"
+      },
+      "name_zh": "组合受压构件的修正长细比与连接件间距（AISC 360 E6）",
+      "keywords": [
+        "AISC 360",
+        "E6",
+        "built-up member",
+        "double angle",
+        "modified slenderness",
+        "connector spacing",
+        "stitch bolts",
+        "intermediate connectors",
+        "美标",
+        "组合受压构件",
+        "修正长细比",
+        "双角钢",
+        "填板间距"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2104-aisc-built-up-slenderness",
+      "guidance": "Use this for a double angle, double channel or other built-up strut to AISC 360 when it buckles about the axis that shears its intermediate connectors. Give the slenderness of the member as a unit, a/r_i of one component between connectors, the kind of connector and the shape. Use the modified slenderness in the column check (G-2101), and keep the spacing ratio at or below 1.0.",
+      "updated": "2026-12-18T14:15:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 272,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/272"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2104-V1"
     },
     {
       "id": "mechanical/G-2108",
@@ -19574,6 +19967,169 @@
         }
       ],
       "featured_case": "G-2203-V1"
+    },
+    {
+      "id": "mechanical/G-2205",
+      "name": "Effective slenderness of angle web members (EN 1993-1-1 BB.1.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective non-dimensional slenderness of a single angle used as a web or bracing member of a truss, by annex BB.1.2 of Eurocode 3. The formulae allow for the end fixity and for the eccentricity of the connection in one step, so the angle can then be checked as an axially loaded strut with the ordinary buckling curves.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "slenderness_v",
+          "description": "λ̄_v: non-dimensional slenderness for buckling about the minor principal axis v-v, from the system length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ̄_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\bar{\\lambda}_v"
+        },
+        {
+          "name": "slenderness_y",
+          "description": "λ̄_y for buckling about the y-y axis parallel to a leg. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ̄_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\bar{\\lambda}_y"
+        },
+        {
+          "name": "slenderness_z",
+          "description": "λ̄_z for buckling about the z-z axis parallel to the other leg. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ̄_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\bar{\\lambda}_z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "governing_slenderness",
+          "description": "Largest of the effective slendernesses given.",
+          "unit": "1",
+          "symbol": "λ̄_eff",
+          "symbol_latex": "\\bar{\\lambda}_{eff}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_slenderness_v",
+          "description": "0.35 + 0.7·λ̄_v.",
+          "unit": "1"
+        },
+        {
+          "name": "effective_slenderness_y",
+          "description": "0.50 + 0.7·λ̄_y.",
+          "unit": "1"
+        },
+        {
+          "name": "effective_slenderness_z",
+          "description": "0.50 + 0.7·λ̄_z.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ̄_eff,v = 0.35 + 0.7·λ̄_v",
+          "latex": "\\bar{\\lambda}_{eff,v} = 0.35 + 0.7\\,\\bar{\\lambda}_v"
+        },
+        {
+          "text": "λ̄_eff,y = 0.50 + 0.7·λ̄_y",
+          "latex": "\\bar{\\lambda}_{eff,y} = 0.50 + 0.7\\,\\bar{\\lambda}_y"
+        },
+        {
+          "text": "λ̄_eff,z = 0.50 + 0.7·λ̄_z",
+          "latex": "\\bar{\\lambda}_{eff,z} = 0.50 + 0.7\\,\\bar{\\lambda}_z"
+        }
+      ],
+      "assumptions": [
+        "Each end is fixed by at least two bolts in line or by welding, and the chords give adequate end restraint."
+      ],
+      "limitations": [
+        "With a single bolt at each end the eccentricity must be taken into account and the system length used as the buckling length; these formulae do not apply.",
+        "The buckling resistance itself follows from clause 6.3.1 with the effective slenderness (G-2202)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex BB.1.2",
+          "note": "For angles used as web members with appropriately fixed ends (at least two bolts or welding), the eccentricities may be neglected and the effective slenderness taken as λ̄_eff,v = 0.35 + 0.7·λ̄_v, λ̄_eff,y = 0.50 + 0.7·λ̄_y and λ̄_eff,z = 0.50 + 0.7·λ̄_z. Method cited; text not reproduced. Written from memory."
+        }
+      ],
+      "related": [
+        "mechanical/G-2202",
+        "mechanical/G-2203",
+        "mechanical/G-2103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-2205.yaml"
+      },
+      "name_zh": "角钢腹杆受压的有效长细比（EN 1993-1-1 附录 BB.1.2）",
+      "keywords": [
+        "EN 1993-1-1",
+        "Eurocode 3",
+        "BB.1.2",
+        "angle strut",
+        "effective slenderness",
+        "web member",
+        "bracing angle",
+        "truss diagonal",
+        "欧标",
+        "角钢受压",
+        "有效长细比",
+        "腹杆",
+        "支撑杆"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2205-en-angle-effective-slenderness",
+      "guidance": "Use this for a single angle used as a web or bracing member with each end welded or fixed by at least two bolts, to Eurocode 3. Give the non-dimensional slenderness about the v-v axis and, where they can govern, about the y-y and z-z axes. Use the largest effective slenderness with the buckling curve for angles (G-2202).",
+      "updated": "2026-12-18T14:15:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 272,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/272"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2205-V1"
     },
     {
       "id": "mechanical/G-2301",
@@ -21632,6 +22188,499 @@
       "featured_case": "G-3007-V1"
     },
     {
+      "id": "mechanical/G-3010",
+      "name": "Flexural strength of rectangular bars and rounds (AISC 360 F11)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flexural strength of a solid rectangular bar or a solid round by AISC 360 section F11. Rounds and bars bent flatwise reach the plastic moment, capped at 1.6 times the yield moment. A deep bar bent about its major axis can buckle sideways, which is governed by L_b·d/t². Typical uses are plates loaded on edge, such as lifting lugs, hangers and connection plates.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "rectangular_major_axis: bar bent on edge. rectangular_minor_axis: bar bent flatwise. round: solid round.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rectangular_major_axis",
+            "rectangular_minor_axis",
+            "round"
+          ]
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "depth",
+          "description": "Dimension of the bar in the plane of bending (perpendicular to the axis of bending), or the diameter of a round.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "thickness",
+          "description": "Dimension of a rectangular bar parallel to the axis of bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ_b·M_n, to compare with factored loads. ASD: M_n/Ω_b, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Length between points braced against lateral displacement or twist. Needed for a bar bent about its major axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{b}"
+        },
+        {
+          "name": "moment_gradient_factor",
+          "description": "Lateral-torsional buckling modification factor C_b (G-3013).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform moment, the safe value",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{b}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi, the value AISC 360 states for steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "required_strength",
+          "description": "Required flexural strength on the same basis. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_r",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ_b·M_n (LRFD) or M_n/Ω_b (ASD).",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_{c}"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal flexural strength.",
+          "unit": "kN*m",
+          "symbol": "M_n",
+          "symbol_latex": "M_{n}"
+        },
+        {
+          "name": "utilization",
+          "description": "required_strength / available strength (when the moment is given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "plastic_moment",
+          "description": "F_y·Z, not more than 1.6·F_y·S_x.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_{p}"
+        },
+        {
+          "name": "yield_moment",
+          "description": "F_y·S_x.",
+          "unit": "kN*m",
+          "symbol": "M_y",
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "slenderness_parameter",
+          "description": "L_b·d/t² (zero where lateral-torsional buckling does not apply).",
+          "unit": "1"
+        },
+        {
+          "name": "buckling_range",
+          "description": "0: no lateral-torsional buckling; 1: inelastic range; 2: elastic range.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_p = F_y·Z ≤ 1.6·F_y·S_x,   M_y = F_y·S_x",
+          "latex": "M_p = F_y Z \\le 1.6\\,F_y S_x,\\quad M_y = F_y S_x"
+        },
+        {
+          "text": "rectangular: S_x = t·d²/6, Z = t·d²/4;   round: S = π·d³/32, Z = d³/6",
+          "latex": "\\text{rectangular: } S_x = \\frac{t d^2}{6},\\ Z = \\frac{t d^2}{4};\\qquad \\text{round: } S = \\frac{\\pi d^3}{32},\\ Z = \\frac{d^3}{6}"
+        },
+        {
+          "text": "L_b·d/t² ≤ 0.08·E/F_y: M_n = M_p",
+          "latex": "\\frac{L_b d}{t^2} \\le \\frac{0.08\\,E}{F_y}:\\quad M_n = M_p"
+        },
+        {
+          "text": "0.08·E/F_y < L_b·d/t² ≤ 1.9·E/F_y: M_n = C_b·[1.52 − 0.274·(L_b·d/t²)·F_y/E]·M_y ≤ M_p",
+          "latex": "\\frac{0.08\\,E}{F_y} < \\frac{L_b d}{t^2} \\le \\frac{1.9\\,E}{F_y}:\\quad M_n = C_b\\left[1.52 - 0.274\\,\\frac{L_b d}{t^2}\\,\\frac{F_y}{E}\\right] M_y \\le M_p"
+        },
+        {
+          "text": "L_b·d/t² > 1.9·E/F_y: M_n = F_cr·S_x ≤ M_p,   F_cr = 1.9·E·C_b/(L_b·d/t²)",
+          "latex": "\\frac{L_b d}{t^2} > \\frac{1.9\\,E}{F_y}:\\quad M_n = F_{cr} S_x \\le M_p,\\quad F_{cr} = \\frac{1.9\\,E\\,C_b}{L_b d/t^2}"
+        },
+        {
+          "text": "φ_b = 0.90 (LRFD),   Ω_b = 1.67 (ASD)",
+          "latex": "\\phi_b = 0.90\\ \\text{(LRFD)},\\quad \\Omega_b = 1.67\\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "Solid, prismatic bar bent about a principal axis without torsion."
+      ],
+      "limitations": [
+        "Bars with holes or notches at the critical section need a net-section check as well.",
+        "Shear and bearing at lugs and pins are separate checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F11 (rectangular bars and rounds)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Yielding: M_n = M_p = F_y·Z ≤ 1.6·F_y·S_x. Lateral-torsional buckling of rectangular bars bent about the major axis: none for L_b·d/t² ≤ 0.08·E/F_y; M_n = C_b·[1.52 − 0.274·(L_b·d/t²)·F_y/E]·M_y ≤ M_p up to 1.9·E/F_y; beyond that M_n = F_cr·S_x ≤ M_p with F_cr = 1.9·E·C_b/(L_b·d/t²). Rounds and bars bent about the minor axis do not buckle laterally. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions."
+        }
+      ],
+      "related": [
+        "mechanical/G-3013",
+        "mechanical/G-3001",
+        "mechanical/G-3005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-3010.yaml"
+      },
+      "name_zh": "矩形实心杆与圆钢受弯承载力（AISC 360 F11）",
+      "keywords": [
+        "AISC 360",
+        "F11",
+        "rectangular bar",
+        "round bar",
+        "flat bar bending",
+        "plate on edge",
+        "lateral-torsional buckling",
+        "Lb d/t2",
+        "LRFD",
+        "ASD",
+        "美标",
+        "矩形实心杆受弯",
+        "圆钢受弯",
+        "扁钢",
+        "受弯承载力"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3010-aisc-bar-flexure",
+      "guidance": "Use this for a solid rectangular bar or round in bending to AISC 360, for example a plate loaded on edge. Give the shape and axis, the yield stress, the depth in the plane of bending and the thickness; for a bar on edge also the unbraced length. A deep thin bar loses strength to lateral-torsional buckling as L_b·d/t² grows.",
+      "updated": "2026-12-18T14:15:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 272,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/272"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3010-V1"
+    },
+    {
+      "id": "mechanical/G-3012",
+      "name": "Beams with holes in the tension flange (AISC 360 F13.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks whether bolt holes in the tension flange of a beam limit its flexural strength, by AISC 360 section F13.1. If the net flange can develop the yield force of the gross flange the holes are ignored. If it cannot, the strength at the holes is capped at F_u·A_fn/A_fg·S_x.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Specified minimum tensile strength. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{u}"
+        },
+        {
+          "name": "gross_flange_area",
+          "description": "Gross area of the tension flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_fg",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{fg}}"
+        },
+        {
+          "name": "net_flange_area",
+          "description": "Net area of the tension flange at the holes, with the hole allowance of section B4.3b.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_fn",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{fn}}"
+        },
+        {
+          "name": "section_modulus_x",
+          "description": "Minimum elastic section modulus about the axis of bending.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "S_{x}"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ_b·M_n, to compare with factored loads. ASD: M_n/Ω_b, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rupture_ratio",
+          "description": "F_u·A_fn/(Y_t·F_y·A_fg). At 1.0 or more the holes do not limit the strength.",
+          "unit": "1"
+        },
+        {
+          "name": "available_strength",
+          "description": "φ_b·M_n or M_n/Ω_b for tensile rupture at the holes (only when the ratio is below 1.0).",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_{c}"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "F_u·A_fn/A_fg·S_x (only when the ratio is below 1.0).",
+          "unit": "kN*m",
+          "symbol": "M_n",
+          "symbol_latex": "M_{n}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "hole_factor",
+          "description": "Y_t: 1.0 for F_y/F_u ≤ 0.8, otherwise 1.1.",
+          "unit": "1",
+          "symbol": "Y_t",
+          "symbol_latex": "Y_{t}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_u·A_fn ≥ Y_t·F_y·A_fg: tensile rupture does not apply",
+          "latex": "F_u A_{fn} \\ge Y_t F_y A_{fg}:\\quad \\text{tensile rupture does not apply}"
+        },
+        {
+          "text": "otherwise: M_n = F_u·A_fn/A_fg·S_x",
+          "latex": "\\text{otherwise:}\\quad M_n = \\frac{F_u A_{fn}}{A_{fg}}\\,S_x"
+        },
+        {
+          "text": "Y_t = 1.0 for F_y/F_u ≤ 0.8,   1.1 otherwise",
+          "latex": "Y_t = 1.0\\ \\text{for}\\ F_y/F_u \\le 0.8,\\quad 1.1\\ \\text{otherwise}"
+        },
+        {
+          "text": "φ_b = 0.90 (LRFD),   Ω_b = 1.67 (ASD)",
+          "latex": "\\phi_b = 0.90\\ \\text{(LRFD)},\\quad \\Omega_b = 1.67\\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "The holes are in the tension flange only and the net area is taken at the critical section."
+      ],
+      "limitations": [
+        "The other limit states of chapter F (yielding, lateral-torsional and local buckling) are checked separately; the smallest strength governs.",
+        "Holes in the web and block shear at connections are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F13.1 (strength reductions for members with holes in the tension flange)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "If F_u·A_fn ≥ Y_t·F_y·A_fg the limit state of tensile rupture does not apply. Otherwise the nominal flexural strength at the holes is limited to M_n = F_u·A_fn/A_fg·S_x. Y_t = 1.0 for F_y/F_u ≤ 0.8 and 1.1 otherwise. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions."
+        }
+      ],
+      "related": [
+        "mechanical/G-3001",
+        "mechanical/G-3102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-3012.yaml"
+      },
+      "name_zh": "受拉翼缘开孔的受弯承载力折减（AISC 360 F13.1）",
+      "keywords": [
+        "AISC 360",
+        "F13.1",
+        "holes in tension flange",
+        "bolt holes",
+        "net flange area",
+        "tensile rupture",
+        "flexural strength reduction",
+        "LRFD",
+        "ASD",
+        "美标",
+        "受拉翼缘开孔",
+        "螺栓孔",
+        "净截面",
+        "受弯承载力折减"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3012-aisc-flange-holes",
+      "guidance": "Use this when a beam has bolt holes in its tension flange, to AISC 360. Give the yield and tensile strengths, the gross and net areas of the tension flange and the elastic section modulus. A ratio of 1.0 or more means the holes can be ignored; below 1.0 the strength at the holes is capped and returned.",
+      "updated": "2026-12-18T14:15:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 272,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/272"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3012-V1"
+    },
+    {
       "id": "mechanical/G-3013",
       "name": "Lateral-torsional buckling modification factor Cb (AISC 360 F1)",
       "version": "1.0.0",
@@ -22982,6 +24031,224 @@
         }
       ],
       "featured_case": "G-3105-V1"
+    },
+    {
+      "id": "mechanical/G-3109",
+      "name": "Biaxial bending of class 1 and 2 sections (EN 1993-1-1 6.2.9.1(6))",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Cross-section check for bending about both axes, with or without axial force, for class 1 and 2 sections to Eurocode 3. The two moment ratios are raised to exponents that depend on the shape and on the axial force, which is less severe than adding them directly. The moment resistances are the ones already reduced for axial force.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "i_or_h: I and H sections. circular_hollow: CHS. rectangular_hollow: RHS and SHS.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "i_or_h",
+            "circular_hollow",
+            "rectangular_hollow"
+          ]
+        },
+        {
+          "name": "design_moment_y",
+          "description": "Design moment about the major axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_y,Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{y,\\mathrm{Ed}}"
+        },
+        {
+          "name": "design_moment_z",
+          "description": "Design moment about the minor axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_z,Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{z,\\mathrm{Ed}}"
+        },
+        {
+          "name": "moment_resistance_y",
+          "description": "Design plastic moment resistance about y reduced for the axial force (G-4101); M_pl,y,Rd when there is none.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_N,y,Rd",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{N,y,Rd}"
+        },
+        {
+          "name": "moment_resistance_z",
+          "description": "Design plastic moment resistance about z reduced for the axial force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_N,z,Rd",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{N,z,Rd}"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "n = N_Ed/N_pl,Rd.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no axial force unless you give it",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Value of the criterion; must not exceed 1.0.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "alpha",
+          "description": "Exponent on the major-axis ratio.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "beta",
+          "description": "Exponent on the minor-axis ratio.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "moment_ratio_y",
+          "description": "M_y,Ed/M_N,y,Rd.",
+          "unit": "1"
+        },
+        {
+          "name": "moment_ratio_z",
+          "description": "M_z,Ed/M_N,z,Rd.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "[M_y,Ed/M_N,y,Rd]^α + [M_z,Ed/M_N,z,Rd]^β ≤ 1",
+          "latex": "\\left[\\frac{M_{y,Ed}}{M_{N,y,Rd}}\\right]^{\\alpha} + \\left[\\frac{M_{z,Ed}}{M_{N,z,Rd}}\\right]^{\\beta} \\le 1"
+        },
+        {
+          "text": "I and H sections: α = 2,   β = 5·n ≥ 1",
+          "latex": "\\text{I and H sections:}\\quad \\alpha = 2,\\quad \\beta = 5n \\ge 1"
+        },
+        {
+          "text": "circular hollow sections: α = β = 2",
+          "latex": "\\text{circular hollow sections:}\\quad \\alpha = \\beta = 2"
+        },
+        {
+          "text": "rectangular hollow sections: α = β = 1.66/(1 − 1.13·n²) ≤ 6",
+          "latex": "\\text{rectangular hollow sections:}\\quad \\alpha = \\beta = \\frac{1.66}{1 - 1.13\\,n^2} \\le 6"
+        }
+      ],
+      "assumptions": [
+        "Class 1 or 2 cross-section; shear is low enough not to reduce the moment resistances."
+      ],
+      "limitations": [
+        "Class 3 sections use the elastic check (G-4102); class 4 sections are not covered.",
+        "This is a cross-section check; member buckling is checked by clause 6.3.3 (G-4105)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.2.9.1(6)",
+          "note": "For class 1 and 2 sections in biaxial bending: [M_y,Ed/M_N,y,Rd]^α + [M_z,Ed/M_N,z,Rd]^β ≤ 1. I and H sections: α = 2, β = 5·n but β ≥ 1. Circular hollow sections: α = β = 2. Rectangular hollow sections: α = β = 1.66/(1 − 1.13·n²) but ≤ 6. n = N_Ed/N_pl,Rd. Method cited; text not reproduced. Written from memory."
+        }
+      ],
+      "related": [
+        "mechanical/G-4101",
+        "mechanical/G-4102",
+        "mechanical/G-4104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-3109.yaml"
+      },
+      "name_zh": "1、2 类截面双向受弯校核（EN 1993-1-1 第 6.2.9.1(6) 条）",
+      "keywords": [
+        "EN 1993-1-1",
+        "Eurocode 3",
+        "6.2.9.1",
+        "biaxial bending",
+        "interaction exponents",
+        "alpha beta",
+        "MN,Rd",
+        "plastic interaction",
+        "欧标",
+        "双向受弯",
+        "截面校核",
+        "相关公式指数"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3109-en-biaxial-bending",
+      "guidance": "Use this for the cross-section check of a class 1 or 2 section bent about both axes to Eurocode 3. Give the shape, the two design moments, the two moment resistances already reduced for axial force (G-4101), and n = N_Ed/N_pl,Rd. A result of 1.0 or less passes.",
+      "updated": "2026-12-18T14:15:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 272,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/272"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3109-V1"
     },
     {
       "id": "mechanical/G-3201",
@@ -26870,6 +28137,423 @@
       "featured_case": "G-3501-V1"
     },
     {
+      "id": "mechanical/G-3502",
+      "name": "HSS under combined torsion, shear, flexure and axial force (AISC 360 H3.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Interaction check for a round or rectangular HSS that carries torsion together with shear, bending and axial force, by AISC 360 section H3.2. The normal-stress ratios add directly and the shear-stress ratios add and are squared. Give required and available strengths on the same basis, LRFD or ASD.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "required_torsion",
+          "description": "Required torsional strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_r",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "T_{r}"
+        },
+        {
+          "name": "available_torsion",
+          "description": "Available torsional strength (G-3501).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_c",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "T_{c}"
+        },
+        {
+          "name": "required_shear",
+          "description": "Required shear strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "available_shear",
+          "description": "Available shear strength (G-3404).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "required_moment",
+          "description": "Required flexural strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_r",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{r}"
+        },
+        {
+          "name": "available_moment",
+          "description": "Available flexural strength (G-3006 or G-3007).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_c",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{c}"
+        },
+        {
+          "name": "required_axial",
+          "description": "Required axial strength (magnitude).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no axial force unless you give it",
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{r}"
+        },
+        {
+          "name": "available_axial",
+          "description": "Available axial strength, in tension or compression as applies. Needed with an axial force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{c}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Value of the interaction; must not exceed 1.0.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "axial_ratio",
+          "description": "P_r/P_c.",
+          "unit": "1"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "M_r/M_c.",
+          "unit": "1"
+        },
+        {
+          "name": "shear_ratio",
+          "description": "V_r/V_c.",
+          "unit": "1"
+        },
+        {
+          "name": "torsion_ratio",
+          "description": "T_r/T_c.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "(P_r/P_c + M_r/M_c) + (V_r/V_c + T_r/T_c)² ≤ 1.0",
+          "latex": "\\left(\\frac{P_r}{P_c} + \\frac{M_r}{M_c}\\right) + \\left(\\frac{V_r}{V_c} + \\frac{T_r}{T_c}\\right)^2 \\le 1.0"
+        }
+      ],
+      "assumptions": [
+        "All strengths are on the same basis, and the forces occur at the same cross-section.",
+        "Bending is about one axis."
+      ],
+      "limitations": [
+        "Biaxial bending with torsion is not covered by this equation.",
+        "Open sections in torsion are covered by section H3.3, not here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H3.2 (HSS subjected to combined torsion, shear, flexure and axial force)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "When T_r ≤ 0.20·T_c the torsion may be neglected and section H1 used. Otherwise (P_r/P_c + M_r/M_c) + (V_r/V_c + T_r/T_c)² ≤ 1.0. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions."
+        }
+      ],
+      "related": [
+        "mechanical/G-3501",
+        "mechanical/G-3404",
+        "mechanical/G-4001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-3502.yaml"
+      },
+      "name_zh": "空心型钢扭、剪、弯、轴力共同作用（AISC 360 H3.2）",
+      "keywords": [
+        "AISC 360",
+        "H3.2",
+        "HSS combined torsion",
+        "torsion and shear",
+        "interaction equation",
+        "torsion flexure axial",
+        "H3-6",
+        "美标",
+        "空心型钢",
+        "扭剪弯轴共同作用",
+        "相关公式",
+        "受扭"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3502-aisc-hss-combined-torsion",
+      "guidance": "Use this for an HSS that carries torsion together with shear, bending and perhaps axial force, to AISC 360. Give each required strength with its available strength, all LRFD or all ASD: torsion from G-3501, shear from G-3404, flexure from G-3006 or G-3007. A result of 1.0 or less passes.",
+      "updated": "2026-12-18T14:15:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 272,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/272"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3502-V1"
+    },
+    {
+      "id": "mechanical/G-3506",
+      "name": "Torsional characteristic length of an open section",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "The length a = √(E·C_w/(G·J)) that characterises how an open section such as an I-beam or channel resists torque. A member much shorter than a carries torque mainly by flange bending (warping), a member much longer mainly by St Venant shear. With the member length it returns L/a, the parameter of the torsion charts and formulae.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "warping_constant",
+          "description": "Warping constant of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_w",
+          "unit": "mm**6",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**6"
+          },
+          "symbol_latex": "C_{w}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "St Venant torsion constant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "J",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "J"
+        },
+        {
+          "name": "length",
+          "description": "Member length between torsional supports. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "a round value for steel; standards give 200,000 to 210,000 MPa, and only the ratio E/G matters here",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 77000.0,
+            "reason": "E/(2·(1 + 0.3)) for the default E",
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "characteristic_length",
+          "description": "a = √(E·C_w/(G·J)).",
+          "unit": "mm",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "length_ratio",
+          "description": "L/a (when the length is given). Below about 0.5 warping carries nearly all the torque; above about 6 St Venant torsion does, away from the supports and loads.",
+          "unit": "1",
+          "symbol": "L/a",
+          "symbol_latex": "L/a"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "a = √(E·C_w/(G·J))",
+          "latex": "a = \\sqrt{\\frac{E\\,C_w}{G\\,J}}"
+        },
+        {
+          "text": "L/a",
+          "latex": "L/a"
+        }
+      ],
+      "assumptions": [
+        "Thin-walled open section of constant shape along the member."
+      ],
+      "limitations": [
+        "Closed sections have negligible warping; use G-3509 for them.",
+        "The twist, bimoment and stresses themselves need the solution for the load and support case, which is not given here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Non-uniform torsion of thin-walled open sections (Vlasov theory; Timoshenko and Gere, Theory of Elastic Stability)",
+          "license_status": "public_domain",
+          "note": "The governing equation G·J·φ′ − E·C_w·φ‴ = T has the characteristic length a = √(E·C_w/(G·J)). The ratio L/a tells how the torque is shared: warping restraint dominates in short members, St Venant shear in long ones. The same length is used in AISC Design Guide 9 (method cited)."
+        }
+      ],
+      "related": [
+        "mechanical/G-3509",
+        "mechanical/G-3301",
+        "mechanical/G-1201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-3506.yaml"
+      },
+      "name_zh": "开口截面扭转特征长度 a = √(ECw/GJ)",
+      "keywords": [
+        "torsion",
+        "warping",
+        "characteristic length",
+        "L/a",
+        "open section torsion",
+        "warping constant",
+        "St Venant",
+        "Design Guide 9",
+        "扭转特征长度",
+        "约束扭转",
+        "翘曲",
+        "开口截面扭转"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3506-torsion-characteristic-length",
+      "guidance": "Use this as the first step of a torsion check of an I-beam or channel: it tells how the section carries torque. Give the warping constant and the torsion constant, and the member length to get L/a. Short members (small L/a) resist torque by bending of the flanges, long ones by St Venant shear.",
+      "updated": "2026-12-18T14:15:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 272,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/272"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3506-V1"
+    },
+    {
       "id": "mechanical/G-3509",
       "name": "Torsion of a thin-walled closed section (Bredt)",
       "version": "1.0.0",
@@ -27090,6 +28774,275 @@
         }
       ],
       "featured_case": "G-3509-V1"
+    },
+    {
+      "id": "mechanical/G-3601",
+      "name": "Single-span beam formulae: moment, shear and deflection",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest bending moment, shear and deflection of a single-span beam for the common combinations of support and load: simply supported, cantilever, fixed at both ends, and fixed at one end with a prop at the other, under uniform load or a point load. Moments are given separately for the span and for the fixed support. Results for several loads on the same beam can be added only where they occur at the same place.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "case",
+          "description": "Support and load: simple_ (pinned both ends), cantilever_, fixed_ (both ends built in) or propped_ (one end built in, the other on a simple support), with _uniform load over the whole span or a _point load at midspan, at the free end, or anywhere on a simple span.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "simple_uniform",
+            "simple_point_midspan",
+            "simple_point_anywhere",
+            "cantilever_uniform",
+            "cantilever_point_end",
+            "fixed_uniform",
+            "fixed_point_midspan",
+            "propped_uniform",
+            "propped_point_midspan"
+          ]
+        },
+        {
+          "name": "span",
+          "description": "Span, or length of a cantilever.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "uniform_load",
+          "description": "Load per unit length, for the uniform cases.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "point_load",
+          "description": "Concentrated load, for the point-load cases.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "load_position",
+          "description": "Distance of the point load from the left support, for simple_point_anywhere.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity, for the deflection. Optional; no default because standards differ (200,000 to 210,000 MPa for steel).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "inertia",
+          "description": "Second moment of area about the axis of bending, for the deflection. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_moment",
+          "description": "Largest bending moment in magnitude.",
+          "unit": "kN*m",
+          "symbol": "M_max",
+          "symbol_latex": "M_{max}"
+        },
+        {
+          "name": "max_shear",
+          "description": "Largest shear force, which is also the largest reaction.",
+          "unit": "kN",
+          "symbol": "V_max",
+          "symbol_latex": "V_{max}"
+        },
+        {
+          "name": "max_deflection",
+          "description": "Largest deflection (when E and I are given).",
+          "unit": "mm",
+          "symbol": "δ_max",
+          "symbol_latex": "\\delta_{\\max}"
+        },
+        {
+          "name": "span_to_deflection",
+          "description": "L/δ_max.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "span_moment",
+          "description": "Largest sagging moment in the span.",
+          "unit": "kN*m"
+        },
+        {
+          "name": "support_moment",
+          "description": "Hogging moment at the built-in support (magnitude).",
+          "unit": "kN*m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "simple, uniform: M = w·L²/8,   V = w·L/2,   δ = 5·w·L⁴/(384·E·I)",
+          "latex": "\\text{simple, uniform:}\\quad M = \\frac{wL^2}{8},\\quad V = \\frac{wL}{2},\\quad \\delta = \\frac{5wL^4}{384EI}"
+        },
+        {
+          "text": "simple, point at midspan: M = P·L/4,   V = P/2,   δ = P·L³/(48·E·I)",
+          "latex": "\\text{simple, point at midspan:}\\quad M = \\frac{PL}{4},\\quad V = \\frac{P}{2},\\quad \\delta = \\frac{PL^3}{48EI}"
+        },
+        {
+          "text": "simple, point at a (b = L − a): M = P·a·b/L,   V = P·max(a, b)/L",
+          "latex": "\\text{simple, point at } a\\ (b = L - a):\\quad M = \\frac{Pab}{L},\\quad V = \\frac{P\\max(a,b)}{L}"
+        },
+        {
+          "text": "δ = P·m·(L² − m²)^(3/2)/(9·√3·E·I·L),   m = min(a, b)",
+          "latex": "\\delta = \\frac{P\\,m\\,(L^2 - m^2)^{3/2}}{9\\sqrt{3}\\,EIL},\\quad m = \\min(a,b)"
+        },
+        {
+          "text": "cantilever, uniform: M = w·L²/2,   V = w·L,   δ = w·L⁴/(8·E·I)",
+          "latex": "\\text{cantilever, uniform:}\\quad M = \\frac{wL^2}{2},\\quad V = wL,\\quad \\delta = \\frac{wL^4}{8EI}"
+        },
+        {
+          "text": "cantilever, point at end: M = P·L,   V = P,   δ = P·L³/(3·E·I)",
+          "latex": "\\text{cantilever, point at end:}\\quad M = PL,\\quad V = P,\\quad \\delta = \\frac{PL^3}{3EI}"
+        },
+        {
+          "text": "fixed, uniform: M = w·L²/12 at supports, w·L²/24 in span,   δ = w·L⁴/(384·E·I)",
+          "latex": "\\text{fixed, uniform:}\\quad M = \\frac{wL^2}{12}\\ \\text{(supports)},\\ \\frac{wL^2}{24}\\ \\text{(span)},\\quad \\delta = \\frac{wL^4}{384EI}"
+        },
+        {
+          "text": "fixed, point at midspan: M = P·L/8,   V = P/2,   δ = P·L³/(192·E·I)",
+          "latex": "\\text{fixed, point at midspan:}\\quad M = \\frac{PL}{8},\\quad V = \\frac{P}{2},\\quad \\delta = \\frac{PL^3}{192EI}"
+        },
+        {
+          "text": "propped, uniform: M = w·L²/8 at the fixed end, 9·w·L²/128 in span,   V = 5·w·L/8,   δ = w·L⁴/(184.6·E·I)",
+          "latex": "\\text{propped, uniform:}\\quad M = \\frac{wL^2}{8},\\ \\frac{9wL^2}{128},\\quad V = \\frac{5wL}{8},\\quad \\delta = \\frac{wL^4}{184.6\\,EI}"
+        },
+        {
+          "text": "propped, point at midspan: M = 3·P·L/16 at the fixed end, 5·P·L/32 in span,   V = 11·P/16",
+          "latex": "\\text{propped, point at midspan:}\\quad M = \\frac{3PL}{16},\\ \\frac{5PL}{32},\\quad V = \\frac{11P}{16}"
+        },
+        {
+          "text": "propped, point at midspan: δ = P·L³/(48·√5·E·I)",
+          "latex": "\\text{propped, point at midspan:}\\quad \\delta = \\frac{PL^3}{48\\sqrt{5}\\,EI}"
+        }
+      ],
+      "assumptions": [
+        "Prismatic, elastic beam; deflection from bending only, without shear deformation.",
+        "Built-in supports are fully rigid, which real connections rarely are."
+      ],
+      "limitations": [
+        "Continuous beams, partial loads and several point loads are not covered.",
+        "No strength or stability check is made; use the member checks of the design standard."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Beam formulae for single spans (strength of materials; Euler-Bernoulli beam theory)",
+          "license_status": "public_domain",
+          "note": "Closed-form results for prismatic beams from integrating E·I·y″ = M with the boundary conditions of each case. The same results are tabulated in every structural handbook."
+        }
+      ],
+      "related": [
+        "mechanical/G-3606",
+        "mechanical/G-3409",
+        "mechanical/G-3101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 9,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-3601.yaml"
+      },
+      "name_zh": "单跨梁内力与挠度公式（简支、悬臂、固端、一端固定一端简支）",
+      "keywords": [
+        "beam formulas",
+        "simply supported beam",
+        "cantilever",
+        "fixed-end beam",
+        "propped cantilever",
+        "maximum moment",
+        "beam deflection",
+        "wL2/8",
+        "5wL4/384EI",
+        "梁内力",
+        "梁挠度",
+        "简支梁",
+        "悬臂梁",
+        "固端梁",
+        "弯矩剪力"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3601-single-span-beam-formulas",
+      "guidance": "Use this for the design moment, shear and deflection of a single-span beam. Choose the support and load case, give the span and the load, and add E and I to get the deflection. Moments at a built-in support and in the span are reported separately.",
+      "updated": "2026-12-18T14:15:52+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 272,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/272"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3601-V1"
     },
     {
       "id": "mechanical/G-3606",
@@ -27755,14 +29708,14 @@
           "description": "Moment resistance about y-y reduced by the axial force.",
           "unit": "kN*m",
           "symbol": "M_N,y,Rd",
-          "symbol_latex": "M_{N,y,\\mathrm{Rd}}"
+          "symbol_latex": "M_{N,y,Rd}"
         },
         {
           "name": "reduced_moment_z",
           "description": "Moment resistance about z-z reduced by the axial force (when W_pl,z is given).",
           "unit": "kN*m",
           "symbol": "M_N,z,Rd",
-          "symbol_latex": "M_{N,z,\\mathrm{Rd}}"
+          "symbol_latex": "M_{N,z,Rd}"
         },
         {
           "name": "utilization",
@@ -101383,7 +103336,7 @@
       "group": "vessel-shells",
       "slug": "v-2407-gb-stays",
       "guidance": "Use this for a flat plate, head or jacket wall supported by stays under GB/T 150.3 clause 7.12: it gives the required plate thickness for the stay pitch and kind of attachment, the load on one stay, the stay cross-section needed and the weld shear area.",
-      "updated": "2026-12-18T14:07:11+00:00",
+      "updated": "2026-12-18T14:16:13+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -102141,7 +104094,7 @@
       "group": "vessel-shells",
       "slug": "v-2503-gb-jacket-penetration",
       "guidance": "Use this where a nozzle of the inner vessel passes through a jacket designed to GB/T 150.3 annex G: it gives the required thickness of a radiused closure or of a flexible element between jacket and nozzle, and the least weld dimensions.",
-      "updated": "2026-12-18T14:07:11+00:00",
+      "updated": "2026-12-18T14:16:13+00:00",
       "changes": [
         {
           "version": "1.0.0",

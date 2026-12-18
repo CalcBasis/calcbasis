@@ -1,0 +1,293 @@
+calculation: mechanical/G-3010
+cases:
+- id: G-3010-V1
+  title: 1/2 x 6 in plate on edge, 24 in unbraced, LRFD
+  kind: hand_calculation
+  source: L_b·d/t² = 24 x 6/0.25 = 576, between 0.08 x 29,000/36 = 64.4 and 1.9 x 29,000/36 = 1531. M_y = 36 x 0.5
+    x 6²/6 = 108 kip-in, M_p = 162 kip-in. M_n = [1.52 - 0.274 x 576 x 36/29,000] x 108 = 1.3241 x 108 = 143.0 kip-in.
+    φ_b M_n = 128.7 kip-in = 10.73 kip-ft.
+  inputs:
+    shape: rectangular_major_axis
+    unbraced_length:
+      value: 24
+      unit: in
+    design_basis: LRFD
+    yield_strength:
+      value: 36
+      unit: ksi
+    depth:
+      value: 6
+      unit: in
+    thickness:
+      value: 0.5
+      unit: in
+  expect:
+    warnings:
+    - lateral_torsional_buckling
+    results:
+      nominal_strength:
+        value: 16.1569
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 18.3035
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 12.2024
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness_parameter:
+        value: 576.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_range:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 10.73
+        unit: kip*ft
+        rel_tol: 0.002
+- id: G-3010-V2
+  title: 'The same plate braced at 2 in: plastic moment'
+  kind: hand_calculation
+  source: 'L_b·d/t² = 48 ≤ 64.4: M_n = M_p = 36 x 0.5 x 6²/4 = 162 kip-in; φ_b M_n = 145.8 kip-in = 12.15 kip-ft.'
+  inputs:
+    shape: rectangular_major_axis
+    unbraced_length:
+      value: 2
+      unit: in
+    design_basis: LRFD
+    yield_strength:
+      value: 36
+      unit: ksi
+    depth:
+      value: 6
+      unit: in
+    thickness:
+      value: 0.5
+      unit: in
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 18.3035
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 18.3035
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 12.2024
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness_parameter:
+        value: 48.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_range:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      available_strength:
+        value: 12.15
+        unit: kip*ft
+        rel_tol: 0.002
+- id: G-3010-V3
+  title: '72 in unbraced: elastic buckling'
+  kind: hand_calculation
+  source: 'L_b·d/t² = 1728 > 1531: F_cr = 1.9 x 29,000/1728 = 31.89 ksi; M_n = 31.89 x 3.0 = 95.66 kip-in; φ_b M_n
+    = 86.1 kip-in = 7.17 kip-ft.'
+  inputs:
+    shape: rectangular_major_axis
+    unbraced_length:
+      value: 72
+      unit: in
+    design_basis: LRFD
+    yield_strength:
+      value: 36
+      unit: ksi
+    depth:
+      value: 6
+      unit: in
+    thickness:
+      value: 0.5
+      unit: in
+  expect:
+    warnings:
+    - lateral_torsional_buckling
+    results:
+      nominal_strength:
+        value: 10.8081
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 18.3035
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 12.2024
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness_parameter:
+        value: 1728.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_range:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 7.17
+        unit: kip*ft
+        rel_tol: 0.002
+- id: G-3010-V4
+  title: The plate bent flatwise
+  kind: hand_calculation
+  source: 'Z = 6 x 0.5²/4 = 0.375 in³: M_p = 13.5 kip-in; φ_b M_n = 12.15 kip-in = 1.0125 kip-ft.'
+  inputs:
+    shape: rectangular_minor_axis
+    design_basis: LRFD
+    yield_strength:
+      value: 36
+      unit: ksi
+    depth:
+      value: 0.5
+      unit: in
+    thickness:
+      value: 6
+      unit: in
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 1.5253
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 1.5253
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 1.01686
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness_parameter:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      buckling_range:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      available_strength:
+        value: 1.0125
+        unit: kip*ft
+        rel_tol: 0.002
+- id: G-3010-V5
+  title: '1 in round: the 1.6·M_y cap governs'
+  kind: hand_calculation
+  source: S = π/32 = 0.09817 in³, Z = 1/6 = 0.1667 in³; Z/S = 1.70 > 1.6, so M_p = 1.6 x 36 x 0.09817 = 5.655 kip-in.
+    φ_b M_n = 5.089 kip-in = 0.4241 kip-ft.
+  inputs:
+    shape: round
+    design_basis: LRFD
+    yield_strength:
+      value: 36
+      unit: ksi
+    depth:
+      value: 1
+      unit: in
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 0.638914
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 0.638914
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 0.399321
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness_parameter:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      buckling_range:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      available_strength:
+        value: 0.4241
+        unit: kip*ft
+        rel_tol: 0.002
+- id: G-3010-B1
+  title: At L_b·d/t² = 1.9·E/F_y the two buckling formulae meet near M_y
+  kind: boundary
+  source: 'L_b = 63.77 in gives 1530.5: [1.52 - 0.274 x 1.9] x M_y = 0.9994 x 108 = 107.9 kip-in, against F_cr·S_x
+    = F_y·S_x = 108 kip-in just above.'
+  inputs:
+    shape: rectangular_major_axis
+    unbraced_length:
+      value: 63.77
+      unit: in
+    design_basis: LRFD
+    yield_strength:
+      value: 36
+      unit: ksi
+    depth:
+      value: 6
+      unit: in
+    thickness:
+      value: 0.5
+      unit: in
+  expect:
+    warnings:
+    - lateral_torsional_buckling
+    results:
+      available_strength:
+        value: 10.9758
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 18.3035
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 12.2024
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness_parameter:
+        value: 1530.48
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_range:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 107.9
+        unit: kip*in
+        rel_tol: 0.002
+- id: G-3010-R1
+  title: Rectangular bar without its thickness
+  kind: reject
+  inputs:
+    shape: rectangular_major_axis
+    unbraced_length:
+      value: 24
+      unit: in
+    design_basis: LRFD
+    yield_strength:
+      value: 36
+      unit: ksi
+    depth:
+      value: 6
+      unit: in
+  expect_error: missing_input

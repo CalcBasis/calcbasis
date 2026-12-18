@@ -1,0 +1,267 @@
+calculation: mechanical/G-3502
+cases:
+- id: G-3502-V1
+  title: Torsion, shear and bending
+  kind: hand_calculation
+  source: 'T: 10/25 = 0.40; V: 50/400 = 0.125; M: 30/80 = 0.375. 0.375 + (0.125 + 0.40)² = 0.375 + 0.2756 = 0.651.'
+  inputs:
+    required_torsion:
+      value: 10
+      unit: kN*m
+    available_torsion:
+      value: 25
+      unit: kN*m
+    required_shear:
+      value: 50
+      unit: kN
+    available_shear:
+      value: 400
+      unit: kN
+    required_moment:
+      value: 30
+      unit: kN*m
+    available_moment:
+      value: 80
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      moment_ratio:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.651
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3502-V2
+  title: With axial force
+  kind: hand_calculation
+  source: 'P: 100/1000 = 0.10. 0.10 + 0.375 + 0.2756 = 0.751.'
+  inputs:
+    required_torsion:
+      value: 10
+      unit: kN*m
+    required_axial:
+      value: 100
+      unit: kN
+    available_axial:
+      value: 1000
+      unit: kN
+    available_torsion:
+      value: 25
+      unit: kN*m
+    required_shear:
+      value: 50
+      unit: kN
+    available_shear:
+      value: 400
+      unit: kN
+    required_moment:
+      value: 30
+      unit: kN*m
+    available_moment:
+      value: 80
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      axial_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.751
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3502-V3
+  title: Small torsion that may be neglected
+  kind: hand_calculation
+  source: 'T: 4/25 = 0.16 ≤ 0.20. Including it: 0.375 + (0.125 + 0.16)² = 0.456.'
+  inputs:
+    required_torsion:
+      value: 4
+      unit: kN*m
+    available_torsion:
+      value: 25
+      unit: kN*m
+    required_shear:
+      value: 50
+      unit: kN
+    available_shear:
+      value: 400
+      unit: kN
+    required_moment:
+      value: 30
+      unit: kN*m
+    available_moment:
+      value: 80
+      unit: kN*m
+  expect:
+    warnings:
+    - torsion_may_be_neglected
+    results:
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      moment_ratio:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_ratio:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.456
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3502-V4
+  title: Interaction exceeded
+  kind: hand_calculation
+  source: 'T: 20/25 = 0.80. 0.375 + (0.125 + 0.80)² = 0.375 + 0.8556 = 1.231.'
+  inputs:
+    required_torsion:
+      value: 20
+      unit: kN*m
+    available_torsion:
+      value: 25
+      unit: kN*m
+    required_shear:
+      value: 50
+      unit: kN
+    available_shear:
+      value: 400
+      unit: kN
+    required_moment:
+      value: 30
+      unit: kN*m
+    available_moment:
+      value: 80
+      unit: kN*m
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      moment_ratio:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.231
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3502-B1
+  title: T_r/T_c exactly 0.20
+  kind: boundary
+  source: At 0.20 the torsion may still be neglected. 0.375 + 0.325² = 0.481.
+  inputs:
+    required_torsion:
+      value: 5
+      unit: kN*m
+    available_torsion:
+      value: 25
+      unit: kN*m
+    required_shear:
+      value: 50
+      unit: kN
+    available_shear:
+      value: 400
+      unit: kN
+    required_moment:
+      value: 30
+      unit: kN*m
+    available_moment:
+      value: 80
+      unit: kN*m
+  expect:
+    warnings:
+    - torsion_may_be_neglected
+    results:
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      moment_ratio:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.481
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3502-R1
+  title: Axial force without its strength
+  kind: reject
+  inputs:
+    required_torsion:
+      value: 10
+      unit: kN*m
+    required_axial:
+      value: 100
+      unit: kN
+    available_torsion:
+      value: 25
+      unit: kN*m
+    required_shear:
+      value: 50
+      unit: kN
+    available_shear:
+      value: 400
+      unit: kN
+    required_moment:
+      value: 30
+      unit: kN*m
+    available_moment:
+      value: 80
+      unit: kN*m
+  expect_error: missing_input

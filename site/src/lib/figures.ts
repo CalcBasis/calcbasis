@@ -78,6 +78,21 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: {},
     caption: 'The stresses from bending about the two axes add at one pair of opposite flange tips. Because the weak axis is so much more flexible, the section deflects mostly sideways even under a nearly vertical load.',
   },
+  'mechanical/G-3012': {
+    figure: 'i-section', title: 'I-section with holes in the tension flange',
+    labels: {},
+    caption: 'Bolt holes remove part of the tension flange. If the remaining net area can still develop the yield force of the whole flange, the holes do not weaken the beam in bending.',
+  },
+  'mechanical/G-3109': {
+    figure: 'i-section', title: 'I-section bent about both axes',
+    labels: {},
+    caption: 'In the plastic state the section shares itself between the two moments, so the two utilizations combine through exponents instead of adding directly.',
+  },
+  'mechanical/G-3502': {
+    figure: 'box-section', title: 'Hollow section under combined forces',
+    labels: {},
+    caption: 'Axial force and bending cause normal stress in the wall; shear force and torsion both cause shear stress. The check adds each pair and then combines the two kinds.',
+  },
   'mechanical/G-3401': {
     figure: 'i-section', title: 'I shape with the web in shear',
     labels: { h: 'd', tw: 't_w' },

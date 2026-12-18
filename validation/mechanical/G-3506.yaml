@@ -1,0 +1,106 @@
+calculation: mechanical/G-3506
+cases:
+- id: G-3506-V1
+  title: W14x90 in US units
+  kind: hand_calculation
+  source: C_w = 16,000 in⁶, J = 4.06 in⁴ (quoted from memory of the Manual), E = 29,000, G = 11,200 ksi. a = sqrt(29,000
+    x 16,000/(11,200 x 4.06)) = sqrt(10,204) = 101.0 in.
+  inputs:
+    warping_constant:
+      value: 16000
+      unit: in**6
+    torsion_constant:
+      value: 4.06
+      unit: in**4
+    elastic_modulus:
+      value: 29000
+      unit: ksi
+    shear_modulus:
+      value: 11200
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      characteristic_length:
+        value: 101.0
+        unit: in
+        rel_tol: 0.002
+- id: G-3506-V2
+  title: IPE 300 over 6 m, default moduli
+  kind: hand_calculation
+  source: I_w = 125.9e9 mm⁶, I_t = 20.1e4 mm⁴ (from memory of the section tables). E/G = 200,000/77,000 = 2.597.
+    a = sqrt(2.597 x 125.9e9/20.1e4) = 1275 mm; L/a = 4.70.
+  inputs:
+    warping_constant:
+      value: 125900000000.0
+      unit: mm**6
+    torsion_constant:
+      value: 201000.0
+      unit: mm**4
+    length:
+      value: 6000
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      characteristic_length:
+        value: 1275
+        unit: mm
+        rel_tol: 0.002
+      length_ratio:
+        value: 4.7
+        unit: '1'
+        rel_tol: 0.003
+- id: G-3506-V3
+  title: The same section with the Eurocode moduli
+  kind: hand_calculation
+  source: 'E/G = 210,000/81,000 = 2.593: a = 1274 mm, practically the same.'
+  inputs:
+    warping_constant:
+      value: 125900000000.0
+      unit: mm**6
+    torsion_constant:
+      value: 201000.0
+      unit: mm**4
+    elastic_modulus:
+      value: 210000
+      unit: MPa
+    shear_modulus:
+      value: 81000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      characteristic_length:
+        value: 1274
+        unit: mm
+        rel_tol: 0.002
+- id: G-3506-B1
+  title: Without a length only a is returned
+  kind: boundary
+  source: No L/a is reported when the length is not given.
+  inputs:
+    warping_constant:
+      value: 125900000000.0
+      unit: mm**6
+    torsion_constant:
+      value: 201000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      characteristic_length:
+        value: 1275.51
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-3506-R1
+  title: Zero torsion constant
+  kind: reject
+  inputs:
+    warping_constant:
+      value: 125900000000.0
+      unit: mm**6
+    torsion_constant:
+      value: 0
+      unit: mm**4
+  expect_error: out_of_scope

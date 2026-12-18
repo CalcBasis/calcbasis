@@ -1,0 +1,488 @@
+calculation: mechanical/G-3601
+cases:
+- id: G-3601-V1
+  title: Simple span 6 m, 10 kN/m
+  kind: hand_calculation
+  source: M = 10 x 6²/8 = 45 kN·m; V = 30 kN; δ = 5 x 10 x 6000⁴/(384 x 200,000 x 1e8) = 8.44 mm.
+  inputs:
+    case: simple_uniform
+    span:
+      value: 6
+      unit: m
+    uniform_load:
+      value: 10
+      unit: kN/m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    inertia:
+      value: 100000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      max_shear:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-05
+      span_to_deflection:
+        value: 711.111
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      max_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      max_deflection:
+        value: 8.4375
+        unit: mm
+        rel_tol: 0.0001
+- id: G-3601-V2
+  title: Simple span, 50 kN at midspan
+  kind: hand_calculation
+  source: M = 50 x 6/4 = 75 kN·m; δ = 50,000 x 6000³/(48 x 2e13) = 11.25 mm.
+  inputs:
+    case: simple_point_midspan
+    span:
+      value: 6
+      unit: m
+    point_load:
+      value: 50
+      unit: kN
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    inertia:
+      value: 100000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      max_shear:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-05
+      span_to_deflection:
+        value: 533.333
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 75.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      max_moment:
+        value: 75.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      max_deflection:
+        value: 11.25
+        unit: mm
+        rel_tol: 0.0001
+- id: G-3601-V3
+  title: Simple span, 50 kN at 2 m from the left
+  kind: hand_calculation
+  source: M = 50 x 2 x 4/6 = 66.67 kN·m; V = 50 x 4/6 = 33.33 kN. δ = 50,000 x 2000 x (6000² - 2000²)^1.5/(9√3 x
+    2e13 x 6000) = 9.68 mm.
+  inputs:
+    case: simple_point_anywhere
+    span:
+      value: 6
+      unit: m
+    point_load:
+      value: 50
+      unit: kN
+    load_position:
+      value: 2
+      unit: m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    inertia:
+      value: 100000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      max_shear:
+        value: 33.3333
+        unit: kN
+        rel_tol: 1.0e-05
+      span_to_deflection:
+        value: 620.027
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 66.6667
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      max_moment:
+        value: 66.67
+        unit: kN*m
+        rel_tol: 0.001
+      max_deflection:
+        value: 9.68
+        unit: mm
+        rel_tol: 0.002
+- id: G-3601-V4
+  title: Cantilever 2 m, 10 kN/m
+  kind: hand_calculation
+  source: M = 10 x 2²/2 = 20 kN·m; V = 20 kN; δ = 10 x 2000⁴/(8 x 2e13) = 1.00 mm.
+  inputs:
+    case: cantilever_uniform
+    span:
+      value: 2
+      unit: m
+    uniform_load:
+      value: 10
+      unit: kN/m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    inertia:
+      value: 100000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      max_shear:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-05
+      span_to_deflection:
+        value: 2000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      support_moment:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      max_deflection:
+        value: 1.0
+        unit: mm
+        rel_tol: 0.0001
+- id: G-3601-V5
+  title: Cantilever 2 m, 10 kN at the end
+  kind: hand_calculation
+  source: M = 20 kN·m; δ = 10,000 x 2000³/(3 x 2e13) = 1.333 mm.
+  inputs:
+    case: cantilever_point_end
+    span:
+      value: 2
+      unit: m
+    point_load:
+      value: 10
+      unit: kN
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    inertia:
+      value: 100000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      max_moment:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_shear:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-05
+      span_to_deflection:
+        value: 1500.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      support_moment:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_deflection:
+        value: 1.3333
+        unit: mm
+        rel_tol: 0.0001
+- id: G-3601-V6
+  title: Fixed both ends, 6 m, 10 kN/m
+  kind: hand_calculation
+  source: Support moment 10 x 36/12 = 30 kN·m, span moment 15 kN·m; δ = 10 x 6000⁴/(384 x 2e13) = 1.6875 mm.
+  inputs:
+    case: fixed_uniform
+    span:
+      value: 6
+      unit: m
+    uniform_load:
+      value: 10
+      unit: kN/m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    inertia:
+      value: 100000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      max_shear:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-05
+      span_to_deflection:
+        value: 3555.56
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 15.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_moment:
+        value: 30.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 30.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      max_deflection:
+        value: 1.6875
+        unit: mm
+        rel_tol: 0.0001
+- id: G-3601-V7
+  title: Fixed both ends, 50 kN at midspan
+  kind: hand_calculation
+  source: M = 50 x 6/8 = 37.5 kN·m; δ = 50,000 x 6000³/(192 x 2e13) = 2.8125 mm.
+  inputs:
+    case: fixed_point_midspan
+    span:
+      value: 6
+      unit: m
+    point_load:
+      value: 50
+      unit: kN
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    inertia:
+      value: 100000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      max_shear:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-05
+      span_to_deflection:
+        value: 2133.33
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 37.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_moment:
+        value: 37.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 37.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      max_deflection:
+        value: 2.8125
+        unit: mm
+        rel_tol: 0.0001
+- id: G-3601-V8
+  title: Propped cantilever, 6 m, 10 kN/m
+  kind: hand_calculation
+  source: Fixed-end moment 10 x 36/8 = 45 kN·m; span moment 9 x 10 x 36/128 = 25.3 kN·m; V = 5 x 60/8 = 37.5 kN;
+    δ = 10 x 6000⁴/(184.6 x 2e13) = 3.51 mm.
+  inputs:
+    case: propped_uniform
+    span:
+      value: 6
+      unit: m
+    uniform_load:
+      value: 10
+      unit: kN/m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    inertia:
+      value: 100000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      span_to_deflection:
+        value: 1709.57
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 25.3125
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      max_shear:
+        value: 37.5
+        unit: kN
+        rel_tol: 1.0e-06
+      max_deflection:
+        value: 3.51
+        unit: mm
+        rel_tol: 0.001
+- id: G-3601-V9
+  title: Propped cantilever, 50 kN at midspan
+  kind: hand_calculation
+  source: Fixed-end moment 3 x 50 x 6/16 = 56.25 kN·m; span moment 5 x 50 x 6/32 = 46.9 kN·m; V = 11 x 50/16 = 34.4
+    kN; δ = 50,000 x 6000³/(48√5 x 2e13) = 5.03 mm.
+  inputs:
+    case: propped_point_midspan
+    span:
+      value: 6
+      unit: m
+    point_load:
+      value: 50
+      unit: kN
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    inertia:
+      value: 100000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      max_shear:
+        value: 34.375
+        unit: kN
+        rel_tol: 1.0e-05
+      span_to_deflection:
+        value: 1192.57
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 46.875
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_moment:
+        value: 56.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 56.25
+        unit: kN*m
+        rel_tol: 1.0e-06
+      max_deflection:
+        value: 5.031
+        unit: mm
+        rel_tol: 0.001
+- id: G-3601-B1
+  title: Point load anywhere placed at midspan equals the midspan case
+  kind: boundary
+  source: 'a = 3 m: M = 75 kN·m and δ = 11.25 mm, as in V2.'
+  inputs:
+    case: simple_point_anywhere
+    span:
+      value: 6
+      unit: m
+    point_load:
+      value: 50
+      unit: kN
+    load_position:
+      value: 3
+      unit: m
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    inertia:
+      value: 100000000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      max_shear:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-05
+      span_to_deflection:
+        value: 533.333
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 75.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      support_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      max_moment:
+        value: 75.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      max_deflection:
+        value: 11.25
+        unit: mm
+        rel_tol: 0.0001
+- id: G-3601-R1
+  title: Load beyond the span
+  kind: reject
+  inputs:
+    case: simple_point_anywhere
+    span:
+      value: 6
+      unit: m
+    point_load:
+      value: 50
+      unit: kN
+    load_position:
+      value: 7
+      unit: m
+  expect_error: out_of_scope
+- id: G-3601-R2
+  title: Uniform case without its load
+  kind: reject
+  inputs:
+    case: simple_uniform
+    span:
+      value: 6
+      unit: m
+    point_load:
+      value: 50
+      unit: kN
+  expect_error: missing_input
