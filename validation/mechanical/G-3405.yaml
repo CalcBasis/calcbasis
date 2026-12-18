@@ -1,0 +1,204 @@
+calculation: mechanical/G-3405
+cases:
+- id: G-3405-V1
+  title: W12x65 loaded in the weak axis, LRFD
+  kind: hand_calculation
+  source: b_f = 12.0 in, t_f = 0.605 in (quoted from memory of the Manual). b_f/2t_f = 9.92 ≤ 1.10 x sqrt(1.2 x
+    29,000/50) = 29.0, so C_v2 = 1.0. V_n = 2 x 0.6 x 50 x 12.0 x 0.605 = 435.6 kips; φ_v V_n = 392 kips.
+  inputs:
+    shape: i_shape
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    flange_width:
+      value: 12.0
+      unit: in
+    flange_thickness:
+      value: 0.605
+      unit: in
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 1937.65
+        unit: kN
+        rel_tol: 1.0e-05
+      cv2:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 9.91736
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 392.0
+        unit: kip
+        rel_tol: 0.001
+- id: G-3405-V2
+  title: The same shape, ASD
+  kind: hand_calculation
+  source: 435.6/1.67 = 260.8 kips.
+  inputs:
+    shape: i_shape
+    design_basis: ASD
+    yield_strength:
+      value: 50
+      unit: ksi
+    flange_width:
+      value: 12.0
+      unit: in
+    flange_thickness:
+      value: 0.605
+      unit: in
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 1937.65
+        unit: kN
+        rel_tol: 1.0e-05
+      cv2:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 9.91736
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 260.8
+        unit: kip
+        rel_tol: 0.001
+- id: G-3405-V3
+  title: 'Tee with the same flange: one element'
+  kind: hand_calculation
+  source: V_n = 0.6 x 50 x 12.0 x 0.605 = 217.8 kips; φ_v V_n = 196.0 kips.
+  inputs:
+    shape: tee
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    flange_width:
+      value: 12.0
+      unit: in
+    flange_thickness:
+      value: 0.605
+      unit: in
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 968.823
+        unit: kN
+        rel_tol: 1.0e-05
+      cv2:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 9.91736
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 196.0
+        unit: kip
+        rel_tol: 0.001
+- id: G-3405-V4
+  title: Required shear above the strength
+  kind: hand_calculation
+  source: 450/392.0 = 1.148.
+  inputs:
+    shape: i_shape
+    design_basis: LRFD
+    required_strength:
+      value: 450
+      unit: kip
+    yield_strength:
+      value: 50
+      unit: ksi
+    flange_width:
+      value: 12.0
+      unit: in
+    flange_thickness:
+      value: 0.605
+      unit: in
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      available_strength:
+        value: 1743.88
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1937.65
+        unit: kN
+        rel_tol: 1.0e-05
+      cv2:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 9.91736
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.148
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3405-B1
+  title: Very thin welded flange that buckles in shear
+  kind: boundary
+  source: 'b_f/2t_f = 400/10 = 40 > 1.37 x sqrt(1.2 x 199,948/345) = 36.1: C_v2 = 1.51 x 1.2 x 199,948/(40² x 345)
+    = 0.656.'
+  inputs:
+    shape: i_shape
+    design_basis: LRFD
+    yield_strength:
+      value: 345
+      unit: MPa
+    flange_width:
+      value: 400
+      unit: mm
+    flange_thickness:
+      value: 5
+      unit: mm
+  expect:
+    warnings:
+    - flange_shear_buckling
+    results:
+      available_strength:
+        value: 489.113
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 543.459
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cv2:
+        value: 0.656
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3405-R1
+  title: Unknown shape
+  kind: reject
+  inputs:
+    shape: channel
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    flange_width:
+      value: 12.0
+      unit: in
+    flange_thickness:
+      value: 0.605
+      unit: in
+  expect_error: invalid_value

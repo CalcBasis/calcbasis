@@ -53,6 +53,31 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: {},
     caption: 'Between lateral supports the compression flange can bow sideways while the section twists. The slenderness λ_y is the distance between those supports over the weak-axis radius of gyration.',
   },
+  'mechanical/G-3405': {
+    figure: 'i-section', title: 'I-shape loaded across its weak axis',
+    labels: { b: 'b_f', tf: 't_f' },
+    caption: 'When the load acts sideways, parallel to the flanges, the two flanges carry the shear and the web does almost nothing. Each flange counts with its full width times its thickness.',
+  },
+  'mechanical/G-3409': {
+    figure: 'i-section', title: 'Built-up I-section',
+    labels: {},
+    caption: 'As the bending moment changes along the beam, the force in each flange changes with it. The joint between flange and web passes that change on as a shear force per unit length, which the welds or fasteners must carry.',
+  },
+  'mechanical/G-3501': {
+    figure: 'box-section', title: 'Rectangular hollow section in torsion',
+    labels: {},
+    caption: 'Torque is carried by shear flowing round the closed wall. The longer wall, being the more slender, decides whether the wall yields or buckles first.',
+  },
+  'mechanical/G-3509': {
+    figure: 'box-section', title: 'Closed thin-walled section in torsion',
+    labels: {},
+    caption: 'The shear flow is the same all round a single cell and depends only on the torque and on the area enclosed by the mid-line of the wall.',
+  },
+  'mechanical/G-3606': {
+    figure: 'i-section', title: 'I-section bent about both axes',
+    labels: {},
+    caption: 'The stresses from bending about the two axes add at one pair of opposite flange tips. Because the weak axis is so much more flexible, the section deflects mostly sideways even under a nearly vertical load.',
+  },
   'mechanical/G-3401': {
     figure: 'i-section', title: 'I shape with the web in shear',
     labels: { h: 'd', tw: 't_w' },

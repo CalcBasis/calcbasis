@@ -1,0 +1,173 @@
+calculation: mechanical/G-4104
+cases:
+- id: G-4104-V1
+  title: Axial force and major-axis moment
+  kind: hand_calculation
+  source: 500/3550 + 150/300 = 0.141 + 0.500 = 0.641.
+  inputs:
+    design_axial:
+      value: 500
+      unit: kN
+    design_moment_y:
+      value: 150
+      unit: kN*m
+    axial_resistance:
+      value: 3550
+      unit: kN
+    moment_resistance_y:
+      value: 300
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      axial_ratio:
+        value: 0.140845
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_y:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_z:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      utilization:
+        value: 0.641
+        unit: '1'
+        rel_tol: 0.002
+- id: G-4104-V2
+  title: With a minor-axis moment
+  kind: hand_calculation
+  source: 0.641 + 20/80 = 0.891.
+  inputs:
+    design_axial:
+      value: 500
+      unit: kN
+    design_moment_y:
+      value: 150
+      unit: kN*m
+    design_moment_z:
+      value: 20
+      unit: kN*m
+    moment_resistance_z:
+      value: 80
+      unit: kN*m
+    axial_resistance:
+      value: 3550
+      unit: kN
+    moment_resistance_y:
+      value: 300
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      axial_ratio:
+        value: 0.140845
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_y:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_z:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.891
+        unit: '1'
+        rel_tol: 0.002
+- id: G-4104-V3
+  title: Sum above 1.0
+  kind: hand_calculation
+  source: 1500/3550 + 200/300 = 0.423 + 0.667 = 1.089.
+  inputs:
+    design_axial:
+      value: 1500
+      unit: kN
+    design_moment_y:
+      value: 200
+      unit: kN*m
+    axial_resistance:
+      value: 3550
+      unit: kN
+    moment_resistance_y:
+      value: 300
+      unit: kN*m
+  expect:
+    warnings:
+    - resistance_exceeded
+    results:
+      axial_ratio:
+        value: 0.422535
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_y:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_z:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      utilization:
+        value: 1.089
+        unit: '1'
+        rel_tol: 0.002
+- id: G-4104-B1
+  title: Sum exactly 1.0
+  kind: boundary
+  source: 1775/3550 + 150/300 = 0.5 + 0.5 = 1.000, which passes.
+  inputs:
+    design_axial:
+      value: 1775
+      unit: kN
+    design_moment_y:
+      value: 150
+      unit: kN*m
+    axial_resistance:
+      value: 3550
+      unit: kN
+    moment_resistance_y:
+      value: 300
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_y:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio_z:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-4104-R1
+  title: Minor-axis moment without its resistance
+  kind: reject
+  inputs:
+    design_axial:
+      value: 500
+      unit: kN
+    design_moment_y:
+      value: 150
+      unit: kN*m
+    design_moment_z:
+      value: 20
+      unit: kN*m
+    axial_resistance:
+      value: 3550
+      unit: kN
+    moment_resistance_y:
+      value: 300
+      unit: kN*m
+  expect_error: missing_input

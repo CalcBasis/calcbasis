@@ -1,0 +1,164 @@
+calculation: mechanical/G-3407
+cases:
+- id: G-3407-V1
+  title: Web of a welded section, S355
+  kind: hand_calculation
+  source: τ = 300,000 x 500,000/(2.0e8 x 10) = 75.0 MPa. Limit 355/√3 = 204.96 MPa. Utilization 0.366.
+  inputs:
+    design_shear:
+      value: 300
+      unit: kN
+    first_moment:
+      value: 500000
+      unit: mm**3
+    inertia:
+      value: 200000000.0
+      unit: mm**4
+    thickness:
+      value: 10
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 75.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      limit_stress:
+        value: 204.959
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.366
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3407-V2
+  title: γ_M0 = 1.1
+  kind: hand_calculation
+  source: Limit 355/(√3 x 1.1) = 186.3 MPa; 75.0/186.3 = 0.403.
+  inputs:
+    design_shear:
+      value: 300
+      unit: kN
+    gamma_m0: 1.1
+    first_moment:
+      value: 500000
+      unit: mm**3
+    inertia:
+      value: 200000000.0
+      unit: mm**4
+    thickness:
+      value: 10
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 75.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      limit_stress:
+        value: 186.327
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.403
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3407-V3
+  title: Shear stress above the limit
+  kind: hand_calculation
+  source: τ = 225 MPa; 225/204.96 = 1.098.
+  inputs:
+    design_shear:
+      value: 900
+      unit: kN
+    first_moment:
+      value: 500000
+      unit: mm**3
+    inertia:
+      value: 200000000.0
+      unit: mm**4
+    thickness:
+      value: 10
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    warnings:
+    - shear_stress_exceeded
+    results:
+      shear_stress:
+        value: 225.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      limit_stress:
+        value: 204.959
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.098
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3407-B1
+  title: No shear
+  kind: boundary
+  source: Zero shear force gives zero stress.
+  inputs:
+    design_shear:
+      value: 0
+      unit: kN
+    first_moment:
+      value: 500000
+      unit: mm**3
+    inertia:
+      value: 200000000.0
+      unit: mm**4
+    thickness:
+      value: 10
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      limit_stress:
+        value: 204.959
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-3407-R1
+  title: Zero thickness
+  kind: reject
+  inputs:
+    design_shear:
+      value: 300
+      unit: kN
+    first_moment:
+      value: 500000
+      unit: mm**3
+    inertia:
+      value: 200000000.0
+      unit: mm**4
+    thickness:
+      value: 0
+      unit: mm
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect_error: out_of_scope

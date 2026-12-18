@@ -1,0 +1,184 @@
+calculation: mechanical/G-2108
+cases:
+- id: G-2108-V1
+  title: L_c/r = 100 in 50 ksi steel
+  kind: hand_calculation
+  source: 'F_e = π² x 29,000/100² = 28.62 ksi. F_y/F_e = 1.747 ≤ 2.25: F_cr = 0.658^1.747 x 50 = 24.07 ksi.'
+  inputs:
+    yield_strength:
+      value: 50
+      unit: ksi
+    slenderness: 100
+  expect:
+    no_warnings: true
+    results:
+      elastic_stress:
+        value: 197.341
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 1.74692
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      transition_slenderness:
+        value: 113.432
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 24.07
+        unit: ksi
+        rel_tol: 0.002
+- id: G-2108-V2
+  title: Buckling load from an elastic buckling analysis
+  kind: hand_calculation
+  source: 'F_e = 2000 kN/10,000 mm² = 200 MPa. F_y/F_e = 1.725: F_cr = 0.658^1.725 x 345 = 167.6 MPa.'
+  inputs:
+    yield_strength:
+      value: 345
+      unit: MPa
+    buckling_load:
+      value: 2000
+      unit: kN
+    area:
+      value: 10000
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      elastic_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 1.725
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 99.333
+        unit: '1'
+        rel_tol: 1.0e-05
+      transition_slenderness:
+        value: 113.389
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 167.6
+        unit: MPa
+        rel_tol: 0.002
+- id: G-2108-V3
+  title: Slender member, elastic buckling
+  kind: hand_calculation
+  source: 'L_c/r = 160: F_e = π² x 29,000/160² = 11.18 ksi; F_y/F_e = 4.47 > 2.25, so F_cr = 0.877 x 11.18 = 9.80
+    ksi.'
+  inputs:
+    yield_strength:
+      value: 50
+      unit: ksi
+    slenderness: 160
+  expect:
+    no_warnings: true
+    results:
+      elastic_stress:
+        value: 77.0862
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 4.47211
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 160.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      transition_slenderness:
+        value: 113.432
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 9.8
+        unit: ksi
+        rel_tol: 0.002
+- id: G-2108-V4
+  title: L_c/r above 200 draws a warning
+  kind: hand_calculation
+  source: 'L_c/r = 220: F_e = π² x 29,000/220² = 5.914 ksi; F_cr = 0.877 x 5.914 = 5.19 ksi.'
+  inputs:
+    yield_strength:
+      value: 50
+      unit: ksi
+    slenderness: 220
+  expect:
+    warnings:
+    - slenderness_above_200
+    results:
+      elastic_stress:
+        value: 40.7729
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 8.45508
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 220.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      transition_slenderness:
+        value: 113.432
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 5.19
+        unit: ksi
+        rel_tol: 0.002
+- id: G-2108-B1
+  title: At the transition 4.71·√(E/F_y) the two formulae meet
+  kind: boundary
+  source: 4.71 x sqrt(29,000/50) = 113.43. 0.658^2.25 x 50 = 19.50 ksi and 0.877 x 50/2.25 = 19.49 ksi.
+  inputs:
+    yield_strength:
+      value: 50
+      unit: ksi
+    slenderness: 113.43
+  expect:
+    no_warnings: true
+    results:
+      elastic_stress:
+        value: 153.377
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 2.24765
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 113.43
+        unit: '1'
+        rel_tol: 1.0e-05
+      transition_slenderness:
+        value: 113.432
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 19.5
+        unit: ksi
+        rel_tol: 0.002
+- id: G-2108-R1
+  title: Both a slenderness and a buckling load
+  kind: reject
+  inputs:
+    yield_strength:
+      value: 50
+      unit: ksi
+    slenderness: 100
+    buckling_load:
+      value: 2000
+      unit: kN
+    area:
+      value: 10000
+      unit: mm**2
+  expect_error: missing_input

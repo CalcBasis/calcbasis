@@ -1,0 +1,119 @@
+calculation: mechanical/G-3408
+cases:
+- id: G-3408-V1
+  title: Eurocode limit for S355 with η = 1.2
+  kind: hand_calculation
+  source: ε = sqrt(235/355) = 0.8136. 72 x 0.8136/1.2 = 48.8.
+  inputs:
+    rule: en_unstiffened_web
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      slenderness_limit:
+        value: 48.8
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3408-V2
+  title: Eurocode limit with η = 1.0
+  kind: hand_calculation
+  source: 72 x 0.8136 = 58.6.
+  inputs:
+    rule: en_unstiffened_web
+    yield_strength:
+      value: 355
+      unit: MPa
+    eta: 1.0
+  expect:
+    no_warnings: true
+    results:
+      slenderness_limit:
+        value: 58.6
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3408-V3
+  title: AISC rolled I-shape in 50 ksi steel
+  kind: hand_calculation
+  source: 2.24 x sqrt(29,000/50) = 53.9.
+  inputs:
+    rule: aisc_rolled_i_shape
+    yield_strength:
+      value: 50
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      slenderness_limit:
+        value: 53.9
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3408-V4
+  title: AISC unstiffened web, k_v = 5.34
+  kind: hand_calculation
+  source: 1.10 x sqrt(5.34 x 29,000/50) = 61.2.
+  inputs:
+    rule: aisc_unstiffened_web
+    yield_strength:
+      value: 50
+      unit: ksi
+  expect:
+    no_warnings: true
+    results:
+      slenderness_limit:
+        value: 61.2
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3408-V5
+  title: GB 50017 limit for Q355 and a web of h_0/t_w = 70
+  kind: hand_calculation
+  source: 80 x sqrt(235/355) = 65.1; 70/65.1 = 1.075, so a buckling check is needed.
+  inputs:
+    rule: gb_unstiffened_web
+    yield_strength:
+      value: 355
+      unit: MPa
+    web_slenderness: 70
+  expect:
+    warnings:
+    - shear_buckling_check_needed
+    results:
+      slenderness_ratio:
+        value: 1.07545
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 65.1
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3408-B1
+  title: Q235 web exactly at 80
+  kind: boundary
+  source: 'ε_k = 1: the limit is 80 and the ratio 1.000, which still passes.'
+  inputs:
+    rule: gb_unstiffened_web
+    yield_strength:
+      value: 235
+      unit: MPa
+    web_slenderness: 80
+  expect:
+    no_warnings: true
+    results:
+      slenderness_limit:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3408-R1
+  title: Unknown rule
+  kind: reject
+  inputs:
+    rule: bs_5950
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect_error: invalid_value
