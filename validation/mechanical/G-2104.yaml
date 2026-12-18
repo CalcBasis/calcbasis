@@ -1,0 +1,153 @@
+calculation: mechanical/G-2104
+cases:
+- id: G-2104-V1
+  title: Welded double angle, (L_c/r)_o = 80, a/r_i = 60
+  kind: hand_calculation
+  source: 'a/r_i > 40 and K_i = 0.50: sqrt(80² + (0.5 x 60)²) = sqrt(7300) = 85.44. Spacing limit 0.75 x 85.44 =
+    64.1 ≥ 60.'
+  inputs:
+    overall_slenderness: 80
+    component_slenderness: 60
+    connectors: welded_or_pretensioned
+    shape: angles_back_to_back
+  expect:
+    no_warnings: true
+    results:
+      component_ratio:
+        value: 0.936329
+        unit: '1'
+        rel_tol: 1.0e-05
+      component_limit:
+        value: 64.08
+        unit: '1'
+        rel_tol: 1.0e-05
+      increase:
+        value: 1.068
+        unit: '1'
+        rel_tol: 1.0e-05
+      modified_slenderness:
+        value: 85.44
+        unit: '1'
+        rel_tol: 0.001
+- id: G-2104-V2
+  title: Snug-tight bolts
+  kind: hand_calculation
+  source: sqrt(80² + 60²) = 100. Limit 75 ≥ 60.
+  inputs:
+    overall_slenderness: 80
+    component_slenderness: 60
+    connectors: snug_tight_bolts
+    shape: angles_back_to_back
+  expect:
+    no_warnings: true
+    results:
+      component_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      component_limit:
+        value: 75.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      increase:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      modified_slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-2104-V3
+  title: Double channel, pretensioned bolts
+  kind: hand_calculation
+  source: 'K_i = 0.75: sqrt(80² + 45²) = sqrt(8425) = 91.79.'
+  inputs:
+    overall_slenderness: 80
+    component_slenderness: 60
+    connectors: welded_or_pretensioned
+    shape: channels_back_to_back
+  expect:
+    no_warnings: true
+    results:
+      component_ratio:
+        value: 0.871576
+        unit: '1'
+        rel_tol: 1.0e-05
+      component_limit:
+        value: 68.8408
+        unit: '1'
+        rel_tol: 1.0e-05
+      increase:
+        value: 1.14735
+        unit: '1'
+        rel_tol: 1.0e-05
+      modified_slenderness:
+        value: 91.79
+        unit: '1'
+        rel_tol: 0.001
+- id: G-2104-V4
+  title: Connectors too far apart
+  kind: hand_calculation
+  source: 'a/r_i = 70: sqrt(80² + 35²) = 87.32; the limit 0.75 x 87.32 = 65.5 is below 70.'
+  inputs:
+    overall_slenderness: 80
+    component_slenderness: 70
+    connectors: welded_or_pretensioned
+    shape: angles_back_to_back
+  expect:
+    warnings:
+    - connector_spacing_too_large
+    results:
+      component_ratio:
+        value: 1.06885
+        unit: '1'
+        rel_tol: 1.0e-05
+      component_limit:
+        value: 65.4909
+        unit: '1'
+        rel_tol: 1.0e-05
+      increase:
+        value: 1.09152
+        unit: '1'
+        rel_tol: 1.0e-05
+      modified_slenderness:
+        value: 87.32
+        unit: '1'
+        rel_tol: 0.001
+- id: G-2104-B1
+  title: 'a/r_i exactly 40: no modification'
+  kind: boundary
+  source: With welded or pretensioned connectors and a/r_i ≤ 40 the slenderness stays 80.
+  inputs:
+    overall_slenderness: 80
+    component_slenderness: 40
+    connectors: welded_or_pretensioned
+    shape: angles_back_to_back
+  expect:
+    no_warnings: true
+    results:
+      component_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      component_limit:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      increase:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      modified_slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2104-R1
+  title: Unknown shape
+  kind: reject
+  inputs:
+    overall_slenderness: 80
+    component_slenderness: 60
+    connectors: welded_or_pretensioned
+    shape: tees
+  expect_error: invalid_value

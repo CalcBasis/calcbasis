@@ -1,0 +1,70 @@
+calculation: mechanical/G-2205
+cases:
+- id: G-2205-V1
+  title: Angle diagonal with λ̄_v = 1.2
+  kind: hand_calculation
+  source: 0.35 + 0.7 x 1.2 = 1.19.
+  inputs:
+    slenderness_v: 1.2
+  expect:
+    no_warnings: true
+    results:
+      effective_slenderness_v:
+        value: 1.19
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_slenderness:
+        value: 1.19
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-2205-V2
+  title: All three axes
+  kind: hand_calculation
+  source: 'v: 0.35 + 0.7 x 1.0 = 1.05. y: 0.50 + 0.7 x 0.8 = 1.06. z: 0.50 + 0.7 x 0.6 = 0.92. The y axis governs
+    with 1.06.'
+  inputs:
+    slenderness_v: 1.0
+    slenderness_y: 0.8
+    slenderness_z: 0.6
+  expect:
+    no_warnings: true
+    results:
+      effective_slenderness_v:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_slenderness_y:
+        value: 1.06
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_slenderness_z:
+        value: 0.92
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_slenderness:
+        value: 1.06
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-2205-B1
+  title: Very stocky angle
+  kind: boundary
+  source: '0.35 + 0.7 x 0.1 = 0.42: the effective slenderness never drops below 0.35.'
+  inputs:
+    slenderness_v: 0.1
+  expect:
+    no_warnings: true
+    results:
+      effective_slenderness_v:
+        value: 0.42
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_slenderness:
+        value: 0.42
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-2205-R1
+  title: Zero slenderness
+  kind: reject
+  inputs:
+    slenderness_v: 0
+  expect_error: out_of_scope

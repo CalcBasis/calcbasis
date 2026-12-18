@@ -44,6 +44,14 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "(L_c/r)_o": r"(L_c/r)_o",
+    "(L_c/r)_m": r"(L_c/r)_m",
+    "a/r_i": r"a/r_i",
+    "L/a": r"L/a",
+    "M_N,y,Rd": r"M_{N,y,Rd}",
+    "M_N,z,Rd": r"M_{N,z,Rd}",
+    "λ̄_v": r"\bar{\lambda}_v",
+    "λ̄_eff": r"\bar{\lambda}_{eff}",
     "h_w/t_w": r"h_w/t_w",
     "h/t": r"h/t",
     "L_cy/r_y": r"L_{cy}/r_y",
@@ -1073,6 +1081,134 @@ STEEL = {
         ),
         "formulas_latex": [
             r"\frac{N_{Ed}}{N_{Rd}} + \frac{M_{y,Ed}}{M_{y,Rd}} + \frac{M_{z,Ed}}{M_{z,Rd}} \le 1",
+        ],
+    },
+    "mechanical/G-2005": {
+        "group": "steel-columns",
+        "slug": "g-2005-aisc-threaded-rod-tension",
+        "featured_case": "G-2005-V1",
+        "guidance": (
+            "Use this for a round rod in tension to AISC 360: hangers, sag rods, tie rods and rod bracing. Give the body diameter, the yield and tensile strengths, whether the rod is threaded, and the design basis. For a threaded rod the smaller of body yielding and the threaded-part strength governs. Fittings such as clevises and turnbuckles are rated separately."
+        ),
+        "formulas_latex": [
+            r"A_b = \frac{\pi d^2}{4}",
+            r"\text{yielding:}\quad P_n = F_y A_b,\quad \phi_t = 0.90,\quad \Omega_t = 1.67",
+            r"\text{threads:}\quad R_n = 0.75\,F_u A_b,\quad \phi = 0.75,\quad \Omega = 2.00",
+        ],
+    },
+    "mechanical/G-2104": {
+        "group": "steel-columns",
+        "slug": "g-2104-aisc-built-up-slenderness",
+        "featured_case": "G-2104-V1",
+        "guidance": (
+            "Use this for a double angle, double channel or other built-up strut to AISC 360 when it buckles about the axis that shears its intermediate connectors. Give the slenderness of the member as a unit, a/r_i of one component between connectors, the kind of connector and the shape. Use the modified slenderness in the column check (G-2101), and keep the spacing ratio at or below 1.0."
+        ),
+        "formulas_latex": [
+            r"\text{snug-tight bolts:}\quad \left(\frac{L_c}{r}\right)_m = \sqrt{\left(\frac{L_c}{r}\right)_o^2 + \left(\frac{a}{r_i}\right)^2}",
+            r"\text{welded or pretensioned},\ \frac{a}{r_i} \le 40:\quad \left(\frac{L_c}{r}\right)_m = \left(\frac{L_c}{r}\right)_o",
+            r"\frac{a}{r_i} > 40:\quad \left(\frac{L_c}{r}\right)_m = \sqrt{\left(\frac{L_c}{r}\right)_o^2 + \left(\frac{K_i\,a}{r_i}\right)^2}",
+            r"\frac{a}{r_i} \le 0.75 \times \text{governing slenderness of the member}",
+        ],
+    },
+    "mechanical/G-2205": {
+        "group": "steel-columns",
+        "slug": "g-2205-en-angle-effective-slenderness",
+        "featured_case": "G-2205-V1",
+        "guidance": (
+            "Use this for a single angle used as a web or bracing member with each end welded or fixed by at least two bolts, to Eurocode 3. Give the non-dimensional slenderness about the v-v axis and, where they can govern, about the y-y and z-z axes. Use the largest effective slenderness with the buckling curve for angles (G-2202)."
+        ),
+        "formulas_latex": [
+            r"\bar{\lambda}_{eff,v} = 0.35 + 0.7\,\bar{\lambda}_v",
+            r"\bar{\lambda}_{eff,y} = 0.50 + 0.7\,\bar{\lambda}_y",
+            r"\bar{\lambda}_{eff,z} = 0.50 + 0.7\,\bar{\lambda}_z",
+        ],
+    },
+    "mechanical/G-3010": {
+        "group": "steel-beams",
+        "slug": "g-3010-aisc-bar-flexure",
+        "featured_case": "G-3010-V1",
+        "guidance": (
+            "Use this for a solid rectangular bar or round in bending to AISC 360, for example a plate loaded on edge. Give the shape and axis, the yield stress, the depth in the plane of bending and the thickness; for a bar on edge also the unbraced length. A deep thin bar loses strength to lateral-torsional buckling as L_b·d/t² grows."
+        ),
+        "formulas_latex": [
+            r"M_p = F_y Z \le 1.6\,F_y S_x,\quad M_y = F_y S_x",
+            r"\text{rectangular: } S_x = \frac{t d^2}{6},\ Z = \frac{t d^2}{4};\qquad \text{round: } S = \frac{\pi d^3}{32},\ Z = \frac{d^3}{6}",
+            r"\frac{L_b d}{t^2} \le \frac{0.08\,E}{F_y}:\quad M_n = M_p",
+            r"\frac{0.08\,E}{F_y} < \frac{L_b d}{t^2} \le \frac{1.9\,E}{F_y}:\quad M_n = C_b\left[1.52 - 0.274\,\frac{L_b d}{t^2}\,\frac{F_y}{E}\right] M_y \le M_p",
+            r"\frac{L_b d}{t^2} > \frac{1.9\,E}{F_y}:\quad M_n = F_{cr} S_x \le M_p,\quad F_{cr} = \frac{1.9\,E\,C_b}{L_b d/t^2}",
+            r"\phi_b = 0.90\ \text{(LRFD)},\quad \Omega_b = 1.67\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-3012": {
+        "group": "steel-beams",
+        "slug": "g-3012-aisc-flange-holes",
+        "featured_case": "G-3012-V1",
+        "guidance": (
+            "Use this when a beam has bolt holes in its tension flange, to AISC 360. Give the yield and tensile strengths, the gross and net areas of the tension flange and the elastic section modulus. A ratio of 1.0 or more means the holes can be ignored; below 1.0 the strength at the holes is capped and returned."
+        ),
+        "formulas_latex": [
+            r"F_u A_{fn} \ge Y_t F_y A_{fg}:\quad \text{tensile rupture does not apply}",
+            r"\text{otherwise:}\quad M_n = \frac{F_u A_{fn}}{A_{fg}}\,S_x",
+            r"Y_t = 1.0\ \text{for}\ F_y/F_u \le 0.8,\quad 1.1\ \text{otherwise}",
+            r"\phi_b = 0.90\ \text{(LRFD)},\quad \Omega_b = 1.67\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-3109": {
+        "group": "steel-beams",
+        "slug": "g-3109-en-biaxial-bending",
+        "featured_case": "G-3109-V1",
+        "guidance": (
+            "Use this for the cross-section check of a class 1 or 2 section bent about both axes to Eurocode 3. Give the shape, the two design moments, the two moment resistances already reduced for axial force (G-4101), and n = N_Ed/N_pl,Rd. A result of 1.0 or less passes."
+        ),
+        "formulas_latex": [
+            r"\left[\frac{M_{y,Ed}}{M_{N,y,Rd}}\right]^{\alpha} + \left[\frac{M_{z,Ed}}{M_{N,z,Rd}}\right]^{\beta} \le 1",
+            r"\text{I and H sections:}\quad \alpha = 2,\quad \beta = 5n \ge 1",
+            r"\text{circular hollow sections:}\quad \alpha = \beta = 2",
+            r"\text{rectangular hollow sections:}\quad \alpha = \beta = \frac{1.66}{1 - 1.13\,n^2} \le 6",
+        ],
+    },
+    "mechanical/G-3502": {
+        "group": "steel-beams",
+        "slug": "g-3502-aisc-hss-combined-torsion",
+        "featured_case": "G-3502-V1",
+        "guidance": (
+            "Use this for an HSS that carries torsion together with shear, bending and perhaps axial force, to AISC 360. Give each required strength with its available strength, all LRFD or all ASD: torsion from G-3501, shear from G-3404, flexure from G-3006 or G-3007. A result of 1.0 or less passes."
+        ),
+        "formulas_latex": [
+            r"\left(\frac{P_r}{P_c} + \frac{M_r}{M_c}\right) + \left(\frac{V_r}{V_c} + \frac{T_r}{T_c}\right)^2 \le 1.0",
+        ],
+    },
+    "mechanical/G-3506": {
+        "group": "steel-beams",
+        "slug": "g-3506-torsion-characteristic-length",
+        "featured_case": "G-3506-V1",
+        "guidance": (
+            "Use this as the first step of a torsion check of an I-beam or channel: it tells how the section carries torque. Give the warping constant and the torsion constant, and the member length to get L/a. Short members (small L/a) resist torque by bending of the flanges, long ones by St Venant shear."
+        ),
+        "formulas_latex": [
+            r"a = \sqrt{\frac{E\,C_w}{G\,J}}",
+            r"L/a",
+        ],
+    },
+    "mechanical/G-3601": {
+        "group": "steel-beams",
+        "slug": "g-3601-single-span-beam-formulas",
+        "featured_case": "G-3601-V1",
+        "guidance": (
+            "Use this for the design moment, shear and deflection of a single-span beam. Choose the support and load case, give the span and the load, and add E and I to get the deflection. Moments at a built-in support and in the span are reported separately."
+        ),
+        "formulas_latex": [
+            r"\text{simple, uniform:}\quad M = \frac{wL^2}{8},\quad V = \frac{wL}{2},\quad \delta = \frac{5wL^4}{384EI}",
+            r"\text{simple, point at midspan:}\quad M = \frac{PL}{4},\quad V = \frac{P}{2},\quad \delta = \frac{PL^3}{48EI}",
+            r"\text{simple, point at } a\ (b = L - a):\quad M = \frac{Pab}{L},\quad V = \frac{P\max(a,b)}{L}",
+            r"\delta = \frac{P\,m\,(L^2 - m^2)^{3/2}}{9\sqrt{3}\,EIL},\quad m = \min(a,b)",
+            r"\text{cantilever, uniform:}\quad M = \frac{wL^2}{2},\quad V = wL,\quad \delta = \frac{wL^4}{8EI}",
+            r"\text{cantilever, point at end:}\quad M = PL,\quad V = P,\quad \delta = \frac{PL^3}{3EI}",
+            r"\text{fixed, uniform:}\quad M = \frac{wL^2}{12}\ \text{(supports)},\ \frac{wL^2}{24}\ \text{(span)},\quad \delta = \frac{wL^4}{384EI}",
+            r"\text{fixed, point at midspan:}\quad M = \frac{PL}{8},\quad V = \frac{P}{2},\quad \delta = \frac{PL^3}{192EI}",
+            r"\text{propped, uniform:}\quad M = \frac{wL^2}{8},\ \frac{9wL^2}{128},\quad V = \frac{5wL}{8},\quad \delta = \frac{wL^4}{184.6\,EI}",
+            r"\text{propped, point at midspan:}\quad M = \frac{3PL}{16},\ \frac{5PL}{32},\quad V = \frac{11P}{16}",
+            r"\text{propped, point at midspan:}\quad \delta = \frac{PL^3}{48\sqrt{5}\,EI}",
         ],
     },
 }

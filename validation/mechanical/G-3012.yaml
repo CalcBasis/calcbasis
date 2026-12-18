@@ -1,0 +1,212 @@
+calculation: mechanical/G-3012
+cases:
+- id: G-3012-V1
+  title: 'Two 1 in holes in a 10 x 3/4 in flange: no reduction'
+  kind: hand_calculation
+  source: 'F_y/F_u = 0.769 ≤ 0.8, so Y_t = 1.0. A_fg = 7.5 in², A_fn = 7.5 - 2 x 1 x 0.75 = 6.0 in². F_u·A_fn =
+    390 kips ≥ F_y·A_fg = 375 kips: ratio 1.04, tensile rupture does not apply.'
+  inputs:
+    net_flange_area:
+      value: 6.0
+      unit: in**2
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    tensile_strength:
+      value: 65
+      unit: ksi
+    gross_flange_area:
+      value: 7.5
+      unit: in**2
+    section_modulus_x:
+      value: 100
+      unit: in**3
+  expect:
+    no_warnings: true
+    results:
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rupture_ratio:
+        value: 1.04
+        unit: '1'
+        rel_tol: 0.001
+- id: G-3012-V2
+  title: 'Larger holes: rupture limits the strength, LRFD'
+  kind: hand_calculation
+  source: 'A_fn = 5.25 in²: 341.25 < 375 kips, ratio 0.910. M_n = 65 x 5.25/7.5 x 100 = 4550 kip-in = 379.2 kip-ft;
+    φ_b M_n = 341.3 kip-ft.'
+  inputs:
+    net_flange_area:
+      value: 5.25
+      unit: in**2
+    design_basis: LRFD
+    yield_strength:
+      value: 50
+      unit: ksi
+    tensile_strength:
+      value: 65
+      unit: ksi
+    gross_flange_area:
+      value: 7.5
+      unit: in**2
+    section_modulus_x:
+      value: 100
+      unit: in**3
+  expect:
+    warnings:
+    - tensile_rupture_applies
+    results:
+      rupture_ratio:
+        value: 0.91
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 514.081
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 341.25
+        unit: kip*ft
+        rel_tol: 0.001
+- id: G-3012-V3
+  title: The same, ASD
+  kind: hand_calculation
+  source: 379.2/1.67 = 227.0 kip-ft.
+  inputs:
+    net_flange_area:
+      value: 5.25
+      unit: in**2
+    design_basis: ASD
+    yield_strength:
+      value: 50
+      unit: ksi
+    tensile_strength:
+      value: 65
+      unit: ksi
+    gross_flange_area:
+      value: 7.5
+      unit: in**2
+    section_modulus_x:
+      value: 100
+      unit: in**3
+  expect:
+    warnings:
+    - tensile_rupture_applies
+    results:
+      rupture_ratio:
+        value: 0.91
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 514.081
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 227.0
+        unit: kip*ft
+        rel_tol: 0.002
+- id: G-3012-V4
+  title: 'Steel with F_y/F_u above 0.8: Y_t = 1.1'
+  kind: hand_calculation
+  source: 'F_y = 65, F_u = 80 ksi: 0.8125 > 0.8. 80 x 6.0 = 480 < 1.1 x 65 x 7.5 = 536.25 kips: ratio 0.895.'
+  inputs:
+    net_flange_area:
+      value: 6.0
+      unit: in**2
+    design_basis: LRFD
+    yield_strength:
+      value: 65
+      unit: ksi
+    tensile_strength:
+      value: 80
+      unit: ksi
+    gross_flange_area:
+      value: 7.5
+      unit: in**2
+    section_modulus_x:
+      value: 100
+      unit: in**3
+  expect:
+    warnings:
+    - tensile_rupture_applies
+    results:
+      available_strength:
+        value: 650.793
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 723.103
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      rupture_ratio:
+        value: 0.895
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3012-B1
+  title: F_y/F_u exactly 0.8 still takes Y_t = 1.0
+  kind: boundary
+  source: 'F_y = 52, F_u = 65 ksi: 65 x 6.0 = 390 = 52 x 7.5, ratio 1.000.'
+  inputs:
+    net_flange_area:
+      value: 6.0
+      unit: in**2
+    design_basis: LRFD
+    yield_strength:
+      value: 52
+      unit: ksi
+    tensile_strength:
+      value: 65
+      unit: ksi
+    gross_flange_area:
+      value: 7.5
+      unit: in**2
+    section_modulus_x:
+      value: 100
+      unit: in**3
+  expect:
+    no_warnings: true
+    results:
+      rupture_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3012-R1
+  title: Unknown design basis
+  kind: reject
+  inputs:
+    net_flange_area:
+      value: 6.0
+      unit: in**2
+    design_basis: LSD
+    yield_strength:
+      value: 50
+      unit: ksi
+    tensile_strength:
+      value: 65
+      unit: ksi
+    gross_flange_area:
+      value: 7.5
+      unit: in**2
+    section_modulus_x:
+      value: 100
+      unit: in**3
+  expect_error: invalid_value
