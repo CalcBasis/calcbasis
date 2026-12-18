@@ -2215,6 +2215,13 @@ PIPING = {
             "Use this for a vessel with a half-pipe (limpet coil) jacket designed to GB/T 150.3 annex G: it gives the largest jacket pressure the inner shell allows under the half pipe and the required thickness of the half pipe itself. It is part of the hosted service."
         ),
     },
+    "mechanical/V-2606": {
+        "group": "vessel-shells",
+        "slug": "v-2606-gb-ribbon-wound-cylinder",
+        "guidance": (
+            "Use this for a flat steel ribbon wound high-pressure cylinder designed to GB/T 150.3 annex B: it gives the wall thickness, the inner shell's share, the number of ribbon layers, the winding angle and lead, and the gap between ribbons in each layer. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",

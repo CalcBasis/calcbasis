@@ -2344,7 +2344,7 @@
             "unit": "1/K",
             "reason": "Metals have expansion coefficients of about 5 to 25 ×10⁻⁶ per kelvin; check the unit (for example 11.5e-6 1/K or 11.5 um/m/K)."
           },
-          "symbol_latex": "\\alpha_{m}"
+          "symbol_latex": "\\alpha_m"
         },
         {
           "name": "bolt_temperature",
@@ -3054,7 +3054,7 @@
             "unit": "1/K",
             "reason": "Metals have expansion coefficients of about 5 to 25 ×10⁻⁶ per kelvin; check the unit (for example 11.5e-6 1/K or 11.5 um/m/K)."
           },
-          "symbol_latex": "\\alpha_{m}"
+          "symbol_latex": "\\alpha_m"
         },
         {
           "name": "bolt_temperature",
@@ -7272,7 +7272,7 @@
             "hard_max": 10000.0,
             "unit": "mm"
           },
-          "symbol_latex": "e_{\\min}"
+          "symbol_latex": "e_{min}"
         },
         {
           "name": "flange_thickness",
@@ -16647,7 +16647,7 @@
       "group": "vessel-shells",
       "slug": "v-2506-gb-half-pipe-jacket",
       "guidance": "Use this for a vessel with a half-pipe (limpet coil) jacket designed to GB/T 150.3 annex G: it gives the largest jacket pressure the inner shell allows under the half pipe and the required thickness of the half pipe itself. It is part of the hosted service.",
-      "updated": "2026-12-18T13:21:07+00:00",
+      "updated": "2026-12-18T13:23:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -16728,6 +16728,520 @@
               "axial_stress": {
                 "value": 23.07692308,
                 "unit": "MPa",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-2606",
+      "name": "Flat steel ribbon wound cylinder: thickness, layers and winding (GB/T 150.3 annex B)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Thickness of a flat steel ribbon wound high-pressure cylinder, the split between inner shell and ribbon layers, the number of layers, the mean winding angle and lead, and the number of ribbons and the gap between them in each layer, to GB/T 150.3-2024 annex B.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Calculation pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "inner_diameter",
+          "description": "Inside diameter of the cylinder; at least 500 mm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{i}"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "Nominal thickness of the inner shell over that of the whole wall, between 1/10 and 1/4. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "j",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "j"
+        },
+        {
+          "name": "inner_allowable_stress",
+          "description": "Allowable stress of the inner shell material at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_i^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_i^t"
+        },
+        {
+          "name": "ribbon_allowable_stress",
+          "description": "Allowable stress of the ribbon material at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_w^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_w^t"
+        },
+        {
+          "name": "inner_tensile_strength",
+          "description": "Lower limit of the standard room-temperature tensile strength of the inner shell material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_mi",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{mi}"
+        },
+        {
+          "name": "ribbon_tensile_strength",
+          "description": "Lower limit of the standard room-temperature tensile strength of the ribbon material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_mw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{mw}"
+        },
+        {
+          "name": "corrosion_allowance",
+          "description": "Corrosion allowance of the inner shell. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "C_{2}"
+        },
+        {
+          "name": "inner_nominal_thickness",
+          "description": "Nominal thickness chosen for the inner shell: its design thickness rounded up to a plate size.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_ni",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{ni}"
+        },
+        {
+          "name": "ribbon_thickness",
+          "description": "Thickness of the ribbon, 4 to 8 mm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{r}"
+        },
+        {
+          "name": "ribbon_width",
+          "description": "Width of the ribbon, 80 to 160 mm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "winding_lead",
+          "description": "Lead the winding machine is set to, the one nearest the calculated lead. Leave out to use the calculated lead itself.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\lambda"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Calculated thickness of the ribbon wound wall.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "inner_design_thickness",
+          "description": "Design thickness of the inner shell.",
+          "unit": "mm",
+          "symbol": "δ_1",
+          "symbol_latex": "\\delta_{1}"
+        },
+        {
+          "name": "layers",
+          "description": "Number of ribbon layers, the calculated number rounded up to even.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Nominal thickness of the wall, inner shell plus ribbon layers.",
+          "unit": "mm",
+          "symbol": "δ_n",
+          "symbol_latex": "\\delta_{n}"
+        },
+        {
+          "name": "winding_angle",
+          "description": "Mean winding angle from the circumferential direction.",
+          "unit": "deg",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "calculated_lead",
+          "description": "Calculated winding lead.",
+          "unit": "mm",
+          "symbol": "λ_c",
+          "symbol_latex": "\\lambda_c"
+        },
+        {
+          "name": "largest_gap",
+          "description": "Largest gap between ribbons over all layers; at most 3 mm.",
+          "unit": "mm",
+          "symbol": "e_max",
+          "symbol_latex": "e_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "smallest_gap",
+          "description": "Smallest gap between ribbons over all layers.",
+          "unit": "mm",
+          "symbol": "e_min",
+          "symbol_latex": "e_{min}"
+        },
+        {
+          "name": "first_layer_ribbons",
+          "description": "Ribbons side by side in the innermost layer.",
+          "unit": "1",
+          "symbol": "m_1",
+          "symbol_latex": "m_{1}"
+        },
+        {
+          "name": "last_layer_ribbons",
+          "description": "Ribbons side by side in the outermost layer.",
+          "unit": "1",
+          "symbol": "m_m",
+          "symbol_latex": "m_{m}"
+        },
+        {
+          "name": "first_layer_angle",
+          "description": "Winding angle of the innermost layer.",
+          "unit": "deg",
+          "symbol": "α_1",
+          "symbol_latex": "\\alpha_{1}"
+        },
+        {
+          "name": "last_layer_angle",
+          "description": "Winding angle of the outermost layer.",
+          "unit": "deg",
+          "symbol": "α_m",
+          "symbol_latex": "\\alpha_m"
+        },
+        {
+          "name": "combined_allowable_stress",
+          "description": "Allowable stress of the wound wall.",
+          "unit": "MPa",
+          "symbol": "[σ]^tφ",
+          "symbol_latex": "[\\sigma]^t\\varphi"
+        },
+        {
+          "name": "calculated_layers",
+          "description": "Calculated number of layers before rounding.",
+          "unit": "1",
+          "symbol": "m_c",
+          "symbol_latex": "m_{c}"
+        },
+        {
+          "name": "ribbon_layers_thickness",
+          "description": "Nominal thickness of the ribbon layers.",
+          "unit": "mm",
+          "symbol": "δ_nw",
+          "symbol_latex": "\\delta_{nw}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "[σ]^tφ = j·[σ]_i^t + 0.98·(1 − j)·[σ]_w^t;   δ = p_c·D_i/(2·[σ]^tφ − p_c)",
+          "latex": "[\\sigma]^t\\varphi = j[\\sigma]_i^t + 0.98(1 - j)[\\sigma]_w^t; \\quad \\delta = \\frac{p_c D_i}{2[\\sigma]^t\\varphi - p_c}"
+        },
+        {
+          "text": "δ_1 = j·δ + C_2;   m_c = (1 − j)·δ/δ_r;   m = m_c rounded up to an even number",
+          "latex": "\\delta_1 = j\\delta + C_2; \\quad m_c = \\frac{(1 - j)\\delta}{\\delta_r}; \\quad m = m_c \\text{ rounded up to an even number}"
+        },
+        {
+          "text": "δ_nw = m·δ_r;   δ_n = δ_ni + δ_nw",
+          "latex": "\\delta_{nw} = m\\delta_r; \\quad \\delta_n = \\delta_{ni} + \\delta_{nw}"
+        },
+        {
+          "text": "K_1 = R_j/R_i;   K_2 = R_o/R_j;   R_j = R_i + δ_ni;   R_o = R_j + δ_nw",
+          "latex": "K_1 = \\frac{R_j}{R_i}; \\quad K_2 = \\frac{R_o}{R_j}; \\quad R_j = R_i + \\delta_{ni}; \\quad R_o = R_j + \\delta_{nw}"
+        },
+        {
+          "text": "cos²α = {0.95·(K_2² − 1)·R_mw + R_mi·[0.95·(K_1² − 1)/K_1² − 2·ln K_1/√3]} / {R_mw·[ln K_2 + 0.83125·(K_2² − 1)]}",
+          "latex": "\\cos^2\\alpha = \\frac{0.95(K_2^2 - 1)R_{mw} + R_{mi}\\left[0.95\\dfrac{K_1^2 - 1}{K_1^2} - \\dfrac{2\\ln K_1}{\\sqrt{3}}\\right]}{R_{mw}\\left[\\ln K_2 + 0.83125(K_2^2 - 1)\\right]}"
+        },
+        {
+          "text": "λ_c = 2π·(R_o + R_j)/2·tan α",
+          "latex": "\\lambda_c = 2\\pi\\,\\frac{R_o + R_j}{2}\\tan\\alpha"
+        },
+        {
+          "text": "α_k = arctan(λ/(π·D_k));   m_k = (π·D_k/B)·sin α_k rounded down;   e_k = (π·D_k/m_k)·sin α_k − B ≤ 3 mm",
+          "latex": "\\alpha_k = \\arctan\\frac{\\lambda}{\\pi D_k}; \\quad m_k = \\left\\lfloor\\frac{\\pi D_k}{B}\\sin\\alpha_k\\right\\rfloor; \\quad e_k = \\frac{\\pi D_k}{m_k}\\sin\\alpha_k - B \\le 3\\ \\text{mm}"
+        }
+      ],
+      "assumptions": [
+        "Radii and diameter ratios use the nominal thicknesses of the inner shell and of the ribbon layers.",
+        "Layer k has the mean diameter of the inner shell's outside diameter plus (2k − 1) ribbon thicknesses.",
+        "Without a winding lead the calculated lead is used for the layers."
+      ],
+      "limitations": [
+        "Inside diameter of 500 mm or more; ribbon 4 to 8 mm thick and 80 to 160 mm wide; inner shell 1/10 to 1/4 of the wall.",
+        "Pressure up to 0.4 times the combined allowable stress, the limit of the thickness formula.",
+        "The end flanges, ribbon end welds, protective shell, heads and openings are not checked here.",
+        "Internal pressure only."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex B (flat steel ribbon wound cylinders)",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: clauses B.1 to B.5 with formulas (B.1) to (B.11). The standard's text is not reproduced here. Three points are our reading. The annex gives no pressure limit for formula (B.1); it is the cylinder formula of clause 5, so its limit of 0.4 times the allowable stress is applied here too. The radii and ratios of formula (B.7) are taken from the nominal thicknesses of the inner shell and of the ribbon layers, and the mean diameter of layer k is the outside diameter of the inner shell plus (2k − 1) ribbon thicknesses; the annex defines the symbols but does not spell these out. The verification cases are separate arithmetic on the formulas; no published worked example was found to compare with. The end flanges, the welds of the ribbon ends, the protective shell and manufacture are not covered."
+        }
+      ],
+      "related": [
+        "mechanical/V-2601"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "ribbon wound vessel",
+        "flat steel ribbon wound cylinder",
+        "cross-helically wound",
+        "winding angle",
+        "winding lead",
+        "GB/T 150.3 annex B",
+        "钢带错绕筒体",
+        "扁平钢带",
+        "钢带缠绕倾角",
+        "绕带容器",
+        "钢带层数"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2606-gb-ribbon-wound-cylinder",
+      "guidance": "Use this for a flat steel ribbon wound high-pressure cylinder designed to GB/T 150.3 annex B: it gives the wall thickness, the inner shell's share, the number of ribbon layers, the winding angle and lead, and the gap between ribbons in each layer. It is part of the hosted service.",
+      "updated": "2026-12-18T14:19:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "a614d4be544ca7da",
+      "featured_case": "V-2606-V1",
+      "featured_cases": [
+        {
+          "id": "V-2606-V1",
+          "title": "20 MPa cylinder of 1000 mm with a 6 mm ribbon",
+          "kind": "hand_calculation",
+          "source": "Combined allowable stress 0.2 x 170 + 0.98 x 0.8 x 180 = 175.12 MPa; thickness 20 x 1000/(2 x 175.12 - 20) = 60.562 mm. Inner shell 0.2 x 60.562 + 2 = 14.112 mm, taken as 16 mm. Layers 0.8 x 60.562/6 = 8.075, rounded up to the even number 10, so 60 mm of ribbon and 76 mm in all. With R_i = 500, R_j = 516 and R_o = 576 mm the angle formula gives 25.896 degrees and the lead pi x (576 + 516) x tan = 1665.51 mm. The layers, wound with that lead, take 14 to 15 ribbons of 100 mm; the gap runs from 0.193 to 7.131 mm, above 3 mm, so the lead has to be adjusted.",
+          "inputs": {
+            "design_pressure": {
+              "value": 20,
+              "unit": "MPa"
+            },
+            "inner_diameter": {
+              "value": 1000,
+              "unit": "mm"
+            },
+            "thickness_ratio": 0.2,
+            "inner_allowable_stress": {
+              "value": 170,
+              "unit": "MPa"
+            },
+            "ribbon_allowable_stress": {
+              "value": 180,
+              "unit": "MPa"
+            },
+            "inner_tensile_strength": {
+              "value": 490,
+              "unit": "MPa"
+            },
+            "ribbon_tensile_strength": {
+              "value": 510,
+              "unit": "MPa"
+            },
+            "corrosion_allowance": {
+              "value": 2,
+              "unit": "mm"
+            },
+            "inner_nominal_thickness": {
+              "value": 16,
+              "unit": "mm"
+            },
+            "ribbon_thickness": {
+              "value": 6,
+              "unit": "mm"
+            },
+            "ribbon_width": {
+              "value": 100,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "warnings": [
+              "ribbon_gap_above_limit"
+            ],
+            "results": {
+              "required_thickness": {
+                "value": 60.5620155,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "inner_design_thickness": {
+                "value": 14.1124031,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "layers": {
+                "value": 10.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "nominal_thickness": {
+                "value": 76.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "winding_angle": {
+                "value": 25.8957958,
+                "unit": "deg",
+                "rel_tol": 1e-06
+              },
+              "calculated_lead": {
+                "value": 1665.508098,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "largest_gap": {
+                "value": 7.130995512,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "smallest_gap": {
+                "value": 0.1928045816,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "first_layer_ribbons": {
+                "value": 14.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "last_layer_ribbons": {
+                "value": 15.0,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "first_layer_angle": {
+                "value": 27.05520005,
+                "unit": "deg",
+                "rel_tol": 1e-06
+              },
+              "last_layer_angle": {
+                "value": 24.8255944,
+                "unit": "deg",
+                "rel_tol": 1e-06
+              },
+              "combined_allowable_stress": {
+                "value": 175.12,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "calculated_layers": {
+                "value": 8.074935401,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "ribbon_layers_thickness": {
+                "value": 60.0,
+                "unit": "mm",
                 "rel_tol": 1e-06
               }
             }
