@@ -29,6 +29,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-5001` 1.1.0 · change · Adds flanges under external pressure (clause 9.5.4) through the new input pressure_direction. Results for internal pressure are unchanged. Reason: Clause 9.5.4 of the standard covers flanges under external pressure with the same method. Effect on results: None for existing calls: without pressure_direction the pressure is internal.
 - `mechanical/V-5002` 1.0.0 · added · First release.
 - `mechanical/V-8113` 1.0.0 · added · First release.
+- `mechanical/V-9604` 1.0.0 · added · First release. ([#264](https://github.com/CalcBasis/calcbasis/pull/264))
 
 ## 2026-12-17
 
