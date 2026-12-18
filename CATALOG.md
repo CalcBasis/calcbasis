@@ -25544,7 +25544,7 @@ Related: `mechanical/V-2502`, `mechanical/V-2505`, `mechanical/V-3010`, `mechani
 
 **History**
 
-- 2026-12-18 · 1.0.0 · added · First release.
+- 2026-12-18 · 1.0.0 · added · First release. ([#268](https://github.com/CalcBasis/calcbasis/pull/268))
 
 ## mechanical/V-2502
 
@@ -25611,7 +25611,7 @@ Related: `mechanical/V-2501`, `mechanical/V-2505`, `mechanical/V-2508`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · added · First release.
+- 2026-12-18 · 1.0.0 · added · First release. ([#268](https://github.com/CalcBasis/calcbasis/pull/268))
 
 ## mechanical/V-2505
 
@@ -25678,7 +25678,7 @@ Related: `mechanical/V-2501`, `mechanical/V-2502`, `mechanical/V-2406`
 
 **History**
 
-- 2026-12-18 · 1.0.0 · added · First release.
+- 2026-12-18 · 1.0.0 · added · First release. ([#268](https://github.com/CalcBasis/calcbasis/pull/268))
 
 ## mechanical/V-2508
 
