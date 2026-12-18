@@ -1536,6 +1536,9 @@ CATALOG_CHANGES = {
     'mechanical/V-2607-casale': [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release."},
     ],
+    'mechanical/V-2405': [
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release."},
+    ],
     'mechanical/W-900': [
         {"version": "1.0.0", "date": "2026-12-15", "kind": "added", "summary": "First release."},
         {
@@ -1682,19 +1685,19 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 265},
     ],
     "mechanical/G-1212": [
-        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 284},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 285},
     ],
     "mechanical/G-1217": [
-        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 284},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 285},
     ],
     "mechanical/G-2511": [
-        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 284},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 285},
     ],
     "mechanical/G-3609": [
-        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 284},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 285},
     ],
     "mechanical/G-3610": [
-        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 284},
+        {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 285},
     ],
     "mechanical/G-1204": [
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 283},
