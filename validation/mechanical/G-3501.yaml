@@ -1,0 +1,278 @@
+calculation: mechanical/G-3501
+cases:
+- id: G-3501-V1
+  title: HSS6x4x1/4 in 46 ksi steel, LRFD
+  kind: hand_calculation
+  source: 'Design thickness 0.233 in, h/t = 22.8 (quoted from memory of the Manual). 2.45 x sqrt(29,000/46) = 61.5
+    > 22.8: F_cr = 0.6 x 46 = 27.6 ksi. C = 2 x 3.767 x 5.767 x 0.233 - 4.5 x (4 - π) x 0.233³ = 10.12 - 0.05 =
+    10.07 in³. T_n = 27.6 x 10.07 = 278.0 kip-in; φ_T T_n = 250.2 kip-in = 20.85 kip-ft.'
+  inputs:
+    wall_slenderness: 22.8
+    design_basis: LRFD
+    shape: rectangular
+    yield_strength:
+      value: 46
+      unit: ksi
+    thickness:
+      value: 0.233
+      unit: in
+    width:
+      value: 4
+      unit: in
+    height:
+      value: 6
+      unit: in
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 31.4166
+        unit: kN*m
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 190.295
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_constant:
+        value: 165094.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 20.85
+        unit: kip*ft
+        rel_tol: 0.002
+- id: G-3501-V2
+  title: The same HSS, ASD
+  kind: hand_calculation
+  source: 278.0/1.67 = 166.5 kip-in = 13.87 kip-ft.
+  inputs:
+    wall_slenderness: 22.8
+    design_basis: ASD
+    shape: rectangular
+    yield_strength:
+      value: 46
+      unit: ksi
+    thickness:
+      value: 0.233
+      unit: in
+    width:
+      value: 4
+      unit: in
+    height:
+      value: 6
+      unit: in
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 31.4166
+        unit: kN*m
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 190.295
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_constant:
+        value: 165094.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 13.87
+        unit: kip*ft
+        rel_tol: 0.002
+- id: G-3501-V3
+  title: Round HSS5.563x0.258, 8 ft long, 42 ksi, LRFD
+  kind: hand_calculation
+  source: Design thickness 0.240 in; D/t = 23.18; L/D = 17.26. 1.23 x 29,000/(sqrt(17.26) x 23.18^1.25) = 168.8
+    ksi and 0.60 x 29,000/23.18^1.5 = 155.9 ksi; both are above 0.6 x 42 = 25.2 ksi, so F_cr = 25.2 ksi. C = π x
+    5.323² x 0.240/2 = 10.68 in³. T_n = 269.2 kip-in; φ_T T_n = 242.3 kip-in = 20.19 kip-ft.
+  inputs:
+    shape: round
+    yield_strength:
+      value: 42
+      unit: ksi
+    thickness:
+      value: 0.24
+      unit: in
+    diameter:
+      value: 5.563
+      unit: in
+    length:
+      value: 96
+      unit: in
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 30.4134
+        unit: kN*m
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 173.748
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_constant:
+        value: 175043.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 20.19
+        unit: kip*ft
+        rel_tol: 0.002
+- id: G-3501-V4
+  title: Rectangular wall in the inelastic buckling range
+  kind: hand_calculation
+  source: 'h/t = 70 lies between 61.5 and 3.07 x 25.11 = 77.1: F_cr = 27.6 x 61.5/70 = 24.25 ksi.'
+  inputs:
+    wall_slenderness: 70
+    design_basis: LRFD
+    shape: rectangular
+    yield_strength:
+      value: 46
+      unit: ksi
+    thickness:
+      value: 0.233
+      unit: in
+    width:
+      value: 4
+      unit: in
+    height:
+      value: 6
+      unit: in
+  expect:
+    warnings:
+    - wall_buckling
+    results:
+      available_strength:
+        value: 24.8479
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 27.6088
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torsional_constant:
+        value: 165094.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 24.25
+        unit: ksi
+        rel_tol: 0.002
+- id: G-3501-V5
+  title: Rectangular wall in the elastic buckling range
+  kind: hand_calculation
+  source: 'h/t = 100 > 77.1: F_cr = 0.458 x π² x 29,000/100² = 13.11 ksi.'
+  inputs:
+    wall_slenderness: 100
+    design_basis: LRFD
+    shape: rectangular
+    yield_strength:
+      value: 46
+      unit: ksi
+    thickness:
+      value: 0.233
+      unit: in
+    width:
+      value: 4
+      unit: in
+    height:
+      value: 6
+      unit: in
+  expect:
+    warnings:
+    - wall_buckling
+    results:
+      available_strength:
+        value: 13.4294
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 14.9215
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torsional_constant:
+        value: 165094.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 13.11
+        unit: ksi
+        rel_tol: 0.002
+- id: G-3501-B1
+  title: h/t at the largest value allowed, 260
+  kind: boundary
+  source: F_cr = 0.458 x π² x 29,000/260² = 1.939 ksi.
+  inputs:
+    wall_slenderness: 260
+    design_basis: LRFD
+    shape: rectangular
+    yield_strength:
+      value: 46
+      unit: ksi
+    thickness:
+      value: 0.233
+      unit: in
+    width:
+      value: 4
+      unit: in
+    height:
+      value: 6
+      unit: in
+  expect:
+    warnings:
+    - wall_buckling
+    results:
+      available_strength:
+        value: 1.9866
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 2.20733
+        unit: kN*m
+        rel_tol: 1.0e-05
+      torsional_constant:
+        value: 165094.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 1.939
+        unit: ksi
+        rel_tol: 0.002
+- id: G-3501-R1
+  title: h/t above 260
+  kind: reject
+  inputs:
+    wall_slenderness: 300
+    design_basis: LRFD
+    shape: rectangular
+    yield_strength:
+      value: 46
+      unit: ksi
+    thickness:
+      value: 0.233
+      unit: in
+    width:
+      value: 4
+      unit: in
+    height:
+      value: 6
+      unit: in
+  expect_error: out_of_scope
+- id: G-3501-R2
+  title: Round HSS without its diameter
+  kind: reject
+  inputs:
+    shape: round
+    yield_strength:
+      value: 42
+      unit: ksi
+    thickness:
+      value: 0.24
+      unit: in
+    length:
+      value: 96
+      unit: in
+    design_basis: LRFD
+  expect_error: missing_input

@@ -1,0 +1,127 @@
+calculation: mechanical/G-3409
+cases:
+- id: G-3409-V1
+  title: Plate girder, flange 400 x 25 on a 1200 x 10 web, fillet welds both sides
+  kind: hand_calculation
+  source: I = 10 x 1200³/12 + 2 x 400 x 25 x 612.5² = 1.440e9 + 7.503e9 = 8.943e9 mm⁴. Q = 400 x 25 x 612.5 = 6.125e6
+    mm³. q = 800,000 x 6.125e6/8.943e9 = 547.9 N/mm, or 274 N/mm on each of the two welds.
+  inputs:
+    shear:
+      value: 800
+      unit: kN
+    connector_lines: 2
+    first_moment:
+      value: 6125000.0
+      unit: mm**3
+    inertia:
+      value: 8943125000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      shear_flow:
+        value: 547.9
+        unit: N/mm
+        rel_tol: 0.001
+      flow_per_line:
+        value: 274.0
+        unit: N/mm
+        rel_tol: 0.001
+- id: G-3409-V2
+  title: The same joint with two rows of bolts at 150 mm
+  kind: hand_calculation
+  source: 547.9 x 150/2 = 41,090 N = 41.1 kN per bolt.
+  inputs:
+    shear:
+      value: 800
+      unit: kN
+    connector_lines: 2
+    connector_spacing:
+      value: 150
+      unit: mm
+    first_moment:
+      value: 6125000.0
+      unit: mm**3
+    inertia:
+      value: 8943125000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      shear_flow:
+        value: 547.907
+        unit: N/mm
+        rel_tol: 1.0e-05
+      flow_per_line:
+        value: 273.953
+        unit: N/mm
+        rel_tol: 1.0e-05
+      force_per_connector:
+        value: 41.1
+        unit: kN
+        rel_tol: 0.002
+- id: G-3409-V3
+  title: One line of connectors (default)
+  kind: hand_calculation
+  source: The single line carries the whole 547.9 N/mm.
+  inputs:
+    shear:
+      value: 800
+      unit: kN
+    first_moment:
+      value: 6125000.0
+      unit: mm**3
+    inertia:
+      value: 8943125000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      shear_flow:
+        value: 547.907
+        unit: N/mm
+        rel_tol: 1.0e-05
+      flow_per_line:
+        value: 547.9
+        unit: N/mm
+        rel_tol: 0.001
+- id: G-3409-B1
+  title: No shear
+  kind: boundary
+  source: Zero shear gives zero shear flow.
+  inputs:
+    shear:
+      value: 0
+      unit: kN
+    first_moment:
+      value: 6125000.0
+      unit: mm**3
+    inertia:
+      value: 8943125000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      shear_flow:
+        value: 0.0
+        unit: N/mm
+        abs_tol: 1.0e-09
+      flow_per_line:
+        value: 0.0
+        unit: N/mm
+        abs_tol: 1.0e-09
+- id: G-3409-R1
+  title: Fewer than one connector line
+  kind: reject
+  inputs:
+    shear:
+      value: 800
+      unit: kN
+    connector_lines: 0
+    first_moment:
+      value: 6125000.0
+      unit: mm**3
+    inertia:
+      value: 8943125000.0
+      unit: mm**4
+  expect_error: out_of_scope

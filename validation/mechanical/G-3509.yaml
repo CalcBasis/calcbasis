@@ -1,0 +1,210 @@
+calculation: mechanical/G-3509
+cases:
+- id: G-3509-V1
+  title: Welded box, 400 x 300 on the mid-line, 10 mm wall
+  kind: hand_calculation
+  source: A_m = 120,000 mm², p = 1400 mm. q = 100e6/(2 x 120,000) = 416.7 N/mm; τ = 41.67 MPa. I_t = 4 x 120,000²
+    x 10/1400 = 4.114e8 mm⁴. Twist = 100e6/(81,000 x 4.114e8) = 3.001e-6 rad/mm = 0.1719 deg/m.
+  inputs:
+    torque:
+      value: 100
+      unit: kN*m
+    enclosed_area:
+      value: 120000
+      unit: mm**2
+    thickness:
+      value: 10
+      unit: mm
+    perimeter:
+      value: 1400
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_flow:
+        value: 416.667
+        unit: N/mm
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 41.67
+        unit: MPa
+        rel_tol: 0.001
+      torsion_constant:
+        value: 411400000.0
+        unit: mm**4
+        rel_tol: 0.001
+      twist_rate:
+        value: 0.1719
+        unit: deg/m
+        rel_tol: 0.002
+- id: G-3509-V2
+  title: Circular tube, mean radius 100 mm, 5 mm wall
+  kind: hand_calculation
+  source: A_m = π x 100² = 31,416 mm², p = 628.3 mm. I_t = 4·A_m²·t/p = 2π·r³·t = 3.142e7 mm⁴, the exact thin-tube
+    value. q = 20e6/62,832 = 318.3 N/mm; τ = 63.66 MPa.
+  inputs:
+    torque:
+      value: 20
+      unit: kN*m
+    enclosed_area:
+      value: 31415.93
+      unit: mm**2
+    thickness:
+      value: 5
+      unit: mm
+    perimeter:
+      value: 628.3185
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_flow:
+        value: 318.31
+        unit: N/mm
+        rel_tol: 1.0e-05
+      twist_rate:
+        value: 0.450316
+        unit: deg/m
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 63.66
+        unit: MPa
+        rel_tol: 0.001
+      torsion_constant:
+        value: 31416000.0
+        unit: mm**4
+        rel_tol: 0.001
+- id: G-3509-V3
+  title: The box compared with shear yield of S355
+  kind: hand_calculation
+  source: 41.67/(355/√3) = 0.203.
+  inputs:
+    torque:
+      value: 100
+      unit: kN*m
+    yield_strength:
+      value: 355
+      unit: MPa
+    enclosed_area:
+      value: 120000
+      unit: mm**2
+    thickness:
+      value: 10
+      unit: mm
+    perimeter:
+      value: 1400
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 41.6667
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_flow:
+        value: 416.667
+        unit: N/mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 411429000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      twist_rate:
+        value: 0.171927
+        unit: deg/m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.203
+        unit: '1'
+        rel_tol: 0.003
+- id: G-3509-V4
+  title: Perimeter too short for the area
+  kind: hand_calculation
+  source: A circle of perimeter 1000 mm encloses only 79,577 mm², so 120,000 mm² is impossible; the results are
+    still reported, with a warning.
+  inputs:
+    torque:
+      value: 100
+      unit: kN*m
+    enclosed_area:
+      value: 120000
+      unit: mm**2
+    thickness:
+      value: 10
+      unit: mm
+    perimeter:
+      value: 1000
+      unit: mm
+  expect:
+    warnings:
+    - geometry_inconsistent
+    results:
+      shear_stress:
+        value: 41.6667
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_flow:
+        value: 416.667
+        unit: N/mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 576000000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      twist_rate:
+        value: 0.122805
+        unit: deg/m
+        rel_tol: 1.0e-05
+- id: G-3509-B1
+  title: No torque
+  kind: boundary
+  source: Zero torque gives zero stress and twist.
+  inputs:
+    torque:
+      value: 0
+      unit: kN*m
+    enclosed_area:
+      value: 120000
+      unit: mm**2
+    thickness:
+      value: 10
+      unit: mm
+    perimeter:
+      value: 1400
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      shear_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      shear_flow:
+        value: 0.0
+        unit: N/mm
+        abs_tol: 1.0e-09
+      torsion_constant:
+        value: 411429000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      twist_rate:
+        value: 0.0
+        unit: deg/m
+        abs_tol: 1.0e-09
+- id: G-3509-R1
+  title: Zero wall thickness
+  kind: reject
+  inputs:
+    torque:
+      value: 100
+      unit: kN*m
+    enclosed_area:
+      value: 120000
+      unit: mm**2
+    thickness:
+      value: 0
+      unit: mm
+    perimeter:
+      value: 1400
+      unit: mm
+  expect_error: out_of_scope

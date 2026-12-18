@@ -1,0 +1,282 @@
+calculation: mechanical/G-3606
+cases:
+- id: G-3606-V1
+  title: IPE 200 purlin with a small weak-axis moment
+  kind: hand_calculation
+  source: 'Properties from memory of the section tables: W_x = 194e3, W_y = 28.5e3 mm³, I_x = 1943e4, I_y = 142e4
+    mm⁴. σ = 20e6/194,000 + 3e6/28,500 = 103.1 + 105.3 = 208.4 MPa. tan β = (3/20) x (1943/142) = 2.052, β = 64.0°,
+    although the moment is inclined only 8.5°.'
+  inputs:
+    moment_x:
+      value: 20
+      unit: kN*m
+    moment_y:
+      value: 3
+      unit: kN*m
+    section_modulus_x:
+      value: 194000
+      unit: mm**3
+    section_modulus_y:
+      value: 28500
+      unit: mm**3
+    inertia_x:
+      value: 19430000.0
+      unit: mm**4
+    inertia_y:
+      value: 1420000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      stress_x:
+        value: 103.093
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_y:
+        value: 105.263
+        unit: MPa
+        rel_tol: 1.0e-05
+      load_angle:
+        value: 8.53077
+        unit: deg
+        rel_tol: 1.0e-05
+      max_stress:
+        value: 208.4
+        unit: MPa
+        rel_tol: 0.001
+      neutral_axis_angle:
+        value: 64.0
+        unit: deg
+        rel_tol: 0.002
+- id: G-3606-V2
+  title: With the two deflection components
+  kind: hand_calculation
+  source: sqrt(12² + 9²) = 15 mm.
+  inputs:
+    moment_x:
+      value: 20
+      unit: kN*m
+    moment_y:
+      value: 3
+      unit: kN*m
+    deflection_x_bending:
+      value: 12
+      unit: mm
+    deflection_y_bending:
+      value: 9
+      unit: mm
+    section_modulus_x:
+      value: 194000
+      unit: mm**3
+    section_modulus_y:
+      value: 28500
+      unit: mm**3
+    inertia_x:
+      value: 19430000.0
+      unit: mm**4
+    inertia_y:
+      value: 1420000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      max_stress:
+        value: 208.356
+        unit: MPa
+        rel_tol: 1.0e-05
+      neutral_axis_angle:
+        value: 64.0238
+        unit: deg
+        rel_tol: 1.0e-05
+      stress_x:
+        value: 103.093
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_y:
+        value: 105.263
+        unit: MPa
+        rel_tol: 1.0e-05
+      load_angle:
+        value: 8.53077
+        unit: deg
+        rel_tol: 1.0e-05
+      total_deflection:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: G-3606-V3
+  title: Compared with the yield strength of S235
+  kind: hand_calculation
+  source: 208.4/235 = 0.887.
+  inputs:
+    moment_x:
+      value: 20
+      unit: kN*m
+    moment_y:
+      value: 3
+      unit: kN*m
+    yield_strength:
+      value: 235
+      unit: MPa
+    section_modulus_x:
+      value: 194000
+      unit: mm**3
+    section_modulus_y:
+      value: 28500
+      unit: mm**3
+    inertia_x:
+      value: 19430000.0
+      unit: mm**4
+    inertia_y:
+      value: 1420000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      max_stress:
+        value: 208.356
+        unit: MPa
+        rel_tol: 1.0e-05
+      neutral_axis_angle:
+        value: 64.0238
+        unit: deg
+        rel_tol: 1.0e-05
+      stress_x:
+        value: 103.093
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_y:
+        value: 105.263
+        unit: MPa
+        rel_tol: 1.0e-05
+      load_angle:
+        value: 8.53077
+        unit: deg
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.887
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3606-V4
+  title: Stress above yield
+  kind: hand_calculation
+  source: 25e6/194,000 + 4e6/28,500 = 128.9 + 140.4 = 269.2 MPa; 269.2/235 = 1.146.
+  inputs:
+    moment_x:
+      value: 25
+      unit: kN*m
+    moment_y:
+      value: 4
+      unit: kN*m
+    yield_strength:
+      value: 235
+      unit: MPa
+    section_modulus_x:
+      value: 194000
+      unit: mm**3
+    section_modulus_y:
+      value: 28500
+      unit: mm**3
+    inertia_x:
+      value: 19430000.0
+      unit: mm**4
+    inertia_y:
+      value: 1420000.0
+      unit: mm**4
+  expect:
+    warnings:
+    - yield_exceeded
+    results:
+      max_stress:
+        value: 269.217
+        unit: MPa
+        rel_tol: 1.0e-05
+      neutral_axis_angle:
+        value: 65.4506
+        unit: deg
+        rel_tol: 1.0e-05
+      stress_x:
+        value: 128.866
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_y:
+        value: 140.351
+        unit: MPa
+        rel_tol: 1.0e-05
+      load_angle:
+        value: 9.09028
+        unit: deg
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.146
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3606-B1
+  title: Strong-axis bending alone
+  kind: boundary
+  source: 'With M_y = 0 the neutral axis is the x axis: β = 0.'
+  inputs:
+    moment_x:
+      value: 20
+      unit: kN*m
+    moment_y:
+      value: 0
+      unit: kN*m
+    section_modulus_x:
+      value: 194000
+      unit: mm**3
+    section_modulus_y:
+      value: 28500
+      unit: mm**3
+    inertia_x:
+      value: 19430000.0
+      unit: mm**4
+    inertia_y:
+      value: 1420000.0
+      unit: mm**4
+  expect:
+    no_warnings: true
+    results:
+      max_stress:
+        value: 103.093
+        unit: MPa
+        rel_tol: 1.0e-05
+      neutral_axis_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      stress_x:
+        value: 103.093
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_y:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      load_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+- id: G-3606-R1
+  title: Zero section modulus
+  kind: reject
+  inputs:
+    moment_x:
+      value: 20
+      unit: kN*m
+    moment_y:
+      value: 3
+      unit: kN*m
+    section_modulus_x:
+      value: 0
+      unit: mm**3
+    section_modulus_y:
+      value: 28500
+      unit: mm**3
+    inertia_x:
+      value: 19430000.0
+      unit: mm**4
+    inertia_y:
+      value: 1420000.0
+      unit: mm**4
+  expect_error: out_of_scope

@@ -1,3 +1,5 @@
+import math
+
 import calcbasis_mechanical  # noqa: F401
 import pytest
 from calcbasis import api
@@ -497,3 +499,101 @@ def test_gb_approximate_stability_factor_stays_in_the_inelastic_range_and_c1_is_
         ]
         assert 0.6 < approx <= 1.0
     assert _run("G-3302", loading="end_moments", end_moment_ratio=1.0)["c1"] == pytest.approx(1.0)
+
+
+def test_hss_torsion_critical_stress_is_continuous_and_closed_section_matches_thin_tube():
+    base = {
+        "shape": "rectangular",
+        "yield_strength": "345 MPa",
+        "thickness": "6 mm",
+        "width": "150 mm",
+        "height": "250 mm",
+        "design_basis": "LRFD",
+    }
+    root = math.sqrt(199947.96 / 345.0)
+    for factor in (2.45, 3.07):
+        below = _run("G-3501", wall_slenderness=factor * root * 0.9999, **base)["critical_stress"]
+        above = _run("G-3501", wall_slenderness=factor * root * 1.0001, **base)["critical_stress"]
+        assert below == pytest.approx(above, rel=2e-3)
+    # Bredt on a circle is the exact thin-tube torsion constant 2·π·r³·t.
+    r, t = 150.0, 6.0
+    tube = _run(
+        "G-3509",
+        torque="50 kN*m",
+        enclosed_area=f"{math.pi * r**2} mm**2",
+        thickness=f"{t} mm",
+        perimeter=f"{2 * math.pi * r} mm",
+    )
+    assert tube["torsion_constant"] == pytest.approx(2.0 * math.pi * r**3 * t)
+    assert tube["shear_stress"] == pytest.approx(50.0e6 / (2.0 * math.pi * r**2 * t))
+    # The round HSS constant C of AISC is the same shear flow relation: T = τ·C with C = 2·A_m·t.
+    hss = _run(
+        "G-3501",
+        shape="round",
+        yield_strength="290 MPa",
+        thickness=f"{t} mm",
+        diameter=f"{2 * r + t} mm",
+        length="3000 mm",
+        design_basis="LRFD",
+    )
+    assert hss["torsional_constant"] == pytest.approx(2.0 * math.pi * r**2 * t)
+
+
+def test_shear_flow_agrees_with_the_elastic_shear_stress_and_buckling_stress_with_flexural_buckling():
+    q = _run("G-3409", shear="500 kN", first_moment="2.0e6 mm**3", inertia="1.5e9 mm**4")["shear_flow"]
+    tau = _run(
+        "G-3407",
+        design_shear="500 kN",
+        first_moment="2.0e6 mm**3",
+        inertia="1.5e9 mm**4",
+        thickness="12 mm",
+        yield_strength="355 MPa",
+    )["shear_stress"]
+    assert q == pytest.approx(tau * 12.0)
+    # F_e from a buckling load P_e = π²·E·A/(L_c/r)² gives the same critical stress as the slenderness itself.
+    area, lam = 8000.0, 85.0
+    pe = math.pi**2 * 199947.96 * area / lam**2 / 1000.0
+    direct = _run("G-2108", yield_strength="345 MPa", slenderness=lam)
+    via_load = _run("G-2108", yield_strength="345 MPa", buckling_load=f"{pe} kN", area=f"{area} mm**2")
+    assert via_load["critical_stress"] == pytest.approx(direct["critical_stress"])
+    assert via_load["equivalent_slenderness"] == pytest.approx(lam)
+
+
+def test_biaxial_bending_and_linear_interaction_reduce_to_one_axis_and_weak_axis_shear_counts_flanges():
+    one = _run(
+        "G-3606",
+        moment_x="40 kN*m",
+        moment_y="0 kN*m",
+        section_modulus_x="4.0e5 mm**3",
+        section_modulus_y="6.0e4 mm**3",
+        inertia_x="6.0e7 mm**4",
+        inertia_y="5.0e6 mm**4",
+    )
+    assert one["max_stress"] == pytest.approx(100.0)
+    assert one["neutral_axis_angle"] == pytest.approx(0.0, abs=1e-12)
+    # Equal stiffness about both axes: the neutral axis is perpendicular to the load plane, no swing.
+    square = _run(
+        "G-3606",
+        moment_x="30 kN*m",
+        moment_y="10 kN*m",
+        section_modulus_x="2.0e5 mm**3",
+        section_modulus_y="2.0e5 mm**3",
+        inertia_x="2.0e7 mm**4",
+        inertia_y="2.0e7 mm**4",
+    )
+    assert square["neutral_axis_angle"] == pytest.approx(square["load_angle"])
+    linear = _run(
+        "G-4104",
+        design_axial="0 kN",
+        design_moment_y="120 kN*m",
+        axial_resistance="2000 kN",
+        moment_resistance_y="240 kN*m",
+    )
+    assert linear["utilization"] == pytest.approx(0.5)
+    flange = {"yield_strength": "345 MPa", "flange_width": "300 mm", "flange_thickness": "20 mm", "design_basis": "ASD"}
+    assert _run("G-3405", shape="i_shape", **flange)["nominal_strength"] == pytest.approx(
+        2.0 * _run("G-3405", shape="tee", **flange)["nominal_strength"]
+    )
+    assert _run("G-3408", rule="gb_unstiffened_web", yield_strength="235 MPa")["slenderness_limit"] == pytest.approx(
+        80.0
+    )

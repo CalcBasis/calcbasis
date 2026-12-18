@@ -44,6 +44,8 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "h_w/t_w": r"h_w/t_w",
+    "h/t": r"h/t",
     "L_cy/r_y": r"L_{cy}/r_y",
     "L/r_a": r"L/r_a",
     "L/r_z": r"L/r_z",
@@ -949,6 +951,128 @@ STEEL = {
         "formulas_latex": [
             r"\sigma_{x,Ed} = \frac{N_{Ed}}{A} + \frac{M_{y,Ed}}{W_{el,y}} + \frac{M_{z,Ed}}{W_{el,z}}",
             r"\sigma_{x,Ed} \le \frac{f_y}{\gamma_{M0}}",
+        ],
+    },
+    "mechanical/G-2108": {
+        "group": "steel-columns",
+        "slug": "g-2108-aisc-elastic-buckling-stress",
+        "featured_case": "G-2108-V1",
+        "guidance": (
+            "Use this when you have the elastic buckling load of a column from a frame or finite element buckling analysis and want the AISC 360 critical stress that goes with it, or to see from L_c/r whether a member buckles inelastically or elastically. Give the yield stress and either L_c/r or the buckling load with the gross area. The available strength follows as φ_c·F_cr·A_g (G-2101)."
+        ),
+        "formulas_latex": [
+            r"F_e = \frac{\pi^2 E}{(L_c/r)^2}\quad\text{or}\quad F_e = \frac{P_e}{A_g}",
+            r"\frac{F_y}{F_e} \le 2.25:\quad F_{cr} = 0.658^{F_y/F_e}\,F_y",
+            r"\frac{F_y}{F_e} > 2.25:\quad F_{cr} = 0.877\,F_e",
+        ],
+    },
+    "mechanical/G-3405": {
+        "group": "steel-beams",
+        "slug": "g-3405-aisc-weak-axis-shear",
+        "featured_case": "G-3405-V1",
+        "guidance": (
+            "Use this for an I-shaped member or a tee that carries shear across its weak axis, parallel to the flanges, to AISC 360. Give the yield stress, the flange width and thickness, the shape and the design basis. The flanges of rolled shapes always reach shear yielding; very thin welded flanges are reduced for buckling."
+        ),
+        "formulas_latex": [
+            r"V_n = n\,0.6\,F_y\,b_f\,t_f\,C_{v2},\quad n = 2\ \text{(I-shape)},\ 1\ \text{(tee)}",
+            r"C_{v2}\ \text{from G2.2 with}\ \frac{h}{t_w} = \frac{b_f}{2 t_f},\quad k_v = 1.2",
+            r"\frac{b_f}{2 t_f} \le 1.10\sqrt{k_v E/F_y}:\quad C_{v2} = 1.0",
+            r"\phi_v = 0.90\ \text{(LRFD)},\quad \Omega_v = 1.67\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-3407": {
+        "group": "steel-beams",
+        "slug": "g-3407-en-elastic-shear-stress",
+        "featured_case": "G-3407-V1",
+        "guidance": (
+            "Use this for an elastic shear check at one point of a cross-section to Eurocode 3, where the plastic shear resistance of clause 6.2.6(2) does not apply. Give the shear force, the first moment of area of the part beyond the point, the second moment of area, the thickness there and the yield strength. A result of 1.0 or less passes."
+        ),
+        "formulas_latex": [
+            r"\tau_{Ed} = \frac{V_{Ed}\,S}{I\,t}",
+            r"\frac{\tau_{Ed}}{f_y/(\sqrt{3}\,\gamma_{M0})} \le 1.0",
+        ],
+    },
+    "mechanical/G-3408": {
+        "group": "steel-beams",
+        "slug": "g-3408-web-shear-buckling-limit",
+        "featured_case": "G-3408-V1",
+        "guidance": (
+            "Use this to see whether a beam web without intermediate stiffeners needs a shear buckling check. Choose the rule (Eurocode 3, AISC 360 for rolled I-shapes or for other webs, or GB 50017) and give the yield strength; add the web slenderness to compare it with the limit. Above the limit, use the shear buckling rules of the same standard."
+        ),
+        "formulas_latex": [
+            r"\text{EN 1993-1-1:}\quad \frac{h_w}{t_w} \le \frac{72\,\varepsilon}{\eta},\quad \varepsilon = \sqrt{235/f_y}",
+            r"\text{AISC 360, rolled I-shapes:}\quad \frac{h}{t_w} \le 2.24\sqrt{E/F_y}",
+            r"\text{AISC 360, other unstiffened webs:}\quad \frac{h}{t_w} \le 1.10\sqrt{5.34\,E/F_y}",
+            r"\text{GB 50017:}\quad \frac{h_0}{t_w} \le 80\,\varepsilon_k,\quad \varepsilon_k = \sqrt{235/f_y}",
+        ],
+    },
+    "mechanical/G-3409": {
+        "group": "steel-beams",
+        "slug": "g-3409-flange-web-shear-flow",
+        "featured_case": "G-3409-V1",
+        "guidance": (
+            "Use this to size the welds or fasteners that join a flange or cover plate to the rest of a built-up beam. Give the shear force, the first moment of area of the connected part about the neutral axis and the second moment of area of the whole section. Add the number of weld lines or fastener rows, and a spacing to get the force per fastener."
+        ),
+        "formulas_latex": [
+            r"q = \frac{V\,Q}{I}",
+            r"\text{per line:}\quad \frac{q}{n}",
+            r"\text{per connector:}\quad \frac{q\,s}{n}",
+        ],
+    },
+    "mechanical/G-3501": {
+        "group": "steel-beams",
+        "slug": "g-3501-aisc-hss-torsion",
+        "featured_case": "G-3501-V1",
+        "guidance": (
+            "Use this for the torsional strength of a round or rectangular HSS to AISC 360. Give the shape, the yield stress, the design wall thickness and the design basis; for a round HSS add the diameter and member length, for a rectangular one the outside width and height and the h/t of the longer wall. Torsion combined with other forces needs the interaction of section H3.2."
+        ),
+        "formulas_latex": [
+            r"T_n = F_{cr}\,C",
+            r"\text{round:}\quad C = \frac{\pi (D - t)^2 t}{2}",
+            r"F_{cr} = \max\left[\frac{1.23\,E}{\sqrt{L/D}\,(D/t)^{5/4}},\ \frac{0.60\,E}{(D/t)^{3/2}}\right] \le 0.6\,F_y",
+            r"\text{rectangular:}\quad C = 2 (B - t)(H - t)\,t - 4.5\,(4 - \pi)\,t^3",
+            r"\frac{h}{t} \le 2.45\sqrt{E/F_y}:\quad F_{cr} = 0.6\,F_y",
+            r"2.45\sqrt{E/F_y} < \frac{h}{t} \le 3.07\sqrt{E/F_y}:\quad F_{cr} = \frac{0.6\,F_y \cdot 2.45\sqrt{E/F_y}}{h/t}",
+            r"3.07\sqrt{E/F_y} < \frac{h}{t} \le 260:\quad F_{cr} = \frac{0.458\,\pi^2 E}{(h/t)^2}",
+            r"\phi_T = 0.90\ \text{(LRFD)},\quad \Omega_T = 1.67\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-3509": {
+        "group": "steel-beams",
+        "slug": "g-3509-closed-section-torsion",
+        "featured_case": "G-3509-V1",
+        "guidance": (
+            "Use this for a welded box or any single-cell hollow section with a uniform wall under torque. Give the torque, the area enclosed by the mid-line of the wall, the wall thickness and the length of the mid-line. It returns the shear flow, the shear stress, the torsion constant and the twist per metre; add the yield strength to compare the stress with shear yield."
+        ),
+        "formulas_latex": [
+            r"q = \frac{T}{2 A_m}",
+            r"\tau = \frac{q}{t}",
+            r"I_t = \frac{4 A_m^2\,t}{p}",
+            r"\text{twist per unit length} = \frac{T}{G\,I_t}",
+        ],
+    },
+    "mechanical/G-3606": {
+        "group": "steel-beams",
+        "slug": "g-3606-biaxial-bending-stress",
+        "featured_case": "G-3606-V1",
+        "guidance": (
+            "Use this for a beam bent about both principal axes at once, such as a purlin on a roof slope or a girder with lateral load. Give the two moments, the elastic section moduli and the second moments of area. Add the two deflection components to get the resultant, and the yield strength to compare with the largest stress."
+        ),
+        "formulas_latex": [
+            r"\sigma_{max} = \frac{M_x}{W_x} + \frac{M_y}{W_y}",
+            r"\tan\beta = \frac{M_y}{M_x}\cdot\frac{I_x}{I_y}",
+            r"\delta = \sqrt{\delta_1^2 + \delta_2^2}",
+        ],
+    },
+    "mechanical/G-4104": {
+        "group": "steel-combined",
+        "slug": "g-4104-en-linear-interaction",
+        "featured_case": "G-4104-V1",
+        "guidance": (
+            "Use this for a quick, safe cross-section check under axial force and bending to Eurocode 3 when you already have the three design resistances. Give the design axial force and moments and the matching resistances. A sum of 1.0 or less passes; a section that fails may still pass the more exact check of clause 6.2.9 (G-4101, G-4102)."
+        ),
+        "formulas_latex": [
+            r"\frac{N_{Ed}}{N_{Rd}} + \frac{M_{y,Ed}}{M_{y,Rd}} + \frac{M_{z,Ed}}{M_{z,Rd}} \le 1",
         ],
     },
 }
