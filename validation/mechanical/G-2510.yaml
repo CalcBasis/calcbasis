@@ -1,0 +1,230 @@
+calculation: mechanical/G-2510
+cases:
+- id: G-2510-V1
+  title: Cantilever under distributed axial load only
+  kind: published
+  source: 'Timoshenko & Gere: (q·L)_cr = 7.837·E·I/L². E·I/L² = 210,000 x 1.0e8/10,000² = 210 kN, so (q·L)_cr =
+    1645.8 kN, 16.46 times the 100 kN applied. K referred to the base force = √(π²/7.837) = 1.122.'
+  inputs:
+    end_conditions: cantilever
+    length: 10 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 1.0e8 mm**4
+    distributed_load: 10 kN/m
+  expect:
+    no_warnings: true
+    results:
+      critical_base_force:
+        value: 1645.84
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_top_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      euler_load:
+        value: 2072.62
+        unit: kN
+        rel_tol: 1.0e-05
+      base_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_distributed_total:
+        value: 1645.8
+        unit: kN
+        rel_tol: 0.0001
+      load_factor:
+        value: 16.458
+        unit: '1'
+        rel_tol: 0.0001
+      effective_length_factor:
+        value: 1.122
+        unit: '1'
+        rel_tol: 0.001
+- id: G-2510-V2
+  title: Pin-ended column under distributed axial load only
+  kind: published
+  source: Timoshenko & Gere give (q·L)_cr = 18.6·E·I/L² = 3906 kN; the numerical solution gives 18.57 x 210 = 3899
+    kN.
+  inputs:
+    end_conditions: pinned
+    length: 10 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 1.0e8 mm**4
+    distributed_load: 10 kN/m
+  expect:
+    no_warnings: true
+    results:
+      load_factor:
+        value: 38.9943
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_base_force:
+        value: 3899.43
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_length_factor:
+        value: 0.729053
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_top_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      euler_load:
+        value: 2072.62
+        unit: kN
+        rel_tol: 1.0e-05
+      base_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_distributed_total:
+        value: 3906
+        unit: kN
+        rel_tol: 0.003
+- id: G-2510-V3
+  title: Cantilever with 100 kN at the top and 20 kN/m along the height
+  kind: hand_calculation
+  source: 'Timoshenko''s approximation P_cr ≈ π²·E·I/(4·L²) − 0.3·q·L: with both loads scaled by α, α x (100 + 0.3
+    x 200) = 518.2 kN gives α = 3.24. The numerical solution gives 3.223.'
+  inputs:
+    end_conditions: cantilever
+    length: 10 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 1.0e8 mm**4
+    top_load: 100 kN
+    distributed_load: 20 kN/m
+  expect:
+    no_warnings: true
+    results:
+      critical_base_force:
+        value: 966.769
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_length_factor:
+        value: 1.46419
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_top_load:
+        value: 322.256
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_distributed_total:
+        value: 644.513
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 2072.62
+        unit: kN
+        rel_tol: 1.0e-05
+      base_force:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 3.24
+        unit: '1'
+        rel_tol: 0.01
+- id: G-2510-B1
+  title: Top load only on a cantilever
+  kind: boundary
+  source: 'Euler: P_cr = π²·E·I/(4·L²) = 518.2 kN, K = 2.'
+  inputs:
+    end_conditions: cantilever
+    length: 10 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 1.0e8 mm**4
+    top_load: 100 kN
+  expect:
+    no_warnings: true
+    results:
+      load_factor:
+        value: 5.18154
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_base_force:
+        value: 518.154
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_distributed_total:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      euler_load:
+        value: 2072.62
+        unit: kN
+        rel_tol: 1.0e-05
+      base_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_top_load:
+        value: 518.15
+        unit: kN
+        rel_tol: 0.0001
+      effective_length_factor:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-2510-B2
+  title: Top load only on a pin-ended column
+  kind: boundary
+  source: 'Euler: P_cr = π²·E·I/L² = 2072.6 kN, K = 1.'
+  inputs:
+    end_conditions: pinned
+    length: 10 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 1.0e8 mm**4
+    top_load: 100 kN
+  expect:
+    no_warnings: true
+    results:
+      load_factor:
+        value: 20.7262
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_base_force:
+        value: 2072.62
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_distributed_total:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      euler_load:
+        value: 2072.62
+        unit: kN
+        rel_tol: 1.0e-05
+      base_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_top_load:
+        value: 2072.6
+        unit: kN
+        rel_tol: 0.0001
+      effective_length_factor:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-2510-R1
+  title: No load
+  kind: reject
+  inputs:
+    end_conditions: cantilever
+    length: 10 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 1.0e8 mm**4
+  expect_error: invalid_value
+- id: G-2510-R2
+  title: Unknown end conditions
+  kind: reject
+  inputs:
+    end_conditions: fixed
+    length: 10 m
+    elastic_modulus: 210000 MPa
+    moment_of_inertia: 1.0e8 mm**4
+    top_load: 100 kN
+  expect_error: invalid_value

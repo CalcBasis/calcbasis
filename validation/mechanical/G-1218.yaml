@@ -1,0 +1,381 @@
+calculation: mechanical/G-1218
+cases:
+- id: G-1218-V1
+  title: Rafter tapering from 300 to 700 mm over 12 m, properties at mid-length
+  kind: hand_calculation
+  source: 'At mid-length h = 500 mm. I_x = (200 x 500³ − 192 x 476³)/12 = 357.73e6 mm⁴; W_x = 357.73e6/250 = 1.4309e6
+    mm³; A = 2 x 200 x 12 + 476 x 8 = 8608 mm². Taper ratio 700/300 − 1 = 1.333; angle atan(400/12,000) = 1.91°.
+    Mean area (7008 + 10,208)/2 = 8608 mm²: mass = 8608e-6 x 12 x 7850 = 810.9 kg.'
+  inputs:
+    length: 12 m
+    depth_start: 300 mm
+    depth_end: 700 mm
+    flange_width: 200 mm
+    flange_thickness: 12 mm
+    web_thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      plastic_modulus_x:
+        value: 1624350.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      area:
+        value: 8608.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 203.858
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 16020300.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 43.1404
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_inertia:
+        value: 332064000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_start:
+        value: 113607000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_end:
+        value: 774014000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      depth:
+        value: 500
+        unit: mm
+        rel_tol: 1.0e-09
+      moment_of_inertia_x:
+        value: 357730000.0
+        unit: mm**4
+        rel_tol: 0.0001
+      elastic_modulus_x:
+        value: 1430900.0
+        unit: mm**3
+        rel_tol: 0.0001
+      taper_ratio:
+        value: 1.3333
+        unit: '1'
+        rel_tol: 0.0001
+      taper_angle:
+        value: 1.91
+        unit: deg
+        rel_tol: 0.001
+      mass:
+        value: 810.9
+        unit: kg
+        rel_tol: 0.001
+- id: G-1218-V2
+  title: Same member, properties at the deep end
+  kind: hand_calculation
+  source: 'h = 700 mm: I_x = (200 x 700³ − 192 x 676³)/12 = 774.01e6 mm⁴.'
+  inputs:
+    length: 12 m
+    depth_start: 300 mm
+    depth_end: 700 mm
+    flange_width: 200 mm
+    flange_thickness: 12 mm
+    web_thickness: 8 mm
+    position: 1
+  expect:
+    no_warnings: true
+    results:
+      depth:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-05
+      elastic_modulus_x:
+        value: 2211470.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      plastic_modulus_x:
+        value: 2565150.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      area:
+        value: 10208.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 275.362
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 16028800.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 39.626
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_inertia:
+        value: 332064000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      taper_ratio:
+        value: 1.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      taper_angle:
+        value: 1.90915
+        unit: deg
+        rel_tol: 1.0e-05
+      mass:
+        value: 810.874
+        unit: kg
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 774010000.0
+        unit: mm**4
+        rel_tol: 0.0001
+      inertia_end:
+        value: 774010000.0
+        unit: mm**4
+        rel_tol: 0.0001
+      inertia_start:
+        value: 113610000.0
+        unit: mm**4
+        rel_tol: 0.0001
+- id: G-1218-V3
+  title: Equivalent second moment lies between the end values
+  kind: hand_calculation
+  source: The midspan deflection is governed by the middle of the span, so I_eq (332e6 mm⁴) is close to, and a little
+    below, the mid-length value of 357.7e6 mm⁴, and far from the mean of the end values (443.8e6 mm⁴).
+  inputs:
+    length: 12 m
+    depth_start: 300 mm
+    depth_end: 700 mm
+    flange_width: 200 mm
+    flange_thickness: 12 mm
+    web_thickness: 8 mm
+    position: 0.25
+  expect:
+    no_warnings: true
+    results:
+      moment_of_inertia_x:
+        value: 216149000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      elastic_modulus_x:
+        value: 1080740.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      plastic_modulus_x:
+        value: 1213950.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      area:
+        value: 7808.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 166.382
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 16016000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 45.2906
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_inertia:
+        value: 332064000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_start:
+        value: 113607000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_end:
+        value: 774014000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      taper_ratio:
+        value: 1.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      taper_angle:
+        value: 1.90915
+        unit: deg
+        rel_tol: 1.0e-05
+      mass:
+        value: 810.874
+        unit: kg
+        rel_tol: 1.0e-05
+      depth:
+        value: 400
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-1218-B1
+  title: No taper
+  kind: boundary
+  source: 'With equal depths the member is prismatic: I_eq = I_x = 357.73e6 mm⁴ and the taper ratio is zero.'
+  inputs:
+    length: 12 m
+    depth_start: 500 mm
+    depth_end: 500 mm
+    flange_width: 200 mm
+    flange_thickness: 12 mm
+    web_thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      depth:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 357731000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      elastic_modulus_x:
+        value: 1430920.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      plastic_modulus_x:
+        value: 1624350.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      area:
+        value: 8608.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 203.858
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 16020300.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 43.1404
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_start:
+        value: 357731000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_end:
+        value: 357731000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      taper_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      taper_angle:
+        value: 0.0
+        unit: deg
+        abs_tol: 1.0e-09
+      mass:
+        value: 810.874
+        unit: kg
+        rel_tol: 1.0e-05
+      equivalent_inertia:
+        value: 357730000.0
+        unit: mm**4
+        rel_tol: 0.0001
+- id: G-1218-B2
+  title: 'Steep haunch: 300 to 900 mm over 2 m'
+  kind: boundary
+  source: atan(600/2000) = 16.7°, above 15°, so the result is flagged.
+  inputs:
+    length: 2 m
+    depth_start: 300 mm
+    depth_end: 900 mm
+    flange_width: 200 mm
+    flange_thickness: 12 mm
+    web_thickness: 8 mm
+  expect:
+    warnings:
+    - steep_taper
+    results:
+      depth:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_x:
+        value: 542352000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      elastic_modulus_x:
+        value: 1807840.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      plastic_modulus_x:
+        value: 2074750.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      area:
+        value: 9408.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_of_gyration_x:
+        value: 240.1
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_of_inertia_y:
+        value: 16024600.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      radius_of_gyration_y:
+        value: 41.271
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_inertia:
+        value: 479864000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_start:
+        value: 113607000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_end:
+        value: 1394460000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      taper_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      mass:
+        value: 147.706
+        unit: kg
+        rel_tol: 1.0e-05
+      taper_angle:
+        value: 16.7
+        unit: deg
+        rel_tol: 0.001
+- id: G-1218-R1
+  title: Flanges thicker than half the smaller depth
+  kind: reject
+  inputs:
+    length: 12 m
+    depth_start: 20 mm
+    depth_end: 700 mm
+    flange_width: 200 mm
+    flange_thickness: 12 mm
+    web_thickness: 8 mm
+  expect_error: out_of_scope
+- id: G-1218-R2
+  title: Position outside the member
+  kind: reject
+  inputs:
+    length: 12 m
+    depth_start: 300 mm
+    depth_end: 700 mm
+    flange_width: 200 mm
+    flange_thickness: 12 mm
+    web_thickness: 8 mm
+    position: 1.2
+  expect_error: out_of_scope
