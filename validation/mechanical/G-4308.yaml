@@ -1,0 +1,128 @@
+calculation: mechanical/G-4308
+cases:
+- id: G-4308-V1
+  title: 5 m member on curve b, elastic analysis
+  kind: hand_calculation
+  source: e_0 = 5000/250 = 20 mm. q_0 = 8 x 1000 x 0.020/5² = 6.4 kN/m; end forces 4 x 1000 x 0.020/5 = 16 kN.
+  inputs:
+    buckling_curve: b
+    analysis: elastic
+    length:
+      value: 5
+      unit: m
+    axial_force:
+      value: 1000
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      length_over_bow:
+        value: 250.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bow_imperfection:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-09
+      equivalent_load:
+        value: 6.4
+        unit: kN/m
+        rel_tol: 1.0e-09
+      end_force:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4308-V2
+  title: The same member, plastic analysis
+  kind: hand_calculation
+  source: 5000/200 = 25 mm.
+  inputs:
+    buckling_curve: b
+    analysis: plastic
+    length:
+      value: 5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      length_over_bow:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bow_imperfection:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-4308-V3
+  title: Curve a0, elastic
+  kind: hand_calculation
+  source: 7000/350 = 20 mm.
+  inputs:
+    buckling_curve: a0
+    analysis: elastic
+    length:
+      value: 7
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      length_over_bow:
+        value: 350.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bow_imperfection:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-4308-V4
+  title: Curve c, elastic
+  kind: hand_calculation
+  source: 6000/200 = 30 mm.
+  inputs:
+    buckling_curve: c
+    analysis: elastic
+    length:
+      value: 6
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      length_over_bow:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bow_imperfection:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-4308-B1
+  title: Curve d with plastic analysis, the largest bow
+  kind: boundary
+  source: 4000/100 = 40 mm.
+  inputs:
+    buckling_curve: d
+    analysis: plastic
+    length:
+      value: 4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      length_over_bow:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bow_imperfection:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-4308-R1
+  title: Unknown buckling curve
+  kind: reject
+  inputs:
+    buckling_curve: e
+    analysis: elastic
+    length:
+      value: 5
+      unit: m
+  expect_error: invalid_value

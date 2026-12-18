@@ -113,6 +113,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { tw: 't_w' },
     caption: 'High shear uses up part of the strength of the web, so less of it is left for the normal stresses from bending and axial force.',
   },
+  'mechanical/G-4401': {
+    figure: 'column-buckling', title: 'Column held by a brace',
+    labels: {},
+    caption: 'A brace stops the column bowing sideways at the brace point. To do that it has to be stiff enough to keep the point nearly still, and strong enough for the force that builds up as the column tries to move.',
+  },
+  'mechanical/G-4402': {
+    figure: 'beam-ltb', title: 'Beam between lateral braces, seen from above',
+    labels: {},
+    caption: 'The compression flange behaves like a column that wants to bow sideways. Lateral braces hold it at intervals; each needs enough stiffness and strength to do so.',
+  },
   'mechanical/G-3401': {
     figure: 'i-section', title: 'I shape with the web in shear',
     labels: { h: 'd', tw: 't_w' },

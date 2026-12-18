@@ -29,6 +29,13 @@ STEEL_GROUPS = {
         "description": "Axial force with bending and combined stress checks: the interaction equations of "
         "AISC 360, the beam-column strength and stability checks of GB 50017 and the yield criterion of EN 1993-1-1.",
     },
+    "steel-stability": {
+        "name": "Steel frames: second-order effects, imperfections and bracing",
+        "name_zh": "钢结构二阶效应、初始缺陷与稳定支撑",
+        "description": "Amplifiers for second-order effects, the stiffness reductions and notional loads of the "
+        "direct analysis method, sway and bow imperfections, and the strength and stiffness that stability "
+        "bracing needs, to AISC 360 and EN 1993-1-1.",
+    },
 }
 
 STEEL_SYMBOLS = {
@@ -44,6 +51,9 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "B_1·M_nt": r"B_1 M_{nt}",
+    "B_2·M_lt": r"B_2 M_{lt}",
+    "ΣN_Ed": r"\Sigma N_{Ed}",
     "(L_c/r)_o": r"(L_c/r)_o",
     "(L_c/r)_m": r"(L_c/r)_m",
     "a/r_i": r"a/r_i",
@@ -1336,6 +1346,137 @@ STEEL = {
             r"N_{V,Rd} = \frac{(A - \rho A_v)\,f_y}{\gamma_{M0}}",
             r"M_{y,V,Rd} = \left(W_{pl,y} - \frac{\rho\,(h_w t_w)^2}{4 t_w}\right)\frac{f_y}{\gamma_{M0}}",
             r"\frac{N_{Ed}}{N_{V,Rd}} + \frac{M_{y,Ed}}{M_{y,V,Rd}} \le 1.0",
+        ],
+    },
+    "mechanical/G-4301": {
+        "group": "steel-stability",
+        "slug": "g-4301-aisc-b1-multiplier",
+        "featured_case": "G-4301-V1",
+        "guidance": (
+            "Use this in the approximate second-order analysis of AISC 360 to amplify the no-sway moments of a beam-column. Give the axial force, the elastic buckling load of the member in the plane of bending with its ends held, whether there is load between the supports, the ratio of the end moments and the design basis. Multiply the no-sway moment by B1; sway moments take B2 (G-4302)."
+        ),
+        "formulas_latex": [
+            r"B_1 = \frac{C_m}{1 - \alpha P_r/P_{e1}} \ge 1",
+            r"C_m = 0.6 - 0.4\,\frac{M_1}{M_2}\ \text{without transverse load}",
+            r"C_m = 1.0\ \text{with transverse load}",
+            r"\alpha = 1.0\ \text{(LRFD)},\quad 1.6\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-4302": {
+        "group": "steel-stability",
+        "slug": "g-4302-aisc-b2-multiplier",
+        "featured_case": "G-4302-V1",
+        "guidance": (
+            "Use this in the approximate second-order analysis of AISC 360 to amplify the sway moments and forces of a story. Give the total vertical load on the story, a story shear with the first-order drift it causes, the story height, the part of the load on moment-frame columns and the design basis. Above B2 = 1.5 the direct analysis method is required."
+        ),
+        "formulas_latex": [
+            r"B_2 = \frac{1}{1 - \alpha P_{story}/P_{e,story}} \ge 1",
+            r"P_{e,story} = R_M\,\frac{H L}{\Delta_H}",
+            r"R_M = 1 - 0.15\,\frac{P_{mf}}{P_{story}}",
+            r"\alpha = 1.0\ \text{(LRFD)},\quad 1.6\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-4303": {
+        "group": "steel-stability",
+        "slug": "g-4303-aisc-direct-analysis",
+        "featured_case": "G-4303-V1",
+        "guidance": (
+            "Use this when setting up a model for the direct analysis method of AISC 360. Give the axial force and the cross-section compressive strength of a member to get the factor on its bending stiffness, and the gravity load of a level to get its notional lateral load. The reduced stiffness is for strength checks only."
+        ),
+        "formulas_latex": [
+            r"\tau_b = 1.0\quad \text{when}\ \alpha P_r/P_{ns} \le 0.5",
+            r"\tau_b = 4\,\frac{\alpha P_r}{P_{ns}}\left(1 - \frac{\alpha P_r}{P_{ns}}\right)\quad \text{otherwise}",
+            r"EI^* = 0.80\,\tau_b\,EI,\qquad EA^* = 0.80\,EA",
+            r"N_i = 0.002\,\alpha\,Y_i,\qquad \alpha = 1.0\ \text{(LRFD)},\ 1.6\ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-4305": {
+        "group": "steel-stability",
+        "slug": "g-4305-en-critical-load-factor",
+        "featured_case": "G-4305-V1",
+        "guidance": (
+            "Use this to decide whether a frame to Eurocode 3 needs second-order analysis. For each storey give the total horizontal and vertical design loads at its base, its height and its first-order sway under those loads. A ratio of 1.0 or less means first-order analysis is enough; between 3 and the limit the sway effects can be amplified (G-4306)."
+        ),
+        "formulas_latex": [
+            r"\alpha_{cr} = \frac{H_{Ed}}{V_{Ed}}\cdot\frac{h}{\delta_{H,Ed}}",
+            r"\alpha_{cr} \ge 10\ \text{(elastic analysis)};\qquad \alpha_{cr} \ge 15\ \text{(plastic analysis)}",
+        ],
+    },
+    "mechanical/G-4306": {
+        "group": "steel-stability",
+        "slug": "g-4306-en-sway-amplification",
+        "featured_case": "G-4306-V1",
+        "guidance": (
+            "Use this to include second-order sway effects in a first-order elastic analysis to Eurocode 3. Give the elastic critical load factor from G-4305 and, if you wish, a sway moment or horizontal load to amplify. It applies from a factor of 3 upwards; below that a full second-order analysis is needed."
+        ),
+        "formulas_latex": [
+            r"k_{amp} = \frac{1}{1 - 1/\alpha_{cr}},\qquad \alpha_{cr} \ge 3.0",
+        ],
+    },
+    "mechanical/G-4307": {
+        "group": "steel-stability",
+        "slug": "g-4307-en-sway-imperfection",
+        "featured_case": "G-4307-V1",
+        "guidance": (
+            "Use this for the global imperfection of a frame to Eurocode 3. Give the height of the structure and the number of columns in a row; add the vertical load of a level to get the equivalent horizontal force to apply there. Add the horizontal load to see whether the imperfection may be left out."
+        ),
+        "formulas_latex": [
+            r"\phi = \phi_0\,\alpha_h\,\alpha_m",
+            r"\alpha_h = \frac{2}{\sqrt{h}},\qquad \tfrac{2}{3} \le \alpha_h \le 1.0\quad (h\ \text{in metres})",
+            r"\alpha_m = \sqrt{0.5\left(1 + \frac{1}{m}\right)}",
+            r"H_\phi = \phi\,N_{Ed}",
+        ],
+    },
+    "mechanical/G-4308": {
+        "group": "steel-stability",
+        "slug": "g-4308-en-bow-imperfection",
+        "featured_case": "G-4308-V1",
+        "guidance": (
+            "Use this when a member's own bow has to be put into a second-order analysis to Eurocode 3. Choose the buckling curve of the member and the kind of analysis and give the length; add the axial force to get the equivalent uniform load and its end forces."
+        ),
+        "formulas_latex": [
+            r"e_0 = \frac{L}{n},\quad n\ \text{from table 5.1 by buckling curve and analysis}",
+            r"q_0 = \frac{8\,N_{Ed}\,e_0}{L^2}",
+            r"\text{end forces:}\quad \frac{4\,N_{Ed}\,e_0}{L}",
+        ],
+    },
+    "mechanical/G-4401": {
+        "group": "steel-stability",
+        "slug": "g-4401-aisc-column-bracing",
+        "featured_case": "G-4401-V1",
+        "guidance": (
+            "Use this to size a brace that shortens the buckling length of a column, to AISC 360. Choose panel or point bracing, give the column force, the unbraced length and the design basis. The brace needs both the strength and the stiffness returned; add the stiffness it provides to get a utilization."
+        ),
+        "formulas_latex": [
+            r"\text{panel bracing:}\quad V_{br} = 0.005\,P_r,\qquad \beta_{br} = \frac{1}{\phi}\,\frac{2 P_r}{L_{br}}",
+            r"\text{point bracing:}\quad P_{br} = 0.01\,P_r,\qquad \beta_{br} = \frac{1}{\phi}\,\frac{8 P_r}{L_{br}}",
+            r"\phi = 0.75\ \text{(LRFD)};\qquad \text{ASD:}\ \Omega = 2.00\ \text{in place of}\ 1/\phi",
+        ],
+    },
+    "mechanical/G-4402": {
+        "group": "steel-stability",
+        "slug": "g-4402-aisc-beam-bracing",
+        "featured_case": "G-4402-V1",
+        "guidance": (
+            "Use this to size a lateral brace for the compression flange of a beam, to AISC 360. Choose panel or point bracing, give the beam moment, the distance between flange centroids, the unbraced length and the design basis. Use C_d = 2 for the brace nearest an inflection point."
+        ),
+        "formulas_latex": [
+            r"\text{panel bracing:}\quad V_{br} = 0.01\,\frac{M_r C_d}{h_o},\qquad \beta_{br} = \frac{1}{\phi}\,\frac{4 M_r C_d}{L_{br} h_o}",
+            r"\text{point bracing:}\quad P_{br} = 0.02\,\frac{M_r C_d}{h_o},\qquad \beta_{br} = \frac{1}{\phi}\,\frac{10 M_r C_d}{L_{br} h_o}",
+            r"\phi = 0.75\ \text{(LRFD)};\qquad \text{ASD:}\ \Omega = 2.00\ \text{in place of}\ 1/\phi",
+        ],
+    },
+    "mechanical/G-4405": {
+        "group": "steel-stability",
+        "slug": "g-4405-en-bracing-force",
+        "featured_case": "G-4405-V1",
+        "guidance": (
+            "Use this for the load that roof or wall bracing has to carry for keeping rafters, beams or columns straight, to Eurocode 3. Give the span of the bracing, the number of members it restrains and the sum of their compression forces (M_Ed/h for a beam). Add the result to the wind load on the bracing."
+        ),
+        "formulas_latex": [
+            r"e_0 = \alpha_m\,\frac{L}{500}",
+            r"\alpha_m = \sqrt{0.5\left(1 + \frac{1}{m}\right)}",
+            r"q_d = \Sigma N_{Ed}\,\frac{8\,(e_0 + \delta_q)}{L^2}",
         ],
     },
 }

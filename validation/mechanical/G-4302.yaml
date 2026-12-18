@@ -1,0 +1,229 @@
+calculation: mechanical/G-4302
+cases:
+- id: G-4302-V1
+  title: Moment frame story, 8 mm drift under 600 kN
+  kind: hand_calculation
+  source: R_M = 1 - 0.15 x 12,000/20,000 = 0.91. P_e,story = 0.91 x 600 x 4000/8 = 273,000 kN. B2 = 1/(1 - 20,000/273,000)
+    = 1.0791.
+  inputs:
+    story_drift:
+      value: 8
+      unit: mm
+    moment_frame_load:
+      value: 12000
+      unit: kN
+    design_basis: LRFD
+    story_load:
+      value: 20000
+      unit: kN
+    story_shear:
+      value: 600
+      unit: kN
+    story_height:
+      value: 4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      rm:
+        value: 0.91
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.0732601
+        unit: '1'
+        rel_tol: 1.0e-05
+      b2:
+        value: 1.0791
+        unit: '1'
+        rel_tol: 0.001
+      story_buckling_strength:
+        value: 273000
+        unit: kN
+        rel_tol: 1.0e-06
+- id: G-4302-V2
+  title: Braced frame
+  kind: hand_calculation
+  source: 'R_M = 1: P_e,story = 600 x 4000/8 = 300,000 kN; B2 = 1/(1 - 0.0667) = 1.0714.'
+  inputs:
+    story_drift:
+      value: 8
+      unit: mm
+    design_basis: LRFD
+    story_load:
+      value: 20000
+      unit: kN
+    story_shear:
+      value: 600
+      unit: kN
+    story_height:
+      value: 4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      story_buckling_strength:
+        value: 300000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      rm:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.0666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      b2:
+        value: 1.0714
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4302-V3
+  title: ASD with a sway moment of 200 kN·m
+  kind: hand_calculation
+  source: 1.6 x 20,000/273,000 = 0.1172; B2 = 1.1328; 226.6 kN·m.
+  inputs:
+    story_drift:
+      value: 8
+      unit: mm
+    moment_frame_load:
+      value: 12000
+      unit: kN
+    design_basis: ASD
+    sway_moment:
+      value: 200
+      unit: kN*m
+    story_load:
+      value: 20000
+      unit: kN
+    story_shear:
+      value: 600
+      unit: kN
+    story_height:
+      value: 4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      story_buckling_strength:
+        value: 273000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      rm:
+        value: 0.91
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.117216
+        unit: '1'
+        rel_tol: 1.0e-05
+      b2:
+        value: 1.1328
+        unit: '1'
+        rel_tol: 0.001
+      amplified_moment:
+        value: 226.6
+        unit: kN*m
+        rel_tol: 0.001
+- id: G-4302-V4
+  title: Flexible story, 45 mm drift
+  kind: hand_calculation
+  source: P_e,story = 0.91 x 600 x 4000/45 = 48,533 kN; B2 = 1/(1 - 0.4121) = 1.701, above 1.5.
+  inputs:
+    story_drift:
+      value: 45
+      unit: mm
+    moment_frame_load:
+      value: 12000
+      unit: kN
+    design_basis: LRFD
+    story_load:
+      value: 20000
+      unit: kN
+    story_shear:
+      value: 600
+      unit: kN
+    story_height:
+      value: 4
+      unit: m
+  expect:
+    warnings:
+    - high_second_order_effect
+    results:
+      story_buckling_strength:
+        value: 48533.3
+        unit: kN
+        rel_tol: 1.0e-05
+      rm:
+        value: 0.91
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.412088
+        unit: '1'
+        rel_tol: 1.0e-05
+      b2:
+        value: 1.701
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4302-B1
+  title: All columns in moment frames
+  kind: boundary
+  source: 'R_M = 0.85, its smallest value: P_e,story = 255,000 kN; B2 = 1.0851.'
+  inputs:
+    story_drift:
+      value: 8
+      unit: mm
+    moment_frame_load:
+      value: 20000
+      unit: kN
+    design_basis: LRFD
+    story_load:
+      value: 20000
+      unit: kN
+    story_shear:
+      value: 600
+      unit: kN
+    story_height:
+      value: 4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      story_buckling_strength:
+        value: 255000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.0784314
+        unit: '1'
+        rel_tol: 1.0e-05
+      rm:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-09
+      b2:
+        value: 1.0851
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4302-R1
+  title: Unstable story
+  kind: reject
+  inputs:
+    story_drift:
+      value: 150
+      unit: mm
+    moment_frame_load:
+      value: 12000
+      unit: kN
+    design_basis: LRFD
+    story_load:
+      value: 20000
+      unit: kN
+    story_shear:
+      value: 600
+      unit: kN
+    story_height:
+      value: 4
+      unit: m
+  expect_error: out_of_scope
