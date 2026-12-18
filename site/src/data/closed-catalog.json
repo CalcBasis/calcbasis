@@ -1857,7 +1857,7 @@
           "description": "y of the centroid of the bolt group.",
           "unit": "mm",
           "symbol": "y_c",
-          "symbol_latex": "y_{c}"
+          "symbol_latex": "y_c"
         },
         {
           "name": "polar_second_moment",
@@ -2403,7 +2403,7 @@
             "reason": "room temperature, the usual assembly condition.",
             "unit": "degC"
           },
-          "symbol_latex": "T_{0}"
+          "symbol_latex": "T_0"
         },
         {
           "name": "assembly_preload",
@@ -3113,7 +3113,7 @@
             "reason": "room temperature, the usual assembly condition.",
             "unit": "degC"
           },
-          "symbol_latex": "T_{0}"
+          "symbol_latex": "T_0"
         },
         {
           "name": "thread_rolling",
@@ -5008,7 +5008,7 @@
           "description": "y of the centroid of the bolt group.",
           "unit": "mm",
           "symbol": "y_c",
-          "symbol_latex": "y_{c}"
+          "symbol_latex": "y_c"
         },
         {
           "name": "polar_second_moment",
@@ -8156,7 +8156,7 @@
           "description": "Total flange moment, operating M_o.",
           "unit": "N*m",
           "symbol": "M_o",
-          "symbol_latex": "M_{o}"
+          "symbol_latex": "M_o"
         },
         {
           "name": "moment_seating",
@@ -11010,7 +11010,7 @@
           "description": "v_sl + v_sg.",
           "unit": "m/s",
           "symbol": "v_m",
-          "symbol_latex": "v_{m}"
+          "symbol_latex": "v_m"
         },
         {
           "name": "slip_density",
@@ -14078,7 +14078,7 @@
             "hard_min_exclusive": true,
             "unit": "kg/m**3"
           },
-          "symbol_latex": "\\rho_{m}"
+          "symbol_latex": "\\rho_m"
         },
         {
           "name": "fill_density",
@@ -14218,7 +14218,7 @@
             "reason": "roller friction above ground neglected",
             "unit": "kN"
           },
-          "symbol_latex": "T_{0}"
+          "symbol_latex": "T_0"
         },
         {
           "name": "elastic_modulus",
@@ -15487,6 +15487,809 @@
       ]
     },
     {
+      "id": "mechanical/V-1208-fracture",
+      "name": "Minimum allowable temperature of a vessel component against brittle fracture (GB/T 150.3 annex F)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Minimum allowable temperature of a pressure vessel component of carbon or low-alloy steel plate by grade, heat treatment condition and governing thickness, and its reduction for a low stress ratio, to GB/T 150.3-2024 annex F.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "material",
+          "description": "Steel grade of table F.2. Pipe and forgings take the plate grade of matching chemistry and delivery condition.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "Q245R",
+            "Q345R",
+            "Q370R",
+            "Q420R",
+            "16MnDR",
+            "07MnMoVR",
+            "07MnNiVDR",
+            "07MnNiMoDR"
+          ]
+        },
+        {
+          "name": "condition",
+          "description": "Condition of the component: as_welded (no post-weld heat treatment), local_pwht (local or site heat treatment) or furnace_pwht (heat treated as a whole in a furnace; also for parts without welds). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "as_welded",
+            "local_pwht",
+            "furnace_pwht"
+          ]
+        },
+        {
+          "name": "governing_thickness",
+          "description": "Governing thickness of the component from table F.1 of the annex.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_g"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Standard room-temperature yield strength of the material; needed for the adjustment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_eL",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{\\mathrm{eL}}"
+        },
+        {
+          "name": "design_thickness",
+          "description": "Thickness form: design thickness of a component under general membrane stress, at the temperature considered.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{d}"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Thickness form: weld joint efficiency.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "nominal_thickness",
+          "description": "Thickness form: nominal thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{n}"
+        },
+        {
+          "name": "thickness_allowance",
+          "description": "Thickness form: negative tolerance plus corrosion allowance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "membrane_stress",
+          "description": "Stress form: general primary membrane stress at the temperature considered.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_m^P",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_m^P"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Stress form: allowable stress of the material at the minimum allowable temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "design_pressure",
+          "description": "Pressure form (flat covers, tubesheets, flanges): calculation pressure at the temperature considered.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "P_{c}"
+        },
+        {
+          "name": "allowable_working_pressure",
+          "description": "Pressure form: maximum allowable working pressure of the component.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[P_w]",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[P_w]"
+        },
+        {
+          "name": "minimum_design_temperature",
+          "description": "Minimum design temperature of the load case, to compare with the result.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_d",
+          "unit": "degC",
+          "symbol_latex": "T_d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_allowable_temperature",
+          "description": "Minimum allowable temperature of the component.",
+          "unit": "degC",
+          "symbol": "T_MAT",
+          "symbol_latex": "T_{MAT}"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "Stress ratio of the load case.",
+          "unit": "1",
+          "symbol": "R_ts",
+          "symbol_latex": "R_{ts}"
+        },
+        {
+          "name": "temperature_margin",
+          "description": "Minimum design temperature less the result.",
+          "unit": "delta_degC",
+          "symbol": "ΔT_d",
+          "symbol_latex": "\\Delta T_d"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "table_temperature",
+          "description": "Value of table F.2 before any adjustment.",
+          "unit": "degC",
+          "symbol": "T_0",
+          "symbol_latex": "T_0"
+        },
+        {
+          "name": "temperature_reduction",
+          "description": "Reduction read from the figure for that ratio.",
+          "unit": "delta_degC",
+          "symbol": "ΔT",
+          "symbol_latex": "\\Delta T"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "T_0 from table F.2 by grade, condition and δ_g (linear between tabulated thicknesses)",
+          "latex": "T_0 = f(\\text{grade},\\ \\text{condition},\\ \\delta_g) \\quad \\text{(table F.2, linear between tabulated thicknesses)}"
+        },
+        {
+          "text": "R_ts = max[δ_d·φ/(δ_n − C), σ_m^P/[σ]^t];   R_ts = P_c/[P_w] for components without general membrane stress;   R_ts not below 0.27",
+          "latex": "R_{ts} = \\max\\left(\\frac{\\delta_d \\varphi}{\\delta_n - C},\\ \\frac{\\sigma_m^P}{[\\sigma]^t}\\right); \\quad R_{ts} = \\frac{P_c}{[P_w]} \\ \\text{(no general membrane stress)}; \\quad R_{ts} \\ge 0.27"
+        },
+        {
+          "text": "ΔT from figure F.1 (as welded), F.2 (local heat treatment) or F.3 (furnace heat treatment, no welds) for R_ts and R_eL;   ΔT ≤ 50 °C",
+          "latex": "\\Delta T = f(R_{ts},\\ R_{eL}) \\quad \\text{(figure F.1, F.2 or F.3)}; \\quad \\Delta T \\le 50\\ ^\\circ\\text{C}"
+        },
+        {
+          "text": "T_MAT = T_0 − ΔT, not below −100 °C;   with R_ts < 0.27: −70 °C if that is colder",
+          "latex": "T_{MAT} = \\max\\left(T_0 - \\Delta T,\\ -100\\ ^\\circ\\text{C}\\right); \\quad R_{ts} < 0.27:\\ T_{MAT} = \\min\\left(T_{MAT},\\ -70\\ ^\\circ\\text{C}\\right)"
+        }
+      ],
+      "assumptions": [
+        "Plates in the normalized or quenched and tempered delivery condition, as table F.2 requires.",
+        "Between the curves for a yield strength of 245 MPa and 490 MPa the reduction is interpolated linearly."
+      ],
+      "limitations": [
+        "Eight plate grades of table F.2 and their thickness ranges; a thickness without a value in the table is refused.",
+        "One component and one load case per run; the vessel's minimum allowable temperature is the highest of its components'.",
+        "The governing thickness is not worked out here.",
+        "The curves of the figures are digitised and good to about 0.3 °C."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex F (check against low-temperature brittle fracture): clauses F.3 to F.6, table F.2 and figures F.1 to F.3",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: the minimum allowable temperature of a component by steel grade, condition and governing thickness (table F.2, with linear interpolation between its thicknesses as clause F.5 allows), the stress ratio of formulas (F.1) and (F.2) with its lower value of 0.27, the reduction of the temperature with the stress ratio (figures F.1 to F.3, interpolated between the two yield strength curves as clause F.6.2 allows), its cap of 50 °C and the lower limit of -100 °C for the adjusted temperature. The table is held as data and is not reproduced in the output. The three figures give curves only; they were read off a 300 dpi rendering and are good to about 0.3 °C. Our reading: where the stress ratio is below 0.27, clause F.6.5 gives -70 °C as the temperature down to which the base metal needs no impact test; it is applied here as an alternative, so the result is the colder of -70 °C and the adjusted temperature, and a remark is raised when it governs. A thickness for which the table shows no value, or outside the thickness range the table gives for the grade, is refused. The governing thickness of table F.1 is an input; that table is a set of sketches and is not reproduced. No published worked example was found; the verification cases are separate arithmetic on the same data."
+        }
+      ],
+      "related": [
+        "mechanical/V-1208",
+        "mechanical/V-1110"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 21,
+        "by_kind": {
+          "boundary": 6,
+          "hand_calculation": 8,
+          "reject": 7
+        }
+      },
+      "keywords": [
+        "minimum allowable temperature",
+        "brittle fracture",
+        "low temperature",
+        "impact test exemption",
+        "stress ratio reduction",
+        "governing thickness",
+        "GB/T 150.3 annex F",
+        "防脆断校核",
+        "低温脆断",
+        "最低允许使用温度",
+        "控制厚度",
+        "应力比",
+        "免做冲击试验"
+      ],
+      "group": "vessel-basics",
+      "slug": "v-1208-fracture-gb-minimum-allowable-temperature",
+      "guidance": "Use this to check a carbon or low-alloy steel vessel component against low-temperature brittle fracture to GB/T 150.3 annex F: it gives the minimum allowable temperature for the steel grade, heat treatment condition and governing thickness, and lowers it for a load case with a low stress ratio. Run it for each component; the vessel takes the highest result. For the low-stress rule of annex E use the low-temperature low-stress calculation. It is part of the hosted service.",
+      "updated": "2026-12-18T21:31:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "960e860a81f7349f",
+      "featured_case": "V-1208-fracture-V1",
+      "featured_cases": [
+        {
+          "id": "V-1208-fracture-V1",
+          "title": "Q345R as welded at a tabulated thickness, no adjustment",
+          "kind": "hand_calculation",
+          "source": "Table F.2 gives -21 degC. No stress ratio is entered, so that is the result.",
+          "inputs": {
+            "material": "Q345R",
+            "condition": "as_welded",
+            "governing_thickness": {
+              "value": 20,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "table_temperature": {
+                "value": -21.0,
+                "unit": "degC",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-09
+              },
+              "minimum_allowable_temperature": {
+                "value": -21.0,
+                "unit": "degC",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-2112",
+      "name": "Bolted spherical cap head with a flange, head forms 2 and 3 (GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Thickness of the spherical cap and of its flange for a bolted dished cover to GB/T 150.3-2024 clause 7.11: head form 2 (cap welded to a flat ring flange) and head form 3 (one-piece cap with a flanged rim), narrow-face or full-face gasket, round or slotted bolt holes, pressure on the concave or the convex side.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "head_form",
+          "description": "Head form of figure 7-28: form_2 (cap welded onto a flat ring flange) or form_3 (cap and flanged rim in one piece). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "form_2",
+            "form_3"
+          ]
+        },
+        {
+          "name": "flange_face",
+          "description": "Gasket arrangement: narrow (gasket inside the bolt circle) or full_face. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "narrow",
+            "full_face"
+          ]
+        },
+        {
+          "name": "bolt_holes",
+          "description": "Head form 3: round bolt holes or slotted ones open to the rim.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "round",
+            "slotted"
+          ]
+        },
+        {
+          "name": "pressure_side",
+          "description": "Side of the cap under pressure: internal (concave side) or external (convex side). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "internal",
+            "external"
+          ]
+        },
+        {
+          "name": "design_pressure",
+          "description": "Calculation pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "crown_radius",
+          "description": "Inside radius of the spherical cap.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "R_{i}"
+        },
+        {
+          "name": "flange_inside_diameter",
+          "description": "Inside diameter of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{i}"
+        },
+        {
+          "name": "flange_outside_diameter",
+          "description": "Outside diameter of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{o}"
+        },
+        {
+          "name": "bolt_circle_diameter",
+          "description": "Bolt circle diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "head_allowable_stress",
+          "description": "Allowable stress of the head material at design temperature; needed for pressure on the concave side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "flange_allowable_design",
+          "description": "Allowable stress of the flange material at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_f^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_f^t"
+        },
+        {
+          "name": "flange_allowable_ambient",
+          "description": "Narrow face: allowable stress of the flange material at ambient temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_f"
+        },
+        {
+          "name": "moment_operating",
+          "description": "Narrow face: flange moment in operation from the chapter 9 flange calculation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_p",
+          "unit": "N*mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*mm"
+          },
+          "symbol_latex": "M_{p}"
+        },
+        {
+          "name": "moment_bolt_up",
+          "description": "Narrow face: flange moment at bolt-up from the chapter 9 flange calculation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_a",
+          "unit": "N*mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*mm"
+          },
+          "symbol_latex": "M_{a}"
+        },
+        {
+          "name": "head_thickness",
+          "description": "Effective thickness of the cap, to compare with the required one and, for form 3, as the least flange thickness; leave out to skip.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_eh",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{eh}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Effective thickness of the flange to compare with the required one; leave out to get the required thickness only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_ef",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{ef}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "head_required_thickness",
+          "description": "Calculated thickness of the cap, concave side under pressure.",
+          "unit": "mm",
+          "symbol": "δ_h",
+          "symbol_latex": "\\delta_h"
+        },
+        {
+          "name": "head_thickness_ratio",
+          "description": "Required cap thickness over the thickness entered.",
+          "unit": "1",
+          "symbol": "η_h",
+          "symbol_latex": "\\eta_h"
+        },
+        {
+          "name": "flange_required_thickness",
+          "description": "Required thickness of the flange.",
+          "unit": "mm",
+          "symbol": "δ_f",
+          "symbol_latex": "\\delta_{f}"
+        },
+        {
+          "name": "flange_thickness_ratio",
+          "description": "Required flange thickness over the thickness entered.",
+          "unit": "1",
+          "symbol": "η_f",
+          "symbol_latex": "\\eta_f"
+        },
+        {
+          "name": "flange_thickness_operating",
+          "description": "Form 3, narrow face: flange thickness for operation.",
+          "unit": "mm",
+          "symbol": "δ_fp",
+          "symbol_latex": "\\delta_{fp}"
+        },
+        {
+          "name": "flange_thickness_bolt_up",
+          "description": "Form 3, narrow face: flange thickness for bolt-up.",
+          "unit": "mm",
+          "symbol": "δ_fa",
+          "symbol_latex": "\\delta_{fa}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "design_moment",
+          "description": "Form 2, narrow face: flange design moment.",
+          "unit": "N*mm",
+          "symbol": "M_o",
+          "symbol_latex": "M_o"
+        },
+        {
+          "name": "pressure_term",
+          "description": "Form 3: the term Q of the flange formulas.",
+          "unit": "mm",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "flange_calculated_thickness",
+          "description": "Form 3: flange thickness before the head-thickness minimum.",
+          "unit": "mm",
+          "symbol": "δ_fc",
+          "symbol_latex": "\\delta_{fc}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ_h = 5·p_c·R_i/(6·[σ]^t)",
+          "latex": "\\delta_h = \\frac{5 p_c R_i}{6 [\\sigma]^t}"
+        },
+        {
+          "text": "Form 2, narrow face: M_o = max(M_a·[σ]_f^t/[σ]_f, M_p);   δ_f = √[M_o/([σ]_f^t·D_i)·(D_o + D_i)/(D_o − D_i)]",
+          "latex": "M_o = \\max\\left(M_a \\frac{[\\sigma]_f^t}{[\\sigma]_f},\\ M_p\\right); \\quad \\delta_f = \\sqrt{\\frac{M_o}{[\\sigma]_f^t D_i} \\cdot \\frac{D_o + D_i}{D_o - D_i}} \\quad \\text{(form 2, narrow face)}"
+        },
+        {
+          "text": "Form 2, full face: δ_f = 0.6·√{p_c/[σ]_f^t·[D_i·(D_o + D_i)·(D_b − D_i)/(D_o − D_i)]}",
+          "latex": "\\delta_f = 0.6 \\sqrt{\\frac{p_c}{[\\sigma]_f^t} \\cdot \\frac{D_i (D_o + D_i)(D_b - D_i)}{D_o - D_i}} \\quad \\text{(form 2, full face)}"
+        },
+        {
+          "text": "Form 3: k = 7·D_b − 5·D_i (round holes) or 3·D_b − D_i (slotted holes);   Q = p_c·R_i/(4·[σ]_f^t)·(D_b + D_i)/k",
+          "latex": "k = 7 D_b - 5 D_i \\ \\text{(round holes)},\\ 3 D_b - D_i \\ \\text{(slotted holes)}; \\quad Q = \\frac{p_c R_i}{4 [\\sigma]_f^t} \\cdot \\frac{D_b + D_i}{k} \\quad \\text{(form 3)}"
+        },
+        {
+          "text": "Form 3, narrow face: δ_fp = Q + √[1.875·M_p·(D_b + D_i)/([σ]_f^t·D_i·k)];   δ_fa = √[1.875·M_a·(D_b + D_i)/([σ]_f·D_i·k)];   δ_f = max(δ_fp, δ_fa)",
+          "latex": "\\delta_{fp} = Q + \\sqrt{\\frac{1.875 M_p (D_b + D_i)}{[\\sigma]_f^t D_i k}}; \\quad \\delta_{fa} = \\sqrt{\\frac{1.875 M_a (D_b + D_i)}{[\\sigma]_f D_i k}}; \\quad \\delta_f = \\max(\\delta_{fp}, \\delta_{fa}) \\quad \\text{(form 3, narrow face)}"
+        },
+        {
+          "text": "Form 3, full face: δ_f = Q + √[Q² + 3·D_i·Q·(D_b − D_i)/R_i]",
+          "latex": "\\delta_f = Q + \\sqrt{Q^2 + \\frac{3 D_i Q (D_b - D_i)}{R_i}} \\quad \\text{(form 3, full face)}"
+        },
+        {
+          "text": "Form 3: δ_f not below the head thickness",
+          "latex": "\\delta_f \\ge \\delta_{eh} \\quad \\text{(form 3)}"
+        }
+      ],
+      "assumptions": [
+        "The flange moments at bolt-up and in operation come from a flange calculation to chapter 9 for the same pressure case.",
+        "For form 3 the flange is not thinner than the head: the head thickness entered or, without one, the calculated head thickness."
+      ],
+      "limitations": [
+        "Head forms 2 and 3 of figure 7-28 only. Form 1 is an ordinary dished head on a chapter 9 flange; form 4, the ring flange welded to the edge of the cap, is the floating head cover calculation.",
+        "With pressure on the convex side the cap itself is an external pressure check of a spherical shell and is not done here.",
+        "Gasket and bolt loads, the knuckle and weld details of figure 7-28 are not checked here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 7.11 (dished heads with a flange), with clause 9.5.3 for the flange design moment",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: clauses 7.11.3.3 and 7.11.3.4 with formulas (7-50) to (7-57) for head forms 2 and 3 of figure 7-28, clause 7.11.4 for pressure on the convex side, and formula (9-15) for the flange design moment. The standard's text is not reproduced here. Our reading: the rule that the flange is not thinner than the head is applied to form 3, under which the standard states it; for pressure on the convex side the same flange formulas are used with the moments of chapter 9 for that case, as clause 7.11.4 directs, and the head itself is left to the external pressure rules of clause 6.4. The flange moments at bolt-up and in operation are inputs from a chapter 9 flange calculation. Not covered here: head form 1 (an ordinary dished head on a chapter 9 flange) and head form 4, the ring flange welded to the cap edge, which is table 7-12 and is the same calculation as the floating head cover of GB/T 151 (V-8309). The formulas have the form of ASME VIII-1 appendix 1-6, which was not read for this calculation. No published worked example to this clause was found; the verification cases are separate arithmetic."
+        }
+      ],
+      "related": [
+        "mechanical/V-8309",
+        "mechanical/V-5001",
+        "mechanical/V-2313"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 21,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 12,
+          "reject": 8
+        }
+      },
+      "keywords": [
+        "spherical cap head with flange",
+        "bolted dished cover",
+        "flanged spherical head",
+        "dished cover flange thickness",
+        "spherically dished cover",
+        "GB/T 150.3 7.11",
+        "带法兰凸形封头",
+        "带法兰球冠形封头",
+        "球冠形盖",
+        "带法兰无折边球面封头",
+        "封头法兰厚度"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2112-gb-flanged-cap-head",
+      "guidance": "Use this for a bolted dished cover to GB/T 150.3 clause 7.11 whose spherical cap is welded onto a flat ring flange (form 2) or made in one piece with a flanged rim (form 3): it gives the cap thickness and the flange thickness for a narrow-face or full-face gasket. Take the flange moments from the flange calculation. For a ring flange welded to the edge of the cap (form 4) use the floating head cover calculation. It is part of the hosted service.",
+      "updated": "2026-12-18T20:53:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "e29725d4baef0546",
+      "featured_case": "V-2112-V1",
+      "featured_cases": [
+        {
+          "id": "V-2112-V1",
+          "title": "Form 2, narrow face, 800 mm flange at 1.0 MPa, bolt-up governs",
+          "kind": "hand_calculation",
+          "source": "delta_h = 5 x 1.0 x 800/(6 x 150) = 4.4444 mm. M_o = max(4.5e7 x 140/150, 3.5e7) = 4.2e+07 N mm; delta_f = sqrt[M_o/(140 x 800) x 1760/160] = 64.2262 mm.",
+          "inputs": {
+            "head_form": "form_2",
+            "flange_face": "narrow",
+            "pressure_side": "internal",
+            "design_pressure": {
+              "value": 1.0,
+              "unit": "MPa"
+            },
+            "crown_radius": {
+              "value": 800,
+              "unit": "mm"
+            },
+            "flange_inside_diameter": {
+              "value": 800,
+              "unit": "mm"
+            },
+            "flange_outside_diameter": {
+              "value": 960,
+              "unit": "mm"
+            },
+            "bolt_circle_diameter": {
+              "value": 910,
+              "unit": "mm"
+            },
+            "head_allowable_stress": {
+              "value": 150,
+              "unit": "MPa"
+            },
+            "flange_allowable_design": {
+              "value": 140,
+              "unit": "MPa"
+            },
+            "flange_allowable_ambient": {
+              "value": 150,
+              "unit": "MPa"
+            },
+            "moment_operating": {
+              "value": 35000000,
+              "unit": "N*mm"
+            },
+            "moment_bolt_up": {
+              "value": 45000000,
+              "unit": "N*mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "head_required_thickness": {
+                "value": 4.44444444,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "design_moment": {
+                "value": 42000000.0,
+                "unit": "N*mm",
+                "rel_tol": 1e-07
+              },
+              "flange_required_thickness": {
+                "value": 64.2261629,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/V-2113",
       "name": "Thinning of formed heads and blank thickness (GB/T 25198)",
       "version": "1.0.0",
@@ -15546,7 +16349,7 @@
             "hard_max": 200.0,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{s}"
+          "symbol_latex": "\\delta_s"
         },
         {
           "name": "required_formed_thickness",
@@ -16041,7 +16844,7 @@
           "description": "Moment on the cover with the shell left out.",
           "unit": "N*mm",
           "symbol": "M_o",
-          "symbol_latex": "M_{o}"
+          "symbol_latex": "M_o"
         },
         {
           "name": "edge_moment",
@@ -16391,6 +17194,423 @@
                 "value": 53.03974147,
                 "unit": "MPa",
                 "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-2313",
+      "name": "Circular flat cover with radial stiffening ribs (GB/T 150.3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Thickness of a circular flat cover stiffened by six or more radial ribs and a central ring, and the section modulus the rib needs together with the cover, to GB/T 150.3-2024 clause 7.9.5.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Calculation pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "cover_diameter",
+          "description": "Calculation diameter of the cover.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{c}"
+        },
+        {
+          "name": "rib_count",
+          "description": "Number of radial ribs, evenly spaced; at least 6. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "ring_diameter",
+          "description": "Diameter of the cover panel inside the central stiffening ring (d_2 of figure 7-25).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{2}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "Allowable stress of the cover material at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "joint_efficiency",
+          "description": "Weld joint efficiency of the cover; 1 for a cover without a butt weld. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "cover_thickness",
+          "description": "Effective thickness of the cover, to compare with the required one and to build the rib section; leave out to get the required thickness only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{e}"
+        },
+        {
+          "name": "rib_height",
+          "description": "Rib check: height of the rectangular rib above the cover.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "rib_thickness",
+          "description": "Rib check: thickness of the rectangular rib.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "effective_width",
+          "description": "Rib check: width of cover acting with one rib, the smallest spacing of adjacent ribs (L_3 of figure 7-25).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{3}"
+        },
+        {
+          "name": "rib_allowable_stress",
+          "description": "Rib check: allowable stress of the rib material at design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_r^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_r^t"
+        },
+        {
+          "name": "ring_section_modulus",
+          "description": "Section modulus of the central stiffening ring, to compare with that of the rib section; leave out to skip the comparison.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_ring",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{ring}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Required thickness of the cover, not below 6 mm.",
+          "unit": "mm",
+          "symbol": "δ_p",
+          "symbol_latex": "\\delta_p"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "Required thickness over the thickness entered.",
+          "unit": "1",
+          "symbol": "η_δ",
+          "symbol_latex": "\\eta_\\delta"
+        },
+        {
+          "name": "required_section_modulus",
+          "description": "Section modulus the rib needs together with the cover.",
+          "unit": "mm**3",
+          "symbol": "W_req",
+          "symbol_latex": "W_{req}"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Smaller section modulus of the rib with its strip of cover.",
+          "unit": "mm**3",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "modulus_ratio",
+          "description": "Required section modulus over the one provided.",
+          "unit": "1",
+          "symbol": "η_W",
+          "symbol_latex": "\\eta_W"
+        },
+        {
+          "name": "ring_modulus_ratio",
+          "description": "Rib section modulus over that of the central ring.",
+          "unit": "1",
+          "symbol": "η_ring",
+          "symbol_latex": "\\eta_{ring}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "equivalent_diameter",
+          "description": "Equivalent diameter, the larger of d_1 and d_2.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "inscribed_diameter",
+          "description": "Circle between two adjacent ribs and the rim.",
+          "unit": "mm",
+          "symbol": "d_1",
+          "symbol_latex": "d_{1}"
+        },
+        {
+          "name": "calculated_thickness",
+          "description": "Thickness by the formula before the 6 mm minimum.",
+          "unit": "mm",
+          "symbol": "δ_c",
+          "symbol_latex": "\\delta_c"
+        },
+        {
+          "name": "section_inertia",
+          "description": "Second moment of area of the rib with its strip of cover.",
+          "unit": "mm**4",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "centroid_height",
+          "description": "Centroid of that section from the outer face of the cover.",
+          "unit": "mm",
+          "symbol": "y_c",
+          "symbol_latex": "y_c"
+        },
+        {
+          "name": "section_area",
+          "description": "Area of that section.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "rib_aspect",
+          "description": "Rib height over thickness.",
+          "unit": "1",
+          "symbol": "h/b",
+          "symbol_latex": "h/b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "d_1 = sin(180°/n)/[1 + sin(180°/n)]·D_c;   d = max(d_1, d_2);   δ_p = 0.55·d·√(p_c/([σ]^t·φ)) ≥ 6 mm",
+          "latex": "d_1 = \\frac{\\sin(180^\\circ/n)}{1 + \\sin(180^\\circ/n)} D_c; \\quad d = \\max(d_1, d_2); \\quad \\delta_p = 0.55\\, d \\sqrt{\\frac{p_c}{[\\sigma]^t \\varphi}} \\ge 6\\ \\text{mm}"
+        },
+        {
+          "text": "W_req = 0.08·p_c·D_c³/(n·[σ]_r^t)",
+          "latex": "W_{req} = \\frac{0.08\\, p_c D_c^3}{n [\\sigma]_r^t}"
+        },
+        {
+          "text": "A = L_3·δ_e + b·h;   y_c = [L_3·δ_e²/2 + b·h·(δ_e + h/2)]/A;   I = L_3·δ_e³/12 + L_3·δ_e·(y_c − δ_e/2)² + b·h³/12 + b·h·(δ_e + h/2 − y_c)²;   W = I/max(y_c, δ_e + h − y_c) ≥ W_req",
+          "latex": "A = L_3 \\delta_e + b h; \\quad y_c = \\frac{L_3 \\delta_e^2/2 + b h (\\delta_e + h/2)}{A}; \\quad I = \\frac{L_3 \\delta_e^3}{12} + L_3 \\delta_e \\left(y_c - \\frac{\\delta_e}{2}\\right)^2 + \\frac{b h^3}{12} + b h \\left(\\delta_e + \\frac{h}{2} - y_c\\right)^2; \\quad W = \\frac{I}{\\max(y_c,\\ \\delta_e + h - y_c)} \\ge W_{req}"
+        },
+        {
+          "text": "W_ring ≥ W",
+          "latex": "W_{ring} \\ge W"
+        }
+      ],
+      "assumptions": [
+        "Ribs are radial, evenly spaced and welded to the cover on both sides, so that rib and cover bend as one section.",
+        "The rib section is a T: the rectangular rib on a strip of cover as wide as the smallest spacing of adjacent ribs; the smaller of its two section moduli is used."
+      ],
+      "limitations": [
+        "Circular covers with at least six ribs and a central stiffening ring; rectangular ribs only for the section check.",
+        "The clause expects the panel inside the ring and the panel between ribs to be of similar size.",
+        "Welds, bolting, the gasket and openings in the cover are not checked here.",
+        "Internal pressure only."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 7.9.5 (stiffened circular flat covers)",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: clause 7.9.5 with formulas (7-43) to (7-45) and figure 7-25, for a cover with at least six radial ribs and a central stiffening ring. The standard's text is not reproduced here. Three points are our reading. The section modulus of the rib with the cover is worked out here for a T-section made of the rectangular rib and a strip of the cover as wide as the smallest spacing of adjacent ribs, and the smaller of its two moduli (the one at the free edge of the rib) is compared with the requirement; the standard names the combined section and the strip width but not which fibre. The cover thickness in that section is the thickness entered. The modulus of the central ring is compared with that same combined modulus. The verification cases are separate arithmetic on the formulas; no published worked example was found to compare with. Welds between ribs and cover, the bolting and the gasket are not covered."
+        }
+      ],
+      "related": [
+        "mechanical/V-2305"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 19,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 11,
+          "reject": 6
+        }
+      },
+      "keywords": [
+        "stiffened flat cover",
+        "ribbed flat head",
+        "radial stiffening ribs",
+        "reinforced flat cover",
+        "rib section modulus",
+        "GB/T 150.3 7.9.5",
+        "加筋平盖",
+        "加筋圆形平盖",
+        "加强筋平盖",
+        "筋板抗弯模量",
+        "带筋平盖厚度"
+      ],
+      "group": "vessel-shells",
+      "slug": "v-2313-gb-stiffened-flat-cover",
+      "guidance": "Use this for a circular flat cover stiffened by six or more radial ribs and a central ring to GB/T 150.3: it gives the cover thickness from the largest unstiffened panel and, when the rib size is entered, checks the section modulus of the rib acting with the cover. For a plain flat cover use the ordinary flat cover calculation. It is part of the hosted service.",
+      "updated": "2026-12-18T20:37:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ef3137de7b896f20",
+      "featured_case": "V-2313-V1",
+      "featured_cases": [
+        {
+          "id": "V-2313-V1",
+          "title": "Cover of 1200 mm with 8 ribs at 0.6 MPa, thickness only",
+          "kind": "hand_calculation",
+          "source": "sin(180/8) = 0.382683; d_1 = s/(1 + s) x 1200 = 332.122 mm, above d_2 = 300 mm, so d = d_1; delta_p = 0.55 d sqrt(0.6/137) = 12.0886 mm.",
+          "inputs": {
+            "design_pressure": {
+              "value": 0.6,
+              "unit": "MPa"
+            },
+            "cover_diameter": {
+              "value": 1200,
+              "unit": "mm"
+            },
+            "rib_count": 8,
+            "ring_diameter": {
+              "value": 300,
+              "unit": "mm"
+            },
+            "allowable_stress": {
+              "value": 137,
+              "unit": "MPa"
+            },
+            "joint_efficiency": 1.0
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "inscribed_diameter": {
+                "value": 332.122385,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "equivalent_diameter": {
+                "value": 332.122385,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "calculated_thickness": {
+                "value": 12.0886048,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "required_thickness": {
+                "value": 12.0886048,
+                "unit": "mm",
+                "rel_tol": 1e-07
               }
             }
           }
@@ -19414,7 +20634,7 @@
           "description": "Shear stress of the cover's section.",
           "unit": "MPa",
           "symbol": "τ_a",
-          "symbol_latex": "\\tau_{a}"
+          "symbol_latex": "\\tau_a"
         }
       ],
       "formulas": [
@@ -21050,7 +22270,7 @@
           "description": "Four-segment ring: shear stress.",
           "unit": "MPa",
           "symbol": "τ_a",
-          "symbol_latex": "\\tau_{a}"
+          "symbol_latex": "\\tau_a"
         },
         {
           "name": "cover_bending_stress",
@@ -23817,7 +25037,7 @@
           "description": "Flange design moment.",
           "unit": "N*mm",
           "symbol": "M_o",
-          "symbol_latex": "M_{o}"
+          "symbol_latex": "M_o"
         }
       ],
       "intermediates": [
@@ -24975,7 +26195,7 @@
           "description": "Flange design moment.",
           "unit": "N*mm",
           "symbol": "M_o",
-          "symbol_latex": "M_{o}"
+          "symbol_latex": "M_o"
         }
       ],
       "intermediates": [
@@ -25510,6 +26730,425 @@
       ]
     },
     {
+      "id": "mechanical/V-6307",
+      "name": "Vortex-induced cross-wind amplitude of a vertical vessel or stack (EN 1991-1-4 annex E)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Largest cross-wind displacement of a cantilevered circular cylinder at vortex resonance, with the critical velocity, Scruton number, lateral force coefficient, correlation length and the inertia force per unit length, to EN 1991-1-4 annex E, approach 1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Outside diameter where the vortices are shed, in the top part; insulation included.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "height",
+          "description": "Height of the cantilever above its fixed base.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ℓ",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "\\ell"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "Natural frequency of the first cross-wind bending mode.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "equivalent_mass",
+          "description": "Equivalent mass per unit length of the mode; for a cantilever, the mean over the top third (annex F.4 of the standard).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_e",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "m_e"
+        },
+        {
+          "name": "log_decrement",
+          "description": "Structural damping as logarithmic decrement (annex F.5 of the standard). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\delta_s"
+        },
+        {
+          "name": "mean_wind_velocity",
+          "description": "Characteristic 10 minute mean wind velocity at the centre of the correlation length, near the top.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_m",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_m"
+        },
+        {
+          "name": "air_density",
+          "description": "Air density under vortex shedding conditions; 1.25 kg/m³ is the value the standard recommends.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value of EN 1991-1-4 clause E.1.3.3.",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Vibrating mass per unit length at the point where the inertia force is wanted; leave out to skip that result.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m(s)",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "\\mathrm{m(s)}"
+        },
+        {
+          "name": "mode_shape_ordinate",
+          "description": "Mode shape at that point, 1 at the tip.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Φ(s)",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "The tip, where the mode shape is 1.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\Phi(s)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_displacement",
+          "description": "Largest cross-wind displacement at the tip.",
+          "unit": "mm",
+          "symbol": "y_F,max",
+          "symbol_latex": "y_{F,max}"
+        },
+        {
+          "name": "displacement_ratio",
+          "description": "Displacement over diameter.",
+          "unit": "1",
+          "symbol": "y_F,max/b",
+          "symbol_latex": "y_{F,max}/b"
+        },
+        {
+          "name": "critical_velocity",
+          "description": "Critical wind velocity of the mode.",
+          "unit": "m/s",
+          "symbol": "v_crit",
+          "symbol_latex": "v_{crit}"
+        },
+        {
+          "name": "velocity_ratio",
+          "description": "Critical over mean wind velocity.",
+          "unit": "1",
+          "symbol": "v_crit/v_m",
+          "symbol_latex": "v_{crit}/v_m"
+        },
+        {
+          "name": "scruton_number",
+          "description": "Scruton number.",
+          "unit": "1",
+          "symbol": "Sc",
+          "symbol_latex": "\\mathrm{Sc}"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number at the critical velocity.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "\\mathrm{Re}"
+        },
+        {
+          "name": "lateral_force_coefficient",
+          "description": "Lateral force coefficient.",
+          "unit": "1",
+          "symbol": "c_lat",
+          "symbol_latex": "c_{lat}"
+        },
+        {
+          "name": "correlation_length_factor",
+          "description": "Effective correlation length factor.",
+          "unit": "1",
+          "symbol": "K_w",
+          "symbol_latex": "K_w"
+        },
+        {
+          "name": "correlation_length",
+          "description": "Correlation length at the top.",
+          "unit": "m",
+          "symbol": "L_j",
+          "symbol_latex": "L_j"
+        },
+        {
+          "name": "inertia_force_per_length",
+          "description": "Inertia force per unit length at the point entered, across the wind.",
+          "unit": "N/m",
+          "symbol": "F_w(s)",
+          "symbol_latex": "F_w(s)"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "basic_lateral_coefficient",
+          "description": "Basic value from figure E.2.",
+          "unit": "1",
+          "symbol": "c_lat,0",
+          "symbol_latex": "c_{lat,0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v_crit = b·n/St,   St = 0.18;   Re = b·v_crit/ν;   Sc = 2·δ_s·m_e/(ρ·b²)",
+          "latex": "v_{crit} = \\frac{b\\, n}{St},\\ St = 0.18; \\quad Re = \\frac{b\\, v_{crit}}{\\nu}; \\quad Sc = \\frac{2 \\delta_s m_e}{\\rho b^2}"
+        },
+        {
+          "text": "c_lat = c_lat,0 (v_crit/v_m ≤ 0.83);   (3 − 2.4·v_crit/v_m)·c_lat,0 (to 1.25);   0 (v_crit/v_m ≥ 1.25)",
+          "latex": "c_{lat} = c_{lat,0}\\ \\left(\\frac{v_{crit}}{v_m} \\le 0.83\\right); \\quad \\left(3 - 2.4 \\frac{v_{crit}}{v_m}\\right) c_{lat,0}\\ \\left(0.83 \\text{ to } 1.25\\right); \\quad 0\\ \\left(\\frac{v_{crit}}{v_m} \\ge 1.25\\right)"
+        },
+        {
+          "text": "L_j/b = 6 (y/b < 0.1);   4.8 + 12·y/b (0.1 to 0.6);   12 (y/b > 0.6);   λ = ℓ/b",
+          "latex": "\\frac{L_j}{b} = 6\\ \\left(\\frac{y}{b} < 0.1\\right); \\quad 4.8 + 12 \\frac{y}{b}\\ (0.1 \\text{ to } 0.6); \\quad 12\\ \\left(\\frac{y}{b} > 0.6\\right); \\quad \\lambda = \\frac{\\ell}{b}"
+        },
+        {
+          "text": "K_w = 3·x·(1 − x + x²/3) ≤ 0.6,   x = (L_j/b)/λ;   K = 0.13",
+          "latex": "K_w = 3x\\left(1 - x + \\frac{x^2}{3}\\right) \\le 0.6,\\ x = \\frac{L_j / b}{\\lambda}; \\quad K = 0.13"
+        },
+        {
+          "text": "y_F,max/b = K·K_w·c_lat/(St²·Sc)",
+          "latex": "\\frac{y_{F,max}}{b} = \\frac{1}{St^2} \\cdot \\frac{1}{Sc} \\cdot K\\, K_w\\, c_{lat}"
+        },
+        {
+          "text": "F_w(s) = m(s)·(2π·n)²·Φ(s)·y_F,max",
+          "latex": "F_w(s) = m(s)\\, (2\\pi n)^2\\, \\Phi(s)\\, y_{F,max}"
+        }
+      ],
+      "assumptions": [
+        "A single cantilevered circular cylinder vibrating in its first mode, the vortices shed over the correlation length at the top.",
+        "The mode shape of the standard for a cantilever, with the mode shape factor 0.13."
+      ],
+      "limitations": [
+        "Approach 1 only; approach 2, which the annex prefers for very cold stratified flow, is not included.",
+        "Cylinders in a row or coupled, ovalling of the shell, galloping and the number of load cycles are not covered.",
+        "The natural frequency, equivalent mass and damping are inputs."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures, Part 1-4: Wind actions, annex E (informative): clauses E.1.2 to E.1.5.2 (approach 1), tables E.1 and E.3 to E.5, figure E.2",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "note": "Read from the standard (the BS EN print with corrigendum and amendment A1): the critical wind velocity (E.2) with a Strouhal number of 0.18 for a circular cylinder, the rule that vortex shedding need not be investigated above 1.25 times the mean wind velocity (E.1), the Scruton number (E.4), the Reynolds number at the critical velocity (E.5), the basic lateral force coefficient of figure E.2 (three levels joined by straight lines on a logarithmic scale, with break points at 3·10⁵, 5·10⁵, 5·10⁶ and 10⁷), its reduction with the velocity ratio (table E.3), the correlation length as a function of the amplitude (table E.4), the correlation length factor and the mode shape factor of a cantilever (table E.5), the largest displacement (E.7) and the inertia force per unit length (E.6). The correlation length depends on the amplitude it produces, so the two are solved together. Approach 2 of the annex, cylinders in a row and the number of load cycles are not included. The annex is informative and a National Annex may choose the approach and the values; none was read. No published worked example was found; the verification cases are separate arithmetic."
+        }
+      ],
+      "related": [
+        "mechanical/V-6306",
+        "mechanical/V-6305",
+        "mechanical/V-6303",
+        "mechanical/V-6309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 7,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "vortex shedding amplitude",
+        "cross-wind vibration",
+        "vortex-induced vibration",
+        "Scruton number",
+        "lateral force coefficient",
+        "correlation length",
+        "EN 1991-1-4 annex E",
+        "stack vibration",
+        "涡激共振振幅",
+        "横风向共振",
+        "横风向振幅",
+        "斯克拉顿数",
+        "塔器涡激振动"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6307-en-vortex-shedding-amplitude",
+      "guidance": "Use this when the critical wind speed of a tall vertical vessel, column or stack falls within the wind speeds of the site and you need the size of the vibration: it gives the largest cross-wind displacement at the tip to Eurocode 1 annex E (approach 1), the Scruton number and the inertia force per unit length for the cross-wind bending moment. Get the natural frequency from the period calculation first. It is part of the hosted service.",
+      "updated": "2026-12-18T22:02:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "4b10f738580ef07a",
+      "featured_case": "V-6307-V1",
+      "featured_cases": [
+        {
+          "id": "V-6307-V1",
+          "title": "Steel stack 2 m by 40 m, small amplitude",
+          "kind": "hand_calculation",
+          "source": "v_crit = b n/0.18 = 13.333 m/s, ratio to v_m 0.5333; Re = 1.778e+06, c_lat,0 = 0.2000, c_lat = 0.2000; Sc = 7.2000; lambda = 20. With L_j/b = 6 the ratio is below 0.1, so 6 stands. L_j/b = 6.0000, K_w = 0.6000; y/b = 0.13 K_w c_lat/(0.18^2 Sc) = 0.06687, y = 133.745 mm.",
+          "inputs": {
+            "diameter": {
+              "value": 2000,
+              "unit": "mm"
+            },
+            "height": {
+              "value": 40.0,
+              "unit": "m"
+            },
+            "natural_frequency": {
+              "value": 1.2,
+              "unit": "Hz"
+            },
+            "equivalent_mass": {
+              "value": 600.0,
+              "unit": "kg/m"
+            },
+            "log_decrement": {
+              "value": 0.03,
+              "unit": "1"
+            },
+            "mean_wind_velocity": {
+              "value": 25.0,
+              "unit": "m/s"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "max_displacement": {
+                "value": 133.744856,
+                "unit": "mm",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "displacement_ratio": {
+                "value": 0.066872428,
+                "unit": "1",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "critical_velocity": {
+                "value": 13.3333333,
+                "unit": "m/s",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "velocity_ratio": {
+                "value": 0.533333333,
+                "unit": "1",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "scruton_number": {
+                "value": 7.2,
+                "unit": "1",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "reynolds_number": {
+                "value": 1777777.78,
+                "unit": "1",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "lateral_force_coefficient": {
+                "value": 0.2,
+                "unit": "1",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "basic_lateral_coefficient": {
+                "value": 0.2,
+                "unit": "1",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "correlation_length_factor": {
+                "value": 0.6,
+                "unit": "1",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "correlation_length": {
+                "value": 12.0,
+                "unit": "m",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/V-8105",
       "name": "U-tube heat exchanger tubesheet (GB/T 151)",
       "version": "1.1.0",
@@ -25686,7 +27325,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{t}"
+          "symbol_latex": "\\delta_t"
         },
         {
           "name": "tube_allowable_stress",
@@ -25784,7 +27423,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{s}"
+          "symbol_latex": "\\delta_s"
         },
         {
           "name": "shell_modulus",
@@ -25812,7 +27451,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{h}"
+          "symbol_latex": "\\delta_h"
         },
         {
           "name": "channel_modulus",
@@ -26563,7 +28202,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{t}"
+          "symbol_latex": "\\delta_t"
         },
         {
           "name": "tube_length",
@@ -27242,7 +28881,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{s}"
+          "symbol_latex": "\\delta_s"
         },
         {
           "name": "shell_modulus",
@@ -27299,7 +28938,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{h}"
+          "symbol_latex": "\\delta_h"
         },
         {
           "name": "channel_modulus",
@@ -27393,7 +29032,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "\\delta_{t}"
+          "symbol_latex": "\\delta_t"
         },
         {
           "name": "tube_length",
@@ -27748,7 +29387,7 @@
           "description": "Shear stress at the edge of the tubed region of the governing load case.",
           "unit": "MPa",
           "symbol": "τ_p",
-          "symbol_latex": "\\tau_{p}"
+          "symbol_latex": "\\tau_p"
         },
         {
           "name": "shell_stress_ratio",
@@ -28078,7 +29717,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8106-gb-fixed-tubesheet",
       "guidance": "Use this to check a fixed tubesheet heat exchanger to GB/T 151 at the tubesheet thickness you enter: for each load case of pressure and differential thermal expansion it gives the tubesheet bending and shear stress, the shell axial stress, the tube axial stress against the tensile and buckling limits and the tube-joint load, with or without a shell expansion joint, and reports the governing case of each. The coefficients the standard gives as charts are computed. It is part of the hosted service.",
-      "updated": "2026-12-18T18:51:48+00:00",
+      "updated": "2026-12-18T18:54:27+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -29629,6 +31268,2135 @@
       ]
     },
     {
+      "id": "mechanical/V-8309",
+      "name": "Floating head cover: spherical cap head and floating flange (GB/T 151)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Checks the floating head cover of a floating-head heat exchanger to GB/T 151-2026 clause 8.2: the thickness of the spherical cap head under tube-side pressure, the bolt loads and bolt area, the flange moments at bolt-up, under tube-side pressure and under shell-side pressure with the radial thrust of the head, and the flange thickness each of them needs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tube_design_pressure",
+          "description": "Tube-side calculation pressure, acting on the concave side of the head; 0 if not to be checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{t}"
+        },
+        {
+          "name": "shell_design_pressure",
+          "description": "Shell-side calculation pressure, acting on the convex side of the head; 0 if not to be checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "flange_inside_diameter",
+          "description": "Inside diameter of the floating flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_fi",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{fi}"
+        },
+        {
+          "name": "flange_outside_diameter",
+          "description": "Outside diameter of the floating flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_fo",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{fo}"
+        },
+        {
+          "name": "bolt_circle_diameter",
+          "description": "Bolt circle diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "gasket_reaction_diameter",
+          "description": "Diameter of the gasket load reaction (GB/T 150.3 chapter 9).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{G}"
+        },
+        {
+          "name": "gasket_basic_width",
+          "description": "Basic gasket seating width b0 from GB/T 150.3 table 9-1 for the facing and the contact width. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{0}"
+        },
+        {
+          "name": "gasket_factor",
+          "description": "Gasket factor m (GB/T 150.3 table 9-2 or the gasket maker). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20.0,
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "gasket_seating_stress",
+          "description": "Gasket seating stress y (GB/T 150.3 table 9-2 or the gasket maker). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "y"
+        },
+        {
+          "name": "crown_radius",
+          "description": "Inside radius of the spherical cap head.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "R_{i}"
+        },
+        {
+          "name": "head_thickness",
+          "description": "Effective thickness of the spherical cap head.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{e}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Effective thickness of the floating flange, to be checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{f}"
+        },
+        {
+          "name": "weld_distance",
+          "description": "Distance l from the intersection of the flange bore with the outside of the head to the edge of the flange, without the shell-side corrosion allowance.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "head_allowable_stress",
+          "description": "Allowable stress of the head at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "head_joint_efficiency",
+          "description": "Joint efficiency of the head. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "flange_allowable_ambient",
+          "description": "Allowable stress of the flange at ambient temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_f"
+        },
+        {
+          "name": "flange_allowable_design",
+          "description": "Allowable stress of the flange at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_f^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_f^t"
+        },
+        {
+          "name": "bolt_allowable_ambient",
+          "description": "Allowable stress of the bolts at ambient temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_b"
+        },
+        {
+          "name": "bolt_allowable_design",
+          "description": "Allowable stress of the bolts at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_b^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_b^t"
+        },
+        {
+          "name": "bolt_area",
+          "description": "Total root area of the bolts fitted.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_b",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{b}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flange_thickness_ratio",
+          "description": "Required flange thickness over the thickness entered.",
+          "unit": "1",
+          "symbol": "η_f",
+          "symbol_latex": "\\eta_f"
+        },
+        {
+          "name": "flange_required_thickness",
+          "description": "Flange thickness required: the largest of the bolt-up and pressure cases and twice the head thickness.",
+          "unit": "mm",
+          "symbol": "δ_f,req",
+          "symbol_latex": "\\delta_{f,\\mathrm{req}}"
+        },
+        {
+          "name": "head_thickness_ratio",
+          "description": "Required head thickness over the thickness entered (tube-side pressure).",
+          "unit": "1",
+          "symbol": "η_h",
+          "symbol_latex": "\\eta_h"
+        },
+        {
+          "name": "head_required_thickness",
+          "description": "Head thickness required under tube-side pressure.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "bolt_area_ratio",
+          "description": "Required bolt area over the area fitted.",
+          "unit": "1",
+          "symbol": "η_b",
+          "symbol_latex": "\\eta_b"
+        },
+        {
+          "name": "bolt_area_required",
+          "description": "Required bolt area.",
+          "unit": "mm^2",
+          "symbol": "A_m",
+          "symbol_latex": "A_{m}"
+        },
+        {
+          "name": "flange_thickness_tube_side",
+          "description": "Flange thickness for the tube-side pressure case.",
+          "unit": "mm",
+          "symbol": "δ_fp",
+          "symbol_latex": "\\delta_{fp}"
+        },
+        {
+          "name": "flange_thickness_shell_side",
+          "description": "Flange thickness for the shell-side pressure case.",
+          "unit": "mm",
+          "symbol": "δ_fs",
+          "symbol_latex": "\\delta_{fs}"
+        },
+        {
+          "name": "flange_thickness_bolt_up",
+          "description": "Flange thickness for bolt-up.",
+          "unit": "mm",
+          "symbol": "δ_fa",
+          "symbol_latex": "\\delta_{fa}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "moment_tube_side",
+          "description": "Flange moment under tube-side pressure.",
+          "unit": "N*mm",
+          "symbol": "M_p",
+          "symbol_latex": "M_{p}"
+        },
+        {
+          "name": "moment_shell_side",
+          "description": "Flange moment under shell-side pressure.",
+          "unit": "N*mm",
+          "symbol": "M_ps",
+          "symbol_latex": "M_{ps}"
+        },
+        {
+          "name": "moment_bolt_up",
+          "description": "Flange moment at bolt-up.",
+          "unit": "N*mm",
+          "symbol": "M_a",
+          "symbol_latex": "M_{a}"
+        },
+        {
+          "name": "bolt_load_operating",
+          "description": "Bolt load in operation under tube-side pressure.",
+          "unit": "N",
+          "symbol": "W_p",
+          "symbol_latex": "W_{p}"
+        },
+        {
+          "name": "bolt_load_seating",
+          "description": "Bolt load to seat the gasket.",
+          "unit": "N",
+          "symbol": "W_a",
+          "symbol_latex": "W_{a}"
+        },
+        {
+          "name": "bolt_load_bolt_up",
+          "description": "Bolt load at bolt-up.",
+          "unit": "N",
+          "symbol": "W",
+          "symbol_latex": "W"
+        },
+        {
+          "name": "edge_angle",
+          "description": "Angle between the tangent to the head at its edge and the plane of the flange.",
+          "unit": "deg",
+          "symbol": "β_1",
+          "symbol_latex": "\\beta_1"
+        },
+        {
+          "name": "radial_lever_arm",
+          "description": "Lever arm of the radial force about the centroid of the ring.",
+          "unit": "mm",
+          "symbol": "L_r",
+          "symbol_latex": "L_{r}"
+        },
+        {
+          "name": "effective_gasket_width",
+          "description": "Effective gasket seating width.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "δ = 5·p_t·R_i/(6·[σ]^t·φ);   β_1 = arcsin[0.5·D_fi/(R_i + 0.5·δ_e)]",
+          "latex": "\\delta = \\frac{5 p_t R_i}{6 [\\sigma]^t \\varphi}; \\quad \\beta_1 = \\arcsin \\frac{0.5 D_{fi}}{R_i + 0.5 \\delta_e}"
+        },
+        {
+          "text": "b = b_0 (b_0 ≤ 6.4 mm), 2.53·√b_0 otherwise;   F = π/4·D_G²·p_c;   F_p = 2π·D_G·b·m·p_c;   W_p = F + F_p;   W_a = π·D_G·y·b;   A_m = max(W_p/[σ]_b^t, W_a/[σ]_b);   W = 0.5·(A_m + A_b)·[σ]_b",
+          "latex": "b = b_0 \\ (b_0 \\le 6.4\\ \\text{mm}),\\ 2.53 \\sqrt{b_0}; \\quad F = \\frac{\\pi}{4} D_G^2 p_c; \\quad F_p = 2\\pi D_G b m p_c; \\quad W_p = F + F_p; \\quad W_a = \\pi D_G y b; \\quad A_m = \\max\\left(\\frac{W_p}{[\\sigma]_b^t}, \\frac{W_a}{[\\sigma]_b}\\right); \\quad W = 0.5 (A_m + A_b) [\\sigma]_b"
+        },
+        {
+          "text": "F_D = π/4·D_fi²·p_c;   F_T = F − F_D;   F_r = F_D·cot β_1;   L_D = (D_b − D_fi)/2;   L_G = (D_b − D_G)/2;   L_T = (L_D + L_G)/2;   L_r = δ_f/2 − δ_e/(2·cos β_1) − l",
+          "latex": "F_D = \\frac{\\pi}{4} D_{fi}^2 p_c; \\quad F_T = F - F_D; \\quad F_r = F_D \\cot \\beta_1; \\quad L_D = \\frac{D_b - D_{fi}}{2}; \\quad L_G = \\frac{D_b - D_G}{2}; \\quad L_T = \\frac{L_D + L_G}{2}; \\quad L_r = \\frac{\\delta_f}{2} - \\frac{\\delta_e}{2 \\cos \\beta_1} - l"
+        },
+        {
+          "text": "Tube side (p_c = p_t): M_p = F_D·L_D + F_p·L_G + F_T·L_T − F_r·L_r;   shell side (p_c = p_s): M_ps = F_D·(L_D − L_G) + F_T·(L_T − L_G) − F_r·L_r;   bolt-up: M_a = W·L_G",
+          "latex": "M_p = F_D L_D + F_p L_G + F_T L_T - F_r L_r \\ (p_c = p_t); \\quad M_{ps} = F_D (L_D - L_G) + F_T (L_T - L_G) - F_r L_r \\ (p_c = p_s); \\quad M_a = W L_G"
+        },
+        {
+          "text": "L = p_c·D_fi·√(4·R_i² − D_fi²)/[8·[σ]_f^t·(D_fo − D_fi)];   J = |M|/([σ]_f^t·D_fi)·(D_fo + D_fi)/(D_fo − D_fi);   δ_fp = L + √(J + L²);   δ_fa = √{M_a/([σ]_f·D_fi)·(D_fo + D_fi)/(D_fo − D_fi)}",
+          "latex": "L = \\frac{p_c D_{fi} \\sqrt{4 R_i^2 - D_{fi}^2}}{8 [\\sigma]_f^t (D_{fo} - D_{fi})}; \\quad J = \\frac{|M|}{[\\sigma]_f^t D_{fi}} \\cdot \\frac{D_{fo} + D_{fi}}{D_{fo} - D_{fi}}; \\quad \\delta_{fp} = L + \\sqrt{J + L^2}; \\quad \\delta_{fa} = \\sqrt{\\frac{M_a}{[\\sigma]_f D_{fi}} \\cdot \\frac{D_{fo} + D_{fi}}{D_{fo} - D_{fi}}}"
+        },
+        {
+          "text": "δ_f,req = max(δ_fp, δ_fs, δ_fa, 2·δ_e)",
+          "latex": "\\delta_{f,req} = \\max(\\delta_{fp},\\ \\delta_{fs},\\ \\delta_{fa},\\ 2 \\delta_e)"
+        }
+      ],
+      "assumptions": [
+        "The head is welded into the bore of a ring flange; its membrane force enters the ring as an axial force F_D and a radial force F_r at the weld.",
+        "The flange thickness entered fixes the lever arm of the radial force; change it and run again until the required thickness is met."
+      ],
+      "limitations": [
+        "The head under shell-side pressure needs an external pressure check of a spherical shell to GB/T 150.3, which is not part of this calculation.",
+        "The gasket reaction diameter, basic seating width, m and y are inputs; the gasket tables of GB/T 150.3 are not reproduced.",
+        "Bolt spacing, the hook ring and the structural dimensions of clause 7.9 are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 151-2026, Heat exchangers, clauses 8.2.1 to 8.2.3 (floating head cover: spherical cap head and floating flange) and table 8-5, with GB/T 150.3-2024 chapter 9 for the gasket and bolt loads",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: the head thickness under tube-side pressure (formula 8-8), the bolt loads, forces, lever arms, moments and the flange thickness of table 8-5, and the shell-side (external) moment of clause 8.2.3.2. The standard's text and tables are not reproduced here. Our reading: the lever arm L_r of the radial force keeps its sign, so the term F_r·L_r adds when the head meets the ring beyond the ring's centroid, which is how we read the clause's remark on the sign under shell-side pressure; the magnitude of the resulting moment is used; the bolts are sized from the tube-side case and gasket seating, and under shell-side pressure alone from gasket seating; the gasket reaction diameter and the basic seating width are inputs. Not covered here: the head under shell-side pressure (an external pressure check of a spherical shell to GB/T 150.3), the crown radius recommended by table 8-4, the hook ring (V-8310) and the structural dimensions of clause 7.9. The flange formula has the same form as the dished cover with a ring flange of ASME VIII-1 appendix 1-6, which was not read for this calculation. No published worked example to this clause was found; the verification cases are separate arithmetic."
+        }
+      ],
+      "related": [
+        "mechanical/V-8310",
+        "mechanical/V-8105-floating",
+        "mechanical/V-5001",
+        "mechanical/V-3010"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 8,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "floating head cover",
+        "floating head flange",
+        "spherical cap head",
+        "spherically dished cover",
+        "dished cover with ring flange",
+        "floating head heat exchanger",
+        "GB/T 151",
+        "浮头盖",
+        "浮头法兰",
+        "球冠形封头",
+        "浮头式换热器",
+        "浮头法兰厚度"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8309-gb-floating-head-cover",
+      "guidance": "Use this to check the floating head cover of a floating-head heat exchanger to GB/T 151: it gives the head thickness under tube-side pressure, the bolt area, and the flange thickness needed at bolt-up, under tube-side pressure and under shell-side pressure, including the radial thrust of the spherical cap on the flange. Its bolt loads feed the hook ring calculation. It is part of the hosted service.",
+      "updated": "2026-12-18T19:14:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "1406c7889c799bf7",
+      "featured_case": "V-8309-V1",
+      "featured_cases": [
+        {
+          "id": "V-8309-V1",
+          "title": "Floating head cover on a 750 mm bore, crown radius 600 mm, 1.6 MPa tube side and 1.0 MPa shell side",
+          "kind": "hand_calculation",
+          "source": "Head: 5 x 1.6 x 600/(6 x 170 x 0.85) = 5.536 mm. beta_1 = arcsin(375/607) = 38.155 deg. b = b_0 = 6 mm; W_a = pi x 772 x 6 x 69 = 1004078 N; F = 748936 N, F_p = 139698 N, W_p = 888633 N; A_m = max(W_p/190, W_a/212) = 4736.2 mm^2; W = 0.5 x (A_m + 6577) x 212 = 1199201 N. L_D = 48.0, L_G = 37.0, L_T = 42.50 mm; L_r = 105/2 - 14/(2 cos beta_1) - 16 = 27.598 mm. Tube side: F_D = 706858 N, F_T = 42077 N, F_r = F_D cot beta_1 = 899707 N; M_p = 1.606e+07 N mm; L = 7.169 mm, J = 1791.3 mm^2, flange 50.10 mm. Shell side: F_D = 441786 N, F_r = 562317 N, M = -1.051e+07 N mm, L = 4.481 mm, flange 39.02 mm. Bolt-up: M_a = W x L_G = 4.437e+07 N mm, flange 67.97 mm. Required 67.97 mm against 105 mm.",
+          "inputs": {
+            "tube_design_pressure": {
+              "value": 1.6,
+              "unit": "MPa"
+            },
+            "shell_design_pressure": {
+              "value": 1.0,
+              "unit": "MPa"
+            },
+            "flange_inside_diameter": {
+              "value": 750,
+              "unit": "mm"
+            },
+            "flange_outside_diameter": {
+              "value": 890,
+              "unit": "mm"
+            },
+            "bolt_circle_diameter": {
+              "value": 846,
+              "unit": "mm"
+            },
+            "gasket_reaction_diameter": {
+              "value": 772,
+              "unit": "mm"
+            },
+            "gasket_basic_width": {
+              "value": 6,
+              "unit": "mm"
+            },
+            "gasket_factor": {
+              "value": 3.0,
+              "unit": "1"
+            },
+            "gasket_seating_stress": {
+              "value": 69,
+              "unit": "MPa"
+            },
+            "crown_radius": {
+              "value": 600,
+              "unit": "mm"
+            },
+            "head_thickness": {
+              "value": 14,
+              "unit": "mm"
+            },
+            "flange_thickness": {
+              "value": 105,
+              "unit": "mm"
+            },
+            "weld_distance": {
+              "value": 16,
+              "unit": "mm"
+            },
+            "head_allowable_stress": {
+              "value": 170,
+              "unit": "MPa"
+            },
+            "head_joint_efficiency": {
+              "value": 0.85,
+              "unit": "1"
+            },
+            "flange_allowable_ambient": {
+              "value": 150,
+              "unit": "MPa"
+            },
+            "flange_allowable_design": {
+              "value": 140,
+              "unit": "MPa"
+            },
+            "bolt_allowable_ambient": {
+              "value": 212,
+              "unit": "MPa"
+            },
+            "bolt_allowable_design": {
+              "value": 190,
+              "unit": "MPa"
+            },
+            "bolt_area": {
+              "value": 6577,
+              "unit": "mm^2"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "edge_angle": {
+                "value": 38.155104,
+                "unit": "deg",
+                "rel_tol": 1e-07
+              },
+              "effective_gasket_width": {
+                "value": 6.0,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "bolt_load_seating": {
+                "value": 1004078.14,
+                "unit": "N",
+                "rel_tol": 1e-07
+              },
+              "bolt_load_operating": {
+                "value": 888633.411,
+                "unit": "N",
+                "rel_tol": 1e-07
+              },
+              "bolt_area_required": {
+                "value": 4736.21766,
+                "unit": "mm^2",
+                "rel_tol": 1e-07
+              },
+              "bolt_area_ratio": {
+                "value": 0.72011824,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "bolt_load_bolt_up": {
+                "value": 1199201.07,
+                "unit": "N",
+                "rel_tol": 1e-07
+              },
+              "radial_lever_arm": {
+                "value": 27.5980122,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "moment_bolt_up": {
+                "value": 44370439.7,
+                "unit": "N*mm",
+                "rel_tol": 1e-07
+              },
+              "flange_thickness_bolt_up": {
+                "value": 67.9717593,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "head_required_thickness": {
+                "value": 5.53633218,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "head_thickness_ratio": {
+                "value": 0.395452299,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "moment_tube_side": {
+                "value": 16056191.8,
+                "unit": "N*mm",
+                "rel_tol": 1e-07
+              },
+              "flange_thickness_tube_side": {
+                "value": 50.0956569,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "moment_shell_side": {
+                "value": -10514527.8,
+                "unit": "N*mm",
+                "rel_tol": 1e-07
+              },
+              "flange_thickness_shell_side": {
+                "value": 39.0222737,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "flange_required_thickness": {
+                "value": 67.9717593,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "flange_thickness_ratio": {
+                "value": 0.647350089,
+                "unit": "1",
+                "rel_tol": 1e-07
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-8310",
+      "name": "Hook ring of a floating head (GB/T 151)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Calculation thickness of the hook ring (split backing ring) behind the floating tubesheet to GB/T 151-2026 clause 8.2.4: type A from the bolt load in operation and the ring factor Y, type B from the thickness of the tubesheet rim, with the shear check of the type B neck in operation and at bolt-up.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "hook_ring_type",
+          "description": "Hook ring type of GB/T 151: A (plain split ring, table 8-6) or B (ring with a neck gripping the tubesheet rim, figure 8-1). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "A",
+            "B"
+          ]
+        },
+        {
+          "name": "ring_inside_diameter",
+          "description": "Inside diameter of the hook ring and the floating flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_fi",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{fi}"
+        },
+        {
+          "name": "ring_outside_diameter",
+          "description": "Outside diameter of the hook ring and the floating flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_fo",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{fo}"
+        },
+        {
+          "name": "bolt_circle_diameter",
+          "description": "Bolt circle diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "tubesheet_outside_diameter",
+          "description": "Outside diameter of the floating tubesheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{e}"
+        },
+        {
+          "name": "allowable_stress_design",
+          "description": "Allowable stress of the hook ring at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_g^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_g^t"
+        },
+        {
+          "name": "bolt_load_operating",
+          "description": "Bolt load in operation W_p from the floating flange calculation (V-8309); needed for type A and for the shear check of type B.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_p",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "W_{p}"
+        },
+        {
+          "name": "tubesheet_rim_thickness",
+          "description": "Type B: thickness of the rim of the floating tubesheet that the hook ring grips.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{1}"
+        },
+        {
+          "name": "neck_thickness",
+          "description": "Type B: thickness of the neck of the hook ring, for the shear check; leave out to skip it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "bolt_load_seating",
+          "description": "Type B shear check: bolt load to seat the gasket W_a (V-8309).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_a",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "W_{a}"
+        },
+        {
+          "name": "allowable_stress_ambient",
+          "description": "Type B shear check: allowable stress of the hook ring at ambient temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_g",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_g"
+        },
+        {
+          "name": "hook_ring_thickness",
+          "description": "Thickness of the hook ring to compare with the required one; leave out to get the required thickness only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_g,a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 20000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{g,a}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_thickness",
+          "description": "Calculation thickness of the hook ring.",
+          "unit": "mm",
+          "symbol": "δ_g",
+          "symbol_latex": "\\delta_g"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "Required thickness over the thickness entered.",
+          "unit": "1",
+          "symbol": "η_g",
+          "symbol_latex": "\\eta_g"
+        },
+        {
+          "name": "shear_ratio_operating",
+          "description": "Type B: neck shear in operation over 0.8 times the allowable stress.",
+          "unit": "1",
+          "symbol": "η_τp",
+          "symbol_latex": "\\eta_{\\tau p}"
+        },
+        {
+          "name": "shear_stress_operating",
+          "description": "Type B: shear stress of the neck in operation.",
+          "unit": "MPa",
+          "symbol": "τ_p",
+          "symbol_latex": "\\tau_p"
+        },
+        {
+          "name": "shear_ratio_bolt_up",
+          "description": "Type B: neck shear at bolt-up over 0.8 times the allowable stress.",
+          "unit": "1",
+          "symbol": "η_τa",
+          "symbol_latex": "\\eta_{\\tau a}"
+        },
+        {
+          "name": "shear_stress_bolt_up",
+          "description": "Type B: shear stress of the neck at bolt-up.",
+          "unit": "MPa",
+          "symbol": "τ_a",
+          "symbol_latex": "\\tau_a"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "diameter_ratio",
+          "description": "Type A: outside over inside diameter of the ring.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "ring_factor",
+          "description": "Type A: ring factor Y for K.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "lever_arm",
+          "description": "Type A: lever arm of the bolt load.",
+          "unit": "mm",
+          "symbol": "L_G",
+          "symbol_latex": "L_{G}"
+        },
+        {
+          "name": "moment",
+          "description": "Type A: moment on the hook ring.",
+          "unit": "N*mm",
+          "symbol": "M",
+          "symbol_latex": "M"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Type A: K = D_fo/D_fi;   Y = [0.66845 + 5.7169·K²·lg K/(K² − 1)]/(K − 1);   L_G = 0.5·[D_b − 0.5·(D_e + D_fi)];   M = W_p·L_G;   δ_g = √[2·Y·M/(D_fi·[σ]_g^t)]",
+          "latex": "K = \\frac{D_{fo}}{D_{fi}}; \\quad Y = \\frac{1}{K - 1}\\left(0.66845 + 5.7169\\, \\frac{K^2 \\lg K}{K^2 - 1}\\right); \\quad L_G = 0.5 \\left[D_b - 0.5 (D_e + D_{fi})\\right]; \\quad M = W_p L_G; \\quad \\delta_g = \\sqrt{\\frac{2 Y M}{D_{fi} [\\sigma]_g^t}} \\quad \\text{(type A)}"
+        },
+        {
+          "text": "Type B: δ_g = δ_1 + 16 mm;   τ = F_Z/(π·t·D_e) with F_Z = W_p (operation, τ ≤ 0.8·[σ]_g^t) and F_Z = W_a (bolt-up, τ ≤ 0.8·[σ]_g);   t ≥ 30 mm",
+          "latex": "\\delta_g = \\delta_1 + 16\\ \\text{mm}; \\quad \\tau = \\frac{F_Z}{\\pi t D_e} \\le 0.8 [\\sigma]_g^t \\ (F_Z = W_p) \\text{ and } \\le 0.8 [\\sigma]_g \\ (F_Z = W_a); \\quad t \\ge 30\\ \\text{mm} \\quad \\text{(type B)}"
+        }
+      ],
+      "assumptions": [
+        "Type A: the ring is a loose ring loaded by the bolt load at the bolt circle and supported at the middle of its bearing on the tubesheet.",
+        "The bolt loads are those of the floating flange calculation."
+      ],
+      "limitations": [
+        "Structural dimensions of clause 7.9.1 are not checked.",
+        "For shells of DN 2000 and above the standard allows the type B thickness to be adjusted for the assembly gap; that adjustment is not made here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 151-2026, Heat exchangers, clause 8.2.4 (hook ring), table 8-6, figure 8-1 and formulas (8-9) and (8-10), with the ring factor Y of GB/T 150.3-2024 chapter 9",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: the thickness of the type A hook ring from the bolt load in operation and the ring factor Y for the diameter ratio (table 8-6), the thickness of the type B hook ring from the thickness of the floating tubesheet rim (formula 8-9), and the shear check of its neck in operation and at bolt-up with the 30 mm minimum neck thickness (formula 8-10). The standard's text, table and figures are not reproduced here. Y is computed from the expression of GB/T 150.3 figure 9-8, the same one V-5001 uses. The bolt loads W_p and W_a are inputs, taken from the floating flange calculation (V-8309). Not covered here: the structural dimensions of clause 7.9.1 and the adjustment of the type B thickness for the assembly gap on shells of DN 2000 and above. No published worked example to this clause was found; the verification cases are separate arithmetic."
+        }
+      ],
+      "related": [
+        "mechanical/V-8309",
+        "mechanical/V-8105-floating",
+        "mechanical/V-5001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 5
+        }
+      },
+      "keywords": [
+        "hook ring",
+        "backing ring",
+        "split backing ring",
+        "floating head backing device",
+        "floating head heat exchanger",
+        "GB/T 151",
+        "钩圈",
+        "浮头钩圈",
+        "钩圈厚度",
+        "A 型钩圈",
+        "B 型钩圈"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8310-gb-hook-ring",
+      "guidance": "Use this for the hook ring (split backing ring) behind the floating tubesheet to GB/T 151: it gives the calculation thickness of a type A or type B ring and, for type B, the shear check of the neck. Take the bolt loads from the floating head cover calculation. It is part of the hosted service.",
+      "updated": "2026-12-18T19:14:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "1e47652e70ea3059",
+      "featured_case": "V-8310-V1",
+      "featured_cases": [
+        {
+          "id": "V-8310-V1",
+          "title": "Type A hook ring 890/750 mm behind a 790 mm tubesheet, bolt load of the V-8309 case V1",
+          "kind": "hand_calculation",
+          "source": "K = 890/750 = 1.1867; Y = [0.66845 + 5.7169 K^2 lg K/(K^2 - 1)]/(K - 1) = 11.4344; L_G = 0.5 x [846 - 0.5 x (790 + 750)] = 38.0 mm; M = W_p L_G = 3.3768e+07 N mm; delta_g = sqrt(2 Y M/(750 x 140)) = 85.759 mm.",
+          "inputs": {
+            "hook_ring_type": "A",
+            "ring_inside_diameter": {
+              "value": 750,
+              "unit": "mm"
+            },
+            "ring_outside_diameter": {
+              "value": 890,
+              "unit": "mm"
+            },
+            "bolt_circle_diameter": {
+              "value": 846,
+              "unit": "mm"
+            },
+            "tubesheet_outside_diameter": {
+              "value": 790,
+              "unit": "mm"
+            },
+            "allowable_stress_design": {
+              "value": 140,
+              "unit": "MPa"
+            },
+            "bolt_load_operating": {
+              "value": 888633,
+              "unit": "N"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "diameter_ratio": {
+                "value": 1.18666667,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "ring_factor": {
+                "value": 11.4344007,
+                "unit": "1",
+                "rel_tol": 1e-07
+              },
+              "lever_arm": {
+                "value": 38.0,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              },
+              "moment": {
+                "value": 33768054.0,
+                "unit": "N*mm",
+                "rel_tol": 1e-07
+              },
+              "required_thickness": {
+                "value": 85.7590711,
+                "unit": "mm",
+                "rel_tol": 1e-07
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-8408",
+      "name": "Flow-induced vibration check of exchanger tubes by zone (GB/T 151)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Vibration check of a straight exchanger tube in one zone of the bundle to GB/T 151 annex C: the natural frequencies of the tube on its unequal spans, the damping, the vortex shedding and turbulent buffeting frequencies, the critical velocity of fluidelastic instability, the amplitudes against 2 % of the tube diameter and, for a gas, the acoustic resonance check.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tube_outside_diameter",
+          "description": "Outside diameter of the tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{o}"
+        },
+        {
+          "name": "tube_wall",
+          "description": "Wall thickness of the tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_t"
+        },
+        {
+          "name": "tube_pitch",
+          "description": "Centre distance of the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "layout",
+          "description": "Tube layout by flow angle: triangular (30°), rotated square (45°), rotated triangular (60°) or square (90°).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "triangular_30",
+            "rotated_square_45",
+            "rotated_triangular_60",
+            "square_90"
+          ]
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the tube material at the metal temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "tube_material_density",
+          "description": "Density of the tube material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_m",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_m"
+        },
+        {
+          "name": "tube_fluid_density",
+          "description": "Density of the fluid inside the tube (0 for an empty tube).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_i",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_i"
+        },
+        {
+          "name": "shell_fluid",
+          "description": "Shell-side fluid: gas (or vapour) or liquid. Two-phase flow is not covered.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "gas",
+            "liquid"
+          ]
+        },
+        {
+          "name": "shell_fluid_density",
+          "description": "Density of the shell-side fluid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ρ_o",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_o"
+        },
+        {
+          "name": "added_mass_coefficient",
+          "description": "Added mass coefficient C_M read from figure C-5 for the pitch ratio and layout.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C_M",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "symbol_latex": "C_{M}"
+        },
+        {
+          "name": "span_count",
+          "description": "Number of spans of the tube between the tubesheets (number of supports the tube passes plus 1).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 60.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "end_span_1",
+          "description": "Span next to the first tubesheet (the only span when there is one).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_{1}"
+        },
+        {
+          "name": "end_span_2",
+          "description": "Span next to the other tubesheet (two spans or more).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l_{2}"
+        },
+        {
+          "name": "interior_span",
+          "description": "Span between supports inside the bundle (three spans or more).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "tube_ends",
+          "description": "Support of the tube at its two ends: fixed in both tubesheets, fixed at one end and simply supported at the other, or simply supported at both.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "fixed_fixed",
+            "fixed_pinned",
+            "pinned_pinned"
+          ],
+          "default": {
+            "value": "fixed_fixed",
+            "reason": "clause C.2.2 takes the tube as fixed in the tubesheets and simply supported at the baffles"
+          }
+        },
+        {
+          "name": "crossflow_velocity",
+          "description": "Crossflow velocity on the smallest free area between the tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "zone",
+          "description": "Where the span is: at the bundle inlet, or away from it (sets the force coefficient of table C-6).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "inlet",
+            "interior"
+          ]
+        },
+        {
+          "name": "strouhal_number",
+          "description": "Strouhal number read from figure C-1 for the pitch ratio and flow angle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "St",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{St}"
+        },
+        {
+          "name": "log_decrement",
+          "description": "Logarithmic decrement of the tube (optional; computed by clause C.3 from the baffle thickness when left out).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "baffle_thickness",
+          "description": "Baffle thickness, to compute the decrement (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{b}"
+        },
+        {
+          "name": "kinematic_viscosity",
+          "description": "Kinematic viscosity of the shell-side fluid (liquid damping and acoustic check).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "m**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2/s"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "shell_pressure",
+          "description": "Absolute shell-side pressure (acoustic check, gas).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "specific_heat_ratio",
+          "description": "Ratio of specific heats of the gas (acoustic check).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "compressibility",
+          "description": "Compressibility factor of the gas (acoustic check).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "acoustic_width",
+          "description": "Characteristic length of the acoustic mode: the width of the chamber across the flow and the tubes, usually the shell inside diameter (acoustic check).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "velocity_ratio",
+          "description": "Crossflow velocity over the critical velocity.",
+          "unit": "1",
+          "symbol": "V/V_c",
+          "symbol_latex": "V / V_c"
+        },
+        {
+          "name": "amplitude_ratio",
+          "description": "Largest amplitude over 0.02·d_o.",
+          "unit": "1",
+          "symbol": "η_y",
+          "symbol_latex": "\\eta_y"
+        },
+        {
+          "name": "vortex_frequency_ratio",
+          "description": "Vortex shedding frequency over the natural frequency.",
+          "unit": "1",
+          "symbol": "f_V/f_1",
+          "symbol_latex": "f_V / f_1"
+        },
+        {
+          "name": "turbulence_frequency_ratio",
+          "description": "Turbulent buffeting frequency over the natural frequency (gas).",
+          "unit": "1",
+          "symbol": "f_t/f_1",
+          "symbol_latex": "f_t / f_1"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "First natural frequency of the tube.",
+          "unit": "Hz",
+          "symbol": "f_1",
+          "symbol_latex": "f_{1}"
+        },
+        {
+          "name": "natural_frequency_2",
+          "description": "Second natural frequency of the tube.",
+          "unit": "Hz",
+          "symbol": "f_2",
+          "symbol_latex": "f_{2}"
+        },
+        {
+          "name": "critical_velocity",
+          "description": "Critical crossflow velocity of fluidelastic instability.",
+          "unit": "m/s",
+          "symbol": "V_c",
+          "symbol_latex": "V_{c}"
+        },
+        {
+          "name": "vortex_frequency",
+          "description": "Vortex shedding frequency.",
+          "unit": "Hz",
+          "symbol": "f_V",
+          "symbol_latex": "f_{V}"
+        },
+        {
+          "name": "turbulence_frequency",
+          "description": "Dominant turbulent buffeting frequency (gas).",
+          "unit": "Hz",
+          "symbol": "f_t",
+          "symbol_latex": "f_{t}"
+        },
+        {
+          "name": "vortex_amplitude",
+          "description": "Amplitude under vortex shedding.",
+          "unit": "mm",
+          "symbol": "y_V",
+          "symbol_latex": "y_{V}"
+        },
+        {
+          "name": "turbulence_amplitude",
+          "description": "Amplitude under turbulent buffeting (gas).",
+          "unit": "mm",
+          "symbol": "y_t",
+          "symbol_latex": "y_{t}"
+        },
+        {
+          "name": "acoustic_frequency",
+          "description": "Acoustic frequency of the first mode.",
+          "unit": "Hz",
+          "symbol": "f_a",
+          "symbol_latex": "f_{a}"
+        },
+        {
+          "name": "acoustic_frequency_2",
+          "description": "Acoustic frequency of the second mode.",
+          "unit": "Hz",
+          "symbol": "f_a2",
+          "symbol_latex": "f_{a2}"
+        },
+        {
+          "name": "acoustic_ratio_vortex",
+          "description": "First acoustic frequency over the vortex frequency.",
+          "unit": "1",
+          "symbol": "f_a/f_V",
+          "symbol_latex": "f_a / f_V"
+        },
+        {
+          "name": "acoustic_ratio_turbulence",
+          "description": "First acoustic frequency over the buffeting frequency.",
+          "unit": "1",
+          "symbol": "f_a/f_t",
+          "symbol_latex": "f_a / f_t"
+        },
+        {
+          "name": "resonance_parameter",
+          "description": "Acoustic resonance parameter ψ_1 (in-line) or ψ_2 (staggered).",
+          "unit": "1",
+          "symbol": "ψ",
+          "symbol_latex": "ψ"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "resonance_parameter_lower",
+          "description": "Lower end of the resonance range of ψ_1.",
+          "unit": "1",
+          "symbol": "ψ_min",
+          "symbol_latex": "\\psi_{min}"
+        },
+        {
+          "name": "resonance_parameter_upper",
+          "description": "Upper end of the resonance range of ψ_1.",
+          "unit": "1",
+          "symbol": "ψ_max",
+          "symbol_latex": "\\psi_{max}"
+        },
+        {
+          "name": "jet_slenderness",
+          "description": "L/h of the staggered bundle.",
+          "unit": "1",
+          "symbol": "L/h",
+          "symbol_latex": "L / h"
+        },
+        {
+          "name": "jet_slenderness_boundary",
+          "description": "L/h on the boundary of figure C-8 at ψ_2.",
+          "unit": "1",
+          "symbol": "(L/h)_b",
+          "symbol_latex": "(L / h)_b"
+        },
+        {
+          "name": "sound_speed",
+          "description": "Sound speed in the bundle.",
+          "unit": "m/s",
+          "symbol": "c",
+          "symbol_latex": "c"
+        },
+        {
+          "name": "mass_per_length",
+          "description": "Tube mass per length with both fluids.",
+          "unit": "kg/m",
+          "symbol": "m",
+          "symbol_latex": "m"
+        },
+        {
+          "name": "frequency_constant",
+          "description": "(k·l)² of the first mode on the longest span.",
+          "unit": "1",
+          "symbol": "λ_1",
+          "symbol_latex": "λ_{1}"
+        },
+        {
+          "name": "log_decrement_used",
+          "description": "Logarithmic decrement used.",
+          "unit": "1",
+          "symbol": "δ_u",
+          "symbol_latex": "\\delta_u"
+        },
+        {
+          "name": "confinement_function",
+          "description": "C_e of table C-4.",
+          "unit": "1",
+          "symbol": "C_e",
+          "symbol_latex": "C_{e}"
+        },
+        {
+          "name": "mass_damping_parameter",
+          "description": "m·δ/(ρ_o·d_o²).",
+          "unit": "1",
+          "symbol": "δ_s",
+          "symbol_latex": "\\delta_s"
+        },
+        {
+          "name": "instability_coefficient",
+          "description": "K_c of table C-1.",
+          "unit": "1",
+          "symbol": "K_c",
+          "symbol_latex": "K_{c}"
+        },
+        {
+          "name": "instability_exponent",
+          "description": "b of table C-1.",
+          "unit": "1",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "lift_coefficient",
+          "description": "C_L of table C-5.",
+          "unit": "1",
+          "symbol": "C_L",
+          "symbol_latex": "C_{L}"
+        },
+        {
+          "name": "force_coefficient",
+          "description": "C_F of table C-6.",
+          "unit": "1",
+          "symbol": "C_F",
+          "symbol_latex": "C_{F}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "m = π/4·[(d_o² − d_i²)·ρ_m + d_i²·ρ_i + d_o²·ρ_o·C_M]",
+          "latex": "m = \\frac{\\pi}{4} \\left[(d_o^2 - d_i^2) \\rho_m + d_i^2 \\rho_i + d_o^2 \\rho_o C_M\\right]"
+        },
+        {
+          "text": "f_n = 35.3·k_n²·√[E·(d_o⁴ − d_i⁴)/m], k_n from the frequency equation of the spans",
+          "latex": "f_n = 35.3\\, k_n^2 \\sqrt{\\frac{E (d_o^4 - d_i^4)}{m}}"
+        },
+        {
+          "text": "δ = 0.314·(n − 1)/n·(t_b/l_m)^0.5 (gas)",
+          "latex": "\\delta = 0.314\\, \\frac{n - 1}{n} \\left(\\frac{t_b}{l_m}\\right)^{0.5} \\quad \\text{(gas)}"
+        },
+        {
+          "text": "δ = 5.57·(d_o/m)·(ρ_o²·ν/f_1)^0.5·C_e + 138.2·(n − 1)/n·ρ_o·d_o²/(f_1·m)·(t_b/l_m)^0.6 ≥ 0.0377 (liquid)",
+          "latex": "\\delta = 5.57\\, \\frac{d_o}{m} \\left(\\frac{\\rho_o^2 \\nu}{f_1}\\right)^{0.5} C_e + 138.2\\, \\frac{n - 1}{n}\\, \\frac{\\rho_o d_o^2}{f_1 m} \\left(\\frac{t_b}{l_m}\\right)^{0.6} \\ge 0.0377 \\quad \\text{(liquid)}"
+        },
+        {
+          "text": "f_V = St·V/d_o",
+          "latex": "f_V = St\\, \\frac{V}{d_o}"
+        },
+        {
+          "text": "f_t = V·d_o/(l·T)·[3.05·(1 − d_o/T)² + 0.28] (gas)",
+          "latex": "f_t = \\frac{V d_o}{l\\, T} \\left[3.05 \\left(1 - \\frac{d_o}{T}\\right)^2 + 0.28\\right] \\quad \\text{(gas)}"
+        },
+        {
+          "text": "δ_s = m·δ/(ρ_o·d_o²)",
+          "latex": "\\delta_s = \\frac{m\\, \\delta}{\\rho_o d_o^2}"
+        },
+        {
+          "text": "V_c = K_c·f_1·d_o·δ_s^b",
+          "latex": "V_c = K_c f_1 d_o\\, \\delta_s^{\\,b}"
+        },
+        {
+          "text": "y_V = C_L·ρ_o·d_o·V²/(2·π²·δ·f_1²·m)",
+          "latex": "y_V = \\frac{C_L \\rho_o d_o V^2}{2 \\pi^2 \\delta f_1^2 m}"
+        },
+        {
+          "text": "y_t = C_F·ρ_o·d_o·V²/(8·π·δ^0.5·f_1^1.5·m)",
+          "latex": "y_t = \\frac{C_F \\rho_o d_o V^2}{8 \\pi\\, \\delta^{0.5} f_1^{1.5} m}"
+        },
+        {
+          "text": "y ≤ 0.02·d_o",
+          "latex": "y \\le 0.02\\, d_o"
+        },
+        {
+          "text": "c = 1000·√[p_s·Z·γ/(ρ_o·(1 + k·d_o²/S²))], f_a = n·c/(2·D)",
+          "latex": "c = 1000 \\sqrt{\\frac{p_s Z \\gamma}{\\rho_o \\left(1 + k\\, d_o^2 / S^2\\right)}}; \\quad f_a = \\frac{n c}{2 D}"
+        },
+        {
+          "text": "0.8·f_V < f_a < 1.2·f_V or 0.8·f_t < f_a < 1.2·f_t",
+          "latex": "0.8 f_V < f_a < 1.2 f_V \\ \\text{or} \\ 0.8 f_t < f_a < 1.2 f_t"
+        },
+        {
+          "text": "ψ_1 = Re^0.5/[2·M·St·(L/d_o − 1)·T/d_o], 8200·d_o/L − 3000 < ψ_1 < 8200·d_o/L − 700 (in-line)",
+          "latex": "\\psi_1 = \\frac{Re^{0.5}}{2 M\\, St \\left(\\frac{L}{d_o} - 1\\right) \\frac{T}{d_o}}; \\quad 8200 \\frac{d_o}{L} - 3000 < \\psi_1 < 8200 \\frac{d_o}{L} - 700 \\quad \\text{(in-line)}"
+        },
+        {
+          "text": "ψ_2 = (V·d_o/ν)^0.5·[L·(T − d_o)]^0.5/(L − d_o)·ν/(c·d_o) (staggered)",
+          "latex": "\\psi_2 = \\sqrt{\\frac{V d_o}{\\nu}}\\, \\frac{\\sqrt{L (T - d_o)}}{L - d_o}\\, \\frac{\\nu}{c\\, d_o} \\quad \\text{(staggered)}"
+        }
+      ],
+      "assumptions": [
+        "Straight tube of constant section, simply supported at every baffle it passes, with equal spans between its two end spans.",
+        "One zone per run: the crossflow velocity and the zone are those of the span looked at; the natural frequency is that of the whole tube.",
+        "Single-phase shell-side fluid.",
+        "The largest amplitude is the larger of the vortex shedding and turbulent buffeting amplitudes."
+      ],
+      "limitations": [
+        "Two-phase flow, U-bends, finned tubes and tubes under a significant axial force are not covered.",
+        "The pitch ratio must lie between 1.2 and 2.0.",
+        "The Strouhal number and the added mass coefficient are read from the standard's figures.",
+        "The boundary of the resonance region for staggered bundles was read off figure C-8; check a point close to it on the figure.",
+        "Run every zone of the bundle: inlet, outlet, baffle windows and the central spans."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 151-2026, Heat exchangers, annex C (flow-induced vibration): clauses C.1 to C.5, formulas (C-1) to (C-30), tables C-1 to C-6, figure C-8, and the worked example of clause C.7",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: the vortex shedding and turbulent buffeting frequencies, the sound speed in the bundle and the acoustic frequency, the critical crossflow velocity with the coefficients of table C-1, the tube mass with the fluid inside and the added mass, the frequency equation of a straight tube on unequal spans (formulas C-8 to C-11), the logarithmic decrement in a gas and in a liquid with table C-4, the amplitudes with tables C-5 and C-6, and the criteria of clause C.5. The standard's text, tables and figures are not reproduced here. The frequency equation is solved by counting the natural frequencies below a trial value (Wittrick and Williams), which finds the same roots as the standard's matrix product and cannot miss one; it reproduces table C-2 and the two frequencies of the worked example (34.36 and 46.09 Hz) within 0.1 %. Our readings, stated so they can be checked: the tables C-4 and C-5 are interpolated linearly in the pitch ratio, as the worked example does for C_L; the row pitch and transverse pitch follow from the layout angle and the tube pitch; the turbulent buffeting amplitude is computed only for a gas, since the standard gives its frequency only for gases; the largest amplitude of clause C.5.1 d) is the larger of the two amplitudes; an acoustic resonance is reported when a frequency coincidence of formula (C-27) and the resonance parameter of formulas (C-28) to (C-30) are met together, as the worked example concludes, and the coincidence alone is reported as a remark; the boundary of figure C-8 was read off the printed curve and is good to a few percent, so a point close to it should be read on the figure. The Strouhal number (figure C-1) and the added mass coefficient (figure C-5) are inputs read from the standard's figures. Not covered: two-phase flow (clause C.3.4), U-bends (clause C.2.6, charts only), the axial force correction of formula (C-13) and the frequency constants of figures C-11 to C-27. Verification: the worked example of clause C.7 is reproduced for its inlet zone and its baffle window zone."
+        }
+      ],
+      "related": [
+        "mechanical/V-8401",
+        "mechanical/V-8404",
+        "mechanical/V-8405",
+        "mechanical/V-8407"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 19,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 9,
+          "published": 2,
+          "reject": 6
+        }
+      },
+      "keywords": [
+        "flow-induced vibration",
+        "tube vibration",
+        "fluidelastic instability",
+        "vortex shedding",
+        "turbulent buffeting",
+        "acoustic resonance",
+        "natural frequency",
+        "critical velocity",
+        "heat exchanger",
+        "GB/T 151",
+        "流体诱发振动",
+        "管束振动",
+        "换热管固有频率",
+        "临界横流速度",
+        "卡门旋涡",
+        "湍流抖振",
+        "声共振",
+        "流体弹性不稳定"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8408-gb-tube-vibration-check",
+      "guidance": "Use this to check one zone of a shell-and-tube bundle for flow-induced vibration to GB/T 151 annex C: it finds the natural frequencies of the tube on its real spans, then tests fluidelastic instability, vortex shedding and turbulent buffeting amplitudes and, for a gas, acoustic resonance. Run it for the inlet, the outlet, the baffle windows and the central spans, each with its own crossflow velocity. It is part of the hosted service.",
+      "updated": "2026-12-18T19:43:04+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "74174c7cfda79208",
+      "featured_case": "V-8408-V1",
+      "featured_cases": [
+        {
+          "id": "V-8408-V1",
+          "title": "Worked example of GB/T 151 annex C, inlet zone at 9.8 m/s",
+          "kind": "published",
+          "source": "GB/T 151-2026 annex C, clause C.7, worked example: BEM exchanger, shell 1 m, tubes 25 x 2.5 mm on a 32 mm triangular pitch (30 deg), 5.89 m between tubesheets, a window tube on spans 0.495 + 3 x 1.4 + 1.195 m, water in the tubes, ethylene at 0.8829 MPa abs and 9.64 kg/m3 in the shell, St 0.19, C_M 1.57, decrement 0.03. The expected values are the standard's printed results. The standard rounds the tube mass to 1.71 kg/m (here 1.7088 with steel at 7850 kg/m3) and intermediate results to three or four figures, which the tolerance covers. Inlet and outlet zone, V_1 = 9.8 m/s: the standard finds f_1 34.36 and f_2 46.09 Hz, f_V 74.48 Hz, f_t 117.73 Hz, c 271.46 m/s, f_a 135.73 Hz, delta_s 8.51, K_c 2.48, V_c 6.21 m/s, y_V 1.568 mm and y_t 0.340 mm against 0.5 mm, psi_2 0.05E-3, and concludes fluidelastic vibration, a vortex shedding amplitude above the limit, and no acoustic vibration although f_t is close to f_a.",
+          "inputs": {
+            "tube_outside_diameter": {
+              "value": 25,
+              "unit": "mm"
+            },
+            "tube_wall": {
+              "value": 2.5,
+              "unit": "mm"
+            },
+            "tube_pitch": {
+              "value": 32,
+              "unit": "mm"
+            },
+            "layout": "triangular_30",
+            "elastic_modulus": {
+              "value": 203000,
+              "unit": "MPa"
+            },
+            "tube_material_density": {
+              "value": 7850,
+              "unit": "kg/m**3"
+            },
+            "tube_fluid_density": {
+              "value": 1000,
+              "unit": "kg/m**3"
+            },
+            "shell_fluid": "gas",
+            "shell_fluid_density": {
+              "value": 9.64,
+              "unit": "kg/m**3"
+            },
+            "added_mass_coefficient": 1.57,
+            "span_count": 5,
+            "end_span_1": {
+              "value": 0.495,
+              "unit": "m"
+            },
+            "end_span_2": {
+              "value": 1.195,
+              "unit": "m"
+            },
+            "interior_span": {
+              "value": 1.4,
+              "unit": "m"
+            },
+            "tube_ends": "fixed_fixed",
+            "crossflow_velocity": {
+              "value": 9.8,
+              "unit": "m/s"
+            },
+            "zone": "inlet",
+            "strouhal_number": 0.19,
+            "log_decrement": 0.03,
+            "kinematic_viscosity": {
+              "value": 1.1e-06,
+              "unit": "m**2/s"
+            },
+            "shell_pressure": {
+              "value": 0.8829,
+              "unit": "MPa"
+            },
+            "specific_heat_ratio": 1.25,
+            "compressibility": 1.0,
+            "acoustic_width": {
+              "value": 1.0,
+              "unit": "m"
+            }
+          },
+          "expect": {
+            "warnings": [
+              "fluidelastic_instability",
+              "amplitude_exceeded",
+              "acoustic_coincidence"
+            ],
+            "results": {
+              "natural_frequency": {
+                "value": 34.36,
+                "unit": "Hz",
+                "rel_tol": 0.015
+              },
+              "natural_frequency_2": {
+                "value": 46.09,
+                "unit": "Hz",
+                "rel_tol": 0.015
+              },
+              "vortex_frequency": {
+                "value": 74.48,
+                "unit": "Hz",
+                "rel_tol": 0.015
+              },
+              "vortex_frequency_ratio": {
+                "value": 2.17,
+                "unit": "1",
+                "rel_tol": 0.015
+              },
+              "turbulence_frequency": {
+                "value": 117.73,
+                "unit": "Hz",
+                "rel_tol": 0.015
+              },
+              "turbulence_frequency_ratio": {
+                "value": 3.43,
+                "unit": "1",
+                "rel_tol": 0.015
+              },
+              "mass_damping_parameter": {
+                "value": 8.51,
+                "unit": "1",
+                "rel_tol": 0.015
+              },
+              "instability_coefficient": {
+                "value": 2.48,
+                "unit": "1",
+                "rel_tol": 0.015
+              },
+              "critical_velocity": {
+                "value": 6.21,
+                "unit": "m/s",
+                "rel_tol": 0.015
+              },
+              "lift_coefficient": {
+                "value": 0.081,
+                "unit": "1",
+                "rel_tol": 0.015
+              },
+              "vortex_amplitude": {
+                "value": 1.568,
+                "unit": "mm",
+                "rel_tol": 0.015
+              },
+              "turbulence_amplitude": {
+                "value": 0.34,
+                "unit": "mm",
+                "rel_tol": 0.015
+              },
+              "sound_speed": {
+                "value": 271.46,
+                "unit": "m/s",
+                "rel_tol": 0.015
+              },
+              "acoustic_frequency": {
+                "value": 135.73,
+                "unit": "Hz",
+                "rel_tol": 0.015
+              },
+              "resonance_parameter": {
+                "value": 5e-05,
+                "unit": "1",
+                "rel_tol": 0.015
+              }
+            }
+          }
+        },
+        {
+          "id": "V-8408-V3",
+          "title": "Light oil on the shell side, square layout, six equal spans of 0.6 m, damping computed",
+          "kind": "hand_calculation",
+          "source": "Frequencies by a finite element model of the tube (48 elements a span), independent of the module; the rest by direct arithmetic. m = 0.8385 + 0.1502 + 0.4232 = 1.4119 kg/m. Six equal spans fixed at both ends: lambda_1 = 10.631 (table C-2 gives 10.631), f_1 = 109.25 Hz. Liquid damping: C_e = 1.588, delta_l1 = 0.02534, delta_l2 = 0.02011, delta = 0.04545. delta_s = 0.1787, K_c = 2.1, b = 0.15, V_c = 3.367 m/s against 0.6 m/s. f_V = 0.35 x 0.6/0.019 = 11.05 Hz, ratio 0.101; C_L = 0.0700, y_V = 0.0315 mm against 0.38 mm.",
+          "inputs": {
+            "tube_outside_diameter": {
+              "value": 19,
+              "unit": "mm"
+            },
+            "tube_wall": {
+              "value": 2,
+              "unit": "mm"
+            },
+            "tube_pitch": {
+              "value": 25,
+              "unit": "mm"
+            },
+            "layout": "square_90",
+            "elastic_modulus": {
+              "value": 195000,
+              "unit": "MPa"
+            },
+            "tube_material_density": {
+              "value": 7850,
+              "unit": "kg/m**3"
+            },
+            "tube_fluid_density": {
+              "value": 850,
+              "unit": "kg/m**3"
+            },
+            "shell_fluid": "liquid",
+            "shell_fluid_density": {
+              "value": 995,
+              "unit": "kg/m**3"
+            },
+            "added_mass_coefficient": 1.5,
+            "span_count": 6,
+            "end_span_1": {
+              "value": 0.6,
+              "unit": "m"
+            },
+            "end_span_2": {
+              "value": 0.6,
+              "unit": "m"
+            },
+            "interior_span": {
+              "value": 0.6,
+              "unit": "m"
+            },
+            "crossflow_velocity": {
+              "value": 0.6,
+              "unit": "m/s"
+            },
+            "zone": "interior",
+            "strouhal_number": 0.35,
+            "baffle_thickness": {
+              "value": 8,
+              "unit": "mm"
+            },
+            "kinematic_viscosity": {
+              "value": 5e-06,
+              "unit": "m**2/s"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "mass_per_length": {
+                "value": 1.41186512,
+                "unit": "kg/m",
+                "rel_tol": 1e-05
+              },
+              "natural_frequency": {
+                "value": 109.249304,
+                "unit": "Hz",
+                "rel_tol": 1e-05
+              },
+              "natural_frequency_2": {
+                "value": 129.976315,
+                "unit": "Hz",
+                "rel_tol": 1e-05
+              },
+              "frequency_constant": {
+                "value": 10.6310886,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "confinement_function": {
+                "value": 1.58842105,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "log_decrement_used": {
+                "value": 0.0454541121,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "vortex_frequency": {
+                "value": 11.0526316,
+                "unit": "Hz",
+                "rel_tol": 1e-05
+              },
+              "vortex_frequency_ratio": {
+                "value": 0.101168897,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "mass_damping_parameter": {
+                "value": 0.17866361,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "instability_coefficient": {
+                "value": 2.1,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "instability_exponent": {
+                "value": 0.15,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "critical_velocity": {
+                "value": 3.36664241,
+                "unit": "m/s",
+                "rel_tol": 1e-05
+              },
+              "velocity_ratio": {
+                "value": 0.178219106,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "lift_coefficient": {
+                "value": 0.07,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "vortex_amplitude": {
+                "value": 0.0315096615,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "amplitude_ratio": {
+                "value": 0.0829201617,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/W-08",
       "name": "Weld fatigue check (FAT class method)",
       "version": "1.0.0",
@@ -30744,7 +34512,7 @@
           "description": "y of the centroid of the weld group.",
           "unit": "mm",
           "symbol": "y_c",
-          "symbol_latex": "y_{c}"
+          "symbol_latex": "y_c"
         },
         {
           "name": "polar_moment_line",
@@ -32621,7 +36389,7 @@
           "description": "Notch stress divided by structural stress (when both are given).",
           "unit": "1",
           "symbol": "K_w",
-          "symbol_latex": "K_{w}"
+          "symbol_latex": "K_w"
         },
         {
           "name": "design_fat_class",

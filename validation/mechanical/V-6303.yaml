@@ -1,0 +1,317 @@
+calculation: mechanical/V-6303
+cases:
+  - id: V-6303-V1
+    title: Painted column 2 m by 30 m at 1000 Pa
+    kind: hand_calculation
+    source: >-
+      v = sqrt(2 q_p/rho) = 40.000 m/s, Re = b v/15e-6 = 5.333e+06, k/b = 1e-05. The roughness expression governs. The multiplier of l/b for 30 m is 1 - 0.3 x 15/35. c_f,0 = 0.6422; lambda = 13.07, psi = 0.7296; c_f = 0.4685; F_w = 28113 N (937.1 N/m).
+    inputs:
+      diameter: {value: 2000, unit: mm}
+      total_length: {value: 30.0, unit: m}
+      peak_velocity_pressure: {value: 1000.0, unit: Pa}
+      surface_roughness: {value: 0.02, unit: mm}
+      structural_factor: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        wind_force: {value: 28112.9687, unit: N, rel_tol: 1.0e-7}
+        force_per_length: {value: 937.098958, unit: N/m, rel_tol: 1.0e-7}
+        force_coefficient: {value: 0.468549479, unit: "1", rel_tol: 1.0e-7}
+        base_force_coefficient: {value: 0.642206164, unit: "1", rel_tol: 1.0e-7}
+        end_effect_factor: {value: 0.729593557, unit: "1", rel_tol: 1.0e-7}
+        effective_slenderness: {value: 13.0714286, unit: "1", rel_tol: 1.0e-7}
+        reynolds_number: {value: 5333333.33, unit: "1", rel_tol: 1.0e-7}
+        peak_velocity: {value: 40.0, unit: m/s, rel_tol: 1.0e-7}
+        relative_roughness: {value: 1.0e-05, unit: "1", rel_tol: 1.0e-7}
+  - id: V-6303-V2
+    title: One 6 m section of the same column
+    kind: hand_calculation
+    source: >-
+      v = sqrt(2 q_p/rho) = 40.000 m/s, Re = b v/15e-6 = 5.333e+06, k/b = 1e-05. Same coefficients as the whole column; the force is for 6 m. c_f,0 = 0.6422; lambda = 13.07, psi = 0.7296; c_f = 0.4685; F_w = 5622.6 N (937.1 N/m).
+    inputs:
+      diameter: {value: 2000, unit: mm}
+      total_length: {value: 30.0, unit: m}
+      peak_velocity_pressure: {value: 1000.0, unit: Pa}
+      surface_roughness: {value: 0.02, unit: mm}
+      structural_factor: {value: 1.0, unit: "1"}
+      section_length: {value: 6.0, unit: m}
+    expect:
+      no_warnings: true
+      results:
+        wind_force: {value: 5622.59375, unit: N, rel_tol: 1.0e-7}
+        force_per_length: {value: 937.098958, unit: N/m, rel_tol: 1.0e-7}
+        force_coefficient: {value: 0.468549479, unit: "1", rel_tol: 1.0e-7}
+        base_force_coefficient: {value: 0.642206164, unit: "1", rel_tol: 1.0e-7}
+        end_effect_factor: {value: 0.729593557, unit: "1", rel_tol: 1.0e-7}
+        effective_slenderness: {value: 13.0714286, unit: "1", rel_tol: 1.0e-7}
+        reynolds_number: {value: 5333333.33, unit: "1", rel_tol: 1.0e-7}
+        peak_velocity: {value: 40.0, unit: m/s, rel_tol: 1.0e-7}
+        relative_roughness: {value: 1.0e-05, unit: "1", rel_tol: 1.0e-7}
+  - id: V-6303-V3
+    title: Smooth 300 mm pipe on the falling branch
+    kind: hand_calculation
+    source: >-
+      v = sqrt(2 q_p/rho) = 15.492 m/s, Re = b v/15e-6 = 3.098e+05, k/b = 1e-05. 0.11/(Re/1e6)^1.4 governs, between the plateaus. c_f,0 = 0.5673; lambda = 40, psi = 0.8532; c_f = 0.4840; F_w = 261.36 N (21.78 N/m).
+    inputs:
+      diameter: {value: 300, unit: mm}
+      total_length: {value: 12.0, unit: m}
+      peak_velocity_pressure: {value: 150.0, unit: Pa}
+      surface_roughness: {value: 0.003, unit: mm}
+      structural_factor: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        wind_force: {value: 261.355531, unit: N, rel_tol: 1.0e-7}
+        force_per_length: {value: 21.7796276, unit: N/m, rel_tol: 1.0e-7}
+        force_coefficient: {value: 0.483991723, unit: "1", rel_tol: 1.0e-7}
+        base_force_coefficient: {value: 0.567286988, unit: "1", rel_tol: 1.0e-7}
+        end_effect_factor: {value: 0.85316909, unit: "1", rel_tol: 1.0e-7}
+        effective_slenderness: {value: 40.0, unit: "1", rel_tol: 1.0e-7}
+        reynolds_number: {value: 309838.668, unit: "1", rel_tol: 1.0e-7}
+        peak_velocity: {value: 15.4919334, unit: m/s, rel_tol: 1.0e-7}
+        relative_roughness: {value: 1.0e-05, unit: "1", rel_tol: 1.0e-7}
+  - id: V-6303-V4
+    title: Smooth cylinder on the lower plateau of 0.4
+    kind: boundary
+    source: >-
+      v = sqrt(2 q_p/rho) = 25.298 m/s, Re = b v/15e-6 = 5.06e+05, k/b = 1e-05. Both expressions are below 0.4, the bottom of the figure. c_f,0 = 0.4000; lambda = 40, psi = 0.8532; c_f = 0.3413; F_w = 491.43 N (40.952 N/m).
+    inputs:
+      diameter: {value: 300, unit: mm}
+      total_length: {value: 12.0, unit: m}
+      peak_velocity_pressure: {value: 400.0, unit: Pa}
+      surface_roughness: {value: 0.003, unit: mm}
+      structural_factor: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        wind_force: {value: 491.425396, unit: N, rel_tol: 1.0e-7}
+        force_per_length: {value: 40.9521163, unit: N/m, rel_tol: 1.0e-7}
+        force_coefficient: {value: 0.341267636, unit: "1", rel_tol: 1.0e-7}
+        base_force_coefficient: {value: 0.4, unit: "1", rel_tol: 1.0e-7}
+        end_effect_factor: {value: 0.85316909, unit: "1", rel_tol: 1.0e-7}
+        effective_slenderness: {value: 40.0, unit: "1", rel_tol: 1.0e-7}
+        reynolds_number: {value: 505964.426, unit: "1", rel_tol: 1.0e-7}
+        peak_velocity: {value: 25.2982213, unit: m/s, rel_tol: 1.0e-7}
+        relative_roughness: {value: 1.0e-05, unit: "1", rel_tol: 1.0e-7}
+  - id: V-6303-V5
+    title: Rusty 400 mm stack
+    kind: hand_calculation
+    source: >-
+      v = sqrt(2 q_p/rho) = 35.777 m/s, Re = b v/15e-6 = 9.541e+05, k/b = 0.005. The roughness expression governs. c_f,0 = 0.9639; lambda = 47.86, psi = 0.8730; c_f = 0.8415; F_w = 5385.3 N (269.27 N/m).
+    inputs:
+      diameter: {value: 400, unit: mm}
+      total_length: {value: 20.0, unit: m}
+      peak_velocity_pressure: {value: 800.0, unit: Pa}
+      surface_roughness: {value: 2.0, unit: mm}
+      structural_factor: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        wind_force: {value: 5385.32278, unit: N, rel_tol: 1.0e-7}
+        force_per_length: {value: 269.266139, unit: N/m, rel_tol: 1.0e-7}
+        force_coefficient: {value: 0.841456684, unit: "1", rel_tol: 1.0e-7}
+        base_force_coefficient: {value: 0.963885424, unit: "1", rel_tol: 1.0e-7}
+        end_effect_factor: {value: 0.872984137, unit: "1", rel_tol: 1.0e-7}
+        effective_slenderness: {value: 47.8571429, unit: "1", rel_tol: 1.0e-7}
+        reynolds_number: {value: 954055.67, unit: "1", rel_tol: 1.0e-7}
+        peak_velocity: {value: 35.7770876, unit: m/s, rel_tol: 1.0e-7}
+        relative_roughness: {value: 0.005, unit: "1", rel_tol: 1.0e-7}
+  - id: V-6303-V6
+    title: Small cylinder on the upper plateau of 1.2
+    kind: boundary
+    source: >-
+      v = sqrt(2 q_p/rho) = 20.000 m/s, Re = b v/15e-6 = 1.333e+05, k/b = 0.0005. 0.11/(Re/1e6)^1.4 is above 1.2, so 1.2 applies. c_f,0 = 1.2000; lambda = 60, psi = 0.8980; c_f = 1.0776; F_w = 161.63 N (26.939 N/m).
+    inputs:
+      diameter: {value: 100, unit: mm}
+      total_length: {value: 6.0, unit: m}
+      peak_velocity_pressure: {value: 250.0, unit: Pa}
+      surface_roughness: {value: 0.05, unit: mm}
+      structural_factor: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        wind_force: {value: 161.634272, unit: N, rel_tol: 1.0e-7}
+        force_per_length: {value: 26.9390453, unit: N/m, rel_tol: 1.0e-7}
+        force_coefficient: {value: 1.07756181, unit: "1", rel_tol: 1.0e-7}
+        base_force_coefficient: {value: 1.2, unit: "1", rel_tol: 1.0e-7}
+        end_effect_factor: {value: 0.897968178, unit: "1", rel_tol: 1.0e-7}
+        effective_slenderness: {value: 60.0, unit: "1", rel_tol: 1.0e-7}
+        reynolds_number: {value: 133333.333, unit: "1", rel_tol: 1.0e-7}
+        peak_velocity: {value: 20.0, unit: m/s, rel_tol: 1.0e-7}
+        relative_roughness: {value: 0.0005, unit: "1", rel_tol: 1.0e-7}
+  - id: V-6303-V7
+    title: Large column above the Reynolds range of the figure
+    kind: boundary
+    source: >-
+      v = sqrt(2 q_p/rho) = 48.990 m/s, Re = b v/15e-6 = 1.633e+07, k/b = 4e-05. The printed expression is used beyond Re = 1e7. c_f,0 = 0.7882; lambda = 8.4, psi = 0.6924; c_f = 0.5458; F_w = 2.3331e+05 N (3888.5 N/m).
+    inputs:
+      diameter: {value: 5000, unit: mm}
+      total_length: {value: 60.0, unit: m}
+      peak_velocity_pressure: {value: 1500.0, unit: Pa}
+      surface_roughness: {value: 0.2, unit: mm}
+      structural_factor: {value: 0.95, unit: "1"}
+    expect:
+      warnings: [reynolds_outside_figure]
+      results:
+        wind_force: {value: 233312.134, unit: N, rel_tol: 1.0e-7}
+        force_per_length: {value: 3888.53556, unit: N/m, rel_tol: 1.0e-7}
+        force_coefficient: {value: 0.545759377, unit: "1", rel_tol: 1.0e-7}
+        base_force_coefficient: {value: 0.788182213, unit: "1", rel_tol: 1.0e-7}
+        end_effect_factor: {value: 0.692427929, unit: "1", rel_tol: 1.0e-7}
+        effective_slenderness: {value: 8.4, unit: "1", rel_tol: 1.0e-7}
+        reynolds_number: {value: 16329931.6, unit: "1", rel_tol: 1.0e-7}
+        peak_velocity: {value: 48.9897949, unit: m/s, rel_tol: 1.0e-7}
+        relative_roughness: {value: 4.0e-05, unit: "1", rel_tol: 1.0e-7}
+  - id: V-6303-V8
+    title: Slender stack with the slenderness held at 70
+    kind: boundary
+    source: >-
+      v = sqrt(2 q_p/rho) = 43.818 m/s, Re = b v/15e-6 = 1.461e+06, k/b = 0.0004. 0.7 l/b = 84, above 70. c_f,0 = 0.7950; lambda = 70, psi = 0.9150; c_f = 0.7274; F_w = 27497 N (458.29 N/m).
+    inputs:
+      diameter: {value: 500, unit: mm}
+      total_length: {value: 60.0, unit: m}
+      peak_velocity_pressure: {value: 1200.0, unit: Pa}
+      surface_roughness: {value: 0.2, unit: mm}
+      structural_factor: {value: 1.05, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        wind_force: {value: 27497.4618, unit: N, rel_tol: 1.0e-7}
+        force_per_length: {value: 458.291031, unit: N/m, rel_tol: 1.0e-7}
+        force_coefficient: {value: 0.72744608, unit: "1", rel_tol: 1.0e-7}
+        base_force_coefficient: {value: 0.795023038, unit: "1", rel_tol: 1.0e-7}
+        end_effect_factor: {value: 0.915, unit: "1", rel_tol: 1.0e-7}
+        effective_slenderness: {value: 70.0, unit: "1", rel_tol: 1.0e-7}
+        reynolds_number: {value: 1460593.49, unit: "1", rel_tol: 1.0e-7}
+        peak_velocity: {value: 43.8178046, unit: m/s, rel_tol: 1.0e-7}
+        relative_roughness: {value: 0.0004, unit: "1", rel_tol: 1.0e-7}
+  - id: V-6303-V9
+    title: Length of exactly 15 m, multiplier 1
+    kind: boundary
+    source: >-
+      v = sqrt(2 q_p/rho) = 37.947 m/s, Re = b v/15e-6 = 3.036e+06, k/b = 1.67e-05. c_f,0 = 0.6299; lambda = 12.5, psi = 0.7247; c_f = 0.4565; F_w = 7394.7 N (492.98 N/m).
+    inputs:
+      diameter: {value: 1200, unit: mm}
+      total_length: {value: 15.0, unit: m}
+      peak_velocity_pressure: {value: 900.0, unit: Pa}
+      surface_roughness: {value: 0.02, unit: mm}
+      structural_factor: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        wind_force: {value: 7394.74959, unit: N, rel_tol: 1.0e-7}
+        force_per_length: {value: 492.983306, unit: N/m, rel_tol: 1.0e-7}
+        force_coefficient: {value: 0.456466024, unit: "1", rel_tol: 1.0e-7}
+        base_force_coefficient: {value: 0.629908305, unit: "1", rel_tol: 1.0e-7}
+        end_effect_factor: {value: 0.724654717, unit: "1", rel_tol: 1.0e-7}
+        effective_slenderness: {value: 12.5, unit: "1", rel_tol: 1.0e-7}
+        reynolds_number: {value: 3035786.55, unit: "1", rel_tol: 1.0e-7}
+        peak_velocity: {value: 37.9473319, unit: m/s, rel_tol: 1.0e-7}
+        relative_roughness: {value: 1.66666667e-05, unit: "1", rel_tol: 1.0e-7}
+  - id: V-6303-V10
+    title: Length of exactly 50 m, multiplier 0.7, with other air density
+    kind: boundary
+    source: >-
+      v = sqrt(2 q_p/rho) = 42.817 m/s, Re = b v/15e-6 = 8.563e+06, k/b = 1.67e-05. c_f,0 = 0.7047; lambda = 11.67, psi = 0.7170; c_f = 0.5053; F_w = 83374 N (1667.5 N/m).
+    inputs:
+      diameter: {value: 3000, unit: mm}
+      total_length: {value: 50.0, unit: m}
+      peak_velocity_pressure: {value: 1100.0, unit: Pa}
+      surface_roughness: {value: 0.05, unit: mm}
+      structural_factor: {value: 1.0, unit: "1"}
+      air_density: {value: 1.2, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        wind_force: {value: 83374.0552, unit: N, rel_tol: 1.0e-7}
+        force_per_length: {value: 1667.4811, unit: N/m, rel_tol: 1.0e-7}
+        force_coefficient: {value: 0.505297304, unit: "1", rel_tol: 1.0e-7}
+        base_force_coefficient: {value: 0.704706944, unit: "1", rel_tol: 1.0e-7}
+        end_effect_factor: {value: 0.717031822, unit: "1", rel_tol: 1.0e-7}
+        effective_slenderness: {value: 11.6666667, unit: "1", rel_tol: 1.0e-7}
+        reynolds_number: {value: 8563488.39, unit: "1", rel_tol: 1.0e-7}
+        peak_velocity: {value: 42.8174419, unit: m/s, rel_tol: 1.0e-7}
+        relative_roughness: {value: 1.66666667e-05, unit: "1", rel_tol: 1.0e-7}
+  - id: V-6303-V11
+    title: Very smooth surface taken at k/b = 1e-5
+    kind: boundary
+    source: >-
+      v = sqrt(2 q_p/rho) = 40.000 m/s, Re = b v/15e-6 = 2.667e+06, k/b = 1e-05. The entered k/b of 1.5e-6 is below the smoothest curve. c_f,0 = 0.5848; lambda = 10, psi = 0.7000; c_f = 0.4094; F_w = 4093.7 N (409.37 N/m).
+    inputs:
+      diameter: {value: 1000, unit: mm}
+      total_length: {value: 10.0, unit: m}
+      peak_velocity_pressure: {value: 1000.0, unit: Pa}
+      surface_roughness: {value: 0.0015, unit: mm}
+      structural_factor: {value: 1.0, unit: "1"}
+    expect:
+      no_warnings: true
+      results:
+        wind_force: {value: 4093.73389, unit: N, rel_tol: 1.0e-7}
+        force_per_length: {value: 409.373389, unit: N/m, rel_tol: 1.0e-7}
+        force_coefficient: {value: 0.409373389, unit: "1", rel_tol: 1.0e-7}
+        base_force_coefficient: {value: 0.584819127, unit: "1", rel_tol: 1.0e-7}
+        end_effect_factor: {value: 0.7, unit: "1", rel_tol: 1.0e-7}
+        effective_slenderness: {value: 10.0, unit: "1", rel_tol: 1.0e-7}
+        reynolds_number: {value: 2666666.67, unit: "1", rel_tol: 1.0e-7}
+        peak_velocity: {value: 40.0, unit: m/s, rel_tol: 1.0e-7}
+        relative_roughness: {value: 1.0e-05, unit: "1", rel_tol: 1.0e-7}
+  - id: V-6303-V12
+    title: Thin rod below the Reynolds range of the figure
+    kind: boundary
+    source: >-
+      v = sqrt(2 q_p/rho) = 21.909 m/s, Re = b v/15e-6 = 5.842e+04, k/b = 0.00125. Below Re = 1e5 the upper plateau of 1.2 is kept. c_f,0 = 1.2000; lambda = 70, psi = 0.9150; c_f = 1.0980; F_w = 39.528 N (13.176 N/m).
+    inputs:
+      diameter: {value: 40, unit: mm}
+      total_length: {value: 3.0, unit: m}
+      peak_velocity_pressure: {value: 300.0, unit: Pa}
+      surface_roughness: {value: 0.05, unit: mm}
+      structural_factor: {value: 1.0, unit: "1"}
+    expect:
+      warnings: [reynolds_outside_figure]
+      results:
+        wind_force: {value: 39.528, unit: N, rel_tol: 1.0e-7}
+        force_per_length: {value: 13.176, unit: N/m, rel_tol: 1.0e-7}
+        force_coefficient: {value: 1.098, unit: "1", rel_tol: 1.0e-7}
+        base_force_coefficient: {value: 1.2, unit: "1", rel_tol: 1.0e-7}
+        end_effect_factor: {value: 0.915, unit: "1", rel_tol: 1.0e-7}
+        effective_slenderness: {value: 70.0, unit: "1", rel_tol: 1.0e-7}
+        reynolds_number: {value: 58423.7395, unit: "1", rel_tol: 1.0e-7}
+        peak_velocity: {value: 21.9089023, unit: m/s, rel_tol: 1.0e-7}
+        relative_roughness: {value: 0.00125, unit: "1", rel_tol: 1.0e-7}
+  - id: V-6303-X1
+    title: Squat vessel shorter than its diameter
+    kind: reject
+    source: >-
+      Table 7.16 covers cylinders at least as long as their diameter.
+    inputs:
+      diameter: {value: 4000, unit: mm}
+      total_length: {value: 3.0, unit: m}
+      peak_velocity_pressure: {value: 1000.0, unit: Pa}
+      surface_roughness: {value: 0.02, unit: mm}
+      structural_factor: {value: 1.0, unit: "1"}
+    expect_error: out_of_scope
+  - id: V-6303-X2
+    title: Section longer than the cylinder
+    kind: reject
+    source: >-
+      The section is a part of the cylinder.
+    inputs:
+      diameter: {value: 2000, unit: mm}
+      total_length: {value: 30.0, unit: m}
+      peak_velocity_pressure: {value: 1000.0, unit: Pa}
+      surface_roughness: {value: 0.02, unit: mm}
+      structural_factor: {value: 1.0, unit: "1"}
+      section_length: {value: 31.0, unit: m}
+    expect_error: out_of_scope
+  - id: V-6303-X3
+    title: Relative roughness above 0.01
+    kind: reject
+    source: >-
+      Figure 7.28 stops at k/b = 0.01.
+    inputs:
+      diameter: {value: 100, unit: mm}
+      total_length: {value: 6.0, unit: m}
+      peak_velocity_pressure: {value: 500.0, unit: Pa}
+      surface_roughness: {value: 2.0, unit: mm}
+      structural_factor: {value: 1.0, unit: "1"}
+    expect_error: out_of_scope

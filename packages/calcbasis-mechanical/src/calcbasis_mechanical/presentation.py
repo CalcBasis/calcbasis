@@ -2285,6 +2285,55 @@ PIPING = {
             "Use this to check a fixed tubesheet heat exchanger to GB/T 151 at the tubesheet thickness you enter: for each load case of pressure and differential thermal expansion it gives the tubesheet bending and shear stress, the shell axial stress, the tube axial stress against the tensile and buckling limits and the tube-joint load, with or without a shell expansion joint, and reports the governing case of each. The coefficients the standard gives as charts are computed. It is part of the hosted service."
         ),
     },
+    "mechanical/V-8309": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8309-gb-floating-head-cover",
+        "guidance": (
+            "Use this to check the floating head cover of a floating-head heat exchanger to GB/T 151: it gives the head thickness under tube-side pressure, the bolt area, and the flange thickness needed at bolt-up, under tube-side pressure and under shell-side pressure, including the radial thrust of the spherical cap on the flange. Its bolt loads feed the hook ring calculation. It is part of the hosted service."
+        ),
+    },
+    "mechanical/V-8310": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8310-gb-hook-ring",
+        "guidance": (
+            "Use this for the hook ring (split backing ring) behind the floating tubesheet to GB/T 151: it gives the calculation thickness of a type A or type B ring and, for type B, the shear check of the neck. Take the bolt loads from the floating head cover calculation. It is part of the hosted service."
+        ),
+    },
+    "mechanical/V-8408": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8408-gb-tube-vibration-check",
+        "guidance": (
+            "Use this to check one zone of a shell-and-tube bundle for flow-induced vibration to GB/T 151 annex C: it finds the natural frequencies of the tube on its real spans, then tests fluidelastic instability, vortex shedding and turbulent buffeting amplitudes and, for a gas, acoustic resonance. Run it for the inlet, the outlet, the baffle windows and the central spans, each with its own crossflow velocity. It is part of the hosted service."
+        ),
+    },
+    "mechanical/V-2313": {
+        "group": "vessel-shells",
+        "slug": "v-2313-gb-stiffened-flat-cover",
+        "guidance": (
+            "Use this for a circular flat cover stiffened by six or more radial ribs and a central ring to GB/T 150.3: it gives the cover thickness from the largest unstiffened panel and, when the rib size is entered, checks the section modulus of the rib acting with the cover. For a plain flat cover use the ordinary flat cover calculation. It is part of the hosted service."
+        ),
+    },
+    "mechanical/V-2112": {
+        "group": "vessel-shells",
+        "slug": "v-2112-gb-flanged-cap-head",
+        "guidance": (
+            "Use this for a bolted dished cover to GB/T 150.3 clause 7.11 whose spherical cap is welded onto a flat ring flange (form 2) or made in one piece with a flanged rim (form 3): it gives the cap thickness and the flange thickness for a narrow-face or full-face gasket. Take the flange moments from the flange calculation. For a ring flange welded to the edge of the cap (form 4) use the floating head cover calculation. It is part of the hosted service."
+        ),
+    },
+    "mechanical/V-1208-fracture": {
+        "group": "vessel-basics",
+        "slug": "v-1208-fracture-gb-minimum-allowable-temperature",
+        "guidance": (
+            "Use this to check a carbon or low-alloy steel vessel component against low-temperature brittle fracture to GB/T 150.3 annex F: it gives the minimum allowable temperature for the steel grade, heat treatment condition and governing thickness, and lowers it for a load case with a low stress ratio. Run it for each component; the vessel takes the highest result. For the low-stress rule of annex E use the low-temperature low-stress calculation. It is part of the hosted service."
+        ),
+    },
+    "mechanical/V-6307": {
+        "group": "vessel-supports",
+        "slug": "v-6307-en-vortex-shedding-amplitude",
+        "guidance": (
+            "Use this when the critical wind speed of a tall vertical vessel, column or stack falls within the wind speeds of the site and you need the size of the vibration: it gives the largest cross-wind displacement at the tip to Eurocode 1 annex E (approach 1), the Scruton number and the inertia force per unit length for the cross-wind bending moment. Get the natural frequency from the period calculation first. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",

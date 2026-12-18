@@ -94,6 +94,24 @@ cases:
         nearest_mode: {value: 2, unit: "1", rel_tol: 1.0e-6}
         speed_of_sound_used: {value: 343, unit: m/s, rel_tol: 1.0e-6}
         solidity: {value: 0.5804158, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8407-P1
+    title: Worked example of GB/T 151 annex C, ethylene in a 1 m shell
+    kind: published
+    source: >-
+      GB/T 151-2026 annex C, clause C.7, worked example (tubes 25 x 2.5 mm on a 32 mm triangular pitch, ethylene at 9.64 kg/m3 and 0.8829 MPa abs in a 1 m shell, m 1.71 kg/m, f_1 34.36 Hz, decrement 0.03): with a specific heat ratio of 1.25 and a compressibility factor of 1 the standard finds c = 271.46 m/s and f_a = 135.73 Hz for the first mode. The expected values are the standard's.
+    inputs:
+      shell_diameter: {value: 1000, unit: mm}
+      tube_od: {value: 25, unit: mm}
+      tube_pitch: {value: 32, unit: mm}
+      layout: triangular
+      specific_heat_ratio: 1.25
+      pressure: {value: 882.9, unit: kPa}
+      density: {value: 9.64, unit: kg/m**3}
+    expect:
+      no_warnings: true
+      results:
+        effective_speed_of_sound: {value: 271.46, unit: m/s, rel_tol: 1.0e-3}
+        acoustic_frequency_1: {value: 135.73, unit: Hz, rel_tol: 1.0e-3}
   - id: V-8407-B1
     title: Excitation exactly 20 % above the first mode
     kind: boundary

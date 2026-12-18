@@ -1,0 +1,310 @@
+calculation: mechanical/V-2208
+cases:
+  - id: V-2208-V1
+    title: Closure of a 1000 mm vessel at 20 MPa, centroid below mid-height
+    kind: hand_calculation
+    source: >-
+      Moments about a diameter of the forces on half the head, each half force at the centroid of its half ring or half disc: shell pull less pressure on the D_i disc, less bolt load at D_b net of the pressure on the D_G disc and the gasket load at D_G; F_D = 1.5708e+07 N, F = 2.7709e+06 N, F_p = 1.9e+06 N. Less p_c A_n L_o with L_o = 80 mm: M = 4.7652e+08 N mm. I = 2 I_s = 8.4e+09 mm4; L_c = 270 mm is above H/2 = 250 mm, so Z = I/L_c = 3.1111e+07 mm3; sigma_m = 15.317 MPa against 0.8 x 180 = 144 MPa, ratio 0.1064.
+    inputs:
+      design_pressure: {value: 20.0, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      shell_thickness: {value: 90, unit: mm}
+      bolt_circle_diameter: {value: 560, unit: mm}
+      gasket_diameter: {value: 420, unit: mm}
+      gasket_width: {value: 12, unit: mm}
+      gasket_factor: 3.0
+      head_height: {value: 500, unit: mm}
+      section_centroid: {value: 270, unit: mm}
+      side_inertia: {value: 4200000000.0, unit: mm**4}
+      cavity_area: {value: 260000, unit: mm**2}
+      cavity_centroid: {value: 190, unit: mm}
+      allowable_stress: {value: 180, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        bending_stress: {value: 15.3166286, unit: MPa, rel_tol: 1.0e-7}
+        stress_ratio: {value: 0.106365476, unit: "1", rel_tol: 1.0e-7}
+        moment: {value: 476517333.0, unit: N*mm, rel_tol: 1.0e-7}
+        section_modulus: {value: 31111111.1, unit: mm**3, rel_tol: 1.0e-7}
+        section_inertia: {value: 8400000000.0, unit: mm**4, rel_tol: 1.0e-7}
+        axis_offset: {value: 80.0, unit: mm, rel_tol: 1.0e-7}
+        shell_end_force: {value: 15707963.3, unit: N, rel_tol: 1.0e-7}
+        hydrostatic_end_force: {value: 2770884.72, unit: N, rel_tol: 1.0e-7}
+        gasket_load: {value: 1900035.24, unit: N, rel_tol: 1.0e-7}
+  - id: V-2208-V2
+    title: Centroid above mid-height, far fibre at the small end
+    kind: hand_calculation
+    source: >-
+      Moments about a diameter of the forces on half the head, each half force at the centroid of its half ring or half disc: shell pull less pressure on the D_i disc, less bolt load at D_b net of the pressure on the D_G disc and the gasket load at D_G; F_D = 1.5708e+07 N, F = 2.7709e+06 N, F_p = 1.9e+06 N. Less p_c A_n L_o with L_o = 30 mm: M = 7.3652e+08 N mm. I = 2 I_s = 8.4e+09 mm4; L_c = 220 mm is below H/2, so Z = I/(H - L_c) = I/280 = 3e+07 mm3; sigma_m = 24.551 MPa, ratio 0.1705.
+    inputs:
+      design_pressure: {value: 20.0, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      shell_thickness: {value: 90, unit: mm}
+      bolt_circle_diameter: {value: 560, unit: mm}
+      gasket_diameter: {value: 420, unit: mm}
+      gasket_width: {value: 12, unit: mm}
+      gasket_factor: 3.0
+      head_height: {value: 500, unit: mm}
+      section_centroid: {value: 220, unit: mm}
+      side_inertia: {value: 4200000000.0, unit: mm**4}
+      cavity_area: {value: 260000, unit: mm**2}
+      cavity_centroid: {value: 190, unit: mm}
+      allowable_stress: {value: 180, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        bending_stress: {value: 24.5505778, unit: MPa, rel_tol: 1.0e-7}
+        stress_ratio: {value: 0.170490123, unit: "1", rel_tol: 1.0e-7}
+        moment: {value: 736517333.0, unit: N*mm, rel_tol: 1.0e-7}
+        section_modulus: {value: 30000000.0, unit: mm**3, rel_tol: 1.0e-7}
+        section_inertia: {value: 8400000000.0, unit: mm**4, rel_tol: 1.0e-7}
+        axis_offset: {value: 30.0, unit: mm, rel_tol: 1.0e-7}
+        shell_end_force: {value: 15707963.3, unit: N, rel_tol: 1.0e-7}
+        hydrostatic_end_force: {value: 2770884.72, unit: N, rel_tol: 1.0e-7}
+        gasket_load: {value: 1900035.24, unit: N, rel_tol: 1.0e-7}
+  - id: V-2208-V3
+    title: A slimmer section is overstressed
+    kind: hand_calculation
+    source: >-
+      Moments about a diameter of the forces on half the head, each half force at the centroid of its half ring or half disc: shell pull less pressure on the D_i disc, less bolt load at D_b net of the pressure on the D_G disc and the gasket load at D_G; F_D = 1.5708e+07 N, F = 2.7709e+06 N, F_p = 1.9e+06 N. Less p_c A_n L_o with L_o = 80 mm: M = 4.7652e+08 N mm. I = 2 I_s = 8e+08 mm4; Z = 2.963e+06 mm3; sigma_m = 160.825 MPa, above 144 MPa, ratio 1.1168.
+    inputs:
+      design_pressure: {value: 20.0, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      shell_thickness: {value: 90, unit: mm}
+      bolt_circle_diameter: {value: 560, unit: mm}
+      gasket_diameter: {value: 420, unit: mm}
+      gasket_width: {value: 12, unit: mm}
+      gasket_factor: 3.0
+      head_height: {value: 500, unit: mm}
+      section_centroid: {value: 270, unit: mm}
+      side_inertia: {value: 400000000.0, unit: mm**4}
+      cavity_area: {value: 260000, unit: mm**2}
+      cavity_centroid: {value: 190, unit: mm}
+      allowable_stress: {value: 180, unit: MPa}
+    expect:
+      warnings: [bending_stress_above_limit]
+      results:
+        bending_stress: {value: 160.8246, unit: MPa, rel_tol: 1.0e-7}
+        stress_ratio: {value: 1.1168375, unit: "1", rel_tol: 1.0e-7}
+        moment: {value: 476517333.0, unit: N*mm, rel_tol: 1.0e-7}
+        section_modulus: {value: 2962962.96, unit: mm**3, rel_tol: 1.0e-7}
+        section_inertia: {value: 800000000.0, unit: mm**4, rel_tol: 1.0e-7}
+        axis_offset: {value: 80.0, unit: mm, rel_tol: 1.0e-7}
+        shell_end_force: {value: 15707963.3, unit: N, rel_tol: 1.0e-7}
+        hydrostatic_end_force: {value: 2770884.72, unit: N, rel_tol: 1.0e-7}
+        gasket_load: {value: 1900035.24, unit: N, rel_tol: 1.0e-7}
+  - id: V-2208-V4
+    title: Self-energised seal without a gasket load
+    kind: hand_calculation
+    source: >-
+      Moments about a diameter of the forces on half the head, each half force at the centroid of its half ring or half disc: shell pull less pressure on the D_i disc, less bolt load at D_b net of the pressure on the D_G disc and the gasket load at D_G; F_D = 1.5708e+07 N, F = 2.7709e+06 N, F_p = 0 N. Less p_c A_n L_o with L_o = 80 mm: M = 5.1885e+08 N mm. I = 2 I_s = 8.4e+09 mm4; with m = 0 the gasket load vanishes; sigma_m = 16.677 MPa, ratio 0.1158.
+    inputs:
+      design_pressure: {value: 20.0, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      shell_thickness: {value: 90, unit: mm}
+      bolt_circle_diameter: {value: 560, unit: mm}
+      gasket_diameter: {value: 420, unit: mm}
+      gasket_width: {value: 12, unit: mm}
+      gasket_factor: 0.0
+      head_height: {value: 500, unit: mm}
+      section_centroid: {value: 270, unit: mm}
+      side_inertia: {value: 4200000000.0, unit: mm**4}
+      cavity_area: {value: 260000, unit: mm**2}
+      cavity_centroid: {value: 190, unit: mm}
+      allowable_stress: {value: 180, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        bending_stress: {value: 16.6774286, unit: MPa, rel_tol: 1.0e-7}
+        stress_ratio: {value: 0.115815476, unit: "1", rel_tol: 1.0e-7}
+        moment: {value: 518853333.0, unit: N*mm, rel_tol: 1.0e-7}
+        section_modulus: {value: 31111111.1, unit: mm**3, rel_tol: 1.0e-7}
+        section_inertia: {value: 8400000000.0, unit: mm**4, rel_tol: 1.0e-7}
+        axis_offset: {value: 80.0, unit: mm, rel_tol: 1.0e-7}
+        shell_end_force: {value: 15707963.3, unit: N, rel_tol: 1.0e-7}
+        hydrostatic_end_force: {value: 2770884.72, unit: N, rel_tol: 1.0e-7}
+        gasket_load: {value: 0.0, unit: N, abs_tol: 1.0e-6}
+  - id: V-2208-V5
+    title: Wide opening where the bolt terms outweigh the shell term
+    kind: hand_calculation
+    source: >-
+      Moments about a diameter of the forces on half the head, each half force at the centroid of its half ring or half disc: shell pull less pressure on the D_i disc, less bolt load at D_b net of the pressure on the D_G disc and the gasket load at D_G; F_D = 1.5708e+07 N, F = 9.5567e+06 N, F_p = 3.5286e+06 N. Less p_c A_n L_o with L_o = 80 mm: M = -2.5904e+08 N mm. I = 2 I_s = 8.4e+09 mm4; the moment is negative, so the other face is in tension; its magnitude gives sigma_m = 8.326 MPa, ratio 0.0578.
+    inputs:
+      design_pressure: {value: 20.0, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      shell_thickness: {value: 90, unit: mm}
+      bolt_circle_diameter: {value: 900, unit: mm}
+      gasket_diameter: {value: 780, unit: mm}
+      gasket_width: {value: 12, unit: mm}
+      gasket_factor: 3.0
+      head_height: {value: 500, unit: mm}
+      section_centroid: {value: 270, unit: mm}
+      side_inertia: {value: 4200000000.0, unit: mm**4}
+      cavity_area: {value: 420000, unit: mm**2}
+      cavity_centroid: {value: 190, unit: mm}
+      allowable_stress: {value: 180, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        bending_stress: {value: 8.32624286, unit: MPa, rel_tol: 1.0e-7}
+        stress_ratio: {value: 0.057821131, unit: "1", rel_tol: 1.0e-7}
+        moment: {value: -259038667.0, unit: N*mm, rel_tol: 1.0e-7}
+        section_modulus: {value: 31111111.1, unit: mm**3, rel_tol: 1.0e-7}
+        section_inertia: {value: 8400000000.0, unit: mm**4, rel_tol: 1.0e-7}
+        axis_offset: {value: 80.0, unit: mm, rel_tol: 1.0e-7}
+        shell_end_force: {value: 15707963.3, unit: N, rel_tol: 1.0e-7}
+        hydrostatic_end_force: {value: 9556724.85, unit: N, rel_tol: 1.0e-7}
+        gasket_load: {value: 3528636.87, unit: N, rel_tol: 1.0e-7}
+  - id: V-2208-V6
+    title: Lower pressure of 10 MPa, half the stress of case V1
+    kind: hand_calculation
+    source: >-
+      Every term of the moment is proportional to the pressure: M = 2.3826e+08 N mm, sigma_m = 7.658 MPa, ratio 0.0532.
+    inputs:
+      design_pressure: {value: 10.0, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      shell_thickness: {value: 90, unit: mm}
+      bolt_circle_diameter: {value: 560, unit: mm}
+      gasket_diameter: {value: 420, unit: mm}
+      gasket_width: {value: 12, unit: mm}
+      gasket_factor: 3.0
+      head_height: {value: 500, unit: mm}
+      section_centroid: {value: 270, unit: mm}
+      side_inertia: {value: 4200000000.0, unit: mm**4}
+      cavity_area: {value: 260000, unit: mm**2}
+      cavity_centroid: {value: 190, unit: mm}
+      allowable_stress: {value: 180, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        bending_stress: {value: 7.65831429, unit: MPa, rel_tol: 1.0e-7}
+        stress_ratio: {value: 0.0531827381, unit: "1", rel_tol: 1.0e-7}
+        moment: {value: 238258667.0, unit: N*mm, rel_tol: 1.0e-7}
+        section_modulus: {value: 31111111.1, unit: mm**3, rel_tol: 1.0e-7}
+        section_inertia: {value: 8400000000.0, unit: mm**4, rel_tol: 1.0e-7}
+        axis_offset: {value: 80.0, unit: mm, rel_tol: 1.0e-7}
+        shell_end_force: {value: 7853981.63, unit: N, rel_tol: 1.0e-7}
+        hydrostatic_end_force: {value: 1385442.36, unit: N, rel_tol: 1.0e-7}
+        gasket_load: {value: 950017.618, unit: N, rel_tol: 1.0e-7}
+  - id: V-2208-B1
+    title: Centroid exactly at mid-height
+    kind: boundary
+    source: >-
+      L_c = H/2 = 250 mm: both rules give Z = I/250 = 3.36e+07 mm3; sigma_m = 17.277 MPa.
+    inputs:
+      design_pressure: {value: 20.0, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      shell_thickness: {value: 90, unit: mm}
+      bolt_circle_diameter: {value: 560, unit: mm}
+      gasket_diameter: {value: 420, unit: mm}
+      gasket_width: {value: 12, unit: mm}
+      gasket_factor: 3.0
+      head_height: {value: 500, unit: mm}
+      section_centroid: {value: 250, unit: mm}
+      side_inertia: {value: 4200000000.0, unit: mm**4}
+      cavity_area: {value: 260000, unit: mm**2}
+      cavity_centroid: {value: 190, unit: mm}
+      allowable_stress: {value: 180, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        bending_stress: {value: 17.2773016, unit: MPa, rel_tol: 1.0e-7}
+        stress_ratio: {value: 0.119981261, unit: "1", rel_tol: 1.0e-7}
+        moment: {value: 580517333.0, unit: N*mm, rel_tol: 1.0e-7}
+        section_modulus: {value: 33600000.0, unit: mm**3, rel_tol: 1.0e-7}
+        section_inertia: {value: 8400000000.0, unit: mm**4, rel_tol: 1.0e-7}
+        axis_offset: {value: 60.0, unit: mm, rel_tol: 1.0e-7}
+        shell_end_force: {value: 15707963.3, unit: N, rel_tol: 1.0e-7}
+        hydrostatic_end_force: {value: 2770884.72, unit: N, rel_tol: 1.0e-7}
+        gasket_load: {value: 1900035.24, unit: N, rel_tol: 1.0e-7}
+  - id: V-2208-B2
+    title: Allowable stress at which case V1 just passes
+    kind: boundary
+    source: >-
+      Allowable stress entered = sigma_m/0.8 = 15.31663/0.8 rounded up to four decimals; ratio just below 1, no warning.
+    inputs:
+      design_pressure: {value: 20.0, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      shell_thickness: {value: 90, unit: mm}
+      bolt_circle_diameter: {value: 560, unit: mm}
+      gasket_diameter: {value: 420, unit: mm}
+      gasket_width: {value: 12, unit: mm}
+      gasket_factor: 3.0
+      head_height: {value: 500, unit: mm}
+      section_centroid: {value: 270, unit: mm}
+      side_inertia: {value: 4200000000.0, unit: mm**4}
+      cavity_area: {value: 260000, unit: mm**2}
+      cavity_centroid: {value: 190, unit: mm}
+      allowable_stress: {value: 19.1458, unit: MPa}
+    expect:
+      no_warnings: true
+      results:
+        bending_stress: {value: 15.3166286, unit: MPa, rel_tol: 1.0e-7}
+        stress_ratio: {value: 0.999999254, unit: "1", rel_tol: 1.0e-7}
+        moment: {value: 476517333.0, unit: N*mm, rel_tol: 1.0e-7}
+        section_modulus: {value: 31111111.1, unit: mm**3, rel_tol: 1.0e-7}
+        section_inertia: {value: 8400000000.0, unit: mm**4, rel_tol: 1.0e-7}
+        axis_offset: {value: 80.0, unit: mm, rel_tol: 1.0e-7}
+        shell_end_force: {value: 15707963.3, unit: N, rel_tol: 1.0e-7}
+        hydrostatic_end_force: {value: 2770884.72, unit: N, rel_tol: 1.0e-7}
+        gasket_load: {value: 1900035.24, unit: N, rel_tol: 1.0e-7}
+  - id: V-2208-R1
+    title: Gasket outside the bolt circle
+    kind: reject
+    source: >-
+      The gasket reaction must lie inside the bolts.
+    inputs:
+      design_pressure: {value: 20.0, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      shell_thickness: {value: 90, unit: mm}
+      bolt_circle_diameter: {value: 560, unit: mm}
+      gasket_diameter: {value: 600, unit: mm}
+      gasket_width: {value: 12, unit: mm}
+      gasket_factor: 3.0
+      head_height: {value: 500, unit: mm}
+      section_centroid: {value: 270, unit: mm}
+      side_inertia: {value: 4200000000.0, unit: mm**4}
+      cavity_area: {value: 260000, unit: mm**2}
+      cavity_centroid: {value: 190, unit: mm}
+      allowable_stress: {value: 180, unit: MPa}
+    expect_error: out_of_scope
+  - id: V-2208-R2
+    title: Section centroid outside the head height
+    kind: reject
+    source: >-
+      The centroid of the section lies within the height H.
+    inputs:
+      design_pressure: {value: 20.0, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      shell_thickness: {value: 90, unit: mm}
+      bolt_circle_diameter: {value: 560, unit: mm}
+      gasket_diameter: {value: 420, unit: mm}
+      gasket_width: {value: 12, unit: mm}
+      gasket_factor: 3.0
+      head_height: {value: 500, unit: mm}
+      section_centroid: {value: 520, unit: mm}
+      side_inertia: {value: 4200000000.0, unit: mm**4}
+      cavity_area: {value: 260000, unit: mm**2}
+      cavity_centroid: {value: 190, unit: mm}
+      allowable_stress: {value: 180, unit: MPa}
+    expect_error: out_of_scope
+  - id: V-2208-R3
+    title: Cavity centroid outside the head height
+    kind: reject
+    source: >-
+      The centroid of the cavity lies within the height H.
+    inputs:
+      design_pressure: {value: 20.0, unit: MPa}
+      inside_diameter: {value: 1000, unit: mm}
+      shell_thickness: {value: 90, unit: mm}
+      bolt_circle_diameter: {value: 560, unit: mm}
+      gasket_diameter: {value: 420, unit: mm}
+      gasket_width: {value: 12, unit: mm}
+      gasket_factor: 3.0
+      head_height: {value: 500, unit: mm}
+      section_centroid: {value: 270, unit: mm}
+      side_inertia: {value: 4200000000.0, unit: mm**4}
+      cavity_area: {value: 260000, unit: mm**2}
+      cavity_centroid: {value: 500, unit: mm}
+      allowable_stress: {value: 180, unit: MPa}
+    expect_error: out_of_scope

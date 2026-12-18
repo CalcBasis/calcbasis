@@ -1,0 +1,192 @@
+calculation: mechanical/V-8406
+cases:
+  - id: V-8406-V1
+    title: Worked example of GB/T 151 annex C, inlet zone at 9.8 m/s
+    kind: published
+    source: >-
+      GB/T 151-2026 annex C, clause C.7, worked example (tubes 25 x 2.5 mm on a 32 mm triangular pitch, ethylene at 9.64 kg/m3 and 0.8829 MPa abs in a 1 m shell, m 1.71 kg/m, f_1 34.36 Hz, decrement 0.03): with l = 0.0277 m and T = 0.032 m the standard finds f_t1 = 117.73 Hz, f_t1/f_1 = 3.43, C_F = 0.022 and y_t1 = 0.340 mm, below 0.02 d_o = 0.5 mm. The expected values are the standard's.
+    inputs:
+      crossflow_velocity: {value: 9.8, unit: m/s}
+      tube_od: {value: 25, unit: mm}
+      transverse_pitch: {value: 32, unit: mm}
+      longitudinal_pitch: {value: 27.7, unit: mm}
+      natural_frequency: {value: 34.36, unit: Hz}
+      zone: inlet
+      density: {value: 9.64, unit: kg/m**3}
+      log_decrement: 0.03
+      mass_per_length: {value: 1.71, unit: kg/m}
+    expect:
+      no_warnings: true
+      results:
+        turbulence_frequency: {value: 117.73, unit: Hz, rel_tol: 6.0e-3}
+        frequency_ratio: {value: 3.43, unit: "1", rel_tol: 6.0e-3}
+        amplitude: {value: 0.34, unit: mm, rel_tol: 6.0e-3}
+        force_coefficient: {value: 0.022, unit: "1", rel_tol: 6.0e-3}
+  - id: V-8406-V2
+    title: Worked example of GB/T 151 annex C, between baffles at 6.96 m/s
+    kind: published
+    source: >-
+      GB/T 151-2026 annex C, clause C.7, worked example (tubes 25 x 2.5 mm on a 32 mm triangular pitch, ethylene at 9.64 kg/m3 and 0.8829 MPa abs in a 1 m shell, m 1.71 kg/m, f_1 34.36 Hz, decrement 0.03): the standard finds f_t2 = 83.61 Hz, f_t2/f_1 = 2.43, C_F = 0.012 and y_t2 = 0.094 mm. The expected values are the standard's.
+    inputs:
+      crossflow_velocity: {value: 6.96, unit: m/s}
+      tube_od: {value: 25, unit: mm}
+      transverse_pitch: {value: 32, unit: mm}
+      longitudinal_pitch: {value: 27.7, unit: mm}
+      natural_frequency: {value: 34.36, unit: Hz}
+      zone: interior
+      density: {value: 9.64, unit: kg/m**3}
+      log_decrement: 0.03
+      mass_per_length: {value: 1.71, unit: kg/m}
+    expect:
+      no_warnings: true
+      results:
+        turbulence_frequency: {value: 83.61, unit: Hz, rel_tol: 6.0e-3}
+        frequency_ratio: {value: 2.43, unit: "1", rel_tol: 6.0e-3}
+        amplitude: {value: 0.094, unit: mm, rel_tol: 6.0e-3}
+        force_coefficient: {value: 0.012, unit: "1", rel_tol: 6.0e-3}
+  - id: V-8406-V3
+    title: Square in-line bundle, 19 mm tubes on 25 mm, frequency only
+    kind: hand_calculation
+    source: >-
+      12 x 0.019/(0.025 x 0.025) x [3.05 x (1 - 0.76)^2 + 0.28] = 166.23 Hz.
+    inputs:
+      crossflow_velocity: {value: 12.0, unit: m/s}
+      tube_od: {value: 19, unit: mm}
+      transverse_pitch: {value: 25, unit: mm}
+      longitudinal_pitch: {value: 25, unit: mm}
+    expect:
+      no_warnings: true
+      results:
+        turbulence_frequency: {value: 166.2321, unit: Hz, rel_tol: 1.0e-6}
+  - id: V-8406-V4
+    title: Same bundle with a 150 Hz tube, ratio above 0.5 and no amplitude data
+    kind: hand_calculation
+    source: >-
+      f_t = 166.23 Hz; ratio 1.1082 > 0.5: the amplitude is to be checked.
+    inputs:
+      crossflow_velocity: {value: 12.0, unit: m/s}
+      tube_od: {value: 19, unit: mm}
+      transverse_pitch: {value: 25, unit: mm}
+      longitudinal_pitch: {value: 25, unit: mm}
+      natural_frequency: {value: 150.0, unit: Hz}
+    expect:
+      warnings: [amplitude_to_check]
+      results:
+        turbulence_frequency: {value: 166.2321, unit: Hz, rel_tol: 1.0e-6}
+        frequency_ratio: {value: 1.108214, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8406-V5
+    title: Slender tube at 60 Hz at the inlet in dense gas, amplitude above the limit
+    kind: hand_calculation
+    source: >-
+      f_t = 322.09 Hz, ratio 5.368. C_F = 0.04 - 0.00045 x 60 = 0.0130. y_t = C_F x 60 x 0.019 x 20^2/(8 pi x sqrt(0.02) x 60^1.5 x 0.9) = 3.9873 mm, above 0.38 mm.
+    inputs:
+      crossflow_velocity: {value: 20.0, unit: m/s}
+      tube_od: {value: 19, unit: mm}
+      transverse_pitch: {value: 25.4, unit: mm}
+      longitudinal_pitch: {value: 22.0, unit: mm}
+      natural_frequency: {value: 60.0, unit: Hz}
+      zone: inlet
+      density: {value: 60.0, unit: kg/m**3}
+      log_decrement: 0.02
+      mass_per_length: {value: 0.9, unit: kg/m}
+    expect:
+      warnings: [amplitude_above_limit]
+      results:
+        turbulence_frequency: {value: 322.0879, unit: Hz, rel_tol: 1.0e-6}
+        frequency_ratio: {value: 5.368132, unit: "1", rel_tol: 1.0e-6}
+        amplitude: {value: 3.987346, unit: mm, rel_tol: 1.0e-6}
+        amplitude_ratio: {value: 0.2098603, unit: "1", rel_tol: 1.0e-6}
+        force_coefficient: {value: 0.013, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8406-V6
+    title: The tube of case V5 away from the inlet at 6 m/s
+    kind: hand_calculation
+    source: >-
+      C_F = 0.022 - 0.00025 x 60 = 0.0070; y_t = 0.1932 mm, below 0.38 mm; ratio to the diameter 0.01017.
+    inputs:
+      crossflow_velocity: {value: 6.0, unit: m/s}
+      tube_od: {value: 19, unit: mm}
+      transverse_pitch: {value: 25.4, unit: mm}
+      longitudinal_pitch: {value: 22.0, unit: mm}
+      natural_frequency: {value: 60.0, unit: Hz}
+      zone: interior
+      density: {value: 60.0, unit: kg/m**3}
+      log_decrement: 0.02
+      mass_per_length: {value: 0.9, unit: kg/m}
+    expect:
+      no_warnings: true
+      results:
+        turbulence_frequency: {value: 96.62638, unit: Hz, rel_tol: 1.0e-6}
+        frequency_ratio: {value: 1.61044, unit: "1", rel_tol: 1.0e-6}
+        amplitude: {value: 0.1932329, unit: mm, rel_tol: 1.0e-6}
+        amplitude_ratio: {value: 0.01017015, unit: "1", rel_tol: 1.0e-6}
+        force_coefficient: {value: 0.007, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8406-B1
+    title: Natural frequency of 40 Hz, the upper end of the constant force coefficient
+    kind: boundary
+    source: >-
+      C_F = 0.022 at 40 Hz; y_t = 0.1802 mm.
+    inputs:
+      crossflow_velocity: {value: 8.0, unit: m/s}
+      tube_od: {value: 25, unit: mm}
+      transverse_pitch: {value: 32, unit: mm}
+      longitudinal_pitch: {value: 27.7, unit: mm}
+      natural_frequency: {value: 40.0, unit: Hz}
+      zone: inlet
+      density: {value: 9.64, unit: kg/m**3}
+      log_decrement: 0.03
+      mass_per_length: {value: 1.71, unit: kg/m}
+    expect:
+      no_warnings: true
+      results:
+        turbulence_frequency: {value: 96.10724, unit: Hz, rel_tol: 1.0e-6}
+        frequency_ratio: {value: 2.402681, unit: "1", rel_tol: 1.0e-6}
+        amplitude: {value: 0.180191, unit: mm, rel_tol: 1.0e-6}
+        amplitude_ratio: {value: 0.00720764, unit: "1", rel_tol: 1.0e-6}
+        force_coefficient: {value: 0.022, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8406-B2
+    title: Natural frequency of 88 Hz, where the force coefficient vanishes
+    kind: boundary
+    source: >-
+      C_F = 0 from 88 Hz: no amplitude although f_t/f_1 = 1.092.
+    inputs:
+      crossflow_velocity: {value: 8.0, unit: m/s}
+      tube_od: {value: 25, unit: mm}
+      transverse_pitch: {value: 32, unit: mm}
+      longitudinal_pitch: {value: 27.7, unit: mm}
+      natural_frequency: {value: 88.0, unit: Hz}
+      zone: inlet
+      density: {value: 9.64, unit: kg/m**3}
+      log_decrement: 0.03
+      mass_per_length: {value: 1.71, unit: kg/m}
+    expect:
+      no_warnings: true
+      results:
+        turbulence_frequency: {value: 96.10724, unit: Hz, rel_tol: 1.0e-6}
+        frequency_ratio: {value: 1.092128, unit: "1", rel_tol: 1.0e-6}
+        amplitude: {value: 0.0, unit: mm, rel_tol: 1.0e-6}
+        amplitude_ratio: {value: 0.0, unit: "1", rel_tol: 1.0e-6}
+        force_coefficient: {value: 0.0, unit: "1", rel_tol: 1.0e-6}
+  - id: V-8406-R1
+    title: Transverse pitch not larger than the tube
+    kind: reject
+    source: >-
+      Tubes cannot touch across the flow.
+    inputs:
+      crossflow_velocity: {value: 8.0, unit: m/s}
+      tube_od: {value: 25, unit: mm}
+      transverse_pitch: {value: 25, unit: mm}
+      longitudinal_pitch: {value: 27.7, unit: mm}
+    expect_error: out_of_scope
+  - id: V-8406-R2
+    title: Amplitude inputs incomplete
+    kind: reject
+    source: >-
+      A zone without density, damping and mass cannot give an amplitude.
+    inputs:
+      crossflow_velocity: {value: 8.0, unit: m/s}
+      tube_od: {value: 25, unit: mm}
+      transverse_pitch: {value: 32, unit: mm}
+      longitudinal_pitch: {value: 27.7, unit: mm}
+      natural_frequency: {value: 40.0, unit: Hz}
+      zone: inlet
+    expect_error: missing_input

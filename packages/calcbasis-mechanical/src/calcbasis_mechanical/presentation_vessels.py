@@ -841,6 +841,33 @@ VESSEL_SYMBOLS = {
     "a_min": r"a_{min}",
     "b_min": r"b_{min}",
     "R_p": r"R_p",
+    "ρ_l": r"\rho_l",
+    "ν_l": r"\nu_l",
+    "ρ_g": r"\rho_g",
+    "ν_g": r"\nu_g",
+    "ε_g": r"\varepsilon_g",
+    "σ_t/σ_20": r"\sigma_t/\sigma_{20}",
+    "δ_TP2": r"\delta_{TP2}",
+    "δ_Σ": r"\delta_\Sigma",
+    "ρ_TP": r"\rho_{TP}",
+    "ν_TP": r"\nu_{TP}",
+    "f_ε": r"f_\varepsilon",
+    "f_t/f_1": r"f_t/f_1",
+    "y_t/d_o": r"y_t/d_o",
+    "ρ_o": r"\rho_o",
+    "l_m": r"l_m",
+    "I_s": r"I_s",
+    "L_n": r"L_n",
+    "A_n": r"A_n",
+    "σ_m": r"\sigma_m",
+    "F_p": r"F_p",
+    "c_f,0": r"c_{f,0}",
+    "ψ_λ": r"\psi_\lambda",
+    "c_s·c_d": r"c_s c_d",
+    "ℓ": r"\ell",
+    "ℓ_s": r"\ell_s",
+    "f_w": r"f_w",
+    "k/b": r"k/b",
 }
 
 _PMAX = r"t = t_n - c"
@@ -1756,6 +1783,25 @@ VESSELS = {
             r"L_1 = \sqrt{\dfrac{2 D_i \delta_r}{\cos\alpha}},\quad L = \sqrt{2 D_i \delta_r}",
         ],
     },
+    "mechanical/V-2208": {
+        "group": "vessel-shells",
+        "slug": "v-2208-gb-forged-reducing-head",
+        "guidance": (
+            "Use this to check a forged reducing closure head, the thick end of a high-pressure vessel that "
+            "necks in to a small bolted opening, to GB/T 150.3: it gives the bending moment on the section "
+            "through the axis, the section modulus and the bending stress against 0.8 times the allowable "
+            "stress. Work out the centroid and second moment of the section from its simple parts first. A "
+            "conical reducer is checked with the cone calculations."
+        ),
+        "formulas_latex": [
+            r"F_D = \dfrac{\pi}{4} D_i^2 p_c;\quad F = \dfrac{\pi}{4} D_G^2 p_c;\quad F_p = 2\pi D_G\,"
+            r" b\, m\, p_c;\quad L_o = L_c - L_n",
+            r"M = \dfrac{1}{2\pi}\left[\left(\delta_e + \dfrac{D_i}{3}\right) F_D - \left(D_b - "
+            r"\dfrac{2 D_G}{3}\right) F - (D_b - D_G) F_p\right] - p_c A_n L_o",
+            r"I = 2 I_s;\quad Z = \dfrac{I}{L_c}\ (L_c \ge H/2),\quad \dfrac{I}{H - L_c}\ (L_c < H/2)",
+            r"\sigma_m = \dfrac{|M|}{Z} \le 0.8\,[\sigma]^t",
+        ],
+    },
     "mechanical/V-2211": {
         "group": "vessel-shells",
         "slug": "v-2211-gb-eccentric-cone",
@@ -2449,6 +2495,28 @@ VESSELS = {
             r"K_e = e^{-0.000119\,z_e}",
         ],
     },
+    "mechanical/V-6303": {
+        "group": "vessel-supports",
+        "slug": "v-6303-en-wind-force-cylinder",
+        "guidance": (
+            "Use this for the wind force on a vertical vessel, column or stack to Eurocode 1: it gives the "
+            "force coefficient of the cylinder from the Reynolds number, the surface roughness and the "
+            "slenderness, and the force on the whole cylinder or on one section. Take the peak velocity "
+            "pressure at the top of the section from the Eurocode velocity pressure calculation, and add "
+            "platforms, ladders and piping separately."
+        ),
+        "formulas_latex": [
+            r"v = \sqrt{\dfrac{2 q_p}{\rho}};\quad Re = \dfrac{b\,v}{\nu},\quad \nu = 15\cdot 10^{-6}\ "
+            r"\text{m}^2/\text{s}",
+            r"c_{f,0} = \min\left\{1.2,\ \max\left[\dfrac{0.11}{(Re/10^6)^{1.4}},\ 1.2 + "
+            r"\dfrac{0.18\log(10\,k/b)}{1 + 0.4\log(Re/10^6)},\ 0.4\right]\right\},\quad k/b \ge 10^{-5}",
+            r"\lambda = \min\left(\kappa\,\dfrac{\ell}{b},\ 70\right),\quad \kappa = 1\ (\ell < 15\ "
+            r"\text{m}),\ 0.7\ (\ell \ge 50\ \text{m})",
+            r"\psi_\lambda = 0.60 + 0.10\log\lambda\ (\lambda \le 10);\quad \psi_\lambda = 0.70 + "
+            r"0.215\,\dfrac{\log(\lambda/10)}{\log 7}\ (10 < \lambda \le 70)",
+            r"c_f = c_{f,0}\,\psi_\lambda;\quad F_w = c_s c_d\, c_f\, q_p\, \ell_s\, b",
+        ],
+    },
     "mechanical/V-6304": {
         "group": "vessel-supports",
         "slug": "v-6304-wind-force-sections",
@@ -3037,6 +3105,28 @@ VESSELS = {
             r"I = \frac{\pi\,(d_o^4 - d_i^4)}{64}",
         ],
     },
+    "mechanical/V-8402": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8402-gb-tube-damping",
+        "guidance": (
+            "Use this to estimate the logarithmic decrement of a heat exchanger tube for a vibration check to "
+            "GB/T 151 annex C: in a gas it needs only the baffle thickness and the spans; in a liquid or a "
+            "two-phase mixture also the tube mass, its natural frequency and the fluid properties. The result "
+            "feeds the fluidelastic instability and amplitude calculations."
+        ),
+        "formulas_latex": [
+            r"\delta_V = 0.314\,\dfrac{n-1}{n}\left(\dfrac{t_b}{l_m}\right)^{0.5}\ \text{(gas)}",
+            r"\delta = 5.57\,\dfrac{d_o}{m}\left(\dfrac{\rho_l^2\nu_l}{f_1}\right)^{0.5} C_e + "
+            r"138.2\,\dfrac{n-1}{n}\,\dfrac{\rho_l d_o^2}{f_1 m}\left(\dfrac{t_b}{l_m}\right)^{0.6} "
+            r"\ge 0.0377\ \text{(liquid)}",
+            r"\delta_{TP} = 5.57\,\dfrac{d_o}{m}\left(\dfrac{\rho_{TP}^2\nu_{TP}}{f_1}\right)^{0.5} "
+            r"C_e + 0.314\,\dfrac{\rho_l "
+            r"d_o^2}{m}\,f(\varepsilon_g)\,C_e\,\dfrac{\sigma_t}{\sigma_{20}} + \delta_V\ "
+            r"\text{(two-phase)}",
+            r"\rho_{TP} = \rho_l(1-\varepsilon_g) + \rho_g\varepsilon_g;\quad \nu_{TP} = "
+            r"\dfrac{1}{(1-\varepsilon_g)/\nu_l + \varepsilon_g/\nu_g}",
+        ],
+    },
     "mechanical/V-8404": {
         "group": "exchanger-mechanical",
         "slug": "v-8404-fluidelastic-instability-velocity",
@@ -3060,6 +3150,24 @@ VESSELS = {
         "formulas_latex": [
             r"f_{vs} = \frac{S\,V}{d}",
             r"y = \frac{C_L\,\rho\,d\,V^2}{2\pi^2\,\delta\,f_n^2\,m}",
+        ],
+    },
+    "mechanical/V-8406": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8406-gb-turbulent-buffeting",
+        "guidance": (
+            "Use this for the turbulent buffeting check of a tube bundle in gas crossflow to GB/T 151 annex "
+            "C: it gives the dominant buffeting frequency, its ratio to the tube natural frequency and, with "
+            "the damping and tube mass, the amplitude to compare with 2 % of the tube diameter."
+        ),
+        "formulas_latex": [
+            r"f_t = \dfrac{V d_o}{l\,T}\left[3.05\left(1-\dfrac{d_o}{T}\right)^2 + 0.28\right]",
+            r"y_t = \dfrac{C_F\,\rho_o d_o V^2}{8\pi\,\delta^{0.5} f_1^{1.5} m}",
+            r"C_F = 0.022\ (f_1 \le 40),\quad 0.04 - 0.00045 f_1\ (40 < f_1 < 88),\quad 0\ (f_1 \ge "
+            r"88)\ \text{at the inlet}",
+            r"C_F = 0.012\ (f_1 \le 40),\quad 0.022 - 0.00025 f_1\ (40 < f_1 < 88),\quad 0\ (f_1 \ge "
+            r"88)\ \text{away from the inlet}",
+            r"y_t \le 0.02\,d_o",
         ],
     },
     "mechanical/V-8407": {

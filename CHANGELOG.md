@@ -199,9 +199,13 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-9601` 1.0.0 · added · First release. ([#297](https://github.com/CalcBasis/calcbasis/pull/297))
 - `mechanical/V-1110` 1.1.0 · change · Adds carbon and alloy steel pipes (table C.3), forgings (table C.5) and studs (table C.7) through the new inputs product and thread_diameter. Results for plates are unchanged. Reason: The standard also tabulates allowable stresses for pipes, forgings and studs. Effect on results: None for existing calls: without product the calculation still looks up plate.
 - `mechanical/V-1110` 1.2.0 · change · Adds stainless steel pipes (table C.4, seamless and welded), forgings (table C.6) and studs (table C.8). stress_basis now also selects the line of austenitic pipes and forgings. Reason: Completes annex C of the standard. Effect on results: None for existing calls; the stainless codes were refused for these products.
+- `mechanical/V-1208-fracture` 1.0.0 · added · First release.
 - `mechanical/V-1312` 1.0.0 · added · First release. ([#266](https://github.com/CalcBasis/calcbasis/pull/266))
+- `mechanical/V-2112` 1.0.0 · added · First release.
 - `mechanical/V-2113` 1.0.0 · added · First release.
+- `mechanical/V-2208` 1.0.0 · added · First release. ([#308](https://github.com/CalcBasis/calcbasis/pull/308))
 - `mechanical/V-2305` 1.0.0 · added · First release.
+- `mechanical/V-2313` 1.0.0 · added · First release.
 - `mechanical/V-2405` 1.0.0 · added · First release.
 - `mechanical/V-2405-stayed` 1.0.0 · added · First release.
 - `mechanical/V-2405-stiffened` 1.0.0 · added · First release.
@@ -224,11 +228,22 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-5001` 1.0.0 · added · First release.
 - `mechanical/V-5001` 1.1.0 · change · Adds flanges under external pressure (clause 9.5.4) through the new input pressure_direction. Results for internal pressure are unchanged. Reason: Clause 9.5.4 of the standard covers flanges under external pressure with the same method. Effect on results: None for existing calls: without pressure_direction the pressure is internal.
 - `mechanical/V-5002` 1.0.0 · added · First release.
+- `mechanical/V-6303` 1.0.0 · added · First release. ([#310](https://github.com/CalcBasis/calcbasis/pull/310))
+- `mechanical/V-6307` 1.0.0 · added · First release.
 - `mechanical/V-8105` 1.0.0 · added · First release.
 - `mechanical/V-8105` 1.1.0 · change · Adds connection types e and f of GB/T 151 figure 8-3, where the tubesheet extension is a bolted flange: flange moments as inputs, the reduction factors of figure 8-10 computed, combined tubesheet stresses and the stress of the extension. Results for types a to d are unchanged. Reason: Clause 8.4.4.5 of the standard covers these two connection types. Effect on results: None for existing calls.
 - `mechanical/V-8105-floating` 1.0.0 · added · First release.
 - `mechanical/V-8106` 1.0.0 · added · First release.
 - `mechanical/V-8113` 1.0.0 · added · First release.
+- `mechanical/V-8309` 1.0.0 · added · First release.
+- `mechanical/V-8310` 1.0.0 · added · First release.
+- `mechanical/V-8401` 1.0.0 · verification · Source note: formula, mass and axial force factor checked against GB/T 151-2026 annex C (formulas C-7 and C-13, clause C.2.1), which was read. No change to results. ([#305](https://github.com/CalcBasis/calcbasis/pull/305))
+- `mechanical/V-8402` 1.0.0 · added · First release. ([#305](https://github.com/CalcBasis/calcbasis/pull/305))
+- `mechanical/V-8404` 1.0.0 · verification · Source note: the relation checked against GB/T 151-2026 annex C (formulas C-5 and C-6, table C-1), which was read; constants quoted from memory removed. Added the worked example of its clause C.7 as a verification case. No change to results. ([#305](https://github.com/CalcBasis/calcbasis/pull/305))
+- `mechanical/V-8405` 1.0.0 · verification · Source note: frequency, amplitude and acceptance values checked against GB/T 151-2026 annex C (formulas C-1, C-24, C-26, clause C.5.1), which was read. Added the worked example of its clause C.7 as a verification case. No change to results. ([#305](https://github.com/CalcBasis/calcbasis/pull/305))
+- `mechanical/V-8406` 1.0.0 · added · First release. ([#305](https://github.com/CalcBasis/calcbasis/pull/305))
+- `mechanical/V-8407` 1.0.0 · verification · Source note: sound speed, frequency and resonance band checked against GB/T 151-2026 annex C (formulas C-3, C-4, C-27), which was read; the difference in how the 20 % band is taken is stated. Added the worked example of its clause C.7 as a verification case. No change to results. ([#305](https://github.com/CalcBasis/calcbasis/pull/305))
+- `mechanical/V-8408` 1.0.0 · added · First release.
 - `mechanical/V-9604` 1.0.0 · added · First release. ([#264](https://github.com/CalcBasis/calcbasis/pull/264))
 
 ## 2026-12-17

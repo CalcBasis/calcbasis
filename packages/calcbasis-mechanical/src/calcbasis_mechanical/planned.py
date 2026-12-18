@@ -879,6 +879,90 @@ _PLANNED = (
         keywords=('fixed tubesheet', 'fixed tubesheet heat exchanger', 'tubesheet thickness', 'tubesheet stress', 'differential thermal expansion', 'expansion joint', 'shell axial stress', 'tube axial stress', 'tube buckling', 'tube-to-tubesheet joint load', 'GB/T 151', '固定管板式换热器', '固定管板', '管板计算', '管板应力', '膨胀节', '热膨胀差', '壳程圆筒轴向应力', '换热管轴向应力', '拉脱力'),
         related=('mechanical/V-8105', 'mechanical/V-8105-floating', 'mechanical/V-8113', 'mechanical/V-5001'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-8309',
+        name='Floating head cover: spherical cap head and floating flange (GB/T 151)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Checks the floating head cover of a floating-head heat exchanger to GB/T 151-2026 clause 8.2: the thickness of the spherical cap head under tube-side pressure, the bolt loads and bolt area, the flange moments at bolt-up, under tube-side pressure and under shell-side pressure with the radial thrust of the head, and the flange thickness each of them needs.'
+        ),
+        methods=('GB/T 151-2026, Heat exchangers, clauses 8.2.1 to 8.2.3 (floating head cover: spherical cap head and floating flange) and table 8-5, with GB/T 150.3-2024 chapter 9 for the gasket and bolt loads',),
+        keywords=('floating head cover', 'floating head flange', 'spherical cap head', 'spherically dished cover', 'dished cover with ring flange', 'floating head heat exchanger', 'GB/T 151', '浮头盖', '浮头法兰', '球冠形封头', '浮头式换热器', '浮头法兰厚度'),
+        related=('mechanical/V-8310', 'mechanical/V-8105-floating', 'mechanical/V-5001', 'mechanical/V-3010'),
+    ),
+    PlannedCalculation(
+        id='mechanical/V-8310',
+        name='Hook ring of a floating head (GB/T 151)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Calculation thickness of the hook ring (split backing ring) behind the floating tubesheet to GB/T 151-2026 clause 8.2.4: type A from the bolt load in operation and the ring factor Y, type B from the thickness of the tubesheet rim, with the shear check of the type B neck in operation and at bolt-up.'
+        ),
+        methods=('GB/T 151-2026, Heat exchangers, clause 8.2.4 (hook ring), table 8-6, figure 8-1 and formulas (8-9) and (8-10), with the ring factor Y of GB/T 150.3-2024 chapter 9',),
+        keywords=('hook ring', 'backing ring', 'split backing ring', 'floating head backing device', 'floating head heat exchanger', 'GB/T 151', '钩圈', '浮头钩圈', '钩圈厚度', 'A 型钩圈', 'B 型钩圈'),
+        related=('mechanical/V-8309', 'mechanical/V-8105-floating', 'mechanical/V-5001'),
+    ),
+    PlannedCalculation(
+        id='mechanical/V-8408',
+        name='Flow-induced vibration check of exchanger tubes by zone (GB/T 151)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Vibration check of a straight exchanger tube in one zone of the bundle to GB/T 151 annex C: the natural frequencies of the tube on its unequal spans, the damping, the vortex shedding and turbulent buffeting frequencies, the critical velocity of fluidelastic instability, the amplitudes against 2 % of the tube diameter and, for a gas, the acoustic resonance check.'
+        ),
+        methods=('GB/T 151-2026, Heat exchangers, annex C (flow-induced vibration): clauses C.1 to C.5, formulas (C-1) to (C-30), tables C-1 to C-6, figure C-8, and the worked example of clause C.7',),
+        keywords=('flow-induced vibration', 'tube vibration', 'fluidelastic instability', 'vortex shedding', 'turbulent buffeting', 'acoustic resonance', 'natural frequency', 'critical velocity', 'heat exchanger', 'GB/T 151', '流体诱发振动', '管束振动', '换热管固有频率', '临界横流速度', '卡门旋涡', '湍流抖振', '声共振', '流体弹性不稳定'),
+        related=('mechanical/V-8401', 'mechanical/V-8404', 'mechanical/V-8405', 'mechanical/V-8407'),
+    ),
+    PlannedCalculation(
+        id='mechanical/V-2313',
+        name='Circular flat cover with radial stiffening ribs (GB/T 150.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Thickness of a circular flat cover stiffened by six or more radial ribs and a central ring, and the section modulus the rib needs together with the cover, to GB/T 150.3-2024 clause 7.9.5.'
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 7.9.5 (stiffened circular flat covers)',),
+        keywords=('stiffened flat cover', 'ribbed flat head', 'radial stiffening ribs', 'reinforced flat cover', 'rib section modulus', 'GB/T 150.3 7.9.5', '加筋平盖', '加筋圆形平盖', '加强筋平盖', '筋板抗弯模量', '带筋平盖厚度'),
+        related=('mechanical/V-2305',),
+    ),
+    PlannedCalculation(
+        id='mechanical/V-2112',
+        name='Bolted spherical cap head with a flange, head forms 2 and 3 (GB/T 150.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Thickness of the spherical cap and of its flange for a bolted dished cover to GB/T 150.3-2024 clause 7.11: head form 2 (cap welded to a flat ring flange) and head form 3 (one-piece cap with a flanged rim), narrow-face or full-face gasket, round or slotted bolt holes, pressure on the concave or the convex side.'
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, clause 7.11 (dished heads with a flange), with clause 9.5.3 for the flange design moment',),
+        keywords=('spherical cap head with flange', 'bolted dished cover', 'flanged spherical head', 'dished cover flange thickness', 'spherically dished cover', 'GB/T 150.3 7.11', '带法兰凸形封头', '带法兰球冠形封头', '球冠形盖', '带法兰无折边球面封头', '封头法兰厚度'),
+        related=('mechanical/V-8309', 'mechanical/V-5001', 'mechanical/V-2313'),
+    ),
+    PlannedCalculation(
+        id='mechanical/V-1208-fracture',
+        name='Minimum allowable temperature of a vessel component against brittle fracture (GB/T 150.3 annex F)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Minimum allowable temperature of a pressure vessel component of carbon or low-alloy steel plate by grade, heat treatment condition and governing thickness, and its reduction for a low stress ratio, to GB/T 150.3-2024 annex F.'
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex F (check against low-temperature brittle fracture): clauses F.3 to F.6, table F.2 and figures F.1 to F.3',),
+        keywords=('minimum allowable temperature', 'brittle fracture', 'low temperature', 'impact test exemption', 'stress ratio reduction', 'governing thickness', 'GB/T 150.3 annex F', '防脆断校核', '低温脆断', '最低允许使用温度', '控制厚度', '应力比', '免做冲击试验'),
+        related=('mechanical/V-1208', 'mechanical/V-1110'),
+    ),
+    PlannedCalculation(
+        id='mechanical/V-6307',
+        name='Vortex-induced cross-wind amplitude of a vertical vessel or stack (EN 1991-1-4 annex E)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Largest cross-wind displacement of a cantilevered circular cylinder at vortex resonance, with the critical velocity, Scruton number, lateral force coefficient, correlation length and the inertia force per unit length, to EN 1991-1-4 annex E, approach 1.'
+        ),
+        methods=('EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures, Part 1-4: Wind actions, annex E (informative): clauses E.1.2 to E.1.5.2 (approach 1), tables E.1 and E.3 to E.5, figure E.2',),
+        keywords=('vortex shedding amplitude', 'cross-wind vibration', 'vortex-induced vibration', 'Scruton number', 'lateral force coefficient', 'correlation length', 'EN 1991-1-4 annex E', 'stack vibration', '涡激共振振幅', '横风向共振', '横风向振幅', '斯克拉顿数', '塔器涡激振动'),
+        related=('mechanical/V-6306', 'mechanical/V-6305', 'mechanical/V-6303', 'mechanical/V-6309'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
