@@ -32823,7 +32823,7 @@ Related: `mechanical/V-9603`, `mechanical/V-9605`, `mechanical/V-9602`, `mechani
 
 **History**
 
-- 2026-12-18 · 1.0.0 · added · First release.
+- 2026-12-18 · 1.0.0 · added · First release. ([#264](https://github.com/CalcBasis/calcbasis/pull/264))
 
 ## mechanical/V-9605
 
