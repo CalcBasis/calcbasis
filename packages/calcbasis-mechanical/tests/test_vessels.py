@@ -4238,3 +4238,20 @@ def test_jacket_side_coefficient_trends():
     assert up["characteristic_velocity"] + down["characteristic_velocity"] == pytest.approx(
         2.0 * narrow["characteristic_velocity"]
     )
+
+
+def test_proof_burst_test_scaling():
+    # V-1312: the result is proportional to the burst pressure; the bending exponent squares the thickness factor.
+    part = dict(
+        joint_efficiency=1.0,
+        tensile_strength_minimum="400 MPa",
+        specimen_tensile_strength="400 MPa",
+        minimum_thickness="20 mm",
+        corrosion_allowance="2 mm",
+    )
+    one = _run("V-1312", burst_pressure="20 MPa", stress_type="membrane", **part)
+    two = _run("V-1312", burst_pressure="40 MPa", stress_type="membrane", **part)
+    flat = _run("V-1312", burst_pressure="20 MPa", stress_type="bending", **part)
+    assert one["maximum_allowable_pressure"] == pytest.approx(20.0 / 4.0 * 0.9)
+    assert two["maximum_allowable_pressure"] == pytest.approx(2.0 * one["maximum_allowable_pressure"])
+    assert flat["thickness_factor"] == pytest.approx(one["thickness_factor"] ** 2)
