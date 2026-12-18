@@ -512,7 +512,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/V-2311`](#mechanicalv-2311) | Circular flat plate under pressure or central force | `open` | available | 1.0.0 | 6 |
 | [`mechanical/V-2312`](#mechanicalv-2312) | Rectangular flat plate under uniform pressure | `open` | available | 1.0.0 | 6 |
 | [`mechanical/V-2405`](#mechanicalv-2405) | Unreinforced vessel of non-circular cross-section (GB/T 150.3 annex A) | `cloud` | hosted | — | — |
-| [`mechanical/V-2405-stiffened`](#mechanicalv-2405-stiffened) | Rectangular vessel with external stiffeners (GB/T 150.3 annex A) | `cloud` | hosted | — | — |
+| [`mechanical/V-2405-stiffened`](#mechanicalv-2405-stiffened) | Non-circular vessel with external stiffeners (GB/T 150.3 annex A) | `cloud` | hosted | — | — |
 | [`mechanical/V-2406`](#mechanicalv-2406) | Stayed flat plate thickness and stay pitch (ASME VIII-1 UG-47) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/V-2407`](#mechanicalv-2407) | Stayed plates and stays (GB/T 150.3) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/V-2501`](#mechanicalv-2501) | Calculation pressures of jacketed vessel parts (GB/T 150.3 annex G) | `open` | available | 1.0.0 | 7 |
@@ -30407,15 +30407,15 @@ Related: `mechanical/V-2406`, `mechanical/V-2407`
 
 ## mechanical/V-2405-stiffened
 
-**Rectangular vessel with external stiffeners (GB/T 150.3 annex A)**
+**Non-circular vessel with external stiffeners (GB/T 150.3 annex A)**
 
 Tier `cloud` · available on the hosted service, closed-source
 
-Largest stiffener spacing, effective plate width, combined section and the membrane and total stresses of a symmetric rectangular vessel with external stiffening frames under internal pressure to GB/T 150.3-2024 annex A.5.1, checked against the limits of clause A.3.
+Largest stiffener spacing, effective plate width, combined section and the membrane and total stresses of a rectangular, rounded rectangular or obround vessel with external stiffeners under internal pressure to GB/T 150.3-2024 annex A.5.1 to A.5.3, checked against the limits of clause A.3.
 
-When to use: Use this for a rectangular vessel or header box with external stiffening frames to GB/T 150.3 annex A: it gives the largest stiffener spacing, the effective plate width and the stresses of the plate-and-stiffener section at the middles and corners of the sides. It is part of the hosted service.
+When to use: Use this for a rectangular, rounded rectangular or obround vessel or header box with external stiffeners to GB/T 150.3 annex A: it gives the largest stiffener spacing, the effective plate width and the stresses of the plate-and-stiffener section at the annex's points. It is part of the hosted service.
 
-Methods: GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex A (vessels of non-circular cross-section), clauses A.3 and A.5.1 with tables A.1, A.3 and A.4
+Methods: GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex A (vessels of non-circular cross-section), clauses A.3 and A.5.1 to A.5.3 with tables A.1, A.3 and A.4
 
 Available on the hosted service only. Call describe_calculation there for its inputs, outputs, formulas, limits and sources; the implementation is closed-source.
 
