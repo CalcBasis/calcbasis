@@ -233,6 +233,7 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/P-414": ("steam pipe sizing", "蒸汽管道选径"),
     "mechanical/P-502": ("valve slam", "sudden valve closure", "突然关阀", "快速关阀"),
     "mechanical/P-601": ("how much does a pipe grow", "pipe elongation", "管道伸长量"),
+    "mechanical/P-610": ("circumferential stress", "pipeline hoop stress", "环向应力"),
     "mechanical/P-801": ("uninsulated pipe", "不保温管道散热"),
     "mechanical/V-1301": ("vessel hydrotest", "容器水压试验"),
     "mechanical/V-1309": ("vessel mawp", "容器最大允许工作压力"),

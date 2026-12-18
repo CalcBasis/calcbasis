@@ -441,6 +441,7 @@ def test_published_slugs_never_change():
         "mechanical/V-2405": "v-2405-gb-noncircular-vessel",
         "mechanical/V-2405-stiffened": "v-2405-stiffened-gb-rectangular-vessel",
         "mechanical/V-2405-stayed": "v-2405-stayed-gb-stayed-vessel",
+        "mechanical/V-8105": "v-8105-gb-u-tube-tubesheet",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",
         "mechanical/G-1201": "g-1201-welded-i-section-properties",
