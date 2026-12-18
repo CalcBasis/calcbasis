@@ -1301,3 +1301,38 @@ def test_truss_work_energy_and_lifting_point_equilibrium():
     assert sum(loads) == pytest.approx(weight, rel=1e-9)
     assert sum(r * x for r, (x, _) in zip(loads, points, strict=True)) == pytest.approx(weight * cg[0], rel=1e-9)
     assert sum(r * y for r, (_, y) in zip(loads, points, strict=True)) == pytest.approx(weight * cg[1], rel=1e-9)
+
+
+def test_portal_frame_statics_and_agreement_with_bent_and_portal_method():
+    frame = {
+        "span": "9 m",
+        "height": "5 m",
+        "column_inertia": "1.5e8 mm**4",
+        "beam_inertia": "3.2e8 mm**4",
+        "elastic_modulus": "210000 MPa",
+    }
+    for base in ("pinned", "fixed"):
+        out = _run("G-9101", base=base, beam_load="12 kN/m", eaves_load="25 kN", column_load="4 kN/m", **frame)
+        # horizontal, vertical and moment equilibrium of the whole frame
+        assert out["horizontal_reaction_left"] + out["horizontal_reaction_right"] == pytest.approx(-(25 + 4 * 5))
+        assert out["vertical_reaction_left"] + out["vertical_reaction_right"] == pytest.approx(12 * 9)
+        about_left = 12 * 9 * 4.5 + 25 * 5 + 4 * 5 * 2.5 + out["base_moment_left"] + out["base_moment_right"]
+        assert out["vertical_reaction_right"] * 9 == pytest.approx(about_left)
+        # each column as a free body: eaves moment from the base reactions
+        right = -out["horizontal_reaction_right"] * 5 + out["base_moment_right"]
+        assert out["eaves_moment_right"] == pytest.approx(right)
+    # with a very stiff beam the frame is a bent with tops held against rotation (fixed bases) and, turned
+    # upside down, a bent with pinned tops (pinned bases)
+    stiff = dict(frame, beam_inertia="3.2e13 mm**4")
+    columns = [{"height": "5 m", "moment_of_inertia": "1.5e8 mm**4"}] * 2
+    for base, top in (("fixed", "rigid"), ("pinned", "pinned")):
+        sway = _run("G-9101", base=base, eaves_load="25 kN", **stiff)["sway"]
+        bent = _run("G-9104", columns=columns, load="25 kN", elastic_modulus="210000 MPa", top_connection=top)
+        assert sway == pytest.approx(bent["displacement"], rel=1e-4)
+    # portal method: column axial forces balance the overturning moment at every storey
+    storeys = [{"height": f"{h} m", "load": f"{f} kN"} for h, f in ((3.2, 18), (3.2, 31), (3.6, 27), (4.4, 22))]
+    for level in range(1, 5):
+        out = _run("G-9103", storeys=storeys, bays=4, bay_width="7.5 m", report_storey=level)
+        assert out["exterior_column_axial"] * 4 * 7.5 == pytest.approx(out["overturning_moment"])
+        columns_total = 2 * out["exterior_column_shear"] + 3 * out["interior_column_shear"]
+        assert columns_total == pytest.approx(out["storey_shear"])
