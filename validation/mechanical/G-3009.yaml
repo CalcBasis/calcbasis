@@ -1,0 +1,460 @@
+calculation: mechanical/G-3009
+cases:
+- id: G-3009-V1
+  title: L102x102x9.5 about a geometric axis with continuous restraint, LRFD
+  kind: hand_calculation
+  source: 'b/t = 10.7 is below 0.54 x √(200,000/250) = 15.3: compact. M_y = 250 x 24,600 = 6.15 kN·m. M_n = 1.5
+    x 6.15 = 9.225 kN·m. 0.90 x 9.225 = 8.30 kN·m.'
+  inputs:
+    axis: geometric_restrained
+    toe_stress: compression
+    section_modulus:
+      value: 24600
+      unit: mm**3
+    design_basis: LRFD
+    leg_width:
+      value: 102
+      unit: mm
+    thickness:
+      value: 9.5
+      unit: mm
+    yield_strength:
+      value: 250
+      unit: MPa
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      governing_limit_state:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 6.15
+        unit: kN*m
+        rel_tol: 1.0e-05
+      leg_slenderness:
+        value: 10.7368
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 9.225
+        unit: kN*m
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 8.3025
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-3009-V2
+  title: Same angle, no restraint, toe in compression, L_b = 2 m
+  kind: hand_calculation
+  source: 'M_y = 0.80 x 6.15 = 4.92 kN·m. M_cr = 0.58 x 200,000 x 102^4 x 9.5/2000² x [√(1 + 0.88 x (2000 x 9.5/102²)²)
+    - 1] = 29.82e6 x 0.9837 = 29.33 kN·m. M_y/M_cr = 0.168: M_n = (1.92 - 1.17 x √0.168) x 4.92 = 7.09 kN·m, below
+    1.5·M_y = 7.38. 0.90 x 7.09 = 6.38 kN·m.'
+  inputs:
+    axis: geometric_unrestrained
+    toe_stress: compression
+    section_modulus:
+      value: 24600
+      unit: mm**3
+    design_basis: LRFD
+    unbraced_length:
+      value: 2
+      unit: m
+    leg_width:
+      value: 102
+      unit: mm
+    thickness:
+      value: 9.5
+      unit: mm
+    yield_strength:
+      value: 250
+      unit: MPa
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      governing_limit_state:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 4.92
+        unit: kN*m
+        rel_tol: 1.0e-05
+      ltb_strength:
+        value: 7.0889
+        unit: kN*m
+        rel_tol: 1.0e-05
+      leg_slenderness:
+        value: 10.7368
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 29.33
+        unit: kN*m
+        rel_tol: 0.001
+      nominal_strength:
+        value: 7.09
+        unit: kN*m
+        rel_tol: 0.001
+      available_strength:
+        value: 6.38
+        unit: kN*m
+        rel_tol: 0.001
+- id: G-3009-V3
+  title: Same, toe in tension, ASD
+  kind: hand_calculation
+  source: 'The bracket becomes 1.9837 + 1: M_cr = 29.82 x 2.9837 = 88.98 kN·m. (1.92 - 1.17 x √(4.92/88.98)) = 1.645
+    > 1.5, so yielding governs: M_n = 1.5 x 4.92 = 7.38 kN·m. 7.38/1.67 = 4.42 kN·m.'
+  inputs:
+    axis: geometric_unrestrained
+    toe_stress: tension
+    section_modulus:
+      value: 24600
+      unit: mm**3
+    design_basis: ASD
+    unbraced_length:
+      value: 2
+      unit: m
+    leg_width:
+      value: 102
+      unit: mm
+    thickness:
+      value: 9.5
+      unit: mm
+    yield_strength:
+      value: 250
+      unit: MPa
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      governing_limit_state:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 4.92
+        unit: kN*m
+        rel_tol: 1.0e-05
+      ltb_strength:
+        value: 7.38
+        unit: kN*m
+        rel_tol: 1.0e-05
+      leg_slenderness:
+        value: 10.7368
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 88.98
+        unit: kN*m
+        rel_tol: 0.001
+      nominal_strength:
+        value: 7.38
+        unit: kN*m
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 4.419
+        unit: kN*m
+        rel_tol: 0.001
+- id: G-3009-V4
+  title: Same angle about the major principal axis, L_b = 3 m
+  kind: hand_calculation
+  source: 'M_y = 250 x 39,000 = 9.75 kN·m. β_w = 0: M_cr = 9 x 200,000 x 1850 x 20 x 9.5/(8 x 3000) = 26.36 kN·m.
+    M_y/M_cr = 0.370: M_n = (1.92 - 1.17 x √0.370) x 9.75 = 11.78 kN·m. 0.90 x 11.78 = 10.60 kN·m.'
+  inputs:
+    axis: principal_major
+    toe_stress: compression
+    section_modulus:
+      value: 39000
+      unit: mm**3
+    design_basis: LRFD
+    unbraced_length:
+      value: 3
+      unit: m
+    area:
+      value: 1850
+      unit: mm**2
+    rz:
+      value: 20
+      unit: mm
+    leg_width:
+      value: 102
+      unit: mm
+    thickness:
+      value: 9.5
+      unit: mm
+    yield_strength:
+      value: 250
+      unit: MPa
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      governing_limit_state:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 9.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      ltb_strength:
+        value: 11.7826
+        unit: kN*m
+        rel_tol: 1.0e-05
+      leg_slenderness:
+        value: 10.7368
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 26.36
+        unit: kN*m
+        rel_tol: 0.001
+      nominal_strength:
+        value: 11.78
+        unit: kN*m
+        rel_tol: 0.001
+      available_strength:
+        value: 10.6
+        unit: kN*m
+        rel_tol: 0.001
+- id: G-3009-V5
+  title: Non-compact leg, minor principal axis
+  kind: hand_calculation
+  source: b/t = 152/7.9 = 19.24 lies between 0.54 x 24.08 = 13.0 and 0.91 x 24.08 = 21.9. M_n = 345 x 17,000 x (2.43
+    - 1.72 x 19.24/24.08) = 5.865 x 1.0555 = 6.19 kN·m, below 1.5·M_y = 8.80.
+  inputs:
+    axis: principal_minor
+    toe_stress: compression
+    section_modulus:
+      value: 17000
+      unit: mm**3
+    leg_width:
+      value: 152
+      unit: mm
+    thickness:
+      value: 7.9
+      unit: mm
+    yield_strength:
+      value: 345
+      unit: MPa
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    design_basis: LRFD
+  expect:
+    warnings:
+    - leg_not_compact
+    results:
+      available_strength:
+        value: 5.57154
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 5.865
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_buckling_strength:
+        value: 6.1906
+        unit: kN*m
+        rel_tol: 1.0e-05
+      leg_slenderness:
+        value: 19.2405
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 6.19
+        unit: kN*m
+        rel_tol: 0.001
+      governing_limit_state:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3009-V6
+  title: Slender leg
+  kind: hand_calculation
+  source: b/t = 152/6 = 25.3 > 21.9. F_cr = 0.71 x 200,000/25.33² = 221.3 MPa. M_n = 221.3 x 13,000 = 2.876 kN·m.
+    0.90 x 2.876 = 2.589 kN·m.
+  inputs:
+    axis: geometric_restrained
+    toe_stress: compression
+    section_modulus:
+      value: 13000
+      unit: mm**3
+    leg_width:
+      value: 152
+      unit: mm
+    thickness:
+      value: 6
+      unit: mm
+    yield_strength:
+      value: 345
+      unit: MPa
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    design_basis: LRFD
+  expect:
+    warnings:
+    - leg_not_compact
+    results:
+      governing_limit_state:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 4.485
+        unit: kN*m
+        rel_tol: 1.0e-05
+      local_buckling_strength:
+        value: 2.87639
+        unit: kN*m
+        rel_tol: 1.0e-05
+      leg_slenderness:
+        value: 25.3333
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 2.876
+        unit: kN*m
+        rel_tol: 0.001
+      available_strength:
+        value: 2.589
+        unit: kN*m
+        rel_tol: 0.001
+- id: G-3009-B1
+  title: Leg exactly at the compact limit
+  kind: boundary
+  source: 'F_y = 500 MPa: 0.54 x √(200,000/500) = 10.8 = 108/10, still compact. M_n = 1.5 x 500 x 30,000 = 22.5
+    kN·m.'
+  inputs:
+    axis: geometric_restrained
+    toe_stress: compression
+    section_modulus:
+      value: 30000
+      unit: mm**3
+    leg_width:
+      value: 108
+      unit: mm
+    thickness:
+      value: 10
+      unit: mm
+    yield_strength:
+      value: 500
+      unit: MPa
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 20.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing_limit_state:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 15.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      leg_slenderness:
+        value: 10.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 22.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-3009-R1
+  title: Major principal axis without the area
+  kind: reject
+  inputs:
+    axis: principal_major
+    toe_stress: compression
+    section_modulus:
+      value: 39000
+      unit: mm**3
+    design_basis: LRFD
+    unbraced_length:
+      value: 3
+      unit: m
+    rz:
+      value: 20
+      unit: mm
+    leg_width:
+      value: 102
+      unit: mm
+    thickness:
+      value: 9.5
+      unit: mm
+    yield_strength:
+      value: 250
+      unit: MPa
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect_error: missing_input
+- id: G-3009-R2
+  title: C_b above 1.5
+  kind: reject
+  inputs:
+    axis: geometric_unrestrained
+    toe_stress: compression
+    section_modulus:
+      value: 24600
+      unit: mm**3
+    design_basis: LRFD
+    unbraced_length:
+      value: 2
+      unit: m
+    cb: 1.6
+    leg_width:
+      value: 102
+      unit: mm
+    thickness:
+      value: 9.5
+      unit: mm
+    yield_strength:
+      value: 250
+      unit: MPa
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect_error: out_of_scope
+- id: G-3009-R3
+  title: Unrestrained angle without the unbraced length
+  kind: reject
+  inputs:
+    axis: geometric_unrestrained
+    toe_stress: compression
+    section_modulus:
+      value: 24600
+      unit: mm**3
+    design_basis: LRFD
+    leg_width:
+      value: 102
+      unit: mm
+    thickness:
+      value: 9.5
+      unit: mm
+    yield_strength:
+      value: 250
+      unit: MPa
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect_error: missing_input

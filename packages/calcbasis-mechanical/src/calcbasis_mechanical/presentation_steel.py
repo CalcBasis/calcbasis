@@ -51,6 +51,7 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "M_p,req": r"M_{p,req}",
     "M_cx,p": r"M_{cx,p}",
     "Δ_2nd/Δ_1st": r"\Delta_{2nd}/\Delta_{1st}",
     "N_i/Y_i": r"N_i/Y_i",
@@ -1627,6 +1628,66 @@ STEEL = {
             r"\beta_{br} = \frac{\beta_T}{1 - \beta_T/\beta_{sec}}",
             r"\beta_T = \frac{1}{\phi}\,\frac{3.6\,L}{n\,E\,I_{yeff}}\left(\frac{M_r}{C_b}\right)^2,\qquad \phi = 0.75",
             r"\beta_{sec} = \frac{3.3\,E}{h_o}\left(\frac{1.5\,h_o t_w^3}{12} + \frac{t_{st} b_s^3}{12}\right)",
+        ],
+    },
+    "mechanical/G-3009": {
+        "group": "steel-beams",
+        "slug": "g-3009-aisc-single-angle-flexure",
+        "featured_case": "G-3009-V2",
+        "guidance": (
+            "Use this for the bending strength of a single angle to AISC 360. Choose the axis of bending and whether the angle is restrained against twisting, say whether the toe of the leg is in compression, and give the section modulus about that axis. For an equal-leg angle with no restraint, give the geometric-axis section modulus; the 0.80 factor is applied for you."
+        ),
+        "formulas_latex": [
+            r"M_n = 1.5\,M_y",
+            r"\frac{M_y}{M_{cr}} \le 1.0:\quad M_n = \left(1.92 - 1.17\sqrt{\frac{M_y}{M_{cr}}}\right) M_y \le 1.5\,M_y",
+            r"\frac{M_y}{M_{cr}} > 1.0:\quad M_n = \left(0.92 - 0.17\,\frac{M_{cr}}{M_y}\right) M_{cr}",
+            r"M_{cr} = \frac{9 E A r_z t C_b}{8 L_b}\left[\sqrt{1 + \left(\frac{4.4\,\beta_w r_z}{L_b t}\right)^2} + \frac{4.4\,\beta_w r_z}{L_b t}\right]",
+            r"M_{cr} = \frac{0.58\,E b^4 t C_b}{L_b^2}\left[\sqrt{1 + 0.88\left(\frac{L_b t}{b^2}\right)^2} \mp 1\right]",
+            r"M_n = F_y S_c\left(2.43 - 1.72\,\frac{b}{t}\sqrt{\frac{F_y}{E}}\right)",
+            r"M_n = \frac{0.71\,E}{(b/t)^2}\,S_c",
+        ],
+    },
+    "mechanical/G-3605": {
+        "group": "steel-beams",
+        "slug": "g-3605-beam-influence-lines",
+        "featured_case": "G-3605-V4",
+        "guidance": (
+            "Use this to place moving or pattern loads on a beam. List the spans, choose the moment or shear at a section or the reaction at a support, and read the largest ordinates (for point loads) and the positive and negative areas (for a uniform load on the adverse lengths). Multiply the areas by the load per metre to get the extreme effect."
+        ),
+        "formulas_latex": [
+            r"\text{simple span, moment at}\ x,\ a \le x:\quad \eta = \frac{a (L - x)}{L}",
+            r"\text{simple span, moment at}\ x,\ a > x:\quad \eta = \frac{x (L - a)}{L}",
+            r"\text{simple span, shear at}\ x:\quad \eta = -\frac{a}{L}\ (a < x),\qquad \frac{L - a}{L}\ (a > x)",
+            r"M_{i-1} L_i + 2 M_i (L_i + L_{i+1}) + M_{i+1} L_{i+1} = -\frac{a (L_i^2 - a^2)}{L_i} - \frac{b (L_{i+1}^2 - b^2)}{L_{i+1}}",
+            r"\text{effect of a uniform load}\ w = w \times \text{(positive or negative area)}",
+        ],
+    },
+    "mechanical/G-4410": {
+        "group": "steel-stability",
+        "slug": "g-4410-bracing-member-forces",
+        "featured_case": "G-4410-V1",
+        "guidance": (
+            "Use this to get the member forces in one braced bay, for column bracing in a wall or a bracing panel in a roof. Give the horizontal force brought to the top of the panel, the bay width and height, and the bracing pattern. Add the stability force from the members the bracing restrains (G-4405 or G-4401) if it acts together with the wind."
+        ),
+        "formulas_latex": [
+            r"H = H_w + H_s",
+            r"N_d = \frac{H}{n \cos\theta},\qquad n = 1\ \text{or}\ 2",
+            r"\cos\theta = \frac{b}{\sqrt{b^2 + h^2}};\qquad \text{chevron:}\ \cos\theta = \frac{b/2}{\sqrt{(b/2)^2 + h^2}}",
+            r"N_c = \frac{H h}{b}",
+        ],
+    },
+    "mechanical/G-4502": {
+        "group": "steel-beams",
+        "slug": "g-4502-portal-frame-collapse",
+        "featured_case": "G-4502-V2",
+        "guidance": (
+            "Use this for a first plastic check of a single-bay rectangular portal frame under a midspan vertical load and an eaves horizontal load. Give the plastic moment, the span, the column height and whether the bases are fixed or pinned. The smallest load factor of the beam, sway and combined mechanisms governs; 1.0 or more means the frame carries the loads."
+        ),
+        "formulas_latex": [
+            r"\text{beam:}\quad \lambda\,\frac{V L}{2} = 4 M_p",
+            r"\text{sway:}\quad \lambda\,H h = 4 M_p\ \text{(fixed)},\qquad 2 M_p\ \text{(pinned)}",
+            r"\text{combined:}\quad \lambda\left(H h + \frac{V L}{2}\right) = 6 M_p\ \text{(fixed)},\qquad 4 M_p\ \text{(pinned)}",
+            r"\lambda = \min(\lambda_{beam},\ \lambda_{sway},\ \lambda_{combined})",
         ],
     },
 }

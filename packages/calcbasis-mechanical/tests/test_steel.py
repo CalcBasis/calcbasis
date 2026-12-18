@@ -943,3 +943,46 @@ def test_aisc_shear_of_angles_stress_checks_and_stability_method_limits():
     limits = _run("G-4304", drift_ratio=1.5000001, design_basis="LRFD", required_axial="10 kN", yield_axial="100 kN")
     assert limits["effective_length_method_permitted"] == 0.0
     assert limits["first_order_method_permitted"] == 0.0
+
+
+def test_influence_lines_reciprocity_portal_mechanisms_and_single_angle_branches():
+    from calcbasis_mechanical.steel.g3009_aisc_single_angle_flexure import (
+        local_buckling_stress_factor,
+        ltb_strength,
+    )
+    from calcbasis_mechanical.steel.g3603_continuous_beam_three_moment import analyse
+    from calcbasis_mechanical.steel.g3605_beam_influence_lines import ordinate, scan
+    from calcbasis_mechanical.steel.g4502_portal_frame_collapse import load_factors
+
+    # areas of the influence lines reproduce the uniform-load analysis of G-3603 (lengths in mm there)
+    lengths = [5.0, 7.0, 4.0]
+    full = analyse([x * 1000.0 for x in lengths], [1.0, 1.0, 1.0])
+    for support in range(4):
+        found = scan(lengths, "reaction", support)
+        assert found["positive"] + found["negative"] == pytest.approx(full["reactions"][support] / 1000.0, rel=1e-5)
+    over_b = scan(lengths, "moment", (0, 5.0))
+    assert over_b["positive"] + over_b["negative"] == pytest.approx(full["moments"][1] / 1.0e6, rel=1e-5)
+    # the reactions for any load position add up to the unit load, and their moments balance
+    for span, a in ((0, 1.3), (1, 6.1), (2, 0.4)):
+        values = [ordinate(lengths, "reaction", k, span, a) for k in range(4)]
+        assert sum(values) == pytest.approx(1.0)
+        at = sum(lengths[:span]) + a
+        assert values[1] * 5.0 + values[2] * 12.0 + values[3] * 16.0 == pytest.approx(at)
+    # Müller-Breslau: the moment line is continuous at the section and the shear line jumps by one
+    assert ordinate(lengths, "shear", (1, 3.0), 1, 3.0 - 1e-9) - ordinate(
+        lengths, "shear", (1, 3.0), 1, 3.0
+    ) == pytest.approx(-1.0, abs=1e-6)
+    # portal frame: the combined mechanism governs only between the pure beam and sway cases
+    assert load_factors("fixed", 100.0, 0.0, 8.0, 4.0, 200.0) == (2.0, None, None)
+    beam, sway, combined = load_factors("fixed", 100.0, 100.0, 8.0, 4.0, 200.0)
+    assert combined < min(beam, sway)
+    beam, sway, combined = load_factors("pinned", 300.0, 10.0, 8.0, 4.0, 200.0)
+    assert combined < beam < sway
+    # single angles: both strength curves are continuous at their limits
+    assert ltb_strength(1.0, 1.0) == pytest.approx(0.75)
+    assert ltb_strength(1.0, 1.0 - 1e-12) == pytest.approx(0.75)
+    root = (200000.0 / 345.0) ** 0.5
+    assert local_buckling_stress_factor(0.54 * root + 1e-9, 200000.0, 345.0)[0] == pytest.approx(1.5, abs=2e-3)
+    assert local_buckling_stress_factor(0.91 * root + 1e-9, 200000.0, 345.0)[0] == pytest.approx(
+        2.43 - 1.72 * 0.91, abs=1e-2
+    )

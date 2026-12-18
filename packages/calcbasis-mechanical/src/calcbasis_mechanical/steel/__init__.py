@@ -31,6 +31,7 @@ from . import (  # noqa: F401
     g3005_aisc_minor_axis_flexure,
     g3006_aisc_box_flexure,
     g3007_aisc_round_hss_flexure,
+    g3009_aisc_single_angle_flexure,
     g3010_aisc_bar_flexure,
     g3012_aisc_flange_holes,
     g3013_aisc_cb_factor,
@@ -70,6 +71,7 @@ from . import (  # noqa: F401
     g3602_equal_span_continuous_beam,
     g3603_continuous_beam_three_moment,
     g3604_moving_load_maximum_moment,
+    g3605_beam_influence_lines,
     g3606_biaxial_bending_stress_deflection,
     g3607_stepped_beam_deflection,
     g3608_shear_deflection,
@@ -101,5 +103,7 @@ from . import (  # noqa: F401
     g4402_aisc_beam_bracing,
     g4403_aisc_torsional_bracing,
     g4405_en_bracing_force,
+    g4410_bracing_member_forces,
     g4501_plastic_collapse_load,
+    g4502_portal_frame_collapse,
 )

@@ -1,0 +1,291 @@
+calculation: mechanical/G-4410
+cases:
+- id: G-4410-V1
+  title: Tension-only X bracing, 6 m bay, 4.5 m high, wind plus stability force
+  kind: hand_calculation
+  source: H = 120 + 15 = 135 kN. Diagonal length √(6² + 4.5²) = 7.5 m, cos θ = 0.8. N_d = 135/0.8 = 168.75 kN. N_c
+    = 135 x 4.5/6 = 101.25 kN.
+  inputs:
+    pattern: x_tension_only
+    wind_force:
+      value: 120
+      unit: kN
+    bay_width:
+      value: 6
+      unit: m
+    height:
+      value: 4.5
+      unit: m
+    stability_force:
+      value: 15
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      strut_force:
+        value: 135.0
+        unit: kN
+        rel_tol: 1.0e-05
+      total_force:
+        value: 135.0
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_angle:
+        value: 36.8699
+        unit: deg
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 168.75
+        unit: kN
+        rel_tol: 1.0e-09
+      column_force:
+        value: 101.25
+        unit: kN
+        rel_tol: 1.0e-09
+      diagonal_length:
+        value: 7.5
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-4410-V2
+  title: X bracing with both diagonals working
+  kind: hand_calculation
+  source: N_d = 120/(2 x 0.8) = 75 kN. N_c = 120 x 4.5/6 = 90 kN.
+  inputs:
+    pattern: x_tension_compression
+    wind_force:
+      value: 120
+      unit: kN
+    bay_width:
+      value: 6
+      unit: m
+    height:
+      value: 4.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      strut_force:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-05
+      total_force:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 7.5
+        unit: m
+        rel_tol: 1.0e-05
+      diagonal_angle:
+        value: 36.8699
+        unit: deg
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 75
+        unit: kN
+        rel_tol: 1.0e-09
+      column_force:
+        value: 90
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4410-V3
+  title: Chevron bracing, 6 m bay, 4 m high
+  kind: hand_calculation
+  source: 'Each diagonal runs 3 m horizontally: length 5 m, cos θ = 0.6, θ = 53.13°. N_d = 120/(2 x 0.6) = 100 kN.
+    N_c = 120 x 4/6 = 80 kN.'
+  inputs:
+    pattern: chevron
+    wind_force:
+      value: 120
+      unit: kN
+    bay_width:
+      value: 6
+      unit: m
+    height:
+      value: 4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      strut_force:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-05
+      total_force:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 5.0
+        unit: m
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 100
+        unit: kN
+        rel_tol: 1.0e-09
+      column_force:
+        value: 80
+        unit: kN
+        rel_tol: 1.0e-09
+      diagonal_angle:
+        value: 53.13
+        unit: deg
+        rel_tol: 0.0001
+- id: G-4410-V4
+  title: Steep single diagonal in a narrow bay
+  kind: hand_calculation
+  source: Length √(3² + 6²) = 6.708 m, cos θ = 0.4472, θ = 63.4°. N_d = 50/0.4472 = 111.8 kN. N_c = 50 x 6/3 = 100
+    kN.
+  inputs:
+    pattern: single_diagonal
+    wind_force:
+      value: 50
+      unit: kN
+    bay_width:
+      value: 3
+      unit: m
+    height:
+      value: 6
+      unit: m
+  expect:
+    warnings:
+    - inefficient_brace_angle
+    results:
+      strut_force:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-05
+      total_force:
+        value: 50.0
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 6.7082
+        unit: m
+        rel_tol: 1.0e-05
+      diagonal_angle:
+        value: 63.4349
+        unit: deg
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 111.8
+        unit: kN
+        rel_tol: 0.001
+      column_force:
+        value: 100
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4410-B1
+  title: Diagonal at 45°
+  kind: boundary
+  source: 'b = h: N_d = √2 x 100 = 141.42 kN and N_c = H = 100 kN.'
+  inputs:
+    pattern: single_diagonal
+    wind_force:
+      value: 100
+      unit: kN
+    bay_width:
+      value: 5
+      unit: m
+    height:
+      value: 5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      strut_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      total_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 7.07107
+        unit: m
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 141.42
+        unit: kN
+        rel_tol: 0.0001
+      column_force:
+        value: 100
+        unit: kN
+        rel_tol: 1.0e-09
+      diagonal_angle:
+        value: 45
+        unit: deg
+        rel_tol: 1.0e-09
+- id: G-4410-B2
+  title: No horizontal force
+  kind: boundary
+  source: All member forces are zero.
+  inputs:
+    pattern: x_tension_only
+    wind_force:
+      value: 0
+      unit: kN
+    bay_width:
+      value: 6
+      unit: m
+    height:
+      value: 4.5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      diagonal_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      column_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      strut_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      total_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      diagonal_length:
+        value: 7.5
+        unit: m
+        rel_tol: 1.0e-05
+      diagonal_angle:
+        value: 36.8699
+        unit: deg
+        rel_tol: 1.0e-05
+- id: G-4410-R1
+  title: Zero bay width
+  kind: reject
+  inputs:
+    pattern: x_tension_only
+    wind_force:
+      value: 100
+      unit: kN
+    bay_width:
+      value: 0
+      unit: m
+    height:
+      value: 4.5
+      unit: m
+  expect_error: out_of_scope
+- id: G-4410-R2
+  title: Unknown bracing pattern
+  kind: reject
+  inputs:
+    pattern: k_brace
+    wind_force:
+      value: 100
+      unit: kN
+    bay_width:
+      value: 6
+      unit: m
+    height:
+      value: 4.5
+      unit: m
+  expect_error: invalid_value

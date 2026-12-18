@@ -1,0 +1,324 @@
+calculation: mechanical/G-3605
+cases:
+- id: G-3605-V1
+  title: Moment at 4 m in a 10 m simple span
+  kind: hand_calculation
+  source: 'Peak ordinate x·(L - x)/L = 4 x 6/10 = 2.4 m under the section; area x·(L - x)/2 = 12 m². With the load
+    at 2 m: 2 x 6/10 = 1.2 m.'
+  inputs:
+    spans:
+    - length: 10 m
+    quantity: moment
+    position:
+      value: 4
+      unit: m
+    load_position:
+      value: 2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      min_moment_ordinate:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      negative_moment_area:
+        value: 0.0
+        unit: m**2
+        abs_tol: 1.0e-09
+      min_position:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      max_moment_ordinate:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-09
+      positive_moment_area:
+        value: 12
+        unit: m**2
+        rel_tol: 1.0e-06
+      moment_ordinate:
+        value: 1.2
+        unit: m
+        rel_tol: 1.0e-09
+      max_position:
+        value: 4
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-3605-V2
+  title: Shear at 4 m in a 10 m simple span
+  kind: hand_calculation
+  source: Ordinates -x/L = -0.4 just left and (L - x)/L = 0.6 just right of the section. Areas -0.4 x 4/2 = -0.8
+    m and 0.6 x 6/2 = 1.8 m.
+  inputs:
+    spans:
+    - length: 10 m
+    quantity: shear
+    position:
+      value: 4
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      max_position:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      min_position:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-05
+      max_ordinate:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-09
+      min_ordinate:
+        value: -0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      positive_area:
+        value: 1.8
+        unit: m
+        rel_tol: 1.0e-06
+      negative_area:
+        value: -0.8
+        unit: m
+        rel_tol: 1.0e-06
+- id: G-3605-V3
+  title: Reaction at the middle support of two equal 6 m spans
+  kind: published
+  source: 'Beam tables give 1.25·w·L for the middle reaction of two equal spans fully loaded: area 1.25 x 6 = 7.5
+    m. The ordinate is 1.0 with the load on the support.'
+  inputs:
+    spans:
+    - length: 6 m
+    - length: 6 m
+    quantity: reaction
+    support: 2
+  expect:
+    no_warnings: true
+    results:
+      min_ordinate:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      negative_area:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      max_position:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-05
+      min_position:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      positive_area:
+        value: 7.5
+        unit: m
+        rel_tol: 1.0e-05
+      max_ordinate:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3605-V4
+  title: Moment over the middle support of two equal 6 m spans
+  kind: published
+  source: 'Beam tables: support moment -0.125·w·L² with both spans loaded, so the area is -0.125 x 36 = -4.5 m².
+    The largest ordinate is -0.0962·L = -0.577 m with the load at 0.577·L = 3.46 m. With the load at midspan of
+    one span: -3·L/32 = -0.5625 m.'
+  inputs:
+    spans:
+    - length: 6 m
+    - length: 6 m
+    quantity: moment
+    position:
+      value: 6
+      unit: m
+    load_position:
+      value: 3
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      max_moment_ordinate:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      positive_moment_area:
+        value: 0.0
+        unit: m**2
+        abs_tol: 1.0e-09
+      max_position:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      negative_moment_area:
+        value: -4.5
+        unit: m**2
+        rel_tol: 1.0e-05
+      min_moment_ordinate:
+        value: -0.5774
+        unit: m
+        rel_tol: 0.001
+      min_position:
+        value: 3.464
+        unit: m
+        rel_tol: 0.002
+      moment_ordinate:
+        value: -0.5625
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-3605-V5
+  title: Moment over the first interior support of three equal 5 m spans
+  kind: published
+  source: 'Pattern-loading coefficients for three equal spans: -0.1167·w·L² with spans 1 and 2 loaded and +0.0167·w·L²
+    with span 3 loaded. Areas -0.1167 x 25 = -2.917 m² and 0.0167 x 25 = 0.417 m².'
+  inputs:
+    spans:
+    - length: 5 m
+    - length: 5 m
+    - length: 5 m
+    quantity: moment
+    position:
+      value: 5
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      max_moment_ordinate:
+        value: 0.1283
+        unit: m
+        rel_tol: 1.0e-05
+      min_moment_ordinate:
+        value: -0.5132
+        unit: m
+        rel_tol: 1.0e-05
+      max_position:
+        value: 12.115
+        unit: m
+        rel_tol: 1.0e-05
+      min_position:
+        value: 2.885
+        unit: m
+        rel_tol: 1.0e-05
+      negative_moment_area:
+        value: -2.9167
+        unit: m**2
+        rel_tol: 0.0001
+      positive_moment_area:
+        value: 0.41667
+        unit: m**2
+        rel_tol: 0.0001
+- id: G-3605-V6
+  title: Midspan moment of the first of two equal 6 m spans
+  kind: hand_calculation
+  source: 'Span 1 loaded: w·L²/8 - (w·L²/16)/2 = 0.09375·w·L², area 3.375 m². Span 2 loaded: -(w·L²/16)/2 = -0.03125·w·L²,
+    area -1.125 m².'
+  inputs:
+    spans:
+    - length: 6 m
+    - length: 6 m
+    quantity: moment
+    position:
+      value: 3
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      max_moment_ordinate:
+        value: 1.21875
+        unit: m
+        rel_tol: 1.0e-05
+      min_moment_ordinate:
+        value: -0.288675
+        unit: m
+        rel_tol: 1.0e-05
+      max_position:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-05
+      min_position:
+        value: 8.538
+        unit: m
+        rel_tol: 1.0e-05
+      positive_moment_area:
+        value: 3.375
+        unit: m**2
+        rel_tol: 1.0e-05
+      negative_moment_area:
+        value: -1.125
+        unit: m**2
+        rel_tol: 1.0e-05
+- id: G-3605-B1
+  title: Shear at the left support of an 8 m simple span
+  kind: boundary
+  source: 'At x = 0 the shear line is the reaction line: ordinate 1.0 at the support falling to 0, area L/2 = 4
+    m.'
+  inputs:
+    spans:
+    - length: 8 m
+    quantity: shear
+    position:
+      value: 0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      min_ordinate:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      negative_area:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      max_position:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      min_position:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      max_ordinate:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      positive_area:
+        value: 4
+        unit: m
+        rel_tol: 1.0e-06
+- id: G-3605-R1
+  title: Section beyond the end of the beam
+  kind: reject
+  inputs:
+    spans:
+    - length: 6 m
+    - length: 6 m
+    quantity: moment
+    position:
+      value: 13
+      unit: m
+  expect_error: out_of_scope
+- id: G-3605-R2
+  title: Reaction without a support number
+  kind: reject
+  inputs:
+    spans:
+    - length: 6 m
+    - length: 6 m
+    quantity: reaction
+  expect_error: missing_input
+- id: G-3605-R3
+  title: Support number that does not exist
+  kind: reject
+  inputs:
+    spans:
+    - length: 6 m
+    - length: 6 m
+    quantity: reaction
+    support: 4
+  expect_error: invalid_value
