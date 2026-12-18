@@ -17,8 +17,9 @@ AISC_E4 = Source(
     note="Doubly symmetric members twisting about the shear centre: F_e = [π²·E·C_w/L_cz² + G·J]/(I_x + I_y). "
     "Singly symmetric members with y the axis of symmetry: F_e = (F_ey + F_ez)/(2·H)·[1 − √(1 − 4·F_ey·F_ez·H/"
     "(F_ey + F_ez)²)] with F_ez = [π²·E·C_w/L_cz² + G·J]/(A_g·r̄_o²). The critical stress follows section E3 with "
-    "this F_e. φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and "
-    "2022 editions.",
+    "this F_e. φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

@@ -14,7 +14,9 @@ AISC_APP8 = Source(
     license_status="method_cited",
     note="B1 = C_m/(1 − α·P_r/P_e1) ≥ 1, with α = 1.0 (LRFD) or 1.6 (ASD). Without transverse loading between "
     "supports C_m = 0.6 − 0.4·(M_1/M_2), M_1/M_2 positive in reverse curvature; with transverse loading C_m may "
-    "be taken as 1.0. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.",
+    "be taken as 1.0. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

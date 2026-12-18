@@ -14,8 +14,9 @@ AISC_F13 = Source(
     license_status="method_cited",
     note="If F_u·A_fn ≥ Y_t·F_y·A_fg the limit state of tensile rupture does not apply. Otherwise the nominal "
     "flexural strength at the holes is limited to M_n = F_u·A_fn/A_fg·S_x. Y_t = 1.0 for F_y/F_u ≤ 0.8 and 1.1 "
-    "otherwise. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and "
-    "2022 editions.",
+    "otherwise. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

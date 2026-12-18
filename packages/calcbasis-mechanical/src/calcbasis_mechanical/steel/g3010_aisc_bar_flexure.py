@@ -17,8 +17,9 @@ AISC_F11 = Source(
     note="Yielding: M_n = M_p = F_y·Z ≤ 1.6·F_y·S_x. Lateral-torsional buckling of rectangular bars bent about "
     "the major axis: none for L_b·d/t² ≤ 0.08·E/F_y; M_n = C_b·[1.52 − 0.274·(L_b·d/t²)·F_y/E]·M_y ≤ M_p up to "
     "1.9·E/F_y; beyond that M_n = F_cr·S_x ≤ M_p with F_cr = 1.9·E·C_b/(L_b·d/t²). Rounds and bars bent about the "
-    "minor axis do not buckle laterally. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Written from "
-    "memory of the 2016 and 2022 editions.",
+    "minor axis do not buckle laterally. φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

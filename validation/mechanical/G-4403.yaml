@@ -3,9 +3,9 @@ cases:
 - id: G-4403-V1
   title: Three cross-frames on a 12 m beam, stiffened web, LRFD
   kind: hand_calculation
-  source: M_br = 0.02 x 600 = 12 kN·m. β_T = (1/0.75) x 3.6 x 12,000/(3 x 200,000 x 2.0e7) x (6.0e8)^2 = 1.728e9
-    N·mm/rad = 1728 kN·m/rad. β_sec = 3.3 x 200,000/500 x (1.5 x 500 x 10^3/12 + 12 x 150^3/12) = 1320 x 3,437,500
-    = 4537.5 kN·m/rad. β_br = 1728/(1 - 1728/4537.5) = 2791 kN·m/rad.
+  source: M_br = 0.02 x 600 = 12 kN·m. β_T = (1/0.75) x 2.4 x 12,000/(3 x 200,000 x 2.0e7) x (6.0e8)^2 = 1.152e9
+    N·mm/rad = 1152 kN·m/rad. β_sec = 3.3 x 200,000/500 x (1.5 x 500 x 10^3/12 + 12 x 150^3/12) = 1320 x 3,437,500
+    = 4537.5 kN·m/rad. β_br = 1152/(1 - 1152/4537.5) = 1544 kN·m/rad.
   inputs:
     required_moment:
       value: 600
@@ -34,14 +34,15 @@ cases:
       value: 10
       unit: mm
   expect:
-    no_warnings: true
+    warnings:
+    - edition_2016_first_printing
     results:
       brace_moment:
         value: 12
         unit: kN*m
         rel_tol: 1.0e-09
       system_stiffness:
-        value: 1728
+        value: 1152
         unit: kN*m
         rel_tol: 1.0e-06
       web_stiffness:
@@ -49,13 +50,13 @@ cases:
         unit: kN*m
         rel_tol: 1.0e-06
       brace_stiffness:
-        value: 2791
+        value: 1544
         unit: kN*m
         rel_tol: 0.001
 - id: G-4403-V2
   title: ASD, web distortion prevented
   kind: hand_calculation
-  source: M_br = 0.02 x 400 = 8 kN·m. β_T = 3.00 x 3.6 x 12,000/(3 x 200,000 x 2.0e7) x (4.0e8)^2 = 1728 kN·m/rad,
+  source: M_br = 0.02 x 400 = 8 kN·m. β_T = 3.00 x 2.4 x 12,000/(3 x 200,000 x 2.0e7) x (4.0e8)^2 = 1152 kN·m/rad,
     the same as LRFD with 1.5 times the moment.
   inputs:
     required_moment:
@@ -74,10 +75,11 @@ cases:
       unit: MPa
   expect:
     warnings:
+    - edition_2016_first_printing
     - web_distortion_not_included
     results:
       system_stiffness:
-        value: 1728.0
+        value: 1152.0
         unit: kN*m
         rel_tol: 1.0e-05
       brace_moment:
@@ -85,14 +87,14 @@ cases:
         unit: kN*m
         rel_tol: 1.0e-09
       brace_stiffness:
-        value: 1728
+        value: 1152
         unit: kN*m
         rel_tol: 1.0e-06
 - id: G-4403-V3
   title: C_b = 1.5 with a lighter stiffener and a brace of 3000 kN·m/rad
   kind: hand_calculation
-  source: β_T = 1728/1.5^2 = 768. β_sec = 1320 x (62,500 + 10 x 100^3/12) = 1182.5. β_br = 768/(1 - 768/1182.5)
-    = 2191 kN·m/rad. 2191/3000 = 0.730.
+  source: β_T = 1152/1.5^2 = 512. β_sec = 1320 x (62,500 + 10 x 100^3/12) = 1182.5. β_br = 512/(1 - 512/1182.5)
+    = 903.0 kN·m/rad. 903.0/3000 = 0.301.
   inputs:
     required_moment:
       value: 600
@@ -125,14 +127,15 @@ cases:
       value: 10
       unit: mm
   expect:
-    no_warnings: true
+    warnings:
+    - edition_2016_first_printing
     results:
       brace_moment:
         value: 12.0
         unit: kN*m
         rel_tol: 1.0e-05
       system_stiffness:
-        value: 768
+        value: 512
         unit: kN*m
         rel_tol: 1.0e-06
       web_stiffness:
@@ -140,17 +143,17 @@ cases:
         unit: kN*m
         rel_tol: 1.0e-06
       brace_stiffness:
-        value: 2191
+        value: 903.0
         unit: kN*m
         rel_tol: 0.001
       stiffness_utilization:
-        value: 0.73
+        value: 0.301
         unit: '1'
         rel_tol: 0.002
 - id: G-4403-V4
-  title: Case V1 with a brace of only 2000 kN·m/rad
+  title: Case V1 with a brace of only 1200 kN·m/rad
   kind: hand_calculation
-  source: '2791/2000 = 1.395: the brace is too flexible.'
+  source: '1544/1200 = 1.287: the brace is too flexible.'
   inputs:
     required_moment:
       value: 600
@@ -163,7 +166,7 @@ cases:
       value: 150
       unit: mm
     provided_stiffness:
-      value: 2000
+      value: 1200
       unit: kN*m
     span:
       value: 12
@@ -183,6 +186,7 @@ cases:
       unit: mm
   expect:
     warnings:
+    - edition_2016_first_printing
     - brace_too_flexible
     results:
       brace_moment:
@@ -190,11 +194,11 @@ cases:
         unit: kN*m
         rel_tol: 1.0e-05
       brace_stiffness:
-        value: 2790.82
+        value: 1544.0
         unit: kN*m
         rel_tol: 1.0e-05
       system_stiffness:
-        value: 1728.0
+        value: 1152.0
         unit: kN*m
         rel_tol: 1.0e-05
       web_stiffness:
@@ -202,13 +206,13 @@ cases:
         unit: kN*m
         rel_tol: 1.0e-05
       stiffness_utilization:
-        value: 1.395
+        value: 1.287
         unit: '1'
         rel_tol: 0.001
 - id: G-4403-B1
   title: Single brace at midspan
   kind: boundary
-  source: 'n = 1: β_T = (1/0.75) x 3.6 x 8000/(200,000 x 5.0e7) x (3.0e8)^2 = 345.6 kN·m/rad. M_br = 6 kN·m.'
+  source: 'n = 1: β_T = (1/0.75) x 2.4 x 8000/(200,000 x 5.0e7) x (3.0e8)^2 = 230.4 kN·m/rad. M_br = 6 kN·m.'
   inputs:
     required_moment:
       value: 300
@@ -226,14 +230,15 @@ cases:
     design_basis: LRFD
   expect:
     warnings:
+    - edition_2016_first_printing
     - web_distortion_not_included
     results:
       system_stiffness:
-        value: 345.6
+        value: 230.4
         unit: kN*m
         rel_tol: 1.0e-05
       brace_stiffness:
-        value: 345.6
+        value: 230.4
         unit: kN*m
         rel_tol: 1.0e-06
       brace_moment:

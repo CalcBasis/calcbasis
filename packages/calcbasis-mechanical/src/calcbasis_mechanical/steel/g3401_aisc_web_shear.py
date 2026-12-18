@@ -15,7 +15,9 @@ AISC_G2 = Source(
     license_status="method_cited",
     note="V_n = 0.6·F_y·A_w·C_v1. Webs of rolled I shapes with h/t_w ≤ 2.24·√(E/F_y): C_v1 = 1.0 with φ_v = 1.00 "
     "and Ω_v = 1.50. Other webs: C_v1 from h/t_w and the plate buckling coefficient k_v, with φ_v = 0.90 and "
-    "Ω_v = 1.67. Method cited; text not reproduced. Written from memory of the 2016 and 2022 editions.",
+    "Ω_v = 1.67. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

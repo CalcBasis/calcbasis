@@ -14,7 +14,9 @@ AISC_APP6 = Source(
     license_status="method_cited",
     note="Panel bracing: V_br = 0.005·P_r and β_br = (1/φ)·(2·P_r/L_br) (LRFD) or Ω·(2·P_r/L_br) (ASD). Point "
     "bracing: P_br = 0.01·P_r and β_br = (1/φ)·(8·P_r/L_br) or Ω·(8·P_r/L_br). φ = 0.75, Ω = 2.00. Method "
-    "cited; text not reproduced. Written from memory of the 2016 and 2022 editions.",
+    "cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 KINDS = {"panel": (0.005, 2.0), "point": (0.01, 8.0)}

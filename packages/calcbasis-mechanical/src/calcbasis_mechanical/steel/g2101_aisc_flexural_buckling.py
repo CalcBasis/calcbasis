@@ -15,8 +15,9 @@ AISC_E3 = Source(
     publisher="AISC",
     license_status="method_cited",
     note="Critical stress F_cr from the elastic buckling stress F_e, with the inelastic branch 0.658^(F_y/F_e) "
-    "and the elastic branch 0.877·F_e; φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. Written "
-    "from memory of the 2016 and 2022 editions, which state the same equations.",
+    "and the elastic branch 0.877·F_e; φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

@@ -17,8 +17,9 @@ AISC_E5 = Source(
     note="Effective slenderness L_c/r of single angles loaded through one leg. Planar trusses: 72 + 0.75·L/r_a "
     "for L/r_a ≤ 80, otherwise 32 + 1.25·L/r_a. Box and space trusses: 60 + 0.8·L/r_a for L/r_a ≤ 75, otherwise "
     "45 + L/r_a. Unequal-leg angles connected through the shorter leg add 4·[(b_l/b_s)² − 1] or 6·[(b_l/b_s)² − 1] "
-    "and are not taken below 0.95·L/r_z or 0.82·L/r_z. Method cited; text not reproduced. Written from memory of "
-    "the 2016 and 2022 editions.",
+    "and are not taken below 0.95·L/r_z or 0.82·L/r_z. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

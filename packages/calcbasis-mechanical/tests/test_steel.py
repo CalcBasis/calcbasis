@@ -944,6 +944,8 @@ def test_aisc_shear_of_angles_stress_checks_and_stability_method_limits():
     lrfd = system_stiffness(6.0e8, 12000.0, 3, 200000.0, 2.0e7, 1.0, "LRFD")
     asd = system_stiffness(4.0e8, 12000.0, 3, 200000.0, 2.0e7, 1.0, "ASD")
     assert lrfd == pytest.approx(asd)
+    # equation A-6-11a of the July 2016 printing: (1/0.75)·2.4·L/(n·E·I_yeff)·M_r²
+    assert lrfd == pytest.approx(2.4 * 12000.0 / (0.75 * 3 * 200000.0 * 2.0e7) * 6.0e8**2)
     assert web_stiffness(200000.0, 500.0, 10.0, 0.0, 0.0) == pytest.approx(3.3 * 200000.0 / 500.0 * 62500.0)
     limits = _run("G-4304", drift_ratio=1.5000001, design_basis="LRFD", required_axial="10 kN", yield_axial="100 kN")
     assert limits["effective_length_method_permitted"] == 0.0

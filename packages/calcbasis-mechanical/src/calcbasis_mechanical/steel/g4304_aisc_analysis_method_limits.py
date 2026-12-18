@@ -16,7 +16,9 @@ AISC_A7 = Source(
     "(B_2) to be 1.5 or less in every story. The first-order analysis method also requires α·P_r ≤ 0.5·P_ns in "
     "all members whose flexural stiffness contributes to lateral stability, and applies an additional lateral "
     "load N_i = 2.1·α·(Δ/L)·Y_i ≥ 0.0042·Y_i at each level. α = 1.0 (LRFD) or 1.6 (ASD). Method cited; text "
-    "not reproduced. Written from memory of the 2016 and 2022 editions.",
+    "not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 DRIFT_LIMIT = 1.5

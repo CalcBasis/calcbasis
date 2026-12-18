@@ -13,8 +13,9 @@ AISC_H32 = Source(
     publisher="AISC",
     license_status="method_cited",
     note="When T_r ≤ 0.20·T_c the torsion may be neglected and section H1 used. Otherwise (P_r/P_c + M_r/M_c) + "
-    "(V_r/V_c + T_r/T_c)² ≤ 1.0. Method cited; text not reproduced. Written from memory of the 2016 and 2022 "
-    "editions.",
+    "(V_r/V_c + T_r/T_c)² ≤ 1.0. Method cited; text not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 

@@ -17,6 +17,7 @@ COEFFICIENTS = {
     "tee_stem": (0.84, 1.52),
     "i_web": (3.76, 5.70),
     "hss_flange": (1.12, 1.40),
+    "cover_plate": (1.12, 1.40),
     "box_flange": (1.12, 1.49),
     "hss_web": (2.42, 5.70),
     "round_hss": (0.07, 0.31),
@@ -28,7 +29,9 @@ AISC_B4 = Source(
     publisher="AISC",
     license_status="method_cited",
     note="Limiting ratios λ_p (compact to noncompact) and λ_r (noncompact to slender). Method cited; the table "
-    "is not reproduced. Coefficients written from memory of the 2016 and 2022 editions.",
+    "is not reproduced. "
+    "Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 "
+    "edition was not read.",
 )
 
 
@@ -76,7 +79,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Compact and noncompact limits λp, λr in flexure (AISC 360 B4.1b)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Limiting width-to-thickness ratios λ_p and λ_r of a compression element of a steel beam by AISC "
             "360 table B4.1b, and whether the element is compact, noncompact or slender. It covers flanges of "
@@ -110,7 +113,8 @@ register(
                 "(needs web_slenderness). angle_leg: legs of single angles. minor_axis_flange: flanges of I "
                 "shapes and channels bent about the minor axis. tee_stem: stems of tees (d/t). i_web: webs of "
                 "doubly symmetric I shapes and channels (h/t_w). hss_flange: flanges of rectangular HSS (b/t). "
-                "box_flange: flanges of box sections and cover plates between lines of fasteners or welds. "
+                "cover_plate: flange cover plates and diaphragm plates between lines of fasteners or welds (b/t). "
+                "box_flange: flanges of box sections (b/t). "
                 "hss_web: webs of rectangular HSS and boxes (h/t). round_hss: round HSS (D/t).",
                 kind="choice",
                 choices=tuple(COEFFICIENTS),
@@ -167,6 +171,7 @@ register(
             "stem of a tee: 0.84·√(E/F_y), 1.52·√(E/F_y)",
             "web of a doubly symmetric I shape or channel: 3.76·√(E/F_y), 5.70·√(E/F_y)",
             "flange of a rectangular HSS: 1.12·√(E/F_y), 1.40·√(E/F_y)",
+            "flange cover plate or diaphragm plate: 1.12·√(E/F_y), 1.40·√(E/F_y)",
             "flange of a box: 1.12·√(E/F_y), 1.49·√(E/F_y)",
             "web of a rectangular HSS or box: 2.42·√(E/F_y), 5.70·√(E/F_y)",
             "round HSS: λ_p = 0.07·E/F_y, λ_r = 0.31·E/F_y",
