@@ -771,6 +771,18 @@ _PLANNED = (
         keywords=('ribbon wound vessel', 'flat steel ribbon wound cylinder', 'cross-helically wound', 'winding angle', 'winding lead', 'GB/T 150.3 annex B', '钢带错绕筒体', '扁平钢带', '钢带缠绕倾角', '绕带容器', '钢带层数'),
         related=('mechanical/V-2601',),
     ),
+    PlannedCalculation(
+        id='mechanical/V-2607',
+        name='Double-cone seal: ring, bolt loads and cover section (GB/T 150.3 annex C)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Checks the proportions of a double-cone sealing ring and gives the main bolt loads for seating and operation, with the self-sealing and spring-back forces of the ring, and optionally the stress of the flat cover's section at the ring, to GB/T 150.3-2024 annex C.3."
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex C clause C.3 (double-cone seal) and table C.1',),
+        keywords=('double-cone seal', 'double cone ring', 'high pressure closure', 'self-energised seal', 'bolt load', 'GB/T 150.3 annex C', '双锥密封', '双锥环', '高压密封', '主螺栓载荷', '自紧密封'),
+        related=('mechanical/V-5001', 'mechanical/V-2606'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

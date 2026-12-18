@@ -17103,7 +17103,7 @@
       "group": "vessel-shells",
       "slug": "v-2606-gb-ribbon-wound-cylinder",
       "guidance": "Use this for a flat steel ribbon wound high-pressure cylinder designed to GB/T 150.3 annex B: it gives the wall thickness, the inner shell's share, the number of ribbon layers, the winding angle and lead, and the gap between ribbons in each layer. It is part of the hosted service.",
-      "updated": "2026-12-18T14:19:35+00:00",
+      "updated": "2026-12-18T14:21:42+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -17241,6 +17241,574 @@
               },
               "ribbon_layers_thickness": {
                 "value": 60.0,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-2607",
+      "name": "Double-cone seal: ring, bolt loads and cover section (GB/T 150.3 annex C)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Checks the proportions of a double-cone sealing ring and gives the main bolt loads for seating and operation, with the self-sealing and spring-back forces of the ring, and optionally the stress of the flat cover's section at the ring, to GB/T 150.3-2024 annex C.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_pressure",
+          "description": "Calculation pressure, 6.4 to 35 MPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{c}"
+        },
+        {
+          "name": "inner_diameter",
+          "description": "Inside diameter of the vessel, 400 to 3200 mm.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{i}"
+        },
+        {
+          "name": "ring_height",
+          "description": "Height of the double-cone ring.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "ring_thickness",
+          "description": "Radial thickness of the ring.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "ring_outer_height",
+          "description": "Height of the ring's outer cylindrical face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "C",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "ring_inside_diameter",
+          "description": "Diameter of the ring's inner cylindrical face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{1}"
+        },
+        {
+          "name": "radial_gap",
+          "description": "Radial gap on one side between the ring's inner face and the cover's supporting face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "contact",
+          "description": "Materials in contact at the sealing faces, which set the friction angle: steel on steel 8°30′, steel on copper 10°31′, steel on aluminium 15°. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel_steel",
+            "steel_copper",
+            "steel_aluminium"
+          ]
+        },
+        {
+          "name": "seating_stress",
+          "description": "Seating stress y of the soft gasket or wire, from the gasket data of the standard's flange chapter or from experience. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of the ring material at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "seal_angle",
+          "description": "Cone angle of the sealing faces.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "default": {
+            "value": 30.0,
+            "reason": "the annex prescribes 30° for the ring, the cover and the vessel end",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "bolt_allowable_stress",
+          "description": "Allowable stress of the main bolts at room temperature; with the next input gives the bolt area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_b"
+        },
+        {
+          "name": "bolt_allowable_stress_hot",
+          "description": "Allowable stress of the main bolts at design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_b^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_b^t"
+        },
+        {
+          "name": "bolt_circle_diameter",
+          "description": "Bolt circle diameter; with the next two inputs adds the check of the cover's section at the ring.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{b}"
+        },
+        {
+          "name": "cover_section_thickness",
+          "description": "Thickness of the cover at that section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{1}"
+        },
+        {
+          "name": "cover_allowable_stress",
+          "description": "Allowable stress of the cover material at design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]^t"
+        },
+        {
+          "name": "bolt_load",
+          "description": "Total main bolt load for the cover check. Leave out to use the larger of the seating and operating loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "N",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N"
+          },
+          "symbol_latex": "W"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "seating_bolt_load",
+          "description": "Main bolt load for seating.",
+          "unit": "N",
+          "symbol": "W_a",
+          "symbol_latex": "W_{a}"
+        },
+        {
+          "name": "operating_bolt_load",
+          "description": "Main bolt load in operation.",
+          "unit": "N",
+          "symbol": "W_p",
+          "symbol_latex": "W_{p}"
+        },
+        {
+          "name": "seal_diameter",
+          "description": "Mean diameter of the sealing faces.",
+          "unit": "mm",
+          "symbol": "D_G",
+          "symbol_latex": "D_{G}"
+        },
+        {
+          "name": "ring_mid_stress",
+          "description": "Bending stress at the middle of the ring; sized for 50 to 100 MPa.",
+          "unit": "MPa",
+          "symbol": "σ_m",
+          "symbol_latex": "\\sigma_{m}"
+        },
+        {
+          "name": "required_bolt_area",
+          "description": "Required total root area of the main bolts.",
+          "unit": "mm^2",
+          "symbol": "A_m",
+          "symbol_latex": "A_{m}"
+        },
+        {
+          "name": "cover_equivalent_stress",
+          "description": "Equivalent stress of the cover's section at the ring.",
+          "unit": "MPa",
+          "symbol": "σ_oa",
+          "symbol_latex": "\\sigma_{oa}"
+        },
+        {
+          "name": "cover_stress_ratio",
+          "description": "That stress over 0.7 times the allowable; 1 or less passes.",
+          "unit": "1",
+          "symbol": "σ_oa/0.7[σ]^t",
+          "symbol_latex": "\\sigma_{oa}/0.7[\\sigma]^t"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "formula_ring_height",
+          "description": "Ring height by the annex's sizing formula, for comparison.",
+          "unit": "mm",
+          "symbol": "A_0",
+          "symbol_latex": "A_{0}"
+        },
+        {
+          "name": "height_ratio",
+          "description": "Outer-face height over ring height; 0.5 to 0.6.",
+          "unit": "1",
+          "symbol": "C/A",
+          "symbol_latex": "C/A"
+        },
+        {
+          "name": "gap_share",
+          "description": "Radial gap over the ring's inside diameter; 0.00075 to 0.00125.",
+          "unit": "1",
+          "symbol": "g/D_1",
+          "symbol_latex": "g/D_1"
+        },
+        {
+          "name": "pressure_force",
+          "description": "Axial force of the pressure.",
+          "unit": "N",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "self_sealing_force",
+          "description": "Axial part of the ring's self-sealing force.",
+          "unit": "N",
+          "symbol": "F_p",
+          "symbol_latex": "F_{p}"
+        },
+        {
+          "name": "spring_back_force",
+          "description": "Axial part of the ring's spring-back force.",
+          "unit": "N",
+          "symbol": "F_c",
+          "symbol_latex": "F_{c}"
+        },
+        {
+          "name": "ring_section_area",
+          "description": "Cross-section of the ring.",
+          "unit": "mm^2",
+          "symbol": "f",
+          "symbol_latex": "f"
+        },
+        {
+          "name": "effective_height",
+          "description": "Effective height of the ring.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "cover_bending_stress",
+          "description": "Bending stress of the cover's section.",
+          "unit": "MPa",
+          "symbol": "σ_ma",
+          "symbol_latex": "\\sigma_{ma}"
+        },
+        {
+          "name": "cover_shear_stress",
+          "description": "Shear stress of the cover's section.",
+          "unit": "MPa",
+          "symbol": "τ_a",
+          "symbol_latex": "\\tau_{a}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_0 = 2.7·√D_i;   C = (0.5 to 0.6)·A;   σ_m = 0.75·p_c·[(A + C)/(2·B)]²   (50 to 100 MPa)",
+          "latex": "A_0 = 2.7\\sqrt{D_i}; \\quad C = (0.5 \\text{ to } 0.6)A; \\quad \\sigma_m = 0.75\\,p_c\\left(\\frac{A + C}{2B}\\right)^2 \\ (50 \\text{ to } 100\\ \\text{MPa})"
+        },
+        {
+          "text": "D_G = D_1 + 2·B − (A − C)/2·tan α;   b = (A + C)/2;   f = A·B − [(A − C)/2]²·tan α",
+          "latex": "D_G = D_1 + 2B - \\frac{A - C}{2}\\tan\\alpha; \\quad b = \\frac{A + C}{2}; \\quad f = AB - \\left(\\frac{A - C}{2}\\right)^2\\tan\\alpha"
+        },
+        {
+          "text": "W_a = 1.57·D_G·(A − C)·y·sin(α + ρ)/(cos α·cos ρ)",
+          "latex": "W_a = 1.57\\,D_G (A - C)\\,y\\,\\frac{\\sin(\\alpha + \\rho)}{\\cos\\alpha\\cos\\rho}"
+        },
+        {
+          "text": "F = 0.785·D_G²·p_c;   F_p = 1.57·D_G·b·p_c·tan(α − ρ);   F_c = 3.14·f·(2g/D_1)·E·tan(α − ρ)",
+          "latex": "F = 0.785\\,D_G^2 p_c; \\quad F_p = 1.57\\,D_G b\\,p_c\\tan(\\alpha - \\rho); \\quad F_c = 3.14 f\\,\\frac{2g}{D_1}\\,E\\tan(\\alpha - \\rho)"
+        },
+        {
+          "text": "W_p = F + F_p + F_c;   A_m = max(W_a/[σ]_b, W_p/[σ]_b^t)",
+          "latex": "W_p = F + F_p + F_c; \\quad A_m = \\max\\left(\\frac{W_a}{[\\sigma]_b},\\ \\frac{W_p}{[\\sigma]_b^t}\\right)"
+        },
+        {
+          "text": "σ_ma = 3·W·(D_b − D_G)/(3.14·D_G·h_1²);   τ_a = W/(3.14·D_G·h_1);   σ_oa = √(σ_ma² + 3·τ_a²) ≤ 0.7·[σ]^t",
+          "latex": "\\sigma_{ma} = \\frac{3W(D_b - D_G)}{3.14\\,D_G h_1^2}; \\quad \\tau_a = \\frac{W}{3.14\\,D_G h_1}; \\quad \\sigma_{oa} = \\sqrt{\\sigma_{ma}^2 + 3\\tau_a^2} \\le 0.7[\\sigma]^t"
+        }
+      ],
+      "assumptions": [
+        "The constants 0.785, 1.57 and 3.14 are used as the annex prints them.",
+        "Without a bolt load, the cover section is checked with the larger of the seating and operating loads."
+      ],
+      "limitations": [
+        "Double-cone seals for 6.4 to 35 MPa and 400 to 3200 mm inside diameter, with a 30° cone; the annex also limits the design temperature to 0 to 400 °C, which is not checked here.",
+        "The bolts, nuts and vessel end (clause 9.7 of the standard) and the cover thickness are not calculated here, only the bolt loads and the cover's section at the ring.",
+        "The other seals of annex C are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex C clause C.3 (double-cone seal) and table C.1",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: clauses C.3.1 to C.3.6 with formulas (C.1) to (C.14) and the scope row of table C.1. The standard's text and its table of recommended ring sizes are not reproduced here. The constants 0.785, 1.57 and 3.14 are used as printed, not as exact fractions of π. Where the annex writes the total bolt load W for the cover section without saying which, the larger of the seating and operating loads is used unless a load is given; that is our reading. The bolts, nuts and the vessel end follow clause 9.7 of the standard and the cover thickness its flat-cover formula; neither is calculated here. The verification cases are separate arithmetic on the formulas; no published worked example was found to compare with. The other seals of annex C (metal flat gasket, Wood, Casale, octagonal and oval ring, clamp) are not covered."
+        }
+      ],
+      "related": [
+        "mechanical/V-5001",
+        "mechanical/V-2606"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "double-cone seal",
+        "double cone ring",
+        "high pressure closure",
+        "self-energised seal",
+        "bolt load",
+        "GB/T 150.3 annex C",
+        "双锥密封",
+        "双锥环",
+        "高压密封",
+        "主螺栓载荷",
+        "自紧密封"
+      ],
+      "group": "vessel-flanges",
+      "slug": "v-2607-gb-double-cone-seal",
+      "guidance": "Use this for a high-pressure closure with a double-cone sealing ring designed to GB/T 150.3 annex C: it checks the ring's proportions and gives the main bolt loads for seating and operation, and can check the flat cover's section at the ring. It is part of the hosted service.",
+      "updated": "2026-12-18T14:37:56+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "c6cdf483f95f27b8",
+      "featured_case": "V-2607-V1",
+      "featured_cases": [
+        {
+          "id": "V-2607-V1",
+          "title": "Ring for 20 MPa and 1000 mm with an aluminium gasket",
+          "kind": "hand_calculation",
+          "source": "Half the height difference is (86 - 46)/2 = 20 mm, so D_G = 950 + 60 - 20 x tan 30 = 998.453 mm, b = 66 mm and f = 86 x 30 - 400 x tan 30 = 2349.06 mm2. Seating, with sin(a + r)/(cos a cos r) written as tan 30 + tan 15: W_a = 1.57 x 998.453 x 40 x 60.7 x 0.84530 = 3217263 N. Operation: F = 0.785 x D_G^2 x 20 = 15651462 N, F_p = 1.57 x D_G x 66 x 20 x tan 15 = 554439 N, F_c = 3.14 x f x 0.002 x 195000 x tan 15 = 770798 N, W_p = 16976699 N. Stress at the middle of the ring 0.75 x 20 x (66/30)^2 = 72.60 MPa; the sizing formula gives a height of 85.38 mm.",
+          "inputs": {
+            "design_pressure": {
+              "value": 20,
+              "unit": "MPa"
+            },
+            "inner_diameter": {
+              "value": 1000,
+              "unit": "mm"
+            },
+            "ring_height": {
+              "value": 86,
+              "unit": "mm"
+            },
+            "ring_thickness": {
+              "value": 30,
+              "unit": "mm"
+            },
+            "ring_outer_height": {
+              "value": 46,
+              "unit": "mm"
+            },
+            "ring_inside_diameter": {
+              "value": 950,
+              "unit": "mm"
+            },
+            "radial_gap": {
+              "value": 0.95,
+              "unit": "mm"
+            },
+            "contact": "steel_aluminium",
+            "seating_stress": {
+              "value": 60.7,
+              "unit": "MPa"
+            },
+            "elastic_modulus": {
+              "value": 195000,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "seating_bolt_load": {
+                "value": 3217262.901,
+                "unit": "N",
+                "rel_tol": 1e-06
+              },
+              "operating_bolt_load": {
+                "value": 16976698.85,
+                "unit": "N",
+                "rel_tol": 1e-06
+              },
+              "seal_diameter": {
+                "value": 998.4529946,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "ring_mid_stress": {
+                "value": 72.6,
+                "unit": "MPa",
+                "rel_tol": 1e-06
+              },
+              "formula_ring_height": {
+                "value": 85.38149682,
+                "unit": "mm",
+                "rel_tol": 1e-06
+              },
+              "height_ratio": {
+                "value": 0.5348837209,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "gap_share": {
+                "value": 0.001,
+                "unit": "1",
+                "rel_tol": 1e-06
+              },
+              "pressure_force": {
+                "value": 15651461.6,
+                "unit": "N",
+                "rel_tol": 1e-06
+              },
+              "self_sealing_force": {
+                "value": 554438.8575,
+                "unit": "N",
+                "rel_tol": 1e-06
+              },
+              "spring_back_force": {
+                "value": 770798.3874,
+                "unit": "N",
+                "rel_tol": 1e-06
+              },
+              "ring_section_area": {
+                "value": 2349.059892,
+                "unit": "mm^2",
+                "rel_tol": 1e-06
+              },
+              "effective_height": {
+                "value": 66.0,
                 "unit": "mm",
                 "rel_tol": 1e-06
               }
