@@ -2278,6 +2278,13 @@ PIPING = {
             "Use this to check the stationary tubesheet of a floating-head or stuffing-box heat exchanger to GB/T 151: it gives the radial bending stress at the thickness you enter, the thickness that just meets the limit, the tube axial stress for each pressure case against the tensile and buckling limits, and the tube-joint load. The coefficients the standard gives as charts are computed. It is part of the hosted service."
         ),
     },
+    "mechanical/V-8106": {
+        "group": "exchanger-mechanical",
+        "slug": "v-8106-gb-fixed-tubesheet",
+        "guidance": (
+            "Use this to check a fixed tubesheet heat exchanger to GB/T 151 at the tubesheet thickness you enter: for each load case of pressure and differential thermal expansion it gives the tubesheet bending and shear stress, the shell axial stress, the tube axial stress against the tensile and buckling limits and the tube-joint load, with or without a shell expansion joint, and reports the governing case of each. The coefficients the standard gives as charts are computed. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",
