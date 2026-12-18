@@ -58,6 +58,16 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "S − L": r"S - L",
+    "f/L": r"f/L",
+    "H_2/H_1": r"H_2/H_1",
+    "h/δ": r"h/\delta",
+    "δ_b/δ": r"\delta_b/\delta",
+    "H/Δ_f": r"H/\Delta_f",
+    "ΣI_c": r"\Sigma I_c",
+    "ΣI_b": r"\Sigma I_b",
+    "Δf": r"\Delta f",
+    "ΔH": r"\Delta H",
     "L/δ": r"L/\delta",
     "L/f": r"L/f",
     "E_eq/E": r"E_{eq}/E",
@@ -2091,6 +2101,50 @@ STEEL = {
             r"V_i = \eta_i F",
             r"\Delta = \frac{F}{\sum K}",
             r"M_i = V_i h_i",
+        ],
+    },
+    "mechanical/G-9105": {
+        "group": "steel-systems",
+        "slug": "g-9105-frame-storey-drift",
+        "featured_case": "G-9105-V1",
+        "guidance": (
+            "Use this to estimate the wind or seismic drift of a moment frame storey before a full analysis, or to see whether columns or beams control the stiffness. Add up the column inertias in the storey and the beam inertias at one floor. If the beam share is large, stiffer beams are the efficient fix. Give the four overall-bending inputs to see whether column shortening matters; it does for tall, narrow frames."
+        ),
+        "formulas_latex": [
+            r"\delta_c = \frac{V h^2}{12 E \sum (I_c / h)}",
+            r"\delta_b = \frac{V h^2}{12 E \sum (I_b / L)}",
+            r"\delta = \delta_c + \delta_b",
+            r"I_g = \frac{A_c B^2}{2}",
+            r"\Delta_f = \frac{W H^3}{8 E I_g}",
+        ],
+    },
+    "mechanical/G-9502": {
+        "group": "steel-columns",
+        "slug": "g-9502-cable-sag-tension",
+        "featured_case": "G-9502-V1",
+        "guidance": (
+            "Use this for cables, guys and hanging rods between two supports at the same level. Choose the parabola when the load is spread along the span, the catenary when the load is the cable's own weight. For sags below about one eighth of the span the two agree closely. Enter the sag you can accept to get the tension, or the tension to get the sag."
+        ),
+        "formulas_latex": [
+            r"H = \frac{w L^2}{8 f}",
+            r"T_{max} = H \sqrt{1 + 16 \left(\frac{f}{L}\right)^2}",
+            r"S \approx L \left(1 + \frac{8}{3} \left(\frac{f}{L}\right)^2\right)",
+            r"f = a \left(\cosh\frac{L}{2a} - 1\right)",
+            r"S = 2 a \sinh\frac{L}{2a}",
+            r"T_{max} = H + w f",
+        ],
+    },
+    "mechanical/G-9504": {
+        "group": "steel-columns",
+        "slug": "g-9504-cable-state-change",
+        "featured_case": "G-9504-V1",
+        "guidance": (
+            "Use this to follow a cable or pretensioned rod from the state in which it was tensioned to another state: hotter or colder, with more load, or with an anchorage that has moved. A short stiff tie loses pretension quickly with temperature and anchorage slip; a long sagging cable is more forgiving. Enter the initial tension and load, then whatever changes."
+        ),
+        "formulas_latex": [
+            r"H_2^2 \left(H_2 - K\right) = \frac{E A w_2^2 L^2}{24}",
+            r"K = H_1 - \frac{E A w_1^2 L^2}{24 H_1^2} - E A \alpha \Delta T + \frac{E A \Delta L}{L}",
+            r"f = \frac{w L^2}{8 H}",
         ],
     },
 }

@@ -1,0 +1,273 @@
+calculation: mechanical/G-9504
+cases:
+- id: G-9504-V1
+  title: Strand of 500 mm², 60 m span, 100 kN, warming by 30 K
+  kind: hand_calculation
+  source: 'E·A = 80,000 kN. A straight tie would lose E·A·α·ΔT = 80,000 x 12e-6 x 30 = 28.8 kN. The sag term softens
+    the cable: K = 100 − 80,000 x 0.05² x 60²/(24 x 100²) − 28.8 = 68.2 kN and H² x (H − 68.2) = 80,000 x 0.05²
+    x 60²/24 = 30,000 gives H = 73.72 kN. Sag rises from 0.05 x 60²/(8 x 100) = 225 mm to 305 mm.'
+  inputs:
+    span: 60 m
+    area: 500 mm**2
+    elastic_modulus: 160000 MPa
+    initial_tension: 100 kN
+    initial_load: 0.05 kN/m
+    temperature_change: 30 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      tension_change:
+        value: -26.2799
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_ratio:
+        value: 0.737201
+        unit: '1'
+        rel_tol: 1.0e-05
+      sag_change:
+        value: 80.2084
+        unit: mm
+        rel_tol: 1.0e-05
+      final_stress:
+        value: 147.44
+        unit: MPa
+        rel_tol: 1.0e-05
+      initial_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      final_tension:
+        value: 73.72
+        unit: kN
+        rel_tol: 0.0002
+      initial_sag:
+        value: 225
+        unit: mm
+        rel_tol: 1.0e-09
+      final_sag:
+        value: 305.2
+        unit: mm
+        rel_tol: 0.0002
+- id: G-9504-V2
+  title: Same strand, load rising from 0.05 to 0.2 kN/m
+  kind: hand_calculation
+  source: 'K = 100 − 3.0 = 97.0 kN; H² x (H − 97.0) = 80,000 x 0.2² x 60²/24 = 480,000 gives H = 126.84 kN. Check:
+    126.84² x 29.84 = 480,000.'
+  inputs:
+    span: 60 m
+    area: 500 mm**2
+    elastic_modulus: 160000 MPa
+    initial_tension: 100 kN
+    initial_load: 0.05 kN/m
+    final_load: 0.2 kN/m
+  expect:
+    no_warnings: true
+    results:
+      tension_change:
+        value: 26.8367
+        unit: kN
+        rel_tol: 1.0e-05
+      final_sag:
+        value: 709.574
+        unit: mm
+        rel_tol: 1.0e-05
+      initial_sag:
+        value: 225.0
+        unit: mm
+        rel_tol: 1.0e-05
+      sag_change:
+        value: 484.574
+        unit: mm
+        rel_tol: 1.0e-05
+      final_stress:
+        value: 253.673
+        unit: MPa
+        rel_tol: 1.0e-05
+      initial_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      final_tension:
+        value: 126.84
+        unit: kN
+        rel_tol: 0.0001
+      tension_ratio:
+        value: 1.2684
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-9504-V3
+  title: Anchorages moving 10 mm closer
+  kind: hand_calculation
+  source: A straight tie would lose E·A·ΔL/L = 80,000 x 10/60,000 = 13.33 kN. K = 97.0 − 13.33 = 83.67 kN; H² x
+    (H − 83.67) = 30,000 gives H = 87.58 kN.
+  inputs:
+    span: 60 m
+    area: 500 mm**2
+    elastic_modulus: 160000 MPa
+    initial_tension: 100 kN
+    initial_load: 0.05 kN/m
+    span_change: -10 mm
+  expect:
+    no_warnings: true
+    results:
+      tension_ratio:
+        value: 0.875781
+        unit: '1'
+        rel_tol: 1.0e-05
+      final_sag:
+        value: 256.914
+        unit: mm
+        rel_tol: 1.0e-05
+      initial_sag:
+        value: 225.0
+        unit: mm
+        rel_tol: 1.0e-05
+      sag_change:
+        value: 31.9137
+        unit: mm
+        rel_tol: 1.0e-05
+      final_stress:
+        value: 175.156
+        unit: MPa
+        rel_tol: 1.0e-05
+      initial_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      final_tension:
+        value: 87.58
+        unit: kN
+        rel_tol: 0.0001
+      tension_change:
+        value: -12.42
+        unit: kN
+        rel_tol: 0.001
+- id: G-9504-B1
+  title: Cooling and warming cancel a support movement
+  kind: boundary
+  source: Cooling by 10 K shortens the cable by 12e-6 x 10 x 60,000 = 7.2 mm; anchorages moving 7.2 mm closer cancel
+    it exactly, so the tension stays at 100 kN.
+  inputs:
+    span: 60 m
+    area: 500 mm**2
+    elastic_modulus: 160000 MPa
+    initial_tension: 100 kN
+    initial_load: 0.05 kN/m
+    temperature_change: -10 delta_degC
+    span_change: -7.2 mm
+  expect:
+    no_warnings: true
+    results:
+      tension_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      final_sag:
+        value: 225.0
+        unit: mm
+        rel_tol: 1.0e-05
+      initial_sag:
+        value: 225.0
+        unit: mm
+        rel_tol: 1.0e-05
+      sag_change:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      final_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      initial_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      final_tension:
+        value: 100
+        unit: kN
+        rel_tol: 1.0e-09
+      tension_change:
+        value: 0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9504-B2
+  title: Slack cable
+  kind: boundary
+  source: With only 10 kN in the cable the sag is 0.2 x 60²/(8 x 10) = 9 m = 9000 mm, more than span/8 = 7500 mm,
+    so the shallow-cable equation is flagged.
+  inputs:
+    span: 60 m
+    area: 500 mm**2
+    elastic_modulus: 160000 MPa
+    initial_tension: 10 kN
+    initial_load: 0.2 kN/m
+    temperature_change: 10 delta_degC
+  expect:
+    warnings:
+    - deep_cable
+    results:
+      final_tension:
+        value: 9.99003
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_change:
+        value: -0.00997467
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_ratio:
+        value: 0.999003
+        unit: '1'
+        rel_tol: 1.0e-05
+      final_sag:
+        value: 9008.99
+        unit: mm
+        rel_tol: 1.0e-05
+      sag_change:
+        value: 8.98616
+        unit: mm
+        rel_tol: 1.0e-05
+      final_stress:
+        value: 19.9801
+        unit: MPa
+        rel_tol: 1.0e-05
+      initial_stress:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      initial_sag:
+        value: 9000
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-9504-R1
+  title: Nothing changes
+  kind: reject
+  inputs:
+    span: 60 m
+    area: 500 mm**2
+    elastic_modulus: 160000 MPa
+    initial_tension: 100 kN
+    initial_load: 0.05 kN/m
+  expect_error: invalid_value
+- id: G-9504-R2
+  title: Zero initial tension
+  kind: reject
+  inputs:
+    span: 60 m
+    area: 500 mm**2
+    elastic_modulus: 160000 MPa
+    initial_tension: 0 kN
+    initial_load: 0.05 kN/m
+    temperature_change: 10 delta_degC
+  expect_error: out_of_scope
+- id: G-9504-R3
+  title: Negative expansion coefficient
+  kind: reject
+  inputs:
+    span: 60 m
+    area: 500 mm**2
+    elastic_modulus: 160000 MPa
+    initial_tension: 100 kN
+    initial_load: 0.05 kN/m
+    temperature_change: 10 delta_degC
+    expansion_coefficient: -1e-5 1/K
+  expect_error: out_of_scope

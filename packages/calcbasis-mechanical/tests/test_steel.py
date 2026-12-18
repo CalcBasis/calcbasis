@@ -1336,3 +1336,65 @@ def test_portal_frame_statics_and_agreement_with_bent_and_portal_method():
         assert out["exterior_column_axial"] * 4 * 7.5 == pytest.approx(out["overturning_moment"])
         columns_total = 2 * out["exterior_column_shear"] + 3 * out["interior_column_shear"]
         assert columns_total == pytest.approx(out["storey_shear"])
+
+
+def test_cable_profiles_state_change_and_storey_drift():
+    # catenary: the sag found from H returns the same H; a shallow catenary tends to the parabola
+    cable = {"span": "80 m", "load": "1.5 kN/m"}
+    hung = _run("G-9502", profile="catenary", horizontal_tension="120 kN", **cable)
+    back = _run("G-9502", profile="catenary", sag=f"{hung['sag']} mm", **cable)
+    assert back["horizontal_tension"] == pytest.approx(120.0, rel=1e-9)
+    assert back["cable_length"] == pytest.approx(hung["cable_length"], rel=1e-9)
+    flat_c = _run("G-9502", profile="catenary", sag="0.8 m", **cable)
+    flat_p = _run("G-9502", profile="parabola", sag="0.8 m", **cable)
+    assert flat_c["horizontal_tension"] == pytest.approx(flat_p["horizontal_tension"], rel=1e-3)
+    # parabola length by numerical integration
+    n, f, span = 4000, flat_p["sag"] / 1e3, 80.0
+    arc = sum(math.hypot(span / n, 4 * f * (1 - 2 * (i + 0.5) / n) / n) for i in range(n))
+    assert arc == pytest.approx(flat_p["cable_length"], rel=1e-9)
+
+    # change of state: the unstressed length, computed with exact parabola lengths, is conserved
+    area, modulus, alpha, span_mm = 800.0, 165000.0, 1.2e-5, 90000.0
+    start = {"span": "90 m", "area": "800 mm**2", "elastic_modulus": "165000 MPa", "initial_tension": "180 kN"}
+    end = _run(
+        "G-9504",
+        initial_load="0.08 kN/m",
+        final_load="0.25 kN/m",
+        temperature_change="-25 delta_degC",
+        span_change="12 mm",
+        **start,
+    )
+
+    def unstressed(span, load, tension_kn, warming):
+        length = _run(
+            "G-9502",
+            profile="parabola",
+            span=f"{span} mm",
+            load=f"{load} kN/m",
+            sag=f"{load * span**2 / (8e3 * tension_kn)} mm",
+        )
+        strain = tension_kn * 1e3 / (modulus * area) + alpha * warming
+        return length["cable_length"] * 1e3 - strain * span
+
+    before = unstressed(span_mm, 0.08, 180.0, 0.0)
+    after = unstressed(span_mm + 12.0, 0.25, end["final_tension"], -25.0)
+    assert after - before == pytest.approx(0.0, abs=0.05)
+
+    # storey drift with rigid beams equals the bent with tops held against rotation
+    drift = _run(
+        "G-9105",
+        storey_shear="120 kN",
+        storey_height="4 m",
+        column_inertia_sum="6e8 mm**4",
+        beam_inertia_sum="1e16 mm**4",
+        beam_span="6 m",
+        elastic_modulus="210000 MPa",
+    )
+    bent = _run(
+        "G-9104",
+        columns=[{"height": "4 m", "moment_of_inertia": "2e8 mm**4"}] * 3,
+        load="120 kN",
+        elastic_modulus="210000 MPa",
+        top_connection="rigid",
+    )
+    assert drift["storey_drift"] == pytest.approx(bent["displacement"], rel=1e-6)

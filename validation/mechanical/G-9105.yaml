@@ -1,0 +1,267 @@
+calculation: mechanical/G-9105
+cases:
+- id: G-9105-V1
+  title: 'Typical storey: 300 kN shear, 3.6 m high, beams of 7.5 m'
+  kind: hand_calculation
+  source: Σ(I_c/h) = 1.2e9/3600 = 333,333 mm³; Σ(I_b/L) = 1.5e9/7500 = 200,000 mm³. V·h²/(12·E) = 300,000 x 3600²/(12
+    x 210,000) = 1.5429e6 mm⁴. δ_c = 1.5429e6/333,333 = 4.629 mm; δ_b = 1.5429e6/200,000 = 7.714 mm; δ = 12.34 mm
+    = h/292. The beams cause 62.5 % of the drift.
+  inputs:
+    storey_shear: 300 kN
+    storey_height: 3.6 m
+    column_inertia_sum: 1.2e9 mm**4
+    beam_inertia_sum: 1.5e9 mm**4
+    beam_span: 7.5 m
+    elastic_modulus: 210000 MPa
+  expect:
+    no_warnings: true
+    results:
+      storey_stiffness:
+        value: 24.3056
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      drift_angle:
+        value: 0.00342857
+        unit: '1'
+        rel_tol: 1.0e-05
+      drift_from_columns:
+        value: 4.629
+        unit: mm
+        rel_tol: 0.0002
+      drift_from_beams:
+        value: 7.714
+        unit: mm
+        rel_tol: 0.0002
+      storey_drift:
+        value: 12.34
+        unit: mm
+        rel_tol: 0.0005
+      drift_ratio:
+        value: 291.7
+        unit: '1'
+        rel_tol: 0.0002
+      beam_share:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9105-V2
+  title: Same storey with the overall bending of a 36 m high, 22.5 m wide frame
+  kind: hand_calculation
+  source: 'I_g = 20,000 x 22,500²/2 = 5.0625e12 mm⁴. Δ_f = 900,000 x 36,000³/(8 x 210,000 x 5.0625e12) = 4.937 mm
+    at the top, H/7292: small beside the racking drift for a frame this wide.'
+  inputs:
+    storey_shear: 300 kN
+    storey_height: 3.6 m
+    column_inertia_sum: 1.2e9 mm**4
+    beam_inertia_sum: 1.5e9 mm**4
+    beam_span: 7.5 m
+    elastic_modulus: 210000 MPa
+    total_height: 36 m
+    total_load: 900 kN
+    chord_area: 20000 mm**2
+    frame_width: 22.5 m
+  expect:
+    no_warnings: true
+    results:
+      storey_drift:
+        value: 12.3429
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_ratio:
+        value: 291.667
+        unit: '1'
+        rel_tol: 1.0e-05
+      drift_from_columns:
+        value: 4.62857
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_from_beams:
+        value: 7.71429
+        unit: mm
+        rel_tol: 1.0e-05
+      beam_share:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      storey_stiffness:
+        value: 24.3056
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      drift_angle:
+        value: 0.00342857
+        unit: '1'
+        rel_tol: 1.0e-05
+      frame_inertia:
+        value: 5062500000000.0
+        unit: mm**4
+        rel_tol: 1.0e-09
+      bending_top_deflection:
+        value: 4.937
+        unit: mm
+        rel_tol: 0.0002
+      bending_top_ratio:
+        value: 7292
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-9105-V3
+  title: Stiffer beams
+  kind: hand_calculation
+  source: 'Doubling the beam stiffness halves δ_b to 3.857 mm: δ = 4.629 + 3.857 = 8.486 mm.'
+  inputs:
+    storey_shear: 300 kN
+    storey_height: 3.6 m
+    column_inertia_sum: 1.2e9 mm**4
+    beam_inertia_sum: 3.0e9 mm**4
+    beam_span: 7.5 m
+    elastic_modulus: 210000 MPa
+  expect:
+    no_warnings: true
+    results:
+      drift_ratio:
+        value: 424.242
+        unit: '1'
+        rel_tol: 1.0e-05
+      drift_from_columns:
+        value: 4.62857
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_from_beams:
+        value: 3.85714
+        unit: mm
+        rel_tol: 1.0e-05
+      beam_share:
+        value: 0.454545
+        unit: '1'
+        rel_tol: 1.0e-05
+      drift_angle:
+        value: 0.00235714
+        unit: '1'
+        rel_tol: 1.0e-05
+      storey_drift:
+        value: 8.486
+        unit: mm
+        rel_tol: 0.0002
+      storey_stiffness:
+        value: 35.35
+        unit: kN/mm
+        rel_tol: 0.0005
+- id: G-9105-B1
+  title: Very stiff beams
+  kind: boundary
+  source: 'With beams a million times stiffer the storey is a set of columns fixed against rotation at both ends:
+    δ = V·h³/(12·E·ΣI_c) = 300,000 x 3600³/(12 x 210,000 x 1.2e9) = 4.629 mm.'
+  inputs:
+    storey_shear: 300 kN
+    storey_height: 3.6 m
+    column_inertia_sum: 1.2e9 mm**4
+    beam_inertia_sum: 1.5e15 mm**4
+    beam_span: 7.5 m
+    elastic_modulus: 210000 MPa
+  expect:
+    no_warnings: true
+    results:
+      drift_ratio:
+        value: 777.776
+        unit: '1'
+        rel_tol: 1.0e-05
+      drift_from_columns:
+        value: 4.62857
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_from_beams:
+        value: 7.71429e-06
+        unit: mm
+        rel_tol: 1.0e-05
+      beam_share:
+        value: 1.66666e-06
+        unit: '1'
+        rel_tol: 1.0e-05
+      storey_stiffness:
+        value: 64.8147
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      drift_angle:
+        value: 0.00128572
+        unit: '1'
+        rel_tol: 1.0e-05
+      storey_drift:
+        value: 4.629
+        unit: mm
+        rel_tol: 0.0002
+- id: G-9105-B2
+  title: Drift beyond height/200
+  kind: boundary
+  source: Twice the shear gives 24.69 mm = h/146, which is flagged.
+  inputs:
+    storey_shear: 600 kN
+    storey_height: 3.6 m
+    column_inertia_sum: 1.2e9 mm**4
+    beam_inertia_sum: 1.5e9 mm**4
+    beam_span: 7.5 m
+    elastic_modulus: 210000 MPa
+  expect:
+    warnings:
+    - large_drift
+    results:
+      drift_ratio:
+        value: 145.833
+        unit: '1'
+        rel_tol: 1.0e-05
+      drift_from_columns:
+        value: 9.25714
+        unit: mm
+        rel_tol: 1.0e-05
+      drift_from_beams:
+        value: 15.4286
+        unit: mm
+        rel_tol: 1.0e-05
+      beam_share:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      storey_stiffness:
+        value: 24.3056
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      drift_angle:
+        value: 0.00685714
+        unit: '1'
+        rel_tol: 1.0e-05
+      storey_drift:
+        value: 24.69
+        unit: mm
+        rel_tol: 0.0005
+- id: G-9105-R1
+  title: Overall bending inputs incomplete
+  kind: reject
+  inputs:
+    storey_shear: 300 kN
+    storey_height: 3.6 m
+    column_inertia_sum: 1.2e9 mm**4
+    beam_inertia_sum: 1.5e9 mm**4
+    beam_span: 7.5 m
+    elastic_modulus: 210000 MPa
+    total_height: 36 m
+  expect_error: missing_input
+- id: G-9105-R2
+  title: Zero storey height
+  kind: reject
+  inputs:
+    storey_shear: 300 kN
+    storey_height: 0 m
+    column_inertia_sum: 1.2e9 mm**4
+    beam_inertia_sum: 1.5e9 mm**4
+    beam_span: 7.5 m
+    elastic_modulus: 210000 MPa
+  expect_error: out_of_scope
+- id: G-9105-R3
+  title: Zero shear
+  kind: reject
+  inputs:
+    storey_shear: 0 kN
+    storey_height: 3.6 m
+    column_inertia_sum: 1.2e9 mm**4
+    beam_inertia_sum: 1.5e9 mm**4
+    beam_span: 7.5 m
+    elastic_modulus: 210000 MPa
+  expect_error: out_of_scope
