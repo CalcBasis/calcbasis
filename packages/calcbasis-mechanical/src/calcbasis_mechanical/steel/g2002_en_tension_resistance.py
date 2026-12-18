@@ -13,7 +13,8 @@ EN_1993 = Source(
     section="6.2.3 (2005 edition)",
     note="Tension resistance as the smaller of the plastic resistance of the gross section A·f_y/γ_M0 and the "
     "ultimate resistance of the net section at fastener holes 0.9·A_net·f_u/γ_M2. Method cited; text not "
-    "reproduced. Written from memory of the 2005 edition.",
+    "reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

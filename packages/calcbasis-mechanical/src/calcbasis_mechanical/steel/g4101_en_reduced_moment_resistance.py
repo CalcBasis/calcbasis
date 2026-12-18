@@ -14,7 +14,8 @@ EN_1993 = Source(
     section="6.2.9.1",
     note="Reduced plastic moment resistances M_N,y,Rd and M_N,z,Rd of class 1 and 2 doubly symmetric I and H "
     "sections and rectangular hollow sections under axial force, and the biaxial bending criterion "
-    "(M_y,Ed/M_N,y,Rd)^α + (M_z,Ed/M_N,z,Rd)^β ≤ 1. Method cited; text not reproduced. Written from memory.",
+    "(M_y,Ed/M_N,y,Rd)^α + (M_z,Ed/M_N,z,Rd)^β ≤ 1. Method cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

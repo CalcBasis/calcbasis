@@ -13,8 +13,8 @@ EN_1993 = Source(
     section="Annex B, table B.3",
     note="Equivalent uniform moment factors C_my, C_mz and C_mLT for a linear moment diagram (0.6 + 0.4·ψ ≥ 0.4) "
     "and for end moments combined with uniform or concentrated transverse load, from the ratios α_s = M_s/M_h "
-    "or α_h = M_h/M_s; 0.9 for members buckling in a sway mode. Method cited; text not reproduced. Written "
-    "from memory.",
+    "or α_h = M_h/M_s; 0.9 for members buckling in a sway mode. Method cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

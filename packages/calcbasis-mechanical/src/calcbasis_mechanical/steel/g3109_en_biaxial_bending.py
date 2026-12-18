@@ -14,7 +14,8 @@ EN_1993 = Source(
     section="6.2.9.1(6)",
     note="For class 1 and 2 sections in biaxial bending: [M_y,Ed/M_N,y,Rd]^α + [M_z,Ed/M_N,z,Rd]^β ≤ 1. I and H "
     "sections: α = 2, β = 5·n but β ≥ 1. Circular hollow sections: α = β = 2. Rectangular hollow sections: "
-    "α = β = 1.66/(1 − 1.13·n²) but ≤ 6. n = N_Ed/N_pl,Rd. Method cited; text not reproduced. Written from memory.",
+    "α = β = 1.66/(1 − 1.13·n²) but ≤ 6. n = N_Ed/N_pl,Rd. Method cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

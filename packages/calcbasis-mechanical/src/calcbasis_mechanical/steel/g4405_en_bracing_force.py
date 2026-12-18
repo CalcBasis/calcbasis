@@ -18,7 +18,8 @@ EN_1993 = Source(
     "α_m = √(0.5·(1 + 1/m)). The bow may be replaced by the equivalent stabilizing load "
     "q_d = ΣN_Ed·8·(e_0 + δ_q)/L², where δ_q is the in-plane deflection of the bracing system under q_d and "
     "external loads (zero if second-order theory is used). For a beam N_Ed = M_Ed/h. Method cited; text not "
-    "reproduced. Written from memory of the 2005 edition.",
+    "reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

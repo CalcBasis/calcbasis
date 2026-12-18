@@ -14,7 +14,8 @@ EN_1993 = Source(
     section="6.2.1(7)",
     note="As a conservative approximation for all cross-section classes: N_Ed/N_Rd + M_y,Ed/M_y,Rd + "
     "M_z,Ed/M_z,Rd ≤ 1, with the design resistances for the class of the section. Method cited; text not "
-    "reproduced. Written from memory.",
+    "reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

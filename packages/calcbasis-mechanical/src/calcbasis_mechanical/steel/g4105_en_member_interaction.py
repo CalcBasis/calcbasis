@@ -14,7 +14,8 @@ EN_1993 = Source(
     section="6.3.3, equations (6.61) and (6.62)",
     note="Interaction formulae for uniform members in bending and axial compression, with the reduction factors "
     "χ_y, χ_z, χ_LT and the interaction factors k_yy, k_yz, k_zy, k_zz of Annex A or B. Method cited; text not "
-    "reproduced. Written from memory.",
+    "reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

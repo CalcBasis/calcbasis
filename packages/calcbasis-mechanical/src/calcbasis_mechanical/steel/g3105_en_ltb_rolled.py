@@ -15,8 +15,8 @@ EN_1993 = Source(
     section="6.3.2.3, tables 6.5 and 6.6 (2005 edition)",
     note="χ_LT for rolled sections and equivalent welded sections with the plateau λ̄_LT,0 (at most 0.4) and "
     "the factor β (at least 0.75), the limits χ_LT ≤ 1 and χ_LT ≤ 1/λ̄_LT², and the modification by the factor "
-    "f for the moment distribution between restraints. Method cited; text not reproduced. Written from memory "
-    "of the 2005 edition.",
+    "f for the moment distribution between restraints. Method cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

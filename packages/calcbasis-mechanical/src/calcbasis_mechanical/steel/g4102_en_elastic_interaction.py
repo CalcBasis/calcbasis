@@ -13,7 +13,8 @@ EN_1993 = Source(
     license_status="method_cited",
     section="6.2.9.2",
     note="For class 3 cross-sections without shear, the largest longitudinal stress σ_x,Ed from the axial force "
-    "and the moments must not exceed f_y/γ_M0. Method cited; text not reproduced. Written from memory.",
+    "and the moments must not exceed f_y/γ_M0. Method cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

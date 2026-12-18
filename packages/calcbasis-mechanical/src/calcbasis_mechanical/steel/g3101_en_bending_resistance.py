@@ -12,7 +12,8 @@ EN_1993 = Source(
     license_status="method_cited",
     section="6.2.5 (2005 edition)",
     note="M_c,Rd = W_pl·f_y/γ_M0 for class 1 and 2 cross-sections, W_el,min·f_y/γ_M0 for class 3 and "
-    "W_eff,min·f_y/γ_M0 for class 4. Method cited; text not reproduced. Written from memory of the 2005 edition.",
+    "W_eff,min·f_y/γ_M0 for class 4. Method cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 MODULUS = {1: "plastic_modulus", 2: "plastic_modulus", 3: "elastic_modulus", 4: "effective_modulus"}

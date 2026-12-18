@@ -13,7 +13,8 @@ EN_1993 = Source(
     publisher="CEN",
     license_status="method_cited",
     section="6.2.6 (2005 edition)",
-    note="V_pl,Rd = A_v·(f_y/√3)/γ_M0 with the shear area A_v of the section; for rolled I and H sections loaded parallel to the web A_v = A − 2·b·t_f + (t_w + 2·r)·t_f, not less than η·h_w·t_w. Method cited; text not reproduced. Written from memory of the 2005 edition.",
+    note="V_pl,Rd = A_v·(f_y/√3)/γ_M0 with the shear area A_v of the section; for rolled I and H sections loaded parallel to the web A_v = A − 2·b·t_f + (t_w + 2·r)·t_f, not less than η·h_w·t_w. Method cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

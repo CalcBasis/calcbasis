@@ -44,14 +44,16 @@ AISC = Source(
     publisher="AISC",
     license_status="method_cited",
     note="Modulus of elasticity and shear modulus of steel as used throughout the Specification. "
-    "Values written here from memory and not compared with the current edition.",
+    "E = 29,000 ksi and G = 11,200 ksi checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on "
+    "2026-12-18; the density and the coefficient of thermal expansion are AISC Manual values that were not read.",
 )
 EN = Source(
     title="EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings",
     publisher="CEN",
     license_status="method_cited",
     section="3.2.6 (2005 edition)",
-    note="Design values of material coefficients. Written here from memory and not compared with the text.",
+    note="Design values of material coefficients. E, G, ν and α checked against the text of EN 1993-1-1:2005 (BS EN "
+    "copy with the corrigenda) on 2026-12-18; the density is not given in that clause and was not checked.",
 )
 GB = Source(
     title="GB 50017-2017, Standard for design of steel structures",
@@ -134,7 +136,8 @@ register(
         assumptions=("Structural carbon and low-alloy steel at room temperature.",),
         limitations=(
             "Not for stainless steel, cast iron or aluminium, and not for elevated temperature or fire design.",
-            "The values are written from memory of the three codes and have not been compared with their text.",
+            "The GB 50017 values, the AISC and EN densities and the US thermal expansion coefficient are written from memory and have "
+            "not been compared with a text; the other AISC and EN values were checked on 2026-12-18.",
         ),
         sources=(AISC, EN, GB),
         related=("mechanical/G-2101", "mechanical/G-2202", "mechanical/G-2302"),

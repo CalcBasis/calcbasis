@@ -13,8 +13,8 @@ EN_1993 = Source(
     section="5.2.2(5), (6) (2005 edition)",
     note="For single-storey frames designed by elastic analysis, and multi-storey frames with similar storeys, "
     "second-order sway effects may be found by multiplying the horizontal loads and other sway effects by "
-    "1/(1 − 1/α_cr), provided α_cr ≥ 3.0. Method cited; text not reproduced. Written from memory of the 2005 "
-    "edition.",
+    "1/(1 − 1/α_cr), provided α_cr ≥ 3.0. Method cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

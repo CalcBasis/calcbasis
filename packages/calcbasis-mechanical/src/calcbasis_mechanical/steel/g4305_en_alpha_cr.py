@@ -14,8 +14,8 @@ EN_1993 = Source(
     section="5.2.1 (2005 edition)",
     note="First-order analysis may be used when α_cr ≥ 10 for elastic analysis or α_cr ≥ 15 for plastic "
     "analysis. For portal frames with shallow roof slopes and beam-and-column plane frames, "
-    "α_cr = (H_Ed/V_Ed)·(h/δ_H,Ed) for each storey. Method cited; text not reproduced. Written from memory of "
-    "the 2005 edition.",
+    "α_cr = (H_Ed/V_Ed)·(h/δ_H,Ed) for each storey. Method cited; text not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 LIMITS = {"elastic": 10.0, "plastic": 15.0}

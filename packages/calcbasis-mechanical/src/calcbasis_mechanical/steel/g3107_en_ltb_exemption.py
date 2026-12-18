@@ -17,7 +17,8 @@ EN_1993 = Source(
     note="Lateral-torsional buckling effects may be ignored and only cross-section checks apply when "
     "λ̄_LT ≤ λ̄_LT,0 or M_Ed/M_cr ≤ λ̄_LT,0². λ̄_LT = √(W_y·f_y/M_cr). The recommended λ̄_LT,0 is 0.4 for rolled "
     "sections and equivalent welded sections; the national annex may set another value. Method cited; text not "
-    "reproduced. Written from memory.",
+    "reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

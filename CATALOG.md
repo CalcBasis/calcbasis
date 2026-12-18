@@ -4696,12 +4696,12 @@ When to use: Use this to pick up the modulus of elasticity, shear modulus, Poiss
 **Limitations**
 
 - Not for stainless steel, cast iron or aluminium, and not for elevated temperature or fire design.
-- The values are written from memory of the three codes and have not been compared with their text.
+- The GB 50017 values, the AISC and EN densities and the US thermal expansion coefficient are written from memory and have not been compared with a text; the other AISC and EN values were checked on 2026-12-18.
 
 **Methods and sources**
 
-- ANSI/AISC 360, Specification for Structural Steel Buildings (AISC). Status: method_cited. Modulus of elasticity and shear modulus of steel as used throughout the Specification. Values written here from memory and not compared with the current edition.
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Design values of material coefficients. Written here from memory and not compared with the text.
+- ANSI/AISC 360, Specification for Structural Steel Buildings (AISC). Status: method_cited. Modulus of elasticity and shear modulus of steel as used throughout the Specification. E = 29,000 ksi and G = 11,200 ksi checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the density and the coefficient of thermal expansion are AISC Manual values that were not read.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Design values of material coefficients. E, G, ν and α checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18; the density is not given in that clause and was not checked.
 - GB 50017-2017, Standard for design of steel structures (MOHURD). Status: method_cited. Written here from memory and not compared with the text.
 
 **Verification**: 4 cases (1 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/G-1107.yaml`](validation/mechanical/G-1107.yaml).
@@ -4710,6 +4710,7 @@ Related: `mechanical/G-2101`, `mechanical/G-2202`, `mechanical/G-2302`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · E, G and Poisson's ratio of the AISC row were checked against the text of ANSI/AISC 360-16, and E, G, Poisson's ratio and the thermal expansion of the Eurocode row against EN 1993-1-1:2005 (BS EN copy with the corrigenda), clause 3.2.6. No difference was found. The GB 50017 row, the densities and the US thermal expansion are still to be checked. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
 ## mechanical/G-1201
@@ -6096,7 +6097,7 @@ When to use: Use this for a steel tie, hanger or brace in tension to Eurocode 3.
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Tension resistance as the smaller of the plastic resistance of the gross section A·f_y/γ_M0 and the ultimate resistance of the net section at fastener holes 0.9·A_net·f_u/γ_M2. Method cited; text not reproduced. Written from memory of the 2005 edition.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Tension resistance as the smaller of the plastic resistance of the gross section A·f_y/γ_M0 and the ultimate resistance of the net section at fastener holes 0.9·A_net·f_u/γ_M2. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 4 cases (1 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/G-2002.yaml`](validation/mechanical/G-2002.yaml).
 
@@ -6104,6 +6105,7 @@ Related: `mechanical/G-2003`, `mechanical/G-2201`, `mechanical/G-2202`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-17 · 1.0.0 · added · First release. ([#196](https://github.com/CalcBasis/calcbasis/pull/196))
 
 ## mechanical/G-2003
@@ -6662,7 +6664,7 @@ When to use: Use this for the squash load of a steel cross-section to Eurocode 3
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. N_c,Rd = A·f_y/γ_M0 for class 1, 2 and 3 cross-sections and A_eff·f_y/γ_M0 for class 4. Method cited; text not reproduced. Written from memory of the 2005 edition.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. N_c,Rd = A·f_y/γ_M0 for class 1, 2 and 3 cross-sections and A_eff·f_y/γ_M0 for class 4. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 4 cases (1 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/G-2201.yaml`](validation/mechanical/G-2201.yaml).
 
@@ -6670,6 +6672,7 @@ Related: `mechanical/G-2202`, `mechanical/G-1403`, `mechanical/G-2002`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-17 · 1.0.0 · added · First release. ([#196](https://github.com/CalcBasis/calcbasis/pull/196))
 
 ## mechanical/G-2202
@@ -6730,7 +6733,7 @@ When to use: Use this for the buckling resistance of a steel column or strut to 
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Reduction factor χ for flexural buckling from the non-dimensional slenderness and the imperfection factor of the buckling curve (a0 0.13, a 0.21, b 0.34, c 0.49, d 0.76). Method cited; text not reproduced. Written from memory of the 2005 edition; clause numbers differ in the 2022 edition.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Reduction factor χ for flexural buckling from the non-dimensional slenderness and the imperfection factor of the buckling curve (a0 0.13, a 0.21, b 0.34, c 0.49, d 0.76). Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18; clause numbers differ in the 2022 edition.
 
 **Verification**: 7 cases (1 boundary, 2 hand_calculation, 3 published, 1 reject), in [`validation/mechanical/G-2202.yaml`](validation/mechanical/G-2202.yaml).
 
@@ -6738,6 +6741,7 @@ Related: `mechanical/G-2501`, `mechanical/G-2101`, `mechanical/G-2302`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
 ## mechanical/G-2203
@@ -6790,7 +6794,7 @@ When to use: Use this before a Eurocode 3 column check to pick the buckling curv
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Selection of the buckling curve by cross-section type, axis of buckling, flange thickness and steel grade, and the imperfection factor of each curve. Method cited; the table is not reproduced. Written from memory of the 2005 edition.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Selection of the buckling curve by cross-section type, axis of buckling, flange thickness and steel grade, and the imperfection factor of each curve. Method cited; the table is not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 7 cases (1 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/G-2203.yaml`](validation/mechanical/G-2203.yaml).
 
@@ -6798,6 +6802,7 @@ Related: `mechanical/G-2202`, `mechanical/G-2201`, `mechanical/G-1403`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-17 · 1.0.0 · added · First release. ([#200](https://github.com/CalcBasis/calcbasis/pull/200))
 
 ## mechanical/G-2205
@@ -7025,7 +7030,7 @@ When to use: Use this to turn the end restraint of an isolated column into an ef
 **Methods and sources**
 
 - Euler buckling of an elastic column with ideal end conditions (Euler, 1744). Status: public_domain. P_e = π²·E·I/(K·L)². The theoretical K is the ratio of the half wavelength of the buckled shape to the column length; the 0.7 of the fixed-pinned case is the rounded root 0.6992 of tan x = x.
-- ANSI/AISC 360, Commentary to Appendix 7, table of approximate values of the effective length factor K (AISC). Status: method_cited. Recommended design values where ideal conditions are approximated (0.65, 0.80, 1.2, 1.0, 2.1, 2.0), after the Structural Stability Research Council. Recalled from memory, not compared with the text.
+- ANSI/AISC 360, Commentary to Appendix 7, table of approximate values of the effective length factor K (AISC). Status: method_cited. Recommended design values where ideal conditions are approximated (0.65, 0.80, 1.2, 1.0, 2.1, 2.0), after the Structural Stability Research Council. Checked against table C-A-7.1 of ANSI/AISC 360-16 on 2026-12-18.
 
 **Verification**: 4 cases (1 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/G-2501.yaml`](validation/mechanical/G-2501.yaml).
 
@@ -7033,6 +7038,7 @@ Related: `mechanical/G-2101`, `mechanical/G-2202`, `mechanical/G-2302`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · The recommended design values of K were checked against table C-A-7.1 of the commentary to ANSI/AISC 360-16 (printing of July 7, 2016). No difference was found. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-16 · 1.0.0 · added · First release. ([#194](https://github.com/CalcBasis/calcbasis/pull/194))
 
 ## mechanical/G-2502
@@ -7904,7 +7910,7 @@ When to use: Use this for the bending resistance of a steel cross-section to Eur
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. M_c,Rd = W_pl·f_y/γ_M0 for class 1 and 2 cross-sections, W_el,min·f_y/γ_M0 for class 3 and W_eff,min·f_y/γ_M0 for class 4. Method cited; text not reproduced. Written from memory of the 2005 edition.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. M_c,Rd = W_pl·f_y/γ_M0 for class 1 and 2 cross-sections, W_el,min·f_y/γ_M0 for class 3 and W_eff,min·f_y/γ_M0 for class 4. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 6 cases (1 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/G-3101.yaml`](validation/mechanical/G-3101.yaml).
 
@@ -7912,6 +7918,7 @@ Related: `mechanical/G-3104`, `mechanical/G-3105`, `mechanical/G-1403`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-17 · 1.0.0 · added · First release. ([#200](https://github.com/CalcBasis/calcbasis/pull/200))
 
 ## mechanical/G-3102
@@ -7957,7 +7964,7 @@ When to use: Use this to decide whether bolt holes in the tension flange of a be
 
 **Methods and sources**
 
-- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. Fastener holes in the tension flange may be ignored in the bending resistance when A_f,net·0.9·f_u/γ_M2 ≥ A_f·f_y/γ_M0. Method cited; text not reproduced. Written from memory.
+- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. Fastener holes in the tension flange may be ignored in the bending resistance when A_f,net·0.9·f_u/γ_M2 ≥ A_f·f_y/γ_M0. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-3102.yaml`](validation/mechanical/G-3102.yaml).
 
@@ -7965,6 +7972,7 @@ Related: `mechanical/G-3101`, `mechanical/G-2002`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
 
 ## mechanical/G-3103
@@ -8017,7 +8025,7 @@ When to use: Use this when a Eurocode 3 beam section carries a large shear toget
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. When V_Ed exceeds half of V_pl,Rd the yield strength of the shear area is reduced by (1 − ρ), ρ = (2·V_Ed/V_pl,Rd − 1)²; for I sections with equal flanges bent about the major axis M_y,V,Rd = (W_pl,y − ρ·A_w²/(4·t_w))·f_y/γ_M0, not more than M_y,c,Rd, with A_w = h_w·t_w. Method cited; text not reproduced. Written from memory of the 2005 edition.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. When V_Ed exceeds half of V_pl,Rd the yield strength of the shear area is reduced by (1 − ρ), ρ = (2·V_Ed/V_pl,Rd − 1)²; for I sections with equal flanges bent about the major axis M_y,V,Rd = (W_pl,y − ρ·A_w²/(4·t_w))·f_y/γ_M0, not more than M_y,c,Rd, with A_w = h_w·t_w. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 4 cases (1 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/G-3103.yaml`](validation/mechanical/G-3103.yaml).
 
@@ -8025,6 +8033,7 @@ Related: `mechanical/G-3406`, `mechanical/G-3101`, `mechanical/G-3104`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-3104
@@ -8077,7 +8086,7 @@ When to use: Use this for the lateral-torsional buckling resistance of a steel b
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. M_b,Rd = χ_LT·W_y·f_y/γ_M1 with χ_LT from the slenderness λ̄_LT = √(W_y·f_y/M_cr) and the imperfection factor of the lateral-torsional buckling curve (a 0.21, b 0.34, c 0.49, d 0.76). Method cited; text not reproduced. Written from memory of the 2005 edition; the 2022 edition uses a different formulation.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. M_b,Rd = χ_LT·W_y·f_y/γ_M1 with χ_LT from the slenderness λ̄_LT = √(W_y·f_y/M_cr) and the imperfection factor of the lateral-torsional buckling curve (a 0.21, b 0.34, c 0.49, d 0.76). Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18; the 2022 edition uses a different formulation.
 
 **Verification**: 4 cases (1 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/G-3104.yaml`](validation/mechanical/G-3104.yaml).
 
@@ -8085,6 +8094,7 @@ Related: `mechanical/G-3105`, `mechanical/G-3101`, `mechanical/G-1403`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-17 · 1.0.0 · added · First release. ([#200](https://github.com/CalcBasis/calcbasis/pull/200))
 
 ## mechanical/G-3105
@@ -8143,7 +8153,7 @@ When to use: Use this for the lateral-torsional buckling resistance of a rolled 
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. χ_LT for rolled sections and equivalent welded sections with the plateau λ̄_LT,0 (at most 0.4) and the factor β (at least 0.75), the limits χ_LT ≤ 1 and χ_LT ≤ 1/λ̄_LT², and the modification by the factor f for the moment distribution between restraints. Method cited; text not reproduced. Written from memory of the 2005 edition.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. χ_LT for rolled sections and equivalent welded sections with the plateau λ̄_LT,0 (at most 0.4) and the factor β (at least 0.75), the limits χ_LT ≤ 1 and χ_LT ≤ 1/λ̄_LT², and the modification by the factor f for the moment distribution between restraints. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-3105.yaml`](validation/mechanical/G-3105.yaml).
 
@@ -8151,6 +8161,7 @@ Related: `mechanical/G-3104`, `mechanical/G-3101`, `mechanical/G-1403`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-17 · 1.0.0 · added · First release. ([#200](https://github.com/CalcBasis/calcbasis/pull/200))
 
 ## mechanical/G-3107
@@ -8199,7 +8210,7 @@ When to use: Use this before a lateral-torsional buckling check to Eurocode 3, t
 
 **Methods and sources**
 
-- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. Lateral-torsional buckling effects may be ignored and only cross-section checks apply when λ̄_LT ≤ λ̄_LT,0 or M_Ed/M_cr ≤ λ̄_LT,0². λ̄_LT = √(W_y·f_y/M_cr). The recommended λ̄_LT,0 is 0.4 for rolled sections and equivalent welded sections; the national annex may set another value. Method cited; text not reproduced. Written from memory.
+- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. Lateral-torsional buckling effects may be ignored and only cross-section checks apply when λ̄_LT ≤ λ̄_LT,0 or M_Ed/M_cr ≤ λ̄_LT,0². λ̄_LT = √(W_y·f_y/M_cr). The recommended λ̄_LT,0 is 0.4 for rolled sections and equivalent welded sections; the national annex may set another value. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-3107.yaml`](validation/mechanical/G-3107.yaml).
 
@@ -8207,6 +8218,7 @@ Related: `mechanical/G-3301`, `mechanical/G-3104`, `mechanical/G-3105`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#274](https://github.com/CalcBasis/calcbasis/pull/274))
 
 ## mechanical/G-3109
@@ -8258,7 +8270,7 @@ When to use: Use this for the cross-section check of a class 1 or 2 section bent
 
 **Methods and sources**
 
-- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. For class 1 and 2 sections in biaxial bending: [M_y,Ed/M_N,y,Rd]^α + [M_z,Ed/M_N,z,Rd]^β ≤ 1. I and H sections: α = 2, β = 5·n but β ≥ 1. Circular hollow sections: α = β = 2. Rectangular hollow sections: α = β = 1.66/(1 − 1.13·n²) but ≤ 6. n = N_Ed/N_pl,Rd. Method cited; text not reproduced. Written from memory.
+- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. For class 1 and 2 sections in biaxial bending: [M_y,Ed/M_N,y,Rd]^α + [M_z,Ed/M_N,z,Rd]^β ≤ 1. I and H sections: α = 2, β = 5·n but β ≥ 1. Circular hollow sections: α = β = 2. Rectangular hollow sections: α = β = 1.66/(1 − 1.13·n²) but ≤ 6. n = N_Ed/N_pl,Rd. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 7 cases (1 boundary, 5 hand_calculation, 1 reject), in [`validation/mechanical/G-3109.yaml`](validation/mechanical/G-3109.yaml).
 
@@ -8266,6 +8278,7 @@ Related: `mechanical/G-4101`, `mechanical/G-4102`, `mechanical/G-4104`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#272](https://github.com/CalcBasis/calcbasis/pull/272))
 
 ## mechanical/G-3201
@@ -9140,7 +9153,7 @@ When to use: Use this for the shear resistance of a steel section to Eurocode 3.
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. V_pl,Rd = A_v·(f_y/√3)/γ_M0 with the shear area A_v of the section; for rolled I and H sections loaded parallel to the web A_v = A − 2·b·t_f + (t_w + 2·r)·t_f, not less than η·h_w·t_w. Method cited; text not reproduced. Written from memory of the 2005 edition.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. V_pl,Rd = A_v·(f_y/√3)/γ_M0 with the shear area A_v of the section; for rolled I and H sections loaded parallel to the web A_v = A − 2·b·t_f + (t_w + 2·r)·t_f, not less than η·h_w·t_w. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 5 cases (1 boundary, 2 hand_calculation, 1 published, 1 reject), in [`validation/mechanical/G-3406.yaml`](validation/mechanical/G-3406.yaml).
 
@@ -9148,6 +9161,7 @@ Related: `mechanical/G-3103`, `mechanical/G-3101`, `mechanical/G-3401`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-3407
@@ -9195,7 +9209,7 @@ When to use: Use this for an elastic shear check at one point of a cross-section
 
 **Methods and sources**
 
-- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. Elastic verification at a point of the cross-section: τ_Ed/(f_y/(√3·γ_M0)) ≤ 1.0 with τ_Ed = V_Ed·S/(I·t). For I- and H-sections with A_f/A_w ≥ 0.6 the web stress may be taken as V_Ed/A_w. Method cited; text not reproduced. Written from memory.
+- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. Elastic verification at a point of the cross-section: τ_Ed/(f_y/(√3·γ_M0)) ≤ 1.0 with τ_Ed = V_Ed·S/(I·t). For I- and H-sections with A_f/A_w ≥ 0.6 the web stress may be taken as V_Ed/A_w. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-3407.yaml`](validation/mechanical/G-3407.yaml).
 
@@ -9203,6 +9217,7 @@ Related: `mechanical/G-3406`, `mechanical/G-3409`, `mechanical/G-4111`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#269](https://github.com/CalcBasis/calcbasis/pull/269))
 
 ## mechanical/G-3408
@@ -9251,7 +9266,7 @@ When to use: Use this to see whether a beam web without intermediate stiffeners 
 
 **Methods and sources**
 
-- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1, with EN 1993-1-5 for η (CEN). Status: method_cited. Webs without intermediate stiffeners need a shear buckling check to EN 1993-1-5 when h_w/t_w > 72·ε/η, ε = √(235/f_y). η = 1.2 is recommended for grades up to S460 and 1.0 above; the national annex may fix another value. Method cited; text not reproduced. Written from memory.
+- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1, with EN 1993-1-5 for η (CEN). Status: method_cited. Webs without intermediate stiffeners need a shear buckling check to EN 1993-1-5 when h_w/t_w > 72·ε/η, ε = √(235/f_y). η = 1.2 is recommended for grades up to S460 and 1.0 above; the national annex may fix another value. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 - ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G2.1 (AISC). Status: method_cited. Rolled I-shapes with h/t_w ≤ 2.24·√(E/F_y): C_v1 = 1.0 with φ_v = 1.00. Other webs: C_v1 = 1.0 while h/t_w ≤ 1.10·√(k_v·E/F_y), with k_v = 5.34 for webs without transverse stiffeners. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read.
 - GB 50017-2017, Standard for design of steel structures (MOHURD). Status: method_cited. Webs with h_0/t_w > 80·ε_k, ε_k = √(235/f_y), need transverse stiffeners or a buckling check. Method cited; text not reproduced. Written from memory, not checked against the text.
 
@@ -9261,6 +9276,7 @@ Related: `mechanical/G-3401`, `mechanical/G-3406`, `mechanical/G-3202`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · The Eurocode limit 72·ε/η was checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda), clause 6.2.6(6). No difference was found. The GB 50017 limit is still to be checked. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · verification · The AISC limits were checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016), section G2.1. No difference was found. The Eurocode and GB 50017 limits are still to be checked. ([#301](https://github.com/CalcBasis/calcbasis/pull/301))
 - 2026-12-18 · 1.0.0 · added · First release. ([#269](https://github.com/CalcBasis/calcbasis/pull/269))
 
@@ -9566,7 +9582,7 @@ When to use: Use this for a member under torsion to Eurocode 3. Give the kind of
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. T_Ed/T_Rd ≤ 1.0. With shear and torsion together the plastic shear resistance is reduced to V_pl,T,Rd: for I or H sections by √(1 − τ_t,Ed/(1.25·τ_y)), for channels by that factor less τ_w,Ed/τ_y, and for hollow sections by 1 − τ_t,Ed/τ_y, where τ_y = (f_y/√3)/γ_M0. Method cited; text not reproduced. Written from memory of the 2005 edition.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. T_Ed/T_Rd ≤ 1.0. With shear and torsion together the plastic shear resistance is reduced to V_pl,T,Rd: for I or H sections by √(1 − τ_t,Ed/(1.25·τ_y)), for channels by that factor less τ_w,Ed/τ_y, and for hollow sections by 1 − τ_t,Ed/τ_y, where τ_y = (f_y/√3)/γ_M0. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 8 cases (1 boundary, 5 hand_calculation, 2 reject), in [`validation/mechanical/G-3504.yaml`](validation/mechanical/G-3504.yaml).
 
@@ -9574,6 +9590,7 @@ Related: `mechanical/G-3406`, `mechanical/G-3509`, `mechanical/G-3507`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#274](https://github.com/CalcBasis/calcbasis/pull/274))
 
 ## mechanical/G-3506
@@ -10305,11 +10322,10 @@ When to use: Use this when the beam end connections are neither pinned nor rigid
 
 - Real connections are non-linear: use the secant stiffness at the expected moment, and check the end moment against the moment resistance of the connection.
 - Unequal end stiffnesses, flexible columns and other load patterns are not covered.
-- The joint classification limits in the source note are quoted from memory.
 
 **Methods and sources**
 
-- Beam with elastic rotational end restraints by the beam-line method (structural analysis texts; Batho & Rowan beam-line concept; Chen & Lui, Stability Design of Steel Frames). Status: public_domain. With equal springs S at both ends, the end moment is the fixed-end moment times λ/(1 + λ), λ = S·L/(2·E·I). EN 1993-1-8 5.2.2 classifies a joint as rigid when S ≥ k_b·E·I/L (k_b = 8 in braced frames, 25 otherwise) and as nominally pinned when S ≤ 0.5·E·I/L; these limits are quoted from memory and were not re-read against the standard.
+- Beam with elastic rotational end restraints by the beam-line method (structural analysis texts; Batho & Rowan beam-line concept; Chen & Lui, Stability Design of Steel Frames). Status: public_domain. With equal springs S at both ends, the end moment is the fixed-end moment times λ/(1 + λ), λ = S·L/(2·E·I). EN 1993-1-8 figure 5.4 classifies a joint as rigid when S ≥ k_b·E·I/L (k_b = 8 where the bracing reduces the horizontal displacement by at least 80 %, 25 for other frames with K_b/K_c ≥ 0.1) and as nominally pinned when S ≤ 0.5·E·I/L; these limits were checked against the text of EN 1993-1-8:2005 (BS EN copy) on 2026-12-18.
 
 **Verification**: 7 cases (2 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/G-3609.yaml`](validation/mechanical/G-3609.yaml).
 
@@ -10317,6 +10333,7 @@ Related: `mechanical/G-3601`, `mechanical/G-3603`, `mechanical/G-3608`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · The joint classification limits quoted in the source note were checked against figure 5.4 of EN 1993-1-8:2005. No difference was found; the note now states the conditions attached to k_b = 8 and k_b = 25. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#285](https://github.com/CalcBasis/calcbasis/pull/285))
 
 ## mechanical/G-3610
@@ -10635,7 +10652,7 @@ When to use: Use this for the cross-section check of a class 1 or 2 I, H or rect
 
 **Methods and sources**
 
-- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. Reduced plastic moment resistances M_N,y,Rd and M_N,z,Rd of class 1 and 2 doubly symmetric I and H sections and rectangular hollow sections under axial force, and the biaxial bending criterion (M_y,Ed/M_N,y,Rd)^α + (M_z,Ed/M_N,z,Rd)^β ≤ 1. Method cited; text not reproduced. Written from memory.
+- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. Reduced plastic moment resistances M_N,y,Rd and M_N,z,Rd of class 1 and 2 doubly symmetric I and H sections and rectangular hollow sections under axial force, and the biaxial bending criterion (M_y,Ed/M_N,y,Rd)^α + (M_z,Ed/M_N,z,Rd)^β ≤ 1. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-4101.yaml`](validation/mechanical/G-4101.yaml).
 
@@ -10643,6 +10660,7 @@ Related: `mechanical/G-3101`, `mechanical/G-2201`, `mechanical/G-4105`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 
 ## mechanical/G-4102
@@ -10693,7 +10711,7 @@ When to use: Use this for the cross-section check of a class 3 section under axi
 
 **Methods and sources**
 
-- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. For class 3 cross-sections without shear, the largest longitudinal stress σ_x,Ed from the axial force and the moments must not exceed f_y/γ_M0. Method cited; text not reproduced. Written from memory.
+- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. For class 3 cross-sections without shear, the largest longitudinal stress σ_x,Ed from the axial force and the moments must not exceed f_y/γ_M0. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-4102.yaml`](validation/mechanical/G-4102.yaml).
 
@@ -10701,6 +10719,7 @@ Related: `mechanical/G-4101`, `mechanical/G-4111`, `mechanical/G-4105`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#267](https://github.com/CalcBasis/calcbasis/pull/267))
 
 ## mechanical/G-4103
@@ -10761,7 +10780,7 @@ When to use: Use this for the cross-section check of an I or H section to Euroco
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. When V_Ed exceeds half of V_pl,Rd, the resistance to moment and axial force is found with the yield strength of the shear area reduced to (1 − ρ)·f_y, ρ = (2·V_Ed/V_pl,Rd − 1)². The clause does not give closed formulae; here the axial resistance is taken as (A − ρ·A_v)·f_y/γ_M0, the moment resistance of an I section as in 6.2.8, and the two are combined by the linear sum of 6.2.1(7), which is on the safe side. Method cited; text not reproduced. Written from memory of the 2005 edition.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. When V_Ed exceeds half of V_pl,Rd, the resistance to moment and axial force is found with the yield strength of the shear area reduced to (1 − ρ)·f_y, ρ = (2·V_Ed/V_pl,Rd − 1)². The clause does not give closed formulae; here the axial resistance is taken as (A − ρ·A_v)·f_y/γ_M0, the moment resistance of an I section as in 6.2.8, and the two are combined by the linear sum of 6.2.1(7), which is on the safe side. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 7 cases (2 boundary, 3 hand_calculation, 2 reject), in [`validation/mechanical/G-4103.yaml`](validation/mechanical/G-4103.yaml).
 
@@ -10769,6 +10788,7 @@ Related: `mechanical/G-3103`, `mechanical/G-4101`, `mechanical/G-4104`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#274](https://github.com/CalcBasis/calcbasis/pull/274))
 
 ## mechanical/G-4104
@@ -10816,7 +10836,7 @@ When to use: Use this for a quick, safe cross-section check under axial force an
 
 **Methods and sources**
 
-- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. As a conservative approximation for all cross-section classes: N_Ed/N_Rd + M_y,Ed/M_y,Rd + M_z,Ed/M_z,Rd ≤ 1, with the design resistances for the class of the section. Method cited; text not reproduced. Written from memory.
+- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. As a conservative approximation for all cross-section classes: N_Ed/N_Rd + M_y,Ed/M_y,Rd + M_z,Ed/M_z,Rd ≤ 1, with the design resistances for the class of the section. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-4104.yaml`](validation/mechanical/G-4104.yaml).
 
@@ -10824,6 +10844,7 @@ Related: `mechanical/G-4101`, `mechanical/G-4102`, `mechanical/G-4105`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#269](https://github.com/CalcBasis/calcbasis/pull/269))
 
 ## mechanical/G-4105
@@ -10879,7 +10900,7 @@ When to use: Use this for the buckling check of a member in compression and bend
 
 **Methods and sources**
 
-- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. Interaction formulae for uniform members in bending and axial compression, with the reduction factors χ_y, χ_z, χ_LT and the interaction factors k_yy, k_yz, k_zy, k_zz of Annex A or B. Method cited; text not reproduced. Written from memory.
+- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. Interaction formulae for uniform members in bending and axial compression, with the reduction factors χ_y, χ_z, χ_LT and the interaction factors k_yy, k_yz, k_zy, k_zz of Annex A or B. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-4105.yaml`](validation/mechanical/G-4105.yaml).
 
@@ -10887,6 +10908,7 @@ Related: `mechanical/G-4107`, `mechanical/G-4108`, `mechanical/G-2202`, `mechani
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 
 ## mechanical/G-4107
@@ -10951,7 +10973,7 @@ When to use: Use this for the interaction factors of the Eurocode 3 beam-column 
 
 **Methods and sources**
 
-- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. Interaction factors k_yy, k_yz, k_zy and k_zz of method 2 for members not susceptible (table B.1) and susceptible (table B.2) to torsional deformations, for plastic (class 1 and 2) and elastic (class 3 and 4) cross-section properties. Method cited; text not reproduced. Written from memory.
+- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. Interaction factors k_yy, k_yz, k_zy and k_zz of method 2 for members not susceptible (table B.1) and susceptible (table B.2) to torsional deformations, for plastic (class 1 and 2) and elastic (class 3 and 4) cross-section properties. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 6 cases (2 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-4107.yaml`](validation/mechanical/G-4107.yaml).
 
@@ -10959,6 +10981,7 @@ Related: `mechanical/G-4105`, `mechanical/G-4108`, `mechanical/G-2202`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 
 ## mechanical/G-4108
@@ -11011,7 +11034,7 @@ When to use: Use this for the equivalent uniform moment factor C_m of Eurocode 3
 
 **Methods and sources**
 
-- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. Equivalent uniform moment factors C_my, C_mz and C_mLT for a linear moment diagram (0.6 + 0.4·ψ ≥ 0.4) and for end moments combined with uniform or concentrated transverse load, from the ratios α_s = M_s/M_h or α_h = M_h/M_s; 0.9 for members buckling in a sway mode. Method cited; text not reproduced. Written from memory.
+- EN 1993-1-1:2005, Eurocode 3: Design of steel structures, Part 1-1: General rules and rules for buildings (CEN). Status: method_cited. Equivalent uniform moment factors C_my, C_mz and C_mLT for a linear moment diagram (0.6 + 0.4·ψ ≥ 0.4) and for end moments combined with uniform or concentrated transverse load, from the ratios α_s = M_s/M_h or α_h = M_h/M_s; 0.9 for members buckling in a sway mode. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 8 cases (1 boundary, 6 hand_calculation, 1 reject), in [`validation/mechanical/G-4108.yaml`](validation/mechanical/G-4108.yaml).
 
@@ -11019,6 +11042,7 @@ Related: `mechanical/G-4107`, `mechanical/G-4105`, `mechanical/G-4204`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#265](https://github.com/CalcBasis/calcbasis/pull/265))
 
 ## mechanical/G-4111
@@ -11064,7 +11088,7 @@ When to use: Use this for an elastic stress check at one point of a steel sectio
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Elastic verification at the critical point of the cross-section: (σ_x/f_yd)² + (σ_z/f_yd)² − (σ_x/f_yd)·(σ_z/f_yd) + 3·(τ/f_yd)² ≤ 1 with f_yd = f_y/γ_M0. Method cited; text not reproduced. Written from memory of the 2005 edition.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Elastic verification at the critical point of the cross-section: (σ_x/f_yd)² + (σ_z/f_yd)² − (σ_x/f_yd)·(σ_z/f_yd) + 3·(τ/f_yd)² ≤ 1 with f_yd = f_y/γ_M0. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-4111.yaml`](validation/mechanical/G-4111.yaml).
 
@@ -11072,6 +11096,7 @@ Related: `mechanical/G-3406`, `mechanical/G-3101`, `mechanical/G-3203`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-17 · 1.0.0 · added · First release. ([#213](https://github.com/CalcBasis/calcbasis/pull/213))
 
 ## mechanical/G-4201
@@ -11598,7 +11623,7 @@ When to use: Use this to decide whether a frame to Eurocode 3 needs second-order
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. First-order analysis may be used when α_cr ≥ 10 for elastic analysis or α_cr ≥ 15 for plastic analysis. For portal frames with shallow roof slopes and beam-and-column plane frames, α_cr = (H_Ed/V_Ed)·(h/δ_H,Ed) for each storey. Method cited; text not reproduced. Written from memory of the 2005 edition.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. First-order analysis may be used when α_cr ≥ 10 for elastic analysis or α_cr ≥ 15 for plastic analysis. For portal frames with shallow roof slopes and beam-and-column plane frames, α_cr = (H_Ed/V_Ed)·(h/δ_H,Ed) for each storey. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-4305.yaml`](validation/mechanical/G-4305.yaml).
 
@@ -11606,6 +11631,7 @@ Related: `mechanical/G-4306`, `mechanical/G-4307`, `mechanical/G-4302`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
 
 ## mechanical/G-4306
@@ -11648,7 +11674,7 @@ When to use: Use this to include second-order sway effects in a first-order elas
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. For single-storey frames designed by elastic analysis, and multi-storey frames with similar storeys, second-order sway effects may be found by multiplying the horizontal loads and other sway effects by 1/(1 − 1/α_cr), provided α_cr ≥ 3.0. Method cited; text not reproduced. Written from memory of the 2005 edition.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. For single-storey frames designed by elastic analysis, and multi-storey frames with similar storeys, second-order sway effects may be found by multiplying the horizontal loads and other sway effects by 1/(1 − 1/α_cr), provided α_cr ≥ 3.0. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-4306.yaml`](validation/mechanical/G-4306.yaml).
 
@@ -11656,6 +11682,7 @@ Related: `mechanical/G-4305`, `mechanical/G-4307`, `mechanical/G-4302`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
 
 ## mechanical/G-4307
@@ -11706,7 +11733,7 @@ When to use: Use this for the global imperfection of a frame to Eurocode 3. Give
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. φ = φ_0·α_h·α_m with φ_0 = 1/200, α_h = 2/√h limited to 2/3 ≤ α_h ≤ 1.0 (h in metres) and α_m = √(0.5·(1 + 1/m)). The imperfection may be replaced by equivalent horizontal forces φ·N_Ed. For building frames it may be disregarded where H_Ed ≥ 0.15·V_Ed. Method cited; text not reproduced. Written from memory of the 2005 edition.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. φ = φ_0·α_h·α_m with φ_0 = 1/200, α_h = 2/√h limited to 2/3 ≤ α_h ≤ 1.0 (h in metres) and α_m = √(0.5·(1 + 1/m)). The imperfection may be replaced by equivalent horizontal forces φ·N_Ed. For building frames it may be disregarded where H_Ed ≥ 0.15·V_Ed. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-4307.yaml`](validation/mechanical/G-4307.yaml).
 
@@ -11714,6 +11741,7 @@ Related: `mechanical/G-4308`, `mechanical/G-4305`, `mechanical/G-4303`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
 
 ## mechanical/G-4308
@@ -11761,7 +11789,7 @@ When to use: Use this when a member's own bow has to be put into a second-order 
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Design values of the initial local bow imperfection e_0/L by buckling curve, for elastic and plastic analysis: a0 1/350 and 1/300, a 1/300 and 1/250, b 1/250 and 1/200, c 1/200 and 1/150, d 1/150 and 1/100. The bow may be replaced by a uniform load 8·N_Ed·e_0/L² with end forces 4·N_Ed·e_0/L. Five pairs of values cited; written from memory of the 2005 edition.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Design values of the initial local bow imperfection e_0/L by buckling curve, for elastic and plastic analysis: a0 1/350 and 1/300, a 1/300 and 1/250, b 1/250 and 1/200, c 1/200 and 1/150, d 1/150 and 1/100. The bow may be replaced by a uniform load 8·N_Ed·e_0/L² with end forces 4·N_Ed·e_0/L. Five pairs of values cited; checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 6 cases (1 boundary, 4 hand_calculation, 1 reject), in [`validation/mechanical/G-4308.yaml`](validation/mechanical/G-4308.yaml).
 
@@ -11769,6 +11797,7 @@ Related: `mechanical/G-4307`, `mechanical/G-2203`, `mechanical/G-4405`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
 
 ## mechanical/G-4312
@@ -12062,7 +12091,7 @@ When to use: Use this for the load that roof or wall bracing has to carry for ke
 
 **Methods and sources**
 
-- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Members restrained by a bracing system are given an initial bow e_0 = α_m·L/500 with α_m = √(0.5·(1 + 1/m)). The bow may be replaced by the equivalent stabilizing load q_d = ΣN_Ed·8·(e_0 + δ_q)/L², where δ_q is the in-plane deflection of the bracing system under q_d and external loads (zero if second-order theory is used). For a beam N_Ed = M_Ed/h. Method cited; text not reproduced. Written from memory of the 2005 edition.
+- EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings (CEN). Status: method_cited. Members restrained by a bracing system are given an initial bow e_0 = α_m·L/500 with α_m = √(0.5·(1 + 1/m)). The bow may be replaced by the equivalent stabilizing load q_d = ΣN_Ed·8·(e_0 + δ_q)/L², where δ_q is the in-plane deflection of the bracing system under q_d and external loads (zero if second-order theory is used). For a beam N_Ed = M_Ed/h. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/G-4405.yaml`](validation/mechanical/G-4405.yaml).
 
@@ -12070,6 +12099,7 @@ Related: `mechanical/G-4308`, `mechanical/G-4401`, `mechanical/G-4402`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · Equations and coefficients checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda). No difference was found; the source note no longer says that the method was written from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#276](https://github.com/CalcBasis/calcbasis/pull/276))
 
 ## mechanical/G-4410
@@ -12311,7 +12341,7 @@ When to use: Use this to find when a flange, web or stiffened panel buckles elas
 **Methods and sources**
 
 - Elastic buckling of flat rectangular plates (Timoshenko & Gere, Theory of Elastic Stability; Gerard & Becker, Handbook of Structural Stability Part I, NACA TN 3781, 1957). Status: public_domain. σ_cr = k·π²·E/(12·(1 − ν²))·(t/b)². For a plate simply supported on all four edges under uniform compression k = (m·b/a + a/(m·b))². Long-plate coefficients for other edge conditions: 6.97 both edges clamped, 5.42 one clamped and one simply supported, 0.425 one simply supported and one free, 1.277 one clamped and one free.
-- EN 1993-1-5:2006 Table 4.1, buckling factor of internal compression elements under a stress gradient (CEN). Status: cited_only. The expressions for k_σ as a function of the stress ratio ψ are quoted from memory and have not been checked against the text of the standard. Their end values, 4.0 for uniform compression and 23.9 for pure bending, agree with plate theory.
+- EN 1993-1-5:2006 Table 4.1, buckling factor of internal compression elements under a stress gradient (CEN). Status: cited_only. The expressions for k_σ as a function of the stress ratio ψ, valid for 1 ≥ ψ ≥ −3. Checked against the text of EN 1993-1-5:2006 (BS EN copy with the corrigendum) on 2026-12-18. Their end values, 4.0 for uniform compression and 23.9 for pure bending, agree with plate theory.
 
 **Verification**: 10 cases (2 boundary, 3 hand_calculation, 2 published, 3 reject), in [`validation/mechanical/G-5001.yaml`](validation/mechanical/G-5001.yaml).
 
@@ -12319,6 +12349,7 @@ Related: `mechanical/G-5002`, `mechanical/G-5003`, `mechanical/G-3408`
 
 **History**
 
+- 2026-12-18 · 1.0.0 · verification · The buckling factor k_σ for a stress gradient was checked against table 4.1 of EN 1993-1-5:2006 (BS EN copy with the corrigendum). No difference was found; the source note no longer says that the expressions were quoted from memory. ([#302](https://github.com/CalcBasis/calcbasis/pull/302))
 - 2026-12-18 · 1.0.0 · added · First release. ([#294](https://github.com/CalcBasis/calcbasis/pull/294))
 
 ## mechanical/G-5002

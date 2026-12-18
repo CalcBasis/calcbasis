@@ -25,8 +25,8 @@ EN_1993 = Source(
     license_status="method_cited",
     section="6.3.1.2, tables 6.1 and 6.2 (2005 edition)",
     note="Selection of the buckling curve by cross-section type, axis of buckling, flange thickness and steel "
-    "grade, and the imperfection factor of each curve. Method cited; the table is not reproduced. Written "
-    "from memory of the 2005 edition.",
+    "grade, and the imperfection factor of each curve. Method cited; the table is not reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

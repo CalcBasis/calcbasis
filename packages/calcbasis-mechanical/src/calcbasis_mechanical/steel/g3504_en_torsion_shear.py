@@ -19,7 +19,7 @@ EN_1993 = Source(
     note="T_Ed/T_Rd ≤ 1.0. With shear and torsion together the plastic shear resistance is reduced to "
     "V_pl,T,Rd: for I or H sections by √(1 − τ_t,Ed/(1.25·τ_y)), for channels by that factor less τ_w,Ed/τ_y, "
     "and for hollow sections by 1 − τ_t,Ed/τ_y, where τ_y = (f_y/√3)/γ_M0. Method cited; text not reproduced. "
-    "Written from memory of the 2005 edition.",
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 

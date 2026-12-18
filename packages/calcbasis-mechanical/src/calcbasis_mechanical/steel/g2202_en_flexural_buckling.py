@@ -16,7 +16,8 @@ EN_1993 = Source(
     section="6.3.1 (2005 edition)",
     note="Reduction factor χ for flexural buckling from the non-dimensional slenderness and the imperfection "
     "factor of the buckling curve (a0 0.13, a 0.21, b 0.34, c 0.49, d 0.76). Method cited; text not "
-    "reproduced. Written from memory of the 2005 edition; clause numbers differ in the 2022 edition.",
+    "reproduced. "
+    "Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18; clause numbers differ in the 2022 edition.",
 )
 
 

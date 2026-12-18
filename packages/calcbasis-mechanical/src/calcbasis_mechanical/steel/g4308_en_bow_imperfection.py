@@ -15,7 +15,8 @@ EN_1993 = Source(
     note="Design values of the initial local bow imperfection e_0/L by buckling curve, for elastic and plastic "
     "analysis: a0 1/350 and 1/300, a 1/300 and 1/250, b 1/250 and 1/200, c 1/200 and 1/150, d 1/150 and 1/100. "
     "The bow may be replaced by a uniform load 8·N_Ed·e_0/L² with end forces 4·N_Ed·e_0/L. Five pairs of "
-    "values cited; written from memory of the 2005 edition.",
+    "values cited; "
+    "checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18.",
 )
 
 BOW = {
