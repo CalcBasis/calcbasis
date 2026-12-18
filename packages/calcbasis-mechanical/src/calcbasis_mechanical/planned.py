@@ -759,6 +759,18 @@ _PLANNED = (
         keywords=('half-pipe jacket', 'half pipe coil', 'limpet coil', 'jacket maximum pressure', 'GB/T 150.3 annex G', '半管夹套', '半圆管夹套', '半管夹套最大允许压力', '外盘管', '夹套容器'),
         related=('mechanical/V-2508',),
     ),
+    PlannedCalculation(
+        id='mechanical/V-2606',
+        name='Flat steel ribbon wound cylinder: thickness, layers and winding (GB/T 150.3 annex B)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Thickness of a flat steel ribbon wound high-pressure cylinder, the split between inner shell and ribbon layers, the number of layers, the mean winding angle and lead, and the number of ribbons and the gap between them in each layer, to GB/T 150.3-2024 annex B.'
+        ),
+        methods=('GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex B (flat steel ribbon wound cylinders)',),
+        keywords=('ribbon wound vessel', 'flat steel ribbon wound cylinder', 'cross-helically wound', 'winding angle', 'winding lead', 'GB/T 150.3 annex B', '钢带错绕筒体', '扁平钢带', '钢带缠绕倾角', '绕带容器', '钢带层数'),
+        related=('mechanical/V-2601',),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
