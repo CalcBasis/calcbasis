@@ -158,6 +158,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/V-8105` 1.0.0 · added · First release.
 - `mechanical/V-8105` 1.1.0 · change · Adds connection types e and f of GB/T 151 figure 8-3, where the tubesheet extension is a bolted flange: flange moments as inputs, the reduction factors of figure 8-10 computed, combined tubesheet stresses and the stress of the extension. Results for types a to d are unchanged. Reason: Clause 8.4.4.5 of the standard covers these two connection types. Effect on results: None for existing calls.
 - `mechanical/V-8105-floating` 1.0.0 · added · First release.
+- `mechanical/V-8106` 1.0.0 · added · First release.
 - `mechanical/V-8113` 1.0.0 · added · First release.
 - `mechanical/V-9604` 1.0.0 · added · First release. ([#264](https://github.com/CalcBasis/calcbasis/pull/264))
 

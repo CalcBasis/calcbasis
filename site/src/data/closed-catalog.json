@@ -25954,7 +25954,7 @@
           "description": "Types e and f: stress of the tubesheet extension over 1.5·[σ]_f^t.",
           "unit": "1",
           "symbol": "η_f",
-          "symbol_latex": "η_{f}"
+          "symbol_latex": "\\eta_f"
         },
         {
           "name": "tubesheet_stress",
@@ -26907,7 +26907,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8105-floating-gb-floating-head-tubesheet",
       "guidance": "Use this to check the stationary tubesheet of a floating-head or stuffing-box heat exchanger to GB/T 151: it gives the radial bending stress at the thickness you enter, the thickness that just meets the limit, the tube axial stress for each pressure case against the tensile and buckling limits, and the tube-joint load. The coefficients the standard gives as charts are computed. It is part of the hosted service.",
-      "updated": "2026-12-18T18:26:08+00:00",
+      "updated": "2026-12-18T18:28:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -27091,6 +27091,1260 @@
                 "value": 0.26387578,
                 "unit": "1",
                 "rel_tol": 2e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-8106",
+      "name": "Fixed tubesheet heat exchanger (GB/T 151)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Tubesheet bending and shear stress, shell axial stress, tube axial stress against tensile and buckling limits, tube-joint load and, for a tubesheet extended as a flange, the flange stress of a fixed tubesheet heat exchanger for the load cases of GB/T 151-2026 clause 8.4.6, with pressure and differential thermal expansion and an optional expansion joint; the coefficients of the standard's charts are computed from the plate-on-tube-bundle model.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "connection",
+          "description": "How the tubesheet is held (figure 8-3): integral_both (type b, welded to shell and channel, no flange) or integral_shell_flanged (type e, welded to the shell, its extension bolted as a flange to the channel flange). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "integral_both",
+            "integral_shell_flanged"
+          ]
+        },
+        {
+          "name": "shell_design_pressure",
+          "description": "Shell-side design pressure; negative for vacuum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_s",
+          "unit": "MPa",
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "tube_design_pressure",
+          "description": "Tube-side design pressure; negative for vacuum.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_t",
+          "unit": "MPa",
+          "symbol_latex": "p_{t}"
+        },
+        {
+          "name": "inside_diameter",
+          "description": "Inside diameter of the shell and channel cylinders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{i}"
+        },
+        {
+          "name": "tubesheet_thickness",
+          "description": "Calculation thickness of the tubesheet (after deducting corrosion allowances and groove depths).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "tubesheet_allowable_stress",
+          "description": "Allowable stress of the tubesheet at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_r^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_r^t"
+        },
+        {
+          "name": "tubesheet_modulus",
+          "description": "Elastic modulus of the tubesheet at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{p}"
+        },
+        {
+          "name": "strength_reduction",
+          "description": "Strength reduction factor of the tubed region.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "GB/T 151 clause 8.4.6.2: generally 0.4 unless specified otherwise.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "stiffness_reduction",
+          "description": "Stiffness reduction factor of the tubed region.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.4,
+            "reason": "GB/T 151 clause 8.4.6.2: generally equal to μ.",
+            "unit": "1"
+          },
+          "symbol_latex": "η"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Thickness of the shell cylinder next to the tubesheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{s}"
+        },
+        {
+          "name": "shell_modulus",
+          "description": "Elastic modulus of the shell at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_s",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{s}"
+        },
+        {
+          "name": "shell_allowable_stress",
+          "description": "Allowable stress of the shell at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_c^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_c^t"
+        },
+        {
+          "name": "shell_joint_efficiency",
+          "description": "Joint efficiency of the circumferential welds of the shell (applied to tensile stress only). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "channel_thickness",
+          "description": "Thickness of the channel cylinder (type e with a welding-neck channel flange: mean of the hub thicknesses).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{h}"
+        },
+        {
+          "name": "channel_modulus",
+          "description": "Elastic modulus of the channel cylinder at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_h",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{h}"
+        },
+        {
+          "name": "tube_count",
+          "description": "Number of tubes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "tube_pitch",
+          "description": "Tube pitch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "tube_layout",
+          "description": "Tube pattern: triangular (also rotated triangular) or square (also rotated square). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "triangular",
+            "square"
+          ]
+        },
+        {
+          "name": "pass_lane_area",
+          "description": "Area inside the tubed region left without tube support by pass-partition lanes and tie rods (clause 8.4.8.1); 0 for a single pass without lanes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_d",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A_{d}"
+        },
+        {
+          "name": "tube_outside_diameter",
+          "description": "Tube outside diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "tube_wall",
+          "description": "Tube wall thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{t}"
+        },
+        {
+          "name": "tube_length",
+          "description": "Effective tube length between the inner faces of the two tubesheets.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "tube_modulus",
+          "description": "Elastic modulus of the tubes at their mean metal temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{t}"
+        },
+        {
+          "name": "tube_allowable_stress",
+          "description": "Allowable stress of the tubes at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "[σ]_t^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_t^t"
+        },
+        {
+          "name": "tube_yield_strength",
+          "description": "Yield strength of the tubes at design temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_eL^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "R_{eL}^t"
+        },
+        {
+          "name": "buckling_length",
+          "description": "Equivalent buckling length of the tubes from the baffle arrangement (figure 8-2 of the standard). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_cr",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{cr}"
+        },
+        {
+          "name": "tube_expansion",
+          "description": "Mean linear expansion coefficient of the tubes between assembly and their mean metal temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_t",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/K"
+          },
+          "symbol_latex": "\\alpha_{t}"
+        },
+        {
+          "name": "shell_expansion",
+          "description": "Mean linear expansion coefficient of the shell between assembly and its mean metal temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_s",
+          "unit": "1/K",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1/K"
+          },
+          "symbol_latex": "\\alpha_{s}"
+        },
+        {
+          "name": "tube_temperature",
+          "description": "Mean metal temperature of the tubes along their length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_t",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{t}"
+        },
+        {
+          "name": "shell_temperature",
+          "description": "Mean metal temperature of the shell along its length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{s}"
+        },
+        {
+          "name": "assembly_temperature",
+          "description": "Ambient temperature at fabrication. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": false,
+            "hard_max": 1500.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "t_{0}"
+        },
+        {
+          "name": "expansion_joint_stiffness",
+          "description": "Axial stiffness of the shell expansion joint; leave out for a shell without one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_ex",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "K_{ex}"
+        },
+        {
+          "name": "expansion_joint_diameter",
+          "description": "Inside diameter of the expansion joint at the crest of its convolutions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_ex",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{ex}"
+        },
+        {
+          "name": "flange_outside_diameter",
+          "description": "Type e: outside diameter of the flanges.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_{f}"
+        },
+        {
+          "name": "shell_flange_thickness",
+          "description": "Type e: thickness of the tubesheet extension that acts as the shell flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_f'",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_f'"
+        },
+        {
+          "name": "shell_flange_modulus",
+          "description": "Type e: elastic modulus of the tubesheet extension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_f'",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_f'"
+        },
+        {
+          "name": "channel_flange_thickness",
+          "description": "Type e: thickness of the channel flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_f''",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_f''"
+        },
+        {
+          "name": "channel_flange_modulus",
+          "description": "Type e: elastic modulus of the channel flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_f''",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_f''"
+        },
+        {
+          "name": "flange_moment_bolt_up",
+          "description": "Type e: basic flange moment M_m = A_m·L_G·[σ]_b of GB/T 150.3 chapter 9.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_m",
+          "unit": "N*mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*mm"
+          },
+          "symbol_latex": "M_{m}"
+        },
+        {
+          "name": "flange_moment_operating",
+          "description": "Type e: flange moment in operation under the tube-side pressure (GB/T 150.3 chapter 9).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_p",
+          "unit": "N*mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*mm"
+          },
+          "symbol_latex": "M_{p}"
+        },
+        {
+          "name": "flange_allowable_stress",
+          "description": "Type e: allowable stress of the tubesheet extension at design temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[σ]_f^t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[\\sigma]_f^t"
+        },
+        {
+          "name": "joint_length",
+          "description": "Length of the non-grooved expanded joint or the weld leg of the tube joint; leave out to skip the joint load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "allowable_joint_load",
+          "description": "Allowable tube-joint load from clause 8.4.7; leave out to report the load without a ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "[q]",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "[q]"
+        },
+        {
+          "name": "joint_type",
+          "description": "Tube joint: expanded or welded; with differential expansion a welded joint may carry three times the allowable load.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "expanded",
+            "welded"
+          ],
+          "default": {
+            "value": "expanded",
+            "reason": "The lower limit, [q] in every load case."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tubesheet_stress_ratio",
+          "description": "Radial bending stress of the tubesheet: governing value over its limit.",
+          "unit": "1",
+          "symbol": "η_r",
+          "symbol_latex": "\\eta_r"
+        },
+        {
+          "name": "tubesheet_stress",
+          "description": "Radial bending stress of the tubesheet of the governing load case.",
+          "unit": "MPa",
+          "symbol": "σ_r",
+          "symbol_latex": "\\sigma_{r}"
+        },
+        {
+          "name": "shear_stress_ratio",
+          "description": "Shear stress at the edge of the tubed region: governing value over its limit.",
+          "unit": "1",
+          "symbol": "η_τ",
+          "symbol_latex": "\\eta_{\\tau}"
+        },
+        {
+          "name": "shear_stress",
+          "description": "Shear stress at the edge of the tubed region of the governing load case.",
+          "unit": "MPa",
+          "symbol": "τ_p",
+          "symbol_latex": "\\tau_{p}"
+        },
+        {
+          "name": "shell_stress_ratio",
+          "description": "Axial stress of the shell cylinder: governing value over its limit.",
+          "unit": "1",
+          "symbol": "η_c",
+          "symbol_latex": "\\eta_c"
+        },
+        {
+          "name": "shell_stress",
+          "description": "Axial stress of the shell cylinder of the governing load case.",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_{c}"
+        },
+        {
+          "name": "tube_stress_ratio",
+          "description": "Tube axial stress (tension positive): governing value over its limit.",
+          "unit": "1",
+          "symbol": "η_t",
+          "symbol_latex": "\\eta_t"
+        },
+        {
+          "name": "tube_stress",
+          "description": "Tube axial stress (tension positive) of the governing load case.",
+          "unit": "MPa",
+          "symbol": "σ_t",
+          "symbol_latex": "\\sigma_{t}"
+        },
+        {
+          "name": "joint_load_ratio",
+          "description": "Tube-joint load: governing value over its limit.",
+          "unit": "1",
+          "symbol": "η_q",
+          "symbol_latex": "\\eta_q"
+        },
+        {
+          "name": "joint_load",
+          "description": "Tube-joint load of the governing load case.",
+          "unit": "MPa",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "flange_stress_ratio",
+          "description": "Type e: stress of the tubesheet extension: governing value over its limit.",
+          "unit": "1",
+          "symbol": "η_f",
+          "symbol_latex": "\\eta_f"
+        },
+        {
+          "name": "flange_stress",
+          "description": "Type e: stress of the tubesheet extension of the governing load case.",
+          "unit": "MPa",
+          "symbol": "σ_f'",
+          "symbol_latex": "\\sigma_f'"
+        },
+        {
+          "name": "buckling_allowable",
+          "description": "Allowable buckling stress of the tubes.",
+          "unit": "MPa",
+          "symbol": "[σ]_cr^t",
+          "symbol_latex": "[\\sigma]_{cr}^t"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "tubesheet_stress_case",
+          "description": "Radial bending stress of the tubesheet: governing load case of table 8-11 (1 to 6).",
+          "unit": "1",
+          "symbol": "n_r",
+          "symbol_latex": "n_{r}"
+        },
+        {
+          "name": "shear_stress_case",
+          "description": "Shear stress at the edge of the tubed region: governing load case of table 8-11 (1 to 6).",
+          "unit": "1",
+          "symbol": "n_τ",
+          "symbol_latex": "n_{\\tau}"
+        },
+        {
+          "name": "shell_stress_case",
+          "description": "Axial stress of the shell cylinder: governing load case of table 8-11 (1 to 6).",
+          "unit": "1",
+          "symbol": "n_c",
+          "symbol_latex": "n_{c}"
+        },
+        {
+          "name": "tube_stress_case",
+          "description": "Tube axial stress (tension positive): governing load case of table 8-11 (1 to 6).",
+          "unit": "1",
+          "symbol": "n_t",
+          "symbol_latex": "n_{t}"
+        },
+        {
+          "name": "joint_load_case",
+          "description": "Tube-joint load: governing load case of table 8-11 (1 to 6).",
+          "unit": "1",
+          "symbol": "n_q",
+          "symbol_latex": "n_{q}"
+        },
+        {
+          "name": "flange_stress_case",
+          "description": "Type e: stress of the tubesheet extension: governing load case of table 8-11 (1 to 6).",
+          "unit": "1",
+          "symbol": "n_f",
+          "symbol_latex": "n_{f}"
+        },
+        {
+          "name": "expansion_strain",
+          "description": "Differential thermal strain of tubes against shell.",
+          "unit": "1",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "tubed_diameter",
+          "description": "Equivalent diameter of the tubed region.",
+          "unit": "mm",
+          "symbol": "D_t",
+          "symbol_latex": "D_{t}"
+        },
+        {
+          "name": "tubed_ratio",
+          "description": "Tubed-region diameter over the inside diameter.",
+          "unit": "1",
+          "symbol": "ρ_t",
+          "symbol_latex": "\\rho_{t}"
+        },
+        {
+          "name": "ligament_ratio",
+          "description": "Ligament area over the shell bore area.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "area_ratio",
+          "description": "Tube metal area over the ligament area.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "bundle_modulus",
+          "description": "Tube bundle modulus.",
+          "unit": "MPa",
+          "symbol": "K_t",
+          "symbol_latex": "K_{t}"
+        },
+        {
+          "name": "stiffness_ratio",
+          "description": "Tube bundle to shell stiffness ratio (with the expansion joint, if any).",
+          "unit": "1",
+          "symbol": "Q_ex",
+          "symbol_latex": "Q_{ex}"
+        },
+        {
+          "name": "stiffening_factor",
+          "description": "Tube stiffening factor.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "rim_width",
+          "description": "Dimensionless width of the untubed rim.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "restraint_parameter",
+          "description": "Dimensionless rotational restraint of the edge.",
+          "unit": "1",
+          "symbol": "K̃_f",
+          "symbol_latex": "\\tilde{K}_f"
+        },
+        {
+          "name": "first_moment_coefficient",
+          "description": "First moment coefficient.",
+          "unit": "1",
+          "symbol": "m_1",
+          "symbol_latex": "m_{1}"
+        },
+        {
+          "name": "second_moment_coefficient",
+          "description": "Second moment coefficient.",
+          "unit": "1",
+          "symbol": "m_2",
+          "symbol_latex": "m_{2}"
+        },
+        {
+          "name": "deflection_coefficient",
+          "description": "Coefficient G_2.",
+          "unit": "1",
+          "symbol": "G_2",
+          "symbol_latex": "G_{2}"
+        },
+        {
+          "name": "rotation_coefficient",
+          "description": "Type e: coefficient G_3.",
+          "unit": "1",
+          "symbol": "G_3",
+          "symbol_latex": "G_{3}"
+        },
+        {
+          "name": "flange_reduction",
+          "description": "Type e: flange moment reduction factor.",
+          "unit": "1",
+          "symbol": "ξ",
+          "symbol_latex": "ξ"
+        },
+        {
+          "name": "flange_factor",
+          "description": "Type e: flange factor Y for (D_i + 2·b_f)/D_i.",
+          "unit": "1",
+          "symbol": "Y",
+          "symbol_latex": "Y"
+        },
+        {
+          "name": "edge_moment_coefficient",
+          "description": "Total edge moment coefficient m of the first load case evaluated.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = π·D_i²/4;   A_l = A − n·π·d²/4;   a = π·δ_t·(d − δ_t);   A_s = π·δ_s·(D_i + δ_s);   λ = A_l/A;   β = n·a/A_l;   K_t = E_t·n·a/(L·D_i);   Q = E_t·n·a/(E_s·A_s);   Q_ex = Q + E_t·n·a/(K_ex·L) with an expansion joint;   λ_ex = (D_ex/D_i)² − 1",
+          "latex": "A = \\frac{\\pi D_i^2}{4}; \\quad A_l = A - \\frac{n \\pi d^2}{4}; \\quad a = \\pi \\delta_t (d - \\delta_t); \\quad A_s = \\pi \\delta_s (D_i + \\delta_s); \\quad \\lambda = \\frac{A_l}{A}; \\quad \\beta = \\frac{n a}{A_l}; \\quad K_t = \\frac{E_t n a}{L D_i}; \\quad Q = \\frac{E_t n a}{E_s A_s}; \\quad Q_{ex} = Q + \\frac{E_t n a}{K_{ex} L}; \\quad \\lambda_{ex} = \\left(\\frac{D_{ex}}{D_i}\\right)^2 - 1"
+        },
+        {
+          "text": "Σ_s = 0.4 + 0.6·(1 + Q)/λ − λ_ex·(Q_ex − Q)/(2·λ);   Σ_t = 0.4·(1 + β) + (0.6 + Q_ex)/λ;   K = [1.32·(D_i/δ)·√(E_t·n·a/(E_p·η·L·δ))]^(1/2);   k = K·(1 − ρ_t)",
+          "latex": "\\Sigma_s = 0.4 + \\frac{0.6 (1 + Q)}{\\lambda} - \\frac{\\lambda_{ex} (Q_{ex} - Q)}{2 \\lambda}; \\quad \\Sigma_t = 0.4 (1 + \\beta) + \\frac{0.6 + Q_{ex}}{\\lambda}; \\quad K = \\left[1.32\\, \\frac{D_i}{\\delta} \\sqrt{\\frac{E_t n a}{E_p \\eta L \\delta}}\\right]^{1/2}; \\quad k = K (1 - \\rho_t)"
+        },
+        {
+          "text": "k_s = 1.82/√(D_i·δ_s);   C' = 2·(1 + k_s·δ_f')/(k_s·D_i)²;   ω' = 4.4·k_s·D_i·[1 + (1 + k_s·δ_f')²]·(δ_s/D_i)³;   K_f' = [2·E_f'·b_f/(D_i + b_f)·(2·δ_f'/D_i)³ + ω'·E_s]/12, likewise K_f'' with the channel;   K_f = K_f' + K_f'' (b) or K_f' (e);   K̃_f = π·K_f/(4·K_t)",
+          "latex": "k_s = \\frac{1.82}{\\sqrt{D_i \\delta_s}}; \\quad C' = \\frac{2 (1 + k_s \\delta_f')}{(k_s D_i)^2}; \\quad \\omega' = 4.4\\, k_s D_i \\left[1 + (1 + k_s \\delta_f')^2\\right] \\left(\\frac{\\delta_s}{D_i}\\right)^3; \\quad K_f' = \\frac{1}{12}\\left[\\frac{2 E_f' b_f}{D_i + b_f} \\left(\\frac{2 \\delta_f'}{D_i}\\right)^3 + \\omega' E_s\\right]; \\quad K_f = K_f' + K_f'' \\text{ (b) or } K_f' \\text{ (e)}; \\quad \\tilde{K}_f = \\frac{\\pi K_f}{4 K_t}"
+        },
+        {
+          "text": "m_1, G_2 = f(K, K̃_f);   m_2, G_3 = f(K, Q_ex);   ψ = m_1/(K·K̃_f);   type e: M_1 = m_1/[2·K·(Q_ex + G_2)], ξ = K̃_f/(K̃_f + G_3), ΔM̃ = 1/(ξ + K_f'/K_f''), ΔM̃_f = K_f'/K_f''·ΔM̃",
+          "latex": "m_1,\\ G_2 = f(K, \\tilde{K}_f); \\quad m_2,\\ G_3 = f(K, Q_{ex}); \\quad \\psi = \\frac{m_1}{K \\tilde{K}_f}; \\quad M_1 = \\frac{m_1}{2 K (Q_{ex} + G_2)}; \\quad \\xi = \\frac{\\tilde{K}_f}{\\tilde{K}_f + G_3}; \\quad \\Delta\\tilde{M} = \\frac{1}{\\xi + K_f'/K_f''}; \\quad \\Delta\\tilde{M}_f = \\frac{K_f'}{K_f''} \\Delta\\tilde{M}"
+        },
+        {
+          "text": "Each load case (p_s, p_t, γ):   γ = α_t·(t_t − t_0) − α_s·(t_s − t_0);   P_c = p_s − p_t·(1 + β);   P_a = Σ_s·p_s − Σ_t·p_t + β·γ·E_t;   type b: M̃ = [C'·(p_s − 0.15·p_t) − 0.85·C''·p_t]/(λ·P_a);   type e: M̃ = 4·M_m/(λ·π·D_i³·P_a) + ΔM̃·M_1 (shell side) or 4·M_p/(λ·π·D_i³·P_a) (tube side)",
+          "latex": "\\gamma = \\alpha_t (t_t - t_0) - \\alpha_s (t_s - t_0); \\quad P_c = p_s - p_t (1 + \\beta); \\quad P_a = \\Sigma_s p_s - \\Sigma_t p_t + \\beta \\gamma E_t; \\quad \\tilde{M} = \\frac{C' (p_s - 0.15 p_t) - 0.85\\, C'' p_t}{\\lambda P_a} \\text{ (b)}; \\quad \\tilde{M} = \\frac{4 M_m}{\\lambda \\pi D_i^3 P_a} + \\Delta\\tilde{M} M_1 \\text{ or } \\frac{4 M_p}{\\lambda \\pi D_i^3 P_a} \\text{ (e)}"
+        },
+        {
+          "text": "υ = ψ·M̃;   m = (m_1 + υ·m_2)/(1 + υ);   f_r from f_ri(m, K) inside the tubed region and f_rb = ξ_b·m at its edge;   G_1 = 3·f_r/K",
+          "latex": "\\upsilon = \\psi \\tilde{M}; \\quad m = \\frac{m_1 + \\upsilon m_2}{1 + \\upsilon}; \\quad f_r = f_{ri}(m, K) \\text{ or } f_{rb} = \\xi_b m; \\quad G_1 = \\frac{3 f_r}{K}"
+        },
+        {
+          "text": "σ_r = (1 + υ)·G_1/[4·(Q_ex + G_2)]·P_a·λ/μ·(D_i/δ)²;   τ_p = (1 + υ)/[4·(Q_ex + G_2)]·λ·P_a/μ·(D_t/δ);   σ_c = A/A_s·[p_t + λ·(1 + υ)/(Q_ex + G_2)·P_a];   σ_t = [P_c − (G_2 − υ·Q_ex)/(Q_ex + G_2)·P_a]/β;   q = σ_t·a/(π·d·l)",
+          "latex": "\\sigma_r = \\frac{(1 + \\upsilon) G_1}{4 (Q_{ex} + G_2)} P_a \\frac{\\lambda}{\\mu} \\left(\\frac{D_i}{\\delta}\\right)^2; \\quad \\tau_p = \\frac{1 + \\upsilon}{4 (Q_{ex} + G_2)} \\frac{\\lambda P_a}{\\mu} \\frac{D_t}{\\delta}; \\quad \\sigma_c = \\frac{A}{A_s}\\left[p_t + \\frac{\\lambda (1 + \\upsilon)}{Q_{ex} + G_2} P_a\\right]; \\quad \\sigma_t = \\frac{1}{\\beta}\\left[P_c - \\frac{G_2 - \\upsilon Q_{ex}}{Q_{ex} + G_2} P_a\\right]; \\quad q = \\frac{\\sigma_t a}{\\pi d l}"
+        },
+        {
+          "text": "Without expansion difference: |σ_r| ≤ 1.5·[σ]_r^t, |τ_p| ≤ 0.5·[σ]_r^t, |σ_c| ≤ φ·[σ]_c^t, σ_t ≤ [σ]_t^t or |σ_t| ≤ [σ]_cr^t, q ≤ [q];   with it: 3·[σ]_r^t, 1.5·[σ]_r^t, 3·φ·[σ]_c^t, 3·[σ]_t^t or 1.2·[σ]_cr^t, [q] (3·[q] welded)",
+          "latex": "|\\sigma_r| \\le 1.5 [\\sigma]_r^t; \\quad |\\tau_p| \\le 0.5 [\\sigma]_r^t; \\quad |\\sigma_c| \\le \\varphi [\\sigma]_c^t; \\quad \\sigma_t \\le [\\sigma]_t^t \\text{ or } |\\sigma_t| \\le [\\sigma]_{cr}^t; \\quad q \\le [q]; \\quad \\text{with } \\gamma: \\ 3 [\\sigma]_r^t,\\ 1.5 [\\sigma]_r^t,\\ 3 \\varphi [\\sigma]_c^t,\\ 3 [\\sigma]_t^t \\text{ or } 1.2 [\\sigma]_{cr}^t,\\ [q] \\text{ or } 3 [q]"
+        },
+        {
+          "text": "Type e: M̃_ws = ξ·M̃_m − ΔM̃_f·M_1 (shell side) or ξ·M̃_p − M_1 (tube side);   σ_f' = π/4·Y·M̃_ws·λ·P_a·(D_i/δ_f')² ≤ 1.5·[σ]_f^t (3·[σ]_f^t with expansion difference);   Y = [0.66845 + 5.7169·X²·lg X/(X² − 1)]/(X − 1), X = (D_i + 2·b_f)/D_i",
+          "latex": "\\tilde{M}_{ws} = \\xi \\tilde{M}_m - \\Delta\\tilde{M}_f M_1 \\text{ or } \\xi \\tilde{M}_p - M_1; \\quad \\sigma_f' = \\frac{\\pi}{4} Y \\tilde{M}_{ws} \\lambda P_a \\left(\\frac{D_i}{\\delta_f'}\\right)^2 \\le 1.5 [\\sigma]_f^t; \\quad Y = \\frac{1}{X - 1}\\left(0.66845 + 5.7169\\, \\frac{X^2 \\lg X}{X^2 - 1}\\right),\\ X = \\frac{D_i + 2 b_f}{D_i}"
+        }
+      ],
+      "assumptions": [
+        "Both tubesheets are alike; the tubes support the tubesheet as an elastic foundation and the shell ties its edge axially.",
+        "The untubed rim is narrow (the clause's range) and enters through the rim correction of the edge moment.",
+        "Element thicknesses are nominal and moduli are at design temperature, as the clause prescribes."
+      ],
+      "limitations": [
+        "Connection type c, shells built in sections of different thickness and kettle-type exchangers are not covered.",
+        "The expansion joint itself, the minimum tubesheet thickness for the tube joint (clause 8.4.2), pass-partition grooves, the channel cylinder and the bolting are not checked.",
+        "A thickness is checked, not solved for: every coefficient depends on the thickness.",
+        "Shell compression is checked against the allowable stress only, not against buckling of the shell.",
+        "Tube stiffening factors above 40 are refused; the standard's charts end at 20."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 151-2026, Heat exchangers, clause 8.4.6 (tubesheets of fixed tubesheet heat exchangers), with clause 8.3.2 (tube buckling), clause 8.4.8 (tubed-region parameters), tables 8-11 and 8-17 and figures 8-14 to 8-18",
+          "license_status": "method_cited",
+          "publisher": "SAC (Standardization Administration of China)",
+          "note": "Read from the standard: the load cases of table 8-11, the calculation steps of clause 8.4.6.4 (formulas 8-63 to 8-119), the rim correction of clause 8.4.6.5 (formulas 8-120 to 8-123 with their fitted constants), the range of validity of clause 8.4.6.1, the allowable buckling stress of the tubes (formulas 8-12 to 8-15) and the tubed-region area and equivalent diameter. The standard's text, tables and charts are not reproduced here. The standard gives m_1, G_2, m_2, G_3 and f_ri as charts; this calculation computes them from the plate model behind them: a fully tubed circular plate on the tube bundle as an elastic foundation (Poisson's ratio 0.3), loaded by a shear force and a moment at its edge, with the edge rotation restrained elastically by the shell, the channel and the flange rings and the edge deflection tied to the stretch of the shell. That model gives the small-K expressions printed on figures 8-14, 8-16 and 8-17 and reproduces the charts at the points read: m_1 at five points, G_2 at seven, m_2 at six, G_3 at four and f_ri at eighteen (the values printed at K = 6 for m from -3 to 0.9, and K = 1, 2 and 3 for m = 0 and 0.3), within reading accuracy. Our reading: connection type b is treated as a tubesheet without flange and type e as a tubesheet extended as a flange; cases 5 and 6 of table 8-11 are added when the pressures have opposite signs or the shell has an expansion joint; for f_ri the tube stiffening factor is held at 6 above 6 and the standard's linear expression is used below 1, as the clause prescribes; the lower bound of the range in which both f_ri and f_rb are compared is m = 0.2 below K = 1.5 and 0.3 otherwise. Not covered here: connection type c, shells built in sections of different thickness (clause 8.4.6.6), kettle-type exchangers (8.4.6.7), the minimum thickness rules of clause 8.4.2, the effective thickness rules of 8.4.3, the expansion joint itself and the allowable tube-joint load of clause 8.4.7, which is an optional input. No published worked example to this edition was found; the verification cases are separate arithmetic with an independent numerical solution of the plate equations."
+        }
+      ],
+      "related": [
+        "mechanical/V-8105",
+        "mechanical/V-8105-floating",
+        "mechanical/V-8113",
+        "mechanical/V-5001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 21,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 11,
+          "reject": 8
+        }
+      },
+      "keywords": [
+        "fixed tubesheet",
+        "fixed tubesheet heat exchanger",
+        "tubesheet thickness",
+        "tubesheet stress",
+        "differential thermal expansion",
+        "expansion joint",
+        "shell axial stress",
+        "tube axial stress",
+        "tube buckling",
+        "tube-to-tubesheet joint load",
+        "GB/T 151",
+        "固定管板式换热器",
+        "固定管板",
+        "管板计算",
+        "管板应力",
+        "膨胀节",
+        "热膨胀差",
+        "壳程圆筒轴向应力",
+        "换热管轴向应力",
+        "拉脱力"
+      ],
+      "group": "exchanger-mechanical",
+      "slug": "v-8106-gb-fixed-tubesheet",
+      "guidance": "Use this to check a fixed tubesheet heat exchanger to GB/T 151 at the tubesheet thickness you enter: for each load case of pressure and differential thermal expansion it gives the tubesheet bending and shear stress, the shell axial stress, the tube axial stress against the tensile and buckling limits and the tube-joint load, with or without a shell expansion joint, and reports the governing case of each. The coefficients the standard gives as charts are computed. It is part of the hosted service.",
+      "updated": "2026-12-18T18:51:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-18",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "7c6bd74725ae622a",
+      "featured_case": "V-8106-V1",
+      "featured_cases": [
+        {
+          "id": "V-8106-V1",
+          "title": "Fixed tubesheet in an 800 mm shell, 440 tubes 25 x 2.5 at 32 mm, 50 mm thick, 1.0 and 1.6 MPa, tubes 130 and shell 95 degC",
+          "kind": "hand_calculation",
+          "source": "A = 502655 mm^2, A_l = 286670 mm^2, a = 176.71 mm^2, A_s = 25447 mm^2; lambda = 0.5703, beta = 0.2712, K_t = 4233.3 MPa, Q = 3.0556; Sigma_s = 4.6667, Sigma_t = 6.9182; K = 4.4307, rho_t = 0.9033, k = 0.4282. K_f' = 4.570 MPa, K_f'' = 7.209 MPa, K_f tilde = 0.002185. Computed m_1 = 0.1527, G_2 = 3.0690, m_2 = 2.8349; psi = 15.770. gamma = 11.6e-6 x 110 - 11.4e-6 x 75 = 0.000421. Case 1 (p_s): P_a = 4.6667 MPa, M tilde = 0.00284, upsilon = 0.0447, m = 0.2675, f_r = -0.3238; sigma_r = -15.93, tau_p = 4.10, sigma_c = 8.97, sigma_t = -4.55 MPa. Case 2 (p_s with gamma): P_a = 27.048 MPa, m = 0.1732, f_r = -0.3752; sigma_r = -103.17, sigma_c = 50.14, sigma_t = -45.90 MPa. Case 3 (p_t): P_a = -11.069 MPa, m = 0.2441; sigma_r = 38.85, sigma_c = 10.53, sigma_t = 12.23 MPa. Case 4 (p_t with gamma): P_a = 11.312 MPa, m = 0.0567; sigma_r = -49.17, sigma_c = 51.69, sigma_t = -29.12 MPa. Governing ratios: tubesheet 0.1726 (case 3, 225 MPa), shell 0.1192 (case 4, 3 x 0.85 x 170 MPa), tubes 0.4399 (case 2, compression against 1.2 x 86.95 MPa). m_1, G_2, m_2 and f_ri come from a separate Runge-Kutta integration of the plate on its tube-bundle foundation, not from the pack's Kelvin functions; in the rigid-tubesheet limit the same arithmetic satisfies axial equilibrium of the tubesheet and the free expansion difference.",
+          "inputs": {
+            "connection": "integral_both",
+            "shell_design_pressure": {
+              "value": 1.0,
+              "unit": "MPa"
+            },
+            "tube_design_pressure": {
+              "value": 1.6,
+              "unit": "MPa"
+            },
+            "inside_diameter": {
+              "value": 800,
+              "unit": "mm"
+            },
+            "tubesheet_thickness": {
+              "value": 50,
+              "unit": "mm"
+            },
+            "tubesheet_allowable_stress": {
+              "value": 150,
+              "unit": "MPa"
+            },
+            "tubesheet_modulus": {
+              "value": 196000,
+              "unit": "MPa"
+            },
+            "shell_thickness": {
+              "value": 10,
+              "unit": "mm"
+            },
+            "shell_modulus": {
+              "value": 196000,
+              "unit": "MPa"
+            },
+            "shell_allowable_stress": {
+              "value": 170,
+              "unit": "MPa"
+            },
+            "shell_joint_efficiency": {
+              "value": 0.85,
+              "unit": "1"
+            },
+            "channel_thickness": {
+              "value": 12,
+              "unit": "mm"
+            },
+            "channel_modulus": {
+              "value": 196000,
+              "unit": "MPa"
+            },
+            "tube_count": {
+              "value": 440,
+              "unit": "1"
+            },
+            "tube_pitch": {
+              "value": 32,
+              "unit": "mm"
+            },
+            "tube_layout": "triangular",
+            "pass_lane_area": {
+              "value": 20000,
+              "unit": "mm^2"
+            },
+            "tube_outside_diameter": {
+              "value": 25,
+              "unit": "mm"
+            },
+            "tube_wall": {
+              "value": 2.5,
+              "unit": "mm"
+            },
+            "tube_length": {
+              "value": 4500,
+              "unit": "mm"
+            },
+            "tube_modulus": {
+              "value": 196000,
+              "unit": "MPa"
+            },
+            "tube_allowable_stress": {
+              "value": 130,
+              "unit": "MPa"
+            },
+            "tube_yield_strength": {
+              "value": 205,
+              "unit": "MPa"
+            },
+            "buckling_length": {
+              "value": 800,
+              "unit": "mm"
+            },
+            "tube_expansion": {
+              "value": 1.16e-05,
+              "unit": "1/K"
+            },
+            "shell_expansion": {
+              "value": 1.14e-05,
+              "unit": "1/K"
+            },
+            "tube_temperature": {
+              "value": 130,
+              "unit": "degC"
+            },
+            "shell_temperature": {
+              "value": 95,
+              "unit": "degC"
+            },
+            "assembly_temperature": {
+              "value": 20,
+              "unit": "degC"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "tubesheet_stress_ratio": {
+                "value": 0.17264486,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "tubesheet_stress": {
+                "value": 38.845094,
+                "unit": "MPa",
+                "rel_tol": 5e-06
+              },
+              "tubesheet_stress_case": {
+                "value": 3.0,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "shear_stress_ratio": {
+                "value": 0.12853218,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "shear_stress": {
+                "value": -9.6399139,
+                "unit": "MPa",
+                "rel_tol": 5e-06
+              },
+              "shear_stress_case": {
+                "value": 3.0,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "shell_stress_ratio": {
+                "value": 0.11924635,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "shell_stress": {
+                "value": 51.693294,
+                "unit": "MPa",
+                "rel_tol": 5e-06
+              },
+              "shell_stress_case": {
+                "value": 4.0,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "tube_stress_ratio": {
+                "value": 0.43990292,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "tube_stress": {
+                "value": -45.899309,
+                "unit": "MPa",
+                "rel_tol": 5e-06
+              },
+              "tube_stress_case": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "buckling_allowable": {
+                "value": 86.949694,
+                "unit": "MPa",
+                "rel_tol": 5e-06
+              },
+              "expansion_strain": {
+                "value": 0.000421,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "tubed_diameter": {
+                "value": 722.67815,
+                "unit": "mm",
+                "rel_tol": 5e-06
+              },
+              "tubed_ratio": {
+                "value": 0.90334769,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "ligament_ratio": {
+                "value": 0.5703125,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "area_ratio": {
+                "value": 0.27123288,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "bundle_modulus": {
+                "value": 4233.2961,
+                "unit": "MPa",
+                "rel_tol": 5e-06
+              },
+              "stiffness_ratio": {
+                "value": 3.0555556,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "stiffening_factor": {
+                "value": 4.4306516,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "rim_width": {
+                "value": 0.42823271,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "restraint_parameter": {
+                "value": 0.0021852638,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "first_moment_coefficient": {
+                "value": 0.15268662,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "second_moment_coefficient": {
+                "value": 2.8348535,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "deflection_coefficient": {
+                "value": 3.0689883,
+                "unit": "1",
+                "rel_tol": 5e-06
+              },
+              "edge_moment_coefficient": {
+                "value": 0.26750006,
+                "unit": "1",
+                "rel_tol": 5e-06
               }
             }
           }
