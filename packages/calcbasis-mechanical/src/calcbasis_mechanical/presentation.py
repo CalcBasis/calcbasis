@@ -2208,6 +2208,13 @@ PIPING = {
             "Use this for a welded flat cover with one central opening larger than half its diameter, with or without a nozzle, to GB/T 150.3: it gives the stresses where the cover meets the shell and at the opening and compares them with their limits. It is part of the hosted service."
         ),
     },
+    "mechanical/V-2506": {
+        "group": "vessel-shells",
+        "slug": "v-2506-gb-half-pipe-jacket",
+        "guidance": (
+            "Use this for a vessel with a half-pipe (limpet coil) jacket designed to GB/T 150.3 annex G: it gives the largest jacket pressure the inner shell allows under the half pipe and the required thickness of the half pipe itself. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",
