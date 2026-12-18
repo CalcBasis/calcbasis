@@ -1,0 +1,250 @@
+calculation: mechanical/G-3403
+cases:
+- id: G-3403-V1
+  title: L102x102x9.5 angle leg in A36 steel, LRFD
+  kind: hand_calculation
+  source: b/t = 10.7 is below 1.10 x sqrt(1.2 x 200,000/250) = 34.1, so C_v2 = 1.0. V_n = 0.6 x 250 x 102 x 9.5
+    = 145.35 kN. 0.90 x 145.35 = 130.8 kN.
+  inputs:
+    leg_width:
+      value: 102
+      unit: mm
+    thickness:
+      value: 9.5
+      unit: mm
+    yield_strength:
+      value: 250
+      unit: MPa
+    design_basis: LRFD
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      cv2:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 969.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 10.7368
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 130.8
+        unit: kN
+        rel_tol: 0.001
+      nominal_strength:
+        value: 145.35
+        unit: kN
+        rel_tol: 1.0e-06
+- id: G-3403-V2
+  title: Same leg, ASD
+  kind: hand_calculation
+  source: 145.35/1.67 = 87.04 kN.
+  inputs:
+    leg_width:
+      value: 102
+      unit: mm
+    thickness:
+      value: 9.5
+      unit: mm
+    yield_strength:
+      value: 250
+      unit: MPa
+    design_basis: ASD
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 145.35
+        unit: kN
+        rel_tol: 1.0e-05
+      cv2:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 969.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 10.7368
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 87.04
+        unit: kN
+        rel_tol: 0.001
+- id: G-3403-V3
+  title: Slender tee stem 200 x 5 in grade 345 steel
+  kind: hand_calculation
+  source: b/t = 40 is above 1.37 x sqrt(1.2 x 200,000/345) = 36.1. C_v2 = 1.51 x 1.2 x 200,000/(40^2 x 345) = 0.6565.
+    V_n = 0.6 x 345 x 1000 x 0.6565 = 135.9 kN; 0.90 x 135.9 = 122.3 kN. 100/122.3 = 0.818.
+  inputs:
+    leg_width:
+      value: 200
+      unit: mm
+    thickness:
+      value: 5
+      unit: mm
+    yield_strength:
+      value: 345
+      unit: MPa
+    design_basis: LRFD
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+    required_strength:
+      value: 100
+      unit: kN
+  expect:
+    warnings:
+    - leg_shear_buckling
+    results:
+      nominal_strength:
+        value: 135.9
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 1000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cv2:
+        value: 0.6565
+        unit: '1'
+        rel_tol: 0.001
+      available_strength:
+        value: 122.3
+        unit: kN
+        rel_tol: 0.001
+      utilization:
+        value: 0.818
+        unit: '1'
+        rel_tol: 0.002
+- id: G-3403-V4
+  title: 'Stem 160 x 5: inelastic shear buckling'
+  kind: hand_calculation
+  source: b/t = 32 lies between 29.0 and 36.1. C_v2 = 29.01/32 = 0.9067. V_n = 0.6 x 345 x 800 x 0.9067 = 150.1
+    kN.
+  inputs:
+    leg_width:
+      value: 160
+      unit: mm
+    thickness:
+      value: 5
+      unit: mm
+    yield_strength:
+      value: 345
+      unit: MPa
+    design_basis: LRFD
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect:
+    warnings:
+    - leg_shear_buckling
+    results:
+      available_strength:
+        value: 135.127
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 800.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 32.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cv2:
+        value: 0.9067
+        unit: '1'
+        rel_tol: 0.001
+      nominal_strength:
+        value: 150.1
+        unit: kN
+        rel_tol: 0.001
+- id: G-3403-B1
+  title: b/t exactly at the yielding limit
+  kind: boundary
+  source: 'F_y = 600 MPa: 1.10 x sqrt(1.2 x 200,000/600) = 22.0 = 110/5, so C_v2 is still 1.0. V_n = 0.6 x 600 x
+    550 = 198 kN.'
+  inputs:
+    leg_width:
+      value: 110
+      unit: mm
+    thickness:
+      value: 5
+      unit: mm
+    yield_strength:
+      value: 600
+      unit: MPa
+    design_basis: LRFD
+    elastic_modulus:
+      value: 200000
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 178.2
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 550.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cv2:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      nominal_strength:
+        value: 198
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-3403-R1
+  title: Zero thickness
+  kind: reject
+  inputs:
+    leg_width:
+      value: 102
+      unit: mm
+    thickness:
+      value: 0
+      unit: mm
+    yield_strength:
+      value: 250
+      unit: MPa
+    design_basis: LRFD
+  expect_error: out_of_scope
+- id: G-3403-R2
+  title: Unknown design basis
+  kind: reject
+  inputs:
+    leg_width:
+      value: 102
+      unit: mm
+    thickness:
+      value: 9.5
+      unit: mm
+    yield_strength:
+      value: 250
+      unit: MPa
+    design_basis: LSD
+  expect_error: invalid_value

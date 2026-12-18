@@ -1,0 +1,206 @@
+calculation: mechanical/G-3503
+cases:
+- id: G-3503-V1
+  title: W-shape flange tip with warping, LRFD
+  kind: hand_calculation
+  source: Available normal stress 0.90 x 345 = 310.5 MPa; shear 0.90 x 0.6 x 345 = 186.3 MPa. 250/310.5 = 0.805;
+    80/186.3 = 0.429.
+  inputs:
+    yield_strength:
+      value: 345
+      unit: MPa
+    design_basis: LRFD
+    normal_stress:
+      value: 250
+      unit: MPa
+    shear_stress:
+      value: 80
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      normal_ratio:
+        value: 0.805153
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.429415
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_normal_stress:
+        value: 310.5
+        unit: MPa
+        rel_tol: 1.0e-09
+      available_shear_stress:
+        value: 186.3
+        unit: MPa
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.805
+        unit: '1'
+        rel_tol: 0.001
+- id: G-3503-V2
+  title: ASD with high shear stress
+  kind: hand_calculation
+  source: '345/1.67 = 206.6 MPa; 0.6 x 345/1.67 = 123.95 MPa. 180/206.6 = 0.871; 130/123.95 = 1.049: shear governs
+    and fails.'
+  inputs:
+    yield_strength:
+      value: 345
+      unit: MPa
+    design_basis: ASD
+    normal_stress:
+      value: 180
+      unit: MPa
+    shear_stress:
+      value: 130
+      unit: MPa
+  expect:
+    warnings:
+    - stress_exceeded
+    results:
+      available_normal_stress:
+        value: 206.587
+        unit: MPa
+        rel_tol: 1.0e-05
+      available_shear_stress:
+        value: 123.952
+        unit: MPa
+        rel_tol: 1.0e-05
+      normal_ratio:
+        value: 0.871304
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 1.04879
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.049
+        unit: '1'
+        rel_tol: 0.001
+- id: G-3503-V3
+  title: Buckling stress given
+  kind: hand_calculation
+  source: 0.90 x 250 = 225 MPa. 200/225 = 0.889, above 200/310.5 = 0.644.
+  inputs:
+    yield_strength:
+      value: 345
+      unit: MPa
+    design_basis: LRFD
+    normal_stress:
+      value: 200
+      unit: MPa
+    buckling_stress:
+      value: 250
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      available_normal_stress:
+        value: 310.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      available_shear_stress:
+        value: 186.3
+        unit: MPa
+        rel_tol: 1.0e-05
+      normal_ratio:
+        value: 0.644122
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_ratio:
+        value: 0.888889
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_buckling_stress:
+        value: 225
+        unit: MPa
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.8889
+        unit: '1'
+        rel_tol: 0.001
+- id: G-3503-V4
+  title: Shear stress only
+  kind: hand_calculation
+  source: 0.90 x 0.6 x 250 = 135 MPa. 100/135 = 0.741.
+  inputs:
+    yield_strength:
+      value: 250
+      unit: MPa
+    design_basis: LRFD
+    shear_stress:
+      value: 100
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      available_normal_stress:
+        value: 225.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      available_shear_stress:
+        value: 135.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.740741
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.7407
+        unit: '1'
+        rel_tol: 0.001
+- id: G-3503-B1
+  title: Normal stress exactly at the available stress
+  kind: boundary
+  source: '0.90 x 250 = 225 MPa: ratio 1.0, still passing.'
+  inputs:
+    yield_strength:
+      value: 250
+      unit: MPa
+    design_basis: LRFD
+    normal_stress:
+      value: 225
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      available_normal_stress:
+        value: 225.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      available_shear_stress:
+        value: 135.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      normal_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3503-R1
+  title: No stress given
+  kind: reject
+  inputs:
+    yield_strength:
+      value: 345
+      unit: MPa
+    design_basis: LRFD
+  expect_error: missing_input
+- id: G-3503-R2
+  title: Zero yield stress
+  kind: reject
+  inputs:
+    yield_strength:
+      value: 0
+      unit: MPa
+    design_basis: LRFD
+    normal_stress:
+      value: 100
+      unit: MPa
+  expect_error: out_of_scope

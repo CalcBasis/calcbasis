@@ -51,6 +51,10 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "M_cx,p": r"M_{cx,p}",
+    "Δ_2nd/Δ_1st": r"\Delta_{2nd}/\Delta_{1st}",
+    "N_i/Y_i": r"N_i/Y_i",
+    "Δ/L": r"\Delta/L",
     "l/L": r"l/L",
     "B_1·M_nt": r"B_1 M_{nt}",
     "B_2·M_lt": r"B_2 M_{lt}",
@@ -1544,6 +1548,85 @@ STEEL = {
             r"\text{simple span:}\quad w_c = \frac{8 M_p}{L^2},\qquad P_c = \frac{4 M_p}{L}",
             r"\text{one end continuous:}\quad w_c = \frac{(6 + 4\sqrt{2})\,M_p}{L^2} = \frac{11.66\,M_p}{L^2},\qquad P_c = \frac{6 M_p}{L}",
             r"\text{both ends continuous:}\quad w_c = \frac{16 M_p}{L^2},\qquad P_c = \frac{8 M_p}{L}",
+        ],
+    },
+    "mechanical/G-3403": {
+        "group": "steel-beams",
+        "slug": "g-3403-aisc-angle-tee-shear",
+        "featured_case": "G-3403-V1",
+        "guidance": (
+            "Use this for the shear strength of a single angle or of a tee stem to AISC 360. Give the width and thickness of the leg (or stem) that carries the shear, the yield stress, and LRFD or ASD. The twist of an angle loaded away from its shear centre has to be checked separately."
+        ),
+        "formulas_latex": [
+            r"V_n = 0.6\,F_y\,b\,t\,C_{v2}",
+            r"C_{v2} = 1.0\quad \text{for}\ \frac{b}{t} \le 1.10\sqrt{\frac{k_v E}{F_y}},\qquad k_v = 1.2",
+            r"C_{v2} = \frac{1.10\sqrt{k_v E/F_y}}{b/t}\quad \text{for}\ \frac{b}{t} \le 1.37\sqrt{\frac{k_v E}{F_y}}",
+            r"C_{v2} = \frac{1.51\,k_v E}{(b/t)^2 F_y}\quad \text{for larger}\ b/t",
+        ],
+    },
+    "mechanical/G-3503": {
+        "group": "steel-beams",
+        "slug": "g-3503-aisc-torsion-stress-check",
+        "featured_case": "G-3503-V1",
+        "guidance": (
+            "Use this to check the stresses in a W-shape, channel, tee or angle that is twisted as well as bent. Add up the normal stresses (axial, bending, warping) and the shear stresses (flexural, pure torsion, warping) at the point considered and give the totals. Use G-3506 and G-3507 to estimate the warping stresses of an I-section."
+        ),
+        "formulas_latex": [
+            r"f_n \le \phi_T F_y\ \text{(LRFD)}\quad \text{or}\quad \frac{F_y}{\Omega_T}\ \text{(ASD)}",
+            r"f_v \le \phi_T\,0.6 F_y\quad \text{or}\quad \frac{0.6 F_y}{\Omega_T}",
+            r"f \le \phi_T F_{cr}\quad \text{or}\quad \frac{F_{cr}}{\Omega_T}",
+            r"\phi_T = 0.90,\qquad \Omega_T = 1.67",
+        ],
+    },
+    "mechanical/G-4002": {
+        "group": "steel-combined",
+        "slug": "g-4002-aisc-separate-plane-checks",
+        "featured_case": "G-4002-V1",
+        "guidance": (
+            "Use this for a rolled compact W-shape bent about its major axis and compressed, when you want the less conservative two-part check of AISC 360 H1.3 instead of H1.1 (G-4001). Give the required axial force and moment, the column strengths in and out of the plane of bending, the yielding moment strength, and the lateral-torsional strength found with C_b = 1.0 together with C_b."
+        ),
+        "formulas_latex": [
+            r"\frac{P_r}{P_{cx}} \ge 0.2:\quad \frac{P_r}{P_{cx}} + \frac{8}{9}\,\frac{M_{rx}}{M_{cx,p}} \le 1.0",
+            r"\frac{P_r}{P_{cx}} < 0.2:\quad \frac{P_r}{2 P_{cx}} + \frac{M_{rx}}{M_{cx,p}} \le 1.0",
+            r"\frac{P_r}{P_{cy}}\left(1.5 - 0.5\,\frac{P_r}{P_{cy}}\right) + \left(\frac{M_{rx}}{C_b M_{cx}}\right)^2 \le 1.0",
+        ],
+    },
+    "mechanical/G-4003": {
+        "group": "steel-combined",
+        "slug": "g-4003-aisc-stress-interaction",
+        "featured_case": "G-4003-V1",
+        "guidance": (
+            "Use this for members that the AISC 360 H1 equations do not cover, such as unequal-leg angles. Work with stresses about the principal axes at one point of the cross-section and keep their signs (tension positive), so that stresses of opposite sense offset each other. Repeat for each critical point; the largest value governs."
+        ),
+        "formulas_latex": [
+            r"\left|\frac{f_{ra}}{F_{ca}} + \frac{f_{rbw}}{F_{cbw}} + \frac{f_{rbz}}{F_{cbz}}\right| \le 1.0",
+        ],
+    },
+    "mechanical/G-4304": {
+        "group": "steel-stability",
+        "slug": "g-4304-aisc-analysis-method-limits",
+        "featured_case": "G-4304-V1",
+        "guidance": (
+            "Use this to see whether a frame may be designed by the effective length method or the first-order analysis method of AISC 360 appendix 7 instead of the direct analysis method. Give the largest ratio of second-order to first-order drift (or B2 from G-4302); add the column axial force and yield strength to check the first-order method, and the first-order drift to get its additional lateral load."
+        ),
+        "formulas_latex": [
+            r"\frac{\Delta_{2nd}}{\Delta_{1st}} \le 1.5",
+            r"\alpha P_r \le 0.5\,P_{ns}",
+            r"N_i = 2.1\,\alpha\,\frac{\Delta}{L}\,Y_i \ge 0.0042\,Y_i",
+        ],
+    },
+    "mechanical/G-4403": {
+        "group": "steel-stability",
+        "slug": "g-4403-aisc-torsional-bracing",
+        "featured_case": "G-4403-V1",
+        "guidance": (
+            "Use this to size cross-frames or diaphragms that brace a beam against twist to AISC 360 appendix 6. Give the largest beam moment, the span, the number of braces and the out-of-plane inertia; add the web and stiffener dimensions so that web distortion is included. Compare the required stiffness with that of your brace."
+        ),
+        "formulas_latex": [
+            r"M_{br} = 0.02\,M_r",
+            r"\beta_{br} = \frac{\beta_T}{1 - \beta_T/\beta_{sec}}",
+            r"\beta_T = \frac{1}{\phi}\,\frac{3.6\,L}{n\,E\,I_{yeff}}\left(\frac{M_r}{C_b}\right)^2,\qquad \phi = 0.75",
+            r"\beta_{sec} = \frac{3.3\,E}{h_o}\left(\frac{1.5\,h_o t_w^3}{12} + \frac{t_{st} b_s^3}{12}\right)",
         ],
     },
 }

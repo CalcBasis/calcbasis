@@ -1,0 +1,268 @@
+calculation: mechanical/G-4003
+cases:
+- id: G-4003-V1
+  title: Angle toe where minor-axis bending relieves the compression
+  kind: hand_calculation
+  source: -60/150 - 80/220 + 40/250 = -0.400 - 0.364 + 0.160 = -0.604; absolute value 0.604.
+  inputs:
+    required_axial_stress:
+      value: -60
+      unit: MPa
+    available_axial_stress:
+      value: 150
+      unit: MPa
+    required_major_stress:
+      value: -80
+      unit: MPa
+    available_major_stress:
+      value: 220
+      unit: MPa
+    required_minor_stress:
+      value: 40
+      unit: MPa
+    available_minor_stress:
+      value: 250
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      axial_term:
+        value: -0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_term:
+        value: -0.363636
+        unit: '1'
+        rel_tol: 1.0e-05
+      minor_term:
+        value: 0.16
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction:
+        value: 0.604
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4003-V2
+  title: Point where all three stresses are compressive
+  kind: hand_calculation
+  source: -0.400 - 0.364 - 0.160 = -0.924.
+  inputs:
+    required_axial_stress:
+      value: -60
+      unit: MPa
+    available_axial_stress:
+      value: 150
+      unit: MPa
+    required_major_stress:
+      value: -80
+      unit: MPa
+    available_major_stress:
+      value: 220
+      unit: MPa
+    required_minor_stress:
+      value: -40
+      unit: MPa
+    available_minor_stress:
+      value: 250
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      axial_term:
+        value: -0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_term:
+        value: -0.363636
+        unit: '1'
+        rel_tol: 1.0e-05
+      minor_term:
+        value: -0.16
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction:
+        value: 0.924
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4003-V3
+  title: Tension with major-axis bending only
+  kind: hand_calculation
+  source: 50/300 + 120/220 = 0.167 + 0.545 = 0.712.
+  inputs:
+    required_axial_stress:
+      value: 50
+      unit: MPa
+    available_axial_stress:
+      value: 300
+      unit: MPa
+    required_major_stress:
+      value: 120
+      unit: MPa
+    available_major_stress:
+      value: 220
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      axial_term:
+        value: 0.166667
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_term:
+        value: 0.545455
+        unit: '1'
+        rel_tol: 1.0e-05
+      minor_term:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      interaction:
+        value: 0.712
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4003-V4
+  title: Overstressed point
+  kind: hand_calculation
+  source: -100/150 - 110/220 = -1.167.
+  inputs:
+    required_axial_stress:
+      value: -100
+      unit: MPa
+    available_axial_stress:
+      value: 150
+      unit: MPa
+    required_major_stress:
+      value: -110
+      unit: MPa
+    available_major_stress:
+      value: 220
+      unit: MPa
+  expect:
+    warnings:
+    - interaction_exceeded
+    results:
+      axial_term:
+        value: -0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_term:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      minor_term:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      interaction:
+        value: 1.1667
+        unit: '1'
+        rel_tol: 0.001
+- id: G-4003-B1
+  title: Axial tension exactly offset by bending compression
+  kind: boundary
+  source: 75/150 - 110/220 = 0.5 - 0.5 = 0.
+  inputs:
+    required_axial_stress:
+      value: 75
+      unit: MPa
+    available_axial_stress:
+      value: 150
+      unit: MPa
+    required_major_stress:
+      value: -110
+      unit: MPa
+    available_major_stress:
+      value: 220
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      interaction:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      axial_term:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_term:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      minor_term:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-4003-B2
+  title: Sum exactly 1.0
+  kind: boundary
+  source: '-75/150 - 110/220 = -1.0: at the limit, still passing.'
+  inputs:
+    required_axial_stress:
+      value: -75
+      unit: MPa
+    available_axial_stress:
+      value: 150
+      unit: MPa
+    required_major_stress:
+      value: -110
+      unit: MPa
+    available_major_stress:
+      value: 220
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      axial_term:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_term:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      minor_term:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      interaction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4003-R1
+  title: Minor-axis stress without its available stress
+  kind: reject
+  inputs:
+    required_axial_stress:
+      value: -60
+      unit: MPa
+    available_axial_stress:
+      value: 150
+      unit: MPa
+    required_major_stress:
+      value: -80
+      unit: MPa
+    available_major_stress:
+      value: 220
+      unit: MPa
+    required_minor_stress:
+      value: 30
+      unit: MPa
+  expect_error: missing_input
+- id: G-4003-R2
+  title: Zero available axial stress
+  kind: reject
+  inputs:
+    required_axial_stress:
+      value: -60
+      unit: MPa
+    available_axial_stress:
+      value: 0
+      unit: MPa
+    required_major_stress:
+      value: -80
+      unit: MPa
+    available_major_stress:
+      value: 220
+      unit: MPa
+  expect_error: out_of_scope
