@@ -2294,3 +2294,42 @@ def test_steel_batch_40_gb_analysis_imperfections():
     assert m["equivalent_load"] * 6.0**2 / 8.0 == pytest.approx(900.0 * m["bow"] * 1e-3)
     assert m["end_reaction"] == pytest.approx(m["equivalent_load"] * 3.0)
     assert m["offset"] == pytest.approx(m["bow"] * math.sin(math.pi / 6.0))
+
+
+def test_steel_batch_41_gb_plastic_design():
+    from calcbasis_mechanical.steel.g4408_gb_plastic_hinge_bracing import slenderness_limit
+    from calcbasis_mechanical.steel.g4504_gb_moment_redistribution import ROWS, factors
+    from calcbasis_mechanical.steel.g4505_gb_plastic_hinge_strength import moment_capacity, web_reduction
+
+    # redistribution keeps the free bending moment of the span: M_C + (M_A + M_B)/2 is unchanged
+    r = _run(
+        "G-4504",
+        beam_type="steel_beam",
+        redistribution=18,
+        support_moment_left="320 kN*m",
+        support_moment_right="210 kN*m",
+        midspan_moment="190 kN*m",
+    )
+    free = 190.0 + (320.0 + 210.0) / 2.0
+    assert r["redistributed_midspan"] + (r["redistributed_left"] + r["redistributed_right"]) / 2.0 == pytest.approx(
+        free
+    )
+    # factors never fall as the redistribution grows, and nothing is allowed above the last row
+    for kind, rows in ROWS.items():
+        assert factors(kind, rows[-1][0] + 0.01) is None
+        sway = [factors(kind, p)[2] for p in range(0, int(rows[-1][0]) + 1)]
+        assert all(a <= b for a, b in zip(sway, sway[1:], strict=False))
+    # moment limit falls linearly with axial force above 0.15 and reaches zero at n = 1
+    assert moment_capacity("plastic_design", 1.0, 500.0) == pytest.approx(0.0)
+    assert moment_capacity("moment_redistribution", 0.15, 500.0) == 500.0
+    assert moment_capacity("moment_redistribution", 0.6, 500.0) == pytest.approx(1.15 * 0.4 * 500.0)
+    mid = (moment_capacity("plastic_design", 0.3, 500.0) + moment_capacity("plastic_design", 0.5, 500.0)) / 2.0
+    assert moment_capacity("plastic_design", 0.4, 500.0) == pytest.approx(mid)
+    # web reduction runs from 0 at half the shear resistance to 1 at the full resistance
+    assert web_reduction(0.5) == 0.0 and web_reduction(1.0) == pytest.approx(1.0)
+    assert web_reduction(0.75) == pytest.approx(0.25)
+    # the slenderness limit is continuous at r = 0.5 and falls as the moment becomes more uniform
+    assert slenderness_limit(0.5, 1.0) == pytest.approx(slenderness_limit(0.5 + 1e-12, 1.0))
+    limits = [slenderness_limit(-1.0 + 0.1 * k, 1.0) for k in range(21)]
+    assert all(a > b for a, b in zip(limits, limits[1:], strict=False))
+    assert limits[0] == pytest.approx(100.0) and limits[-1] == pytest.approx(35.0)

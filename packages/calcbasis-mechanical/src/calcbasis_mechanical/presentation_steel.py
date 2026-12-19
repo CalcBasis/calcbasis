@@ -65,6 +65,15 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "M_x/M_u": r"M_x/M_u",
+    "N/(0.6A_nf)": r"N/(0.6 A_n f)",
+    "V/V_u": r"V/V_u",
+    "l_1,max": r"l_{1,max}",
+    "[λ_y]": r"[\lambda_y]",
+    "λ_y/[λ_y]": r"\lambda_y/[\lambda_y]",
+    "M_j,min": r"M_{j,min}",
+    "k_Δ": r"k_{\Delta}",
+    "ΔM_C": r"\Delta M_C",
     "1/θ": r"1/\theta",
     "H_ni/G_i": r"H_{ni}/G_i",
     "e_0/l": r"e_0/l",
@@ -3114,6 +3123,50 @@ STEEL = {
             r"\delta_0 = e_0 \sin \frac{\pi x}{l}",
             r"q_0 = \frac{8 N_k e_0}{l^2}",
             r"R_0 = \frac{q_0 l}{2}",
+        ],
+    },
+    "mechanical/G-4408": {
+        "group": "steel-stability",
+        "slug": "g-4408-gb-plastic-hinge-bracing",
+        "featured_case": "G-4408-V1",
+        "guidance": (
+            "Use this when a beam is designed to form plastic hinges. A hinge can only turn as planned if the beam does not buckle sideways first, so the beam needs a lateral support at the hinge and another one not too far away. How far depends on how the moment changes between the two supports. If the moment stays high along the segment the supports must be close. If it reverses sign they can be further apart."
+        ),
+        "formulas_latex": [
+            r"r = \frac{M_1}{\gamma_x W_x f}, \quad \lambda_y = \frac{l_1}{i_y}",
+            r"-1 \le r \le 0.5: \quad \lambda_y \le (60 - 40 r)\, \varepsilon_k",
+            r"0.5 < r \le 1: \quad \lambda_y \le (45 - 10 r)\, \varepsilon_k",
+            r"\varepsilon_k = \sqrt{\frac{235}{f_y}}",
+            r"M_{j,min} = 0.5\, \gamma_x W_x f",
+        ],
+    },
+    "mechanical/G-4504": {
+        "group": "steel-beams",
+        "slug": "g-4504-gb-moment-redistribution",
+        "featured_case": "G-4504-V1",
+        "guidance": (
+            "Use this for continuous beams and frame beams analysed elastically. Steel can yield at the supports and pass moment on to the span, so the standard lets you lower the support moments by a set percentage and design the span for the moment that moves there. The price is a compact section at the supports and, for the larger percentages, a small increase of the calculated sway or deflection."
+        ),
+        "formulas_latex": [
+            r"M_{Ar} = \left(1 - \frac{\delta}{100}\right) M_A",
+            r"M_{Br} = \left(1 - \frac{\delta}{100}\right) M_B",
+            r"M_{Cr} = M_C + \frac{\delta}{100} \cdot \frac{M_A + M_B}{2}",
+        ],
+    },
+    "mechanical/G-4505": {
+        "group": "steel-combined",
+        "slug": "g-4505-gb-plastic-hinge-strength",
+        "featured_case": "G-4505-V1",
+        "guidance": (
+            "Use this to check the section where a plastic hinge forms. The hinge must carry the design moment while it turns. Axial force uses up part of the section, so the moment limit falls as the axial force rises, and above a set axial force no hinge is allowed at all. The web must also carry the shear, and a web that works hard in shear contributes less to bending."
+        ),
+        "formulas_latex": [
+            r"N \le 0.6 A_n f, \quad n = \frac{N}{A_n f}",
+            r"n \le 0.15: \quad M_u = 0.9\, W_{npx} f \;\text{(plastic)}, \quad M_u = \gamma_x W_x f \;\text{(redistribution)}",
+            r"n > 0.15: \quad M_u = 1.05 (1 - n) W_{npx} f, \quad M_u = 1.15 (1 - n) \gamma_x W_x f",
+            r"V \le V_u = h_w t_w f_v",
+            r"V > 0.5 V_u: \quad f_w = (1 - \rho) f, \quad \rho = \left(\frac{2V}{V_u} - 1\right)^2",
+            r"\lambda \le 130\, \varepsilon_k, \quad \varepsilon_k = \sqrt{\frac{235}{f_y}}",
         ],
     },
 }
