@@ -2355,6 +2355,13 @@ PIPING = {
             "Use this for the anchor bolts of a skirt or stack base when the overturning moment lifts one side: it finds the neutral axis from equilibrium, with the bolts in tension and the concrete in compression, and gives the largest bolt stress and force and the largest concrete bearing stress. It is less conservative than the simplified bolt-circle formula. Compare the results with your allowable stresses yourself. It is part of the hosted service."
         ),
     },
+    "mechanical/V-6602": {
+        "group": "vessel-supports",
+        "slug": "v-6602-upending-lug-loads",
+        "guidance": (
+            "Use this when a column or vertical vessel is turned from horizontal to vertical with a main crane on the top lugs or trunnions and a tail crane on a tail lug: it gives the load on each at any angle, split along and across the vessel axis, and the largest values over the whole lift. The lugs, their welds and the shell still have to be checked for these loads. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",

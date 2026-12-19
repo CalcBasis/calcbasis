@@ -999,6 +999,18 @@ _PLANNED = (
         keywords=('anchor bolts neutral axis', 'shifted neutral axis method', 'base ring concrete bearing', 'anchor bolt tension overturning moment', 'cracked section base ring', 'skirt base anchor bolts', '地脚螺栓', '中性轴移动法', '中性轴', '基础环', '混凝土承压应力', '裙座地脚螺栓'),
         related=('mechanical/V-6104', 'mechanical/V-6107', 'mechanical/V-6101'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-6602',
+        name='Tail lug and top lug loads while a vertical vessel is upended',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Loads carried by the tail lug and by the top lifting point at any angle while a vessel is turned from horizontal to vertical on two cranes, their components along and across the vessel axis, and the largest values over the whole lift.'
+        ),
+        methods=('Statics of a rigid vessel hung from two vertical lift lines while it is turned from horizontal to vertical (own derivation)',),
+        keywords=('tailing lug load', 'upending loads', 'erection of vertical vessel', 'lifting lug load versus angle', 'tail crane load', 'trunnion load during upending', '尾部吊耳', '翻身载荷', '溜尾吊耳', '塔器吊装', '吊耳受力', '主吊与溜尾'),
+        related=('mechanical/V-6603', 'mechanical/V-6604'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
