@@ -1,0 +1,275 @@
+calculation: mechanical/G-3211
+cases:
+- id: G-3211-V1
+  title: Q355 frame beam H600 x 200 x 10 x 16, l = 3000 mm, M_x = 400 kN·m
+  kind: hand_calculation
+  source: 'γ = (200/10) x √(3200/5680) = 15.01. 5.436·γ·h_w²/l² = 2.925, so φ_1 = ½ x (2.925 + 0.342) = 1.634. σ_cr
+    = (2,834,432 + 568,000 x 112.44 x 1.634)/(322,624 x 48,510) x 206,000 = 1410 MPa. λ_n,b = √(355/1410) = 0.502
+    > 0.45. Class b factor at λ_n = 0.502: 0.871. 400e6/(0.871 x 2.5e6 x 305) = 0.602.'
+  inputs:
+    moment_x: 400 kN*m
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_depth: 568 mm
+    web_thickness: 10 mm
+    length: 3000 mm
+    section_modulus_1x: 2.5e6 mm**3
+    design_strength: 305 MPa
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      equivalent_slenderness:
+        value: 37.9666
+        unit: '1'
+        rel_tol: 1.0e-05
+      gamma:
+        value: 15.012
+        unit: '1'
+        rel_tol: 0.0001
+      phi_1:
+        value: 1.6336
+        unit: '1'
+        rel_tol: 0.0001
+      critical_stress:
+        value: 1410.5
+        unit: MPa
+        rel_tol: 0.0001
+      normalised_slenderness:
+        value: 0.5017
+        unit: '1'
+        rel_tol: 0.0002
+      stability_factor:
+        value: 0.8711
+        unit: '1'
+        rel_tol: 0.0002
+      utilization:
+        value: 0.6022
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-3211-V2
+  title: Same beam with l = 4500 mm
+  kind: hand_calculation
+  source: φ_1 = ½ x (1.300 + 0.769) = 1.035; σ_cr = 907 MPa; λ_n,b = 0.626; φ_d = 0.817; ratio 0.642.
+  inputs:
+    moment_x: 400 kN*m
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_depth: 568 mm
+    web_thickness: 10 mm
+    length: 4500 mm
+    section_modulus_1x: 2.5e6 mm**3
+    design_strength: 305 MPa
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 0.816713
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 47.3451
+        unit: '1'
+        rel_tol: 1.0e-05
+      gamma:
+        value: 15.0117
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi_1:
+        value: 1.03464
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 907.0
+        unit: MPa
+        rel_tol: 0.0002
+      normalised_slenderness:
+        value: 0.6256
+        unit: '1'
+        rel_tol: 0.0002
+      utilization:
+        value: 0.6423
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-3211-V3
+  title: Larger moment on a longer length, M_x = 800 kN·m, l = 6000 mm
+  kind: hand_calculation
+  source: 'σ_cr = 919 MPa, λ_n,b = 0.621, φ_d = 0.819. 800e6/(0.819 x 2.5e6 x 305) = 1.281: the check fails, so
+    knee braces or stiffeners are needed.'
+  inputs:
+    moment_x: 800 kN*m
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_depth: 568 mm
+    web_thickness: 10 mm
+    length: 6000 mm
+    section_modulus_1x: 2.5e6 mm**3
+    design_strength: 305 MPa
+    yield_strength: 355 MPa
+  expect:
+    warnings:
+    - restraint_required
+    results:
+      normalised_slenderness:
+        value: 0.621389
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 919.392
+        unit: MPa
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.818725
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 47.0255
+        unit: '1'
+        rel_tol: 1.0e-05
+      gamma:
+        value: 15.0117
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi_1:
+        value: 1.04936
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.2815
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-3211-B1
+  title: Short length, l = 1500 mm
+  kind: boundary
+  source: 'σ_cr = 4991 MPa and λ_n,b = 0.267 ≤ 0.45: no check is required.'
+  inputs:
+    moment_x: 400 kN*m
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_depth: 568 mm
+    web_thickness: 10 mm
+    length: 1500 mm
+    section_modulus_1x: 2.5e6 mm**3
+    design_strength: 305 MPa
+    yield_strength: 355 MPa
+  expect:
+    warnings:
+    - check_not_required
+    results:
+      utilization:
+        value: 0.54992
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 4991.14
+        unit: MPa
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.95394
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 20.1829
+        unit: '1'
+        rel_tol: 1.0e-05
+      gamma:
+        value: 15.0117
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi_1:
+        value: 5.89325
+        unit: '1'
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 0.2667
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-3211-B2
+  title: Stocky beam, flange 300 x 25, web 450 x 14
+  kind: boundary
+  source: 'λ_n,b = 0.221 ≤ 0.45: no check is required.'
+  inputs:
+    moment_x: 400 kN*m
+    flange_width: 300 mm
+    flange_thickness: 25 mm
+    web_depth: 450 mm
+    web_thickness: 14 mm
+    length: 2000 mm
+    section_modulus_1x: 2.5e6 mm**3
+    design_strength: 305 MPa
+    yield_strength: 355 MPa
+  expect:
+    warnings:
+    - check_not_required
+    results:
+      utilization:
+        value: 0.541877
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 7248.51
+        unit: MPa
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.968098
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 16.7478
+        unit: '1'
+        rel_tol: 1.0e-05
+      gamma:
+        value: 23.3805
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi_1:
+        value: 3.29484
+        unit: '1'
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 0.2213
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-3211-R1
+  title: Zero length
+  kind: reject
+  inputs:
+    moment_x: 400 kN*m
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_depth: 568 mm
+    web_thickness: 10 mm
+    length: 0 mm
+    section_modulus_1x: 2.5e6 mm**3
+    design_strength: 305 MPa
+    yield_strength: 355 MPa
+  expect_error: out_of_scope
+- id: G-3211-R2
+  title: Zero web thickness
+  kind: reject
+  inputs:
+    moment_x: 400 kN*m
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_depth: 568 mm
+    web_thickness: 0 mm
+    length: 3000 mm
+    section_modulus_1x: 2.5e6 mm**3
+    design_strength: 305 MPa
+    yield_strength: 355 MPa
+  expect_error: out_of_scope
+- id: G-3211-R3
+  title: Negative moment entered
+  kind: reject
+  inputs:
+    moment_x: -5 kN*m
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_depth: 568 mm
+    web_thickness: 10 mm
+    length: 3000 mm
+    section_modulus_1x: 2.5e6 mm**3
+    design_strength: 305 MPa
+    yield_strength: 355 MPa
+  expect_error: out_of_scope

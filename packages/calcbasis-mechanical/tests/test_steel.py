@@ -2193,3 +2193,73 @@ def test_steel_batch_38_gb_frame_column_effective_length():
     assert amplification(600.0, 600.0) == pytest.approx(2**0.5)
     assert storey_factor(2.0e7, 8.0e5, 2.0e4, 600.0, 300.0) == pytest.approx((25.0 * 1020.0 / 2.0e4) ** 0.5)
     assert required_stiffness(12000.0, 12000.0, 235.0) == pytest.approx(4.4 * 100.0 / 235.0 * 12000.0)
+
+
+def test_steel_batch_39_gb_stepped_columns_and_beam_bottom_flange():
+    from calcbasis_mechanical.steel.g2302_gb_axial_stability import stability_factor
+    from calcbasis_mechanical.steel.g2507_gb_stepped_column_length_factor import (
+        REDUCTIONS,
+        double_step_factor,
+        single_step_factor,
+    )
+    from calcbasis_mechanical.steel.g3211_gb_frame_beam_bottom_flange import critical_stress
+
+    # a "stepped" column with identical segments is a uniform column of the total height:
+    # cantilever (K = 2) with a free top, sway-permitted fixed-fixed (K = 1) with the top held against rotation
+    for h_u, h_l in ((3.0, 7.0), (5.0, 5.0), (2.0, 9.0)):
+        k_1, eta_1, total = h_l / h_u, h_u / h_l, (h_u + h_l) / h_l
+        assert single_step_factor("free", k_1, eta_1) == pytest.approx(2.0 * total, rel=1e-6)
+        assert single_step_factor("no_rotation", k_1, eta_1) == pytest.approx(total, rel=1e-6)
+    h_u, h_m, h_l = 2.0, 3.0, 5.0
+    args = (h_l / h_u, h_l / h_m, h_u / h_l, h_m / h_l)
+    assert double_step_factor("free", *args) == pytest.approx(2.0 * (h_u + h_m + h_l) / h_l, rel=1e-6)
+    assert double_step_factor("no_rotation", *args) == pytest.approx((h_u + h_m + h_l) / h_l, rel=1e-6)
+    # a double-stepped column whose middle and bottom segments are identical is a single-stepped one
+    single = single_step_factor("free", 0.2 * 8.0 / 3.0, 3.0 / 8.0 * (0.4 / 0.2) ** 0.5)
+    double = double_step_factor("free", 0.2 * 5.0 / 3.0, 5.0 / 3.0, 3.0 / 5.0 * (0.4 / 0.2) ** 0.5, 3.0 / 5.0)
+    assert double * 5.0 == pytest.approx(single * 8.0, rel=1e-6)
+    assert sorted(set(REDUCTIONS.values())) == [0.7, 0.8, 0.9]
+    r = _run(
+        "G-2507",
+        top="free",
+        building="single_span_other_roof_braced",
+        height_upper="4000 mm",
+        height_lower="10000 mm",
+        inertia_upper="1.5e9 mm**4",
+        inertia_lower="1.0e10 mm**4",
+        force_upper="500 kN",
+        force_lower="2000 kN",
+    )
+    assert r["lower_factor"] == pytest.approx(0.8 * r["unreduced_factor"])
+    assert r["upper_factor"] * r["eta_1"] == pytest.approx(r["lower_factor"])
+    # distortional buckling: φ_1 has its minimum of 1.0 where l² = 5.436·γ·h_w², and the stress is lowest there
+    gamma, _, _ = critical_stress(200.0, 16.0, 568.0, 10.0, 3000.0, 206000.0)
+    worst = (5.436 * gamma * 568.0**2) ** 0.5
+    assert critical_stress(200.0, 16.0, 568.0, 10.0, worst, 206000.0)[1] == pytest.approx(1.0)
+    low = critical_stress(200.0, 16.0, 568.0, 10.0, worst, 206000.0)[2]
+    assert all(critical_stress(200.0, 16.0, 568.0, 10.0, worst * k, 206000.0)[2] > low for k in (0.5, 0.8, 1.3, 2.0))
+    b = _run(
+        "G-3211",
+        moment_x="400 kN*m",
+        flange_width="200 mm",
+        flange_thickness="16 mm",
+        web_depth="568 mm",
+        web_thickness="10 mm",
+        length="3000 mm",
+        section_modulus_1x="2.5e6 mm**3",
+        design_strength="305 MPa",
+        yield_strength="355 MPa",
+    )
+    assert b["stability_factor"] == pytest.approx(stability_factor(b["normalised_slenderness"], "b"))
+    # the beam brace force equals the column brace force of G-4407 for the flange force
+    brace = _run(
+        "G-3212",
+        end_connection="torsionally_restrained",
+        support_spacing="3000 mm",
+        flange_area="4000 mm**2",
+        flange_stress="200 MPa",
+        arrangement="multiple_braces",
+        brace_count=3,
+    )
+    column = _run("G-4407", arrangement="multiple_braces", axial_force="800 kN", brace_count=3)
+    assert brace["bracing_force"] == pytest.approx(column["bracing_force"])

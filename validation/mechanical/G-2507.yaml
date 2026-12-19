@@ -1,0 +1,422 @@
+calculation: mechanical/G-2507
+cases:
+- id: G-2507-V1
+  title: Single-stepped column pinned to the roof girder, K_1 = 0.3, η_1 = 1.0
+  kind: published
+  source: 'K_1 = (1.2e9/1.0e10) x (10,000/4000) = 0.3; η_1 = 0.4 x √(0.75/0.12) = 1.0. Table E.0.3 of GB 50017-2017
+    lists μ_2 = 2.94. Single span with up to 6 columns in a row: reduction 0.9, μ_l = 2.64, and μ_u = μ_l/η_1 =
+    2.64.'
+  inputs:
+    top: free
+    building: single_span_up_to_6_columns
+    height_upper: 4000 mm
+    height_lower: 10000 mm
+    inertia_upper: 1200000000.0 mm**4
+    inertia_lower: 10000000000.0 mm**4
+    force_upper: 1500 kN
+    force_lower: 2000 kN
+  expect:
+    no_warnings: true
+    results:
+      upper_factor:
+        value: 2.64319
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_length:
+        value: 26431.9
+        unit: mm
+        rel_tol: 1.0e-05
+      upper_length:
+        value: 10572.8
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness_ratio_1:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-09
+      eta_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      unreduced_factor:
+        value: 2.94
+        unit: '1'
+        rel_tol: 0.002
+      reduction_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-12
+      lower_factor:
+        value: 2.646
+        unit: '1'
+        rel_tol: 0.002
+- id: G-2507-V2
+  title: Same column rigidly connected to a roof truss
+  kind: published
+  source: Table E.0.4 lists μ_2 = 2.00 for η_1 = 1.0 at any K_1. With the 0.9 reduction μ_l = 1.80.
+  inputs:
+    top: no_rotation
+    building: single_span_up_to_6_columns
+    height_upper: 4000 mm
+    height_lower: 10000 mm
+    inertia_upper: 1200000000.0 mm**4
+    inertia_lower: 10000000000.0 mm**4
+    force_upper: 1500 kN
+    force_lower: 2000 kN
+  expect:
+    no_warnings: true
+    results:
+      upper_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_length:
+        value: 7200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio_1:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      eta_1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      unreduced_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_factor:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      lower_length:
+        value: 18000
+        unit: mm
+        rel_tol: 1.0e-06
+- id: G-2507-V3
+  title: Lighter upper segment, K_1 = 0.2, η_1 = 0.5, multi-span building with large-panel roof
+  kind: published
+  source: 'K_1 = 0.08 x 2.5 = 0.2; η_1 = 0.4 x √(0.125/0.08) = 0.5. Table E.0.3 lists 2.12. Reduction 0.7: μ_l =
+    1.49, μ_u = 1.49/0.5 = 2.97.'
+  inputs:
+    top: free
+    building: multi_span_large_panel_roof
+    height_upper: 4000 mm
+    height_lower: 10000 mm
+    inertia_upper: 800000000.0 mm**4
+    inertia_lower: 10000000000.0 mm**4
+    force_upper: 250 kN
+    force_lower: 2000 kN
+  expect:
+    no_warnings: true
+    results:
+      lower_length:
+        value: 14861.3
+        unit: mm
+        rel_tol: 1.0e-05
+      upper_length:
+        value: 11889.0
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio_1:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      eta_1:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      unreduced_factor:
+        value: 2.12
+        unit: '1'
+        rel_tol: 0.003
+      lower_factor:
+        value: 1.486
+        unit: '1'
+        rel_tol: 0.003
+      upper_factor:
+        value: 2.972
+        unit: '1'
+        rel_tol: 0.003
+- id: G-2507-V4
+  title: Case V3 with the top held against rotation
+  kind: published
+  source: Table E.0.4 lists 1.89 for K_1 = 0.2 and η_1 = 0.5.
+  inputs:
+    top: no_rotation
+    building: multi_span_large_panel_roof
+    height_upper: 4000 mm
+    height_lower: 10000 mm
+    inertia_upper: 800000000.0 mm**4
+    inertia_lower: 10000000000.0 mm**4
+    force_upper: 250 kN
+    force_lower: 2000 kN
+  expect:
+    no_warnings: true
+    results:
+      lower_factor:
+        value: 1.32331
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_factor:
+        value: 2.64662
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_length:
+        value: 13233.1
+        unit: mm
+        rel_tol: 1.0e-05
+      upper_length:
+        value: 10586.5
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio_1:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      eta_1:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      unreduced_factor:
+        value: 1.89
+        unit: '1'
+        rel_tol: 0.003
+- id: G-2507-V5
+  title: Double-stepped column pinned at the top, K_1 = 0.05, K_2 = 0.2, η_1 = 0.2, η_2 = 1.2
+  kind: published
+  source: 'K_1 = 0.0125 x 4 = 0.05; K_2 = 0.1 x 2 = 0.2; η_1 = 0.25 x √(0.008 x 80) = 0.2; η_2 = 0.5 x √(0.576 x
+    10) = 1.2. Table E.0.5 lists μ_3 = 3.13. Reduction 0.9: μ_l = 2.82, middle segment 2.82/1.2 = 2.35, upper segment
+    2.82/0.2 = 14.1.'
+  inputs:
+    top: free
+    building: single_span_up_to_6_columns
+    height_upper: 2500 mm
+    height_lower: 10000 mm
+    inertia_upper: 125000000.0 mm**4
+    inertia_lower: 10000000000.0 mm**4
+    force_upper: 20 kN
+    force_lower: 2500 kN
+    height_middle: 5000 mm
+    inertia_middle: 1.0e9 mm**4
+    force_middle: 1440 kN
+  expect:
+    no_warnings: true
+    results:
+      lower_factor:
+        value: 2.82064
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_factor:
+        value: 14.1032
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_length:
+        value: 28206.4
+        unit: mm
+        rel_tol: 1.0e-05
+      upper_length:
+        value: 35258.0
+        unit: mm
+        rel_tol: 1.0e-05
+      middle_length:
+        value: 11752.7
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio_1:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      eta_1:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio_2:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-09
+      eta_2:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-09
+      unreduced_factor:
+        value: 3.13
+        unit: '1'
+        rel_tol: 0.002
+      middle_factor:
+        value: 2.35
+        unit: '1'
+        rel_tol: 0.002
+- id: G-2507-V6
+  title: Same double-stepped column with the top held against rotation
+  kind: published
+  source: Table E.0.6 lists μ_3 = 2.86.
+  inputs:
+    top: no_rotation
+    building: single_span_up_to_6_columns
+    height_upper: 2500 mm
+    height_lower: 10000 mm
+    inertia_upper: 125000000.0 mm**4
+    inertia_lower: 10000000000.0 mm**4
+    force_upper: 20 kN
+    force_lower: 2500 kN
+    height_middle: 5000 mm
+    inertia_middle: 1.0e9 mm**4
+    force_middle: 1440 kN
+  expect:
+    no_warnings: true
+    results:
+      lower_factor:
+        value: 2.57606
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_factor:
+        value: 12.8803
+        unit: '1'
+        rel_tol: 1.0e-05
+      middle_factor:
+        value: 2.14671
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_length:
+        value: 25760.6
+        unit: mm
+        rel_tol: 1.0e-05
+      upper_length:
+        value: 32200.7
+        unit: mm
+        rel_tol: 1.0e-05
+      middle_length:
+        value: 10733.6
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio_1:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      eta_1:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio_2:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      eta_2:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      unreduced_factor:
+        value: 2.86
+        unit: '1'
+        rel_tol: 0.002
+- id: G-2507-B1
+  title: Proportions between table points, K_1 = 0.375, η_1 = 0.516
+  kind: boundary
+  source: 'μ = 2.2419 satisfies the equation: with x = π/2.2419 = 1.4013, η_1·K_1·tan x·tan(η_1·x) = 0.19365 x 5.846
+    x 0.8836 = 1.000.'
+  inputs:
+    top: free
+    building: single_span_up_to_6_columns
+    height_upper: 4000 mm
+    height_lower: 10000 mm
+    inertia_upper: 1500000000.0 mm**4
+    inertia_lower: 10000000000.0 mm**4
+    force_upper: 500 kN
+    force_lower: 2000 kN
+  expect:
+    no_warnings: true
+    results:
+      upper_factor:
+        value: 3.90719
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_length:
+        value: 20176.6
+        unit: mm
+        rel_tol: 1.0e-05
+      upper_length:
+        value: 15628.8
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_ratio_1:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      eta_1:
+        value: 0.516398
+        unit: '1'
+        rel_tol: 1.0e-05
+      unreduced_factor:
+        value: 2.2419
+        unit: '1'
+        rel_tol: 0.0001
+      lower_factor:
+        value: 2.0177
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2507-R1
+  title: Middle segment height given without its other data
+  kind: reject
+  inputs:
+    top: free
+    building: single_span_up_to_6_columns
+    height_upper: 4000 mm
+    height_lower: 10000 mm
+    inertia_upper: 1200000000.0 mm**4
+    inertia_lower: 10000000000.0 mm**4
+    force_upper: 1500 kN
+    force_lower: 2000 kN
+    height_middle: 4000 mm
+  expect_error: invalid_value
+- id: G-2507-R2
+  title: Zero upper segment height
+  kind: reject
+  inputs:
+    top: free
+    building: single_span_up_to_6_columns
+    height_upper: 0 mm
+    height_lower: 10000 mm
+    inertia_upper: 1200000000.0 mm**4
+    inertia_lower: 10000000000.0 mm**4
+    force_upper: 1500 kN
+    force_lower: 2000 kN
+  expect_error: out_of_scope
+- id: G-2507-R3
+  title: Unknown building type
+  kind: reject
+  inputs:
+    top: free
+    building: other
+    height_upper: 4000 mm
+    height_lower: 10000 mm
+    inertia_upper: 1200000000.0 mm**4
+    inertia_lower: 10000000000.0 mm**4
+    force_upper: 1500 kN
+    force_lower: 2000 kN
+  expect_error: invalid_value
