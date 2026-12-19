@@ -50,7 +50,7 @@ One data point per tool call goes to Workers Analytics Engine (`workers/gateway/
 
 | Column | Meaning |
 | --- | --- |
-| `index1`, `blob1` | tool name |
+| `index1`, `blob1` | tool name; `mcp:<method>` for a request that is not a tool call (`mcp:initialize`, `mcp:server/discover`, `mcp:tools/list`, `mcp:get`, `mcp:other`, ...) |
 | `blob2` | calculation id, only if the engine knows it; otherwise empty |
 | `blob3` | `ok`, `error` or `limited` |
 | `blob4` | error code from the engine (`out_of_scope`, `missing_unit`, ...) |
@@ -64,10 +64,10 @@ One data point per tool call goes to Workers Analytics Engine (`workers/gateway/
 | `blob13` | a calculation id that was asked for and does not exist (only if it has the shape of an id) |
 | `blob14` | for a refused run, the inputs at fault: `missing:a,b unknown:c invalid:d outside:e` (names of inputs and checks, never values) |
 | `blob15` | warning codes of a successful run |
-| `blob16` | unit conversion as `from>to` |
+| `blob16` | depends on the tool: unit conversion as `from>to`; category of a problem report; for `mcp:initialize`, the name and version the client gives for itself |
 | `blob17` | MCP protocol revision of the request |
 | `blob18` | version of the caller's program, from the User-Agent |
-| `blob19` | category of a problem report |
+| `blob19` | visitor id of the day (see below) |
 | `blob20` | `tester` for a call that carried the owner's test key (`TESTER_KEY`), otherwise empty |
 | `double1` | duration in ms |
 | `double2` | number of results returned, for `search_calculations`; otherwise -1 |
@@ -80,8 +80,17 @@ that have them empty.
 Text columns are empty and number columns -1 where they do not apply. The columns are defined in
 `workers/gateway/src/usage-fields.ts` and checked by `scripts/usage_test.mjs`.
 
-Not recorded: input values, results, report text, network addresses. Nothing ties one call to another,
-so the statistics cannot say how many different callers there were or which search led to which run.
+**Visitor id.** The caller's address (IPv6 by /64) is hashed together with a random value, and the
+first 16 hex digits are stored. The random value lives in one Durable Object (`visitor-salt`) and is
+replaced at the start of every UTC day, so an id tells callers apart within a day (how many there were,
+whether a search was followed by a run) and cannot be linked to an address or to another day. Counts
+of visitors over several days are therefore sums of daily visitors.
+
+**Requests that are not tool calls** (connecting, listing the tools, an old-style GET) are recorded
+with `mcp:` in the tool column; requests refused with HTTP 429 are not. Select tool calls with
+`blob1 NOT LIKE 'mcp:%'`.
+
+Not recorded: input values, results, report text, network addresses.
 Cloudflare's own request logs for the Workers (observability is on) hold request metadata for a few
 days; they do not contain request bodies.
 
@@ -101,14 +110,14 @@ GROUP BY calculation ORDER BY calls DESC
 -- What goes wrong
 SELECT blob1 AS tool, blob4 AS code, SUM(_sample_interval) AS calls
 FROM calcbasis_usage
-WHERE timestamp > NOW() - INTERVAL '7' DAY AND blob3 != 'ok'
+WHERE timestamp > NOW() - INTERVAL '7' DAY AND blob3 != 'ok' AND blob1 NOT LIKE 'mcp:%'
 GROUP BY tool, code ORDER BY calls DESC
 
 -- Calls per day and how many were refused by a limit
 SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS day,
        SUM(_sample_interval) AS calls,
        SUM(IF(blob3 = 'limited', _sample_interval, 0)) AS limited
-FROM calcbasis_usage GROUP BY day ORDER BY day
+FROM calcbasis_usage WHERE blob1 NOT LIKE 'mcp:%' GROUP BY day ORDER BY day
 
 -- What people search for, and what they got (leave our own checks out)
 SELECT blob8 AS search, blob10 AS standard, blob11 AS first_results,
@@ -145,6 +154,30 @@ FROM calcbasis_usage
 WHERE blob1 = 'run_calculation' AND blob3 = 'error' AND blob5 != 'selftest'
   AND timestamp > NOW() - INTERVAL '30' DAY
 GROUP BY calculation, code, inputs_at_fault ORDER BY times DESC LIMIT 200
+
+-- Visitors per day, and how many of them ran a calculation
+SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS day,
+       COUNT(DISTINCT blob19) AS visitors,
+       COUNT(DISTINCT IF(blob1 = 'run_calculation', blob19, NULL)) AS visitors_who_ran
+FROM calcbasis_usage
+WHERE blob19 != '' AND blob5 != 'selftest' AND blob20 = '' AND timestamp > NOW() - INTERVAL '30' DAY
+GROUP BY day ORDER BY day
+
+-- One row per visitor and day: connected, listed, searched, described, ran (connected without a call = looked and left)
+SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS day, blob19 AS visitor, blob5 AS client, blob6 AS country,
+       SUM(IF(blob1 LIKE 'mcp:%', _sample_interval, 0)) AS requests,
+       SUM(IF(blob1 = 'search_calculations', _sample_interval, 0)) AS searches,
+       SUM(IF(blob1 = 'describe_calculation', _sample_interval, 0)) AS describes,
+       SUM(IF(blob1 = 'run_calculation', _sample_interval, 0)) AS runs
+FROM calcbasis_usage
+WHERE blob19 != '' AND blob5 != 'selftest' AND blob20 = '' AND timestamp > NOW() - INTERVAL '7' DAY
+GROUP BY day, visitor, client, country ORDER BY day DESC, runs DESC LIMIT 500
+
+-- What clients call themselves when they connect
+SELECT blob16 AS client_info, SUM(_sample_interval) AS connections
+FROM calcbasis_usage
+WHERE blob1 = 'mcp:initialize' AND timestamp > NOW() - INTERVAL '30' DAY
+GROUP BY client_info ORDER BY connections DESC
 
 -- Clients, their versions and protocol revisions
 SELECT blob5 AS client, blob18 AS version, blob17 AS protocol, SUM(_sample_interval) AS calls

@@ -10,7 +10,7 @@ import { McpServer, createMcpHandler } from "@modelcontextprotocol/server";
 import { z } from "zod";
 import { type LimitsEnv, admit, describeLimits, tooManyRequests } from "./limits";
 import { MAX_CONTACT, type ReportEnv, fileReport, reportLimited } from "./report";
-import { type UsageEnv, recordCall } from "./usage";
+import { type UsageEnv, recordCall, recordRequest } from "./usage";
 import type { Asked } from "./usage-fields";
 
 export { QuotaCounter } from "./limits";
@@ -28,6 +28,9 @@ const INSTRUCTIONS =
 	"network address has a daily allowance, and calculations may still change (every change is in the changelog " +
 	"at https://calcbasis.com/changelog/). " +
 	"Results are for reference only and must be reviewed by a qualified engineer.";
+
+/** Request bodies up to this size are looked at to tell connecting and listing apart; larger ones count as "other". */
+const MAX_BODY_SEEN = 65536;
 
 /** Hints for clients: these tools only read. */
 const READ_ONLY = { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false };
@@ -101,7 +104,7 @@ function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) 
 		const startedAt = Date.now();
 		const refused = await admit(env, request, tool === "run_calculation", (work) => ctx.waitUntil(work));
 		const result: EngineResult = refused ?? (await work());
-		recordCall(env, request, tool, calculationId, result, startedAt, refused !== null, asked);
+		ctx.waitUntil(recordCall(env, request, tool, calculationId, result, startedAt, refused !== null, asked));
 		return toolResult(result);
 	}
 
@@ -343,7 +346,7 @@ const INFO = {
 	connect: "https://calcbasis.com/agents/",
 	source: "https://github.com/calcbasis/calcbasis",
 	privacy:
-		"No sign-in. Inputs and results are not stored. Statistics keep which calculation was called and the search text, without addresses: https://calcbasis.com/privacy/",
+		"No sign-in. Inputs and results are not stored. Statistics keep which calculation was called and the search text, with a visitor id that changes daily and no addresses: https://calcbasis.com/privacy/",
 	license: "AGPL-3.0-or-later",
 	disclaimer: DISCLAIMER,
 };
@@ -370,7 +373,16 @@ export default {
 			const handler = createMcpHandler(() => createServer(env, request, ctx), {
 				onerror: (error) => console.error(`mcp: ${error.message}`),
 			});
+			const startedAt = Date.now();
+			// A copy of a small body, to see afterwards what kind of request it was (usage.ts). Tool calls record themselves.
+			const size = Number(request.headers.get("content-length") ?? "");
+			const body = request.method === "POST" && size > 0 && size <= MAX_BODY_SEEN ? request.clone().text() : null;
 			const response = await handler.fetch(request);
+			ctx.waitUntil(
+				Promise.resolve(body)
+					.catch(() => null)
+					.then((text) => recordRequest(env, request, text, response.status, startedAt)),
+			);
 			const headers = new Headers(response.headers);
 			for (const [name, value] of Object.entries(CORS)) headers.set(name, value);
 			return new Response(response.body, { status: response.status, statusText: response.statusText, headers });
