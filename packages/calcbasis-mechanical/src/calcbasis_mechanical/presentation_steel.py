@@ -65,6 +65,18 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "λ_eq": r"\lambda_{eq}",
+    "λ_eq/λ_y": r"\lambda_{eq}/\lambda_y",
+    "[b/t]": r"[b/t]",
+    "[b/t]_0": r"[b/t]_0",
+    "N/(φAf)": r"N/(\varphi A f)",
+    "A_e/A": r"A_e/A",
+    "η_stab": r"\eta_{stab}",
+    "η_str": r"\eta_{str}",
+    "ρ_f": r"\rho_f",
+    "I_ω": r"I_\omega",
+    "l_ω": r"l_\omega",
+    "N_xyz": r"N_{xyz}",
     "L/h": r"L/h",
     "M_y,r": r"M_{y,r}",
     "M_y,s": r"M_{y,s}",
@@ -2741,6 +2753,56 @@ STEEL = {
             r"F_{bm} = \frac{N}{42 \sqrt{m + 1}}",
             r"F_{bn} = \frac{\sum N_i}{60} \left(0.6 + \frac{0.4}{n}\right)",
             r"F = \frac{\sum N}{42 \sqrt{m + 1}} \left(0.6 + \frac{0.4}{n}\right)",
+        ],
+    },
+    "mechanical/G-1406": {
+        "group": "steel-sections",
+        "slug": "g-1406-gb-compression-plate-slenderness",
+        "featured_case": "G-1406-V1",
+        "guidance": (
+            "Use this to check that the web, flange, wall or leg of a column is stocky enough not to buckle locally before the column itself does. The limit grows with the slenderness of the member, because a slender column fails at a lower stress. If the column carries less than its stability resistance, enter the load ratio and the limit is relaxed. A plate over the limit needs a stiffener or the effective-section check in G-2306."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_k = \sqrt{235/f_y}, \quad 30 \le \lambda \le 100",
+            r"\frac{h_0}{t_w} \le (25 + 0.5 \lambda)\, \varepsilon_k, \quad \frac{b}{t_f} \le (10 + 0.1 \lambda)\, \varepsilon_k",
+            r"\frac{b}{t} \le 40\, \varepsilon_k",
+            r"\frac{h_0}{t_w} \le (15 + 0.2 \lambda)\, \varepsilon_k \;\text{or}\; (13 + 0.17 \lambda)\, \varepsilon_k",
+            r"\frac{w}{t} \le 15\, \varepsilon_k, \quad \frac{D}{t} \le 100\, \varepsilon_k^2",
+            r"\alpha = \sqrt{\frac{\varphi A f}{N}}",
+        ],
+    },
+    "mechanical/G-2304": {
+        "group": "steel-columns",
+        "slug": "g-2304-gb-torsional-equivalent-slenderness",
+        "featured_case": "G-2304-V1",
+        "guidance": (
+            "Use this for columns and struts that can twist as they buckle: tees, double angles, single angles, channels and cruciform sections. Twisting lowers the buckling load, and the standard handles it by raising the slenderness. Put the result into the column stability check (G-2302) in place of the plain slenderness. For double angles and unequal single angles only the leg width and thickness are needed."
+        ),
+        "formulas_latex": [
+            r"i_0^2 = i_x^2 + i_y^2 + x_s^2 + y_s^2, \quad I_0 = A\, i_0^2",
+            r"\lambda_z = \sqrt{\frac{I_0}{I_t/25.7 + I_\omega/l_\omega^2}}",
+            r"\lambda_{yz} = \left[\frac{(\lambda_y^2 + \lambda_z^2) + \sqrt{(\lambda_y^2 + \lambda_z^2)^2 - 4 \left(1 - \frac{y_s^2}{i_0^2}\right) \lambda_y^2 \lambda_z^2}}{2}\right]^{1/2}",
+            r"\lambda_{yz} = \lambda_{large} \left[1 + k \left(\frac{\lambda_{small}}{\lambda_{large}}\right)^2\right], \quad \lambda_z = c\, \frac{b}{t}",
+            r"k, c = 0.16, 3.9;\; 0.25, 5.1;\; 0.06, 3.7;\; 0.25, 4.21",
+            r"\lambda_{xyz} = \pi \sqrt{\frac{E A}{N_{xyz}}}",
+            r"(N_x - N)(N_y - N)(N_z - N) - N^2 (N_x - N) \frac{y_s^2}{i_0^2} - N^2 (N_y - N) \frac{x_s^2}{i_0^2} = 0",
+            r"N_x = \frac{\pi^2 E A}{\lambda_x^2}, \quad N_y = \frac{\pi^2 E A}{\lambda_y^2}, \quad N_z = \frac{1}{i_0^2} \left(\frac{\pi^2 E I_\omega}{l_\omega^2} + G I_t\right)",
+        ],
+    },
+    "mechanical/G-2306": {
+        "group": "steel-columns",
+        "slug": "g-2306-gb-compression-effective-section",
+        "featured_case": "G-2306-V1",
+        "guidance": (
+            "Use this when a column has a web, box wall or angle leg thinner than the limits in G-1406 allow. The plate buckles early but keeps carrying load near its edges, so only part of its area counts. The calculation gives that fraction and the reduced area, then checks strength and stability with it. Flanges of H-sections are not reduced here and must still meet their own limit."
+        ),
+        "formulas_latex": [
+            r"\rho = \frac{1}{\lambda_{n,p}} \left(1 - \frac{0.19}{\lambda_{n,p}}\right), \quad \lambda_{n,p} = \frac{b/t}{56.2\, \varepsilon_k}",
+            r"\rho \ge (29\, \varepsilon_k + 0.25 \lambda)\, \frac{t}{b}",
+            r"\rho = \frac{1}{\lambda_{n,p}} \left(1 - \frac{0.1}{\lambda_{n,p}}\right), \quad \lambda_{n,p} = \frac{w/t}{16.8\, \varepsilon_k}",
+            r"\rho \ge (5\, \varepsilon_k + 0.13 \lambda)\, \frac{t}{w}",
+            r"A_e = \sum \rho_i A_i",
+            r"\frac{N}{A_{ne}} \le f, \quad \frac{N}{\varphi A_e f} \le 1",
         ],
     },
 }

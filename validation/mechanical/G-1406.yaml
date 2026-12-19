@@ -1,0 +1,406 @@
+calculation: mechanical/G-1406
+cases:
+- id: G-1406-V1
+  title: H-section web 400 x 8, λ = 60, Q235
+  kind: hand_calculation
+  source: Limit (25 + 0.5 x 60) x 1 = 55. h_0/t_w = 50, 91 % of the limit.
+  inputs:
+    element: h_web
+    width: 400 mm
+    thickness: 8 mm
+    yield_strength: 235 MPa
+    member_slenderness: 60
+  expect:
+    no_warnings: true
+    results:
+      width_ratio:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_limit:
+        value: 55.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 55
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.9091
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-1406-V2
+  title: H-section flange outstand 146 x 14, λ = 75, Q355
+  kind: hand_calculation
+  source: ε_k = √(235/355) = 0.8136. Limit (10 + 7.5) x 0.8136 = 14.24. b/t_f = 10.43, 73 %.
+  inputs:
+    element: h_flange
+    width: 146 mm
+    thickness: 14 mm
+    yield_strength: 355 MPa
+    member_slenderness: 75
+  expect:
+    no_warnings: true
+    results:
+      width_ratio:
+        value: 10.4286
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_limit:
+        value: 14.2383
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 14.24
+        unit: '1'
+        rel_tol: 0.0002
+      utilization:
+        value: 0.7324
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-1406-V3
+  title: Box wall 400 x 8, Q235
+  kind: hand_calculation
+  source: Limit 40. b/t = 50 is 25 % over, so the wall can buckle locally.
+  inputs:
+    element: box_wall
+    width: 400 mm
+    thickness: 8 mm
+    yield_strength: 235 MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      width_ratio:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_limit:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 40
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1406-V4
+  title: Web of a tee cut from a hot-rolled H, 250 x 10, λ = 80
+  kind: hand_calculation
+  source: Limit 15 + 0.2 x 80 = 31. h_0/t_w = 25, 81 %.
+  inputs:
+    element: tee_web_rolled
+    width: 250 mm
+    thickness: 10 mm
+    yield_strength: 235 MPa
+    member_slenderness: 80
+  expect:
+    no_warnings: true
+    results:
+      width_ratio:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_limit:
+        value: 31.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 31
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.8065
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-1406-V5
+  title: Web of a welded tee, same size
+  kind: hand_calculation
+  source: Limit 13 + 0.17 x 80 = 26.6. 25/26.6 = 0.940.
+  inputs:
+    element: tee_web_welded
+    width: 250 mm
+    thickness: 10 mm
+    yield_strength: 235 MPa
+    member_slenderness: 80
+  expect:
+    no_warnings: true
+    results:
+      width_ratio:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_limit:
+        value: 26.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 26.6
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.9398
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-1406-V6
+  title: Round tube 500 x 6, Q355
+  kind: hand_calculation
+  source: Limit 100 x 235/355 = 66.20. D/t = 83.33, 26 % over.
+  inputs:
+    element: round_tube
+    width: 500 mm
+    thickness: 6 mm
+    yield_strength: 355 MPa
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      width_ratio:
+        value: 83.3333
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_limit:
+        value: 66.1972
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 66.2
+        unit: '1'
+        rel_tol: 0.0002
+      utilization:
+        value: 1.259
+        unit: '1'
+        rel_tol: 0.0003
+- id: G-1406-V7
+  title: Web 480 x 8 in a column used to 64 % of its stability resistance
+  kind: hand_calculation
+  source: α = √(1/0.64) = 1.25. Limit 55 x 1.25 = 68.75. h_0/t_w = 60 passes at 87 %; without the relaxation it
+    would be 9 % over.
+  inputs:
+    element: h_web
+    width: 480 mm
+    thickness: 8 mm
+    yield_strength: 235 MPa
+    member_slenderness: 60
+    load_ratio: 0.64
+  expect:
+    no_warnings: true
+    results:
+      width_ratio:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_limit:
+        value: 55.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-09
+      limit:
+        value: 68.75
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.8727
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-1406-B1
+  title: Stocky column, λ = 20
+  kind: boundary
+  source: 'λ is taken as 30: limit 25 + 15 = 40.'
+  inputs:
+    element: h_web
+    width: 300 mm
+    thickness: 8 mm
+    yield_strength: 235 MPa
+    member_slenderness: 20
+  expect:
+    warnings:
+    - slenderness_clamped
+    results:
+      width_ratio:
+        value: 37.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.9375
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_limit:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 40
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1406-B2
+  title: Slender column, λ = 150
+  kind: boundary
+  source: 'λ is taken as 100: flange limit 10 + 10 = 20.'
+  inputs:
+    element: h_flange
+    width: 146 mm
+    thickness: 10 mm
+    yield_strength: 235 MPa
+    member_slenderness: 150
+  expect:
+    warnings:
+    - slenderness_clamped
+    results:
+      width_ratio:
+        value: 14.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.73
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_limit:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 20
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1406-B3
+  title: Equal angle with λ exactly 80·ε_k
+  kind: boundary
+  source: 'Still in the first range: w/t ≤ 15. w/t = 84/8 = 10.5, 70 %.'
+  inputs:
+    element: equal_angle_leg
+    width: 84 mm
+    thickness: 8 mm
+    yield_strength: 235 MPa
+    member_slenderness: 80
+  expect:
+    no_warnings: true
+    results:
+      width_ratio:
+        value: 10.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_limit:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 15
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1406-R1
+  title: Equal angle with λ above 80·ε_k
+  kind: reject
+  inputs:
+    element: equal_angle_leg
+    width: 84 mm
+    thickness: 8 mm
+    yield_strength: 235 MPa
+    member_slenderness: 90
+  expect_error: out_of_scope
+- id: G-1406-R2
+  title: Web without the member slenderness
+  kind: reject
+  inputs:
+    element: h_web
+    width: 400 mm
+    thickness: 8 mm
+    yield_strength: 235 MPa
+  expect_error: invalid_value
+- id: G-1406-R3
+  title: Load ratio above 1
+  kind: reject
+  inputs:
+    element: h_web
+    width: 400 mm
+    thickness: 8 mm
+    yield_strength: 235 MPa
+    member_slenderness: 60
+    load_ratio: 1.2
+  expect_error: out_of_scope

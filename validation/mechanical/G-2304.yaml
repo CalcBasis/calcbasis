@@ -1,0 +1,291 @@
+calculation: mechanical/G-2304
+cases:
+- id: G-2304-V1
+  title: Two equal angles 100 x 8 forming a T, λ_y = 80
+  kind: hand_calculation
+  source: λ_z = 3.9 x 100/8 = 48.75, below λ_y. λ_yz = 80 x (1 + 0.16 x (48.75/80)²) = 80 x 1.0594 = 84.75.
+  inputs:
+    section_type: double_equal_angle
+    slenderness_y: 80
+    leg_width: 100 mm
+    thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness_increase:
+        value: 1.05941
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_slenderness:
+        value: 48.75
+        unit: '1'
+        rel_tol: 1.0e-09
+      equivalent_slenderness:
+        value: 84.75
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2304-V2
+  title: Two angles 125 x 80 x 8, long legs together, λ_y = 60
+  kind: hand_calculation
+  source: λ_z = 5.1 x 80/8 = 51. λ_yz = 60 x (1 + 0.25 x (51/60)²) = 60 x 1.1806 = 70.84.
+  inputs:
+    section_type: double_angle_long_legs_together
+    slenderness_y: 60
+    leg_width: 80 mm
+    thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness_increase:
+        value: 1.18063
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_slenderness:
+        value: 51
+        unit: '1'
+        rel_tol: 1.0e-09
+      equivalent_slenderness:
+        value: 70.84
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2304-V3
+  title: Two angles 125 x 80 x 8, short legs together, λ_y = 50
+  kind: hand_calculation
+  source: 'λ_z = 3.7 x 125/8 = 57.81, above λ_y, so λ_z leads: 57.81 x (1 + 0.06 x (50/57.81)²) = 57.81 x 1.0449
+    = 60.41.'
+  inputs:
+    section_type: double_angle_short_legs_together
+    slenderness_y: 50
+    leg_width: 125 mm
+    thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness_increase:
+        value: 1.20814
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_slenderness:
+        value: 57.81
+        unit: '1'
+        rel_tol: 0.0001
+      equivalent_slenderness:
+        value: 60.41
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2304-V4
+  title: Tee-like singly symmetric section by the general expression
+  kind: hand_calculation
+  source: i_0² = 30² + 40² + 25² = 3125 mm², I_0 = 3000 x 3125 = 9.375e6 mm⁴. λ_z = √(9.375e6/(60,000/25.7)) = 63.37.
+    λ_y² + λ_z² = 10,415.6; root term √(10,415.6² − 4 x 0.8 x 6400 x 4015.6) = 5123.0; λ_yz = √((10,415.6 + 5123.0)/2)
+    = 88.14.
+  inputs:
+    section_type: singly_symmetric
+    slenderness_y: 80
+    shear_centre_y: 25 mm
+    gross_area: 3000 mm**2
+    radius_x: 30 mm
+    radius_y: 40 mm
+    torsion_constant: 60000 mm**4
+    warping_constant: 0 mm**6
+  expect:
+    no_warnings: true
+    results:
+      slenderness_increase:
+        value: 1.1018
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_slenderness:
+        value: 63.37
+        unit: '1'
+        rel_tol: 0.0001
+      equivalent_slenderness:
+        value: 88.14
+        unit: '1'
+        rel_tol: 0.0001
+      polar_radius:
+        value: 55.9
+        unit: mm
+        rel_tol: 0.0001
+- id: G-2304-V5
+  title: Doubly symmetric I-section, torsional buckling over 4 m
+  kind: hand_calculation
+  source: i_0² = 100² + 50² = 12,500 mm², I_0 = 1.0e8 mm⁴. I_t/25.7 = 11,673; I_ω/l_ω² = 5e11/4000² = 31,250. λ_z
+    = √(1.0e8/42,923) = 48.27.
+  inputs:
+    section_type: doubly_symmetric
+    gross_area: 8000 mm**2
+    radius_x: 100 mm
+    radius_y: 50 mm
+    torsion_constant: 300000 mm**4
+    warping_constant: 5e11 mm**6
+    torsional_length: 4000 mm
+  expect:
+    no_warnings: true
+    results:
+      torsional_slenderness:
+        value: 48.2674
+        unit: '1'
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 111.803
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 48.27
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2304-V6
+  title: Section without an axis of symmetry, x_s = 20 mm, y_s = 25 mm
+  kind: hand_calculation
+  source: i_0² = 3525 mm². N_x = π² x 206,000 x 3000/60² = 1694.3 kN, N_y = 953.0 kN, N_z = 79,000 x 60,000/3525
+    = 1344.7 kN. Stepping N upwards, the cubic first changes sign at N_xyz = 757.0 kN, so λ_xyz = π x √(206,000
+    x 3000/757,000) = 89.76.
+  inputs:
+    section_type: unsymmetric
+    slenderness_x: 60
+    slenderness_y: 80
+    shear_centre_x: 20 mm
+    shear_centre_y: 25 mm
+    gross_area: 3000 mm**2
+    radius_x: 30 mm
+    radius_y: 40 mm
+    torsion_constant: 60000 mm**4
+    warping_constant: 0 mm**6
+  expect:
+    no_warnings: true
+    results:
+      torsional_slenderness:
+        value: 67.3025
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_increase:
+        value: 1.12203
+        unit: '1'
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 59.3717
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 89.76
+        unit: '1'
+        rel_tol: 0.0001
+      critical_load:
+        value: 757000
+        unit: N
+        rel_tol: 0.0001
+- id: G-2304-V7
+  title: Single unequal angle 125 x 80 x 8, λ_v = 90
+  kind: hand_calculation
+  source: λ_z = 4.21 x 125/8 = 65.78. λ_xyz = 90 x (1 + 0.25 x (65.78/90)²) = 90 x 1.1336 = 102.02.
+  inputs:
+    section_type: single_unequal_angle
+    slenderness_y: 90
+    leg_width: 125 mm
+    thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness_increase:
+        value: 1.13355
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_slenderness:
+        value: 65.78
+        unit: '1'
+        rel_tol: 0.0001
+      equivalent_slenderness:
+        value: 102.02
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2304-B1
+  title: Equal double angles with λ_y = λ_z
+  kind: boundary
+  source: b/t = 20 gives λ_z = 78 = λ_y; both branches give 78 x 1.16 = 90.48.
+  inputs:
+    section_type: double_equal_angle
+    slenderness_y: 78
+    leg_width: 160 mm
+    thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      torsional_slenderness:
+        value: 78.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_increase:
+        value: 1.16
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 90.48
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2304-B2
+  title: Unsymmetric expression with x_s = 0 against the singly symmetric one
+  kind: boundary
+  source: With x_s = 0 and λ_x = 60 the cubic splits and its flexural-torsional root gives 88.16, against 88.14
+    from (7.2.2-4); the small gap is 25.7 against π²E/G = 25.74.
+  inputs:
+    section_type: unsymmetric
+    slenderness_x: 60
+    slenderness_y: 80
+    shear_centre_y: 25 mm
+    gross_area: 3000 mm**2
+    radius_x: 30 mm
+    radius_y: 40 mm
+    torsion_constant: 60000 mm**4
+    warping_constant: 0 mm**6
+  expect:
+    no_warnings: true
+    results:
+      torsional_slenderness:
+        value: 63.369
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_increase:
+        value: 1.102
+        unit: '1'
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 55.9017
+        unit: mm
+        rel_tol: 1.0e-05
+      critical_load:
+        value: 784771.0
+        unit: N
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 88.16
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2304-R1
+  title: Double angle without the leg width
+  kind: reject
+  inputs:
+    section_type: double_equal_angle
+    slenderness_y: 80
+    thickness: 8 mm
+  expect_error: invalid_value
+- id: G-2304-R2
+  title: Warping constant without a torsional length
+  kind: reject
+  inputs:
+    section_type: doubly_symmetric
+    gross_area: 8000 mm**2
+    radius_x: 100 mm
+    radius_y: 50 mm
+    torsion_constant: 300000 mm**4
+    warping_constant: 5e11 mm**6
+  expect_error: invalid_value
+- id: G-2304-R3
+  title: Zero thickness
+  kind: reject
+  inputs:
+    section_type: double_equal_angle
+    slenderness_y: 80
+    leg_width: 100 mm
+    thickness: 0 mm
+  expect_error: out_of_scope
