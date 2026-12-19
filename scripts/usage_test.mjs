@@ -2,7 +2,7 @@
  * What the usage statistics keep of a tool call (workers/gateway/src/usage-fields.ts).
  * Run with Node 22.18 or later: node scripts/usage_test.mjs
  */
-import { MAX_SEARCH_TEXT, cleanText, dataPoint } from "../workers/gateway/src/usage-fields.ts";
+import { MAX_SEARCH_TEXT, cleanText, dataPoint, requestsSeen } from "../workers/gateway/src/usage-fields.ts";
 
 let failed = 0;
 function check(ok, what, detail) {
@@ -23,7 +23,7 @@ const base = {
 	country: "DE",
 	environment: "production",
 };
-const B = { tool: 0, id: 1, outcome: 2, code: 3, client: 4, country: 5, env: 6, query: 7, group: 8, standard: 9, top: 10, notFound: 11, unknownId: 12, trouble: 13, warnings: 14, units: 15, protocol: 16, version: 17, category: 18 };
+const B = { tool: 0, id: 1, outcome: 2, code: 3, client: 4, country: 5, env: 6, query: 7, group: 8, standard: 9, top: 10, notFound: 11, unknownId: 12, trouble: 13, warnings: 14, units: 15, protocol: 16, version: 17, visitor: 18 };
 B.tester = 19;
 const D = { ms: 0, results: 1, strong: 2, total: 3, offset: 4, defaults: 5 };
 
@@ -129,11 +129,39 @@ const D = { ms: 0, results: 1, strong: 2, total: 3, offset: 4, defaults: 5 };
 	const odd = dataPoint({ ...base, tool: "convert_units", asked: { fromUnit: "x".repeat(80), toUnit: "m" }, result: { status: "error", error: { code: "unknown_unit" } } });
 	check(odd.blobs[B.units] === "", "an overlong unit is dropped");
 	const report = dataPoint({ ...base, tool: "report_issue", requestedId: "mechanical/B-01", asked: { category: "wrong_result" }, result: { status: "ok" } });
-	check(report.blobs[B.category] === "wrong_result", "report category is kept");
+	check(report.blobs[B.units] === "wrong_result", "report category is kept");
 	const self = dataPoint({ ...base, client: "selftest", userAgent: "node/22", protocol: "junk", country: "xx", tool: "ping", result: { status: "ok" } });
 	const own = dataPoint({ ...base, ownTester: true, tool: "ping", result: { status: "ok" } });
 	check(own.blobs[B.tester] === "tester" && self.blobs[B.tester] === "", "calls with the owner's test key are marked");
 	check(self.blobs[B.version] === "" && self.blobs[B.protocol] === "" && self.blobs[B.country] === "", "malformed protocol and country are dropped");
+}
+
+// Visitor id of the day: kept only in its exact shape.
+{
+	const point = dataPoint({ ...base, visitor: "0123456789abcdef", tool: "ping", result: { status: "ok" } });
+	check(point.blobs[B.visitor] === "0123456789abcdef", "visitor id is kept");
+	const bad = dataPoint({ ...base, visitor: "203.0.113.7", tool: "ping", result: { status: "ok" } });
+	check(bad.blobs[B.visitor] === "", "anything that is not a visitor id (an address, say) is dropped");
+}
+
+// Requests that are not tool calls.
+{
+	const names = (method, body) => requestsSeen(method, body).map((seen) => seen.name);
+	const rpc = (method, params) => JSON.stringify({ jsonrpc: "2.0", id: 1, method, params });
+	check(String(names("POST", rpc("tools/list"))) === "mcp:tools/list", "tools/list is recorded by name");
+	check(String(names("POST", rpc("server/discover"))) === "mcp:server/discover", "server/discover is recorded by name");
+	check(names("POST", rpc("tools/call", { name: "ping" })).length === 0, "a tool call leaves no second data point");
+	check(names("POST", JSON.stringify({ jsonrpc: "2.0", method: "notifications/initialized" })).length === 0, "notifications are not recorded");
+	check(names("POST", JSON.stringify({ jsonrpc: "2.0", id: 1, result: {} })).length === 0, "replies are not recorded");
+	check(String(names("POST", rpc("my/secret-method"))) === "mcp:other", "an unlisted method is recorded as other, without its name");
+	check(String(names("POST", "{not json")) === "mcp:invalid" && String(names("POST", null)) === "mcp:other", "unreadable bodies");
+	check(String(names("GET", null)) === "mcp:get" && String(names("DELETE", null)) === "mcp:delete", "GET and DELETE");
+	check(String(names("POST", JSON.stringify([JSON.parse(rpc("initialize")), JSON.parse(rpc("tools/list"))]))) === "mcp:initialize,mcp:tools/list", "a batch gives one entry per message");
+	const [hello] = requestsSeen("POST", rpc("initialize", { clientInfo: { name: "Claude Desktop", version: "1.4.2" }, capabilities: {} }));
+	const point = dataPoint({ ...base, tool: hello.name, result: { status: "ok" }, asked: { clientInfo: hello.clientInfo } });
+	check(point.blobs[B.tool] === "mcp:initialize" && point.blobs[B.units] === "Claude Desktop/1.4.2" && point.doubles[D.results] === -1, "connecting records what the client calls itself", point);
+	const refused = dataPoint({ ...base, tool: "mcp:get", result: { status: "error", error: { code: "http_405" } } });
+	check(refused.blobs[B.outcome] === "error" && refused.blobs[B.code] === "http_405", "a refused request records its HTTP status");
 }
 
 // Workers Analytics Engine: at most 20 text columns, 16 KB of text in a data point.

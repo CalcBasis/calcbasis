@@ -10,10 +10,15 @@
  *     search is meant to name an engineering problem, not a person.
  * Never part of a data point: input values, results, report text, network addresses.
  *
+ * Requests to the MCP endpoint that are not tool calls (connecting, listing the tools) leave a data
+ * point too, with "mcp:" and the method in place of the tool name, so that tool names and these never
+ * mix: `blob1 NOT LIKE 'mcp:%'` selects tool calls.
+ *
  * Columns (docs/operations.md has the queries). Text columns are "" and number columns -1 when they do
  * not apply to the tool.
  *   index1  tool
- *   blob1   tool                 blob2   calculation id the engine knows
+ *   blob1   tool, or "mcp:<method>" for a request that is not a tool call
+ *   blob2   calculation id the engine knows
  *   blob3   ok | error | limited blob4   error code
  *   blob5   client product name  blob6   country code          blob7  environment
  *   blob8   search text          blob9   search filter: group  blob10 search filter: standard
@@ -22,9 +27,12 @@
  *   blob13  calculation id that was asked for and does not exist
  *   blob14  what was wrong with the inputs of a refused run (names only, never values)
  *   blob15  warning codes of a successful run
- *   blob16  unit conversion, "from>to"
+ *   blob16  depends on the tool: unit conversion as "from>to"; category of a problem report; for
+ *           "mcp:initialize" the name and version the client gives for itself
  *   blob17  MCP protocol revision of the request
- *   blob18  client version       blob19  category of a problem report
+ *   blob18  client version
+ *   blob19  visitor id: the caller's address hashed with a random value that is replaced every UTC day,
+ *           so it tells callers apart within one day and means nothing afterwards
  *   blob20  "tester" for a call with the owner's test key, else ""
  *   double1 duration in ms       double2 number of search results returned
  *   double3 strong matches of a search        double4 all matches of a search
@@ -43,6 +51,8 @@ export interface Asked {
 	fromUnit?: string;
 	toUnit?: string;
 	category?: string;
+	/** What the client calls itself when it connects ("name/version"). */
+	clientInfo?: string;
 }
 
 export interface CallFacts {
@@ -56,6 +66,8 @@ export interface CallFacts {
 	/** The call carried the owner's test key (limits.ts), so it is our own testing, not a visitor. */
 	ownTester?: boolean;
 	userAgent: string;
+	/** Visitor id of the day (usage.ts), or "" when it could not be made. */
+	visitor?: string;
 	protocol: string;
 	country: unknown;
 	environment: string;
@@ -76,6 +88,7 @@ const CALCULATION_ID = /^[a-z][a-z0-9-]{0,30}\/[A-Za-z0-9][A-Za-z0-9.-]{0,30}$/;
 const ERROR_CODE = /^[a-z][a-z0-9_]{0,40}$/;
 const NAME = /^[A-Za-z][A-Za-z0-9_.-]{0,60}$/;
 const UNIT = /^[\p{L}\p{N} .*\/^%°·()+-]{1,40}$/u;
+const VISITOR = /^[0-9a-f]{16}$/;
 const PROTOCOL = /^\d{4}-\d{2}-\d{2}$/;
 const CLIENT_VERSION = /^[A-Za-z][A-Za-z0-9_.-]{0,30}\/([0-9][0-9A-Za-z.+-]{0,19})/;
 
@@ -194,10 +207,20 @@ export function dataPoint(facts: CallFacts): DataPoint {
 			wellFormedId && unknownId ? (facts.requestedId as string) : "",
 			run && !ok ? inputTrouble(error) : "",
 			joined(warningCodes),
-			tool === "convert_units" && fromUnit && toUnit ? `${fromUnit}>${toUnit}` : "",
+			tool === "convert_units"
+				? fromUnit && toUnit
+					? `${fromUnit}>${toUnit}`
+					: ""
+				: tool === "report_issue"
+					? typeof asked.category === "string" && ERROR_CODE.test(asked.category)
+						? asked.category
+						: ""
+					: tool === "mcp:initialize"
+						? cleanText(asked.clientInfo, MAX_FILTER)
+						: "",
 			PROTOCOL.test(facts.protocol) ? facts.protocol : "",
 			facts.client === "selftest" ? "" : (facts.userAgent.match(CLIENT_VERSION)?.[1] ?? ""),
-			tool === "report_issue" && typeof asked.category === "string" && ERROR_CODE.test(asked.category) ? asked.category : "",
+			typeof facts.visitor === "string" && VISITOR.test(facts.visitor) ? facts.visitor : "",
 			facts.ownTester ? "tester" : "",
 		],
 		doubles: [
@@ -209,4 +232,60 @@ export function dataPoint(facts: CallFacts): DataPoint {
 			run && ok && Array.isArray(result.defaults_used) ? result.defaults_used.length : -1,
 		],
 	};
+}
+
+/** Methods of the protocol that are recorded by name; anything else is "other". Tool calls are not listed: they have their own data point. */
+const METHODS = new Set([
+	"initialize",
+	"server/discover",
+	"ping",
+	"tools/list",
+	"prompts/list",
+	"prompts/get",
+	"resources/list",
+	"resources/read",
+	"resources/templates/list",
+	"completion/complete",
+	"logging/setLevel",
+]);
+
+export interface RequestSeen {
+	/** Goes into the tool column: "mcp:initialize", "mcp:tools/list", "mcp:get", ... */
+	name: string;
+	clientInfo?: string;
+}
+
+/**
+ * What a request to the MCP endpoint was, as far as it is not a tool call: one entry per protocol
+ * message that asks for something. Tool calls, notifications and replies leave nothing here.
+ */
+export function requestsSeen(httpMethod: string, body: string | null): RequestSeen[] {
+	if (httpMethod !== "POST") return [{ name: httpMethod === "GET" ? "mcp:get" : httpMethod === "DELETE" ? "mcp:delete" : "mcp:other" }];
+	if (body === null) return [{ name: "mcp:other" }];
+	let parsed: unknown;
+	try {
+		parsed = JSON.parse(body);
+	} catch {
+		return [{ name: "mcp:invalid" }];
+	}
+	const messages = Array.isArray(parsed) ? parsed.slice(0, 8) : [parsed];
+	const seen: RequestSeen[] = [];
+	for (const message of messages) {
+		if (typeof message !== "object" || message === null) {
+			seen.push({ name: "mcp:invalid" });
+			continue;
+		}
+		const { method, params } = message as { method?: unknown; params?: { clientInfo?: { name?: unknown; version?: unknown } } };
+		if (typeof method !== "string") continue; // a reply to something the server asked
+		if (method === "tools/call" || method.startsWith("notifications/")) continue;
+		if (method !== "initialize") {
+			seen.push({ name: METHODS.has(method) ? `mcp:${method}` : "mcp:other" });
+			continue;
+		}
+		const info = params?.clientInfo;
+		const name = typeof info?.name === "string" ? info.name : "";
+		const version = typeof info?.version === "string" ? info.version : "";
+		seen.push({ name: "mcp:initialize", clientInfo: name ? (version ? `${name}/${version}` : name) : undefined });
+	}
+	return seen;
 }
