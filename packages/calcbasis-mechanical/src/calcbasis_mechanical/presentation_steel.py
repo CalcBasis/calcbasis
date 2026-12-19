@@ -77,6 +77,15 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "v_l1/v_lu1": r"v_{l,1}/v_{lu,1}",
+    "v_l1": r"v_{l,1}",
+    "v_lu1": r"v_{lu,1}",
+    "A_e·f_r/b_f": r"A_e f_r/b_f",
+    "V_s/m_i": r"V_s/m_i",
+    "P_k,max": r"P_{k,max}",
+    "A_bh": r"A_{bh}",
+    "σ_sk": r"\sigma_{sk}",
+    "α_r": r"\alpha_r",
     "M/M_u": r"M/M_u",
     "M_u,r": r"M_{u,r}",
     "M/M_u,r": r"M/M_{u,r}",
@@ -3469,6 +3478,46 @@ STEEL = {
             r"f_{st} A_{st} + f (A - A_c) = f A_c",
             r"y_4 = \frac{A_{st} f_{st}}{2\, t_w f}",
             r"\text{partial connection:} \quad A_{st} f_{st} \rightarrow \min(n_r N_v,\; A_{st} f_{st})",
+        ],
+    },
+    "mechanical/G-7511": {
+        "group": "steel-composite",
+        "slug": "g-7511-gb-slab-longitudinal-shear",
+        "featured_case": "G-7511-V1",
+        "guidance": (
+            "Use this to check that the concrete slab of a composite beam does not split along the beam. The connectors push the slab lengthwise, and that force has to spread sideways into the slab through the concrete and the bars that run across the beam. The calculation compares the force on one possible splitting surface with what the concrete and the transverse bars can carry, and checks the minimum amount of transverse bars."
+        ),
+        "formulas_latex": [
+            r"v_{l,1} = \frac{V_s}{m_i} \quad \text{(b-b, c-c, d-d)}",
+            r"v_{l,1} = \max\left(\frac{V_s}{m_i} \frac{b_1}{b_e},\; \frac{V_s}{m_i} \frac{b_2}{b_e}\right) \quad \text{(a-a)}",
+            r"v_{lu,1} = \min\left(0.7 f_t b_f + 0.8 A_e f_r,\; 0.25\, b_f f_c\right)",
+            r"A_e = A_b + A_t,\; 2 A_b,\; 2 (A_b + A_{bh}),\; 2 A_{bh}",
+            r"\frac{A_e f_r}{b_f} > 0.75\ \text{N/mm}^2",
+        ],
+    },
+    "mechanical/G-7512": {
+        "group": "steel-composite",
+        "slug": "g-7512-gb-composite-rebar-stress",
+        "featured_case": "G-7512-V1",
+        "guidance": (
+            "Use this over the supports of a continuous composite beam, where the slab is in tension and cracks. Once the concrete has cracked, only the bars in the slab and the steel beam carry the moment. The calculation gives the stress in those bars under everyday loads, which is the number the crack width check of the concrete code starts from."
+        ),
+        "formulas_latex": [
+            r"M_k = M_e (1 - \alpha_r)",
+            r"\sigma_{sk} = \frac{M_k\, y_s}{I_{cr}}",
+            r"I_{cr},\ y_s: \ \text{steel beam plus } A_{st} \text{ at } h_{st} \text{ above its top}",
+        ],
+    },
+    "mechanical/G-8203": {
+        "group": "steel-beams",
+        "slug": "g-8203-gb-crane-sway-force",
+        "featured_case": "G-8203-V1",
+        "guidance": (
+            "Use this for the sideways push of a heavy-duty overhead crane on its runway girder. As the crane travels it sways and its wheels press against the rail. The force at each wheel is a set share of the largest wheel load, and the share depends on the kind of crane. It is used instead of the sideways braking force, not on top of it."
+        ),
+        "formulas_latex": [
+            r"H_k = \alpha\, P_{k,max}",
+            r"\alpha = 0.1,\ 0.15,\ 0.2",
         ],
     },
 }

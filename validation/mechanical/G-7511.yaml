@@ -1,0 +1,416 @@
+calculation: mechanical/G-7511
+cases:
+- id: G-7511-V1
+  title: 'Interface b-b around the studs: V_s = 1678.72 kN over 3 m, b_f = 300 mm, C30, bottom bars 785 mm²/m'
+  kind: hand_calculation
+  source: v = 1,678,720/3000 = 559.57 N/mm. A_e = 2 x 0.785 = 1.57 mm²/mm. 0.7 x 1.43 x 300 + 0.8 x 1.57 x 360 =
+    300.3 + 452.2 = 752.5 N/mm; 0.25 x 300 x 14.3 = 1072.5 N/mm. 559.57/752.46 = 0.744. A_e·f_r/b_f = 1.884 N/mm².
+  inputs:
+    interface: b-b
+    span_shear: 1678.72 kN
+    span_length: 3000 mm
+    interface_length: 300 mm
+    concrete_tensile_strength: 1.43 MPa
+    concrete_strength: 14.3 MPa
+    rebar_strength: 360 MPa
+    bottom_bars: 785 mm**2/m
+  expect:
+    no_warnings: true
+    results:
+      effective_bars:
+        value: 1570.0
+        unit: mm**2/m
+        rel_tol: 1.0e-05
+      shear_flow:
+        value: 559.573
+        unit: N/mm
+        rel_tol: 1.0e-05
+      reinforced_resistance:
+        value: 752.46
+        unit: N/mm
+        rel_tol: 1.0e-05
+      concrete_ceiling:
+        value: 1072.5
+        unit: N/mm
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 559.5733
+        unit: N/mm
+        rel_tol: 1.0e-06
+      resistance:
+        value: 752.46
+        unit: N/mm
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 0.743659
+        unit: '1'
+        rel_tol: 1.0e-05
+      reinforcement_ratio:
+        value: 1.884
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7511-V2
+  title: Interface a-a through a 120 mm slab, 900 mm of the 2000 mm effective width on each side
+  kind: hand_calculation
+  source: v = 559.57 x 900/2000 = 251.81 N/mm. A_e = 0.785 + 0.393 = 1.178 mm²/mm. 0.7 x 1.43 x 120 + 0.8 x 1.178
+    x 360 = 459.4 N/mm; 0.25 x 120 x 14.3 = 429 N/mm governs. 251.81/429 = 0.587.
+  inputs:
+    interface: a-a
+    span_shear: 1678.72 kN
+    span_length: 3000 mm
+    interface_length: 120 mm
+    concrete_tensile_strength: 1.43 MPa
+    concrete_strength: 14.3 MPa
+    rebar_strength: 360 MPa
+    top_bars: 393 mm**2/m
+    bottom_bars: 785 mm**2/m
+    left_width: 900 mm
+    right_width: 900 mm
+    effective_width: 2000 mm
+  expect:
+    no_warnings: true
+    results:
+      reinforcement_ratio:
+        value: 3.534
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_bars:
+        value: 1178.0
+        unit: mm**2/m
+        rel_tol: 1.0e-05
+      shear_flow:
+        value: 559.573
+        unit: N/mm
+        rel_tol: 1.0e-05
+      reinforced_resistance:
+        value: 459.384
+        unit: N/mm
+        rel_tol: 1.0e-05
+      concrete_ceiling:
+        value: 429.0
+        unit: N/mm
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 251.808
+        unit: N/mm
+        rel_tol: 1.0e-06
+      resistance:
+        value: 429
+        unit: N/mm
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 0.586965
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7511-V3
+  title: 'Interface c-c through a haunch: bottom bars 785 and haunch bars 565 mm²/m, b_f = 420 mm'
+  kind: hand_calculation
+  source: A_e = 2 x (0.785 + 0.565) = 2.7 mm²/mm. 0.7 x 1.43 x 420 + 0.8 x 2.7 x 360 = 420.4 + 777.6 = 1198.0 N/mm;
+    ceiling 1501.5 N/mm. 559.57/1198.02 = 0.467.
+  inputs:
+    interface: c-c
+    span_shear: 1678.72 kN
+    span_length: 3000 mm
+    interface_length: 420 mm
+    concrete_tensile_strength: 1.43 MPa
+    concrete_strength: 14.3 MPa
+    rebar_strength: 360 MPa
+    bottom_bars: 785 mm**2/m
+    haunch_bars: 565 mm**2/m
+  expect:
+    no_warnings: true
+    results:
+      design_shear:
+        value: 559.573
+        unit: N/mm
+        rel_tol: 1.0e-05
+      reinforcement_ratio:
+        value: 2.31429
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_flow:
+        value: 559.573
+        unit: N/mm
+        rel_tol: 1.0e-05
+      reinforced_resistance:
+        value: 1198.02
+        unit: N/mm
+        rel_tol: 1.0e-05
+      concrete_ceiling:
+        value: 1501.5
+        unit: N/mm
+        rel_tol: 1.0e-05
+      effective_bars:
+        value: 2700
+        unit: mm**2/m
+        rel_tol: 1.0e-09
+      resistance:
+        value: 1198.02
+        unit: N/mm
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 0.467082
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7511-V4
+  title: Interface d-d with light haunch bars of 250 mm²/m, b_f = 350 mm
+  kind: hand_calculation
+  source: 'A_e = 0.5 mm²/mm. 350.35 + 144 = 494.35 N/mm; 559.57/494.35 = 1.132: fails. A_e·f_r/b_f = 0.514 N/mm²,
+    below 0.75.'
+  inputs:
+    interface: d-d
+    span_shear: 1678.72 kN
+    span_length: 3000 mm
+    interface_length: 350 mm
+    concrete_tensile_strength: 1.43 MPa
+    concrete_strength: 14.3 MPa
+    rebar_strength: 360 MPa
+    haunch_bars: 250 mm**2/m
+  expect:
+    warnings:
+    - check_fails
+    - below_minimum_reinforcement
+    results:
+      design_shear:
+        value: 559.573
+        unit: N/mm
+        rel_tol: 1.0e-05
+      effective_bars:
+        value: 500.0
+        unit: mm**2/m
+        rel_tol: 1.0e-05
+      shear_flow:
+        value: 559.573
+        unit: N/mm
+        rel_tol: 1.0e-05
+      reinforced_resistance:
+        value: 494.35
+        unit: N/mm
+        rel_tol: 1.0e-05
+      concrete_ceiling:
+        value: 1251.25
+        unit: N/mm
+        rel_tol: 1.0e-05
+      resistance:
+        value: 494.35
+        unit: N/mm
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 1.131937
+        unit: '1'
+        rel_tol: 1.0e-05
+      reinforcement_ratio:
+        value: 0.5142857
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: G-7511-V5
+  title: Interface a-a with unequal sides of 600 and 1200 mm
+  kind: hand_calculation
+  source: 'The larger side governs: 559.57 x 1200/2000 = 335.74 N/mm; 335.74/429 = 0.783.'
+  inputs:
+    interface: a-a
+    span_shear: 1678.72 kN
+    span_length: 3000 mm
+    interface_length: 120 mm
+    concrete_tensile_strength: 1.43 MPa
+    concrete_strength: 14.3 MPa
+    rebar_strength: 360 MPa
+    top_bars: 393 mm**2/m
+    bottom_bars: 785 mm**2/m
+    left_width: 600 mm
+    right_width: 1200 mm
+    effective_width: 2000 mm
+  expect:
+    no_warnings: true
+    results:
+      resistance:
+        value: 429.0
+        unit: N/mm
+        rel_tol: 1.0e-05
+      reinforcement_ratio:
+        value: 3.534
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_bars:
+        value: 1178.0
+        unit: mm**2/m
+        rel_tol: 1.0e-05
+      shear_flow:
+        value: 559.573
+        unit: N/mm
+        rel_tol: 1.0e-05
+      reinforced_resistance:
+        value: 459.384
+        unit: N/mm
+        rel_tol: 1.0e-05
+      concrete_ceiling:
+        value: 429.0
+        unit: N/mm
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 335.744
+        unit: N/mm
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 0.78262
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7511-B1
+  title: Transverse reinforcement exactly at A_e·f_r/b_f = 0.75 N/mm²
+  kind: boundary
+  source: 'b-b with bottom bars 500 mm²/m, f_r = 300 MPa, b_f = 400 mm: 2 x 0.5 x 300/400 = 0.75, which does not
+    exceed 0.75.'
+  inputs:
+    interface: b-b
+    span_shear: 1678.72 kN
+    span_length: 3000 mm
+    interface_length: 400 mm
+    concrete_tensile_strength: 1.43 MPa
+    concrete_strength: 14.3 MPa
+    rebar_strength: 300 MPa
+    bottom_bars: 500 mm**2/m
+  expect:
+    warnings:
+    - below_minimum_reinforcement
+    results:
+      utilisation:
+        value: 0.873787
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 559.573
+        unit: N/mm
+        rel_tol: 1.0e-05
+      resistance:
+        value: 640.4
+        unit: N/mm
+        rel_tol: 1.0e-05
+      effective_bars:
+        value: 1000.0
+        unit: mm**2/m
+        rel_tol: 1.0e-05
+      shear_flow:
+        value: 559.573
+        unit: N/mm
+        rel_tol: 1.0e-05
+      reinforced_resistance:
+        value: 640.4
+        unit: N/mm
+        rel_tol: 1.0e-05
+      concrete_ceiling:
+        value: 1430.0
+        unit: N/mm
+        rel_tol: 1.0e-05
+      reinforcement_ratio:
+        value: 0.75
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-7511-B2
+  title: Interface a-a with each side equal to half the effective width
+  kind: boundary
+  source: 'b_1 = b_2 = b_e/2: half of the shear flow, 279.79 N/mm.'
+  inputs:
+    interface: a-a
+    span_shear: 1678.72 kN
+    span_length: 3000 mm
+    interface_length: 120 mm
+    concrete_tensile_strength: 1.43 MPa
+    concrete_strength: 14.3 MPa
+    rebar_strength: 360 MPa
+    top_bars: 393 mm**2/m
+    bottom_bars: 785 mm**2/m
+    left_width: 1000 mm
+    right_width: 1000 mm
+    effective_width: 2000 mm
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.652183
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance:
+        value: 429.0
+        unit: N/mm
+        rel_tol: 1.0e-05
+      reinforcement_ratio:
+        value: 3.534
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_bars:
+        value: 1178.0
+        unit: mm**2/m
+        rel_tol: 1.0e-05
+      shear_flow:
+        value: 559.573
+        unit: N/mm
+        rel_tol: 1.0e-05
+      reinforced_resistance:
+        value: 459.384
+        unit: N/mm
+        rel_tol: 1.0e-05
+      concrete_ceiling:
+        value: 429.0
+        unit: N/mm
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 279.7867
+        unit: N/mm
+        rel_tol: 1.0e-06
+- id: G-7511-R1
+  title: Interface b-b without bottom bars
+  kind: reject
+  inputs:
+    interface: b-b
+    span_shear: 1678.72 kN
+    span_length: 3000 mm
+    interface_length: 300 mm
+    concrete_tensile_strength: 1.43 MPa
+    concrete_strength: 14.3 MPa
+    rebar_strength: 360 MPa
+    top_bars: 393 mm**2/m
+  expect_error: invalid_value
+- id: G-7511-R2
+  title: Interface a-a without the flange widths
+  kind: reject
+  inputs:
+    interface: a-a
+    span_shear: 1678.72 kN
+    span_length: 3000 mm
+    interface_length: 120 mm
+    concrete_tensile_strength: 1.43 MPa
+    concrete_strength: 14.3 MPa
+    rebar_strength: 360 MPa
+    top_bars: 393 mm**2/m
+    bottom_bars: 785 mm**2/m
+  expect_error: invalid_value
+- id: G-7511-R3
+  title: Side width larger than the effective width
+  kind: reject
+  inputs:
+    interface: a-a
+    span_shear: 1678.72 kN
+    span_length: 3000 mm
+    interface_length: 120 mm
+    concrete_tensile_strength: 1.43 MPa
+    concrete_strength: 14.3 MPa
+    rebar_strength: 360 MPa
+    top_bars: 393 mm**2/m
+    bottom_bars: 785 mm**2/m
+    left_width: 2400 mm
+    right_width: 900 mm
+    effective_width: 2000 mm
+  expect_error: invalid_value
+- id: G-7511-R4
+  title: Unknown interface
+  kind: reject
+  inputs:
+    interface: e-e
+    span_shear: 1678.72 kN
+    span_length: 3000 mm
+    interface_length: 300 mm
+    concrete_tensile_strength: 1.43 MPa
+    concrete_strength: 14.3 MPa
+    rebar_strength: 360 MPa
+    bottom_bars: 785 mm**2/m
+  expect_error: invalid_value

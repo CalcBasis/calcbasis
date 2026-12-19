@@ -1,0 +1,281 @@
+calculation: mechanical/G-7512
+cases:
+- id: G-7512-V1
+  title: H 400 x 200 x 8 x 12 with 1200 mm² of bars 80 mm above the beam, M_e = 300 kN·m, 15 % redistribution
+  kind: hand_calculation
+  source: 'Steel A = 7808 mm² with centroid at 200 mm. Neutral axis: (7808 x 200 − 1200 x 80)/9008 = 162.70 mm below
+    the top; y_s = 242.70 mm. I_cr = 29,770 cm⁴ (checked by thin-strip integration). M_k = 255 kN·m. σ_sk = 255e6
+    x 242.70/2.9770e8 = 207.9 MPa.'
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    rebar_area: 1200 mm**2
+    rebar_height: 80 mm
+    elastic_moment: 300 kN*m
+    redistribution: 0.15
+  expect:
+    no_warnings: true
+    results:
+      neutral_axis_depth:
+        value: 162.6998
+        unit: mm
+        rel_tol: 1.0e-05
+      cracked_inertia:
+        value: 29769.58
+        unit: cm**4
+        rel_tol: 1.0e-05
+      bar_distance:
+        value: 242.6998
+        unit: mm
+        rel_tol: 1.0e-05
+      service_moment:
+        value: 255
+        unit: kN*m
+        rel_tol: 1.0e-09
+      rebar_stress:
+        value: 207.8916
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7512-V2
+  title: H 600 x 300 x 12 x 20 with 2500 mm² of bars at 70 mm, M_e = 900 kN·m, 10 % redistribution
+  kind: hand_calculation
+  source: 'Thin-strip integration: neutral axis 256.41 mm, I_cr = 148,714 cm⁴, y_s = 326.41 mm. M_k = 810 kN·m.
+    σ_sk = 177.8 MPa.'
+  inputs:
+    top_flange_width: 300 mm
+    top_flange_thickness: 20 mm
+    web_depth: 560 mm
+    web_thickness: 12 mm
+    bottom_flange_width: 300 mm
+    bottom_flange_thickness: 20 mm
+    rebar_area: 2500 mm**2
+    rebar_height: 70 mm
+    elastic_moment: 900 kN*m
+    redistribution: 0.1
+  expect:
+    no_warnings: true
+    results:
+      service_moment:
+        value: 810.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 256.409
+        unit: mm
+        rel_tol: 1.0e-05
+      cracked_inertia:
+        value: 148714.437
+        unit: cm**4
+        rel_tol: 1.0e-05
+      bar_distance:
+        value: 326.409
+        unit: mm
+        rel_tol: 1.0e-05
+      rebar_stress:
+        value: 177.7846
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7512-V3
+  title: Cantilever with unequal flanges 150 x 10 and 250 x 16, 1000 mm² of bars at 100 mm, no redistribution
+  kind: hand_calculation
+  source: 'Thin-strip integration: neutral axis 220.91 mm, I_cr = 33,636 cm⁴, y_s = 320.91 mm. σ_sk = 250e6 x 320.91/3.3636e8
+    = 238.5 MPa.'
+  inputs:
+    top_flange_width: 150 mm
+    top_flange_thickness: 10 mm
+    web_depth: 380 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 250 mm
+    bottom_flange_thickness: 16 mm
+    rebar_area: 1000 mm**2
+    rebar_height: 100 mm
+    elastic_moment: 250 kN*m
+    redistribution: 0.0
+  expect:
+    no_warnings: true
+    results:
+      service_moment:
+        value: 250.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bar_distance:
+        value: 320.912
+        unit: mm
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 220.912
+        unit: mm
+        rel_tol: 1.0e-05
+      cracked_inertia:
+        value: 33636.073
+        unit: cm**4
+        rel_tol: 1.0e-05
+      rebar_stress:
+        value: 238.5177
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7512-V4
+  title: Beam of V1 with 20 % redistribution
+  kind: hand_calculation
+  source: M_k = 240 kN·m; σ_sk = 195.7 MPa. The redistribution is above the 15 % the standard prefers.
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    rebar_area: 1200 mm**2
+    rebar_height: 80 mm
+    elastic_moment: 300 kN*m
+    redistribution: 0.2
+  expect:
+    warnings:
+    - redistribution_above_15_percent
+    results:
+      service_moment:
+        value: 240.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      cracked_inertia:
+        value: 29769.6
+        unit: cm**4
+        rel_tol: 1.0e-05
+      bar_distance:
+        value: 242.7
+        unit: mm
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 162.7
+        unit: mm
+        rel_tol: 1.0e-05
+      rebar_stress:
+        value: 195.6627
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7512-B1
+  title: Redistribution exactly 15 %
+  kind: boundary
+  source: 'Same as V1: no warning at the limit.'
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    rebar_area: 1200 mm**2
+    rebar_height: 80 mm
+    elastic_moment: 300 kN*m
+    redistribution: 0.15
+  expect:
+    no_warnings: true
+    results:
+      rebar_stress:
+        value: 207.892
+        unit: MPa
+        rel_tol: 1.0e-05
+      cracked_inertia:
+        value: 29769.6
+        unit: cm**4
+        rel_tol: 1.0e-05
+      bar_distance:
+        value: 242.7
+        unit: mm
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 162.7
+        unit: mm
+        rel_tol: 1.0e-05
+      service_moment:
+        value: 255
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-7512-B2
+  title: Redistribution at the upper bound of the input, 50 %
+  kind: boundary
+  source: M_k = 150 kN·m; σ_sk = 150e6 x 242.70/2.9770e8 = 122.3 MPa.
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    rebar_area: 1200 mm**2
+    rebar_height: 80 mm
+    elastic_moment: 300 kN*m
+    redistribution: 0.5
+  expect:
+    warnings:
+    - redistribution_above_15_percent
+    results:
+      service_moment:
+        value: 150.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      cracked_inertia:
+        value: 29769.6
+        unit: cm**4
+        rel_tol: 1.0e-05
+      bar_distance:
+        value: 242.7
+        unit: mm
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 162.7
+        unit: mm
+        rel_tol: 1.0e-05
+      rebar_stress:
+        value: 122.2892
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-7512-R1
+  title: Redistribution of 60 %
+  kind: reject
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    rebar_area: 1200 mm**2
+    rebar_height: 80 mm
+    elastic_moment: 300 kN*m
+    redistribution: 0.6
+  expect_error: out_of_scope
+- id: G-7512-R2
+  title: Zero moment
+  kind: reject
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    rebar_area: 1200 mm**2
+    rebar_height: 80 mm
+    elastic_moment: 0 kN*m
+    redistribution: 0.1
+  expect_error: out_of_scope
+- id: G-7512-R3
+  title: Bars below the top of the steel beam
+  kind: reject
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    rebar_area: 1200 mm**2
+    rebar_height: -30 mm
+    elastic_moment: 300 kN*m
+    redistribution: 0.1
+  expect_error: out_of_scope

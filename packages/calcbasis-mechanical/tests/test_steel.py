@@ -2572,3 +2572,56 @@ def test_gb_composite_beam_moment_capacity():
     r = hogging_capacity(parts, 215.0, 1260e3, 80.0)
     assert not r["composite_in_web"]
     assert r["moment"] < r["plastic_moment"] + 1260e3 * (r["y3"] + r["simplified_y4"] / 2.0)
+
+
+def test_gb_composite_slab_shear_rebar_stress_and_crane_sway():
+    from calcbasis_mechanical.steel.g7511_gb_slab_longitudinal_shear import effective_bars, interface_resistance
+    from calcbasis_mechanical.steel.g7512_gb_composite_rebar_stress import cracked_section
+    from calcbasis_mechanical.steel.g8203_gb_crane_sway_force import FACTORS, sway_force
+
+    # Table 14.6.3: bars counted on each interface
+    assert effective_bars("a-a", 0.4, 0.8, 0.6) == pytest.approx(1.2)
+    assert effective_bars("b-b", 0.4, 0.8, 0.6) == pytest.approx(1.6)
+    assert effective_bars("c-c", 0.4, 0.8, 0.6) == pytest.approx(2.8)
+    assert effective_bars("d-d", 0.4, 0.8, 0.6) == pytest.approx(1.2)
+    reinforced, ceiling = interface_resistance(1.43, 300.0, 1.57, 360.0, 14.3)
+    assert reinforced == pytest.approx(0.7 * 1.43 * 300.0 + 0.8 * 1.57 * 360.0)
+    assert ceiling == pytest.approx(0.25 * 300.0 * 14.3)
+    # more bars never lower the utilisation
+    low = _run(
+        "G-7511",
+        interface="b-b",
+        span_shear="1000 kN",
+        span_length="3 m",
+        interface_length="300 mm",
+        concrete_tensile_strength="1.43 MPa",
+        concrete_strength="14.3 MPa",
+        rebar_strength="360 MPa",
+        bottom_bars="400 mm**2/m",
+    )
+    high = _run(
+        "G-7511",
+        interface="b-b",
+        span_shear="1000 kN",
+        span_length="3 m",
+        interface_length="300 mm",
+        concrete_tensile_strength="1.43 MPa",
+        concrete_strength="14.3 MPa",
+        rebar_strength="360 MPa",
+        bottom_bars="800 mm**2/m",
+    )
+    assert high["utilisation"] < low["utilisation"]
+
+    # cracked section: with almost no bars it is the bare steel beam
+    parts = [(200.0, 12.0), (8.0, 376.0), (200.0, 12.0)]
+    bare = cracked_section(parts, 1e-9, 80.0)
+    steel_inertia = 2.0 * (200.0 * 12.0**3 / 12.0 + 2400.0 * 194.0**2) + 8.0 * 376.0**3 / 12.0
+    assert bare["centroid"] == pytest.approx(200.0)
+    assert bare["inertia"] == pytest.approx(steel_inertia)
+    # parallel axis check from the steel centroid: I = I_s + A_s·A_st/(A_s + A_st)·d²
+    r = cracked_section(parts, 1200.0, 80.0)
+    assert r["inertia"] == pytest.approx(steel_inertia + 7808.0 * 1200.0 / 9008.0 * 280.0**2)
+    assert r["bar_distance"] == pytest.approx(280.0 * 7808.0 / 9008.0)
+
+    assert FACTORS == {"soft_hook": 0.1, "grab_or_magnet": 0.15, "hard_hook": 0.2}
+    assert sway_force("grab_or_magnet", 350.0) == pytest.approx(52.5)
