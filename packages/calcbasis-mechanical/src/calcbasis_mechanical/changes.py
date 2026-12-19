@@ -1795,6 +1795,15 @@ CATALOG_CHANGES = {
         {"version": "1.0.0", "date": "2026-12-18", "kind": "added", "summary": "First release.", "pr": 265},
         {"version": "1.0.0", "date": "2026-12-18", "kind": "verification", "summary": "Equations and coefficients checked against a public online copy of the text of GB 50017-2017. No difference was found; the source note no longer says that the method was written from memory.", "pr": 313},
     ],
+    "mechanical/G-1109": [
+        {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 350},
+    ],
+    "mechanical/G-3612": [
+        {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 350},
+    ],
+    "mechanical/G-5014": [
+        {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 350},
+    ],
     "mechanical/G-6406": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 349},
     ],

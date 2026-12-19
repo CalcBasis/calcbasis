@@ -77,6 +77,13 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "h_0/t_w": r"h_0/t_w",
+    "2h_c/t_w": r"2 h_c/t_w",
+    "v_G+v_Q": r"v_G + v_Q",
+    "λ_t": r"\lambda_t",
+    "λ_l": r"\lambda_l",
+    "η_T": r"\eta_T",
+    "η_Q": r"\eta_Q",
     "D_1/t_1": r"D_1/t_1",
     "e/D": r"e/D",
     "ΔN": r"\Delta N",
@@ -3605,6 +3612,49 @@ STEEL = {
             r"[v] = \frac{l}{k}",
             r"[v] = 0.9\, \frac{l}{k} \quad (l > 12\ \text{m, crane girders})",
             r"l \rightarrow 2\, l \quad \text{(cantilever)}",
+        ],
+    },
+    "mechanical/G-1109": {
+        "group": "steel-sections",
+        "slug": "g-1109-gb-steel-quality-grade",
+        "featured_case": "G-1109-V1",
+        "guidance": (
+            "Use this to choose the quality grade letter of Chinese structural steel, such as the C in Q345C. Steel turns brittle in the cold, and welded parts that see repeated loading are the most at risk, so they need a tougher grade. Give the steel, how the structure is built and loaded, and its lowest working temperature. The result is the lowest grade allowed, as a number from 0 for A to 4 for E."
+        ),
+        "formulas_latex": [
+            r"\text{welded, fatigue,} \ T > 0\,^\circ\text{C}: \ \text{B}",
+            r"\text{welded, fatigue,} \ -20 < T \le 0\,^\circ\text{C}: \ \text{C or D}",
+            r"\text{welded, fatigue,} \ T \le -20\,^\circ\text{C}: \ \text{D or E}",
+            r"\text{non-welded, fatigue: one grade lower, not below B}",
+            r"\text{no fatigue: A above } 0\,^\circ\text{C}",
+            r"\text{tension parts, } T \le -20: \ \text{C}, \ \text{or D for } t \ge 40\ \text{mm}",
+        ],
+    },
+    "mechanical/G-3612": {
+        "group": "steel-beams",
+        "slug": "g-3612-gb-beam-camber",
+        "featured_case": "G-3612-V1",
+        "guidance": (
+            "Use this to decide how much upward curve to build into a beam so that it ends up roughly level in service. A common choice is the sag from the permanent load plus half the sag from the live load. The calculation gives that camber and the sag that is left once the full load is on, and can compare it with the allowed deflection."
+        ),
+        "formulas_latex": [
+            r"c_0 = v_G + 0.5\, v_Q",
+            r"v_T = v_G + v_Q - c",
+            r"v_T \le \frac{l}{k_T}, \quad v_Q \le \frac{l}{k_Q}",
+        ],
+    },
+    "mechanical/G-5014": {
+        "group": "steel-plates",
+        "slug": "g-5014-gb-web-stiffener-arrangement",
+        "featured_case": "G-5014-V1",
+        "guidance": (
+            "Use this early in the design of a welded plate girder to see what stiffening its web needs. A thin, deep web buckles unless it is divided into panels. Up to a certain depth-to-thickness ratio no stiffeners are needed for stability, above it vertical stiffeners are needed, and for very slender webs a horizontal stiffener in the compressed part as well."
+        ),
+        "formulas_latex": [
+            r"\frac{h_0}{t_w} > 80\, \varepsilon_k: \ \text{transverse stiffeners}",
+            r"\frac{h_0}{t_w} > 170\, \varepsilon_k \ \text{(restrained)}, \ 150\, \varepsilon_k \ \text{(not restrained)}: \ \text{longitudinal stiffeners}",
+            r"\text{monosymmetric:} \ \frac{2 h_c}{t_w} \ \text{in place of} \ \frac{h_0}{t_w}",
+            r"\frac{h_0}{t_w} \le 250",
         ],
     },
 }

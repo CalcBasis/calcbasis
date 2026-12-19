@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 737,
+    "available": 740,
     "hosted": 82,
     "planned": 0
   },
@@ -15677,6 +15677,184 @@
         }
       ],
       "featured_case": "G-1107-V1"
+    },
+    {
+      "id": "mechanical/G-1109",
+      "name": "Lowest quality grade of structural steel by working temperature (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Lowest quality grade (A to E) of Q235 to Q460 steel for the working temperature, whether the structure is welded and needs a fatigue check, and for tension parts in the cold, per GB 50017 clauses 4.3.3 and 4.3.4.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "steel",
+          "description": "Steel designation.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "Q235",
+            "Q345",
+            "Q390",
+            "Q420",
+            "Q460"
+          ]
+        },
+        {
+          "name": "structure",
+          "description": "No fatigue check, welded with a fatigue check, or non-welded with a fatigue check.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "no_fatigue",
+            "fatigue_welded",
+            "fatigue_non_welded"
+          ]
+        },
+        {
+          "name": "temperature",
+          "description": "Working temperature of the structure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "tension_part",
+          "description": "The part is a tension member or a tension plate of a load-bearing member.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "The extra rule of clause 4.3.4 applies to tension parts only."
+          }
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness or diameter of the tension part.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "grade_index",
+          "description": "Lowest quality grade as a number: 0 = A, 1 = B, 2 = C, 3 = D, 4 = E.",
+          "unit": "1",
+          "symbol": "g",
+          "symbol_latex": "g"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "fatigue, welded, T > 0 °C: B",
+          "latex": "\\text{welded, fatigue,} \\ T > 0\\,^\\circ\\text{C}: \\ \\text{B}"
+        },
+        {
+          "text": "fatigue, welded, −20 °C < T ≤ 0 °C: C (Q235, Q345) or D (Q390 to Q460)",
+          "latex": "\\text{welded, fatigue,} \\ -20 < T \\le 0\\,^\\circ\\text{C}: \\ \\text{C or D}"
+        },
+        {
+          "text": "fatigue, welded, T ≤ −20 °C: D (Q235, Q345) or E (Q390 to Q460)",
+          "latex": "\\text{welded, fatigue,} \\ T \\le -20\\,^\\circ\\text{C}: \\ \\text{D or E}"
+        },
+        {
+          "text": "fatigue, non-welded: one grade lower, not below B",
+          "latex": "\\text{non-welded, fatigue: one grade lower, not below B}"
+        },
+        {
+          "text": "no fatigue: A above 0 °C",
+          "latex": "\\text{no fatigue: A above } 0\\,^\\circ\\text{C}"
+        },
+        {
+          "text": "tension parts at T ≤ −20 °C: C, or D for t ≥ 40 mm",
+          "latex": "\\text{tension parts, } T \\le -20: \\ \\text{C}, \\ \\text{or D for } t \\ge 40\\ \\text{mm}"
+        }
+      ],
+      "assumptions": [
+        "Without a fatigue check and at 0 °C or below the lowest grade is taken as B, since grade A is allowed above 0 °C only.",
+        "Medium-duty crane girders for cranes of 50 t or more are entered as structures with a fatigue check."
+      ],
+      "limitations": [
+        "Grade E is not produced in every designation and Q235 has no grade E; check availability in the product standard.",
+        "Through-thickness (Z) properties, GB/T 19879 plate for important tension plates and the rules for plastic design are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "4.3.3, 4.3.4",
+          "note": "Grade A only above 0 °C in structures without a fatigue check, and Q235A preferably not in welded structures. Welded structures with a fatigue check: above 0 °C not below grade B; from 0 °C down to above −20 °C grade C for Q235 and Q345, grade D for Q390, Q420 and Q460; at −20 °C or below grade D for Q235 and Q345, grade E for Q390, Q420 and Q460. Non-welded structures with a fatigue check: one grade lower than welded, not below B. Tension members and tension plates of load-bearing members at −20 °C or below: preferably not thicker than 40 mm and not below grade C; not below grade D when the thickness or diameter is 40 mm or more. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-1107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 7,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-1109.yaml"
+      },
+      "name_zh": "国标钢材质量等级选用（按工作温度与疲劳要求）",
+      "keywords": [
+        "GB 50017 steel quality grade selection",
+        "Q345 grade B C D E working temperature",
+        "impact toughness requirement fatigue welded structure",
+        "low temperature steel grade tension member",
+        "钢材质量等级选用",
+        "工作温度 冲击韧性 Q345C Q345D",
+        "需验算疲劳 焊接结构 钢材等级",
+        "低温 受拉构件 质量等级"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1109-gb-steel-quality-grade",
+      "guidance": "Use this to choose the quality grade letter of Chinese structural steel, such as the C in Q345C. Steel turns brittle in the cold, and welded parts that see repeated loading are the most at risk, so they need a tougher grade. Give the steel, how the structure is built and loaded, and its lowest working temperature. The result is the lowest grade allowed, as a number from 0 for A to 4 for E.",
+      "updated": "2026-12-19T06:24:56+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 350,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/350"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-1109-V1"
     },
     {
       "id": "mechanical/G-1201",
@@ -42996,6 +43174,218 @@
       "featured_case": "G-3610-V1"
     },
     {
+      "id": "mechanical/G-3612",
+      "name": "Beam camber and deflection after camber (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Camber of a beam as the dead-load deflection plus half the live-load deflection per GB 50017 clause 3.4.3, the deflection that remains after a chosen camber, and optional checks against the limits on total and live-load deflection.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "dead_deflection",
+          "description": "Deflection under the characteristic dead load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "v_{G}"
+        },
+        {
+          "name": "live_deflection",
+          "description": "Deflection under the characteristic live load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_Q",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "v_{Q}"
+        },
+        {
+          "name": "camber",
+          "description": "Camber provided; left out, the suggested value is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "span",
+          "description": "Span (twice the length for a cantilever).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "total_limit",
+          "description": "Denominator k of the limit l/k on the deflection from dead plus live load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_T",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{T}"
+        },
+        {
+          "name": "live_limit",
+          "description": "Denominator k of the limit l/k on the live-load deflection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_Q",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{Q}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "suggested_camber",
+          "description": "Dead-load deflection plus half the live-load deflection.",
+          "unit": "mm",
+          "symbol": "c_0",
+          "symbol_latex": "c_0"
+        },
+        {
+          "name": "net_deflection",
+          "description": "Deflection under dead plus live load less the camber.",
+          "unit": "mm",
+          "symbol": "v_T",
+          "symbol_latex": "v_{T}"
+        },
+        {
+          "name": "total_deflection",
+          "description": "Deflection under dead plus live load before camber.",
+          "unit": "mm",
+          "symbol": "v_G+v_Q",
+          "symbol_latex": "v_G + v_Q"
+        },
+        {
+          "name": "total_utilisation",
+          "description": "Deflection after camber divided by its limit.",
+          "unit": "1",
+          "symbol": "η_T",
+          "symbol_latex": "\\eta_T"
+        },
+        {
+          "name": "live_utilisation",
+          "description": "Live-load deflection divided by its limit.",
+          "unit": "1",
+          "symbol": "η_Q",
+          "symbol_latex": "\\eta_Q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "c_0 = v_G + 0.5·v_Q",
+          "latex": "c_0 = v_G + 0.5\\, v_Q"
+        },
+        {
+          "text": "v_T = v_G + v_Q − c",
+          "latex": "v_T = v_G + v_Q - c"
+        },
+        {
+          "text": "v_T ≤ l/k_T; v_Q ≤ l/k_Q",
+          "latex": "v_T \\le \\frac{l}{k_T}, \\quad v_Q \\le \\frac{l}{k_Q}"
+        }
+      ],
+      "assumptions": [
+        "Deflections are elastic values under characteristic loads at the same point of the span.",
+        "The camber follows the shape of the deflection curve, so subtracting at one point is enough."
+      ],
+      "limitations": [
+        "The camber curve along the span and fabrication tolerances are not given.",
+        "The limits themselves are inputs (Annex B.1 of the standard)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "3.4.3; Annex B.1.1 note 2",
+          "note": "Members under transverse load may be cambered; the camber depends on need and may be taken as the deflection from the characteristic dead load plus half the characteristic live load. When the camber only serves appearance, the member deflection is the calculated deflection under characteristic dead and live load less the camber. In Annex B.1 the limit [v_T] is for the deflection from permanent and variable loads less any camber, and [v_Q] for the deflection from variable loads. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-8006",
+        "mechanical/G-8210"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-3612.yaml"
+      },
+      "name_zh": "国标梁起拱值与起拱后挠度",
+      "keywords": [
+        "GB 50017 beam camber",
+        "precamber dead load plus half live load",
+        "deflection after camber check",
+        "camber steel girder truss",
+        "起拱 预拱度",
+        "恒载加二分之一活载 挠度 起拱值",
+        "起拱后挠度验算",
+        "钢梁 预起拱"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3612-gb-beam-camber",
+      "guidance": "Use this to decide how much upward curve to build into a beam so that it ends up roughly level in service. A common choice is the sag from the permanent load plus half the sag from the live load. The calculation gives that camber and the sag that is left once the full load is on, and can compare it with the allowed deflection.",
+      "updated": "2026-12-19T06:24:56+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 350,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/350"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3612-V1"
+    },
+    {
       "id": "mechanical/G-4001",
       "name": "Combined axial force and flexure, equations H1-1a and H1-1b (AISC 360)",
       "version": "1.0.0",
@@ -55034,6 +55424,214 @@
       "featured_case": "G-5008-V1"
     },
     {
+      "id": "mechanical/G-5014",
+      "name": "Web stiffener arrangement of a welded beam (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Tells from the web depth-to-thickness ratio whether a welded beam designed without post-buckling strength needs transverse and longitudinal web stiffeners per GB 50017 clauses 6.3.1 and 6.3.2, including the rule for monosymmetric beams and the upper bound of 250.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_depth",
+          "description": "Calculated depth of the web (web height of a welded beam).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{0}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel grade.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "flange_restraint",
+          "description": "Compression flange restrained against twist (by a slab, rail or deck fixed to it) or not.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "restrained",
+            "unrestrained"
+          ]
+        },
+        {
+          "name": "compression_depth",
+          "description": "Depth of the web in compression, for a monosymmetric beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "web_slenderness",
+          "description": "Web depth-to-thickness ratio.",
+          "unit": "1",
+          "symbol": "h_0/t_w",
+          "symbol_latex": "h_0/t_w"
+        },
+        {
+          "name": "transverse_needed",
+          "description": "1 when transverse stiffeners are needed, otherwise 0.",
+          "unit": "1",
+          "symbol": "n_t",
+          "symbol_latex": "n_{t}"
+        },
+        {
+          "name": "longitudinal_needed",
+          "description": "1 when longitudinal stiffeners are needed, otherwise 0.",
+          "unit": "1",
+          "symbol": "n_l",
+          "symbol_latex": "n_{l}"
+        },
+        {
+          "name": "transverse_limit",
+          "description": "80·ε_k.",
+          "unit": "1",
+          "symbol": "λ_t",
+          "symbol_latex": "\\lambda_t"
+        },
+        {
+          "name": "longitudinal_limit",
+          "description": "170·ε_k or 150·ε_k.",
+          "unit": "1",
+          "symbol": "λ_l",
+          "symbol_latex": "\\lambda_l"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "longitudinal_slenderness",
+          "description": "Ratio used for the longitudinal stiffener test: h_0/t_w, or 2·h_c/t_w.",
+          "unit": "1",
+          "symbol": "2h_c/t_w",
+          "symbol_latex": "2 h_c/t_w"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "transverse stiffeners: h_0/t_w > 80·ε_k",
+          "latex": "\\frac{h_0}{t_w} > 80\\, \\varepsilon_k: \\ \\text{transverse stiffeners}"
+        },
+        {
+          "text": "longitudinal stiffeners: h_0/t_w > 170·ε_k (flange restrained) or 150·ε_k (not restrained)",
+          "latex": "\\frac{h_0}{t_w} > 170\\, \\varepsilon_k \\ \\text{(restrained)}, \\ 150\\, \\varepsilon_k \\ \\text{(not restrained)}: \\ \\text{longitudinal stiffeners}"
+        },
+        {
+          "text": "monosymmetric beam: 2·h_c/t_w in place of h_0/t_w for the longitudinal test",
+          "latex": "\\text{monosymmetric:} \\ \\frac{2 h_c}{t_w} \\ \\text{in place of} \\ \\frac{h_0}{t_w}"
+        },
+        {
+          "text": "h_0/t_w ≤ 250",
+          "latex": "\\frac{h_0}{t_w} \\le 250"
+        }
+      ],
+      "assumptions": [
+        "Welded beam designed without the post-buckling strength of the web.",
+        "The longitudinal stiffener thresholds are those given for crane girders and similar members under direct dynamic load; for other beams they serve as guidance."
+      ],
+      "limitations": [
+        "Longitudinal or short stiffeners may also be needed by the panel stability calculation or under very large local compression; that is not judged here.",
+        "Stiffener spacing and size follow clause 6.3.6 (G-5306, G-5307).",
+        "Bearing stiffeners at supports and point loads are always to be considered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.3.1, 6.3.2",
+          "note": "Without post-buckling strength the web stability of a welded beam is checked when h_0/t_w > 80·ε_k. Up to 80·ε_k transverse stiffeners are placed by detailing where there is local compression, and may be left out when it is small. Above 80·ε_k transverse stiffeners are needed (required for crane girders and similar members under direct dynamic load, advised otherwise). For members under direct dynamic load longitudinal stiffeners are added in the compression zone of the highly bent panels when h_0/t_w > 170·ε_k with the compression flange restrained against twist, or > 150·ε_k without, or when the calculation needs them; for a monosymmetric beam h_0 is taken as twice the depth of the web in compression for this test. h_0/t_w should not exceed 250. Bearing stiffeners are placed at supports and under large fixed point loads on the top flange. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-5306",
+        "mechanical/G-5307",
+        "mechanical/G-5105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5014.yaml"
+      },
+      "name_zh": "国标焊接梁腹板加劲肋配置判别（高厚比界限）",
+      "keywords": [
+        "GB 50017 web stiffener requirement",
+        "web depth to thickness ratio 80 170 150 250",
+        "transverse stiffener longitudinal stiffener when needed",
+        "plate girder web slenderness crane girder",
+        "腹板加劲肋配置",
+        "腹板高厚比 80εk 170εk",
+        "横向加劲肋 纵向加劲肋 何时配置",
+        "焊接截面梁 腹板稳定"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5014-gb-web-stiffener-arrangement",
+      "guidance": "Use this early in the design of a welded plate girder to see what stiffening its web needs. A thin, deep web buckles unless it is divided into panels. Up to a certain depth-to-thickness ratio no stiffeners are needed for stability, above it vertical stiffeners are needed, and for very slender webs a horizontal stiffener in the compressed part as well.",
+      "updated": "2026-12-19T06:24:56+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 350,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/350"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5014-V1"
+    },
+    {
       "id": "mechanical/G-5015",
       "name": "EN 1993-1-5 flange induced buckling limit for a web",
       "version": "1.0.0",
@@ -63103,7 +63701,7 @@
       "group": "steel-joints",
       "slug": "g-6406-gb-tube-joint-geometry",
       "guidance": "Use this before designing a welded joint between steel tubes in a truss. The strength formulas for such joints only hold when the tubes and their layout stay inside certain proportions. The calculation checks the wall slenderness, that the branch is not bigger or thicker than the chord, the angle, how far the centre lines miss each other, and the gap or overlap between branches, and lists every rule that is not met.",
-      "updated": "2026-12-19T06:05:31+00:00",
+      "updated": "2026-12-19T06:17:50+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -67812,7 +68410,7 @@
       "group": "steel-beams",
       "slug": "g-8210-gb-crane-girder-deflection",
       "guidance": "Use this to find how much a crane runway girder may sag. The harder the crane works, the stiffer the girder has to be, so the limit is a smaller share of the span for heavy-duty cranes. The calculation also covers hoist rail beams, platform beams that carry rails, and the sideways limit for the braking structure beside the girder.",
-      "updated": "2026-12-19T06:05:31+00:00",
+      "updated": "2026-12-19T06:17:50+00:00",
       "changes": [
         {
           "version": "1.0.0",
