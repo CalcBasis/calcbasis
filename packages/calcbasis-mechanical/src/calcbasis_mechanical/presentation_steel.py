@@ -77,6 +77,15 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "λ̄_f": r"\bar{\lambda}_f",
+    "λ̄_c0": r"\bar{\lambda}_{c0}",
+    "i_f,z": r"i_{f,z}",
+    "M_c,Rd": r"M_{c,Rd}",
+    "M_b,Rd": r"M_{b,Rd}",
+    "k_fl": r"k_{fl}",
+    "k_σ": r"k_\sigma",
+    "M_y,Ed": r"M_{y,Ed}",
+    "h_wc": r"h_{wc}",
     "N_ch,Ed": r"N_{ch,Ed}",
     "M_Ed^I": r"M_{Ed}^{I}",
     "N_b,Rd": r"N_{b,Rd}",
@@ -4279,6 +4288,36 @@ STEEL = {
             r"\text{packed (Figure 6.12): } s \le 15\,i_{\min}",
             r"\text{star battened (Figure 6.13): } s \le 70\,i_{\min}",
             r"\text{unequal-leg angles: } i_y = \frac{i_0}{1.15}",
+        ],
+    },
+    "mechanical/G-1404": {
+        "group": "steel-sections",
+        "slug": "g-1404-en-bending-compression-class",
+        "featured_case": "G-1404-V1",
+        "guidance": (
+            "Use this to classify one compression part of a cross-section to Eurocode 3 when it carries bending as well as compression. Give the part type, c/t, the yield strength and, for internal parts and outstands, α (the compressed fraction of c at the plastic stage) and ψ (the elastic stress ratio). It returns the class and the class 1, 2 and 3 limits. Angles have only a class 3 limit; use the section with the worst part as the section class."
+        ),
+        "formulas_latex": [
+            r"\text{internal},\ \alpha > 0.5:\quad \frac{c}{t} \le \frac{396\varepsilon}{13\alpha - 1},\ \frac{456\varepsilon}{13\alpha - 1}",
+            r"\text{internal},\ \alpha \le 0.5:\quad \frac{c}{t} \le \frac{36\varepsilon}{\alpha},\ \frac{41.5\varepsilon}{\alpha}",
+            r"\text{class 3:}\quad \frac{42\varepsilon}{0.67 + 0.33\psi}\ (\psi > -1), \quad 62\varepsilon(1 - \psi)\sqrt{-\psi}\ (\psi \le -1)",
+            r"\text{outstand:}\quad \frac{9\varepsilon}{\alpha},\ \frac{10\varepsilon}{\alpha}\ \text{(tip compressed)}; \quad \frac{9\varepsilon}{\alpha\sqrt{\alpha}},\ \frac{10\varepsilon}{\alpha\sqrt{\alpha}}\ \text{(tip in tension)}",
+            r"\text{outstand class 3:}\quad \frac{c}{t} \le 21\varepsilon\sqrt{k_\sigma}",
+            r"\text{angle:}\quad \frac{h}{t} \le 15\varepsilon,\ \frac{b + h}{2t} \le 11.5\varepsilon; \quad \varepsilon = \sqrt{235/f_y}",
+        ],
+    },
+    "mechanical/G-3106": {
+        "group": "steel-beams",
+        "slug": "g-3106-en-compression-flange-method",
+        "featured_case": "G-3106-V1",
+        "guidance": (
+            "Use this for a beam whose compression flange is laterally restrained at intervals, to Eurocode 3 clause 6.3.2.4. Give the design moment, the restraint spacing, W_y, f_y, the flange thickness, the depth and whether the section is rolled or welded, plus i_f,z (or the flange and compressed web sizes). If the equivalent flange is slender enough no lateral-torsional buckling check is needed; otherwise it returns the simplified buckling moment k_fl·χ·M_c,Rd."
+        ),
+        "formulas_latex": [
+            r"\bar{\lambda}_f = \frac{k_c L_c}{i_{f,z} \lambda_1} \le \bar{\lambda}_{c0} \frac{M_{c,Rd}}{M_{y,Ed}}, \quad M_{c,Rd} = \frac{W_y f_y}{\gamma_{M1}}",
+            r"\lambda_1 = \pi\sqrt{E/f_y} = 93.9\varepsilon, \quad k_c = \frac{1}{1.33 - 0.33\psi}",
+            r"M_{b,Rd} = k_{fl}\,\chi\,M_{c,Rd} \le M_{c,Rd}",
+            r"i_{f,z} = \sqrt{\frac{I_{f,z}}{A_f + A_{w,c}/3}}",
         ],
     },
 }

@@ -3186,3 +3186,34 @@ def test_en_built_up_efficiency_continuity_and_amplification_limit():
     )
     assert stiffer["shear_stiffness"] == pytest.approx(4 * softer["shear_stiffness"], rel=1e-5)
     assert stiffer["chord_force"] < softer["chord_force"]
+
+
+def test_en_part_class_limits_meet_at_branches_and_flange_slenderness_scales_with_spacing():
+    def internal(alpha, psi):
+        return _run(
+            "G-1404",
+            part="internal",
+            width_to_thickness="30",
+            yield_strength="235 MPa",
+            plastic_ratio=str(alpha),
+            stress_ratio=str(psi),
+        )
+
+    at, above = internal(0.5, -0.9), internal(0.50001, -0.9)
+    assert above["limit_class_1"] == pytest.approx(at["limit_class_1"], rel=1e-3)
+    assert above["limit_class_2"] == pytest.approx(at["limit_class_2"], rel=2e-3)
+    # table 5.2 class 3: the two ψ branches differ by under 0.5 % at ψ = −1
+    assert internal(0.6, -0.99999)["limit_class_3"] == pytest.approx(internal(0.6, -1)["limit_class_3"], rel=5e-3)
+    base = dict(
+        design_moment="300 kN*m",
+        section_modulus="2000000 mm**3",
+        yield_strength="355 MPa",
+        flange_thickness="15 mm",
+        depth="500 mm",
+        fabrication="rolled",
+        flange_radius="50 mm",
+    )
+    short = _run("G-3106", restraint_spacing="2 m", **base)
+    long = _run("G-3106", restraint_spacing="4 m", **base)
+    assert long["flange_slenderness"] == pytest.approx(2 * short["flange_slenderness"], rel=1e-5)
+    assert long["slenderness_limit"] == pytest.approx(short["slenderness_limit"], rel=1e-9)
