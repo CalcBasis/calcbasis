@@ -1,0 +1,331 @@
+calculation: mechanical/G-5014
+cases:
+- id: G-5014-V1
+  title: Web 1600 x 10 in Q355, compression flange restrained
+  kind: hand_calculation
+  source: 'h_0/t_w = 160. ε_k = 0.8136: 80·ε_k = 65.1 and 170·ε_k = 138.3. Both transverse and longitudinal stiffeners
+    are needed.'
+  inputs:
+    web_depth: 1600 mm
+    web_thickness: 10 mm
+    yield_strength: 355 MPa
+    flange_restraint: restrained
+  expect:
+    warnings:
+    - transverse_stiffeners_needed
+    - longitudinal_stiffeners_needed
+    results:
+      longitudinal_slenderness:
+        value: 160.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 160
+        unit: '1'
+        rel_tol: 1.0e-12
+      transverse_limit:
+        value: 65.08932
+        unit: '1'
+        rel_tol: 1.0e-06
+      longitudinal_limit:
+        value: 138.3148
+        unit: '1'
+        rel_tol: 1.0e-06
+      transverse_needed:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      longitudinal_needed:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5014-V2
+  title: Web 1200 x 10 in Q235, flange restrained
+  kind: hand_calculation
+  source: 'h_0/t_w = 120: above 80, below 170. Transverse stiffeners only.'
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 10 mm
+    yield_strength: 235 MPa
+    flange_restraint: restrained
+  expect:
+    warnings:
+    - transverse_stiffeners_needed
+    results:
+      web_slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      transverse_limit:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_limit:
+        value: 170.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      transverse_needed:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      longitudinal_needed:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5014-V3
+  title: Web 600 x 10 in Q235
+  kind: hand_calculation
+  source: 'h_0/t_w = 60 ≤ 80: no stiffeners needed for stability.'
+  inputs:
+    web_depth: 600 mm
+    web_thickness: 10 mm
+    yield_strength: 235 MPa
+    flange_restraint: restrained
+  expect:
+    no_warnings: true
+    results:
+      longitudinal_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      transverse_limit:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_limit:
+        value: 170.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_slenderness:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 60
+        unit: '1'
+        rel_tol: 1.0e-12
+      transverse_needed:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5014-V4
+  title: Web 1600 x 10 in Q235, flange not restrained
+  kind: hand_calculation
+  source: 'h_0/t_w = 160 > 150: longitudinal stiffeners; with the flange restrained (170) they would not be needed.'
+  inputs:
+    web_depth: 1600 mm
+    web_thickness: 10 mm
+    yield_strength: 235 MPa
+    flange_restraint: unrestrained
+  expect:
+    warnings:
+    - transverse_stiffeners_needed
+    - longitudinal_stiffeners_needed
+    results:
+      web_slenderness:
+        value: 160.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      transverse_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      transverse_limit:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_slenderness:
+        value: 160.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_limit:
+        value: 150
+        unit: '1'
+        rel_tol: 1.0e-12
+      longitudinal_needed:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5014-V5
+  title: 'Monosymmetric beam: web 1500 x 10 in Q235 with 900 mm in compression, flange restrained'
+  kind: hand_calculation
+  source: 'h_0/t_w = 150 < 170, but 2·h_c/t_w = 180 > 170: longitudinal stiffeners.'
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    yield_strength: 235 MPa
+    flange_restraint: restrained
+    compression_depth: 900 mm
+  expect:
+    warnings:
+    - transverse_stiffeners_needed
+    - longitudinal_stiffeners_needed
+    results:
+      web_slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      transverse_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      transverse_limit:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_limit:
+        value: 170.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_slenderness:
+        value: 180
+        unit: '1'
+        rel_tol: 1.0e-12
+      longitudinal_needed:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5014-V6
+  title: Web 2600 x 10 in Q235
+  kind: hand_calculation
+  source: 'h_0/t_w = 260 > 250: too slender.'
+  inputs:
+    web_depth: 2600 mm
+    web_thickness: 10 mm
+    yield_strength: 235 MPa
+    flange_restraint: restrained
+  expect:
+    warnings:
+    - transverse_stiffeners_needed
+    - longitudinal_stiffeners_needed
+    - web_too_slender
+    results:
+      transverse_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      transverse_limit:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_limit:
+        value: 170.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_slenderness:
+        value: 260.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 260
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5014-B1
+  title: h_0/t_w exactly 80·ε_k
+  kind: boundary
+  source: 'Q235, web 800 x 10: exactly 80, not above it.'
+  inputs:
+    web_depth: 800 mm
+    web_thickness: 10 mm
+    yield_strength: 235 MPa
+    flange_restraint: restrained
+  expect:
+    no_warnings: true
+    results:
+      longitudinal_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      transverse_limit:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_limit:
+        value: 170.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 80
+        unit: '1'
+        rel_tol: 1.0e-12
+      transverse_needed:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5014-B2
+  title: h_0/t_w exactly 170·ε_k and 250
+  kind: boundary
+  source: Q235, web 1700 x 10 (170) needs transverse stiffeners only.
+  inputs:
+    web_depth: 1700 mm
+    web_thickness: 10 mm
+    yield_strength: 235 MPa
+    flange_restraint: restrained
+  expect:
+    warnings:
+    - transverse_stiffeners_needed
+    results:
+      web_slenderness:
+        value: 170.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      transverse_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      transverse_limit:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_limit:
+        value: 170.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_slenderness:
+        value: 170.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_needed:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5014-R1
+  title: Compression depth larger than the web depth
+  kind: reject
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    yield_strength: 235 MPa
+    flange_restraint: restrained
+    compression_depth: 1600 mm
+  expect_error: invalid_value
+- id: G-5014-R2
+  title: Zero web thickness
+  kind: reject
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 0 mm
+    yield_strength: 235 MPa
+    flange_restraint: restrained
+  expect_error: out_of_scope
+- id: G-5014-R3
+  title: Unknown restraint
+  kind: reject
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    yield_strength: 235 MPa
+    flange_restraint: partly
+  expect_error: invalid_value

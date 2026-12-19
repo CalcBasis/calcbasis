@@ -2693,3 +2693,35 @@ def test_gb_tube_joint_geometry_and_crane_girder_deflection_limits():
     order = ["manual_or_single_girder", "light_duty", "medium_duty", "heavy_duty"]
     values = [MEMBERS[f"crane_girder_{name}"][0] for name in order]
     assert values == sorted(values) == [500.0, 750.0, 900.0, 1000.0]
+
+
+def test_gb_web_stiffener_thresholds_quality_grade_and_camber():
+    from calcbasis_mechanical.steel.g1109_gb_steel_quality_grade import GRADES, STEELS, lowest_grade
+    from calcbasis_mechanical.steel.g3612_gb_camber import suggested_camber
+    from calcbasis_mechanical.steel.g5014_gb_web_stiffener_arrangement import thresholds
+
+    assert thresholds(235.0, "restrained") == pytest.approx((80.0, 170.0))
+    assert thresholds(235.0, "unrestrained") == pytest.approx((80.0, 150.0))
+    eps = (235.0 / 420.0) ** 0.5
+    assert thresholds(420.0, "restrained") == pytest.approx((80.0 * eps, 170.0 * eps))
+
+    # colder never allows a lower grade, and non-welded is never stricter than welded
+    for steel in STEELS:
+        for tension in (False, True):
+            for thickness in (20.0, 60.0):
+                last = {}
+                for temperature in (20.0, 0.0, -10.0, -20.0, -40.0):
+                    welded = lowest_grade(steel, "fatigue_welded", temperature, tension, thickness)
+                    bolted = lowest_grade(steel, "fatigue_non_welded", temperature, tension, thickness)
+                    plain = lowest_grade(steel, "no_fatigue", temperature, tension, thickness)
+                    assert plain <= bolted <= welded < len(GRADES)
+                    for key, value in (("w", welded), ("b", bolted), ("p", plain)):
+                        assert value >= last.get(key, 0)
+                        last[key] = value
+    assert GRADES[lowest_grade("Q460", "fatigue_welded", -20.0, False, None)] == "E"
+    assert GRADES[lowest_grade("Q235", "fatigue_welded", -19.9, False, None)] == "C"
+
+    assert suggested_camber(20.0, 16.0) == pytest.approx(28.0)
+    # with the suggested camber half the live-load deflection remains
+    r = _run("G-3612", dead_deflection="13 mm", live_deflection="9 mm")
+    assert r["net_deflection"] == pytest.approx(4.5)

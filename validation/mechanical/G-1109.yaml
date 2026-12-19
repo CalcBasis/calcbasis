@@ -1,0 +1,183 @@
+calculation: mechanical/G-1109
+cases:
+- id: G-1109-V1
+  title: Q390, welded with a fatigue check, −10 °C
+  kind: hand_calculation
+  source: Between −20 °C and 0 °C, Q390 needs grade D (index 3).
+  inputs:
+    steel: Q390
+    structure: fatigue_welded
+    temperature: -10 degC
+  expect:
+    no_warnings: true
+    results:
+      grade_index:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1109-V2
+  title: Q345, welded with a fatigue check, −10 °C
+  kind: hand_calculation
+  source: Grade C (index 2).
+  inputs:
+    steel: Q345
+    structure: fatigue_welded
+    temperature: -10 degC
+  expect:
+    no_warnings: true
+    results:
+      grade_index:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1109-V3
+  title: Q420, welded with a fatigue check, −30 °C
+  kind: hand_calculation
+  source: 'At −20 °C or below: grade E (index 4).'
+  inputs:
+    steel: Q420
+    structure: fatigue_welded
+    temperature: -30 degC
+  expect:
+    no_warnings: true
+    results:
+      grade_index:
+        value: 4
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1109-V4
+  title: Q420, non-welded with a fatigue check, −30 °C
+  kind: hand_calculation
+  source: 'One grade lower than welded: D (index 3).'
+  inputs:
+    steel: Q420
+    structure: fatigue_non_welded
+    temperature: -30 degC
+  expect:
+    no_warnings: true
+    results:
+      grade_index:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1109-V5
+  title: Q235 without a fatigue check at 15 °C
+  kind: hand_calculation
+  source: Grade A is allowed (index 0); Q235A preferably not for welding.
+  inputs:
+    steel: Q235
+    structure: no_fatigue
+    temperature: 15 degC
+  expect:
+    warnings:
+    - q235a_not_for_welding
+    results:
+      grade_index:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1109-V6
+  title: 50 mm tension plate in Q345 without a fatigue check at −25 °C
+  kind: hand_calculation
+  source: 'Tension part at −20 °C or below, 40 mm or more: grade D (index 3); thicker than the 40 mm the standard
+    prefers.'
+  inputs:
+    steel: Q345
+    structure: no_fatigue
+    temperature: -25 degC
+    tension_part: 'yes'
+    thickness: 50 mm
+  expect:
+    warnings:
+    - thick_tension_plate
+    results:
+      grade_index:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1109-V7
+  title: 20 mm tension plate in Q345 without a fatigue check at −25 °C
+  kind: hand_calculation
+  source: Grade C (index 2).
+  inputs:
+    steel: Q345
+    structure: no_fatigue
+    temperature: -25 degC
+    tension_part: 'yes'
+    thickness: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      grade_index:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1109-B1
+  title: Exactly 0 °C, welded with a fatigue check, Q345
+  kind: boundary
+  source: '0 °C is not above 0 °C: grade C.'
+  inputs:
+    steel: Q345
+    structure: fatigue_welded
+    temperature: 0 degC
+  expect:
+    no_warnings: true
+    results:
+      grade_index:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1109-B2
+  title: Exactly −20 °C, welded with a fatigue check, Q345
+  kind: boundary
+  source: '−20 °C counts as the coldest range: grade D.'
+  inputs:
+    steel: Q345
+    structure: fatigue_welded
+    temperature: -20 degC
+  expect:
+    no_warnings: true
+    results:
+      grade_index:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1109-B3
+  title: Non-welded with a fatigue check above 0 °C
+  kind: boundary
+  source: One grade lower than B would be A, but not below B.
+  inputs:
+    steel: Q235
+    structure: fatigue_non_welded
+    temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      grade_index:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1109-R1
+  title: Unknown steel
+  kind: reject
+  inputs:
+    steel: Q500
+    structure: no_fatigue
+    temperature: 20 degC
+  expect_error: invalid_value
+- id: G-1109-R2
+  title: Temperature of −80 °C
+  kind: reject
+  inputs:
+    steel: Q345
+    structure: no_fatigue
+    temperature: -80 degC
+  expect_error: out_of_scope
+- id: G-1109-R3
+  title: Unknown structure type
+  kind: reject
+  inputs:
+    steel: Q345
+    structure: bolted
+    temperature: 20 degC
+  expect_error: invalid_value

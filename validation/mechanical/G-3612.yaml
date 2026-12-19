@@ -1,0 +1,197 @@
+calculation: mechanical/G-3612
+cases:
+- id: G-3612-V1
+  title: Dead-load deflection 20 mm, live-load 16 mm, 12 m span, limits l/400 and l/500
+  kind: hand_calculation
+  source: 'Camber 20 + 8 = 28 mm. After camber 36 − 28 = 8 mm against 30 mm: 0.267. Live 16 mm against 24 mm: 0.667.'
+  inputs:
+    dead_deflection: 20 mm
+    live_deflection: 16 mm
+    span: 12000 mm
+    total_limit: 400
+    live_limit: 500
+  expect:
+    no_warnings: true
+    results:
+      total_deflection:
+        value: 36.0
+        unit: mm
+        rel_tol: 1.0e-05
+      suggested_camber:
+        value: 28
+        unit: mm
+        rel_tol: 1.0e-12
+      net_deflection:
+        value: 8
+        unit: mm
+        rel_tol: 1.0e-12
+      total_utilisation:
+        value: 0.2666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      live_utilisation:
+        value: 0.6666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-3612-V2
+  title: The same beam with a camber of 15 mm
+  kind: hand_calculation
+  source: 36 − 15 = 21 mm; 21/30 = 0.70.
+  inputs:
+    dead_deflection: 20 mm
+    live_deflection: 16 mm
+    camber: 15 mm
+    span: 12000 mm
+    total_limit: 400
+  expect:
+    no_warnings: true
+    results:
+      suggested_camber:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_deflection:
+        value: 36.0
+        unit: mm
+        rel_tol: 1.0e-05
+      net_deflection:
+        value: 21
+        unit: mm
+        rel_tol: 1.0e-12
+      total_utilisation:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3612-V3
+  title: Without camber
+  kind: hand_calculation
+  source: 'Camber 0: 36 mm against 30 mm = 1.2, exceeds.'
+  inputs:
+    dead_deflection: 20 mm
+    live_deflection: 16 mm
+    camber: 0 mm
+    span: 12000 mm
+    total_limit: 400
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      suggested_camber:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_deflection:
+        value: 36.0
+        unit: mm
+        rel_tol: 1.0e-05
+      net_deflection:
+        value: 36
+        unit: mm
+        rel_tol: 1.0e-12
+      total_utilisation:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3612-V4
+  title: Live-load deflection of 30 mm on the 12 m span
+  kind: hand_calculation
+  source: '30 mm against 12,000/500 = 24 mm: 1.25. Camber does not help this check.'
+  inputs:
+    dead_deflection: 20 mm
+    live_deflection: 30 mm
+    span: 12000 mm
+    total_limit: 400
+    live_limit: 500
+  expect:
+    warnings:
+    - live_limit_exceeded
+    results:
+      total_deflection:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_utilisation:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      suggested_camber:
+        value: 35
+        unit: mm
+        rel_tol: 1.0e-12
+      net_deflection:
+        value: 15
+        unit: mm
+        rel_tol: 1.0e-12
+      live_utilisation:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3612-V5
+  title: Camber of 40 mm, more than the 36 mm total deflection
+  kind: hand_calculation
+  source: '36 − 40 = −4 mm: the beam stays hogged by 4 mm.'
+  inputs:
+    dead_deflection: 20 mm
+    live_deflection: 16 mm
+    camber: 40 mm
+  expect:
+    warnings:
+    - camber_exceeds_deflection
+    results:
+      suggested_camber:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_deflection:
+        value: 36.0
+        unit: mm
+        rel_tol: 1.0e-05
+      net_deflection:
+        value: -4
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-3612-B1
+  title: No live load
+  kind: boundary
+  source: Camber equals the dead-load deflection and nothing remains.
+  inputs:
+    dead_deflection: 20 mm
+    live_deflection: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      total_deflection:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      suggested_camber:
+        value: 20
+        unit: mm
+        rel_tol: 1.0e-12
+      net_deflection:
+        value: 0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-3612-R1
+  title: Limit without a span
+  kind: reject
+  inputs:
+    dead_deflection: 20 mm
+    live_deflection: 16 mm
+    total_limit: 400
+  expect_error: invalid_value
+- id: G-3612-R2
+  title: Negative dead-load deflection
+  kind: reject
+  inputs:
+    dead_deflection: -5 mm
+    live_deflection: 16 mm
+  expect_error: out_of_scope
+- id: G-3612-R3
+  title: Live-load limit without a span
+  kind: reject
+  inputs:
+    dead_deflection: 20 mm
+    live_deflection: 16 mm
+    live_limit: 500
+  expect_error: invalid_value
