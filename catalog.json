@@ -169,7 +169,7 @@
     }
   },
   "counts": {
-    "available": 678,
+    "available": 681,
     "hosted": 78,
     "planned": 0
   },
@@ -47414,7 +47414,7 @@
       "group": "steel-plates",
       "slug": "g-5008-en-shear-lag-width",
       "guidance": "Use this for wide flanges, such as box girder flanges or the deck plate of a bridge, where the parts far from the web carry less stress than simple beam theory gives. Shear lag matters once the flange width b_0 exceeds one fiftieth of the length between points of zero moment. Use the elastic width for serviceability and fatigue, and the larger ultimate limit state width for resistance.",
-      "updated": "2026-12-19T00:20:05+00:00",
+      "updated": "2026-12-19T00:32:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -49071,6 +49071,274 @@
       "featured_case": "G-5207-V1"
     },
     {
+      "id": "mechanical/G-5208",
+      "name": "Local compressive stress in a beam web under a concentrated load (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Local bearing check of a beam web without a bearing stiffener under a concentrated load on the flange, GB 50017 clause 6.1.4: σ_c = ψ·F/(t_w·l_z) ≤ f at the edge of the effective web depth. The distribution length l_z comes from the stiffness of rail and flange, from the simplified expression a + 5·h_y + 2·h_R, or is entered directly.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load",
+          "description": "Design value of the concentrated load; include the dynamic factor for dynamic loads.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "design_strength",
+          "description": "Compressive design strength f of the steel, for example 215 MPa for Q235 and 305 MPa for Q355 up to 16 mm. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "amplification",
+          "description": "Amplification factor ψ of the concentrated load: 1.35 for crane girders of heavy duty class, 1.0 for other beams and at supports.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.35,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value for beams other than heavy-duty crane girders",
+            "unit": "1"
+          },
+          "symbol_latex": "ψ"
+        },
+        {
+          "name": "bearing_length",
+          "description": "Bearing length of the load along the span, for the simplified expression; 50 mm for a wheel on a rail.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "flange_distance",
+          "description": "Distance from the top of the beam to the edge of the effective web depth: the flange thickness for a welded beam, the distance to the end of the root fillet for a rolled beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{y}"
+        },
+        {
+          "name": "rail_height",
+          "description": "Height of the rail; 0 for a beam without a rail.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "a beam without a rail",
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{R}"
+        },
+        {
+          "name": "rail_inertia",
+          "description": "Second moment of area of the rail about its own centroidal axis, for the stiffness expression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_R",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{R}"
+        },
+        {
+          "name": "flange_inertia",
+          "description": "Second moment of area of the top flange about its own mid-plane, for the stiffness expression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_f",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{f}"
+        },
+        {
+          "name": "distribution_length",
+          "description": "Distribution length l_z, when it is set from the actual support dimensions.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{z}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "local_stress",
+          "description": "Local compressive stress at the edge of the effective web depth.",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "utilization",
+          "description": "Local stress divided by the design strength.",
+          "unit": "1",
+          "symbol": "σ_c/f",
+          "symbol_latex": "\\sigma_{\\mathrm{c/f}}"
+        },
+        {
+          "name": "distribution_length",
+          "description": "Assumed distribution length of the load.",
+          "unit": "mm",
+          "symbol": "l_z",
+          "symbol_latex": "l_{z}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "σ_c = ψ·F/(t_w·l_z) ≤ f",
+          "latex": "\\sigma_c = \\frac{\\psi F}{t_w l_z} \\le f"
+        },
+        {
+          "text": "l_z = 3.25·((I_R + I_f)/t_w)^(1/3)",
+          "latex": "l_z = 3.25 \\sqrt[3]{\\frac{I_R + I_f}{t_w}}"
+        },
+        {
+          "text": "l_z = a + 5·h_y + 2·h_R",
+          "latex": "l_z = a + 5 h_y + 2 h_R"
+        }
+      ],
+      "assumptions": [
+        "The load acts in the plane of the web on a flange without a bearing stiffener at that point.",
+        "When data for the stiffness expression (6.1.4-2) is given it is used; with bearing length and flange distance the simplified expression (6.1.4-3) is used."
+      ],
+      "limitations": [
+        "At a support without a bearing stiffener the standard asks for l_z from the actual support dimensions with ψ = 1.0; enter that length as distribution_length when the simplified expression does not fit, for example at the end of a beam where the load can spread to one side only.",
+        "The equivalent stress check where σ_c acts together with bending and shear stress is G-3203, and the stability of the web panel under σ_c is not covered here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.1.4",
+          "note": "Local compressive stress at the edge of the effective web depth, σ_c = ψ·F/(t_w·l_z) ≤ f, with the distribution length l_z = 3.25·((I_R + I_f)/t_w)^(1/3) or, simplified, l_z = a + 5·h_y + 2·h_R. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-3203",
+        "mechanical/G-3202",
+        "mechanical/G-5206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5208.yaml"
+      },
+      "name_zh": "国标腹板计算高度边缘的局部压应力（集中荷载分布长度 lz）",
+      "keywords": [
+        "GB 50017 local compression",
+        "web local bearing stress",
+        "concentrated load on beam flange",
+        "crane wheel load web stress",
+        "distribution length lz",
+        "腹板局部承压",
+        "局部压应力",
+        "集中荷载分布长度",
+        "吊车轮压腹板",
+        "腹板计算高度边缘"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5208-gb-local-compression-stress",
+      "guidance": "Use this when a concentrated load, such as a crane wheel, a secondary beam or a support reaction, bears on a beam flange where the web has no bearing stiffener. The load is taken to spread through the flange (and rail) over a length l_z of web. If the stress is too high, add a bearing stiffener or thicken the web. For crane girders of heavy duty class the load is increased by 1.35.",
+      "updated": "2026-12-19T00:36:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 322,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/322"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5208-V1"
+    },
+    {
       "id": "mechanical/G-5302",
       "name": "EN 1993-1-5 rigid end post of a plate girder",
       "version": "1.0.0",
@@ -49560,6 +49828,494 @@
       "featured_case": "G-5305-V1"
     },
     {
+      "id": "mechanical/G-5306",
+      "name": "Spacing and size of transverse web stiffeners (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Detailing rules for the transverse stiffeners of a welded beam web, GB 50017 clause 6.3.6: spacing between 0.5·h_0 and 2·h_0, outstand at least h_0/30 + 40 mm, thickness at least b_s/15 or b_s/19, and a second moment of area of at least 3·h_0·t_w³ when the web also has longitudinal stiffeners. Returns the limits and, when a stiffener is given, how it compares with them.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_depth",
+          "description": "Effective depth of the web; the web depth for a welded beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{0}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "arrangement",
+          "description": "Stiffeners in pairs on both sides of the web, or on one side only. Bearing stiffeners and the stiffeners of heavy-duty crane girders are not to be placed on one side only.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "pairs",
+            "one_side"
+          ]
+        },
+        {
+          "name": "duty",
+          "description": "load_bearing for stiffeners that carry a load or reaction, non_bearing for stiffeners that only hold the web.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "load_bearing",
+            "non_bearing"
+          ]
+        },
+        {
+          "name": "local_compression",
+          "description": "Whether the web carries local compressive stress from loads on the flange (yes or no).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "longitudinal_stiffeners",
+          "description": "Whether the web has longitudinal stiffeners as well (yes or no).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "yes",
+            "no"
+          ]
+        },
+        {
+          "name": "stiffener_spacing",
+          "description": "Spacing of the transverse stiffeners.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "stiffener_outstand",
+          "description": "Outstand of the plate stiffener from the web face.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{s}"
+        },
+        {
+          "name": "stiffener_thickness",
+          "description": "Thickness of the plate stiffener.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{s}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_outstand",
+          "description": "Smallest outstand of the stiffener.",
+          "unit": "mm",
+          "symbol": "b_s,min",
+          "symbol_latex": "b_{s,\\min}"
+        },
+        {
+          "name": "minimum_thickness",
+          "description": "Smallest thickness, for the outstand given or else for the smallest outstand.",
+          "unit": "mm",
+          "symbol": "t_s,min",
+          "symbol_latex": "t_{s,\\min}"
+        },
+        {
+          "name": "minimum_spacing",
+          "description": "Smallest spacing of transverse stiffeners.",
+          "unit": "mm",
+          "symbol": "a_min",
+          "symbol_latex": "a_{min}"
+        },
+        {
+          "name": "maximum_spacing",
+          "description": "Largest spacing of transverse stiffeners.",
+          "unit": "mm",
+          "symbol": "a_max",
+          "symbol_latex": "a_{\\max}"
+        },
+        {
+          "name": "required_inertia",
+          "description": "Second moment of area needed when the web also has longitudinal stiffeners.",
+          "unit": "mm**4",
+          "symbol": "I_z,min",
+          "symbol_latex": "I_{z,\\min}"
+        },
+        {
+          "name": "provided_inertia",
+          "description": "Second moment of area of the stiffener given.",
+          "unit": "mm**4",
+          "symbol": "I_z",
+          "symbol_latex": "I_{z}"
+        },
+        {
+          "name": "outstand_utilization",
+          "description": "Smallest outstand divided by the outstand given.",
+          "unit": "1",
+          "symbol": "b_s,min/b_s",
+          "symbol_latex": "b_{s,\\mathrm{min/b_s}}"
+        },
+        {
+          "name": "thickness_utilization",
+          "description": "Smallest thickness divided by the thickness given.",
+          "unit": "1",
+          "symbol": "t_s,min/t_s",
+          "symbol_latex": "t_{s,\\mathrm{min/t_s}}"
+        },
+        {
+          "name": "inertia_utilization",
+          "description": "Required divided by provided second moment of area, with longitudinal stiffeners.",
+          "unit": "1",
+          "symbol": "I_z,min/I_z",
+          "symbol_latex": "I_{z,\\mathrm{min/I_z}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "0.5·h_0 ≤ a ≤ 2·h_0 (2.5·h_0 without local compression and h_0/t_w ≤ 100)",
+          "latex": "0.5 h_0 \\le a \\le 2 h_0"
+        },
+        {
+          "text": "b_s ≥ h_0/30 + 40 mm (pairs); more than 1.2 times that on one side",
+          "latex": "b_s \\ge \\frac{h_0}{30} + 40"
+        },
+        {
+          "text": "t_s ≥ b_s/15 (load-bearing) or b_s/19 (non-bearing)",
+          "latex": "t_s \\ge \\frac{b_s}{15} \\quad \\text{or} \\quad t_s \\ge \\frac{b_s}{19}"
+        },
+        {
+          "text": "I_z ≥ 3·h_0·t_w³ (with longitudinal stiffeners)",
+          "latex": "I_z \\ge 3 h_0 t_w^3"
+        },
+        {
+          "text": "I_z = t_s·(2·b_s + t_w)³/12 (pairs, about the web centre line); I_z = t_s·b_s³/3 (one side, about the web face)",
+          "latex": "I_z = \\frac{t_s (2 b_s + t_w)^3}{12} \\quad \\text{or} \\quad I_z = \\frac{t_s b_s^3}{3}"
+        }
+      ],
+      "assumptions": [
+        "Plate (flat) stiffeners. A stiffener of a rolled section needs at least the second moment of area of the corresponding plate stiffener."
+      ],
+      "limitations": [
+        "These are detailing rules; the stability of the web panels (clause 6.3.3) and the strut check of bearing stiffeners (clause 6.3.7) are separate.",
+        "Short stiffeners between the compression flange and a longitudinal stiffener are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.3.6, items 2 to 5 and 7",
+          "note": "Spacing of transverse stiffeners between 0.5·h_0 and 2·h_0 (2.5·h_0 without local compression and h_0/t_w ≤ 100); outstand b_s ≥ h_0/30 + 40 mm for plate stiffeners in pairs, 1.2 times that on one side; thickness t_s ≥ b_s/15 for load-bearing and b_s/19 for other stiffeners; I_z ≥ 3·h_0·t_w³ where there are longitudinal stiffeners as well. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-5307",
+        "mechanical/G-5305",
+        "mechanical/G-5208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5306.yaml"
+      },
+      "name_zh": "国标横向加劲肋的间距、外伸宽度、厚度与惯性矩要求",
+      "keywords": [
+        "GB 50017 transverse stiffener",
+        "web stiffener spacing",
+        "stiffener outstand h0/30+40",
+        "stiffener thickness bs/15",
+        "intermediate stiffener size",
+        "横向加劲肋尺寸",
+        "加劲肋间距",
+        "加劲肋外伸宽度",
+        "加劲肋厚度",
+        "加劲肋惯性矩"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5306-gb-transverse-stiffener-sizing",
+      "guidance": "Use this to pick or check the plate stiffeners across a beam web. The rules set how far apart they may be, how far they stand out from the web, and how thick they are for that outstand. Stiffeners on one side need to stand out 20 % more. When the web also has a longitudinal stiffener, the transverse ones must be stiff enough to support it.",
+      "updated": "2026-12-19T00:36:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 322,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/322"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5306-V1"
+    },
+    {
+      "id": "mechanical/G-5307",
+      "name": "Position and stiffness of longitudinal web stiffeners (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Detailing rules for a longitudinal stiffener on a beam web that also has transverse stiffeners, GB 50017 clause 6.3.6: placed h_c/2.5 to h_c/2 from the compression edge, with a second moment of area of at least 1.5·h_0·t_w³ for a/h_0 ≤ 0.85 and (2.5 − 0.45·a/h_0)·(a/h_0)²·h_0·t_w³ beyond.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_depth",
+          "description": "Effective depth of the web; the web depth for a welded beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{0}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "stiffener_spacing",
+          "description": "Spacing of the transverse stiffeners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "compression_depth",
+          "description": "Depth of the web in bending compression. Leave out for a doubly symmetric section, where it is h_0/2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "stiffener_distance",
+          "description": "Distance from the longitudinal stiffener to the compression edge of the effective web depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "stiffener_inertia",
+          "description": "Second moment of area of the longitudinal stiffener: about the web centre line for a pair, about the web face it is attached to for a stiffener on one side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_y",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{y}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_inertia",
+          "description": "Minimum second moment of area of the longitudinal stiffener.",
+          "unit": "mm**4",
+          "symbol": "I_y,min",
+          "symbol_latex": "I_{y,\\min}"
+        },
+        {
+          "name": "minimum_distance",
+          "description": "Smallest distance from the compression edge, h_c/2.5.",
+          "unit": "mm",
+          "symbol": "h_1,min",
+          "symbol_latex": "h_{1,\\min}"
+        },
+        {
+          "name": "maximum_distance",
+          "description": "Largest distance from the compression edge, h_c/2.",
+          "unit": "mm",
+          "symbol": "h_1,max",
+          "symbol_latex": "h_{1,\\max}"
+        },
+        {
+          "name": "inertia_utilization",
+          "description": "Required divided by provided second moment of area.",
+          "unit": "1",
+          "symbol": "I_y,min/I_y",
+          "symbol_latex": "I_{y,\\mathrm{min/I_y}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "aspect_ratio",
+          "description": "Transverse stiffener spacing over web depth.",
+          "unit": "1",
+          "symbol": "a/h_0",
+          "symbol_latex": "\\mathrm{a/h}_{0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "a/h_0 ≤ 0.85: I_y ≥ 1.5·h_0·t_w³",
+          "latex": "\\frac{a}{h_0} \\le 0.85: \\quad I_y \\ge 1.5 h_0 t_w^3"
+        },
+        {
+          "text": "a/h_0 > 0.85: I_y ≥ (2.5 − 0.45·a/h_0)·(a/h_0)²·h_0·t_w³",
+          "latex": "\\frac{a}{h_0} > 0.85: \\quad I_y \\ge \\left(2.5 - 0.45 \\frac{a}{h_0}\\right) \\left(\\frac{a}{h_0}\\right)^2 h_0 t_w^3"
+        },
+        {
+          "text": "h_c/2.5 ≤ h_1 ≤ h_c/2",
+          "latex": "\\frac{h_c}{2.5} \\le h_1 \\le \\frac{h_c}{2}"
+        }
+      ],
+      "assumptions": [
+        "For a doubly symmetric section the compression depth is half the effective web depth."
+      ],
+      "limitations": [
+        "Whether a longitudinal stiffener is needed (clause 6.3.2) and the stability of the panels it forms (clause 6.3.4) are not checked here.",
+        "The transverse stiffeners of such a web also need I_z ≥ 3·h_0·t_w³; see G-5306."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.3.6, items 2 and 5",
+          "note": "A longitudinal stiffener sits h_c/2.5 to h_c/2 from the compression edge of the effective web depth. Its second moment of area: I_y ≥ 1.5·h_0·t_w³ for a/h_0 ≤ 0.85, and I_y ≥ (2.5 − 0.45·a/h_0)·(a/h_0)²·h_0·t_w³ for a/h_0 > 0.85. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-5306",
+        "mechanical/G-5309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5307.yaml"
+      },
+      "name_zh": "国标纵向加劲肋的位置与惯性矩要求",
+      "keywords": [
+        "GB 50017 longitudinal stiffener",
+        "longitudinal web stiffener inertia",
+        "longitudinal stiffener position",
+        "plate girder longitudinal stiffener",
+        "纵向加劲肋",
+        "纵向加劲肋惯性矩",
+        "纵向加劲肋位置",
+        "腹板纵向加劲肋"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5307-gb-longitudinal-stiffener",
+      "guidance": "Use this for deep, thin webs that need a longitudinal stiffener in the compression zone. It gives where the stiffener goes, between h_c/2.5 and h_c/2 from the compression edge, and how stiff it has to be. The stiffness needed rises quickly once the transverse stiffeners are more than 0.85 web depths apart.",
+      "updated": "2026-12-19T00:36:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 322,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/322"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5307-V1"
+    },
+    {
       "id": "mechanical/G-5308",
       "name": "EN 1993-1-5 shear flow for web-to-flange welds",
       "version": "1.0.0",
@@ -49802,7 +50558,7 @@
       "group": "steel-plates",
       "slug": "g-5308-en-web-flange-weld",
       "guidance": "Use this to get the force for the fillet welds between the web and the flanges of a welded plate girder. While the shear stays below what the web contributes to the buckling resistance, the welds only need to carry the nominal flow. Above that the web works with a tension field and the welds have to develop the full shear strength of the web. Take the result to a weld calculation to size the throat.",
-      "updated": "2026-12-19T00:20:05+00:00",
+      "updated": "2026-12-19T00:32:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -50839,7 +51595,7 @@
       "group": "steel-plates",
       "slug": "g-5410-en-corrugated-web-girder",
       "guidance": "Use this for I-girders with a trapezoidally folded web. The folds keep a thin web from buckling in shear without stiffeners. Two modes are checked: buckling of one flat fold between fold lines, and buckling of the whole web across several folds. Deeper corrugations raise the global resistance; shorter folds raise the local one. The web carries no bending, so the moment resistance comes from the flanges alone.",
-      "updated": "2026-12-19T00:20:05+00:00",
+      "updated": "2026-12-19T00:32:26+00:00",
       "changes": [
         {
           "version": "1.0.0",

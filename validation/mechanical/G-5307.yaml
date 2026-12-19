@@ -1,0 +1,202 @@
+calculation: mechanical/G-5307
+cases:
+- id: G-5307-V1
+  title: 2000 x 12 web, transverse stiffeners at 1500 mm
+  kind: hand_calculation
+  source: 'a/h_0 = 0.75 ≤ 0.85: I_y,min = 1.5 x 2000 x 12³ = 5,184,000 mm⁴. With h_c = 1000 mm the stiffener sits
+    400 to 500 mm from the compression edge.'
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 12 mm
+    stiffener_spacing: 1500 mm
+  expect:
+    no_warnings: true
+    results:
+      aspect_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 5184000
+        unit: mm**4
+        rel_tol: 1.0e-09
+      minimum_distance:
+        value: 400
+        unit: mm
+        rel_tol: 1.0e-09
+      maximum_distance:
+        value: 500
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-5307-V2
+  title: Transverse stiffeners at 3000 mm
+  kind: hand_calculation
+  source: 'a/h_0 = 1.5: (2.5 − 0.45 x 1.5) x 1.5² = 1.825 x 2.25 = 4.106; I_y,min = 4.106 x 2000 x 1728 = 14,191,200
+    mm⁴.'
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 12 mm
+    stiffener_spacing: 3000 mm
+  expect:
+    no_warnings: true
+    results:
+      minimum_distance:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      maximum_distance:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 14191200
+        unit: mm**4
+        rel_tol: 1.0e-09
+- id: G-5307-V3
+  title: Singly symmetric girder, h_c = 1200 mm, stiffener at 500 mm with I_y = 6.0e6 mm⁴
+  kind: hand_calculation
+  source: Range 1200/2.5 = 480 mm to 1200/2 = 600 mm; 500 mm is inside. 5,184,000/6,000,000 = 0.864.
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 12 mm
+    stiffener_spacing: 1500 mm
+    compression_depth: 1200 mm
+    stiffener_distance: 500 mm
+    stiffener_inertia: 6.0e6 mm**4
+  expect:
+    no_warnings: true
+    results:
+      required_inertia:
+        value: 5184000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_distance:
+        value: 480
+        unit: mm
+        rel_tol: 1.0e-09
+      maximum_distance:
+        value: 600
+        unit: mm
+        rel_tol: 1.0e-09
+      inertia_utilization:
+        value: 0.864
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5307-B1
+  title: a/h_0 exactly 0.85
+  kind: boundary
+  source: 'a = 1700 mm: the first expression still applies, 5,184,000 mm⁴. The second would give (2.5 − 0.3825)
+    x 0.7225 = 1.530 times h_0·t_w³, 2 % more.'
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 12 mm
+    stiffener_spacing: 1700 mm
+  expect:
+    no_warnings: true
+    results:
+      minimum_distance:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      maximum_distance:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 5184000
+        unit: mm**4
+        rel_tol: 1.0e-09
+- id: G-5307-B2
+  title: a/h_0 just above 0.85
+  kind: boundary
+  source: 'a = 1710 mm, a/h_0 = 0.855: (2.5 − 0.38475) x 0.731025 = 1.5463; I_y,min = 1.5463 x 3,456,000 = 5,344,015
+    mm⁴.'
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 12 mm
+    stiffener_spacing: 1710 mm
+  expect:
+    no_warnings: true
+    results:
+      minimum_distance:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      maximum_distance:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 0.855
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 5344015
+        unit: mm**4
+        rel_tol: 1.0e-05
+- id: G-5307-B3
+  title: Stiffener too close to the flange
+  kind: boundary
+  source: At 300 mm from the compression edge the stiffener is outside the 400 to 500 mm range.
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 12 mm
+    stiffener_spacing: 1500 mm
+    stiffener_distance: 300 mm
+  expect:
+    warnings:
+    - position_outside_range
+    results:
+      required_inertia:
+        value: 5184000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      minimum_distance:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      maximum_distance:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5307-R1
+  title: Zero stiffener spacing
+  kind: reject
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 12 mm
+    stiffener_spacing: 0 mm
+  expect_error: out_of_scope
+- id: G-5307-R2
+  title: Zero web thickness
+  kind: reject
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 0 mm
+    stiffener_spacing: 1500 mm
+  expect_error: out_of_scope
+- id: G-5307-R3
+  title: Zero stiffener inertia
+  kind: reject
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 12 mm
+    stiffener_spacing: 1500 mm
+    stiffener_inertia: 0 mm**4
+  expect_error: out_of_scope

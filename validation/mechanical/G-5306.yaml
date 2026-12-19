@@ -1,0 +1,307 @@
+calculation: mechanical/G-5306
+cases:
+- id: G-5306-V1
+  title: 1200 x 10 web, paired non-bearing stiffeners 90 x 6 at 2000 mm
+  kind: hand_calculation
+  source: b_s,min = 1200/30 + 40 = 80 mm; 80/90 = 0.889. t_s,min = 90/19 = 4.74 mm; 4.74/6 = 0.789. h_0/t_w = 120
+    is above 100, so the spacing range is 600 to 2400 mm. I_z = 6 x (2 x 90 + 10)³/12 = 3,429,500 mm⁴.
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 10 mm
+    arrangement: pairs
+    duty: non_bearing
+    local_compression: 'no'
+    longitudinal_stiffeners: 'no'
+    stiffener_spacing: 2000 mm
+    stiffener_outstand: 90 mm
+    stiffener_thickness: 6 mm
+  expect:
+    no_warnings: true
+    results:
+      minimum_spacing:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 3600000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      minimum_outstand:
+        value: 80
+        unit: mm
+        rel_tol: 1.0e-09
+      minimum_thickness:
+        value: 4.737
+        unit: mm
+        rel_tol: 0.0001
+      outstand_utilization:
+        value: 0.8889
+        unit: '1'
+        rel_tol: 0.0001
+      thickness_utilization:
+        value: 0.7895
+        unit: '1'
+        rel_tol: 0.0001
+      maximum_spacing:
+        value: 2400
+        unit: mm
+        rel_tol: 1.0e-09
+      provided_inertia:
+        value: 3429500
+        unit: mm**4
+        rel_tol: 1.0e-09
+- id: G-5306-V2
+  title: Same web, load-bearing stiffener on one side, 100 x 8
+  kind: hand_calculation
+  source: b_s,min = 1.2 x 80 = 96 mm. t_s,min = 100/15 = 6.67 mm.
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 10 mm
+    arrangement: one_side
+    duty: load_bearing
+    local_compression: 'yes'
+    longitudinal_stiffeners: 'no'
+    stiffener_outstand: 100 mm
+    stiffener_thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      minimum_spacing:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      maximum_spacing:
+        value: 2400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 3600000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      outstand_utilization:
+        value: 0.96
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_utilization:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_outstand:
+        value: 96
+        unit: mm
+        rel_tol: 1.0e-09
+      minimum_thickness:
+        value: 6.667
+        unit: mm
+        rel_tol: 0.0001
+      provided_inertia:
+        value: 2666667
+        unit: mm**4
+        rel_tol: 1.0e-06
+- id: G-5306-V3
+  title: 2000 x 12 web with longitudinal stiffeners, paired transverse stiffeners 120 x 8
+  kind: hand_calculation
+  source: I_z,min = 3 x 2000 x 12³ = 10,368,000 mm⁴. I_z = 8 x (240 + 12)³/12 = 10,668,672 mm⁴; ratio 0.972. b_s,min
+    = 2000/30 + 40 = 106.7 mm.
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 12 mm
+    arrangement: pairs
+    duty: non_bearing
+    local_compression: 'yes'
+    longitudinal_stiffeners: 'yes'
+    stiffener_outstand: 120 mm
+    stiffener_thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      minimum_thickness:
+        value: 6.31579
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_spacing:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      maximum_spacing:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      outstand_utilization:
+        value: 0.888889
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_utilization:
+        value: 0.789474
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 10368000
+        unit: mm**4
+        rel_tol: 1.0e-09
+      provided_inertia:
+        value: 10668672
+        unit: mm**4
+        rel_tol: 1.0e-09
+      inertia_utilization:
+        value: 0.9718
+        unit: '1'
+        rel_tol: 0.0001
+      minimum_outstand:
+        value: 106.67
+        unit: mm
+        rel_tol: 0.0001
+- id: G-5306-B1
+  title: h_0/t_w exactly 100 without local compression
+  kind: boundary
+  source: '1000 x 10 web: the largest spacing may be 2.5 x 1000 = 2500 mm. With no stiffener given the thickness
+    is for the smallest outstand: (1000/30 + 40)/19 = 3.86 mm.'
+  inputs:
+    web_depth: 1000 mm
+    web_thickness: 10 mm
+    arrangement: pairs
+    duty: non_bearing
+    local_compression: 'no'
+    longitudinal_stiffeners: 'no'
+  expect:
+    no_warnings: true
+    results:
+      minimum_outstand:
+        value: 73.3333
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_spacing:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 3000000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      maximum_spacing:
+        value: 2500
+        unit: mm
+        rel_tol: 1.0e-09
+      minimum_thickness:
+        value: 3.86
+        unit: mm
+        rel_tol: 0.0002
+- id: G-5306-B2
+  title: 'Same web with local compression: spacing limit back to 2·h_0, and stiffeners too close'
+  kind: boundary
+  source: With local compression the largest spacing is 2000 mm. A spacing of 400 mm is below 0.5·h_0 = 500 mm.
+  inputs:
+    web_depth: 1000 mm
+    web_thickness: 10 mm
+    arrangement: pairs
+    duty: non_bearing
+    local_compression: 'yes'
+    longitudinal_stiffeners: 'no'
+    stiffener_spacing: 400 mm
+  expect:
+    warnings:
+    - spacing_outside_limits
+    results:
+      minimum_outstand:
+        value: 73.3333
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_thickness:
+        value: 3.85965
+        unit: mm
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 3000000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      maximum_spacing:
+        value: 2000
+        unit: mm
+        rel_tol: 1.0e-09
+      minimum_spacing:
+        value: 500
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-5306-B3
+  title: 'Stiffener 100 x 5: wide enough but too thin'
+  kind: boundary
+  source: 't_s,min = 100/19 = 5.26 mm, more than the 5 mm provided: ratio 1.053.'
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 10 mm
+    arrangement: pairs
+    duty: non_bearing
+    local_compression: 'no'
+    longitudinal_stiffeners: 'no'
+    stiffener_outstand: 100 mm
+    stiffener_thickness: 5 mm
+  expect:
+    warnings:
+    - stiffener_too_thin
+    results:
+      minimum_outstand:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_thickness:
+        value: 5.26316
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_spacing:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      maximum_spacing:
+        value: 2400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 3600000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      provided_inertia:
+        value: 3858750.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      outstand_utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_utilization:
+        value: 1.0526
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-5306-R1
+  title: Outstand without thickness
+  kind: reject
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 10 mm
+    arrangement: pairs
+    duty: non_bearing
+    local_compression: 'no'
+    longitudinal_stiffeners: 'no'
+    stiffener_outstand: 100 mm
+  expect_error: invalid_value
+- id: G-5306-R2
+  title: Zero web depth
+  kind: reject
+  inputs:
+    web_depth: 0 mm
+    web_thickness: 10 mm
+    arrangement: pairs
+    duty: non_bearing
+    local_compression: 'no'
+    longitudinal_stiffeners: 'no'
+  expect_error: out_of_scope
+- id: G-5306-R3
+  title: Zero web thickness
+  kind: reject
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 0 mm
+    arrangement: pairs
+    duty: non_bearing
+    local_compression: 'no'
+    longitudinal_stiffeners: 'no'
+  expect_error: out_of_scope
