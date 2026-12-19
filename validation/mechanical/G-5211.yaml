@@ -1,0 +1,233 @@
+calculation: mechanical/G-5211
+cases:
+- id: G-5211-V1
+  title: HEB 300 S355 flange, 180 × 13.5 mm plate S355 (f_u = 490 MPa)
+  kind: hand_calculation
+  source: k = (19/13.5)(355/355) = 1.41 → 1; b_eff = 11 + 2·27 + 7·19 = 198 mm ≥ (355/490)·180 = 130.4 mm; b_eff
+    > b_p, so F_fc,Rd = 180·13.5·355 = 862.7 kN.
+  inputs:
+    section: rolled_i
+    web_thickness: 11 mm
+    flange_thickness: 19 mm
+    flange_yield: 355 MPa
+    plate_thickness: 13.5 mm
+    plate_width: 180 mm
+    plate_yield: 355 MPa
+    plate_ultimate: 490 MPa
+    root_radius: 27 mm
+  expect:
+    warnings:
+    - width_capped
+    results:
+      strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 198
+        unit: mm
+        rel_tol: 1.0e-12
+      required_width:
+        value: 130.40816326530611
+        unit: mm
+        rel_tol: 1.0e-09
+      flange_resistance:
+        value: 862.65
+        unit: kN
+        rel_tol: 1.0e-09
+      weld_force:
+        value: 862.65
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5211-V2
+  title: 'Thin flange: HEA 200 (t_w = 6.5, t_f = 10, r = 18) S275 with a 200 × 20 mm S355 plate (f_u = 490)'
+  kind: hand_calculation
+  source: 'k = (10/20)(275/355) = 0.387; b_eff = 6.5 + 36 + 7·0.387·10 = 69.6 mm < (355/490)·200 = 144.9 mm: stiffen;
+    F_fc,Rd = 69.6·20·355 = 494.3 kN.'
+  inputs:
+    section: rolled_i
+    web_thickness: 6.5 mm
+    flange_thickness: 10 mm
+    flange_yield: 275 MPa
+    plate_thickness: 20 mm
+    plate_width: 200 mm
+    plate_yield: 355 MPa
+    plate_ultimate: 490 MPa
+    root_radius: 18 mm
+    design_force: 400 kN
+  expect:
+    warnings:
+    - stiffen_flange
+    results:
+      required_width:
+        value: 144.898
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_force:
+        value: 1420.0
+        unit: kN
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.387324
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 69.61267605633803
+        unit: mm
+        rel_tol: 1.0e-09
+      flange_resistance:
+        value: 494.25000000000006
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.8093070308548305
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5211-V3
+  title: Welded I-section, a = 5 mm, 300 × 15 mm plate
+  kind: hand_calculation
+  source: 'k = 19/15 → 1; s = √2·5 = 7.07; b_eff = 11 + 14.14 + 133 = 158.1 mm < (355/490)·300 = 217.3 mm: stiffen.'
+  inputs:
+    section: welded_i
+    web_thickness: 11 mm
+    flange_thickness: 19 mm
+    flange_yield: 355 MPa
+    plate_thickness: 15 mm
+    plate_width: 300 mm
+    plate_yield: 355 MPa
+    plate_ultimate: 490 MPa
+    flange_weld: 5 mm
+  expect:
+    warnings:
+    - stiffen_flange
+    results:
+      required_width:
+        value: 217.347
+        unit: mm
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 158.14213562373095
+        unit: mm
+        rel_tol: 1.0e-09
+      flange_resistance:
+        value: 842.1068721963672
+        unit: kN
+        rel_tol: 1.0e-09
+      weld_force:
+        value: 1597.5
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5211-V4
+  title: Box section t_w = 8, t_f = 10 mm S355 with a 20 mm plate
+  kind: hand_calculation
+  source: k = 0.5; b_eff = min(2·8 + 50, 2·8 + 25) = 41 mm; F_fc,Rd = 41·20·355 = 291.1 kN.
+  inputs:
+    section: box_channel
+    web_thickness: 8 mm
+    flange_thickness: 10 mm
+    flange_yield: 355 MPa
+    plate_thickness: 20 mm
+    plate_width: 200 mm
+    plate_yield: 355 MPa
+    plate_ultimate: 490 MPa
+  expect:
+    no_warnings: true
+    results:
+      weld_force:
+        value: 1420.0
+        unit: kN
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 41
+        unit: mm
+        rel_tol: 1.0e-12
+      flange_resistance:
+        value: 291.1
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5211-B1
+  title: 'k exactly 1: t_f = t_p, equal steels'
+  kind: boundary
+  source: 'k = 1; b_eff = 11 + 54 + 7·13.5 = 159.5 mm < b_p = 180 mm, ≥ 130.4 mm: no warning.'
+  inputs:
+    section: rolled_i
+    web_thickness: 11 mm
+    flange_thickness: 13.5 mm
+    flange_yield: 355 MPa
+    plate_thickness: 13.5 mm
+    plate_width: 180 mm
+    plate_yield: 355 MPa
+    plate_ultimate: 490 MPa
+    root_radius: 27 mm
+  expect:
+    no_warnings: true
+    results:
+      required_width:
+        value: 130.408
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_force:
+        value: 862.65
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 159.5
+        unit: mm
+        rel_tol: 1.0e-12
+      strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      flange_resistance:
+        value: 764.40375
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5211-R1
+  title: Rolled section without root radius
+  kind: reject
+  inputs:
+    section: rolled_i
+    web_thickness: 11 mm
+    flange_thickness: 19 mm
+    flange_yield: 355 MPa
+    plate_thickness: 13.5 mm
+    plate_width: 180 mm
+    plate_yield: 355 MPa
+    plate_ultimate: 490 MPa
+  expect_error: missing_input
+- id: G-5211-R2
+  title: f_u,p not above f_y,p
+  kind: reject
+  inputs:
+    section: rolled_i
+    web_thickness: 11 mm
+    flange_thickness: 19 mm
+    flange_yield: 355 MPa
+    plate_thickness: 13.5 mm
+    plate_width: 180 mm
+    plate_yield: 355 MPa
+    plate_ultimate: 355 MPa
+    root_radius: 27 mm
+  expect_error: out_of_scope
+- id: G-5211-R3
+  title: Unknown section type
+  kind: reject
+  inputs:
+    section: tee
+    web_thickness: 11 mm
+    flange_thickness: 19 mm
+    flange_yield: 355 MPa
+    plate_thickness: 13.5 mm
+    plate_width: 180 mm
+    plate_yield: 355 MPa
+    plate_ultimate: 490 MPa
+    root_radius: 27 mm
+  expect_error: invalid_value

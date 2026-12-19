@@ -3284,3 +3284,60 @@ def test_tension_flange_cm_is_one_without_gradient_effect_and_sheeting_stiffness
     every = _run("G-4409", shear_stiffness="20000 kN", **rs)
     second = _run("G-4409", shear_stiffness="20000 kN", fixing="every_second_rib", **rs)
     assert second["shear_ratio"] == pytest.approx(5 * every["shear_ratio"], rel=1e-5)
+
+
+def test_en_column_web_omega_is_continuous_and_plates_raise_resistances():
+    from calcbasis_mechanical.steel import g6003_en_column_web_transverse as g6003
+
+    for beta in (0.5, 1.0):
+        below = g6003.transverse_omega(beta - 1e-9, 263.3, 11.0, 4745.0)
+        above = g6003.transverse_omega(beta + 1e-9, 263.3, 11.0, 4745.0)
+        assert below == pytest.approx(above, rel=1e-6)
+    assert g6003.transverse_omega(2.0, 263.3, 11.0, 4745.0) < g6003.transverse_omega(1.0, 263.3, 11.0, 4745.0)
+    base = dict(
+        connection="welded",
+        column_type="rolled",
+        column_depth="300 mm",
+        flange_thickness="19 mm",
+        web_thickness="11 mm",
+        web_yield="355 MPa",
+        shear_area="4745 mm**2",
+        transformation_parameter="1",
+        root_radius="27 mm",
+        beam_flange_thickness="13.5 mm",
+        beam_weld="7 mm",
+    )
+    plain = _run("G-6003", **base)
+    one = _run("G-6003", **base, supplementary_plates="1", plate_width="200 mm")
+    two = _run("G-6003", **base, supplementary_plates="2", plate_width="200 mm")
+    assert plain["compression_resistance"] < one["compression_resistance"] < two["compression_resistance"]
+    panel = _run("G-6002", web_depth="208 mm", web_thickness="11 mm", web_yield="355 MPa", shear_area="4745 mm**2")
+    plated = _run(
+        "G-6002",
+        web_depth="208 mm",
+        web_thickness="11 mm",
+        web_yield="355 MPa",
+        shear_area="4745 mm**2",
+        supplementary_plates="1",
+        plate_width="200 mm",
+        plate_thickness="12 mm",
+    )
+    assert plated["shear_resistance"] / panel["shear_resistance"] == pytest.approx(6945 / 4745, rel=1e-5)
+
+
+def test_unstiffened_flange_width_never_exceeds_the_plate_in_the_resistance():
+    flange = dict(
+        section="rolled_i",
+        web_thickness="11 mm",
+        flange_thickness="19 mm",
+        flange_yield="355 MPa",
+        plate_thickness="13.5 mm",
+        plate_yield="355 MPa",
+        plate_ultimate="490 MPa",
+        root_radius="27 mm",
+    )
+    narrow = _run("G-5211", **flange, plate_width="150 mm")
+    wide = _run("G-5211", **flange, plate_width="250 mm")
+    assert narrow["effective_width"] == pytest.approx(wide["effective_width"])
+    assert narrow["flange_resistance"] == pytest.approx(150 * 13.5 * 355 / 1000, rel=1e-5)
+    assert wide["flange_resistance"] == pytest.approx(198 * 13.5 * 355 / 1000, rel=1e-5)
