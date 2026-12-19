@@ -1836,3 +1836,31 @@ def test_steel_batch_30_en_shear_lag_welds_corrugated_web():
     low = _run("G-5308", design_shear="100 kN", **web)
     assert low["limit_shear"] * 1e3 / 1000.0 == pytest.approx(low["full_shear_flow"])
     assert low["shear_flow"] == pytest.approx(100.0)
+
+
+def test_steel_batch_31_gb_local_compression_and_stiffeners():
+    from calcbasis_mechanical.steel.g5306_gb_transverse_stiffener_sizing import stiffener_inertia
+    from calcbasis_mechanical.steel.g5307_gb_longitudinal_stiffener import required_inertia
+
+    # (6.3.6-4) and (6.3.6-5) differ by about 2 % at a/h_0 = 0.85, and the second grows with a/h_0 up to 2
+    at = required_inertia(1000.0, 10.0, 850.0)
+    beyond = required_inertia(1000.0, 10.0, 850.0001)
+    assert at == pytest.approx(1.5e6)
+    assert beyond / at == pytest.approx((2.5 - 0.45 * 0.85) * 0.85**2 / 1.5, rel=1e-6)
+    values = [required_inertia(1000.0, 10.0, 860.0 + 10.0 * i) for i in range(115)]
+    assert all(b > a for a, b in zip(values, values[1:], strict=False))
+    # I_z of a pair about the web centre line equals two single plates by the parallel-axis theorem plus
+    # the strip of the same thickness across the web
+    bs, ts, tw = 110.0, 8.0, 10.0
+    single = ts * bs**3 / 12.0 + ts * bs * (bs / 2.0 + tw / 2.0) ** 2
+    assert stiffener_inertia(bs, ts, tw, True) == pytest.approx(2.0 * single + ts * tw**3 / 12.0)
+    assert stiffener_inertia(bs, ts, tw, False) == pytest.approx(ts * bs**3 / 12.0 + ts * bs * (bs / 2.0) ** 2)
+    # local compression: the stress is inversely proportional to l_z, whichever way l_z is found
+    base = dict(load="200 kN", web_thickness="8 mm", design_strength="215 MPa")
+    simple = _run("G-5208", bearing_length="100 mm", flange_distance="16 mm", rail_height="50 mm", **base)
+    assert simple["distribution_length"] == pytest.approx(280.0)
+    direct = _run("G-5208", distribution_length="280 mm", **base)
+    assert direct["local_stress"] == pytest.approx(simple["local_stress"])
+    stiff = _run("G-5208", flange_inertia="8.0e5 mm**4", **base)
+    assert stiff["distribution_length"] == pytest.approx(3.25 * (8.0e5 / 8.0) ** (1.0 / 3.0))
+    assert stiff["local_stress"] * stiff["distribution_length"] == pytest.approx(200e3 / 8.0)

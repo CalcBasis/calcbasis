@@ -2619,4 +2619,45 @@ STEEL = {
             r"f_T = 1 - 0.4 \sqrt{\frac{\sigma_x(M_z)}{f_{yf} / \gamma_{M0}}}",
         ],
     },
+    "mechanical/G-5208": {
+        "group": "steel-plates",
+        "slug": "g-5208-gb-local-compression-stress",
+        "featured_case": "G-5208-V1",
+        "guidance": (
+            "Use this when a concentrated load, such as a crane wheel, a secondary beam or a support reaction, bears on a beam flange where the web has no bearing stiffener. The load is taken to spread through the flange (and rail) over a length l_z of web. If the stress is too high, add a bearing stiffener or thicken the web. For crane girders of heavy duty class the load is increased by 1.35."
+        ),
+        "formulas_latex": [
+            r"\sigma_c = \frac{\psi F}{t_w l_z} \le f",
+            r"l_z = 3.25 \sqrt[3]{\frac{I_R + I_f}{t_w}}",
+            r"l_z = a + 5 h_y + 2 h_R",
+        ],
+    },
+    "mechanical/G-5306": {
+        "group": "steel-plates",
+        "slug": "g-5306-gb-transverse-stiffener-sizing",
+        "featured_case": "G-5306-V1",
+        "guidance": (
+            "Use this to pick or check the plate stiffeners across a beam web. The rules set how far apart they may be, how far they stand out from the web, and how thick they are for that outstand. Stiffeners on one side need to stand out 20 % more. When the web also has a longitudinal stiffener, the transverse ones must be stiff enough to support it."
+        ),
+        "formulas_latex": [
+            r"0.5 h_0 \le a \le 2 h_0",
+            r"b_s \ge \frac{h_0}{30} + 40",
+            r"t_s \ge \frac{b_s}{15} \quad \text{or} \quad t_s \ge \frac{b_s}{19}",
+            r"I_z \ge 3 h_0 t_w^3",
+            r"I_z = \frac{t_s (2 b_s + t_w)^3}{12} \quad \text{or} \quad I_z = \frac{t_s b_s^3}{3}",
+        ],
+    },
+    "mechanical/G-5307": {
+        "group": "steel-plates",
+        "slug": "g-5307-gb-longitudinal-stiffener",
+        "featured_case": "G-5307-V1",
+        "guidance": (
+            "Use this for deep, thin webs that need a longitudinal stiffener in the compression zone. It gives where the stiffener goes, between h_c/2.5 and h_c/2 from the compression edge, and how stiff it has to be. The stiffness needed rises quickly once the transverse stiffeners are more than 0.85 web depths apart."
+        ),
+        "formulas_latex": [
+            r"\frac{a}{h_0} \le 0.85: \quad I_y \ge 1.5 h_0 t_w^3",
+            r"\frac{a}{h_0} > 0.85: \quad I_y \ge \left(2.5 - 0.45 \frac{a}{h_0}\right) \left(\frac{a}{h_0}\right)^2 h_0 t_w^3",
+            r"\frac{h_c}{2.5} \le h_1 \le \frac{h_c}{2}",
+        ],
+    },
 }
