@@ -26971,7 +26971,7 @@
       "group": "vessel-supports",
       "slug": "v-6105-anchor-bolts-neutral-axis",
       "guidance": "Use this for the anchor bolts of a skirt or stack base when the overturning moment lifts one side: it finds the neutral axis from equilibrium, with the bolts in tension and the concrete in compression, and gives the largest bolt stress and force and the largest concrete bearing stress. It is less conservative than the simplified bolt-circle formula. Compare the results with your allowable stresses yourself. It is part of the hosted service.",
-      "updated": "2026-12-19T02:57:49+00:00",
+      "updated": "2026-12-19T03:01:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -28166,6 +28166,467 @@
                 "unit": "1",
                 "rel_tol": 1e-07,
                 "abs_tol": 1e-12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-6602",
+      "name": "Tail lug and top lug loads while a vertical vessel is upended",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Loads carried by the tail lug and by the top lifting point at any angle while a vessel is turned from horizontal to vertical on two cranes, their components along and across the vessel axis, and the largest values over the whole lift.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "lifted_weight",
+          "description": "Weight of the vessel as lifted, with everything attached.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "impact_factor",
+          "description": "Factor on the weight for dynamic effects of the lift; 1 for the static loads. No default: it is set by the lifting specification.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "cg_position",
+          "description": "Centre of gravity, measured along the vessel axis from the reference (usually the base).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_G",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{G}"
+        },
+        {
+          "name": "top_point_position",
+          "description": "Top lift point (lugs, trunnions or top head lug), along the axis from the same reference.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{T}"
+        },
+        {
+          "name": "tail_lug_offset",
+          "description": "Distance of the tail lug hole from the vessel axis, positive toward the side that faces up when the vessel lies horizontal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e_B",
+          "unit": "mm",
+          "symbol_latex": "e_{B}"
+        },
+        {
+          "name": "tail_lug_position",
+          "description": "Tail lug, along the axis from the same reference.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_B",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "The tail lug is at the reference, the base of the vessel.",
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{B}"
+        },
+        {
+          "name": "top_point_offset",
+          "description": "Offset of the top lift point from the axis, same sign rule; zero for trunnions or a pair of side lugs on the centre plane and for a lug on the axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_T",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "Lift points on the vessel axis as seen from the side.",
+            "unit": "mm"
+          },
+          "symbol_latex": "e_{T}"
+        },
+        {
+          "name": "cg_offset",
+          "description": "Offset of the centre of gravity from the axis, same sign rule.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_G",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "Centre of gravity on the vessel axis.",
+            "unit": "mm"
+          },
+          "symbol_latex": "e_{G}"
+        },
+        {
+          "name": "angle",
+          "description": "Angle of the vessel axis above horizontal at which the loads are wanted.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "final_angle",
+          "description": "Angle at the end of the lift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_f",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "The vessel is set vertical.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_{f}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tail_load",
+          "description": "Load on the tail lug at the angle entered.",
+          "unit": "kN",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "top_load",
+          "description": "Load on the top lift point at the angle entered.",
+          "unit": "kN",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "tail_load_across",
+          "description": "Tail load component across the vessel axis.",
+          "unit": "kN",
+          "symbol": "T·cos θ",
+          "symbol_latex": "T\\cos\\theta"
+        },
+        {
+          "name": "tail_load_along",
+          "description": "Tail load component along the vessel axis.",
+          "unit": "kN",
+          "symbol": "T·sin θ",
+          "symbol_latex": "T\\sin\\theta"
+        },
+        {
+          "name": "top_load_across",
+          "description": "Top load component across the vessel axis.",
+          "unit": "kN",
+          "symbol": "P·cos θ",
+          "symbol_latex": "P\\cos\\theta"
+        },
+        {
+          "name": "top_load_along",
+          "description": "Top load component along the vessel axis.",
+          "unit": "kN",
+          "symbol": "P·sin θ",
+          "symbol_latex": "P\\sin\\theta"
+        },
+        {
+          "name": "max_tail_load",
+          "description": "Largest tail load over the lift.",
+          "unit": "kN",
+          "symbol": "T_max",
+          "symbol_latex": "T_{\\max}"
+        },
+        {
+          "name": "max_tail_load_angle",
+          "description": "Angle at which it occurs.",
+          "unit": "deg",
+          "symbol": "θ(T_max)",
+          "symbol_latex": "\\theta(T_{max})"
+        },
+        {
+          "name": "max_top_load",
+          "description": "Largest top load over the lift.",
+          "unit": "kN",
+          "symbol": "P_max",
+          "symbol_latex": "P_{\\max}"
+        },
+        {
+          "name": "max_tail_load_across",
+          "description": "Largest tail load component across the axis.",
+          "unit": "kN",
+          "symbol": "(T·cos θ)_max",
+          "symbol_latex": "(T\\cos\\theta)_{max}"
+        },
+        {
+          "name": "max_tail_load_across_angle",
+          "description": "Angle at which it occurs.",
+          "unit": "deg",
+          "symbol": "θ((T·cos θ)_max)",
+          "symbol_latex": "\\theta\\left((T\\cos\\theta)_{max}\\right)"
+        },
+        {
+          "name": "max_top_load_across",
+          "description": "Largest top load component across the axis.",
+          "unit": "kN",
+          "symbol": "(P·cos θ)_max",
+          "symbol_latex": "(P\\cos\\theta)_{max}"
+        },
+        {
+          "name": "max_top_load_across_angle",
+          "description": "Angle at which it occurs.",
+          "unit": "deg",
+          "symbol": "θ((P·cos θ)_max)",
+          "symbol_latex": "\\theta\\left((P\\cos\\theta)_{max}\\right)"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "design_weight",
+          "description": "Weight times the impact factor.",
+          "unit": "kN",
+          "symbol": "φ·W",
+          "symbol_latex": "\\varphi W"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "x_i(θ) = L_i·cos θ − e_i·sin θ   for the top point (T), the tail lug (B) and the centre of gravity (G)",
+          "latex": "x_i(\\theta) = L_i \\cos\\theta - e_i \\sin\\theta \\quad (i = T,\\ B,\\ G)"
+        },
+        {
+          "text": "T = φ·W·(x_T − x_G)/(x_T − x_B);   P = φ·W − T",
+          "latex": "T = \\varphi W\\, \\frac{x_T - x_G}{x_T - x_B}; \\quad P = \\varphi W - T"
+        },
+        {
+          "text": "across the axis: T·cos θ, P·cos θ;   along the axis: T·sin θ, P·sin θ",
+          "latex": "\\text{across the axis: } T\\cos\\theta,\\ P\\cos\\theta; \\quad \\text{along the axis: } T\\sin\\theta,\\ P\\sin\\theta"
+        },
+        {
+          "text": "T_max = larger of T(0) and T(θ_f);   P_max = φ·W − smaller of T(0) and T(θ_f)",
+          "latex": "T_{max} = \\max\\left[T(0),\\ T(\\theta_f)\\right]; \\quad P_{max} = \\varphi W - \\min\\left[T(0),\\ T(\\theta_f)\\right]"
+        },
+        {
+          "text": "(T·cos θ)_max and (P·cos θ)_max: largest values for 0 ≤ θ ≤ θ_f, found numerically",
+          "latex": "(T\\cos\\theta)_{max},\\ (P\\cos\\theta)_{max}: \\ \\text{largest values for } 0 \\le \\theta \\le \\theta_f \\text{, found numerically}"
+        }
+      ],
+      "assumptions": [
+        "A rigid vessel, both lift lines vertical and in the plane of the turn, slow lifting.",
+        "The same impact factor on both lines."
+      ],
+      "limitations": [
+        "Loads only: the lugs, trunnions, their welds and the local shell stresses are not checked here.",
+        "Inclined slings, spreader beams and a tail crane that travels with a fleet angle are not covered.",
+        "Lifts in which the two lift lines meet, or one would go slack, before the final angle are rejected."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Statics of a rigid vessel hung from two vertical lift lines while it is turned from horizontal to vertical (own derivation)",
+          "license_status": "own_derivation",
+          "note": "Derived from the equilibrium of a rigid body carried by two vertical forces, with nothing taken from a book or a code: the horizontal position of each lift point and of the centre of gravity follows from its distance along the axis and its offset from the axis, and moments about the top lift point give the share of each line at every angle. The tail load is a monotonic function of the angle, so its largest value is at one end of the lift; the largest force across the vessel axis is found by a numerical search. Handbooks such as Moss, Pressure Vessel Design Manual, treat the same case; they were not read. The strength of the lugs and of the shell is not part of this calculation."
+        }
+      ],
+      "related": [
+        "mechanical/V-6603",
+        "mechanical/V-6604"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 6,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "tailing lug load",
+        "upending loads",
+        "erection of vertical vessel",
+        "lifting lug load versus angle",
+        "tail crane load",
+        "trunnion load during upending",
+        "尾部吊耳",
+        "翻身载荷",
+        "溜尾吊耳",
+        "塔器吊装",
+        "吊耳受力",
+        "主吊与溜尾"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6602-upending-lug-loads",
+      "guidance": "Use this when a column or vertical vessel is turned from horizontal to vertical with a main crane on the top lugs or trunnions and a tail crane on a tail lug: it gives the load on each at any angle, split along and across the vessel axis, and the largest values over the whole lift. The lugs, their welds and the shell still have to be checked for these loads. It is part of the hosted service.",
+      "updated": "2026-12-19T03:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "67c9654c3db245e2",
+      "featured_case": "V-6602-V1",
+      "featured_cases": [
+        {
+          "id": "V-6602-V1",
+          "title": "Column 30 m long lying horizontal, trunnions at 24 m",
+          "kind": "hand_calculation",
+          "source": "Horizontal: T = W (L_T - L_G)/(L_T - L_B) = 1200 x 10/24 = 500 kN. Each point rotated to the angle, moments about the top lift point: tail share 0.41667, T = 500.000 kN, P = 700.000 kN of 1200.0 kN; largest tail load 500.000 kN at 0.0 deg and largest cross-axis top load 700.693 kN at 2.54 deg from a scan in 0.0005 deg steps; tail share at the end of the lift 0.00000.",
+          "inputs": {
+            "lifted_weight": {
+              "value": 1200.0,
+              "unit": "kN"
+            },
+            "impact_factor": {
+              "value": 1.0,
+              "unit": "1"
+            },
+            "cg_position": {
+              "value": 14000.0,
+              "unit": "mm"
+            },
+            "top_point_position": {
+              "value": 24000.0,
+              "unit": "mm"
+            },
+            "tail_lug_offset": {
+              "value": 1500.0,
+              "unit": "mm"
+            },
+            "angle": {
+              "value": 0.0,
+              "unit": "deg"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "tail_load": {
+                "value": 500.0,
+                "unit": "kN",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-07
+              },
+              "top_load": {
+                "value": 700.0,
+                "unit": "kN",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-07
+              },
+              "tail_load_across": {
+                "value": 500.0,
+                "unit": "kN",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-07
+              },
+              "tail_load_along": {
+                "value": 0.0,
+                "unit": "kN",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-07
+              },
+              "top_load_across": {
+                "value": 700.0,
+                "unit": "kN",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-07
+              },
+              "top_load_along": {
+                "value": 0.0,
+                "unit": "kN",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-07
+              },
+              "max_tail_load": {
+                "value": 500.0,
+                "unit": "kN",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-07
+              },
+              "max_tail_load_angle": {
+                "value": 0.0,
+                "unit": "deg",
+                "rel_tol": 1e-06,
+                "abs_tol": 0.002
+              },
+              "max_top_load": {
+                "value": 1200.0,
+                "unit": "kN",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-07
+              },
+              "max_tail_load_across": {
+                "value": 500.0,
+                "unit": "kN",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-07
+              },
+              "max_tail_load_across_angle": {
+                "value": 0.0,
+                "unit": "deg",
+                "rel_tol": 1e-06,
+                "abs_tol": 0.002
+              },
+              "max_top_load_across": {
+                "value": 700.693341,
+                "unit": "kN",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-07
+              },
+              "max_top_load_across_angle": {
+                "value": 2.542,
+                "unit": "deg",
+                "rel_tol": 1e-06,
+                "abs_tol": 0.002
+              },
+              "design_weight": {
+                "value": 1200.0,
+                "unit": "kN",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-07
               }
             }
           }
