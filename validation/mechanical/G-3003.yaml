@@ -1,0 +1,560 @@
+calculation: mechanical/G-3003
+cases:
+- id: G-3003-V1
+  title: 'Singly symmetric girder: top flange 300 × 20, bottom 200 × 20, web 900 × 10, F_y = 345 MPa, braced at
+    1.5 m'
+  kind: hand_calculation
+  source: Plate arithmetic gives S_xc, S_xt, Z_x, h_c, h_p. λ_pw = (h_c/h_p)·√(E/F_y)/(0.54M_p/M_y − 0.09)² ≤ 137.2;
+    R_pc from F4-9b; S_xt < S_xc so tension flange yielding R_pt·M_yt is also checked.
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 6355359.966708282 mm**3
+    tension_modulus: 5168165.820642979 mm**3
+    compression_flange_width: 300 mm
+    compression_flange_thickness: 20 mm
+    web_thickness: 10 mm
+    web_compression_depth: 803.1578947368421 mm
+    web_depth: 900 mm
+    unbraced_length: 1500 mm
+    flange_type: built_up
+    design_basis: LRFD
+    plastic_modulus: 6525000.0 mm**3
+    minor_inertia: 58408333.333333336 mm**4
+    flange_inertia: 45000000.0 mm**4
+    torsion_constant: 1633333.3333333333 mm**4
+    flange_centroid_distance: 920.0 mm
+    symmetry: singly
+    web_plastic_depth: 700.0 mm
+  expect:
+    no_warnings: true
+    results:
+      available_moment:
+        value: 2015.62
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 2239.58
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rt:
+        value: 78.3068
+        unit: mm
+        rel_tol: 1.0e-05
+      lp:
+        value: 2073.68
+        unit: mm
+        rel_tol: 1.0e-05
+      lr:
+        value: 7406.48
+        unit: mm
+        rel_tol: 1.0e-05
+      fl_stress:
+        value: 241.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 80.3158
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rw:
+        value: 137.222
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_pf:
+        value: 9.14813
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rf:
+        value: 17.7498
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.421637
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_pw:
+        value: 78.8762148749844
+        unit: '1'
+        rel_tol: 1.0e-09
+      rpc:
+        value: 1.026033848673646
+        unit: '1'
+        rel_tol: 1.0e-09
+      rpt:
+        value: 1.2560592780367887
+        unit: '1'
+        rel_tol: 1.0e-09
+      yield_moment:
+        value: 2249.680983990099
+        unit: kN*m
+        rel_tol: 1.0e-09
+      tfy_moment:
+        value: 2239.5753071606737
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-3003-V2
+  title: Same girder braced at 5 m
+  kind: hand_calculation
+  source: 'L_b between L_p and L_r: F4-2 with F_L = 0.7F_y (S_xt/S_xc ≥ 0.7) or F_y·S_xt/S_xc.'
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 6355359.966708282 mm**3
+    tension_modulus: 5168165.820642979 mm**3
+    compression_flange_width: 300 mm
+    compression_flange_thickness: 20 mm
+    web_thickness: 10 mm
+    web_compression_depth: 803.1578947368421 mm
+    web_depth: 900 mm
+    unbraced_length: 5000 mm
+    flange_type: built_up
+    design_basis: LRFD
+    plastic_modulus: 6525000.0 mm**3
+    minor_inertia: 58408333.333333336 mm**4
+    flange_inertia: 45000000.0 mm**4
+    torsion_constant: 1633333.3333333333 mm**4
+    flange_centroid_distance: 920.0 mm
+    symmetry: singly
+    web_plastic_depth: 700.0 mm
+  expect:
+    no_warnings: true
+    results:
+      available_moment:
+        value: 1671.67
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 1857.41
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 2249.68
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tfy_moment:
+        value: 2239.58
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rpc:
+        value: 1.02603
+        unit: '1'
+        rel_tol: 1.0e-05
+      rpt:
+        value: 1.25606
+        unit: '1'
+        rel_tol: 1.0e-05
+      fl_stress:
+        value: 241.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      lambda_pw:
+        value: 78.8762
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 80.3158
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rw:
+        value: 137.222
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_pf:
+        value: 9.14813
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rf:
+        value: 17.7498
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.421637
+        unit: '1'
+        rel_tol: 1.0e-05
+      rt:
+        value: 78.30684967607705
+        unit: mm
+        rel_tol: 1.0e-09
+      lp:
+        value: 2073.678279952708
+        unit: mm
+        rel_tol: 1.0e-09
+      lr:
+        value: 7406.483145771262
+        unit: mm
+        rel_tol: 1.0e-09
+      ltb_moment:
+        value: 1857.4080733608903
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-3003-V3
+  title: Same girder braced at 12 m, ASD, 300 kN·m
+  kind: hand_calculation
+  source: 'L_b > L_r: F_cr from F4-5 with J (I_yc/I_y > 0.23).'
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 6355359.966708282 mm**3
+    tension_modulus: 5168165.820642979 mm**3
+    compression_flange_width: 300 mm
+    compression_flange_thickness: 20 mm
+    web_thickness: 10 mm
+    web_compression_depth: 803.1578947368421 mm
+    web_depth: 900 mm
+    unbraced_length: 12000 mm
+    flange_type: built_up
+    design_basis: ASD
+    plastic_modulus: 6525000.0 mm**3
+    minor_inertia: 58408333.333333336 mm**4
+    flange_inertia: 45000000.0 mm**4
+    torsion_constant: 1633333.3333333333 mm**4
+    flange_centroid_distance: 920.0 mm
+    symmetry: singly
+    web_plastic_depth: 700.0 mm
+    required_moment: 300 kN*m
+  expect:
+    no_warnings: true
+    results:
+      available_moment:
+        value: 393.195
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 656.636
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 2249.68
+        unit: kN*m
+        rel_tol: 1.0e-05
+      tfy_moment:
+        value: 2239.58
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rpc:
+        value: 1.02603
+        unit: '1'
+        rel_tol: 1.0e-05
+      rpt:
+        value: 1.25606
+        unit: '1'
+        rel_tol: 1.0e-05
+      rt:
+        value: 78.3068
+        unit: mm
+        rel_tol: 1.0e-05
+      lp:
+        value: 2073.68
+        unit: mm
+        rel_tol: 1.0e-05
+      lr:
+        value: 7406.48
+        unit: mm
+        rel_tol: 1.0e-05
+      fl_stress:
+        value: 241.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      lambda_pw:
+        value: 78.8762
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 80.3158
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rw:
+        value: 137.222
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_pf:
+        value: 9.14813
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rf:
+        value: 17.7498
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.421637
+        unit: '1'
+        rel_tol: 1.0e-05
+      ltb_moment:
+        value: 656.6362240348665
+        unit: kN*m
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.7629795336624584
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3003-V4
+  title: 'Doubly symmetric section with a noncompact web: flanges 300 × 20, web 1100 × 10'
+  kind: hand_calculation
+  source: 'h_c/t_w = 110, between 3.76·24.07 = 90.5 and 137.2: noncompact, R_pc < M_p/M_yc.'
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 8548713.450292397 mm**3
+    tension_modulus: 8548713.450292397 mm**3
+    compression_flange_width: 300 mm
+    compression_flange_thickness: 20 mm
+    web_thickness: 10 mm
+    web_compression_depth: 1100.0 mm
+    web_depth: 1100 mm
+    unbraced_length: 1500 mm
+    flange_type: built_up
+    design_basis: LRFD
+    plastic_modulus: 9745000.0 mm**3
+    minor_inertia: 90091666.66666667 mm**4
+    flange_inertia: 45000000.0 mm**4
+    torsion_constant: 1966666.6666666667 mm**4
+    flange_centroid_distance: 1120.0 mm
+    symmetry: doubly
+  expect:
+    no_warnings: true
+    results:
+      available_moment:
+        value: 2870.88
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 3189.87
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 3189.87
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rpc:
+        value: 1.08157
+        unit: '1'
+        rel_tol: 1.0e-05
+      rt:
+        value: 75.7937
+        unit: mm
+        rel_tol: 1.0e-05
+      lp:
+        value: 2007.13
+        unit: mm
+        rel_tol: 1.0e-05
+      lr:
+        value: 7085.12
+        unit: mm
+        rel_tol: 1.0e-05
+      fl_stress:
+        value: 241.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      lambda_pw:
+        value: 90.5184
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rw:
+        value: 137.222
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_pf:
+        value: 9.14813
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rf:
+        value: 16.8813
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.381385
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 110
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3003-B1
+  title: 'I_yc/I_y at or below 0.23: R_pc = 1 and J = 0'
+  kind: boundary
+  source: 'Small top flange 120 × 20 with bottom 300 × 20: I_yc/I_y ≈ 0.06.'
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 3941477.7303233678 mm**3
+    tension_modulus: 5943037.71849126 mm**3
+    compression_flange_width: 120 mm
+    compression_flange_thickness: 20 mm
+    web_thickness: 10 mm
+    web_compression_depth: 1090.344827586207 mm
+    web_depth: 900 mm
+    unbraced_length: 1500 mm
+    flange_type: built_up
+    design_basis: LRFD
+    plastic_modulus: 5565000.0 mm**3
+    minor_inertia: 47955000.0 mm**4
+    flange_inertia: 2880000.0 mm**4
+    torsion_constant: 1420000.0 mm**4
+    flange_centroid_distance: 920.0 mm
+    symmetry: singly
+    web_plastic_depth: 1260.0 mm
+  expect:
+    no_warnings: true
+    results:
+      available_moment:
+        value: 1046.44
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 1162.71
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 1359.81
+        unit: kN*m
+        rel_tol: 1.0e-05
+      ltb_moment:
+        value: 1162.71
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rt:
+        value: 26.1326
+        unit: mm
+        rel_tol: 1.0e-05
+      lp:
+        value: 692.028
+        unit: mm
+        rel_tol: 1.0e-05
+      lr:
+        value: 2364.3
+        unit: mm
+        rel_tol: 1.0e-05
+      fl_stress:
+        value: 241.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      lambda_pw:
+        value: 46.0732
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 109.034
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rw:
+        value: 137.222
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_pf:
+        value: 9.14813
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rf:
+        value: 17.7498
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.421637
+        unit: '1'
+        rel_tol: 1.0e-05
+      rpc:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-3003-R1
+  title: Slender web 1600 × 10
+  kind: reject
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 20142424.242424242 mm**3
+    tension_modulus: 20142424.242424242 mm**3
+    compression_flange_width: 400 mm
+    compression_flange_thickness: 25 mm
+    web_thickness: 10 mm
+    web_compression_depth: 1600.0 mm
+    web_depth: 1600 mm
+    unbraced_length: 2000 mm
+    flange_type: built_up
+    design_basis: LRFD
+    plastic_modulus: 22650000.0 mm**3
+    minor_inertia: 266800000.0 mm**4
+    flange_inertia: 133333333.33333333 mm**4
+    torsion_constant: 4700000.0 mm**4
+    flange_centroid_distance: 1625.0 mm
+    symmetry: doubly
+  expect_error: out_of_scope
+- id: G-3003-R2
+  title: Singly symmetric without h_p
+  kind: reject
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 6355359.966708282 mm**3
+    tension_modulus: 5168165.820642979 mm**3
+    compression_flange_width: 300 mm
+    compression_flange_thickness: 20 mm
+    web_thickness: 10 mm
+    web_compression_depth: 803.1578947368421 mm
+    web_depth: 900 mm
+    unbraced_length: 1500 mm
+    flange_type: built_up
+    design_basis: LRFD
+    plastic_modulus: 6525000.0 mm**3
+    minor_inertia: 58408333.333333336 mm**4
+    flange_inertia: 45000000.0 mm**4
+    torsion_constant: 1633333.3333333333 mm**4
+    flange_centroid_distance: 920.0 mm
+    symmetry: singly
+  expect_error: invalid_value
+- id: G-3003-R3
+  title: I_yc larger than I_y
+  kind: reject
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 6355359.966708282 mm**3
+    tension_modulus: 5168165.820642979 mm**3
+    compression_flange_width: 300 mm
+    compression_flange_thickness: 20 mm
+    web_thickness: 10 mm
+    web_compression_depth: 803.1578947368421 mm
+    web_depth: 900 mm
+    unbraced_length: 1500 mm
+    flange_type: built_up
+    design_basis: LRFD
+    plastic_modulus: 6525000.0 mm**3
+    minor_inertia: 58408333.333333336 mm**4
+    flange_inertia: 116816666.66666667 mm**4
+    torsion_constant: 1633333.3333333333 mm**4
+    flange_centroid_distance: 920.0 mm
+    symmetry: doubly
+  expect_error: invalid_value
