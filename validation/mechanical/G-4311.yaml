@@ -1,0 +1,175 @@
+calculation: mechanical/G-4311
+cases:
+- id: G-4311-V1
+  title: Curve b column 7 m long carrying 1400 kN
+  kind: hand_calculation
+  source: e_0 = 7000/350 = 20 mm. q_0 = 8 x 1,400,000 x 20/7000² = 4.571 N/mm = 4.571 kN/m. End reaction 4.571 x
+    7/2 = 16 kN. At the quarter point δ_0 = 20 x sin 45° = 14.14 mm.
+  inputs:
+    column_curve: b
+    length: 7000 mm
+    axial_force: 1400 kN
+    position: 1750 mm
+  expect:
+    no_warnings: true
+    results:
+      bow_ratio:
+        value: 0.00285714
+        unit: '1'
+        rel_tol: 1.0e-05
+      bow:
+        value: 20
+        unit: mm
+        rel_tol: 1.0e-09
+      equivalent_load:
+        value: 4.571429
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_reaction:
+        value: 16
+        unit: kN
+        rel_tol: 1.0e-09
+      offset:
+        value: 14.14214
+        unit: mm
+        rel_tol: 1.0e-06
+- id: G-4311-V2
+  title: Curve a column 6 m long carrying 1000 kN
+  kind: hand_calculation
+  source: e_0 = 6000/400 = 15 mm. q_0 = 8 x 1,000,000 x 15/6000² = 3.333 kN/m. End reaction 10 kN.
+  inputs:
+    column_curve: a
+    length: 6000 mm
+    axial_force: 1000 kN
+  expect:
+    no_warnings: true
+    results:
+      bow_ratio:
+        value: 0.0025
+        unit: '1'
+        rel_tol: 1.0e-05
+      bow:
+        value: 15
+        unit: mm
+        rel_tol: 1.0e-09
+      equivalent_load:
+        value: 3.333333
+        unit: kN/m
+        rel_tol: 1.0e-06
+      end_reaction:
+        value: 10
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4311-V3
+  title: Curve c column 6 m long
+  kind: hand_calculation
+  source: e_0 = 6000/300 = 20 mm.
+  inputs:
+    column_curve: c
+    length: 6000 mm
+  expect:
+    no_warnings: true
+    results:
+      bow:
+        value: 20
+        unit: mm
+        rel_tol: 1.0e-09
+      bow_ratio:
+        value: 0.0033333333333333335
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4311-V4
+  title: Curve d column 6 m long carrying 900 kN
+  kind: hand_calculation
+  source: e_0 = 6000/250 = 24 mm. q_0 = 8 x 900,000 x 24/6000² = 4.8 kN/m. End reaction 14.4 kN.
+  inputs:
+    column_curve: d
+    length: 6000 mm
+    axial_force: 900 kN
+  expect:
+    no_warnings: true
+    results:
+      bow_ratio:
+        value: 0.004
+        unit: '1'
+        rel_tol: 1.0e-05
+      bow:
+        value: 24
+        unit: mm
+        rel_tol: 1.0e-09
+      equivalent_load:
+        value: 4.8
+        unit: kN/m
+        rel_tol: 1.0e-09
+      end_reaction:
+        value: 14.4
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4311-B1
+  title: Offset at mid-length equals e_0
+  kind: boundary
+  source: sin 90° = 1, so δ_0 = e_0 = 20 mm.
+  inputs:
+    column_curve: b
+    length: 7000 mm
+    position: 3500 mm
+  expect:
+    no_warnings: true
+    results:
+      bow:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bow_ratio:
+        value: 0.00285714
+        unit: '1'
+        rel_tol: 1.0e-05
+      offset:
+        value: 20
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-4311-B2
+  title: Offset at the far end is zero
+  kind: boundary
+  source: sin 180° = 0.
+  inputs:
+    column_curve: b
+    length: 7000 mm
+    position: 7000 mm
+  expect:
+    no_warnings: true
+    results:
+      bow:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      offset:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      bow_ratio:
+        value: 0.00285714
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4311-R1
+  title: Position beyond the member end
+  kind: reject
+  inputs:
+    column_curve: b
+    length: 7000 mm
+    position: 7001 mm
+  expect_error: invalid_value
+- id: G-4311-R2
+  title: Column curve that does not exist
+  kind: reject
+  inputs:
+    column_curve: e
+    length: 7000 mm
+  expect_error: invalid_value
+- id: G-4311-R3
+  title: Zero length
+  kind: reject
+  inputs:
+    column_curve: b
+    length: 0 mm
+  expect_error: out_of_scope

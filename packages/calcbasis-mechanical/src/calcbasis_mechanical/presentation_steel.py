@@ -65,6 +65,12 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "1/θ": r"1/\theta",
+    "H_ni/G_i": r"H_{ni}/G_i",
+    "e_0/l": r"e_0/l",
+    "ΣN_i": r"\sum N_i",
+    "ΣH_ki": r"\sum H_{ki}",
+    "Δu_i": r"\Delta u_i",
     "Σ(N_f/h_f)": r"\sum (N_f/h_f)",
     "Σ(N_1/h_1)": r"\sum (N_1/h_1)",
     "ΣN_bi": r"\sum N_{bi}",
@@ -3065,6 +3071,49 @@ STEEL = {
             r"N = A_f \sigma_f",
             r"F_b = \frac{N}{240 \alpha (1 - \alpha)}",
             r"F_b = \frac{N}{42 \sqrt{m + 1}}",
+        ],
+    },
+    "mechanical/G-4309": {
+        "group": "steel-stability",
+        "slug": "g-4309-gb-second-order-coefficient",
+        "featured_case": "G-4309-V1",
+        "guidance": (
+            "Use this first when you analyse a steel frame to the Chinese standard. Vertical loads acting on a frame that has swayed add to the sway and to the moments. The coefficient measures how large that extra effect is for each storey. A small value means an ordinary first-order analysis is enough. A middle value calls for a second-order analysis. A large value means the frame is too flexible and should be stiffened or designed by direct analysis."
+        ),
+        "formulas_latex": [
+            r"\theta = \frac{\sum N_i \cdot \Delta u_i}{\sum H_{ki} \cdot h_i}",
+            r"\theta = \frac{1}{\eta_{cr}}",
+            r"\theta \le 0.1: \text{first-order analysis}",
+            r"0.1 < \theta \le 0.25: \text{second-order } P\text{-}\Delta \text{ or direct analysis}",
+            r"\theta > 0.25: \text{stiffen or direct analysis}",
+        ],
+    },
+    "mechanical/G-4310": {
+        "group": "steel-stability",
+        "slug": "g-4310-gb-notional-force-amplification",
+        "featured_case": "G-4310-V1",
+        "guidance": (
+            "Use this when you run a second-order analysis of a frame. No frame is built perfectly plumb, and the standard covers this with a small sideways force at each floor, a fixed fraction of the gravity load of that storey. Tall frames get a smaller fraction because the errors of many storeys partly cancel. The calculation also gives the simple way to allow for sway: the moments caused by horizontal loads are scaled up, and the moments caused by vertical loads are left as they are."
+        ),
+        "formulas_latex": [
+            r"H_{ni} = \frac{G_i}{250} \sqrt{0.2 + \frac{1}{n_s}}",
+            r"\Delta_i = \frac{h_i}{250} \sqrt{0.2 + \frac{1}{n_s}}",
+            r"\frac{2}{3} \le \sqrt{0.2 + \frac{1}{n_s}} \le 1.0",
+            r"M_{II} = M_q + \alpha M_H, \quad \alpha = \frac{1}{1 - \theta}",
+        ],
+    },
+    "mechanical/G-4311": {
+        "group": "steel-stability",
+        "slug": "g-4311-gb-member-imperfection",
+        "featured_case": "G-4311-V1",
+        "guidance": (
+            "Use this when you model members for direct analysis. A real member is never perfectly straight and carries locked-in stresses from rolling or welding. The standard stands in for both with a single initial bow, larger for section types that buckle more easily. You can put the bow into the model as a half sine wave. You can also replace it by a small uniform sideways load with balancing reactions at the ends, which is often easier in software."
+        ),
+        "formulas_latex": [
+            r"\frac{e_0}{l} = \frac{1}{400}\,(a), \quad \frac{1}{350}\,(b), \quad \frac{1}{300}\,(c), \quad \frac{1}{250}\,(d)",
+            r"\delta_0 = e_0 \sin \frac{\pi x}{l}",
+            r"q_0 = \frac{8 N_k e_0}{l^2}",
+            r"R_0 = \frac{q_0 l}{2}",
         ],
     },
 }

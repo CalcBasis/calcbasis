@@ -2263,3 +2263,34 @@ def test_steel_batch_39_gb_stepped_columns_and_beam_bottom_flange():
     )
     column = _run("G-4407", arrangement="multiple_braces", axial_force="800 kN", brace_count=3)
     assert brace["bracing_force"] == pytest.approx(column["bracing_force"])
+
+
+def test_steel_batch_40_gb_analysis_imperfections():
+    import math
+
+    from calcbasis_mechanical.steel.g4309_gb_second_order_coefficient import storey_coefficient
+    from calcbasis_mechanical.steel.g4310_gb_notional_force_amplification import amplification, storey_root
+
+    # θ is the inverse of the storey sway buckling ratio: a storey of sway stiffness H/Δ buckles at ΣN = (H/Δ)·h
+    stiffness = 400.0 / 6.0
+    assert storey_coefficient(12000.0, 400.0, 6.0, 3600.0) == pytest.approx(12000.0 / (stiffness * 3600.0))
+    frame = _run(
+        "G-4309",
+        vertical_load_sum="12000 kN",
+        horizontal_force_sum="400 kN",
+        storey_drift="6 mm",
+        storey_height="3600 mm",
+    )
+    general = _run("G-4309", critical_load_ratio=frame["critical_ratio"])
+    assert general["second_order_coefficient"] == pytest.approx(frame["second_order_coefficient"])
+    # the root never leaves [2/3, 1] and falls with the number of storeys
+    roots = [storey_root(n) for n in range(1, 60)]
+    assert roots[0] == 1.0 and roots[-1] == pytest.approx(2.0 / 3.0)
+    assert all(a >= b for a, b in zip(roots, roots[1:], strict=False))
+    # 1/(1 − θ) is the sum of the geometric series of successive P-Δ corrections
+    assert amplification(0.2) == pytest.approx(sum(0.2**k for k in range(200)))
+    # the equivalent load gives the same midspan moment as the axial force acting on the bow: q·l²/8 = N·e_0
+    m = _run("G-4311", column_curve="c", length="6000 mm", axial_force="900 kN", position="1000 mm")
+    assert m["equivalent_load"] * 6.0**2 / 8.0 == pytest.approx(900.0 * m["bow"] * 1e-3)
+    assert m["end_reaction"] == pytest.approx(m["equivalent_load"] * 3.0)
+    assert m["offset"] == pytest.approx(m["bow"] * math.sin(math.pi / 6.0))
