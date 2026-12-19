@@ -1,0 +1,609 @@
+calculation: mechanical/G-7602
+cases:
+- id: G-7602-V1
+  title: W250×73 encased in 500 × 500 mm concrete, 8 bars of 500 mm², weak axis, L_c = 4 m, F_y = 345, F_ysr = 420,
+    f'c = 35 MPa, LRFD, P_r = 7000 kN
+  kind: hand_calculation
+  source: P_no = 345·9290 + 420·4000 + 0.85·35·236710 = 11 927 kN; E_c = 0.043·2320^1.5·√35 = 28 427 MPa; C1 = 0.25
+    + 3·13 290/250 000 = 0.409; EI_eff = 200 000·(38.8 + 108.3)·10⁶ + 0.409·28 427·5061.2·10⁶; P_e = π²·EI_eff/4000²
+    = 54 489 kN; P_no/P_e = 0.219, P_n = P_no·0.658^0.219; φP_n = 0.75·P_n.
+  inputs:
+    steel_area: 9290 mm**2
+    rebar_area: 4000 mm**2
+    concrete_area: 236710 mm**2
+    steel_inertia: 38800000.0 mm**4
+    rebar_inertia: 108300000.0 mm**4
+    concrete_inertia: 5061200000.0 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    rebar_yield_strength: 420 MPa
+    design_basis: LRFD
+    required_strength: 7000 kN
+  expect:
+    no_warnings: true
+    results:
+      available_tension:
+        value: 4396.55
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 10883.0
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_strength:
+        value: 10883.0
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.218891
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 88334.3
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      tensile_strength:
+        value: 4885.05
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 250000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.03716
+        unit: '1'
+        rel_tol: 1.0e-05
+      rebar_ratio:
+        value: 0.016
+        unit: '1'
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 11927.1725
+        unit: kN
+        rel_tol: 1.0e-09
+      concrete_modulus:
+        value: 28427.224224675894
+        unit: MPa
+        rel_tol: 1.0e-09
+      stiffness_coefficient:
+        value: 0.40948
+        unit: '1'
+        rel_tol: 1.0e-09
+      elastic_buckling_load:
+        value: 54489.031158381666
+        unit: kN
+        rel_tol: 1.0e-06
+      available_strength:
+        value: 8162.252042368427
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.857606450237577
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-7602-V2
+  title: Same section, L_c = 14 m, ASD
+  kind: hand_calculation
+  source: P_e = 54 489·(4/14)² = 4448 kN; P_no/P_e = 2.68 > 2.25, so P_n = 0.877·P_e; P_n/Ω = P_n/2.00.
+  inputs:
+    steel_area: 9290 mm**2
+    rebar_area: 4000 mm**2
+    concrete_area: 236710 mm**2
+    steel_inertia: 38800000.0 mm**4
+    rebar_inertia: 108300000.0 mm**4
+    concrete_inertia: 5061200000.0 mm**4
+    effective_length: 14000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    rebar_yield_strength: 420 MPa
+    design_basis: ASD
+  expect:
+    no_warnings: true
+    results:
+      available_tension:
+        value: 2925.18
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_strength:
+        value: 3900.97
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 11927.2
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_buckling_load:
+        value: 4448.08
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 88334.3
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      tensile_strength:
+        value: 4885.05
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 250000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.03716
+        unit: '1'
+        rel_tol: 1.0e-05
+      rebar_ratio:
+        value: 0.016
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_coefficient:
+        value: 0.40948
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 2.681417893085905
+        unit: '1'
+        rel_tol: 1.0e-06
+      nominal_strength:
+        value: 3900.9698225225084
+        unit: kN
+        rel_tol: 1.0e-06
+      available_strength:
+        value: 1950.4849112612542
+        unit: kN
+        rel_tol: 1.0e-06
+- id: G-7602-V3
+  title: Same section in tension, T_r = 3000 kN, ASD
+  kind: hand_calculation
+  source: P_n = 345·9290 + 420·4000 = 4885 kN; P_n/Ω_t = 4885/1.67 = 2925 kN < 3000 kN.
+  inputs:
+    steel_area: 9290 mm**2
+    rebar_area: 4000 mm**2
+    concrete_area: 236710 mm**2
+    steel_inertia: 38800000.0 mm**4
+    rebar_inertia: 108300000.0 mm**4
+    concrete_inertia: 5061200000.0 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    rebar_yield_strength: 420 MPa
+    design_basis: ASD
+    required_tension: 3000 kN
+  expect:
+    warnings:
+    - tension_exceeded
+    results:
+      available_strength:
+        value: 5441.5
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 10883.0
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_strength:
+        value: 10883.0
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 11927.2
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_buckling_load:
+        value: 54489.0
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.218891
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 88334.3
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 250000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.03716
+        unit: '1'
+        rel_tol: 1.0e-05
+      rebar_ratio:
+        value: 0.016
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_coefficient:
+        value: 0.40948
+        unit: '1'
+        rel_tol: 1.0e-05
+      tensile_strength:
+        value: 4885.05
+        unit: kN
+        rel_tol: 1.0e-09
+      available_tension:
+        value: 2925.179640718563
+        unit: kN
+        rel_tol: 1.0e-09
+      tension_utilization:
+        value: 1.0255780391193539
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7602-V4
+  title: L_c = 14 m with a bare steel strength of 4200 kN given (LRFD)
+  kind: hand_calculation
+  source: 'Composite P_n = 0.877·4448 = 3901 kN is below 4200 kN, so the bare steel value is used, as I2.1b allows:
+    φP_n = 0.75·4200 = 3150 kN.'
+  inputs:
+    steel_area: 9290 mm**2
+    rebar_area: 4000 mm**2
+    concrete_area: 236710 mm**2
+    steel_inertia: 38800000.0 mm**4
+    rebar_inertia: 108300000.0 mm**4
+    concrete_inertia: 5061200000.0 mm**4
+    effective_length: 14000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    rebar_yield_strength: 420 MPa
+    design_basis: LRFD
+    bare_steel_strength: 4200 kN
+  expect:
+    warnings:
+    - bare_steel_governs
+    results:
+      available_tension:
+        value: 4396.55
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 11927.2
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_buckling_load:
+        value: 4448.08
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 2.68142
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 88334.3
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      tensile_strength:
+        value: 4885.05
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 250000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.03716
+        unit: '1'
+        rel_tol: 1.0e-05
+      rebar_ratio:
+        value: 0.016
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_coefficient:
+        value: 0.40948
+        unit: '1'
+        rel_tol: 1.0e-05
+      composite_strength:
+        value: 3900.9698225225084
+        unit: kN
+        rel_tol: 1.0e-06
+      nominal_strength:
+        value: 4200
+        unit: kN
+        rel_tol: 1.0e-12
+      available_strength:
+        value: 3150
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7602-B1
+  title: 'Heavy steel: A_s = 30 000, A_sr = 8000, A_c = 212 000 mm²'
+  kind: boundary
+  source: 3·(30 000 + 8000)/250 000 = 0.456, so 0.25 + 0.456 = 0.706 is capped at C1 = 0.7.
+  inputs:
+    steel_area: 30000 mm**2
+    rebar_area: 8000 mm**2
+    concrete_area: 212000 mm**2
+    steel_inertia: 38800000.0 mm**4
+    rebar_inertia: 108300000.0 mm**4
+    concrete_inertia: 5061200000.0 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    rebar_yield_strength: 420 MPa
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 13524.9
+        unit: kN
+        rel_tol: 1.0e-05
+      available_tension:
+        value: 12339.0
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 18033.1
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_strength:
+        value: 18033.1
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 20017.0
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.249363
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 130133.0
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      tensile_strength:
+        value: 13710.0
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 250000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-05
+      rebar_ratio:
+        value: 0.032
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_coefficient:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-12
+      elastic_buckling_load:
+        value: 80272.64289292073
+        unit: kN
+        rel_tol: 1.0e-06
+- id: G-7602-B2
+  title: Bar ratio exactly 0.004 (A_sr = 1000 mm² of A_g = 250 000 mm²)
+  kind: boundary
+  source: ρ_sr = 0.004 meets the I2.1a minimum.
+  inputs:
+    steel_area: 9290 mm**2
+    rebar_area: 1000 mm**2
+    concrete_area: 239710 mm**2
+    steel_inertia: 38800000.0 mm**4
+    rebar_inertia: 108300000.0 mm**4
+    concrete_inertia: 5061200000.0 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    rebar_yield_strength: 420 MPa
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 7389.43
+        unit: kN
+        rel_tol: 1.0e-05
+      available_tension:
+        value: 3262.55
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 9852.57
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_strength:
+        value: 9852.57
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_buckling_load:
+        value: 51294.0
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.209701
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 83154.8
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      tensile_strength:
+        value: 3625.05
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 250000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.03716
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_coefficient:
+        value: 0.37348
+        unit: '1'
+        rel_tol: 1.0e-05
+      rebar_ratio:
+        value: 0.004
+        unit: '1'
+        rel_tol: 1.0e-12
+      squash_load:
+        value: 10756.4225
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7602-B3
+  title: f'c = 69 MPa, the I1.3(a) upper limit for normal weight concrete
+  kind: boundary
+  source: Accepted; E_c = 0.043·2320^1.5·√69.
+  inputs:
+    steel_area: 9290 mm**2
+    rebar_area: 4000 mm**2
+    concrete_area: 236710 mm**2
+    steel_inertia: 38800000.0 mm**4
+    rebar_inertia: 108300000.0 mm**4
+    concrete_inertia: 5061200000.0 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 69 MPa
+    rebar_yield_strength: 420 MPa
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 12565.0
+        unit: kN
+        rel_tol: 1.0e-05
+      available_tension:
+        value: 4396.55
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 16753.3
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_strength:
+        value: 16753.3
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_buckling_load:
+        value: 69173.7
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.271318
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 112140.0
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      tensile_strength:
+        value: 4885.05
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 250000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.03716
+        unit: '1'
+        rel_tol: 1.0e-05
+      rebar_ratio:
+        value: 0.016
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_coefficient:
+        value: 0.40948
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 39913.97475331165
+        unit: MPa
+        rel_tol: 1.0e-09
+      squash_load:
+        value: 18768.0915
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7602-R1
+  title: Bar ratio 0.0036 (A_sr = 900 mm²)
+  kind: reject
+  inputs:
+    steel_area: 9290 mm**2
+    rebar_area: 900 mm**2
+    concrete_area: 239810 mm**2
+    steel_inertia: 38800000.0 mm**4
+    rebar_inertia: 108300000.0 mm**4
+    concrete_inertia: 5061200000.0 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    rebar_yield_strength: 420 MPa
+    design_basis: LRFD
+  expect_error: out_of_scope
+- id: G-7602-R2
+  title: Lightweight concrete with f'c = 45 MPa
+  kind: reject
+  inputs:
+    steel_area: 9290 mm**2
+    rebar_area: 4000 mm**2
+    concrete_area: 236710 mm**2
+    steel_inertia: 38800000.0 mm**4
+    rebar_inertia: 108300000.0 mm**4
+    concrete_inertia: 5061200000.0 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 45 MPa
+    rebar_yield_strength: 420 MPa
+    design_basis: LRFD
+    concrete_type: lightweight
+  expect_error: out_of_scope
+- id: G-7602-R3
+  title: Steel shape with F_y = 550 MPa
+  kind: reject
+  inputs:
+    steel_area: 9290 mm**2
+    rebar_area: 4000 mm**2
+    concrete_area: 236710 mm**2
+    steel_inertia: 38800000.0 mm**4
+    rebar_inertia: 108300000.0 mm**4
+    concrete_inertia: 5061200000.0 mm**4
+    effective_length: 4000 mm
+    yield_strength: 550 MPa
+    concrete_strength: 35 MPa
+    rebar_yield_strength: 420 MPa
+    design_basis: LRFD
+  expect_error: out_of_scope
+- id: G-7602-R4
+  title: Steel core 0.8 % of the gross area
+  kind: reject
+  inputs:
+    steel_area: 2000 mm**2
+    rebar_area: 4000 mm**2
+    concrete_area: 244000 mm**2
+    steel_inertia: 38800000.0 mm**4
+    rebar_inertia: 108300000.0 mm**4
+    concrete_inertia: 5061200000.0 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    rebar_yield_strength: 420 MPa
+    design_basis: LRFD
+  expect_error: out_of_scope

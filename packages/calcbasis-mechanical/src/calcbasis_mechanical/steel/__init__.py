@@ -220,6 +220,8 @@ from . import (  # noqa: F401
     g7511_gb_slab_longitudinal_shear,
     g7512_gb_composite_rebar_stress,
     g7513_gb_composite_connector_spacing,
+    g7601_aisc_filled_composite_column,
+    g7602_aisc_encased_composite_column,
     g8002_gb_drift_limits,
     g8006_beam_deflection_check,
     g8203_gb_crane_sway_force,

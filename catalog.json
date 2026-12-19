@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 758,
+    "available": 760,
     "hosted": 82,
     "planned": 0
   },
@@ -22664,7 +22664,7 @@
       "group": "steel-columns",
       "slug": "g-2007-aisc-tension-tie-plates",
       "guidance": "Use this when two angles or channels are joined into one tension member by tie plates across an open side. It checks the plates are long and thick enough for the distance between their lines of welds or bolts, that the welds or bolts at the plates are close enough, and, if you give the component data, that each piece is not too slender between connectors.",
-      "updated": "2026-12-19T08:20:51+00:00",
+      "updated": "2026-12-19T08:33:54+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -27848,7 +27848,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "λ_{\\max}"
+          "symbol_latex": "\\lambda_{\\max}"
         },
         {
           "name": "lacing_angle",
@@ -67113,7 +67113,7 @@
       "group": "steel-joints",
       "slug": "g-6006-aisc-column-stiffener-design",
       "guidance": "Use this after G-6009 says a column needs stiffeners at a moment connection. Give the force the stiffeners must carry and their size; it checks the strength of the pair and the minimum width, thickness and length that J10.8 sets from the beam flange delivering the force.",
-      "updated": "2026-12-19T08:20:51+00:00",
+      "updated": "2026-12-19T08:33:54+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -67481,7 +67481,7 @@
       "group": "steel-joints",
       "slug": "g-6009-aisc-column-stiffener-check",
       "guidance": "Use this at a beam-to-column moment connection to see whether the column flange and web can take the beam flange force without stiffeners. A pulling flange can bend the column flange or yield the web; a pushing flange can yield or crumple the web, and with beams on both sides it can buckle the web. The result is the governing strength and the force left over for stiffeners.",
-      "updated": "2026-12-19T08:20:51+00:00",
+      "updated": "2026-12-19T08:33:54+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -73370,6 +73370,1044 @@
         }
       ],
       "featured_case": "G-7513-V1"
+    },
+    {
+      "id": "mechanical/G-7601",
+      "name": "Filled composite column (concrete-filled HSS), axial strength (AISC 360 I2.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial compressive and tensile strength of a concrete-filled rectangular or round HSS or box section by AISC 360 section I2.2: local buckling class by Table I1.1a, P_no for compact, noncompact and slender walls, effective stiffness EI_eff and the column curve of I2.1b. Section properties are inputs, taken about the axis that governs buckling.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "rectangular: rectangular or square HSS, or box section of uniform thickness (b/t). round: round HSS (D/t).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rectangular",
+            "round"
+          ]
+        },
+        {
+          "name": "slenderness_ratio",
+          "description": "Largest wall width-to-thickness ratio b/t (rectangular, b by section B4.1b, e.g. the flat width) or diameter-to-thickness ratio D/t (round).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "steel_area",
+          "description": "Cross-sectional area of the steel tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "concrete_area",
+          "description": "Area of the concrete infill, net of any bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_c",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{c}"
+        },
+        {
+          "name": "steel_inertia",
+          "description": "Moment of inertia of the tube about the elastic neutral axis of the composite section, for the buckling axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_s",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_s"
+        },
+        {
+          "name": "concrete_inertia",
+          "description": "Moment of inertia of the concrete about the same axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_c",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{c}"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length L_c = K·L for the buckling axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_c"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress of the steel tube. No default. I1.3(b) caps it at 525 MPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 525.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Specified compressive strength of the concrete. I1.3(a): 21 to 69 MPa (normal weight), 21 to 41 MPa (lightweight).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f'_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 21.0,
+            "hard_min_exclusive": false,
+            "hard_max": 69.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{f'}_{c}"
+        },
+        {
+          "name": "concrete_type",
+          "description": "normal: normal weight concrete. lightweight: lightweight concrete (f'c ≤ 41 MPa).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "normal",
+            "lightweight"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "normal weight concrete is the usual case; choose lightweight when it applies"
+          }
+        },
+        {
+          "name": "concrete_density",
+          "description": "Unit weight of the concrete, used for E_c. The Specification limits it to 1500 to 2500 kg/m³.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_c",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 1500.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2500.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 2320.0,
+            "reason": "about 145 lb/ft³, a common normal weight concrete; give the actual value if known",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "w_{c}"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ·P_n, to compare with factored loads. ASD: P_n/Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "rebar_area",
+          "description": "Area of longitudinal bars in the infill, if any.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_sr",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "filled members need no longitudinal bars (I2.2a(c)); give the bars if there are any",
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{sr}}"
+        },
+        {
+          "name": "rebar_inertia",
+          "description": "Moment of inertia of the bars about the buckling axis, if any.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_sr",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**4"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "filled members need no longitudinal bars (I2.2a(c)); give the bars if there are any",
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{\\mathrm{sr}}"
+        },
+        {
+          "name": "rebar_yield_strength",
+          "description": "Specified minimum yield stress of the bars, needed when there are bars. I1.3(c) caps it at 550 MPa.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_ysr",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 550.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{ysr}}"
+        },
+        {
+          "name": "bare_steel_strength",
+          "description": "Nominal compressive strength of the steel section alone by chapter E (for example from G-2101 or G-2105). Optional: when it is larger it is used, as the Specification allows.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_n,steel",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{n,\\mathrm{steel}}"
+        },
+        {
+          "name": "required_strength",
+          "description": "Required axial compression, on the design basis chosen. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{r}"
+        },
+        {
+          "name": "required_tension",
+          "description": "Required axial tension, on the design basis chosen. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "T_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ_c·P_n (LRFD) or P_n/Ω_c (ASD) in compression.",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_{c}"
+        },
+        {
+          "name": "utilization",
+          "description": "P_r/P_c.",
+          "unit": "1"
+        },
+        {
+          "name": "available_tension",
+          "description": "φ_t·P_n (LRFD) or P_n/Ω_t (ASD) in tension.",
+          "unit": "kN",
+          "symbol": "T_c",
+          "symbol_latex": "T_{c}"
+        },
+        {
+          "name": "tension_utilization",
+          "description": "T_r/T_c.",
+          "unit": "1"
+        },
+        {
+          "name": "section_class",
+          "description": "1 compact, 2 noncompact, 3 slender (Table I1.1a).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nominal_strength",
+          "description": "Nominal compressive strength used (composite, or bare steel when larger).",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "composite_strength",
+          "description": "Nominal compressive strength of the composite member.",
+          "unit": "kN",
+          "symbol": "P_n,comp",
+          "symbol_latex": "P_{n,\\mathrm{comp}}"
+        },
+        {
+          "name": "squash_load",
+          "description": "Nominal axial strength of the section without length effects.",
+          "unit": "kN",
+          "symbol": "P_no",
+          "symbol_latex": "P_{\\mathrm{no}}"
+        },
+        {
+          "name": "elastic_buckling_load",
+          "description": "Elastic critical buckling load π²·EI_eff/L_c².",
+          "unit": "kN",
+          "symbol": "P_e",
+          "symbol_latex": "P_{e}"
+        },
+        {
+          "name": "load_ratio",
+          "description": "P_no/P_e.",
+          "unit": "1",
+          "symbol": "P_no/P_e",
+          "symbol_latex": "P_{no}/P_e"
+        },
+        {
+          "name": "effective_stiffness",
+          "description": "Effective stiffness of the composite section.",
+          "unit": "kN*m**2",
+          "symbol": "EI_eff",
+          "symbol_latex": "EI_{\\mathrm{eff}}"
+        },
+        {
+          "name": "concrete_modulus",
+          "description": "Modulus of elasticity of the concrete.",
+          "unit": "MPa",
+          "symbol": "E_c",
+          "symbol_latex": "E_{c}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Nominal tensile strength.",
+          "unit": "kN",
+          "symbol": "P_n,t",
+          "symbol_latex": "P_{n,t}"
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area A_s + A_sr + A_c.",
+          "unit": "mm**2",
+          "symbol": "A_g",
+          "symbol_latex": "A_{g}"
+        },
+        {
+          "name": "steel_ratio",
+          "description": "A_s/A_g.",
+          "unit": "1"
+        },
+        {
+          "name": "plastic_load",
+          "description": "P_p = F_y·A_s + C_2·f'_c·(A_c + A_sr·E_s/E_c).",
+          "unit": "kN",
+          "symbol": "P_p",
+          "symbol_latex": "P_{p}"
+        },
+        {
+          "name": "yield_load",
+          "description": "P_y = F_y·A_s + 0.7·f'_c·(A_c + A_sr·E_s/E_c) (noncompact).",
+          "unit": "kN",
+          "symbol": "P_y",
+          "symbol_latex": "P_{y}"
+        },
+        {
+          "name": "wall_critical_stress",
+          "description": "F_cr of a slender wall.",
+          "unit": "MPa",
+          "symbol": "F_cr",
+          "symbol_latex": "F_{cr}"
+        },
+        {
+          "name": "lambda_p",
+          "description": "Compact limit λ_p.",
+          "unit": "1",
+          "symbol": "λ_p",
+          "symbol_latex": "λ_{p}"
+        },
+        {
+          "name": "lambda_r",
+          "description": "Noncompact limit λ_r.",
+          "unit": "1",
+          "symbol": "λ_r",
+          "symbol_latex": "λ_{r}"
+        },
+        {
+          "name": "lambda_max",
+          "description": "Maximum permitted ratio.",
+          "unit": "1",
+          "symbol": "λ_max",
+          "symbol_latex": "\\lambda_{\\max}"
+        },
+        {
+          "name": "stiffness_coefficient",
+          "description": "C3 = 0.45 + 3(A_s + A_sr)/A_g ≤ 0.9.",
+          "unit": "1",
+          "symbol": "C_3",
+          "symbol_latex": "C_{3}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "rectangular: λ_p = 2.26√(E_s/F_y), λ_r = 3.00√(E_s/F_y)",
+          "latex": "\\text{rectangular: } \\lambda_p = 2.26\\sqrt{E_s/F_y}, \\ \\lambda_r = 3.00\\sqrt{E_s/F_y}"
+        },
+        {
+          "text": "round: λ_p = 0.15E_s/F_y, λ_r = 0.19E_s/F_y",
+          "latex": "\\text{round: } \\lambda_p = 0.15 E_s/F_y, \\ \\lambda_r = 0.19 E_s/F_y"
+        },
+        {
+          "text": "λ_max = 5.00√(E_s/F_y) (rectangular), 0.31E_s/F_y (round)",
+          "latex": "\\lambda_{\\max} = 5.00\\sqrt{E_s/F_y} \\ \\text{(rectangular)}, \\ 0.31 E_s/F_y \\ \\text{(round)}"
+        },
+        {
+          "text": "P_p = F_y·A_s + C_2·f'_c·(A_c + A_sr·E_s/E_c)",
+          "latex": "P_p = F_y A_s + C_2 f'_c \\left(A_c + A_{sr} \\frac{E_s}{E_c}\\right)"
+        },
+        {
+          "text": "C_2 = 0.85 (rectangular), 0.95 (round)",
+          "latex": "C_2 = 0.85 \\ \\text{(rectangular)}, \\ 0.95 \\ \\text{(round)}"
+        },
+        {
+          "text": "P_y = F_y·A_s + 0.7·f'_c·(A_c + A_sr·E_s/E_c)",
+          "latex": "P_y = F_y A_s + 0.7 f'_c \\left(A_c + A_{sr} \\frac{E_s}{E_c}\\right)"
+        },
+        {
+          "text": "compact: P_no = P_p",
+          "latex": "\\text{compact: } P_{no} = P_p"
+        },
+        {
+          "text": "noncompact: P_no = P_p − (P_p − P_y)·(λ − λ_p)²/(λ_r − λ_p)²",
+          "latex": "\\text{noncompact: } P_{no} = P_p - \\frac{P_p - P_y}{(\\lambda_r - \\lambda_p)^2} (\\lambda - \\lambda_p)^2"
+        },
+        {
+          "text": "slender: P_no = F_cr·A_s + 0.7·f'_c·(A_c + A_sr·E_s/E_c)",
+          "latex": "\\text{slender: } P_{no} = F_{cr} A_s + 0.7 f'_c \\left(A_c + A_{sr} \\frac{E_s}{E_c}\\right)"
+        },
+        {
+          "text": "rectangular: F_cr = 9E_s/(b/t)²",
+          "latex": "\\text{rectangular: } F_{cr} = \\frac{9 E_s}{(b/t)^2}"
+        },
+        {
+          "text": "round: F_cr = 0.72F_y/((D/t)·F_y/E_s)^0.2",
+          "latex": "\\text{round: } F_{cr} = \\frac{0.72 F_y}{\\left[(D/t) F_y / E_s\\right]^{0.2}}"
+        },
+        {
+          "text": "C_3 = 0.45 + 3·(A_s + A_sr)/A_g ≤ 0.9",
+          "latex": "C_3 = 0.45 + 3 \\frac{A_s + A_{sr}}{A_g} \\le 0.9"
+        },
+        {
+          "text": "EI_eff = E_s·I_s + E_s·I_sr + C_3·E_c·I_c",
+          "latex": "EI_{\\mathrm{eff}} = E_s I_s + E_s I_{sr} + C_3 E_c I_c"
+        },
+        {
+          "text": "P_e = π²·EI_eff/L_c², E_c = 0.043·w_c^1.5·√f'_c (MPa)",
+          "latex": "P_e = \\frac{\\pi^2 EI_{\\mathrm{eff}}}{L_c^2}, \\quad E_c = 0.043\\, w_c^{1.5} \\sqrt{f'_c} \\ \\text{(MPa)}"
+        },
+        {
+          "text": "P_no/P_e ≤ 2.25: P_n = P_no·0.658^(P_no/P_e)",
+          "latex": "P_{no}/P_e \\le 2.25: \\ P_n = P_{no}\\, 0.658^{P_{no}/P_e}"
+        },
+        {
+          "text": "P_no/P_e > 2.25: P_n = 0.877·P_e",
+          "latex": "P_{no}/P_e > 2.25: \\ P_n = 0.877 P_e"
+        },
+        {
+          "text": "compression: φ_c = 0.75, Ω_c = 2.00",
+          "latex": "\\text{compression: } \\phi_c = 0.75, \\ \\Omega_c = 2.00"
+        },
+        {
+          "text": "tension: P_n = A_s·F_y + A_sr·F_ysr, φ_t = 0.90, Ω_t = 1.67",
+          "latex": "\\text{tension: } P_n = A_s F_y + A_{sr} F_{ysr}, \\ \\phi_t = 0.90, \\ \\Omega_t = 1.67"
+        }
+      ],
+      "assumptions": [
+        "The member is doubly symmetric and axially loaded; the section properties are about the axis that governs buckling. For a rectangular tube that is usually the minor axis.",
+        "A_g = A_s + A_sr + A_c, with A_c net of the bars.",
+        "E_s = 200 000 MPa is used for E in Table I1.1a and in equations I2-9 to I2-12.",
+        "Equations I2-10 and I2-11 are applied as written; for round tubes I2-11 gives F_cr about 0.3 % above F_y just past λ_r."
+      ],
+      "limitations": [
+        "Width-to-thickness ratios follow section B4.1b; for HSS with unknown corner radius b is taken as the outside dimension less three times the wall thickness. This is the user's input.",
+        "Load transfer (I6), combined axial force and flexure (I5) and shear (I4) are not covered.",
+        "The bare steel strength by chapter E (E7 for slender walls) is not computed here; give it if you want it considered.",
+        "AISC 360-22 was not read; check the edition your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter I, sections I1.3, I1.4 and I2.2",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "I1.3; I1.4 and Table I1.1a; I2.2a, I2.2b, equations I2-9a to I2-13; I2.2c, equation I2-14",
+          "note": "Table I1.1a (axial compression): walls of rectangular HSS and box sections b/t with λ_p = 2.26√(E/F_y), λ_r = 3.00√(E/F_y), maximum 5.00√(E/F_y); round HSS D/t with λ_p = 0.15E/F_y, λ_r = 0.19E/F_y, maximum 0.31E/F_y. Compact: P_no = P_p = F_y·A_s + C2·f'c·(A_c + A_sr·E_s/E_c), C2 = 0.85 rectangular, 0.95 round. Noncompact: P_no = P_p − (P_p − P_y)/(λ_r − λ_p)²·(λ − λ_p)², P_y = F_y·A_s + 0.7·f'c·(A_c + A_sr·E_s/E_c). Slender: P_no = F_cr·A_s + 0.7·f'c·(A_c + A_sr·E_s/E_c), F_cr = 9E_s/(b/t)² rectangular, 0.72F_y/((D/t)·F_y/E_s)^0.2 round. EI_eff = E_s·I_s + E_s·I_sr + C3·E_c·I_c, C3 = 0.45 + 3(A_s + A_sr)/A_g ≤ 0.9. Column curve, φ_c, Ω_c and E_c as in I2.1b; steel at least 1 % of the gross area; the bare steel strength may be used when larger. Tension: P_n = A_s·F_y + A_sr·F_ysr, φ_t = 0.90, Ω_t = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-7602",
+        "mechanical/G-2105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-7601.yaml"
+      },
+      "name_zh": "钢管混凝土柱（填充式组合柱）轴压与轴拉承载力（AISC 360 I2.2）",
+      "keywords": [
+        "AISC 360",
+        "I2.2",
+        "concrete-filled steel tube",
+        "CFT column",
+        "filled composite column",
+        "concrete filled HSS",
+        "composite column axial strength",
+        "Table I1.1a",
+        "LRFD",
+        "ASD",
+        "美标",
+        "钢管混凝土柱",
+        "填充式组合柱",
+        "组合柱轴压承载力"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7601-aisc-filled-composite-column",
+      "guidance": "Use this for a steel tube (square, rectangular or round HSS, or a box) filled with concrete and loaded axially. Give the tube and concrete areas and inertias about the buckling axis, the wall slenderness and the effective length; it classifies the wall, works out the squash load, the effective stiffness and the buckling strength, and the tensile strength.",
+      "updated": "2026-12-19T08:41:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 357,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/357"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7601-V1"
+    },
+    {
+      "id": "mechanical/G-7602",
+      "name": "Encased composite column, axial strength (AISC 360 I2.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial compressive and tensile strength of a steel shape encased in reinforced concrete by AISC 360 section I2.1: squash load P_no, effective stiffness EI_eff, elastic buckling load and the column curve, with the I1.3 material limits and the I2.1a minimum steel and bar ratios. Section properties are inputs, taken about the axis that governs buckling.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "steel_area",
+          "description": "Cross-sectional area of the steel shape.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "rebar_area",
+          "description": "Area of the continuous longitudinal reinforcing bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_sr",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{sr}}"
+        },
+        {
+          "name": "concrete_area",
+          "description": "Area of concrete, net of the steel shape and the bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_c",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{c}"
+        },
+        {
+          "name": "steel_inertia",
+          "description": "Moment of inertia of the steel shape about the elastic neutral axis of the composite section, for the buckling axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_s",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_s"
+        },
+        {
+          "name": "rebar_inertia",
+          "description": "Moment of inertia of the bars about the same axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_sr",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{\\mathrm{sr}}"
+        },
+        {
+          "name": "concrete_inertia",
+          "description": "Moment of inertia of the concrete about the same axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_c",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{c}"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length L_c = K·L for the buckling axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_c"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress of the steel shape. No default. I1.3(b) caps it at 525 MPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 525.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Specified compressive strength of the concrete. I1.3(a): 21 to 69 MPa (normal weight), 21 to 41 MPa (lightweight).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f'_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 21.0,
+            "hard_min_exclusive": false,
+            "hard_max": 69.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{f'}_{c}"
+        },
+        {
+          "name": "concrete_type",
+          "description": "normal: normal weight concrete. lightweight: lightweight concrete (f'c ≤ 41 MPa).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "normal",
+            "lightweight"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "normal weight concrete is the usual case; choose lightweight when it applies"
+          }
+        },
+        {
+          "name": "concrete_density",
+          "description": "Unit weight of the concrete, used for E_c. The Specification limits it to 1500 to 2500 kg/m³.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_c",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 1500.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2500.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 2320.0,
+            "reason": "about 145 lb/ft³, a common normal weight concrete; give the actual value if known",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "w_{c}"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ·P_n, to compare with factored loads. ASD: P_n/Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "rebar_yield_strength",
+          "description": "Specified minimum yield stress of the bars. No default. I1.3(c) caps it at 550 MPa.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_ysr",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 550.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{\\mathrm{ysr}}"
+        },
+        {
+          "name": "bare_steel_strength",
+          "description": "Nominal compressive strength of the steel section alone by chapter E (for example from G-2101 or G-2105). Optional: when it is larger it is used, as the Specification allows.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_n,steel",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{n,\\mathrm{steel}}"
+        },
+        {
+          "name": "required_strength",
+          "description": "Required axial compression, on the design basis chosen. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{r}"
+        },
+        {
+          "name": "required_tension",
+          "description": "Required axial tension, on the design basis chosen. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "T_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ_c·P_n (LRFD) or P_n/Ω_c (ASD) in compression.",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_{c}"
+        },
+        {
+          "name": "utilization",
+          "description": "P_r/P_c.",
+          "unit": "1"
+        },
+        {
+          "name": "available_tension",
+          "description": "φ_t·P_n (LRFD) or P_n/Ω_t (ASD) in tension.",
+          "unit": "kN",
+          "symbol": "T_c",
+          "symbol_latex": "T_{c}"
+        },
+        {
+          "name": "tension_utilization",
+          "description": "T_r/T_c.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nominal_strength",
+          "description": "Nominal compressive strength used (composite, or bare steel when larger).",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "composite_strength",
+          "description": "Nominal compressive strength of the composite member.",
+          "unit": "kN",
+          "symbol": "P_n,comp",
+          "symbol_latex": "P_{n,\\mathrm{comp}}"
+        },
+        {
+          "name": "squash_load",
+          "description": "Nominal axial strength of the section without length effects.",
+          "unit": "kN",
+          "symbol": "P_no",
+          "symbol_latex": "P_{\\mathrm{no}}"
+        },
+        {
+          "name": "elastic_buckling_load",
+          "description": "Elastic critical buckling load π²·EI_eff/L_c².",
+          "unit": "kN",
+          "symbol": "P_e",
+          "symbol_latex": "P_{e}"
+        },
+        {
+          "name": "load_ratio",
+          "description": "P_no/P_e.",
+          "unit": "1",
+          "symbol": "P_no/P_e",
+          "symbol_latex": "P_{no}/P_e"
+        },
+        {
+          "name": "effective_stiffness",
+          "description": "Effective stiffness of the composite section.",
+          "unit": "kN*m**2",
+          "symbol": "EI_eff",
+          "symbol_latex": "EI_{\\mathrm{eff}}"
+        },
+        {
+          "name": "concrete_modulus",
+          "description": "Modulus of elasticity of the concrete.",
+          "unit": "MPa",
+          "symbol": "E_c",
+          "symbol_latex": "E_{c}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Nominal tensile strength.",
+          "unit": "kN",
+          "symbol": "P_n,t",
+          "symbol_latex": "P_{n,t}"
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area A_s + A_sr + A_c.",
+          "unit": "mm**2",
+          "symbol": "A_g",
+          "symbol_latex": "A_{g}"
+        },
+        {
+          "name": "steel_ratio",
+          "description": "A_s/A_g.",
+          "unit": "1"
+        },
+        {
+          "name": "rebar_ratio",
+          "description": "ρ_sr = A_sr/A_g.",
+          "unit": "1",
+          "symbol": "ρ_sr",
+          "symbol_latex": "\\rho_{\\mathrm{sr}}"
+        },
+        {
+          "name": "stiffness_coefficient",
+          "description": "C1 = 0.25 + 3(A_s + A_sr)/A_g ≤ 0.7.",
+          "unit": "1",
+          "symbol": "C_1",
+          "symbol_latex": "C_1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_g = A_s + A_sr + A_c; A_s/A_g ≥ 0.01; ρ_sr = A_sr/A_g ≥ 0.004",
+          "latex": "A_g = A_s + A_{sr} + A_c; \\ A_s/A_g \\ge 0.01; \\ \\rho_{sr} = A_{sr}/A_g \\ge 0.004"
+        },
+        {
+          "text": "P_no = F_y·A_s + F_ysr·A_sr + 0.85·f'_c·A_c",
+          "latex": "P_{no} = F_y A_s + F_{ysr} A_{sr} + 0.85 f'_c A_c"
+        },
+        {
+          "text": "E_c = 0.043·w_c^1.5·√f'_c (MPa)",
+          "latex": "E_c = 0.043\\, w_c^{1.5} \\sqrt{f'_c} \\ \\text{(MPa)}"
+        },
+        {
+          "text": "C_1 = 0.25 + 3·(A_s + A_sr)/A_g ≤ 0.7",
+          "latex": "C_1 = 0.25 + 3 \\frac{A_s + A_{sr}}{A_g} \\le 0.7"
+        },
+        {
+          "text": "EI_eff = E_s·I_s + E_s·I_sr + C_1·E_c·I_c, E_s = 200 000 MPa",
+          "latex": "EI_{\\mathrm{eff}} = E_s I_s + E_s I_{sr} + C_1 E_c I_c, \\quad E_s = 200\\,000\\ \\text{MPa}"
+        },
+        {
+          "text": "P_e = π²·EI_eff/L_c²",
+          "latex": "P_e = \\frac{\\pi^2 EI_{\\mathrm{eff}}}{L_c^2}"
+        },
+        {
+          "text": "P_no/P_e ≤ 2.25: P_n = P_no·0.658^(P_no/P_e)",
+          "latex": "P_{no}/P_e \\le 2.25: \\ P_n = P_{no}\\, 0.658^{P_{no}/P_e}"
+        },
+        {
+          "text": "P_no/P_e > 2.25: P_n = 0.877·P_e",
+          "latex": "P_{no}/P_e > 2.25: \\ P_n = 0.877 P_e"
+        },
+        {
+          "text": "compression: φ_c = 0.75, Ω_c = 2.00",
+          "latex": "\\text{compression: } \\phi_c = 0.75, \\ \\Omega_c = 2.00"
+        },
+        {
+          "text": "tension: P_n = F_y·A_s + F_ysr·A_sr, φ_t = 0.90, Ω_t = 1.67",
+          "latex": "\\text{tension: } P_n = F_y A_s + F_{ysr} A_{sr}, \\ \\phi_t = 0.90, \\ \\Omega_t = 1.67"
+        }
+      ],
+      "assumptions": [
+        "The member is doubly symmetric and axially loaded; the section properties are about the axis that governs buckling (usually the minor axis). Check both axes when it is not obvious.",
+        "A_c is the concrete area net of the steel shape and the bars, so A_g = A_s + A_sr + A_c.",
+        "E_s = 200 000 MPa as stated in I2.1b, independent of the E used elsewhere."
+      ],
+      "limitations": [
+        "Lateral ties, bar spacing and clear cover (I2.1a(b), I2.1e and ACI 318) are not checked.",
+        "Load transfer (I6), combined axial force and flexure (I5) and shear (I4) are not covered.",
+        "The bare steel strength by chapter E is not computed here; give it if you want it considered.",
+        "AISC 360-22 was not read; check the edition your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter I, sections I1.3 and I2.1",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "I1.3 (a) to (c); I2.1a, I2.1b, equations I2-1 to I2-7; I2.1c, equation I2-8",
+          "note": "Limits: steel core at least 1 % of the gross area; continuous longitudinal bars with ρ_sr = A_sr/A_g ≥ 0.004; f'c from 21 to 69 MPa for normal weight and 21 to 41 MPa for lightweight concrete; F_y ≤ 525 MPa; F_ysr ≤ 550 MPa. Compression: φ_c = 0.75, Ω_c = 2.00; P_no = F_y·A_s + F_ysr·A_sr + 0.85·f'c·A_c; P_e = π²·EI_eff/L_c²; P_n = P_no·0.658^(P_no/P_e) when P_no/P_e ≤ 2.25, otherwise 0.877·P_e; EI_eff = E_s·I_s + E_s·I_sr + C1·E_c·I_c with C1 = 0.25 + 3(A_s + A_sr)/A_g ≤ 0.7; E_c = 0.043·w_c^1.5·√f'c (MPa), 1500 ≤ w_c ≤ 2500 kg/m³; E_s = 200 000 MPa; the available strength need not be less than that of the bare steel member by chapter E. Tension: P_n = F_y·A_s + F_ysr·A_sr, φ_t = 0.90, Ω_t = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-7601",
+        "mechanical/G-2101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 4,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-7602.yaml"
+      },
+      "name_zh": "型钢混凝土柱（外包式组合柱）轴压与轴拉承载力（AISC 360 I2.1）",
+      "keywords": [
+        "AISC 360",
+        "I2.1",
+        "encased composite column",
+        "steel reinforced concrete column",
+        "SRC column",
+        "composite column axial strength",
+        "EIeff",
+        "LRFD",
+        "ASD",
+        "美标",
+        "型钢混凝土柱",
+        "外包式组合柱",
+        "组合柱轴压承载力"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7602-aisc-encased-composite-column",
+      "guidance": "Use this for a steel shape encased in reinforced concrete and loaded axially. Give the areas and inertias of the steel shape, the bars and the concrete about the buckling axis and the effective length; it checks the minimum steel and bar ratios and the material limits, then works out the squash load, effective stiffness, buckling strength and tensile strength.",
+      "updated": "2026-12-19T08:41:08+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 357,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/357"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7602-V1"
     },
     {
       "id": "mechanical/G-8002",

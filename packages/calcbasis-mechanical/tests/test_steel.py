@@ -2986,3 +2986,50 @@ def test_aisc_column_stiffeners_and_tie_plates():
     assert tie["requirements_met"] == 1.0
     assert tie["min_length"] == pytest.approx(300.0)
     assert tie["min_thickness"] == pytest.approx(9.0)
+
+
+def test_aisc_i2_composite_columns_bound_and_continuity():
+    enc = dict(
+        steel_area="9290 mm**2",
+        rebar_area="4000 mm**2",
+        concrete_area="236710 mm**2",
+        steel_inertia="38.8e6 mm**4",
+        rebar_inertia="108.3e6 mm**4",
+        concrete_inertia="5061.2e6 mm**4",
+        yield_strength="345 MPa",
+        concrete_strength="35 MPa",
+        rebar_yield_strength="420 MPa",
+        design_basis="LRFD",
+    )
+    # P_n never exceeds P_no, and the two branches of the column curve meet at P_no/P_e = 2.25.
+    short = _run("G-7602", effective_length="100 mm", **enc)
+    assert short["nominal_strength"] < short["squash_load"]
+    assert short["nominal_strength"] == pytest.approx(short["squash_load"], rel=1e-3)
+    probe = _run("G-7602", effective_length="4000 mm", **enc)
+    lc = 4000 * math.sqrt(2.25 / probe["load_ratio"])
+    edge = _run("G-7602", effective_length=f"{lc} mm", **enc)
+    assert edge["load_ratio"] == pytest.approx(2.25)
+    assert edge["nominal_strength"] == pytest.approx(0.877 * edge["elastic_buckling_load"], rel=2e-3)
+
+    # Filled tube: P_no is continuous at λ_p and at λ_r (rectangular walls, I2-9c and I2-10 meet at λ_r).
+    tube = dict(
+        shape="rectangular",
+        steel_area="4736 mm**2",
+        concrete_area="85264 mm**2",
+        steel_inertia="65.9e6 mm**4",
+        concrete_inertia="605.8e6 mm**4",
+        effective_length="4000 mm",
+        yield_strength="345 MPa",
+        concrete_strength="35 MPa",
+        design_basis="LRFD",
+    )
+    lam_p = 2.26 * math.sqrt(200000 / 345)
+    lam_r = 3.00 * math.sqrt(200000 / 345)
+    below_p = _run("G-7601", slenderness_ratio=f"{lam_p - 1e-6}", **tube)
+    above_p = _run("G-7601", slenderness_ratio=f"{lam_p + 1e-6}", **tube)
+    assert below_p["section_class"] == 1 and above_p["section_class"] == 2
+    assert above_p["squash_load"] == pytest.approx(below_p["squash_load"], rel=1e-6)
+    below_r = _run("G-7601", slenderness_ratio=f"{lam_r - 1e-6}", **tube)
+    above_r = _run("G-7601", slenderness_ratio=f"{lam_r + 1e-6}", **tube)
+    assert below_r["squash_load"] == pytest.approx(below_r["yield_load"], rel=1e-6)
+    assert above_r["squash_load"] == pytest.approx(below_r["squash_load"], rel=1e-6)
