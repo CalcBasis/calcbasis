@@ -1,0 +1,353 @@
+calculation: mechanical/G-4505
+cases:
+- id: G-4505-V1
+  title: Beam hinge in plastic design with moderate shear
+  kind: hand_calculation
+  source: N = 0. M_u = 0.9 x 2.0e6 x 305 = 549 kN·m; 450/549 = 0.820. V_u = 500 x 10 x 175 = 875 kN; 400/875 = 0.457,
+    below 0.5, so the web strength is not reduced.
+  inputs:
+    design_method: plastic_design
+    moment_x: 450 kN*m
+    axial_force: 0 kN
+    net_area: 12000 mm**2
+    design_strength: 305 MPa
+    plastic_modulus: 2.0e6 mm**3
+    shear_force: 400 kN
+    web_depth: 500 mm
+    web_thickness: 10 mm
+    shear_strength: 175 MPa
+  expect:
+    no_warnings: true
+    results:
+      axial_utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      reduced_web_strength:
+        value: 305.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      moment_capacity:
+        value: 549
+        unit: kN*m
+        rel_tol: 1.0e-09
+      moment_utilisation:
+        value: 0.819672
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_capacity:
+        value: 875
+        unit: kN
+        rel_tol: 1.0e-09
+      shear_utilisation:
+        value: 0.457143
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_reduction:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-4505-V2
+  title: Beam hinge in moment redistribution design
+  kind: hand_calculation
+  source: M_u = 1.05 x 1.8e6 x 305 = 576.45 kN·m; 500/576.45 = 0.867.
+  inputs:
+    design_method: moment_redistribution
+    moment_x: 500 kN*m
+    axial_force: 0 kN
+    net_area: 12000 mm**2
+    design_strength: 305 MPa
+    section_modulus: 1.8e6 mm**3
+    plasticity_factor: 1.05
+  expect:
+    no_warnings: true
+    results:
+      axial_utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      moment_capacity:
+        value: 576.45
+        unit: kN*m
+        rel_tol: 1.0e-09
+      moment_utilisation:
+        value: 0.867378
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4505-V3
+  title: Column hinge in plastic design with N/(A_n·f) = 0.3
+  kind: hand_calculation
+  source: A_n·f = 12,000 x 305 = 3660 kN; n = 1098/3660 = 0.3. M_u = 1.05 x 0.7 x 610 = 448.35 kN·m; 400/448.35
+    = 0.892. N/(0.6·A_n·f) = 0.5.
+  inputs:
+    design_method: plastic_design
+    moment_x: 400 kN*m
+    axial_force: 1098 kN
+    net_area: 12000 mm**2
+    design_strength: 305 MPa
+    plastic_modulus: 2.0e6 mm**3
+  expect:
+    no_warnings: true
+    results:
+      axial_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-09
+      moment_capacity:
+        value: 448.35
+        unit: kN*m
+        rel_tol: 1.0e-09
+      moment_utilisation:
+        value: 0.89216
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_utilisation:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4505-V4
+  title: Column hinge in redistribution design with slenderness check
+  kind: hand_calculation
+  source: M_u = 1.15 x 0.7 x 576.45 = 464.04 kN·m; 400/464.04 = 0.862. Slenderness limit 130 x √(235/355) = 105.77;
+    90/105.77 = 0.851.
+  inputs:
+    design_method: moment_redistribution
+    moment_x: 400 kN*m
+    axial_force: 1098 kN
+    net_area: 12000 mm**2
+    design_strength: 305 MPa
+    section_modulus: 1.8e6 mm**3
+    plasticity_factor: 1.05
+    slenderness: 90
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      axial_utilisation:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 464.042
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_utilisation:
+        value: 0.861991
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 105.77
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_utilisation:
+        value: 0.850903
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4505-V5
+  title: Beam hinge with high shear
+  kind: hand_calculation
+  source: V/V_u = 700/875 = 0.8. ρ = (2 x 0.8 − 1)² = 0.36. Web strength for bending (1 − 0.36) x 305 = 195.2 MPa.
+  inputs:
+    design_method: plastic_design
+    moment_x: 450 kN*m
+    axial_force: 0 kN
+    net_area: 12000 mm**2
+    design_strength: 305 MPa
+    plastic_modulus: 2.0e6 mm**3
+    shear_force: 700 kN
+    web_depth: 500 mm
+    web_thickness: 10 mm
+    shear_strength: 175 MPa
+  expect:
+    warnings:
+    - high_shear
+    results:
+      moment_capacity:
+        value: 549.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_utilisation:
+        value: 0.819672
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_capacity:
+        value: 875.0
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_utilisation:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-09
+      web_reduction:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-09
+      reduced_web_strength:
+        value: 195.2
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-4505-V6
+  title: Axial force above 0.6·A_n·f
+  kind: hand_calculation
+  source: 'n = 2400/3660 = 0.656, above 0.6: no hinge is allowed here. M_u = 1.05 x 0.3443 x 610 = 220.5 kN·m.'
+  inputs:
+    design_method: plastic_design
+    moment_x: 200 kN*m
+    axial_force: 2400 kN
+    net_area: 12000 mm**2
+    design_strength: 305 MPa
+    plastic_modulus: 2.0e6 mm**3
+  expect:
+    warnings:
+    - axial_limit_exceeded
+    - check_fails
+    results:
+      moment_utilisation:
+        value: 0.907029
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.655738
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_utilisation:
+        value: 1.092896
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 220.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-4505-B1
+  title: N/(A_n·f) exactly 0.15
+  kind: boundary
+  source: 'n = 549/3660 = 0.15: the first expression still applies, M_u = 549 kN·m.'
+  inputs:
+    design_method: plastic_design
+    moment_x: 450 kN*m
+    axial_force: 549 kN
+    net_area: 12000 mm**2
+    design_strength: 305 MPa
+    plastic_modulus: 2.0e6 mm**3
+  expect:
+    no_warnings: true
+    results:
+      moment_utilisation:
+        value: 0.819672
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_utilisation:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-12
+      moment_capacity:
+        value: 549
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-4505-B2
+  title: Shear exactly half the web resistance
+  kind: boundary
+  source: 'V/V_u = 437.5/875 = 0.5: no reduction of the web strength.'
+  inputs:
+    design_method: plastic_design
+    moment_x: 450 kN*m
+    axial_force: 0 kN
+    net_area: 12000 mm**2
+    design_strength: 305 MPa
+    plastic_modulus: 2.0e6 mm**3
+    shear_force: 437.5 kN
+    web_depth: 500 mm
+    web_thickness: 10 mm
+    shear_strength: 175 MPa
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 549.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_utilisation:
+        value: 0.819672
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_utilisation:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_capacity:
+        value: 875.0
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_utilisation:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-12
+      web_reduction:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+      reduced_web_strength:
+        value: 305
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-4505-R1
+  title: Plastic design without the plastic modulus
+  kind: reject
+  inputs:
+    design_method: plastic_design
+    moment_x: 450 kN*m
+    axial_force: 0 kN
+    net_area: 12000 mm**2
+    design_strength: 305 MPa
+  expect_error: invalid_value
+- id: G-4505-R2
+  title: Shear force without the web data
+  kind: reject
+  inputs:
+    design_method: plastic_design
+    moment_x: 450 kN*m
+    axial_force: 0 kN
+    net_area: 12000 mm**2
+    design_strength: 305 MPa
+    plastic_modulus: 2.0e6 mm**3
+    shear_force: 400 kN
+  expect_error: invalid_value
+- id: G-4505-R3
+  title: Zero net area
+  kind: reject
+  inputs:
+    design_method: plastic_design
+    moment_x: 450 kN*m
+    axial_force: 0 kN
+    net_area: 0 mm**2
+    design_strength: 305 MPa
+    plastic_modulus: 2.0e6 mm**3
+  expect_error: out_of_scope

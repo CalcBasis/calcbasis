@@ -169,7 +169,7 @@
     }
   },
   "counts": {
-    "available": 708,
+    "available": 711,
     "hosted": 82,
     "planned": 0
   },
@@ -34997,7 +34997,7 @@
           "description": "Longest unbraced length for which no stability calculation is needed.",
           "unit": "m",
           "symbol": "l_1,max",
-          "symbol_latex": "l_{1,\\max}"
+          "symbol_latex": "l_{1,max}"
         },
         {
           "name": "utilization",
@@ -50011,7 +50011,7 @@
       "group": "steel-stability",
       "slug": "g-4309-gb-second-order-coefficient",
       "guidance": "Use this first when you analyse a steel frame to the Chinese standard. Vertical loads acting on a frame that has swayed add to the sway and to the moments. The coefficient measures how large that extra effect is for each storey. A small value means an ordinary first-order analysis is enough. A middle value calls for a second-order analysis. A large value means the frame is too flexible and should be stiffened or designed by direct analysis.",
-      "updated": "2026-12-19T03:46:52+00:00",
+      "updated": "2026-12-19T03:58:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -50228,7 +50228,7 @@
       "group": "steel-stability",
       "slug": "g-4310-gb-notional-force-amplification",
       "guidance": "Use this when you run a second-order analysis of a frame. No frame is built perfectly plumb, and the standard covers this with a small sideways force at each floor, a fixed fraction of the gravity load of that storey. Tall frames get a smaller fraction because the errors of many storeys partly cancel. The calculation also gives the simple way to allow for sway: the moments caused by horizontal loads are scaled up, and the moments caused by vertical loads are left as they are.",
-      "updated": "2026-12-19T03:46:52+00:00",
+      "updated": "2026-12-19T03:58:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -50416,7 +50416,7 @@
       "group": "steel-stability",
       "slug": "g-4311-gb-member-imperfection",
       "guidance": "Use this when you model members for direct analysis. A real member is never perfectly straight and carries locked-in stresses from rolling or welding. The standard stands in for both with a single initial bow, larger for section types that buckle more easily. You can put the bow into the model as a half sine wave. You can also replace it by a small uniform sideways load with balancing reactions at the ends, which is often easier in software.",
-      "updated": "2026-12-19T03:46:52+00:00",
+      "updated": "2026-12-19T03:58:28+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -51839,6 +51839,254 @@
       "featured_case": "G-4407-V1"
     },
     {
+      "id": "mechanical/G-4408",
+      "name": "Lateral support spacing at a plastic hinge (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest distance from a plastic hinge to the next lateral support of a beam per GB 50017 clause 10.4.2, from the moment at that support, with the check of a given spacing and the least moment that splices and connections must transmit under clause 10.4.5.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "far_moment",
+          "description": "Moment at the lateral support next to the hinge: positive when the segment bends in single curvature, negative in reverse curvature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_1",
+          "unit": "kN*m",
+          "symbol_latex": "M_1"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Elastic section modulus about x.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{x}"
+        },
+        {
+          "name": "plasticity_factor",
+          "description": "Plasticity development factor of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{x}"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the steel in bending.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Nominal yield strength, for ε_k.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "radius_of_gyration_y",
+          "description": "Radius of gyration about the weak axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "i_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i_{y}"
+        },
+        {
+          "name": "support_spacing",
+          "description": "Distance from the hinge to the next lateral support, to be checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "largest_spacing",
+          "description": "Largest allowed distance to the next lateral support.",
+          "unit": "mm",
+          "symbol": "l_1,max",
+          "symbol_latex": "l_{1,max}"
+        },
+        {
+          "name": "slenderness_limit",
+          "description": "Limit on the weak-axis slenderness of the segment.",
+          "unit": "1",
+          "symbol": "[λ_y]",
+          "symbol_latex": "[\\lambda_y]"
+        },
+        {
+          "name": "slenderness",
+          "description": "Weak-axis slenderness of the segment, l_1/i_y.",
+          "unit": "1",
+          "symbol": "λ_y",
+          "symbol_latex": "λ_{y}"
+        },
+        {
+          "name": "utilisation",
+          "description": "λ_y divided by its limit.",
+          "unit": "1",
+          "symbol": "λ_y/[λ_y]",
+          "symbol_latex": "\\lambda_y/[\\lambda_y]"
+        },
+        {
+          "name": "connection_moment_floor",
+          "description": "Least moment for splices and connections, 0.5·γ_x·W_x·f.",
+          "unit": "kN*m",
+          "symbol": "M_j,min",
+          "symbol_latex": "M_{j,min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "moment_ratio",
+          "description": "M_1/(γ_x·W_x·f).",
+          "unit": "1",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "reference_moment",
+          "description": "γ_x·W_x·f.",
+          "unit": "kN*m",
+          "symbol": "M_0",
+          "symbol_latex": "M_{0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "r = M_1/(γ_x·W_x·f), λ_y = l_1/i_y",
+          "latex": "r = \\frac{M_1}{\\gamma_x W_x f}, \\quad \\lambda_y = \\frac{l_1}{i_y}"
+        },
+        {
+          "text": "−1 ≤ r ≤ 0.5: λ_y ≤ (60 − 40·r)·ε_k",
+          "latex": "-1 \\le r \\le 0.5: \\quad \\lambda_y \\le (60 - 40 r)\\, \\varepsilon_k"
+        },
+        {
+          "text": "0.5 < r ≤ 1: λ_y ≤ (45 − 10·r)·ε_k",
+          "latex": "0.5 < r \\le 1: \\quad \\lambda_y \\le (45 - 10 r)\\, \\varepsilon_k"
+        },
+        {
+          "text": "ε_k = √(235/f_y)",
+          "latex": "\\varepsilon_k = \\sqrt{\\frac{235}{f_y}}"
+        },
+        {
+          "text": "M_j,min = 0.5·γ_x·W_x·f",
+          "latex": "M_{j,min} = 0.5\\, \\gamma_x W_x f"
+        }
+      ],
+      "assumptions": [
+        "A lateral support is provided at the hinge itself."
+      ],
+      "limitations": [
+        "For beams whose top flange is not held along its length. A beam with a slab on the tension flange follows clause 10.4.3 instead (see G-3211 for the normalised slenderness).",
+        "Segments without a hinge are checked for lateral-torsional buckling by chapters 6 and 8.",
+        "The force in the lateral supports is taken from clause 7.5.1 (G-4407).",
+        "Connections must also transmit 1.1 times the largest design moment at their position."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "10.4.2, expressions (10.4.2-1) to (10.4.2-3); 10.4.5",
+          "note": "A lateral support is placed at each plastic hinge of a beam without continuous restraint of the top flange. For the segment to the next support, with r = M_1/(γ_x·W_x·f): λ_y ≤ (60 − 40·r)·ε_k for −1 ≤ r ≤ 0.5 and λ_y ≤ (45 − 10·r)·ε_k for 0.5 < r ≤ 1, with λ_y = l_1/i_y; M_1 is the moment at the support at distance l_1 from the hinge, and r is positive for single curvature over l_1 and negative for reverse curvature. Splices and connections transmit 1.1 times the largest design moment and not less than 0.5·γ_x·W_x·f. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-4505",
+        "mechanical/G-4504",
+        "mechanical/G-4407",
+        "mechanical/G-3211"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-4408.yaml"
+      },
+      "name_zh": "国标塑性铰处侧向支承间距与连接最小弯矩",
+      "keywords": [
+        "GB 50017 plastic hinge lateral support spacing",
+        "plastic design lateral bracing slenderness limit",
+        "beam lateral restraint plastic hinge",
+        "plastic design connection minimum moment",
+        "塑性铰 侧向支承间距",
+        "塑性设计 侧向支承",
+        "塑性铰处长细比限值",
+        "塑性设计 连接弯矩"
+      ],
+      "group": "steel-stability",
+      "slug": "g-4408-gb-plastic-hinge-bracing",
+      "guidance": "Use this when a beam is designed to form plastic hinges. A hinge can only turn as planned if the beam does not buckle sideways first, so the beam needs a lateral support at the hinge and another one not too far away. How far depends on how the moment changes between the two supports. If the moment stays high along the segment the supports must be close. If it reverses sign they can be further apart.",
+      "updated": "2026-12-19T04:00:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 340,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/340"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-4408-V1"
+    },
+    {
       "id": "mechanical/G-4410",
       "name": "Member forces in a bracing panel under a horizontal force",
       "version": "1.0.0",
@@ -52469,6 +52717,582 @@
         }
       ],
       "featured_case": "G-4502-V2"
+    },
+    {
+      "id": "mechanical/G-4504",
+      "name": "Moment redistribution of continuous and frame beams (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Support and mid-span moments of a beam span after moment redistribution per GB 50017 clause 10.2.2, with the limit on the redistribution and the amplification factors for sway and deflection that go with it, for steel beams and steel-concrete composite beams.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "beam_type",
+          "description": "Steel beam, or composite beam analysed with varying or constant section along the span.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel_beam",
+            "composite_varying_section",
+            "composite_constant_section"
+          ]
+        },
+        {
+          "name": "redistribution",
+          "description": "Reduction of the elastic support moments, in percent.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "support_moment_left",
+          "description": "Elastic hogging moment at the left support from vertical loads, as a magnitude.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_A",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{A}"
+        },
+        {
+          "name": "support_moment_right",
+          "description": "Elastic hogging moment at the right support from vertical loads, as a magnitude.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_B",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{B}"
+        },
+        {
+          "name": "midspan_moment",
+          "description": "Elastic sagging moment at mid-span from the same loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_C",
+          "unit": "kN*m",
+          "symbol_latex": "M_{C}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "redistributed_left",
+          "description": "Left support moment after redistribution.",
+          "unit": "kN*m",
+          "symbol": "M_Ar",
+          "symbol_latex": "M_{\\mathrm{Ar}}"
+        },
+        {
+          "name": "redistributed_right",
+          "description": "Right support moment after redistribution.",
+          "unit": "kN*m",
+          "symbol": "M_Br",
+          "symbol_latex": "M_{\\mathrm{Br}}"
+        },
+        {
+          "name": "redistributed_midspan",
+          "description": "Mid-span moment after redistribution.",
+          "unit": "kN*m",
+          "symbol": "M_Cr",
+          "symbol_latex": "M_{\\mathrm{Cr}}"
+        },
+        {
+          "name": "sway_factor",
+          "description": "Amplification factor for sway.",
+          "unit": "1",
+          "symbol": "k_Δ",
+          "symbol_latex": "k_{\\Delta}"
+        },
+        {
+          "name": "deflection_factor",
+          "description": "Amplification factor for deflection (composite beams).",
+          "unit": "1",
+          "symbol": "k_v",
+          "symbol_latex": "k_{v}"
+        },
+        {
+          "name": "largest_redistribution",
+          "description": "Largest redistribution in the table, in percent.",
+          "unit": "1",
+          "symbol": "δ_max",
+          "symbol_latex": "\\delta_{\\max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "midspan_increase",
+          "description": "Increase of the mid-span moment.",
+          "unit": "kN*m",
+          "symbol": "ΔM_C",
+          "symbol_latex": "\\Delta M_C"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_Ar = (1 − δ/100)·M_A",
+          "latex": "M_{Ar} = \\left(1 - \\frac{\\delta}{100}\\right) M_A"
+        },
+        {
+          "text": "M_Br = (1 − δ/100)·M_B",
+          "latex": "M_{Br} = \\left(1 - \\frac{\\delta}{100}\\right) M_B"
+        },
+        {
+          "text": "M_Cr = M_C + δ/100·(M_A + M_B)/2",
+          "latex": "M_{Cr} = M_C + \\frac{\\delta}{100} \\cdot \\frac{M_A + M_B}{2}"
+        }
+      ],
+      "assumptions": [
+        "The support moments are reduced by the same percentage at both ends.",
+        "The span carries the same loads before and after, so the mid-span moment rises by the mean of the two support reductions."
+      ],
+      "limitations": [
+        "Only moments from vertical loads on beams are redistributed. Column end moments and moments from horizontal loads are not, and beams and columns of the lateral bracing system are excluded.",
+        "The tables also set the plate slenderness class of the beam section. The public copy consulted prints class S1 in every row; read the class from the printed standard.",
+        "The largest sagging moment need not be at mid-span; check the span with the redistributed end moments.",
+        "For sway frames designed this way the effective length factor of the columns is multiplied by 1.1 (clause 10.1.7)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "10.1.3, 10.1.7, 10.2.2, Tables 10.2.2-1 and 10.2.2-2",
+          "note": "With first-order elastic analysis, the hogging moments of continuous and frame beams may be reduced within the listed limits, with the listed amplification of sway and, for composite beams, deflection. Steel beams: 15 % with sway factor 1.00, 20 % with 1.05. Composite beams analysed with varying section: 5 % with 1.00 and 1.00, 10 % with 1.05 and 1.05; with constant section: 15 % with 1.00 and 1.00, 20 % with deflection factor 1.00 and sway factor 1.05. Column end moments and moments from horizontal loads are not redistributed. The mid-span moment after redistribution is statics, not text of the standard. A redistribution between two rows is given the factors of the next higher row, which is this implementation's reading. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-4505",
+        "mechanical/G-4408",
+        "mechanical/G-4501",
+        "mechanical/G-1405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-4504.yaml"
+      },
+      "name_zh": "国标弯矩调幅设计（调幅幅度限值、侧移与挠度增大系数）",
+      "keywords": [
+        "GB 50017 moment redistribution",
+        "continuous beam hogging moment reduction",
+        "redistribution limit sway amplification",
+        "composite beam moment redistribution deflection factor",
+        "弯矩调幅设计",
+        "调幅幅度限值",
+        "侧移增大系数",
+        "连续梁 框架梁 调幅"
+      ],
+      "group": "steel-beams",
+      "slug": "g-4504-gb-moment-redistribution",
+      "guidance": "Use this for continuous beams and frame beams analysed elastically. Steel can yield at the supports and pass moment on to the span, so the standard lets you lower the support moments by a set percentage and design the span for the moment that moves there. The price is a compact section at the supports and, for the larger percentages, a small increase of the calculated sway or deflection.",
+      "updated": "2026-12-19T04:00:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 340,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/340"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-4504-V1"
+    },
+    {
+      "id": "mechanical/G-4505",
+      "name": "Plastic hinge strength and slenderness limit (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength checks at a plastic hinge per GB 50017 clauses 10.3.2 and 10.3.4 for plastic design and moment redistribution design: axial force limit, moment capacity reduced for axial force, web shear, the web strength reduction at high shear, and the slenderness limit of clause 10.4.1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_method",
+          "description": "Plastic design or moment redistribution design.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "plastic_design",
+            "moment_redistribution"
+          ]
+        },
+        {
+          "name": "moment_x",
+          "description": "Design moment at the hinge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_x",
+          "unit": "kN*m",
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design compression at the hinge; zero for a beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "A beam hinge carries no axial force.",
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "net_area",
+          "description": "Net area of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_n",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_n"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the steel in bending.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic net section modulus about x, for plastic design.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_npx",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{\\mathrm{npx}}"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Elastic section modulus about x, for redistribution design.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{x}"
+        },
+        {
+          "name": "plasticity_factor",
+          "description": "Plasticity development factor of the section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{x}"
+        },
+        {
+          "name": "shear_force",
+          "description": "Design shear at the hinge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "web_depth",
+          "description": "Depth of the web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design shear strength of the steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{v}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness of the compression member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Nominal yield strength, for ε_k.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "moment_capacity",
+          "description": "Moment limit at the hinge.",
+          "unit": "kN*m",
+          "symbol": "M_u",
+          "symbol_latex": "M_{u}"
+        },
+        {
+          "name": "moment_utilisation",
+          "description": "M_x divided by the moment limit.",
+          "unit": "1",
+          "symbol": "M_x/M_u",
+          "symbol_latex": "M_x/M_u"
+        },
+        {
+          "name": "axial_utilisation",
+          "description": "N divided by 0.6·A_n·f.",
+          "unit": "1",
+          "symbol": "N/(0.6A_nf)",
+          "symbol_latex": "N/(0.6 A_n f)"
+        },
+        {
+          "name": "shear_capacity",
+          "description": "Web shear limit h_w·t_w·f_v.",
+          "unit": "kN",
+          "symbol": "V_u",
+          "symbol_latex": "V_{u}"
+        },
+        {
+          "name": "shear_utilisation",
+          "description": "V divided by the shear limit.",
+          "unit": "1",
+          "symbol": "V/V_u",
+          "symbol_latex": "V/V_u"
+        },
+        {
+          "name": "web_reduction",
+          "description": "Reduction factor of the web strength at high shear.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "reduced_web_strength",
+          "description": "Web strength (1 − ρ)·f for the bending resistance.",
+          "unit": "MPa",
+          "symbol": "f_w",
+          "symbol_latex": "f_w"
+        },
+        {
+          "name": "slenderness_limit",
+          "description": "Slenderness limit 130·ε_k.",
+          "unit": "1",
+          "symbol": "[λ]",
+          "symbol_latex": "[\\lambda]"
+        },
+        {
+          "name": "slenderness_utilisation",
+          "description": "λ divided by its limit.",
+          "unit": "1",
+          "symbol": "λ/[λ]",
+          "symbol_latex": "\\lambda/[\\lambda]"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "axial_ratio",
+          "description": "N/(A_n·f).",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N ≤ 0.6·A_n·f, n = N/(A_n·f)",
+          "latex": "N \\le 0.6 A_n f, \\quad n = \\frac{N}{A_n f}"
+        },
+        {
+          "text": "n ≤ 0.15: M_u = 0.9·W_npx·f (plastic design), M_u = γ_x·W_x·f (redistribution)",
+          "latex": "n \\le 0.15: \\quad M_u = 0.9\\, W_{npx} f \\;\\text{(plastic)}, \\quad M_u = \\gamma_x W_x f \\;\\text{(redistribution)}"
+        },
+        {
+          "text": "n > 0.15: M_u = 1.05·(1 − n)·W_npx·f, M_u = 1.15·(1 − n)·γ_x·W_x·f",
+          "latex": "n > 0.15: \\quad M_u = 1.05 (1 - n) W_{npx} f, \\quad M_u = 1.15 (1 - n) \\gamma_x W_x f"
+        },
+        {
+          "text": "V ≤ V_u = h_w·t_w·f_v",
+          "latex": "V \\le V_u = h_w t_w f_v"
+        },
+        {
+          "text": "V > 0.5·V_u: f_w = (1 − ρ)·f, ρ = (2V/V_u − 1)²",
+          "latex": "V > 0.5 V_u: \\quad f_w = (1 - \\rho) f, \\quad \\rho = \\left(\\frac{2V}{V_u} - 1\\right)^2"
+        },
+        {
+          "text": "λ ≤ 130·ε_k, ε_k = √(235/f_y)",
+          "latex": "\\lambda \\le 130\\, \\varepsilon_k, \\quad \\varepsilon_k = \\sqrt{\\frac{235}{f_y}}"
+        }
+      ],
+      "assumptions": [
+        "The hinge section is bent about one axis only, as clause 10.1.2 requires."
+      ],
+      "limitations": [
+        "The moment capacity uses the section moduli as entered. At high shear the standard lets the web strength be reduced to (1 − ρ)·f; work out the modulus with that web strength and enter it.",
+        "Sections away from hinges are checked by the ordinary rules of chapters 6 and 8.",
+        "The section at a rotating hinge must be class S1 (clause 10.1.5)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "10.3.2, 10.3.4, expressions (10.3.2) and (10.3.4-1) to (10.3.4-6); 10.4.1",
+          "note": "At a plastic hinge: V ≤ h_w·t_w·f_v; N ≤ 0.6·A_n·f; with N/(A_n·f) ≤ 0.15 the moment is limited to 0.9·W_npx·f in plastic design and to γ_x·W_x·f in moment redistribution design; above 0.15 to 1.05·(1 − N/(A_n·f))·W_npx·f and 1.15·(1 − N/(A_n·f))·γ_x·W_x·f. With V above 0.5·h_w·t_w·f_v the web strength used for the bending resistance may be taken as (1 − ρ)·f with ρ = [2V/(h_w·t_w·f_v) − 1]². Compression members: slenderness not above 130·ε_k. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-4504",
+        "mechanical/G-4408",
+        "mechanical/G-1405",
+        "mechanical/G-4501"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-4505.yaml"
+      },
+      "name_zh": "国标塑性设计塑性铰部位强度与容许长细比",
+      "keywords": [
+        "GB 50017 plastic hinge strength",
+        "plastic design moment capacity axial force",
+        "web shear plastic hinge reduction",
+        "slenderness limit plastic design 130",
+        "塑性铰部位强度",
+        "塑性设计 构件承载力",
+        "塑性设计 容许长细比",
+        "弯矩调幅 塑性铰 压弯"
+      ],
+      "group": "steel-combined",
+      "slug": "g-4505-gb-plastic-hinge-strength",
+      "guidance": "Use this to check the section where a plastic hinge forms. The hinge must carry the design moment while it turns. Axial force uses up part of the section, so the moment limit falls as the axial force rises, and above a set axial force no hinge is allowed at all. The web must also carry the shear, and a web that works hard in shear contributes less to bending.",
+      "updated": "2026-12-19T04:00:28+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 340,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/340"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-4505-V1"
     },
     {
       "id": "mechanical/G-5001",
@@ -55240,7 +56064,7 @@
           "description": "Design shear divided by V_u, when given.",
           "unit": "1",
           "symbol": "V/V_u",
-          "symbol_latex": "\\mathrm{V/V}_{u}"
+          "symbol_latex": "V/V_u"
         },
         {
           "name": "stiffener_force",
@@ -55663,7 +56487,7 @@
           "description": "Design shear divided by V_u.",
           "unit": "1",
           "symbol": "V/V_u",
-          "symbol_latex": "\\mathrm{V/V}_{u}"
+          "symbol_latex": "V/V_u"
         }
       ],
       "intermediates": [

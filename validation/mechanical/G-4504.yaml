@@ -1,0 +1,256 @@
+calculation: mechanical/G-4504
+cases:
+- id: G-4504-V1
+  title: Steel beam, 15 % redistribution of equal support moments of 300 kN·m
+  kind: hand_calculation
+  source: 'Support moments 0.85 x 300 = 255 kN·m. Mid-span moment 200 + 0.15 x (300 + 300)/2 = 245 kN·m. Table 10.2.2-1:
+    sway factor 1.00 at 15 %.'
+  inputs:
+    beam_type: steel_beam
+    redistribution: 15
+    support_moment_left: 300 kN*m
+    support_moment_right: 300 kN*m
+    midspan_moment: 200 kN*m
+  expect:
+    no_warnings: true
+    results:
+      redistributed_right:
+        value: 255.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      midspan_increase:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      redistributed_left:
+        value: 255
+        unit: kN*m
+        rel_tol: 1.0e-09
+      redistributed_midspan:
+        value: 245
+        unit: kN*m
+        rel_tol: 1.0e-09
+      sway_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      largest_redistribution:
+        value: 20
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-4504-V2
+  title: Steel beam, 20 % redistribution of unequal support moments
+  kind: hand_calculation
+  source: 0.8 x 300 = 240 and 0.8 x 200 = 160 kN·m. Mid-span 180 + 0.2 x 250 = 230 kN·m. Sway factor 1.05 at 20
+    %.
+  inputs:
+    beam_type: steel_beam
+    redistribution: 20
+    support_moment_left: 300 kN*m
+    support_moment_right: 200 kN*m
+    midspan_moment: 180 kN*m
+  expect:
+    no_warnings: true
+    results:
+      largest_redistribution:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      midspan_increase:
+        value: 50.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      redistributed_left:
+        value: 240
+        unit: kN*m
+        rel_tol: 1.0e-09
+      redistributed_right:
+        value: 160
+        unit: kN*m
+        rel_tol: 1.0e-09
+      redistributed_midspan:
+        value: 230
+        unit: kN*m
+        rel_tol: 1.0e-09
+      sway_factor:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-4504-V3
+  title: Composite beam analysed with varying section, 10 %
+  kind: hand_calculation
+  source: '0.9 x 400 = 360 kN·m. Table 10.2.2-2: deflection factor 1.05 and sway factor 1.05.'
+  inputs:
+    beam_type: composite_varying_section
+    redistribution: 10
+    support_moment_left: 400 kN*m
+    support_moment_right: 400 kN*m
+  expect:
+    no_warnings: true
+    results:
+      redistributed_right:
+        value: 360.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_redistribution:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      midspan_increase:
+        value: 40.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      redistributed_left:
+        value: 360
+        unit: kN*m
+        rel_tol: 1.0e-09
+      deflection_factor:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-12
+      sway_factor:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-4504-V4
+  title: Composite beam analysed with constant section, 20 %, end span
+  kind: hand_calculation
+  source: 0.8 x 400 = 320 kN·m at the continuous end. Mid-span 300 + 0.2 x 400/2 = 340 kN·m. Deflection factor 1.00,
+    sway factor 1.05.
+  inputs:
+    beam_type: composite_constant_section
+    redistribution: 20
+    support_moment_left: 400 kN*m
+    support_moment_right: 0 kN*m
+    midspan_moment: 300 kN*m
+  expect:
+    no_warnings: true
+    results:
+      redistributed_right:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      largest_redistribution:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      midspan_increase:
+        value: 40.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      redistributed_left:
+        value: 320
+        unit: kN*m
+        rel_tol: 1.0e-09
+      redistributed_midspan:
+        value: 340
+        unit: kN*m
+        rel_tol: 1.0e-09
+      deflection_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      sway_factor:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-4504-B1
+  title: No redistribution
+  kind: boundary
+  source: The moments are unchanged and the sway factor is 1.00.
+  inputs:
+    beam_type: steel_beam
+    redistribution: 0
+    support_moment_left: 300 kN*m
+    support_moment_right: 300 kN*m
+    midspan_moment: 200 kN*m
+  expect:
+    no_warnings: true
+    results:
+      redistributed_right:
+        value: 300.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_redistribution:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      midspan_increase:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      redistributed_left:
+        value: 300
+        unit: kN*m
+        rel_tol: 1.0e-09
+      redistributed_midspan:
+        value: 200
+        unit: kN*m
+        rel_tol: 1.0e-09
+      sway_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-4504-B2
+  title: Composite beam with varying section at the 5 % row
+  kind: boundary
+  source: '5 % is the first row: both factors are 1.00.'
+  inputs:
+    beam_type: composite_varying_section
+    redistribution: 5
+    support_moment_left: 400 kN*m
+    support_moment_right: 400 kN*m
+  expect:
+    no_warnings: true
+    results:
+      redistributed_right:
+        value: 380.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      largest_redistribution:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      midspan_increase:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      sway_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      redistributed_left:
+        value: 380
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-4504-R1
+  title: Steel beam with 25 % redistribution
+  kind: reject
+  inputs:
+    beam_type: steel_beam
+    redistribution: 25
+    support_moment_left: 300 kN*m
+    support_moment_right: 300 kN*m
+  expect_error: out_of_scope
+- id: G-4504-R2
+  title: Composite beam with varying section and 15 %
+  kind: reject
+  inputs:
+    beam_type: composite_varying_section
+    redistribution: 15
+    support_moment_left: 300 kN*m
+    support_moment_right: 300 kN*m
+  expect_error: out_of_scope
+- id: G-4504-R3
+  title: Negative support moment
+  kind: reject
+  inputs:
+    beam_type: steel_beam
+    redistribution: 15
+    support_moment_left: -300 kN*m
+    support_moment_right: 300 kN*m
+  expect_error: out_of_scope
