@@ -3464,3 +3464,48 @@ def test_fire_member_checks_reduce_to_ambient_and_i_section_geometry_is_consiste
         flange_distance="420 mm",
     )
     assert beam["nominal_moment"] == pytest.approx(beam["plastic_moment"], rel=1e-3)
+
+
+def test_fire_curves_thermal_properties_and_step_heating_are_consistent():
+    # nominal curves rise monotonically; the parametric curve with Γ = 1 follows A.1, which approximates ISO 834
+    temps = [_run("G-8401", curve="standard", time=f"{t} min")["gas_temperature"] for t in (5, 15, 30, 60, 120)]
+    assert temps == sorted(temps)
+    par = _run(
+        "G-8401",
+        curve="parametric",
+        time="30 min",
+        opening_factor="0.04 m**0.5",
+        thermal_inertia="1160 J/(m**2*s**0.5*K)",
+        fire_load_density="1000 MJ/m**2",
+    )
+    assert par["opening_gamma"] == pytest.approx(1.0)
+    assert par["gas_temperature"] == pytest.approx(
+        _run("G-8401", curve="standard", time="30 min")["gas_temperature"], rel=0.03
+    )
+    # the parametric curve is continuous at t_max for a fuel controlled fire
+    fuel = dict(
+        curve="parametric",
+        opening_factor="0.1 m**0.5",
+        thermal_inertia="800 J/(m**2*s**0.5*K)",
+        fire_load_density="60 MJ/m**2",
+        fire_growth="fast",
+    )
+    before = _run("G-8401", time="14.999 min", **fuel)["gas_temperature"]
+    after = _run("G-8401", time="15.001 min", **fuel)["gas_temperature"]
+    assert before == pytest.approx(after, abs=0.5)
+    # specific heat is continuous at the branch limits away from the 735 °C spike; conductivity at 800 °C
+    for lo, hi in ((599.999, 600.0), (899.999, 900.0)):
+        a = _run("G-8406", temperature=f"{lo} degC")["specific_heat"]
+        b = _run("G-8406", temperature=f"{hi} degC")["specific_heat"]
+        assert a == pytest.approx(b, rel=0.02)
+    assert _run("G-8406", temperature="799.999 degC")["thermal_conductivity"] == pytest.approx(27.3, rel=0.01)
+    # the step method converges as Δt shrinks, and heavier sections heat more slowly
+    coarse = _run("G-8403", curve="standard", section_factor="150 1/m", duration="20 min")["steel_temperature"]
+    fine = _run("G-8403", curve="standard", section_factor="150 1/m", duration="20 min", time_step="1 s")
+    assert coarse == pytest.approx(fine["steel_temperature"], rel=0.01)
+    heavy = _run("G-8403", curve="standard", section_factor="50 1/m", duration="20 min")["steel_temperature"]
+    assert heavy < coarse
+    # k_sh scales A_m/V: k_sh = 0.5 with 200 m⁻¹ is the same as 100 m⁻¹
+    half = _run("G-8403", curve="standard", section_factor="200 1/m", shadow_factor=0.5, duration="15 min")
+    full = _run("G-8403", curve="standard", section_factor="100 1/m", duration="15 min")
+    assert half["steel_temperature"] == pytest.approx(full["steel_temperature"], rel=1e-12)

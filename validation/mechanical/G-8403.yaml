@@ -1,0 +1,194 @@
+calculation: mechanical/G-8403
+cases:
+- id: G-8403-V1
+  title: Two 5 s steps by hand, A_m/V = 200 m⁻¹
+  kind: hand_calculation
+  source: 'Step 1: θ_g(0) = 20 °C, no flux. Step 2: θ_g(5 s) = 20 + 345·log10(1.667) = 96.5 °C; h_net = 25·76.5
+    + 0.7σ(369.5⁴ − 293⁴) = 2361 W/m²; Δθ = 200/(439.8·7850)·2361·5 = 0.684 °C → 20.68 °C.'
+  inputs:
+    curve: standard
+    section_factor: 200 1/m
+    duration: 0.16666666666666666 min
+  expect:
+    no_warnings: true
+    results:
+      gas_temperature:
+        value: 146.952
+        unit: degC
+        rel_tol: 1.0e-05
+      max_steel_temperature:
+        value: 20.6839
+        unit: degC
+        rel_tol: 1.0e-05
+      effective_section_factor:
+        value: 200.0
+        unit: 1/m
+        rel_tol: 1.0e-05
+      steel_temperature:
+        value: 20.683884524652985
+        unit: degC
+        rel_tol: 1.0e-09
+- id: G-8403-V2
+  title: A_m/V = 200 m⁻¹, 30 min, against a fine RK2 integration
+  kind: cross_check
+  source: Independent midpoint integration with 0.25 s steps gives θ_a(30 min); the 5 s forward steps agree within
+    1%.
+  inputs:
+    curve: standard
+    section_factor: 200 1/m
+    duration: 30 min
+  expect:
+    no_warnings: true
+    results:
+      gas_temperature:
+        value: 841.796
+        unit: degC
+        rel_tol: 1.0e-05
+      max_steel_temperature:
+        value: 828.255
+        unit: degC
+        rel_tol: 1.0e-05
+      effective_section_factor:
+        value: 200.0
+        unit: 1/m
+        rel_tol: 1.0e-05
+      steel_temperature:
+        value: 828.1725432894938
+        unit: degC
+        rel_tol: 0.01
+- id: G-8403-V3
+  title: A_m/V = 100 m⁻¹, 15 min, against a fine RK2 integration
+  kind: cross_check
+  source: Slower heating of a heavier section.
+  inputs:
+    curve: standard
+    section_factor: 100 1/m
+    duration: 15 min
+  expect:
+    no_warnings: true
+    results:
+      gas_temperature:
+        value: 738.561
+        unit: degC
+        rel_tol: 1.0e-05
+      max_steel_temperature:
+        value: 564.552
+        unit: degC
+        rel_tol: 1.0e-05
+      effective_section_factor:
+        value: 100.0
+        unit: 1/m
+        rel_tol: 1.0e-05
+      steel_temperature:
+        value: 564.5162054030112
+        unit: degC
+        rel_tol: 0.01
+- id: G-8403-V4
+  title: Time to reach 550 °C, A_m/V = 150 m⁻¹, k_sh = 0.7
+  kind: cross_check
+  source: k_sh·A_m/V = 105 m⁻¹; the fine RK2 integration with 105 m⁻¹ reaches 550 °C at the same time within 2%.
+  inputs:
+    curve: standard
+    section_factor: 150 1/m
+    shadow_factor: 0.7
+    duration: 60 min
+    critical_temperature: 550 degC
+  expect:
+    no_warnings: true
+    results:
+      steel_temperature:
+        value: 938.383
+        unit: degC
+        rel_tol: 1.0e-05
+      gas_temperature:
+        value: 945.34
+        unit: degC
+        rel_tol: 1.0e-05
+      max_steel_temperature:
+        value: 938.383
+        unit: degC
+        rel_tol: 1.0e-05
+      effective_section_factor:
+        value: 105.0
+        unit: 1/m
+        rel_tol: 1.0e-09
+      time_to_critical:
+        value: 14.1
+        unit: min
+        rel_tol: 0.02
+- id: G-8403-B1
+  title: 'Boundary: A_m/V below 10 m⁻¹ is raised to 10'
+  kind: boundary
+  source: 4.2.5.1 (5).
+  inputs:
+    curve: standard
+    section_factor: 5 1/m
+    duration: 15 min
+  expect:
+    warnings:
+    - section_factor_floor
+    results:
+      steel_temperature:
+        value: 113.19
+        unit: degC
+        rel_tol: 1.0e-05
+      gas_temperature:
+        value: 738.561
+        unit: degC
+        rel_tol: 1.0e-05
+      max_steel_temperature:
+        value: 113.19
+        unit: degC
+        rel_tol: 1.0e-05
+      effective_section_factor:
+        value: 10.0
+        unit: 1/m
+        rel_tol: 1.0e-12
+- id: G-8403-B2
+  title: 'Boundary: critical temperature not reached'
+  kind: boundary
+  source: A heavy section does not reach 700 °C in 10 min.
+  inputs:
+    curve: standard
+    section_factor: 50 1/m
+    duration: 10 min
+    critical_temperature: 700 degC
+  expect:
+    warnings:
+    - critical_not_reached
+    results:
+      steel_temperature:
+        value: 240.721
+        unit: degC
+        rel_tol: 1.0e-05
+      gas_temperature:
+        value: 678.427
+        unit: degC
+        rel_tol: 1.0e-05
+      max_steel_temperature:
+        value: 240.721
+        unit: degC
+        rel_tol: 1.0e-05
+      effective_section_factor:
+        value: 50.0
+        unit: 1/m
+        rel_tol: 1.0e-05
+- id: G-8403-R1
+  title: 'Reject: time step above 5 s'
+  kind: reject
+  source: '4.2.5.1 (4): Δt ≤ 5 s.'
+  inputs:
+    curve: standard
+    section_factor: 200 1/m
+    duration: 30 min
+    time_step: 10 s
+  expect_error: out_of_scope
+- id: G-8403-R2
+  title: 'Reject: parametric curve not offered'
+  kind: reject
+  source: Only nominal curves.
+  inputs:
+    curve: parametric
+    section_factor: 200 1/m
+    duration: 30 min
+  expect_error: invalid_value

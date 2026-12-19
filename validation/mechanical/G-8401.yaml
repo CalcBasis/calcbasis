@@ -1,0 +1,236 @@
+calculation: mechanical/G-8401
+cases:
+- id: G-8401-V1
+  title: Standard curve at 30 min
+  kind: hand_calculation
+  source: θ_g = 20 + 345·log10(8·30 + 1) = 20 + 345·2.3820 = 841.8 °C; α_c = 25 W/m²K.
+  inputs:
+    curve: standard
+    time: 30 min
+  expect:
+    no_warnings: true
+    results:
+      convection_coefficient:
+        value: 25.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+      gas_temperature:
+        value: 841.7958796883296
+        unit: degC
+        rel_tol: 1.0e-09
+- id: G-8401-V2
+  title: Standard curve at 60 min
+  kind: hand_calculation
+  source: θ_g = 20 + 345·log10(481) = 945.3 °C.
+  inputs:
+    curve: standard
+    time: 60 min
+  expect:
+    no_warnings: true
+    results:
+      convection_coefficient:
+        value: 25.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+      gas_temperature:
+        value: 945.340051348972
+        unit: degC
+        rel_tol: 1.0e-09
+- id: G-8401-V3
+  title: External curve at 30 min
+  kind: hand_calculation
+  source: θ_g = 660(1 − 0.687e^(−9.6) − 0.313e^(−114)) + 20 = 660(1 − 0.0000466) + 20 = 680.0 °C.
+  inputs:
+    curve: external
+    time: 30 min
+  expect:
+    no_warnings: true
+    results:
+      convection_coefficient:
+        value: 25.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+      gas_temperature:
+        value: 679.9692904363003
+        unit: degC
+        rel_tol: 1.0e-09
+- id: G-8401-V4
+  title: Hydrocarbon curve at 30 min with the member at 500 °C
+  kind: hand_calculation
+  source: θ_g = 1080(1 − 0.325e^(−5.01)) + 20 = 1097.7 °C; h_net,c = 50·597.7 = 29,883 W/m²; h_net,r = 0.7·5.67e-8·(1370.7⁴
+    − 773⁴) = 125,916 W/m²; h_net = 155,799 W/m².
+  inputs:
+    curve: hydrocarbon
+    time: 30 min
+    surface_temperature: 500 degC
+  expect:
+    no_warnings: true
+    results:
+      gas_temperature:
+        value: 1097.66
+        unit: degC
+        rel_tol: 1.0e-05
+      convection_coefficient:
+        value: 50.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+      convective_flux:
+        value: 29882.9
+        unit: W/m**2
+        rel_tol: 1.0e-05
+      radiative_flux:
+        value: 125916.0
+        unit: W/m**2
+        rel_tol: 1.0e-05
+      net_heat_flux:
+        value: 155799.08018050296
+        unit: W/m**2
+        rel_tol: 1.0e-09
+- id: G-8401-V5
+  title: Parametric curve, ventilation controlled, heating at 30 min
+  kind: hand_calculation
+  source: Γ = (0.04/1500)²/(0.04/1160)² = 0.598; t_max = 0.2e-3·300/0.04 = 1.5 h > t_lim; t* = 0.5·0.598 = 0.299
+    h; θ_g = 20 + 1325(1 − 0.324e^(−0.0598) − 0.204e^(−0.508) − 0.472e^(−5.68)) = 775.9 °C.
+  inputs:
+    curve: parametric
+    opening_factor: 0.04 m**0.5
+    thermal_inertia: 1500 J/(m**2*s**0.5*K)
+    fire_load_density: 300 MJ/m**2
+    time: 30 min
+  expect:
+    warnings:
+    - ventilation_controlled
+    results:
+      convection_coefficient:
+        value: 35.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+      opening_gamma:
+        value: 0.598044
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_temperature_time:
+        value: 90.0
+        unit: min
+        rel_tol: 1.0e-05
+      max_temperature:
+        value: 927.386
+        unit: degC
+        rel_tol: 1.0e-05
+      gas_temperature:
+        value: 775.905628417117
+        unit: degC
+        rel_tol: 1.0e-09
+- id: G-8401-V6
+  title: Parametric curve, ventilation controlled, cooling at 120 min
+  kind: hand_calculation
+  source: 'θ_max = A.1 at t*_max = 1.5·0.598 = 0.897 h → 927.4 °C; 0.5 < t*_max < 2: θ_g = θ_max − 250(3 − 0.897)(2·0.598
+    − 0.897) = 770.2 °C.'
+  inputs:
+    curve: parametric
+    opening_factor: 0.04 m**0.5
+    thermal_inertia: 1500 J/(m**2*s**0.5*K)
+    fire_load_density: 300 MJ/m**2
+    time: 120 min
+  expect:
+    warnings:
+    - ventilation_controlled
+    - cooling_phase
+    results:
+      convection_coefficient:
+        value: 35.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+      opening_gamma:
+        value: 0.598044
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_temperature_time:
+        value: 90.0
+        unit: min
+        rel_tol: 1.0e-05
+      gas_temperature:
+        value: 770.1799069375206
+        unit: degC
+        rel_tol: 1.0e-09
+      max_temperature:
+        value: 927.3858565671503
+        unit: degC
+        rel_tol: 1.0e-09
+- id: G-8401-V7
+  title: Parametric curve, fuel controlled with the k factor
+  kind: hand_calculation
+  source: 'O = 0.1, q_t,d = 60, b = 800, fast (t_lim = 0.25 h); 0.2e-3·60/0.1 = 0.12 h < t_lim: fuel controlled.
+    O_lim = 0.1e-3·60/0.25 = 0.024; Γ_lim = (0.024/800)²/(0.04/1160)² = 0.757; k = 1 + 1.5·(−0.2)·0.310 = 0.907;
+    Γ_lim = 0.686; at 10 min t* = 0.1144 h; θ_g = 631.7 °C (θ_max = 704.3 °C at t_lim = 15 min).'
+  inputs:
+    curve: parametric
+    time: 10 min
+    opening_factor: 0.1 m**0.5
+    thermal_inertia: 800 J/(m**2*s**0.5*K)
+    fire_load_density: 60 MJ/m**2
+    fire_growth: fast
+  expect:
+    warnings:
+    - fuel_controlled
+    results:
+      convection_coefficient:
+        value: 35.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+      opening_gamma:
+        value: 13.1406
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_temperature_time:
+        value: 15.0
+        unit: min
+        rel_tol: 1.0e-05
+      max_temperature:
+        value: 704.284
+        unit: degC
+        rel_tol: 1.0e-05
+      gas_temperature:
+        value: 631.7419658268666
+        unit: degC
+        rel_tol: 1.0e-09
+- id: G-8401-B1
+  title: 'Boundary: time zero'
+  kind: boundary
+  source: At t = 0 every nominal curve starts at 20 °C.
+  inputs:
+    curve: standard
+    time: 0 min
+  expect:
+    no_warnings: true
+    results:
+      convection_coefficient:
+        value: 25.0
+        unit: W/(m**2*K)
+        rel_tol: 1.0e-05
+      gas_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-12
+- id: G-8401-R1
+  title: 'Reject: parametric curve without the fire load'
+  kind: reject
+  source: q_t,d missing.
+  inputs:
+    curve: parametric
+    opening_factor: 0.04 m**0.5
+    thermal_inertia: 1500 J/(m**2*s**0.5*K)
+    fire_load_density: null
+    time: 30 min
+  expect_error: missing_input
+- id: G-8401-R2
+  title: 'Reject: opening factor above 0.20'
+  kind: reject
+  source: Annex A limit 0.02 ≤ O ≤ 0.20.
+  inputs:
+    curve: parametric
+    opening_factor: 0.3 m**0.5
+    thermal_inertia: 1500 J/(m**2*s**0.5*K)
+    fire_load_density: 300 MJ/m**2
+    time: 30 min
+  expect_error: out_of_scope
