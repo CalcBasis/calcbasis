@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 726,
+    "available": 729,
     "hosted": 82,
     "planned": 0
   },
@@ -63845,7 +63845,7 @@
       "group": "steel-composite",
       "slug": "g-7501-gb-composite-effective-width",
       "guidance": "Use this first when you design a steel beam that works together with the concrete slab on top of it. Only a strip of the slab near the beam really helps, because the slab further away lags behind. The calculation gives the width of that strip. It depends on the span, on how far away the next beam is, and on whether the beam is at the edge of the floor.",
-      "updated": "2026-12-19T05:08:05+00:00",
+      "updated": "2026-12-19T05:21:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -63862,6 +63862,1088 @@
         }
       ],
       "featured_case": "G-7501-V1"
+    },
+    {
+      "id": "mechanical/G-7502",
+      "name": "Composite beam plastic sagging moment capacity, full shear connection (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Plastic sagging moment capacity of a steel I-beam acting with a concrete flange per GB 50017 clause 14.2.1, with the plastic neutral axis in the slab, in the top flange or in the web, for full shear connection.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "top_flange_width",
+          "description": "Width of the top flange of the steel beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{1}"
+        },
+        {
+          "name": "top_flange_thickness",
+          "description": "Thickness of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "web_depth",
+          "description": "Clear depth of the web between the flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "bottom_flange_width",
+          "description": "Width of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{2}"
+        },
+        {
+          "name": "bottom_flange_thickness",
+          "description": "Thickness of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "steel_strength",
+          "description": "Design strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective width of the concrete flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{e}"
+        },
+        {
+          "name": "slab_thickness",
+          "description": "Thickness of the concrete flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{c1}"
+        },
+        {
+          "name": "haunch_depth",
+          "description": "Depth of the haunch or sheeting ribs between the slab and the steel beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_c2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "A flat slab bears directly on the top flange.",
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{c2}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Design compressive strength of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "moment",
+          "description": "Design sagging moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "moment_capacity",
+          "description": "Plastic sagging moment capacity.",
+          "unit": "kN*m",
+          "symbol": "M_u",
+          "symbol_latex": "M_{u}"
+        },
+        {
+          "name": "utilisation",
+          "description": "M divided by the capacity.",
+          "unit": "1",
+          "symbol": "M/M_u",
+          "symbol_latex": "M/M_u"
+        },
+        {
+          "name": "neutral_axis_depth",
+          "description": "Depth of the plastic neutral axis below the top of the slab.",
+          "unit": "mm",
+          "symbol": "y_p",
+          "symbol_latex": "y_{p}"
+        },
+        {
+          "name": "compression_depth",
+          "description": "Depth of the slab in compression.",
+          "unit": "mm",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "steel_compression_area",
+          "description": "Area of the steel beam in compression.",
+          "unit": "mm**2",
+          "symbol": "A_c",
+          "symbol_latex": "A_{c}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "lever_arm_1",
+          "description": "y, or y_1 when the neutral axis is in the steel.",
+          "unit": "mm",
+          "symbol": "y_1",
+          "symbol_latex": "y_{1}"
+        },
+        {
+          "name": "lever_arm_2",
+          "description": "y_2, when the neutral axis is in the steel.",
+          "unit": "mm",
+          "symbol": "y_2",
+          "symbol_latex": "y_{2}"
+        },
+        {
+          "name": "steel_area",
+          "description": "Area of the steel beam.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A·f ≤ b_e·h_c1·f_c: x = A·f/(b_e·f_c), M ≤ b_e·x·f_c·y",
+          "latex": "A f \\le b_e h_{c1} f_c: \\quad x = \\frac{A f}{b_e f_c}, \\quad M \\le b_e x f_c\\, y"
+        },
+        {
+          "text": "A·f > b_e·h_c1·f_c: A_c = 0.5·(A − b_e·h_c1·f_c/f)",
+          "latex": "A f > b_e h_{c1} f_c: \\quad A_c = 0.5 \\left(A - \\frac{b_e h_{c1} f_c}{f}\\right)"
+        },
+        {
+          "text": "M ≤ b_e·h_c1·f_c·y_1 + A_c·f·y_2",
+          "latex": "M \\le b_e h_{c1} f_c\\, y_1 + A_c f\\, y_2"
+        }
+      ],
+      "assumptions": [
+        "Steel I-section of three plates; fillets are ignored.",
+        "The steel beam and the slab reach their design strengths over their whole stressed areas."
+      ],
+      "limitations": [
+        "The plates of the steel beam must meet the width-to-thickness limits for plastic design (clause 14.1.6 and chapter 10); they are not checked here.",
+        "Full shear connection. Partial connection is G-7503 and hogging moment is G-7504.",
+        "Vertical shear and its interaction with moment are separate checks (clause 14.2.3, 14.2.4)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "14.2.1 item 1, expressions (14.2.1-1) to (14.2.1-4)",
+          "note": "Sagging moment with full shear connection. Plastic neutral axis in the slab, A·f ≤ b_e·h_c1·f_c: x = A·f/(b_e·f_c) and M ≤ b_e·x·f_c·y, y being the distance between the resultant of the steel stresses and that of the concrete compression. Neutral axis in the steel beam, A·f > b_e·h_c1·f_c: A_c = 0.5·(A − b_e·h_c1·f_c/f) and M ≤ b_e·h_c1·f_c·y_1 + A_c·f·y_2, with y_1 from the centroid of the steel in tension to the centroid of the slab in compression and y_2 from the centroid of the steel in tension to that of the steel in compression. Concrete in tension and the haunch are neglected. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        },
+        {
+          "title": "Section geometry of a three-plate I-section",
+          "license_status": "public_domain",
+          "publisher": "CalcBasis",
+          "note": "The areas and centroids of the parts of the steel beam above and below a cut are worked out here from the plate dimensions; they are plain geometry, not taken from the standard."
+        }
+      ],
+      "related": [
+        "mechanical/G-7501",
+        "mechanical/G-7503",
+        "mechanical/G-7504",
+        "mechanical/G-7506"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7502.yaml"
+      },
+      "name_zh": "国标组合梁正弯矩塑性受弯承载力（完全抗剪连接）",
+      "keywords": [
+        "GB 50017 composite beam moment capacity",
+        "composite beam plastic neutral axis slab flange web",
+        "steel concrete composite sagging bending resistance",
+        "full shear connection plastic moment",
+        "组合梁 正弯矩 受弯承载力",
+        "完全抗剪连接组合梁",
+        "塑性中和轴 混凝土翼板",
+        "钢-混凝土组合梁 抗弯"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7502-gb-composite-sagging-moment",
+      "guidance": "Use this for the bending strength at midspan of a steel beam that is fully tied to the concrete slab above it. At failure the slab is crushed in compression and the steel beam yields in tension. If the slab is strong enough, the whole steel beam is in tension. If not, the top part of the steel beam goes into compression too. The calculation finds which case applies and gives the moment the section can carry.",
+      "updated": "2026-12-19T05:24:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 346,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/346"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7502-V1"
+    },
+    {
+      "id": "mechanical/G-7503",
+      "name": "Composite beam sagging moment capacity with partial shear connection (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Sagging moment capacity of a steel I-beam with a concrete flange when the connectors carry only part of the longitudinal shear, per GB 50017 clause 14.2.2, with the degree of connection.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "top_flange_width",
+          "description": "Width of the top flange of the steel beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{1}"
+        },
+        {
+          "name": "top_flange_thickness",
+          "description": "Thickness of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "web_depth",
+          "description": "Clear depth of the web between the flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "bottom_flange_width",
+          "description": "Width of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{2}"
+        },
+        {
+          "name": "bottom_flange_thickness",
+          "description": "Thickness of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "steel_strength",
+          "description": "Design strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective width of the concrete flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{e}"
+        },
+        {
+          "name": "slab_thickness",
+          "description": "Thickness of the concrete flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{c1}"
+        },
+        {
+          "name": "haunch_depth",
+          "description": "Depth of the haunch or sheeting ribs between the slab and the steel beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_c2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "A flat slab bears directly on the top flange.",
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{c2}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Design compressive strength of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "connector_number",
+          "description": "Connectors between the section of largest moment and the nearest point of zero moment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_r"
+        },
+        {
+          "name": "connector_strength",
+          "description": "Design shear strength of one connector.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_v",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{v}"
+        },
+        {
+          "name": "moment",
+          "description": "Design sagging moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "moment_capacity",
+          "description": "Sagging moment capacity with partial connection.",
+          "unit": "kN*m",
+          "symbol": "M_u,r",
+          "symbol_latex": "M_{u,r}"
+        },
+        {
+          "name": "utilisation",
+          "description": "M divided by the capacity.",
+          "unit": "1",
+          "symbol": "M/M_u,r",
+          "symbol_latex": "M/M_{u,r}"
+        },
+        {
+          "name": "connection_degree",
+          "description": "n_r·N_v divided by the force for full connection.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        },
+        {
+          "name": "compression_depth",
+          "description": "Depth of the slab in compression.",
+          "unit": "mm",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "steel_compression_area",
+          "description": "Area of the steel beam in compression.",
+          "unit": "mm**2",
+          "symbol": "A_c",
+          "symbol_latex": "A_{c}"
+        },
+        {
+          "name": "neutral_axis_depth",
+          "description": "Depth of the neutral axis of the steel beam below the slab top.",
+          "unit": "mm",
+          "symbol": "y_p",
+          "symbol_latex": "y_{p}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "connector_force",
+          "description": "n_r·N_v.",
+          "unit": "kN",
+          "symbol": "n_r·N_v",
+          "symbol_latex": "n_r N_v"
+        },
+        {
+          "name": "full_force",
+          "description": "min(A·f, b_e·h_c1·f_c).",
+          "unit": "kN",
+          "symbol": "V_s",
+          "symbol_latex": "V_s"
+        },
+        {
+          "name": "lever_arm_1",
+          "description": "y_1.",
+          "unit": "mm",
+          "symbol": "y_1",
+          "symbol_latex": "y_{1}"
+        },
+        {
+          "name": "lever_arm_2",
+          "description": "y_2.",
+          "unit": "mm",
+          "symbol": "y_2",
+          "symbol_latex": "y_{2}"
+        },
+        {
+          "name": "steel_area",
+          "description": "Area of the steel beam.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "x = n_r·N_v/(b_e·f_c)",
+          "latex": "x = \\frac{n_r N_v}{b_e f_c}"
+        },
+        {
+          "text": "A_c = (A·f − n_r·N_v)/(2f)",
+          "latex": "A_c = \\frac{A f - n_r N_v}{2 f}"
+        },
+        {
+          "text": "M_u,r = n_r·N_v·y_1 + 0.5·(A·f − n_r·N_v)·y_2",
+          "latex": "M_{u,r} = n_r N_v\\, y_1 + 0.5\\, (A f - n_r N_v)\\, y_2"
+        }
+      ],
+      "assumptions": [
+        "Flexible connectors that can redistribute the shear (headed studs or channels).",
+        "Steel I-section of three plates; fillets are ignored."
+      ],
+      "limitations": [
+        "The plates of the steel beam must meet the width-to-thickness limits for plastic design; they are not checked here.",
+        "Below 50 % connection the standard does not count on composite action.",
+        "Deflection with partial connection is larger; see clause 14.4."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "14.2.2, expressions (14.2.2-1) to (14.2.2-3); 14.3.4",
+          "note": "Sagging moment with partial shear connection: x = n_r·N_v/(b_e·f_c), A_c = (A·f − n_r·N_v)/(2f), M_u,r = n_r·N_v·y_1 + 0.5·(A·f − n_r·N_v)·y_2. n_r is the number of connectors between the section of largest sagging moment and the nearest point of zero moment, N_v the design shear strength of one connector; y_1 runs from the centroid of the steel in tension to the centroid of the slab in compression, y_2 from the centroid of the steel in tension to that of the steel in compression. The connectors provided are not fewer than 50 % of those for full connection. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        },
+        {
+          "title": "Section geometry of a three-plate I-section",
+          "license_status": "public_domain",
+          "publisher": "CalcBasis",
+          "note": "The areas and centroids of the parts of the steel beam above and below a cut are worked out here from the plate dimensions; they are plain geometry, not taken from the standard."
+        }
+      ],
+      "related": [
+        "mechanical/G-7502",
+        "mechanical/G-7506",
+        "mechanical/G-7507"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7503.yaml"
+      },
+      "name_zh": "国标部分抗剪连接组合梁正弯矩受弯承载力",
+      "keywords": [
+        "GB 50017 partial shear connection moment capacity",
+        "composite beam partial interaction bending resistance",
+        "reduced number of studs composite beam strength",
+        "degree of shear connection moment",
+        "部分抗剪连接组合梁",
+        "部分抗剪连接 受弯承载力",
+        "组合梁 连接件不足 抗弯",
+        "抗剪连接程度"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7503-gb-composite-partial-connection",
+      "guidance": "Use this when a composite beam has fewer connectors than full connection needs. The slab can then take only as much force as the connectors can pass to it, so the beam is weaker than with full connection but still stronger than the steel beam alone. The calculation gives the reduced moment capacity and how complete the connection is.",
+      "updated": "2026-12-19T05:24:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 346,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/346"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7503-V1"
+    },
+    {
+      "id": "mechanical/G-7504",
+      "name": "Composite beam hogging moment capacity (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Plastic hogging moment capacity of a steel I-beam with the longitudinal slab reinforcement in tension per GB 50017 clause 14.2.1, with the reduced bar force of partial shear connection (clause 14.2.2).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "top_flange_width",
+          "description": "Width of the top flange of the steel beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{1}"
+        },
+        {
+          "name": "top_flange_thickness",
+          "description": "Thickness of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "web_depth",
+          "description": "Clear depth of the web between the flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "bottom_flange_width",
+          "description": "Width of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{2}"
+        },
+        {
+          "name": "bottom_flange_thickness",
+          "description": "Thickness of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "steel_strength",
+          "description": "Design strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "rebar_area",
+          "description": "Longitudinal slab reinforcement within the effective width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_st",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{st}}"
+        },
+        {
+          "name": "rebar_strength",
+          "description": "Design tensile strength of the reinforcement.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_st",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{st}}"
+        },
+        {
+          "name": "rebar_height",
+          "description": "Height of the centroid of the reinforcement above the top of the steel beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_st",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{\\mathrm{st}}"
+        },
+        {
+          "name": "connector_number",
+          "description": "Partial connection: connectors between the section of largest hogging moment and the nearest point of zero moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_r"
+        },
+        {
+          "name": "connector_strength",
+          "description": "Partial connection: design shear strength of one connector in the hogging region.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_v",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{v}"
+        },
+        {
+          "name": "moment",
+          "description": "Design hogging moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M'",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M'"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "moment_capacity",
+          "description": "Hogging moment capacity.",
+          "unit": "kN*m",
+          "symbol": "M'_u",
+          "symbol_latex": "M'_u"
+        },
+        {
+          "name": "utilisation",
+          "description": "M' divided by the capacity.",
+          "unit": "1",
+          "symbol": "M'/M'_u",
+          "symbol_latex": "M'/M'_u"
+        },
+        {
+          "name": "steel_plastic_moment",
+          "description": "Plastic moment of the steel beam alone.",
+          "unit": "kN*m",
+          "symbol": "M_s",
+          "symbol_latex": "M_s"
+        },
+        {
+          "name": "neutral_axis_height",
+          "description": "Height of the composite plastic neutral axis above the beam soffit.",
+          "unit": "mm",
+          "symbol": "h_p",
+          "symbol_latex": "h_{p}"
+        },
+        {
+          "name": "steel_compression_area",
+          "description": "Area of the steel beam in compression.",
+          "unit": "mm**2",
+          "symbol": "A_c",
+          "symbol_latex": "A_{c}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "bar_force",
+          "description": "Force counted in the reinforcement.",
+          "unit": "kN",
+          "symbol": "F_st",
+          "symbol_latex": "F_{\\mathrm{st}}"
+        },
+        {
+          "name": "connector_force",
+          "description": "n_r·N_v.",
+          "unit": "kN",
+          "symbol": "n_r·N_v",
+          "symbol_latex": "n_r N_v"
+        },
+        {
+          "name": "bar_lever",
+          "description": "y_3.",
+          "unit": "mm",
+          "symbol": "y_3",
+          "symbol_latex": "y_{3}"
+        },
+        {
+          "name": "axis_shift",
+          "description": "y_4, the distance between the two neutral axes.",
+          "unit": "mm",
+          "symbol": "y_4",
+          "symbol_latex": "y_{4}"
+        },
+        {
+          "name": "simplified_capacity",
+          "description": "Neutral axis in the flange: value of (14.2.1-5) with y_4 taken to the top of the web.",
+          "unit": "kN*m",
+          "symbol": "M'_s",
+          "symbol_latex": "M'_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M' ≤ M_s + A_st·f_st·(y_3 + y_4/2)",
+          "latex": "M' \\le M_s + A_{st} f_{st} \\left(y_3 + \\frac{y_4}{2}\\right)"
+        },
+        {
+          "text": "M_s = (S_1 + S_2)·f",
+          "latex": "M_s = (S_1 + S_2)\\, f"
+        },
+        {
+          "text": "f_st·A_st + f·(A − A_c) = f·A_c",
+          "latex": "f_{st} A_{st} + f (A - A_c) = f A_c"
+        },
+        {
+          "text": "y_4 = A_st·f_st/(2·t_w·f) with the composite axis in the web",
+          "latex": "y_4 = \\frac{A_{st} f_{st}}{2\\, t_w f}"
+        },
+        {
+          "text": "partial connection: A_st·f_st replaced by min(n_r·N_v, A_st·f_st)",
+          "latex": "\\text{partial connection:} \\quad A_{st} f_{st} \\rightarrow \\min(n_r N_v,\\; A_{st} f_{st})"
+        }
+      ],
+      "assumptions": [
+        "Steel I-section of three plates; fillets are ignored. Concrete in tension is neglected.",
+        "The equal-area axis of the steel beam lies in its web.",
+        "With the composite neutral axis in the web the stress blocks give exactly expression (14.2.1-5). With it in the top flange the stress block value is reported; it is lower than the expression with the simplified y_4."
+      ],
+      "limitations": [
+        "The plates of the steel beam must meet the width-to-thickness limits for plastic design, and the compression flange near the support must be restrained; neither is checked here.",
+        "Vertical shear and its interaction with moment are separate checks (clause 14.2.3, 14.2.4)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "14.2.1 item 2, expressions (14.2.1-5) to (14.2.1-7); 14.2.2",
+          "note": "Hogging moment: M' ≤ M_s + A_st·f_st·(y_3 + y_4/2) with M_s = (S_1 + S_2)·f the plastic moment of the steel beam, S_1 and S_2 the first moments of the parts above and below its equal-area axis. The steel area in compression follows from f_st·A_st + f·(A − A_c) = f·A_c, and the boundary between tension and compression in the steel is the plastic neutral axis of the composite section. y_3 is the distance from the centroid of the bars to that axis; y_4 the distance between that axis and the equal-area axis of the steel beam: A_st·f_st/(2·t_w·f) when the composite axis is in the web, and the distance from the equal-area axis to the top of the web when it is in the flange. With partial connection A_st·f_st is replaced by the smaller of n_r·N_v and A_st·f_st. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        },
+        {
+          "title": "Section geometry of a three-plate I-section",
+          "license_status": "public_domain",
+          "publisher": "CalcBasis",
+          "note": "The areas and centroids of the parts of the steel beam above and below a cut are worked out here from the plate dimensions; they are plain geometry, not taken from the standard."
+        },
+        {
+          "title": "Plastic stress block equilibrium of the hogging section",
+          "license_status": "public_domain",
+          "publisher": "CalcBasis",
+          "note": "The capacity is evaluated as the couple of the rectangular stress blocks of the standard's own model (bars and steel above the neutral axis in tension, steel below in compression). This is statics worked out here. It equals expression (14.2.1-5) when the composite neutral axis is in the web and is lower when that axis is in the top flange."
+        }
+      ],
+      "related": [
+        "mechanical/G-7502",
+        "mechanical/G-7503",
+        "mechanical/G-7501"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7504.yaml"
+      },
+      "name_zh": "国标组合梁负弯矩区受弯承载力",
+      "keywords": [
+        "GB 50017 composite beam hogging moment capacity",
+        "negative moment composite section reinforcement",
+        "continuous composite beam support moment resistance",
+        "plastic neutral axis steel web hogging",
+        "组合梁 负弯矩 受弯承载力",
+        "负弯矩区 纵向钢筋 组合梁",
+        "连续组合梁 支座截面",
+        "钢梁塑性中和轴"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7504-gb-composite-hogging-moment",
+      "guidance": "Use this over the supports of a continuous composite beam, where the slab is in tension. Cracked concrete carries nothing, so only the reinforcing bars in the slab help the steel beam. The bars pull the neutral axis up from the middle of the steel beam and add to its plastic moment.",
+      "updated": "2026-12-19T05:24:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 346,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/346"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7504-V1"
     },
     {
       "id": "mechanical/G-7506",
@@ -64147,7 +65229,7 @@
       "group": "steel-composite",
       "slug": "g-7506-gb-shear-connector-number",
       "guidance": "Use this to find how many studs or other connectors a composite beam needs. Between the point of largest moment and a support, the connectors must pass the whole force of the slab into the steel beam. That force is the smaller of what the steel beam and the concrete slab can each carry. Dividing it by the strength of one connector gives the number, and at least half of that number is always needed.",
-      "updated": "2026-12-19T05:08:05+00:00",
+      "updated": "2026-12-19T05:21:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -64498,7 +65580,7 @@
       "group": "steel-composite",
       "slug": "g-7507-gb-shear-connector-strength",
       "guidance": "Use this for the strength of one shear connector, the part welded on top of the steel beam that stops the concrete slab from sliding along it. A headed stud can fail by crushing the concrete around it or by shearing off, and the lower of the two governs. When the slab is cast on profiled steel sheeting the studs sit in narrow ribs of concrete and carry less.",
-      "updated": "2026-12-19T05:08:05+00:00",
+      "updated": "2026-12-19T05:21:00+00:00",
       "changes": [
         {
           "version": "1.0.0",

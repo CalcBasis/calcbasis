@@ -1,0 +1,346 @@
+calculation: mechanical/G-7504
+cases:
+- id: G-7504-V1
+  title: H 400 x 200 x 8 x 12, Q235, 800 mm² of HRB400 bars 80 mm above the beam
+  kind: hand_calculation
+  source: M_s = (2400 x 194 x 2 + 2 x 8 x 188²/2) x 215 = 261.0 kN·m. Bar force 288 kN. y_4 = 288,000/(2 x 8 x 215)
+    = 83.72 mm; y_3 = 200 − 83.72 + 80 = 196.28 mm. M' = 261.0 + 288 x (0.19628 + 0.04186) = 329.6 kN·m.
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    rebar_area: 800 mm**2
+    rebar_strength: 360 MPa
+    rebar_height: 80 mm
+  expect:
+    no_warnings: true
+    results:
+      steel_compression_area:
+        value: 4573.77
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_plastic_moment:
+        value: 260.9997
+        unit: kN*m
+        rel_tol: 1.0e-06
+      bar_force:
+        value: 288
+        unit: kN
+        rel_tol: 1.0e-12
+      axis_shift:
+        value: 83.72093
+        unit: mm
+        rel_tol: 1.0e-06
+      bar_lever:
+        value: 196.2791
+        unit: mm
+        rel_tol: 1.0e-06
+      neutral_axis_height:
+        value: 283.7209
+        unit: mm
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 329.5839
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: G-7504-V2
+  title: H 600 x 300 x 12 x 20, f = 295 MPa, 1600 mm² of bars 70 mm above the beam
+  kind: hand_calculation
+  source: M_s = 1304.1 kN·m. Bar force 576 kN; y_4 = 576,000/(2 x 12 x 295) = 81.36 mm; y_3 = 300 − 81.36 + 70 =
+    288.64 mm. M' = 1304.1 + 576 x (0.28864 + 0.04068) = 1493.8 kN·m.
+  inputs:
+    top_flange_width: 300 mm
+    top_flange_thickness: 20 mm
+    web_depth: 560 mm
+    web_thickness: 12 mm
+    bottom_flange_width: 300 mm
+    bottom_flange_thickness: 20 mm
+    steel_strength: 295 MPa
+    rebar_area: 1600 mm**2
+    rebar_strength: 360 MPa
+    rebar_height: 70 mm
+  expect:
+    no_warnings: true
+    results:
+      neutral_axis_height:
+        value: 381.356
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 10336.3
+        unit: mm**2
+        rel_tol: 1.0e-05
+      bar_force:
+        value: 576.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bar_lever:
+        value: 288.644
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_plastic_moment:
+        value: 1304.136
+        unit: kN*m
+        rel_tol: 1.0e-06
+      axis_shift:
+        value: 81.35593
+        unit: mm
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 1493.825
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: G-7504-V3
+  title: Unequal flanges 150 x 10 and 250 x 16, 600 mm² of bars 100 mm above the beam
+  kind: hand_calculation
+  source: Equal-area axis 49.75 mm above the soffit. Bar force 216 kN; y_4 = 216,000/(2 x 8 x 215) = 62.79 mm. Stress
+    block integration gives 345.0 kN·m.
+  inputs:
+    top_flange_width: 150 mm
+    top_flange_thickness: 10 mm
+    web_depth: 380 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 250 mm
+    bottom_flange_thickness: 16 mm
+    steel_strength: 215 MPa
+    rebar_area: 600 mm**2
+    rebar_strength: 360 MPa
+    rebar_height: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      steel_plastic_moment:
+        value: 253.267
+        unit: kN*m
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 4772.33
+        unit: mm**2
+        rel_tol: 1.0e-05
+      bar_force:
+        value: 216.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bar_lever:
+        value: 393.459
+        unit: mm
+        rel_tol: 1.0e-05
+      axis_shift:
+        value: 62.7907
+        unit: mm
+        rel_tol: 1.0e-05
+      neutral_axis_height:
+        value: 112.5407
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 345.0359
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7504-V4
+  title: 'Partial connection: three connectors of 71.449 kN'
+  kind: hand_calculation
+  source: n_r·N_v = 214.3 kN, less than the 288 kN of the bars. y_4 = 62.31 mm. M' = 261.0 + 214.35 x (0.21769 +
+    0.03116) = 314.3 kN·m.
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    rebar_area: 800 mm**2
+    rebar_strength: 360 MPa
+    rebar_height: 80 mm
+    connector_number: 3
+    connector_strength: 71.4492 kN
+  expect:
+    no_warnings: true
+    results:
+      steel_plastic_moment:
+        value: 261.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      neutral_axis_height:
+        value: 262.31
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 4402.48
+        unit: mm**2
+        rel_tol: 1.0e-05
+      connector_force:
+        value: 214.348
+        unit: kN
+        rel_tol: 1.0e-05
+      bar_lever:
+        value: 217.69
+        unit: mm
+        rel_tol: 1.0e-05
+      axis_shift:
+        value: 62.3103
+        unit: mm
+        rel_tol: 1.0e-05
+      bar_force:
+        value: 214.3476
+        unit: kN
+        rel_tol: 1.0e-09
+      moment_capacity:
+        value: 314.339
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7504-V5
+  title: Beam of V1 under 350 kN·m
+  kind: hand_calculation
+  source: '350/329.6 = 1.062: fails.'
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    rebar_area: 800 mm**2
+    rebar_strength: 360 MPa
+    rebar_height: 80 mm
+    moment: 350 kN*m
+  expect:
+    warnings:
+    - check_fails
+    results:
+      moment_capacity:
+        value: 329.584
+        unit: kN*m
+        rel_tol: 1.0e-05
+      steel_plastic_moment:
+        value: 261.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      neutral_axis_height:
+        value: 283.721
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 4573.77
+        unit: mm**2
+        rel_tol: 1.0e-05
+      bar_force:
+        value: 288.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bar_lever:
+        value: 196.279
+        unit: mm
+        rel_tol: 1.0e-05
+      axis_shift:
+        value: 83.7209
+        unit: mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.061945
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7504-B1
+  title: 'Heavy reinforcement: neutral axis in the top flange'
+  kind: boundary
+  source: 3500 mm² of bars give 1260 kN. The composite axis is 395.1 mm above the soffit, inside the top flange.
+    Stress block integration gives 435.5 kN·m.
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    rebar_area: 3500 mm**2
+    rebar_strength: 360 MPa
+    rebar_height: 80 mm
+  expect:
+    warnings:
+    - neutral_axis_in_flange
+    results:
+      steel_plastic_moment:
+        value: 261.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 6834.23
+        unit: mm**2
+        rel_tol: 1.0e-05
+      bar_force:
+        value: 1260.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bar_lever:
+        value: 84.8688
+        unit: mm
+        rel_tol: 1.0e-05
+      axis_shift:
+        value: 195.131
+        unit: mm
+        rel_tol: 1.0e-05
+      simplified_capacity:
+        value: 486.374
+        unit: kN*m
+        rel_tol: 1.0e-05
+      neutral_axis_height:
+        value: 395.1312
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 435.5247
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7504-R1
+  title: Bar force above the strength of the steel beam
+  kind: reject
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    rebar_area: 5000 mm**2
+    rebar_strength: 360 MPa
+    rebar_height: 80 mm
+  expect_error: out_of_scope
+- id: G-7504-R2
+  title: Connector number without the connector strength
+  kind: reject
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    rebar_area: 800 mm**2
+    rebar_strength: 360 MPa
+    rebar_height: 80 mm
+    connector_number: 3
+  expect_error: invalid_value
+- id: G-7504-R3
+  title: Equal-area axis in the bottom flange
+  kind: reject
+  inputs:
+    top_flange_width: 100 mm
+    top_flange_thickness: 8 mm
+    web_depth: 200 mm
+    web_thickness: 6 mm
+    bottom_flange_width: 300 mm
+    bottom_flange_thickness: 30 mm
+    steel_strength: 215 MPa
+    rebar_area: 800 mm**2
+    rebar_strength: 360 MPa
+    rebar_height: 80 mm
+  expect_error: out_of_scope

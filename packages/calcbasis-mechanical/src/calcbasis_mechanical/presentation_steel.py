@@ -77,6 +77,15 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "M/M_u": r"M/M_u",
+    "M_u,r": r"M_{u,r}",
+    "M/M_u,r": r"M/M_{u,r}",
+    "n_r·N_v": r"n_r N_v",
+    "M'": r"M'",
+    "M'_u": r"M'_u",
+    "M'/M'_u": r"M'/M'_u",
+    "M'_s": r"M'_s",
+    "h_c2": r"h_{c2}",
     "A·f": r"A f",
     "V_s/N_v": r"V_s/N_v",
     "N_v0": r"N_{v0}",
@@ -3419,6 +3428,47 @@ STEEL = {
             r"\beta_v = 0.6\, \frac{b_w}{h_e} \cdot \frac{h_d - h_e}{h_e} \le 1 \quad \text{(ribs parallel, } b_w/h_e < 1.5\text{)}",
             r"\beta_v = \frac{0.85}{\sqrt{n_0}} \cdot \frac{b_w}{h_e} \cdot \frac{h_d - h_e}{h_e} \le 1 \quad \text{(ribs across)}",
             r"N_v = \beta_v\, k_r\, N_{v0}, \quad k_r = 0.9 \;\text{(hogging)}",
+        ],
+    },
+    "mechanical/G-7502": {
+        "group": "steel-composite",
+        "slug": "g-7502-gb-composite-sagging-moment",
+        "featured_case": "G-7502-V1",
+        "guidance": (
+            "Use this for the bending strength at midspan of a steel beam that is fully tied to the concrete slab above it. At failure the slab is crushed in compression and the steel beam yields in tension. If the slab is strong enough, the whole steel beam is in tension. If not, the top part of the steel beam goes into compression too. The calculation finds which case applies and gives the moment the section can carry."
+        ),
+        "formulas_latex": [
+            r"A f \le b_e h_{c1} f_c: \quad x = \frac{A f}{b_e f_c}, \quad M \le b_e x f_c\, y",
+            r"A f > b_e h_{c1} f_c: \quad A_c = 0.5 \left(A - \frac{b_e h_{c1} f_c}{f}\right)",
+            r"M \le b_e h_{c1} f_c\, y_1 + A_c f\, y_2",
+        ],
+    },
+    "mechanical/G-7503": {
+        "group": "steel-composite",
+        "slug": "g-7503-gb-composite-partial-connection",
+        "featured_case": "G-7503-V1",
+        "guidance": (
+            "Use this when a composite beam has fewer connectors than full connection needs. The slab can then take only as much force as the connectors can pass to it, so the beam is weaker than with full connection but still stronger than the steel beam alone. The calculation gives the reduced moment capacity and how complete the connection is."
+        ),
+        "formulas_latex": [
+            r"x = \frac{n_r N_v}{b_e f_c}",
+            r"A_c = \frac{A f - n_r N_v}{2 f}",
+            r"M_{u,r} = n_r N_v\, y_1 + 0.5\, (A f - n_r N_v)\, y_2",
+        ],
+    },
+    "mechanical/G-7504": {
+        "group": "steel-composite",
+        "slug": "g-7504-gb-composite-hogging-moment",
+        "featured_case": "G-7504-V1",
+        "guidance": (
+            "Use this over the supports of a continuous composite beam, where the slab is in tension. Cracked concrete carries nothing, so only the reinforcing bars in the slab help the steel beam. The bars pull the neutral axis up from the middle of the steel beam and add to its plastic moment."
+        ),
+        "formulas_latex": [
+            r"M' \le M_s + A_{st} f_{st} \left(y_3 + \frac{y_4}{2}\right)",
+            r"M_s = (S_1 + S_2)\, f",
+            r"f_{st} A_{st} + f (A - A_c) = f A_c",
+            r"y_4 = \frac{A_{st} f_{st}}{2\, t_w f}",
+            r"\text{partial connection:} \quad A_{st} f_{st} \rightarrow \min(n_r N_v,\; A_{st} f_{st})",
         ],
     },
 }
