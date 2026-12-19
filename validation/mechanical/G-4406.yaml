@@ -1,0 +1,194 @@
+calculation: mechanical/G-4406
+cases:
+- id: G-4406-V1
+  title: Splice of four compression members, N_Ed = 1200 kN each, bracing resistance 30 kN
+  kind: hand_calculation
+  source: α_m = √(0.5·(1 + 1/4)) = 0.791; local force α_m·N_Ed/100 = 9.49 kN per member; four members 37.9 kN >
+    30 kN.
+  inputs:
+    location: splice
+    axial_force: 1200 kN
+    members: '4'
+    bracing_resistance: 30 kN
+  expect:
+    warnings:
+    - resistance_exceeded
+    results:
+      member_factor:
+        value: 0.790569
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_used:
+        value: 1200.0
+        unit: kN
+        rel_tol: 1.0e-05
+      kink_angle:
+        value: 0.00395285
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_force:
+        value: 9.486832980505138
+        unit: kN
+        rel_tol: 1.0e-09
+      total_local_force:
+        value: 37.94733192202055
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 1.2649110640673518
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4406-V2
+  title: Plastic hinge in two beams, M_Ed = 400 kN·m, h = 500 mm
+  kind: hand_calculation
+  source: N_f,Ed = 400/0.5 = 800 kN; α_m = √0.75 = 0.866; Q_m = 1.5·0.866·800/100 = 10.39 kN per beam; flange connection
+    2.5 %·800 = 20 kN; restraint within h/2 = 250 mm.
+  inputs:
+    location: plastic_hinge
+    design_moment: 400 kN*m
+    depth: 500 mm
+    members: '2'
+  expect:
+    no_warnings: true
+    results:
+      member_factor:
+        value: 0.866025
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_used:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-05
+      local_force:
+        value: 10.392304845413264
+        unit: kN
+        rel_tol: 1.0e-09
+      total_local_force:
+        value: 20.784609690826528
+        unit: kN
+        rel_tol: 1.0e-09
+      flange_connection_force:
+        value: 20
+        unit: kN
+        rel_tol: 1.0e-12
+      restraint_distance:
+        value: 250
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-4406-V3
+  title: Splice in one beam, M_Ed = 300 kN·m, h = 600 mm
+  kind: hand_calculation
+  source: N_Ed = M_Ed/h = 500 kN (5.14); α_m = 1; local force 5 kN.
+  inputs:
+    location: splice
+    design_moment: 300 kN*m
+    depth: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      member_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_used:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-05
+      kink_angle:
+        value: 0.005
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_force:
+        value: 5
+        unit: kN
+        rel_tol: 1.0e-12
+      total_local_force:
+        value: 5
+        unit: kN
+        rel_tol: 1.0e-12
+- id: G-4406-V4
+  title: Plastic hinge, flange force given, N_f,Ed = 1000 kN, one member, bracing resistance 20 kN
+  kind: hand_calculation
+  source: Q_m = 1.5·1·1000/100 = 15 kN ≤ 20 kN; connection 25 kN.
+  inputs:
+    location: plastic_hinge
+    axial_force: 1000 kN
+    bracing_resistance: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      total_local_force:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-05
+      member_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_used:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      local_force:
+        value: 15
+        unit: kN
+        rel_tol: 1.0e-12
+      flange_connection_force:
+        value: 25
+        unit: kN
+        rel_tol: 1.0e-12
+      utilization:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-4406-B1
+  title: 'Many members: α_m tends to √0.5'
+  kind: boundary
+  source: 'm = 1000: α_m = √(0.5·1.001) = 0.70746; local force 7.0746 kN for N_Ed = 1000 kN.'
+  inputs:
+    location: splice
+    axial_force: 1000 kN
+    members: '1000'
+  expect:
+    no_warnings: true
+    results:
+      total_local_force:
+        value: 7074.6
+        unit: kN
+        rel_tol: 1.0e-05
+      member_factor:
+        value: 0.70746
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_used:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      kink_angle:
+        value: 0.0035373
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_force:
+        value: 7.074602462329596
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4406-R1
+  title: No force and no moment
+  kind: reject
+  inputs:
+    location: splice
+  expect_error: missing_input
+- id: G-4406-R2
+  title: Moment without depth
+  kind: reject
+  inputs:
+    location: plastic_hinge
+    design_moment: 400 kN*m
+  expect_error: missing_input
+- id: G-4406-R3
+  title: Unknown location
+  kind: reject
+  inputs:
+    location: column_base
+    axial_force: 100 kN
+  expect_error: invalid_value

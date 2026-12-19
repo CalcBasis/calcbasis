@@ -77,6 +77,14 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "A_v": r"A_v",
+    "A_w": r"A_w",
+    "h_w": r"h_w",
+    "n_w": r"n_w",
+    "V_pl,Rd": r"V_{pl,Rd}",
+    "N_f,Ed": r"N_{f,Ed}",
+    "α_m": r"\alpha_m",
+    "Q_m": r"Q_m",
     "λ̄_f": r"\bar{\lambda}_f",
     "λ̄_c0": r"\bar{\lambda}_{c0}",
     "i_f,z": r"i_{f,z}",
@@ -4318,6 +4326,35 @@ STEEL = {
             r"\lambda_1 = \pi\sqrt{E/f_y} = 93.9\varepsilon, \quad k_c = \frac{1}{1.33 - 0.33\psi}",
             r"M_{b,Rd} = k_{fl}\,\chi\,M_{c,Rd} \le M_{c,Rd}",
             r"i_{f,z} = \sqrt{\frac{I_{f,z}}{A_f + A_{w,c}/3}}",
+        ],
+    },
+    "mechanical/G-1215": {
+        "group": "steel-sections",
+        "slug": "g-1215-en-shear-area",
+        "featured_case": "G-1215-V1",
+        "guidance": (
+            "Use this to get the shear area A_v of a steel section for the plastic shear resistance to Eurocode 3. Pick the section type and load direction and give the area and the plate sizes from the section table. It returns A_v by clause 6.2.6(3), V_pl,Rd if f_y is given, and the web area AISC 360-16 uses for the same shape so the two codes can be compared."
+        ),
+        "formulas_latex": [
+            r"\text{rolled I, H: } A_v = A - 2bt_f + (t_w + 2r)t_f \ge \eta h_w t_w",
+            r"\text{rolled channel: } A_v = A - 2bt_f + (t_w + r)t_f",
+            r"\text{rolled T: } A - bt_f + (t_w + 2r)\frac{t_f}{2}; \quad \text{welded T: } t_w\left(h - \frac{t_f}{2}\right)",
+            r"\text{welded: } \eta\sum h_w t_w\ \text{(parallel to web)}, \quad A - \sum h_w t_w\ \text{(parallel to flanges)}",
+            r"\text{RHS: } \frac{Ah}{b + h},\ \frac{Ab}{b + h}; \quad \text{CHS: } \frac{2A}{\pi}",
+            r"V_{pl,Rd} = \frac{A_v f_y}{\sqrt{3}\,\gamma_{M0}}; \quad \text{AISC: } A_w = d t_w,\ 2ht,\ A_g/2",
+        ],
+    },
+    "mechanical/G-4406": {
+        "group": "steel-stability",
+        "slug": "g-4406-en-splice-hinge-bracing",
+        "featured_case": "G-4406-V1",
+        "guidance": (
+            "Use this to size the bracing at a point where compression members or beams are spliced, or where a plastic hinge forms, to Eurocode 3. Give the member force (or the beam moment and depth) and the number of members braced there. It returns the local force from each member and their total; for plastic hinges also the 2.5 % force for the flange connection and the h/2 limit for the restraint position. Add external loads on the bracing yourself."
+        ),
+        "formulas_latex": [
+            r"\alpha_m = \sqrt{0.5\left(1 + \frac{1}{m}\right)}, \quad N_{Ed} = \frac{M_{Ed}}{h}",
+            r"\text{splice: } 2\Phi N_{Ed} = \frac{\alpha_m N_{Ed}}{100}, \quad \Phi = \frac{\alpha_m}{200}",
+            r"\text{plastic hinge: } Q_m = 1.5\,\alpha_m \frac{N_{f,Ed}}{100}; \quad \text{connection} \ge 0.025\,N_{f,Ed}",
         ],
     },
 }
