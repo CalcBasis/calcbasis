@@ -1,0 +1,569 @@
+calculation: mechanical/G-4207
+cases:
+- id: G-4207-V1
+  title: Web 1000 x 8 in Q235, edge stresses +150 and −100 MPa
+  kind: hand_calculation
+  source: α_0 = 250/150 = 1.667. k_σ = 16/(0.3333 + √(0.1111 + 0.3111)) = 16.27. λ_n,p = 125/(28.1 x √16.27) = 1.103.
+    ρ = (1 − 0.19/1.103)/1.103 = 0.7506. h_c = 1000/1.667 = 600 mm; h_e = 450.4 mm, placed 0.4 h_e = 180.1 mm at
+    the compressed edge and 0.6 h_e = 270.2 mm next to the neutral axis.
+  inputs:
+    plate: web
+    web_depth: 1000 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    stress_max: 150 MPa
+    stress_min: -100 MPa
+  expect:
+    no_warnings: true
+    results:
+      compression_depth:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_gradient:
+        value: 1.6667
+        unit: '1'
+        rel_tol: 0.0001
+      buckling_factor:
+        value: 16.275
+        unit: '1'
+        rel_tol: 0.0001
+      plate_slenderness:
+        value: 1.1027
+        unit: '1'
+        rel_tol: 0.0001
+      effective_width_factor:
+        value: 0.7506
+        unit: '1'
+        rel_tol: 0.0002
+      effective_width:
+        value: 450.4
+        unit: mm
+        rel_tol: 0.0002
+      effective_width_1:
+        value: 180.1
+        unit: mm
+        rel_tol: 0.0005
+      effective_width_2:
+        value: 270.2
+        unit: mm
+        rel_tol: 0.0005
+- id: G-4207-V2
+  title: Same web wholly in compression, +150 and +50 MPa
+  kind: hand_calculation
+  source: α_0 = 0.667. k_σ = 16/(1.3333 + √(1.7778 + 0.0498)) = 5.959. λ_n,p = 125/(28.1 x 2.441) = 1.822. ρ = 0.4915.
+    h_e = 491.5 mm; h_e1 = 2 x 491.5/4.667 = 210.7 mm, h_e2 = 280.9 mm.
+  inputs:
+    plate: web
+    web_depth: 1000 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    stress_max: 150 MPa
+    stress_min: 50 MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_width_factor:
+        value: 0.491529
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_gradient:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 1.82235
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 5.9586
+        unit: '1'
+        rel_tol: 0.0001
+      effective_width:
+        value: 491.5
+        unit: mm
+        rel_tol: 0.0002
+      effective_width_1:
+        value: 210.7
+        unit: mm
+        rel_tol: 0.0005
+      effective_width_2:
+        value: 280.9
+        unit: mm
+        rel_tol: 0.0005
+- id: G-4207-V3
+  title: Case V1 with the member checks, N = 900 kN, M_x = 250 kN·m, e = 12 mm
+  kind: hand_calculation
+  source: 'M_x + N·e = 250 + 10.8 = 260.8 kN·m. Strength: (900,000/15,000 + 260.8e6/3.6e6)/215 = (60 + 72.4)/215
+    = 0.616. In plane: 0.3101 + 260.8e6/(3.6e6 x (1 − 0.8 x 900/12,000) x 215) = 0.3101 + 0.3585 = 0.669. Out of
+    plane: 0.3987 + 260.8e6/(0.85 x 3.6e6 x 215) = 0.3987 + 0.3964 = 0.795.'
+  inputs:
+    plate: web
+    web_depth: 1000 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    stress_max: 150 MPa
+    stress_min: -100 MPa
+    axial_force: 900 kN
+    moment_x: 250 kN*m
+    effective_area: 15000 mm**2
+    effective_modulus: 3.6e6 mm**3
+    centroid_shift: 12 mm
+    design_strength: 215 MPa
+    gamma_x: 1.0
+    stability_factor_x: 0.9
+    stability_factor_y: 0.7
+    beam_stability_factor: 0.85
+    beta_mx: 1.0
+    beta_tx: 1.0
+    euler_parameter_x: 12000 kN
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 450.374
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width_factor:
+        value: 0.750623
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width_1:
+        value: 180.149
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width_2:
+        value: 270.224
+        unit: mm
+        rel_tol: 1.0e-05
+      stress_gradient:
+        value: 1.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 16.2747
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 1.10267
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.616
+        unit: '1'
+        rel_tol: 0.0002
+      in_plane_utilization:
+        value: 0.6685
+        unit: '1'
+        rel_tol: 0.0002
+      out_of_plane_utilization:
+        value: 0.7951
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-4207-V4
+  title: Box section with the same checks
+  kind: hand_calculation
+  source: 'η = 0.7 and φ_b = 1.0: out of plane 0.3987 + 0.7 x 260.8e6/(3.6e6 x 215) = 0.3987 + 0.2359 = 0.635.'
+  inputs:
+    plate: web
+    web_depth: 1000 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    stress_max: 150 MPa
+    stress_min: -100 MPa
+    axial_force: 900 kN
+    moment_x: 250 kN*m
+    effective_area: 15000 mm**2
+    effective_modulus: 3.6e6 mm**3
+    centroid_shift: 12 mm
+    design_strength: 215 MPa
+    gamma_x: 1.0
+    stability_factor_x: 0.9
+    stability_factor_y: 0.7
+    beam_stability_factor: 1.0
+    beta_mx: 1.0
+    beta_tx: 1.0
+    euler_parameter_x: 12000 kN
+    section: closed
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 450.374
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width_factor:
+        value: 0.750623
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width_1:
+        value: 180.149
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width_2:
+        value: 270.224
+        unit: mm
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.616021
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_utilization:
+        value: 0.668536
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_gradient:
+        value: 1.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 16.2747
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 1.10267
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_utilization:
+        value: 0.6345
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-4207-V5
+  title: Box flange 600 x 8 in Q355
+  kind: hand_calculation
+  source: k_σ = 4.0, ε_k = 0.8136. λ_n,p = 75/(28.1 x 2 x 0.8136) = 1.640. ρ = 0.5390. Effective width 323.4 mm,
+    161.7 mm at each side.
+  inputs:
+    plate: box_flange
+    web_depth: 600 mm
+    web_thickness: 8 mm
+    yield_strength: 355 MPa
+    stress_max: 150 MPa
+    stress_min: 150 MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_width_factor:
+        value: 0.539047
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width_2:
+        value: 161.714
+        unit: mm
+        rel_tol: 1.0e-05
+      stress_gradient:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      buckling_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 1.6402
+        unit: '1'
+        rel_tol: 0.0001
+      effective_width:
+        value: 323.4
+        unit: mm
+        rel_tol: 0.0002
+      effective_width_1:
+        value: 161.7
+        unit: mm
+        rel_tol: 0.0002
+- id: G-4207-B1
+  title: Uniform compression
+  kind: boundary
+  source: 'α_0 = 0: k_σ = 4.0, ρ = 0.4112, and the 411.2 mm effective width is split equally, 205.6 mm at each edge.'
+  inputs:
+    plate: web
+    web_depth: 1000 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    stress_max: 150 MPa
+    stress_min: 150 MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_width_factor:
+        value: 0.411193
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width_2:
+        value: 205.597
+        unit: mm
+        rel_tol: 1.0e-05
+      stress_gradient:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      plate_slenderness:
+        value: 2.2242
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      effective_width:
+        value: 411.2
+        unit: mm
+        rel_tol: 0.0002
+      effective_width_1:
+        value: 205.6
+        unit: mm
+        rel_tol: 0.0002
+- id: G-4207-B2
+  title: Pure bending, α_0 = 2
+  kind: boundary
+  source: k_σ = 16/√0.448 = 23.90. h_c = 500 mm, ρ = 0.8696, h_e = 434.8 mm.
+  inputs:
+    plate: web
+    web_depth: 1000 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    stress_max: 150 MPa
+    stress_min: -150 MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_width_factor:
+        value: 0.869575
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width_1:
+        value: 173.915
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width_2:
+        value: 260.873
+        unit: mm
+        rel_tol: 1.0e-05
+      stress_gradient:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 0.909836
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 23.905
+        unit: '1'
+        rel_tol: 0.0001
+      compression_depth:
+        value: 500
+        unit: mm
+        rel_tol: 1.0e-09
+      effective_width:
+        value: 434.8
+        unit: mm
+        rel_tol: 0.0002
+- id: G-4207-B3
+  title: Stocky web 400 x 10
+  kind: boundary
+  source: 'λ_n,p = 40/56.2 = 0.712 ≤ 0.75: ρ = 1 and the whole web is effective.'
+  inputs:
+    plate: web
+    web_depth: 400 mm
+    web_thickness: 10 mm
+    yield_strength: 235 MPa
+    stress_max: 150 MPa
+    stress_min: 150 MPa
+  expect:
+    warnings:
+    - fully_effective
+    results:
+      effective_width_1:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width_2:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stress_gradient:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      buckling_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 0.711744
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      effective_width:
+        value: 400
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-4207-B4
+  title: Zero stress at one edge, α_0 = 1
+  kind: boundary
+  source: k_σ = 16/(1 + √1.112) = 7.788. The whole web is still the compression zone; h_e = 552.6 mm, h_e1 = 2 h_e/5
+    = 221.0 mm.
+  inputs:
+    plate: web
+    web_depth: 1000 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    stress_max: 150 MPa
+    stress_min: 0 MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_width_factor:
+        value: 0.552563
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width_2:
+        value: 331.538
+        unit: mm
+        rel_tol: 1.0e-05
+      stress_gradient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 1.59404
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 7.788
+        unit: '1'
+        rel_tol: 0.0002
+      effective_width:
+        value: 552.6
+        unit: mm
+        rel_tol: 0.0002
+      effective_width_1:
+        value: 221.0
+        unit: mm
+        rel_tol: 0.0005
+- id: G-4207-R1
+  title: Axial force given without the other check inputs
+  kind: reject
+  inputs:
+    plate: web
+    web_depth: 1000 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    stress_max: 150 MPa
+    stress_min: -100 MPa
+    axial_force: 900 kN
+  expect_error: invalid_value
+- id: G-4207-R2
+  title: stress_min above stress_max
+  kind: reject
+  inputs:
+    plate: web
+    web_depth: 1000 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    stress_max: 150 MPa
+    stress_min: 200 MPa
+  expect_error: invalid_value
+- id: G-4207-R3
+  title: Tension larger than compression, α_0 above 2
+  kind: reject
+  inputs:
+    plate: web
+    web_depth: 1000 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    stress_max: 150 MPa
+    stress_min: -200 MPa
+  expect_error: out_of_scope
+- id: G-4207-R4
+  title: Axial force beyond 1.25·N'_Ex
+  kind: reject
+  inputs:
+    plate: web
+    web_depth: 1000 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    stress_max: 150 MPa
+    stress_min: -100 MPa
+    axial_force: 16000 kN
+    moment_x: 250 kN*m
+    effective_area: 15000 mm**2
+    effective_modulus: 3.6e6 mm**3
+    centroid_shift: 12 mm
+    design_strength: 215 MPa
+    gamma_x: 1.0
+    stability_factor_x: 0.9
+    stability_factor_y: 0.7
+    beam_stability_factor: 0.85
+    beta_mx: 1.0
+    beta_tx: 1.0
+    euler_parameter_x: 12000 kN
+  expect_error: out_of_scope

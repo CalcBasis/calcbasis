@@ -169,7 +169,7 @@
     }
   },
   "counts": {
-    "available": 696,
+    "available": 699,
     "hosted": 79,
     "planned": 0
   },
@@ -27031,6 +27031,328 @@
       "featured_case": "G-2405-V1"
     },
     {
+      "id": "mechanical/G-2406",
+      "name": "Lattice beam-column, moment about the open axis (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "In-plane stability of a laced or battened column under compression with bending about its open axis, GB 50017 clause 8.2.2, on the edge-yield basis with W_1x = I_x/y_0, and the axial forces in the two limbs for their own stability checks.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "axial_force",
+          "description": "Design axial compression.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "moment_x",
+          "description": "Design moment about the open axis x, as a positive size.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_x",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "area",
+          "description": "Gross area of all limbs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "inertia_x",
+          "description": "Gross moment of inertia about the open axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_x",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{x}"
+        },
+        {
+          "name": "edge_distance",
+          "description": "The larger of the distances from the open axis to the axis of the more compressed limb and to the outer edge of that limb's web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "y_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "y_{0}"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "equivalent_slenderness_x",
+          "description": "Equivalent slenderness about the open axis (G-2404).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ_0x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{\\mathrm{0x}}"
+        },
+        {
+          "name": "stability_factor_x",
+          "description": "Column stability factor for the equivalent slenderness (G-2302).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{x}"
+        },
+        {
+          "name": "beta_mx",
+          "description": "In-plane equivalent moment factor (G-4204).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β_mx",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_{\\mathrm{mx}}"
+        },
+        {
+          "name": "limb_distance_1",
+          "description": "Two-limb member: distance from the centroid of the whole section to the axis of the limb the moment compresses.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "y_{1}"
+        },
+        {
+          "name": "limb_distance_2",
+          "description": "Distance from the centroid to the axis of the other limb.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "y_{2}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "GB 50017 Table 4.4.8.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Left side of (8.2.2-1); not more than 1.0.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "limb_force_1",
+          "description": "Axial force in the more compressed limb.",
+          "unit": "kN",
+          "symbol": "N_1",
+          "symbol_latex": "N_{1}"
+        },
+        {
+          "name": "limb_force_2",
+          "description": "Axial force in the other limb, compression positive.",
+          "unit": "kN",
+          "symbol": "N_2",
+          "symbol_latex": "N_{2}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "axial_term",
+          "description": "N/(φ_x·A·f).",
+          "unit": "1",
+          "symbol": "U_N",
+          "symbol_latex": "U_N"
+        },
+        {
+          "name": "bending_term",
+          "description": "Bending part of the check.",
+          "unit": "1",
+          "symbol": "U_M",
+          "symbol_latex": "U_M"
+        },
+        {
+          "name": "section_modulus_1x",
+          "description": "W_1x = I_x/y_0.",
+          "unit": "mm**3",
+          "symbol": "W_1x",
+          "symbol_latex": "W_{\\mathrm{1x}}"
+        },
+        {
+          "name": "euler_parameter_x",
+          "description": "N'_Ex from the equivalent slenderness.",
+          "unit": "kN",
+          "symbol": "N'_Ex",
+          "symbol_latex": "N'_{Ex}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N/(φ_x·A·f) + β_mx·M_x/(W_1x·(1 − N/N'_Ex)·f) ≤ 1.0",
+          "latex": "\\frac{N}{\\varphi_x A f} + \\frac{\\beta_{mx} M_x}{W_{1x} \\left(1 - \\frac{N}{N'_{Ex}}\\right) f} \\le 1.0"
+        },
+        {
+          "text": "W_1x = I_x/y_0",
+          "latex": "W_{1x} = \\frac{I_x}{y_0}"
+        },
+        {
+          "text": "N'_Ex = π²·E·A/(1.1·λ_0x²)",
+          "latex": "N'_{Ex} = \\frac{\\pi^2 E A}{1.1 \\lambda_{0x}^2}"
+        },
+        {
+          "text": "N_1 = (N·y_2 + M_x)/(y_1 + y_2), N_2 = (N·y_1 − M_x)/(y_1 + y_2)",
+          "latex": "N_1 = \\frac{N y_2 + M_x}{y_1 + y_2}, \\quad N_2 = \\frac{N y_1 - M_x}{y_1 + y_2}"
+        }
+      ],
+      "assumptions": [
+        "The limb forces treat the two limbs as the chords of a truss: axial force shared in inverse proportion to the distances from the centroid, moment as a couple."
+      ],
+      "limitations": [
+        "The limbs must then be checked as compression members in both directions; limbs of battened columns also carry local bending from the shear (G-2405).",
+        "With the moment about the solid axis the member is checked like a solid-web one, using the equivalent slenderness out of plane and φ_b = 1.0 (G-4202, G-4203)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.2.2, expressions (8.2.2-1) and (8.2.2-2); 8.2.3",
+          "note": "In-plane stability of a laced or battened beam-column bent about its open (virtual) axis: N/(φ_x·A·f) + β_mx·M_x/(W_1x·(1 − N/N'_Ex)·f) ≤ 1.0 with W_1x = I_x/y_0, and φ_x and N'_Ex from the equivalent slenderness. Out of plane the whole member is not checked; the limbs are, with limb forces found as for truss chords. The limb forces given here are that statics for a two-limb member. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-2404",
+        "mechanical/G-2405",
+        "mechanical/G-4202",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2406.yaml"
+      },
+      "name_zh": "国标格构式压弯构件（弯矩绕虚轴的平面内稳定与分肢轴力）",
+      "keywords": [
+        "GB 50017 lattice beam-column",
+        "laced column bending about open axis",
+        "battened column compression and bending",
+        "built-up column limb force",
+        "格构式压弯构件",
+        "弯矩绕虚轴",
+        "格构柱分肢轴力",
+        "格构柱平面内稳定"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2406-gb-lattice-beam-column",
+      "guidance": "Use this for a laced or battened column that carries compression together with bending that pushes one limb harder than the other. The whole member is checked in the plane of the lattice on a first-yield basis. Out of that plane, the member is safe if each limb is, so the calculation also gives the axial force in each limb. Check each limb as a column in both directions with those forces.",
+      "updated": "2026-12-19T02:28:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 332,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/332"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2406-V1"
+    },
+    {
       "id": "mechanical/G-2408",
       "name": "Filler plate spacing of double-angle and double-channel members (GB 50017)",
       "version": "1.0.0",
@@ -27199,7 +27521,7 @@
       "group": "steel-columns",
       "slug": "g-2408-gb-filler-plate-spacing",
       "guidance": "Use this when two angles or two channels are joined through small filler plates to act as one member. If the fillers are close enough, each component cannot buckle on its own between them and the pair may be designed as a single solid section. The limit is a multiple of the radius of gyration of one component. A compression member always needs at least two fillers between points of lateral support.",
-      "updated": "2026-12-19T02:15:32+00:00",
+      "updated": "2026-12-19T02:22:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -45490,7 +45812,7 @@
       "group": "steel-combined",
       "slug": "g-4205-gb-biaxial-beam-column",
       "guidance": "Use this for an I-section or box column that carries compression together with bending about both axes, such as a corner column. Two checks are made. Each takes the amplified bending about one axis and adds the lateral-torsional effect of the moment about the other. Both must stay at or below 1. The equivalent moment factors come from G-4204 and the stability factors from G-2302 and G-3205.",
-      "updated": "2026-12-19T02:15:32+00:00",
+      "updated": "2026-12-19T02:22:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -45810,7 +46132,7 @@
       "group": "steel-combined",
       "slug": "g-4206-gb-tube-beam-column",
       "guidance": "Use this for a round tube column with end moments in two directions. A tube has no strong or weak axis, so the moments at each end are combined into one resultant and the larger end governs. The pattern of moments along the member in each direction sets a reduction factor: reverse curvature is much less severe than uniform moment. For bending in one plane, leave the moments about y at zero.",
-      "updated": "2026-12-19T02:15:32+00:00",
+      "updated": "2026-12-19T02:22:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -45827,6 +46149,703 @@
         }
       ],
       "featured_case": "G-4206-V1"
+    },
+    {
+      "id": "mechanical/G-4207",
+      "name": "Effective web width of beam-columns with slender webs (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective width of the web of an I-section or box beam-column whose web is more slender than grade S4, using post-buckling strength as in GB 50017 clause 8.4.2: buckling factor from the stress gradient, effective width factor ρ, and how the effective width is placed. With the effective section properties entered, the strength and stability checks of the clause are made.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "plate",
+          "description": "web (I-section or box web) or box_flange (k_σ = 4.0).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "web",
+            "box_flange"
+          ]
+        },
+        {
+          "name": "web_depth",
+          "description": "Depth of the web, or clear width of the box flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of that plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel, for ε_k.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "stress_max",
+          "description": "Largest compressive stress at the web edge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_max",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{\\max}"
+        },
+        {
+          "name": "stress_min",
+          "description": "Stress at the other edge of the web, compression positive, tension negative.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_min",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_{\\min}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design axial compression, to run the member checks.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "moment_x",
+          "description": "Design moment about x.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_x",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "effective_area",
+          "description": "Area of the effective section (no holes assumed).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_e",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "effective_modulus",
+          "description": "Modulus of the effective section for the more compressed fibre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_e1x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{\\mathrm{e1x}}"
+        },
+        {
+          "name": "centroid_shift",
+          "description": "Distance from the centroid of the effective section to that of the gross section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "gamma_x",
+          "description": "Plasticity factor γ_x; 1.0 for sections beyond grade S3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{x}"
+        },
+        {
+          "name": "stability_factor_x",
+          "description": "Column stability factor in the plane of bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{x}"
+        },
+        {
+          "name": "stability_factor_y",
+          "description": "Column stability factor out of the plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_{y}"
+        },
+        {
+          "name": "beam_stability_factor",
+          "description": "Beam stability factor φ_b; 1.0 for closed sections.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\phi_b"
+        },
+        {
+          "name": "beta_mx",
+          "description": "In-plane equivalent moment factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_mx",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_{\\mathrm{mx}}"
+        },
+        {
+          "name": "beta_tx",
+          "description": "Out-of-plane equivalent moment factor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_tx",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_{\\mathrm{tx}}"
+        },
+        {
+          "name": "euler_parameter_x",
+          "description": "N'_Ex = π²EA/(1.1λ_x²) (an output of G-4202 or G-4205).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N'_Ex",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N'_{Ex}"
+        },
+        {
+          "name": "section",
+          "description": "open (I-section, η = 1.0) or closed (box, η = 0.7), for the out-of-plane check.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "open",
+            "closed"
+          ],
+          "default": {
+            "value": "open",
+            "reason": "I-section unless stated."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_width",
+          "description": "Effective width of the compression zone.",
+          "unit": "mm",
+          "symbol": "h_e",
+          "symbol_latex": "h_{e}"
+        },
+        {
+          "name": "effective_width_factor",
+          "description": "Effective width factor.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "effective_width_1",
+          "description": "Part at the more compressed edge (half the width for a box flange).",
+          "unit": "mm",
+          "symbol": "h_e1",
+          "symbol_latex": "h_{\\mathrm{e1}}"
+        },
+        {
+          "name": "effective_width_2",
+          "description": "Part at the other side of the compression zone.",
+          "unit": "mm",
+          "symbol": "h_e2",
+          "symbol_latex": "h_{\\mathrm{e2}}"
+        },
+        {
+          "name": "strength_utilization",
+          "description": "(N/A_e + (M_x + N·e)/(γ_x·W_e1x))/f.",
+          "unit": "1",
+          "symbol": "U_s",
+          "symbol_latex": "U_{s}"
+        },
+        {
+          "name": "in_plane_utilization",
+          "description": "Left side of (8.4.2-10).",
+          "unit": "1",
+          "symbol": "U_in",
+          "symbol_latex": "U_{\\mathrm{in}}"
+        },
+        {
+          "name": "out_of_plane_utilization",
+          "description": "Left side of (8.4.2-11).",
+          "unit": "1",
+          "symbol": "U_out",
+          "symbol_latex": "U_{\\mathrm{out}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stress_gradient",
+          "description": "α_0 = (σ_max − σ_min)/σ_max.",
+          "unit": "1",
+          "symbol": "α_0",
+          "symbol_latex": "\\alpha_{0}"
+        },
+        {
+          "name": "buckling_factor",
+          "description": "Plate buckling factor.",
+          "unit": "1",
+          "symbol": "k_σ",
+          "symbol_latex": "k_{\\sigma}"
+        },
+        {
+          "name": "plate_slenderness",
+          "description": "Normalised plate slenderness.",
+          "unit": "1",
+          "symbol": "λ_n,p",
+          "symbol_latex": "λ_{n,p}"
+        },
+        {
+          "name": "compression_depth",
+          "description": "Depth of the compression zone.",
+          "unit": "mm",
+          "symbol": "h_c",
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "steel_grade_factor",
+          "description": "ε_k = √(235/f_y).",
+          "unit": "1",
+          "symbol": "ε_k",
+          "symbol_latex": "ε_{k}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "α_0 = (σ_max − σ_min)/σ_max; h_c = h_w for α_0 ≤ 1, h_w/α_0 otherwise",
+          "latex": "\\alpha_0 = \\frac{\\sigma_{max} - \\sigma_{min}}{\\sigma_{max}}, \\quad h_c = h_w \\;(\\alpha_0 \\le 1), \\quad h_c = \\frac{h_w}{\\alpha_0} \\;(\\alpha_0 > 1)"
+        },
+        {
+          "text": "k_σ = 16/(2 − α_0 + √((2 − α_0)² + 0.112·α_0²)); 4.0 for a box flange",
+          "latex": "k_\\sigma = \\frac{16}{2 - \\alpha_0 + \\sqrt{(2 - \\alpha_0)^2 + 0.112 \\alpha_0^2}}"
+        },
+        {
+          "text": "λ_n,p = (h_w/t_w)/(28.1·√k_σ·ε_k)",
+          "latex": "\\lambda_{n,p} = \\frac{h_w / t_w}{28.1 \\sqrt{k_\\sigma}\\, \\varepsilon_k}"
+        },
+        {
+          "text": "ρ = 1.0 for λ_n,p ≤ 0.75; otherwise ρ = (1 − 0.19/λ_n,p)/λ_n,p; h_e = ρ·h_c",
+          "latex": "\\rho = 1.0 \\;(\\lambda_{n,p} \\le 0.75), \\quad \\rho = \\frac{1}{\\lambda_{n,p}} \\left(1 - \\frac{0.19}{\\lambda_{n,p}}\\right) \\;(\\lambda_{n,p} > 0.75), \\quad h_e = \\rho h_c"
+        },
+        {
+          "text": "α_0 ≤ 1: h_e1 = 2·h_e/(4 + α_0), h_e2 = h_e − h_e1; α_0 > 1: h_e1 = 0.4·h_e, h_e2 = 0.6·h_e",
+          "latex": "h_{e1} = \\frac{2 h_e}{4 + \\alpha_0} \\;(\\alpha_0 \\le 1), \\quad h_{e1} = 0.4 h_e \\;(\\alpha_0 > 1), \\quad h_{e2} = h_e - h_{e1}"
+        },
+        {
+          "text": "N/A_ne ± (M_x + N·e)/(γ_x·W_nex) ≤ f",
+          "latex": "\\frac{N}{A_{ne}} \\pm \\frac{M_x + N e}{\\gamma_x W_{nex}} \\le f"
+        },
+        {
+          "text": "N/(φ_x·A_e·f) + (β_mx·M_x + N·e)/(γ_x·W_e1x·(1 − 0.8·N/N'_Ex)·f) ≤ 1.0",
+          "latex": "\\frac{N}{\\varphi_x A_e f} + \\frac{\\beta_{mx} M_x + N e}{\\gamma_x W_{e1x} \\left(1 - 0.8 \\frac{N}{N'_{Ex}}\\right) f} \\le 1.0"
+        },
+        {
+          "text": "N/(φ_y·A_e·f) + η·(β_tx·M_x + N·e)/(φ_b·W_e1x·f) ≤ 1.0",
+          "latex": "\\frac{N}{\\varphi_y A_e f} + \\eta \\frac{\\beta_{tx} M_x + N e}{\\varphi_b W_{e1x} f} \\le 1.0"
+        }
+      ],
+      "assumptions": [
+        "Linear stress across the web; for α_0 > 1 the compression zone is h_w/α_0 deep.",
+        "The strength check uses the gross effective properties (no bolt holes) and the compression side.",
+        "The effective section properties A_e, W_e1x and e are worked out by the user from the effective widths; they are not computed here."
+      ],
+      "limitations": [
+        "Flanges of I-sections must still meet the grade S4 limit; only box flanges may use an effective width.",
+        "Plates may instead be stiffened by longitudinal stiffeners in pairs (clause 8.4.3)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.4.2, expressions (8.4.2-1) to (8.4.2-11); α_0 from (3.5.1)",
+          "note": "Post-buckling design of I-section and box beam-columns whose web exceeds the grade S4 limit: effective width h_e = ρ·h_c of the compression zone, ρ = 1 for λ_n,p ≤ 0.75 and (1 − 0.19/λ_n,p)/λ_n,p above, λ_n,p = (h_w/t_w)/(28.1·√k_σ·ε_k), k_σ = 16/(2 − α_0 + √((2 − α_0)² + 0.112·α_0²)); split h_e1 = 2·h_e/(4 + α_0), h_e2 = h_e − h_e1 when the whole web is in compression (α_0 ≤ 1) and 0.4·h_e, 0.6·h_e when part is in tension; k_σ = 4.0 for a box flange, the width shared equally by the two sides; and the strength, in-plane and out-of-plane checks on the effective section with the moment N·e. The compression-zone depth h_c = h_w/α_0 for α_0 > 1 is the linear stress diagram. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-4202",
+        "mechanical/G-4203",
+        "mechanical/G-1405",
+        "mechanical/G-2306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 5,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-4207.yaml"
+      },
+      "name_zh": "国标压弯构件腹板屈曲后的有效宽度与有效截面验算",
+      "keywords": [
+        "GB 50017 effective width beam-column web",
+        "slender web post-buckling compression bending",
+        "effective section beam-column",
+        "S5 section web effective width",
+        "压弯构件腹板有效宽度",
+        "压弯构件屈曲后强度",
+        "有效截面压弯构件",
+        "腹板高厚比超限"
+      ],
+      "group": "steel-combined",
+      "slug": "g-4207-gb-effective-web-width",
+      "guidance": "Use this when the web of an I-section or box beam-column is more slender than the grade S4 limit. Such a web buckles before the section yields, but the member still carries load on the parts of the web next to the flanges. The calculation gives the width of web that still works and where it sits. Work out the properties of the reduced section from those widths, enter them, and the strength and stability checks are made on that section.",
+      "updated": "2026-12-19T02:28:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 332,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/332"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-4207-V1"
+    },
+    {
+      "id": "mechanical/G-4208",
+      "name": "Truss members with secondary moments (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Section strength at the end of an H-section or box truss member that carries a secondary moment from joint rigidity, GB 50017 clause 8.5.2: the ratio ε of bending to axial stress, the check without the moment when ε ≤ 0.2 and the plastic interaction with the factors of Table 8.5.2 when it is larger.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "h_web_in_plane (H-section, web in the truss plane), h_web_perpendicular, or square_box.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "h_web_in_plane",
+            "h_web_perpendicular",
+            "square_box"
+          ]
+        },
+        {
+          "name": "axial_force",
+          "description": "Design axial force in the member, as a positive size.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "secondary_moment",
+          "description": "Secondary moment at the joint, as a positive size.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "area",
+          "description": "Section area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "elastic_modulus_section",
+          "description": "Elastic section modulus for the axis of the secondary moment.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "plastic_modulus_section",
+          "description": "Plastic section modulus for the same axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_p",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_p"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Stress divided by its limit.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "ε = M·A/(N·W), bending stress over axial stress.",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "stress",
+          "description": "N/A, or N/A + α·M/W_p when ε > 0.2.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "stress_limit",
+          "description": "f, or β·f when ε > 0.2.",
+          "unit": "MPa",
+          "symbol": "βf",
+          "symbol_latex": "\\beta f"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "ε = M·A/(N·W)",
+          "latex": "\\varepsilon = \\frac{M A}{N W}"
+        },
+        {
+          "text": "ε ≤ 0.2: N/A ≤ f",
+          "latex": "\\varepsilon \\le 0.2: \\quad \\frac{N}{A} \\le f"
+        },
+        {
+          "text": "ε > 0.2: N/A + α·M/W_p ≤ β·f",
+          "latex": "\\varepsilon > 0.2: \\quad \\frac{N}{A} + \\alpha \\frac{M}{W_p} \\le \\beta f"
+        },
+        {
+          "text": "α, β = 0.85, 1.15 (H, web in plane); 0.60, 1.08 (H, web perpendicular); 0.80, 1.13 (square box)",
+          "latex": "(\\alpha, \\beta) = (0.85, 1.15),\\; (0.60, 1.08),\\; (0.80, 1.13)"
+        }
+      ],
+      "assumptions": [
+        "The truss carries joint loads only and its joints act as rigid connections."
+      ],
+      "limitations": [
+        "Applies to tension members and to compression members whose plates meet grade S2 for beam-columns in Table 3.5.1 (G-1405).",
+        "Member stability is checked separately as a beam-column (G-4202, G-4203).",
+        "The commentary notes that secondary bending stress should in practice stay within about 20 % of the primary stress."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.5.2, expressions (8.5.2-1) and (8.5.2-2), Table 8.5.2",
+          "note": "Section strength at the ends of H-section and box truss members with secondary moments from rigid joints, allowing plastic redistribution: with ε = M·A/(N·W) not more than 0.2, N/A ≤ f; otherwise N/A + α·M/W_p ≤ β·f, with α and β of 0.85 and 1.15 for an H-section with its web in the truss plane, 0.60 and 1.08 with its web perpendicular to it, and 0.80 and 1.13 for a square box. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-4201",
+        "mechanical/G-4202",
+        "mechanical/G-1405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-4208.yaml"
+      },
+      "name_zh": "国标承受次弯矩的桁架杆件截面强度",
+      "keywords": [
+        "GB 50017 secondary moment truss",
+        "rigid joint truss member strength",
+        "secondary bending stress truss",
+        "H-section truss member plastic",
+        "桁架次弯矩",
+        "承受次弯矩的桁架杆件",
+        "刚接桁架杆件强度",
+        "节点刚性弯矩"
+      ],
+      "group": "steel-combined",
+      "slug": "g-4208-gb-truss-secondary-moment",
+      "guidance": "Use this for a truss made of H-sections or box sections with welded, rigid joints. Such joints put bending into the members even when loads act only at the joints. If the bending stress is no more than a fifth of the axial stress, it can be ignored for section strength. If it is larger, the section is checked with part of the moment on its plastic modulus against a raised limit, which allows for stress redistribution.",
+      "updated": "2026-12-19T02:28:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 332,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/332"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-4208-V1"
     },
     {
       "id": "mechanical/G-4301",

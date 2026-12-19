@@ -2112,3 +2112,53 @@ def test_steel_batch_36_gb_biaxial_beam_columns_and_fillers():
     a = _run("G-4206", moment_x_a="60 kN*m", moment_x_b="30 kN*m", **tube)
     b = _run("G-4206", moment_x_a="0 kN*m", moment_x_b="0 kN*m", moment_y_a="60 kN*m", moment_y_b="30 kN*m", **tube)
     assert a["utilization"] == pytest.approx(b["utilization"])
+
+
+def test_steel_batch_37_gb_lattice_beam_column_effective_web_and_secondary_moment():
+    from calcbasis_mechanical.steel.g4207_gb_beam_column_effective_web import buckling_factor, width_factor
+    from calcbasis_mechanical.steel.g4208_gb_truss_secondary_moment import FACTORS, secondary_moment_check
+
+    # limb forces of the lattice beam-column balance the axial force and the moment
+    r = _run(
+        "G-2406",
+        axial_force="800 kN",
+        moment_x="450 kN*m",
+        area="20000 mm**2",
+        inertia_x="1.25e9 mm**4",
+        edge_distance="210 mm",
+        design_strength="215 MPa",
+        equivalent_slenderness_x=45,
+        stability_factor_x=0.878,
+        beta_mx=0.85,
+        limb_distance_1="200 mm",
+        limb_distance_2="300 mm",
+    )
+    assert r["limb_force_1"] + r["limb_force_2"] == pytest.approx(800.0)
+    assert r["limb_force_1"] * 0.2 - r["limb_force_2"] * 0.3 == pytest.approx(450.0)
+    assert r["utilization"] == pytest.approx(r["axial_term"] + r["bending_term"])
+    # plate buckling factor: the classical 4.0 in uniform compression and 23.9 in pure bending
+    assert buckling_factor(0.0) == pytest.approx(4.0)
+    assert buckling_factor(2.0) == pytest.approx(23.9, rel=1e-3)
+    assert all(buckling_factor(a / 10) < buckling_factor((a + 1) / 10) for a in range(20))
+    lam, rho = width_factor(0.74 * 28.1 * 2.0, 4.0, 1.0)
+    assert (lam, rho) == (pytest.approx(0.74), 1.0)
+    assert width_factor(28.1 * 2.0, 4.0, 1.0)[1] == pytest.approx(0.81)
+    # the two parts of the effective width always add up to it
+    for s_min in (150, 50, 0, -100, -150):
+        w = _run(
+            "G-4207",
+            plate="web",
+            web_depth="1000 mm",
+            web_thickness="8 mm",
+            yield_strength="235 MPa",
+            stress_max="150 MPa",
+            stress_min=f"{s_min} MPa",
+        )
+        assert w["effective_width_1"] + w["effective_width_2"] == pytest.approx(w["effective_width"])
+        assert w["effective_width"] == pytest.approx(w["effective_width_factor"] * w["compression_depth"])
+    # secondary moments: at ε = 0.2 the moment is still left out; just above, the factors of the table apply
+    assert secondary_moment_check("square_box", 1e6, 20e6, 8000.0, 8e5, 9e5) == (pytest.approx(0.2), 125.0, 1.0)
+    eps, stress, beta = secondary_moment_check("square_box", 1e6, 40e6, 8000.0, 8e5, 9.6e5)
+    assert (eps, beta) == (pytest.approx(0.4), 1.13)
+    assert stress == pytest.approx(125.0 + 0.80 * 40e6 / 9.6e5)
+    assert FACTORS["h_web_in_plane"] == (0.85, 1.15) and FACTORS["h_web_perpendicular"] == (0.60, 1.08)
