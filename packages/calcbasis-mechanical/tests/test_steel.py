@@ -3258,3 +3258,29 @@ def test_class4_shift_follows_the_slender_flange_and_stable_length_meets_at_psi_
     below = _run("G-4506", moment_ratio="0.624999", **seg)["stable_length"]
     above = _run("G-4506", moment_ratio="0.625", **seg)["stable_length"]
     assert below == pytest.approx(above, rel=1e-5)
+
+
+def test_tension_flange_cm_is_one_without_gradient_effect_and_sheeting_stiffness_scales_with_fixing():
+    tf = dict(
+        torsional_spacing="6 m",
+        area="8446 mm**2",
+        inertia_y="231.3e6 mm**4",
+        inertia_z="13.18e6 mm**4",
+        warping_constant="490e9 mm**6",
+        torsion_constant="510800 mm**4",
+        restraint_offset="270 mm",
+    )
+    # β_t = 0: C_m = 1/B_0 with B_0 = (1 + 10η)/(1 + 20η)
+    out = _run("G-3307", end_moment_ratio="0", **tf)
+    eta = out["eta"]
+    assert out["linear_factor"] == pytest.approx((1 + 20 * eta) / (1 + 10 * eta), rel=1e-5)
+    rs = dict(
+        length="6 m",
+        depth="400 mm",
+        inertia_z="13.18e6 mm**4",
+        warping_constant="490e9 mm**6",
+        torsion_constant="510800 mm**4",
+    )
+    every = _run("G-4409", shear_stiffness="20000 kN", **rs)
+    second = _run("G-4409", shear_stiffness="20000 kN", fixing="every_second_rib", **rs)
+    assert second["shear_ratio"] == pytest.approx(5 * every["shear_ratio"], rel=1e-5)

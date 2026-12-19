@@ -1,0 +1,192 @@
+calculation: mechanical/G-4409
+cases:
+- id: G-4409-V1
+  title: IPE 400 rafter, L = 6 m, sheeting S = 50000 kN fixed at every rib
+  kind: hand_calculation
+  source: 'S_req = (E·I_w·π²/L² + G·I_T + E·I_z·π²/L²·0.25h²)·70/h² = (2.821e10 + 4.137e10 + 3.035e10)·70/400² N
+    = 43723 kN ≤ 50000 kN: laterally restrained.'
+  inputs:
+    length: 6 m
+    depth: 400 mm
+    inertia_z: 13.18e6 mm**4
+    warping_constant: 490e9 mm**6
+    torsion_constant: 510800 mm**4
+    shear_stiffness: 50000 kN
+  expect:
+    no_warnings: true
+    results:
+      required_shear_stiffness:
+        value: 43722.762408469614
+        unit: kN
+        rel_tol: 1.0e-09
+      effective_shear_stiffness:
+        value: 50000
+        unit: kN
+        rel_tol: 1.0e-12
+      shear_ratio:
+        value: 0.8744552481693922
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4409-V2
+  title: Same sheeting fixed at every second rib
+  kind: hand_calculation
+  source: '0.20·50000 = 10000 kN < 43723 kN: not restrained.'
+  inputs:
+    length: 6 m
+    depth: 400 mm
+    inertia_z: 13.18e6 mm**4
+    warping_constant: 490e9 mm**6
+    torsion_constant: 510800 mm**4
+    shear_stiffness: 50000 kN
+    fixing: every_second_rib
+  expect:
+    warnings:
+    - not_laterally_restrained
+    results:
+      required_shear_stiffness:
+        value: 43722.8
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_shear_stiffness:
+        value: 10000
+        unit: kN
+        rel_tol: 1.0e-12
+      shear_ratio:
+        value: 4.372276240846961
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4409-V3
+  title: Torsional restraint, M_pl,k = 359 kN·m, case 1, no translational restraint, plastic analysis, C_θR = 300,
+    C_θC = 600 kN·m/m
+  kind: hand_calculation
+  source: C_θ,req = 359e6²/(210000·13.18e6)·4.0·1.0 = 186.3 kN·m/m; C_θ,k = 1/(1/300 + 1/600) = 200 kN·m/m > 186.3.
+  inputs:
+    length: 6 m
+    depth: 400 mm
+    inertia_z: 13.18e6 mm**4
+    plastic_moment: 359 kN*m
+    stiffness_continuum: 300 kN*m/m
+    stiffness_connection: 600 kN*m/m
+  expect:
+    no_warnings: true
+    results:
+      k_theta:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_rotational_stiffness:
+        value: 186.25767757785965
+        unit: kN*m/m
+        rel_tol: 1.0e-09
+      rotational_stiffness:
+        value: 200
+        unit: kN*m/m
+        rel_tol: 1.0e-09
+      rotational_ratio:
+        value: 0.9312883878892982
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4409-V4
+  title: Case 2b with translational restraint, elastic analysis
+  kind: hand_calculation
+  source: 'K_θ = 0.23, K_υ = 0.35: C_θ,req = 46.56·0.23·0.35 = 3.75 kN·m/m.'
+  inputs:
+    length: 6 m
+    depth: 400 mm
+    inertia_z: 13.18e6 mm**4
+    plastic_moment: 359 kN*m
+    moment_case: 2b
+    translational_restraint: 'yes'
+    analysis: elastic
+  expect:
+    no_warnings: true
+    results:
+      k_theta:
+        value: 0.23
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_rotational_stiffness:
+        value: 3.748435761254426
+        unit: kN*m/m
+        rel_tol: 1.0e-09
+- id: G-4409-V5
+  title: Case 3, C_θ,k = 100 kN·m/m too soft
+  kind: hand_calculation
+  source: C_θ,req = 46.56·2.8 = 130.4 > 100.
+  inputs:
+    length: 6 m
+    depth: 400 mm
+    inertia_z: 13.18e6 mm**4
+    plastic_moment: 359 kN*m
+    moment_case: '3'
+    stiffness_continuum: 100 kN*m/m
+  expect:
+    warnings:
+    - not_torsionally_restrained
+    results:
+      rotational_ratio:
+        value: 1.3038
+        unit: '1'
+        rel_tol: 1.0e-05
+      k_theta:
+        value: 2.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_rotational_stiffness:
+        value: 130.38037430450177
+        unit: kN*m/m
+        rel_tol: 1.0e-09
+      rotational_stiffness:
+        value: 100
+        unit: kN*m/m
+        rel_tol: 1.0e-12
+- id: G-4409-B1
+  title: 'Case 1 with translational restraint: K_θ = 0, no stiffness needed'
+  kind: boundary
+  source: C_θ,req = 0.
+  inputs:
+    length: 6 m
+    depth: 400 mm
+    inertia_z: 13.18e6 mm**4
+    plastic_moment: 359 kN*m
+    translational_restraint: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      k_theta:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      required_rotational_stiffness:
+        value: 0
+        unit: kN*m/m
+        rel_tol: 1.0e-12
+- id: G-4409-R1
+  title: Nothing to check
+  kind: reject
+  inputs:
+    length: 6 m
+    depth: 400 mm
+    inertia_z: 13.18e6 mm**4
+  expect_error: missing_input
+- id: G-4409-R2
+  title: I_w without I_T
+  kind: reject
+  inputs:
+    length: 6 m
+    depth: 400 mm
+    inertia_z: 13.18e6 mm**4
+    warping_constant: 490e9 mm**6
+  expect_error: missing_input
+- id: G-4409-R3
+  title: Unknown moment case
+  kind: reject
+  inputs:
+    length: 6 m
+    depth: 400 mm
+    inertia_z: 13.18e6 mm**4
+    warping_constant: 490e9 mm**6
+    torsion_constant: 510800 mm**4
+    plastic_moment: 359 kN*m
+    moment_case: '6'
+  expect_error: invalid_value

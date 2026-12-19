@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 777,
+    "available": 779,
     "hosted": 82,
     "planned": 0
   },
@@ -16005,7 +16005,7 @@
           "description": "Warping constant.",
           "unit": "mm**6",
           "symbol": "I_w",
-          "symbol_latex": "I_{w}"
+          "symbol_latex": "I_w"
         }
       ],
       "intermediates": [
@@ -16895,7 +16895,7 @@
           "description": "Channel: warping constant.",
           "unit": "mm**6",
           "symbol": "I_w",
-          "symbol_latex": "I_{w}"
+          "symbol_latex": "I_w"
         }
       ],
       "intermediates": [],
@@ -18644,7 +18644,7 @@
           "description": "Warping constant.",
           "unit": "mm**6",
           "symbol": "I_w",
-          "symbol_latex": "I_{w}"
+          "symbol_latex": "I_w"
         },
         {
           "name": "torsion_constant",
@@ -18850,7 +18850,7 @@
           "description": "Warping constant.",
           "unit": "mm**6",
           "symbol": "I_w",
-          "symbol_latex": "I_{w}"
+          "symbol_latex": "I_w"
         },
         {
           "name": "torsion_constant",
@@ -19150,7 +19150,7 @@
           "description": "Warping constant.",
           "unit": "mm**6",
           "symbol": "I_w",
-          "symbol_latex": "I_{w}"
+          "symbol_latex": "I_w"
         },
         {
           "name": "torsion_constant",
@@ -26342,7 +26342,7 @@
       "group": "steel-columns",
       "slug": "g-2206-en-class4-compression",
       "guidance": "Use this for a slender (class 4) welded I or box column in compression to Eurocode 3. Give the plate sizes, f_y and optionally N_Ed and a buckling length with the gross inertia and curve. It finds the effective width of each flange and web by EN 1993-1-5, the effective area, the shift e_N of the effective centroid for unequal flanges and the moment N_Ed·e_N, N_c,Rd and N_b,Rd. With bending, use A_eff and e_N in the interaction (6.44).",
-      "updated": "2026-12-19T14:09:31+00:00",
+      "updated": "2026-12-19T14:21:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -40650,7 +40650,7 @@
             "hard_min_exclusive": false,
             "unit": "mm**6"
           },
-          "symbol_latex": "I_{w}"
+          "symbol_latex": "I_w"
         },
         {
           "name": "length",
@@ -41078,6 +41078,470 @@
         }
       ],
       "featured_case": "G-3302-V1"
+    },
+    {
+      "id": "mechanical/G-3307",
+      "name": "Members restrained along the tension flange: N_crT, C_m, C_n and taper factor (EN 1993-1-1 BB.3.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "For I-section members whose tension flange is laterally restrained (for example rafters by purlins) between torsional restraints: the elastic critical torsional buckling force N_crT, and the modification factors C_m (linear moment gradient, BB.13) and C_n (non-linear gradient, BB.14) and the taper factor c (BB.16, BB.17) that enter the stable lengths L_s of annex BB.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "torsional_spacing",
+          "description": "Distance L_t between torsional restraints.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_t",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_t"
+        },
+        {
+          "name": "area",
+          "description": "Cross-section area A.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "inertia_y",
+          "description": "Major-axis second moment of area I_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_y",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{y}"
+        },
+        {
+          "name": "inertia_z",
+          "description": "Minor-axis second moment of area I_z.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_z",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{z}"
+        },
+        {
+          "name": "warping_constant",
+          "description": "Warping constant I_w.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_w",
+          "unit": "mm**6",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**6"
+          },
+          "symbol_latex": "I_w"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant I_T.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_T",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_T"
+        },
+        {
+          "name": "restraint_offset",
+          "description": "Distance a between the member centroid and the centroid of the restraining members (purlins).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "end_moment_ratio",
+          "description": "β_t: smaller over larger end moment, positive when both compress the unrestrained flange. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_t",
+          "unit": "1",
+          "range": {
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_t"
+        },
+        {
+          "name": "r1",
+          "description": "R_1 at one end, for C_n.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_1",
+          "unit": "1",
+          "symbol_latex": "R_1"
+        },
+        {
+          "name": "r2",
+          "description": "R_2 at the quarter point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_2",
+          "unit": "1",
+          "symbol_latex": "R_2"
+        },
+        {
+          "name": "r3",
+          "description": "R_3 at mid-length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_3",
+          "unit": "1",
+          "symbol_latex": "R_3"
+        },
+        {
+          "name": "r4",
+          "description": "R_4 at the other quarter point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_4",
+          "unit": "1",
+          "symbol_latex": "R_4"
+        },
+        {
+          "name": "r5",
+          "description": "R_5 at the other end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_5",
+          "unit": "1",
+          "symbol_latex": "R_5"
+        },
+        {
+          "name": "r_max",
+          "description": "R_S, the largest R anywhere in the length, if above R_1 to R_5. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_S",
+          "unit": "1",
+          "symbol_latex": "R_S"
+        },
+        {
+          "name": "taper",
+          "description": "tapered or haunched, for the taper factor c. Optional.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "tapered",
+            "haunched"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Depth of the shallowest section (h_min or h_s).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness t_f of the shallowest section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "depth_max",
+          "description": "h_max of a tapered segment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_max",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{\\max}"
+        },
+        {
+          "name": "haunch_depth",
+          "description": "Additional depth h_h of the haunch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_h"
+        },
+        {
+          "name": "haunch_length",
+          "description": "Length L_h of the haunch within L_y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_h"
+        },
+        {
+          "name": "restrained_length",
+          "description": "Length L_y between lateral restraints of the compression flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_y",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "E = 210000 MPa in EN 1993-1-1 3.2.6",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "G.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 81000.0,
+            "reason": "G ≈ 81000 MPa in EN 1993-1-1 3.2.6",
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "torsional_critical_force",
+          "description": "N_crT with the tension flange restrained.",
+          "unit": "kN",
+          "symbol": "N_crT",
+          "symbol_latex": "N_{crT}"
+        },
+        {
+          "name": "euler_force",
+          "description": "N_crE = π²EI_z/L_t².",
+          "unit": "kN",
+          "symbol": "N_crE",
+          "symbol_latex": "N_{crE}"
+        },
+        {
+          "name": "eta",
+          "description": "η = N_crE/N_crT.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        },
+        {
+          "name": "linear_factor",
+          "description": "C_m (BB.13).",
+          "unit": "1",
+          "symbol": "C_m",
+          "symbol_latex": "C_m"
+        },
+        {
+          "name": "nonlinear_factor",
+          "description": "C_n (BB.14).",
+          "unit": "1",
+          "symbol": "C_n",
+          "symbol_latex": "C_n"
+        },
+        {
+          "name": "taper_factor",
+          "description": "Taper factor c (BB.16 or BB.17).",
+          "unit": "1",
+          "symbol": "c",
+          "symbol_latex": "c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "polar_radius",
+          "description": "i_s = √(i_y² + i_z² + a²).",
+          "unit": "mm",
+          "symbol": "i_s",
+          "symbol_latex": "i_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N_crT = [π²E(I_za² + I_w)/L_t² + GI_T]/i_s²",
+          "latex": "N_{crT} = \\frac{1}{i_s^2}\\left(\\frac{\\pi^2 E I_z a^2}{L_t^2} + \\frac{\\pi^2 E I_w}{L_t^2} + G I_T\\right)"
+        },
+        {
+          "text": "i_s² = i_y² + i_z² + a²",
+          "latex": "i_s^2 = i_y^2 + i_z^2 + a^2"
+        },
+        {
+          "text": "η = N_crE/N_crT,   N_crE = π²EI_z/L_t²",
+          "latex": "\\eta = \\frac{N_{crE}}{N_{crT}}, \\quad N_{crE} = \\frac{\\pi^2 E I_z}{L_t^2}"
+        },
+        {
+          "text": "C_m = 1/(B_0 + B_1β_t + B_2β_t²)",
+          "latex": "C_m = \\frac{1}{B_0 + B_1\\beta_t + B_2\\beta_t^2}"
+        },
+        {
+          "text": "B_0 = (1 + 10η)/(1 + 20η),   B_1 = 5√η/(π + 10√η),   B_2 = 0.5/(1 + π√η) − 0.5/(1 + 20η)",
+          "latex": "B_0 = \\frac{1 + 10\\eta}{1 + 20\\eta}, \\quad B_1 = \\frac{5\\sqrt{\\eta}}{\\pi + 10\\sqrt{\\eta}}, \\quad B_2 = \\frac{0.5}{1 + \\pi\\sqrt{\\eta}} - \\frac{0.5}{1 + 20\\eta}"
+        },
+        {
+          "text": "C_n = 12/[R_1 + 3R_2 + 4R_3 + 3R_4 + R_5 + 2(R_S − R_E)]",
+          "latex": "C_n = \\frac{12}{R_1 + 3R_2 + 4R_3 + 3R_4 + R_5 + 2(R_S - R_E)}"
+        },
+        {
+          "text": "tapered: c = 1 + 3/(h/t_f − 9)·(h_max/h_min − 1)^(2/3)",
+          "latex": "\\text{tapered: } c = 1 + \\frac{3}{h/t_f - 9}\\left(\\frac{h_{\\max}}{h_{\\min}} - 1\\right)^{2/3}"
+        },
+        {
+          "text": "haunched: c = 1 + 3/(h/t_f − 9)·(h_h/h_s)^(2/3)·√(L_h/L_y)",
+          "latex": "\\text{haunched: } c = 1 + \\frac{3}{h/t_f - 9}\\left(\\frac{h_h}{h_s}\\right)^{2/3}\\sqrt{\\frac{L_h}{L_y}}"
+        }
+      ],
+      "assumptions": [
+        "Doubly symmetric I-section; the restraint centroid is at distance a from the member centroid.",
+        "Only positive R values and a positive (R_S − R_E) enter C_n; R_E is the larger of R_1 and R_5."
+      ],
+      "limitations": [
+        "The critical moment with tension flange restraint (SCI P164 type) is not given; annex BB uses N_crT and the factors above in the stable lengths (see G-4506).",
+        "The taper factor applies for h ≥ 1.2b and h/t_f ≥ 20 (h/t_f checked, h/b not)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex BB.3.3.1 (BB.13), BB.3.3.2 (BB.14), (BB.15), BB.3.3.3 (BB.16), (BB.17), with AC2",
+          "note": "For I-sections with lateral restraint to the tension flange between torsional restraints at spacing L_t: N_crT = (1/i_s²)(π²EI_za²/L_t² + π²EI_w/L_t² + GI_T), i_s² = i_y² + i_z² + a²; N_crE = π²EI_z/L_t²; η = N_crE/N_crT; C_m = 1/(B_0 + B_1β_t + B_2β_t²), B_0 = (1 + 10η)/(1 + 20η), B_1 = 5√η/(π + 10√η), B_2 = 0.5/(1 + π√η) − 0.5/(1 + 20η); β_t = smaller/larger end moment, positive when compressing the unrestrained flange, not below −1. C_n = 12/[R_1 + 3R_2 + 4R_3 + 3R_4 + R_5 + 2(R_S − R_E)], R = (M_y,Ed + aN_Ed)/(f_yW_pl,y), only positive R and (R_S − R_E). Taper factor for h ≥ 1.2b and h/t_f ≥ 20: c = 1 + 3/(h/t_f − 9)·(h_max/h_min − 1)^(2/3) (tapered), 1 + 3/(h/t_f − 9)·(h_h/h_s)^(2/3)·√(L_h/L_y) (haunched). Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-4506",
+        "mechanical/G-4409",
+        "mechanical/G-3301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-3307.yaml"
+      },
+      "name_zh": "欧标受拉翼缘有侧向约束的构件：约束轴扭转屈曲力 N_crT、弯矩梯度系数 C_m、C_n 与加腋系数（EN 1993-1-1 附录 BB.3.3）",
+      "keywords": [
+        "EN 1993-1-1 annex BB.3.3",
+        "tension flange restraint",
+        "constrained axis torsional buckling",
+        "NcrT",
+        "Cm Cn modification factor",
+        "taper factor haunch",
+        "欧标",
+        "受拉翼缘约束",
+        "约束轴扭转屈曲",
+        "加腋",
+        "檩条约束屋面梁"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3307-en-tension-flange-restraint",
+      "guidance": "Use this for an I-section member whose tension flange is held laterally (for example a rafter by purlins) between torsional restraints, to Eurocode 3 annex BB.3.3. Give the torsional restraint spacing, the section properties and the restraint offset a. It returns the critical torsional buckling force N_crT and, as needed, C_m for a linear moment gradient (β_t), C_n for a non-linear one (R_1 to R_5) and the taper factor c of a tapered or haunched segment, for the stable lengths L_s (G-4506).",
+      "updated": "2026-12-19T14:51:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 366,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/366"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3307-V1"
     },
     {
       "id": "mechanical/G-3401",
@@ -45238,7 +45702,7 @@
           "description": "Warping constant.",
           "unit": "mm**6",
           "symbol": "I_w",
-          "symbol_latex": "I_{w}"
+          "symbol_latex": "I_w"
         }
       ],
       "formulas": [
@@ -58069,6 +58533,384 @@
       "featured_case": "G-4408-V1"
     },
     {
+      "id": "mechanical/G-4409",
+      "name": "Sheeting as continuous lateral and torsional restraint of beams (EN 1993-1-1 annex BB.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Whether trapezoidal sheeting fixed to a beam restrains it continuously: the shear stiffness S needed for lateral restraint (BB.2) and the rotational stiffness C_θ,k needed for torsional restraint (BB.3), with K_θ from table BB.1 and C_θ,k combined from the continuum, connection and distortion parts (BB.4).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Beam length L.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "depth",
+          "description": "Beam depth h.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "inertia_z",
+          "description": "Minor-axis second moment of area I_z.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_z",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{z}"
+        },
+        {
+          "name": "warping_constant",
+          "description": "Warping constant I_w, for (BB.2).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_w",
+          "unit": "mm**6",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**6"
+          },
+          "symbol_latex": "I_w"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant I_T, for (BB.2).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_T",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_T"
+        },
+        {
+          "name": "shear_stiffness",
+          "description": "Shear stiffness S of the sheeting per unit beam length (EN 1993-1-3), fixed at every rib. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "fixing",
+          "description": "every_rib or every_second_rib (S × 0.20).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "every_rib",
+            "every_second_rib"
+          ],
+          "default": {
+            "value": "every_rib",
+            "reason": "sheeting fixed at the bottom of each rib, as (BB.2) assumes"
+          }
+        },
+        {
+          "name": "plastic_moment",
+          "description": "Characteristic plastic moment M_pl,k, for (BB.3).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_pl,k",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{pl,k}"
+        },
+        {
+          "name": "moment_case",
+          "description": "Moment distribution case of table BB.1: 1, 2a, 2b, 3, 4 or 5.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1",
+            "2a",
+            "2b",
+            "3",
+            "4",
+            "5"
+          ],
+          "default": {
+            "value": "1",
+            "reason": "case 1, sagging moment with K_θ = 4.0, the largest value"
+          }
+        },
+        {
+          "name": "translational_restraint",
+          "description": "yes if the beam is also restrained against translation.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "no translational restraint, the larger K_θ"
+          }
+        },
+        {
+          "name": "analysis",
+          "description": "elastic (K_υ = 0.35) or plastic (K_υ = 1.00).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "elastic",
+            "plastic"
+          ],
+          "default": {
+            "value": "plastic",
+            "reason": "K_υ = 1.00, the larger value"
+          }
+        },
+        {
+          "name": "stiffness_continuum",
+          "description": "C_θR,k of the stabilizing continuum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_θR,k",
+          "unit": "kN*m/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m/m"
+          },
+          "symbol_latex": "C_{\\theta R,k}"
+        },
+        {
+          "name": "stiffness_connection",
+          "description": "C_θC,k of the connection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_θC,k",
+          "unit": "kN*m/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m/m"
+          },
+          "symbol_latex": "C_{\\theta C,k}"
+        },
+        {
+          "name": "stiffness_distortion",
+          "description": "C_θD,k from distortion of the beam section; leave out for usual rolled profiles (infinite).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_θD,k",
+          "unit": "kN*m/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m/m"
+          },
+          "symbol_latex": "C_{\\theta D,k}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "E = 210000 MPa in EN 1993-1-1 3.2.6",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "G.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 81000.0,
+            "reason": "G ≈ 81000 MPa in EN 1993-1-1 3.2.6",
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_shear_stiffness",
+          "description": "S needed by (BB.2).",
+          "unit": "kN",
+          "symbol": "S_req",
+          "symbol_latex": "S_{\\mathrm{req}}"
+        },
+        {
+          "name": "effective_shear_stiffness",
+          "description": "S, or 0.20S with fixing at every second rib.",
+          "unit": "kN"
+        },
+        {
+          "name": "shear_ratio",
+          "description": "S_req/S.",
+          "unit": "1"
+        },
+        {
+          "name": "required_rotational_stiffness",
+          "description": "M_pl,k²/(EI_z)·K_θ·K_υ of (BB.3), per radian.",
+          "unit": "kN*m/m",
+          "symbol": "C_θ,req",
+          "symbol_latex": "C_{\\theta,\\mathrm{req}}"
+        },
+        {
+          "name": "rotational_stiffness",
+          "description": "C_θ,k from (BB.4), per radian.",
+          "unit": "kN*m/m",
+          "symbol": "C_θ,k",
+          "symbol_latex": "C_{\\theta,k}"
+        },
+        {
+          "name": "rotational_ratio",
+          "description": "C_θ,req/C_θ,k.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "k_theta",
+          "description": "K_θ from table BB.1.",
+          "unit": "1",
+          "symbol": "K_θ",
+          "symbol_latex": "K_\\theta"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S ≥ (EI_wπ²/L² + GI_T + EI_zπ²/L²·0.25h²)·70/h²;   every second rib: 0.20S",
+          "latex": "S \\ge \\left(E I_w \\frac{\\pi^2}{L^2} + G I_T + E I_z \\frac{\\pi^2}{L^2} 0.25 h^2\\right)\\frac{70}{h^2}; \\quad \\text{every second rib: } 0.20 S"
+        },
+        {
+          "text": "C_θ,k > M_pl,k²/(EI_z)·K_θ·K_υ,   K_υ = 0.35 (elastic), 1.00 (plastic)",
+          "latex": "C_{\\theta,k} > \\frac{M_{pl,k}^2}{E I_z} K_\\theta K_\\upsilon, \\quad K_\\upsilon = 0.35\\ \\text{(elastic)},\\ 1.00\\ \\text{(plastic)}"
+        },
+        {
+          "text": "1/C_θ,k = 1/C_θR,k + 1/C_θC,k + 1/C_θD,k",
+          "latex": "\\frac{1}{C_{\\theta,k}} = \\frac{1}{C_{\\theta R,k}} + \\frac{1}{C_{\\theta C,k}} + \\frac{1}{C_{\\theta D,k}}"
+        }
+      ],
+      "assumptions": [
+        "Rotational stiffnesses are per metre of beam and per radian.",
+        "S and the stiffness parts come from EN 1993-1-3 or tests; they are inputs here."
+      ],
+      "limitations": [
+        "The sheeting's own S and C_θR,k are not derived (EN 1993-1-3 10.1).",
+        "Clauses marked B (buildings)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex BB.2.1 (BB.2), BB.2.2 (BB.3), (BB.4), table BB.1, with AC2",
+          "note": "A beam connected to trapezoidal sheeting is laterally restrained in the plane of the sheeting if S ≥ (EI_wπ²/L² + GI_T + EI_zπ²/L²·0.25h²)·70/h²; with fixing at every second rib S is replaced by 0.20S. It is sufficiently restrained against torsion if C_θ,k > M_pl,k²/(EI_z)·K_θ·K_υ, K_υ = 0.35 (elastic analysis) or 1.00 (plastic), K_θ from table BB.1 (cases 1, 2a, 2b, 3, 4, 5: 4.0, 3.5, 3.5, 2.8, 1.6, 1.0 without and 0, 0.12, 0.23, 0, 1.0, 0.7 with translational restraint); 1/C_θ,k = 1/C_θR,k + 1/C_θC,k + 1/C_θD,k. G = 81000 MPa (3.2.6). Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-4402",
+        "mechanical/G-3307",
+        "mechanical/G-4506"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-4409.yaml"
+      },
+      "name_zh": "欧标压型钢板对梁的连续侧向约束与扭转约束：所需剪切刚度与转动刚度（EN 1993-1-1 附录 BB.2）",
+      "keywords": [
+        "EN 1993-1-1 annex BB.2",
+        "trapezoidal sheeting shear stiffness",
+        "continuous lateral restraint",
+        "rotational stiffness C_theta",
+        "K_theta table BB.1",
+        "欧标",
+        "压型钢板",
+        "连续侧向约束",
+        "蒙皮剪切刚度",
+        "转动刚度"
+      ],
+      "group": "steel-stability",
+      "slug": "g-4409-en-continuous-restraint",
+      "guidance": "Use this to check whether trapezoidal sheeting fixed to a beam restrains it continuously, to Eurocode 3 annex BB.2. For lateral restraint give the beam length, depth, I_z, I_w and I_T and the sheeting shear stiffness S; for torsional restraint give M_pl,k, the moment case of table BB.1 and the rotational stiffness parts. S and the stiffness parts come from EN 1993-1-3 or the sheeting supplier.",
+      "updated": "2026-12-19T14:47:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 366,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/366"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-4409-V1"
+    },
+    {
       "id": "mechanical/G-4410",
       "name": "Member forces in a bracing panel under a horizontal force",
       "version": "1.0.0",
@@ -60111,7 +60953,7 @@
       "group": "steel-beams",
       "slug": "g-4506-en-plastic-stable-length",
       "guidance": "Use this in plastic design to Eurocode 3 to see how far the next restraint may be from a rotated plastic hinge. Give i_z, f_y, h and t_f, and as needed A, W_pl,y and I_T (for L_m), ψ (for L_stable of 6.3.5.3) and C_m or C_n with the plastic moments (for L_s). Lateral-torsional buckling can be ignored in segments no longer than these lengths.",
-      "updated": "2026-12-19T14:09:31+00:00",
+      "updated": "2026-12-19T14:21:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -142294,7 +143136,7 @@
             "hard_min_exclusive": false,
             "unit": "mm"
           },
-          "symbol_latex": "L_{t}"
+          "symbol_latex": "L_t"
         },
         {
           "name": "head_shape",
@@ -142534,7 +143376,7 @@
             "hard_min_exclusive": false,
             "unit": "mm"
           },
-          "symbol_latex": "L_{t}"
+          "symbol_latex": "L_t"
         },
         {
           "name": "bottom_head",
