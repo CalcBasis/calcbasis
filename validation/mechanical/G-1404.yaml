@@ -1,0 +1,311 @@
+calculation: mechanical/G-1404
+cases:
+- id: G-1404-V1
+  title: Internal part, S355, c/t = 40, α = 0.6, ψ = −0.5
+  kind: hand_calculation
+  source: 'ε = √(235/355) = 0.8136; α > 0.5: class 1 396ε/(13α − 1) = 47.38, class 2 456ε/(13α − 1) = 54.56; ψ >
+    −1: class 3 42ε/(0.67 + 0.33ψ) = 67.67. 40 ≤ 47.38: class 1.'
+  inputs:
+    part: internal
+    width_to_thickness: '40'
+    yield_strength: 355 MPa
+    plastic_ratio: '0.6'
+    stress_ratio: '-0.5'
+  expect:
+    no_warnings: true
+    results:
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      limit_class_1:
+        value: 47.38119696071522
+        unit: '1'
+        rel_tol: 1.0e-09
+      limit_class_2:
+        value: 54.56016619718723
+        unit: '1'
+        rel_tol: 1.0e-09
+      limit_class_3:
+        value: 67.66711597149849
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1404-V2
+  title: Internal part, S235, c/t = 100, α = 0.4, ψ = −1.5
+  kind: hand_calculation
+  source: 'α ≤ 0.5: 36/α = 90, 41.5/α = 103.75; ψ ≤ −1: 62ε(1 − ψ)√(−ψ) = 62·2.5·√1.5 = 189.8. 90 < 100 ≤ 103.75:
+    class 2.'
+  inputs:
+    part: internal
+    width_to_thickness: '100'
+    yield_strength: 235 MPa
+    plastic_ratio: '0.4'
+    stress_ratio: '-1.5'
+  expect:
+    no_warnings: true
+    results:
+      epsilon:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-12
+      limit_class_1:
+        value: 90
+        unit: '1'
+        rel_tol: 1.0e-12
+      limit_class_2:
+        value: 103.75
+        unit: '1'
+        rel_tol: 1.0e-12
+      limit_class_3:
+        value: 189.8354550656963
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1404-V3
+  title: Outstand, tip in compression, S275, c/t = 12, α = 0.8, ψ = 0.5
+  kind: hand_calculation
+  source: 'ε = 0.9244; 9ε/α = 10.40, 10ε/α = 11.56; k_σ = 0.57 − 0.21ψ + 0.07ψ² = 0.4825; class 3 21ε√k_σ = 13.48.
+    11.56 < 12 ≤ 13.48: class 3.'
+  inputs:
+    part: outstand_tip_compression
+    width_to_thickness: '12'
+    yield_strength: 275 MPa
+    plastic_ratio: '0.8'
+    stress_ratio: '0.5'
+  expect:
+    no_warnings: true
+    results:
+      epsilon:
+        value: 0.924416
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-12
+      limit_class_1:
+        value: 10.399683124543223
+        unit: '1'
+        rel_tol: 1.0e-09
+      limit_class_2:
+        value: 11.555203471714691
+        unit: '1'
+        rel_tol: 1.0e-09
+      buckling_factor:
+        value: 0.4825
+        unit: '1'
+        rel_tol: 1.0e-09
+      limit_class_3:
+        value: 13.484521429469353
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1404-V4
+  title: Outstand, tip in tension, S235, c/t = 12, α = 0.6, ψ = −0.5
+  kind: hand_calculation
+  source: 9ε/(α√α) = 9/(0.6·0.7746) = 19.36; k_σ = 1.7 − 5ψ + 17.1ψ² = 8.475; class 3 21√8.475 = 61.13. Class 1.
+  inputs:
+    part: outstand_tip_tension
+    width_to_thickness: '12'
+    yield_strength: 235 MPa
+    plastic_ratio: '0.6'
+    stress_ratio: '-0.5'
+  expect:
+    no_warnings: true
+    results:
+      epsilon:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      limit_class_1:
+        value: 19.364916731037084
+        unit: '1'
+        rel_tol: 1.0e-09
+      limit_class_2:
+        value: 21.516574145596763
+        unit: '1'
+        rel_tol: 1.0e-09
+      buckling_factor:
+        value: 8.475000000000001
+        unit: '1'
+        rel_tol: 1.0e-09
+      limit_class_3:
+        value: 61.13489183764048
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1404-V5
+  title: Equal angle L80×8 in compression, S235 (h/t = 10)
+  kind: hand_calculation
+  source: 'h/t = 10 ≤ 15ε; (b + h)/(2t) = 160/16 = 10 ≤ 11.5ε: class 3 (table 5.2 gives no class 1 or 2 limit for
+    angles).'
+  inputs:
+    part: angle
+    width_to_thickness: '10'
+    yield_strength: 235 MPa
+    thickness: 8 mm
+    other_leg: 80 mm
+  expect:
+    warnings:
+    - angle_class_1_2
+    results:
+      epsilon:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-12
+      limit_class_3:
+        value: 15
+        unit: '1'
+        rel_tol: 1.0e-12
+      mean_leg_ratio:
+        value: 10
+        unit: '1'
+        rel_tol: 1.0e-12
+      limit_mean_leg:
+        value: 11.5
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1404-V6
+  title: 'Unequal angle L128×80×8, S235: long leg h/t = 16'
+  kind: hand_calculation
+  source: 'h/t = 16 > 15ε: class 4; (128 + 80)/16 = 13 > 11.5.'
+  inputs:
+    part: angle
+    width_to_thickness: '16'
+    yield_strength: 235 MPa
+    thickness: 8 mm
+    other_leg: 80 mm
+  expect:
+    warnings:
+    - angle_class_1_2
+    - class_4
+    results:
+      limit_class_3:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_mean_leg:
+        value: 11.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 4
+        unit: '1'
+        rel_tol: 1.0e-12
+      mean_leg_ratio:
+        value: 13
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1404-V7
+  title: 'Internal part, S355, c/t = 70, α = 0.7, ψ = −0.4: class 4'
+  kind: hand_calculation
+  source: 'Class 3 limit 42ε/(0.67 − 0.132) = 63.52 < 70: class 4.'
+  inputs:
+    part: internal
+    width_to_thickness: '70'
+    yield_strength: 355 MPa
+    plastic_ratio: '0.7'
+    stress_ratio: '-0.4'
+  expect:
+    warnings:
+    - class_4
+    results:
+      limit_class_1:
+        value: 39.7768
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_class_2:
+        value: 45.8036
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 4
+        unit: '1'
+        rel_tol: 1.0e-12
+      limit_class_3:
+        value: 63.51653079109059
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1404-B1
+  title: α = 0.5 exactly, S235
+  kind: boundary
+  source: 'Both branches meet: 396/(6.5 − 1) = 72 = 36/0.5; 456/5.5 = 82.9 against 41.5/0.5 = 83; the code applies
+    36ε/α and 41.5ε/α at α ≤ 0.5. ψ = −1 takes the ψ ≤ −1 branch: 62·2·1 = 124 (the other branch gives 42/0.34 =
+    123.5).'
+  inputs:
+    part: internal
+    width_to_thickness: '72'
+    yield_strength: 235 MPa
+    plastic_ratio: '0.5'
+    stress_ratio: '-1'
+  expect:
+    no_warnings: true
+    results:
+      epsilon:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      limit_class_1:
+        value: 72
+        unit: '1'
+        rel_tol: 1.0e-12
+      limit_class_2:
+        value: 83
+        unit: '1'
+        rel_tol: 1.0e-12
+      limit_class_3:
+        value: 124
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1404-R1
+  title: Internal part without α and ψ
+  kind: reject
+  inputs:
+    part: internal
+    width_to_thickness: '40'
+    yield_strength: 355 MPa
+  expect_error: missing_input
+- id: G-1404-R2
+  title: Angle without the other leg
+  kind: reject
+  inputs:
+    part: angle
+    width_to_thickness: '10'
+    yield_strength: 235 MPa
+    thickness: 8 mm
+  expect_error: missing_input
+- id: G-1404-R3
+  title: Outstand with ψ < −1
+  kind: reject
+  inputs:
+    part: outstand_tip_compression
+    width_to_thickness: '10'
+    yield_strength: 355 MPa
+    plastic_ratio: '0.6'
+    stress_ratio: '-1.5'
+  expect_error: out_of_scope
