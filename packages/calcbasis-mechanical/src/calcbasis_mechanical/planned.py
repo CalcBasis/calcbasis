@@ -975,6 +975,18 @@ _PLANNED = (
         keywords=('Housner sloshing', 'liquid sloshing', 'impulsive mass', 'convective mass', 'sloshing period', 'sloshing wave height', 'hydrodynamic pressure tank earthquake', 'TID-7024', '液体晃动', '储液晃动', '脉冲质量', '对流质量', '晃动周期', '晃动波高', '豪斯纳模型'),
         related=('mechanical/V-6403', 'mechanical/V-6401'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-7108',
+        name='Edge shear and moment at a cylinder junction under internal pressure (NASA TR R-103)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Discontinuity shear force and bending moment per unit circumference where a pressurised cylinder changes thickness or meets a hemispherical or part-spherical head or a flat head, with the resulting stresses, displacement and rotation at the edge of the cylinder, by the closed-form solutions of NASA TR R-103.'
+        ),
+        methods=('R. H. Johns and T. W. Orange, Theoretical elastic stress distributions arising from discontinuities and edge loads in several shell-type structures, NASA Technical Report R-103, 1961: equations 1 to 3, 17 to 22 and 26 to 30',),
+        keywords=('discontinuity stress', 'edge shear and moment', 'shell junction', 'edge bending', 'cylinder hemispherical head junction', 'cylinder flat head junction', 'thickness change', 'NASA TR R-103', '边缘力', '边缘弯矩', '不连续应力', '边缘应力', '结构不连续', '筒体与封头连接'),
+        related=('mechanical/V-7109', 'mechanical/V-7101', 'mechanical/V-7103'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
