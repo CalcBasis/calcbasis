@@ -49,6 +49,12 @@ STEEL_GROUPS = {
         "description": "Beam-to-column joints, panel zones, gusset plates and other joint details of steel "
         "structures: the checks on the connected parts rather than on the bolts and welds themselves.",
     },
+    "steel-composite": {
+        "name": "Steel-concrete composite beams",
+        "name_zh": "钢-混凝土组合梁",
+        "description": "Steel beams acting together with a concrete slab: the effective slab width, the shear "
+        "connectors that tie the two together, and the strength and stiffness of the composite section.",
+    },
     "steel-plates": {
         "name": "Steel plate buckling and plate girders",
         "name_zh": "钢结构板件屈曲与板梁",
@@ -71,6 +77,10 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "A·f": r"A f",
+    "V_s/N_v": r"V_s/N_v",
+    "N_v0": r"N_{v0}",
+    "h_c1": r"h_{c1}",
     "l_f/t": r"l_f/t",
     "k_1·ε_k": r"k_1 \varepsilon_k",
     "k_2·ε_k": r"k_2 \varepsilon_k",
@@ -3368,6 +3378,47 @@ STEEL = {
             r"K_m = 0.303\, E D^3 \beta^{2.35} \gamma^{0.3 \beta^{13.62} - 1.75} (\sin\theta)^{2.89 \beta - 2.52} \quad \text{(X)}",
             r"K_{mo} = 2.083\, E D^3 (\sin\theta)^{-1.23} (\cos\varphi')^{6.85} \gamma^{-2.44} \beta^{2.27} \quad \text{(X)}",
             r"\frac{K_m}{i_b} \ge \frac{60}{1 + G}, \quad G = \frac{i_b}{i_c}",
+        ],
+    },
+    "mechanical/G-7501": {
+        "group": "steel-composite",
+        "slug": "g-7501-gb-composite-effective-width",
+        "featured_case": "G-7501-V1",
+        "guidance": (
+            "Use this first when you design a steel beam that works together with the concrete slab on top of it. Only a strip of the slab near the beam really helps, because the slab further away lags behind. The calculation gives the width of that strip. It depends on the span, on how far away the next beam is, and on whether the beam is at the edge of the floor."
+        ),
+        "formulas_latex": [
+            r"b_e = b_0 + b_1 + b_2",
+            r"b_1 = \min\left(\frac{l_e}{6},\; S_1\right), \quad b_2 = \min\left(\frac{l_e}{6},\; \frac{S_0}{2}\right)",
+            r"l_e = l,\quad 0.6\, l,\quad 0.8\, l,\quad 0.2\, (l + l_2)",
+        ],
+    },
+    "mechanical/G-7506": {
+        "group": "steel-composite",
+        "slug": "g-7506-gb-shear-connector-number",
+        "featured_case": "G-7506-V1",
+        "guidance": (
+            "Use this to find how many studs or other connectors a composite beam needs. Between the point of largest moment and a support, the connectors must pass the whole force of the slab into the steel beam. That force is the smaller of what the steel beam and the concrete slab can each carry. Dividing it by the strength of one connector gives the number, and at least half of that number is always needed."
+        ),
+        "formulas_latex": [
+            r"V_s = \min(A f,\; b_e h_{c1} f_c) \quad \text{(to an end support)}",
+            r"V_s = \min(A f,\; b_e h_{c1} f_c) + A_{st} f_{st} \quad \text{(to an interior support)}",
+            r"n_f = \frac{V_s}{N_v}, \quad n_r \ge 0.5\, n_f",
+        ],
+    },
+    "mechanical/G-7507": {
+        "group": "steel-composite",
+        "slug": "g-7507-gb-shear-connector-strength",
+        "featured_case": "G-7507-V1",
+        "guidance": (
+            "Use this for the strength of one shear connector, the part welded on top of the steel beam that stops the concrete slab from sliding along it. A headed stud can fail by crushing the concrete around it or by shearing off, and the lower of the two governs. When the slab is cast on profiled steel sheeting the studs sit in narrow ribs of concrete and carry less."
+        ),
+        "formulas_latex": [
+            r"N_{v0} = 0.43\, A_s \sqrt{E_c f_c} \le 0.7\, A_s f_u \quad \text{(stud)}",
+            r"N_{v0} = 0.26\, (t + 0.5\, t_w)\, l_c \sqrt{E_c f_c} \quad \text{(channel)}",
+            r"\beta_v = 0.6\, \frac{b_w}{h_e} \cdot \frac{h_d - h_e}{h_e} \le 1 \quad \text{(ribs parallel, } b_w/h_e < 1.5\text{)}",
+            r"\beta_v = \frac{0.85}{\sqrt{n_0}} \cdot \frac{b_w}{h_e} \cdot \frac{h_d - h_e}{h_e} \le 1 \quad \text{(ribs across)}",
+            r"N_v = \beta_v\, k_r\, N_{v0}, \quad k_r = 0.9 \;\text{(hogging)}",
         ],
     },
 }

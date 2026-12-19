@@ -117,6 +117,11 @@
       "name_zh": "钢结构节点与连接构造",
       "description": "Beam-to-column joints, panel zones, gusset plates and other joint details of steel structures: the checks on the connected parts rather than on the bolts and welds themselves."
     },
+    "steel-composite": {
+      "name": "Steel-concrete composite beams",
+      "name_zh": "钢-混凝土组合梁",
+      "description": "Steel beams acting together with a concrete slab: the effective slab width, the shear connectors that tie the two together, and the strength and stiffness of the composite section."
+    },
     "steel-plates": {
       "name": "Steel plate buckling and plate girders",
       "name_zh": "钢结构板件屈曲与板梁",
@@ -174,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 723,
+    "available": 726,
     "hosted": 82,
     "planned": 0
   },
@@ -60599,7 +60604,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{\\mathrm{c1}}"
+          "symbol_latex": "h_{c1}"
         },
         {
           "name": "thickness",
@@ -61346,7 +61351,7 @@
       "group": "steel-joints",
       "slug": "g-6204-gb-gusset-slenderness-limits",
       "guidance": "Use this when you size a truss gusset plate that a compression diagonal pushes on. A thin plate with a long unsupported stretch between the end of the diagonal and the chord can buckle, and so can a long free edge. The calculation compares both with their limits, tells you whether a full stability check is needed, and gives the least thickness.",
-      "updated": "2026-12-19T04:56:35+00:00",
+      "updated": "2026-12-19T05:06:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -62017,7 +62022,7 @@
       "group": "steel-joints",
       "slug": "g-6206-gb-gusset-plate-stability",
       "guidance": "Use this to check that a truss gusset plate does not buckle under a compression diagonal. The plate is taken to fold along a line that runs around the end of the diagonal. That line splits the plate into three strips, and each strip is checked as a short column carrying its share of the force. The strip lengths come from the joint drawing.",
-      "updated": "2026-12-19T04:56:35+00:00",
+      "updated": "2026-12-19T05:06:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -63061,7 +63066,7 @@
       "group": "steel-joints",
       "slug": "g-6407-gb-tube-joint-stiffness",
       "guidance": "Use this for a joint where one round tube is welded straight onto another with no stiffeners. The wall of the main tube flexes under the branch, so the joint is neither a pin nor fully rigid. The calculation gives how stiff the joint is when the branch pushes or bends. For a Vierendeel truss it also tells you whether the joint is stiff enough to be modelled as rigid.",
-      "updated": "2026-12-19T04:56:35+00:00",
+      "updated": "2026-12-19T05:06:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -63643,6 +63648,873 @@
         }
       ],
       "featured_case": "G-7301-V1"
+    },
+    {
+      "id": "mechanical/G-7501",
+      "name": "Effective width of the concrete flange of a composite beam (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective width of the concrete slab acting with a steel beam per GB 50017 clause 14.1.2, for simply supported and continuous beams, interior and edge beams.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "region",
+          "description": "Simply supported beam, or the region of a continuous beam.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "simple",
+            "interior_span_sagging",
+            "end_span_sagging",
+            "support_hogging"
+          ]
+        },
+        {
+          "name": "beam_position",
+          "description": "Interior beam (slab on both sides) or edge beam.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "interior",
+            "edge"
+          ]
+        },
+        {
+          "name": "span",
+          "description": "Span of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "adjacent_span",
+          "description": "Hogging region: the span on the other side of the support.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{2}"
+        },
+        {
+          "name": "top_width",
+          "description": "Width b_0: top of the haunch, top flange of the steel beam, or transverse stud spacing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{0}"
+        },
+        {
+          "name": "clear_spacing",
+          "description": "Clear distance S_0 between the top flanges or haunches of adjacent beams.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S_{0}"
+        },
+        {
+          "name": "overhang",
+          "description": "Edge beam: actual width S_1 of slab outside b_0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "S_1"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_width",
+          "description": "Effective width of the concrete flange.",
+          "unit": "mm",
+          "symbol": "b_e",
+          "symbol_latex": "b_{e}"
+        },
+        {
+          "name": "outer_width",
+          "description": "Slab width counted on the outer side.",
+          "unit": "mm",
+          "symbol": "b_1",
+          "symbol_latex": "b_{1}"
+        },
+        {
+          "name": "inner_width",
+          "description": "Slab width counted on the inner side.",
+          "unit": "mm",
+          "symbol": "b_2",
+          "symbol_latex": "b_{2}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "equivalent_span",
+          "description": "Equivalent span.",
+          "unit": "mm",
+          "symbol": "l_e",
+          "symbol_latex": "l_{e}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "b_e = b_0 + b_1 + b_2",
+          "latex": "b_e = b_0 + b_1 + b_2"
+        },
+        {
+          "text": "b_1 = min(l_e/6, S_1), b_2 = min(l_e/6, S_0/2)",
+          "latex": "b_1 = \\min\\left(\\frac{l_e}{6},\\; S_1\\right), \\quad b_2 = \\min\\left(\\frac{l_e}{6},\\; \\frac{S_0}{2}\\right)"
+        },
+        {
+          "text": "l_e = l (simple), 0.6·l (interior span), 0.8·l (end span), 0.2·(l + l_2) (support)",
+          "latex": "l_e = l,\\quad 0.6\\, l,\\quad 0.8\\, l,\\quad 0.2\\, (l + l_2)"
+        }
+      ],
+      "assumptions": [
+        "An interior beam has the same clear spacing on both sides, so both side widths equal b_2.",
+        "The side widths are taken as l_e/6 whatever the position of the plastic neutral axis."
+      ],
+      "limitations": [
+        "For strength checks of the section. Deflection and the effective widths of other codes are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "14.1.2, expression (14.1.2)",
+          "note": "b_e = b_0 + b_1 + b_2 at midspan and at interior supports. b_0 is the width of the top of the haunch (taken at 45° when the haunch is flatter), the top flange width when there is no haunch, or the transverse stud spacing when the slab does not bear directly on the beam (0 for one row). b_1 and b_2, the outer and inner slab widths, are each 1/6 of the equivalent span l_e, b_1 not more than the actual overhang S_1 and b_2 not more than half the clear distance S_0 to the next beam flange or haunch. l_e is the span of a simply supported beam; for a continuous beam 0.6·l in the sagging region of an interior span, 0.8·l in that of an end span, and 20 % of the sum of the two adjacent spans in the hogging region over a support. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-7506",
+        "mechanical/G-7507",
+        "mechanical/G-5008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7501.yaml"
+      },
+      "name_zh": "国标组合梁混凝土翼板有效宽度",
+      "keywords": [
+        "GB 50017 composite beam effective width",
+        "concrete flange effective width steel beam",
+        "composite beam slab width equivalent span",
+        "shear lag slab composite",
+        "组合梁 有效宽度",
+        "混凝土翼板有效宽度",
+        "钢-混凝土组合梁 翼板计算宽度",
+        "等效跨径"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7501-gb-composite-effective-width",
+      "guidance": "Use this first when you design a steel beam that works together with the concrete slab on top of it. Only a strip of the slab near the beam really helps, because the slab further away lags behind. The calculation gives the width of that strip. It depends on the span, on how far away the next beam is, and on whether the beam is at the edge of the floor.",
+      "updated": "2026-12-19T05:08:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 345,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/345"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7501-V1"
+    },
+    {
+      "id": "mechanical/G-7506",
+      "name": "Number of shear connectors in a shear span of a composite beam (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Longitudinal shear between the steel beam and the concrete flange in one shear span and the number of connectors for full shear connection per GB 50017 clause 14.3.4, with the degree of connection of a given number and the even spacing.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shear_span",
+          "description": "Shear span from the largest sagging moment to an end support, or to an interior support.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "to_end_support",
+            "to_interior_support"
+          ]
+        },
+        {
+          "name": "steel_area",
+          "description": "Area of the steel beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "steel_strength",
+          "description": "Design strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective width of the concrete flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{e}"
+        },
+        {
+          "name": "slab_thickness",
+          "description": "Thickness of the concrete flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{c1}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Design compressive strength of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "connector_strength",
+          "description": "Design shear strength of one connector.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_v",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{v}"
+        },
+        {
+          "name": "rebar_area",
+          "description": "Longitudinal slab reinforcement within the effective width over the interior support.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_st",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{st}}"
+        },
+        {
+          "name": "rebar_strength",
+          "description": "Design tensile strength of the reinforcement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_st",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{st}}"
+        },
+        {
+          "name": "provided_number",
+          "description": "Number of connectors provided in the shear span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_r"
+        },
+        {
+          "name": "span_length",
+          "description": "Length of the shear span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{s}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "full_number",
+          "description": "Connectors for full shear connection, rounded up.",
+          "unit": "1",
+          "symbol": "n_f",
+          "symbol_latex": "n_f"
+        },
+        {
+          "name": "longitudinal_shear",
+          "description": "Longitudinal shear in the shear span.",
+          "unit": "kN",
+          "symbol": "V_s",
+          "symbol_latex": "V_s"
+        },
+        {
+          "name": "least_number",
+          "description": "Fewest connectors allowed (50 % of n_f), rounded up.",
+          "unit": "1",
+          "symbol": "n_min",
+          "symbol_latex": "n_{\\min}"
+        },
+        {
+          "name": "connection_degree",
+          "description": "Provided number divided by the exact number for full connection.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        },
+        {
+          "name": "spacing",
+          "description": "Even spacing of the provided (or full) number over the shear span.",
+          "unit": "mm",
+          "symbol": "p",
+          "symbol_latex": "p"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "steel_force",
+          "description": "A·f.",
+          "unit": "kN",
+          "symbol": "A·f",
+          "symbol_latex": "A f"
+        },
+        {
+          "name": "concrete_force",
+          "description": "b_e·h_c1·f_c.",
+          "unit": "kN",
+          "symbol": "N_cf",
+          "symbol_latex": "N_{\\mathrm{cf}}"
+        },
+        {
+          "name": "exact_number",
+          "description": "V_s/N_v before rounding.",
+          "unit": "1",
+          "symbol": "V_s/N_v",
+          "symbol_latex": "V_s/N_v"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "to an end support: V_s = min(A·f, b_e·h_c1·f_c)",
+          "latex": "V_s = \\min(A f,\\; b_e h_{c1} f_c) \\quad \\text{(to an end support)}"
+        },
+        {
+          "text": "to an interior support: V_s = min(A·f, b_e·h_c1·f_c) + A_st·f_st",
+          "latex": "V_s = \\min(A f,\\; b_e h_{c1} f_c) + A_{st} f_{st} \\quad \\text{(to an interior support)}"
+        },
+        {
+          "text": "n_f = V_s/N_v; partial connection: n_r ≥ 0.5·n_f",
+          "latex": "n_f = \\frac{V_s}{N_v}, \\quad n_r \\ge 0.5\\, n_f"
+        }
+      ],
+      "assumptions": [
+        "Flexible connectors (headed studs or channels) spread evenly over the shear span.",
+        "The spacing is the shear span length divided by the number of connectors."
+      ],
+      "limitations": [
+        "Where a large point load acts within the shear span the connectors are shared in proportion to the areas of the shear diagram; that split is not done here.",
+        "The largest and smallest spacings of clause 14.7 are not checked.",
+        "Take N_v in a hogging region with its 0.9 factor (G-7507)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "14.3.4, expressions (14.3.4-1) and (14.3.4-2)",
+          "note": "With flexible connectors the beam is divided into shear spans at the points of largest moment and at the supports. From the point of largest sagging moment to an end support V_s is the smaller of A·f and b_e·h_c1·f_c. From the point of largest sagging moment to an interior support (largest hogging moment) V_s = min(A·f, b_e·h_c1·f_c) + A_st·f_st. Full connection needs n_f = V_s/N_v connectors in the shear span, spread evenly; with partial connection not fewer than 50 % of n_f. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-7507",
+        "mechanical/G-7501"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7506.yaml"
+      },
+      "name_zh": "国标组合梁抗剪连接件数量与纵向剪力（剪跨区段）",
+      "keywords": [
+        "GB 50017 number of shear connectors",
+        "composite beam longitudinal shear force shear span",
+        "degree of shear connection minimum 50 percent",
+        "stud spacing composite beam",
+        "抗剪连接件数量",
+        "组合梁 纵向剪力",
+        "剪跨区段 栓钉个数",
+        "部分抗剪连接 连接程度"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7506-gb-shear-connector-number",
+      "guidance": "Use this to find how many studs or other connectors a composite beam needs. Between the point of largest moment and a support, the connectors must pass the whole force of the slab into the steel beam. That force is the smaller of what the steel beam and the concrete slab can each carry. Dividing it by the strength of one connector gives the number, and at least half of that number is always needed.",
+      "updated": "2026-12-19T05:08:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 345,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/345"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7506-V1"
+    },
+    {
+      "id": "mechanical/G-7507",
+      "name": "Shear strength of headed studs and channel connectors (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design shear strength of one shear connector of a composite beam per GB 50017 clauses 14.3.1 to 14.3.3: headed studs with the steel limit, channel connectors, the reductions for slabs on profiled sheeting and the 0.9 factor in hogging regions.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "connector_type",
+          "description": "Headed stud or channel.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "stud",
+            "channel"
+          ]
+        },
+        {
+          "name": "concrete_modulus",
+          "description": "Modulus of elasticity of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{c}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Design compressive strength of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "stud_diameter",
+          "description": "Shank diameter of the stud.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "stud_tensile_strength",
+          "description": "Tensile strength f_u of the stud (GB/T 10433).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{u}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Channel: mean flange thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Channel: web thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "channel_length",
+          "description": "Channel: length of the connector.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{c}"
+        },
+        {
+          "name": "deck",
+          "description": "Solid slab, or profiled sheeting with ribs parallel to or across the beam.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "solid_slab",
+            "ribs_parallel",
+            "ribs_perpendicular"
+          ],
+          "default": {
+            "value": "solid_slab",
+            "reason": "No sheeting reduction unless a profiled sheet is stated."
+          }
+        },
+        {
+          "name": "rib_width",
+          "description": "Mean width of the concrete rib (top width if narrower at the top).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{w}"
+        },
+        {
+          "name": "rib_height",
+          "description": "Height of the concrete rib.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{e}"
+        },
+        {
+          "name": "stud_height",
+          "description": "Height of the stud.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{d}"
+        },
+        {
+          "name": "studs_per_rib",
+          "description": "Ribs across the beam: studs in one rib at a section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 10,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "One stud per rib is the usual arrangement.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{0}"
+        },
+        {
+          "name": "region",
+          "description": "Sagging or hogging moment region.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "sagging",
+            "hogging"
+          ],
+          "default": {
+            "value": "sagging",
+            "reason": "The 0.9 factor applies only where hogging is stated."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "strength",
+          "description": "Design shear strength of one connector.",
+          "unit": "kN",
+          "symbol": "N_v",
+          "symbol_latex": "N_{v}"
+        },
+        {
+          "name": "basic_strength",
+          "description": "Strength before the sheeting and region factors.",
+          "unit": "kN",
+          "symbol": "N_v0",
+          "symbol_latex": "N_{v0}"
+        },
+        {
+          "name": "deck_factor",
+          "description": "Reduction for profiled sheeting.",
+          "unit": "1",
+          "symbol": "β_v",
+          "symbol_latex": "\\beta_{v}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "concrete_value",
+          "description": "Stud: 0.43·A_s·√(E_c·f_c).",
+          "unit": "kN",
+          "symbol": "N_c",
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "steel_limit",
+          "description": "Stud: 0.7·A_s·f_u.",
+          "unit": "kN",
+          "symbol": "N_s",
+          "symbol_latex": "N_s"
+        },
+        {
+          "name": "stud_area",
+          "description": "Shank area of the stud.",
+          "unit": "mm**2",
+          "symbol": "A_s",
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "region_factor",
+          "description": "1.0 in sagging regions, 0.9 in hogging regions.",
+          "unit": "1",
+          "symbol": "k_r",
+          "symbol_latex": "k_{r}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "stud: N_v0 = 0.43·A_s·√(E_c·f_c) ≤ 0.7·A_s·f_u",
+          "latex": "N_{v0} = 0.43\\, A_s \\sqrt{E_c f_c} \\le 0.7\\, A_s f_u \\quad \\text{(stud)}"
+        },
+        {
+          "text": "channel: N_v0 = 0.26·(t + 0.5·t_w)·l_c·√(E_c·f_c)",
+          "latex": "N_{v0} = 0.26\\, (t + 0.5\\, t_w)\\, l_c \\sqrt{E_c f_c} \\quad \\text{(channel)}"
+        },
+        {
+          "text": "ribs parallel, b_w/h_e < 1.5: β_v = 0.6·(b_w/h_e)·(h_d − h_e)/h_e ≤ 1",
+          "latex": "\\beta_v = 0.6\\, \\frac{b_w}{h_e} \\cdot \\frac{h_d - h_e}{h_e} \\le 1 \\quad \\text{(ribs parallel, } b_w/h_e < 1.5\\text{)}"
+        },
+        {
+          "text": "ribs across: β_v = 0.85/√n_0·(b_w/h_e)·(h_d − h_e)/h_e ≤ 1",
+          "latex": "\\beta_v = \\frac{0.85}{\\sqrt{n_0}} \\cdot \\frac{b_w}{h_e} \\cdot \\frac{h_d - h_e}{h_e} \\le 1 \\quad \\text{(ribs across)}"
+        },
+        {
+          "text": "N_v = β_v·k_r·N_v0, k_r = 0.9 in hogging regions",
+          "latex": "N_v = \\beta_v\\, k_r\\, N_{v0}, \\quad k_r = 0.9 \\;\\text{(hogging)}"
+        }
+      ],
+      "assumptions": [
+        "Not more than three studs per rib are counted in the reduction for ribs across the beam."
+      ],
+      "limitations": [
+        "Strength of one connector. The number and spacing follow clause 14.3.4 (G-7506).",
+        "The welds of a channel connector are designed for N_v separately.",
+        "Stud dimensions, spacing and cover follow clause 14.7; they are not checked here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "14.3.1, expressions (14.3.1-1) and (14.3.1-2); 14.3.2, expressions (14.3.2-1) and (14.3.2-2); 14.3.3",
+          "note": "Headed stud: N_v = 0.43·A_s·√(E_c·f_c) ≤ 0.7·A_s·f_u. Channel: N_v = 0.26·(t + 0.5·t_w)·l_c·√(E_c·f_c), t being the mean flange thickness, t_w the web thickness and l_c the length of the channel. Studs in a slab on profiled sheeting: ribs parallel to the beam with b_w/h_e < 1.5, β_v = 0.6·(b_w/h_e)·((h_d − h_e)/h_e) ≤ 1; ribs across the beam, β_v = 0.85/√n_0·(b_w/h_e)·((h_d − h_e)/h_e) ≤ 1 with n_0 the studs in one rib at a section, not more than 3. b_w is the mean rib width (the top width when the rib is narrower at the top), h_e the rib height, h_d the stud height. Connectors in a hogging region: times 0.9. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-7506",
+        "mechanical/G-7501"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-7507.yaml"
+      },
+      "name_zh": "国标圆柱头焊钉（栓钉）与槽钢连接件受剪承载力",
+      "keywords": [
+        "GB 50017 headed stud shear strength",
+        "channel shear connector capacity",
+        "stud in profiled sheeting reduction factor",
+        "composite beam shear connector design strength",
+        "栓钉抗剪承载力",
+        "圆柱头焊钉 受剪承载力设计值",
+        "槽钢连接件",
+        "压型钢板 焊钉 折减系数"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7507-gb-shear-connector-strength",
+      "guidance": "Use this for the strength of one shear connector, the part welded on top of the steel beam that stops the concrete slab from sliding along it. A headed stud can fail by crushing the concrete around it or by shearing off, and the lower of the two governs. When the slab is cast on profiled steel sheeting the studs sit in narrow ribs of concrete and carry less.",
+      "updated": "2026-12-19T05:08:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 345,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/345"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7507-V1"
     },
     {
       "id": "mechanical/G-8006",

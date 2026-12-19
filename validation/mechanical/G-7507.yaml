@@ -1,0 +1,381 @@
+calculation: mechanical/G-7507
+cases:
+- id: G-7507-V1
+  title: 19 mm stud in C30 concrete, f_u = 400 MPa
+  kind: hand_calculation
+  source: A_s = 283.53 mm². √(30,000 x 14.3) = 654.98. Concrete value 0.43 x 283.53 x 654.98 = 79.85 kN; steel limit
+    0.7 x 283.53 x 400 = 79.39 kN, which governs.
+  inputs:
+    connector_type: stud
+    concrete_modulus: 30000 MPa
+    concrete_strength: 14.3 MPa
+    stud_diameter: 19 mm
+    stud_tensile_strength: 400 MPa
+  expect:
+    no_warnings: true
+    results:
+      basic_strength:
+        value: 79.388
+        unit: kN
+        rel_tol: 1.0e-05
+      deck_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      region_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_area:
+        value: 283.5287
+        unit: mm**2
+        rel_tol: 1.0e-06
+      concrete_value:
+        value: 79.8535
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_limit:
+        value: 79.388
+        unit: kN
+        rel_tol: 1.0e-05
+      strength:
+        value: 79.388
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7507-V2
+  title: 16 mm stud in C25 concrete
+  kind: hand_calculation
+  source: A_s = 201.06 mm². Concrete value 0.43 x 201.06 x √(28,000 x 11.9) = 49.91 kN, below the steel limit 56.30
+    kN.
+  inputs:
+    connector_type: stud
+    concrete_modulus: 28000 MPa
+    concrete_strength: 11.9 MPa
+    stud_diameter: 16 mm
+    stud_tensile_strength: 400 MPa
+  expect:
+    no_warnings: true
+    results:
+      basic_strength:
+        value: 49.9058
+        unit: kN
+        rel_tol: 1.0e-05
+      deck_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_area:
+        value: 201.062
+        unit: mm**2
+        rel_tol: 1.0e-05
+      region_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_value:
+        value: 49.9058
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_limit:
+        value: 56.2973
+        unit: kN
+        rel_tol: 1.0e-05
+      strength:
+        value: 49.9058
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7507-V3
+  title: Channel connector, t = 8.5 mm, t_w = 5.3 mm, 100 mm long, C30
+  kind: hand_calculation
+  source: 0.26 x (8.5 + 2.65) x 100 x 654.98 = 189.9 kN.
+  inputs:
+    connector_type: channel
+    concrete_modulus: 30000 MPa
+    concrete_strength: 14.3 MPa
+    flange_thickness: 8.5 mm
+    web_thickness: 5.3 mm
+    channel_length: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      basic_strength:
+        value: 189.879
+        unit: kN
+        rel_tol: 1.0e-05
+      region_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength:
+        value: 189.879
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7507-V4
+  title: '19 mm studs, two per rib, ribs across the beam: b_w = 120, h_e = 60, h_d = 100 mm'
+  kind: hand_calculation
+  source: β_v = 0.85/√2 x (120/60) x (40/60) = 0.8014. 0.8014 x 79.39 = 63.62 kN.
+  inputs:
+    connector_type: stud
+    concrete_modulus: 30000 MPa
+    concrete_strength: 14.3 MPa
+    stud_diameter: 19 mm
+    stud_tensile_strength: 400 MPa
+    deck: ribs_perpendicular
+    studs_per_rib: 2
+    rib_width: 120 mm
+    rib_height: 60 mm
+    stud_height: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      basic_strength:
+        value: 79.388
+        unit: kN
+        rel_tol: 1.0e-05
+      concrete_value:
+        value: 79.8535
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_limit:
+        value: 79.388
+        unit: kN
+        rel_tol: 1.0e-05
+      stud_area:
+        value: 283.529
+        unit: mm**2
+        rel_tol: 1.0e-05
+      region_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_factor:
+        value: 0.801388
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength:
+        value: 63.6205
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7507-V5
+  title: Ribs parallel to the beam with b_w/h_e = 1.2
+  kind: hand_calculation
+  source: β_v = 0.6 x 1.2 x (40/60) = 0.48. 0.48 x 79.39 = 38.11 kN.
+  inputs:
+    connector_type: stud
+    concrete_modulus: 30000 MPa
+    concrete_strength: 14.3 MPa
+    stud_diameter: 19 mm
+    stud_tensile_strength: 400 MPa
+    deck: ribs_parallel
+    rib_width: 72 mm
+    rib_height: 60 mm
+    stud_height: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      basic_strength:
+        value: 79.388
+        unit: kN
+        rel_tol: 1.0e-05
+      concrete_value:
+        value: 79.8535
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_limit:
+        value: 79.388
+        unit: kN
+        rel_tol: 1.0e-05
+      stud_area:
+        value: 283.529
+        unit: mm**2
+        rel_tol: 1.0e-05
+      region_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_factor:
+        value: 0.48
+        unit: '1'
+        rel_tol: 1.0e-09
+      strength:
+        value: 38.1063
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7507-V6
+  title: 19 mm stud in a hogging region
+  kind: hand_calculation
+  source: 0.9 x 79.39 = 71.45 kN.
+  inputs:
+    connector_type: stud
+    concrete_modulus: 30000 MPa
+    concrete_strength: 14.3 MPa
+    stud_diameter: 19 mm
+    stud_tensile_strength: 400 MPa
+    region: hogging
+  expect:
+    no_warnings: true
+    results:
+      basic_strength:
+        value: 79.388
+        unit: kN
+        rel_tol: 1.0e-05
+      deck_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_value:
+        value: 79.8535
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_limit:
+        value: 79.388
+        unit: kN
+        rel_tol: 1.0e-05
+      stud_area:
+        value: 283.529
+        unit: mm**2
+        rel_tol: 1.0e-05
+      region_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-12
+      strength:
+        value: 71.4492
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7507-B1
+  title: Ribs parallel with b_w/h_e = 1.5
+  kind: boundary
+  source: From 1.5 upward no reduction applies.
+  inputs:
+    connector_type: stud
+    concrete_modulus: 30000 MPa
+    concrete_strength: 14.3 MPa
+    stud_diameter: 19 mm
+    stud_tensile_strength: 400 MPa
+    deck: ribs_parallel
+    rib_width: 90 mm
+    rib_height: 60 mm
+    stud_height: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      strength:
+        value: 79.388
+        unit: kN
+        rel_tol: 1.0e-05
+      basic_strength:
+        value: 79.388
+        unit: kN
+        rel_tol: 1.0e-05
+      concrete_value:
+        value: 79.8535
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_limit:
+        value: 79.388
+        unit: kN
+        rel_tol: 1.0e-05
+      stud_area:
+        value: 283.529
+        unit: mm**2
+        rel_tol: 1.0e-05
+      region_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7507-B2
+  title: Five studs in a rib across the beam
+  kind: boundary
+  source: 'Only three are counted: β_v = 0.85/√3 x 2 x (40/60) = 0.6543.'
+  inputs:
+    connector_type: stud
+    concrete_modulus: 30000 MPa
+    concrete_strength: 14.3 MPa
+    stud_diameter: 19 mm
+    stud_tensile_strength: 400 MPa
+    deck: ribs_perpendicular
+    studs_per_rib: 5
+    rib_width: 120 mm
+    rib_height: 60 mm
+    stud_height: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      basic_strength:
+        value: 79.388
+        unit: kN
+        rel_tol: 1.0e-05
+      concrete_value:
+        value: 79.8535
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_limit:
+        value: 79.388
+        unit: kN
+        rel_tol: 1.0e-05
+      stud_area:
+        value: 283.529
+        unit: mm**2
+        rel_tol: 1.0e-05
+      region_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_factor:
+        value: 0.654331
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength:
+        value: 51.9461
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7507-R1
+  title: Stud without a diameter
+  kind: reject
+  inputs:
+    connector_type: stud
+    concrete_modulus: 30000 MPa
+    concrete_strength: 14.3 MPa
+  expect_error: invalid_value
+- id: G-7507-R2
+  title: Channel in a slab on profiled sheeting
+  kind: reject
+  inputs:
+    connector_type: channel
+    concrete_modulus: 30000 MPa
+    concrete_strength: 14.3 MPa
+    flange_thickness: 8.5 mm
+    web_thickness: 5.3 mm
+    channel_length: 100 mm
+    deck: ribs_parallel
+  expect_error: out_of_scope
+- id: G-7507-R3
+  title: Stud no higher than the rib
+  kind: reject
+  inputs:
+    connector_type: stud
+    concrete_modulus: 30000 MPa
+    concrete_strength: 14.3 MPa
+    stud_diameter: 19 mm
+    stud_tensile_strength: 400 MPa
+    deck: ribs_parallel
+    rib_width: 72 mm
+    rib_height: 60 mm
+    stud_height: 60 mm
+  expect_error: out_of_scope
+- id: G-7507-R4
+  title: Stud with a channel length
+  kind: reject
+  inputs:
+    connector_type: stud
+    concrete_modulus: 30000 MPa
+    concrete_strength: 14.3 MPa
+    stud_diameter: 19 mm
+    stud_tensile_strength: 400 MPa
+    channel_length: 100 mm
+  expect_error: invalid_value

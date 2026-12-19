@@ -2500,3 +2500,37 @@ def test_gb_gusset_stability_and_tube_joint_stiffness():
         0.303 * 0.6**2.35 * 15.0 ** (0.3 * 0.6**13.62 - 1.75)
     )
     assert x_out_of_plane(1.0, 1.0, math.pi / 2, 0.0, 0.6, 15.0) == pytest.approx(2.083 * 15.0**-2.44 * 0.6**2.27)
+
+
+def test_gb_composite_beam_connectors():
+    from calcbasis_mechanical.steel.g7501_gb_composite_effective_width import equivalent_span
+    from calcbasis_mechanical.steel.g7506_gb_shear_connector_number import longitudinal_shear
+    from calcbasis_mechanical.steel.g7507_gb_shear_connector_strength import deck_factor, stud_strength
+
+    assert equivalent_span("support_hogging", 9000.0, 7500.0) == pytest.approx(3300.0)
+    assert equivalent_span("end_span_sagging", 9000.0, None) == pytest.approx(7200.0)
+    # the concrete value and the steel limit of a stud cross where √(E_c·f_c) = 0.7·f_u/0.43
+    root = 0.7 * 400.0 / 0.43
+    concrete, steel = stud_strength(100.0, root, root, 400.0)
+    assert concrete == pytest.approx(steel)
+    # the sheeting factors never exceed 1 and fall with more studs per rib
+    assert deck_factor("ribs_parallel", 200.0, 60.0, 100.0, 1) == 1.0
+    one = deck_factor("ribs_perpendicular", 60.0, 60.0, 100.0, 1)
+    two = deck_factor("ribs_perpendicular", 60.0, 60.0, 100.0, 2)
+    assert two == pytest.approx(one / math.sqrt(2.0))
+    assert deck_factor("ribs_perpendicular", 60.0, 60.0, 100.0, 7) == deck_factor(
+        "ribs_perpendicular", 60.0, 60.0, 100.0, 3
+    )
+    assert longitudinal_shear(1720e3, 3432e3, 432e3) == pytest.approx(2152e3)
+    # the connectors of full connection carry the whole longitudinal shear
+    n = _run(
+        "G-7506",
+        shear_span="to_end_support",
+        steel_area="8000 mm**2",
+        steel_strength="215 MPa",
+        effective_width="2000 mm",
+        slab_thickness="120 mm",
+        concrete_strength="14.3 MPa",
+        connector_strength="79.388 kN",
+    )
+    assert n["full_number"] * 79.388 >= n["longitudinal_shear"] > (n["full_number"] - 1) * 79.388

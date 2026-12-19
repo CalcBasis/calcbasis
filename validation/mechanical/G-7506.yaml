@@ -1,0 +1,383 @@
+calculation: mechanical/G-7506
+cases:
+- id: G-7506-V1
+  title: 'Shear span to an end support: A = 8000 mm², Q235; slab 2000 x 120, C30; 19 mm studs'
+  kind: hand_calculation
+  source: 'A·f = 8000 x 215 = 1720 kN; b_e·h_c1·f_c = 2000 x 120 x 14.3 = 3432 kN. V_s = 1720 kN. 1720/79.388 =
+    21.67: 22 studs; at least 11 with partial connection.'
+  inputs:
+    shear_span: to_end_support
+    steel_area: 8000 mm**2
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_strength: 79.388 kN
+  expect:
+    no_warnings: true
+    results:
+      steel_force:
+        value: 1720
+        unit: kN
+        rel_tol: 1.0e-12
+      concrete_force:
+        value: 3432
+        unit: kN
+        rel_tol: 1.0e-12
+      longitudinal_shear:
+        value: 1720
+        unit: kN
+        rel_tol: 1.0e-12
+      exact_number:
+        value: 21.6657
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_number:
+        value: 22
+        unit: '1'
+        rel_tol: 1.0e-12
+      least_number:
+        value: 11
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7506-V2
+  title: 'Concrete governs: A = 15,000 mm², Q355; slab 1800 x 100'
+  kind: hand_calculation
+  source: 'A·f = 4575 kN; b_e·h_c1·f_c = 1800 x 100 x 14.3 = 2574 kN. 2574/79.388 = 32.42: 33 studs; at least 17.'
+  inputs:
+    shear_span: to_end_support
+    steel_area: 15000 mm**2
+    steel_strength: 305 MPa
+    effective_width: 1800 mm
+    slab_thickness: 100 mm
+    concrete_strength: 14.3 MPa
+    connector_strength: 79.388 kN
+  expect:
+    no_warnings: true
+    results:
+      steel_force:
+        value: 4575.0
+        unit: kN
+        rel_tol: 1.0e-05
+      concrete_force:
+        value: 2574.0
+        unit: kN
+        rel_tol: 1.0e-05
+      exact_number:
+        value: 32.423
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_shear:
+        value: 2574
+        unit: kN
+        rel_tol: 1.0e-12
+      full_number:
+        value: 33
+        unit: '1'
+        rel_tol: 1.0e-12
+      least_number:
+        value: 17
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7506-V3
+  title: Shear span to an interior support with 1200 mm² of HRB400 bars
+  kind: hand_calculation
+  source: 'V_s = 1720 + 1200 x 360/1000 = 2152 kN. With N_v = 0.9 x 79.388 = 71.449 kN: 30.12, so 31 studs.'
+  inputs:
+    shear_span: to_interior_support
+    steel_area: 8000 mm**2
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_strength: 71.4492 kN
+    rebar_area: 1200 mm**2
+    rebar_strength: 360 MPa
+  expect:
+    no_warnings: true
+    results:
+      least_number:
+        value: 16.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_force:
+        value: 1720.0
+        unit: kN
+        rel_tol: 1.0e-05
+      concrete_force:
+        value: 3432.0
+        unit: kN
+        rel_tol: 1.0e-05
+      longitudinal_shear:
+        value: 2152
+        unit: kN
+        rel_tol: 1.0e-12
+      exact_number:
+        value: 30.1193
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_number:
+        value: 31
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7506-V4
+  title: 16 studs provided over a 4 m shear span
+  kind: hand_calculation
+  source: '16/21.67 = 0.738: partial connection. Spacing 4000/16 = 250 mm.'
+  inputs:
+    shear_span: to_end_support
+    steel_area: 8000 mm**2
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_strength: 79.388 kN
+    provided_number: 16
+    span_length: 4 m
+  expect:
+    warnings:
+    - partial_connection
+    results:
+      full_number:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_shear:
+        value: 1720.0
+        unit: kN
+        rel_tol: 1.0e-05
+      least_number:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_force:
+        value: 1720.0
+        unit: kN
+        rel_tol: 1.0e-05
+      concrete_force:
+        value: 3432.0
+        unit: kN
+        rel_tol: 1.0e-05
+      exact_number:
+        value: 21.6657
+        unit: '1'
+        rel_tol: 1.0e-05
+      connection_degree:
+        value: 0.738494
+        unit: '1'
+        rel_tol: 1.0e-05
+      spacing:
+        value: 250
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-7506-V5
+  title: 10 studs provided
+  kind: hand_calculation
+  source: 10/21.67 = 0.462, below 0.5.
+  inputs:
+    shear_span: to_end_support
+    steel_area: 8000 mm**2
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_strength: 79.388 kN
+    provided_number: 10
+  expect:
+    warnings:
+    - below_minimum_connection
+    results:
+      full_number:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_shear:
+        value: 1720.0
+        unit: kN
+        rel_tol: 1.0e-05
+      least_number:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_force:
+        value: 1720.0
+        unit: kN
+        rel_tol: 1.0e-05
+      concrete_force:
+        value: 3432.0
+        unit: kN
+        rel_tol: 1.0e-05
+      exact_number:
+        value: 21.6657
+        unit: '1'
+        rel_tol: 1.0e-05
+      connection_degree:
+        value: 0.461558
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7506-V6
+  title: Full connection over a 4.4 m shear span
+  kind: hand_calculation
+  source: 22 studs at 4400/22 = 200 mm.
+  inputs:
+    shear_span: to_end_support
+    steel_area: 8000 mm**2
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_strength: 79.388 kN
+    span_length: 4.4 m
+  expect:
+    no_warnings: true
+    results:
+      full_number:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_shear:
+        value: 1720.0
+        unit: kN
+        rel_tol: 1.0e-05
+      least_number:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_force:
+        value: 1720.0
+        unit: kN
+        rel_tol: 1.0e-05
+      concrete_force:
+        value: 3432.0
+        unit: kN
+        rel_tol: 1.0e-05
+      exact_number:
+        value: 21.6657
+        unit: '1'
+        rel_tol: 1.0e-05
+      spacing:
+        value: 200
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-7506-B1
+  title: V_s an exact multiple of N_v
+  kind: boundary
+  source: '1720/86 = 20 exactly: 20 connectors, at least 10.'
+  inputs:
+    shear_span: to_end_support
+    steel_area: 8000 mm**2
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_strength: 86 kN
+  expect:
+    no_warnings: true
+    results:
+      longitudinal_shear:
+        value: 1720.0
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_force:
+        value: 1720.0
+        unit: kN
+        rel_tol: 1.0e-05
+      concrete_force:
+        value: 3432.0
+        unit: kN
+        rel_tol: 1.0e-05
+      exact_number:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_number:
+        value: 20
+        unit: '1'
+        rel_tol: 1.0e-12
+      least_number:
+        value: 10
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7506-B2
+  title: Exactly half the connectors
+  kind: boundary
+  source: '10/20 = 0.5: allowed as partial connection.'
+  inputs:
+    shear_span: to_end_support
+    steel_area: 8000 mm**2
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_strength: 86 kN
+    provided_number: 10
+  expect:
+    warnings:
+    - partial_connection
+    results:
+      full_number:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      longitudinal_shear:
+        value: 1720.0
+        unit: kN
+        rel_tol: 1.0e-05
+      least_number:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_force:
+        value: 1720.0
+        unit: kN
+        rel_tol: 1.0e-05
+      concrete_force:
+        value: 3432.0
+        unit: kN
+        rel_tol: 1.0e-05
+      exact_number:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      connection_degree:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7506-R1
+  title: Interior support span without reinforcement data
+  kind: reject
+  inputs:
+    shear_span: to_interior_support
+    steel_area: 8000 mm**2
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_strength: 79.388 kN
+  expect_error: invalid_value
+- id: G-7506-R2
+  title: End support span with reinforcement
+  kind: reject
+  inputs:
+    shear_span: to_end_support
+    steel_area: 8000 mm**2
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_strength: 79.388 kN
+    rebar_area: 1200 mm**2
+    rebar_strength: 360 MPa
+  expect_error: invalid_value
+- id: G-7506-R3
+  title: Zero connector strength
+  kind: reject
+  inputs:
+    shear_span: to_end_support
+    steel_area: 8000 mm**2
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_strength: 0 kN
+  expect_error: out_of_scope
