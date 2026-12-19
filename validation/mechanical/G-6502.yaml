@@ -1,0 +1,214 @@
+calculation: mechanical/G-6502
+cases:
+- id: G-6502-V1
+  title: 'Top of column: M_j,Rd = 150, M_b,pl,Rd = 200, M_c,pl,Rd = 250 kN·m'
+  kind: hand_calculation
+  source: 'M_full = min(200, 250) = 200 kN·m; 0.25·200 = 50 < 150 < 200: partial-strength.'
+  inputs:
+    location: top_of_column
+    joint_moment: 150 kN*m
+    beam_plastic_moment: 200 kN*m
+    column_plastic_moment: 250 kN*m
+  expect:
+    no_warnings: true
+    results:
+      beam_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_class:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-12
+      full_strength_moment:
+        value: 200
+        unit: kN*m
+        rel_tol: 1.0e-12
+      pinned_limit:
+        value: 50
+        unit: kN*m
+        rel_tol: 1.0e-12
+      strength_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6502-V2
+  title: 'Top of column with a weak column: M_c,pl,Rd = 120 kN·m'
+  kind: hand_calculation
+  source: 'M_full = min(200, 120) = 120 ≤ 150: full-strength.'
+  inputs:
+    location: top_of_column
+    joint_moment: 150 kN*m
+    beam_plastic_moment: 200 kN*m
+    column_plastic_moment: 120 kN*m
+  expect:
+    no_warnings: true
+    results:
+      pinned_limit:
+        value: 30.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_class:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      full_strength_moment:
+        value: 120
+        unit: kN*m
+        rel_tol: 1.0e-12
+      strength_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6502-V3
+  title: Within column height, same members as V2
+  kind: hand_calculation
+  source: 'M_full = min(200, 2·120) = 200 > 150: partial-strength.'
+  inputs:
+    location: within_column_height
+    joint_moment: 150 kN*m
+    beam_plastic_moment: 200 kN*m
+    column_plastic_moment: 120 kN*m
+  expect:
+    no_warnings: true
+    results:
+      pinned_limit:
+        value: 50.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_class:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-12
+      full_strength_moment:
+        value: 200
+        unit: kN*m
+        rel_tol: 1.0e-12
+- id: G-6502-V4
+  title: Fin plate with M_j,Rd = 30 kN·m
+  kind: hand_calculation
+  source: '30 ≤ 0.25·200 = 50: nominally pinned, rotation capacity to be checked.'
+  inputs:
+    location: top_of_column
+    joint_moment: 30 kN*m
+    beam_plastic_moment: 200 kN*m
+    column_plastic_moment: 250 kN*m
+  expect:
+    warnings:
+    - check_rotation
+    results:
+      full_strength_moment:
+        value: 200.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      pinned_limit:
+        value: 50.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_ratio:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_class:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-12
+      strength_ratio:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6502-B1
+  title: M_j,Rd exactly 0.25M_full
+  kind: boundary
+  source: '50 ≤ 50: nominally pinned.'
+  inputs:
+    location: top_of_column
+    joint_moment: 50 kN*m
+    beam_plastic_moment: 200 kN*m
+    column_plastic_moment: 250 kN*m
+  expect:
+    warnings:
+    - check_rotation
+    results:
+      full_strength_moment:
+        value: 200.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      pinned_limit:
+        value: 50.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_class:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-12
+      strength_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6502-B2
+  title: M_j,Rd exactly M_full
+  kind: boundary
+  source: '200 ≥ 200: full-strength.'
+  inputs:
+    location: top_of_column
+    joint_moment: 200 kN*m
+    beam_plastic_moment: 200 kN*m
+    column_plastic_moment: 250 kN*m
+  expect:
+    no_warnings: true
+    results:
+      full_strength_moment:
+        value: 200.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      pinned_limit:
+        value: 50.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_class:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6502-R1
+  title: Unknown location
+  kind: reject
+  inputs:
+    location: base
+    joint_moment: 150 kN*m
+    beam_plastic_moment: 200 kN*m
+    column_plastic_moment: 250 kN*m
+  expect_error: invalid_value
+- id: G-6502-R2
+  title: Zero joint moment
+  kind: reject
+  inputs:
+    location: top_of_column
+    joint_moment: 0 kN*m
+    beam_plastic_moment: 200 kN*m
+    column_plastic_moment: 250 kN*m
+  expect_error: out_of_scope

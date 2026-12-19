@@ -1,0 +1,177 @@
+calculation: mechanical/G-6505
+cases:
+- id: G-6505-V1
+  title: IPE 400 beam 6 m, M_s = 60 kN·m at θ_s = 0.004 rad
+  kind: hand_calculation
+  source: 'K_s = 15000 kN·m/rad; EI = 199948·231.3e6 = 46248 kN·m²; K_sL/EI = 15000·6/46248 = 1.95 ≤ 2: simple.'
+  inputs:
+    service_moment: 60 kN*m
+    service_rotation: 0.004 rad
+    beam_length: 6 m
+    beam_inertia: 231.3e6 mm**4
+  expect:
+    no_warnings: true
+    results:
+      secant_stiffness:
+        value: 15000
+        unit: kN*m
+        rel_tol: 1.0e-12
+      stiffness_index:
+        value: 1.9460316492639322
+        unit: '1'
+        rel_tol: 1.0e-09
+      connection_type:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6505-V2
+  title: 'Stiffer: θ_s = 0.0005 rad'
+  kind: hand_calculation
+  source: 'K_s = 120000; K_sL/EI = 15.6: partially restrained.'
+  inputs:
+    service_moment: 60 kN*m
+    service_rotation: 0.0005 rad
+    beam_length: 6 m
+    beam_inertia: 231.3e6 mm**4
+  expect:
+    warnings:
+    - pr_analysis
+    results:
+      secant_stiffness:
+        value: 120000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stiffness_index:
+        value: 15.568253194111458
+        unit: '1'
+        rel_tol: 1.0e-09
+      connection_type:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6505-V3
+  title: 'Very stiff: θ_s = 0.0003 rad'
+  kind: hand_calculation
+  source: 'K_s = 200000; K_sL/EI = 25.9 ≥ 20: fully restrained.'
+  inputs:
+    service_moment: 60 kN*m
+    service_rotation: 0.0003 rad
+    beam_length: 6 m
+    beam_inertia: 231.3e6 mm**4
+  expect:
+    no_warnings: true
+    results:
+      secant_stiffness:
+        value: 200000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stiffness_index:
+        value: 25.94708865685243
+        unit: '1'
+        rel_tol: 1.0e-09
+      connection_type:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6505-V4
+  title: 'Weak connection: M_n = 50, M_p = 300 kN·m'
+  kind: hand_calculation
+  source: '50/300 = 0.167 < 0.2: no flexural strength.'
+  inputs:
+    service_moment: 60 kN*m
+    service_rotation: 0.004 rad
+    beam_length: 6 m
+    beam_inertia: 231.3e6 mm**4
+    connection_strength: 50 kN*m
+    beam_plastic_moment: 300 kN*m
+  expect:
+    warnings:
+    - no_flexural_strength
+    results:
+      connection_type:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_index:
+        value: 1.94603
+        unit: '1'
+        rel_tol: 1.0e-05
+      secant_stiffness:
+        value: 15000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 0.16666666666666666
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6505-V5
+  title: Rotation capacity 0.025 rad against the default 0.03 rad
+  kind: hand_calculation
+  source: 0.025/0.03 = 0.833.
+  inputs:
+    service_moment: 60 kN*m
+    service_rotation: 0.004 rad
+    beam_length: 6 m
+    beam_inertia: 231.3e6 mm**4
+    rotation_capacity: 0.025 rad
+  expect:
+    warnings:
+    - rotation_short
+    results:
+      connection_type:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_index:
+        value: 1.94603
+        unit: '1'
+        rel_tol: 1.0e-05
+      secant_stiffness:
+        value: 15000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rotation_ratio:
+        value: 0.8333333333333334
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6505-B1
+  title: K_sL/EI exactly 20
+  kind: boundary
+  source: 'θ_s = 60·6/(20·EI): fully restrained at the limit.'
+  inputs:
+    service_moment: 60 kN*m
+    service_rotation: 0.00038920632946358 rad
+    beam_length: 6 m
+    beam_inertia: 231.3e6 mm**4
+  expect:
+    no_warnings: true
+    results:
+      secant_stiffness:
+        value: 154160.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stiffness_index:
+        value: 20
+        unit: '1'
+        rel_tol: 1.0e-06
+      connection_type:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6505-R1
+  title: Zero service rotation
+  kind: reject
+  inputs:
+    service_moment: 60 kN*m
+    service_rotation: 0 rad
+    beam_length: 6 m
+    beam_inertia: 231.3e6 mm**4
+  expect_error: out_of_scope
+- id: G-6505-R2
+  title: Missing beam inertia
+  kind: reject
+  inputs:
+    service_moment: 60 kN*m
+    service_rotation: 0.004 rad
+    beam_length: 6 m
+  expect_error: missing_input
