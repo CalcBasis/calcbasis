@@ -1,0 +1,129 @@
+calculation: mechanical/G-4309
+cases:
+- id: G-4309-V1
+  title: 'Stiff storey: columns carry 12,000 kN, drift 6 mm under 400 kN'
+  kind: hand_calculation
+  source: 'θ = 12,000 x 6/(400 x 3600) = 72,000/1,440,000 = 0.05, not above 0.1: first-order analysis may be used.'
+  inputs:
+    vertical_load_sum: 12000 kN
+    horizontal_force_sum: 400 kN
+    storey_drift: 6 mm
+    storey_height: 3600 mm
+  expect:
+    warnings:
+    - first_order_allowed
+    results:
+      second_order_coefficient:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-09
+      critical_ratio:
+        value: 20
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4309-V2
+  title: Heavier and more flexible storey
+  kind: hand_calculation
+  source: 'θ = 24,000 x 9/(400 x 3600) = 216,000/1,440,000 = 0.15, between 0.1 and 0.25: second-order P-Δ or direct
+    analysis.'
+  inputs:
+    vertical_load_sum: 24000 kN
+    horizontal_force_sum: 400 kN
+    storey_drift: 9 mm
+    storey_height: 3600 mm
+  expect:
+    warnings:
+    - second_order_advised
+    results:
+      critical_ratio:
+        value: 6.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_order_coefficient:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4309-V3
+  title: General structure with critical load ratio 3.2
+  kind: hand_calculation
+  source: 'θ = 1/3.2 = 0.3125, above 0.25: stiffen the structure or use direct analysis.'
+  inputs:
+    critical_load_ratio: 3.2
+  expect:
+    warnings:
+    - stiffen_or_direct
+    results:
+      critical_ratio:
+        value: 3.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_order_coefficient:
+        value: 0.3125
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4309-B1
+  title: θ exactly 0.1
+  kind: boundary
+  source: θ = 12,000 x 12/(400 x 3600) = 0.1. The limit is inclusive, so first-order analysis is still allowed.
+  inputs:
+    vertical_load_sum: 12000 kN
+    horizontal_force_sum: 400 kN
+    storey_drift: 12 mm
+    storey_height: 3600 mm
+  expect:
+    warnings:
+    - first_order_allowed
+    results:
+      critical_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_order_coefficient:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4309-B2
+  title: θ exactly 0.25
+  kind: boundary
+  source: 'θ = 1/4 = 0.25. The limit is inclusive: second-order P-Δ analysis is still acceptable.'
+  inputs:
+    critical_load_ratio: 4
+  expect:
+    warnings:
+    - second_order_advised
+    results:
+      critical_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_order_coefficient:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-4309-R1
+  title: Storey data without the drift
+  kind: reject
+  inputs:
+    vertical_load_sum: 12000 kN
+    horizontal_force_sum: 400 kN
+    storey_height: 3600 mm
+  expect_error: invalid_value
+- id: G-4309-R2
+  title: Storey data and critical load ratio together
+  kind: reject
+  inputs:
+    vertical_load_sum: 12000 kN
+    horizontal_force_sum: 400 kN
+    storey_drift: 6 mm
+    storey_height: 3600 mm
+    critical_load_ratio: 5
+  expect_error: invalid_value
+- id: G-4309-R3
+  title: Zero horizontal force
+  kind: reject
+  inputs:
+    vertical_load_sum: 12000 kN
+    horizontal_force_sum: 0 kN
+    storey_drift: 6 mm
+    storey_height: 3600 mm
+  expect_error: out_of_scope
