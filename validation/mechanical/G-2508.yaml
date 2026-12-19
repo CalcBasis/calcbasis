@@ -1,0 +1,161 @@
+calculation: mechanical/G-2508
+cases:
+- id: G-2508-V1
+  title: Frame columns carrying leaning columns, Σ(N_f/h_f) = 600 kN/m, Σ(N_1/h_1) = 300 kN/m
+  kind: hand_calculation
+  source: η = √(1 + 300/600) = 1.225. A frame column with μ = 1.32 uses 1.225 x 1.32 = 1.617.
+  inputs:
+    frame_load_sum: 600 kN/m
+    leaning_load_sum: 300 kN/m
+    simple_factor: 1.32
+  expect:
+    no_warnings: true
+    results:
+      amplification:
+        value: 1.2247
+        unit: '1'
+        rel_tol: 0.0001
+      amplified_factor:
+        value: 1.6167
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2508-V2
+  title: Storey-based factor, K = 20 kN/mm, column N = 800 kN, I = 2.0e8 mm⁴, h = 4 m
+  kind: hand_calculation
+  source: N_Ei = π² x 206,000 x 2.0e8/4000² = 25,414 kN. μ_i = √(25,414/800 x 1.2 x 600/20,000) = √(31.77 x 0.036)
+    = 1.069.
+  inputs:
+    frame_load_sum: 600 kN/m
+    leaning_load_sum: 0 kN/m
+    storey_stiffness: 20 kN/mm
+    axial_force: 800 kN
+    inertia: 2.0e8 mm**4
+    column_height: 4000 mm
+  expect:
+    no_warnings: true
+    results:
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 4277.64
+        unit: mm
+        rel_tol: 1.0e-05
+      storey_factor_raw:
+        value: 1.06941
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_force:
+        value: 25414
+        unit: kN
+        rel_tol: 0.0001
+      storey_factor:
+        value: 1.0694
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2508-V3
+  title: Same storey with leaning columns, Σ(N_1/h_1) = 300 kN/m
+  kind: hand_calculation
+  source: μ_i = √(31.77 x (720 + 300)/20,000) = √1.620 = 1.273.
+  inputs:
+    frame_load_sum: 600 kN/m
+    leaning_load_sum: 300 kN/m
+    storey_stiffness: 20 kN/mm
+    axial_force: 800 kN
+    inertia: 2.0e8 mm**4
+    column_height: 4000 mm
+  expect:
+    no_warnings: true
+    results:
+      amplification:
+        value: 1.22474
+        unit: '1'
+        rel_tol: 1.0e-05
+      storey_factor_raw:
+        value: 1.27285
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_force:
+        value: 25414.2
+        unit: kN
+        rel_tol: 1.0e-05
+      storey_factor:
+        value: 1.2729
+        unit: '1'
+        rel_tol: 0.0001
+      effective_length:
+        value: 5091
+        unit: mm
+        rel_tol: 0.0002
+- id: G-2508-B1
+  title: Stiff storey, K = 60 kN/mm
+  kind: boundary
+  source: The expression gives √(31.77 x 0.012) = 0.617, below 1.0, so 1.0 is used.
+  inputs:
+    frame_load_sum: 600 kN/m
+    leaning_load_sum: 0 kN/m
+    storey_stiffness: 60 kN/mm
+    axial_force: 800 kN
+    inertia: 2.0e8 mm**4
+    column_height: 4000 mm
+  expect:
+    warnings:
+    - factor_raised
+    results:
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      euler_force:
+        value: 25414.2
+        unit: kN
+        rel_tol: 1.0e-05
+      storey_factor_raw:
+        value: 0.6174
+        unit: '1'
+        rel_tol: 0.0002
+      storey_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2508-B2
+  title: No leaning columns
+  kind: boundary
+  source: η = 1.0.
+  inputs:
+    frame_load_sum: 600 kN/m
+    leaning_load_sum: 0 kN/m
+  expect:
+    no_warnings: true
+    results:
+      amplification:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2508-R1
+  title: Storey stiffness given without the column data
+  kind: reject
+  inputs:
+    frame_load_sum: 600 kN/m
+    leaning_load_sum: 0 kN/m
+    storey_stiffness: 20 kN/mm
+  expect_error: invalid_value
+- id: G-2508-R2
+  title: Zero frame column load sum
+  kind: reject
+  inputs:
+    frame_load_sum: 0 kN/m
+    leaning_load_sum: 0 kN/m
+  expect_error: out_of_scope
+- id: G-2508-R3
+  title: Negative leaning column load sum
+  kind: reject
+  inputs:
+    frame_load_sum: 600 kN/m
+    leaning_load_sum: -5 kN/m
+  expect_error: out_of_scope

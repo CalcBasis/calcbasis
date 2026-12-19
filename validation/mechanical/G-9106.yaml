@@ -1,0 +1,97 @@
+calculation: mechanical/G-9106
+cases:
+- id: G-9106-V1
+  title: Q235 storey, ΣN_bi = 12,000 kN, ΣN_0i = 8000 kN, bracing S_b = 60,000 kN
+  kind: hand_calculation
+  source: '4.4 x ((1 + 100/235) x 12,000 − 8000) = 4.4 x 9106 = 40,068 kN. 40,068/60,000 = 0.668: strongly braced.'
+  inputs:
+    braced_resistance_sum: 12000 kN
+    sway_resistance_sum: 8000 kN
+    yield_strength: 235 MPa
+    bracing_stiffness: 60000 kN
+  expect:
+    no_warnings: true
+    results:
+      required_stiffness:
+        value: 40068
+        unit: kN
+        rel_tol: 0.0001
+      utilization:
+        value: 0.6678
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-9106-V2
+  title: Same storey with S_b = 30,000 kN
+  kind: hand_calculation
+  source: '40,068/30,000 = 1.336: not strongly braced.'
+  inputs:
+    braced_resistance_sum: 12000 kN
+    sway_resistance_sum: 8000 kN
+    yield_strength: 235 MPa
+    bracing_stiffness: 30000 kN
+  expect:
+    warnings:
+    - not_strongly_braced
+    results:
+      required_stiffness:
+        value: 40068.1
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.3356
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-9106-V3
+  title: Q355 storey, ΣN_bi = 15,000 kN, ΣN_0i = 9000 kN
+  kind: hand_calculation
+  source: 4.4 x ((1 + 100/355) x 15,000 − 9000) = 4.4 x 10,225 = 44,992 kN.
+  inputs:
+    braced_resistance_sum: 15000 kN
+    sway_resistance_sum: 9000 kN
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      required_stiffness:
+        value: 44992
+        unit: kN
+        rel_tol: 0.0001
+- id: G-9106-B1
+  title: Sway and no-sway resistances equal
+  kind: boundary
+  source: 4.4 x (100/235) x 12,000 = 22,468 kN is still required.
+  inputs:
+    braced_resistance_sum: 12000 kN
+    sway_resistance_sum: 12000 kN
+    yield_strength: 235 MPa
+  expect:
+    no_warnings: true
+    results:
+      required_stiffness:
+        value: 22468
+        unit: kN
+        rel_tol: 0.0001
+- id: G-9106-R1
+  title: Sway resistance larger than no-sway resistance
+  kind: reject
+  inputs:
+    braced_resistance_sum: 12000 kN
+    sway_resistance_sum: 13000 kN
+    yield_strength: 235 MPa
+  expect_error: invalid_value
+- id: G-9106-R2
+  title: Zero yield strength
+  kind: reject
+  inputs:
+    braced_resistance_sum: 12000 kN
+    sway_resistance_sum: 8000 kN
+    yield_strength: 0 MPa
+  expect_error: out_of_scope
+- id: G-9106-R3
+  title: Zero no-sway resistance sum
+  kind: reject
+  inputs:
+    braced_resistance_sum: 0 kN
+    sway_resistance_sum: 8000 kN
+    yield_strength: 235 MPa
+  expect_error: out_of_scope
