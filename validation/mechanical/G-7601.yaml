@@ -1,0 +1,813 @@
+calculation: mechanical/G-7601
+cases:
+- id: G-7601-V1
+  title: Filled HSS 254 × 254, design wall 8.83 mm, F_y = 345 MPa, f'c = 35 MPa, L_c = 4 m, LRFD
+  kind: hand_calculation
+  source: 'b/t = (254 − 3·8.83)/8.83 = 25.8 ≤ λ_p = 2.26·√(200 000/345) = 54.4: compact. P_p = 345·A_s + 0.85·35·A_c;
+    C3 = 0.45 + 3·A_s/A_g; EI_eff = E_s·I_s + C3·E_c·I_c; P_n from I2-2; φP_n = 0.75·P_n.'
+  inputs:
+    shape: rectangular
+    slenderness_ratio: '25.766'
+    steel_area: 8659.4044 mm**2
+    concrete_area: 55856.5956 mm**2
+    steel_inertia: 86862915.33 mm**4
+    concrete_inertia: 259996606 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_tension:
+        value: 2688.75
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 4069.22
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_strength:
+        value: 4069.22
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 4649.23
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_buckling_load:
+        value: 14603.7
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.31836
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 23674.6
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      tensile_strength:
+        value: 2987.49
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 64516.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.134221
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_p:
+        value: 54.4144
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_r:
+        value: 72.2315
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_max:
+        value: 120.386
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      plastic_load:
+        value: 4649.228237099999
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffness_coefficient:
+        value: 0.8526631099262199
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 3051.91569589521
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7601-V2
+  title: Filled box 300 × 300 × 4 mm with b/t = 65, P_r = 2500 kN, LRFD
+  kind: hand_calculation
+  source: 'λ_p = 54.4 < 65 ≤ λ_r = 72.2: noncompact. P_no = P_p − (P_p − P_y)·(65 − λ_p)²/(λ_r − λ_p)², with P_y
+    using 0.7·f''c.'
+  inputs:
+    shape: rectangular
+    slenderness_ratio: '65'
+    steel_area: 4736 mm**2
+    concrete_area: 85264 mm**2
+    steel_inertia: 69170858.67 mm**4
+    concrete_inertia: 605829141.3 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    design_basis: LRFD
+    required_strength: 2500 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 2690.45
+        unit: kN
+        rel_tol: 1.0e-05
+      available_tension:
+        value: 1470.53
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 3587.27
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_strength:
+        value: 3587.27
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_buckling_load:
+        value: 14991.2
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.267657
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 24302.9
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      tensile_strength:
+        value: 1633.92
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 90000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0526222
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_load:
+        value: 4170.52
+        unit: kN
+        rel_tol: 1.0e-05
+      lambda_p:
+        value: 54.4144
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_r:
+        value: 72.2315
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_max:
+        value: 120.386
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_coefficient:
+        value: 0.607867
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-12
+      yield_load:
+        value: 3722.888
+        unit: kN
+        rel_tol: 1.0e-06
+      squash_load:
+        value: 4012.5152397502848
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.9292129103614762
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7601-V3
+  title: Same box with b/t = 100
+  kind: hand_calculation
+  source: 'b/t > λ_r: slender. F_cr = 9·200 000/100² = 180 MPa; P_no = 180·A_s + 0.7·35·A_c.'
+  inputs:
+    shape: rectangular
+    slenderness_ratio: '100'
+    steel_area: 4736 mm**2
+    concrete_area: 85264 mm**2
+    steel_inertia: 69170858.67 mm**4
+    concrete_inertia: 605829141.3 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    design_basis: LRFD
+  expect:
+    warnings:
+    - slender_wall
+    results:
+      available_strength:
+        value: 2032.15
+        unit: kN
+        rel_tol: 1.0e-05
+      available_tension:
+        value: 1470.53
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 2709.54
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_strength:
+        value: 2709.54
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_buckling_load:
+        value: 14991.2
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.196211
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 24302.9
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      tensile_strength:
+        value: 1633.92
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 90000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0526222
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_load:
+        value: 4170.52
+        unit: kN
+        rel_tol: 1.0e-05
+      lambda_p:
+        value: 54.4144
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_r:
+        value: 72.2315
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_max:
+        value: 120.386
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_coefficient:
+        value: 0.607867
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-12
+      wall_critical_stress:
+        value: 180
+        unit: MPa
+        rel_tol: 1.0e-12
+      squash_load:
+        value: 2941.448
+        unit: kN
+        rel_tol: 1.0e-06
+- id: G-7601-V4
+  title: Filled round HSS 406 × 9 mm, L_c = 6 m, ASD
+  kind: hand_calculation
+  source: 'D/t = 45.1 ≤ λ_p = 0.15·200 000/345 = 87.0: compact, C2 = 0.95. P_n/Ω = P_n/2.00.'
+  inputs:
+    shape: round
+    slenderness_ratio: '45.111'
+    steel_area: 11224.91055 mm**2
+    concrete_area: 118236.9811 mm**2
+    steel_inertia: 221257018.1 mm**4
+    concrete_inertia: 1112491755 mm**4
+    effective_length: 6000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    design_basis: ASD
+  expect:
+    no_warnings: true
+    results:
+      available_tension:
+        value: 2318.92
+        unit: kN
+        rel_tol: 1.0e-05
+      section_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 6527.55
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_strength:
+        value: 6527.55
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 7803.97
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_buckling_load:
+        value: 18288.6
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.426713
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 66708.8
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      tensile_strength:
+        value: 3872.59
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 129462.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0867044
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_r:
+        value: 110.145
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_max:
+        value: 179.71
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_coefficient:
+        value: 0.710113
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_load:
+        value: 7803.9737621146405
+        unit: kN
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 3263.776959576376
+        unit: kN
+        rel_tol: 1.0e-05
+      lambda_p:
+        value: 86.95652173913044
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7601-V5
+  title: Same round tube areas with D/t = 120
+  kind: hand_calculation
+  source: 'λ_r = 0.19·200 000/345 = 110.1 < 120 ≤ 179.7: slender. F_cr = 0.72·345/(120·345/200 000)^0.2.'
+  inputs:
+    shape: round
+    slenderness_ratio: '120'
+    steel_area: 11224.91055 mm**2
+    concrete_area: 118236.9811 mm**2
+    steel_inertia: 221257018.1 mm**4
+    concrete_inertia: 1112491755 mm**4
+    effective_length: 6000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    design_basis: LRFD
+  expect:
+    warnings:
+    - slender_wall
+    results:
+      available_strength:
+        value: 4320.18
+        unit: kN
+        rel_tol: 1.0e-05
+      available_tension:
+        value: 3485.33
+        unit: kN
+        rel_tol: 1.0e-05
+      section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 5760.23
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_strength:
+        value: 5760.23
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_buckling_load:
+        value: 18288.6
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.367305
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 66708.8
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      tensile_strength:
+        value: 3872.59
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 129462.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0867044
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_load:
+        value: 7803.97
+        unit: kN
+        rel_tol: 1.0e-05
+      lambda_p:
+        value: 86.9565
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_r:
+        value: 110.145
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_max:
+        value: 179.71
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_coefficient:
+        value: 0.710113
+        unit: '1'
+        rel_tol: 1.0e-05
+      wall_critical_stress:
+        value: 340.37489659707023
+        unit: MPa
+        rel_tol: 1.0e-09
+      squash_load:
+        value: 6717.483805409428
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7601-V6
+  title: Round tube 406 × 9 with 2000 mm² of bars (F_ysr = 420 MPa) at radius 140 mm
+  kind: hand_calculation
+  source: Bars count as A_sr·E_s/E_c of concrete in P_p; their inertia 2000·140²/2 is added to EI_eff; tension P_n
+    = 345·A_s + 420·2000.
+  inputs:
+    shape: round
+    slenderness_ratio: '45.111'
+    steel_area: 11224.91055 mm**2
+    concrete_area: 116236.9811 mm**2
+    steel_inertia: 221257018.1 mm**4
+    concrete_inertia: 1092891755 mm**4
+    effective_length: 6000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    design_basis: LRFD
+    rebar_area: 2000 mm**2
+    rebar_inertia: 19600000 mm**4
+    rebar_yield_strength: 420 MPa
+  expect:
+    no_warnings: true
+    results:
+      available_tension:
+        value: 4241.33
+        unit: kN
+        rel_tol: 1.0e-05
+      section_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 6889.54
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_strength:
+        value: 6889.54
+        unit: kN
+        rel_tol: 1.0e-05
+      squash_load:
+        value: 8205.34
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_buckling_load:
+        value: 19649.6
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.417584
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 71673.0
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 129462.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0867044
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_p:
+        value: 86.9565
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_r:
+        value: 110.145
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_max:
+        value: 179.71
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_coefficient:
+        value: 0.756459
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_load:
+        value: 8205.335129615132
+        unit: kN
+        rel_tol: 1.0e-05
+      tensile_strength:
+        value: 4712.594140190334
+        unit: kN
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 5167.157052757711
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-7601-B1
+  title: Rectangular wall ratio just at λ_p
+  kind: boundary
+  source: 'b/t = λ_p (rounded down): still compact, P_no = P_p.'
+  inputs:
+    shape: rectangular
+    slenderness_ratio: '54.4139'
+    steel_area: 4736 mm**2
+    concrete_area: 85264 mm**2
+    steel_inertia: 69170858.67 mm**4
+    concrete_inertia: 605829141.3 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 2784.09
+        unit: kN
+        rel_tol: 1.0e-05
+      available_tension:
+        value: 1470.53
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 3712.12
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_strength:
+        value: 3712.12
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_buckling_load:
+        value: 14991.2
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.278197
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 24302.9
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      tensile_strength:
+        value: 1633.92
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 90000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0526222
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_load:
+        value: 4170.52
+        unit: kN
+        rel_tol: 1.0e-05
+      lambda_p:
+        value: 54.4144
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_r:
+        value: 72.2315
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_max:
+        value: 120.386
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_coefficient:
+        value: 0.607867
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      squash_load:
+        value: 4170.524
+        unit: kN
+        rel_tol: 1.0e-06
+- id: G-7601-B2
+  title: Rectangular wall ratio at the Table I1.1a maximum 5.00·√(E/F_y)
+  kind: boundary
+  source: Accepted as slender.
+  inputs:
+    shape: rectangular
+    slenderness_ratio: '120.38'
+    steel_area: 4736 mm**2
+    concrete_area: 85264 mm**2
+    steel_inertia: 69170858.67 mm**4
+    concrete_inertia: 605829141.3 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    design_basis: LRFD
+  expect:
+    warnings:
+    - slender_wall
+    results:
+      available_strength:
+        value: 1863.31
+        unit: kN
+        rel_tol: 1.0e-05
+      available_tension:
+        value: 1470.53
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 2484.42
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_strength:
+        value: 2484.42
+        unit: kN
+        rel_tol: 1.0e-05
+      elastic_buckling_load:
+        value: 14991.2
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.178587
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_stiffness:
+        value: 24302.9
+        unit: kN*m**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 28427.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      tensile_strength:
+        value: 1633.92
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 90000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_ratio:
+        value: 0.0526222
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_load:
+        value: 4170.52
+        unit: kN
+        rel_tol: 1.0e-05
+      wall_critical_stress:
+        value: 124.212
+        unit: MPa
+        rel_tol: 1.0e-05
+      lambda_p:
+        value: 54.4144
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_r:
+        value: 72.2315
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_max:
+        value: 120.386
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_coefficient:
+        value: 0.607867
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-12
+      squash_load:
+        value: 2677.236401101557
+        unit: kN
+        rel_tol: 1.0e-06
+- id: G-7601-R1
+  title: b/t = 125, above the maximum 120.4
+  kind: reject
+  inputs:
+    shape: rectangular
+    slenderness_ratio: '125'
+    steel_area: 4736 mm**2
+    concrete_area: 85264 mm**2
+    steel_inertia: 69170858.67 mm**4
+    concrete_inertia: 605829141.3 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    design_basis: LRFD
+  expect_error: out_of_scope
+- id: G-7601-R2
+  title: Bars given without F_ysr
+  kind: reject
+  inputs:
+    shape: round
+    slenderness_ratio: '45'
+    steel_area: 11224.91055 mm**2
+    concrete_area: 118236.9811 mm**2
+    steel_inertia: 221257018.1 mm**4
+    concrete_inertia: 1112491755 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    design_basis: LRFD
+    rebar_area: 2000 mm**2
+  expect_error: missing_input
+- id: G-7601-R3
+  title: Steel tube 0.8 % of the gross area
+  kind: reject
+  inputs:
+    shape: round
+    slenderness_ratio: '45'
+    steel_area: 500 mm**2
+    concrete_area: 60000 mm**2
+    steel_inertia: 221257018.1 mm**4
+    concrete_inertia: 1112491755 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    design_basis: LRFD
+  expect_error: out_of_scope
+- id: G-7601-R4
+  title: Unknown shape
+  kind: reject
+  inputs:
+    shape: oval
+    slenderness_ratio: '45'
+    steel_area: 11224.91055 mm**2
+    concrete_area: 118236.9811 mm**2
+    steel_inertia: 221257018.1 mm**4
+    concrete_inertia: 1112491755 mm**4
+    effective_length: 4000 mm
+    yield_strength: 345 MPa
+    concrete_strength: 35 MPa
+    design_basis: LRFD
+  expect_error: invalid_value

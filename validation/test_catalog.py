@@ -509,6 +509,8 @@ def test_published_slugs_never_change():
         "mechanical/G-4108": "g-4108-en-equivalent-moment-factor",
         "mechanical/G-4203": "g-4203-gb-out-of-plane",
         "mechanical/G-4204": "g-4204-gb-equivalent-moment-factors",
+        "mechanical/G-7601": "g-7601-aisc-filled-composite-column",
+        "mechanical/G-7602": "g-7602-aisc-encased-composite-column",
         "mechanical/G-2007": "g-2007-aisc-tension-tie-plates",
         "mechanical/G-6006": "g-6006-aisc-column-stiffener-design",
         "mechanical/G-6009": "g-6009-aisc-column-stiffener-check",
