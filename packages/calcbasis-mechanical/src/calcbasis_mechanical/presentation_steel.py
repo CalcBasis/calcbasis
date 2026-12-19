@@ -83,6 +83,25 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "A_p/V": r"A_p/V",
+    "d_p": r"d_p",
+    "c_p": r"c_p",
+    "ρ_p": r"\rho_p",
+    "φ_0": r"\varphi_0",
+    "λ_p(A_p/V)/d_p": r"\lambda_p (A_p/V)/d_p",
+    "t_fi,requ": r"t_{fi,requ}",
+    "q_f,d": r"q_{f,d}",
+    "α_v": r"\alpha_v",
+    "α_h": r"\alpha_h",
+    "A_t/A_f": r"A_t/A_f",
+    "A_f": r"A_f",
+    "t_fi,d": r"t_{fi,d}",
+    "t_e,d": r"t_{e,d}",
+    "t_e,d/t_fi,d": r"t_{e,d}/t_{fi,d}",
+    "k_b": r"k_b",
+    "w_f": r"w_f",
+    "k_c": r"k_c",
+    "b_v": r"b_v",
     "θ_g": r"\theta_g",
     "θ_m": r"\theta_m",
     "α_c": r"\alpha_c",
@@ -4950,6 +4969,50 @@ STEEL = {
             r"c_a = 545 + \dfrac{17820}{\theta_a - 731}\ (735 \le \theta_a < 900); \quad c_a = 650\ (900\text{ to }1200)",
             r"\lambda_a = 54 - 3.33\cdot10^{-2}\theta_a\ (20 \le \theta_a < 800); \quad \lambda_a = 27.3\ (800\text{ to }1200)",
             r"\rho_a = 7850\ \mathrm{kg/m^3}, \quad a = \dfrac{\lambda_a}{\rho_a c_a}, \quad \Delta l = (\Delta l/l)\,l",
+        ],
+    },
+    "mechanical/G-8404": {
+        "group": "steel-fire",
+        "slug": "g-8404-en-protected-steel-heating",
+        "featured_case": "G-8404-V2",
+        "guidance": (
+            "Use this to find the temperature of a steel member insulated by a fire protection material (board or spray) after a given time in a standard, external or hydrocarbon fire, by equation (4.27) of EN 1993-1-2 clause 4.2.5.2. Give A_p/V, the protection thickness and its λ_p, c_p and ρ_p from the product assessment; add a critical temperature for the time it is reached."
+        ),
+        "formulas_latex": [
+            r"\Delta\theta_{a,t} = \dfrac{\lambda_p A_p/V\,(\theta_{g,t} - \theta_{a,t})}{d_p c_a \rho_a (1 + \varphi/3)}\Delta t - (e^{\varphi/10} - 1)\Delta\theta_{g,t}",
+            r"\Delta\theta_{a,t} \ge 0\ \text{if}\ \Delta\theta_{g,t} > 0, \quad \Delta t \le 30\ \mathrm{s}",
+            r"\varphi = \dfrac{c_p \rho_p}{c_a \rho_a} d_p A_p/V",
+            r"c_a = c_a(\theta_a)\ \text{(EN 1993-1-2 3.4.1.2)}, \quad \rho_a = 7850\ \mathrm{kg/m^3}",
+            r"\theta_g\ \text{from EN 1991-1-2 (3.4), (3.5) or (3.6)}",
+        ],
+    },
+    "mechanical/G-8411": {
+        "group": "steel-fire",
+        "slug": "g-8411-en-protection-thickness",
+        "featured_case": "G-8411-V1",
+        "guidance": (
+            "Use this to find the thickness of a fire protection material needed to keep an insulated steel member at or below its critical temperature for a required fire resistance time (for example R60, R90), by solving equation (4.27) of EN 1993-1-2 clause 4.2.5.2 for d_p. Give A_p/V, the time, the critical temperature and λ_p, c_p and ρ_p of the product."
+        ),
+        "formulas_latex": [
+            r"\text{find } d_p: \ \theta_a(t_{fi,requ}; d_p) = \theta_{a,cr} \quad (0.1 \le d_p \le 200\ \mathrm{mm})",
+            r"\Delta\theta_{a,t} = \dfrac{\lambda_p A_p/V\,(\theta_{g,t} - \theta_{a,t})}{d_p c_a \rho_a (1 + \varphi/3)}\Delta t - (e^{\varphi/10} - 1)\Delta\theta_{g,t}",
+            r"\varphi = \dfrac{c_p \rho_p}{c_a \rho_a} d_p A_p/V, \quad \Delta\theta_{a,t} \ge 0\ \text{if}\ \Delta\theta_{g,t} > 0, \quad \Delta t \le 30\ \mathrm{s}",
+        ],
+    },
+    "mechanical/G-8416": {
+        "group": "steel-fire",
+        "slug": "g-8416-en-equivalent-fire-time",
+        "featured_case": "G-8416-V1",
+        "guidance": (
+            "Use this to convert the design fire load of a compartment into an equivalent time of standard fire exposure t_e,d by EN 1991-1-2 annex F, and to check it against the standard fire resistance t_fi,d of the members. Give q_f,d, the member material, and either the compartment height and opening ratios (F.3) or, for small rooms, the opening factor (F.4)."
+        ),
+        "formulas_latex": [
+            r"t_{e,d} = q_{f,d} k_b w_f k_c\ [\mathrm{min}], \quad t_{e,d} < t_{fi,d}",
+            r"k_c = 1.0\ \text{(concrete, protected steel)}, \quad k_c = 13.7\,O\ \text{(unprotected steel)}",
+            r"k_b = 0.07\ (b < 720\ \text{or not assessed}); \ 0.055\ (b \le 2500); \ 0.04\ (b > 2500)",
+            r"w_f = (6.0/H)^{0.3}\left[0.62 + \dfrac{90(0.4 - \alpha_v)^4}{1 + b_v \alpha_h}\right] \ge 0.5",
+            r"b_v = 12.5(1 + 10\alpha_v - \alpha_v^2) \ge 10, \quad 0.025 \le \alpha_v \le 0.25",
+            r"A_f < 100\ \mathrm{m^2},\ \text{no roof openings: } w_f = O^{1/2} A_t/A_f",
         ],
     },
 }
