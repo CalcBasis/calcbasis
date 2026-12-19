@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 753,
+    "available": 755,
     "hosted": 82,
     "planned": 0
   },
@@ -23605,6 +23605,424 @@
       "featured_case": "G-2104-V1"
     },
     {
+      "id": "mechanical/G-2105",
+      "name": "Compression members with slender elements (AISC 360 E7)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Compressive strength P_n = F_cr·A_e of a member whose plates are slender, by AISC 360 section E7. F_cr comes from flexural buckling by E3 (from L_c/r) or is given from E4. Each plate element listed is reduced to its effective width with the c_1 and c_2 factors of table E7.1; round HSS use E7-6 and E7-7. φ_c = 0.90, Ω_c = 1.67.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "plates: the section is described by its plate elements. round_hss: a round HSS, by D/t.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "plates",
+            "round_hss"
+          ]
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{g}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by AISC 360 lie in this range."
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ_c·P_n, to compare with factored loads. ASD: P_n/Ω_c, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "slenderness",
+          "description": "Effective slenderness L_c/r about the governing axis, for flexural buckling by E3. Give this or critical_stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_c/r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "L_c/r"
+        },
+        {
+          "name": "critical_stress",
+          "description": "Critical stress F_cr from E3 or E4 found with the gross section, if already known (for example torsional or flexural-torsional buckling by E4). Used instead of slenderness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_cr",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{cr}"
+        },
+        {
+          "name": "elements",
+          "description": "For section = plates: one row per kind of plate element that may be slender. Elements that are certainly not slender can be left out.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "width",
+              "description": "Width b of the element as section B4.1 defines it.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "thickness",
+              "description": "Thickness t.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "limit_coefficient",
+              "description": "Coefficient k of λ_r = k·√(E/F_y) from table B4.1a: 0.56 rolled flanges and double-angle legs, 0.45 single-angle legs, 0.75 tee stems, 1.49 webs and other stiffened elements, 1.40 rectangular HSS walls and cover plates; for built-up flanges 0.64·√k_c.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              }
+            },
+            {
+              "name": "c1",
+              "description": "Imperfection factor c_1 of table E7.1: 0.18 stiffened elements, 0.20 rectangular HSS walls, 0.22 all others.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "1"
+              }
+            },
+            {
+              "name": "count",
+              "description": "Number of identical elements in the section.",
+              "kind": "quantity",
+              "required": false,
+              "unit": "1",
+              "range": {
+                "hard_min": 1,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "default": {
+                "value": 1,
+                "reason": "A single element.",
+                "unit": "1"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 200
+        },
+        {
+          "name": "diameter",
+          "description": "Outside diameter D, for a round HSS.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness t, for a round HSS.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi, the value AISC 360 states for steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "required_strength",
+          "description": "Required axial force on the same basis (P_u for LRFD, P_a for ASD). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ_c·P_n (LRFD) or P_n/Ω_c (ASD).",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_{c}"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "P_n = F_cr·A_e.",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "utilization",
+          "description": "P_r/P_c, when the required strength is given.",
+          "unit": "1"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area A_e.",
+          "unit": "mm**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "area_ratio",
+          "description": "A_e/A_g.",
+          "unit": "1",
+          "symbol": "A_e/A_g",
+          "symbol_latex": "A_e/A_g"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "critical_stress",
+          "description": "F_cr used.",
+          "unit": "MPa",
+          "symbol": "F_cr",
+          "symbol_latex": "F_{cr}"
+        },
+        {
+          "name": "elastic_buckling_stress",
+          "description": "F_e = π²E/(L_c/r)².",
+          "unit": "MPa",
+          "symbol": "F_e",
+          "symbol_latex": "F_e"
+        },
+        {
+          "name": "area_reduction",
+          "description": "Σ(b − b_e)·t.",
+          "unit": "mm**2",
+          "symbol": "ΔA",
+          "symbol_latex": "\\Delta A"
+        },
+        {
+          "name": "slender_elements",
+          "description": "Number of elements whose width is reduced (round HSS: 1 or 0).",
+          "unit": "1"
+        },
+        {
+          "name": "width_to_thickness",
+          "description": "D/t of a round HSS.",
+          "unit": "1",
+          "symbol": "D/t",
+          "symbol_latex": "D/t"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_n = F_cr·A_e",
+          "latex": "P_n = F_{cr} A_e"
+        },
+        {
+          "text": "F_e = π²·E/(L_c/r)²",
+          "latex": "F_e = \\frac{\\pi^2 E}{(L_c/r)^2}"
+        },
+        {
+          "text": "F_y/F_e ≤ 2.25: F_cr = 0.658^(F_y/F_e)·F_y",
+          "latex": "\\frac{F_y}{F_e} \\le 2.25: \\ F_{cr} = 0.658^{F_y/F_e} F_y"
+        },
+        {
+          "text": "F_y/F_e > 2.25: F_cr = 0.877·F_e",
+          "latex": "\\frac{F_y}{F_e} > 2.25: \\ F_{cr} = 0.877 F_e"
+        },
+        {
+          "text": "λ > λ_r·√(F_y/F_cr): b_e = b·(1 − c_1·√(F_el/F_cr))·√(F_el/F_cr)",
+          "latex": "\\lambda > \\lambda_r \\sqrt{\\frac{F_y}{F_{cr}}}: \\ b_e = b \\left(1 - c_1 \\sqrt{\\frac{F_{el}}{F_{cr}}}\\right) \\sqrt{\\frac{F_{el}}{F_{cr}}}"
+        },
+        {
+          "text": "F_el = (c_2·λ_r/λ)²·F_y, c_2 = (1 − √(1 − 4·c_1))/(2·c_1)",
+          "latex": "F_{el} = \\left(c_2 \\frac{\\lambda_r}{\\lambda}\\right)^2 F_y, \\quad c_2 = \\frac{1 - \\sqrt{1 - 4 c_1}}{2 c_1}"
+        },
+        {
+          "text": "A_e = A_g − Σ(b − b_e)·t",
+          "latex": "A_e = A_g - \\sum (b - b_e)\\, t"
+        },
+        {
+          "text": "round HSS, D/t ≤ 0.11·E/F_y: A_e = A_g",
+          "latex": "\\text{round HSS, } \\frac{D}{t} \\le 0.11 \\frac{E}{F_y}: \\ A_e = A_g"
+        },
+        {
+          "text": "0.11·E/F_y < D/t < 0.45·E/F_y:",
+          "latex": "0.11 \\frac{E}{F_y} < \\frac{D}{t} < 0.45 \\frac{E}{F_y}:"
+        },
+        {
+          "text": "A_e = (0.038·E/(F_y·D/t) + 2/3)·A_g ≤ A_g",
+          "latex": "A_e = \\left(\\frac{0.038 E}{F_y (D/t)} + \\frac{2}{3}\\right) A_g \\le A_g"
+        },
+        {
+          "text": "P_c = 0.90·P_n (LRFD) or P_n/1.67 (ASD)",
+          "latex": "P_c = 0.90\\, P_n \\ \\text{(LRFD)}, \\quad \\frac{P_n}{1.67} \\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "F_cr is found with the gross section, as section E7 requires; with slenderness given it is the flexural buckling stress of E3.",
+        "F_el is from E7-5; an elastic local buckling analysis, which E7 also permits, is not made.",
+        "Just above D/t = 0.11·E/F_y equation E7-7 gives slightly more than A_g (up to 1.012·A_g); A_e is kept at A_g there."
+      ],
+      "limitations": [
+        "Torsional and flexural-torsional buckling (E4) are not computed here: give F_cr from G-2102 when they govern. For single angles E7 uses F_cr from E3 only.",
+        "Built-up members (E6) need the modified slenderness of E6 first.",
+        "AISC 360-22 was not read; check the edition your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, sections E3 and E7, table E7.1",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "E3, equations E3-2 to E3-4; E7, equations E7-1 to E7-7; table E7.1",
+          "note": "P_n = F_cr·A_e. F_cr from E3 (F_e = π²E/(L_c/r)², F_cr = 0.658^(F_y/F_e)·F_y when F_y/F_e ≤ 2.25, otherwise 0.877F_e) or given from E4. Plate elements: b_e = b when λ ≤ λ_r·√(F_y/F_cr), otherwise b·(1 − c_1·√(F_el/F_cr))·√(F_el/F_cr), F_el = (c_2·λ_r/λ)²·F_y, c_2 = (1 − √(1 − 4c_1))/(2c_1), c_1 = 0.18, 0.20 or 0.22 by table E7.1; A_e = A_g − Σ(b − b_e)·t. Round HSS: A_e = A_g for D/t ≤ 0.11E/F_y, [0.038E/(F_y·D/t) + 2/3]·A_g below 0.45E/F_y (kept at most A_g). φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-5010",
+        "mechanical/G-1401",
+        "mechanical/G-2101",
+        "mechanical/G-2102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 5,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-2105.yaml"
+      },
+      "name_zh": "薄柔板件受压构件承载力（AISC 360 E7 有效面积法）",
+      "keywords": [
+        "AISC 360",
+        "E7",
+        "slender element column",
+        "effective area",
+        "local buckling compression",
+        "thin-walled HSS column",
+        "round HSS local buckling",
+        "LRFD",
+        "ASD",
+        "美标",
+        "薄柔板件受压构件",
+        "有效面积",
+        "局部屈曲",
+        "轴心受压"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2105-aisc-slender-element-column",
+      "guidance": "Use this for the axial compressive strength of a column with thin plates, such as a thin-walled box, a built-up section with a slender web, or a thin round tube. The member buckling stress is found first with the full section; each slender plate is then cut to its effective width at that stress, and the strength is the buckling stress times the effective area. List only the plates that might be slender.",
+      "updated": "2026-12-19T08:06:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 355,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/355"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2105-V1"
+    },
+    {
       "id": "mechanical/G-2108",
       "name": "Elastic buckling stress and critical stress of a column (AISC 360 E3)",
       "version": "1.0.0",
@@ -32760,7 +33178,7 @@
       "group": "steel-beams",
       "slug": "g-3008-tee-double-angle-flexure",
       "guidance": "Use this for the bending strength of a WT or a pair of angles back to back, bent so that the stem or the vertical legs stay in the plane of the load. Say whether the tip of the stem is in tension or compression: a stem in compression is much weaker, because it can buckle locally and the section twists sideways more easily. The calculation reports the lowest of yielding, lateral-torsional buckling and local buckling.",
-      "updated": "2026-12-19T07:51:23+00:00",
+      "updated": "2026-12-19T08:02:06+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -45881,7 +46299,7 @@
       "group": "steel-combined",
       "slug": "g-4004-aisc-flange-hole-rupture",
       "guidance": "Use this where a beam or beam-column has bolt holes in a flange and that flange is pulled by axial tension, by bending, or both. Enter the axial force as positive in tension and the moment as positive when it pulls the flange you are checking; check the other flange with the signs it sees. The ratio must not exceed 1.0.",
-      "updated": "2026-12-19T07:51:23+00:00",
+      "updated": "2026-12-19T08:02:06+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -57279,6 +57697,288 @@
         }
       ],
       "featured_case": "G-5008-V1"
+    },
+    {
+      "id": "mechanical/G-5010",
+      "name": "Effective width of a slender compression element (AISC 360 E7.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective width b_e of one plate element of a compression member by AISC 360 section E7.1, from its width-to-thickness ratio, the limit λ_r of table B4.1a and the member's critical stress F_cr. The imperfection factors c_1 and c_2 follow table E7.1 for the element type. The area lost, (b − b_e)·t, is subtracted from the gross area to get A_e for P_n = F_cr·A_e.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "element",
+          "description": "Type of element, as in table B4.1a. rolled_flange: flanges of rolled I shapes, channels and tees, legs of double angles in contact. built_up_flange: flanges of built-up I shapes. angle_leg: legs of single angles and other unstiffened elements. tee_stem: stems of tees. i_web: webs of doubly symmetric I shapes and channels. hss_wall: walls of rectangular HSS. cover_plate: cover plates between lines of fasteners or welds. other_stiffened: all other stiffened elements.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rolled_flange",
+            "built_up_flange",
+            "angle_leg",
+            "tee_stem",
+            "i_web",
+            "hss_wall",
+            "cover_plate",
+            "other_stiffened"
+          ]
+        },
+        {
+          "name": "width",
+          "description": "Width of the element as section B4.1 defines it (b, d for tee stems, h for webs).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the element.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by AISC 360 lie in this range."
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "critical_stress",
+          "description": "Critical stress of the member from section E3 or E4 (for single angles, E3 only), found with the gross section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_cr",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{cr}"
+        },
+        {
+          "name": "web_slenderness",
+          "description": "h/t_w of the web, for a built-up flange only: it sets k_c = 4/√(h/t_w), kept between 0.35 and 0.76.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h/t_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "h/t_w"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi, the value AISC 360 states for steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_width",
+          "description": "Effective width b_e.",
+          "unit": "mm",
+          "symbol": "b_e",
+          "symbol_latex": "b_{e}"
+        },
+        {
+          "name": "width_ratio",
+          "description": "b_e/b.",
+          "unit": "1",
+          "symbol": "b_e/b",
+          "symbol_latex": "b_e/b"
+        },
+        {
+          "name": "area_reduction",
+          "description": "Area to subtract from A_g, (b − b_e)·t.",
+          "unit": "mm**2",
+          "symbol": "ΔA",
+          "symbol_latex": "\\Delta A"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slenderness",
+          "description": "Width-to-thickness ratio λ = b/t.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "limit",
+          "description": "λ_r from table B4.1a.",
+          "unit": "1",
+          "symbol": "λ_r",
+          "symbol_latex": "λ_{r}"
+        },
+        {
+          "name": "reduction_limit",
+          "description": "λ_r·√(F_y/F_cr), above which the width is reduced.",
+          "unit": "1"
+        },
+        {
+          "name": "elastic_local_stress",
+          "description": "F_el from E7-5.",
+          "unit": "MPa",
+          "symbol": "F_el",
+          "symbol_latex": "F_{\\mathrm{el}}"
+        },
+        {
+          "name": "c1",
+          "description": "Imperfection factor c_1 from table E7.1.",
+          "unit": "1",
+          "symbol": "c_1",
+          "symbol_latex": "c_1"
+        },
+        {
+          "name": "c2",
+          "description": "c_2 from E7-4.",
+          "unit": "1",
+          "symbol": "c_2",
+          "symbol_latex": "c_{2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ ≤ λ_r·√(F_y/F_cr): b_e = b",
+          "latex": "\\lambda \\le \\lambda_r \\sqrt{\\frac{F_y}{F_{cr}}}: \\ b_e = b"
+        },
+        {
+          "text": "λ > λ_r·√(F_y/F_cr): b_e = b·(1 − c_1·√(F_el/F_cr))·√(F_el/F_cr)",
+          "latex": "\\lambda > \\lambda_r \\sqrt{\\frac{F_y}{F_{cr}}}: \\ b_e = b \\left(1 - c_1 \\sqrt{\\frac{F_{el}}{F_{cr}}}\\right) \\sqrt{\\frac{F_{el}}{F_{cr}}}"
+        },
+        {
+          "text": "F_el = (c_2·λ_r/λ)²·F_y",
+          "latex": "F_{el} = \\left(c_2 \\frac{\\lambda_r}{\\lambda}\\right)^2 F_y"
+        },
+        {
+          "text": "c_2 = (1 − √(1 − 4·c_1))/(2·c_1)",
+          "latex": "c_2 = \\frac{1 - \\sqrt{1 - 4 c_1}}{2 c_1}"
+        },
+        {
+          "text": "c_1 = 0.18 (stiffened), 0.20 (rectangular HSS walls), 0.22 (other)",
+          "latex": "c_1 = 0.18 \\ \\text{(stiffened)}, \\ 0.20 \\ \\text{(rectangular HSS walls)}, \\ 0.22 \\ \\text{(other)}"
+        },
+        {
+          "text": "A_e = A_g − Σ(b − b_e)·t, P_n = F_cr·A_e",
+          "latex": "A_e = A_g - \\sum (b - b_e)\\, t, \\quad P_n = F_{cr} A_e"
+        }
+      ],
+      "assumptions": [
+        "F_el is taken from E7-5; an elastic local buckling analysis, which E7 also permits, is not made.",
+        "c_1 follows the element type: webs, cover plates and other stiffened elements 0.18, rectangular HSS walls 0.20, flanges, angle legs and tee stems 0.22."
+      ],
+      "limitations": [
+        "Round HSS use E7.2 instead; see G-2105.",
+        "F_cr is an input; G-2105 finds it from section E3 and sums the whole section.",
+        "AISC 360-22 was not read; check the edition your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E7.1 and table E7.1, with table B4.1a",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "E7, equations E7-1 to E7-5; table E7.1; table B4.1a",
+          "note": "b_e = b when λ ≤ λ_r·√(F_y/F_cr); otherwise b_e = b·(1 − c_1·√(F_el/F_cr))·√(F_el/F_cr) with F_el = (c_2·λ_r/λ)²·F_y and c_2 = (1 − √(1 − 4c_1))/(2c_1). c_1 = 0.18 for stiffened elements other than walls of rectangular HSS, 0.20 for walls of square and rectangular HSS, 0.22 for all other elements. λ_r from table B4.1a. The member strength is P_n = F_cr·A_e with A_e = A_g − Σ(b − b_e)·t. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-1401",
+        "mechanical/G-2105",
+        "mechanical/G-2101",
+        "mechanical/G-2102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5010.yaml"
+      },
+      "name_zh": "美标薄柔板件有效宽度（E7.1，c1、c2 系数）",
+      "keywords": [
+        "AISC 360",
+        "E7",
+        "effective width",
+        "slender element",
+        "c1 c2",
+        "local buckling",
+        "effective area",
+        "美标",
+        "有效宽度",
+        "薄柔板件",
+        "局部屈曲",
+        "有效面积"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5010-aisc-slender-effective-width",
+      "guidance": "Use this to find how much of one thin plate of a column counts when the column is loaded to its buckling stress. A plate is only reduced if it is slender at the stress the member actually reaches, so a column that buckles at a low stress may keep its full width. The area lost is what you subtract from the gross area.",
+      "updated": "2026-12-19T08:06:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 355,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/355"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5010-V1"
     },
     {
       "id": "mechanical/G-5014",
