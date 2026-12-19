@@ -1,0 +1,229 @@
+calculation: mechanical/G-4208
+cases:
+- id: G-4208-V1
+  title: H-section chord, web in the truss plane, N = 1000 kN, M = 30 kN·m
+  kind: hand_calculation
+  source: 'ε = 30e6 x 8000/(1,000,000 x 8e5) = 0.30 > 0.2. Stress: 1,000,000/8000 + 0.85 x 30e6/9e5 = 125 + 28.3
+    = 153.3 MPa. Limit: 1.15 x 215 = 247.25 MPa. Ratio 0.620.'
+  inputs:
+    section: h_web_in_plane
+    axial_force: 1000 kN
+    secondary_moment: 30 kN*m
+    area: 8000 mm**2
+    elastic_modulus_section: 8e5 mm**3
+    plastic_modulus_section: 9e5 mm**3
+    design_strength: 215 MPa
+  expect:
+    no_warnings: true
+    results:
+      moment_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-09
+      stress:
+        value: 153.33
+        unit: MPa
+        rel_tol: 0.0001
+      stress_limit:
+        value: 247.25
+        unit: MPa
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.6202
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-4208-V2
+  title: H-section with web perpendicular to the truss plane, M = 20 kN·m about the weak axis
+  kind: hand_calculation
+  source: 'ε = 20e6 x 8000/(1,000,000 x 2.0e5) = 0.80. Stress: 125 + 0.60 x 20e6/3.1e5 = 125 + 38.7 = 163.7 MPa.
+    Limit: 1.08 x 215 = 232.2 MPa. Ratio 0.705.'
+  inputs:
+    section: h_web_perpendicular
+    axial_force: 1000 kN
+    secondary_moment: 20 kN*m
+    area: 8000 mm**2
+    elastic_modulus_section: 2.0e5 mm**3
+    plastic_modulus_section: 3.1e5 mm**3
+    design_strength: 215 MPa
+  expect:
+    no_warnings: true
+    results:
+      moment_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-09
+      stress:
+        value: 163.71
+        unit: MPa
+        rel_tol: 0.0001
+      stress_limit:
+        value: 232.2
+        unit: MPa
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.705
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-4208-V3
+  title: Square box, M = 40 kN·m
+  kind: hand_calculation
+  source: 'ε = 0.40. Stress: 125 + 0.80 x 40e6/9.6e5 = 158.3 MPa. Limit: 1.13 x 215 = 242.95 MPa. Ratio 0.652.'
+  inputs:
+    section: square_box
+    axial_force: 1000 kN
+    secondary_moment: 40 kN*m
+    area: 8000 mm**2
+    elastic_modulus_section: 8e5 mm**3
+    plastic_modulus_section: 9.6e5 mm**3
+    design_strength: 215 MPa
+  expect:
+    no_warnings: true
+    results:
+      moment_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress:
+        value: 158.33
+        unit: MPa
+        rel_tol: 0.0001
+      stress_limit:
+        value: 242.95
+        unit: MPa
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.6517
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-4208-V4
+  title: Small secondary moment, M = 15 kN·m
+  kind: hand_calculation
+  source: 'ε = 0.15 ≤ 0.2: the moment is left out. 125/215 = 0.581.'
+  inputs:
+    section: h_web_in_plane
+    axial_force: 1000 kN
+    secondary_moment: 15 kN*m
+    area: 8000 mm**2
+    elastic_modulus_section: 8e5 mm**3
+    plastic_modulus_section: 9e5 mm**3
+    design_strength: 215 MPa
+  expect:
+    warnings:
+    - moment_neglected
+    results:
+      stress_limit:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-09
+      stress:
+        value: 125
+        unit: MPa
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.5814
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-4208-B1
+  title: ε exactly 0.2
+  kind: boundary
+  source: M = 20 kN·m gives ε = 0.2, which still uses the check without the moment.
+  inputs:
+    section: h_web_in_plane
+    axial_force: 1000 kN
+    secondary_moment: 20 kN*m
+    area: 8000 mm**2
+    elastic_modulus_section: 8e5 mm**3
+    plastic_modulus_section: 9e5 mm**3
+    design_strength: 215 MPa
+  expect:
+    warnings:
+    - moment_neglected
+    results:
+      utilization:
+        value: 0.581395
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-09
+      stress_limit:
+        value: 215
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-4208-B2
+  title: No secondary moment
+  kind: boundary
+  source: 'ε = 0: N/A = 125 MPa against 215 MPa.'
+  inputs:
+    section: h_web_in_plane
+    axial_force: 1000 kN
+    secondary_moment: 0 kN*m
+    area: 8000 mm**2
+    elastic_modulus_section: 8e5 mm**3
+    plastic_modulus_section: 9e5 mm**3
+    design_strength: 215 MPa
+  expect:
+    warnings:
+    - moment_neglected
+    results:
+      stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.5814
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-4208-R1
+  title: Section type not covered
+  kind: reject
+  inputs:
+    section: circular
+    axial_force: 1000 kN
+    secondary_moment: 30 kN*m
+    area: 8000 mm**2
+    elastic_modulus_section: 8e5 mm**3
+    plastic_modulus_section: 9e5 mm**3
+    design_strength: 215 MPa
+  expect_error: invalid_value
+- id: G-4208-R2
+  title: Zero axial force
+  kind: reject
+  inputs:
+    section: h_web_in_plane
+    axial_force: 0 kN
+    secondary_moment: 30 kN*m
+    area: 8000 mm**2
+    elastic_modulus_section: 8e5 mm**3
+    plastic_modulus_section: 9e5 mm**3
+    design_strength: 215 MPa
+  expect_error: out_of_scope
+- id: G-4208-R3
+  title: Zero area
+  kind: reject
+  inputs:
+    section: h_web_in_plane
+    axial_force: 1000 kN
+    secondary_moment: 30 kN*m
+    area: 0 mm**2
+    elastic_modulus_section: 8e5 mm**3
+    plastic_modulus_section: 9e5 mm**3
+    design_strength: 215 MPa
+  expect_error: out_of_scope

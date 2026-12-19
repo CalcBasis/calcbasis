@@ -1,0 +1,266 @@
+calculation: mechanical/G-2406
+cases:
+- id: G-2406-V1
+  title: Two-limb laced column, limbs 500 mm apart, N = 1200 kN, M_x = 300 kN·m
+  kind: hand_calculation
+  source: 'W_1x = 1.25e9/250 = 5.0e6 mm³. N''_Ex = π² x 206,000 x 20,000/(1.1 x 45²) = 18,255 kN. Check: 1,200,000/(0.878
+    x 20,000 x 215) + 300e6/(5.0e6 x (1 − 1200/18,255) x 215) = 0.3178 + 0.2987 = 0.617. Limb forces: N_1 = (1200
+    x 250 + 300,000)/500 = 1200 kN, N_2 = (1200 x 250 − 300,000)/500 = 0.'
+  inputs:
+    axial_force: 1200 kN
+    moment_x: 300 kN*m
+    area: 20000 mm**2
+    inertia_x: 1.25e9 mm**4
+    edge_distance: 250 mm
+    design_strength: 215 MPa
+    equivalent_slenderness_x: 45
+    stability_factor_x: 0.878
+    beta_mx: 1.0
+    limb_distance_1: 250 mm
+    limb_distance_2: 250 mm
+  expect:
+    no_warnings: true
+    results:
+      limb_force_2:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      axial_term:
+        value: 0.317847
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_term:
+        value: 0.298705
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.6166
+        unit: '1'
+        rel_tol: 0.0002
+      euler_parameter_x:
+        value: 18255
+        unit: kN
+        rel_tol: 0.0001
+      section_modulus_1x:
+        value: 5000000.0
+        unit: mm**3
+        rel_tol: 1.0e-09
+      limb_force_1:
+        value: 1200
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2406-V2
+  title: Unequal limbs, y_1 = 200 mm, y_2 = 300 mm, N = 800 kN, M_x = 450 kN·m, β_mx = 0.85
+  kind: hand_calculation
+  source: 'y_0 = 210 mm (to the web edge): W_1x = 5.952e6 mm³. Check: 0.2119 + 0.85 x 450e6/(5.952e6 x 0.9562 x
+    215) = 0.2119 + 0.3126 = 0.524. N_1 = (800 x 300 + 450,000)/500 = 1380 kN; N_2 = (800 x 200 − 450,000)/500 =
+    −580 kN, tension.'
+  inputs:
+    axial_force: 800 kN
+    moment_x: 450 kN*m
+    area: 20000 mm**2
+    inertia_x: 1.25e9 mm**4
+    edge_distance: 210 mm
+    design_strength: 215 MPa
+    equivalent_slenderness_x: 45
+    stability_factor_x: 0.878
+    beta_mx: 0.85
+    limb_distance_1: 200 mm
+    limb_distance_2: 300 mm
+  expect:
+    warnings:
+    - limb_in_tension
+    results:
+      axial_term:
+        value: 0.211898
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_term:
+        value: 0.312582
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_modulus_1x:
+        value: 5952380.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      euler_parameter_x:
+        value: 18254.9
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.5245
+        unit: '1'
+        rel_tol: 0.0002
+      limb_force_1:
+        value: 1380
+        unit: kN
+        rel_tol: 1.0e-09
+      limb_force_2:
+        value: -580
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2406-V3
+  title: Heavier loading, N = 2500 kN, M_x = 500 kN·m
+  kind: hand_calculation
+  source: '0.6622 + 500e6/(5.0e6 x 0.8631 x 215) = 0.6622 + 0.5389 = 1.201: the check fails.'
+  inputs:
+    axial_force: 2500 kN
+    moment_x: 500 kN*m
+    area: 20000 mm**2
+    inertia_x: 1.25e9 mm**4
+    edge_distance: 250 mm
+    design_strength: 215 MPa
+    equivalent_slenderness_x: 45
+    stability_factor_x: 0.878
+    beta_mx: 1.0
+  expect:
+    warnings:
+    - stability_exceeded
+    results:
+      axial_term:
+        value: 0.662181
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_term:
+        value: 0.538921
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_modulus_1x:
+        value: 5000000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      euler_parameter_x:
+        value: 18254.9
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.2011
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-2406-B1
+  title: No moment
+  kind: boundary
+  source: The check is N/(φ_x·A·f) = 0.318 and each limb carries half the force, 600 kN.
+  inputs:
+    axial_force: 1200 kN
+    moment_x: 0 kN*m
+    area: 20000 mm**2
+    inertia_x: 1.25e9 mm**4
+    edge_distance: 250 mm
+    design_strength: 215 MPa
+    equivalent_slenderness_x: 45
+    stability_factor_x: 0.878
+    beta_mx: 1.0
+    limb_distance_1: 250 mm
+    limb_distance_2: 250 mm
+  expect:
+    no_warnings: true
+    results:
+      axial_term:
+        value: 0.317847
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_term:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      section_modulus_1x:
+        value: 5000000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      euler_parameter_x:
+        value: 18254.9
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.3178
+        unit: '1'
+        rel_tol: 0.0002
+      limb_force_1:
+        value: 600
+        unit: kN
+        rel_tol: 1.0e-09
+      limb_force_2:
+        value: 600
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2406-B2
+  title: Limb distances left out
+  kind: boundary
+  source: 'Only the in-plane check is returned: 0.617.'
+  inputs:
+    axial_force: 1200 kN
+    moment_x: 300 kN*m
+    area: 20000 mm**2
+    inertia_x: 1.25e9 mm**4
+    edge_distance: 250 mm
+    design_strength: 215 MPa
+    equivalent_slenderness_x: 45
+    stability_factor_x: 0.878
+    beta_mx: 1.0
+  expect:
+    no_warnings: true
+    results:
+      axial_term:
+        value: 0.317847
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_term:
+        value: 0.298705
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_modulus_1x:
+        value: 5000000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      euler_parameter_x:
+        value: 18254.9
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.6166
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-2406-R1
+  title: Only one limb distance entered
+  kind: reject
+  inputs:
+    axial_force: 1200 kN
+    moment_x: 300 kN*m
+    area: 20000 mm**2
+    inertia_x: 1.25e9 mm**4
+    edge_distance: 250 mm
+    design_strength: 215 MPa
+    equivalent_slenderness_x: 45
+    stability_factor_x: 0.878
+    beta_mx: 1.0
+    limb_distance_1: 250 mm
+  expect_error: invalid_value
+- id: G-2406-R2
+  title: Axial force above N'_Ex
+  kind: reject
+  inputs:
+    axial_force: 25000 kN
+    moment_x: 300 kN*m
+    area: 20000 mm**2
+    inertia_x: 1.25e9 mm**4
+    edge_distance: 250 mm
+    design_strength: 215 MPa
+    equivalent_slenderness_x: 150
+    stability_factor_x: 0.878
+    beta_mx: 1.0
+  expect_error: out_of_scope
+- id: G-2406-R3
+  title: Stability factor above 1
+  kind: reject
+  inputs:
+    axial_force: 1200 kN
+    moment_x: 300 kN*m
+    area: 20000 mm**2
+    inertia_x: 1.25e9 mm**4
+    edge_distance: 250 mm
+    design_strength: 215 MPa
+    equivalent_slenderness_x: 45
+    stability_factor_x: 1.1
+    beta_mx: 1.0
+  expect_error: out_of_scope

@@ -65,6 +65,7 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "βf": r"\beta f",
     "a_max": r"a_{max}",
     "a_n": r"a_n",
     "a/a_max": r"a/a_{max}",
@@ -2927,6 +2928,52 @@ STEEL = {
             r"\beta = \beta_x \beta_y",
             r"\beta_x = 1 - 0.35 \sqrt{N/N_E} + 0.35 \sqrt{N/N_E}\, \frac{M_{2x}}{M_{1x}}",
             r"N_E = \frac{\pi^2 E A}{\lambda^2}, \quad N'_{Ex} = \frac{N_E}{1.1}",
+        ],
+    },
+    "mechanical/G-2406": {
+        "group": "steel-columns",
+        "slug": "g-2406-gb-lattice-beam-column",
+        "featured_case": "G-2406-V1",
+        "guidance": (
+            "Use this for a laced or battened column that carries compression together with bending that pushes one limb harder than the other. The whole member is checked in the plane of the lattice on a first-yield basis. Out of that plane, the member is safe if each limb is, so the calculation also gives the axial force in each limb. Check each limb as a column in both directions with those forces."
+        ),
+        "formulas_latex": [
+            r"\frac{N}{\varphi_x A f} + \frac{\beta_{mx} M_x}{W_{1x} \left(1 - \frac{N}{N'_{Ex}}\right) f} \le 1.0",
+            r"W_{1x} = \frac{I_x}{y_0}",
+            r"N'_{Ex} = \frac{\pi^2 E A}{1.1 \lambda_{0x}^2}",
+            r"N_1 = \frac{N y_2 + M_x}{y_1 + y_2}, \quad N_2 = \frac{N y_1 - M_x}{y_1 + y_2}",
+        ],
+    },
+    "mechanical/G-4207": {
+        "group": "steel-combined",
+        "slug": "g-4207-gb-effective-web-width",
+        "featured_case": "G-4207-V1",
+        "guidance": (
+            "Use this when the web of an I-section or box beam-column is more slender than the grade S4 limit. Such a web buckles before the section yields, but the member still carries load on the parts of the web next to the flanges. The calculation gives the width of web that still works and where it sits. Work out the properties of the reduced section from those widths, enter them, and the strength and stability checks are made on that section."
+        ),
+        "formulas_latex": [
+            r"\alpha_0 = \frac{\sigma_{max} - \sigma_{min}}{\sigma_{max}}, \quad h_c = h_w \;(\alpha_0 \le 1), \quad h_c = \frac{h_w}{\alpha_0} \;(\alpha_0 > 1)",
+            r"k_\sigma = \frac{16}{2 - \alpha_0 + \sqrt{(2 - \alpha_0)^2 + 0.112 \alpha_0^2}}",
+            r"\lambda_{n,p} = \frac{h_w / t_w}{28.1 \sqrt{k_\sigma}\, \varepsilon_k}",
+            r"\rho = 1.0 \;(\lambda_{n,p} \le 0.75), \quad \rho = \frac{1}{\lambda_{n,p}} \left(1 - \frac{0.19}{\lambda_{n,p}}\right) \;(\lambda_{n,p} > 0.75), \quad h_e = \rho h_c",
+            r"h_{e1} = \frac{2 h_e}{4 + \alpha_0} \;(\alpha_0 \le 1), \quad h_{e1} = 0.4 h_e \;(\alpha_0 > 1), \quad h_{e2} = h_e - h_{e1}",
+            r"\frac{N}{A_{ne}} \pm \frac{M_x + N e}{\gamma_x W_{nex}} \le f",
+            r"\frac{N}{\varphi_x A_e f} + \frac{\beta_{mx} M_x + N e}{\gamma_x W_{e1x} \left(1 - 0.8 \frac{N}{N'_{Ex}}\right) f} \le 1.0",
+            r"\frac{N}{\varphi_y A_e f} + \eta \frac{\beta_{tx} M_x + N e}{\varphi_b W_{e1x} f} \le 1.0",
+        ],
+    },
+    "mechanical/G-4208": {
+        "group": "steel-combined",
+        "slug": "g-4208-gb-truss-secondary-moment",
+        "featured_case": "G-4208-V1",
+        "guidance": (
+            "Use this for a truss made of H-sections or box sections with welded, rigid joints. Such joints put bending into the members even when loads act only at the joints. If the bending stress is no more than a fifth of the axial stress, it can be ignored for section strength. If it is larger, the section is checked with part of the moment on its plastic modulus against a raised limit, which allows for stress redistribution."
+        ),
+        "formulas_latex": [
+            r"\varepsilon = \frac{M A}{N W}",
+            r"\varepsilon \le 0.2: \quad \frac{N}{A} \le f",
+            r"\varepsilon > 0.2: \quad \frac{N}{A} + \alpha \frac{M}{W_p} \le \beta f",
+            r"(\alpha, \beta) = (0.85, 1.15),\; (0.60, 1.08),\; (0.80, 1.13)",
         ],
     },
 }
