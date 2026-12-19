@@ -27507,7 +27507,7 @@
       "group": "vessel-supports",
       "slug": "v-6405-housner-liquid-sloshing",
       "guidance": "Use this for the earthquake response of the liquid in an upright tank or vessel standing on the ground: it splits the liquid into the part that moves with the tank and the part that sloshes, and gives the sloshing period, the two horizontal forces, the overturning moments on the wall and on the foundation, and the wave height for the freeboard, by Housner's model. Run it once for the period, read the spectral velocity from your design spectrum, then run it again. It is part of the hosted service.",
-      "updated": "2026-12-19T01:42:38+00:00",
+      "updated": "2026-12-19T01:45:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -27820,6 +27820,438 @@
                 "unit": "1",
                 "rel_tol": 1e-07,
                 "abs_tol": 1e-12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-7108",
+      "name": "Edge shear and moment at a cylinder junction under internal pressure (NASA TR R-103)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Discontinuity shear force and bending moment per unit circumference where a pressurised cylinder changes thickness or meets a hemispherical or part-spherical head or a flat head, with the resulting stresses, displacement and rotation at the edge of the cylinder, by the closed-form solutions of NASA TR R-103.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "junction",
+          "description": "thickness_change: step in the wall of a cylinder, symmetric about the middle surface; spherical_head: cylinder joined to a portion of a sphere; flat_head: cylinder joined to a flat circular plate.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "thickness_change",
+            "spherical_head",
+            "flat_head"
+          ]
+        },
+        {
+          "name": "pressure",
+          "description": "Internal pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "radius",
+          "description": "Radius of the middle surface of the cylinder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "cylinder_thickness",
+          "description": "Wall thickness of the cylinder whose edge stresses are wanted (h_1 at a thickness change).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{c}"
+        },
+        {
+          "name": "other_thickness",
+          "description": "Thickness of the other part: the second cylinder, the spherical shell or the flat head.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_2, h_s, h_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_2,\\ h_s,\\ h_f"
+        },
+        {
+          "name": "half_angle",
+          "description": "Half-angle of the spherical portion at the junction, measured from its axis; 90° is a hemisphere tangent to the cylinder. Used for spherical_head only.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 180.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "A hemispherical head, the usual case.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity, the same for both parts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poissons_ratio",
+          "description": "Poisson's ratio, the same for both parts. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "edge_shear",
+          "description": "Discontinuity shear per unit circumference on the cylinder edge, perpendicular to the axis; positive outward.",
+          "unit": "N/mm",
+          "symbol": "H_0",
+          "symbol_latex": "H_{0}"
+        },
+        {
+          "name": "edge_moment",
+          "description": "Discontinuity moment per unit circumference on the cylinder edge; positive when it puts the inside surface in tension.",
+          "unit": "N",
+          "symbol": "M_0",
+          "symbol_latex": "M_{0}"
+        },
+        {
+          "name": "axial_stress_inside",
+          "description": "Axial stress at the edge, inside surface.",
+          "unit": "MPa",
+          "symbol": "σ_x,i",
+          "symbol_latex": "\\sigma_{x,i}"
+        },
+        {
+          "name": "axial_stress_outside",
+          "description": "Axial stress at the edge, outside surface.",
+          "unit": "MPa",
+          "symbol": "σ_x,o",
+          "symbol_latex": "\\sigma_{x,o}"
+        },
+        {
+          "name": "hoop_stress_inside",
+          "description": "Hoop stress at the edge, inside surface.",
+          "unit": "MPa",
+          "symbol": "σ_θ,i",
+          "symbol_latex": "\\sigma_{\\theta,i}"
+        },
+        {
+          "name": "hoop_stress_outside",
+          "description": "Hoop stress at the edge, outside surface.",
+          "unit": "MPa",
+          "symbol": "σ_θ,o",
+          "symbol_latex": "\\sigma_{\\theta,o}"
+        },
+        {
+          "name": "edge_displacement",
+          "description": "Radial displacement of the cylinder edge, outward.",
+          "unit": "mm",
+          "symbol": "w_0",
+          "symbol_latex": "w_{0}"
+        },
+        {
+          "name": "edge_rotation",
+          "description": "Rotation of the meridian at the cylinder edge.",
+          "unit": "rad",
+          "symbol": "V_0",
+          "symbol_latex": "V_{0}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "membrane_axial_stress",
+          "description": "Axial membrane stress of the cylinder.",
+          "unit": "MPa",
+          "symbol": "p·a/(2h_c)",
+          "symbol_latex": "\\frac{p a}{2 h_c}"
+        },
+        {
+          "name": "membrane_hoop_stress",
+          "description": "Hoop membrane stress of the cylinder.",
+          "unit": "MPa",
+          "symbol": "p·a/h_c",
+          "symbol_latex": "\\frac{p a}{h_c}"
+        },
+        {
+          "name": "free_displacement",
+          "description": "Radial growth of the free cylinder.",
+          "unit": "mm",
+          "symbol": "δ_p",
+          "symbol_latex": "\\delta_p"
+        },
+        {
+          "name": "attenuation_parameter",
+          "description": "Shell parameter of the cylinder.",
+          "unit": "1/mm",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "β = [3·(1 − ν²)/(a²·h_c²)]^(1/4);   D = E·h_c³/[12·(1 − ν²)];   λ_c = β·a;   λ_s = [3·(1 − ν²)·R²/h_s²]^(1/4),   R = a/sin α",
+          "latex": "\\beta = \\left[\\frac{3(1 - \\nu^2)}{a^2 h_c^2}\\right]^{1/4}; \\quad D = \\frac{E h_c^3}{12(1 - \\nu^2)}; \\quad \\lambda_c = \\beta a; \\quad \\lambda_s = \\left[\\frac{3(1 - \\nu^2) R^2}{h_s^2}\\right]^{1/4},\\ R = \\frac{a}{\\sin\\alpha}"
+        },
+        {
+          "text": "thickness change, c = h_1/h_2: H_0 = (2 − ν)/(2β)·(c − 1)·(c^2.5 + 1)/N·p;   M_0 = (2 − ν)/(4β²)·(c − 1)·(c² − 1)/N·p;   N = (c² + 1)² + 2·c^1.5·(c + 1)",
+          "latex": "\\text{thickness change, } c = \\frac{h_1}{h_2}: \\quad H_0 = \\frac{2 - \\nu}{2\\beta} \\cdot \\frac{(c - 1)(c^{5/2} + 1)}{N}\\, p; \\quad M_0 = \\frac{2 - \\nu}{4\\beta^2} \\cdot \\frac{(c - 1)(c^2 - 1)}{N}\\, p; \\quad N = (c^2 + 1)^2 + 2c^{3/2}(c + 1)"
+        },
+        {
+          "text": "spherical head, c = h_s/h_c, k = (1 − ν)/sin α − (2 − ν)·c, s = √(c·sin α), N = (1 + c²)² + (2c²/s)·(1 + c·sin α)",
+          "latex": "\\text{spherical head: } c = \\frac{h_s}{h_c}; \\quad k = \\frac{1 - \\nu}{\\sin\\alpha} - (2 - \\nu) c; \\quad s = \\sqrt{c \\sin\\alpha}; \\quad N = (1 + c^2)^2 + \\frac{2c^2}{s}(1 + c \\sin\\alpha)"
+        },
+        {
+          "text": "H_0 = {k·(1 + c²·s)/λ_s − (1 + c² + 2c²·s)·cos α}/N·p·R/2",
+          "latex": "H_0 = \\frac{k \\left(1 + c^2 s\\right)/\\lambda_s - \\left(1 + c^2 + 2c^2 s\\right)\\cos\\alpha}{N} \\cdot \\frac{pR}{2}"
+        },
+        {
+          "text": "M_0 = {k·(1 − c²)/(2λ_s²) + (1 + 1/s)·(c²/λ_s)·cos α}/N·p·a·R/2",
+          "latex": "M_0 = \\frac{k \\left(1 - c^2\\right)/\\left(2\\lambda_s^2\\right) + \\left(1 + 1/s\\right)\\left(c^2/\\lambda_s\\right)\\cos\\alpha}{N} \\cdot \\frac{p a R}{2}"
+        },
+        {
+          "text": "flat head, c = h_c/h_f, N = 2c³·λ_c² + [(1 − ν)·c⁴ + (1 + ν)]·λ_c + (1 − ν²)·c",
+          "latex": "\\text{flat head: } c = \\frac{h_c}{h_f}; \\quad N = 2c^3\\lambda_c^2 + \\left[(1 - \\nu)c^4 + (1 + \\nu)\\right]\\lambda_c + (1 - \\nu^2)c"
+        },
+        {
+          "text": "H_0 = −{c³·λ_c³ + 2(2 − ν)·c³·λ_c + 2(2 − ν)(1 + ν)}/N·a·p/4;   M_0 = {2c³·λ_c³ + (1 − ν)·c⁴·λ_c² + 2(2 − ν)(1 + ν)}/N·a²·p/(8λ_c)",
+          "latex": "H_0 = -\\frac{c^3\\lambda_c^3 + 2(2 - \\nu)c^3\\lambda_c + 2(2 - \\nu)(1 + \\nu)}{N} \\cdot \\frac{a p}{4}; \\quad M_0 = \\frac{2c^3\\lambda_c^3 + (1 - \\nu)c^4\\lambda_c^2 + 2(2 - \\nu)(1 + \\nu)}{N} \\cdot \\frac{a^2 p}{8\\lambda_c}"
+        },
+        {
+          "text": "σ_x = p·a/(2h_c) ± 6·M_0/h_c²;   σ_θ = p·a/h_c + (2β²·M_0 + 2β·H_0)·a/h_c ± 6ν·M_0/h_c²   (+ inside, − outside)",
+          "latex": "\\sigma_x = \\frac{p a}{2h_c} \\pm \\frac{6M_0}{h_c^2}; \\quad \\sigma_\\theta = \\frac{p a}{h_c} + \\left(2\\beta^2 M_0 + 2\\beta H_0\\right)\\frac{a}{h_c} \\pm \\frac{6\\nu M_0}{h_c^2}"
+        },
+        {
+          "text": "w_0 = p·a²·(1 − ν/2)/(E·h_c) + (β·M_0 + H_0)/(2β³·D);   V_0 = (2β·M_0 + H_0)/(2β²·D)",
+          "latex": "w_0 = \\frac{p a^2 (1 - \\nu/2)}{E h_c} + \\frac{\\beta M_0 + H_0}{2\\beta^3 D}; \\quad V_0 = \\frac{2\\beta M_0 + H_0}{2\\beta^2 D}"
+        }
+      ],
+      "assumptions": [
+        "Thin elastic shells of one material, small deflections, internal pressure only, closed ends (the axial membrane force p·a/2 is present).",
+        "The middle surfaces meet at the junction; each part is long enough that its other end does not disturb the junction.",
+        "The flat head is a plate of uniform thickness joined at its edge; the offset of half the plate thickness is neglected, as in the report."
+      ],
+      "limitations": [
+        "Cone junctions and ellipsoidal or torispherical heads are not covered.",
+        "Only the cylinder edge is reported; the stresses in the head, and the stresses away from the edge (which can be slightly higher a short distance along the shell), are not.",
+        "Thermal loads, external loads and different materials on the two sides are not covered.",
+        "These are elastic discontinuity stresses; whether they are acceptable depends on the stress categories of the design code, which is not applied here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "R. H. Johns and T. W. Orange, Theoretical elastic stress distributions arising from discontinuities and edge loads in several shell-type structures, NASA Technical Report R-103, 1961: equations 1 to 3, 17 to 22 and 26 to 30",
+          "license_status": "method_cited",
+          "publisher": "National Aeronautics and Space Administration (Lewis Research Center)",
+          "note": "Read from the scan on the NASA Technical Reports Server: the discontinuity shear and moment at an axial change of thickness in a cylinder, at the junction of a cylinder with a portion of a sphere (a hemisphere for a half-angle of 90°) and at the junction of a cylinder with a flat head, and the stresses, rotation and deflection of the edge-loaded cylinder at its edge. As a check that is separate from the printed expressions, the three closed forms were reproduced to machine precision by solving the two continuity equations numerically from the report's edge influence coefficients (its equations 30 and 50, membrane theory and the simply supported plate). The report's solutions for cones (cylinder to cone, cone to sphere, thickness change in a cone or sphere) are not included, and an ellipsoidal head is not treated in the report. The stresses in the head itself are not returned. The report says the spherical solution is not valid near the poles; the limit of 20° to 160° on the half-angle is ours. No worked numerical example is printed in the report."
+        }
+      ],
+      "related": [
+        "mechanical/V-7109",
+        "mechanical/V-7101",
+        "mechanical/V-7103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 15,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 9,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "discontinuity stress",
+        "edge shear and moment",
+        "shell junction",
+        "edge bending",
+        "cylinder hemispherical head junction",
+        "cylinder flat head junction",
+        "thickness change",
+        "NASA TR R-103",
+        "边缘力",
+        "边缘弯矩",
+        "不连续应力",
+        "边缘应力",
+        "结构不连续",
+        "筒体与封头连接"
+      ],
+      "group": "vessel-stress",
+      "slug": "v-7108-shell-junction-edge-loads",
+      "guidance": "Use this where a pressurised cylinder changes wall thickness or meets a hemispherical, part-spherical or flat head and you need the local bending: it gives the edge shear and moment that restore continuity and the axial and hoop stresses on both surfaces at the edge of the cylinder. For a thickness change, run it once from each side to get both cylinders. Cones and ellipsoidal heads are not covered. It is part of the hosted service.",
+      "updated": "2026-12-19T02:33:01+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "dbf16b10d6eeb907",
+      "featured_case": "V-7108-V1",
+      "featured_cases": [
+        {
+          "id": "V-7108-V1",
+          "title": "Hemispherical head of the same thickness as the cylinder",
+          "kind": "hand_calculation",
+          "source": "Known result for equal thickness, H_0 = -p/(8 beta) and M_0 = 0. Continuity of radial displacement and rotation at the junction, solved as two linear equations with the edge influence coefficients of the parts (not with the closed forms): beta = 0.009089 1/mm, beta a = 9.0892, free growth 0.42500 mm; H_0 = -27.5052 N/mm, M_0 = 0.000 N; bending 6 M_0/h^2 on the membrane stresses 50.000 and 100.000 MPa gives 50.000/50.000 MPa axial and 75.000/75.000 MPa hoop; w_0 = 0.30000 mm.",
+          "inputs": {
+            "junction": "spherical_head",
+            "pressure": {
+              "value": 2.0,
+              "unit": "MPa"
+            },
+            "radius": {
+              "value": 1000.0,
+              "unit": "mm"
+            },
+            "cylinder_thickness": {
+              "value": 20.0,
+              "unit": "mm"
+            },
+            "other_thickness": {
+              "value": 20.0,
+              "unit": "mm"
+            },
+            "elastic_modulus": {
+              "value": 200000.0,
+              "unit": "MPa"
+            },
+            "poissons_ratio": {
+              "value": 0.3,
+              "unit": "1"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "edge_shear": {
+                "value": -27.5051707,
+                "unit": "N/mm",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-09
+              },
+              "edge_moment": {
+                "value": 1.56009857e-12,
+                "unit": "N",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-09
+              },
+              "axial_stress_inside": {
+                "value": 50.0,
+                "unit": "MPa",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-09
+              },
+              "axial_stress_outside": {
+                "value": 50.0,
+                "unit": "MPa",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-09
+              },
+              "hoop_stress_inside": {
+                "value": 75.0,
+                "unit": "MPa",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-09
+              },
+              "hoop_stress_outside": {
+                "value": 75.0,
+                "unit": "MPa",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-09
+              },
+              "edge_displacement": {
+                "value": 0.3,
+                "unit": "mm",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-09
+              },
+              "edge_rotation": {
+                "value": -0.00113615001,
+                "unit": "rad",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-09
+              },
+              "membrane_axial_stress": {
+                "value": 50.0,
+                "unit": "MPa",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-09
+              },
+              "membrane_hoop_stress": {
+                "value": 100.0,
+                "unit": "MPa",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-09
+              },
+              "free_displacement": {
+                "value": 0.425,
+                "unit": "mm",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-09
+              },
+              "attenuation_parameter": {
+                "value": 0.00908920009,
+                "unit": "1/mm",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-09
               }
             }
           }

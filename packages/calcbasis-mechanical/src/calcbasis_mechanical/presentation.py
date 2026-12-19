@@ -2341,6 +2341,13 @@ PIPING = {
             "Use this for the earthquake response of the liquid in an upright tank or vessel standing on the ground: it splits the liquid into the part that moves with the tank and the part that sloshes, and gives the sloshing period, the two horizontal forces, the overturning moments on the wall and on the foundation, and the wave height for the freeboard, by Housner's model. Run it once for the period, read the spectral velocity from your design spectrum, then run it again. It is part of the hosted service."
         ),
     },
+    "mechanical/V-7108": {
+        "group": "vessel-stress",
+        "slug": "v-7108-shell-junction-edge-loads",
+        "guidance": (
+            "Use this where a pressurised cylinder changes wall thickness or meets a hemispherical, part-spherical or flat head and you need the local bending: it gives the edge shear and moment that restore continuity and the axial and hoop stresses on both surfaces at the edge of the cylinder. For a thickness change, run it once from each side to get both cylinders. Cones and ellipsoidal heads are not covered. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",

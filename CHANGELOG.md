@@ -44,6 +44,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-5309` 1.0.0 · added · First release. ([#320](https://github.com/CalcBasis/calcbasis/pull/320))
 - `mechanical/G-5410` 1.0.0 · added · First release. ([#321](https://github.com/CalcBasis/calcbasis/pull/321))
 - `mechanical/V-6405` 1.0.0 · added · First release.
+- `mechanical/V-7108` 1.0.0 · added · First release.
 
 ## 2026-12-18
 
