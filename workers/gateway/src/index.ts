@@ -11,6 +11,7 @@ import { z } from "zod";
 import { type LimitsEnv, admit, describeLimits, tooManyRequests } from "./limits";
 import { MAX_CONTACT, type ReportEnv, fileReport, reportLimited } from "./report";
 import { type UsageEnv, recordCall } from "./usage";
+import type { Asked } from "./usage-fields";
 
 export { QuotaCounter } from "./limits";
 
@@ -87,16 +88,20 @@ function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) 
 		{ instructions: INSTRUCTIONS },
 	);
 
-	/** One tool call: check the limits, do the work, record that it happened (never what was asked). */
+	/**
+	 * One tool call: check the limits, do the work, record that it happened. `asked` is the part of the
+	 * request that the statistics may keep (search text, unit names), never input values.
+	 */
 	async function metered(
 		tool: string,
 		calculationId: unknown,
 		work: () => Promise<EngineResult>,
+		asked?: Asked,
 	) {
 		const startedAt = Date.now();
 		const refused = await admit(env, request, tool === "run_calculation", (work) => ctx.waitUntil(work));
 		const result: EngineResult = refused ?? (await work());
-		recordCall(env, request, tool, calculationId, result, startedAt, refused !== null);
+		recordCall(env, request, tool, calculationId, result, startedAt, refused !== null, asked);
 		return toolResult(result);
 	}
 
@@ -115,7 +120,8 @@ function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) 
 				"strong_matches counts matches of every term in a name, keyword, standard or id; standards_not_found lists " +
 				"standards in the query that no calculation covers. Narrow with group or standard, or read on with " +
 				"offset = next_offset. " +
-				"Always start here, then call describe_calculation before run_calculation. An empty query lists everything.",
+				"Always start here, then call describe_calculation before run_calculation. An empty query lists everything. " +
+				"The search text is kept in anonymous statistics, so leave names and other personal details out of it.",
 			inputSchema: {
 				query: z.string().default("").describe("Keywords or a short question describing the engineering problem."),
 				limit: z.number().int().min(1).max(50).default(5).describe("Maximum number of results."),
@@ -138,8 +144,11 @@ function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) 
 			},
 		},
 		async ({ query, limit, group, standard, offset }) =>
-			metered("search_calculations", undefined, () =>
-				callEngine(env, "search_calculations", compact({ query, limit, group, standard, offset: offset || undefined })),
+			metered(
+				"search_calculations",
+				undefined,
+				() => callEngine(env, "search_calculations", compact({ query, limit, group, standard, offset: offset || undefined })),
+				{ query, group, standard, offset },
 			),
 	);
 
@@ -213,7 +222,10 @@ function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) 
 			},
 		},
 		async ({ value, from_unit, to_unit }) =>
-			metered("convert_units", undefined, () => callEngine(env, "convert_units", { value, from_unit, to_unit })),
+			metered("convert_units", undefined, () => callEngine(env, "convert_units", { value, from_unit, to_unit }), {
+				fromUnit: from_unit,
+				toUnit: to_unit,
+			}),
 	);
 
 	server.registerTool(
@@ -294,7 +306,7 @@ function createServer(env: GatewayEnv, request: Request, ctx: ExecutionContext) 
 				);
 				// The contact stays in the gateway: the engine, and so the public issue text, never sees it.
 				return fileReport(env, prepared, contact?.trim() || undefined);
-			}),
+			}, { category: report.category }),
 	);
 
 	server.registerTool(
@@ -330,7 +342,8 @@ const INFO = {
 	website: "https://calcbasis.com/",
 	connect: "https://calcbasis.com/agents/",
 	source: "https://github.com/calcbasis/calcbasis",
-	privacy: "No sign-in. Inputs and results are not stored. Calls are counted per calculation, without addresses.",
+	privacy:
+		"No sign-in. Inputs and results are not stored. Statistics keep which calculation was called and the search text, without addresses: https://calcbasis.com/privacy/",
 	license: "AGPL-3.0-or-later",
 	disclaimer: DISCLAIMER,
 };

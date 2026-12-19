@@ -54,15 +54,36 @@ One data point per tool call goes to Workers Analytics Engine (`workers/gateway/
 | `blob2` | calculation id, only if the engine knows it; otherwise empty |
 | `blob3` | `ok`, `error` or `limited` |
 | `blob4` | error code from the engine (`out_of_scope`, `missing_unit`, ...) |
-| `blob5` | product name of the caller's User-Agent, without version (`claude-code`, `node`, ...); `selftest` for a deployment's own checks |
+| `blob5` | product name of the caller's User-Agent (`claude-code`, `node`, ...); `selftest` for a deployment's own checks |
 | `blob6` | country code |
 | `blob7` | environment |
+| `blob8` | search text: one line, at most 200 characters, with email addresses, links and runs of 7 or more digits replaced by `[email]`, `[link]`, `[number]` |
+| `blob9`, `blob10` | `group` and `standard` filters of a search |
+| `blob11` | ids of the first five results of a search, best first |
+| `blob12` | standards named in a search that no calculation covers (`standards_not_found`) |
+| `blob13` | a calculation id that was asked for and does not exist (only if it has the shape of an id) |
+| `blob14` | for a refused run, the inputs at fault: `missing:a,b unknown:c invalid:d outside:e` (names of inputs and checks, never values) |
+| `blob15` | warning codes of a successful run |
+| `blob16` | unit conversion as `from>to` |
+| `blob17` | MCP protocol revision of the request |
+| `blob18` | version of the caller's program, from the User-Agent |
+| `blob19` | category of a problem report |
+| `blob20` | `tester` for a call that carried the owner's test key (`TESTER_KEY`), otherwise empty |
 | `double1` | duration in ms |
-| `double2` | number of results, for `search_calculations`; otherwise -1 |
+| `double2` | number of results returned, for `search_calculations`; otherwise -1 |
+| `double3`, `double4` | `strong_matches` and `total_matches` of a search |
+| `double5` | `offset` of a search (0 is the first page) |
+| `double6` | number of defaults a successful run used |
 
-Not recorded: inputs, results, search text, report text, network addresses. Cloudflare's own request
-logs for the Workers (observability is on) hold request metadata for a few days; they do not contain
-request bodies.
+`blob8` to `blob20` and `double3` to `double6` were added in December 2026; data points written before
+that have them empty.
+Text columns are empty and number columns -1 where they do not apply. The columns are defined in
+`workers/gateway/src/usage-fields.ts` and checked by `scripts/usage_test.mjs`.
+
+Not recorded: input values, results, report text, network addresses. Nothing ties one call to another,
+so the statistics cannot say how many different callers there were or which search led to which run.
+Cloudflare's own request logs for the Workers (observability is on) hold request metadata for a few
+days; they do not contain request bodies.
 
 Queries go to the Analytics Engine SQL API
 (`POST https://api.cloudflare.com/client/v4/accounts/<account id>/analytics_engine/sql`, token with
@@ -89,11 +110,47 @@ SELECT toStartOfInterval(timestamp, INTERVAL '1' DAY) AS day,
        SUM(IF(blob3 = 'limited', _sample_interval, 0)) AS limited
 FROM calcbasis_usage GROUP BY day ORDER BY day
 
--- Searches that found nothing (a sign of a missing calculation or keyword), by client
-SELECT blob5 AS client, SUM(_sample_interval) AS empty_searches
+-- What people search for, and what they got (leave our own checks out)
+SELECT blob8 AS search, blob10 AS standard, blob11 AS first_results,
+       SUM(_sample_interval) AS times, MIN(double3) AS strong_matches
 FROM calcbasis_usage
-WHERE blob1 = 'search_calculations' AND double2 = 0 AND timestamp > NOW() - INTERVAL '7' DAY
-GROUP BY client ORDER BY empty_searches DESC
+WHERE blob1 = 'search_calculations' AND blob8 != '' AND blob5 != 'selftest' AND blob20 = ''
+  AND timestamp > NOW() - INTERVAL '7' DAY
+GROUP BY search, standard, first_results ORDER BY times DESC LIMIT 200
+
+-- Searches without a strong match: a missing calculation, keyword or synonym
+SELECT blob8 AS search, blob12 AS standards_not_found, SUM(_sample_interval) AS times
+FROM calcbasis_usage
+WHERE blob1 = 'search_calculations' AND blob5 != 'selftest' AND blob20 = '' AND blob3 = 'ok'
+  AND (double3 = 0 OR blob12 != '') AND timestamp > NOW() - INTERVAL '30' DAY
+GROUP BY search, standards_not_found ORDER BY times DESC LIMIT 200
+
+-- Calculation ids that were asked for and do not exist
+SELECT blob13 AS asked_for, SUM(_sample_interval) AS times
+FROM calcbasis_usage
+WHERE blob13 != '' AND timestamp > NOW() - INTERVAL '30' DAY
+GROUP BY asked_for ORDER BY times DESC
+
+-- Described but not run: calculations that agents look at and then leave
+SELECT blob2 AS calculation,
+       SUM(IF(blob1 = 'describe_calculation', _sample_interval, 0)) AS described,
+       SUM(IF(blob1 = 'run_calculation', _sample_interval, 0)) AS run
+FROM calcbasis_usage
+WHERE blob2 != '' AND blob5 != 'selftest' AND timestamp > NOW() - INTERVAL '30' DAY
+GROUP BY calculation ORDER BY described DESC
+
+-- Which inputs make runs fail
+SELECT blob2 AS calculation, blob4 AS code, blob14 AS inputs_at_fault, SUM(_sample_interval) AS times
+FROM calcbasis_usage
+WHERE blob1 = 'run_calculation' AND blob3 = 'error' AND blob5 != 'selftest'
+  AND timestamp > NOW() - INTERVAL '30' DAY
+GROUP BY calculation, code, inputs_at_fault ORDER BY times DESC LIMIT 200
+
+-- Clients, their versions and protocol revisions
+SELECT blob5 AS client, blob18 AS version, blob17 AS protocol, SUM(_sample_interval) AS calls
+FROM calcbasis_usage
+WHERE timestamp > NOW() - INTERVAL '30' DAY
+GROUP BY client, version, protocol ORDER BY calls DESC
 ```
 
 ## Measuring a deployment
