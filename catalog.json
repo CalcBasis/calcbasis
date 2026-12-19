@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 729,
+    "available": 732,
     "hosted": 82,
     "planned": 0
   },
@@ -64177,7 +64177,7 @@
       "group": "steel-composite",
       "slug": "g-7502-gb-composite-sagging-moment",
       "guidance": "Use this for the bending strength at midspan of a steel beam that is fully tied to the concrete slab above it. At failure the slab is crushed in compression and the steel beam yields in tension. If the slab is strong enough, the whole steel beam is in tension. If not, the top part of the steel beam goes into compression too. The calculation finds which case applies and gives the moment the section can carry.",
-      "updated": "2026-12-19T05:24:24+00:00",
+      "updated": "2026-12-19T05:38:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -64558,7 +64558,7 @@
       "group": "steel-composite",
       "slug": "g-7503-gb-composite-partial-connection",
       "guidance": "Use this when a composite beam has fewer connectors than full connection needs. The slab can then take only as much force as the connectors can pass to it, so the beam is weaker than with full connection but still stronger than the steel beam alone. The calculation gives the reduced moment capacity and how complete the connection is.",
-      "updated": "2026-12-19T05:24:24+00:00",
+      "updated": "2026-12-19T05:38:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -64927,7 +64927,7 @@
       "group": "steel-composite",
       "slug": "g-7504-gb-composite-hogging-moment",
       "guidance": "Use this over the supports of a continuous composite beam, where the slab is in tension. Cracked concrete carries nothing, so only the reinforcing bars in the slab help the steel beam. The bars pull the neutral axis up from the middle of the steel beam and add to its plastic moment.",
-      "updated": "2026-12-19T05:24:24+00:00",
+      "updated": "2026-12-19T05:38:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -65599,6 +65599,622 @@
       "featured_case": "G-7507-V1"
     },
     {
+      "id": "mechanical/G-7511",
+      "name": "Longitudinal shear of the concrete flange of a composite beam (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Longitudinal shear per unit length on a shear interface of the concrete flange or haunch, the interface resistance with transverse reinforcement and the minimum transverse reinforcement per GB 50017 clauses 14.6.2 to 14.6.4.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "interface",
+          "description": "Shear interface: a-a through the slab beside the beam, b-b around the connectors, c-c and d-d through the haunch.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "a-a",
+            "b-b",
+            "c-c",
+            "d-d"
+          ]
+        },
+        {
+          "name": "span_shear",
+          "description": "Longitudinal shear in the shear span (clause 14.3.4).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_s",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_s"
+        },
+        {
+          "name": "span_length",
+          "description": "Length of the shear span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_i"
+        },
+        {
+          "name": "interface_length",
+          "description": "Length of the interface in the cross-section, the shortest line clear of the connectors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{f}"
+        },
+        {
+          "name": "concrete_tensile_strength",
+          "description": "Design tensile strength of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{t}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Design compressive strength of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "rebar_strength",
+          "description": "Design strength of the transverse bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_r",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_r"
+        },
+        {
+          "name": "top_bars",
+          "description": "Transverse bars near the top of the slab, per unit length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_t",
+          "unit": "mm**2/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2/m"
+          },
+          "symbol_latex": "A_t"
+        },
+        {
+          "name": "bottom_bars",
+          "description": "Transverse bars at the bottom of the slab, per unit length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_b",
+          "unit": "mm**2/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2/m"
+          },
+          "symbol_latex": "A_b"
+        },
+        {
+          "name": "haunch_bars",
+          "description": "Transverse bars at the bottom of the haunch, per unit length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_bh",
+          "unit": "mm**2/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2/m"
+          },
+          "symbol_latex": "A_{bh}"
+        },
+        {
+          "name": "left_width",
+          "description": "Part of the effective width on the left of the beam (interface a-a).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{1}"
+        },
+        {
+          "name": "right_width",
+          "description": "Part of the effective width on the right of the beam (interface a-a).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{2}"
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective width of the concrete flange at mid-span (interface a-a).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{e}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilisation",
+          "description": "Design shear divided by the interface resistance.",
+          "unit": "1",
+          "symbol": "v_l1/v_lu1",
+          "symbol_latex": "v_{l,1}/v_{lu,1}"
+        },
+        {
+          "name": "design_shear",
+          "description": "Longitudinal shear per unit length on the interface.",
+          "unit": "N/mm",
+          "symbol": "v_l1",
+          "symbol_latex": "v_{l,1}"
+        },
+        {
+          "name": "resistance",
+          "description": "Interface resistance per unit length.",
+          "unit": "N/mm",
+          "symbol": "v_lu1",
+          "symbol_latex": "v_{lu,1}"
+        },
+        {
+          "name": "reinforcement_ratio",
+          "description": "A_e·f_r/b_f, to exceed 0.75 N/mm².",
+          "unit": "MPa",
+          "symbol": "A_e·f_r/b_f",
+          "symbol_latex": "A_e f_r/b_f"
+        },
+        {
+          "name": "effective_bars",
+          "description": "Transverse reinforcement counted on the interface.",
+          "unit": "mm**2/m",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shear_flow",
+          "description": "V_s/m_i.",
+          "unit": "N/mm",
+          "symbol": "V_s/m_i",
+          "symbol_latex": "V_s/m_i"
+        },
+        {
+          "name": "reinforced_resistance",
+          "description": "0.7·f_t·b_f + 0.8·A_e·f_r.",
+          "unit": "N/mm",
+          "symbol": "v_a",
+          "symbol_latex": "v_{a}"
+        },
+        {
+          "name": "concrete_ceiling",
+          "description": "0.25·b_f·f_c.",
+          "unit": "N/mm",
+          "symbol": "v_b",
+          "symbol_latex": "v_{b}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "b-b, c-c, d-d: v_l1 = V_s/m_i",
+          "latex": "v_{l,1} = \\frac{V_s}{m_i} \\quad \\text{(b-b, c-c, d-d)}"
+        },
+        {
+          "text": "a-a: v_l1 = max(V_s/m_i·b_1/b_e, V_s/m_i·b_2/b_e)",
+          "latex": "v_{l,1} = \\max\\left(\\frac{V_s}{m_i} \\frac{b_1}{b_e},\\; \\frac{V_s}{m_i} \\frac{b_2}{b_e}\\right) \\quad \\text{(a-a)}"
+        },
+        {
+          "text": "v_lu1 = min(0.7·f_t·b_f + 0.8·A_e·f_r, 0.25·b_f·f_c)",
+          "latex": "v_{lu,1} = \\min\\left(0.7 f_t b_f + 0.8 A_e f_r,\\; 0.25\\, b_f f_c\\right)"
+        },
+        {
+          "text": "A_e: a-a: A_b + A_t; b-b: 2·A_b; c-c: 2·(A_b + A_bh); d-d: 2·A_bh",
+          "latex": "A_e = A_b + A_t,\\; 2 A_b,\\; 2 (A_b + A_{bh}),\\; 2 A_{bh}"
+        },
+        {
+          "text": "A_e·f_r/b_f > 0.75 N/mm²",
+          "latex": "\\frac{A_e f_r}{b_f} > 0.75\\ \\text{N/mm}^2"
+        }
+      ],
+      "assumptions": [
+        "The longitudinal shear is taken from the plastic equilibrium of the shear span, spread evenly.",
+        "The interface length b_f is measured by the user from the cross-section."
+      ],
+      "limitations": [
+        "The interface length is not worked out from the connector layout.",
+        "Detailing of the transverse bars follows GB 50010 and clause 14.7 and is not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "14.6.2 to 14.6.4, expressions (14.6.2-1), (14.6.2-2), (14.6.3-1) to (14.6.3-3), (14.6.4), Table 14.6.3",
+          "note": "Longitudinal shear per unit length on the interfaces around the connectors (b-b, c-c, d-d): v = V_s/m_i. On the vertical interface through the slab (a-a): the larger of V_s/m_i·b_1/b_e and V_s/m_i·b_2/b_e. Resistance: the smaller of 0.7·f_t·b_f + 0.8·A_e·f_r and 0.25·b_f·f_c. Transverse reinforcement per unit length A_e: a-a: A_b + A_t; b-b: 2·A_b; c-c: 2·(A_b + A_bh); d-d: 2·A_bh. Minimum transverse reinforcement: A_e·f_r/b_f > 0.75 N/mm². Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-7506",
+        "mechanical/G-7501"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-7511.yaml"
+      },
+      "name_zh": "国标组合梁混凝土翼板纵向抗剪验算",
+      "keywords": [
+        "GB 50017 composite beam longitudinal shear slab",
+        "transverse reinforcement concrete flange shear interface",
+        "longitudinal splitting slab studs",
+        "minimum transverse reinforcement composite beam",
+        "组合梁 纵向抗剪",
+        "混凝土翼板 横向钢筋",
+        "纵向受剪界面 a-a b-b",
+        "横向钢筋最小配筋率"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7511-gb-slab-longitudinal-shear",
+      "guidance": "Use this to check that the concrete slab of a composite beam does not split along the beam. The connectors push the slab lengthwise, and that force has to spread sideways into the slab through the concrete and the bars that run across the beam. The calculation compares the force on one possible splitting surface with what the concrete and the transverse bars can carry, and checks the minimum amount of transverse bars.",
+      "updated": "2026-12-19T05:38:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 347,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/347"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7511-V1"
+    },
+    {
+      "id": "mechanical/G-7512",
+      "name": "Reinforcement stress in the cracked hogging section of a composite beam (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Stress in the longitudinal slab reinforcement over the support of a continuous composite beam under the characteristic combination per GB 50017 clause 14.5.2, with the cracked section properties of the steel beam and the bars. It is the input to the crack width check of GB 50010.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "top_flange_width",
+          "description": "Width of the top flange of the steel beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{1}"
+        },
+        {
+          "name": "top_flange_thickness",
+          "description": "Thickness of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "web_depth",
+          "description": "Clear depth of the web between the flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "bottom_flange_width",
+          "description": "Width of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{2}"
+        },
+        {
+          "name": "bottom_flange_thickness",
+          "description": "Thickness of the bottom flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "rebar_area",
+          "description": "Longitudinal slab reinforcement within the effective width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_st",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{st}}"
+        },
+        {
+          "name": "rebar_height",
+          "description": "Height of the bar centroid above the top of the steel beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_st",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{\\mathrm{st}}"
+        },
+        {
+          "name": "elastic_moment",
+          "description": "Hogging support moment from uncracked elastic analysis, characteristic loads applied after composite action.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_e",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_e"
+        },
+        {
+          "name": "redistribution",
+          "description": "Serviceability moment redistribution at the support, as a fraction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rebar_stress",
+          "description": "Stress in the longitudinal bars of the cracked section.",
+          "unit": "MPa",
+          "symbol": "σ_sk",
+          "symbol_latex": "\\sigma_{sk}"
+        },
+        {
+          "name": "service_moment",
+          "description": "Support moment after redistribution.",
+          "unit": "kN*m",
+          "symbol": "M_k",
+          "symbol_latex": "M_{k}"
+        },
+        {
+          "name": "cracked_inertia",
+          "description": "Second moment of area of the steel beam with the bars.",
+          "unit": "cm**4",
+          "symbol": "I_cr",
+          "symbol_latex": "I_{\\mathrm{cr}}"
+        },
+        {
+          "name": "bar_distance",
+          "description": "Distance from the bar centroid to the neutral axis.",
+          "unit": "mm",
+          "symbol": "y_s",
+          "symbol_latex": "y_{s}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "neutral_axis_depth",
+          "description": "Depth of the elastic neutral axis below the top of the steel beam.",
+          "unit": "mm",
+          "symbol": "y_0",
+          "symbol_latex": "y_{0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_k = M_e·(1 − α_r)",
+          "latex": "M_k = M_e (1 - \\alpha_r)"
+        },
+        {
+          "text": "σ_sk = M_k·y_s/I_cr",
+          "latex": "\\sigma_{sk} = \\frac{M_k\\, y_s}{I_{cr}}"
+        },
+        {
+          "text": "I_cr, y_s: elastic section of the steel beam plus A_st at h_st above its top",
+          "latex": "I_{cr},\\ y_s: \\ \\text{steel beam plus } A_{st} \\text{ at } h_{st} \\text{ above its top}"
+        }
+      ],
+      "assumptions": [
+        "The concrete is fully cracked; only the bars and the steel beam resist the moment.",
+        "The bars are counted with their full area, without a modular ratio to the steel beam.",
+        "The steel beam is an I-section of three rectangular plates."
+      ],
+      "limitations": [
+        "The crack width and its limit follow GB 50010 and are not calculated here.",
+        "For a cantilever the moment follows from equilibrium; enter it with zero redistribution.",
+        "Moments from loads applied before composite action are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "14.5.1, 14.5.2, expressions (14.5.2-1) and (14.5.2-2)",
+          "note": "Stress in the longitudinal bars of the cracked section under the characteristic combination: σ_sk = M_k·y_s/I_cr with M_k = M_e·(1 − α_r). I_cr is the second moment of area of the section made of the bars and the steel beam, y_s the distance from the bar centroid to its neutral axis, M_e the support moment from uncracked elastic analysis of the loads applied after composite action, α_r the serviceability redistribution, preferably not above 15 %. The crack width itself follows GB 50010 for a member in axial tension. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        },
+        {
+          "title": "Elastic properties of the section made of the steel beam and the bars",
+          "license_status": "public_domain",
+          "publisher": "CalcBasis",
+          "note": "Centroid and second moment of area of three rectangular plates and a point area for the bars, by the parallel axis theorem. Plain geometry worked out here; the bars count with their full area (same modulus as the steel beam)."
+        }
+      ],
+      "related": [
+        "mechanical/G-7504",
+        "mechanical/G-7501"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7512.yaml"
+      },
+      "name_zh": "国标组合梁负弯矩区开裂截面钢筋应力",
+      "keywords": [
+        "GB 50017 composite beam crack width hogging",
+        "reinforcement stress cracked section sigma sk",
+        "continuous composite beam serviceability support moment",
+        "cracked second moment of area steel beam and rebar",
+        "组合梁 负弯矩区 裂缝宽度",
+        "纵向受拉钢筋应力 σsk",
+        "开裂截面惯性矩",
+        "连续组合梁 支座负弯矩调幅"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7512-gb-composite-rebar-stress",
+      "guidance": "Use this over the supports of a continuous composite beam, where the slab is in tension and cracks. Once the concrete has cracked, only the bars in the slab and the steel beam carry the moment. The calculation gives the stress in those bars under everyday loads, which is the number the crack width check of the concrete code starts from.",
+      "updated": "2026-12-19T05:38:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 347,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/347"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7512-V1"
+    },
+    {
       "id": "mechanical/G-8006",
       "name": "Beam deflection check against a span limit",
       "version": "1.0.0",
@@ -65862,6 +66478,162 @@
         }
       ],
       "featured_case": "G-8006-V1"
+    },
+    {
+      "id": "mechanical/G-8203",
+      "name": "Crane sway (rail-jamming) transverse force at a wheel (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Characteristic transverse horizontal force at each wheel from sway of a heavy-duty crane per GB 50017 clause 3.3.2, with an optional comparison against the transverse braking force of the loading code, since the two are not combined.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "crane",
+          "description": "Crane type: soft hook, grab or magnet, or hard hook.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "soft_hook",
+            "grab_or_magnet",
+            "hard_hook"
+          ]
+        },
+        {
+          "name": "wheel_load",
+          "description": "Characteristic maximum wheel load of the crane.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_k,max",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{k,max}"
+        },
+        {
+          "name": "braking_force",
+          "description": "Characteristic transverse braking force per wheel from the loading code, for comparison.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "T_{k}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sway_force",
+          "description": "Characteristic transverse sway force at each wheel.",
+          "unit": "kN",
+          "symbol": "H_k",
+          "symbol_latex": "H_{k}"
+        },
+        {
+          "name": "factor",
+          "description": "Factor for the crane type.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "governing_force",
+          "description": "Larger of the sway force and the braking force.",
+          "unit": "kN",
+          "symbol": "H_max",
+          "symbol_latex": "H_{\\max}"
+        },
+        {
+          "name": "sway_governs",
+          "description": "1 when the sway force is not less than the braking force, otherwise 0.",
+          "unit": "1",
+          "symbol": "s",
+          "symbol_latex": "s"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "H_k = α·P_k,max",
+          "latex": "H_k = \\alpha\\, P_{k,max}"
+        },
+        {
+          "text": "α = 0.1 (soft hook), 0.15 (grab or magnet), 0.2 (hard hook)",
+          "latex": "\\alpha = 0.1,\\ 0.15,\\ 0.2"
+        }
+      ],
+      "assumptions": [
+        "The crane is of heavy duty (working classes A6 to A8).",
+        "The sway force acts at every wheel and is not combined with the transverse braking force."
+      ],
+      "limitations": [
+        "It applies to the strength and stability of crane girders, crane trusses, surge structures and their connections, not to the frame analysis.",
+        "The transverse braking force of GB 50009 is an input, not calculated here.",
+        "Load factors and dynamic factors are not applied."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "3.3.2, expression (3.3.2)",
+          "note": "For the strength and stability of heavy-duty crane girders or crane trusses, their surge structures and the connections, a transverse force from crane sway is taken at each wheel: H_k = α·P_k,max with α = 0.1 for a soft-hook crane, 0.15 for a grab or magnet crane and 0.2 for a hard-hook crane. It need not be combined with the transverse crane load of the loading code. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-8205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-8203.yaml"
+      },
+      "name_zh": "国标吊车摆动横向水平力（卡轨力）",
+      "keywords": [
+        "GB 50017 crane sway force",
+        "crane rail jamming lateral force heavy duty",
+        "crane girder transverse horizontal force wheel",
+        "hard hook soft hook crane alpha",
+        "吊车卡轨力",
+        "吊车摇摆力 横向水平力",
+        "重级工作制吊车梁",
+        "硬钩 软钩 抓斗 磁盘 起重机"
+      ],
+      "group": "steel-beams",
+      "slug": "g-8203-gb-crane-sway-force",
+      "guidance": "Use this for the sideways push of a heavy-duty overhead crane on its runway girder. As the crane travels it sways and its wheels press against the rail. The force at each wheel is a set share of the largest wheel load, and the share depends on the kind of crane. It is used instead of the sideways braking force, not on top of it.",
+      "updated": "2026-12-19T05:38:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 347,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/347"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8203-V1"
     },
     {
       "id": "mechanical/G-8205",

@@ -1,0 +1,159 @@
+calculation: mechanical/G-8203
+cases:
+- id: G-8203-V1
+  title: Soft-hook crane, wheel load 280 kN
+  kind: hand_calculation
+  source: H_k = 0.1 x 280 = 28 kN.
+  inputs:
+    crane: soft_hook
+    wheel_load: 280 kN
+  expect:
+    no_warnings: true
+    results:
+      sway_force:
+        value: 28
+        unit: kN
+        rel_tol: 1.0e-12
+      factor:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8203-V2
+  title: Grab crane, wheel load 350 kN
+  kind: hand_calculation
+  source: H_k = 0.15 x 350 = 52.5 kN.
+  inputs:
+    crane: grab_or_magnet
+    wheel_load: 350 kN
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_force:
+        value: 52.5
+        unit: kN
+        rel_tol: 1.0e-12
+- id: G-8203-V3
+  title: Hard-hook crane, wheel load 420 kN
+  kind: hand_calculation
+  source: H_k = 0.2 x 420 = 84 kN.
+  inputs:
+    crane: hard_hook
+    wheel_load: 420 kN
+  expect:
+    no_warnings: true
+    results:
+      factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_force:
+        value: 84
+        unit: kN
+        rel_tol: 1.0e-12
+- id: G-8203-V4
+  title: Soft-hook crane of V1 against a braking force of 20 kN per wheel
+  kind: hand_calculation
+  source: '28 kN > 20 kN: the sway force governs.'
+  inputs:
+    crane: soft_hook
+    wheel_load: 280 kN
+    braking_force: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      sway_force:
+        value: 28.0
+        unit: kN
+        rel_tol: 1.0e-05
+      factor:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_force:
+        value: 28
+        unit: kN
+        rel_tol: 1.0e-12
+      sway_governs:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8203-V5
+  title: The same against a braking force of 35 kN per wheel
+  kind: hand_calculation
+  source: '35 kN > 28 kN: the braking force governs.'
+  inputs:
+    crane: soft_hook
+    wheel_load: 280 kN
+    braking_force: 35 kN
+  expect:
+    no_warnings: true
+    results:
+      sway_force:
+        value: 28.0
+        unit: kN
+        rel_tol: 1.0e-05
+      factor:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_force:
+        value: 35
+        unit: kN
+        rel_tol: 1.0e-12
+      sway_governs:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8203-B1
+  title: Braking force equal to the sway force
+  kind: boundary
+  source: 'Both 84 kN: reported as the sway force governing.'
+  inputs:
+    crane: hard_hook
+    wheel_load: 420 kN
+    braking_force: 84 kN
+  expect:
+    no_warnings: true
+    results:
+      sway_force:
+        value: 84.0
+        unit: kN
+        rel_tol: 1.0e-05
+      factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_force:
+        value: 84
+        unit: kN
+        rel_tol: 1.0e-12
+      sway_governs:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8203-R1
+  title: Unknown crane type
+  kind: reject
+  inputs:
+    crane: medium_duty
+    wheel_load: 280 kN
+  expect_error: invalid_value
+- id: G-8203-R2
+  title: Zero wheel load
+  kind: reject
+  inputs:
+    crane: soft_hook
+    wheel_load: 0 kN
+  expect_error: out_of_scope
+- id: G-8203-R3
+  title: Negative braking force
+  kind: reject
+  inputs:
+    crane: soft_hook
+    wheel_load: 280 kN
+    braking_force: -5 kN
+  expect_error: out_of_scope
