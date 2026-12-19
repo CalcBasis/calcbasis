@@ -1,0 +1,194 @@
+calculation: mechanical/G-2307
+cases:
+- id: G-2307-V1
+  title: Truss compression member with λ = 120
+  kind: hand_calculation
+  source: 'Table 7.4.6: 150. 120/150 = 0.80.'
+  inputs:
+    member: column_or_truss_strut
+    slenderness: 120
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 150
+        unit: '1'
+        rel_tol: 1.0e-12
+      utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2307-V2
+  title: Roof bracing strut
+  kind: hand_calculation
+  source: 'Table 7.4.6, bracing: 200.'
+  inputs:
+    member: bracing
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 200
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2307-V3
+  title: Truss strut loaded to under half its resistance
+  kind: hand_calculation
+  source: The limit of 150 may be taken as 200.
+  inputs:
+    member: column_or_truss_strut
+    low_load: 'yes'
+    slenderness: 180
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 200
+        unit: '1'
+        rel_tol: 1.0e-12
+      utilization:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2307-V4
+  title: Truss tension member in an ordinary building
+  kind: hand_calculation
+  source: 'Table 7.4.7, first column: 350.'
+  inputs:
+    member: truss_member
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 350
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2307-V5
+  title: Column bracing below the crane girder, heavy-duty crane
+  kind: hand_calculation
+  source: 'Table 7.4.7: 200.'
+  inputs:
+    member: bracing_below_crane
+    structure: heavy_crane_building
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 200
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2307-V6
+  title: Tie rod with λ = 380
+  kind: hand_calculation
+  source: 'Table 7.4.7, other ties: 400. 380/400 = 0.95.'
+  inputs:
+    member: other_tie
+    slenderness: 380
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 400
+        unit: '1'
+        rel_tol: 1.0e-12
+      utilization:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2307-V7
+  title: Tension chord of a 72 m truss under static load
+  kind: hand_calculation
+  source: Table value 350, but trusses of 60 m or more are held to 300.
+  inputs:
+    member: truss_member
+    long_span: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 300
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2307-B1
+  title: Same truss under direct dynamic load
+  kind: boundary
+  source: Both the table and the long-span rule give 250.
+  inputs:
+    member: truss_member
+    structure: direct_dynamic
+    long_span: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 250
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2307-B2
+  title: Tie that goes into compression under wind
+  kind: boundary
+  source: 400 drops to 250.
+  inputs:
+    member: other_tie
+    compression_under_wind: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 250
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2307-B3
+  title: Long-span truss strut, lightly loaded
+  kind: boundary
+  source: The 120 limit is kept; the relaxation to 200 is not applied to it.
+  inputs:
+    member: long_span_truss_strut
+    low_load: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 120
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2307-B4
+  title: Column with λ = 160
+  kind: boundary
+  source: '160/150 = 1.067: over the limit, and the result says so.'
+  inputs:
+    member: column_or_truss_strut
+    slenderness: 160
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      allowable_slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.0667
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2307-R1
+  title: Tie in the column for chords that support web members
+  kind: reject
+  inputs:
+    member: other_tie
+    structure: chord_supporting_webs
+  expect_error: out_of_scope
+- id: G-2307-R2
+  title: Bracing below a crane girder under direct dynamic load
+  kind: reject
+  inputs:
+    member: bracing_below_crane
+    structure: direct_dynamic
+  expect_error: out_of_scope
+- id: G-2307-R3
+  title: Zero slenderness
+  kind: reject
+  inputs:
+    member: bracing
+    slenderness: 0
+  expect_error: out_of_scope

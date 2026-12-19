@@ -169,7 +169,7 @@
     }
   },
   "counts": {
-    "available": 689,
+    "available": 693,
     "hosted": 78,
     "planned": 0
   },
@@ -21052,7 +21052,7 @@
       "group": "steel-sections",
       "slug": "g-1406-gb-compression-plate-slenderness",
       "guidance": "Use this to check that the web, flange, wall or leg of a column is stocky enough not to buckle locally before the column itself does. The limit grows with the slenderness of the member, because a slender column fails at a lower stress. If the column carries less than its stability resistance, enter the load ratio and the limit is relaxed. A plate over the limit needs a stiffener or the effective-section check in G-2306.",
-      "updated": "2026-12-19T01:27:46+00:00",
+      "updated": "2026-12-19T01:37:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25163,7 +25163,7 @@
       "group": "steel-columns",
       "slug": "g-2304-gb-torsional-equivalent-slenderness",
       "guidance": "Use this for columns and struts that can twist as they buckle: tees, double angles, single angles, channels and cruciform sections. Twisting lowers the buckling load, and the standard handles it by raising the slenderness. Put the result into the column stability check (G-2302) in place of the plain slenderness. For double angles and unequal single angles only the leg width and thickness are needed.",
-      "updated": "2026-12-19T01:27:46+00:00",
+      "updated": "2026-12-19T01:37:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25180,6 +25180,287 @@
         }
       ],
       "featured_case": "G-2304-V1"
+    },
+    {
+      "id": "mechanical/G-2305",
+      "name": "Single angle connected by one leg: strength and stability reductions (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Reductions for a single-angle truss web member fastened to a gusset plate by one leg, GB 50017 clauses 7.6.1 and 7.6.3: the 0.85 factor on the design strength, the stability reduction factor η by angle type and slenderness, and the factor ρ_e for a slender leg, with the reduced stability resistance.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "angle_type",
+          "description": "equal, unequal_short_leg_connected or unequal_long_leg_connected.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "equal",
+            "unequal_short_leg_connected",
+            "unequal_long_leg_connected"
+          ]
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness of the angle; with no intermediate connection, from its minimum radius of gyration.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "stability_factor",
+          "description": "Stability factor φ for that slenderness (G-2302).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area of the angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "leg_flat_width",
+          "description": "Flat width w of the leg (b − 2t for a quick check).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "thickness",
+          "description": "Leg thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength, for ε_k in the leg check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design compression, to get a utilization.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stability_reduction",
+          "description": "Reduction factor on the stability resistance.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        },
+        {
+          "name": "slender_leg_factor",
+          "description": "Further factor when w/t > 14·ε_k.",
+          "unit": "1",
+          "symbol": "ρ_e",
+          "symbol_latex": "\\rho_{e}"
+        },
+        {
+          "name": "stability_resistance",
+          "description": "η·ρ_e·φ·A·f, when φ and A are given.",
+          "unit": "kN",
+          "symbol": "N_b",
+          "symbol_latex": "N_{b}"
+        },
+        {
+          "name": "utilization",
+          "description": "N divided by the stability resistance.",
+          "unit": "1",
+          "symbol": "N/N_b",
+          "symbol_latex": "N/N_b"
+        },
+        {
+          "name": "reduced_design_strength",
+          "description": "0.85·f for the section strength checks.",
+          "unit": "MPa",
+          "symbol": "0.85f",
+          "symbol_latex": "0.85 f"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "strength_resistance",
+          "description": "0.85·A·f, gross-section yielding.",
+          "unit": "kN",
+          "symbol": "N_s",
+          "symbol_latex": "N_s"
+        },
+        {
+          "name": "steel_grade_factor",
+          "description": "ε_k = √(235/f_y).",
+          "unit": "1",
+          "symbol": "ε_k",
+          "symbol_latex": "ε_{k}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "equal angle: η = 0.6 + 0.0015·λ",
+          "latex": "\\eta = 0.6 + 0.0015 \\lambda"
+        },
+        {
+          "text": "unequal angle, short leg connected: η = 0.5 + 0.0025·λ",
+          "latex": "\\eta = 0.5 + 0.0025 \\lambda"
+        },
+        {
+          "text": "unequal angle, long leg connected: η = 0.7",
+          "latex": "\\eta = 0.7"
+        },
+        {
+          "text": "λ ≥ 20, η ≤ 1.0",
+          "latex": "\\lambda \\ge 20, \\quad \\eta \\le 1.0"
+        },
+        {
+          "text": "w/t > 14·ε_k: ρ_e = 1.3 − 0.3·w/(14·t·ε_k)",
+          "latex": "\\rho_e = 1.3 - \\frac{0.3 w}{14\\, t\\, \\varepsilon_k}"
+        },
+        {
+          "text": "N_b = η·ρ_e·φ·A·f",
+          "latex": "N_b = \\eta\\, \\rho_e\\, \\varphi A f"
+        }
+      ],
+      "assumptions": [
+        "η and ρ_e multiply the stability resistance φ·A·f of clause 7.2.1.",
+        "ρ_e is 1 when the leg dimensions are not given; the result then carries a note."
+      ],
+      "limitations": [
+        "Does not apply when the chord is also a single angle on the same side of the gusset plate; such a web member is treated as an ordinary single angle.",
+        "The net-section fracture check of clause 7.1.1 also uses the 0.85 factor and is not computed here.",
+        "Crossed single-angle diagonals of towers (clause 7.6.2) are not covered.",
+        "A gusset plate joining a compression diagonal to the chord should be at least 1/8 of the diagonal's leg width thick."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.6.1, expressions (7.6.1-2) to (7.6.1-4), and 7.6.3, expression (7.6.3)",
+          "note": "Single-angle truss web members connected to a gusset plate by one leg: design strength times 0.85 for the section strength; stability reduction factor η = 0.6 + 0.0015·λ for equal angles, 0.5 + 0.0025·λ for unequal angles connected by the short leg and 0.7 by the long leg, with λ not less than 20 and η not more than 1; and, when w/t exceeds 14·ε_k, the further factor ρ_e = 1.3 − 0.3·w/(14·t·ε_k) on the stability resistance. The stability check itself, (7.6.1-1), is not legible in the public copy; here η and ρ_e multiply the resistance φ·A·f of clause 7.2.1, which is how the text of 7.6.1 and 7.6.3 describes them. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-2302",
+        "mechanical/G-2304",
+        "mechanical/G-2308"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2305.yaml"
+      },
+      "name_zh": "国标单边连接单角钢的强度与稳定折减（η、ρe）",
+      "keywords": [
+        "GB 50017 single angle one leg connected",
+        "single angle strut eccentric connection",
+        "angle web member reduction factor",
+        "单边连接单角钢",
+        "单角钢折减系数",
+        "桁架单角钢腹杆",
+        "单角钢压杆稳定"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2305-gb-single-angle-connection",
+      "guidance": "Use this for a single-angle web member of a truss that is bolted or welded to the gusset plate through one leg only. The load enters off-centre, so the angle bends and twists as well as shortens. The standard allows it to be designed as an axially loaded member if the strength is cut to 85 % and the buckling resistance is multiplied by a factor that depends on the angle type and its slenderness. Thin legs need one more reduction.",
+      "updated": "2026-12-19T01:50:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 326,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/326"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2305-V1"
     },
     {
       "id": "mechanical/G-2306",
@@ -25509,7 +25790,7 @@
       "group": "steel-columns",
       "slug": "g-2306-gb-compression-effective-section",
       "guidance": "Use this when a column has a web, box wall or angle leg thinner than the limits in G-1406 allow. The plate buckles early but keeps carrying load near its edges, so only part of its area counts. The calculation gives that fraction and the reduced area, then checks strength and stability with it. Flanges of H-sections are not reduced here and must still meet their own limit.",
-      "updated": "2026-12-19T01:27:46+00:00",
+      "updated": "2026-12-19T01:37:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25526,6 +25807,660 @@
         }
       ],
       "featured_case": "G-2306-V1"
+    },
+    {
+      "id": "mechanical/G-2307",
+      "name": "Allowable slenderness of compression and tension members (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Recommended maximum slenderness of an axially loaded steel member by its role and the kind of structure, GB 50017 clauses 7.4.6 (compression, Table 7.4.6) and 7.4.7 (tension, Table 7.4.7), with the member's slenderness compared against it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member",
+          "description": "Compression: column_or_truss_strut, lacing_or_bracing_below_crane, bracing, restraint_member (only shortens the effective length of compression members), long_span_truss_strut (compression chord, end strut or dynamically loaded compression web member of a truss spanning 60 m or more). Tension: truss_member, bracing_below_crane, other_tie (ties, bracing and struts other than pretensioned round bars).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "column_or_truss_strut",
+            "lacing_or_bracing_below_crane",
+            "bracing",
+            "restraint_member",
+            "long_span_truss_strut",
+            "truss_member",
+            "bracing_below_crane",
+            "other_tie"
+          ]
+        },
+        {
+          "name": "structure",
+          "description": "For tension members, the column of Table 7.4.7: general (static or indirect dynamic load), chord_supporting_webs, heavy_crane_building, or direct_dynamic.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "general",
+            "chord_supporting_webs",
+            "heavy_crane_building",
+            "direct_dynamic"
+          ],
+          "default": {
+            "value": "general",
+            "reason": "Ordinary building structure under static load."
+          }
+        },
+        {
+          "name": "low_load",
+          "description": "Compression member whose design force is not more than 50 % of its resistance.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "No relaxation unless stated."
+          }
+        },
+        {
+          "name": "crane_truss_bottom_chord",
+          "description": "Tension: bottom chord of a crane truss of medium or heavy duty.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Not a crane truss chord unless stated."
+          }
+        },
+        {
+          "name": "hard_hook_crane",
+          "description": "Tension: bracing in a building with hard-hook cranes (clamp or rigid rake).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "No hard-hook crane unless stated."
+          }
+        },
+        {
+          "name": "compression_under_wind",
+          "description": "Tension member that goes into compression under permanent load with wind.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Stays in tension unless stated."
+          }
+        },
+        {
+          "name": "long_span",
+          "description": "Tension chord or web member of a truss spanning 60 m or more.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Span below 60 m unless stated."
+          }
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness of the member, to compare.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_slenderness",
+          "description": "Allowable slenderness.",
+          "unit": "1",
+          "symbol": "[λ]",
+          "symbol_latex": "[\\lambda]"
+        },
+        {
+          "name": "utilization",
+          "description": "λ/[λ], when λ is given.",
+          "unit": "1",
+          "symbol": "λ/[λ]",
+          "symbol_latex": "\\lambda/[\\lambda]"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "compression: [λ] = 150 (columns, truss struts, lacing, bracing below crane girders) or 200 (bracing, restraint members)",
+          "latex": "[\\lambda] = 150 \\;\\text{or}\\; 200"
+        },
+        {
+          "text": "compression, N ≤ 50 % of resistance: [λ] = 200; trusses of 60 m span or more: [λ] = 120",
+          "latex": "N \\le 0.5 N_R: [\\lambda] = 200; \\quad L \\ge 60\\,\\text{m}: [\\lambda] = 120"
+        },
+        {
+          "text": "tension, truss members: [λ] = 350, 250, 250, 250 by structure column",
+          "latex": "[\\lambda] = 350,\\; 250,\\; 250,\\; 250"
+        },
+        {
+          "text": "tension, bracing below crane girders: [λ] = 300 or 200; other ties: 400 or 350",
+          "latex": "[\\lambda] = 300 \\;\\text{or}\\; 200; \\quad 400 \\;\\text{or}\\; 350"
+        },
+        {
+          "text": "tension extras: crane truss bottom chord 200; hard-hook crane bracing 300; compression under wind 250; span ≥ 60 m: 300, or 250 under direct dynamic load",
+          "latex": "[\\lambda] \\le 200,\\; 300,\\; 250,\\; 300 \\,(250)"
+        },
+        {
+          "text": "λ ≤ [λ]",
+          "latex": "\\lambda \\le [\\lambda]"
+        }
+      ],
+      "assumptions": [
+        "Where several tension limits apply the lowest is used.",
+        "The 120 limit for long-span trusses is not relaxed for lightly loaded members."
+      ],
+      "limitations": [
+        "The limits are recommendations of the standard for stiffness in service, transport and erection; they are not strength checks.",
+        "For the slenderness itself: torsion may be ignored; single angles use the minimum radius of gyration, except crossed members out of plane, which may use the axis parallel to a leg.",
+        "Tension members under static load may be checked in the vertical plane only, except chords that support web members out of plane."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.4.6 with Table 7.4.6, and 7.4.7 with Table 7.4.7",
+          "note": "Recommended upper limits on slenderness. Compression: 150 for columns and struts of trusses and monitors, and for column lacing and column bracing below crane girders; 200 for other bracing and for members that only shorten the effective length of compression members; 200 for any of these loaded to no more than half its resistance; 120 for compression chords, end struts and dynamically loaded compression web members of trusses spanning 60 m or more. Tension: Table 7.4.7 by member and structure, with the separate limits of items 2 to 5. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-2308",
+        "mechanical/G-2309",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 7,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2307.yaml"
+      },
+      "name_zh": "国标容许长细比（受压与受拉构件）",
+      "keywords": [
+        "GB 50017 allowable slenderness",
+        "maximum slenderness ratio compression member",
+        "tension member slenderness limit",
+        "bracing slenderness limit",
+        "容许长细比",
+        "受压构件容许长细比",
+        "受拉构件容许长细比",
+        "支撑长细比限值"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2307-gb-allowable-slenderness",
+      "guidance": "Use this to check that a strut, tie or brace is not too slender. The limits are not about strength. They keep members from sagging under their own weight, bending during transport and erection, or vibrating under moving loads. Compression members are held to 150 or 200, tension members to between 200 and 400 depending on the kind of structure.",
+      "updated": "2026-12-19T01:50:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 326,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/326"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2307-V1"
+    },
+    {
+      "id": "mechanical/G-2308",
+      "name": "Effective length of truss chords and web members (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective length of a truss chord or single-system web member for the slenderness check, from GB 50017 Tables 7.4.1-1 (trusses with gusset plates) and 7.4.1-2 (directly welded tubular trusses), in the truss plane, out of it or in an inclined plane, with the slenderness when a radius of gyration is given.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "truss_type",
+          "description": "gusset_plate, planar_tubular or spatial_tubular.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "gusset_plate",
+            "planar_tubular",
+            "spatial_tubular"
+          ]
+        },
+        {
+          "name": "member",
+          "description": "chord; support_web (support diagonal or vertical); other_web; web_without_gusset (a web member joined without gusset plates in a truss that is not tubular).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "chord",
+            "support_web",
+            "other_web",
+            "web_without_gusset"
+          ]
+        },
+        {
+          "name": "plane",
+          "description": "Buckling direction: in_plane, out_of_plane, or inclined (for single angles and cruciform double angles whose principal axes are both out of the truss plane).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "in_plane",
+            "out_of_plane",
+            "inclined"
+          ]
+        },
+        {
+          "name": "geometric_length",
+          "description": "Geometric length of the member between joint centres (the panel length for a chord).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "lateral_support_spacing",
+          "description": "Distance between lateral supports of the chord (unbraced length out of plane).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{1}"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Radius of gyration for the buckling direction, to get the slenderness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_length",
+          "description": "Effective length.",
+          "unit": "mm",
+          "symbol": "l_0",
+          "symbol_latex": "l_{0}"
+        },
+        {
+          "name": "slenderness",
+          "description": "l_0/i, when i is given.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "λ"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "length_factor",
+          "description": "l_0/l.",
+          "unit": "1",
+          "symbol": "l_0/l",
+          "symbol_latex": "l_0/l"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "gusset plates: chord l_0 = l in plane, l_1 out of plane; support web members l_0 = l",
+          "latex": "l_0 = l, \\quad l_0 = l_1"
+        },
+        {
+          "text": "gusset plates, other web members: l_0 = 0.8·l in plane, l out of plane, 0.9·l inclined",
+          "latex": "l_0 = 0.8\\, l, \\quad l_0 = l, \\quad l_0 = 0.9\\, l"
+        },
+        {
+          "text": "tubular: chord 0.9·l in plane, l_1 out of plane (planar) or 0.9·l (spatial)",
+          "latex": "l_0 = 0.9\\, l, \\quad l_0 = l_1 \\;\\text{or}\\; 0.9\\, l"
+        },
+        {
+          "text": "tubular: support web members l; other web members 0.8·l in plane, l out of plane (planar) or 0.8·l (spatial)",
+          "latex": "l_0 = l; \\quad l_0 = 0.8\\, l, \\quad l_0 = l \\;\\text{or}\\; 0.8\\, l"
+        },
+        {
+          "text": "λ = l_0/i",
+          "latex": "\\lambda = \\frac{l_0}{i}"
+        }
+      ],
+      "assumptions": [
+        "A spatial tubular truss has one factor per member in the table; it is used for both directions."
+      ],
+      "limitations": [
+        "Main compression diagonals of subdivided web systems and verticals of K systems take l in the truss plane: use support_web for them.",
+        "Tubular web members with flattened or necked ends take l: use support_web for them.",
+        "Crossed diagonals and chords with a force that changes between lateral supports are in G-2309."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.4.1, Tables 7.4.1-1 and 7.4.1-2 with their notes",
+          "note": "Effective length of truss chords and single-system web members: with gusset plates, chord l in the truss plane and l_1 out of it, support diagonals and verticals l in every plane, other web members 0.8·l in plane, l out of plane and 0.9·l in an inclined plane; for directly welded tubular trusses, chord 0.9·l in plane and l_1 out of plane (planar) or 0.9·l (spatial), support web members l, other web members 0.8·l in plane and l out of plane (planar) or 0.8·l (spatial). Web members without gusset plates, other than in tubular trusses, take l in every plane. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-2309",
+        "mechanical/G-2307",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2308.yaml"
+      },
+      "name_zh": "国标桁架弦杆与腹杆的计算长度（节点板桁架、钢管桁架）",
+      "keywords": [
+        "GB 50017 truss effective length",
+        "truss web member buckling length",
+        "chord out-of-plane effective length",
+        "tubular truss effective length factor",
+        "桁架计算长度",
+        "弦杆计算长度",
+        "腹杆计算长度",
+        "钢管桁架计算长度",
+        "斜平面"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2308-gb-truss-effective-length",
+      "guidance": "Use this to find the buckling length of a truss chord or web member before the slenderness and stability checks. Joints give web members some end fixity in the plane of the truss, so most of them use 0.8 of their length there. Out of the plane a chord buckles between its lateral supports, which can be several panels apart. Tubular trusses with directly welded joints have their own table.",
+      "updated": "2026-12-19T01:50:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 326,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/326"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2308-V1"
+    },
+    {
+      "id": "mechanical/G-2309",
+      "name": "Effective length with varying chord force and for crossed diagonals (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Out-of-plane effective length of a truss chord whose compression differs between the two panels of one unbraced length, GB 50017 clause 7.4.3, and of a compression diagonal crossed at its middle by an equal diagonal in tension, clause 7.4.2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "case",
+          "description": "chord_two_panels; crossed_both_continuous; crossed_tension_spliced (the tension diagonal is interrupted at the crossing and spliced by a gusset plate); crossed_compression_spliced (the compression diagonal is interrupted and spliced, the tension diagonal continuous).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "chord_two_panels",
+            "crossed_both_continuous",
+            "crossed_tension_spliced",
+            "crossed_compression_spliced"
+          ]
+        },
+        {
+          "name": "length",
+          "description": "Chord: distance l_1 between lateral supports (two panels). Diagonal: distance l between joint centres, not counting the crossing as a joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "member_force",
+          "description": "Chord: the larger compression N_1. Diagonal: its compression N.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "other_force",
+          "description": "Chord: the force N_2 in the other panel, compression positive, tension negative. Diagonal: the tension N_0 in the other diagonal, as a positive value.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_0",
+          "unit": "kN",
+          "symbol_latex": "N_{0}"
+        },
+        {
+          "name": "tension_member_stiffness",
+          "description": "Out-of-plane bending stiffness E·I_y of the continuous tension diagonal, for crossed_compression_spliced.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "EI_y",
+          "unit": "N*mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N*mm**2"
+          },
+          "symbol_latex": "E I_y"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Radius of gyration for out-of-plane buckling, to get the slenderness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_length",
+          "description": "Out-of-plane effective length.",
+          "unit": "mm",
+          "symbol": "l_0",
+          "symbol_latex": "l_{0}"
+        },
+        {
+          "name": "slenderness",
+          "description": "l_0/i, when i is given.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "λ"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "length_factor",
+          "description": "l_0 divided by the length entered.",
+          "unit": "1",
+          "symbol": "l_0/l",
+          "symbol_latex": "l_0/l"
+        },
+        {
+          "name": "in_plane_length",
+          "description": "In-plane effective length of a crossed diagonal: joint centre to crossing.",
+          "unit": "mm",
+          "symbol": "l_0,in",
+          "symbol_latex": "l_{0,in}"
+        },
+        {
+          "name": "required_stiffness",
+          "description": "E·I_y the tension diagonal needs for 0.5·l when N_0 < N.",
+          "unit": "N*mm**2",
+          "symbol": "EI_y,req",
+          "symbol_latex": "E I_{y,req}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "chord: l_0 = l_1·(0.75 + 0.25·N_2/N_1) ≥ 0.5·l_1",
+          "latex": "l_0 = l_1 \\left(0.75 + 0.25 \\frac{N_2}{N_1}\\right) \\ge 0.5\\, l_1"
+        },
+        {
+          "text": "both diagonals continuous, other in tension: l_0 = l·√(½·(1 − ¾·N_0/N)) ≥ 0.5·l",
+          "latex": "l_0 = l \\sqrt{\\frac{1}{2} \\left(1 - \\frac{3}{4} \\cdot \\frac{N_0}{N}\\right)} \\ge 0.5\\, l"
+        },
+        {
+          "text": "tension diagonal spliced at the crossing: l_0 = l·√(1 − ¾·N_0/N) ≥ 0.5·l",
+          "latex": "l_0 = l \\sqrt{1 - \\frac{3}{4} \\cdot \\frac{N_0}{N}} \\ge 0.5\\, l"
+        },
+        {
+          "text": "compression diagonal spliced, tension continuous: l_0 = 0.5·l if N_0 ≥ N or EI_y ≥ 3·N_0·l²/(4π²)·(N/N_0 − 1)",
+          "latex": "l_0 = 0.5\\, l \\quad \\text{if } N_0 \\ge N \\text{ or } E I_y \\ge \\frac{3 N_0 l^2}{4 \\pi^2} \\left(\\frac{N}{N_0} - 1\\right)"
+        },
+        {
+          "text": "in the truss plane: l_0 = l/2",
+          "latex": "l_{0,in} = \\frac{l}{2}"
+        }
+      ],
+      "assumptions": [
+        "The two diagonals have the same length and section and cross at mid-length.",
+        "The chord is laterally supported at every second panel point."
+      ],
+      "limitations": [
+        "The other diagonal in compression is refused: those expressions could not be read in full in the public copy of the standard.",
+        "A tension diagonal takes l_0 = l. Single angles connected by one leg follow clause 7.6.2 instead.",
+        "The chord expression also applies out of plane to main compression diagonals of subdivided web systems and to verticals of K systems."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.4.2, expressions (7.4.2-3) and (7.4.2-4) and item 5; 7.4.3, expression (7.4.3)",
+          "note": "Out-of-plane effective length of a truss chord laterally supported every two panels with different compression in the two panels, l_0 = l_1·(0.75 + 0.25·N_2/N_1) but not less than 0.5·l_1; and of a compression diagonal crossed at mid-length by an equal diagonal in tension: both continuous, l·√(½·(1 − ¾·N_0/N)); tension diagonal interrupted and spliced by a gusset plate, l·√(1 − ¾·N_0/N); both not less than 0.5·l; compression diagonal interrupted and spliced with the tension diagonal continuous, 0.5·l under the condition of item 5. The cases with the other diagonal in compression, expression (7.4.2-1) and the item before (7.4.2-2), are not fully legible in the public copy and are not implemented. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-2308",
+        "mechanical/G-2307",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2309.yaml"
+      },
+      "name_zh": "国标变内力弦杆与交叉腹杆的平面外计算长度",
+      "keywords": [
+        "GB 50017 crossed diagonals effective length",
+        "cross bracing out-of-plane buckling length",
+        "chord varying axial force effective length",
+        "tension diagonal restraint",
+        "交叉腹杆计算长度",
+        "交叉斜杆平面外计算长度",
+        "弦杆轴力变化计算长度",
+        "桁架平面外计算长度"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2309-gb-crossed-diagonal-length",
+      "guidance": "Use this for two special cases of out-of-plane buckling length in a truss. A chord braced at every second joint carries a different force in each of the two panels, and the lighter panel helps the heavier one. A compression diagonal crossed by a tension diagonal is held at the crossing by the tension member, which can cut its buckling length to as little as half.",
+      "updated": "2026-12-19T01:50:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 326,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/326"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2309-V3"
     },
     {
       "id": "mechanical/G-2404",

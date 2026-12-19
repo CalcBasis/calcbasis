@@ -1,0 +1,206 @@
+calculation: mechanical/G-2308
+cases:
+- id: G-2308-V1
+  title: Ordinary web member, in the truss plane, l = 2500 mm, i = 20 mm
+  kind: hand_calculation
+  source: l_0 = 0.8 x 2500 = 2000 mm; λ = 2000/20 = 100.
+  inputs:
+    truss_type: gusset_plate
+    member: other_web
+    plane: in_plane
+    geometric_length: 2500 mm
+    radius_of_gyration: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 2000
+        unit: mm
+        rel_tol: 1.0e-12
+      slenderness:
+        value: 100
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2308-V2
+  title: Single-angle web member, inclined plane, i_min = 15 mm
+  kind: hand_calculation
+  source: l_0 = 0.9 x 2500 = 2250 mm; λ = 150.
+  inputs:
+    truss_type: gusset_plate
+    member: other_web
+    plane: inclined
+    geometric_length: 2500 mm
+    radius_of_gyration: 15 mm
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 2250
+        unit: mm
+        rel_tol: 1.0e-12
+      slenderness:
+        value: 150
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2308-V3
+  title: Top chord, out of plane, purlin bracing every second panel
+  kind: hand_calculation
+  source: l_0 = l_1 = 6000 mm, twice the 3000 mm panel; λ = 6000/60 = 100.
+  inputs:
+    truss_type: gusset_plate
+    member: chord
+    plane: out_of_plane
+    geometric_length: 3000 mm
+    lateral_support_spacing: 6000 mm
+    radius_of_gyration: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 6000
+        unit: mm
+        rel_tol: 1.0e-12
+      length_factor:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-12
+      slenderness:
+        value: 100
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2308-V4
+  title: Chord of a planar tubular truss, in plane
+  kind: hand_calculation
+  source: l_0 = 0.9 x 3000 = 2700 mm.
+  inputs:
+    truss_type: planar_tubular
+    member: chord
+    plane: in_plane
+    geometric_length: 3000 mm
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 2700
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-2308-V5
+  title: Web member of a spatial tubular truss
+  kind: hand_calculation
+  source: l_0 = 0.8 x 2000 = 1600 mm in either direction.
+  inputs:
+    truss_type: spatial_tubular
+    member: other_web
+    plane: out_of_plane
+    geometric_length: 2000 mm
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 1600
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-2308-V6
+  title: Support diagonal
+  kind: hand_calculation
+  source: l_0 = l = 2500 mm in every plane.
+  inputs:
+    truss_type: gusset_plate
+    member: support_web
+    plane: in_plane
+    geometric_length: 2500 mm
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 2500
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-2308-B1
+  title: Chord of a spatial tubular truss, out of plane
+  kind: boundary
+  source: l_0 = 0.9 x 3000 = 2700 mm; the result adds that the truss must also be checked as a built-up strut.
+  inputs:
+    truss_type: spatial_tubular
+    member: chord
+    plane: out_of_plane
+    geometric_length: 3000 mm
+  expect:
+    warnings:
+    - spatial_chord
+    results:
+      length_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 2700
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-2308-B2
+  title: Web member welded on without a gusset plate
+  kind: boundary
+  source: 'No 0.8 factor: l_0 = l.'
+  inputs:
+    truss_type: gusset_plate
+    member: web_without_gusset
+    plane: in_plane
+    geometric_length: 2500 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 2500.0
+        unit: mm
+        rel_tol: 1.0e-05
+      length_factor:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2308-R1
+  title: Chord in an inclined plane
+  kind: reject
+  inputs:
+    truss_type: gusset_plate
+    member: chord
+    plane: inclined
+    geometric_length: 2500 mm
+  expect_error: out_of_scope
+- id: G-2308-R2
+  title: Chord out of plane without the support spacing
+  kind: reject
+  inputs:
+    truss_type: gusset_plate
+    member: chord
+    plane: out_of_plane
+    geometric_length: 2500 mm
+  expect_error: invalid_value
+- id: G-2308-R3
+  title: Tubular web member in an inclined plane
+  kind: reject
+  inputs:
+    truss_type: planar_tubular
+    member: other_web
+    plane: inclined
+    geometric_length: 2500 mm
+  expect_error: out_of_scope

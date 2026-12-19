@@ -1,0 +1,239 @@
+calculation: mechanical/G-2309
+cases:
+- id: G-2309-V1
+  title: Chord braced every 6 m with 800 kN and 400 kN in the two panels
+  kind: hand_calculation
+  source: l_0 = 6000 x (0.75 + 0.25 x 400/800) = 6000 x 0.875 = 5250 mm.
+  inputs:
+    case: chord_two_panels
+    length: 6000 mm
+    member_force: 800 kN
+    other_force: 400 kN
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 5250
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-2309-V2
+  title: Chord with 800 kN compression and 200 kN tension
+  kind: hand_calculation
+  source: 'N_2 = −200: l_0 = 6000 x (0.75 − 0.0625) = 4125 mm.'
+  inputs:
+    case: chord_two_panels
+    length: 6000 mm
+    member_force: 800 kN
+    other_force: -200 kN
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 4125
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-2309-V3
+  title: Crossed diagonals, both continuous, N = 100 kN, tension N_0 = 40 kN
+  kind: hand_calculation
+  source: l_0 = 4000 x √(0.5 x (1 − 0.75 x 0.4)) = 4000 x √0.35 = 2366 mm. In the truss plane l_0 = 2000 mm.
+  inputs:
+    case: crossed_both_continuous
+    length: 4000 mm
+    member_force: 100 kN
+    other_force: 40 kN
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.591608
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 2366
+        unit: mm
+        rel_tol: 0.0002
+      in_plane_length:
+        value: 2000
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-2309-V4
+  title: Tension diagonal spliced at the crossing, N_0 = 60 kN
+  kind: hand_calculation
+  source: l_0 = 4000 x √(1 − 0.45) = 4000 x 0.7416 = 2966 mm.
+  inputs:
+    case: crossed_tension_spliced
+    length: 4000 mm
+    member_force: 100 kN
+    other_force: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.74162
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_length:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 2966
+        unit: mm
+        rel_tol: 0.0002
+- id: G-2309-V5
+  title: Compression diagonal spliced, tension 120 kN ≥ compression 100 kN
+  kind: hand_calculation
+  source: N_0 ≥ N, so l_0 = 0.5 x 4000 = 2000 mm.
+  inputs:
+    case: crossed_compression_spliced
+    length: 4000 mm
+    member_force: 100 kN
+    other_force: 120 kN
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_length:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 0.0
+        unit: N*mm**2
+        abs_tol: 1.0e-09
+      effective_length:
+        value: 2000
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-2309-V6
+  title: Compression diagonal spliced, N_0 = 50 kN, stiff tension diagonal
+  kind: hand_calculation
+  source: Needed EI_y = 3 x 50,000 x 4000²/(4π²) x (100/50 − 1) = 6.079e10 N·mm². The diagonal has 1.0e11, so l_0
+    = 2000 mm.
+  inputs:
+    case: crossed_compression_spliced
+    length: 4000 mm
+    member_force: 100 kN
+    other_force: 50 kN
+    tension_member_stiffness: 1e11 N*mm**2
+  expect:
+    no_warnings: true
+    results:
+      length_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_length:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      required_stiffness:
+        value: 60790000000.0
+        unit: N*mm**2
+        rel_tol: 0.0002
+      effective_length:
+        value: 2000
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-2309-B1
+  title: Chord with equal and opposite forces
+  kind: boundary
+  source: '0.75 − 0.25 = 0.5, exactly the lower bound: l_0 = 3000 mm.'
+  inputs:
+    case: chord_two_panels
+    length: 6000 mm
+    member_force: 800 kN
+    other_force: -800 kN
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      length_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2309-B2
+  title: Continuous diagonals with equal tension and compression
+  kind: boundary
+  source: √(0.5 x 0.25) = 0.354 is below the bound, so l_0 = 0.5·l.
+  inputs:
+    case: crossed_both_continuous
+    length: 4000 mm
+    member_force: 100 kN
+    other_force: 100 kN
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      in_plane_length:
+        value: 2000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      length_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2309-B3
+  title: Chord with the same force in both panels
+  kind: boundary
+  source: '0.75 + 0.25 = 1: no reduction.'
+  inputs:
+    case: chord_two_panels
+    length: 6000 mm
+    member_force: 800 kN
+    other_force: 800 kN
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 6000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      length_factor:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2309-R1
+  title: Other diagonal in compression
+  kind: reject
+  inputs:
+    case: crossed_both_continuous
+    length: 4000 mm
+    member_force: 100 kN
+    other_force: -50 kN
+  expect_error: out_of_scope
+- id: G-2309-R2
+  title: Compression diagonal spliced, weak tension and no stiffness given
+  kind: reject
+  inputs:
+    case: crossed_compression_spliced
+    length: 4000 mm
+    member_force: 100 kN
+    other_force: 50 kN
+  expect_error: out_of_scope
+- id: G-2309-R3
+  title: Chord with the larger force entered second
+  kind: reject
+  inputs:
+    case: chord_two_panels
+    length: 6000 mm
+    member_force: 400 kN
+    other_force: 800 kN
+  expect_error: invalid_value

@@ -65,6 +65,14 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "N/N_b": r"N/N_b",
+    "0.85f": r"0.85 f",
+    "[λ]": r"[\lambda]",
+    "λ/[λ]": r"\lambda/[\lambda]",
+    "l_0/l": r"l_0/l",
+    "l_0,in": r"l_{0,in}",
+    "EI_y": r"E I_y",
+    "EI_y,req": r"E I_{y,req}",
     "λ_eq": r"\lambda_{eq}",
     "λ_eq/λ_y": r"\lambda_{eq}/\lambda_y",
     "[b/t]": r"[b/t]",
@@ -2803,6 +2811,68 @@ STEEL = {
             r"\rho \ge (5\, \varepsilon_k + 0.13 \lambda)\, \frac{t}{w}",
             r"A_e = \sum \rho_i A_i",
             r"\frac{N}{A_{ne}} \le f, \quad \frac{N}{\varphi A_e f} \le 1",
+        ],
+    },
+    "mechanical/G-2305": {
+        "group": "steel-columns",
+        "slug": "g-2305-gb-single-angle-connection",
+        "featured_case": "G-2305-V1",
+        "guidance": (
+            "Use this for a single-angle web member of a truss that is bolted or welded to the gusset plate through one leg only. The load enters off-centre, so the angle bends and twists as well as shortens. The standard allows it to be designed as an axially loaded member if the strength is cut to 85 % and the buckling resistance is multiplied by a factor that depends on the angle type and its slenderness. Thin legs need one more reduction."
+        ),
+        "formulas_latex": [
+            r"\eta = 0.6 + 0.0015 \lambda",
+            r"\eta = 0.5 + 0.0025 \lambda",
+            r"\eta = 0.7",
+            r"\lambda \ge 20, \quad \eta \le 1.0",
+            r"\rho_e = 1.3 - \frac{0.3 w}{14\, t\, \varepsilon_k}",
+            r"N_b = \eta\, \rho_e\, \varphi A f",
+        ],
+    },
+    "mechanical/G-2307": {
+        "group": "steel-columns",
+        "slug": "g-2307-gb-allowable-slenderness",
+        "featured_case": "G-2307-V1",
+        "guidance": (
+            "Use this to check that a strut, tie or brace is not too slender. The limits are not about strength. They keep members from sagging under their own weight, bending during transport and erection, or vibrating under moving loads. Compression members are held to 150 or 200, tension members to between 200 and 400 depending on the kind of structure."
+        ),
+        "formulas_latex": [
+            r"[\lambda] = 150 \;\text{or}\; 200",
+            r"N \le 0.5 N_R: [\lambda] = 200; \quad L \ge 60\,\text{m}: [\lambda] = 120",
+            r"[\lambda] = 350,\; 250,\; 250,\; 250",
+            r"[\lambda] = 300 \;\text{or}\; 200; \quad 400 \;\text{or}\; 350",
+            r"[\lambda] \le 200,\; 300,\; 250,\; 300 \,(250)",
+            r"\lambda \le [\lambda]",
+        ],
+    },
+    "mechanical/G-2308": {
+        "group": "steel-columns",
+        "slug": "g-2308-gb-truss-effective-length",
+        "featured_case": "G-2308-V1",
+        "guidance": (
+            "Use this to find the buckling length of a truss chord or web member before the slenderness and stability checks. Joints give web members some end fixity in the plane of the truss, so most of them use 0.8 of their length there. Out of the plane a chord buckles between its lateral supports, which can be several panels apart. Tubular trusses with directly welded joints have their own table."
+        ),
+        "formulas_latex": [
+            r"l_0 = l, \quad l_0 = l_1",
+            r"l_0 = 0.8\, l, \quad l_0 = l, \quad l_0 = 0.9\, l",
+            r"l_0 = 0.9\, l, \quad l_0 = l_1 \;\text{or}\; 0.9\, l",
+            r"l_0 = l; \quad l_0 = 0.8\, l, \quad l_0 = l \;\text{or}\; 0.8\, l",
+            r"\lambda = \frac{l_0}{i}",
+        ],
+    },
+    "mechanical/G-2309": {
+        "group": "steel-columns",
+        "slug": "g-2309-gb-crossed-diagonal-length",
+        "featured_case": "G-2309-V3",
+        "guidance": (
+            "Use this for two special cases of out-of-plane buckling length in a truss. A chord braced at every second joint carries a different force in each of the two panels, and the lighter panel helps the heavier one. A compression diagonal crossed by a tension diagonal is held at the crossing by the tension member, which can cut its buckling length to as little as half."
+        ),
+        "formulas_latex": [
+            r"l_0 = l_1 \left(0.75 + 0.25 \frac{N_2}{N_1}\right) \ge 0.5\, l_1",
+            r"l_0 = l \sqrt{\frac{1}{2} \left(1 - \frac{3}{4} \cdot \frac{N_0}{N}\right)} \ge 0.5\, l",
+            r"l_0 = l \sqrt{1 - \frac{3}{4} \cdot \frac{N_0}{N}} \ge 0.5\, l",
+            r"l_0 = 0.5\, l \quad \text{if } N_0 \ge N \text{ or } E I_y \ge \frac{3 N_0 l^2}{4 \pi^2} \left(\frac{N}{N_0} - 1\right)",
+            r"l_{0,in} = \frac{l}{2}",
         ],
     },
 }
