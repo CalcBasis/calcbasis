@@ -2853,3 +2853,62 @@ def test_aisc_f4_f5_i_shaped_flexure():
     )
     assert f5["nominal_moment"] <= f4["nominal_moment"] + 1e-9
     assert f4["nominal_moment"] <= 345 * zx / 1e6
+
+
+def test_aisc_f9_tees_double_angles_and_h4_flange_rupture():
+    from calcbasis_mechanical.steel.g3008_aisc_tee_double_angle_flexure import (
+        critical_moment,
+        stem_critical_stress,
+        tension_lengths,
+    )
+
+    e, fy = 199947.96, 345.0
+    ry, iy, j, sx, d = 30.0, 4.0e6, 2.0e5, 1.0e5, 200.0
+    # L_r of F9-9 is the length at which M_cr of F9-10 falls to M_y
+    _, lr = tension_lengths(e, fy, ry, iy, j, sx, d)
+    assert critical_moment(e, lr, iy, j, d, True) == pytest.approx(fy * sx, rel=1e-3)
+    # B and −B: (B + √(1 + B²))·(−B + √(1 + B²)) = 1
+    lb = 3000.0
+    plus, minus = critical_moment(e, lb, iy, j, d, True), critical_moment(e, lb, iy, j, d, False)
+    assert minus < plus
+    assert plus * minus == pytest.approx((1.95 * e / lb) ** 2 * iy * j)
+    root = (e / fy) ** 0.5
+    assert stem_critical_stress(0.8 * root, e, fy) == fy
+    assert stem_critical_stress(root, e, fy) == pytest.approx((1.43 - 0.515) * fy)
+    assert stem_critical_stress(2.0 * root, e, fy) == pytest.approx(1.52 * fy / 4.0)
+
+    common = dict(
+        stem_stress="compression",
+        yield_strength="345 MPa",
+        section_modulus="1.0e5 mm**3",
+        stem_depth="100 mm",
+        stem_thickness="10 mm",
+        unbraced_length="200 mm",
+        minor_inertia="4.0e6 mm**4",
+        torsion_constant="2.0e5 mm**4",
+        design_basis="LRFD",
+    )
+    tee = _run("G-3008", shape="tee", **common)
+    pair = _run("G-3008", shape="double_angle", **common)
+    # short and compact: the tee stops at M_y, the double angle may reach 1.5·M_y
+    assert tee["nominal_strength"] == pytest.approx(34.5)
+    assert pair["nominal_strength"] > tee["nominal_strength"]
+    assert pair["nominal_strength"] <= 1.5 * 34.5 + 1e-9
+
+    # H4: a flange that is not in tension from either action gives a negative ratio
+    h4 = dict(
+        yield_strength="345 MPa",
+        tensile_strength="450 MPa",
+        effective_net_area="8000 mm**2",
+        gross_flange_area="2755 mm**2",
+        net_flange_area="2059 mm**2",
+        section_modulus="1.47e6 mm**3",
+        plastic_modulus="1.66e6 mm**3",
+        design_basis="LRFD",
+    )
+    axial_only = _run("G-4004", required_axial="2700 kN", required_moment="0 kN*m", **h4)
+    assert axial_only["interaction_ratio"] == pytest.approx(1.0)
+    lrfd = _run("G-4004", required_axial="100 kN", required_moment="100 kN*m", **h4)
+    asd = _run("G-4004", required_axial="100 kN", required_moment="100 kN*m", **{**h4, "design_basis": "ASD"})
+    assert asd["axial_capacity"] / lrfd["axial_capacity"] == pytest.approx(1 / (0.75 * 2.0))
+    assert asd["flexural_capacity"] / lrfd["flexural_capacity"] == pytest.approx(1 / (0.90 * 1.67))

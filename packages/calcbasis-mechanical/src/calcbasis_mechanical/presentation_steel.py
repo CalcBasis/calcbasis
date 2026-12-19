@@ -77,6 +77,7 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "d/t_w": r"d/t_w",
     "h_c/t_w": r"h_c/t_w",
     "λ_f": r"\lambda_f",
     "λ_pf": r"\lambda_{pf}",
@@ -3854,6 +3855,48 @@ STEEL = {
             r"\text{FLB slender: } F_{cr} = \frac{0.9 E k_c}{(b_f/2 t_f)^2}",
             r"k_c = \frac{4}{\sqrt{h/t_w}}, \quad 0.35 \le k_c \le 0.76",
             r"M_c = 0.90\, M_n \ \text{(LRFD)}, \quad \frac{M_n}{1.67} \ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-3008": {
+        "group": "steel-beams",
+        "slug": "g-3008-tee-double-angle-flexure",
+        "featured_case": "G-3008-V4",
+        "guidance": (
+            "Use this for the bending strength of a WT or a pair of angles back to back, bent so that the stem or the vertical legs stay in the plane of the load. Say whether the tip of the stem is in tension or compression: a stem in compression is much weaker, because it can buckle locally and the section twists sideways more easily. The calculation reports the lowest of yielding, lateral-torsional buckling and local buckling."
+        ),
+        "formulas_latex": [
+            r"\text{stem in tension: } M_p = F_y Z_x \le 1.6 M_y, \quad M_y = F_y S_x",
+            r"\text{stem in compression: } M_p = M_y \ \text{(tee)}, \quad 1.5 M_y \ \text{(double angle)}",
+            r"L_p < L_b \le L_r: \ M_n = M_p - (M_p - M_y) \frac{L_b - L_p}{L_r - L_p}",
+            r"L_b > L_r: \ M_n = M_{cr}",
+            r"L_p = 1.76\, r_y \sqrt{\frac{E}{F_y}}",
+            r"L_r = 1.95 \frac{E}{F_y} \frac{\sqrt{I_y J}}{S_x} \sqrt{2.36 \frac{F_y}{E} \frac{d S_x}{J} + 1}",
+            r"M_{cr} = \frac{1.95 E}{L_b} \sqrt{I_y J} \left(B + \sqrt{1 + B^2}\right)",
+            r"B = \pm 2.3 \frac{d}{L_b} \sqrt{\frac{I_y}{J}} \quad \text{(minus with the stem in compression)}",
+            r"\text{tee stem in compression: } M_n = M_{cr} \le M_y",
+            r"\text{double angles, web legs in compression: F10-2, F10-3 with } M_{cr}",
+            r"\text{tee flange, noncompact: } M_n = M_p - (M_p - 0.7 F_y S_{xc})\, r \le 1.6 M_y",
+            r"r = \frac{\lambda - \lambda_{pf}}{\lambda_{rf} - \lambda_{pf}}",
+            r"\text{tee flange, slender: } M_n = \frac{0.7 E S_{xc}}{(b_f/2 t_f)^2}",
+            r"\text{tee stem: } M_n = F_{cr} S_x",
+            r"F_{cr} = F_y, \quad \left(1.43 - 0.515 \frac{d}{t_w} \sqrt{\frac{F_y}{E}}\right) F_y, \quad \frac{1.52 E}{(d/t_w)^2}",
+            r"\text{double-angle legs in compression: F10-6 to F10-8 with } S_c",
+        ],
+    },
+    "mechanical/G-4004": {
+        "group": "steel-combined",
+        "slug": "g-4004-aisc-flange-hole-rupture",
+        "featured_case": "G-4004-V1",
+        "guidance": (
+            "Use this where a beam or beam-column has bolt holes in a flange and that flange is pulled by axial tension, by bending, or both. Enter the axial force as positive in tension and the moment as positive when it pulls the flange you are checking; check the other flange with the signs it sees. The ratio must not exceed 1.0."
+        ),
+        "formulas_latex": [
+            r"\frac{P_r}{P_c} + \frac{M_{rx}}{M_{cx}} \le 1.0",
+            r"P_c = 0.75\, F_u A_e \ \text{(LRFD)}, \quad \frac{F_u A_e}{2.00} \ \text{(ASD)}",
+            r"F_u A_{fn} < Y_t F_y A_{fg}: \ M_n = \frac{F_u A_{fn}}{A_{fg}} S_x",
+            r"\text{otherwise: } M_n = M_p = F_y Z_x",
+            r"Y_t = 1.0 \ (F_y/F_u \le 0.8), \quad 1.1 \ \text{otherwise}",
+            r"M_{cx} = 0.90\, M_n \ \text{(LRFD)}, \quad \frac{M_n}{1.67} \ \text{(ASD)}",
         ],
     },
 }
