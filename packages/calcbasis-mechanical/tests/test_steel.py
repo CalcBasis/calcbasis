@@ -3415,3 +3415,15 @@ def test_story_buckling_k2_returns_alignment_chart_k_for_a_uniform_story():
         chart_k=1.3,
     )
     assert out["k2"] == pytest.approx(1.3, rel=1e-5)
+
+
+def test_fire_factors_return_table_rows_and_critical_temperatures_match_table_4_1():
+    from calcbasis_mechanical.steel.g8405_steel_fire_retention_factors import AISC_TABLE, EN_TABLE, factors
+    from calcbasis_mechanical.steel.g8407_en_critical_temperature import critical_temperature
+
+    for row in EN_TABLE:
+        assert factors("en_1993_1_2", row[0]) == pytest.approx(row[1:], abs=1e-12)
+    for row in AISC_TABLE[1:]:
+        assert factors("aisc_360_16", (row[0] - 32.0) * 5.0 / 9.0) == pytest.approx(row[1:], abs=1e-9)
+    for mu0, theta in ((0.22, 711), (0.30, 664), (0.40, 620), (0.50, 585), (0.60, 554), (0.62, 549), (0.70, 526)):
+        assert abs(critical_temperature(mu0) - theta) <= 0.5

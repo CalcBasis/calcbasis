@@ -117,6 +117,11 @@
       "name_zh": "钢结构节点与连接构造",
       "description": "Beam-to-column joints, panel zones, gusset plates and other joint details of steel structures: the checks on the connected parts rather than on the bolts and welds themselves."
     },
+    "steel-fire": {
+      "name": "Steel in fire",
+      "name_zh": "钢结构抗火",
+      "description": "Fire design of steel members: how strength and stiffness fall with temperature, the load level in the fire situation, critical temperatures and member resistance at elevated temperature."
+    },
     "steel-composite": {
       "name": "Steel-concrete composite beams",
       "name_zh": "钢-混凝土组合梁",
@@ -179,7 +184,7 @@
     }
   },
   "counts": {
-    "available": 788,
+    "available": 791,
     "hosted": 82,
     "planned": 0
   },
@@ -20265,7 +20270,7 @@
             "reason": "Mid-length.",
             "unit": "1"
           },
-          "symbol_latex": "ξ"
+          "symbol_latex": "\\xi"
         }
       ],
       "outputs": [
@@ -31558,7 +31563,7 @@
       "group": "steel-columns",
       "slug": "g-2505-aisc-alignment-chart-adjusted",
       "guidance": "Use this to find the effective length factor K of a column in a moment frame from the alignment chart equations with the adjustments to G in the AISC 360-16 commentary on appendix 7. Enter each column and girder that frames rigidly into the top joint (1) and the bottom joint (2), with its second moment of area and length. For columns give αP_r/P_ns to apply the inelastic reduction τ_b; for girders give the far-end condition, M_F/M_N in sway frames and Q/Q_cr for axial load. A footing can be set to G = 10 (pinned) or G = 1 (fixed).",
-      "updated": "2026-12-19T16:05:14+00:00",
+      "updated": "2026-12-19T16:19:40+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -31917,7 +31922,7 @@
       "group": "steel-columns",
       "slug": "g-2506-aisc-story-effective-length",
       "guidance": "Use this to find the effective length factor K_2 of a column in a sway story that also carries leaning (gravity-only) columns, by one of the three approaches in the AISC 360-16 commentary on appendix 7: story stiffness, story buckling or LeMessurier's simplified formula. Give the total story load P_story and the data the chosen approach needs; the result also gives the elastic buckling load P_e2 where the approach defines it.",
-      "updated": "2026-12-19T16:05:14+00:00",
+      "updated": "2026-12-19T16:19:40+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -77190,7 +77195,7 @@
       "group": "steel-joints",
       "slug": "g-6315-aisc-connecting-element-flexure",
       "guidance": "Use this to find the in-plane flexural strength of a connecting plate with one line of bolt holes, such as a shear tab or splice plate, to AISC 360-16 section J4.5. Give the plate thickness and depth, F_y and F_u, the number of bolts, their pitch and the hole width. It returns the lower of gross-section yielding and net-section rupture, with Z_net from the commentary, and the elastic check for deflection.",
-      "updated": "2026-12-19T16:05:14+00:00",
+      "updated": "2026-12-19T16:19:40+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -85933,6 +85938,650 @@
       "featured_case": "G-8215-V2"
     },
     {
+      "id": "mechanical/G-8405",
+      "name": "Steel properties at elevated temperature: k_y, k_p, k_E (AISC 360 table A-4.2.1, EN 1993-1-2 table 3.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Reduction factors for the yield strength k_y, proportional limit k_p and elastic modulus k_E of carbon steel at a given temperature, interpolated linearly in AISC 360-16 table A-4.2.1 or EN 1993-1-2 table 3.1, with the reduced F_y(T), F_p(T) and E(T) when the ambient values are given.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "standard",
+          "description": "aisc_360_16 (table A-4.2.1) or en_1993_1_2 (table 3.1).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "aisc_360_16",
+            "en_1993_1_2"
+          ]
+        },
+        {
+          "name": "temperature",
+          "description": "Steel temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Ambient yield strength F_y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Ambient elastic modulus E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "yield_factor",
+          "description": "k_y = F_y(T)/F_y.",
+          "unit": "1",
+          "symbol": "k_y",
+          "symbol_latex": "k_y"
+        },
+        {
+          "name": "proportional_factor",
+          "description": "k_p = F_p(T)/F_y.",
+          "unit": "1",
+          "symbol": "k_p",
+          "symbol_latex": "k_p"
+        },
+        {
+          "name": "modulus_factor",
+          "description": "k_E = E(T)/E.",
+          "unit": "1",
+          "symbol": "k_E",
+          "symbol_latex": "k_E"
+        },
+        {
+          "name": "yield_at_temperature",
+          "description": "F_y(T) = k_y·F_y.",
+          "unit": "MPa",
+          "symbol": "F_y(T)",
+          "symbol_latex": "F_y(T)"
+        },
+        {
+          "name": "proportional_limit",
+          "description": "F_p(T) = k_p·F_y.",
+          "unit": "MPa",
+          "symbol": "F_p(T)",
+          "symbol_latex": "F_p(T)"
+        },
+        {
+          "name": "modulus_at_temperature",
+          "description": "E(T) = k_E·E.",
+          "unit": "MPa",
+          "symbol": "E(T)",
+          "symbol_latex": "E(T)"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_y(T) = k_y·F_y,   F_p(T) = k_p·F_y,   E(T) = k_E·E",
+          "latex": "F_y(T) = k_y F_y, \\quad F_p(T) = k_p F_y, \\quad E(T) = k_E E"
+        },
+        {
+          "text": "k = k_1 + (T − T_1)(k_2 − k_1)/(T_2 − T_1)   (linear between table rows)",
+          "latex": "k = k_1 + (T - T_1)\\dfrac{k_2 - k_1}{T_2 - T_1}"
+        }
+      ],
+      "assumptions": [
+        "AISC: interpolation is done on the °F column of table A-4.2.1, which defines the rows; the °C column is a rounded conversion. k_y = 1 up to 750 °F (400 °C), where the table says to use ambient properties.",
+        "EN: the factors are for carbon steel; k_y is the effective yield strength at 2% strain."
+      ],
+      "limitations": [
+        "Carbon steel only: stainless steel (EN 1993-1-2 annex C), cold-formed class 4 sections (annex E), bolts and welds have their own factors.",
+        "AISC appendix 4.2.4d lets member strengths ignore temperature at or below 400 °F (200 °C); the factors returned here do not apply that rule.",
+        "Steel temperature is an input; heat transfer is not calculated."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "Appendix 4.2.3b and table A-4.2.1",
+          "note": "k_E = E(T)/E = G(T)/G, k_p = F_p(T)/F_y, k_y = F_y(T)/F_y tabulated from 68°F (20°C) to 2200°F (1200°C); ambient properties are used for k_y up to 750°F (400°C); interpolation between the tabulated values is permitted. Values used as printed in the 2016-07-07 printing, read on 2026-12-19."
+        },
+        {
+          "title": "EN 1993-1-2:2005, Eurocode 3: Design of steel structures, Part 1-2: Structural fire design",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2.1 and table 3.1",
+          "note": "k_y,θ = f_y,θ/f_y, k_p,θ = f_p,θ/f_y and k_E,θ = E_a,θ/E_a for carbon steel from 20°C to 1200°C; linear interpolation may be used for intermediate temperatures. Values used as printed in the public copy, read on 2026-12-19."
+        }
+      ],
+      "related": [],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8405.yaml"
+      },
+      "name_zh": "高温下钢材性能折减系数 k_y、k_p、k_E（AISC 360 表 A-4.2.1、EN 1993-1-2 表 3.1）",
+      "keywords": [
+        "steel at elevated temperature",
+        "fire reduction factors ky kp kE",
+        "AISC 360 appendix 4 table A-4.2.1",
+        "EN 1993-1-2 table 3.1",
+        "yield strength in fire",
+        "美标",
+        "欧标",
+        "高温下钢材强度折减",
+        "火灾",
+        "弹性模量折减"
+      ],
+      "group": "steel-fire",
+      "slug": "g-8405-steel-fire-retention-factors",
+      "guidance": "Use this to find how much of its yield strength, proportional limit and elastic modulus carbon steel keeps at a given temperature, from AISC 360-16 table A-4.2.1 or EN 1993-1-2 table 3.1. Give the standard and the steel temperature; add the ambient F_y and E to get the reduced values. Between table rows the factors are interpolated linearly.",
+      "updated": "2026-12-19T16:24:59+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 371,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/371"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8405-P1"
+    },
+    {
+      "id": "mechanical/G-8407",
+      "name": "Critical temperature θ_a,cr of steel members from the degree of utilization μ_0 (EN 1993-1-2 4.2.4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Critical temperature of a carbon steel member with uniform temperature, θ_a,cr = 39.19·ln[1/(0.9674·μ_0^3.833) − 1] + 482, from the degree of utilization μ_0 given directly, as E_fi,d/R_fi,d,0, or conservatively as η_fi for tension members and restrained beams (EN 1993-1-2 4.2.4), with the margin against a given steel temperature.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "How μ_0 is found: utilization (given), resistance (E_fi,d/R_fi,d,0) or eta_fi (μ_0 = η_fi).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "utilization",
+            "resistance",
+            "eta_fi"
+          ]
+        },
+        {
+          "name": "utilization",
+          "description": "Degree of utilization μ_0 at t = 0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_0"
+        },
+        {
+          "name": "fire_design_effect",
+          "description": "Design effect in fire E_fi,d (any force; kN).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_fi,d",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "E_{fi,d}"
+        },
+        {
+          "name": "fire_resistance",
+          "description": "Design resistance in fire at t = 0, R_fi,d,0, from 4.2.3 (same kind of force as E_fi,d).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_fi,d,0",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{fi,d,0}"
+        },
+        {
+          "name": "eta_fi",
+          "description": "Load level reduction factor η_fi (2.4.2).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_fi",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_{fi}"
+        },
+        {
+          "name": "steel_temperature",
+          "description": "Steel temperature reached at the required time, for the margin.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta_a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_temperature",
+          "description": "θ_a,cr (4.22).",
+          "unit": "degC",
+          "symbol": "θ_a,cr",
+          "symbol_latex": "\\theta_{a,cr}"
+        },
+        {
+          "name": "utilization_used",
+          "description": "μ_0 used, not less than 0.013.",
+          "unit": "1",
+          "symbol": "μ_0",
+          "symbol_latex": "\\mu_0"
+        },
+        {
+          "name": "temperature_margin",
+          "description": "θ_a,cr − θ_a.",
+          "unit": "delta_degC",
+          "symbol": "Δθ",
+          "symbol_latex": "\\Delta\\theta"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "θ_a,cr = 39.19·ln[1/(0.9674·μ_0^3.833) − 1] + 482",
+          "latex": "\\theta_{a,cr} = 39.19\\ln\\left[\\dfrac{1}{0.9674\\,\\mu_0^{3.833}} - 1\\right] + 482"
+        },
+        {
+          "text": "μ_0 = E_fi,d/R_fi,d,0 ≥ 0.013",
+          "latex": "\\mu_0 = E_{fi,d}/R_{fi,d,0} \\ge 0.013"
+        },
+        {
+          "text": "tension members, beams without LTB: μ_0 = η_fi (conservative)",
+          "latex": "\\text{tension members, beams without LTB: } \\mu_0 = \\eta_{fi}"
+        }
+      ],
+      "assumptions": [
+        "Uniform temperature over the member (the factors κ_1, κ_2 for non-uniform temperature are not applied)."
+      ],
+      "limitations": [
+        "Not for deformation criteria, members where instability has to be taken into account (columns, beams with lateral-torsional buckling) or class 4 sections, for which 4.2.3.6 recommends θ_crit = 350 °C.",
+        "Carbon steel only. Heat transfer to find the steel temperature is not calculated."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-2:2005, Eurocode 3: Design of steel structures, Part 1-2: Structural fire design",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.2.4 (2) to (4), equations (4.22) to (4.24), table 4.1; 4.2.3.6 NOTE 2",
+          "note": "θ_a,cr = 39.19·ln[1/(0.9674·μ_0^3.833) − 1] + 482 for a uniform temperature, μ_0 not less than 0.013. μ_0 = E_fi,d/R_fi,d,0 for class 1, 2, 3 sections and tension members; for tension members and beams without lateral-torsional buckling μ_0 = η_fi may be used conservatively. Not for deformation criteria or where instability has to be taken into account. Class 4 sections: θ_crit = 350 °C recommended (4.2.3.6). Table 4.1 gives θ_a,cr = 711 °C at μ_0 = 0.22, 585 °C at 0.50 and 526 °C at 0.70. Method cited; text not reproduced. Checked against the public copy on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-8410",
+        "mechanical/G-8405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8407.yaml"
+      },
+      "name_zh": "欧标钢构件临界温度 θ_a,cr：由荷载比 μ_0 求（EN 1993-1-2 第 4.2.4 条）",
+      "keywords": [
+        "critical temperature",
+        "degree of utilization mu0",
+        "EN 1993-1-2 4.2.4",
+        "temperature domain verification",
+        "fire resistance of steel member",
+        "欧标",
+        "火灾",
+        "临界温度",
+        "荷载比"
+      ],
+      "group": "steel-fire",
+      "slug": "g-8407-en-critical-temperature",
+      "guidance": "Use this to find the critical temperature of a carbon steel member in fire to EN 1993-1-2 clause 4.2.4: the uniform steel temperature at which it fails under its fire load. Give the degree of utilization μ_0 directly, as the fire design effect over the resistance at the start of the fire, or (for tension members and beams without lateral-torsional buckling) as η_fi. Add the steel temperature reached to get the margin.",
+      "updated": "2026-12-19T16:24:59+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 371,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/371"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8407-P1"
+    },
+    {
+      "id": "mechanical/G-8410",
+      "name": "Fire load level reduction factor η_fi and E_d,fi = η_fi·E_d (EN 1993-1-2 2.4.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Reduction factor η_fi that turns a normal-temperature design effect into the design effect in fire, E_d,fi = η_fi·E_d, from the characteristic permanent and leading variable actions, for EN 1990 combination (6.10) or the smaller of (6.10a) and (6.10b), to EN 1993-1-2 2.4.2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "combination",
+          "description": "EN 1990 combination used at normal temperature: 6.10, or 6.10a_6.10b.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "6.10",
+            "6.10a_6.10b"
+          ]
+        },
+        {
+          "name": "permanent_load",
+          "description": "Characteristic permanent action G_k.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "G_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "G_k"
+        },
+        {
+          "name": "variable_load",
+          "description": "Characteristic leading variable action Q_k,1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_k,1",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{k,1}"
+        },
+        {
+          "name": "fire_combination_factor",
+          "description": "ψ_fi: ψ_1,1 or ψ_2,1 as EN 1991-1-2 directs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ψ_fi",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_{fi}"
+        },
+        {
+          "name": "permanent_factor",
+          "description": "Partial factor γ_G for permanent actions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ_G",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_G"
+        },
+        {
+          "name": "variable_factor",
+          "description": "Partial factor γ_Q,1 for the leading variable action.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ_Q,1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{Q,1}"
+        },
+        {
+          "name": "combination_factor",
+          "description": "ψ_0,1 for (2.5a); needed with 6.10a_6.10b.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_0,1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_{0,1}"
+        },
+        {
+          "name": "reduction_xi",
+          "description": "ξ, reduction factor for unfavourable permanent actions in (6.10b); needed with 6.10a_6.10b.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ξ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\xi"
+        },
+        {
+          "name": "design_effect",
+          "description": "Normal-temperature design effect E_d (force; any member force in kN).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_d",
+          "unit": "kN",
+          "symbol_latex": "E_d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "eta_fi",
+          "description": "η_fi.",
+          "unit": "1",
+          "symbol": "η_fi",
+          "symbol_latex": "\\eta_{fi}"
+        },
+        {
+          "name": "fire_design_effect",
+          "description": "E_d,fi = η_fi·E_d.",
+          "unit": "kN",
+          "symbol": "E_d,fi",
+          "symbol_latex": "E_{d,fi}"
+        },
+        {
+          "name": "eta_6_10a",
+          "description": "η_fi from (2.5a).",
+          "unit": "1",
+          "symbol": "η_fi,a",
+          "symbol_latex": "\\eta_{fi,a}"
+        },
+        {
+          "name": "eta_6_10b",
+          "description": "η_fi from (2.5b).",
+          "unit": "1",
+          "symbol": "η_fi,b",
+          "symbol_latex": "\\eta_{fi,b}"
+        },
+        {
+          "name": "load_ratio",
+          "description": "Q_k,1/G_k.",
+          "unit": "1",
+          "symbol": "Q_k,1/G_k",
+          "symbol_latex": "Q_{k,1}/G_k"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "E_d,fi = η_fi·E_d",
+          "latex": "E_{d,fi} = \\eta_{fi} E_d"
+        },
+        {
+          "text": "(6.10): η_fi = (G_k + ψ_fi·Q_k,1)/(γ_G·G_k + γ_Q,1·Q_k,1)",
+          "latex": "(6.10)\\!: \\ \\eta_{fi} = \\dfrac{G_k + \\psi_{fi} Q_{k,1}}{\\gamma_G G_k + \\gamma_{Q,1} Q_{k,1}}"
+        },
+        {
+          "text": "(6.10a): η_fi = (G_k + ψ_fi·Q_k,1)/(γ_G·G_k + γ_Q,1·ψ_0,1·Q_k,1)",
+          "latex": "(6.10a)\\!: \\ \\eta_{fi} = \\dfrac{G_k + \\psi_{fi} Q_{k,1}}{\\gamma_G G_k + \\gamma_{Q,1} \\psi_{0,1} Q_{k,1}}"
+        },
+        {
+          "text": "(6.10b): η_fi = (G_k + ψ_fi·Q_k,1)/(ξ·γ_G·G_k + γ_Q,1·Q_k,1)",
+          "latex": "(6.10b)\\!: \\ \\eta_{fi} = \\dfrac{G_k + \\psi_{fi} Q_{k,1}}{\\xi \\gamma_G G_k + \\gamma_{Q,1} Q_{k,1}}"
+        },
+        {
+          "text": "6.10a/6.10b: η_fi = smaller of the two",
+          "latex": "\\text{6.10a/6.10b: } \\eta_{fi} = \\text{smaller of the two}"
+        }
+      ],
+      "assumptions": [
+        "One permanent action and one leading variable action; accompanying variable actions are left out.",
+        "Partial and combination factors are inputs: take them from EN 1990 and its National Annex."
+      ],
+      "limitations": [
+        "The simplified recommended value η_fi = 0.65 (0.7 for imposed load category E) is not applied; compare it with the result if your National Annex allows it.",
+        "E_d,fi = η_fi·E_d is the simplification of 2.4.2 (2); thermal effects of restrained expansion are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-2:2005, Eurocode 3: Design of steel structures, Part 1-2: Structural fire design",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "2.4.2 (2), (3), equations (2.4), (2.5), (2.5a), (2.5b) and NOTE 2",
+          "note": "E_d,fi = η_fi·E_d. For combination (6.10) of EN 1990: η_fi = (G_k + ψ_fi·Q_k,1)/(γ_G·G_k + γ_Q,1·Q_k,1). For (6.10a) and (6.10b): the smaller of (G_k + ψ_fi·Q_k,1)/(γ_G·G_k + γ_Q,1·ψ_0,1·Q_k,1) and (G_k + ψ_fi·Q_k,1)/(ξ·γ_G·G_k + γ_Q,1·Q_k,1). ψ_fi is ψ_1,1 or ψ_2,1 (EN 1991-1-2). As a simplification η_fi = 0.65 is recommended, 0.7 for imposed load category E. Method cited; text not reproduced. Checked against the public copy on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-8407",
+        "mechanical/G-8405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8410.yaml"
+      },
+      "name_zh": "欧标火灾下荷载水平折减系数 η_fi 与 E_d,fi（EN 1993-1-2 第 2.4.2 条）",
+      "keywords": [
+        "eta fi",
+        "fire load reduction factor",
+        "EN 1993-1-2 2.4.2",
+        "design effect in fire Ed,fi",
+        "load level for the fire situation",
+        "欧标",
+        "火灾",
+        "荷载水平折减系数",
+        "火灾组合"
+      ],
+      "group": "steel-fire",
+      "slug": "g-8410-en-fire-load-reduction",
+      "guidance": "Use this to turn a normal-temperature design force into the design force for the fire situation, E_d,fi = η_fi·E_d, to EN 1993-1-2 clause 2.4.2. Give the characteristic permanent and leading variable actions, ψ_fi and the partial factors of the EN 1990 combination you used (6.10, or 6.10a and 6.10b).",
+      "updated": "2026-12-19T16:24:59+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 371,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/371"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8410-V1"
+    },
+    {
       "id": "mechanical/G-8605",
       "name": "Surface area of steel members and paint quantity",
       "version": "1.0.0",
@@ -88734,7 +89383,7 @@
             "hard_max": 89.0,
             "unit": "deg"
           },
-          "symbol_latex": "\\theta_{a}"
+          "symbol_latex": "\\theta_a"
         },
         {
           "name": "dynamic_factor",
@@ -88790,7 +89439,7 @@
           "description": "Angle of leg A to the horizontal.",
           "unit": "deg",
           "symbol": "θ_a",
-          "symbol_latex": "\\theta_{a}"
+          "symbol_latex": "\\theta_a"
         },
         {
           "name": "angle_b",
@@ -116465,7 +117114,7 @@
             "hard_min_exclusive": true,
             "unit": "mPa*s"
           },
-          "symbol_latex": "\\mu_{0}"
+          "symbol_latex": "\\mu_0"
         },
         {
           "name": "reference_temperature",

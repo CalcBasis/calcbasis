@@ -1,0 +1,140 @@
+calculation: mechanical/G-8407
+cases:
+- id: G-8407-P1
+  title: 'Table 4.1: μ_0 = 0.50 gives 585 °C'
+  kind: published
+  source: θ = 39.19·ln[1/(0.9674·0.5^3.833) − 1] + 482 = 584.7 °C; table 4.1 prints 585.
+  inputs:
+    method: utilization
+    utilization: 0.5
+  expect:
+    no_warnings: true
+    results:
+      utilization_used:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_temperature:
+        value: 585.0
+        unit: degC
+        rel_tol: 0.001
+- id: G-8407-P2
+  title: 'Table 4.1: μ_0 = 0.22 gives 711 °C'
+  kind: published
+  source: Table 4.1 first entry.
+  inputs:
+    method: utilization
+    utilization: 0.22
+  expect:
+    no_warnings: true
+    results:
+      utilization_used:
+        value: 0.22
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_temperature:
+        value: 711.0
+        unit: degC
+        rel_tol: 0.001
+- id: G-8407-P3
+  title: 'Table 4.1: μ_0 = 0.70 gives 526 °C'
+  kind: published
+  source: Table 4.1.
+  inputs:
+    method: utilization
+    utilization: 0.7
+  expect:
+    no_warnings: true
+    results:
+      utilization_used:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_temperature:
+        value: 526.0
+        unit: degC
+        rel_tol: 0.001
+- id: G-8407-V1
+  title: μ_0 from E_fi,d/R_fi,d,0 with a steel temperature
+  kind: hand_calculation
+  source: 'μ_0 = 300/750 = 0.40 → θ_a,cr = 620 °C (table 4.1: 620); margin against 600 °C ≈ 20 °C.'
+  inputs:
+    method: resistance
+    fire_design_effect: 300 kN
+    fire_resistance: 750 kN
+    steel_temperature: 600 degC
+  expect:
+    no_warnings: true
+    results:
+      critical_temperature:
+        value: 619.792
+        unit: degC
+        rel_tol: 1.0e-05
+      utilization_used:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      temperature_margin:
+        value: 19.7921
+        unit: delta_degC
+        rel_tol: 1.0e-05
+- id: G-8407-V2
+  title: μ_0 = η_fi, steel temperature above θ_a,cr
+  kind: hand_calculation
+  source: 'μ_0 = 0.65 → θ_a,cr ≈ 540 °C; 560 °C exceeds it: warning above_critical.'
+  inputs:
+    method: eta_fi
+    eta_fi: 0.65
+    steel_temperature: 560 degC
+  expect:
+    warnings:
+    - above_critical
+    results:
+      critical_temperature:
+        value: 539.965
+        unit: degC
+        rel_tol: 1.0e-05
+      utilization_used:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-05
+      temperature_margin:
+        value: -20.0353
+        unit: delta_degC
+        rel_tol: 1.0e-05
+- id: G-8407-B1
+  title: 'Boundary: μ_0 below 0.013 is taken as 0.013'
+  kind: boundary
+  source: 'μ_0 = 0.005 → 0.013 used: θ_a,cr = 39.19·ln(1/(0.9674·0.013^3.833) − 1) + 482 ≈ 1136 °C; warning utilization_floor.'
+  inputs:
+    method: utilization
+    utilization: 0.005
+  expect:
+    warnings:
+    - utilization_floor
+    results:
+      critical_temperature:
+        value: 1135.65
+        unit: degC
+        rel_tol: 1.0e-05
+      utilization_used:
+        value: 0.013
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8407-R1
+  title: 'Reject: μ_0 ≥ 1'
+  kind: reject
+  source: The member fails at t = 0.
+  inputs:
+    method: resistance
+    fire_design_effect: 800 kN
+    fire_resistance: 750 kN
+  expect_error: out_of_scope
+- id: G-8407-R2
+  title: 'Reject: resistance method without R_fi,d,0'
+  kind: reject
+  source: Missing input.
+  inputs:
+    method: resistance
+    fire_design_effect: 300 kN
+  expect_error: missing_input

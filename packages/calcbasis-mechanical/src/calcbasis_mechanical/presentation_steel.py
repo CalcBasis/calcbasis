@@ -49,6 +49,12 @@ STEEL_GROUPS = {
         "description": "Beam-to-column joints, panel zones, gusset plates and other joint details of steel "
         "structures: the checks on the connected parts rather than on the bolts and welds themselves.",
     },
+    "steel-fire": {
+        "name": "Steel in fire",
+        "name_zh": "钢结构抗火",
+        "description": "Fire design of steel members: how strength and stiffness fall with temperature, the "
+        "load level in the fire situation, critical temperatures and member resistance at elevated temperature.",
+    },
     "steel-composite": {
         "name": "Steel-concrete composite beams",
         "name_zh": "钢-混凝土组合梁",
@@ -77,6 +83,31 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "k_y": r"k_y",
+    "k_p": r"k_p",
+    "k_E": r"k_E",
+    "F_y(T)": r"F_y(T)",
+    "F_p(T)": r"F_p(T)",
+    "E(T)": r"E(T)",
+    "θ_a,cr": r"\theta_{a,cr}",
+    "μ_0": r"\mu_0",
+    "E_fi,d": r"E_{fi,d}",
+    "R_fi,d,0": r"R_{fi,d,0}",
+    "η_fi": r"\eta_{fi}",
+    "θ_a": r"\theta_a",
+    "Δθ": r"\Delta\theta",
+    "G_k": r"G_k",
+    "Q_k,1": r"Q_{k,1}",
+    "ψ_fi": r"\psi_{fi}",
+    "γ_G": r"\gamma_G",
+    "γ_Q,1": r"\gamma_{Q,1}",
+    "ψ_0,1": r"\psi_{0,1}",
+    "ξ": r"\xi",
+    "E_d": r"E_d",
+    "E_d,fi": r"E_{d,fi}",
+    "η_fi,a": r"\eta_{fi,a}",
+    "η_fi,b": r"\eta_{fi,b}",
+    "Q_k,1/G_k": r"Q_{k,1}/G_k",
     "L_c": r"L_c",
     "G_A": r"G_A",
     "G_B": r"G_B",
@@ -4700,6 +4731,46 @@ STEEL = {
             r"Z_{\mathrm{gross}} = td^2/4, \quad S_{\mathrm{gross}} = td^2/6",
             r"n \text{ odd: } Z_{\mathrm{net}} = \tfrac{1}{4} t (s - d'_h)(n^2 s - d'_h)",
             r"n \text{ even: } Z_{\mathrm{net}} = \tfrac{1}{4} t (s - d'_h) n^2 s",
+        ],
+    },
+    "mechanical/G-8405": {
+        "group": "steel-fire",
+        "slug": "g-8405-steel-fire-retention-factors",
+        "featured_case": "G-8405-P1",
+        "guidance": (
+            "Use this to find how much of its yield strength, proportional limit and elastic modulus carbon steel keeps at a given temperature, from AISC 360-16 table A-4.2.1 or EN 1993-1-2 table 3.1. Give the standard and the steel temperature; add the ambient F_y and E to get the reduced values. Between table rows the factors are interpolated linearly."
+        ),
+        "formulas_latex": [
+            r"F_y(T) = k_y F_y, \quad F_p(T) = k_p F_y, \quad E(T) = k_E E",
+            r"k = k_1 + (T - T_1)\dfrac{k_2 - k_1}{T_2 - T_1}",
+        ],
+    },
+    "mechanical/G-8407": {
+        "group": "steel-fire",
+        "slug": "g-8407-en-critical-temperature",
+        "featured_case": "G-8407-P1",
+        "guidance": (
+            "Use this to find the critical temperature of a carbon steel member in fire to EN 1993-1-2 clause 4.2.4: the uniform steel temperature at which it fails under its fire load. Give the degree of utilization μ_0 directly, as the fire design effect over the resistance at the start of the fire, or (for tension members and beams without lateral-torsional buckling) as η_fi. Add the steel temperature reached to get the margin."
+        ),
+        "formulas_latex": [
+            r"\theta_{a,cr} = 39.19\ln\left[\dfrac{1}{0.9674\,\mu_0^{3.833}} - 1\right] + 482",
+            r"\mu_0 = E_{fi,d}/R_{fi,d,0} \ge 0.013",
+            r"\text{tension members, beams without LTB: } \mu_0 = \eta_{fi}",
+        ],
+    },
+    "mechanical/G-8410": {
+        "group": "steel-fire",
+        "slug": "g-8410-en-fire-load-reduction",
+        "featured_case": "G-8410-V1",
+        "guidance": (
+            "Use this to turn a normal-temperature design force into the design force for the fire situation, E_d,fi = η_fi·E_d, to EN 1993-1-2 clause 2.4.2. Give the characteristic permanent and leading variable actions, ψ_fi and the partial factors of the EN 1990 combination you used (6.10, or 6.10a and 6.10b)."
+        ),
+        "formulas_latex": [
+            r"E_{d,fi} = \eta_{fi} E_d",
+            r"(6.10)\!: \ \eta_{fi} = \dfrac{G_k + \psi_{fi} Q_{k,1}}{\gamma_G G_k + \gamma_{Q,1} Q_{k,1}}",
+            r"(6.10a)\!: \ \eta_{fi} = \dfrac{G_k + \psi_{fi} Q_{k,1}}{\gamma_G G_k + \gamma_{Q,1} \psi_{0,1} Q_{k,1}}",
+            r"(6.10b)\!: \ \eta_{fi} = \dfrac{G_k + \psi_{fi} Q_{k,1}}{\xi \gamma_G G_k + \gamma_{Q,1} Q_{k,1}}",
+            r"\text{6.10a/6.10b: } \eta_{fi} = \text{smaller of the two}",
         ],
     },
 }
