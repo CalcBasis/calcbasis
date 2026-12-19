@@ -169,7 +169,7 @@
     }
   },
   "counts": {
-    "available": 686,
+    "available": 689,
     "hosted": 78,
     "planned": 0
   },
@@ -20828,6 +20828,249 @@
       "featured_case": "G-1405-V1"
     },
     {
+      "id": "mechanical/G-1406",
+      "name": "Plate width-to-thickness limits in axial compression (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Width-to-thickness limit of a plate element of a solid-web member in axial compression where local buckling is not allowed, GB 50017 clause 7.3.1: H-section web and flange, box wall, tee web and flange, equal-angle leg and round tube. When the axial force is below the stability resistance the limit is raised by the factor of clause 7.3.2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "element",
+          "description": "Plate element: h_web, h_flange, box_wall, tee_web_rolled, tee_web_welded, tee_flange, equal_angle_leg or round_tube.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "h_web",
+            "h_flange",
+            "tee_flange",
+            "tee_web_rolled",
+            "tee_web_welded",
+            "box_wall",
+            "equal_angle_leg",
+            "round_tube"
+          ]
+        },
+        {
+          "name": "width",
+          "description": "Web depth h_0, free flange outstand b, clear width b of a box wall (between wall and stiffener when stiffened), flat width w of an angle leg (b − 2t for a quick check) or outside diameter D of a tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the plate element or tube wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "member_slenderness",
+          "description": "The larger slenderness of the member; for an angle, the slenderness about its non-symmetric principal axis. Not needed for a box wall or a round tube.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel, for ε_k.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "load_ratio",
+          "description": "Axial force divided by the stability resistance, N/(φ·A·f), for the relaxation of clause 7.3.2; 1 gives the basic limit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N/(φAf)",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "1 means the member is fully used, which gives the basic limit of clause 7.3.1.",
+            "unit": "1"
+          },
+          "symbol_latex": "N/(\\varphi A f)"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "limit",
+          "description": "Width-to-thickness limit, with the amplification when load_ratio is below 1.",
+          "unit": "1",
+          "symbol": "[b/t]",
+          "symbol_latex": "[b/t]"
+        },
+        {
+          "name": "width_ratio",
+          "description": "Width-to-thickness ratio of the element.",
+          "unit": "1",
+          "symbol": "b/t",
+          "symbol_latex": "b/t"
+        },
+        {
+          "name": "utilization",
+          "description": "Ratio divided by its limit; above 1 the element can buckle locally.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "basic_limit",
+          "description": "Limit of clause 7.3.1 before amplification.",
+          "unit": "1",
+          "symbol": "[b/t]_0",
+          "symbol_latex": "[b/t]_0"
+        },
+        {
+          "name": "amplification",
+          "description": "α = √(φ·A·f/N).",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "steel_grade_factor",
+          "description": "ε_k = √(235/f_y).",
+          "unit": "1",
+          "symbol": "ε_k",
+          "symbol_latex": "ε_{k}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ε_k = √(235/f_y); λ taken as not less than 30 and not more than 100",
+          "latex": "\\varepsilon_k = \\sqrt{235/f_y}, \\quad 30 \\le \\lambda \\le 100"
+        },
+        {
+          "text": "H web: h_0/t_w ≤ (25 + 0.5·λ)·ε_k; H or tee flange: b/t_f ≤ (10 + 0.1·λ)·ε_k",
+          "latex": "\\frac{h_0}{t_w} \\le (25 + 0.5 \\lambda)\\, \\varepsilon_k, \\quad \\frac{b}{t_f} \\le (10 + 0.1 \\lambda)\\, \\varepsilon_k"
+        },
+        {
+          "text": "box wall: b/t ≤ 40·ε_k",
+          "latex": "\\frac{b}{t} \\le 40\\, \\varepsilon_k"
+        },
+        {
+          "text": "tee web: h_0/t_w ≤ (15 + 0.2·λ)·ε_k hot-rolled, (13 + 0.17·λ)·ε_k welded",
+          "latex": "\\frac{h_0}{t_w} \\le (15 + 0.2 \\lambda)\\, \\varepsilon_k \\;\\text{or}\\; (13 + 0.17 \\lambda)\\, \\varepsilon_k"
+        },
+        {
+          "text": "equal-angle leg, λ ≤ 80·ε_k: w/t ≤ 15·ε_k; round tube: D/t ≤ 100·ε_k²",
+          "latex": "\\frac{w}{t} \\le 15\\, \\varepsilon_k, \\quad \\frac{D}{t} \\le 100\\, \\varepsilon_k^2"
+        },
+        {
+          "text": "α = √(φ·A·f/N), limit = α·(basic limit)",
+          "latex": "\\alpha = \\sqrt{\\frac{\\varphi A f}{N}}"
+        }
+      ],
+      "assumptions": [
+        "The limits of 30 and 100 on λ are applied to every expression that contains λ except the angle.",
+        "The amplification of clause 7.3.2 is applied to whichever basic limit is used."
+      ],
+      "limitations": [
+        "An equal-angle leg in a member with λ above 80·ε_k is refused: that expression could not be read in the public copy of the standard.",
+        "Unequal angles have no limit in this clause; their check is the flexural-torsional one (G-2304).",
+        "Plates beyond the limit may be used with the effective section of clauses 7.3.3 and 7.3.4 (G-2306)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.3.1, expressions (7.3.1-1) to (7.3.1-6), and 7.3.2",
+          "note": "Width-to-thickness limits for solid-web members in axial compression where local buckling is not allowed: H-section web (25 + 0.5λ)·ε_k and flange (10 + 0.1λ)·ε_k, box wall 40·ε_k, tee web (15 + 0.2λ)·ε_k hot-rolled or (13 + 0.17λ)·ε_k welded, equal-angle leg 15·ε_k up to λ = 80·ε_k, round tube D/t = 100·ε_k²; and the amplification √(φ·A·f/N) of clause 7.3.2. The expression for an angle leg with λ above 80·ε_k, (7.3.1-7), is not legible in the public copy and is not implemented. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-2306",
+        "mechanical/G-2302",
+        "mechanical/G-1405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 7,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-1406.yaml"
+      },
+      "name_zh": "国标轴压构件板件宽厚比限值（H 形、箱形、T 形、等边角钢、圆管）",
+      "keywords": [
+        "GB 50017 width-to-thickness limit",
+        "local buckling axial compression",
+        "column web slenderness limit",
+        "flange outstand limit",
+        "板件宽厚比限值",
+        "轴心受压构件局部稳定",
+        "腹板高厚比",
+        "翼缘宽厚比",
+        "圆管径厚比"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1406-gb-compression-plate-slenderness",
+      "guidance": "Use this to check that the web, flange, wall or leg of a column is stocky enough not to buckle locally before the column itself does. The limit grows with the slenderness of the member, because a slender column fails at a lower stress. If the column carries less than its stability resistance, enter the load ratio and the limit is relaxed. A plate over the limit needs a stiffener or the effective-section check in G-2306.",
+      "updated": "2026-12-19T01:27:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 325,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/325"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-1406-V1"
+    },
+    {
       "id": "mechanical/G-2002",
       "name": "Tension resistance N_t,Rd (EN 1993-1-1)",
       "version": "1.0.0",
@@ -24565,6 +24808,726 @@
       "featured_case": "G-2302-V1"
     },
     {
+      "id": "mechanical/G-2304",
+      "name": "Equivalent slenderness for torsional and flexural-torsional buckling (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Slenderness to use in the stability check of clause 7.2.1 when a solid-web compression member buckles by twisting or by bending with twisting, GB 50017 clause 7.2.2: the torsional slenderness λ_z, the flexural-torsional slenderness λ_yz of a singly symmetric section, the simplified expressions for double angles and a single unequal angle, and λ_xyz for a section without an axis of symmetry.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section_type",
+          "description": "doubly_symmetric (torsional buckling), singly_symmetric (general expression), unsymmetric, or one of the simplified cases: double_equal_angle, double_angle_long_legs_together, double_angle_short_legs_together, single_unequal_angle.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "doubly_symmetric",
+            "singly_symmetric",
+            "unsymmetric",
+            "double_equal_angle",
+            "double_angle_long_legs_together",
+            "double_angle_short_legs_together",
+            "single_unequal_angle"
+          ]
+        },
+        {
+          "name": "slenderness_y",
+          "description": "Flexural slenderness about the axis of symmetry y; for a single unequal angle, about its weak principal axis v; for an unsymmetric section, about the principal axis y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{y}"
+        },
+        {
+          "name": "slenderness_x",
+          "description": "Flexural slenderness about the principal axis x, for an unsymmetric section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{x}"
+        },
+        {
+          "name": "leg_width",
+          "description": "Simplified cases: leg width b of an equal angle; the short leg b_2 for long legs together; the long leg b_1 for short legs together and for a single unequal angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Angle leg thickness, for the simplified cases.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area of the section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "radius_x",
+          "description": "Radius of gyration about the principal axis x.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i_x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i_{x}"
+        },
+        {
+          "name": "radius_y",
+          "description": "Radius of gyration about the principal axis y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i_{y}"
+        },
+        {
+          "name": "shear_centre_y",
+          "description": "Distance from the centroid to the shear centre along the axis of symmetry y (its y coordinate for an unsymmetric section).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "y_s",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "0 puts the shear centre at the centroid.",
+            "unit": "mm"
+          },
+          "symbol_latex": "y_{s}"
+        },
+        {
+          "name": "shear_centre_x",
+          "description": "x coordinate of the shear centre from the centroid, for an unsymmetric section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_s",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "0 puts the shear centre on the y axis.",
+            "unit": "mm"
+          },
+          "symbol_latex": "x_{s}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "St Venant torsion constant.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_t",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{t}"
+        },
+        {
+          "name": "warping_constant",
+          "description": "Warping constant about the shear centre; 0 for cruciform, angle and tee sections.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_ω",
+          "unit": "mm**6",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**6"
+          },
+          "symbol_latex": "I_\\omega"
+        },
+        {
+          "name": "torsional_length",
+          "description": "Effective length for torsional buckling: the member length with pinned ends free to warp, half of it with both ends fixed and fully restrained against warping.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_ω",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_\\omega"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus, for an unsymmetric section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "GB 50017 Table 4.4.8.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus, for an unsymmetric section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 79000.0,
+            "reason": "GB 50017 Table 4.4.8.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "equivalent_slenderness",
+          "description": "Slenderness for the buckling mode: λ_z, λ_yz or λ_xyz.",
+          "unit": "1",
+          "symbol": "λ_eq",
+          "symbol_latex": "\\lambda_{eq}"
+        },
+        {
+          "name": "torsional_slenderness",
+          "description": "Torsional slenderness.",
+          "unit": "1",
+          "symbol": "λ_z",
+          "symbol_latex": "λ_{z}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slenderness_increase",
+          "description": "Equivalent slenderness divided by the flexural slenderness (the larger one for an unsymmetric section).",
+          "unit": "1",
+          "symbol": "λ_eq/λ_y",
+          "symbol_latex": "\\lambda_{eq}/\\lambda_y"
+        },
+        {
+          "name": "polar_radius",
+          "description": "Polar radius of gyration about the shear centre.",
+          "unit": "mm",
+          "symbol": "i_0",
+          "symbol_latex": "i_{0}"
+        },
+        {
+          "name": "critical_load",
+          "description": "Elastic flexural-torsional buckling load of an unsymmetric section.",
+          "unit": "N",
+          "symbol": "N_xyz",
+          "symbol_latex": "N_{xyz}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "i_0² = i_x² + i_y² + x_s² + y_s², I_0 = A·i_0²",
+          "latex": "i_0^2 = i_x^2 + i_y^2 + x_s^2 + y_s^2, \\quad I_0 = A\\, i_0^2"
+        },
+        {
+          "text": "λ_z = √(I_0/(I_t/25.7 + I_ω/l_ω²))",
+          "latex": "\\lambda_z = \\sqrt{\\frac{I_0}{I_t/25.7 + I_\\omega/l_\\omega^2}}"
+        },
+        {
+          "text": "singly symmetric: λ_yz = √{[(λ_y² + λ_z²) + √((λ_y² + λ_z²)² − 4·(1 − y_s²/i_0²)·λ_y²·λ_z²)]/2}",
+          "latex": "\\lambda_{yz} = \\left[\\frac{(\\lambda_y^2 + \\lambda_z^2) + \\sqrt{(\\lambda_y^2 + \\lambda_z^2)^2 - 4 \\left(1 - \\frac{y_s^2}{i_0^2}\\right) \\lambda_y^2 \\lambda_z^2}}{2}\\right]^{1/2}"
+        },
+        {
+          "text": "simplified: λ_yz = λ_large·[1 + k·(λ_small/λ_large)²], λ_z = c·b/t",
+          "latex": "\\lambda_{yz} = \\lambda_{large} \\left[1 + k \\left(\\frac{\\lambda_{small}}{\\lambda_{large}}\\right)^2\\right], \\quad \\lambda_z = c\\, \\frac{b}{t}"
+        },
+        {
+          "text": "equal double angles k = 0.16, c = 3.9; long legs together 0.25, 5.1 (b_2); short legs together 0.06, 3.7 (b_1); single unequal angle 0.25, 4.21 (b_1)",
+          "latex": "k, c = 0.16, 3.9;\\; 0.25, 5.1;\\; 0.06, 3.7;\\; 0.25, 4.21"
+        },
+        {
+          "text": "unsymmetric: λ_xyz = π·√(E·A/N_xyz), N_xyz the lowest root of the cubic below",
+          "latex": "\\lambda_{xyz} = \\pi \\sqrt{\\frac{E A}{N_{xyz}}}"
+        },
+        {
+          "text": "(N_x − N)(N_y − N)(N_z − N) − N²(N_x − N)(y_s/i_0)² − N²(N_y − N)(x_s/i_0)² = 0",
+          "latex": "(N_x - N)(N_y - N)(N_z - N) - N^2 (N_x - N) \\frac{y_s^2}{i_0^2} - N^2 (N_y - N) \\frac{x_s^2}{i_0^2} = 0"
+        },
+        {
+          "text": "N_x = π²EA/λ_x², N_y = π²EA/λ_y², N_z = (π²E·I_ω/l_ω² + G·I_t)/i_0²",
+          "latex": "N_x = \\frac{\\pi^2 E A}{\\lambda_x^2}, \\quad N_y = \\frac{\\pi^2 E A}{\\lambda_y^2}, \\quad N_z = \\frac{1}{i_0^2} \\left(\\frac{\\pi^2 E I_\\omega}{l_\\omega^2} + G I_t\\right)"
+        }
+      ],
+      "assumptions": [
+        "Elastic buckling theory; the standard notes the expressions are on the safe side in the inelastic range.",
+        "Bending about the axis that is not an axis of symmetry is plain flexural buckling with λ = l_0/i."
+      ],
+      "limitations": [
+        "A doubly symmetric cruciform section whose plate width-to-thickness ratio does not exceed 15·ε_k need not be checked for torsional buckling; a single equal angle with equal effective lengths about both principal axes need not be checked for flexural-torsional buckling.",
+        "Single angles in towers follow clause 7.6, which is not covered here.",
+        "The general expressions use 25.7 for π²E/G; the unsymmetric case uses the E and G entered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.2.2, expressions (7.2.2-3) to (7.2.2-22)",
+          "note": "Slenderness of solid-web compression members by buckling mode: torsional slenderness λ_z from I_0, I_t and I_ω (7.2.2-3); flexural-torsional slenderness λ_yz of a singly symmetric section (7.2.2-4); the simplified expressions for double angles forming a T (7.2.2-5 to 7.2.2-13) and for a single unequal angle (7.2.2-20 to 7.2.2-22); and λ_xyz = π·√(E·A/N_xyz) for a section without an axis of symmetry, with N_xyz the lowest root of the cubic (7.2.2-15). I_0 is formed here as A·i_0², which is its definition. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-2302",
+        "mechanical/G-2404",
+        "mechanical/G-1210",
+        "mechanical/G-1211"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 7,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2304.yaml"
+      },
+      "name_zh": "国标换算长细比：扭转与弯扭屈曲（单轴对称、双角钢、单角钢简化式）",
+      "keywords": [
+        "GB 50017 flexural-torsional buckling",
+        "torsional buckling slenderness",
+        "double angle equivalent slenderness",
+        "tee section compression member",
+        "换算长细比",
+        "弯扭屈曲",
+        "扭转屈曲",
+        "双角钢换算长细比",
+        "单轴对称截面"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2304-gb-torsional-equivalent-slenderness",
+      "guidance": "Use this for columns and struts that can twist as they buckle: tees, double angles, single angles, channels and cruciform sections. Twisting lowers the buckling load, and the standard handles it by raising the slenderness. Put the result into the column stability check (G-2302) in place of the plain slenderness. For double angles and unequal single angles only the leg width and thickness are needed.",
+      "updated": "2026-12-19T01:27:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 325,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/325"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2304-V1"
+    },
+    {
+      "id": "mechanical/G-2306",
+      "name": "Effective section of compression members with slender plates (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective section factor ρ and effective area of an axially compressed H-section, box or single angle whose plates exceed the width-to-thickness limits, using post-buckling strength as in GB 50017 clauses 7.3.3 and 7.3.4, with the strength and stability checks on the effective area.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section_type",
+          "description": "h_section, box or single_angle.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "h_section",
+            "box",
+            "single_angle"
+          ]
+        },
+        {
+          "name": "member_slenderness",
+          "description": "The larger slenderness of the member; for an angle, about its non-symmetric principal axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel, for ε_k.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "web_depth",
+          "description": "Clear depth of the H-section web, or clear width of the two box walls taken as webs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{0}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web or of those two box walls.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "flange_width",
+          "description": "Full width of one H-section flange, or clear width of the other two box walls.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{f}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the flanges or of the other two box walls.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "leg_flat_width",
+          "description": "Flat width w of the angle leg (b − 2t for a quick check).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "leg_thickness",
+          "description": "Angle leg thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area of the angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design axial compression, to run the checks.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f of the steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "stability_factor",
+          "description": "Stability factor φ of the member, found for the gross section (G-2302).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_area",
+          "description": "Effective area of the section.",
+          "unit": "mm**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "effective_factor",
+          "description": "ρ of the H-section web, of the box walls entered as webs, or of the angle legs.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "effective_factor_flange",
+          "description": "ρ of the box walls entered as flanges.",
+          "unit": "1",
+          "symbol": "ρ_f",
+          "symbol_latex": "\\rho_f"
+        },
+        {
+          "name": "stability_utilization",
+          "description": "N/(φ·A_e·f), when N, f and φ are given.",
+          "unit": "1",
+          "symbol": "η_stab",
+          "symbol_latex": "\\eta_{stab}"
+        },
+        {
+          "name": "strength_utilization",
+          "description": "N/(A_e·f), when N and f are given.",
+          "unit": "1",
+          "symbol": "η_str",
+          "symbol_latex": "\\eta_{str}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "gross_area",
+          "description": "Gross area.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "area_ratio",
+          "description": "A_e/A.",
+          "unit": "1",
+          "symbol": "A_e/A",
+          "symbol_latex": "A_e/A"
+        },
+        {
+          "name": "steel_grade_factor",
+          "description": "ε_k = √(235/f_y).",
+          "unit": "1",
+          "symbol": "ε_k",
+          "symbol_latex": "ε_{k}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "box wall or H web: ρ = 1 for b/t ≤ 42·ε_k; otherwise ρ = (1 − 0.19/λ_n,p)/λ_n,p, λ_n,p = (b/t)/(56.2·ε_k)",
+          "latex": "\\rho = \\frac{1}{\\lambda_{n,p}} \\left(1 - \\frac{0.19}{\\lambda_{n,p}}\\right), \\quad \\lambda_{n,p} = \\frac{b/t}{56.2\\, \\varepsilon_k}"
+        },
+        {
+          "text": "when λ > 52·ε_k: ρ ≥ (29·ε_k + 0.25·λ)·t/b",
+          "latex": "\\rho \\ge (29\\, \\varepsilon_k + 0.25 \\lambda)\\, \\frac{t}{b}"
+        },
+        {
+          "text": "single angle, w/t > 15·ε_k: ρ = (1 − 0.1/λ_n,p)/λ_n,p, λ_n,p = (w/t)/(16.8·ε_k)",
+          "latex": "\\rho = \\frac{1}{\\lambda_{n,p}} \\left(1 - \\frac{0.1}{\\lambda_{n,p}}\\right), \\quad \\lambda_{n,p} = \\frac{w/t}{16.8\\, \\varepsilon_k}"
+        },
+        {
+          "text": "when λ > 80·ε_k: ρ ≥ (5·ε_k + 0.13·λ)·t/w",
+          "latex": "\\rho \\ge (5\\, \\varepsilon_k + 0.13 \\lambda)\\, \\frac{t}{w}"
+        },
+        {
+          "text": "A_e = Σρ_i·A_i",
+          "latex": "A_e = \\sum \\rho_i A_i"
+        },
+        {
+          "text": "N/A_ne ≤ f and N/(φ·A_e·f) ≤ 1",
+          "latex": "\\frac{N}{A_{ne}} \\le f, \\quad \\frac{N}{\\varphi A_e f} \\le 1"
+        }
+      ],
+      "assumptions": [
+        "H-section flanges are taken as fully effective: clause 7.3.4 gives ρ only for webs, box walls and single angles, so the flange outstands must meet clause 7.3.1 (G-1406).",
+        "H-section area = two flanges + web; box area = four walls on their clear widths + four corner areas t_w·t_f, the corners fully effective.",
+        "No bolt holes: the net effective area equals the effective area.",
+        "ρ is capped at 1 where the lower bound for slender members would exceed it."
+      ],
+      "limitations": [
+        "φ is not computed here; the standard allows it to be based on the gross section.",
+        "Plates may instead be stiffened with longitudinal stiffeners (clause 7.3.5), which is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.3.3 and 7.3.4, expressions (7.3.3-1) to (7.3.3-4) and (7.3.4-1) to (7.3.4-7)",
+          "note": "Post-buckling strength of axially compressed members whose plates exceed the limits of clause 7.3.1: effective section factor ρ of box walls and H-section webs, ρ = (1 − 0.19/λ_n,p)/λ_n,p with λ_n,p = (b/t)/(56.2·ε_k) above b/t = 42·ε_k and the lower bound (29·ε_k + 0.25·λ)·t/b when λ > 52·ε_k; of single-angle legs, ρ = (1 − 0.1/λ_n,p)/λ_n,p with λ_n,p = (w/t)/(16.8·ε_k) above w/t = 15·ε_k and the lower bound (5·ε_k + 0.13·λ)·t/w when λ > 80·ε_k; effective area Σρ_i·A_i and the checks N/A_ne ≤ f and N/(φ·A_e·f) ≤ 1. The gross areas of the H and box sections are built here from the plate sizes entered, and ρ is not taken above 1. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-1406",
+        "mechanical/G-2302",
+        "mechanical/G-2304"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2306.yaml"
+      },
+      "name_zh": "国标轴压构件屈曲后强度与有效截面系数 ρ",
+      "keywords": [
+        "GB 50017 effective section factor",
+        "post-buckling strength compression member",
+        "slender web column effective area",
+        "thin-walled box column",
+        "有效截面系数",
+        "屈曲后强度",
+        "轴心受压构件有效截面",
+        "宽厚比超限",
+        "箱形截面壁板"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2306-gb-compression-effective-section",
+      "guidance": "Use this when a column has a web, box wall or angle leg thinner than the limits in G-1406 allow. The plate buckles early but keeps carrying load near its edges, so only part of its area counts. The calculation gives that fraction and the reduced area, then checks strength and stability with it. Flanges of H-sections are not reduced here and must still meet their own limit.",
+      "updated": "2026-12-19T01:27:46+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 325,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/325"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2306-V1"
+    },
+    {
       "id": "mechanical/G-2404",
       "name": "Equivalent slenderness of laced and battened columns (GB 50017)",
       "version": "1.0.0",
@@ -24782,7 +25745,7 @@
       "group": "steel-columns",
       "slug": "g-2404-gb-lattice-equivalent-slenderness",
       "guidance": "Use this for columns built from two, three or four limbs joined by battens or lacing. About an axis that passes through the open space between limbs, the connection deforms in shear and the column buckles earlier than its plain slenderness suggests. Put the equivalent slenderness into the column stability check (G-2302). Lacing costs only a few percent; battens cost more unless the limbs are stocky between battens.",
-      "updated": "2026-12-19T01:07:06+00:00",
+      "updated": "2026-12-19T01:16:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25114,7 +26077,7 @@
       "group": "steel-columns",
       "slug": "g-2405-gb-lattice-limb-shear",
       "guidance": "Use this after G-2404 to design the lacing or battens of a built-up column and to check that a single limb will not buckle first. The column is given a notional shear that depends only on its area and steel grade. Split it between the connecting planes, then size the lacing bars as struts or the battens for shear and bending.",
-      "updated": "2026-12-19T01:07:06+00:00",
+      "updated": "2026-12-19T01:16:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -46042,7 +47005,7 @@
       "group": "steel-stability",
       "slug": "g-4407-gb-column-bracing-force",
       "guidance": "Use this to size a brace, tie or strut whose job is to shorten the buckling length of a column or a truss chord. The force is a small fraction of the compression in the braced member, about 1/60 for one brace at mid-height. When one brace line holds several columns, their forces add up with a reduction for the number of columns. Add any other force the brace carries at the same time.",
-      "updated": "2026-12-19T01:07:06+00:00",
+      "updated": "2026-12-19T01:16:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -61015,7 +61978,7 @@
             "hard_min_exclusive": false,
             "unit": "kg/m**3"
           },
-          "symbol_latex": "\\rho_{f}"
+          "symbol_latex": "\\rho_f"
         },
         {
           "name": "insulation_thickness",

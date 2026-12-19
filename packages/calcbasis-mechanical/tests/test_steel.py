@@ -1942,3 +1942,56 @@ def test_steel_batch_33_gb_lattice_columns_and_bracing_force():
         limb_spacing="320 mm",
     )
     assert b["batten_shear"] * 0.320 / 2.0 == pytest.approx(b["batten_moment"])
+
+
+def test_steel_batch_34_gb_torsional_slenderness_and_plate_limits():
+    from calcbasis_mechanical.steel.g1406_gb_compression_plate_slenderness import basic_limit
+    from calcbasis_mechanical.steel.g2304_gb_torsional_equivalent_slenderness import (
+        flexural_torsional_slenderness,
+        lowest_buckling_load,
+        simplified_slenderness,
+    )
+    from calcbasis_mechanical.steel.g2306_gb_compression_effective_section import angle_factor, wall_factor
+
+    # (7.2.2-4): no offset gives the larger slenderness; it is symmetric in λ_y and λ_z and never below either
+    assert flexural_torsional_slenderness(80.0, 60.0, 0.0, 50.0) == pytest.approx(80.0)
+    assert flexural_torsional_slenderness(60.0, 80.0, 0.0, 50.0) == pytest.approx(80.0)
+    lam = flexural_torsional_slenderness(80.0, 60.0, 20.0, 50.0)
+    assert lam == pytest.approx(flexural_torsional_slenderness(60.0, 80.0, 20.0, 50.0))
+    assert lam > 80.0
+    # the same value satisfies the buckling determinant written in loads: (N_y − N)(N_z − N) = N²·(y_s/i_0)²
+    n_y, n_z, n = 1.0 / 80.0**2, 1.0 / 60.0**2, 1.0 / lam**2
+    assert (n_y - n) * (n_z - n) == pytest.approx(n**2 * (20.0 / 50.0) ** 2, rel=1e-9)
+    # the cubic's lowest root: with no offsets it is the smallest of the three loads; with y_s only it
+    # reproduces the quadratic above
+    assert lowest_buckling_load(900.0, 500.0, 700.0, 0.0, 0.0) == pytest.approx(500.0)
+    root = lowest_buckling_load(5.0, n_y, n_z, 0.0, 0.4)
+    assert root == pytest.approx(n, rel=1e-9)
+    # simplified expressions are symmetric in the two slendernesses
+    assert simplified_slenderness(80.0, 50.0, 0.16) == pytest.approx(simplified_slenderness(50.0, 80.0, 0.16))
+    # plate limits: the web limit of the H-section is the box limit at λ = 30 and Q235
+    assert basic_limit("h_web", 30.0, 1.0) == pytest.approx(basic_limit("box_wall", None, 1.0))
+    assert basic_limit("h_web", 10.0, 1.0) == basic_limit("h_web", 30.0, 1.0)
+    assert basic_limit("h_flange", 500.0, 1.0) == pytest.approx(20.0)
+    # effective section factors: 1 up to the limit, continuous within 1 % just above it, decreasing after
+    assert wall_factor(42.0, 40.0, 1.0) == 1.0
+    assert wall_factor(42.01, 40.0, 1.0) == pytest.approx(1.0, abs=0.01)
+    assert wall_factor(60.0, 40.0, 1.0) > wall_factor(80.0, 40.0, 1.0)
+    assert angle_factor(15.0, 60.0, 1.0) == 1.0
+    assert angle_factor(15.01, 60.0, 1.0) == pytest.approx(1.0, abs=0.01)
+    # the lower bound for slender members only ever raises ρ
+    assert wall_factor(100.0, 120.0, 1.0) == pytest.approx(0.59)
+    assert wall_factor(100.0, 120.0, 1.0) > wall_factor(100.0, 40.0, 1.0)
+    # box: equal walls get equal factors and A_e = ρ·(wall area) + corners
+    r = _run(
+        "G-2306",
+        section_type="box",
+        member_slenderness=40.0,
+        yield_strength="235 MPa",
+        web_depth="480 mm",
+        web_thickness="8 mm",
+        flange_width="480 mm",
+        flange_thickness="8 mm",
+    )
+    assert r["effective_factor"] == pytest.approx(r["effective_factor_flange"])
+    assert r["effective_area"] == pytest.approx(r["effective_factor"] * 4 * 480 * 8 + 4 * 64)
