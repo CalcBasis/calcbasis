@@ -2534,3 +2534,41 @@ def test_gb_composite_beam_connectors():
         connector_strength="79.388 kN",
     )
     assert n["full_number"] * 79.388 >= n["longitudinal_shear"] > (n["full_number"] - 1) * 79.388
+
+
+def test_gb_composite_beam_moment_capacity():
+    from calcbasis_mechanical.steel.g7502_gb_composite_sagging_moment import sagging_capacity, split, total
+    from calcbasis_mechanical.steel.g7504_gb_composite_hogging_moment import hogging_capacity
+
+    parts = [(200.0, 12.0), (8.0, 376.0), (200.0, 12.0)]
+    area, moment = total(parts)
+    assert area == pytest.approx(7808.0)
+    assert moment / area == pytest.approx(200.0)
+    # cutting off the top flange exactly
+    depth, top_centroid, rest_centroid = split(parts, 2400.0)
+    assert depth == pytest.approx(12.0)
+    assert top_centroid == pytest.approx(6.0)
+    assert rest_centroid == pytest.approx((7808.0 * 200.0 - 2400.0 * 6.0) / 5408.0)
+    # with no slab force the partial connection capacity is the plastic moment of the steel beam alone
+    bare = sagging_capacity(parts, 215.0, 2000.0, 120.0, 0.0, 14.3, slab_force=1e-6)
+    plastic = (2400.0 * 194.0 * 2.0 + 8.0 * 188.0**2) * 215.0
+    assert bare["moment"] == pytest.approx(plastic, rel=1e-6)
+    # and it rises steadily to the full connection value
+    full = sagging_capacity(parts, 215.0, 2000.0, 120.0, 0.0, 14.3)["moment"]
+    last = plastic
+    for share in (0.25, 0.5, 0.75, 0.999999):
+        m = sagging_capacity(parts, 215.0, 2000.0, 120.0, 0.0, 14.3, slab_force=share * 7808.0 * 215.0)["moment"]
+        assert last < m <= full * (1.0 + 1e-9)
+        last = m
+    assert last == pytest.approx(full, rel=1e-5)
+    # hogging: with the composite axis in the web the stress blocks reproduce expression (14.2.1-5)
+    for bar_force in (100e3, 288e3, 600e3):
+        r = hogging_capacity(parts, 215.0, bar_force, 80.0)
+        assert r["composite_in_web"]
+        assert r["plastic_moment"] == pytest.approx(plastic)
+        assert r["y4"] == pytest.approx(bar_force / (2.0 * 8.0 * 215.0))
+        assert r["moment"] == pytest.approx(r["plastic_moment"] + bar_force * (r["y3"] + r["y4"] / 2.0))
+    # with the axis in the flange the stress block value is below the simplified expression
+    r = hogging_capacity(parts, 215.0, 1260e3, 80.0)
+    assert not r["composite_in_web"]
+    assert r["moment"] < r["plastic_moment"] + 1260e3 * (r["y3"] + r["simplified_y4"] / 2.0)

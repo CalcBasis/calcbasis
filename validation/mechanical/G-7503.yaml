@@ -1,0 +1,422 @@
+calculation: mechanical/G-7503
+cases:
+- id: G-7503-V1
+  title: Beam of G-7502 V1 with 16 studs of 79.388 kN
+  kind: hand_calculation
+  source: 'n_r·N_v = 1270.2 kN of 1678.7 kN: 75.7 %. x = 1,270,208/(2000 x 14.3) = 44.41 mm. A_c = (1,678,720 −
+    1,270,208)/(2 x 215) = 950.0 mm². Stress block integration gives 459.0 kN·m (487.9 with full connection).'
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_number: 16
+    connector_strength: 79.388 kN
+  expect:
+    no_warnings: true
+    results:
+      neutral_axis_depth:
+        value: 124.75
+        unit: mm
+        rel_tol: 1.0e-05
+      full_force:
+        value: 1678.72
+        unit: kN
+        rel_tol: 1.0e-05
+      lever_arm_1:
+        value: 325.17
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_2:
+        value: 225.002
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 7808.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      connector_force:
+        value: 1270.208
+        unit: kN
+        rel_tol: 1.0e-09
+      connection_degree:
+        value: 0.756653
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 44.41287
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 950.0279
+        unit: mm**2
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 458.9919
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7503-V2
+  title: 12 studs
+  kind: hand_calculation
+  source: '952.7 kN: 56.7 %. x = 33.31 mm, A_c = 1688.5 mm². 431.1 kN·m.'
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_number: 12
+    connector_strength: 79.388 kN
+  expect:
+    no_warnings: true
+    results:
+      compression_depth:
+        value: 33.3097
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 1688.52
+        unit: mm**2
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 128.443
+        unit: mm
+        rel_tol: 1.0e-05
+      connector_force:
+        value: 952.656
+        unit: kN
+        rel_tol: 1.0e-05
+      full_force:
+        value: 1678.72
+        unit: kN
+        rel_tol: 1.0e-05
+      lever_arm_1:
+        value: 357.366
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_2:
+        value: 249.799
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 7808.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      connection_degree:
+        value: 0.56749
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 431.1315
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7503-V3
+  title: 8 studs
+  kind: hand_calculation
+  source: '635.1 kN: 37.8 %, below the 50 % minimum. The expression gives 398.6 kN·m.'
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_number: 8
+    connector_strength: 79.388 kN
+  expect:
+    warnings:
+    - below_minimum_connection
+    results:
+      compression_depth:
+        value: 22.2064
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 2427.01
+        unit: mm**2
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 135.377
+        unit: mm
+        rel_tol: 1.0e-05
+      connector_force:
+        value: 635.104
+        unit: kN
+        rel_tol: 1.0e-05
+      full_force:
+        value: 1678.72
+        unit: kN
+        rel_tol: 1.0e-05
+      lever_arm_1:
+        value: 396.359
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_2:
+        value: 281.377
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 7808.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      connection_degree:
+        value: 0.378326
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 398.5538
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7503-V4
+  title: H 600 x 300 x 12 x 20 with 20 studs, slab 1800 x 100
+  kind: hand_calculation
+  source: 'Full connection needs 2574 kN; 20 studs give 1587.8 kN: 61.7 %. A_c = (5,522,400 − 1,587,760)/590 = 6668.9
+    mm², into the web. 1712.2 kN·m.'
+  inputs:
+    top_flange_width: 300 mm
+    top_flange_thickness: 20 mm
+    web_depth: 560 mm
+    web_thickness: 12 mm
+    bottom_flange_width: 300 mm
+    bottom_flange_thickness: 20 mm
+    steel_strength: 295 MPa
+    effective_width: 1800 mm
+    slab_thickness: 100 mm
+    concrete_strength: 14.3 MPa
+    connector_number: 20
+    connector_strength: 79.388 kN
+  expect:
+    no_warnings: true
+    results:
+      compression_depth:
+        value: 61.6845
+        unit: mm
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 175.74
+        unit: mm
+        rel_tol: 1.0e-05
+      connector_force:
+        value: 1587.76
+        unit: kN
+        rel_tol: 1.0e-05
+      full_force:
+        value: 2574.0
+        unit: kN
+        rel_tol: 1.0e-05
+      lever_arm_1:
+        value: 527.537
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_2:
+        value: 444.581
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 18720.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      connection_degree:
+        value: 0.616845
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 6668.881
+        unit: mm**2
+        rel_tol: 1.0e-06
+      moment_capacity:
+        value: 1712.234
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7503-V5
+  title: Beam of V2 under 450 kN·m
+  kind: hand_calculation
+  source: '450/431.1 = 1.044: fails.'
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_number: 12
+    connector_strength: 79.388 kN
+    moment: 450 kN*m
+  expect:
+    warnings:
+    - check_fails
+    results:
+      moment_capacity:
+        value: 431.131
+        unit: kN*m
+        rel_tol: 1.0e-05
+      connection_degree:
+        value: 0.56749
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 33.3097
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 1688.52
+        unit: mm**2
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 128.443
+        unit: mm
+        rel_tol: 1.0e-05
+      connector_force:
+        value: 952.656
+        unit: kN
+        rel_tol: 1.0e-05
+      full_force:
+        value: 1678.72
+        unit: kN
+        rel_tol: 1.0e-05
+      lever_arm_1:
+        value: 357.366
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_2:
+        value: 249.799
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 7808.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.043765
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7503-B1
+  title: Connection of exactly 50 %
+  kind: boundary
+  source: '10 connectors of 83.936 kN carry 839.36 kN, half of 1678.72 kN: allowed.'
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_number: 10
+    connector_strength: 83.936 kN
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 420.054
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 29.3483
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 1952.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 129.76
+        unit: mm
+        rel_tol: 1.0e-05
+      connector_force:
+        value: 839.36
+        unit: kN
+        rel_tol: 1.0e-05
+      full_force:
+        value: 1678.72
+        unit: kN
+        rel_tol: 1.0e-05
+      lever_arm_1:
+        value: 370.366
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_2:
+        value: 260.16
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 7808.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      connection_degree:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7503-R1
+  title: Enough studs for full connection
+  kind: reject
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_number: 22
+    connector_strength: 79.388 kN
+  expect_error: out_of_scope
+- id: G-7503-R2
+  title: Zero connector strength
+  kind: reject
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_number: 12
+    connector_strength: 0 kN
+  expect_error: out_of_scope
+- id: G-7503-R3
+  title: No connectors
+  kind: reject
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    connector_number: 0
+    connector_strength: 79.388 kN
+  expect_error: out_of_scope

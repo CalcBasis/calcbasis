@@ -1,0 +1,368 @@
+calculation: mechanical/G-7502
+cases:
+- id: G-7502-V1
+  title: 'H 400 x 200 x 8 x 12, Q235, slab 2000 x 120, C30: neutral axis in the slab'
+  kind: hand_calculation
+  source: A = 2 x 2400 + 3008 = 7808 mm²; A·f = 1678.7 kN < 2000 x 120 x 14.3 = 3432 kN. x = 1,678,720/(2000 x 14.3)
+    = 58.70 mm. y = 120 + 200 − 29.35 = 290.65 mm. M = 1678.72 x 0.29065 = 487.9 kN·m. Checked by integrating the
+    stress blocks separately.
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+  expect:
+    no_warnings: true
+    results:
+      neutral_axis_depth:
+        value: 58.6965
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      steel_area:
+        value: 7808
+        unit: mm**2
+        rel_tol: 1.0e-12
+      compression_depth:
+        value: 58.6965
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_1:
+        value: 290.6517
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 487.9229
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7502-V2
+  title: 'H 600 x 300 x 12 x 20, f = 295 MPa, slab 1800 x 100: neutral axis in the top flange'
+  kind: hand_calculation
+  source: 'A = 18,720 mm²; A·f = 5522 kN > 2574 kN. A_c = 0.5 x (18,720 − 2,574,000/295) = 4997 mm², less than the
+    flange area of 6000 mm²: 16.66 mm into the flange. Stress block integration gives 1760.9 kN·m.'
+  inputs:
+    top_flange_width: 300 mm
+    top_flange_thickness: 20 mm
+    web_depth: 560 mm
+    web_thickness: 12 mm
+    bottom_flange_width: 300 mm
+    bottom_flange_thickness: 20 mm
+    steel_strength: 295 MPa
+    effective_width: 1800 mm
+    slab_thickness: 100 mm
+    concrete_strength: 14.3 MPa
+  expect:
+    no_warnings: true
+    results:
+      compression_depth:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_1:
+        value: 456.216
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_2:
+        value: 397.887
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 18720.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 4997.288
+        unit: mm**2
+        rel_tol: 1.0e-06
+      neutral_axis_depth:
+        value: 116.6576
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 1760.863
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7502-V3
+  title: 'The same beam with a slab 1000 x 80 in C25: neutral axis in the web'
+  kind: hand_calculation
+  source: 'b_e·h_c1·f_c = 952 kN. A_c = 0.5 x (18,720 − 952,000/295) = 7746 mm²: flange 6000 plus 145.5 mm of web.
+    Stress block integration gives 1563.8 kN·m.'
+  inputs:
+    top_flange_width: 300 mm
+    top_flange_thickness: 20 mm
+    web_depth: 560 mm
+    web_thickness: 12 mm
+    bottom_flange_width: 300 mm
+    bottom_flange_thickness: 20 mm
+    steel_strength: 295 MPa
+    effective_width: 1000 mm
+    slab_thickness: 80 mm
+    concrete_strength: 11.9 MPa
+  expect:
+    no_warnings: true
+    results:
+      compression_depth:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_1:
+        value: 531.544
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_2:
+        value: 462.884
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 18720.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 7746.441
+        unit: mm**2
+        rel_tol: 1.0e-06
+      neutral_axis_depth:
+        value: 245.5367
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 1563.811
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7502-V4
+  title: Unequal flanges 150 x 10 and 250 x 16 with a 50 mm haunch, slab 1500 x 100
+  kind: hand_calculation
+  source: A = 1500 + 3040 + 4000 = 8540 mm²; A·f = 1836 kN < 2145 kN. x = 85.60 mm. Stress block integration gives
+    671.4 kN·m.
+  inputs:
+    top_flange_width: 150 mm
+    top_flange_thickness: 10 mm
+    web_depth: 380 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 250 mm
+    bottom_flange_thickness: 16 mm
+    steel_strength: 215 MPa
+    effective_width: 1500 mm
+    slab_thickness: 100 mm
+    concrete_strength: 14.3 MPa
+    haunch_depth: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      neutral_axis_depth:
+        value: 85.5991
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      lever_arm_1:
+        value: 365.69
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 8540.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 85.59907
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 671.4433
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7502-V5
+  title: Beam of V1 under 520 kN·m
+  kind: hand_calculation
+  source: '520/487.9 = 1.066: fails.'
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    moment: 520 kN*m
+  expect:
+    warnings:
+    - check_fails
+    results:
+      moment_capacity:
+        value: 487.923
+        unit: kN*m
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 58.6965
+        unit: mm
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 58.6965
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      lever_arm_1:
+        value: 290.652
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 7808.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.065742
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7502-B1
+  title: A·f equal to b_e·h_c1·f_c
+  kind: boundary
+  source: 'Slab 1000 x 117.3930 mm in C30: the whole slab is in compression and none of the steel. x = h_c1.'
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    effective_width: 1000 mm
+    slab_thickness: 117.393007 mm
+    concrete_strength: 14.3 MPa
+  expect:
+    no_warnings: true
+    results:
+      moment_capacity:
+        value: 434.279
+        unit: kN*m
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 117.393
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      lever_arm_1:
+        value: 258.697
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 7808.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      compression_depth:
+        value: 117.393
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7502-B2
+  title: Small slab 600 x 80 on the unequal beam
+  kind: boundary
+  source: 'b_e·h_c1·f_c = 571 kN, well below A·f: the neutral axis is deep in the web, 320.2 mm below the slab top.
+    460.7 kN·m.'
+  inputs:
+    top_flange_width: 150 mm
+    top_flange_thickness: 10 mm
+    web_depth: 380 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 250 mm
+    bottom_flange_thickness: 16 mm
+    steel_strength: 215 MPa
+    effective_width: 600 mm
+    slab_thickness: 80 mm
+    concrete_strength: 11.9 MPa
+    haunch_depth: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      compression_depth:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_compression_area:
+        value: 2941.63
+        unit: mm**2
+        rel_tol: 1.0e-05
+      lever_arm_1:
+        value: 457.194
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm_2:
+        value: 315.587
+        unit: mm
+        rel_tol: 1.0e-05
+      steel_area:
+        value: 8540.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      neutral_axis_depth:
+        value: 320.2035
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_capacity:
+        value: 460.7424
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-7502-R1
+  title: Zero web thickness
+  kind: reject
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 0 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+  expect_error: out_of_scope
+- id: G-7502-R2
+  title: Zero concrete strength
+  kind: reject
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 0 MPa
+  expect_error: out_of_scope
+- id: G-7502-R3
+  title: Negative haunch depth
+  kind: reject
+  inputs:
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    web_depth: 376 mm
+    web_thickness: 8 mm
+    bottom_flange_width: 200 mm
+    bottom_flange_thickness: 12 mm
+    steel_strength: 215 MPa
+    effective_width: 2000 mm
+    slab_thickness: 120 mm
+    concrete_strength: 14.3 MPa
+    haunch_depth: -20 mm
+  expect_error: out_of_scope
