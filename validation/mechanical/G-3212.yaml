@@ -1,0 +1,152 @@
+calculation: mechanical/G-3212
+cases:
+- id: G-3212-V1
+  title: Beam with one brace at midspan, flange 4000 mm² at 200 MPa
+  kind: hand_calculation
+  source: N = 4000 x 200 = 800 kN. F_b = 800/(240 x 0.5 x 0.5) = 800/60 = 13.33 kN.
+  inputs:
+    end_connection: torsionally_restrained
+    support_spacing: 3000 mm
+    flange_area: 4000 mm**2
+    flange_stress: 200 MPa
+    arrangement: single_brace
+  expect:
+    no_warnings: true
+    results:
+      spacing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 800
+        unit: kN
+        rel_tol: 1.0e-09
+      bracing_force:
+        value: 13.333
+        unit: kN
+        rel_tol: 0.0001
+      design_spacing:
+        value: 3000
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-3212-V2
+  title: Same beam connected by its web only
+  kind: hand_calculation
+  source: The lateral support distance for the stability check is 1.2 x 3000 = 3600 mm.
+  inputs:
+    end_connection: web_only
+    support_spacing: 3000 mm
+    flange_area: 4000 mm**2
+    flange_stress: 200 MPa
+    arrangement: single_brace
+  expect:
+    warnings:
+    - web_only_connection
+    results:
+      bracing_force:
+        value: 13.3333
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-05
+      design_spacing:
+        value: 3600
+        unit: mm
+        rel_tol: 1.0e-09
+      spacing_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-3212-V3
+  title: Three braces along the span
+  kind: hand_calculation
+  source: F_b = 800/(42 x √4) = 9.524 kN.
+  inputs:
+    end_connection: torsionally_restrained
+    support_spacing: 3000 mm
+    flange_area: 4000 mm**2
+    flange_stress: 200 MPa
+    arrangement: multiple_braces
+    brace_count: 3
+  expect:
+    no_warnings: true
+    results:
+      design_spacing:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-05
+      spacing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bracing_force:
+        value: 9.5238
+        unit: kN
+        rel_tol: 0.0001
+- id: G-3212-B1
+  title: Single brace at the quarter point
+  kind: boundary
+  source: F_b = 800/(240 x 0.25 x 0.75) = 17.78 kN.
+  inputs:
+    end_connection: torsionally_restrained
+    support_spacing: 3000 mm
+    flange_area: 4000 mm**2
+    flange_stress: 200 MPa
+    arrangement: single_brace
+    brace_position: 0.25
+  expect:
+    no_warnings: true
+    results:
+      design_spacing:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 800.0
+        unit: kN
+        rel_tol: 1.0e-05
+      spacing_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bracing_force:
+        value: 17.778
+        unit: kN
+        rel_tol: 0.0001
+- id: G-3212-R1
+  title: Several braces without their number
+  kind: reject
+  inputs:
+    end_connection: torsionally_restrained
+    support_spacing: 3000 mm
+    flange_area: 4000 mm**2
+    flange_stress: 200 MPa
+    arrangement: multiple_braces
+  expect_error: invalid_value
+- id: G-3212-R2
+  title: Brace at a support
+  kind: reject
+  inputs:
+    end_connection: torsionally_restrained
+    support_spacing: 3000 mm
+    flange_area: 4000 mm**2
+    flange_stress: 200 MPa
+    arrangement: single_brace
+    brace_position: 1.0
+  expect_error: out_of_scope
+- id: G-3212-R3
+  title: Zero flange area
+  kind: reject
+  inputs:
+    end_connection: torsionally_restrained
+    support_spacing: 3000 mm
+    flange_area: 0 mm**2
+    flange_stress: 200 MPa
+    arrangement: single_brace
+  expect_error: out_of_scope

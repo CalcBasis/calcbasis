@@ -3021,4 +3021,50 @@ STEEL = {
             r"S_b \ge 4.4 \left[\left(1 + \frac{100}{f_y}\right) \sum N_{bi} - \sum N_{0i}\right]",
         ],
     },
+    "mechanical/G-2507": {
+        "group": "steel-columns",
+        "slug": "g-2507-gb-stepped-column-length",
+        "featured_case": "G-2507-V1",
+        "guidance": (
+            "Use this for the crane columns of a single-storey mill building, where the column changes section at the crane girder level. Each segment has its own effective length factor, found from the buckling of the whole column. The standard then reduces the factor of the bottom segment because neighbouring frames and the roof help a loaded frame, more so in multi-span buildings and with stiff roofs. The segments above take the bottom factor divided by a ratio that reflects their height, stiffness and load."
+        ),
+        "formulas_latex": [
+            r"K_1 = \frac{I_u}{I_l} \cdot \frac{H_l}{H_u}, \quad \eta_1 = \frac{H_u}{H_l} \sqrt{\frac{N_u}{N_l} \cdot \frac{I_l}{I_u}}",
+            r"\text{free top, } x = \frac{\pi}{\mu_E}: \quad \eta_1 K_1 \tan x \tan(\eta_1 x) - 1 = 0",
+            r"\text{top not rotating:} \quad \tan(\eta_1 x) + \eta_1 K_1 \tan x = 0",
+            r"K_2 = \frac{I_m}{I_l} \cdot \frac{H_l}{H_m}, \quad \eta_2 = \frac{H_m}{H_l} \sqrt{\frac{N_m}{N_l} \cdot \frac{I_l}{I_m}}, \quad a = \eta_1 x, \quad b = \eta_2 x",
+            r"\text{free:}\; \frac{\eta_1 K_1}{\eta_2 K_2} \tan a \tan b + \eta_1 K_1 \tan a \tan x + \eta_2 K_2 \tan b \tan x - 1 = 0",
+            r"\text{not rotating:}\; \frac{\eta_1 K_1}{\eta_2 K_2} \cot a \cot b + \frac{\eta_1 K_1}{(\eta_2 K_2)^2} \cot a \cot x + \frac{\cot b \cot x}{\eta_2 K_2} - 1 = 0",
+            r"\mu_l = \psi \mu_E, \quad \mu_u = \frac{\mu_l}{\eta_1}, \quad \mu_m = \frac{\mu_l}{\eta_2}",
+        ],
+    },
+    "mechanical/G-3211": {
+        "group": "steel-beams",
+        "slug": "g-3211-gb-beam-bottom-flange",
+        "featured_case": "G-3211-V1",
+        "guidance": (
+            "Use this for a frame beam with a concrete floor slab, next to the column where the moment is hogging. There the bottom flange is in compression and is not held by the slab, so it can buckle sideways while the web bends. The web gives the flange some support, and the check treats the flange as a strut on that support. Stocky beams need no check. If the check fails, add knee braces or transverse stiffeners near the support."
+        ),
+        "formulas_latex": [
+            r"\frac{M_x}{\varphi_d W_{1x} f} \le 1.0",
+            r"\lambda_e = \pi \lambda_{n,b} \sqrt{\frac{E}{f_y}}, \quad \lambda_{n,b} = \sqrt{\frac{f_y}{\sigma_{cr}}}",
+            r"\sigma_{cr} = \frac{3.46 b_1 t_1^3 + h_w t_w^3 (7.27 \gamma + 3.3) \varphi_1}{h_w^2 (12 b_1 t_1 + 1.78 h_w t_w)} E",
+            r"\gamma = \frac{b_1}{t_w} \sqrt{\frac{b_1 t_1}{h_w t_w}}",
+            r"\varphi_1 = \frac{1}{2} \left(\frac{5.436 \gamma h_w^2}{l^2} + \frac{l^2}{5.436 \gamma h_w^2}\right)",
+        ],
+    },
+    "mechanical/G-3212": {
+        "group": "steel-beams",
+        "slug": "g-3212-gb-beam-lateral-support",
+        "featured_case": "G-3212-V1",
+        "guidance": (
+            "Use this when a beam relies on lateral braces to hold its compression flange. Each brace must be strong enough to keep the flange in line, and the force it needs is a small fraction of the flange compression. The calculation also covers a simply supported beam joined to its neighbours through the web only. Such an end can twist a little, so the standard has the distance between lateral supports taken 20 % longer in the stability check."
+        ),
+        "formulas_latex": [
+            r"l_{1d} = 1.2\, l_1",
+            r"N = A_f \sigma_f",
+            r"F_b = \frac{N}{240 \alpha (1 - \alpha)}",
+            r"F_b = \frac{N}{42 \sqrt{m + 1}}",
+        ],
+    },
 }
