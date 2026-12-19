@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 732,
+    "available": 735,
     "hosted": 82,
     "planned": 0
   },
@@ -65918,7 +65918,7 @@
       "group": "steel-composite",
       "slug": "g-7511-gb-slab-longitudinal-shear",
       "guidance": "Use this to check that the concrete slab of a composite beam does not split along the beam. The connectors push the slab lengthwise, and that force has to spread sideways into the slab through the concrete and the bars that run across the beam. The calculation compares the force on one possible splitting surface with what the concrete and the transverse bars can carry, and checks the minimum amount of transverse bars.",
-      "updated": "2026-12-19T05:38:46+00:00",
+      "updated": "2026-12-19T05:51:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -66196,7 +66196,7 @@
       "group": "steel-composite",
       "slug": "g-7512-gb-composite-rebar-stress",
       "guidance": "Use this over the supports of a continuous composite beam, where the slab is in tension and cracks. Once the concrete has cracked, only the bars in the slab and the steel beam carry the moment. The calculation gives the stress in those bars under everyday loads, which is the number the crack width check of the concrete code starts from.",
-      "updated": "2026-12-19T05:38:46+00:00",
+      "updated": "2026-12-19T05:51:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -66213,6 +66213,384 @@
         }
       ],
       "featured_case": "G-7512-V1"
+    },
+    {
+      "id": "mechanical/G-7513",
+      "name": "Connector spacing for plastic design of a composite beam with a slender top flange (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest shear connector spacing and edge distance that let a composite beam be designed plastically although its compressed top flange misses the plastic slenderness limits, per GB 50017 clause 14.1.6.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "contact",
+          "description": "Slab in contact with the beam over its whole length (solid slab), or partly (sheeting ribs across the beam).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "full_contact",
+            "partial_contact"
+          ]
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the compressed top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel grade.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "spacing",
+          "description": "Largest connector spacing along the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Distance from the outer edge of the connector to the flange edge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "spacing_limit",
+          "description": "Largest connector spacing allowed.",
+          "unit": "mm",
+          "symbol": "s_max",
+          "symbol_latex": "s_{\\max}"
+        },
+        {
+          "name": "edge_limit",
+          "description": "Largest distance from connector edge to flange edge allowed.",
+          "unit": "mm",
+          "symbol": "e_max",
+          "symbol_latex": "e_{max}"
+        },
+        {
+          "name": "spacing_ratio",
+          "description": "Spacing divided by its limit.",
+          "unit": "1",
+          "symbol": "s/s_max",
+          "symbol_latex": "s/s_{max}"
+        },
+        {
+          "name": "edge_ratio",
+          "description": "Edge distance divided by its limit.",
+          "unit": "1",
+          "symbol": "e/e_max",
+          "symbol_latex": "e/e_{max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "epsilon_k",
+          "description": "Steel grade factor.",
+          "unit": "1",
+          "symbol": "ε_k",
+          "symbol_latex": "ε_{k}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ε_k = √(235/f_y)",
+          "latex": "\\varepsilon_k = \\sqrt{235/f_y}"
+        },
+        {
+          "text": "whole-length contact: s ≤ 22·t_f·ε_k; partial contact: s ≤ 15·t_f·ε_k",
+          "latex": "s \\le 22\\, t_f\\, \\varepsilon_k \\ \\text{(whole-length contact)}, \\quad s \\le 15\\, t_f\\, \\varepsilon_k \\ \\text{(partial contact)}"
+        },
+        {
+          "text": "e ≤ 9·t_f·ε_k",
+          "latex": "e \\le 9\\, t_f\\, \\varepsilon_k"
+        }
+      ],
+      "assumptions": [
+        "The top flange is in compression and is held by the connectors against local buckling."
+      ],
+      "limitations": [
+        "The plate slenderness limits of chapter 10 for the web and for a flange without this restraint are not checked here.",
+        "The spacing limits of clause 14.7 for the connectors themselves still apply."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "14.1.6",
+          "note": "When the compressed top flange of the steel beam does not meet the plate slenderness limits for plastic design, the plastic method may still be used if the connectors restrain it: largest connector spacing not above 22·t_f·ε_k where the slab is in contact with the beam over its whole length (solid slab), or 15·t_f·ε_k where the contact is partial (sheeting ribs across the beam); and the distance from the outer edge of the connector to the flange edge not above 9·t_f·ε_k. ε_k = √(235/f_y). Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-7506",
+        "mechanical/G-7502"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7513.yaml"
+      },
+      "name_zh": "国标组合梁受压上翼缘按塑性设计的连接件间距要求",
+      "keywords": [
+        "GB 50017 composite beam connector spacing plastic design",
+        "top flange slenderness restrained by shear connectors",
+        "stud spacing 22 tf epsilon",
+        "connector edge distance 9 tf",
+        "组合梁 连接件最大间距",
+        "受压上翼缘 宽厚比 塑性设计",
+        "22tfεk 15tfεk",
+        "连接件外侧边缘 翼缘边缘 距离"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7513-gb-composite-connector-spacing",
+      "guidance": "Use this when the top flange of the steel beam in a composite beam is too thin to count as compact on its own. The shear connectors pin the flange to the slab, and if they are close enough together and close enough to the flange edges the flange cannot buckle, so the beam may still be designed plastically. The calculation gives the largest spacing and edge distance that achieve this.",
+      "updated": "2026-12-19T05:54:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 348,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/348"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7513-V1"
+    },
+    {
+      "id": "mechanical/G-8002",
+      "name": "Horizontal displacement limits of steel structures (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Allowable column top displacement of single-storey steel structures under wind, column displacement under crane horizontal load and storey drift of multi-storey and high-rise steel structures per GB 50017 Annex B.2, with a check of a given displacement.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "case",
+          "description": "Structure and load case of Annex B.2.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "single_storey_no_crane",
+            "single_storey_with_crane",
+            "single_storey_no_crane_masonry_walls",
+            "single_storey_no_crane_light_cladding",
+            "single_storey_light_floor_operated_crane",
+            "crane_load_workshop_transverse_plane",
+            "crane_load_workshop_transverse_space",
+            "crane_load_gantry_transverse",
+            "crane_load_longitudinal",
+            "multi_storey_with_crane",
+            "multi_storey_frame",
+            "multi_storey_side_frame_bent",
+            "multi_storey_vertical_frame_bent_bent_part",
+            "multi_storey_vertical_frame_bent_frame_part",
+            "multi_storey_frequent_earthquake",
+            "high_rise"
+          ]
+        },
+        {
+          "name": "height",
+          "description": "Column height H, height H_c from the foundation top to the top of the crane girder, or the storey height, as the case requires.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "displacement",
+          "description": "Calculated horizontal displacement or storey drift.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "u"
+        },
+        {
+          "name": "a8_crane",
+          "description": "Workshop with cranes of class A8 (crane load cases only).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "The tabulated limits apply without the reduction unless A8 cranes are present."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowable_displacement",
+          "description": "Allowable horizontal displacement.",
+          "unit": "mm",
+          "symbol": "[u]",
+          "symbol_latex": "[u]"
+        },
+        {
+          "name": "limit_denominator",
+          "description": "Height divided by the allowable displacement.",
+          "unit": "1",
+          "symbol": "H/[u]",
+          "symbol_latex": "H/[u]"
+        },
+        {
+          "name": "utilisation",
+          "description": "Displacement divided by its allowable value.",
+          "unit": "1",
+          "symbol": "u/[u]",
+          "symbol_latex": "u/[u]"
+        },
+        {
+          "name": "displacement_ratio",
+          "description": "Height divided by the calculated displacement.",
+          "unit": "1",
+          "symbol": "H/u",
+          "symbol_latex": "H/u"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "[u] = H/k, with k from Annex B.2 for the case",
+          "latex": "[u] = \\frac{H}{k}"
+        },
+        {
+          "text": "workshop columns with A8 cranes under crane load: [u] = 0.9·H_c/k",
+          "latex": "[u] = 0.9\\, \\frac{H_c}{k} \\quad \\text{(workshop columns, A8 cranes)}"
+        }
+      ],
+      "assumptions": [
+        "Displacements are elastic values under characteristic loads.",
+        "For the crane cases the load is the horizontal load of one largest crane from the loading code."
+      ],
+      "limitations": [
+        "The standard allows some relaxation for light cladding, flexible envelopes and buildings without walls, and asks for tighter drift with demanding finishes; those judgements are not made here.",
+        "Large-span structures (B.2.4) and deflection of beams (B.1) are not covered.",
+        "The longitudinal limit also suits workshop columns with A6 cranes."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "Annex B.2.1 to B.2.3, Tables B.2.1-1, B.2.1-2 and B.2.2",
+          "note": "Single-storey structures under characteristic wind: column top displacement H/150 without and H/400 with an overhead crane; without a crane H/240 with masonry walls, and H/60 with light steel cladding up to 18 m height; with a crane H/180 up to 18 m height with a light roof and a floor-operated crane of at most 20 t and classes A1 to A5. Columns under the horizontal load of one largest crane, at the top of the crane girder: workshop column transverse H_c/1250 by plane analysis and H_c/2000 by space analysis, open gantry column transverse H_c/2500, longitudinal H_c/4000; 90 % of these for workshop columns with A8 cranes. Multi-storey under wind: 1/400 with a crane; without: frames and braced frames 1/250, side frame-bents 1/250, vertical frame-bents 1/150 for the bent and 1/250 for the frame; 1/250 under frequent earthquake. High-rise: 1/250 under wind and frequent earthquake. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-9105",
+        "mechanical/G-8006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-8002.yaml"
+      },
+      "name_zh": "国标钢结构水平位移限值（柱顶位移、层间位移角、吊车水平位移）",
+      "keywords": [
+        "GB 50017 drift limit steel structure",
+        "column top displacement wind H/150 H/400",
+        "storey drift angle 1/250 steel frame",
+        "crane horizontal load column displacement limit",
+        "钢结构 侧移限值",
+        "柱顶水平位移容许值",
+        "层间位移角 1/250",
+        "吊车水平荷载 柱水平位移"
+      ],
+      "group": "steel-systems",
+      "slug": "g-8002-gb-drift-limits",
+      "guidance": "Use this to find how far a steel building may move sideways. Pick the kind of structure and load: a single-storey building in wind, a crane column under the sideways crane load, or a storey of a multi-storey frame. The calculation gives the allowed movement for the height you enter and, if you give the calculated movement, tells you whether it is within the limit.",
+      "updated": "2026-12-19T05:54:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 348,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/348"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8002-V1"
     },
     {
       "id": "mechanical/G-8006",
@@ -66617,7 +66995,7 @@
       "group": "steel-beams",
       "slug": "g-8203-gb-crane-sway-force",
       "guidance": "Use this for the sideways push of a heavy-duty overhead crane on its runway girder. As the crane travels it sways and its wheels press against the rail. The force at each wheel is a set share of the largest wheel load, and the share depends on the kind of crane. It is used instead of the sideways braking force, not on top of it.",
-      "updated": "2026-12-19T05:38:46+00:00",
+      "updated": "2026-12-19T05:51:55+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -66913,6 +67291,218 @@
         }
       ],
       "featured_case": "G-8205-V1"
+    },
+    {
+      "id": "mechanical/G-8211",
+      "name": "Crane girder fatigue with the underload factor (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fatigue check of a crane girder or crane truss per GB 50017 clause 16.2.4: the largest stress range of the cycle times the underload equivalence factor α_f against the allowable range of the detail category at 2·10^6 cycles, with the thickness factor for normal stress.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "crane",
+          "description": "Crane: heavy duty hard hook (A6 to A8), heavy duty soft hook (A6, A7), or medium duty (A4, A5).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "heavy_hard_hook",
+            "heavy_soft_hook",
+            "medium"
+          ]
+        },
+        {
+          "name": "category",
+          "description": "Detail category of Annex K: Z1 to Z14 for normal stress, J1 to J3 for shear.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "Z1",
+            "Z2",
+            "Z3",
+            "Z4",
+            "Z5",
+            "Z6",
+            "Z7",
+            "Z8",
+            "Z9",
+            "Z10",
+            "Z11",
+            "Z12",
+            "Z13",
+            "Z14",
+            "J1",
+            "J2",
+            "J3"
+          ]
+        },
+        {
+          "name": "stress_range",
+          "description": "Largest stress range of the cycle at the detail, from characteristic crane loads.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δσ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\Delta\\sigma"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Plate thickness at a transverse fillet or butt weld.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "bolt_diameter",
+          "description": "Nominal diameter of a bolt in tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilisation",
+          "description": "Equivalent range divided by the allowable range.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        },
+        {
+          "name": "equivalent_range",
+          "description": "α_f times the largest stress range.",
+          "unit": "MPa",
+          "symbol": "α_f·Δσ",
+          "symbol_latex": "\\alpha_f \\Delta\\sigma"
+        },
+        {
+          "name": "allowable_range",
+          "description": "γ_t times the allowable range at 2·10^6 cycles.",
+          "unit": "MPa",
+          "symbol": "γ_t·[Δσ]",
+          "symbol_latex": "\\gamma_t [\\Delta\\sigma]"
+        },
+        {
+          "name": "underload_factor",
+          "description": "Underload equivalence factor.",
+          "unit": "1",
+          "symbol": "α_f",
+          "symbol_latex": "\\alpha_f"
+        },
+        {
+          "name": "thickness_factor",
+          "description": "Thickness or diameter factor.",
+          "unit": "1",
+          "symbol": "γ_t",
+          "symbol_latex": "\\gamma_t"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "α_f·Δσ ≤ γ_t·[Δσ] at 2·10^6 cycles",
+          "latex": "\\alpha_f\\, \\Delta\\sigma \\le \\gamma_t\\, [\\Delta\\sigma]_{2 \\times 10^6}"
+        },
+        {
+          "text": "α_f·Δτ ≤ [Δτ] at 2·10^6 cycles",
+          "latex": "\\alpha_f\\, \\Delta\\tau \\le [\\Delta\\tau]_{2 \\times 10^6}"
+        },
+        {
+          "text": "α_f = 1.0 (heavy, hard hook), 0.8 (heavy, soft hook), 0.5 (medium)",
+          "latex": "\\alpha_f = 1.0,\\ 0.8,\\ 0.5"
+        },
+        {
+          "text": "γ_t = (25/t)^0.25 for t > 25 mm; (30/d)^0.25 for d > 30 mm; otherwise 1.0",
+          "latex": "\\gamma_t = \\left(\\frac{25}{t}\\right)^{0.25} \\ (t > 25), \\quad \\left(\\frac{30}{d}\\right)^{0.25} \\ (d > 30), \\quad \\text{otherwise } 1.0"
+        }
+      ],
+      "assumptions": [
+        "The stress range is the largest of the cycle, worked out elastically with characteristic loads and without the dynamic factor.",
+        "For a welded detail the range is σ_max − σ_min; for a non-welded one σ_max − 0.7·σ_min."
+      ],
+      "limitations": [
+        "The stress range itself is an input; it is not derived from wheel loads here.",
+        "Medium-duty cranes are covered for crane trusses; the standard does not ask for this check on medium-duty crane girders.",
+        "Not for surfaces above 150 °C, sea water corrosion, stress-relieved welds or low-cycle fatigue."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "16.2.4, expressions (16.2.4-1) and (16.2.4-2), Table 16.2.4; 16.2.1 item 3",
+          "note": "Variable-amplitude fatigue of heavy-duty crane girders and of heavy- and medium-duty crane trusses may be checked with the largest stress range of the cycle: α_f·Δσ ≤ γ_t·[Δσ] at 2·10^6 cycles for normal stress and α_f·Δτ ≤ [Δτ] at 2·10^6 cycles for shear. Underload factor α_f: 1.0 for hard-hook cranes of classes A6 to A8, 0.8 for soft-hook cranes of classes A6 and A7, 0.5 for cranes of classes A4 and A5. Thickness factor γ_t: (25/t)^0.25 for transverse fillet and butt welds with t > 25 mm, (30/d)^0.25 for bolts in tension with d > 30 mm, otherwise 1.0. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19. The category values at 2·10^6 cycles are those of mechanical/W-606."
+        }
+      ],
+      "related": [
+        "mechanical/W-606",
+        "mechanical/W-602",
+        "mechanical/G-8205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-8211.yaml"
+      },
+      "name_zh": "国标吊车梁疲劳验算（欠载效应等效系数）",
+      "keywords": [
+        "GB 50017 crane girder fatigue",
+        "underload equivalence factor alpha f",
+        "crane runway beam fatigue stress range 2 million cycles",
+        "heavy duty crane girder fatigue check",
+        "吊车梁疲劳",
+        "欠载效应等效系数 αf",
+        "重级工作制吊车梁 疲劳验算",
+        "吊车桁架 变幅疲劳"
+      ],
+      "group": "steel-beams",
+      "slug": "g-8211-gb-crane-girder-fatigue",
+      "guidance": "Use this for the fatigue check of a crane runway girder. A crane rarely lifts its full load, so the largest stress swing is scaled down by a factor that depends on how hard the crane works. The scaled swing is compared with what the welded or bolted detail can take for two million cycles.",
+      "updated": "2026-12-19T05:54:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 348,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/348"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8211-V1"
     },
     {
       "id": "mechanical/G-8215",

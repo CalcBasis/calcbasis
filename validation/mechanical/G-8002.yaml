@@ -1,0 +1,168 @@
+calculation: mechanical/G-8002
+cases:
+- id: G-8002-V1
+  title: Single-storey frame without a crane, 9 m columns, 45 mm at the column top under wind
+  kind: hand_calculation
+  source: 9000/150 = 60 mm; 45/60 = 0.75.
+  inputs:
+    case: single_storey_no_crane
+    height: 9 m
+    displacement: 45 mm
+  expect:
+    no_warnings: true
+    results:
+      limit_denominator:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_displacement:
+        value: 60
+        unit: mm
+        rel_tol: 1.0e-12
+      utilisation:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-12
+      displacement_ratio:
+        value: 200
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8002-V2
+  title: Single-storey frame with an overhead crane, 12 m columns
+  kind: hand_calculation
+  source: 12,000/400 = 30 mm.
+  inputs:
+    case: single_storey_with_crane
+    height: 12 m
+  expect:
+    no_warnings: true
+    results:
+      allowable_displacement:
+        value: 30
+        unit: mm
+        rel_tol: 1.0e-12
+      limit_denominator:
+        value: 400
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8002-V3
+  title: Workshop column with A8 cranes, H_c = 10 m, plane analysis, 6 mm under crane load
+  kind: hand_calculation
+  source: 0.9 x 10,000/1250 = 7.2 mm; 6/7.2 = 0.833.
+  inputs:
+    case: crane_load_workshop_transverse_plane
+    height: 10 m
+    displacement: 6 mm
+    a8_crane: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      limit_denominator:
+        value: 1388.89
+        unit: '1'
+        rel_tol: 1.0e-05
+      displacement_ratio:
+        value: 1666.67
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_displacement:
+        value: 7.2
+        unit: mm
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8002-V4
+  title: Multi-storey frame, 3.6 m storey with 16 mm drift under wind
+  kind: hand_calculation
+  source: '3600/250 = 14.4 mm; 16/14.4 = 1.111: exceeds.'
+  inputs:
+    case: multi_storey_frame
+    height: 3.6 m
+    displacement: 16 mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      limit_denominator:
+        value: 250.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      displacement_ratio:
+        value: 225.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_displacement:
+        value: 14.4
+        unit: mm
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 1.111111
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8002-V5
+  title: Longitudinal displacement of a workshop column, H_c = 12 m
+  kind: hand_calculation
+  source: 12,000/4000 = 3 mm.
+  inputs:
+    case: crane_load_longitudinal
+    height: 12 m
+  expect:
+    no_warnings: true
+    results:
+      limit_denominator:
+        value: 4000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_displacement:
+        value: 3
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8002-B1
+  title: Light steel cladding without a crane at exactly 18 m height
+  kind: boundary
+  source: 18,000/60 = 300 mm; the relaxed limit still applies at 18 m.
+  inputs:
+    case: single_storey_no_crane_light_cladding
+    height: 18 m
+  expect:
+    no_warnings: true
+    results:
+      limit_denominator:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_displacement:
+        value: 300
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8002-R1
+  title: Light steel cladding on an 18.5 m building
+  kind: reject
+  inputs:
+    case: single_storey_no_crane_light_cladding
+    height: 18.5 m
+  expect_error: out_of_scope
+- id: G-8002-R2
+  title: A8 reduction asked for a multi-storey frame
+  kind: reject
+  inputs:
+    case: multi_storey_frame
+    height: 3.6 m
+    a8_crane: 'yes'
+  expect_error: invalid_value
+- id: G-8002-R3
+  title: Unknown case
+  kind: reject
+  inputs:
+    case: tower
+    height: 30 m
+  expect_error: invalid_value
+- id: G-8002-R4
+  title: Zero height
+  kind: reject
+  inputs:
+    case: high_rise
+    height: 0 m
+  expect_error: out_of_scope

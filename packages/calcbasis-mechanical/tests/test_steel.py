@@ -2625,3 +2625,36 @@ def test_gb_composite_slab_shear_rebar_stress_and_crane_sway():
 
     assert FACTORS == {"soft_hook": 0.1, "grab_or_magnet": 0.15, "hard_hook": 0.2}
     assert sway_force("grab_or_magnet", 350.0) == pytest.approx(52.5)
+
+
+def test_gb_crane_fatigue_connector_spacing_and_drift_limits():
+    from calcbasis_mechanical.steel.g7513_gb_composite_connector_spacing import limits
+    from calcbasis_mechanical.steel.g8002_gb_drift_limits import CASES, limit
+    from calcbasis_mechanical.steel.g8211_gb_crane_girder_fatigue import FACTORS, thickness_factor
+    from calcbasis_mechanical.welds.w606_gb50017_fatigue_parameters import CATEGORIES
+
+    assert FACTORS == {"heavy_hard_hook": 1.0, "heavy_soft_hook": 0.8, "medium": 0.5}
+    assert thickness_factor(None, None) == 1.0
+    assert thickness_factor(25.0, None) == 1.0
+    assert thickness_factor(None, 30.0) == 1.0
+    assert thickness_factor(50.0, None) == pytest.approx(0.5**0.25)
+    assert thickness_factor(None, 60.0) == pytest.approx(0.5**0.25)
+    # the allowable value at two million cycles agrees with (C/n)^(1/β) of the category
+    for name, (c, beta, s2, _, _) in CATEGORIES.items():
+        assert (c / 2.0e6) ** (1.0 / beta) == pytest.approx(s2, rel=0.02), name
+    # a soft-hook crane always gives 80 % of the hard-hook utilisation
+    hard = _run("G-8211", crane="heavy_hard_hook", category="Z7", stress_range="70 MPa")
+    soft = _run("G-8211", crane="heavy_soft_hook", category="Z7", stress_range="70 MPa")
+    assert soft["utilisation"] == pytest.approx(0.8 * hard["utilisation"])
+
+    spacing, edge = limits("full_contact", 10.0, 235.0)
+    assert (spacing, edge) == pytest.approx((220.0, 90.0))
+    assert limits("partial_contact", 10.0, 235.0)[0] == pytest.approx(150.0)
+    # higher strength steel tightens both limits by ε_k
+    assert limits("full_contact", 10.0, 460.0)[0] == pytest.approx(220.0 * (235.0 / 460.0) ** 0.5)
+
+    assert limit("single_storey_no_crane", 9000.0) == pytest.approx(60.0)
+    assert limit("crane_load_workshop_transverse_space", 10000.0, a8_crane=True) == pytest.approx(4.5)
+    # the reduction never applies outside the workshop crane-load cases
+    assert limit("multi_storey_frame", 3600.0, a8_crane=True) == pytest.approx(14.4)
+    assert sum(1 for v in CASES.values() if v[2]) == 3

@@ -1,0 +1,145 @@
+calculation: mechanical/G-7513
+cases:
+- id: G-7513-V1
+  title: Solid slab on a 10 mm flange in Q355, studs at 150 mm with 60 mm to the flange edge
+  kind: hand_calculation
+  source: ε_k = √(235/355) = 0.8136. 22 x 10 x 0.8136 = 179.0 mm; 9 x 10 x 0.8136 = 73.2 mm. 150/179.0 = 0.838;
+    60/73.2 = 0.819.
+  inputs:
+    contact: full_contact
+    flange_thickness: 10 mm
+    yield_strength: 355 MPa
+    spacing: 150 mm
+    edge_distance: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      epsilon_k:
+        value: 0.813616
+        unit: '1'
+        rel_tol: 1.0e-05
+      spacing_limit:
+        value: 178.9956
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_limit:
+        value: 73.2255
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_ratio:
+        value: 0.838009
+        unit: '1'
+        rel_tol: 1.0e-05
+      edge_ratio:
+        value: 0.819387
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7513-V2
+  title: Sheeting ribs across a 12 mm flange in Q235, studs at 200 mm
+  kind: hand_calculation
+  source: '15 x 12 x 1.0 = 180 mm; 200/180 = 1.111: too far apart.'
+  inputs:
+    contact: partial_contact
+    flange_thickness: 12 mm
+    yield_strength: 235 MPa
+    spacing: 200 mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      epsilon_k:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      spacing_limit:
+        value: 180
+        unit: mm
+        rel_tol: 1.0e-09
+      edge_limit:
+        value: 108
+        unit: mm
+        rel_tol: 1.0e-09
+      spacing_ratio:
+        value: 1.111111
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7513-V3
+  title: Limits only for a 16 mm flange in Q420 under a solid slab
+  kind: hand_calculation
+  source: ε_k = √(235/420) = 0.7480. 22 x 16 x 0.7480 = 263.3 mm; 9 x 16 x 0.7480 = 107.7 mm.
+  inputs:
+    contact: full_contact
+    flange_thickness: 16 mm
+    yield_strength: 420 MPa
+  expect:
+    no_warnings: true
+    results:
+      epsilon_k:
+        value: 0.748013
+        unit: '1'
+        rel_tol: 1.0e-05
+      spacing_limit:
+        value: 263.3006
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_limit:
+        value: 107.7139
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-7513-B1
+  title: Spacing and edge distance exactly at the limits, Q235
+  kind: boundary
+  source: '10 mm flange: 220 mm and 90 mm. Both ratios 1.0, accepted.'
+  inputs:
+    contact: full_contact
+    flange_thickness: 10 mm
+    yield_strength: 235 MPa
+    spacing: 220 mm
+    edge_distance: 90 mm
+  expect:
+    no_warnings: true
+    results:
+      spacing_limit:
+        value: 220.0
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_limit:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-05
+      epsilon_k:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      spacing_ratio:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      edge_ratio:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7513-R1
+  title: Unknown contact condition
+  kind: reject
+  inputs:
+    contact: no_contact
+    flange_thickness: 10 mm
+    yield_strength: 235 MPa
+  expect_error: invalid_value
+- id: G-7513-R2
+  title: Zero flange thickness
+  kind: reject
+  inputs:
+    contact: full_contact
+    flange_thickness: 0 mm
+    yield_strength: 235 MPa
+  expect_error: out_of_scope
+- id: G-7513-R3
+  title: Negative yield strength
+  kind: reject
+  inputs:
+    contact: full_contact
+    flange_thickness: 10 mm
+    yield_strength: -235 MPa
+  expect_error: out_of_scope

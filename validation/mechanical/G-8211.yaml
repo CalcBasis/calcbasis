@@ -1,0 +1,227 @@
+calculation: mechanical/G-8211
+cases:
+- id: G-8211-V1
+  title: Heavy-duty soft-hook crane, category Z4 at a transverse weld in 40 mm plate, Δσ = 120 MPa
+  kind: hand_calculation
+  source: 'α_f = 0.8: 96 MPa. γ_t = (25/40)^0.25 = 0.8891; 0.8891 x 112 = 99.58 MPa. 96/99.58 = 0.964.'
+  inputs:
+    crane: heavy_soft_hook
+    category: Z4
+    stress_range: 120 MPa
+    plate_thickness: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      underload_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_range:
+        value: 96
+        unit: MPa
+        rel_tol: 1.0e-12
+      thickness_factor:
+        value: 0.88914
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_range:
+        value: 99.5836
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.964014
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8211-V2
+  title: Heavy-duty hard-hook crane, category Z8, Δσ = 60 MPa
+  kind: hand_calculation
+  source: α_f = 1.0; 60/71 = 0.845.
+  inputs:
+    crane: heavy_hard_hook
+    category: Z8
+    stress_range: 60 MPa
+  expect:
+    no_warnings: true
+    results:
+      equivalent_range:
+        value: 60.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      underload_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_range:
+        value: 71
+        unit: MPa
+        rel_tol: 1.0e-12
+      utilisation:
+        value: 0.84507
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8211-V3
+  title: Medium-duty crane truss, category Z6, Δσ = 150 MPa
+  kind: hand_calculation
+  source: 'α_f = 0.5: 75 MPa against 90 MPa: 0.833.'
+  inputs:
+    crane: medium
+    category: Z6
+    stress_range: 150 MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_range:
+        value: 90.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      underload_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_range:
+        value: 75
+        unit: MPa
+        rel_tol: 1.0e-12
+      utilisation:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8211-V4
+  title: Fillet weld in shear, category J1, hard-hook crane, Δτ = 65 MPa
+  kind: hand_calculation
+  source: '65/59 = 1.102: fails.'
+  inputs:
+    crane: heavy_hard_hook
+    category: J1
+    stress_range: 65 MPa
+  expect:
+    warnings:
+    - check_fails
+    results:
+      equivalent_range:
+        value: 65.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      underload_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_range:
+        value: 59
+        unit: MPa
+        rel_tol: 1.0e-12
+      utilisation:
+        value: 1.101695
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8211-V5
+  title: M36 bolt in tension, category Z11, soft-hook crane, Δσ = 55 MPa
+  kind: hand_calculation
+  source: γ_t = (30/36)^0.25 = 0.9554; 0.9554 x 50 = 47.77 MPa. 0.8 x 55 = 44 MPa. 44/47.77 = 0.921.
+  inputs:
+    crane: heavy_soft_hook
+    category: Z11
+    stress_range: 55 MPa
+    bolt_diameter: 36 mm
+  expect:
+    no_warnings: true
+    results:
+      equivalent_range:
+        value: 44.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_range:
+        value: 47.7721
+        unit: MPa
+        rel_tol: 1.0e-05
+      underload_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_factor:
+        value: 0.955443
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.92104
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8211-B1
+  title: Plate of exactly 25 mm and a stress range equal to the allowable value
+  kind: boundary
+  source: 't = 25 mm: γ_t = 1.0. Z4 under a hard-hook crane with Δσ = 112 MPa: utilisation 1.0, passes.'
+  inputs:
+    crane: heavy_hard_hook
+    category: Z4
+    stress_range: 112 MPa
+    plate_thickness: 25 mm
+  expect:
+    no_warnings: true
+    results:
+      equivalent_range:
+        value: 112.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_range:
+        value: 112.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      underload_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_factor:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      utilisation:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8211-R1
+  title: Both a plate thickness and a bolt diameter
+  kind: reject
+  inputs:
+    crane: heavy_hard_hook
+    category: Z4
+    stress_range: 80 MPa
+    plate_thickness: 40 mm
+    bolt_diameter: 36 mm
+  expect_error: invalid_value
+- id: G-8211-R2
+  title: Thickness factor asked for a shear category
+  kind: reject
+  inputs:
+    crane: heavy_hard_hook
+    category: J2
+    stress_range: 80 MPa
+    plate_thickness: 40 mm
+  expect_error: out_of_scope
+- id: G-8211-R3
+  title: Zero stress range
+  kind: reject
+  inputs:
+    crane: heavy_hard_hook
+    category: Z4
+    stress_range: 0 MPa
+  expect_error: out_of_scope
+- id: G-8211-R4
+  title: Unknown category
+  kind: reject
+  inputs:
+    crane: heavy_hard_hook
+    category: Z15
+    stress_range: 80 MPa
+  expect_error: invalid_value
