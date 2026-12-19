@@ -3227,3 +3227,34 @@ def test_en_shear_area_rhs_directions_sum_to_area_and_hinge_force_is_one_and_a_h
     splice = _run("G-4406", location="splice", axial_force="900 kN", members="3")
     hinge = _run("G-4406", location="plastic_hinge", axial_force="900 kN", members="3")
     assert hinge["local_force"] == pytest.approx(1.5 * splice["local_force"], rel=1e-5)
+
+
+def test_class4_shift_follows_the_slender_flange_and_stable_length_meets_at_psi_0625():
+    base = dict(
+        shape="welded_i",
+        web_depth="800 mm",
+        web_thickness="8 mm",
+        yield_strength="355 MPa",
+    )
+    down = _run(
+        "G-2206",
+        top_flange_width="400 mm",
+        top_flange_thickness="12 mm",
+        bottom_flange_width="250 mm",
+        bottom_flange_thickness="20 mm",
+        **base,
+    )
+    up = _run(
+        "G-2206",
+        top_flange_width="250 mm",
+        top_flange_thickness="20 mm",
+        bottom_flange_width="400 mm",
+        bottom_flange_thickness="12 mm",
+        **base,
+    )
+    assert down["centroid_shift"] < 0 < up["centroid_shift"]
+    assert down["effective_area"] == pytest.approx(up["effective_area"], rel=1e-9)
+    seg = dict(radius_z="40 mm", yield_strength="235 MPa", depth="300 mm", flange_thickness="12 mm")
+    below = _run("G-4506", moment_ratio="0.624999", **seg)["stable_length"]
+    above = _run("G-4506", moment_ratio="0.625", **seg)["stable_length"]
+    assert below == pytest.approx(above, rel=1e-5)

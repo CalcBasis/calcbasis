@@ -1,0 +1,306 @@
+calculation: mechanical/G-4506
+cases:
+- id: G-4506-V1
+  title: IPE 400, S275 (i_z = 39.5 mm, A = 8446 mm², W_pl,y = 1307 cm³, I_T = 51.08 cm⁴), ψ = 0, segment 1.5 m
+  kind: hand_calculation
+  source: ε = 0.924; L_stable = 60·0.924·39.5 = 2.19 m; L_m = 38·39.5/√[(1307000²/(8446·510800))·(275/235)²/756]
+    = 1.77 m; L_k = (5.4 + 600·275/210000)·29.63·39.5/√(5.4·(275/210000)·29.63² − 1) = 3.17 m; 1.5/1.77 = 0.85.
+  inputs:
+    radius_z: 39.5 mm
+    yield_strength: 275 MPa
+    depth: 400 mm
+    flange_thickness: 13.5 mm
+    moment_ratio: '0'
+    segment_length: 1.5 m
+    area: 8446 mm**2
+    plastic_modulus: 1307000 mm**3
+    torsion_constant: 510800 mm**4
+  expect:
+    no_warnings: true
+    results:
+      epsilon:
+        value: 0.924416
+        unit: '1'
+        rel_tol: 1.0e-05
+      c1_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_ratio:
+        value: 29.6296
+        unit: '1'
+        rel_tol: 1.0e-05
+      stable_length:
+        value: 2.1908665782371055
+        unit: m
+        rel_tol: 1.0e-09
+      lateral_stable_length:
+        value: 1.7723608721963096
+        unit: m
+        rel_tol: 1.0e-09
+      torsional_stable_length:
+        value: 3.172290720019549
+        unit: m
+        rel_tol: 1.0e-09
+      length_ratio:
+        value: 0.846328771714081
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4506-V2
+  title: Same section with N_Ed = 300 kN
+  kind: hand_calculation
+  source: The axial term (1/57.4)·(300000/8446) is added under the root of BB.5, so L_m drops.
+  inputs:
+    radius_z: 39.5 mm
+    yield_strength: 275 MPa
+    depth: 400 mm
+    flange_thickness: 13.5 mm
+    design_force: 300 kN
+    area: 8446 mm**2
+    plastic_modulus: 1307000 mm**3
+    torsion_constant: 510800 mm**4
+  expect:
+    no_warnings: true
+    results:
+      torsional_stable_length:
+        value: 3.17229
+        unit: m
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.924416
+        unit: '1'
+        rel_tol: 1.0e-05
+      c1_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_ratio:
+        value: 29.6296
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_stable_length:
+        value: 1.2985871669697702
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-4506-V3
+  title: k_c = 0.86 (C_1 = 1.352)
+  kind: hand_calculation
+  source: C_1 = 1/0.86² = 1.352 divides the second term by C_1².
+  inputs:
+    radius_z: 39.5 mm
+    yield_strength: 275 MPa
+    depth: 400 mm
+    flange_thickness: 13.5 mm
+    kc: '0.86'
+    area: 8446 mm**2
+    plastic_modulus: 1307000 mm**3
+    torsion_constant: 510800 mm**4
+  expect:
+    no_warnings: true
+    results:
+      torsional_stable_length:
+        value: 3.17229
+        unit: m
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.924416
+        unit: '1'
+        rel_tol: 1.0e-05
+      c1_used:
+        value: 1.35208
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_ratio:
+        value: 29.6296
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_stable_length:
+        value: 2.3963775989674283
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-4506-V4
+  title: 'BB.7: C_m = 1.5, M_pl,y,Rk = 359 kN·m, M_N,y,Rk = 340 kN·m, a = 300 mm, N_Ed = 200 kN'
+  kind: hand_calculation
+  source: L_s = √1.5·3.172·359/(340 + 0.3·200) = 3.487 m.
+  inputs:
+    radius_z: 39.5 mm
+    yield_strength: 275 MPa
+    depth: 400 mm
+    flange_thickness: 13.5 mm
+    design_force: 200 kN
+    cm: '1.5'
+    plastic_moment: 359 kN*m
+    reduced_moment: 340 kN*m
+    restraint_offset: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      torsional_stable_length:
+        value: 3.17229
+        unit: m
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.924416
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_ratio:
+        value: 29.6296
+        unit: '1'
+        rel_tol: 1.0e-05
+      gradient_stable_length:
+        value: 3.4870089939415987
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-4506-V5
+  title: 'BB.8: C_n = 1.2'
+  kind: hand_calculation
+  source: L_s = √1.2·L_k.
+  inputs:
+    radius_z: 39.5 mm
+    yield_strength: 275 MPa
+    depth: 400 mm
+    flange_thickness: 13.5 mm
+    cn: '1.2'
+  expect:
+    no_warnings: true
+    results:
+      torsional_stable_length:
+        value: 3.17229
+        unit: m
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.924416
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_ratio:
+        value: 29.6296
+        unit: '1'
+        rel_tol: 1.0e-05
+      gradient_stable_length:
+        value: 3.4750703726380245
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-4506-V6
+  title: ψ = 0.8, segment 2.5 m
+  kind: hand_calculation
+  source: '0.625 ≤ ψ: L_stable = 35·0.924·39.5 = 1.278 m < 2.5 m.'
+  inputs:
+    radius_z: 39.5 mm
+    yield_strength: 275 MPa
+    depth: 400 mm
+    flange_thickness: 13.5 mm
+    moment_ratio: '0.8'
+    segment_length: 2.5 m
+  expect:
+    warnings:
+    - segment_too_long
+    results:
+      torsional_stable_length:
+        value: 3.17229
+        unit: m
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.924416
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_ratio:
+        value: 29.6296
+        unit: '1'
+        rel_tol: 1.0e-05
+      stable_length:
+        value: 1.278005503971645
+        unit: m
+        rel_tol: 1.0e-09
+      length_ratio:
+        value: 1.9561731089817493
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4506-B1
+  title: 'ψ = 0.625: both branches give 35εi_z'
+  kind: boundary
+  source: 60 − 40·0.625 = 35.
+  inputs:
+    radius_z: 39.5 mm
+    yield_strength: 275 MPa
+    depth: 400 mm
+    flange_thickness: 13.5 mm
+    moment_ratio: '0.625'
+  expect:
+    no_warnings: true
+    results:
+      torsional_stable_length:
+        value: 3.17229
+        unit: m
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.924416
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_ratio:
+        value: 29.6296
+        unit: '1'
+        rel_tol: 1.0e-05
+      stable_length:
+        value: 1.278005503971645
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-4506-B2
+  title: Deep slender flange h/t_f = 600/10 = 60 > 40ε with ψ = 0
+  kind: boundary
+  source: (6.68) value returned with a warning that it does not apply.
+  inputs:
+    radius_z: 39.5 mm
+    yield_strength: 275 MPa
+    depth: 600 mm
+    flange_thickness: 10 mm
+    moment_ratio: '0'
+  expect:
+    warnings:
+    - depth_ratio_exceeded
+    results:
+      torsional_stable_length:
+        value: 2.96439
+        unit: m
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.924416
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_ratio:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stable_length:
+        value: 2.1908665782371055
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-4506-R1
+  title: Area without W_pl,y and I_T
+  kind: reject
+  inputs:
+    radius_z: 39.5 mm
+    yield_strength: 275 MPa
+    depth: 400 mm
+    flange_thickness: 13.5 mm
+    area: 8446 mm**2
+  expect_error: missing_input
+- id: G-4506-R2
+  title: C_m without the plastic moments
+  kind: reject
+  inputs:
+    radius_z: 39.5 mm
+    yield_strength: 275 MPa
+    depth: 400 mm
+    flange_thickness: 13.5 mm
+    cm: '1.5'
+  expect_error: missing_input
+- id: G-4506-R3
+  title: ψ below −1
+  kind: reject
+  inputs:
+    radius_z: 39.5 mm
+    yield_strength: 275 MPa
+    depth: 400 mm
+    flange_thickness: 13.5 mm
+    moment_ratio: '-1.5'
+  expect_error: out_of_scope
