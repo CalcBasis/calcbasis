@@ -27036,7 +27036,7 @@
       "group": "vessel-supports",
       "slug": "v-6307-en-vortex-shedding-amplitude",
       "guidance": "Use this when the critical wind speed of a tall vertical vessel, column or stack falls within the wind speeds of the site and you need the size of the vibration: it gives the largest cross-wind displacement at the tip to Eurocode 1 annex E (approach 1), the Scruton number and the inertia force per unit length for the cross-wind bending moment. Get the natural frequency from the period calculation first. It is part of the hosted service.",
-      "updated": "2026-12-18T22:02:38+00:00",
+      "updated": "2026-12-18T22:05:35+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -27140,6 +27140,684 @@
               "correlation_length": {
                 "value": 12.0,
                 "unit": "m",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/V-6405",
+      "name": "Liquid sloshing in a ground-supported tank or vessel under earthquake (Housner model)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Impulsive and convective (sloshing) masses of the liquid in a cylindrical or rectangular tank on the ground, their heights, the sloshing period, the two horizontal forces, base shear, overturning moments with and without the pressure on the bottom, and the wave height, by Housner's model.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "tank_shape",
+          "description": "cylindrical: upright circular tank; rectangular: tank with vertical walls, shaken along its length.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cylindrical",
+            "rectangular"
+          ]
+        },
+        {
+          "name": "half_width",
+          "description": "Inside radius of a cylindrical tank, or half the inside length of a rectangular tank in the direction of the motion.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R, ℓ",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "R,\\ \\ell"
+        },
+        {
+          "name": "fluid_depth",
+          "description": "Depth of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "fluid_mass",
+          "description": "Total mass of the liquid.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "ground_acceleration",
+          "description": "Peak horizontal acceleration of the ground, which the rigid tank follows.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "u̇_0",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "\\dot{u}_0"
+        },
+        {
+          "name": "spectral_velocity",
+          "description": "Spectral velocity of the design earthquake at the sloshing period and the damping of the liquid; run once to get the period, then read it from the spectrum. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "tank_mass",
+          "description": "Mass of the tank or vessel that moves with the ground; leave out for the fluid alone.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_t",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kg"
+          },
+          "symbol_latex": "m_{t}"
+        },
+        {
+          "name": "tank_centroid_height",
+          "description": "Height of the centre of gravity of that mass above the bottom of the liquid.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_t",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{t}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "base_shear",
+          "description": "Impulsive plus convective horizontal force.",
+          "unit": "N",
+          "symbol": "P_0 + P_1",
+          "symbol_latex": "P_0 + P_1"
+        },
+        {
+          "name": "overturning_moment_wall",
+          "description": "Moment on the section of the wall just above the bottom (pressure on the bottom excluded).",
+          "unit": "N*m",
+          "symbol": "M_EBP",
+          "symbol_latex": "M_{\\mathrm{EBP}}"
+        },
+        {
+          "name": "overturning_moment_foundation",
+          "description": "Moment on the foundation (pressure on the bottom included).",
+          "unit": "N*m",
+          "symbol": "M_IBP",
+          "symbol_latex": "M_{\\mathrm{IBP}}"
+        },
+        {
+          "name": "wave_height",
+          "description": "Largest rise of the liquid surface at the wall.",
+          "unit": "m",
+          "symbol": "d_max",
+          "symbol_latex": "d_{\\max}"
+        },
+        {
+          "name": "sloshing_period",
+          "description": "Period of the first sloshing mode.",
+          "unit": "s",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "impulsive_mass",
+          "description": "Liquid mass that moves with the tank.",
+          "unit": "kg",
+          "symbol": "m_0",
+          "symbol_latex": "m_{0}"
+        },
+        {
+          "name": "impulsive_height_wall",
+          "description": "Height of the impulsive mass, bottom pressure excluded.",
+          "unit": "m",
+          "symbol": "h_0,EBP",
+          "symbol_latex": "h_{0,\\mathrm{EBP}}"
+        },
+        {
+          "name": "impulsive_height_foundation",
+          "description": "Height of the impulsive mass, bottom pressure included.",
+          "unit": "m",
+          "symbol": "h_0,IBP",
+          "symbol_latex": "h_{0,\\mathrm{IBP}}"
+        },
+        {
+          "name": "impulsive_force",
+          "description": "Force of the impulsive mass and the tank.",
+          "unit": "N",
+          "symbol": "P_0",
+          "symbol_latex": "P_{0}"
+        },
+        {
+          "name": "impulsive_moment_wall",
+          "description": "Impulsive moment, bottom pressure excluded.",
+          "unit": "N*m",
+          "symbol": "M_0,EBP",
+          "symbol_latex": "M_{0,\\mathrm{EBP}}"
+        },
+        {
+          "name": "impulsive_moment_foundation",
+          "description": "Impulsive moment, bottom pressure included.",
+          "unit": "N*m",
+          "symbol": "M_0,IBP",
+          "symbol_latex": "M_{0,\\mathrm{IBP}}"
+        },
+        {
+          "name": "convective_mass",
+          "description": "Liquid mass that sloshes in the first mode.",
+          "unit": "kg",
+          "symbol": "m_1",
+          "symbol_latex": "m_{1}"
+        },
+        {
+          "name": "convective_height_wall",
+          "description": "Height of the sloshing mass, bottom pressure excluded.",
+          "unit": "m",
+          "symbol": "h_1,EBP",
+          "symbol_latex": "h_{1,\\mathrm{EBP}}"
+        },
+        {
+          "name": "convective_height_foundation",
+          "description": "Height of the sloshing mass, bottom pressure included.",
+          "unit": "m",
+          "symbol": "h_1,IBP",
+          "symbol_latex": "h_{1,\\mathrm{IBP}}"
+        },
+        {
+          "name": "convective_force",
+          "description": "Largest force of the sloshing mass.",
+          "unit": "N",
+          "symbol": "P_1",
+          "symbol_latex": "P_{1}"
+        },
+        {
+          "name": "convective_moment_wall",
+          "description": "Convective moment, bottom pressure excluded.",
+          "unit": "N*m",
+          "symbol": "M_1,EBP",
+          "symbol_latex": "M_{1,\\mathrm{EBP}}"
+        },
+        {
+          "name": "convective_moment_foundation",
+          "description": "Convective moment, bottom pressure included.",
+          "unit": "N*m",
+          "symbol": "M_1,IBP",
+          "symbol_latex": "M_{1,\\mathrm{IBP}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "sloshing_frequency",
+          "description": "Circular frequency of the first sloshing mode.",
+          "unit": "rad/s",
+          "symbol": "ω",
+          "symbol_latex": "\\omega"
+        },
+        {
+          "name": "sloshing_amplitude",
+          "description": "Displacement amplitude of the sloshing mass.",
+          "unit": "m",
+          "symbol": "A_1",
+          "symbol_latex": "A_{1}"
+        },
+        {
+          "name": "surface_angle",
+          "description": "Angular amplitude of the free surface.",
+          "unit": "rad",
+          "symbol": "θ_h",
+          "symbol_latex": "\\theta_{h}"
+        },
+        {
+          "name": "upper_impulsive_ratio",
+          "description": "Impulsive share of the fluid that the expression is applied to (all of it, or the upper 1.5 R).",
+          "unit": "1",
+          "symbol": "m_0/m",
+          "symbol_latex": "m_0/m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "m_0/m = tanh(√3·R/h)/(√3·R/h);   h_0,EBP = 3h/8;   h_0,IBP = (h/8)·[4/(m_0/m) − 1]",
+          "latex": "\\frac{m_0}{m} = \\frac{\\tanh\\left(\\sqrt{3}\\, R/h\\right)}{\\sqrt{3}\\, R/h}; \\quad h_{0,EBP} = \\frac{3h}{8}; \\quad h_{0,IBP} = \\frac{h}{8}\\left[\\frac{4}{m_0/m} - 1\\right]"
+        },
+        {
+          "text": "cylindrical: m_1/m = 0.318·(R/h)·tanh(1.84·h/R);   ω² = (1.84·g/R)·tanh(1.84·h/R);   θ_h = 1.534·(A_1/R)·tanh(1.84·h/R)",
+          "latex": "\\text{cylindrical: } \\frac{m_1}{m} = 0.318\\, \\frac{R}{h} \\tanh\\frac{1.84 h}{R}; \\quad \\omega^2 = \\frac{1.84 g}{R} \\tanh\\frac{1.84 h}{R}; \\quad \\theta_h = 1.534\\, \\frac{A_1}{R} \\tanh\\frac{1.84 h}{R}"
+        },
+        {
+          "text": "cylindrical: P_1 = 1.2·m_1·g·θ_h;   d_max = 0.408·R·coth(1.84·h/R)/[g/(ω²·θ_h·R) − 1]",
+          "latex": "\\text{cylindrical: } P_1 = 1.2\\, m_1 g\\, \\theta_h; \\quad d_{max} = \\frac{0.408 R \\coth\\left(1.84 h/R\\right)}{\\dfrac{g}{\\omega^2 \\theta_h R} - 1}"
+        },
+        {
+          "text": "rectangular: m_1/m = 0.527·(ℓ/h)·tanh(1.58·h/ℓ);   ω² = (1.58·g/ℓ)·tanh(1.58·h/ℓ);   θ_h = 1.58·(A_1/ℓ)·tanh(1.58·h/ℓ)",
+          "latex": "\\text{rectangular: } \\frac{m_1}{m} = 0.527\\, \\frac{\\ell}{h} \\tanh\\frac{1.58 h}{\\ell}; \\quad \\omega^2 = \\frac{1.58 g}{\\ell} \\tanh\\frac{1.58 h}{\\ell}; \\quad \\theta_h = 1.58\\, \\frac{A_1}{\\ell} \\tanh\\frac{1.58 h}{\\ell}"
+        },
+        {
+          "text": "rectangular: P_1 = m_1·g·θ_h;   d_max = 0.527·ℓ·coth(1.58·h/ℓ)/[g/(ω²·θ_h·ℓ) − 1]",
+          "latex": "\\text{rectangular: } P_1 = m_1 g\\, \\theta_h; \\quad d_{max} = \\frac{0.527\\, \\ell \\coth\\left(1.58 h/\\ell\\right)}{\\dfrac{g}{\\omega^2 \\theta_h \\ell} - 1}"
+        },
+        {
+          "text": "h_1/h = 1 − (cosh x − c)/(x·sinh x),   x = 1.84·h/R or 1.58·h/ℓ;   c = 1 (EBP);   c = 2.01 cylindrical, 2 rectangular (IBP)",
+          "latex": "\\frac{h_1}{h} = 1 - \\frac{\\cosh x - c}{x \\sinh x},\\ x = \\frac{1.84 h}{R} \\text{ or } \\frac{1.58 h}{\\ell}; \\quad c = 1 \\text{ (EBP)}; \\quad c = 2.01 \\text{ or } 2 \\text{ (IBP)}"
+        },
+        {
+          "text": "A_1 = S/ω;   T = 2π/ω;   P_0 = u̇_0·(m_0 + m_t);   M_0 = u̇_0·(m_0·h_0 + m_t·h_t);   M_1 = P_1·h_1",
+          "latex": "A_1 = \\frac{S}{\\omega}; \\quad T = \\frac{2\\pi}{\\omega}; \\quad P_0 = \\dot{u}_0 \\left(m_0 + m_t\\right); \\quad M_0 = \\dot{u}_0 \\left(m_0 h_0 + m_t h_t\\right); \\quad M_1 = P_1 h_1"
+        },
+        {
+          "text": "h > 1.5·R: m_0, h_0 from the upper 1.5·R of fluid (heights raised by h − 1.5·R), plus the fluid below as a rigid mass at (h − 1.5·R)/2",
+          "latex": "h > 1.5R: \\quad m_0,\\ h_0 \\text{ from the upper } 1.5R \\text{ of fluid, plus the fluid below as a rigid mass at } \\frac{h - 1.5R}{2}"
+        }
+      ],
+      "assumptions": [
+        "A rigid tank with vertical walls and a flat bottom resting on the ground, an incompressible liquid with a free surface, small sloshing displacements, first sloshing mode only.",
+        "The impulsive and the convective maxima are added directly, as in the worked examples of the report; they do not occur at the same instant, so the sum is on the high side.",
+        "g = 9.80665 m/s²."
+      ],
+      "limitations": [
+        "Tanks on the ground only: an elevated tank or a vessel on a flexible support (skirt, legs, tower) needs the two-mass model of the support, which is not included.",
+        "Flexibility of the tank wall is ignored; for thin steel tanks later methods give a larger impulsive response.",
+        "Horizontal cylinders, spheres, baffles and floating roofs are not covered.",
+        "The spectral velocity and the peak ground acceleration are inputs; no design code is applied."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Nuclear Reactors and Earthquakes, TID-7024, chapter 6: Dynamic pressure on fluid containers (sections 6.2 to 6.5, equations 6.1 to 6.22, examples 1 and 2)",
+          "license_status": "method_cited",
+          "publisher": "U.S. Atomic Energy Commission, Division of Reactor Development, 1963 (prepared by Lockheed Aircraft Corporation and Holmes & Narver, Inc.; the chapter is G. W. Housner's method)",
+          "note": "Read from a scan of the report held by a public university library: the table of equations for ground-supported rectangular and cylindrical tanks with a depth of at most 1.5 times the radius or half-length (impulsive and convective weights and their heights with and without the pressure on the bottom, the sloshing frequency, the angle of the free surface, the two forces and the wave height), the procedure for slender tanks (the impulsive quantities from the upper 1.5 radii of fluid, the fluid below moving with the tank) and both worked examples, which the verification cases reproduce. The report takes the amplitude of the sloshing mass as the spectral velocity over the circular frequency; the spectral velocity is an input here. Not included: elevated tanks, flexible tank walls, damping of the sloshing and the pressure distributions on wall and bottom. API 650 annex E, named in some lists next to this model, was not read and is not used."
+        }
+      ],
+      "related": [
+        "mechanical/V-6403",
+        "mechanical/V-6401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 6,
+          "published": 2,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "Housner sloshing",
+        "liquid sloshing",
+        "impulsive mass",
+        "convective mass",
+        "sloshing period",
+        "sloshing wave height",
+        "hydrodynamic pressure tank earthquake",
+        "TID-7024",
+        "液体晃动",
+        "储液晃动",
+        "脉冲质量",
+        "对流质量",
+        "晃动周期",
+        "晃动波高",
+        "豪斯纳模型"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6405-housner-liquid-sloshing",
+      "guidance": "Use this for the earthquake response of the liquid in an upright tank or vessel standing on the ground: it splits the liquid into the part that moves with the tank and the part that sloshes, and gives the sloshing period, the two horizontal forces, the overturning moments on the wall and on the foundation, and the wave height for the freeboard, by Housner's model. Run it once for the period, read the spectral velocity from your design spectrum, then run it again. It is part of the hosted service.",
+      "updated": "2026-12-19T01:42:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "a3f31725223fdd27",
+      "featured_case": "V-6405-V1",
+      "featured_cases": [
+        {
+          "id": "V-6405-V1",
+          "title": "Report example 1, squat water tank 26 ft in diameter and 15 ft deep",
+          "kind": "published",
+          "source": "TID-7024 chapter 6, example 1, read from the report: 496 kips of water, 21-kip tank, ground acceleration 10.6 ft/s² (0.33 g), spectral velocity 2.6 ft/s. The report puts the tank weight at the height of the impulsive mass for the moment on the wall, so 5.63 ft is entered. Printed values are slide-rule figures; tolerance 1.5 %.",
+          "inputs": {
+            "tank_shape": "cylindrical",
+            "half_width": {
+              "value": 13.0,
+              "unit": "ft"
+            },
+            "fluid_depth": {
+              "value": 15.0,
+              "unit": "ft"
+            },
+            "fluid_mass": {
+              "value": 496000.0,
+              "unit": "lb"
+            },
+            "ground_acceleration": {
+              "value": 10.6,
+              "unit": "ft/s**2"
+            },
+            "spectral_velocity": {
+              "value": 2.6,
+              "unit": "ft/s"
+            },
+            "tank_mass": {
+              "value": 21000.0,
+              "unit": "lb"
+            },
+            "tank_centroid_height": {
+              "value": 5.63,
+              "unit": "ft"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "impulsive_mass": {
+                "value": 298500.0,
+                "unit": "lb",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              },
+              "impulsive_height_wall": {
+                "value": 5.63,
+                "unit": "ft",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              },
+              "impulsive_height_foundation": {
+                "value": 10.6,
+                "unit": "ft",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              },
+              "impulsive_force": {
+                "value": 105.4,
+                "unit": "kip",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              },
+              "impulsive_moment_wall": {
+                "value": 594.0,
+                "unit": "kip*ft",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              },
+              "convective_mass": {
+                "value": 133000.0,
+                "unit": "lb",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              },
+              "convective_height_wall": {
+                "value": 9.45,
+                "unit": "ft",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              },
+              "convective_height_foundation": {
+                "value": 11.2,
+                "unit": "ft",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              },
+              "sloshing_period": {
+                "value": 2.98,
+                "unit": "s",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              },
+              "sloshing_frequency": {
+                "value": 2.11,
+                "unit": "rad/s",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              },
+              "sloshing_amplitude": {
+                "value": 1.23,
+                "unit": "ft",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              },
+              "surface_angle": {
+                "value": 0.141,
+                "unit": "rad",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              },
+              "convective_force": {
+                "value": 22.5,
+                "unit": "kip",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              },
+              "convective_moment_wall": {
+                "value": 212.0,
+                "unit": "kip*ft",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              },
+              "convective_moment_foundation": {
+                "value": 252.0,
+                "unit": "kip*ft",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              },
+              "wave_height": {
+                "value": 1.84,
+                "unit": "ft",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              },
+              "base_shear": {
+                "value": 127.9,
+                "unit": "kip",
+                "rel_tol": 0.015,
+                "abs_tol": 1e-12
+              }
+            }
+          }
+        },
+        {
+          "id": "V-6405-V3",
+          "title": "Cylindrical tank 10 m in diameter, 6 m of water, fluid alone",
+          "kind": "hand_calculation",
+          "source": "x = 2.2080; m_0/m = 0.6196, m_0 = 291999.2 kg at 2.2500 m (EBP) and 4.0915 m (IBP); m_1 = 121896.7 kg at 3.8208 and 4.4316 m; omega = 1.8769 rad/s, T = 3.3477 s, A_1 = 0.3197 m, theta_h = 0.09574; P_0 = 729997.9 N, P_1 = 137331.0 N; g/(omega^2 theta_h R) = 5.816, d_max = 0.4340 m.",
+          "inputs": {
+            "tank_shape": "cylindrical",
+            "half_width": {
+              "value": 5.0,
+              "unit": "m"
+            },
+            "fluid_depth": {
+              "value": 6.0,
+              "unit": "m"
+            },
+            "fluid_mass": {
+              "value": 471239.0,
+              "unit": "kg"
+            },
+            "ground_acceleration": {
+              "value": 2.5,
+              "unit": "m/s**2"
+            },
+            "spectral_velocity": {
+              "value": 0.6,
+              "unit": "m/s"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "base_shear": {
+                "value": 867328.895,
+                "unit": "N",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "overturning_moment_wall": {
+                "value": 2167214.9,
+                "unit": "N*m",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "overturning_moment_foundation": {
+                "value": 3595388.06,
+                "unit": "N*m",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "wave_height": {
+                "value": 0.433975473,
+                "unit": "m",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "sloshing_period": {
+                "value": 3.3476745,
+                "unit": "s",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "impulsive_mass": {
+                "value": 291999.16,
+                "unit": "kg",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "impulsive_height_wall": {
+                "value": 2.25,
+                "unit": "m",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "impulsive_height_foundation": {
+                "value": 4.09151051,
+                "unit": "m",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "impulsive_force": {
+                "value": 729997.899,
+                "unit": "N",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "impulsive_moment_wall": {
+                "value": 1642495.27,
+                "unit": "N*m",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "impulsive_moment_foundation": {
+                "value": 2986794.08,
+                "unit": "N*m",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "convective_mass": {
+                "value": 121896.684,
+                "unit": "kg",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "convective_height_wall": {
+                "value": 3.82083904,
+                "unit": "m",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "convective_height_foundation": {
+                "value": 4.43158505,
+                "unit": "m",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "convective_force": {
+                "value": 137330.996,
+                "unit": "N",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "convective_moment_wall": {
+                "value": 524719.63,
+                "unit": "N*m",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "convective_moment_foundation": {
+                "value": 608593.988,
+                "unit": "N*m",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "sloshing_frequency": {
+                "value": 1.87688059,
+                "unit": "rad/s",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "sloshing_amplitude": {
+                "value": 0.319679367,
+                "unit": "m",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "surface_angle": {
+                "value": 0.0957358847,
+                "unit": "rad",
+                "rel_tol": 1e-07,
+                "abs_tol": 1e-12
+              },
+              "upper_impulsive_ratio": {
+                "value": 0.619641328,
+                "unit": "1",
                 "rel_tol": 1e-07,
                 "abs_tol": 1e-12
               }

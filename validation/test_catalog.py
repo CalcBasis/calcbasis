@@ -458,6 +458,7 @@ def test_published_slugs_never_change():
         "mechanical/V-2112": "v-2112-gb-flanged-cap-head",
         "mechanical/V-1208-fracture": "v-1208-fracture-gb-minimum-allowable-temperature",
         "mechanical/V-6307": "v-6307-en-vortex-shedding-amplitude",
+        "mechanical/V-6405": "v-6405-housner-liquid-sloshing",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",
         "mechanical/G-1201": "g-1201-welded-i-section-properties",
