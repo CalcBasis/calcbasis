@@ -1,0 +1,371 @@
+calculation: mechanical/G-7606
+cases:
+- id: G-7606-V1
+  title: Filled HSS 254 × 254 × 8.83 (A_s = 8659 mm², F_y = 345 MPa, P_no = 4649.23 kN); 2000 kN applied to the
+    steel; direct bond with p_b = 945 mm, L_in = 500 mm, LRFD
+  kind: hand_calculation
+  source: V'r = 2000·(1 − 345·8659/4 649 230) = 714.9 kN. F_in = 2100·8.83/254² = 0.287 MPa; φR_n = 0.50·945·500·0.287
+    = 67.9 kN, far short.
+  inputs:
+    member_type: filled_compact
+    load_applied_to: steel
+    required_force: 2000 kN
+    steel_area: 8659 mm**2
+    yield_strength: 345 MPa
+    squash_load: 4649.23 kN
+    design_basis: LRFD
+    shape: rectangular
+    bond_perimeter: 945 mm
+    introduction_length: 500 mm
+    wall_thickness: 8.83 mm
+    outside_dimension: 254 mm
+    minimum_dimension: 254 mm
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      available_strength:
+        value: 67.9023
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 10.5284
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_share:
+        value: 0.642548
+        unit: '1'
+        rel_tol: 1.0e-05
+      bond_stress:
+        value: 0.287417
+        unit: MPa
+        rel_tol: 1.0e-05
+      transfer_force:
+        value: 714.9033280779827
+        unit: kN
+        rel_tol: 1.0e-09
+      bond_strength:
+        value: 67.90228392956786
+        unit: kN
+        rel_tol: 1.0e-09
+      mechanism:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7606-V2
+  title: Encased W250×73 (A_s = 9290 mm², P_no = 11 927.17 kN); 6000 kN applied to the concrete; bearing A_1 = 40
+    000 mm² with f'c = 35 MPa, and anchors ΣQ_cv = 1700 kN, LRFD
+  kind: hand_calculation
+  source: V'r = 6000·345·9290/11 927 170 = 1612.3 kN. Bearing φR_n = 0.65·1.7·35·40 000 = 1547 kN; the anchors (1700
+    kN) are the strongest single mechanism.
+  inputs:
+    member_type: encased
+    load_applied_to: concrete
+    required_force: 6000 kN
+    steel_area: 9290 mm**2
+    yield_strength: 345 MPa
+    squash_load: 11927.17 kN
+    design_basis: LRFD
+    bearing_area: 40000 mm**2
+    concrete_strength: 35 MPa
+    anchor_strength: 1700 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 1700.0
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_share:
+        value: 0.268718
+        unit: '1'
+        rel_tol: 1.0e-05
+      anchor_strength_used:
+        value: 1700.0
+        unit: kN
+        rel_tol: 1.0e-05
+      transfer_force:
+        value: 1612.3103804171485
+        unit: kN
+        rel_tol: 1.0e-09
+      bearing_strength:
+        value: 1547.0
+        unit: kN
+        rel_tol: 1.0e-09
+      mechanism:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-12
+      utilization:
+        value: 0.9484178708336167
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7606-V3
+  title: Slender filled box 300 × 300 × 4 (A_s = 4736 mm², F_cr = 180 MPa, P_no = P_p = 4170.52 kN); 1500 kN on
+    the concrete; bearing A_1 = 20 000 mm², f'c = 35; bond p_b = 1168 mm, L_in = 600 mm; ASD
+  kind: hand_calculation
+  source: V'r = 1500·180·4736/4 170 520 = 306.6 kN. Bearing R_n/Ω = 1.7·35·20 000/2.31 = 515.2 kN; bond F_in = 2100·4/300²
+    = 0.093 MPa gives 21.8 kN. Bearing governs.
+  inputs:
+    member_type: filled_slender
+    load_applied_to: concrete
+    required_force: 1500 kN
+    steel_area: 4736 mm**2
+    yield_strength: 345 MPa
+    squash_load: 4170.52 kN
+    design_basis: ASD
+    wall_critical_stress: 180 MPa
+    bearing_area: 20000 mm**2
+    concrete_strength: 35 MPa
+    shape: rectangular
+    bond_perimeter: 1168 mm
+    introduction_length: 600 mm
+    wall_thickness: 4 mm
+    outside_dimension: 300 mm
+    minimum_dimension: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 515.152
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.595183
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_share:
+        value: 0.204406
+        unit: '1'
+        rel_tol: 1.0e-05
+      bond_stress:
+        value: 0.0933333
+        unit: MPa
+        rel_tol: 1.0e-05
+      transfer_force:
+        value: 306.60924776766444
+        unit: kN
+        rel_tol: 1.0e-09
+      bearing_strength:
+        value: 515.1515151515151
+        unit: kN
+        rel_tol: 1.0e-09
+      bond_strength:
+        value: 21.802666666666667
+        unit: kN
+        rel_tol: 1.0e-09
+      mechanism:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7606-V4
+  title: Encased member with bond inputs and anchors 2300 kN
+  kind: hand_calculation
+  source: Direct bond is not allowed for encased members; it is ignored and the anchors are used.
+  inputs:
+    member_type: encased
+    load_applied_to: steel
+    required_force: 3000 kN
+    steel_area: 9290 mm**2
+    yield_strength: 345 MPa
+    squash_load: 11927.17 kN
+    design_basis: LRFD
+    anchor_strength: 2300 kN
+    shape: rectangular
+    bond_perimeter: 945 mm
+    introduction_length: 500 mm
+    wall_thickness: 8.83 mm
+    outside_dimension: 254 mm
+    minimum_dimension: 254 mm
+  expect:
+    warnings:
+    - bond_ignored
+    results:
+      available_strength:
+        value: 2300.0
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.953846
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_share:
+        value: 0.268718
+        unit: '1'
+        rel_tol: 1.0e-05
+      anchor_strength_used:
+        value: 2300.0
+        unit: kN
+        rel_tol: 1.0e-05
+      transfer_force:
+        value: 2193.8448097914256
+        unit: kN
+        rel_tol: 1.0e-09
+      mechanism:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7606-B1
+  title: 'Round tube D = 168, t = 8 mm: 5300·8/168² = 1.50 MPa, above the cap'
+  kind: boundary
+  source: F_in is capped at 1.4 MPa. With p_b = 495 mm and L_in = 400 mm, φR_n = 0.50·495·400·1.4 = 138.6 kN. L_in
+    = 400 mm is more than 2·D = 336 mm.
+  inputs:
+    member_type: filled_compact
+    load_applied_to: steel
+    required_force: 300 kN
+    steel_area: 3970 mm**2
+    yield_strength: 345 MPa
+    squash_load: 2200 kN
+    design_basis: LRFD
+    shape: round
+    bond_perimeter: 495 mm
+    introduction_length: 400 mm
+    wall_thickness: 8 mm
+    outside_dimension: 168 mm
+  expect:
+    warnings:
+    - introduction_length_long
+    results:
+      transfer_force:
+        value: 113.23
+        unit: kN
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 138.6
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.816952
+        unit: '1'
+        rel_tol: 1.0e-05
+      mechanism:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_share:
+        value: 0.622568
+        unit: '1'
+        rel_tol: 1.0e-05
+      bond_stress:
+        value: 1.4
+        unit: MPa
+        rel_tol: 1.0e-12
+      bond_strength:
+        value: 138.6
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7606-B2
+  title: Same tube, 150 kN on the steel, L_in exactly 2·B = 508 mm
+  kind: boundary
+  source: At 2·B the I6.4 limit is met; no warning on the length.
+  inputs:
+    member_type: filled_compact
+    load_applied_to: steel
+    required_force: 150 kN
+    steel_area: 8659 mm**2
+    yield_strength: 345 MPa
+    squash_load: 4649.23 kN
+    design_basis: LRFD
+    shape: rectangular
+    bond_perimeter: 945 mm
+    introduction_length: 508 mm
+    wall_thickness: 8.83 mm
+    outside_dimension: 254 mm
+    minimum_dimension: 254 mm
+  expect:
+    no_warnings: true
+    results:
+      transfer_force:
+        value: 53.6177
+        unit: kN
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 68.9887
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.777196
+        unit: '1'
+        rel_tol: 1.0e-05
+      mechanism:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_share:
+        value: 0.642548
+        unit: '1'
+        rel_tol: 1.0e-05
+      bond_stress:
+        value: 0.287417
+        unit: MPa
+        rel_tol: 1.0e-05
+      bond_strength:
+        value: 68.98872047244093
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7606-R1
+  title: Slender filled member with the force on the steel
+  kind: reject
+  inputs:
+    member_type: filled_slender
+    load_applied_to: steel
+    required_force: 1000 kN
+    steel_area: 4736 mm**2
+    yield_strength: 345 MPa
+    squash_load: 4170.52 kN
+    design_basis: LRFD
+    anchor_strength: 500 kN
+  expect_error: out_of_scope
+- id: G-7606-R2
+  title: No transfer mechanism given
+  kind: reject
+  inputs:
+    member_type: encased
+    load_applied_to: steel
+    required_force: 1000 kN
+    steel_area: 9290 mm**2
+    yield_strength: 345 MPa
+    squash_load: 11927.17 kN
+    design_basis: LRFD
+  expect_error: missing_input
+- id: G-7606-R3
+  title: Slender filled, force on the concrete, no F_cr
+  kind: reject
+  inputs:
+    member_type: filled_slender
+    load_applied_to: concrete
+    required_force: 1000 kN
+    steel_area: 4736 mm**2
+    yield_strength: 345 MPa
+    squash_load: 4170.52 kN
+    design_basis: LRFD
+    anchor_strength: 500 kN
+  expect_error: missing_input
+- id: G-7606-R4
+  title: P_no smaller than F_y·A_s
+  kind: reject
+  inputs:
+    member_type: encased
+    load_applied_to: steel
+    required_force: 1000 kN
+    steel_area: 9290 mm**2
+    yield_strength: 345 MPa
+    squash_load: 3000 kN
+    design_basis: LRFD
+    anchor_strength: 500 kN
+  expect_error: invalid_value
+- id: G-7606-R5
+  title: Only part of the bond inputs
+  kind: reject
+  inputs:
+    member_type: filled_compact
+    load_applied_to: steel
+    required_force: 1000 kN
+    steel_area: 8659 mm**2
+    yield_strength: 345 MPa
+    squash_load: 4649.23 kN
+    design_basis: LRFD
+    shape: rectangular
+    bond_perimeter: 945 mm
+  expect_error: missing_input

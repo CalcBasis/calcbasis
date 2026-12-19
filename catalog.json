@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 760,
+    "available": 762,
     "hosted": 82,
     "planned": 0
   },
@@ -71909,6 +71909,380 @@
       "featured_case": "G-7504-V1"
     },
     {
+      "id": "mechanical/G-7505",
+      "name": "Headed stud anchor shear strength in a composite beam (AISC 360 I8.2a)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Nominal shear strength Q_n of one steel headed stud anchor in a solid slab or a slab on formed steel deck, by AISC 360 section I8.2a: the concrete limit 0.5·A_sa·√(f'c·E_c) and the stud limit R_g·R_p·A_sa·F_u, with R_g and R_p chosen from the deck orientation, studs per rib and stud position. Also checks the I8.1 diameter limits, the 4·d_sa length and the I3.2c.1 deck limits.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "stud_diameter",
+          "description": "Shank diameter of the stud. I8.1: at most 19 mm, or 22 and 25 mm in solid slabs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_sa",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{\\mathrm{sa}}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Specified minimum tensile strength of the stud. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{u}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Specified compressive strength of the concrete. I1.3(a): 21 to 69 MPa (normal weight), 21 to 41 MPa (lightweight).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f'_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 21.0,
+            "hard_min_exclusive": false,
+            "hard_max": 69.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{f'}_{c}"
+        },
+        {
+          "name": "concrete_type",
+          "description": "normal: normal weight concrete. lightweight: lightweight concrete (f'c ≤ 41 MPa).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "normal",
+            "lightweight"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "normal weight concrete is the usual case; choose lightweight when it applies"
+          }
+        },
+        {
+          "name": "concrete_density",
+          "description": "Unit weight of the concrete, used for E_c. The Specification limits it to 1500 to 2500 kg/m³.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_c",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 1500.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2500.0,
+            "unit": "kg/m**3"
+          },
+          "default": {
+            "value": 2320.0,
+            "reason": "about 145 lb/ft³, a common normal weight concrete; give the actual value if known",
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "w_{c}"
+        },
+        {
+          "name": "deck",
+          "description": "none: solid slab, studs welded directly to the steel shape. parallel: formed steel deck with ribs parallel to the beam. perpendicular: ribs perpendicular to the beam.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "none",
+            "parallel",
+            "perpendicular"
+          ]
+        },
+        {
+          "name": "studs_per_rib",
+          "description": "Studs in one deck rib (perpendicular deck) or across one row (parallel deck). 3 means three or more.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "one stud per rib is the most common layout",
+            "unit": "1"
+          },
+          "symbol_latex": "n_r"
+        },
+        {
+          "name": "edge_distance",
+          "description": "e_mid-ht: distance from the stud shank to the deck web at mid-height of the rib, in the load-bearing direction (perpendicular deck).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_mid-ht",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_{\\mathrm{mid\\text{-}ht}}"
+        },
+        {
+          "name": "rib_width",
+          "description": "Average width of the concrete rib or haunch w_r (needed for parallel deck).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_{r}"
+        },
+        {
+          "name": "rib_height",
+          "description": "Nominal rib height h_r (needed for parallel deck).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_r"
+        },
+        {
+          "name": "stud_length",
+          "description": "Installed length of the stud, base to top of head. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_s"
+        },
+        {
+          "name": "base_thickness",
+          "description": "Thickness of the flange the stud is welded to. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "over_web",
+          "description": "yes: the stud is welded to the flange directly over the web, so the 2.5·t limit does not apply.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "studs are often staggered off the web line; choose yes when they are over the web"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stud_strength",
+          "description": "Nominal shear strength of one stud.",
+          "unit": "kN",
+          "symbol": "Q_n",
+          "symbol_latex": "Q_{n}"
+        },
+        {
+          "name": "governing",
+          "description": "1: concrete limit governs. 2: stud tensile limit governs.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "concrete_limit",
+          "description": "0.5·A_sa·√(f'c·E_c).",
+          "unit": "kN",
+          "symbol": "Q_n,c",
+          "symbol_latex": "Q_{n,c}"
+        },
+        {
+          "name": "steel_limit",
+          "description": "R_g·R_p·A_sa·F_u.",
+          "unit": "kN",
+          "symbol": "Q_n,s",
+          "symbol_latex": "Q_{n,s}"
+        },
+        {
+          "name": "group_factor",
+          "description": "R_g.",
+          "unit": "1",
+          "symbol": "R_g",
+          "symbol_latex": "R_{g}"
+        },
+        {
+          "name": "position_factor",
+          "description": "R_p.",
+          "unit": "1",
+          "symbol": "R_p",
+          "symbol_latex": "R_p"
+        },
+        {
+          "name": "stud_area",
+          "description": "A_sa = π·d_sa²/4.",
+          "unit": "mm**2",
+          "symbol": "A_sa",
+          "symbol_latex": "A_{\\mathrm{sa}}"
+        },
+        {
+          "name": "concrete_modulus",
+          "description": "E_c = 0.043·w_c^1.5·√f'c.",
+          "unit": "MPa",
+          "symbol": "E_c",
+          "symbol_latex": "E_{c}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_sa = π·d_sa²/4, E_c = 0.043·w_c^1.5·√f'_c (MPa)",
+          "latex": "A_{sa} = \\frac{\\pi d_{sa}^2}{4}, \\quad E_c = 0.043\\, w_c^{1.5} \\sqrt{f'_c} \\ \\text{(MPa)}"
+        },
+        {
+          "text": "Q_n = 0.5·A_sa·√(f'_c·E_c) ≤ R_g·R_p·A_sa·F_u",
+          "latex": "Q_n = 0.5 A_{sa} \\sqrt{f'_c E_c} \\le R_g R_p A_{sa} F_u"
+        },
+        {
+          "text": "no deck: R_g = 1.0, R_p = 0.75",
+          "latex": "\\text{no deck: } R_g = 1.0, \\ R_p = 0.75"
+        },
+        {
+          "text": "parallel deck, w_r/h_r ≥ 1.5: R_g = 1.0, R_p = 0.75",
+          "latex": "\\text{parallel deck, } w_r/h_r \\ge 1.5: \\ R_g = 1.0, \\ R_p = 0.75"
+        },
+        {
+          "text": "parallel deck, w_r/h_r < 1.5, one stud: R_g = 0.85, R_p = 0.75",
+          "latex": "\\text{parallel deck, } w_r/h_r < 1.5, \\text{ one stud: } R_g = 0.85, \\ R_p = 0.75"
+        },
+        {
+          "text": "perpendicular deck: R_g = 1.0, 0.85, 0.7 (1, 2, ≥ 3 studs per rib)",
+          "latex": "\\text{perpendicular deck: } R_g = 1.0, 0.85, 0.7 \\ (1, 2, \\ge 3 \\text{ studs per rib})"
+        },
+        {
+          "text": "perpendicular deck: R_p = 0.75 if e_mid-ht ≥ 50 mm, else 0.6",
+          "latex": "\\text{perpendicular deck: } R_p = 0.75 \\text{ if } e_{\\mathrm{mid\\text{-}ht}} \\ge 50\\ \\text{mm, else } 0.6"
+        },
+        {
+          "text": "d_sa ≤ 19 mm (22 or 25 mm in solid slabs)",
+          "latex": "d_{sa} \\le 19\\ \\text{mm (22 or 25 mm in solid slabs)}"
+        },
+        {
+          "text": "d_sa ≤ 2.5·t_f unless over the web",
+          "latex": "d_{sa} \\le 2.5 t_f \\ \\text{unless over the web}"
+        },
+        {
+          "text": "h_s ≥ 4·d_sa; with deck: h_r ≤ 75 mm, w_r ≥ 50 mm, h_s ≥ h_r + 38 mm",
+          "latex": "h_s \\ge 4 d_{sa}; \\ \\text{with deck: } h_r \\le 75\\ \\text{mm}, \\ w_r \\ge 50\\ \\text{mm}, \\ h_s \\ge h_r + 38\\ \\text{mm}"
+        }
+      ],
+      "assumptions": [
+        "Q_n is a nominal strength: AISC uses it inside the composite beam flexural strength, with no separate resistance factor.",
+        "The stud is in a composite beam (I8.2); anchors in other composite components (I8.3) are not covered."
+      ],
+      "limitations": [
+        "Channel anchors (I8.2b) are not covered.",
+        "Spacing, edge distance and cover (I8.2d) are checked in G-7506, not here.",
+        "With parallel deck and w_r/h_r < 1.5, I8.2a gives R_g only for one stud; more studs are refused.",
+        "AISC 360-22 was not read; check the edition your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter I, sections I1.3, I3.2c, I8.1, I8.2 and I8.2a",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "I8.2a, equation I8-1 and the definitions of R_g and R_p; I8.1; I8.2; I3.2c.1; I1.3",
+          "note": "Q_n = 0.5·A_sa·√(f'c·E_c) ≤ R_g·R_p·A_sa·F_u, E_c = 0.043·w_c^1.5·√f'c (MPa). R_g = 1.0 for one stud per rib with the deck perpendicular, any number in a row welded directly to the steel shape, or any number in a row through deck parallel to the beam with w_r/h_r ≥ 1.5; 0.85 for two studs per rib with the deck perpendicular, or one stud through parallel deck with w_r/h_r < 1.5; 0.7 for three or more per rib with the deck perpendicular. R_p = 0.75 for studs welded directly to the steel shape, through deck parallel to the beam, or with the deck perpendicular and e_mid-ht ≥ 50 mm; 0.6 with the deck perpendicular and e_mid-ht < 50 mm. I8.1: d_sa ≤ 19 mm, except 22 and 25 mm for shear transfer in solid slabs; d_sa ≤ 2.5·t of the base metal unless welded over the web. I8.2: installed length ≥ 4·d_sa. I3.2c.1: rib height ≤ 75 mm, w_r ≥ 50 mm, studs at least 38 mm above the deck. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-7506",
+        "mechanical/G-7507"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 6,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-7505.yaml"
+      },
+      "name_zh": "组合梁栓钉抗剪承载力与压型钢板折减系数 Rg、Rp（AISC 360 I8.2a）",
+      "keywords": [
+        "AISC 360",
+        "I8.2a",
+        "headed stud anchor",
+        "shear stud strength",
+        "Qn",
+        "Rg Rp",
+        "formed steel deck",
+        "composite beam",
+        "美标",
+        "栓钉抗剪承载力",
+        "压型钢板 栓钉折减",
+        "组合梁 抗剪连接件"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7505-aisc-stud-anchor-strength",
+      "guidance": "Use this for the shear strength of one headed stud in a composite beam, in a solid slab or on formed steel deck. Give the stud, the concrete and how the deck runs; it picks the AISC reduction factors for studs per rib and stud position, takes the lower of the concrete and stud limits, and checks the diameter, length and deck limits.",
+      "updated": "2026-12-19T08:59:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 358,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/358"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7505-V1"
+    },
+    {
       "id": "mechanical/G-7506",
       "name": "Number of shear connectors in a shear span of a composite beam (GB 50017)",
       "version": "1.0.0",
@@ -73926,7 +74300,7 @@
       "group": "steel-composite",
       "slug": "g-7601-aisc-filled-composite-column",
       "guidance": "Use this for a steel tube (square, rectangular or round HSS, or a box) filled with concrete and loaded axially. Give the tube and concrete areas and inertias about the buckling axis, the wall slenderness and the effective length; it classifies the wall, works out the squash load, the effective stiffness and the buckling strength, and the tensile strength.",
-      "updated": "2026-12-19T08:41:08+00:00",
+      "updated": "2026-12-19T08:55:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -74391,7 +74765,7 @@
       "group": "steel-composite",
       "slug": "g-7602-aisc-encased-composite-column",
       "guidance": "Use this for a steel shape encased in reinforced concrete and loaded axially. Give the areas and inertias of the steel shape, the bars and the concrete about the buckling axis and the effective length; it checks the minimum steel and bar ratios and the material limits, then works out the squash load, effective stiffness, buckling strength and tensile strength.",
-      "updated": "2026-12-19T08:41:08+00:00",
+      "updated": "2026-12-19T08:55:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -74408,6 +74782,417 @@
         }
       ],
       "featured_case": "G-7602-V1"
+    },
+    {
+      "id": "mechanical/G-7606",
+      "name": "Load transfer in composite columns (AISC 360 I6)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Longitudinal shear V'r that must pass between the steel and the concrete where an external force enters an encased or filled composite column, by AISC 360 section I6, and the available strength of direct bearing, shear connection and direct bond (filled members). The strongest single mechanism is used; mechanisms are not added.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member_type",
+          "description": "encased: steel shape in concrete. filled_compact: concrete-filled tube, compact or noncompact walls. filled_slender: concrete-filled tube with slender walls.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "encased",
+            "filled_compact",
+            "filled_slender"
+          ]
+        },
+        {
+          "name": "load_applied_to",
+          "description": "steel: the whole external force is applied to the steel section (I6-1). concrete: the whole force is applied to the concrete (I6-2a, I6-2b).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "steel",
+            "concrete"
+          ]
+        },
+        {
+          "name": "required_force",
+          "description": "Required external force P_r applied to the member, on the design basis chosen.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{r}"
+        },
+        {
+          "name": "steel_area",
+          "description": "Area of the steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress of the steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "squash_load",
+          "description": "P_no without length effects: I2-4 for encased members; for filled members I2-9a (P_p) or I2-9c when loading the steel, I2-9a when loading the concrete. G-7601 and G-7602 report it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_no",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{no}}"
+        },
+        {
+          "name": "wall_critical_stress",
+          "description": "F_cr of the slender wall (I2-10 or I2-11), for slender filled members loaded through the concrete.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_cr",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{cr}"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ·R_n, to compare with factored loads. ASD: R_n/Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "bearing_area",
+          "description": "Loaded concrete area A_1 of an internal bearing mechanism (direct bearing).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_1",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_1"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Specified compressive strength of the concrete, for direct bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f'_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 21.0,
+            "hard_min_exclusive": false,
+            "hard_max": 69.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\mathrm{f'}_{c}"
+        },
+        {
+          "name": "anchor_strength",
+          "description": "Sum ΣQ_cv of the available shear strengths of the anchors within the load introduction length (I8.3), on the design basis chosen.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΣQ_cv",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\Sigma Q_{cv}"
+        },
+        {
+          "name": "shape",
+          "description": "Tube shape, for direct bond: rectangular or round.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rectangular",
+            "round"
+          ]
+        },
+        {
+          "name": "bond_perimeter",
+          "description": "Perimeter p_b of the steel-concrete bond interface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "introduction_length",
+          "description": "Load introduction length L_in.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_in",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{\\mathrm{in}}"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Design wall thickness t of the tube.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "outside_dimension",
+          "description": "Largest transverse dimension H (rectangular) or outside diameter D (round).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H, D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H, D"
+        },
+        {
+          "name": "minimum_dimension",
+          "description": "Smallest transverse dimension of a rectangular tube, to check L_in. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "transfer_force",
+          "description": "Longitudinal shear to be transferred.",
+          "unit": "kN",
+          "symbol": "V'_r",
+          "symbol_latex": "V'_r"
+        },
+        {
+          "name": "available_strength",
+          "description": "Available strength of the strongest mechanism given.",
+          "unit": "kN",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "utilization",
+          "description": "V'_r/R_c.",
+          "unit": "1"
+        },
+        {
+          "name": "mechanism",
+          "description": "1 direct bearing, 2 shear connection, 3 direct bond.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "steel_share",
+          "description": "F_y·A_s/P_no, or F_cr·A_s/P_no for slender filled members.",
+          "unit": "1"
+        },
+        {
+          "name": "bearing_strength",
+          "description": "Available direct bearing strength.",
+          "unit": "kN",
+          "symbol": "R_B",
+          "symbol_latex": "R_{B}"
+        },
+        {
+          "name": "anchor_strength_used",
+          "description": "ΣQ_cv as given.",
+          "unit": "kN",
+          "symbol": "ΣQ_cv",
+          "symbol_latex": "\\Sigma Q_{cv}"
+        },
+        {
+          "name": "bond_stress",
+          "description": "Nominal bond stress F_in.",
+          "unit": "MPa",
+          "symbol": "F_in",
+          "symbol_latex": "F_{\\mathrm{in}}"
+        },
+        {
+          "name": "bond_strength",
+          "description": "Available direct bond strength.",
+          "unit": "kN",
+          "symbol": "R_bond",
+          "symbol_latex": "R_{\\mathrm{bond}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "force on steel: V'_r = P_r·(1 − F_y·A_s/P_no)",
+          "latex": "\\text{force on steel: } V'_r = P_r \\left(1 - \\frac{F_y A_s}{P_{no}}\\right)"
+        },
+        {
+          "text": "force on concrete: V'_r = P_r·F_y·A_s/P_no",
+          "latex": "\\text{force on concrete: } V'_r = P_r \\frac{F_y A_s}{P_{no}}"
+        },
+        {
+          "text": "force on concrete, slender filled: V'_r = P_r·F_cr·A_s/P_no",
+          "latex": "\\text{force on concrete, slender filled: } V'_r = P_r \\frac{F_{cr} A_s}{P_{no}}"
+        },
+        {
+          "text": "direct bearing: R_n = 1.7·f'_c·A_1, φ_B = 0.65, Ω_B = 2.31",
+          "latex": "\\text{direct bearing: } R_n = 1.7 f'_c A_1, \\ \\phi_B = 0.65, \\ \\Omega_B = 2.31"
+        },
+        {
+          "text": "shear connection: R_c = ΣQ_cv",
+          "latex": "\\text{shear connection: } R_c = \\Sigma Q_{cv}"
+        },
+        {
+          "text": "direct bond: R_n = p_b·L_in·F_in, φ = 0.50, Ω = 3.00",
+          "latex": "\\text{direct bond: } R_n = p_b L_{in} F_{in}, \\ \\phi = 0.50, \\ \\Omega = 3.00"
+        },
+        {
+          "text": "rectangular: F_in = 2100·t/H² ≤ 0.7 MPa",
+          "latex": "\\text{rectangular: } F_{in} = \\frac{2100\\, t}{H^2} \\le 0.7\\ \\text{MPa}"
+        },
+        {
+          "text": "round: F_in = 5300·t/D² ≤ 1.4 MPa",
+          "latex": "\\text{round: } F_{in} = \\frac{5300\\, t}{D^2} \\le 1.4\\ \\text{MPa}"
+        },
+        {
+          "text": "R_c = largest single mechanism (not added)",
+          "latex": "R_c = \\text{largest single mechanism (not added)}"
+        },
+        {
+          "text": "L_in ≤ 2·B (rectangular) or 2·D (round)",
+          "latex": "L_{in} \\le 2B \\ \\text{(rectangular) or } 2D \\ \\text{(round)}"
+        }
+      ],
+      "assumptions": [
+        "The whole external force is applied either to the steel or to the concrete; forces applied to both at once (I6.2c) need an equilibrium analysis and are not covered.",
+        "Direct bond is not used for encased members (I6.3)."
+      ],
+      "limitations": [
+        "The anchor strengths ΣQ_cv by I8.3 are inputs; they are not computed here.",
+        "Bearing of external forces on the concrete (J8) and anchor spacing (I8.3e) are not checked.",
+        "AISC 360-22 was not read; check the edition your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter I, section I6",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "I6.1; I6.2a, equation I6-1; I6.2b, equations I6-2a and I6-2b; I6.3a to I6.3c, equations I6-3 to I6-5; I6.4",
+          "note": "Force to be transferred: external force on the steel section V'r = P_r·(1 − F_y·A_s/P_no); on the concrete V'r = P_r·F_y·A_s/P_no (encased, compact or noncompact filled) or P_r·F_cr·A_s/P_no (slender filled), P_no by I2-4 (encased), I2-9a or I2-9c (filled; I2-9a in I6-2). Mechanisms, not superimposed, the largest may be used: direct bearing R_n = 1.7·f'c·A_1, φ_B = 0.65, Ω_B = 2.31; shear connection R_c = ΣQ_cv (available strengths of the anchors by I8.3); direct bond, filled members only, R_n = p_b·L_in·F_in with F_in = 2100·t/H² ≤ 0.7 MPa (rectangular) or 5300·t/D² ≤ 1.4 MPa (round), φ = 0.50, Ω = 3.00. Load introduction length not more than twice the minimum transverse dimension (rectangular) or the diameter (round) above and below the load transfer region. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-7601",
+        "mechanical/G-7602",
+        "mechanical/G-7505"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 5
+        },
+        "file": "validation/mechanical/G-7606.yaml"
+      },
+      "name_zh": "组合柱荷载传递：钢与混凝土间的纵向剪力与传力机制（AISC 360 I6）",
+      "keywords": [
+        "AISC 360",
+        "I6",
+        "load transfer",
+        "force allocation",
+        "composite column",
+        "direct bond",
+        "direct bearing",
+        "shear connection",
+        "LRFD",
+        "ASD",
+        "美标",
+        "组合柱荷载传递",
+        "钢管混凝土 粘结",
+        "型钢混凝土 抗剪连接"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7606-aisc-composite-load-transfer",
+      "guidance": "Use this where a beam or bracket delivers force into a composite column. It works out how much of that force must pass between the steel and the concrete, depending on which part the force is applied to, and compares it with the strongest of the transfer mechanisms you give: internal bearing plates, anchors, or bond inside a filled tube.",
+      "updated": "2026-12-19T08:59:58+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 358,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/358"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7606-V1"
     },
     {
       "id": "mechanical/G-8002",

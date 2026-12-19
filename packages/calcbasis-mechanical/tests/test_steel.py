@@ -3033,3 +3033,32 @@ def test_aisc_i2_composite_columns_bound_and_continuity():
     above_r = _run("G-7601", slenderness_ratio=f"{lam_r + 1e-6}", **tube)
     assert below_r["squash_load"] == pytest.approx(below_r["yield_load"], rel=1e-6)
     assert above_r["squash_load"] == pytest.approx(below_r["squash_load"], rel=1e-6)
+
+
+def test_aisc_stud_reduction_factors_and_load_transfer_split():
+    base = dict(stud_diameter="19 mm", tensile_strength="450 MPa", concrete_strength="28 MPa")
+    solid = _run("G-7505", deck="none", **base)
+    area = math.pi * 19**2 / 4
+    assert solid["steel_limit"] == pytest.approx(0.75 * area * 450 / 1000)
+    # Perpendicular deck: R_g falls with studs per rib, R_p drops below e_mid-ht = 50 mm.
+    rg = [
+        _run("G-7505", deck="perpendicular", studs_per_rib=str(n), edge_distance="60 mm", **base)["group_factor"]
+        for n in (1, 2, 3, 5)
+    ]
+    assert rg == [1.0, 0.85, 0.7, 0.7]
+    near = _run("G-7505", deck="perpendicular", edge_distance="49.9 mm", **base)
+    assert near["position_factor"] == 0.6
+
+    # I6-1 and I6-2a split the same external force: the two transfer forces add up to P_r.
+    common = dict(
+        member_type="filled_compact",
+        required_force="1000 kN",
+        steel_area="8659 mm**2",
+        yield_strength="345 MPa",
+        squash_load="4649.23 kN",
+        design_basis="LRFD",
+        anchor_strength="5000 kN",
+    )
+    on_steel = _run("G-7606", load_applied_to="steel", **common)
+    on_concrete = _run("G-7606", load_applied_to="concrete", **common)
+    assert on_steel["transfer_force"] + on_concrete["transfer_force"] == pytest.approx(1000)

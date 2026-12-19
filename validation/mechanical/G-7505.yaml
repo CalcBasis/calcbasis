@@ -1,0 +1,461 @@
+calculation: mechanical/G-7505
+cases:
+- id: G-7505-V1
+  title: 19 mm stud welded directly to the beam, solid slab, F_u = 450 MPa, f'c = 28 MPa, w_c = 2320 kg/m³
+  kind: hand_calculation
+  source: A_sa = π·19²/4 = 283.5 mm²; E_c = 0.043·2320^1.5·√28 = 25 426 MPa; concrete limit 0.5·283.5·√(28·25 426)
+    = 119.6 kN; stud limit 1.0·0.75·283.5·450 = 95.7 kN governs.
+  inputs:
+    stud_diameter: 19 mm
+    tensile_strength: 450 MPa
+    concrete_strength: 28 MPa
+    deck: none
+  expect:
+    no_warnings: true
+    results:
+      steel_limit:
+        value: 95.6909
+        unit: kN
+        rel_tol: 1.0e-05
+      group_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_area:
+        value: 283.529
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 25426.1
+        unit: MPa
+        rel_tol: 1.0e-05
+      concrete_limit:
+        value: 119.6150503926314
+        unit: kN
+        rel_tol: 1.0e-09
+      stud_strength:
+        value: 95.69094873293659
+        unit: kN
+        rel_tol: 1.0e-09
+      governing:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7505-V2
+  title: Deck perpendicular, two studs per rib, e_mid-ht = 40 mm, h_r = 75, w_r = 150, installed length 120 mm
+  kind: hand_calculation
+  source: 'R_g = 0.85 (two per rib), R_p = 0.6 (e_mid-ht < 50 mm): Q_n = min(119.6, 0.85·0.6·283.5·450 = 65.1) kN.'
+  inputs:
+    stud_diameter: 19 mm
+    tensile_strength: 450 MPa
+    concrete_strength: 28 MPa
+    deck: perpendicular
+    studs_per_rib: '2'
+    edge_distance: 40 mm
+    rib_height: 75 mm
+    rib_width: 150 mm
+    stud_length: 120 mm
+  expect:
+    no_warnings: true
+    results:
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_limit:
+        value: 119.615
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_limit:
+        value: 65.0698
+        unit: kN
+        rel_tol: 1.0e-05
+      stud_area:
+        value: 283.529
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 25426.1
+        unit: MPa
+        rel_tol: 1.0e-05
+      group_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-12
+      position_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-12
+      stud_strength:
+        value: 65.0698451383969
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7505-V3
+  title: Lightweight concrete, f'c = 21 MPa, w_c = 1800 kg/m³, solid slab
+  kind: hand_calculation
+  source: E_c = 0.043·1800^1.5·√21 = 15 049 MPa; concrete limit 0.5·283.5·√(21·15 049) = 79.7 kN is below the stud
+    limit 95.7 kN and governs.
+  inputs:
+    stud_diameter: 19 mm
+    tensile_strength: 450 MPa
+    concrete_strength: 21 MPa
+    deck: none
+    concrete_type: lightweight
+    concrete_density: 1800 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      concrete_limit:
+        value: 79.693
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_limit:
+        value: 95.6909
+        unit: kN
+        rel_tol: 1.0e-05
+      group_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_area:
+        value: 283.529
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 15048.3
+        unit: MPa
+        rel_tol: 1.0e-05
+      stud_strength:
+        value: 79.69299804775542
+        unit: kN
+        rel_tol: 1.0e-09
+      governing:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7505-V4
+  title: Deck parallel to the beam, w_r = 150, h_r = 75 (w_r/h_r = 2), installed length 100 mm
+  kind: hand_calculation
+  source: 'w_r/h_r ≥ 1.5: R_g = 1.0, R_p = 0.75. The stud reaches only 25 mm above the deck, less than the 38 mm
+    of I3.2c.1(b).'
+  inputs:
+    stud_diameter: 19 mm
+    tensile_strength: 450 MPa
+    concrete_strength: 28 MPa
+    deck: parallel
+    rib_width: 150 mm
+    rib_height: 75 mm
+    stud_length: 100 mm
+  expect:
+    warnings:
+    - stud_below_deck_limit
+    results:
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_limit:
+        value: 119.615
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_limit:
+        value: 95.6909
+        unit: kN
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_area:
+        value: 283.529
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 25426.1
+        unit: MPa
+        rel_tol: 1.0e-05
+      group_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      stud_strength:
+        value: 95.69094873293659
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7505-V5
+  title: Deck parallel, w_r = 90, h_r = 75 (ratio 1.2), one stud
+  kind: hand_calculation
+  source: 'w_r/h_r < 1.5 with one stud: R_g = 0.85, R_p = 0.75.'
+  inputs:
+    stud_diameter: 19 mm
+    tensile_strength: 450 MPa
+    concrete_strength: 28 MPa
+    deck: parallel
+    rib_width: 90 mm
+    rib_height: 75 mm
+  expect:
+    no_warnings: true
+    results:
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_limit:
+        value: 119.615
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_limit:
+        value: 81.3373
+        unit: kN
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_area:
+        value: 283.529
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 25426.1
+        unit: MPa
+        rel_tol: 1.0e-05
+      group_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-12
+      stud_strength:
+        value: 81.33730642299611
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7505-V6
+  title: Deck perpendicular, three studs per rib, e_mid-ht = 60 mm
+  kind: hand_calculation
+  source: R_g = 0.7 for three or more per rib; R_p = 0.75 since e_mid-ht ≥ 50 mm.
+  inputs:
+    stud_diameter: 19 mm
+    tensile_strength: 450 MPa
+    concrete_strength: 28 MPa
+    deck: perpendicular
+    studs_per_rib: '3'
+    edge_distance: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_limit:
+        value: 119.615
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_limit:
+        value: 66.9837
+        unit: kN
+        rel_tol: 1.0e-05
+      stud_area:
+        value: 283.529
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 25426.1
+        unit: MPa
+        rel_tol: 1.0e-05
+      group_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-12
+      position_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-12
+      stud_strength:
+        value: 66.9836641130556
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7505-B1
+  title: Deck perpendicular, one stud, e_mid-ht exactly 50 mm
+  kind: boundary
+  source: 'At 50 mm the condition e_mid-ht ≥ 50 mm holds: R_p = 0.75.'
+  inputs:
+    stud_diameter: 19 mm
+    tensile_strength: 450 MPa
+    concrete_strength: 28 MPa
+    deck: perpendicular
+    edge_distance: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      stud_strength:
+        value: 95.6909
+        unit: kN
+        rel_tol: 1.0e-05
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_limit:
+        value: 119.615
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_limit:
+        value: 95.6909
+        unit: kN
+        rel_tol: 1.0e-05
+      group_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_area:
+        value: 283.529
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 25426.1
+        unit: MPa
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7505-B2
+  title: 25 mm stud in a solid slab on a 9 mm flange, not over the web
+  kind: boundary
+  source: 25 mm is allowed for shear transfer in solid slabs, but it is more than 2.5·9 = 22.5 mm.
+  inputs:
+    stud_diameter: 25 mm
+    tensile_strength: 450 MPa
+    concrete_strength: 28 MPa
+    deck: none
+    base_thickness: 9 mm
+  expect:
+    warnings:
+    - base_metal_thin
+    results:
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_limit:
+        value: 207.09
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_limit:
+        value: 165.67
+        unit: kN
+        rel_tol: 1.0e-05
+      group_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 25426.1
+        unit: MPa
+        rel_tol: 1.0e-05
+      stud_area:
+        value: 490.8738521234052
+        unit: mm**2
+        rel_tol: 1.0e-09
+      stud_strength:
+        value: 165.66992509164925
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7505-B3
+  title: Deck parallel with w_r/h_r exactly 1.5 (w_r = 75, h_r = 50)
+  kind: boundary
+  source: 'The ratio meets ≥ 1.5: R_g = 1.0.'
+  inputs:
+    stud_diameter: 19 mm
+    tensile_strength: 450 MPa
+    concrete_strength: 28 MPa
+    deck: parallel
+    rib_width: 75 mm
+    rib_height: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      stud_strength:
+        value: 95.6909
+        unit: kN
+        rel_tol: 1.0e-05
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      concrete_limit:
+        value: 119.615
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_limit:
+        value: 95.6909
+        unit: kN
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      stud_area:
+        value: 283.529
+        unit: mm**2
+        rel_tol: 1.0e-05
+      concrete_modulus:
+        value: 25426.1
+        unit: MPa
+        rel_tol: 1.0e-05
+      group_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7505-R1
+  title: 22 mm stud through perpendicular deck
+  kind: reject
+  inputs:
+    stud_diameter: 22 mm
+    tensile_strength: 450 MPa
+    concrete_strength: 28 MPa
+    deck: perpendicular
+    edge_distance: 60 mm
+  expect_error: out_of_scope
+- id: G-7505-R2
+  title: Deck parallel, w_r/h_r = 1.2, two studs across the row
+  kind: reject
+  inputs:
+    stud_diameter: 19 mm
+    tensile_strength: 450 MPa
+    concrete_strength: 28 MPa
+    deck: parallel
+    rib_width: 90 mm
+    rib_height: 75 mm
+    studs_per_rib: '2'
+  expect_error: out_of_scope
+- id: G-7505-R3
+  title: Deck perpendicular without e_mid-ht
+  kind: reject
+  inputs:
+    stud_diameter: 19 mm
+    tensile_strength: 450 MPa
+    concrete_strength: 28 MPa
+    deck: perpendicular
+  expect_error: missing_input
+- id: G-7505-R4
+  title: Unknown deck orientation
+  kind: reject
+  inputs:
+    stud_diameter: 19 mm
+    tensile_strength: 450 MPa
+    concrete_strength: 28 MPa
+    deck: diagonal
+  expect_error: invalid_value
