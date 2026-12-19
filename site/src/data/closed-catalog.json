@@ -26730,6 +26730,352 @@
       ]
     },
     {
+      "id": "mechanical/V-6105",
+      "name": "Anchor bolts and concrete bearing of a base ring by the shifted neutral axis method",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Largest anchor bolt stress and force, largest concrete bearing stress and the position of the neutral axis for a circular base ring under vertical load and overturning moment, with the bolts in tension on one side and the concrete in compression on the other.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bolt_circle_diameter",
+          "description": "Diameter of the anchor bolt circle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "bolt_count",
+          "description": "Number of anchor bolts.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 4.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "N"
+        },
+        {
+          "name": "bolt_area",
+          "description": "Tensile (root) area of one bolt.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_b",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{b}"
+        },
+        {
+          "name": "bearing_width",
+          "description": "Radial width of the base ring that bears on the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "modular_ratio",
+          "description": "Modulus of the bolt steel over that of the concrete. No default: it depends on the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "vertical_load",
+          "description": "Vertical load on the base for the load case, downward positive (weight; zero allowed).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "W"
+        },
+        {
+          "name": "overturning_moment",
+          "description": "Overturning moment at the base for the same load case.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bolt_stress",
+          "description": "Stress in the most loaded bolt.",
+          "unit": "MPa",
+          "symbol": "σ_b",
+          "symbol_latex": "\\sigma_{b}"
+        },
+        {
+          "name": "bolt_force",
+          "description": "Tension in the most loaded bolt.",
+          "unit": "kN",
+          "symbol": "F_b",
+          "symbol_latex": "F_{b}"
+        },
+        {
+          "name": "concrete_stress",
+          "description": "Largest bearing stress on the concrete.",
+          "unit": "MPa",
+          "symbol": "f_c",
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "neutral_axis_angle",
+          "description": "Half-angle of the compressed arc.",
+          "unit": "deg",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "compressed_depth_ratio",
+          "description": "Compressed depth over the bolt circle diameter.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "total_bolt_tension",
+          "description": "Sum of the bolt tensions.",
+          "unit": "kN",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "total_compression",
+          "description": "Resultant of the concrete bearing.",
+          "unit": "kN",
+          "symbol": "C",
+          "symbol_latex": "C"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "steel_ring_thickness",
+          "description": "Bolts smeared into a ring.",
+          "unit": "mm",
+          "symbol": "t_s",
+          "symbol_latex": "t_{s}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "r = d/2;   t_s = N·A_b/(π·d);   stress at angle θ from the compressed side: σ_c = f_c·(cos θ − cos α)/(1 − cos α),   σ_s = n·f_c·(cos α − cos θ)/(1 − cos α)",
+          "latex": "r = \\frac{d}{2}; \\quad t_s = \\frac{N A_b}{\\pi d}; \\quad \\sigma_c = f_c\\, \\frac{\\cos\\theta - \\cos\\alpha}{1 - \\cos\\alpha}; \\quad \\sigma_s = n f_c\\, \\frac{\\cos\\alpha - \\cos\\theta}{1 - \\cos\\alpha}"
+        },
+        {
+          "text": "C = 2·f_c·b·r·(sin α − α·cos α)/(1 − cos α);   T = 2·n·f_c·t_s·r·[(π − α)·cos α + sin α]/(1 − cos α)",
+          "latex": "C = \\frac{2 f_c b r \\left(\\sin\\alpha - \\alpha\\cos\\alpha\\right)}{1 - \\cos\\alpha}; \\quad T = \\frac{2 n f_c t_s r \\left[(\\pi - \\alpha)\\cos\\alpha + \\sin\\alpha\\right]}{1 - \\cos\\alpha}"
+        },
+        {
+          "text": "W = C − T;   M = 2·f_c·r²·[b·(α/2 − sin 2α/4) + n·t_s·((π − α)/2 + sin 2α/4)]/(1 − cos α)",
+          "latex": "W = C - T; \\quad M = \\frac{2 f_c r^2 \\left[b \\left(\\frac{\\alpha}{2} - \\frac{\\sin 2\\alpha}{4}\\right) + n t_s \\left(\\frac{\\pi - \\alpha}{2} + \\frac{\\sin 2\\alpha}{4}\\right)\\right]}{1 - \\cos\\alpha}"
+        },
+        {
+          "text": "α from M/(W·r) (from C = T when W = 0);   σ_b = n·f_c·(1 + cos α)/(1 − cos α);   F_b = σ_b·A_b;   k = (1 − cos α)/2",
+          "latex": "\\alpha \\text{ from } \\frac{M}{W r}; \\quad \\sigma_b = n f_c\\, \\frac{1 + \\cos\\alpha}{1 - \\cos\\alpha}; \\quad F_b = \\sigma_b A_b; \\quad k = \\frac{1 - \\cos\\alpha}{2}"
+        },
+        {
+          "text": "M/W ≤ r/2 (no uplift): f_c = W/(2π·r·b) + M/(π·r²·b),   σ_b = 0",
+          "latex": "\\frac{M}{W} \\le \\frac{r}{2}: \\quad f_c = \\frac{W}{2\\pi r b} + \\frac{M}{\\pi r^2 b}, \\quad \\sigma_b = 0"
+        }
+      ],
+      "assumptions": [
+        "Plane sections remain plane; concrete carries compression only and bolts tension only; both are taken at the bolt circle radius.",
+        "The bolts are smeared into a continuous ring; with few bolts the most loaded bolt can differ somewhat from this.",
+        "Bolt preload and the stiffness of the base ring and chairs are ignored."
+      ],
+      "limitations": [
+        "Stresses only: allowable stresses, bolt sizing, anchorage in the concrete and the base ring plate itself are not checked here.",
+        "A bearing ring whose mean radius differs much from the bolt circle radius is outside the model.",
+        "Not a code calculation; the constants of Brownell and Young or of a design code were not used."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Equilibrium of a thin circular ring section that carries compression on concrete and tension on bolts (own derivation of the shifted neutral axis method)",
+          "license_status": "own_derivation",
+          "note": "Derived from statics, with nothing taken from a book or a code: plane sections remain plane; the concrete under the base ring takes compression only, with a linear stress over a ring of the bearing width at the bolt circle radius; the bolts take tension only and are smeared into a ring of the same total area; steel strain is converted with the modular ratio. Vertical and moment equilibrium give the position of the neutral axis, which is found numerically. This is the model usually associated with Brownell and Young, Process Equipment Design (1959), which was not read: that book tabulates constants for a slightly different split of the ring widths, so its numbers can differ a little from these. The verification cases integrate the stresses numerically around the ring, separately from the closed-form integrals used here."
+        }
+      ],
+      "related": [
+        "mechanical/V-6104",
+        "mechanical/V-6107",
+        "mechanical/V-6101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 6,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "anchor bolts neutral axis",
+        "shifted neutral axis method",
+        "base ring concrete bearing",
+        "anchor bolt tension overturning moment",
+        "cracked section base ring",
+        "skirt base anchor bolts",
+        "地脚螺栓",
+        "中性轴移动法",
+        "中性轴",
+        "基础环",
+        "混凝土承压应力",
+        "裙座地脚螺栓"
+      ],
+      "group": "vessel-supports",
+      "slug": "v-6105-anchor-bolts-neutral-axis",
+      "guidance": "Use this for the anchor bolts of a skirt or stack base when the overturning moment lifts one side: it finds the neutral axis from equilibrium, with the bolts in tension and the concrete in compression, and gives the largest bolt stress and force and the largest concrete bearing stress. It is less conservative than the simplified bolt-circle formula. Compare the results with your allowable stresses yourself. It is part of the hosted service.",
+      "updated": "2026-12-19T02:57:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "0449bb3c634333d3",
+      "featured_case": "V-6105-V1",
+      "featured_cases": [
+        {
+          "id": "V-6105-V1",
+          "title": "Tall column, 24 bolts on a 3 m circle",
+          "kind": "hand_calculation",
+          "source": "Stresses integrated numerically around the ring for trial neutral axes until the resultant has the eccentricity M/W = 4000.0 mm (radius 1500 mm): t_s = 2.8521 mm, alpha = 62.891 deg, k = 0.2722; f_c = 5.9765 MPa, bolt stress 159.831 MPa, 179.01 kN in the worst bolt; C = 3211.2 kN, T = 1711.2 kN, C - T = W.",
+          "inputs": {
+            "bolt_circle_diameter": {
+              "value": 3000.0,
+              "unit": "mm"
+            },
+            "bolt_count": {
+              "value": 24,
+              "unit": "1"
+            },
+            "bolt_area": {
+              "value": 1120.0,
+              "unit": "mm**2"
+            },
+            "bearing_width": {
+              "value": 250.0,
+              "unit": "mm"
+            },
+            "modular_ratio": {
+              "value": 10.0,
+              "unit": "1"
+            },
+            "vertical_load": {
+              "value": 1500.0,
+              "unit": "kN"
+            },
+            "overturning_moment": {
+              "value": 6000.0,
+              "unit": "kN*m"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "bolt_stress": {
+                "value": 159.830636,
+                "unit": "MPa",
+                "rel_tol": 1e-06,
+                "abs_tol": 1e-06
+              },
+              "bolt_force": {
+                "value": 179.010312,
+                "unit": "kN",
+                "rel_tol": 1e-06,
+                "abs_tol": 1e-06
+              },
+              "concrete_stress": {
+                "value": 5.97646289,
+                "unit": "MPa",
+                "rel_tol": 1e-06,
+                "abs_tol": 1e-06
+              },
+              "neutral_axis_angle": {
+                "value": 62.8910596,
+                "unit": "deg",
+                "rel_tol": 1e-06,
+                "abs_tol": 1e-06
+              },
+              "compressed_depth_ratio": {
+                "value": 0.272158095,
+                "unit": "1",
+                "rel_tol": 1e-06,
+                "abs_tol": 1e-06
+              },
+              "total_bolt_tension": {
+                "value": 1711.23171,
+                "unit": "kN",
+                "rel_tol": 1e-06,
+                "abs_tol": 1e-06
+              },
+              "total_compression": {
+                "value": 3211.23171,
+                "unit": "kN",
+                "rel_tol": 1e-06,
+                "abs_tol": 1e-06
+              },
+              "steel_ring_thickness": {
+                "value": 2.85205658,
+                "unit": "mm",
+                "rel_tol": 1e-06,
+                "abs_tol": 1e-06
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/V-6307",
       "name": "Vortex-induced cross-wind amplitude of a vertical vessel or stack (EN 1991-1-4 annex E)",
       "version": "1.0.0",
@@ -28133,7 +28479,7 @@
       "group": "vessel-stress",
       "slug": "v-7108-shell-junction-edge-loads",
       "guidance": "Use this where a pressurised cylinder changes wall thickness or meets a hemispherical, part-spherical or flat head and you need the local bending: it gives the edge shear and moment that restore continuity and the axial and hoop stresses on both surfaces at the edge of the cylinder. For a thickness change, run it once from each side to get both cylinders. Cones and ellipsoidal heads are not covered. It is part of the hosted service.",
-      "updated": "2026-12-19T02:33:01+00:00",
+      "updated": "2026-12-19T02:36:16+00:00",
       "changes": [
         {
           "version": "1.0.0",

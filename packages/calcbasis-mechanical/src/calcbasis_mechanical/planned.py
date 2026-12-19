@@ -987,6 +987,18 @@ _PLANNED = (
         keywords=('discontinuity stress', 'edge shear and moment', 'shell junction', 'edge bending', 'cylinder hemispherical head junction', 'cylinder flat head junction', 'thickness change', 'NASA TR R-103', '边缘力', '边缘弯矩', '不连续应力', '边缘应力', '结构不连续', '筒体与封头连接'),
         related=('mechanical/V-7109', 'mechanical/V-7101', 'mechanical/V-7103'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-6105',
+        name='Anchor bolts and concrete bearing of a base ring by the shifted neutral axis method',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Largest anchor bolt stress and force, largest concrete bearing stress and the position of the neutral axis for a circular base ring under vertical load and overturning moment, with the bolts in tension on one side and the concrete in compression on the other.'
+        ),
+        methods=('Equilibrium of a thin circular ring section that carries compression on concrete and tension on bolts (own derivation of the shifted neutral axis method)',),
+        keywords=('anchor bolts neutral axis', 'shifted neutral axis method', 'base ring concrete bearing', 'anchor bolt tension overturning moment', 'cracked section base ring', 'skirt base anchor bolts', '地脚螺栓', '中性轴移动法', '中性轴', '基础环', '混凝土承压应力', '裙座地脚螺栓'),
+        related=('mechanical/V-6104', 'mechanical/V-6107', 'mechanical/V-6101'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
