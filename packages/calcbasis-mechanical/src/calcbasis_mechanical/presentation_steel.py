@@ -77,6 +77,12 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "ρ_w": r"\rho_w",
+    "ρ_st": r"\rho_{st}",
+    "(b/t)_st": r"(b/t)_{st}",
+    "I_st,req": r"I_{st,req}",
+    "αP_r/P_y": r"\alpha P_r/P_y",
+    "b_s/t_s": r"b_s/t_s",
     "l_b/d": r"l_b/d",
     "ρ": r"\rho",
     "h_0/t_w": r"h_0/t_w",
@@ -3727,6 +3733,69 @@ STEEL = {
             r"R_n = \frac{24\, t_w^3 \sqrt{E\, F_{yw}}}{h}\, Q_f",
             r"x < \frac{d}{2}: \ R_n \to 0.5\, R_n",
             r"R_c = 0.90\, R_n \ \text{(LRFD)}, \quad R_c = \frac{R_n}{1.67} \ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-5301": {
+        "group": "steel-plates",
+        "slug": "g-5301-aisc-bearing-stiffener",
+        "featured_case": "G-5301-V1",
+        "guidance": (
+            "Use this to size the pair of plates welded to a girder web over a support or under a heavy point load. The plates and a strip of web act together as a short column carrying the load into the web, and their ends bear on the flange. The calculation gives the smaller of the column strength and the bearing strength of the fitted ends."
+        ),
+        "formulas_latex": [
+            r"A = 2 b_s t_s + L_w t_w, \quad L_w = 25 t_w \ \text{(interior)}, \ 12 t_w \ \text{(end)}",
+            r"I = \frac{t_s (2 b_s + t_w)^3}{12} + \frac{(L_w - t_s)\, t_w^3}{12}, \quad r = \sqrt{I/A}",
+            r"\frac{0.75 h}{r} \le 25: \ P_n = F_y A; \ \text{otherwise chapter E}",
+            r"P_c = 0.90\, P_n \ \text{(LRFD)}, \quad \frac{P_n}{1.67} \ \text{(ASD)}",
+            r"R_n = 1.8\, F_y A_{pb}, \quad A_{pb} = 2 (b_s - c)\, t_s",
+            r"R_b = 0.75\, R_n \ \text{(LRFD)}, \quad \frac{R_n}{2.00} \ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-5304": {
+        "group": "steel-plates",
+        "slug": "g-5304-aisc-transverse-stiffener",
+        "featured_case": "G-5304-V1",
+        "guidance": (
+            "Use this when designing the vertical stiffeners that divide the web of a plate girder into panels. Stocky webs need none. Otherwise each stiffener must be stiff enough to keep the panel edges straight while the web buckles in shear; it needs more stiffness when the panel relies on its post-buckling strength. Enter the shears in the panel to interpolate, or leave them out for the conservative upper value."
+        ),
+        "formulas_latex": [
+            r"\frac{h}{t_w} \le 2.46 \sqrt{\frac{E}{F_y}}: \ \text{no stiffeners needed}",
+            r"\left(\frac{b}{t}\right)_{st} \le 0.56 \sqrt{\frac{E}{F_{yst}}}",
+            r"I_{st} \ge I_{st2} + (I_{st1} - I_{st2})\, \rho_w",
+            r"I_{st1} = \frac{h^4 \rho_{st}^{1.3}}{40} \left(\frac{F_{yw}}{E}\right)^{1.5}",
+            r"I_{st2} = \left[\frac{2.5}{(a/h)^2} - 2\right] b_p t_w^3 \ge 0.5\, b_p t_w^3",
+            r"\rho_{st} = \max\left(\frac{F_{yw}}{F_{yst}}, 1\right)",
+            r"\rho_w = \max\left(\frac{V_r - V_{c2}}{V_{c1} - V_{c2}}, 0\right)",
+        ],
+    },
+    "mechanical/G-6001": {
+        "group": "steel-joints",
+        "slug": "g-6001-aisc-panel-zone-shear",
+        "featured_case": "G-6001-V1",
+        "guidance": (
+            "Use this at a beam-to-column moment connection to check the part of the column web between the beam flanges, which the beam moment loads in shear. A heavy axial load in the column lowers that strength. If the analysis of the frame allows for the panel zone deforming, the column flanges add some strength. If the shear is too high, a doubler plate or diagonal stiffeners are needed."
+        ),
+        "formulas_latex": [
+            r"\alpha P_r \le 0.4 P_y: \ R_n = 0.60\, F_y d_c t_w",
+            r"\alpha P_r > 0.4 P_y: \ R_n = 0.60\, F_y d_c t_w\, (1.4 - \alpha P_r/P_y)",
+            r"\text{deformation considered: } R_n = 0.60\, F_y d_c t_w \left(1 + \frac{3 b_{cf} t_{cf}^2}{d_b d_c t_w}\right)",
+            r"\alpha P_r > 0.75 P_y: \ \times (1.9 - 1.2\, \alpha P_r/P_y)",
+            r"\alpha = 1.0 \ \text{(LRFD)}, \ 1.6 \ \text{(ASD)}; \quad P_y = F_y A_g",
+            r"R_c = 0.90\, R_n \ \text{(LRFD)}, \quad \frac{R_n}{1.67} \ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-6314": {
+        "group": "steel-joints",
+        "slug": "g-6314-aisc-bearing-strength",
+        "featured_case": "G-6314-V1",
+        "guidance": (
+            "Use this for steel parts that press directly on each other: milled column ends or bearing stiffeners on a flange, a pin bearing on the side of its hole, or a girder resting on an expansion roller or rocker. The result is the force the contact can carry before the steel yields locally."
+        ),
+        "formulas_latex": [
+            r"R_n = 1.8\, F_y A_{pb}",
+            r"d \le 630\ \text{mm}: \ R_n = \frac{1.2 (F_y - 90)\, l_b\, d}{20}",
+            r"d > 630\ \text{mm}: \ R_n = \frac{30.2 (F_y - 90)\, l_b \sqrt{d}}{20}",
+            r"R_c = 0.75\, R_n \ \text{(LRFD)}, \quad \frac{R_n}{2.00} \ \text{(ASD)}",
         ],
     },
 }

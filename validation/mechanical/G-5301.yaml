@@ -1,0 +1,313 @@
+calculation: mechanical/G-5301
+cases:
+- id: G-5301-V1
+  title: Interior pair 2 × 120 × 16 on a 1200 × 10 web, F_y = 345 MPa, 25 mm clips, LRFD
+  kind: hand_calculation
+  source: 'Strip 25·10 = 250 mm. A = 2·120·16 + 250·10 = 6340 mm². I = 16·250³/12 + 234·10³/12 = 2.0853×10⁷ mm⁴;
+    r = 57.35 mm; 0.75·1200/r = 15.7 ≤ 25, so P_n = 345·6340 = 2187.3 kN, φP_n = 1968.6 kN. Bearing: A_pb = 2·95·16
+    = 3040 mm², R_n = 1.8·345·3040 = 1887.8 kN, φR_n = 1415.9 kN, which governs.'
+  inputs:
+    stiffener_width: 120 mm
+    stiffener_thickness: 16 mm
+    web_thickness: 10 mm
+    web_depth: 1200 mm
+    yield_strength: 345 MPa
+    location: interior
+    corner_clip: 25 mm
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      moment_of_inertia:
+        value: 20852800.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 15.693
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_area:
+        value: 3040.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 6340
+        unit: mm**2
+        rel_tol: 1.0e-12
+      radius_of_gyration:
+        value: 57.350592247379026
+        unit: mm
+        rel_tol: 1.0e-09
+      column_strength:
+        value: 1968.57
+        unit: kN
+        rel_tol: 1.0e-09
+      bearing_strength:
+        value: 1415.8800000000003
+        unit: kN
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 1415.8800000000003
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5301-V2
+  title: The same pair at the girder end, ASD, 900 kN
+  kind: hand_calculation
+  source: 'Strip 12·10 = 120 mm: A = 3840 + 1200 = 5040 mm². Column P_n/1.67 = 345·5040/1.67 = 1041.2 kN; bearing
+    1887.8/2.00 = 943.9 kN governs; 900/943.9 = 0.953.'
+  inputs:
+    stiffener_width: 120 mm
+    stiffener_thickness: 16 mm
+    web_thickness: 10 mm
+    web_depth: 1200 mm
+    yield_strength: 345 MPa
+    location: end
+    corner_clip: 25 mm
+    design_basis: ASD
+    required_strength: 900 kN
+  expect:
+    no_warnings: true
+    results:
+      column_strength:
+        value: 1041.2
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_strength:
+        value: 943.92
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_of_inertia:
+        value: 20842000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 64.3064
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 13.9955
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_area:
+        value: 3040.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 5040
+        unit: mm**2
+        rel_tol: 1.0e-12
+      available_strength:
+        value: 943.92
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.9534706331045004
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5301-V3
+  title: 'Slender case: end pair 2 × 60 × 8 on a 2400 × 8 web'
+  kind: hand_calculation
+  source: 'Strip 96 mm: A = 1728 mm², r = 28.48 mm, L_c/r = 1800/28.48 = 63.2 > 25. F_e = π²E/63.2² = 494 MPa; F_y/F_e
+    = 0.698 ≤ 2.25, F_cr = 0.658^(F_y/F_e)·F_y = 257 MPa; φP_n = 0.90·257·1728 = 400.6 kN; bearing on 2·(60 − 15)·8
+    = 720 mm² gives 0.75·1.8·345·720 = 335.3 kN, which governs.'
+  inputs:
+    stiffener_width: 60 mm
+    stiffener_thickness: 8 mm
+    web_thickness: 8 mm
+    web_depth: 2400 mm
+    yield_strength: 345 MPa
+    location: end
+    corner_clip: 15 mm
+    design_basis: LRFD
+  expect:
+    warnings:
+    - chapter_e
+    results:
+      available_strength:
+        value: 335.34
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_strength:
+        value: 335.34
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 1728.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      moment_of_inertia:
+        value: 1401860.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 28.4826
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_area:
+        value: 720.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 63.19644838426984
+        unit: '1'
+        rel_tol: 1.0e-09
+      column_strength:
+        value: 400.5791690485551
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5301-V4
+  title: Thin stiffener 2 × 200 × 12
+  kind: hand_calculation
+  source: '200/12 = 16.7 > 16: J10.8(b) is not met.'
+  inputs:
+    stiffener_width: 200 mm
+    stiffener_thickness: 12 mm
+    web_thickness: 10 mm
+    web_depth: 1200 mm
+    yield_strength: 345 MPa
+    location: interior
+    corner_clip: 25 mm
+    design_basis: LRFD
+  expect:
+    warnings:
+    - stiffener_too_thin
+    results:
+      available_strength:
+        value: 1956.15
+        unit: kN
+        rel_tol: 1.0e-05
+      column_strength:
+        value: 2266.65
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_strength:
+        value: 1956.15
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 7300.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      moment_of_inertia:
+        value: 68940800.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 97.18
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 9.26117
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_area:
+        value: 4200.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 16.666666666666668
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5301-B1
+  title: b_s/t_s exactly 16
+  kind: boundary
+  source: 192/12 = 16 satisfies J10.8(b).
+  inputs:
+    stiffener_width: 192 mm
+    stiffener_thickness: 12 mm
+    web_thickness: 10 mm
+    web_depth: 1200 mm
+    yield_strength: 345 MPa
+    location: interior
+    corner_clip: 25 mm
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 1866.73
+        unit: kN
+        rel_tol: 1.0e-05
+      column_strength:
+        value: 2207.03
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_strength:
+        value: 1866.73
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 7108.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      moment_of_inertia:
+        value: 61182800.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 92.7771
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 9.70066
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_area:
+        value: 4008.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 16
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5301-R1
+  title: Unknown location
+  kind: reject
+  inputs:
+    stiffener_width: 120 mm
+    stiffener_thickness: 16 mm
+    web_thickness: 10 mm
+    web_depth: 1200 mm
+    yield_strength: 345 MPa
+    location: middle
+    corner_clip: 25 mm
+    design_basis: LRFD
+  expect_error: invalid_value
+- id: G-5301-R2
+  title: Negative clip
+  kind: reject
+  inputs:
+    stiffener_width: 120 mm
+    stiffener_thickness: 16 mm
+    web_thickness: 10 mm
+    web_depth: 1200 mm
+    yield_strength: 345 MPa
+    location: interior
+    corner_clip: -5 mm
+    design_basis: LRFD
+  expect_error: out_of_scope
+- id: G-5301-R3
+  title: Zero stiffener thickness
+  kind: reject
+  inputs:
+    stiffener_width: 120 mm
+    stiffener_thickness: 0 mm
+    web_thickness: 10 mm
+    web_depth: 1200 mm
+    yield_strength: 345 MPa
+    location: interior
+    corner_clip: 25 mm
+    design_basis: LRFD
+  expect_error: out_of_scope

@@ -1,0 +1,357 @@
+calculation: mechanical/G-5304
+cases:
+- id: G-5304-V1
+  title: Web 1200 x 10, F_y = 345 MPa, stiffeners at 1500 mm, no shears given
+  kind: hand_calculation
+  source: 'I_st1 = 1200⁴/40·(345/199,947.96)^1.5 = 3.72×10⁶ mm⁴ (ρ_st = 1). a/h = 1.25 gives 2.5/1.5625 − 2 = −0.4
+    < 0.5, so I_st2 = 0.5·1200·10³ = 6.0×10⁵ mm⁴. With no shears ρ_w = 1: required I_st1.'
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 10 mm
+    panel_width: 1500 mm
+    web_yield_strength: 345 MPa
+    stiffener_yield_strength: 345 MPa
+  expect:
+    warnings:
+    - conservative_ist1
+    results:
+      shear_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      unstiffened_limit:
+        value: 59.2221
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_thickness_limit:
+        value: 13.4815
+        unit: '1'
+        rel_tol: 1.0e-05
+      ist1:
+        value: 3715507.729917744
+        unit: mm**4
+        rel_tol: 1.0e-09
+      ist2:
+        value: 600000.0
+        unit: mm**4
+        rel_tol: 1.0e-09
+      required_inertia:
+        value: 3715507.729917744
+        unit: mm**4
+        rel_tol: 1.0e-09
+      stiffeners_not_required:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5304-V2
+  title: Same web with V_r = 900, V_c1 = 1100, V_c2 = 700 kN and a 2×120×10 pair (I_st = 1.45×10⁷ mm⁴)
+  kind: hand_calculation
+  source: ρ_w = (900 − 700)/(1100 − 700) = 0.5. I_req = 6.0×10⁵ + 0.5·(3.72×10⁶ − 6.0×10⁵) = 2.16×10⁶ mm⁴.
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 10 mm
+    panel_width: 1500 mm
+    web_yield_strength: 345 MPa
+    stiffener_yield_strength: 345 MPa
+    required_shear: 900 kN
+    postbuckling_shear: 1100 kN
+    buckling_shear: 700 kN
+    provided_inertia: 14500000.0 mm**4
+  expect:
+    no_warnings: true
+    results:
+      stiffeners_not_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      ist1:
+        value: 3715510.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      ist2:
+        value: 600000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      unstiffened_limit:
+        value: 59.2221
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_thickness_limit:
+        value: 13.4815
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-12
+      required_inertia:
+        value: 2157753.864958872
+        unit: mm**4
+        rel_tol: 1.0e-09
+      inertia_utilization:
+        value: 0.14881061137647394
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5304-V3
+  title: Stiffener in 250 MPa steel on the 345 MPa web, b/t = 18
+  kind: hand_calculation
+  source: 'ρ_st = 345/250 = 1.38, I_st1 grows by 1.38^1.3. (b/t) limit 0.56·√(199,947.96/250) = 15.84: 18 exceeds
+    it.'
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 10 mm
+    panel_width: 1500 mm
+    web_yield_strength: 345 MPa
+    stiffener_yield_strength: 250 MPa
+    stiffener_width_thickness: 18
+  expect:
+    warnings:
+    - conservative_ist1
+    - stiffener_too_slender
+    results:
+      required_inertia:
+        value: 5647560.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      stiffeners_not_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      width_thickness_utilization:
+        value: 1.13657
+        unit: '1'
+        rel_tol: 1.0e-05
+      ist2:
+        value: 600000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      unstiffened_limit:
+        value: 59.2221
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 1.38
+        unit: '1'
+        rel_tol: 1.0e-12
+      ist1:
+        value: 5647561.663269075
+        unit: mm**4
+        rel_tol: 1.0e-09
+      width_thickness_limit:
+        value: 15.837131085648059
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5304-V4
+  title: 'Close stiffeners: a = 600 mm, V_r below V_c2'
+  kind: hand_calculation
+  source: 'a/h = 0.5: I_st2 = (2.5/0.25 − 2)·600·10³ = 4.8×10⁶ mm⁴ with b_p = a = 600. ρ_w = 0, so the requirement
+    is I_st2.'
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 10 mm
+    panel_width: 600 mm
+    web_yield_strength: 345 MPa
+    stiffener_yield_strength: 345 MPa
+    required_shear: 500 kN
+    postbuckling_shear: 1100 kN
+    buckling_shear: 700 kN
+  expect:
+    no_warnings: true
+    results:
+      stiffeners_not_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      ist1:
+        value: 3715510.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      unstiffened_limit:
+        value: 59.2221
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_thickness_limit:
+        value: 13.4815
+        unit: '1'
+        rel_tol: 1.0e-05
+      ist2:
+        value: 4800000.0
+        unit: mm**4
+        rel_tol: 1.0e-09
+      shear_ratio:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+      required_inertia:
+        value: 4800000.0
+        unit: mm**4
+        rel_tol: 1.0e-09
+- id: G-5304-V5
+  title: Stocky web 500 x 10 in 345 MPa steel
+  kind: hand_calculation
+  source: 'h/t_w = 50 ≤ 2.46·√(199,947.96/345) = 59.2: stiffeners are not required.'
+  inputs:
+    web_depth: 500 mm
+    web_thickness: 10 mm
+    panel_width: 1500 mm
+    web_yield_strength: 345 MPa
+    stiffener_yield_strength: 345 MPa
+  expect:
+    warnings:
+    - conservative_ist1
+    - not_required
+    results:
+      required_inertia:
+        value: 111988.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      ist1:
+        value: 111988.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      ist2:
+        value: 250000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_thickness_limit:
+        value: 13.4815
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffeners_not_required:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      unstiffened_limit:
+        value: 59.22213341472345
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5304-B1
+  title: a/h such that 2.5/(a/h)² − 2 = 0.5
+  kind: boundary
+  source: 'a/h = 1: 2.5 − 2 = 0.5, the lower bound exactly. I_st2 = 0.5·1200·10³.'
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 10 mm
+    panel_width: 1200 mm
+    web_yield_strength: 345 MPa
+    stiffener_yield_strength: 345 MPa
+    required_shear: 500 kN
+    postbuckling_shear: 1100 kN
+    buckling_shear: 700 kN
+  expect:
+    no_warnings: true
+    results:
+      required_inertia:
+        value: 600000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      stiffeners_not_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      ist1:
+        value: 3715510.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      strength_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      unstiffened_limit:
+        value: 59.2221
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_thickness_limit:
+        value: 13.4815
+        unit: '1'
+        rel_tol: 1.0e-05
+      ist2:
+        value: 600000.0
+        unit: mm**4
+        rel_tol: 1.0e-09
+- id: G-5304-R1
+  title: Only V_r given
+  kind: reject
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 10 mm
+    panel_width: 1500 mm
+    web_yield_strength: 345 MPa
+    stiffener_yield_strength: 345 MPa
+    required_shear: 900 kN
+  expect_error: invalid_value
+- id: G-5304-R2
+  title: V_c1 not above V_c2
+  kind: reject
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 10 mm
+    panel_width: 1500 mm
+    web_yield_strength: 345 MPa
+    stiffener_yield_strength: 345 MPa
+    required_shear: 500 kN
+    postbuckling_shear: 700 kN
+    buckling_shear: 700 kN
+  expect_error: invalid_value
+- id: G-5304-R3
+  title: Zero panel width
+  kind: reject
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 10 mm
+    panel_width: 0 mm
+    web_yield_strength: 345 MPa
+    stiffener_yield_strength: 345 MPa
+  expect_error: out_of_scope

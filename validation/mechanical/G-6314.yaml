@@ -1,0 +1,155 @@
+calculation: mechanical/G-6314
+cases:
+- id: G-6314-V1
+  title: Fitted stiffener ends, A_pb = 3040 mm², F_y = 345 MPa, LRFD
+  kind: hand_calculation
+  source: R_n = 1.8·345·3040 = 1887.84 kN; φR_n = 0.75·R_n = 1415.88 kN.
+  inputs:
+    surface: finished
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    bearing_area: 3040 mm**2
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 1887.84
+        unit: kN
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 1415.88
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6314-V2
+  title: Roller d = 300 mm, l_b = 500 mm, F_y = 345 MPa, ASD
+  kind: hand_calculation
+  source: 'd ≤ 630: R_n = 1.2·(345 − 90)·500·300/20 = 2,295,000 N = 2295 kN; R_n/2 = 1147.5 kN.'
+  inputs:
+    surface: roller
+    yield_strength: 345 MPa
+    design_basis: ASD
+    roller_diameter: 300 mm
+    bearing_length: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      strength_per_length:
+        value: 4590.0
+        unit: N/mm
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 2295
+        unit: kN
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 1147.5
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6314-V3
+  title: Rocker d = 800 mm, l_b = 500 mm, 900 kN at LRFD
+  kind: hand_calculation
+  source: 'd > 630: R_n = 30.2·255·500·√800/20 = 5445.4 kN; φR_n = 4084.1 kN; 900/4084.1 = 0.220.'
+  inputs:
+    surface: roller
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    roller_diameter: 800 mm
+    bearing_length: 500 mm
+    required_strength: 900 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 4084.07
+        unit: kN
+        rel_tol: 1.0e-05
+      strength_per_length:
+        value: 10890.9
+        unit: N/mm
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 5445.4293219176025
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.22036829955170942
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6314-V4
+  title: 'Pin bearing: 50 mm pin in a 20 mm plate of 250 MPa steel, 600 kN'
+  kind: hand_calculation
+  source: A_pb = 50·20 = 1000 mm². R_n = 450 kN, φR_n = 337.5 kN; 600/337.5 = 1.778.
+  inputs:
+    surface: finished
+    yield_strength: 250 MPa
+    design_basis: LRFD
+    bearing_area: 1000 mm**2
+    required_strength: 600 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      nominal_strength:
+        value: 450.0
+        unit: kN
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 337.5
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 1.7777777777777777
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6314-B1
+  title: Roller diameter exactly 630 mm
+  kind: boundary
+  source: 'd = 630 still uses the linear-d equation: 1.2·255·500·630/20 = 4819.5 kN.'
+  inputs:
+    surface: roller
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    roller_diameter: 630 mm
+    bearing_length: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 3614.62
+        unit: kN
+        rel_tol: 1.0e-05
+      strength_per_length:
+        value: 9639.0
+        unit: N/mm
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 4819.5
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6314-R1
+  title: Finished surface without the area
+  kind: reject
+  inputs:
+    surface: finished
+    yield_strength: 345 MPa
+    design_basis: LRFD
+  expect_error: invalid_value
+- id: G-6314-R2
+  title: Roller without its length
+  kind: reject
+  inputs:
+    surface: roller
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    roller_diameter: 300 mm
+  expect_error: invalid_value
+- id: G-6314-R3
+  title: Unknown surface
+  kind: reject
+  inputs:
+    surface: rocker
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    roller_diameter: 300 mm
+    bearing_length: 500 mm
+  expect_error: invalid_value
