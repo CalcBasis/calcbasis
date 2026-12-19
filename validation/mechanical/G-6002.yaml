@@ -1,0 +1,318 @@
+calculation: mechanical/G-6002
+cases:
+- id: G-6002-V1
+  title: HEB 300 S355, unstiffened, single-sided joint, M_b1,Ed = 200 kN·m, z = 386.5 mm
+  kind: hand_calculation
+  source: d_c/t_w = 208/11 = 18.9 ≤ 69ε = 56.1; V_wp,Rd = 0.9·355·4745/√3 = 875.3 kN; V_wp,Ed = 200e3/386.5 = 517.5
+    kN; utilization 0.591.
+  inputs:
+    web_depth: 208 mm
+    web_thickness: 11 mm
+    web_yield: 355 MPa
+    shear_area: 4745 mm**2
+    beam_moment_1: 200 kN*m
+    lever_arm: 386.5 mm
+  expect:
+    no_warnings: true
+    results:
+      base_resistance:
+        value: 875.279
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_shear_area:
+        value: 4745.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 18.9091
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 56.1395
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 875.2788852238754
+        unit: kN
+        rel_tol: 1.0e-09
+      design_shear:
+        value: 517.4644243208279
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.5911994828807883
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6002-V2
+  title: Double-sided joint, M_b1 = 250, M_b2 = 100 kN·m, column shears 60 and 20 kN
+  kind: hand_calculation
+  source: V_wp,Ed = (250 − 100)e3/386.5 − (60 − 20)/2 = 388.1 − 20 = 368.1 kN.
+  inputs:
+    web_depth: 208 mm
+    web_thickness: 11 mm
+    web_yield: 355 MPa
+    shear_area: 4745 mm**2
+    beam_moment_1: 250 kN*m
+    beam_moment_2: 100 kN*m
+    lever_arm: 386.5 mm
+    column_shear_1: 60 kN
+    column_shear_2: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 875.279
+        unit: kN
+        rel_tol: 1.0e-05
+      base_resistance:
+        value: 875.279
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_shear_area:
+        value: 4745.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 18.9091
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 56.1395
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_shear:
+        value: 368.098318240621
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.42054975214724877
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6002-V3
+  title: One supplementary plate b_s = 200 mm, t_s = 12 mm
+  kind: hand_calculation
+  source: 40εt_s = 390.5 mm > 200; A_vc = 4745 + 200·11 = 6945 mm²; V_wp,Rd = 0.9·355·6945/√3 = 1281.1 kN.
+  inputs:
+    web_depth: 208 mm
+    web_thickness: 11 mm
+    web_yield: 355 MPa
+    shear_area: 4745 mm**2
+    supplementary_plates: '1'
+    plate_width: 200 mm
+    plate_thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      base_resistance:
+        value: 1281.1
+        unit: kN
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 18.9091
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 56.1395
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 1281.0983894372634
+        unit: kN
+        rel_tol: 1.0e-09
+      effective_shear_area:
+        value: 6945.0
+        unit: mm**2
+        rel_tol: 1.0e-12
+- id: G-6002-V4
+  title: 'Plates on both sides: the second adds no shear area'
+  kind: hand_calculation
+  source: '6.2.6.1(6): A_vc = 6945 mm² as with one plate.'
+  inputs:
+    web_depth: 208 mm
+    web_thickness: 11 mm
+    web_yield: 355 MPa
+    shear_area: 4745 mm**2
+    supplementary_plates: '2'
+    plate_width: 200 mm
+    plate_thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      base_resistance:
+        value: 1281.1
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_shear_area:
+        value: 6945.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 18.9091
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 56.1395
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 1281.0983894372634
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6002-V5
+  title: 'Transverse stiffeners: M_pl,fc,Rd = 6.4 kN·m, M_pl,st,Rd = 2.0 kN·m, d_s = 281 mm'
+  kind: hand_calculation
+  source: 4·6.4/0.281 = 91.1 kN; limit (2·6.4 + 2·2.0)/0.281 = 59.8 kN governs; V_wp,Rd = 875.3 + 59.8 = 935.1 kN.
+  inputs:
+    web_depth: 208 mm
+    web_thickness: 11 mm
+    web_yield: 355 MPa
+    shear_area: 4745 mm**2
+    stiffener_spacing: 281 mm
+    flange_plastic_moment: 6.4 kN*m
+    stiffener_plastic_moment: 2.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      base_resistance:
+        value: 875.279
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_shear_area:
+        value: 4745.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 18.9091
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 56.1395
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_addition:
+        value: 59.7864768683274
+        unit: kN
+        rel_tol: 1.0e-09
+      shear_resistance:
+        value: 935.0653620922028
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6002-V6
+  title: 'Stiffeners with a strong stiffener: 4M_pl,fc,Rd/d_s governs'
+  kind: hand_calculation
+  source: 'M_pl,st,Rd = 10 kN·m: limit (12.8 + 20)/0.281 = 116.7 kN > 91.1 kN; V_wp,add,Rd = 91.1 kN.'
+  inputs:
+    web_depth: 208 mm
+    web_thickness: 11 mm
+    web_yield: 355 MPa
+    shear_area: 4745 mm**2
+    stiffener_spacing: 281 mm
+    flange_plastic_moment: 6.4 kN*m
+    stiffener_plastic_moment: 10 kN*m
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 966.382
+        unit: kN
+        rel_tol: 1.0e-05
+      base_resistance:
+        value: 875.279
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_shear_area:
+        value: 4745.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 18.9091
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 56.1395
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_addition:
+        value: 91.10320284697508
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6002-B1
+  title: Web slenderness exactly at 69ε
+  kind: boundary
+  source: t_w = 11 mm, d_c = 69·0.81362·11 = 617.5 mm is accepted; V_wp,Rd = 875.3 kN.
+  inputs:
+    web_depth: 617.534933 mm
+    web_thickness: 11 mm
+    web_yield: 355 MPa
+    shear_area: 4745 mm**2
+    design_shear: 875.2789 kN
+  expect:
+    no_warnings: true
+    results:
+      base_resistance:
+        value: 875.279
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_shear_area:
+        value: 4745.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 56.1395
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 56.1395
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 875.2788852238754
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 1.000000016881619
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-6002-R1
+  title: Slender web d_c/t_w = 60 > 56.1
+  kind: reject
+  inputs:
+    web_depth: 660 mm
+    web_thickness: 11 mm
+    web_yield: 355 MPa
+    shear_area: 4745 mm**2
+  expect_error: out_of_scope
+- id: G-6002-R2
+  title: Supplementary plate thinner than the web
+  kind: reject
+  inputs:
+    web_depth: 208 mm
+    web_thickness: 11 mm
+    web_yield: 355 MPa
+    shear_area: 4745 mm**2
+    supplementary_plates: '1'
+    plate_width: 200 mm
+    plate_thickness: 10 mm
+  expect_error: out_of_scope
+- id: G-6002-R3
+  title: 'Plate too wide: b_s ≥ 40εt_s'
+  kind: reject
+  inputs:
+    web_depth: 208 mm
+    web_thickness: 11 mm
+    web_yield: 355 MPa
+    shear_area: 4745 mm**2
+    supplementary_plates: '1'
+    plate_width: 400 mm
+    plate_thickness: 12 mm
+  expect_error: out_of_scope
+- id: G-6002-R4
+  title: Beam moment without lever arm
+  kind: reject
+  inputs:
+    web_depth: 208 mm
+    web_thickness: 11 mm
+    web_yield: 355 MPa
+    shear_area: 4745 mm**2
+    beam_moment_1: 200 kN*m
+  expect_error: missing_input
