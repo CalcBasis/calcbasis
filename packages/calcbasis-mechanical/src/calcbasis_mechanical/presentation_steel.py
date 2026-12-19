@@ -77,6 +77,8 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "l_b/d": r"l_b/d",
+    "ρ": r"\rho",
     "h_0/t_w": r"h_0/t_w",
     "2h_c/t_w": r"2 h_c/t_w",
     "v_G+v_Q": r"v_G + v_Q",
@@ -3655,6 +3657,76 @@ STEEL = {
             r"\frac{h_0}{t_w} > 170\, \varepsilon_k \ \text{(restrained)}, \ 150\, \varepsilon_k \ \text{(not restrained)}: \ \text{longitudinal stiffeners}",
             r"\text{monosymmetric:} \ \frac{2 h_c}{t_w} \ \text{in place of} \ \frac{h_0}{t_w}",
             r"\frac{h_0}{t_w} \le 250",
+        ],
+    },
+    "mechanical/G-5201": {
+        "group": "steel-plates",
+        "slug": "g-5201-aisc-flange-local-bending",
+        "featured_case": "G-5201-V1",
+        "guidance": (
+            "Use this where something pulls on the face of a flange, such as the tension flange of a beam welded to a column flange. The pull tries to bend the column flange outward. The calculation gives the force the bare flange can take; if the pull is larger, stiffeners behind the flange are needed."
+        ),
+        "formulas_latex": [
+            r"R_n = 6.25\, F_{yf}\, t_f^2",
+            r"x < 10\, t_f: \ R_n \to 0.5\, R_n",
+            r"R_c = 0.90\, R_n \ \text{(LRFD)}, \quad R_c = \frac{R_n}{1.67} \ \text{(ASD)}",
+            r"b_l < 0.15\, b_f: \ \text{no check needed}",
+        ],
+    },
+    "mechanical/G-5202": {
+        "group": "steel-plates",
+        "slug": "g-5202-aisc-web-local-yielding",
+        "featured_case": "G-5202-V1",
+        "guidance": (
+            "Use this where a concentrated force enters a beam or column through its flange, such as a beam resting on a support or a column sitting on a beam. The force spreads into the web over a short length, and the web must not yield there. Give the bearing length and where the force sits along the member; near the member end the force spreads to one side only and the strength is lower."
+        ),
+        "formulas_latex": [
+            r"R_n = F_{yw}\, t_w\, (5k + l_b), \quad x > d",
+            r"R_n = F_{yw}\, t_w\, (2.5k + l_b), \quad x \le d",
+            r"R_c = 1.00\, R_n \ \text{(LRFD)}, \quad R_c = \frac{R_n}{1.50} \ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-5203": {
+        "group": "steel-plates",
+        "slug": "g-5203-aisc-web-local-crippling",
+        "featured_case": "G-5203-V1",
+        "guidance": (
+            "Use this together with the web yielding check where a compressive concentrated force bears on a flange. A thin web can crumple locally under the load before it yields. The strength depends on the web and flange thicknesses and on the bearing length compared with the member depth, and it is roughly halved close to the member end."
+        ),
+        "formulas_latex": [
+            r"R_n = C\, t_w^2\, B \sqrt{\frac{E\, F_{yw}\, t_f}{t_w}}\, Q_f",
+            r"x \ge \frac{d}{2}: \ C = 0.80, \ B = 1 + 3 \left(\frac{l_b}{d}\right) \left(\frac{t_w}{t_f}\right)^{1.5}",
+            r"x < \frac{d}{2}, \ \frac{l_b}{d} \le 0.2: \ C = 0.40, \ B = 1 + 3 \left(\frac{l_b}{d}\right) \left(\frac{t_w}{t_f}\right)^{1.5}",
+            r"x < \frac{d}{2}, \ \frac{l_b}{d} > 0.2: \ C = 0.40, \ B = 1 + \left(\frac{4 l_b}{d} - 0.2\right) \left(\frac{t_w}{t_f}\right)^{1.5}",
+            r"R_c = 0.75\, R_n \ \text{(LRFD)}, \quad R_c = \frac{R_n}{2.00} \ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-5204": {
+        "group": "steel-plates",
+        "slug": "g-5204-aisc-web-sidesway-buckling",
+        "featured_case": "G-5204-V1",
+        "guidance": (
+            "Use this for a beam that carries a concentrated load on its compression flange while its tension flange is not braced sideways at the load. The web can then buckle by letting the tension flange kick out sideways. Give the web and flange sizes, the unbraced length and whether the loaded flange is held against rotation. For stocky webs or long unbraced lengths the calculation gives a strength; otherwise it reports that this failure mode does not apply."
+        ),
+        "formulas_latex": [
+            r"\rho = \frac{h/t_w}{L_b/b_f}",
+            r"\text{restrained}, \ \rho \le 2.3: \ R_n = \frac{C_r\, t_w^3\, t_f}{h^2} \left(1 + 0.4 \rho^3\right)",
+            r"\text{unrestrained}, \ \rho \le 1.7: \ R_n = \frac{C_r\, t_w^3\, t_f}{h^2} \left(0.4 \rho^3\right)",
+            r"C_r = 6.6 \times 10^6\ \text{MPa} \ (M < M_y), \quad 3.3 \times 10^6\ \text{MPa} \ \text{otherwise}",
+            r"R_c = 0.85\, R_n \ \text{(LRFD)}, \quad R_c = \frac{R_n}{1.76} \ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-5205": {
+        "group": "steel-plates",
+        "slug": "g-5205-aisc-web-compression-buckling",
+        "featured_case": "G-5205-V1",
+        "guidance": (
+            "Use this where a web is squeezed from both sides at the same place, such as a column web between the compression flanges of two beams framing in from opposite sides. The web acts like a short strut across its depth and can buckle. The strength rises steeply with web thickness and is halved near the member end."
+        ),
+        "formulas_latex": [
+            r"R_n = \frac{24\, t_w^3 \sqrt{E\, F_{yw}}}{h}\, Q_f",
+            r"x < \frac{d}{2}: \ R_n \to 0.5\, R_n",
+            r"R_c = 0.90\, R_n \ \text{(LRFD)}, \quad R_c = \frac{R_n}{1.67} \ \text{(ASD)}",
         ],
     },
 }

@@ -1,0 +1,207 @@
+calculation: mechanical/G-5202
+cases:
+- id: G-5202-V1
+  title: Web 10 mm, F_y = 345 MPa, k = 30 mm, 100 mm bearing, force 1 m from the end of a 400 mm deep beam, LRFD
+  kind: hand_calculation
+  source: 'x > d: 5·30 + 100 = 250 mm. R_n = 345·10·250 = 862,500 N = 862.5 kN; φ = 1.00.'
+  inputs:
+    web_thickness: 10 mm
+    web_yield_strength: 345 MPa
+    k_distance: 30 mm
+    bearing_length: 100 mm
+    end_distance: 1000 mm
+    depth: 400 mm
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      effective_bearing_length:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_length:
+        value: 250
+        unit: mm
+        rel_tol: 1.0e-12
+      nominal_strength:
+        value: 862.5
+        unit: kN
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 862.5
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5202-V2
+  title: The same beam, reaction 50 mm from the end
+  kind: hand_calculation
+  source: 'x ≤ d: 2.5·30 + 100 = 175 mm. R_n = 345·10·175 = 603.75 kN.'
+  inputs:
+    web_thickness: 10 mm
+    web_yield_strength: 345 MPa
+    k_distance: 30 mm
+    bearing_length: 100 mm
+    end_distance: 50 mm
+    depth: 400 mm
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 603.75
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_bearing_length:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_length:
+        value: 175
+        unit: mm
+        rel_tol: 1.0e-12
+      nominal_strength:
+        value: 603.75
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5202-V3
+  title: End reaction on a 20 mm bearing, ASD, 200 kN
+  kind: hand_calculation
+  source: 'l_b raised to k = 30 mm: 75 + 30 = 105 mm. R_n = 362.25 kN; R_n/1.50 = 241.5 kN; 200/241.5 = 0.828.'
+  inputs:
+    web_thickness: 10 mm
+    web_yield_strength: 345 MPa
+    k_distance: 30 mm
+    bearing_length: 20 mm
+    end_distance: 10 mm
+    depth: 400 mm
+    design_basis: ASD
+    end_reaction: 'yes'
+    required_strength: 200 kN
+  expect:
+    warnings:
+    - bearing_length_raised
+    results:
+      yield_length:
+        value: 105.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_bearing_length:
+        value: 30
+        unit: mm
+        rel_tol: 1.0e-12
+      nominal_strength:
+        value: 362.25
+        unit: kN
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 241.5
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.8281573498964804
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5202-V4
+  title: The same 20 mm bearing for a force that is not an end reaction
+  kind: hand_calculation
+  source: 'l_b stays 20 mm: 75 + 20 = 95 mm, R_n = 327.75 kN. 350 kN required at LRFD: 1.068.'
+  inputs:
+    web_thickness: 10 mm
+    web_yield_strength: 345 MPa
+    k_distance: 30 mm
+    bearing_length: 20 mm
+    end_distance: 10 mm
+    depth: 400 mm
+    design_basis: LRFD
+    required_strength: 350 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      available_strength:
+        value: 327.75
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_length:
+        value: 95.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_bearing_length:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 327.75
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 1.0678871090770403
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5202-B1
+  title: Force exactly d from the end
+  kind: boundary
+  source: 'x = d = 400 mm counts as the end case: 2.5k + l_b = 175 mm.'
+  inputs:
+    web_thickness: 10 mm
+    web_yield_strength: 345 MPa
+    k_distance: 30 mm
+    bearing_length: 100 mm
+    end_distance: 400 mm
+    depth: 400 mm
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 603.75
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 603.75
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_bearing_length:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_length:
+        value: 175
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-5202-R1
+  title: Zero bearing length
+  kind: reject
+  inputs:
+    web_thickness: 10 mm
+    web_yield_strength: 345 MPa
+    k_distance: 30 mm
+    bearing_length: 0 mm
+    end_distance: 1000 mm
+    depth: 400 mm
+    design_basis: LRFD
+  expect_error: out_of_scope
+- id: G-5202-R2
+  title: Negative end distance
+  kind: reject
+  inputs:
+    web_thickness: 10 mm
+    web_yield_strength: 345 MPa
+    k_distance: 30 mm
+    bearing_length: 100 mm
+    end_distance: -5 mm
+    depth: 400 mm
+    design_basis: LRFD
+  expect_error: out_of_scope
+- id: G-5202-R3
+  title: Unknown end_reaction value
+  kind: reject
+  inputs:
+    web_thickness: 10 mm
+    web_yield_strength: 345 MPa
+    k_distance: 30 mm
+    bearing_length: 100 mm
+    end_distance: 1000 mm
+    depth: 400 mm
+    design_basis: LRFD
+    end_reaction: maybe
+  expect_error: invalid_value

@@ -1,0 +1,282 @@
+calculation: mechanical/G-5204
+cases:
+- id: G-5204-V1
+  title: Web 10 mm, flange 16 x 200 mm, h = 340 mm, L_b = 6 m, flange restrained against rotation, below yield,
+    LRFD
+  kind: hand_calculation
+  source: ρ = (340/10)/(6000/200) = 1.1333 ≤ 2.3. C_r·t_w³·t_f/h² = 6.6×10⁶·1000·16/115,600 = 913.5 kN. R_n = 913.5·(1
+    + 0.4·1.1333³) = 1,445.4 kN; φR_n = 0.85·R_n = 1,228.6 kN.
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    web_clear_depth: 340 mm
+    unbraced_length: 6000 mm
+    flange_width: 200 mm
+    flange_restraint: restrained
+    moment_level: below_yield
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      ratio_limit:
+        value: 2.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      cr_factor:
+        value: 6600000.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness_ratio:
+        value: 1.1333333333333333
+        unit: '1'
+        rel_tol: 1.0e-09
+      nominal_strength:
+        value: 1445.4059207996922
+        unit: kN
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 1228.5950326797386
+        unit: kN
+        rel_tol: 1.0e-09
+      applies:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5204-V2
+  title: The same with the flange not restrained, ASD, 250 kN
+  kind: hand_calculation
+  source: R_n = 913.5·0.4·1.1333³ = 531.9 kN; R_n/1.76 = 302.2 kN; 250/302.2 = 0.827.
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    web_clear_depth: 340 mm
+    unbraced_length: 6000 mm
+    flange_width: 200 mm
+    flange_restraint: unrestrained
+    moment_level: below_yield
+    design_basis: ASD
+    required_strength: 250 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 302.222
+        unit: kN
+        rel_tol: 1.0e-05
+      applies:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_ratio:
+        value: 1.13333
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_limit:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      cr_factor:
+        value: 6600000.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 531.911111111111
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.8272058823529413
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5204-V3
+  title: Restrained flange with the moment at or above yield
+  kind: hand_calculation
+  source: 'C_r = 3.3×10⁶ MPa: half of V1, 722.7 kN.'
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    web_clear_depth: 340 mm
+    unbraced_length: 6000 mm
+    flange_width: 200 mm
+    flange_restraint: restrained
+    moment_level: at_or_above_yield
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 614.298
+        unit: kN
+        rel_tol: 1.0e-05
+      applies:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_ratio:
+        value: 1.13333
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_limit:
+        value: 2.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      cr_factor:
+        value: 3300000.0
+        unit: MPa
+        rel_tol: 1.0e-12
+      nominal_strength:
+        value: 722.7029603998461
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5204-V4
+  title: L_b = 3 m, flange not restrained
+  kind: hand_calculation
+  source: 'ρ = 34/15 = 2.267 > 1.7: the limit state does not apply and no strength is given.'
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    web_clear_depth: 340 mm
+    unbraced_length: 3000 mm
+    flange_width: 200 mm
+    flange_restraint: unrestrained
+    moment_level: below_yield
+    design_basis: LRFD
+  expect:
+    warnings:
+    - limit_state_not_applicable
+    results:
+      ratio_limit:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      cr_factor:
+        value: 6600000.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness_ratio:
+        value: 2.2666666666666666
+        unit: '1'
+        rel_tol: 1.0e-09
+      applies:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5204-V5
+  title: L_b = 3 m, flange restrained
+  kind: hand_calculation
+  source: 'ρ = 2.267 ≤ 2.3: R_n = 913.5·(1 + 0.4·2.267³) = 5,169 kN.'
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    web_clear_depth: 340 mm
+    unbraced_length: 3000 mm
+    flange_width: 200 mm
+    flange_restraint: restrained
+    moment_level: below_yield
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 4393.47
+        unit: kN
+        rel_tol: 1.0e-05
+      applies:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_ratio:
+        value: 2.26667
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_limit:
+        value: 2.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      cr_factor:
+        value: 6600000.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 5168.783698577469
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5204-B1
+  title: ρ exactly 1.7, flange not restrained
+  kind: boundary
+  source: 'h = 340, t_w = 10, L_b = 4000, b_f = 200: ρ = 34/20 = 1.7, still applies. R_n = 913.5·0.4·1.7³ = 1,795
+    kN.'
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    web_clear_depth: 340 mm
+    unbraced_length: 4000 mm
+    flange_width: 200 mm
+    flange_restraint: unrestrained
+    moment_level: below_yield
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 1525.92
+        unit: kN
+        rel_tol: 1.0e-05
+      slenderness_ratio:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_limit:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      cr_factor:
+        value: 6600000.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      applies:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      nominal_strength:
+        value: 1795.1999999999998
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5204-R1
+  title: Unknown restraint
+  kind: reject
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    web_clear_depth: 340 mm
+    unbraced_length: 6000 mm
+    flange_width: 200 mm
+    flange_restraint: partial
+    moment_level: below_yield
+    design_basis: LRFD
+  expect_error: invalid_value
+- id: G-5204-R2
+  title: Zero unbraced length
+  kind: reject
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    web_clear_depth: 340 mm
+    unbraced_length: 0 mm
+    flange_width: 200 mm
+    flange_restraint: restrained
+    moment_level: below_yield
+    design_basis: LRFD
+  expect_error: out_of_scope
+- id: G-5204-R3
+  title: Unknown moment level
+  kind: reject
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    web_clear_depth: 340 mm
+    unbraced_length: 6000 mm
+    flange_width: 200 mm
+    flange_restraint: restrained
+    moment_level: plastic
+    design_basis: LRFD
+  expect_error: invalid_value
