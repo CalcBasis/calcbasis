@@ -1,0 +1,360 @@
+calculation: mechanical/G-4206
+cases:
+- id: G-4206-V1
+  title: Tube 325 x 10, N = 600 kN, end moments (60, 40) and (30, −40) kN·m
+  kind: hand_calculation
+  source: 'N_E = π² x 206,000 x 9896/70² = 4106 kN; √(N/N_E) = 0.3823. x: ratio 30/60 = 0.5, β_x = 1 − 0.1338 +
+    0.0669 = 0.9331. y: ratio −1, β_y = 1 − 0.2676 = 0.7324. β = 0.6834. M = max(√(60² + 40²), √(30² + 40²)) = 72.11
+    kN·m. 1 − 0.8 x 600/(4106/1.1) = 0.8714. Check: 600,000/(0.751 x 9896 x 215) + 0.6834 x 72.11e6/(1.15 x 7.52e5
+    x 0.8714 x 215) = 0.3755 + 0.3042 = 0.680.'
+  inputs:
+    axial_force: 600 kN
+    moment_x_a: 60 kN*m
+    moment_x_b: 30 kN*m
+    moment_y_a: 40 kN*m
+    moment_y_b: -40 kN*m
+    area: 9896 mm**2
+    section_modulus: 7.52e5 mm**3
+    design_strength: 215 MPa
+    slenderness: 70
+    stability_factor: 0.751
+    section_grade: s3_or_better
+  expect:
+    no_warnings: true
+    results:
+      axial_term:
+        value: 0.375503
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_term:
+        value: 0.304168
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_x:
+        value: 0.933104
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_y:
+        value: 0.732417
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_moment:
+        value: 72.11
+        unit: kN*m
+        rel_tol: 0.0001
+      beta:
+        value: 0.6834
+        unit: '1'
+        rel_tol: 0.0002
+      euler_force:
+        value: 4106
+        unit: kN
+        rel_tol: 0.0001
+      utilization:
+        value: 0.6797
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-4206-V2
+  title: Bending in one plane, uniform moment 60 kN·m
+  kind: hand_calculation
+  source: 'Ratio 1 in x and no moment in y: β = 1. 0.3755 + 60e6/(1.15 x 7.52e5 x 0.8714 x 215) = 0.3755 + 0.3703
+    = 0.746.'
+  inputs:
+    axial_force: 600 kN
+    moment_x_a: 60 kN*m
+    moment_x_b: 60 kN*m
+    moment_y_a: 0 kN*m
+    moment_y_b: 0 kN*m
+    area: 9896 mm**2
+    section_modulus: 7.52e5 mm**3
+    design_strength: 215 MPa
+    slenderness: 70
+    stability_factor: 0.751
+    section_grade: s3_or_better
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_term:
+        value: 0.375503
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_term:
+        value: 0.370317
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_force:
+        value: 4106.11
+        unit: kN
+        rel_tol: 1.0e-05
+      beta:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.7458
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-4206-V3
+  title: Bending in one plane, reverse curvature
+  kind: hand_calculation
+  source: 'Ratio −1: β = 1 − 0.7 x 0.3823 = 0.7324. 0.3755 + 0.2712 = 0.647.'
+  inputs:
+    axial_force: 600 kN
+    moment_x_a: 60 kN*m
+    moment_x_b: -60 kN*m
+    moment_y_a: 0 kN*m
+    moment_y_b: 0 kN*m
+    area: 9896 mm**2
+    section_modulus: 7.52e5 mm**3
+    design_strength: 215 MPa
+    slenderness: 70
+    stability_factor: 0.751
+    section_grade: s3_or_better
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_term:
+        value: 0.375503
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_term:
+        value: 0.271227
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_x:
+        value: 0.732417
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_force:
+        value: 4106.11
+        unit: kN
+        rel_tol: 1.0e-05
+      beta:
+        value: 0.7324
+        unit: '1'
+        rel_tol: 0.0002
+      utilization:
+        value: 0.6467
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-4206-V4
+  title: Case V1 with a tube below grade S3
+  kind: hand_calculation
+  source: 'γ_m = 1.0 instead of 1.15: bending term 0.3498, total 0.725.'
+  inputs:
+    axial_force: 600 kN
+    moment_x_a: 60 kN*m
+    moment_x_b: 30 kN*m
+    moment_y_a: 40 kN*m
+    moment_y_b: -40 kN*m
+    area: 9896 mm**2
+    section_modulus: 7.52e5 mm**3
+    design_strength: 215 MPa
+    slenderness: 70
+    stability_factor: 0.751
+    section_grade: below_s3
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 72.111
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beta:
+        value: 0.683422
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_term:
+        value: 0.375503
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_term:
+        value: 0.349793
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_x:
+        value: 0.933104
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_y:
+        value: 0.732417
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_force:
+        value: 4106.11
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.7253
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-4206-B1
+  title: Moment about x at one end only, about y at the other only
+  kind: boundary
+  source: 'Both ratios are 0: β_x = β_y = 0.8662, β = 0.7503. M = max(50, 80) = 80 kN·m. 0.3755 + 0.3705 = 0.746.'
+  inputs:
+    axial_force: 600 kN
+    moment_x_a: 0 kN*m
+    moment_x_b: 80 kN*m
+    moment_y_a: 50 kN*m
+    moment_y_b: 0 kN*m
+    area: 9896 mm**2
+    section_modulus: 7.52e5 mm**3
+    design_strength: 215 MPa
+    slenderness: 70
+    stability_factor: 0.751
+    section_grade: s3_or_better
+  expect:
+    no_warnings: true
+    results:
+      axial_term:
+        value: 0.375503
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_term:
+        value: 0.370474
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_x:
+        value: 0.866209
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_y:
+        value: 0.866209
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_force:
+        value: 4106.11
+        unit: kN
+        rel_tol: 1.0e-05
+      beta:
+        value: 0.7503
+        unit: '1'
+        rel_tol: 0.0002
+      design_moment:
+        value: 80
+        unit: kN*m
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.746
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-4206-B2
+  title: No moments
+  kind: boundary
+  source: The check is N/(φ·A·f) = 0.3755.
+  inputs:
+    axial_force: 600 kN
+    moment_x_a: 0 kN*m
+    moment_x_b: 0 kN*m
+    moment_y_a: 0 kN*m
+    moment_y_b: 0 kN*m
+    area: 9896 mm**2
+    section_modulus: 7.52e5 mm**3
+    design_strength: 215 MPa
+    slenderness: 70
+    stability_factor: 0.751
+    section_grade: s3_or_better
+  expect:
+    no_warnings: true
+    results:
+      beta:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_term:
+        value: 0.375503
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_term:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      beta_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_force:
+        value: 4106.11
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.3755
+        unit: '1'
+        rel_tol: 0.0002
+      design_moment:
+        value: 0
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-4206-R1
+  title: Axial force beyond 1.25·N'_Ex
+  kind: reject
+  inputs:
+    axial_force: 4700 kN
+    moment_x_a: 60 kN*m
+    moment_x_b: 30 kN*m
+    moment_y_a: 0 kN*m
+    moment_y_b: 0 kN*m
+    area: 9896 mm**2
+    section_modulus: 7.52e5 mm**3
+    design_strength: 215 MPa
+    slenderness: 70
+    stability_factor: 0.751
+    section_grade: s3_or_better
+  expect_error: out_of_scope
+- id: G-4206-R2
+  title: Stability factor above 1
+  kind: reject
+  inputs:
+    axial_force: 600 kN
+    moment_x_a: 60 kN*m
+    moment_x_b: 30 kN*m
+    moment_y_a: 0 kN*m
+    moment_y_b: 0 kN*m
+    area: 9896 mm**2
+    section_modulus: 7.52e5 mm**3
+    design_strength: 215 MPa
+    slenderness: 70
+    stability_factor: 1.1
+    section_grade: s3_or_better
+  expect_error: out_of_scope
+- id: G-4206-R3
+  title: Zero slenderness
+  kind: reject
+  inputs:
+    axial_force: 600 kN
+    moment_x_a: 60 kN*m
+    moment_x_b: 30 kN*m
+    moment_y_a: 0 kN*m
+    moment_y_b: 0 kN*m
+    area: 9896 mm**2
+    section_modulus: 7.52e5 mm**3
+    design_strength: 215 MPa
+    slenderness: 0
+    stability_factor: 0.751
+    section_grade: s3_or_better
+  expect_error: out_of_scope

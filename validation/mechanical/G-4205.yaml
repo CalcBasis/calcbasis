@@ -1,0 +1,335 @@
+calculation: mechanical/G-4205
+cases:
+- id: G-4205-V1
+  title: H-column, N = 800 kN, M_x = 150 kN·m, M_y = 20 kN·m, all β = 1
+  kind: hand_calculation
+  source: 'N''_Ex = π² x 206,000 x 12,000/(1.1 x 50²) = 8872 kN; N''_Ey = 3466 kN. First check: 0.3622 + 150e6/(1.05
+    x 1.8e6 x (1 − 0.8 x 800/8872) x 215) + 20e6/(4.5e5 x 215) = 0.3622 + 0.3978 + 0.2067 = 0.967. Second: 800,000/(0.688
+    x 12,000 x 215) + 150e6/(0.9 x 1.8e6 x 215) + 20e6/(1.2 x 4.5e5 x (1 − 0.8 x 800/3466) x 215) = 0.4507 + 0.4307
+    + 0.2113 = 1.093. The weak-axis check fails.'
+  inputs:
+    axial_force: 800 kN
+    moment_x: 150 kN*m
+    moment_y: 20 kN*m
+    area: 12000 mm**2
+    section_modulus_x: 1.8e6 mm**3
+    section_modulus_y: 4.5e5 mm**3
+    design_strength: 215 MPa
+    slenderness_x: 50
+    slenderness_y: 80
+    stability_factor_x: 0.856
+    stability_factor_y: 0.688
+    beam_stability_factor_x: 0.9
+    beta_mx: 1.0
+    beta_my: 1.0
+    beta_tx: 1.0
+    beta_ty: 1.0
+    gamma_x: 1.05
+    gamma_y: 1.2
+    section: open
+  expect:
+    warnings:
+    - stability_exceeded
+    results:
+      euler_parameter_y:
+        value: 3465.58
+        unit: kN
+        rel_tol: 1.0e-05
+      eta:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization_x:
+        value: 0.9668
+        unit: '1'
+        rel_tol: 0.0002
+      utilization_y:
+        value: 1.0926
+        unit: '1'
+        rel_tol: 0.0002
+      utilization:
+        value: 1.0926
+        unit: '1'
+        rel_tol: 0.0002
+      euler_parameter_x:
+        value: 8872
+        unit: kN
+        rel_tol: 0.0001
+- id: G-4205-V2
+  title: Same column with moment gradients, β_m = 0.6, β_t = 0.65
+  kind: hand_calculation
+  source: 'First: 0.3622 + 0.2387 + 0.1344 = 0.735. Second: 0.4507 + 0.2799 + 0.1268 = 0.857. Passes.'
+  inputs:
+    axial_force: 800 kN
+    moment_x: 150 kN*m
+    moment_y: 20 kN*m
+    area: 12000 mm**2
+    section_modulus_x: 1.8e6 mm**3
+    section_modulus_y: 4.5e5 mm**3
+    design_strength: 215 MPa
+    slenderness_x: 50
+    slenderness_y: 80
+    stability_factor_x: 0.856
+    stability_factor_y: 0.688
+    beam_stability_factor_x: 0.9
+    beta_mx: 0.6
+    beta_my: 0.6
+    beta_tx: 0.65
+    beta_ty: 0.65
+    gamma_x: 1.05
+    gamma_y: 1.2
+    section: open
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.857395
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_parameter_x:
+        value: 8871.88
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_parameter_y:
+        value: 3465.58
+        unit: kN
+        rel_tol: 1.0e-05
+      eta:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization_x:
+        value: 0.7353
+        unit: '1'
+        rel_tol: 0.0002
+      utilization_y:
+        value: 0.8574
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-4205-V3
+  title: Q355 box column, N = 1500 kN, M_x = 200, M_y = 120 kN·m
+  kind: hand_calculation
+  source: 'η = 0.7, φ_b = 1. N''_Ex = 8215 kN, N''_Ey = 6035 kN. First: 0.4188 + 0.3657 + 0.1721 = 0.957. Second:
+    0.4780 + 0.2295 + 0.2923 = 1.000, right at the limit.'
+  inputs:
+    axial_force: 1500 kN
+    moment_x: 200 kN*m
+    moment_y: 120 kN*m
+    area: 16000 mm**2
+    section_modulus_x: 2.0e6 mm**3
+    section_modulus_y: 1.6e6 mm**3
+    design_strength: 305 MPa
+    slenderness_x: 60
+    slenderness_y: 70
+    stability_factor_x: 0.734
+    stability_factor_y: 0.643
+    beam_stability_factor_x: 1.0
+    beta_mx: 1.0
+    beta_my: 1.0
+    beta_tx: 1.0
+    beta_ty: 1.0
+    gamma_x: 1.05
+    gamma_y: 1.05
+    section: closed
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.999857
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_parameter_x:
+        value: 8214.7
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_parameter_y:
+        value: 6035.29
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization_x:
+        value: 0.9566
+        unit: '1'
+        rel_tol: 0.0002
+      utilization_y:
+        value: 0.9999
+        unit: '1'
+        rel_tol: 0.0002
+      eta:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-4205-B1
+  title: No weak-axis moment
+  kind: boundary
+  source: 'With M_y = 0 the two expressions are the in-plane and out-of-plane checks of clause 8.2.1: 0.760 and
+    0.881.'
+  inputs:
+    axial_force: 800 kN
+    moment_x: 150 kN*m
+    moment_y: 0 kN*m
+    area: 12000 mm**2
+    section_modulus_x: 1.8e6 mm**3
+    section_modulus_y: 4.5e5 mm**3
+    design_strength: 215 MPa
+    slenderness_x: 50
+    slenderness_y: 80
+    stability_factor_x: 0.856
+    stability_factor_y: 0.688
+    beam_stability_factor_x: 0.9
+    beta_mx: 1.0
+    beta_my: 1.0
+    beta_tx: 1.0
+    beta_ty: 1.0
+    gamma_x: 1.05
+    gamma_y: 1.2
+    section: open
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.881357
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_parameter_x:
+        value: 8871.88
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_parameter_y:
+        value: 3465.58
+        unit: kN
+        rel_tol: 1.0e-05
+      eta:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization_x:
+        value: 0.7601
+        unit: '1'
+        rel_tol: 0.0002
+      utilization_y:
+        value: 0.8814
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-4205-B2
+  title: No moments at all
+  kind: boundary
+  source: 'Both expressions reduce to N/(φ·A·f): 0.362 about x and 0.451 about y.'
+  inputs:
+    axial_force: 800 kN
+    moment_x: 0 kN*m
+    moment_y: 0 kN*m
+    area: 12000 mm**2
+    section_modulus_x: 1.8e6 mm**3
+    section_modulus_y: 4.5e5 mm**3
+    design_strength: 215 MPa
+    slenderness_x: 50
+    slenderness_y: 80
+    stability_factor_x: 0.856
+    stability_factor_y: 0.688
+    beam_stability_factor_x: 0.9
+    beta_mx: 1.0
+    beta_my: 1.0
+    beta_tx: 1.0
+    beta_ty: 1.0
+    gamma_x: 1.05
+    gamma_y: 1.2
+    section: open
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.450694
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_parameter_x:
+        value: 8871.88
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_parameter_y:
+        value: 3465.58
+        unit: kN
+        rel_tol: 1.0e-05
+      eta:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization_x:
+        value: 0.3622
+        unit: '1'
+        rel_tol: 0.0002
+      utilization_y:
+        value: 0.4507
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-4205-R1
+  title: Axial force beyond 1.25·N'_Ey
+  kind: reject
+  inputs:
+    axial_force: 4400 kN
+    moment_x: 150 kN*m
+    moment_y: 20 kN*m
+    area: 12000 mm**2
+    section_modulus_x: 1.8e6 mm**3
+    section_modulus_y: 4.5e5 mm**3
+    design_strength: 215 MPa
+    slenderness_x: 50
+    slenderness_y: 80
+    stability_factor_x: 0.856
+    stability_factor_y: 0.688
+    beam_stability_factor_x: 0.9
+    beta_mx: 1.0
+    beta_my: 1.0
+    beta_tx: 1.0
+    beta_ty: 1.0
+    gamma_x: 1.05
+    gamma_y: 1.2
+    section: open
+  expect_error: out_of_scope
+- id: G-4205-R2
+  title: Stability factor above 1
+  kind: reject
+  inputs:
+    axial_force: 800 kN
+    moment_x: 150 kN*m
+    moment_y: 20 kN*m
+    area: 12000 mm**2
+    section_modulus_x: 1.8e6 mm**3
+    section_modulus_y: 4.5e5 mm**3
+    design_strength: 215 MPa
+    slenderness_x: 50
+    slenderness_y: 80
+    stability_factor_x: 1.2
+    stability_factor_y: 0.688
+    beam_stability_factor_x: 0.9
+    beta_mx: 1.0
+    beta_my: 1.0
+    beta_tx: 1.0
+    beta_ty: 1.0
+    gamma_x: 1.05
+    gamma_y: 1.2
+    section: open
+  expect_error: out_of_scope
+- id: G-4205-R3
+  title: Zero section modulus
+  kind: reject
+  inputs:
+    axial_force: 800 kN
+    moment_x: 150 kN*m
+    moment_y: 20 kN*m
+    area: 12000 mm**2
+    section_modulus_x: 1.8e6 mm**3
+    section_modulus_y: 0 mm**3
+    design_strength: 215 MPa
+    slenderness_x: 50
+    slenderness_y: 80
+    stability_factor_x: 0.856
+    stability_factor_y: 0.688
+    beam_stability_factor_x: 0.9
+    beta_mx: 1.0
+    beta_my: 1.0
+    beta_tx: 1.0
+    beta_ty: 1.0
+    gamma_x: 1.05
+    gamma_y: 1.2
+    section: open
+  expect_error: out_of_scope

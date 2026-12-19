@@ -65,6 +65,18 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "a_max": r"a_{max}",
+    "a_n": r"a_n",
+    "a/a_max": r"a/a_{max}",
+    "U_1": r"U_1",
+    "U_2": r"U_2",
+    "U_N": r"U_N",
+    "U_M": r"U_M",
+    "N'_Ey": r"N'_{Ey}",
+    "M_xA": r"M_{xA}",
+    "M_xB": r"M_{xB}",
+    "M_yA": r"M_{yA}",
+    "M_yB": r"M_{yB}",
     "N/N_b": r"N/N_b",
     "0.85f": r"0.85 f",
     "[λ]": r"[\lambda]",
@@ -2873,6 +2885,48 @@ STEEL = {
             r"l_0 = l \sqrt{1 - \frac{3}{4} \cdot \frac{N_0}{N}} \ge 0.5\, l",
             r"l_0 = 0.5\, l \quad \text{if } N_0 \ge N \text{ or } E I_y \ge \frac{3 N_0 l^2}{4 \pi^2} \left(\frac{N}{N_0} - 1\right)",
             r"l_{0,in} = \frac{l}{2}",
+        ],
+    },
+    "mechanical/G-2408": {
+        "group": "steel-columns",
+        "slug": "g-2408-gb-filler-plate-spacing",
+        "featured_case": "G-2408-V1",
+        "guidance": (
+            "Use this when two angles or two channels are joined through small filler plates to act as one member. If the fillers are close enough, each component cannot buckle on its own between them and the pair may be designed as a single solid section. The limit is a multiple of the radius of gyration of one component. A compression member always needs at least two fillers between points of lateral support."
+        ),
+        "formulas_latex": [
+            r"a \le 40\, i",
+            r"a \le 80\, i",
+            r"n = \left\lceil \frac{l}{a_{max}} \right\rceil - 1, \quad a_n = \frac{l}{n + 1}",
+        ],
+    },
+    "mechanical/G-4205": {
+        "group": "steel-combined",
+        "slug": "g-4205-gb-biaxial-beam-column",
+        "featured_case": "G-4205-V2",
+        "guidance": (
+            "Use this for an I-section or box column that carries compression together with bending about both axes, such as a corner column. Two checks are made. Each takes the amplified bending about one axis and adds the lateral-torsional effect of the moment about the other. Both must stay at or below 1. The equivalent moment factors come from G-4204 and the stability factors from G-2302 and G-3205."
+        ),
+        "formulas_latex": [
+            r"\frac{N}{\varphi_x A f} + \frac{\beta_{mx} M_x}{\gamma_x W_x \left(1 - 0.8 \frac{N}{N'_{Ex}}\right) f} + \eta \frac{\beta_{ty} M_y}{\varphi_{by} W_y f} \le 1.0",
+            r"\frac{N}{\varphi_y A f} + \eta \frac{\beta_{tx} M_x}{\varphi_{bx} W_x f} + \frac{\beta_{my} M_y}{\gamma_y W_y \left(1 - 0.8 \frac{N}{N'_{Ey}}\right) f} \le 1.0",
+            r"N'_{Ex} = \frac{\pi^2 E A}{1.1 \lambda_x^2}, \quad N'_{Ey} = \frac{\pi^2 E A}{1.1 \lambda_y^2}",
+            r"\eta = 0.7 \;\text{or}\; 1.0",
+        ],
+    },
+    "mechanical/G-4206": {
+        "group": "steel-combined",
+        "slug": "g-4206-gb-tube-beam-column",
+        "featured_case": "G-4206-V1",
+        "guidance": (
+            "Use this for a round tube column with end moments in two directions. A tube has no strong or weak axis, so the moments at each end are combined into one resultant and the larger end governs. The pattern of moments along the member in each direction sets a reduction factor: reverse curvature is much less severe than uniform moment. For bending in one plane, leave the moments about y at zero."
+        ),
+        "formulas_latex": [
+            r"\frac{N}{\varphi A f} + \frac{\beta M}{\gamma_m W \left(1 - 0.8 \frac{N}{N'_{Ex}}\right) f} \le 1.0",
+            r"M = \max\left(\sqrt{M_{xA}^2 + M_{yA}^2},\; \sqrt{M_{xB}^2 + M_{yB}^2}\right)",
+            r"\beta = \beta_x \beta_y",
+            r"\beta_x = 1 - 0.35 \sqrt{N/N_E} + 0.35 \sqrt{N/N_E}\, \frac{M_{2x}}{M_{1x}}",
+            r"N_E = \frac{\pi^2 E A}{\lambda^2}, \quad N'_{Ex} = \frac{N_E}{1.1}",
         ],
     },
 }
