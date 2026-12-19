@@ -1,0 +1,267 @@
+calculation: mechanical/G-7501
+cases:
+- id: G-7501-V1
+  title: Simply supported interior beam, l = 8 m, b_0 = 200 mm, S_0 = 2800 mm
+  kind: hand_calculation
+  source: l_e/6 = 1333 mm, less than S_0/2 = 1400 mm. b_e = 200 + 2 x 1333.3 = 2866.7 mm.
+  inputs:
+    region: simple
+    beam_position: interior
+    span: 8 m
+    top_width: 200 mm
+    clear_spacing: 2800 mm
+  expect:
+    no_warnings: true
+    results:
+      outer_width:
+        value: 1333.33
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_span:
+        value: 8000
+        unit: mm
+        rel_tol: 1.0e-12
+      inner_width:
+        value: 1333.333
+        unit: mm
+        rel_tol: 1.0e-06
+      effective_width:
+        value: 2866.667
+        unit: mm
+        rel_tol: 1.0e-06
+- id: G-7501-V2
+  title: Closely spaced beams, l = 9 m, S_0 = 2000 mm
+  kind: hand_calculation
+  source: l_e/6 = 1500 mm, more than S_0/2 = 1000 mm. b_e = 180 + 2 x 1000 = 2180 mm.
+  inputs:
+    region: simple
+    beam_position: interior
+    span: 9 m
+    top_width: 180 mm
+    clear_spacing: 2000 mm
+  expect:
+    no_warnings: true
+    results:
+      outer_width:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_span:
+        value: 9000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      inner_width:
+        value: 1000
+        unit: mm
+        rel_tol: 1.0e-12
+      effective_width:
+        value: 2180
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-7501-V3
+  title: Edge beam with a 400 mm overhang
+  kind: hand_calculation
+  source: b_1 = min(1333.3, 400) = 400 mm; b_2 = 1333.3 mm. b_e = 200 + 400 + 1333.3 = 1933.3 mm.
+  inputs:
+    region: simple
+    beam_position: edge
+    span: 8 m
+    top_width: 200 mm
+    clear_spacing: 2800 mm
+    overhang: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      inner_width:
+        value: 1333.33
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_span:
+        value: 8000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      outer_width:
+        value: 400
+        unit: mm
+        rel_tol: 1.0e-12
+      effective_width:
+        value: 1933.333
+        unit: mm
+        rel_tol: 1.0e-06
+- id: G-7501-V4
+  title: Interior span of a continuous beam, sagging region, l = 9 m
+  kind: hand_calculation
+  source: l_e = 0.6 x 9000 = 5400 mm; l_e/6 = 900 mm. b_e = 200 + 1800 = 2000 mm.
+  inputs:
+    region: interior_span_sagging
+    beam_position: interior
+    span: 9 m
+    top_width: 200 mm
+    clear_spacing: 3000 mm
+  expect:
+    no_warnings: true
+    results:
+      outer_width:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-05
+      inner_width:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_span:
+        value: 5400
+        unit: mm
+        rel_tol: 1.0e-12
+      effective_width:
+        value: 2000
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-7501-V5
+  title: End span of a continuous beam, sagging region, l = 9 m
+  kind: hand_calculation
+  source: l_e = 0.8 x 9000 = 7200 mm; l_e/6 = 1200 mm. b_e = 200 + 2400 = 2600 mm.
+  inputs:
+    region: end_span_sagging
+    beam_position: interior
+    span: 9 m
+    top_width: 200 mm
+    clear_spacing: 3000 mm
+  expect:
+    no_warnings: true
+    results:
+      outer_width:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      inner_width:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_span:
+        value: 7200
+        unit: mm
+        rel_tol: 1.0e-12
+      effective_width:
+        value: 2600
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-7501-V6
+  title: Hogging region over a support between spans of 9 m and 7.5 m
+  kind: hand_calculation
+  source: l_e = 0.2 x 16,500 = 3300 mm; l_e/6 = 550 mm. b_e = 200 + 1100 = 1300 mm.
+  inputs:
+    region: support_hogging
+    beam_position: interior
+    span: 9 m
+    top_width: 200 mm
+    clear_spacing: 3000 mm
+    adjacent_span: 7.5 m
+  expect:
+    no_warnings: true
+    results:
+      outer_width:
+        value: 550.0
+        unit: mm
+        rel_tol: 1.0e-05
+      inner_width:
+        value: 550.0
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_span:
+        value: 3300
+        unit: mm
+        rel_tol: 1.0e-12
+      effective_width:
+        value: 1300
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-7501-B1
+  title: 'b_0 = 0: one row of studs through profiled sheeting'
+  kind: boundary
+  source: b_e = 2 x 6000/6 = 2000 mm.
+  inputs:
+    region: simple
+    beam_position: interior
+    span: 6 m
+    top_width: 0 mm
+    clear_spacing: 3000 mm
+  expect:
+    no_warnings: true
+    results:
+      outer_width:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      inner_width:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_span:
+        value: 6000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 2000
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-7501-B2
+  title: Edge beam with no overhang
+  kind: boundary
+  source: 'b_1 = 0: b_e = 200 + 1333.3 = 1533.3 mm.'
+  inputs:
+    region: simple
+    beam_position: edge
+    span: 8 m
+    top_width: 200 mm
+    clear_spacing: 2800 mm
+    overhang: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      inner_width:
+        value: 1333.33
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_span:
+        value: 8000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      outer_width:
+        value: 0
+        unit: mm
+        rel_tol: 1.0e-12
+      effective_width:
+        value: 1533.333
+        unit: mm
+        rel_tol: 1.0e-06
+- id: G-7501-R1
+  title: Hogging region without the adjacent span
+  kind: reject
+  inputs:
+    region: support_hogging
+    beam_position: interior
+    span: 8 m
+    top_width: 200 mm
+    clear_spacing: 2800 mm
+  expect_error: invalid_value
+- id: G-7501-R2
+  title: Edge beam without the overhang
+  kind: reject
+  inputs:
+    region: simple
+    beam_position: edge
+    span: 8 m
+    top_width: 200 mm
+    clear_spacing: 2800 mm
+  expect_error: invalid_value
+- id: G-7501-R3
+  title: Zero span
+  kind: reject
+  inputs:
+    region: simple
+    beam_position: interior
+    span: 0 m
+    top_width: 200 mm
+    clear_spacing: 2800 mm
+  expect_error: out_of_scope
