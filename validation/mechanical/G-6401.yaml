@@ -1,0 +1,411 @@
+calculation: mechanical/G-6401
+cases:
+- id: G-6401-V1
+  title: Round HSS 273 × 8 mm, F_y = 317 MPa, transverse plate B_b = 200 mm, HSS in compression P_ro = 500 kN, A_g
+    = 6660 mm², LRFD
+  kind: hand_calculation
+  source: U = 500 000/(317·6660) = 0.237; Q_f = 1 − 0.3·0.237·1.237 = 0.912. R_n = 317·8²·5.5/(1 − 0.81·0.733)·0.912
+    = 250.3 kN; φR_n = 225.3 kN; out-of-plane φM_n = 0.90·0.5·200·250.3 = 22.5 kN·m.
+  inputs:
+    shape: round
+    wall_thickness: 8 mm
+    yield_strength: 317 MPa
+    design_basis: LRFD
+    diameter: 273 mm
+    plate_orientation: transverse
+    plate_width: 200 mm
+    chord_axial_force: 500 kN
+    chord_area: 6660 mm**2
+  expect:
+    no_warnings: true
+    results:
+      nominal_moment:
+        value: 25.032
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_utilization:
+        value: 0.23683
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.732601
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 34.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_factor:
+        value: 0.9121245140373764
+        unit: '1'
+        rel_tol: 1.0e-09
+      nominal_strength:
+        value: 250.32009895852815
+        unit: kN
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 225.28808906267534
+        unit: kN
+        rel_tol: 1.0e-09
+      available_moment:
+        value: 22.528808906267532
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-6401-V2
+  title: Same HSS, longitudinal plate l_b = 250 mm, HSS face in tension, P_r = 400 kN
+  kind: hand_calculation
+  source: Q_f = 1; R_n = 5.5·317·8²·(1 + 0.25·250/273) = 137.5 kN; φR_n = 123.8 kN < 400 kN. In-plane φM_n = 0.90·0.8·250·R_n.
+  inputs:
+    shape: round
+    wall_thickness: 8 mm
+    yield_strength: 317 MPa
+    design_basis: LRFD
+    diameter: 273 mm
+    plate_orientation: longitudinal
+    bearing_length: 250 mm
+    chord_face: tension
+    required_force: 400 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      available_strength:
+        value: 123.417
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 27.426
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      slenderness:
+        value: 34.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 137.12978754578754
+        unit: kN
+        rel_tol: 1.0e-09
+      available_moment:
+        value: 24.683361758241762
+        unit: kN*m
+        rel_tol: 1.0e-09
+      utilization:
+        value: 3.241049609998446
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6401-V3
+  title: Transverse plate B_b = 150 mm, ASD, HSS with P_ro = 300 kN and M_ro = 20 kN·m (S = 420 000 mm³)
+  kind: hand_calculation
+  source: F_c = 0.60·317 = 190.2 MPa; U = 300 000/(190.2·6660) + 20·10⁶/(190.2·420 000) = 0.487; Q_f = 1 − 0.3·0.487·1.487
+    = 0.783; R_n/Ω = R_n/1.67.
+  inputs:
+    shape: round
+    wall_thickness: 8 mm
+    yield_strength: 317 MPa
+    design_basis: ASD
+    diameter: 273 mm
+    plate_orientation: transverse
+    plate_width: 150 mm
+    chord_axial_force: 300 kN
+    chord_area: 6660 mm**2
+    chord_moment: 20 kN*m
+    chord_modulus: 420000 mm**3
+  expect:
+    no_warnings: true
+    results:
+      available_moment:
+        value: 7.06734
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 157.366
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 11.8025
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_utilization:
+        value: 0.487193
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.549451
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 34.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_factor:
+        value: 0.7826350438524783
+        unit: '1'
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 94.23120809538602
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6401-V4
+  title: Longitudinal plate at θ = 60°, HSS face in tension
+  kind: hand_calculation
+  source: R_n = 5.5·317·8²·(1 + 0.25·250/273)/sin 60°.
+  inputs:
+    shape: round
+    wall_thickness: 8 mm
+    yield_strength: 317 MPa
+    design_basis: LRFD
+    diameter: 273 mm
+    plate_orientation: longitudinal
+    bearing_length: 250 mm
+    chord_face: tension
+    angle: 60 deg
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 142.509
+        unit: kN
+        rel_tol: 1.0e-05
+      available_moment:
+        value: 28.5019
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 31.6688
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      slenderness:
+        value: 34.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 158.3438395069533
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6401-V5
+  title: Rectangular HSS B = 200, t = 8, F_y = 345 MPa; plate B_b = 150, t_b = 12, F_yb = 345 MPa
+  kind: hand_calculation
+  source: B_e = (10/25)·(345·8/(345·12))·150 = 40 mm.
+  inputs:
+    shape: rectangular
+    wall_thickness: 8 mm
+    yield_strength: 345 MPa
+    width: 200 mm
+    plate_width: 150 mm
+    plate_thickness: 12 mm
+    plate_yield_strength: 345 MPa
+  expect:
+    warnings:
+    - chapter_j_limit_states
+    results:
+      effective_ratio:
+        value: 0.266667
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 40
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-6401-B1
+  title: Rectangular HSS B = 100, t = 10 with a thin plate t_b = 6, B_b = 80
+  kind: boundary
+  source: 10/(B/t)·(F_y·t/(F_yb·t_b))·B_b = 1.0·1.667·80 = 133 mm exceeds B_b, so B_e = B_b = 80 mm.
+  inputs:
+    shape: rectangular
+    wall_thickness: 10 mm
+    yield_strength: 345 MPa
+    width: 100 mm
+    plate_width: 80 mm
+    plate_thickness: 6 mm
+    plate_yield_strength: 345 MPa
+  expect:
+    warnings:
+    - chapter_j_limit_states
+    results:
+      effective_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 80
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-6401-B2
+  title: D/t exactly 40 for a cross-connection (D = 320, t = 8), transverse plate B_b = 200, face in tension
+  kind: boundary
+  source: D/t = 40 meets the cross-connection limit.
+  inputs:
+    shape: round
+    wall_thickness: 8 mm
+    yield_strength: 317 MPa
+    design_basis: LRFD
+    diameter: 320 mm
+    joint: cross
+    plate_orientation: transverse
+    plate_width: 200 mm
+    chord_face: tension
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 203.394
+        unit: kN
+        rel_tol: 1.0e-05
+      available_moment:
+        value: 20.3394
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 22.5993
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      width_ratio:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 40
+        unit: '1'
+        rel_tol: 1.0e-12
+      nominal_strength:
+        value: 225.99291139240503
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6401-B3
+  title: End distance exactly D·(1.25 − (B_b/D)/2) for the V1 plate
+  kind: boundary
+  source: l_end = 273·(1.25 − 0.366) = 241.25 mm meets the limit.
+  inputs:
+    shape: round
+    wall_thickness: 8 mm
+    yield_strength: 317 MPa
+    design_basis: LRFD
+    diameter: 273 mm
+    plate_orientation: transverse
+    plate_width: 200 mm
+    chord_face: tension
+    end_distance: 241.250000 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 246.993
+        unit: kN
+        rel_tol: 1.0e-05
+      available_moment:
+        value: 24.6993
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 27.4436
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      width_ratio:
+        value: 0.732601
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 34.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 274.43632432432435
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6401-R1
+  title: D/t = 51 for a T-connection (D = 408, t = 8)
+  kind: reject
+  inputs:
+    shape: round
+    wall_thickness: 8 mm
+    yield_strength: 317 MPa
+    design_basis: LRFD
+    diameter: 408 mm
+    plate_orientation: transverse
+    plate_width: 200 mm
+    chord_face: tension
+  expect_error: out_of_scope
+- id: G-6401-R2
+  title: F_y = 400 MPa
+  kind: reject
+  inputs:
+    shape: round
+    wall_thickness: 8 mm
+    yield_strength: 400 MPa
+    design_basis: LRFD
+    diameter: 273 mm
+    plate_orientation: transverse
+    plate_width: 200 mm
+    chord_face: tension
+  expect_error: out_of_scope
+- id: G-6401-R3
+  title: Transverse plate B_b/D = 0.15
+  kind: reject
+  inputs:
+    shape: round
+    wall_thickness: 8 mm
+    yield_strength: 317 MPa
+    design_basis: LRFD
+    diameter: 273 mm
+    plate_orientation: transverse
+    plate_width: 41 mm
+    chord_face: tension
+  expect_error: out_of_scope
+- id: G-6401-R4
+  title: HSS in compression without P_ro
+  kind: reject
+  inputs:
+    shape: round
+    wall_thickness: 8 mm
+    yield_strength: 317 MPa
+    design_basis: LRFD
+    diameter: 273 mm
+    plate_orientation: transverse
+    plate_width: 200 mm
+  expect_error: missing_input
+- id: G-6401-R5
+  title: Plate angle 20°
+  kind: reject
+  inputs:
+    shape: round
+    wall_thickness: 8 mm
+    yield_strength: 317 MPa
+    design_basis: LRFD
+    diameter: 273 mm
+    plate_orientation: longitudinal
+    bearing_length: 250 mm
+    chord_face: tension
+    angle: 20 deg
+  expect_error: out_of_scope

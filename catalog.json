@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 762,
+    "available": 764,
     "hosted": 82,
     "planned": 0
   },
@@ -68428,6 +68428,461 @@
       "featured_case": "G-6206-V1"
     },
     {
+      "id": "mechanical/G-6207",
+      "name": "Shear lag factor and effective net area (AISC 360 D3, Table D3.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear lag factor U and effective net area A_e = A_n·U of a tension member end connection by AISC 360 section D3 and Table D3.1, cases 1 to 8: partial connections, plates welded along the edges, slotted round HSS, rectangular HSS with gussets, bolted W and tee flanges or webs, and bolted angles. Optionally the tensile rupture strength by D2(b).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "case",
+          "description": "Table D3.1 case: case_1 load to every element; case_2 some elements, U = 1 − x̄/l; case_3 transverse welds to some elements; case_4 plate or element with longitudinal welds only; case_5 round HSS with one slotted gusset; case_6_single, case_6_double rectangular HSS with one central or two side gussets; case_7_flange, case_7_web bolted W, M, S, HP or tee; case_8 bolted angles.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "case_1",
+            "case_2",
+            "case_3",
+            "case_4",
+            "case_5",
+            "case_6_single",
+            "case_6_double",
+            "case_7_flange",
+            "case_7_web",
+            "case_8"
+          ]
+        },
+        {
+          "name": "net_area",
+          "description": "Net area A_n (case 3: area of the directly connected elements).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_n",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_n"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Connection eccentricity x̄ (cases 2 and 4; optional for 7 and 8).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x̄",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\bar{x}"
+        },
+        {
+          "name": "connection_length",
+          "description": "Length of the connection l (cases 2, 5, 6; optional for 7 and 8).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "weld_length_1",
+          "description": "Length l_1 of one longitudinal weld (case 4).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{1}"
+        },
+        {
+          "name": "weld_length_2",
+          "description": "Length l_2 of the other longitudinal weld (case 4).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{2}"
+        },
+        {
+          "name": "plate_width",
+          "description": "Width w of the plate or connected element (case 4).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "weld_size",
+          "description": "Fillet weld size, to check l_1, l_2 ≥ 4 × size (case 4). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "diameter",
+          "description": "Outside diameter D of the round HSS (case 5).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "width",
+          "description": "Width B of the rectangular HSS, measured 90° to the plane of the connection (case 6).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "height",
+          "description": "Height H of the rectangular HSS, in the plane of the connection (case 6).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width b_f (case 7, flange).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{f}"
+        },
+        {
+          "name": "depth",
+          "description": "Section depth d; for tees, the depth of the section the tee was cut from (case 7, flange).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "fasteners_per_line",
+          "description": "Fasteners per line in the direction of loading (cases 7 and 8).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "gross_area",
+          "description": "Member gross area A_g, for the open-section lower bound. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{g}"
+        },
+        {
+          "name": "connected_area",
+          "description": "Gross area of the connected elements, for the open-section lower bound. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_conn",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{conn}}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Specified minimum tensile strength F_u, for the rupture strength. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{u}"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD or ASD, needed with F_u.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_lag_factor",
+          "description": "Shear lag factor used.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "effective_net_area",
+          "description": "A_e = A_n·U.",
+          "unit": "mm**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "available_rupture_strength",
+          "description": "φ_t·F_u·A_e (LRFD) or F_u·A_e/Ω_t (ASD).",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_{c}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "rupture_strength",
+          "description": "Nominal tensile rupture strength F_u·A_e.",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "table_value",
+          "description": "U from the case chosen, before the open-section lower bound.",
+          "unit": "1",
+          "symbol": "U_table",
+          "symbol_latex": "U_{\\mathrm{table}}"
+        },
+        {
+          "name": "eccentricity_used",
+          "description": "x̄ of cases 5 and 6.",
+          "unit": "mm",
+          "symbol": "x̄",
+          "symbol_latex": "\\bar{x}"
+        },
+        {
+          "name": "connection_length_used",
+          "description": "l = (l_1 + l_2)/2 of case 4.",
+          "unit": "mm",
+          "symbol": "l",
+          "symbol_latex": "l"
+        },
+        {
+          "name": "case_2_value",
+          "description": "1 − x̄/l when given for cases 7 and 8.",
+          "unit": "1",
+          "symbol": "U_2",
+          "symbol_latex": "U_2"
+        },
+        {
+          "name": "area_ratio",
+          "description": "A_conn/A_g.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A_e = A_n·U",
+          "latex": "A_e = A_n U"
+        },
+        {
+          "text": "case 1, case 3: U = 1.0",
+          "latex": "\\text{case 1, case 3: } U = 1.0"
+        },
+        {
+          "text": "case 2: U = 1 − x̄/l",
+          "latex": "\\text{case 2: } U = 1 - \\frac{\\bar{x}}{l}"
+        },
+        {
+          "text": "case 4: U = 3l²/(3l² + w²)·(1 − x̄/l), l = (l_1 + l_2)/2",
+          "latex": "\\text{case 4: } U = \\frac{3l^2}{3l^2 + w^2}\\left(1 - \\frac{\\bar{x}}{l}\\right), \\ l = \\frac{l_1 + l_2}{2}"
+        },
+        {
+          "text": "case 5: U = 1.0 (l ≥ 1.3D); U = 1 − x̄/l, x̄ = D/π (D ≤ l < 1.3D)",
+          "latex": "\\text{case 5: } U = 1.0 \\ (l \\ge 1.3D); \\ U = 1 - \\frac{\\bar{x}}{l}, \\ \\bar{x} = \\frac{D}{\\pi} \\ (D \\le l < 1.3D)"
+        },
+        {
+          "text": "case 6, single gusset: U = 1 − x̄/l, x̄ = (B² + 2BH)/(4(B + H))",
+          "latex": "\\text{case 6, single gusset: } U = 1 - \\frac{\\bar{x}}{l}, \\ \\bar{x} = \\frac{B^2 + 2BH}{4(B + H)}"
+        },
+        {
+          "text": "case 6, two side gussets: U = 1 − x̄/l, x̄ = B²/(4(B + H))",
+          "latex": "\\text{case 6, two side gussets: } U = 1 - \\frac{\\bar{x}}{l}, \\ \\bar{x} = \\frac{B^2}{4(B + H)}"
+        },
+        {
+          "text": "case 7 flange, n ≥ 3: U = 0.90 (b_f ≥ 2d/3), 0.85 otherwise",
+          "latex": "\\text{case 7 flange, } n \\ge 3: \\ U = 0.90 \\ (b_f \\ge 2d/3), \\ 0.85 \\text{ otherwise}"
+        },
+        {
+          "text": "case 7 web, n ≥ 4: U = 0.70",
+          "latex": "\\text{case 7 web, } n \\ge 4: \\ U = 0.70"
+        },
+        {
+          "text": "case 8: U = 0.80 (n ≥ 4), 0.60 (n = 3)",
+          "latex": "\\text{case 8: } U = 0.80 \\ (n \\ge 4), \\ 0.60 \\ (n = 3)"
+        },
+        {
+          "text": "cases 7, 8: the larger of the table value and case 2 may be used",
+          "latex": "\\text{cases 7, 8: the larger of the table value and case 2 may be used}"
+        },
+        {
+          "text": "open sections: U ≥ A_conn/A_g",
+          "latex": "\\text{open sections: } U \\ge A_{\\mathrm{conn}}/A_g"
+        },
+        {
+          "text": "P_n = F_u·A_e, φ_t = 0.75, Ω_t = 2.00",
+          "latex": "P_n = F_u A_e, \\quad \\phi_t = 0.75, \\ \\Omega_t = 2.00"
+        }
+      ],
+      "assumptions": [
+        "The net area A_n (with any staggered-hole allowance, B4.3) is an input.",
+        "x̄ and l for cases 2 and 4 are inputs; see the Table D3.1 sketches and the Commentary for how to take them."
+      ],
+      "limitations": [
+        "Round HSS with l < D and rectangular HSS with l < H are outside Table D3.1 and are refused.",
+        "Block shear (J4.3) and gross section yielding (D2(a)) are not computed here.",
+        "AISC 360-22 was not read; check the edition your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter D, sections D2(b) and D3, Table D3.1",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "D3, equation D3-1 and Table D3.1 cases 1 to 8 with note [a]; D2(b), equation D2-2",
+          "note": "A_e = A_n·U. Case 1: U = 1.0. Case 2: U = 1 − x̄/l. Case 3: U = 1.0 with A_n the area of the directly connected elements. Case 4: U = 3l²/(3l² + w²)·(1 − x̄/l), l = (l_1 + l_2)/2, l_1 and l_2 not less than 4 times the weld size. Case 5 (round HSS, single concentric slotted gusset): l ≥ 1.3D, U = 1.0; D ≤ l < 1.3D, U = 1 − x̄/l with x̄ = D/π. Case 6 (rectangular HSS, l ≥ H): U = 1 − x̄/l, x̄ = (B² + 2BH)/(4(B + H)) for a single concentric gusset, B²/(4(B + H)) for two side gussets. Case 7 (W, M, S, HP and tees cut from them): flange with three or more fasteners per line, U = 0.90 if b_f ≥ 2d/3, otherwise 0.85; web with four or more fasteners per line, U = 0.70. Case 8 (single and double angles): four or more fasteners per line U = 0.80, three U = 0.60, fewer use case 2. For cases 7 and 8 the larger case 2 value may be used. For open sections U need not be less than the connected gross area over the member gross area. Tensile rupture P_n = F_u·A_e, φ_t = 0.75, Ω_t = 2.00. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-4004",
+        "mechanical/G-2007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 15,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 8,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-6207.yaml"
+      },
+      "name_zh": "受拉构件端部连接的剪力滞系数与有效净截面（AISC 360 D3、表 D3.1）",
+      "keywords": [
+        "AISC 360",
+        "D3",
+        "Table D3.1",
+        "shear lag factor",
+        "effective net area",
+        "slotted HSS gusset",
+        "angle tension connection",
+        "tensile rupture",
+        "LRFD",
+        "ASD",
+        "美标",
+        "剪力滞系数",
+        "有效净截面",
+        "开槽圆管 节点板"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6207-aisc-shear-lag-factor",
+      "guidance": "Use this for the end connection of a tension member, when only part of the section is bolted or welded. Pick the Table D3.1 case that matches the connection and give the dimensions it needs; it returns the shear lag factor U, the effective net area and, if you give F_u, the net-section rupture strength.",
+      "updated": "2026-12-19T09:18:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 359,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/359"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6207-V1"
+    },
+    {
       "id": "mechanical/G-6309",
       "name": "Embedment depth of an embedded column base (GB 50017)",
       "version": "1.0.0",
@@ -69365,6 +69820,509 @@
         }
       ],
       "featured_case": "G-6314-V1"
+    },
+    {
+      "id": "mechanical/G-6401",
+      "name": "Plate-to-HSS connections: round HSS wall strength and rectangular HSS effective width (AISC 360 K1, K2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength of a round HSS wall loaded by a welded plate, by AISC 360 Table K2.1: transverse plates (HSS local yielding, with out-of-plane bending) and longitudinal plates (HSS plastification, with in-plane bending), with the chord stress factor Q_f and the Table K2.1A limits. For rectangular HSS it gives the effective width B_e of a plate or branch by K1.2a.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "round: round HSS wall strength (Table K2.1). rectangular: effective width B_e (K1-1).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "round",
+            "rectangular"
+          ]
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Design wall thickness t of the HSS.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress F_y of the HSS. No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "plate_orientation",
+          "description": "Round HSS: transverse (plate across the HSS) or longitudinal (plate along the HSS axis).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "transverse",
+            "longitudinal"
+          ]
+        },
+        {
+          "name": "joint",
+          "description": "Round HSS: T (one plate) or cross (plates on opposite sides).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "T",
+            "cross"
+          ],
+          "default": {
+            "value": "T",
+            "reason": "a single plate is the common case; choose cross for plates on both sides"
+          }
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD or ASD (round HSS; also sets F_c in Q_f).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Outside diameter D of the round HSS.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "plate_width",
+          "description": "Plate width B_b across the HSS (transverse plate; rectangular HSS: plate or branch width).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B_{b}"
+        },
+        {
+          "name": "bearing_length",
+          "description": "Plate length l_b along the HSS (longitudinal plate).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{b}"
+        },
+        {
+          "name": "angle",
+          "description": "Angle θ between the plate force and the HSS axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "a force perpendicular to the HSS is the usual case",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "chord_face",
+          "description": "Round HSS: tension or compression in the HSS connecting surface (sets Q_f).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "tension",
+            "compression"
+          ],
+          "default": {
+            "value": "compression",
+            "reason": "compression gives Q_f ≤ 1, the conservative side when unsure"
+          }
+        },
+        {
+          "name": "chord_axial_force",
+          "description": "P_ro in the HSS, on the side of the joint with the lower compression stress.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_ro",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{ro}"
+        },
+        {
+          "name": "chord_moment",
+          "description": "M_ro in the HSS, same side. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_ro",
+          "unit": "kN*m",
+          "symbol_latex": "M_{ro}"
+        },
+        {
+          "name": "chord_area",
+          "description": "Gross area A_g of the HSS.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{g}"
+        },
+        {
+          "name": "chord_modulus",
+          "description": "Elastic section modulus S of the HSS.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "F_u of the HSS, to check F_y/F_u ≤ 0.8. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{u}"
+        },
+        {
+          "name": "end_distance",
+          "description": "Distance l_end from the near side of the plate to the HSS end. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_end",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{\\mathrm{end}}"
+        },
+        {
+          "name": "required_force",
+          "description": "Required plate axial force, on the design basis chosen. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{r}"
+        },
+        {
+          "name": "required_moment",
+          "description": "Required plate bending moment, on the design basis chosen. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_r",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{r}"
+        },
+        {
+          "name": "width",
+          "description": "Width B of the rectangular HSS, measured 90° to the plane of the connection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness t_b of the plate or branch wall (rectangular HSS).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_b"
+        },
+        {
+          "name": "plate_yield_strength",
+          "description": "F_yb of the plate or branch (rectangular HSS).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_yb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{yb}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ·R_n or R_n/Ω for the plate axial force (round HSS).",
+          "unit": "kN",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "utilization",
+          "description": "P_r/R_c.",
+          "unit": "1"
+        },
+        {
+          "name": "available_moment",
+          "description": "φ·M_n or M_n/Ω for plate bending (round HSS).",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_{c}"
+        },
+        {
+          "name": "moment_utilization",
+          "description": "M_r/M_c.",
+          "unit": "1"
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective width B_e (rectangular HSS).",
+          "unit": "mm",
+          "symbol": "B_e",
+          "symbol_latex": "B_{e}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nominal_strength",
+          "description": "R_n.",
+          "unit": "kN",
+          "symbol": "R_n",
+          "symbol_latex": "R_{n}"
+        },
+        {
+          "name": "nominal_moment",
+          "description": "M_n (transverse: out-of-plane; longitudinal: in-plane).",
+          "unit": "kN*m",
+          "symbol": "M_n",
+          "symbol_latex": "M_{n}"
+        },
+        {
+          "name": "chord_factor",
+          "description": "Q_f.",
+          "unit": "1",
+          "symbol": "Q_f",
+          "symbol_latex": "Q_{f}"
+        },
+        {
+          "name": "chord_utilization",
+          "description": "U = |P_ro/(F_c·A_g) + M_ro/(F_c·S)|.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "width_ratio",
+          "description": "B_b/D.",
+          "unit": "1"
+        },
+        {
+          "name": "slenderness",
+          "description": "D/t.",
+          "unit": "1",
+          "symbol": "D/t",
+          "symbol_latex": "D/t"
+        },
+        {
+          "name": "effective_ratio",
+          "description": "B_e/B_b.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "transverse plate: R_n·sinθ = F_y·t²·5.5/(1 − 0.81·B_b/D)·Q_f",
+          "latex": "\\text{transverse plate: } R_n \\sin\\theta = F_y t^2 \\frac{5.5}{1 - 0.81 B_b/D} Q_f"
+        },
+        {
+          "text": "transverse plate, out-of-plane bending: M_n = 0.5·B_b·R_n",
+          "latex": "\\text{transverse plate, out-of-plane bending: } M_n = 0.5 B_b R_n"
+        },
+        {
+          "text": "longitudinal plate: R_n·sinθ = 5.5·F_y·t²·(1 + 0.25·l_b/D)·Q_f",
+          "latex": "\\text{longitudinal plate: } R_n \\sin\\theta = 5.5 F_y t^2 \\left(1 + 0.25 \\frac{l_b}{D}\\right) Q_f"
+        },
+        {
+          "text": "longitudinal plate, in-plane bending: M_n = 0.8·l_b·R_n",
+          "latex": "\\text{longitudinal plate, in-plane bending: } M_n = 0.8 l_b R_n"
+        },
+        {
+          "text": "φ = 0.90, Ω = 1.67",
+          "latex": "\\phi = 0.90, \\quad \\Omega = 1.67"
+        },
+        {
+          "text": "Q_f = 1 (HSS face in tension); Q_f = 1.0 − 0.3U(1 + U) (compression)",
+          "latex": "Q_f = 1 \\ \\text{(HSS face in tension)}; \\ Q_f = 1.0 - 0.3U(1 + U) \\ \\text{(compression)}"
+        },
+        {
+          "text": "U = |P_ro/(F_c·A_g) + M_ro/(F_c·S)|, F_c = F_y (LRFD), 0.60F_y (ASD)",
+          "latex": "U = \\left|\\frac{P_{ro}}{F_c A_g} + \\frac{M_{ro}}{F_c S}\\right|, \\ F_c = F_y \\ \\text{(LRFD)}, \\ 0.60 F_y \\ \\text{(ASD)}"
+        },
+        {
+          "text": "D/t ≤ 50 (T), 40 (cross); 0.2 < B_b/D ≤ 1.0; F_y ≤ 360 MPa; F_y/F_u ≤ 0.8",
+          "latex": "D/t \\le 50 \\ (T), \\ 40 \\ (\\text{cross}); \\ 0.2 < B_b/D \\le 1.0; \\ F_y \\le 360\\ \\text{MPa}; \\ F_y/F_u \\le 0.8"
+        },
+        {
+          "text": "l_end ≥ D·(1.25 − (B_b/D)/2)",
+          "latex": "l_{\\mathrm{end}} \\ge D\\left(1.25 - \\frac{B_b/D}{2}\\right)"
+        },
+        {
+          "text": "rectangular HSS: B_e = (10/(B/t))·(F_y·t/(F_yb·t_b))·B_b ≤ B_b",
+          "latex": "\\text{rectangular HSS: } B_e = \\frac{10}{B/t} \\cdot \\frac{F_y t}{F_{yb} t_b} B_b \\le B_b"
+        }
+      ],
+      "assumptions": [
+        "Plate and HSS centerlines lie in one plane (K1).",
+        "For a longitudinal plate, B_b in the end-distance rule is the plate's width measured 90° to the plane of the connection, that is its thickness; give it as plate_width, otherwise B_b/D = 0 is taken, which is conservative.",
+        "Outside the Table K2.1A limits the Specification asks for rational analysis; such cases are refused."
+      ],
+      "limitations": [
+        "Branch plate shear and cap plates (also named in Table K2.1A) have no equations in Table K2.1 and are not covered.",
+        "Rectangular HSS: only B_e is computed; the chapter J limit states (J10) must be checked separately.",
+        "The weld of the plate to the HSS is not designed here.",
+        "AISC 360-22 was not read; check the edition your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter K, sections K1 and K2, Tables K2.1 and K2.1A",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "K1.1; K1.2a, equation K1-1; K2.2, Table K2.1 (equations K2-1a to K2-4) and Table K2.1A",
+          "note": "Effective width of a plate or branch on a rectangular HSS face: B_e = (10/(B/t))·(F_y·t/(F_yb·t_b))·B_b ≤ B_b. Round HSS, transverse plate T- and cross-connections, HSS local yielding: R_n·sinθ = F_y·t²·(5.5/(1 − 0.81·B_b/D))·Q_f; out-of-plane bending M_n = 0.5·B_b·R_n. Longitudinal plate T-, Y- and cross-connections, HSS plastification: R_n·sinθ = 5.5·F_y·t²·(1 + 0.25·l_b/D)·Q_f; in-plane bending M_n = 0.8·l_b·R_n. φ = 0.90, Ω = 1.67. Q_f = 1 for the HSS connecting surface in tension, 1.0 − 0.3U(1 + U) in compression, U = |P_ro/(F_c·A_g) + M_ro/(F_c·S)|, F_c = F_y (LRFD) or 0.60F_y (ASD). Limits (Table K2.1A): D/t ≤ 50 (T) or 40 (cross); 0.2 < B_b/D ≤ 1.0 for transverse plates; F_y ≤ 360 MPa; F_y/F_u ≤ 0.8; l_end ≥ D·(1.25 − (B_b/D)/2) for plates under axial load. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-6406",
+        "mechanical/G-3404"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 5,
+          "reject": 5
+        },
+        "file": "validation/mechanical/G-6401.yaml"
+      },
+      "name_zh": "节点板与钢管的连接：圆管管壁承载力与矩形管有效宽度（AISC 360 K1、K2）",
+      "keywords": [
+        "AISC 360",
+        "Table K2.1",
+        "plate to round HSS",
+        "transverse plate HSS",
+        "longitudinal plate HSS",
+        "HSS local yielding",
+        "HSS plastification",
+        "effective width K1-1",
+        "Qf chord stress",
+        "美标",
+        "圆管 节点板",
+        "钢管 横向板 纵向板",
+        "矩形管 有效宽度"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6401-aisc-plate-to-hss",
+      "guidance": "Use this when a plate is welded to the wall of a round HSS, across it (a transverse plate, such as a beam flange) or along it (a longitudinal plate, such as a shear tab). It gives the force and the bending the HSS wall can take, reduced when the HSS is in compression. For a rectangular HSS it gives the effective width of a plate or branch on its face.",
+      "updated": "2026-12-19T09:18:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 359,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/359"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6401-V1"
     },
     {
       "id": "mechanical/G-6406",
@@ -72264,7 +73222,7 @@
       "group": "steel-composite",
       "slug": "g-7505-aisc-stud-anchor-strength",
       "guidance": "Use this for the shear strength of one headed stud in a composite beam, in a solid slab or on formed steel deck. Give the stud, the concrete and how the deck runs; it picks the AISC reduction factors for studs per rib and stud position, takes the lower of the concrete and stud limits, and checks the diameter, length and deck limits.",
-      "updated": "2026-12-19T08:59:58+00:00",
+      "updated": "2026-12-19T09:13:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -75176,7 +76134,7 @@
       "group": "steel-composite",
       "slug": "g-7606-aisc-composite-load-transfer",
       "guidance": "Use this where a beam or bracket delivers force into a composite column. It works out how much of that force must pass between the steel and the concrete, depending on which part the force is applied to, and compares it with the strongest of the transfer mechanisms you give: internal bearing plates, anchors, or bond inside a filled tube.",
-      "updated": "2026-12-19T08:59:58+00:00",
+      "updated": "2026-12-19T09:13:43+00:00",
       "changes": [
         {
           "version": "1.0.0",
