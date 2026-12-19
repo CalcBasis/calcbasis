@@ -1,0 +1,224 @@
+calculation: mechanical/G-8406
+cases:
+- id: G-8406-V1
+  title: Steel at 400 °C
+  kind: hand_calculation
+  source: Δl/l = 1.2e-5·400 + 0.4e-8·400² − 2.416e-4 = 5.198e-3; c_a = 425 + 309.2 − 270.4 + 142.08 = 605.9 J/kgK;
+    λ_a = 54 − 13.32 = 40.68 W/mK.
+  inputs:
+    temperature: 400 degC
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 7850.0
+        unit: kg/m**3
+        rel_tol: 1.0e-05
+      thermal_diffusivity:
+        value: 8.55312e-06
+        unit: m**2/s
+        rel_tol: 1.0e-05
+      volumetric_heat_capacity:
+        value: 4.75616
+        unit: MJ/(m**3*K)
+        rel_tol: 1.0e-05
+      specific_heat:
+        value: 605.88
+        unit: J/(kg*K)
+        rel_tol: 1.0e-09
+      thermal_elongation:
+        value: 0.0051984
+        unit: '1'
+        rel_tol: 1.0e-06
+      thermal_conductivity:
+        value: 40.68
+        unit: W/(m*K)
+        rel_tol: 1.0e-09
+- id: G-8406-V2
+  title: Steel at 700 °C, rising branch of the specific heat
+  kind: hand_calculation
+  source: c_a = 666 + 13002/38 = 1008.2 J/kgK; λ_a = 54 − 23.31 = 30.69 W/mK.
+  inputs:
+    temperature: 700 degC
+  expect:
+    warnings:
+    - phase_change
+    results:
+      thermal_elongation:
+        value: 0.0101184
+        unit: '1'
+        rel_tol: 1.0e-05
+      thermal_conductivity:
+        value: 30.69
+        unit: W/(m*K)
+        rel_tol: 1.0e-05
+      density:
+        value: 7850.0
+        unit: kg/m**3
+        rel_tol: 1.0e-05
+      thermal_diffusivity:
+        value: 3.87792e-06
+        unit: m**2/s
+        rel_tol: 1.0e-05
+      volumetric_heat_capacity:
+        value: 7.91404
+        unit: MJ/(m**3*K)
+        rel_tol: 1.0e-05
+      specific_heat:
+        value: 1008.1578947368421
+        unit: J/(kg*K)
+        rel_tol: 1.0e-09
+- id: G-8406-V3
+  title: Steel at 735 °C, peak of the specific heat, 6 m member
+  kind: hand_calculation
+  source: c_a = 545 + 17820/4 = 5000 J/kgK; Δl/l = 0.00882 + 0.002161 − 0.000242 = 0.010739; Δl = 64.4 mm.
+  inputs:
+    temperature: 735 degC
+    length: 6000 mm
+  expect:
+    warnings:
+    - phase_change
+    results:
+      thermal_elongation:
+        value: 0.0107393
+        unit: '1'
+        rel_tol: 1.0e-05
+      thermal_conductivity:
+        value: 29.5245
+        unit: W/(m*K)
+        rel_tol: 1.0e-05
+      density:
+        value: 7850.0
+        unit: kg/m**3
+        rel_tol: 1.0e-05
+      thermal_diffusivity:
+        value: 7.52217e-07
+        unit: m**2/s
+        rel_tol: 1.0e-05
+      volumetric_heat_capacity:
+        value: 39.25
+        unit: MJ/(m**3*K)
+        rel_tol: 1.0e-05
+      specific_heat:
+        value: 5000.0
+        unit: J/(kg*K)
+        rel_tol: 1.0e-09
+      free_elongation:
+        value: 64.4358
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-8406-V4
+  title: Steel at 800 °C, on the elongation plateau
+  kind: hand_calculation
+  source: Δl/l = 1.1e-2; c_a = 545 + 17820/69 = 803.3 J/kgK; λ_a = 27.3 W/mK.
+  inputs:
+    temperature: 800 degC
+  expect:
+    warnings:
+    - phase_change
+    - elongation_plateau
+    results:
+      specific_heat:
+        value: 803.261
+        unit: J/(kg*K)
+        rel_tol: 1.0e-05
+      density:
+        value: 7850.0
+        unit: kg/m**3
+        rel_tol: 1.0e-05
+      thermal_diffusivity:
+        value: 4.32949e-06
+        unit: m**2/s
+        rel_tol: 1.0e-05
+      volumetric_heat_capacity:
+        value: 6.3056
+        unit: MJ/(m**3*K)
+        rel_tol: 1.0e-05
+      thermal_elongation:
+        value: 0.011
+        unit: '1'
+        rel_tol: 1.0e-12
+      thermal_conductivity:
+        value: 27.3
+        unit: W/(m*K)
+        rel_tol: 1.0e-12
+- id: G-8406-V5
+  title: Steel at 1000 °C
+  kind: hand_calculation
+  source: Δl/l = 2e-5·1000 − 6.2e-3 = 0.0138; c_a = 650 J/kgK.
+  inputs:
+    temperature: 1000 degC
+  expect:
+    no_warnings: true
+    results:
+      thermal_conductivity:
+        value: 27.3
+        unit: W/(m*K)
+        rel_tol: 1.0e-05
+      density:
+        value: 7850.0
+        unit: kg/m**3
+        rel_tol: 1.0e-05
+      thermal_diffusivity:
+        value: 5.35032e-06
+        unit: m**2/s
+        rel_tol: 1.0e-05
+      volumetric_heat_capacity:
+        value: 5.1025
+        unit: MJ/(m**3*K)
+        rel_tol: 1.0e-05
+      thermal_elongation:
+        value: 0.0138
+        unit: '1'
+        rel_tol: 1.0e-09
+      specific_heat:
+        value: 650.0
+        unit: J/(kg*K)
+        rel_tol: 1.0e-12
+- id: G-8406-B1
+  title: 'Boundary: 1200 °C, end of the range'
+  kind: boundary
+  source: Δl/l = 0.024 − 0.0062 = 0.0178.
+  inputs:
+    temperature: 1200 degC
+  expect:
+    no_warnings: true
+    results:
+      specific_heat:
+        value: 650.0
+        unit: J/(kg*K)
+        rel_tol: 1.0e-05
+      thermal_conductivity:
+        value: 27.3
+        unit: W/(m*K)
+        rel_tol: 1.0e-05
+      density:
+        value: 7850.0
+        unit: kg/m**3
+        rel_tol: 1.0e-05
+      thermal_diffusivity:
+        value: 5.35032e-06
+        unit: m**2/s
+        rel_tol: 1.0e-05
+      volumetric_heat_capacity:
+        value: 5.1025
+        unit: MJ/(m**3*K)
+        rel_tol: 1.0e-05
+      thermal_elongation:
+        value: 0.0178
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8406-R1
+  title: 'Reject: above 1200 °C'
+  kind: reject
+  source: The expressions end at 1200 °C.
+  inputs:
+    temperature: 1300 degC
+  expect_error: out_of_scope
+- id: G-8406-R2
+  title: 'Reject: below 20 °C'
+  kind: reject
+  source: The expressions start at 20 °C.
+  inputs:
+    temperature: 10 degC
+  expect_error: out_of_scope

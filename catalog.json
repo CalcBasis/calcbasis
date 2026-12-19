@@ -184,7 +184,7 @@
     }
   },
   "counts": {
-    "available": 794,
+    "available": 797,
     "hosted": 82,
     "planned": 0
   },
@@ -10697,7 +10697,7 @@
             "hard_min_exclusive": false,
             "unit": "1"
           },
-          "symbol_latex": "Γ"
+          "symbol_latex": "\\Gamma"
         },
         {
           "name": "fastener_count",
@@ -57180,7 +57180,7 @@
           "description": "Largest value allowed, 0.5/(β·C_d) but not above 0.25.",
           "unit": "1",
           "symbol": "θ_max",
-          "symbol_latex": "\\theta_{\\max}"
+          "symbol_latex": "\\theta_{max}"
         },
         {
           "name": "amplifier",
@@ -85938,6 +85938,350 @@
       "featured_case": "G-8215-V2"
     },
     {
+      "id": "mechanical/G-8401",
+      "name": "Fire temperature-time curves (ISO 834 standard, external, hydrocarbon, parametric) and net heat flux (EN 1991-1-2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gas temperature at a given time of fire exposure on the EN 1991-1-2 standard (ISO 834), external or hydrocarbon curve, or on the annex A parametric curve from the opening factor, thermal inertia of the enclosure and fire load density, with the convection coefficient and, when the member surface temperature is given, the net convective and radiative heat flux to the member.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "curve",
+          "description": "standard (3.4), external (3.5), hydrocarbon (3.6) or parametric (annex A).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "standard",
+            "external",
+            "hydrocarbon",
+            "parametric"
+          ]
+        },
+        {
+          "name": "time",
+          "description": "Time from the start of the fire.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "min"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "opening_factor",
+          "description": "Opening factor O = A_v·√h_eq/A_t (parametric curve).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "O",
+          "unit": "m**0.5",
+          "range": {
+            "hard_min": 0.02,
+            "hard_min_exclusive": false,
+            "hard_max": 0.2,
+            "unit": "m**0.5"
+          },
+          "symbol_latex": "O"
+        },
+        {
+          "name": "thermal_inertia",
+          "description": "b = √(ρcλ) of the enclosure boundary (parametric curve).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "J/(m**2*s**0.5*K)",
+          "range": {
+            "hard_min": 100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2200.0,
+            "unit": "J/(m**2*s**0.5*K)"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "fire_load_density",
+          "description": "Design fire load density q_t,d related to the total enclosure area A_t (parametric curve).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_t,d",
+          "unit": "MJ/m**2",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "MJ/m**2"
+          },
+          "symbol_latex": "q_{t,d}"
+        },
+        {
+          "name": "fire_growth",
+          "description": "Fire growth rate for t_lim (parametric curve): slow 25 min, medium 20 min, fast 15 min.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "slow",
+            "medium",
+            "fast"
+          ],
+          "default": {
+            "value": "medium",
+            "reason": "medium growth, t_lim = 20 min (EN 1991-1-2 annex A (10))"
+          }
+        },
+        {
+          "name": "surface_temperature",
+          "description": "Member surface temperature θ_m, for the net heat flux.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_m",
+          "unit": "degC",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta_m"
+        },
+        {
+          "name": "member_emissivity",
+          "description": "Surface emissivity of the member ε_m.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "carbon steel, EN 1993-1-2 2.2 (2)",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_m"
+        },
+        {
+          "name": "configuration_factor",
+          "description": "Configuration factor Φ.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "EN 1991-1-2 3.1 (7) when no specific data",
+            "unit": "1"
+          },
+          "symbol_latex": "\\Phi"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gas_temperature",
+          "description": "Gas temperature θ_g.",
+          "unit": "degC",
+          "symbol": "θ_g",
+          "symbol_latex": "\\theta_g"
+        },
+        {
+          "name": "convection_coefficient",
+          "description": "Coefficient of heat transfer by convection α_c.",
+          "unit": "W/(m**2*K)",
+          "symbol": "α_c",
+          "symbol_latex": "\\alpha_c"
+        },
+        {
+          "name": "net_heat_flux",
+          "description": "Net heat flux h_net = h_net,c + h_net,r.",
+          "unit": "W/m**2",
+          "symbol": "h_net",
+          "symbol_latex": "h_{net}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "convective_flux",
+          "description": "h_net,c = α_c(θ_g − θ_m).",
+          "unit": "W/m**2",
+          "symbol": "h_net,c",
+          "symbol_latex": "h_{net,c}"
+        },
+        {
+          "name": "radiative_flux",
+          "description": "h_net,r = Φ·ε_m·ε_f·σ[(θ_r + 273)⁴ − (θ_m + 273)⁴].",
+          "unit": "W/m**2",
+          "symbol": "h_net,r",
+          "symbol_latex": "h_{net,r}"
+        },
+        {
+          "name": "opening_gamma",
+          "description": "Γ = (O/b)²/(0.04/1160)².",
+          "unit": "1",
+          "symbol": "Γ",
+          "symbol_latex": "\\Gamma"
+        },
+        {
+          "name": "max_temperature_time",
+          "description": "t_max, time of the peak gas temperature.",
+          "unit": "min",
+          "symbol": "t_max",
+          "symbol_latex": "t_{max}"
+        },
+        {
+          "name": "max_temperature",
+          "description": "θ_max, peak gas temperature of the parametric curve.",
+          "unit": "degC",
+          "symbol": "θ_max",
+          "symbol_latex": "\\theta_{max}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "standard: θ_g = 20 + 345·log10(8t + 1),   α_c = 25 W/m²K   (t in min)",
+          "latex": "\\text{standard: } \\theta_g = 20 + 345\\log_{10}(8t + 1), \\quad \\alpha_c = 25\\ \\mathrm{W/m^2K}"
+        },
+        {
+          "text": "external: θ_g = 660(1 − 0.687e^(−0.32t) − 0.313e^(−3.8t)) + 20,   α_c = 25 W/m²K",
+          "latex": "\\text{external: } \\theta_g = 660(1 - 0.687e^{-0.32t} - 0.313e^{-3.8t}) + 20, \\quad \\alpha_c = 25"
+        },
+        {
+          "text": "hydrocarbon: θ_g = 1080(1 − 0.325e^(−0.167t) − 0.675e^(−2.5t)) + 20,   α_c = 50 W/m²K",
+          "latex": "\\text{hydrocarbon: } \\theta_g = 1080(1 - 0.325e^{-0.167t} - 0.675e^{-2.5t}) + 20, \\quad \\alpha_c = 50"
+        },
+        {
+          "text": "heating: θ_g = 20 + 1325(1 − 0.324e^(−0.2t*) − 0.204e^(−1.7t*) − 0.472e^(−19t*))",
+          "latex": "\\theta_g = 20 + 1325(1 - 0.324e^{-0.2t^*} - 0.204e^{-1.7t^*} - 0.472e^{-19t^*})"
+        },
+        {
+          "text": "t* = t·Γ,   Γ = (O/b)²/(0.04/1160)²   (t in h)",
+          "latex": "t^* = t\\,\\Gamma, \\quad \\Gamma = \\dfrac{(O/b)^2}{(0.04/1160)^2} \\quad (t\\ \\text{in h})"
+        },
+        {
+          "text": "t_max = max(0.2×10⁻³·q_t,d/O; t_lim);   if t_max = t_lim: t* = t·Γ_lim",
+          "latex": "t_{max} = \\max(0.2\\cdot10^{-3} q_{t,d}/O;\\ t_{lim}); \\quad t_{max} = t_{lim}\\!: \\ t^* = t\\,\\Gamma_{lim}"
+        },
+        {
+          "text": "Γ_lim = (O_lim/b)²/(0.04/1160)²,   O_lim = 0.1×10⁻³·q_t,d/t_lim",
+          "latex": "\\Gamma_{lim} = \\dfrac{(O_{lim}/b)^2}{(0.04/1160)^2}, \\quad O_{lim} = 0.1\\cdot10^{-3} q_{t,d}/t_{lim}"
+        },
+        {
+          "text": "Γ_lim × k   if O > 0.04, q_t,d < 75 and b < 1160",
+          "latex": "\\Gamma_{lim} \\times k \\quad \\text{if}\\ O > 0.04,\\ q_{t,d} < 75\\ \\text{and}\\ b < 1160"
+        },
+        {
+          "text": "k = 1 + (O/0.04 − 1)(q_t,d/75 − 1)(1 − b/1160)",
+          "latex": "k = 1 + \\left(\\dfrac{O}{0.04} - 1\\right)\\left(\\dfrac{q_{t,d}}{75} - 1\\right)\\left(1 - \\dfrac{b}{1160}\\right)"
+        },
+        {
+          "text": "cooling: θ_g = θ_max − 625(t* − t*_max·x)   for t*_max ≤ 0.5",
+          "latex": "t^*_{max} \\le 0.5\\!: \\ \\theta_g = \\theta_{max} - 625(t^* - t^*_{max} x)"
+        },
+        {
+          "text": "θ_g = θ_max − 250(3 − t*_max)(t* − t*_max·x)   for 0.5 < t*_max < 2",
+          "latex": "0.5 < t^*_{max} < 2\\!: \\ \\theta_g = \\theta_{max} - 250(3 - t^*_{max})(t^* - t^*_{max} x)"
+        },
+        {
+          "text": "θ_g = θ_max − 250(t* − t*_max·x)   for t*_max ≥ 2",
+          "latex": "t^*_{max} \\ge 2\\!: \\ \\theta_g = \\theta_{max} - 250(t^* - t^*_{max} x)"
+        },
+        {
+          "text": "t*_max = (0.2×10⁻³·q_t,d/O)·Γ;   x = 1 if t_max > t_lim, else x = t_lim·Γ/t*_max",
+          "latex": "t^*_{max} = (0.2\\cdot10^{-3} q_{t,d}/O)\\,\\Gamma, \\quad x = 1\\ \\text{or}\\ t_{lim}\\Gamma/t^*_{max}"
+        },
+        {
+          "text": "h_net = α_c(θ_g − θ_m) + Φ·ε_m·ε_f·σ[(θ_r + 273)⁴ − (θ_m + 273)⁴],   σ = 5.67×10⁻⁸",
+          "latex": "h_{net} = \\alpha_c(\\theta_g - \\theta_m) + \\Phi\\varepsilon_m\\varepsilon_f\\sigma[(\\theta_r + 273)^4 - (\\theta_m + 273)^4]"
+        }
+      ],
+      "assumptions": [
+        "The member is fully engulfed: θ_r = θ_g (EN 1991-1-2 3.1 (8)); ε_f = 1.0 (EN 1993-1-2 4.2.5.1 (3)).",
+        "Parametric curve: α_c = 35 W/m²K, the value for simple fire models (3.3.1.1 (3)); θ_max is A.1 at t_max with the Γ of the heating phase (Γ_lim when the fire is fuel controlled).",
+        "Parametric cooling branch: once it falls below 20 °C the gas temperature is held at 20 °C (annex A does not say; this is an assumption of this calculation)."
+      ],
+      "limitations": [
+        "Annex A applies to compartments up to 500 m² floor area, without roof openings and at most 4 m high, with the fire load completely burnt out; mainly cellulosic fire loads when q_f,d does not consider the combustion behaviour. These are not checked.",
+        "b is one value: layered boundaries (A.3, A.4) and different walls, ceiling and floor (A.5) must be combined by the user beforehand. q_t,d = q_f,d·A_f/A_t must be calculated from annex E.",
+        "Localised fires, zone models, external members (annex B) and the unexposed side of separating members are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-2:2002, Eurocode 1: Actions on structures, Part 1-2: Actions on structures exposed to fire",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.1 (equations 3.1 to 3.3), 3.2.1 to 3.2.3 (equations 3.4 to 3.6), 3.3.1.1 (3) and annex A",
+          "note": "Standard curve θ_g = 20 + 345·log10(8t + 1), α_c = 25 W/m²K; external curve θ_g = 660(1 − 0.687e^(−0.32t) − 0.313e^(−3.8t)) + 20, α_c = 25; hydrocarbon curve θ_g = 1080(1 − 0.325e^(−0.167t) − 0.675e^(−2.5t)) + 20, α_c = 50 (t in minutes). Simple fire models use α_c = 35. Net heat flux h_net = α_c(θ_g − θ_m) + Φ·ε_m·ε_f·σ[(θ_r + 273)⁴ − (θ_m + 273)⁴], σ = 5.67×10⁻⁸ W/m²K⁴. Annex A parametric curve: equations A.1, A.2a, A.2b, A.6 to A.12 with the limits 100 ≤ b ≤ 2200, 0.02 ≤ O ≤ 0.20, 50 ≤ q_t,d ≤ 1000 MJ/m² and t_lim = 25, 20 or 15 min for slow, medium or fast fire growth. Method cited; text not reproduced. Checked against the public copy (PDF pages 25 to 27 and 32 to 34) on 2026-12-19."
+        },
+        {
+          "title": "EN 1993-1-2:2005, Eurocode 3: Design of steel structures, Part 1-2: Structural fire design",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "2.2 (2) and 4.2.5.1 (3)",
+          "note": "Surface emissivity of carbon steel ε_m = 0.7 (0.4 for stainless steel); h_net,d is taken from EN 1991-1-2 with ε_f = 1.0. Checked against the public copy on 2026-12-19."
+        }
+      ],
+      "related": [],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8401.yaml"
+      },
+      "name_zh": "欧标火灾升温曲线（标准 ISO 834、室外、碳氢、参数化）与净热流（EN 1991-1-2 第 3.1、3.2 条、附录 A）",
+      "keywords": [
+        "standard fire curve ISO 834",
+        "hydrocarbon fire curve",
+        "external fire curve",
+        "parametric fire curve annex A",
+        "net heat flux fire",
+        "EN 1991-1-2",
+        "欧标",
+        "标准升温曲线",
+        "碳氢升温曲线",
+        "参数化火灾曲线",
+        "火灾",
+        "净热流"
+      ],
+      "group": "steel-fire",
+      "slug": "g-8401-en-fire-curves",
+      "guidance": "Use this to find the gas temperature of a fire at a given time to EN 1991-1-2: the standard (ISO 834), external or hydrocarbon nominal curve, or the annex A parametric curve of a compartment from the opening factor O, the thermal inertia b of the boundary and the fire load density q_t,d. Give the member surface temperature as well to get the net convective and radiative heat flux to it.",
+      "updated": "2026-12-19T17:38:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 373,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/373"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8401-V1"
+    },
+    {
       "id": "mechanical/G-8402",
       "name": "Section factor A_m/V, A_p/V and shadow factor k_sh of steel members in fire (EN 1993-1-2 tables 4.2, 4.3)",
       "version": "1.0.0",
@@ -86198,7 +86542,7 @@
       "group": "steel-fire",
       "slug": "g-8402-en-fire-section-factor",
       "guidance": "Use this to find the section factor of a steel member for fire heating to EN 1993-1-2 clause 4.2.5: A_m/V for an unprotected I section, RHS or CHS exposed on four or three sides, with its box value and the shadow factor k_sh, or A_p/V for contour or hollow (board) protection. Give the cross-section dimensions; the area and perimeter are worked out, including root fillets.",
-      "updated": "2026-12-19T17:01:21+00:00",
+      "updated": "2026-12-19T17:13:31+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -86215,6 +86559,305 @@
         }
       ],
       "featured_case": "G-8402-V1"
+    },
+    {
+      "id": "mechanical/G-8403",
+      "name": "Unprotected steel member temperature in fire, step method (EN 1993-1-2 4.2.5.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Uniform temperature of an unprotected steel member after a given time on the standard, external or hydrocarbon fire curve, by the step-by-step method of EN 1993-1-2 4.2.5.1 with the section factor A_m/V, the shadow factor k_sh, the temperature-dependent specific heat and the EN 1991-1-2 net heat flux, and the time at which a critical temperature is reached.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "curve",
+          "description": "Fire curve: standard (ISO 834), external or hydrocarbon (EN 1991-1-2 3.2).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "standard",
+            "external",
+            "hydrocarbon"
+          ]
+        },
+        {
+          "name": "section_factor",
+          "description": "Section factor A_m/V of the unprotected member (see mechanical/G-8402).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_m/V",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m"
+          },
+          "symbol_latex": "A_m/V"
+        },
+        {
+          "name": "shadow_factor",
+          "description": "Correction factor for the shadow effect k_sh (4.26a or 4.26b).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_sh",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "k_sh = 1, convex section or shadow effect ignored (conservative, 4.2.5.1 NOTE)",
+            "unit": "1"
+          },
+          "symbol_latex": "k_{sh}"
+        },
+        {
+          "name": "duration",
+          "description": "Fire exposure time.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "time_step",
+          "description": "Time interval Δt of the step method.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δt",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 5.0,
+            "unit": "s"
+          },
+          "default": {
+            "value": 5.0,
+            "reason": "largest interval allowed, 4.2.5.1 (4)",
+            "unit": "s"
+          },
+          "symbol_latex": "\\Delta t"
+        },
+        {
+          "name": "member_emissivity",
+          "description": "Surface emissivity of the member ε_m.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "carbon steel, EN 1993-1-2 2.2 (2)",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_m"
+        },
+        {
+          "name": "configuration_factor",
+          "description": "Configuration factor Φ.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "EN 1991-1-2 3.1 (7) when no specific data",
+            "unit": "1"
+          },
+          "symbol_latex": "\\Phi"
+        },
+        {
+          "name": "initial_temperature",
+          "description": "Steel and gas temperature at the start.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_a,0",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "20 °C, the start value of the EN 1991-1-2 curves",
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta_{a,0}"
+        },
+        {
+          "name": "critical_temperature",
+          "description": "Critical temperature θ_a,cr, for the time it is reached (see mechanical/G-8407).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_a,cr",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta_{a,cr}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "steel_temperature",
+          "description": "Steel temperature θ_a at the end of the exposure time.",
+          "unit": "degC",
+          "symbol": "θ_a",
+          "symbol_latex": "\\theta_a"
+        },
+        {
+          "name": "time_to_critical",
+          "description": "Time at which θ_a reaches θ_a,cr.",
+          "unit": "min",
+          "symbol": "t_cr",
+          "symbol_latex": "t_{cr}"
+        },
+        {
+          "name": "gas_temperature",
+          "description": "Gas temperature θ_g at the end of the exposure time.",
+          "unit": "degC",
+          "symbol": "θ_g",
+          "symbol_latex": "\\theta_g"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "max_steel_temperature",
+          "description": "Highest steel temperature during the exposure.",
+          "unit": "degC",
+          "symbol": "θ_a,max",
+          "symbol_latex": "\\theta_{a,max}"
+        },
+        {
+          "name": "effective_section_factor",
+          "description": "k_sh·A_m/V.",
+          "unit": "1/m",
+          "symbol": "k_sh·A_m/V",
+          "symbol_latex": "k_{sh} A_m/V"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Δθ_a,t = k_sh·(A_m/V)/(c_a·ρ_a)·h_net,d·Δt,   Δt ≤ 5 s,   A_m/V ≥ 10 m⁻¹",
+          "latex": "\\Delta\\theta_{a,t} = k_{sh}\\dfrac{A_m/V}{c_a\\rho_a}\\,h_{net,d}\\,\\Delta t, \\quad \\Delta t \\le 5\\ \\mathrm{s}, \\quad A_m/V \\ge 10\\ \\mathrm{m^{-1}}"
+        },
+        {
+          "text": "h_net,d = α_c(θ_g − θ_a) + Φ·ε_m·ε_f·σ[(θ_g + 273)⁴ − (θ_a + 273)⁴],   ε_f = 1.0",
+          "latex": "h_{net,d} = \\alpha_c(\\theta_g - \\theta_a) + \\Phi\\varepsilon_m\\varepsilon_f\\sigma[(\\theta_g + 273)^4 - (\\theta_a + 273)^4]"
+        },
+        {
+          "text": "k_sh = 0.9[A_m/V]_b/[A_m/V] (I-sections, nominal fire);   [A_m/V]_b/[A_m/V] (other)",
+          "latex": "k_{sh} = 0.9\\dfrac{[A_m/V]_b}{A_m/V}\\ \\text{(I-sections)}, \\quad k_{sh} = \\dfrac{[A_m/V]_b}{A_m/V}\\ \\text{(other)}"
+        },
+        {
+          "text": "c_a = c_a(θ_a) from EN 1993-1-2 3.4.1.2,   ρ_a = 7850 kg/m³",
+          "latex": "c_a = c_a(\\theta_a)\\ \\text{(EN 1993-1-2 3.4.1.2)}, \\quad \\rho_a = 7850\\ \\mathrm{kg/m^3}"
+        },
+        {
+          "text": "θ_g from EN 1991-1-2 (3.4), (3.5) or (3.6) with α_c = 25, 25 or 50 W/m²K",
+          "latex": "\\theta_g\\ \\text{from EN 1991-1-2 (3.4) to (3.6)}, \\quad \\alpha_c = 25,\\ 25\\ \\text{or}\\ 50\\ \\mathrm{W/m^2K}"
+        }
+      ],
+      "assumptions": [
+        "Explicit forward steps: θ_g, h_net,d and c_a are taken at the start of each interval. The time to θ_a,cr is interpolated linearly within the step in which it is passed.",
+        "The member is fully engulfed (θ_r = θ_g); the steel temperature is uniform over the cross-section.",
+        "k_sh is an input: G-8402 returns it for I-sections; 1.0 is conservative."
+      ],
+      "limitations": [
+        "Nominal curves only; parametric curves (EN 1991-1-2 annex A) and protected members (4.2.5.2) are not covered.",
+        "Internal steelwork only: external steelwork (4.2.5.4) and members in hollow encasement are not covered.",
+        "Results above 1200 °C are outside the material data of EN 1993-1-2."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-2:2005, Eurocode 3: Design of steel structures, Part 1-2: Structural fire design",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.2.5.1, equations (4.25), (4.26a), (4.26b); 2.2 (2); 3.2.2; 3.4.1.2",
+          "note": "Δθ_a,t = k_sh·(A_m/V)/(c_a·ρ_a)·h_net,d·Δt with Δt ≤ 5 s and A_m/V not less than 10 m⁻¹; h_net,d from EN 1991-1-2 with ε_f = 1.0 and ε_m = 0.7 for carbon steel; c_a from 3.4.1.2; ρ_a = 7850 kg/m³; k_sh = 0.9[A_m/V]_b/[A_m/V] for I-sections under nominal fire actions, else [A_m/V]_b/[A_m/V], k_sh = 1 for convex sections and conservative when ignored. Method cited; text not reproduced. Checked against the public copy (PDF pages 39 and 40) on 2026-12-19."
+        },
+        {
+          "title": "EN 1991-1-2:2002, Eurocode 1: Actions on structures, Part 1-2: Actions on structures exposed to fire",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.1 and 3.2",
+          "note": "Net heat flux (3.1) to (3.3) and the nominal curves (3.4) to (3.6) with their convection coefficients; see mechanical/G-8401. Checked against the public copy on 2026-12-19."
+        }
+      ],
+      "related": [],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8403.yaml"
+      },
+      "name_zh": "欧标无防火保护钢构件升温（步进法，EN 1993-1-2 第 4.2.5.1 条）",
+      "keywords": [
+        "unprotected steel temperature fire",
+        "step method steel heating",
+        "EN 1993-1-2 4.2.5.1",
+        "time to critical temperature",
+        "section factor Am/V heating",
+        "欧标",
+        "无防火保护钢构件升温",
+        "步进法",
+        "钢构件升温",
+        "火灾",
+        "耐火时间"
+      ],
+      "group": "steel-fire",
+      "slug": "g-8403-en-unprotected-steel-heating",
+      "guidance": "Use this to find the temperature of an unprotected steel member after a given time in a standard, external or hydrocarbon fire, by the step-by-step method of EN 1993-1-2 clause 4.2.5.1. Give the section factor A_m/V (and k_sh for I-sections) and the exposure time; add a critical temperature to get the time at which it is reached.",
+      "updated": "2026-12-19T17:38:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 373,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/373"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8403-V2"
     },
     {
       "id": "mechanical/G-8405",
@@ -86406,6 +87049,194 @@
         }
       ],
       "featured_case": "G-8405-P1"
+    },
+    {
+      "id": "mechanical/G-8406",
+      "name": "Thermal properties of carbon steel in fire: elongation, specific heat, conductivity (EN 1993-1-2 3.4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Relative thermal elongation Δl/l, specific heat c_a and thermal conductivity λ_a of carbon steel at a given temperature from 20 °C to 1200 °C, with the unit mass 7850 kg/m³, the thermal diffusivity and, when a length is given, the free elongation, to EN 1993-1-2 3.2.2 and 3.4.1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "temperature",
+          "description": "Steel temperature θ_a.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta_a"
+        },
+        {
+          "name": "length",
+          "description": "Member length at 20 °C, for the free elongation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "thermal_elongation",
+          "description": "Relative thermal elongation Δl/l.",
+          "unit": "1",
+          "symbol": "Δl/l",
+          "symbol_latex": "\\Delta l/l"
+        },
+        {
+          "name": "specific_heat",
+          "description": "Specific heat c_a.",
+          "unit": "J/(kg*K)",
+          "symbol": "c_a",
+          "symbol_latex": "c_a"
+        },
+        {
+          "name": "thermal_conductivity",
+          "description": "Thermal conductivity λ_a.",
+          "unit": "W/(m*K)",
+          "symbol": "λ_a",
+          "symbol_latex": "\\lambda_a"
+        },
+        {
+          "name": "free_elongation",
+          "description": "Free elongation Δl = (Δl/l)·l.",
+          "unit": "mm",
+          "symbol": "Δl",
+          "symbol_latex": "\\Delta l"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "density",
+          "description": "Unit mass ρ_a.",
+          "unit": "kg/m**3",
+          "symbol": "ρ_a",
+          "symbol_latex": "\\rho_a"
+        },
+        {
+          "name": "thermal_diffusivity",
+          "description": "a = λ_a/(ρ_a·c_a).",
+          "unit": "m**2/s",
+          "symbol": "a",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "volumetric_heat_capacity",
+          "description": "ρ_a·c_a.",
+          "unit": "MJ/(m**3*K)",
+          "symbol": "ρ_a·c_a",
+          "symbol_latex": "\\rho_a c_a"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Δl/l = 1.2×10⁻⁵θ_a + 0.4×10⁻⁸θ_a² − 2.416×10⁻⁴   (20 ≤ θ_a < 750 °C)",
+          "latex": "\\Delta l/l = 1.2\\cdot10^{-5}\\theta_a + 0.4\\cdot10^{-8}\\theta_a^2 - 2.416\\cdot10^{-4} \\quad (20 \\le \\theta_a < 750)"
+        },
+        {
+          "text": "Δl/l = 1.1×10⁻² (750 ≤ θ_a ≤ 860 °C);   Δl/l = 2×10⁻⁵θ_a − 6.2×10⁻³ (860 < θ_a ≤ 1200 °C)",
+          "latex": "\\Delta l/l = 1.1\\cdot10^{-2}\\ (750\\text{ to }860); \\quad 2\\cdot10^{-5}\\theta_a - 6.2\\cdot10^{-3}\\ (860\\text{ to }1200)"
+        },
+        {
+          "text": "c_a = 425 + 7.73×10⁻¹θ_a − 1.69×10⁻³θ_a² + 2.22×10⁻⁶θ_a³ J/kgK   (20 ≤ θ_a < 600 °C)",
+          "latex": "c_a = 425 + 0.773\\theta_a - 1.69\\cdot10^{-3}\\theta_a^2 + 2.22\\cdot10^{-6}\\theta_a^3 \\quad (20 \\le \\theta_a < 600)"
+        },
+        {
+          "text": "c_a = 666 + 13002/(738 − θ_a)   (600 ≤ θ_a < 735 °C)",
+          "latex": "c_a = 666 + \\dfrac{13002}{738 - \\theta_a} \\quad (600 \\le \\theta_a < 735)"
+        },
+        {
+          "text": "c_a = 545 + 17820/(θ_a − 731)   (735 ≤ θ_a < 900 °C);   c_a = 650   (900 ≤ θ_a ≤ 1200 °C)",
+          "latex": "c_a = 545 + \\dfrac{17820}{\\theta_a - 731}\\ (735 \\le \\theta_a < 900); \\quad c_a = 650\\ (900\\text{ to }1200)"
+        },
+        {
+          "text": "λ_a = 54 − 3.33×10⁻²θ_a W/mK   (20 ≤ θ_a < 800 °C);   λ_a = 27.3   (800 ≤ θ_a ≤ 1200 °C)",
+          "latex": "\\lambda_a = 54 - 3.33\\cdot10^{-2}\\theta_a\\ (20 \\le \\theta_a < 800); \\quad \\lambda_a = 27.3\\ (800\\text{ to }1200)"
+        },
+        {
+          "text": "ρ_a = 7850 kg/m³,   a = λ_a/(ρ_a·c_a),   Δl = (Δl/l)·l",
+          "latex": "\\rho_a = 7850\\ \\mathrm{kg/m^3}, \\quad a = \\dfrac{\\lambda_a}{\\rho_a c_a}, \\quad \\Delta l = (\\Delta l/l)\\,l"
+        }
+      ],
+      "assumptions": [
+        "Δl/l is measured from the length at 20 °C, so it is close to zero at 20 °C.",
+        "The design values equal the characteristic values (γ_M,fi = 1.0, recommended in EN 1993-1-2 2.3 (2))."
+      ],
+      "limitations": [
+        "Carbon steel only: stainless steel properties are in EN 1993-1-2 annex C.",
+        "Fire protection materials must be assessed by the test methods of EN 13381 (3.4.3); no values are given.",
+        "The free elongation ignores restraint; thermal stresses and forces are not calculated."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-2:2005, Eurocode 3: Design of steel structures, Part 1-2: Structural fire design",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2.2 and 3.4.1.1 to 3.4.1.3, equations (3.1a) to (3.3b)",
+          "note": "Thermal elongation Δl/l = 1.2×10⁻⁵θ + 0.4×10⁻⁸θ² − 2.416×10⁻⁴ (20 ≤ θ < 750 °C), 1.1×10⁻² (750 to 860 °C), 2×10⁻⁵θ − 6.2×10⁻³ (860 < θ ≤ 1200 °C). Specific heat c_a = 425 + 7.73×10⁻¹θ − 1.69×10⁻³θ² + 2.22×10⁻⁶θ³ (20 ≤ θ < 600), 666 + 13002/(738 − θ) (600 ≤ θ < 735), 545 + 17820/(θ − 731) (735 ≤ θ < 900), 650 J/kgK (900 to 1200). Thermal conductivity λ_a = 54 − 3.33×10⁻²θ (20 ≤ θ < 800), 27.3 W/mK (800 to 1200). Unit mass ρ_a = 7850 kg/m³, independent of temperature. Method cited; text not reproduced. Checked against the public copy (PDF pages 22, 25, 27 and 28) on 2026-12-19."
+        }
+      ],
+      "related": [],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8406.yaml"
+      },
+      "name_zh": "欧标高温下碳素钢热工参数：热膨胀、比热、导热系数（EN 1993-1-2 第 3.4 条）",
+      "keywords": [
+        "steel specific heat elevated temperature",
+        "steel thermal conductivity fire",
+        "thermal elongation of steel in fire",
+        "EN 1993-1-2 3.4",
+        "thermal properties carbon steel",
+        "欧标",
+        "高温下钢材热工参数",
+        "比热",
+        "导热系数",
+        "热膨胀",
+        "火灾"
+      ],
+      "group": "steel-fire",
+      "slug": "g-8406-en-steel-thermal-properties",
+      "guidance": "Use this to find the thermal properties of carbon steel at a temperature between 20 °C and 1200 °C to EN 1993-1-2 clause 3.4: relative thermal elongation, specific heat and thermal conductivity, with the unit mass, thermal diffusivity and the free elongation of a member of given length.",
+      "updated": "2026-12-19T17:38:11+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 373,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/373"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8406-V1"
     },
     {
       "id": "mechanical/G-8407",
@@ -87079,7 +87910,7 @@
       "group": "steel-fire",
       "slug": "g-8408-en-fire-member-resistance",
       "guidance": "Use this to find the design resistance of a class 1, 2 or 3 steel member at a uniform temperature in fire to EN 1993-1-2 clause 4.2.3: tension, flexural buckling, bending of the cross-section with the adaptation factors κ_1 and κ_2, or lateral-torsional buckling. Give the steel temperature, f_y and the section data for the check; λ̄_LT and buckling lengths in fire are inputs.",
-      "updated": "2026-12-19T17:01:21+00:00",
+      "updated": "2026-12-19T17:13:31+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -87804,7 +88635,7 @@
       "group": "steel-fire",
       "slug": "g-8412-aisc-fire-simple-method",
       "guidance": "Use this to find the design strength of a steel member at elevated temperature by the simple method of AISC 360-16 appendix 4.2.4d: tension yielding, flexural buckling of a column, or lateral-torsional buckling of a doubly symmetric I beam. Give the steel temperature (above 200 °C), F_y and the section data for the check; properties at temperature come from table A-4.2.1.",
-      "updated": "2026-12-19T17:01:21+00:00",
+      "updated": "2026-12-19T17:13:31+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -123895,7 +124726,7 @@
           "description": "Γ = √(Δp_go/Δp_lo); chisholm_b only.",
           "unit": "1",
           "symbol": "Γ",
-          "symbol_latex": "Γ"
+          "symbol_latex": "\\Gamma"
         },
         {
           "name": "b_coefficient",
@@ -193945,7 +194776,7 @@
           "description": "Condensate leaving the bottom, per metre of width (vertical) or per metre of tube length (horizontal, whole column).",
           "unit": "kg/(m*s)",
           "symbol": "Γ",
-          "symbol_latex": "Γ"
+          "symbol_latex": "\\Gamma"
         },
         {
           "name": "film_reynolds_number",
@@ -195632,7 +196463,7 @@
           "description": "Feed per unit tube perimeter at the top.",
           "unit": "kg/(m*s)",
           "symbol": "Γ",
-          "symbol_latex": "Γ"
+          "symbol_latex": "\\Gamma"
         },
         {
           "name": "film_reynolds",
