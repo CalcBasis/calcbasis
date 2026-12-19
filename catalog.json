@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 751,
+    "available": 753,
     "hosted": 82,
     "planned": 0
   },
@@ -31020,7 +31020,7 @@
       "group": "steel-beams",
       "slug": "g-3003-aisc-noncompact-web-flexure",
       "guidance": "Use this for the bending strength of an I-beam that is not a standard compact rolled shape: a built-up girder with unequal flanges, or a doubly symmetric section whose web is thinner than compact. It checks yielding of the compression flange, lateral-torsional buckling, local buckling of the compression flange and yielding of the tension flange, and reports the lowest. Section properties are entered.",
-      "updated": "2026-12-19T07:31:04+00:00",
+      "updated": "2026-12-19T07:44:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -31500,7 +31500,7 @@
       "group": "steel-beams",
       "slug": "g-3004-aisc-slender-web-flexure",
       "guidance": "Use this for the bending strength of a plate girder or any I-beam whose web is slender. A thin web buckles in bending and sheds stress to the compression flange, so the strength is cut by the factor R_pg. The calculation checks the same four limit states as for other I-beams and reports the lowest.",
-      "updated": "2026-12-19T07:31:04+00:00",
+      "updated": "2026-12-19T07:44:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -32298,6 +32298,485 @@
         }
       ],
       "featured_case": "G-3007-V1"
+    },
+    {
+      "id": "mechanical/G-3008",
+      "name": "Tees and double angles bent in the plane of symmetry (AISC 360 F9)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flexural strength of a tee or a double angle bent in its plane of symmetry, by AISC 360 section F9. With the stem (or web legs) in tension it checks yielding, lateral-torsional buckling and local buckling of the flange; with the stem in compression it checks yielding, lateral-torsional buckling and local buckling of the stem or web legs. Reports the lowest. φ_b = 0.90, Ω_b = 1.67.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "tee: a tee (WT, MT, ST or built-up). double_angle: two angles back to back, with the outstanding legs as the flange and the legs in the plane of bending as the web.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "tee",
+            "double_angle"
+          ]
+        },
+        {
+          "name": "stem_stress",
+          "description": "Whether the tip of the stem (or of the web legs) is in tension or in compression under the moment. Use compression if it is in compression anywhere along the unbraced length.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "tension",
+            "compression"
+          ]
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by AISC 360 lie in this range."
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Elastic section modulus about the axis of bending, to the tip of the stem (the smaller modulus of a tee). Used for M_y = F_y·S_x.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "S_{x}"
+        },
+        {
+          "name": "stem_depth",
+          "description": "Depth of the tee, or width of the web leg of the double angle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "stem_thickness",
+          "description": "Stem thickness, or web leg thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Laterally unbraced length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{b}"
+        },
+        {
+          "name": "minor_inertia",
+          "description": "Moment of inertia about the axis of symmetry (y axis) of the whole section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_y",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{y}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "St. Venant torsion constant of the whole section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "J",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "J"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ_b·M_n, to compare with factored loads. ASD: M_n/Ω_b, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic section modulus about the axis of bending. Needed with the stem in tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z_x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "Z_{x}"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Radius of gyration about the y axis of the whole section. Needed with the stem in tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{y}"
+        },
+        {
+          "name": "flange_modulus",
+          "description": "Elastic section modulus referred to the compression flange. Needed with the stem in tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_xc",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "S_{\\mathrm{xc}}"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width b_f of a tee, or width of one flange leg of a double angle. Needed with the stem in tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{f}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness, or flange leg thickness. Needed with the stem in tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi, the value AISC 360 states for steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "required_strength",
+          "description": "Required flexural strength on the same basis (M_u for LRFD, M_a for ASD). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_r",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ_b·M_n (LRFD) or M_n/Ω_b (ASD).",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_{c}"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal flexural strength.",
+          "unit": "kN*m",
+          "symbol": "M_n",
+          "symbol_latex": "M_{n}"
+        },
+        {
+          "name": "utilization",
+          "description": "M_r/M_c, when the required strength is given.",
+          "unit": "1"
+        },
+        {
+          "name": "governing_limit_state",
+          "description": "1 = yielding, 2 = lateral-torsional buckling, 3 = flange local buckling, 4 = local buckling of the stem or web legs.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "plastic_moment",
+          "description": "M_p for the yielding limit state.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_{p}"
+        },
+        {
+          "name": "yield_moment",
+          "description": "M_y = F_y·S_x.",
+          "unit": "kN*m",
+          "symbol": "M_y",
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "critical_moment",
+          "description": "Elastic lateral-torsional buckling moment.",
+          "unit": "kN*m",
+          "symbol": "M_cr",
+          "symbol_latex": "M_{cr}"
+        },
+        {
+          "name": "lp",
+          "description": "Limiting length L_p (stem in tension).",
+          "unit": "mm",
+          "symbol": "L_p",
+          "symbol_latex": "L_{p}"
+        },
+        {
+          "name": "lr",
+          "description": "Limiting length L_r (stem in tension).",
+          "unit": "mm",
+          "symbol": "L_r",
+          "symbol_latex": "L_{r}"
+        },
+        {
+          "name": "ltb_strength",
+          "description": "Nominal strength for lateral-torsional buckling.",
+          "unit": "kN*m"
+        },
+        {
+          "name": "flb_strength",
+          "description": "Nominal strength for flange local buckling.",
+          "unit": "kN*m"
+        },
+        {
+          "name": "stem_strength",
+          "description": "Nominal strength for local buckling of the stem or web legs.",
+          "unit": "kN*m"
+        },
+        {
+          "name": "flange_slenderness",
+          "description": "b_f/2t_f (tee) or b/t (double-angle flange leg).",
+          "unit": "1",
+          "symbol": "λ_f",
+          "symbol_latex": "\\lambda_f"
+        },
+        {
+          "name": "stem_slenderness",
+          "description": "d/t_w.",
+          "unit": "1",
+          "symbol": "d/t_w",
+          "symbol_latex": "d/t_w"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "stem in tension: M_p = F_y·Z_x ≤ 1.6·M_y, M_y = F_y·S_x",
+          "latex": "\\text{stem in tension: } M_p = F_y Z_x \\le 1.6 M_y, \\quad M_y = F_y S_x"
+        },
+        {
+          "text": "stem in compression: M_p = M_y (tee), 1.5·M_y (double angle)",
+          "latex": "\\text{stem in compression: } M_p = M_y \\ \\text{(tee)}, \\quad 1.5 M_y \\ \\text{(double angle)}"
+        },
+        {
+          "text": "L_p < L_b ≤ L_r: M_n = M_p − (M_p − M_y)·(L_b − L_p)/(L_r − L_p)",
+          "latex": "L_p < L_b \\le L_r: \\ M_n = M_p - (M_p - M_y) \\frac{L_b - L_p}{L_r - L_p}"
+        },
+        {
+          "text": "L_b > L_r: M_n = M_cr",
+          "latex": "L_b > L_r: \\ M_n = M_{cr}"
+        },
+        {
+          "text": "L_p = 1.76·r_y·√(E/F_y)",
+          "latex": "L_p = 1.76\\, r_y \\sqrt{\\frac{E}{F_y}}"
+        },
+        {
+          "text": "L_r = 1.95·(E/F_y)·√(I_y·J)/S_x·√(2.36·(F_y/E)·d·S_x/J + 1)",
+          "latex": "L_r = 1.95 \\frac{E}{F_y} \\frac{\\sqrt{I_y J}}{S_x} \\sqrt{2.36 \\frac{F_y}{E} \\frac{d S_x}{J} + 1}"
+        },
+        {
+          "text": "M_cr = 1.95·E/L_b·√(I_y·J)·(B + √(1 + B²))",
+          "latex": "M_{cr} = \\frac{1.95 E}{L_b} \\sqrt{I_y J} \\left(B + \\sqrt{1 + B^2}\\right)"
+        },
+        {
+          "text": "B = ±2.3·(d/L_b)·√(I_y/J), minus with the stem in compression",
+          "latex": "B = \\pm 2.3 \\frac{d}{L_b} \\sqrt{\\frac{I_y}{J}} \\quad \\text{(minus with the stem in compression)}"
+        },
+        {
+          "text": "tee stem in compression: M_n = M_cr ≤ M_y",
+          "latex": "\\text{tee stem in compression: } M_n = M_{cr} \\le M_y"
+        },
+        {
+          "text": "double angles, web legs in compression: F10-2, F10-3 with M_cr",
+          "latex": "\\text{double angles, web legs in compression: F10-2, F10-3 with } M_{cr}"
+        },
+        {
+          "text": "tee flange, noncompact: M_n = M_p − (M_p − 0.7·F_y·S_xc)·r ≤ 1.6·M_y",
+          "latex": "\\text{tee flange, noncompact: } M_n = M_p - (M_p - 0.7 F_y S_{xc})\\, r \\le 1.6 M_y"
+        },
+        {
+          "text": "r = (λ − λ_pf)/(λ_rf − λ_pf)",
+          "latex": "r = \\frac{\\lambda - \\lambda_{pf}}{\\lambda_{rf} - \\lambda_{pf}}"
+        },
+        {
+          "text": "tee flange, slender: M_n = 0.7·E·S_xc/(b_f/2t_f)²",
+          "latex": "\\text{tee flange, slender: } M_n = \\frac{0.7 E S_{xc}}{(b_f/2 t_f)^2}"
+        },
+        {
+          "text": "tee stem: M_n = F_cr·S_x",
+          "latex": "\\text{tee stem: } M_n = F_{cr} S_x"
+        },
+        {
+          "text": "F_cr = F_y, (1.43 − 0.515·(d/t_w)·√(F_y/E))·F_y or 1.52·E/(d/t_w)²",
+          "latex": "F_{cr} = F_y, \\quad \\left(1.43 - 0.515 \\frac{d}{t_w} \\sqrt{\\frac{F_y}{E}}\\right) F_y, \\quad \\frac{1.52 E}{(d/t_w)^2}"
+        },
+        {
+          "text": "double-angle legs in compression: F10-6 to F10-8 with S_c",
+          "latex": "\\text{double-angle legs in compression: F10-6 to F10-8 with } S_c"
+        }
+      ],
+      "assumptions": [
+        "The moment acts in the plane of symmetry. For double angles the two angles act together and the section properties are those of the pair.",
+        "The flange of a tee is a rolled-shape flange (table B4.1b case 10)."
+      ],
+      "limitations": [
+        "Section properties are inputs; for double angles with a gap the properties must include the gap.",
+        "Bending about the axis of symmetry, and tees or double angles loaded out of the plane of symmetry, are not covered.",
+        "AISC 360-22 was not read; check the edition your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F9, with section F10.2 and F10.3 and table B4.1b",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "F9, equations F9-1 to F9-19; F10-2, F10-3, F10-6 to F10-8; table B4.1b cases 10 and 14",
+          "note": "Yielding M_n = M_p: F_y·Z_x ≤ 1.6M_y with the stem or web legs in tension, M_y for tee stems in compression, 1.5M_y for double-angle web legs in compression; M_y = F_y·S_x. Lateral-torsional buckling with the stem in tension: none for L_b ≤ L_p, M_p − (M_p − M_y)(L_b − L_p)/(L_r − L_p) up to L_r, then M_cr; L_p = 1.76·r_y·√(E/F_y), L_r = 1.95·(E/F_y)·√(I_y·J)/S_x·√(2.36·(F_y/E)·d·S_x/J + 1). M_cr = 1.95·E/L_b·√(I_y·J)·(B + √(1 + B²)), B = ±2.3·(d/L_b)·√(I_y/J), minus with the stem in compression; then M_n = M_cr ≤ M_y for tees and F10-2/F10-3 for double angles. Tee flange local buckling: limits 0.38 and 1.0·√(E/F_y) on b_f/2t_f, M_n = M_p − (M_p − 0.7F_y·S_xc)(λ − λ_pf)/(λ_rf − λ_pf) ≤ 1.6M_y, slender 0.7E·S_xc/(b_f/2t_f)². Tee stem local buckling: M_n = F_cr·S_x, F_cr = F_y to d/t_w = 0.84·√(E/F_y), (1.43 − 0.515·(d/t_w)·√(F_y/E))·F_y to 1.52·√(E/F_y), then 1.52E/(d/t_w)². Double-angle legs in compression by F10.3 (limits 0.54 and 0.91·√(E/F_y)). φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-3009",
+        "mechanical/G-3403",
+        "mechanical/G-3013",
+        "mechanical/G-4003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-3008.yaml"
+      },
+      "name_zh": "T 形与双角钢在对称平面内受弯（AISC 360 F9）",
+      "keywords": [
+        "AISC 360",
+        "F9",
+        "tee flexure",
+        "WT bending",
+        "double angle flexure",
+        "stem in compression",
+        "stem local buckling",
+        "flange local buckling",
+        "lateral-torsional buckling tee",
+        "LRFD",
+        "ASD",
+        "美标",
+        "T 形截面受弯",
+        "双角钢受弯",
+        "腹板受压",
+        "受弯承载力"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3008-tee-double-angle-flexure",
+      "guidance": "Use this for the bending strength of a WT or a pair of angles back to back, bent so that the stem or the vertical legs stay in the plane of the load. Say whether the tip of the stem is in tension or compression: a stem in compression is much weaker, because it can buckle locally and the section twists sideways more easily. The calculation reports the lowest of yielding, lateral-torsional buckling and local buckling.",
+      "updated": "2026-12-19T07:51:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 354,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/354"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3008-V4"
     },
     {
       "id": "mechanical/G-3009",
@@ -45125,6 +45604,300 @@
         }
       ],
       "featured_case": "G-4003-V1"
+    },
+    {
+      "id": "mechanical/G-4004",
+      "name": "Rupture of flanges with holes under axial force and bending (AISC 360 H4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks tensile rupture of a flange at bolt holes under combined axial force and major-axis bending by AISC 360 section H4: P_r/P_c + M_rx/M_cx ≤ 1.0. P_c is the net-section rupture strength of D2(b) and M_cx comes from F13.1, or is the plastic moment when rupture in flexure does not apply. Each flange is checked separately.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "required_axial",
+          "description": "Required axial force at the holes, positive in tension and negative in compression (P_u for LRFD, P_a for ASD).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_r",
+          "unit": "kN",
+          "symbol_latex": "P_{r}"
+        },
+        {
+          "name": "required_moment",
+          "description": "Required major-axis moment at the holes, positive when it puts the flange being checked in tension and negative when it compresses it.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_rx",
+          "unit": "kN*m",
+          "symbol_latex": "M_{\\mathrm{rx}}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "Specified minimum tensile strength. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{u}"
+        },
+        {
+          "name": "effective_net_area",
+          "description": "Effective net area of the member at the holes (section D3).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_e",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "gross_flange_area",
+          "description": "Gross area of the tension flange (B4.3a).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_fg",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{fg}}"
+        },
+        {
+          "name": "net_flange_area",
+          "description": "Net area of the tension flange (B4.3b).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_fn",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{fn}}"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Minimum elastic section modulus about the x axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "S_{x}"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic section modulus about the x axis, holes not deducted.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z_x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "Z_{x}"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: design strengths, to compare with factored loads. ASD: allowable strengths, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "interaction_ratio",
+          "description": "P_r/P_c + M_rx/M_cx; at most 1.0.",
+          "unit": "1"
+        },
+        {
+          "name": "axial_capacity",
+          "description": "P_c, available tensile rupture strength.",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_{c}"
+        },
+        {
+          "name": "flexural_capacity",
+          "description": "M_cx, available flexural strength at the holes.",
+          "unit": "kN*m",
+          "symbol": "M_cx",
+          "symbol_latex": "M_{\\mathrm{cx}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "axial_ratio",
+          "description": "P_r/P_c.",
+          "unit": "1"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "M_rx/M_cx.",
+          "unit": "1"
+        },
+        {
+          "name": "nominal_axial",
+          "description": "P_n = F_u·A_e.",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "nominal_moment",
+          "description": "M_n from F13-1, or M_p when rupture does not apply.",
+          "unit": "kN*m",
+          "symbol": "M_n",
+          "symbol_latex": "M_{n}"
+        },
+        {
+          "name": "hole_factor",
+          "description": "Y_t.",
+          "unit": "1",
+          "symbol": "Y_t",
+          "symbol_latex": "Y_{t}"
+        },
+        {
+          "name": "rupture_applies",
+          "description": "1 when F_u·A_fn < Y_t·F_y·A_fg, otherwise 0.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_r/P_c + M_rx/M_cx ≤ 1.0",
+          "latex": "\\frac{P_r}{P_c} + \\frac{M_{rx}}{M_{cx}} \\le 1.0"
+        },
+        {
+          "text": "P_c = 0.75·F_u·A_e (LRFD) or F_u·A_e/2.00 (ASD)",
+          "latex": "P_c = 0.75\\, F_u A_e \\ \\text{(LRFD)}, \\quad \\frac{F_u A_e}{2.00} \\ \\text{(ASD)}"
+        },
+        {
+          "text": "F_u·A_fn < Y_t·F_y·A_fg: M_n = F_u·A_fn/A_fg·S_x",
+          "latex": "F_u A_{fn} < Y_t F_y A_{fg}: \\ M_n = \\frac{F_u A_{fn}}{A_{fg}} S_x"
+        },
+        {
+          "text": "otherwise: M_n = M_p = F_y·Z_x",
+          "latex": "\\text{otherwise: } M_n = M_p = F_y Z_x"
+        },
+        {
+          "text": "Y_t = 1.0 for F_y/F_u ≤ 0.8, otherwise 1.1",
+          "latex": "Y_t = 1.0 \\ (F_y/F_u \\le 0.8), \\quad 1.1 \\ \\text{otherwise}"
+        },
+        {
+          "text": "M_cx = 0.90·M_n (LRFD) or M_n/1.67 (ASD)",
+          "latex": "M_{cx} = 0.90\\, M_n \\ \\text{(LRFD)}, \\quad \\frac{M_n}{1.67} \\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "M_p is taken as F_y·Z_x of the section without holes.",
+        "A_e is found separately, for example with the shear lag factor of table D3.1."
+      ],
+      "limitations": [
+        "Only the rupture limit state at the holes; the member still needs the checks of section H1.",
+        "Minor-axis bending is not part of H4.",
+        "AISC 360-22 was not read; check the edition your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter H, section H4, with sections D2(b) and F13.1",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "H4, equation H4-1; D2(b); F13.1, equation F13-1",
+          "note": "At bolt holes in a flange in tension under axial force and major-axis flexure, P_r/P_c + M_rx/M_cx ≤ 1.0, each flange checked separately; P_r positive in tension, M_rx positive for tension in the flange checked. P_c = φ_t·F_u·A_e (φ_t = 0.75) or F_u·A_e/Ω_t (Ω_t = 2.00), tensile rupture of the net section by D2(b). M_cx from F13.1: if F_u·A_fn < Y_t·F_y·A_fg, M_n = F_u·A_fn/A_fg·S_x, otherwise the plastic moment M_p without holes; Y_t = 1.0 for F_y/F_u ≤ 0.8, else 1.1; φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-3012",
+        "mechanical/G-4001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-4004.yaml"
+      },
+      "name_zh": "翼缘螺栓孔处拉弯受拉断裂（AISC 360 H4）",
+      "keywords": [
+        "AISC 360",
+        "H4",
+        "flange rupture",
+        "bolt holes in flange",
+        "axial and flexure",
+        "net section",
+        "F13.1",
+        "LRFD",
+        "ASD",
+        "美标",
+        "翼缘开孔",
+        "受拉断裂",
+        "拉弯",
+        "螺栓孔"
+      ],
+      "group": "steel-combined",
+      "slug": "g-4004-aisc-flange-hole-rupture",
+      "guidance": "Use this where a beam or beam-column has bolt holes in a flange and that flange is pulled by axial tension, by bending, or both. Enter the axial force as positive in tension and the moment as positive when it pulls the flange you are checking; check the other flange with the signs it sees. The ratio must not exceed 1.0.",
+      "updated": "2026-12-19T07:51:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 354,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/354"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-4004-V1"
     },
     {
       "id": "mechanical/G-4101",

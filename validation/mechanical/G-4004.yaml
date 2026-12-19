@@ -1,0 +1,361 @@
+calculation: mechanical/G-4004
+cases:
+- id: G-4004-V1
+  title: W-shape flange with two 24 mm holes, P_u = 500 kN, M_u = 100 kN·m, LRFD
+  kind: hand_calculation
+  source: 'P_c = 0.75·450·8000 = 2700 kN. F_y/F_u = 0.767 ≤ 0.8 so Y_t = 1.0; F_u·A_fn = 926.6 kN < F_y·A_fg = 950.5
+    kN: rupture applies, M_n = 450·2059/2755·1.47×10⁶ = 494.4 kN·m, M_cx = 445.0 kN·m. Ratio = 500/2700 + 100/445.0.'
+  inputs:
+    required_axial: 500 kN
+    required_moment: 100 kN*m
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    effective_net_area: 8000 mm**2
+    gross_flange_area: 2755 mm**2
+    net_flange_area: 2059 mm**2
+    section_modulus: 1470000.0 mm**3
+    plastic_modulus: 1660000.0 mm**3
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      axial_ratio:
+        value: 0.185185
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.224746
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_axial:
+        value: 3600.0
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 494.384
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rupture_applies:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_capacity:
+        value: 2700.0
+        unit: kN
+        rel_tol: 1.0e-09
+      flexural_capacity:
+        value: 444.9457894736842
+        unit: kN*m
+        rel_tol: 1.0e-09
+      interaction_ratio:
+        value: 0.4099316652413008
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4004-V2
+  title: One hole only (A_fn = 2407 mm²), ASD, P_a = 600 kN, M_a = 150 kN·m
+  kind: hand_calculation
+  source: 'F_u·A_fn = 1083 kN ≥ 950.5 kN: rupture in flexure does not apply, M_cx = F_y·Z_x/1.67 = 342.9 kN·m. P_c
+    = 450·8000/2.00 = 1800 kN.'
+  inputs:
+    required_axial: 600 kN
+    required_moment: 150 kN*m
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    effective_net_area: 8000 mm**2
+    gross_flange_area: 2755 mm**2
+    net_flange_area: 2407 mm**2
+    section_modulus: 1470000.0 mm**3
+    plastic_modulus: 1660000.0 mm**3
+    design_basis: ASD
+  expect:
+    no_warnings: true
+    results:
+      axial_capacity:
+        value: 1800.0
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.333333
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.437402
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_axial:
+        value: 3600.0
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 572.7
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rupture_applies:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+      flexural_capacity:
+        value: 342.934131736527
+        unit: kN*m
+        rel_tol: 1.0e-09
+      interaction_ratio:
+        value: 0.7707351143705254
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4004-V3
+  title: 'High-strength steel F_y = 450, F_u = 550 MPa: Y_t = 1.1'
+  kind: hand_calculation
+  source: 'F_y/F_u = 0.818 > 0.8: Y_t = 1.1. F_u·A_fn = 1132 kN < 1.1·450·2755 = 1364 kN: rupture applies. P_u =
+    1500 kN, M_u = 350 kN·m: 1500/3300 + 350/543.8 = 1.10 > 1.'
+  inputs:
+    required_axial: 1500 kN
+    required_moment: 350 kN*m
+    yield_strength: 450 MPa
+    tensile_strength: 550 MPa
+    effective_net_area: 8000 mm**2
+    gross_flange_area: 2755 mm**2
+    net_flange_area: 2059 mm**2
+    section_modulus: 1470000.0 mm**3
+    plastic_modulus: 1660000.0 mm**3
+    design_basis: LRFD
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      interaction_ratio:
+        value: 1.09814
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_capacity:
+        value: 3300.0
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_capacity:
+        value: 543.823
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.454545
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.643592
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_axial:
+        value: 4400.0
+        unit: kN
+        rel_tol: 1.0e-05
+      rupture_applies:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-12
+      nominal_moment:
+        value: 604.2473684210526
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-4004-V4
+  title: 'Axial compression with bending: P_u = −400 kN, M_u = 300 kN·m'
+  kind: hand_calculation
+  source: 'Compression is negative and reduces the ratio: −400/2700 + 300/445.0.'
+  inputs:
+    required_axial: -400 kN
+    required_moment: 300 kN*m
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    effective_net_area: 8000 mm**2
+    gross_flange_area: 2755 mm**2
+    net_flange_area: 2059 mm**2
+    section_modulus: 1470000.0 mm**3
+    plastic_modulus: 1660000.0 mm**3
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      axial_capacity:
+        value: 2700.0
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_capacity:
+        value: 444.946
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.674239
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_axial:
+        value: 3600.0
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 494.384
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rupture_applies:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: -0.14814814814814814
+        unit: '1'
+        rel_tol: 1.0e-09
+      interaction_ratio:
+        value: 0.5260912920201988
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4004-B1
+  title: 'F_y/F_u exactly 0.8 (360/450): Y_t = 1.0'
+  kind: boundary
+  source: At F_y/F_u = 0.8 the lower Y_t applies.
+  inputs:
+    required_axial: 500 kN
+    required_moment: 100 kN*m
+    yield_strength: 360 MPa
+    tensile_strength: 450 MPa
+    effective_net_area: 8000 mm**2
+    gross_flange_area: 2755 mm**2
+    net_flange_area: 2059 mm**2
+    section_modulus: 1470000.0 mm**3
+    plastic_modulus: 1660000.0 mm**3
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      interaction_ratio:
+        value: 0.409932
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_capacity:
+        value: 2700.0
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_capacity:
+        value: 444.946
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.185185
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.224746
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_axial:
+        value: 3600.0
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 494.384
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rupture_applies:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-4004-B2
+  title: 'Flange in compression: P_u = −500 kN, M_u = −50 kN·m'
+  kind: boundary
+  source: The ratio is negative, so this flange is not in net tension; the other flange governs.
+  inputs:
+    required_axial: -500 kN
+    required_moment: -50 kN*m
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    effective_net_area: 8000 mm**2
+    gross_flange_area: 2755 mm**2
+    net_flange_area: 2059 mm**2
+    section_modulus: 1470000.0 mm**3
+    plastic_modulus: 1660000.0 mm**3
+    design_basis: LRFD
+  expect:
+    warnings:
+    - flange_not_in_tension
+    results:
+      axial_capacity:
+        value: 2700.0
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_capacity:
+        value: 444.946
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: -0.185185
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: -0.112373
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_axial:
+        value: 3600.0
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 494.384
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hole_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rupture_applies:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_ratio:
+        value: -0.297558425213243
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4004-R1
+  title: Negative net flange area
+  kind: reject
+  inputs:
+    required_axial: 500 kN
+    required_moment: 100 kN*m
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    effective_net_area: 8000 mm**2
+    gross_flange_area: 2755 mm**2
+    net_flange_area: -10 mm**2
+    section_modulus: 1470000.0 mm**3
+    plastic_modulus: 1660000.0 mm**3
+    design_basis: LRFD
+  expect_error: out_of_scope
+- id: G-4004-R2
+  title: Unknown design basis
+  kind: reject
+  inputs:
+    required_axial: 500 kN
+    required_moment: 100 kN*m
+    yield_strength: 345 MPa
+    tensile_strength: 450 MPa
+    effective_net_area: 8000 mm**2
+    gross_flange_area: 2755 mm**2
+    net_flange_area: 2059 mm**2
+    section_modulus: 1470000.0 mm**3
+    plastic_modulus: 1660000.0 mm**3
+    design_basis: WSD
+  expect_error: invalid_value

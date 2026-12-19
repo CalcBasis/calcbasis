@@ -1,0 +1,563 @@
+calculation: mechanical/G-3008
+cases:
+- id: G-3008-V1
+  title: 'Tee: flange 200 × 16, depth 200, stem 10, F_y = 345 MPa, stem in tension, L_b = 1 m, LRFD'
+  kind: hand_calculation
+  source: 'Plate arithmetic gives S_x, S_xc, Z_x, I_y, J, r_y. b_f/2t_f = 6.25 < 0.38·24.07 = 9.15: compact flange.
+    L_b below L_p, so yielding governs: M_p = min(F_y·Z_x, 1.6·F_y·S_x); M_c = 0.90·M_p.'
+  inputs:
+    shape: tee
+    stem_stress: tension
+    yield_strength: 345 MPa
+    section_modulus: 108957.71335238873 mm**3
+    stem_depth: 200 mm
+    stem_thickness: 10 mm
+    unbraced_length: 1000 mm
+    minor_inertia: 10682000.0 mm**4
+    torsion_constant: 334400.0 mm**4
+    design_basis: LRFD
+    plastic_modulus: 192568.0 mm**3
+    radius_of_gyration: 46.03742438977711 mm
+    flange_modulus: 380652.55349500716 mm**3
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 60.1447
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 37.5904
+        unit: kN*m
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 3968.54
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 6.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      stem_slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 60.14465777051858
+        unit: kN*m
+        rel_tol: 1.0e-09
+      lp:
+        value: 1950.6197972096168
+        unit: mm
+        rel_tol: 1.0e-09
+      lr:
+        value: 22051.646619073737
+        unit: mm
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 54.13019199346672
+        unit: kN*m
+        rel_tol: 1.0e-09
+      governing_limit_state:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-3008-V2
+  title: Same tee, L_b midway between L_p and L_r
+  kind: hand_calculation
+  source: 'F9-6: M_n = M_p − (M_p − M_y)·(L_b − L_p)/(L_r − L_p) with L_b − L_p = (L_r − L_p)/2, so M_n = (M_p +
+    M_y)/2.'
+  inputs:
+    shape: tee
+    stem_stress: tension
+    yield_strength: 345 MPa
+    section_modulus: 108957.71335238873 mm**3
+    stem_depth: 200 mm
+    stem_thickness: 10 mm
+    unbraced_length: 12001.133208141677 mm
+    minor_inertia: 10682000.0 mm**4
+    torsion_constant: 334400.0 mm**4
+    design_basis: LRFD
+    plastic_modulus: 192568.0 mm**3
+    radius_of_gyration: 46.03742438977711 mm
+    flange_modulus: 380652.55349500716 mm**3
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 43.9808
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 60.1447
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 37.5904
+        unit: kN*m
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 76.1292
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lp:
+        value: 1950.62
+        unit: mm
+        rel_tol: 1.0e-05
+      lr:
+        value: 22051.6
+        unit: mm
+        rel_tol: 1.0e-05
+      ltb_strength:
+        value: 48.8675
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 6.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      stem_slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 48.86753443854634
+        unit: kN*m
+        rel_tol: 1.0e-09
+      governing_limit_state:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-3008-V3
+  title: Same tee, L_b = 1.5·L_r, ASD, 5 kN·m
+  kind: hand_calculation
+  source: 'L_b > L_r: M_n = M_cr from F9-10 with B = +2.3·(d/L_b)·√(I_y/J). M_c = M_n/1.67.'
+  inputs:
+    shape: tee
+    stem_stress: tension
+    yield_strength: 345 MPa
+    section_modulus: 108957.71335238873 mm**3
+    stem_depth: 200 mm
+    stem_thickness: 10 mm
+    unbraced_length: 33077.469928610604 mm
+    minor_inertia: 10682000.0 mm**4
+    torsion_constant: 334400.0 mm**4
+    design_basis: ASD
+    plastic_modulus: 192568.0 mm**3
+    radius_of_gyration: 46.03742438977711 mm
+    flange_modulus: 380652.55349500716 mm**3
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    required_strength: 5 kN*m
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 14.4299
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing_limit_state:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 60.1447
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 37.5904
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lp:
+        value: 1950.62
+        unit: mm
+        rel_tol: 1.0e-05
+      lr:
+        value: 22051.6
+        unit: mm
+        rel_tol: 1.0e-05
+      ltb_strength:
+        value: 24.0979
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 6.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      stem_slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 24.09788464659733
+        unit: kN*m
+        rel_tol: 1.0e-09
+      nominal_strength:
+        value: 24.09788464659733
+        unit: kN*m
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.3465034430388908
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3008-V4
+  title: 'Tee with stem in compression: flange 200 × 16, depth 220, stem 8, L_b = 1.5 m'
+  kind: hand_calculation
+  source: 'd/t_w = 27.5, between 0.84·24.07 = 20.2 and 1.52·24.07 = 36.6: F_cr = (1.43 − 0.515·27.5/24.07)·345 =
+    290.3 MPa; M_n = min(M_y, M_cr with B negative, F_cr·S_x).'
+  inputs:
+    shape: tee
+    stem_stress: compression
+    yield_strength: 345 MPa
+    section_modulus: 107554.52021311517 mm**3
+    stem_depth: 220 mm
+    stem_thickness: 8 mm
+    unbraced_length: 1500 mm
+    minor_inertia: 10675370.666666666 mm**4
+    torsion_constant: 307882.6666666667 mm**4
+    design_basis: LRFD
+  expect:
+    warnings:
+    - stem_not_compact
+    results:
+      available_strength:
+        value: 28.1095
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing_limit_state:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 37.1063
+        unit: kN*m
+        rel_tol: 1.0e-05
+      ltb_strength:
+        value: 37.1063
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stem_slenderness:
+        value: 27.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 37.10630947352473
+        unit: kN*m
+        rel_tol: 1.0e-09
+      stem_strength:
+        value: 31.232776099243384
+        unit: kN*m
+        rel_tol: 1.0e-09
+      critical_moment:
+        value: 111.92776000590888
+        unit: kN*m
+        rel_tol: 1.0e-09
+      nominal_strength:
+        value: 31.232776099243384
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-3008-V5
+  title: Tee with a wide thin flange 300 × 12, depth 200, stem 10, stem in tension, L_b = 0.5 m
+  kind: hand_calculation
+  source: 'b_f/2t_f = 12.5, between 9.15 and 24.07: F9-14 with S_xc, capped at 1.6·M_y. With S_xc much larger than
+    S_x the flange limit stays above M_p, so yielding still governs.'
+  inputs:
+    shape: tee
+    stem_stress: tension
+    yield_strength: 345 MPa
+    section_modulus: 112282.58768321296 mm**3
+    stem_depth: 200 mm
+    stem_thickness: 10 mm
+    unbraced_length: 500 mm
+    minor_inertia: 27015666.666666668 mm**4
+    torsion_constant: 235466.66666666666 mm**4
+    design_basis: LRFD
+    plastic_modulus: 195854.66666666666 mm**3
+    radius_of_gyration: 70.21300577563007 mm
+    flange_modulus: 444860.2776771701 mm**3
+    flange_width: 300 mm
+    flange_thickness: 12 mm
+  expect:
+    warnings:
+    - flange_not_compact
+    results:
+      available_strength:
+        value: 55.782
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 61.98
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing_limit_state:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 61.98
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 38.7375
+        unit: kN*m
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 38862.3
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lp:
+        value: 2974.95
+        unit: mm
+        rel_tol: 1.0e-05
+      lr:
+        value: 29911.8
+        unit: mm
+        rel_tol: 1.0e-05
+      stem_slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-09
+      flb_strength:
+        value: 61.979988401133554
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-3008-V6
+  title: Double angle 2L100 × 100 × 10, web legs in compression, L_b = 3 m
+  kind: hand_calculation
+  source: 'M_p = 1.5·M_y. M_cr from F9-10 with B negative, then F10-2 or F10-3 by M_y/M_cr. Web leg b/t = 10 < 0.54·24.07
+    = 13.0: compact, no leg local buckling.'
+  inputs:
+    shape: double_angle
+    stem_stress: compression
+    yield_strength: 345 MPa
+    section_modulus: 50480.934809348095 mm**3
+    stem_depth: 100 mm
+    stem_thickness: 10 mm
+    unbraced_length: 3000 mm
+    minor_inertia: 6726666.666666667 mm**4
+    torsion_constant: 126666.66666666667 mm**4
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 20.973
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 23.3034
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing_limit_state:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 17.4159
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stem_slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 26.12388376383764
+        unit: kN*m
+        rel_tol: 1.0e-09
+      critical_moment:
+        value: 70.39555590254449
+        unit: kN*m
+        rel_tol: 1.0e-09
+      ltb_strength:
+        value: 23.303356218701673
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-3008-V7
+  title: Double angle 2L100 × 100 × 7, web legs in tension, L_b = 0.5 m
+  kind: hand_calculation
+  source: 'Flange leg b/t = 14.29, between 13.0 and 0.91·24.07 = 21.9: F10-6 with S_c = S_xc: M_n = F_y·S_xc·(2.43
+    − 1.72·14.29/24.07). It stays above M_p, so yielding governs.'
+  inputs:
+    shape: double_angle
+    stem_stress: tension
+    yield_strength: 345 MPa
+    section_modulus: 36331.7257266211 mm**3
+    stem_depth: 100 mm
+    stem_thickness: 7 mm
+    unbraced_length: 500 mm
+    minor_inertia: 4687932.666666667 mm**4
+    torsion_constant: 44132.666666666664 mm**4
+    design_basis: LRFD
+    plastic_modulus: 65430.995 mm**3
+    radius_of_gyration: 41.653165342795575 mm
+    flange_modulus: 95337.0953275123 mm**3
+    flange_width: 100 mm
+    flange_thickness: 7 mm
+  expect:
+    warnings:
+    - flange_not_compact
+    results:
+      available_strength:
+        value: 18.0496
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 20.0551
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing_limit_state:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 20.0551
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 12.5344
+        unit: kN*m
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 3400.19
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lp:
+        value: 1764.86
+        unit: mm
+        rel_tol: 1.0e-05
+      lr:
+        value: 16349.1
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 14.2857
+        unit: '1'
+        rel_tol: 1.0e-05
+      stem_slenderness:
+        value: 14.2857
+        unit: '1'
+        rel_tol: 1.0e-05
+      flb_strength:
+        value: 46.354993110385834
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-3008-B1
+  title: L_b exactly L_p
+  kind: boundary
+  source: At L_b = L_p lateral-torsional buckling does not apply; yielding governs.
+  inputs:
+    shape: tee
+    stem_stress: tension
+    yield_strength: 345 MPa
+    section_modulus: 108957.71335238873 mm**3
+    stem_depth: 200 mm
+    stem_thickness: 10 mm
+    unbraced_length: 1950.619797 mm
+    minor_inertia: 10682000.0 mm**4
+    torsion_constant: 334400.0 mm**4
+    design_basis: LRFD
+    plastic_modulus: 192568.0 mm**3
+    radius_of_gyration: 46.03742438977711 mm
+    flange_modulus: 380652.55349500716 mm**3
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 54.1302
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 60.1447
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 60.1447
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 37.5904
+        unit: kN*m
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 1133.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lp:
+        value: 1950.62
+        unit: mm
+        rel_tol: 1.0e-05
+      lr:
+        value: 22051.6
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 6.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      stem_slenderness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_limit_state:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-3008-R1
+  title: Stem in tension without Z_x
+  kind: reject
+  inputs:
+    shape: tee
+    stem_stress: tension
+    yield_strength: 345 MPa
+    section_modulus: 108957.71335238873 mm**3
+    stem_depth: 200 mm
+    stem_thickness: 10 mm
+    unbraced_length: 1000 mm
+    minor_inertia: 10682000.0 mm**4
+    torsion_constant: 334400.0 mm**4
+    design_basis: LRFD
+    radius_of_gyration: 46.03742438977711 mm
+    flange_modulus: 380652.55349500716 mm**3
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+  expect_error: missing_input
+- id: G-3008-R2
+  title: Stem depth not larger than its thickness
+  kind: reject
+  inputs:
+    shape: tee
+    stem_stress: compression
+    yield_strength: 345 MPa
+    section_modulus: 108957.71335238873 mm**3
+    stem_depth: 8 mm
+    stem_thickness: 10 mm
+    unbraced_length: 1000 mm
+    minor_inertia: 10682000.0 mm**4
+    torsion_constant: 334400.0 mm**4
+    design_basis: LRFD
+  expect_error: invalid_value
+- id: G-3008-R3
+  title: Unknown shape
+  kind: reject
+  inputs:
+    shape: channel
+    stem_stress: compression
+    yield_strength: 345 MPa
+    section_modulus: 108957.71335238873 mm**3
+    stem_depth: 200 mm
+    stem_thickness: 10 mm
+    unbraced_length: 1000 mm
+    minor_inertia: 10682000.0 mm**4
+    torsion_constant: 334400.0 mm**4
+    design_basis: LRFD
+  expect_error: invalid_value
