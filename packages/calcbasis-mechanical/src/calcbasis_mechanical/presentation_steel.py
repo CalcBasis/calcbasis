@@ -5089,7 +5089,7 @@ STEEL = {
         "slug": "g-1006-aisc-lrfd-asd-conversion",
         "featured_case": "G-1006-V1",
         "guidance": (
-            'Use this to turn a nominal strength R_n into the AISC 360 LRFD design strength φR_n and ASD allowable strength R_n/Ω, to get Ω = 1.5/φ from the Commentary calibration, and, with dead and live load effects, to see whether LRFD (1.2D + 1.6L) or ASD (D + L) is more demanding at that load ratio.'
+            "Use this to turn a nominal strength R_n into the AISC 360 LRFD design strength φR_n and ASD allowable strength R_n/Ω, to get Ω = 1.5/φ from the Commentary calibration, and, with dead and live load effects, to see whether LRFD (1.2D + 1.6L) or ASD (D + L) is more demanding at that load ratio."
         ),
         "formulas_latex": [
             r"\text{LRFD: } R_u \le \phi R_n\ \text{(B3-1)}; \quad \text{ASD: } R_a \le R_n/\Omega\ \text{(B3-2)}",
@@ -5104,7 +5104,7 @@ STEEL = {
         "slug": "g-2001-aisc-tension-slenderness",
         "featured_case": "G-2001-V1",
         "guidance": (
-            'Use this to compare the slenderness L/r of a tension member with the limit of 300 suggested in the User Note to AISC 360 D1, and to get the smallest radius of gyration or longest length that meets it. The limit is advisory and not for rods or hangers; for a single angle use r_z. For GB 50017 use G-2307.'
+            "Use this to compare the slenderness L/r of a tension member with the limit of 300 suggested in the User Note to AISC 360 D1, and to get the smallest radius of gyration or longest length that meets it. The limit is advisory and not for rods or hangers; for a single angle use r_z. For GB 50017 use G-2307."
         ),
         "formulas_latex": [
             r"L/r \le 300 \quad \text{(suggested, D1 User Note; not for rods or hangers)}",
@@ -5116,7 +5116,7 @@ STEEL = {
         "slug": "g-3310-aisc-max-unbraced-length",
         "featured_case": "G-3310-V1",
         "guidance": (
-            'Use this to find the longest distance between lateral braces for a compact doubly symmetric I-shaped beam that must carry a given moment by AISC 360 F2, solving the inelastic or elastic lateral-torsional buckling equation for L_b; it also gives L_p, L_r and L_m. Check the chosen spacing with G-3001.'
+            "Use this to find the longest distance between lateral braces for a compact doubly symmetric I-shaped beam that must carry a given moment by AISC 360 F2, solving the inelastic or elastic lateral-torsional buckling equation for L_b; it also gives L_p, L_r and L_m. Check the chosen spacing with G-3001."
         ),
         "formulas_latex": [
             r"M_{n,req} = M_u/\phi_b\ (\phi_b = 0.90)\ \text{or}\ \Omega_b M_a\ (\Omega_b = 1.67) \le M_p = F_y Z_x",
