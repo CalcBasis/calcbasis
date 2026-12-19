@@ -77,6 +77,18 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "N_ch,Ed": r"N_{ch,Ed}",
+    "M_Ed^I": r"M_{Ed}^{I}",
+    "N_b,Rd": r"N_{b,Rd}",
+    "A_ch": r"A_{ch}",
+    "I_ch": r"I_{ch}",
+    "I_eff": r"I_{\mathrm{eff}}",
+    "N_cr": r"N_{cr}",
+    "S_v": r"S_v",
+    "M_ch": r"M_{ch}",
+    "i_min": r"i_{\min}",
+    "s_max": r"s_{\max}",
+    "N_d": r"N_d",
     "R_n,y": r"R_{n,y}",
     "R_n,c": r"R_{n,c}",
     "N_Ed,max": r"N_{Ed,\max}",
@@ -4222,6 +4234,51 @@ STEEL = {
             r"\text{AISC (2): } H = 0.02\,P_u, \quad V_s = H\,\frac{\max(a,\,L - a)}{L}, \quad M_s = H\,\frac{a (L - a)}{L}",
             r"\text{EN, contact bearing: } F_s = 0.25\,N_{Ed,\max}",
             r"\text{EN, no contact: } M \ge 0.25\,M_{Rd}\ (y, z), \quad V \ge 0.025\,N_{Rd}",
+        ],
+    },
+    "mechanical/G-2401": {
+        "group": "steel-columns",
+        "slug": "g-2401-en-laced-column",
+        "featured_case": "G-2401-V1",
+        "guidance": (
+            "Use this for a two-chord laced column to Eurocode 3. Give the axial force, any first-order mid-length moment, the length, the chord spacing and area, and the lacing: its Figure 6.9 layout, module length, diagonal area and number of planes. It adds the L/500 bow, amplifies the moment for the lacing flexibility and returns the chord force, the end-panel shear and the force in one diagonal. Check the chord buckling with the force returned."
+        ),
+        "formulas_latex": [
+            r"I_{\mathrm{eff}} = 0.5\,h_0^2 A_{ch}, \quad N_{cr} = \frac{\pi^2 E I_{\mathrm{eff}}}{L^2}, \quad e_0 = \frac{L}{500}",
+            r"S_v = \frac{n E A_d a h_0^2}{2 d^3}, \quad \frac{n E A_d a h_0^2}{d^3}, \quad \frac{n E A_d a h_0^2}{d^3\left(1 + \frac{A_d h_0^3}{A_v d^3}\right)}",
+            r"M_{Ed} = \frac{N_{Ed} e_0 + M_{Ed}^{I}}{1 - \frac{N_{Ed}}{N_{cr}} - \frac{N_{Ed}}{S_v}}",
+            r"N_{ch,Ed} = 0.5\,N_{Ed} + \frac{M_{Ed} h_0 A_{ch}}{2 I_{\mathrm{eff}}}, \quad V_{Ed} = \pi \frac{M_{Ed}}{L}",
+            r"N_d = \frac{V_{Ed}\,d}{n\,h_0}; \quad \frac{N_{ch,Ed}}{N_{b,Rd}} \le 1.0",
+        ],
+    },
+    "mechanical/G-2402": {
+        "group": "steel-columns",
+        "slug": "g-2402-en-battened-column",
+        "featured_case": "G-2402-V1",
+        "guidance": (
+            "Use this for a two-chord battened column to Eurocode 3. Give the axial force, any first-order mid-length moment, the length, the chord spacing, the area and in-plane inertia of one chord, the inertia of one batten, the batten spacing and the number of batten planes. It returns the chord force at mid-length, the end-panel shear and the moments and forces in the end panel for checking the chords, battens and their joints."
+        ),
+        "formulas_latex": [
+            r"S_v = \frac{24 E I_{ch}}{a^2\left(1 + \frac{2 I_{ch} h_0}{n I_b a}\right)} \le \frac{2\pi^2 E I_{ch}}{a^2}",
+            r"I_1 = 0.5\,h_0^2 A_{ch} + 2 I_{ch}, \quad i_0 = \sqrt{\frac{I_1}{2 A_{ch}}}, \quad \lambda = \frac{L}{i_0}",
+            r"\mu = 1.0\ (\lambda \le 75), \quad 2 - \frac{\lambda}{75}\ (75 < \lambda < 150), \quad 0\ (\lambda \ge 150)",
+            r"I_{\mathrm{eff}} = 0.5\,h_0^2 A_{ch} + 2\mu I_{ch}",
+            r"M_{Ed} = \frac{N_{Ed} e_0 + M_{Ed}^{I}}{1 - \frac{N_{Ed}}{N_{cr}} - \frac{N_{Ed}}{S_v}}, \quad e_0 = \frac{L}{500}",
+            r"N_{ch,Ed} = 0.5\,N_{Ed} + \frac{M_{Ed} h_0 A_{ch}}{2 I_{\mathrm{eff}}}, \quad V_{Ed} = \pi \frac{M_{Ed}}{L}",
+            r"\text{end panel: } M_{ch} = \frac{V_{Ed} a}{4}, \quad V_b = \frac{V_{Ed} a}{h_0}, \quad M_b = \frac{V_{Ed} a}{2}",
+        ],
+    },
+    "mechanical/G-2403": {
+        "group": "steel-columns",
+        "slug": "g-2403-en-closely-spaced-members",
+        "featured_case": "G-2403-V1",
+        "guidance": (
+            "Use this for back-to-back angles or channels with packing plates, or star-battened angles, to Eurocode 3. If the interconnections are close enough, the member can be checked for buckling as one solid member; otherwise treat it as a laced or battened member. Give the type, the smallest radius of gyration of one component and the spacing."
+        ),
+        "formulas_latex": [
+            r"\text{packed (Figure 6.12): } s \le 15\,i_{\min}",
+            r"\text{star battened (Figure 6.13): } s \le 70\,i_{\min}",
+            r"\text{unequal-leg angles: } i_y = \frac{i_0}{1.15}",
         ],
     },
 }

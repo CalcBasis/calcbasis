@@ -1,0 +1,377 @@
+calculation: mechanical/G-2402
+cases:
+- id: G-2402-V1
+  title: 'Battened column: N_Ed = 900 kN, L = 9 m, h0 = 200 mm, A_ch = 4000 mm², I_ch = 1.5e6 mm⁴, I_b = 1e6 mm⁴,
+    a = 900 mm, two planes'
+  kind: hand_calculation
+  source: S_v = 24·E·I_ch/(a²·(1 + 2·I_ch·h0/(n·I_b·a))); I1 = 0.5·300²·4000 + 2·1.5e6; i0 = √(I1/(2A_ch)); i0 =
+    101.9 mm, λ = 9000/i0 = 88.3 > 75, so μ = 2 − λ/75 = 0.822; I_eff = 0.5·h0²·A_ch + 2μ·I_ch; then 6.69 and 6.70;
+    end panel V_Ed·a/4, V_Ed·a/h0, V_Ed·a/2.
+  inputs:
+    axial_force: 900 kN
+    length: 9 m
+    chord_distance: 200 mm
+    chord_area: 4000 mm**2
+    chord_inertia: 1.5e6 mm**4
+    batten_inertia: 1e6 mm**4
+    module_length: 900 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_force:
+        value: 2110.12
+        unit: kN
+        rel_tol: 1.0e-05
+      mid_moment:
+        value: 36.4117
+        unit: kN*m
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 101.858
+        unit: mm
+        rel_tol: 1.0e-05
+      bow_imperfection:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 7000.0
+        unit: kN
+        rel_tol: 1.0e-09
+      slenderness:
+        value: 88.35852486128688
+        unit: '1'
+        rel_tol: 1.0e-09
+      efficiency_factor:
+        value: 0.8218863351828416
+        unit: '1'
+        rel_tol: 1.0e-09
+      effective_inertia:
+        value: 82465659.00554852
+        unit: mm**4
+        rel_tol: 1.0e-09
+      chord_force:
+        value: 626.6148513995234
+        unit: kN
+        rel_tol: 1.0e-09
+      panel_shear:
+        value: 12.710063668392177
+        unit: kN
+        rel_tol: 1.0e-09
+      chord_moment:
+        value: 2.85976432538824
+        unit: kN*m
+        rel_tol: 1.0e-09
+      batten_shear:
+        value: 57.19528650776479
+        unit: kN
+        rel_tol: 1.0e-09
+      batten_moment:
+        value: 5.71952865077648
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-2402-V2
+  title: 'Short stocky column: L = 4 m, a = 600 mm, N_Ed = 800 kN'
+  kind: hand_calculation
+  source: λ = L/i0 ≤ 75, so μ = 1.0 and I_eff = 0.5·h0²·A_ch + 2·I_ch.
+  inputs:
+    axial_force: 800 kN
+    length: 4 m
+    chord_distance: 200 mm
+    chord_area: 4000 mm**2
+    chord_inertia: 1.5e6 mm**4
+    batten_inertia: 1e6 mm**4
+    module_length: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      panel_shear:
+        value: 5.78795
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_moment:
+        value: 0.868193
+        unit: kN*m
+        rel_tol: 1.0e-05
+      batten_shear:
+        value: 17.3639
+        unit: kN
+        rel_tol: 1.0e-05
+      batten_moment:
+        value: 1.73639
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 14000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_force:
+        value: 10751.7
+        unit: kN
+        rel_tol: 1.0e-05
+      mid_moment:
+        value: 7.36945
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 39.2705
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 101.858
+        unit: mm
+        rel_tol: 1.0e-05
+      bow_imperfection:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-05
+      efficiency_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      effective_inertia:
+        value: 83000000.0
+        unit: mm**4
+        rel_tol: 1.0e-09
+      chord_force:
+        value: 435.5154155035621
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2402-V3
+  title: 'Slender column: L = 12 m, h0 = 150 mm, a = 1000 mm, N_Ed = 300 kN'
+  kind: hand_calculation
+  source: 'i0 = 77.5 mm, λ = 12000/i0 = 155 ≥ 150: μ = 0, so I_eff = 0.5·h0²·A_ch.'
+  inputs:
+    axial_force: 300 kN
+    length: 12 m
+    chord_distance: 150 mm
+    chord_area: 4000 mm**2
+    chord_inertia: 1.5e6 mm**4
+    batten_inertia: 1e6 mm**4
+    module_length: 1000 mm
+  expect:
+    no_warnings: true
+    results:
+      panel_shear:
+        value: 3.86098
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_moment:
+        value: 0.965245
+        unit: kN*m
+        rel_tol: 1.0e-05
+      batten_shear:
+        value: 25.7399
+        unit: kN
+        rel_tol: 1.0e-05
+      batten_moment:
+        value: 1.93049
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 6171.43
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_force:
+        value: 647.693
+        unit: kN
+        rel_tol: 1.0e-05
+      mid_moment:
+        value: 14.7479
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 154.919
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 77.4597
+        unit: mm
+        rel_tol: 1.0e-05
+      bow_imperfection:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-05
+      efficiency_factor:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      effective_inertia:
+        value: 45000000.0
+        unit: mm**4
+        rel_tol: 1.0e-12
+      chord_force:
+        value: 248.31908467682172
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2402-V4
+  title: Flexible battens, I_b = 0.2e6 mm⁴
+  kind: hand_calculation
+  source: The batten term 2·I_ch·h0/(n·I_b·a) grows, S_v falls and the chord force rises.
+  inputs:
+    axial_force: 900 kN
+    length: 9 m
+    chord_distance: 200 mm
+    chord_area: 4000 mm**2
+    chord_inertia: 1.5e6 mm**4
+    batten_inertia: 0.2e6 mm**4
+    module_length: 900 mm
+  expect:
+    no_warnings: true
+    results:
+      panel_shear:
+        value: 17.8759
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_moment:
+        value: 4.02207
+        unit: kN*m
+        rel_tol: 1.0e-05
+      batten_shear:
+        value: 80.4413
+        unit: kN
+        rel_tol: 1.0e-05
+      batten_moment:
+        value: 8.04413
+        unit: kN*m
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 82465700.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      efficiency_factor:
+        value: 0.821886
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_force:
+        value: 2110.12
+        unit: kN
+        rel_tol: 1.0e-05
+      mid_moment:
+        value: 51.2105
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 88.3585
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 101.858
+        unit: mm
+        rel_tol: 1.0e-05
+      bow_imperfection:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 3499.999999999999
+        unit: kN
+        rel_tol: 1.0e-09
+      chord_force:
+        value: 698.3969326945273
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2402-B1
+  title: 'Very stiff battens (I_b = 1e12 mm⁴): S_v reaches the 2π²·E·I_ch/a² cap'
+  kind: boundary
+  source: 24·E·I_ch/a² > 2π²·E·I_ch/a² = 19.74·E·I_ch/a², so the cap governs.
+  inputs:
+    axial_force: 900 kN
+    length: 9 m
+    chord_distance: 200 mm
+    chord_area: 4000 mm**2
+    chord_inertia: 1.5e6 mm**4
+    batten_inertia: 1e12 mm**4
+    module_length: 900 mm
+  expect:
+    warnings:
+    - stiffness_capped
+    results:
+      chord_force:
+        value: 622.23
+        unit: kN
+        rel_tol: 1.0e-05
+      panel_shear:
+        value: 12.3945
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_moment:
+        value: 2.78876
+        unit: kN*m
+        rel_tol: 1.0e-05
+      batten_shear:
+        value: 55.7751
+        unit: kN
+        rel_tol: 1.0e-05
+      batten_moment:
+        value: 5.57751
+        unit: kN*m
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 82465700.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      efficiency_factor:
+        value: 0.821886
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_force:
+        value: 2110.12
+        unit: kN
+        rel_tol: 1.0e-05
+      mid_moment:
+        value: 35.5076
+        unit: kN*m
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 88.3585
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 101.858
+        unit: mm
+        rel_tol: 1.0e-05
+      bow_imperfection:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 7676.358978625055
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2402-R1
+  title: Fewer than three modules (L = 2.4 m, a = 900 mm)
+  kind: reject
+  inputs:
+    axial_force: 900 kN
+    length: 2.4 m
+    chord_distance: 200 mm
+    chord_area: 4000 mm**2
+    chord_inertia: 1.5e6 mm**4
+    batten_inertia: 1e6 mm**4
+    module_length: 900 mm
+  expect_error: out_of_scope
+- id: G-2402-R2
+  title: Zero batten inertia
+  kind: reject
+  inputs:
+    axial_force: 900 kN
+    length: 9 m
+    chord_distance: 200 mm
+    chord_area: 4000 mm**2
+    chord_inertia: 1.5e6 mm**4
+    batten_inertia: 0 mm**4
+    module_length: 900 mm
+  expect_error: out_of_scope
+- id: G-2402-R3
+  title: N_Ed beyond the stability of the member
+  kind: reject
+  inputs:
+    axial_force: 8000 kN
+    length: 9 m
+    chord_distance: 200 mm
+    chord_area: 4000 mm**2
+    chord_inertia: 1.5e6 mm**4
+    batten_inertia: 1e6 mm**4
+    module_length: 900 mm
+  expect_error: out_of_scope
