@@ -169,7 +169,7 @@
     }
   },
   "counts": {
-    "available": 683,
+    "available": 686,
     "hosted": 78,
     "planned": 0
   },
@@ -24565,6 +24565,574 @@
       "featured_case": "G-2302-V1"
     },
     {
+      "id": "mechanical/G-2404",
+      "name": "Equivalent slenderness of laced and battened columns (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Equivalent slenderness about the open axis of a built-up (lattice) compression member, GB 50017 clause 7.2.3, which allows for the shear flexibility of battens or lacing: two-limb, four-limb and three-limb members. Use the result in place of the ordinary slenderness in the stability check of clause 7.2.1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member_type",
+          "description": "Number of limbs and kind of connection: two_limb_battened, two_limb_laced, four_limb_battened, four_limb_laced or three_limb_laced.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "two_limb_battened",
+            "two_limb_laced",
+            "four_limb_battened",
+            "four_limb_laced",
+            "three_limb_laced"
+          ]
+        },
+        {
+          "name": "slenderness_x",
+          "description": "Slenderness of the whole member about the x axis (the open axis of a two-limb member).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{x}"
+        },
+        {
+          "name": "slenderness_y",
+          "description": "Slenderness of the whole member about the y axis, for four-limb and three-limb members.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{y}"
+        },
+        {
+          "name": "limb_slenderness",
+          "description": "Slenderness of one limb about its own weakest axis 1-1, with the clear distance between battens (welded) or the distance between the end bolts of adjacent battens as length. For battened members.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{1}"
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area of all limbs together.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "lacing_area_x",
+          "description": "Sum of the gross areas of the diagonal lacing bars in the cross-section that lie in the planes perpendicular to the x axis; for a three-limb member, of all diagonal lacing bars in the cross-section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_1x",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{1x}}"
+        },
+        {
+          "name": "lacing_area_y",
+          "description": "Sum of the gross areas of the diagonal lacing bars in the planes perpendicular to the y axis, for a four-limb laced member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_1y",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{1y}}"
+        },
+        {
+          "name": "lacing_plane_angle",
+          "description": "Angle between a lacing plane and the x axis within the cross-section, for a three-limb member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "equivalent_slenderness_x",
+          "description": "Equivalent slenderness about the x axis.",
+          "unit": "1",
+          "symbol": "λ_0x",
+          "symbol_latex": "λ_{\\mathrm{0x}}"
+        },
+        {
+          "name": "equivalent_slenderness_y",
+          "description": "Equivalent slenderness about the y axis, when λ_y is given.",
+          "unit": "1",
+          "symbol": "λ_0y",
+          "symbol_latex": "λ_{\\mathrm{0y}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slenderness_increase",
+          "description": "λ_0x divided by λ_x.",
+          "unit": "1",
+          "symbol": "λ_0x/λ_x",
+          "symbol_latex": "λ_{\\mathrm{0x/λ_x}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "two limbs, battens: λ_0x = √(λ_x² + λ_1²)",
+          "latex": "\\lambda_{0x} = \\sqrt{\\lambda_x^2 + \\lambda_1^2}"
+        },
+        {
+          "text": "two limbs, lacing: λ_0x = √(λ_x² + 27·A/A_1x)",
+          "latex": "\\lambda_{0x} = \\sqrt{\\lambda_x^2 + 27 \\frac{A}{A_{1x}}}"
+        },
+        {
+          "text": "four limbs, battens: λ_0x = √(λ_x² + λ_1²), λ_0y = √(λ_y² + λ_1²)",
+          "latex": "\\lambda_{0x} = \\sqrt{\\lambda_x^2 + 40 \\frac{A}{A_{1x}}}, \\quad \\lambda_{0y} = \\sqrt{\\lambda_y^2 + 40 \\frac{A}{A_{1y}}}"
+        },
+        {
+          "text": "four limbs, lacing: λ_0x = √(λ_x² + 40·A/A_1x), λ_0y = √(λ_y² + 40·A/A_1y)",
+          "latex": "\\lambda_{0x} = \\sqrt{\\lambda_x^2 + \\frac{42 A}{A_1 (1.5 - \\cos^2\\theta)}}"
+        },
+        {
+          "text": "three limbs, lacing: λ_0x = √(λ_x² + 42·A/(A_1·(1.5 − cos²θ))), λ_0y = √(λ_y² + 42·A/(A_1·cos²θ))",
+          "latex": "\\lambda_{0y} = \\sqrt{\\lambda_y^2 + \\frac{42 A}{A_1 \\cos^2\\theta}}"
+        }
+      ],
+      "assumptions": [
+        "About the solid axis of a two-limb member the ordinary slenderness applies; only the open axis needs the equivalent value."
+      ],
+      "limitations": [
+        "The limits on the limb slenderness and the shear for the battens or lacing are in G-2405.",
+        "The lacing coefficients assume lacing bars inclined at 40° to 70° to the member axis, as clause 7.2.4 requires."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.2.3, expressions (7.2.3-1) to (7.2.3-8)",
+          "note": "Equivalent slenderness about the open (virtual) axes of built-up compression members: two limbs with battens √(λ_x² + λ_1²) or lacing √(λ_x² + 27·A/A_1x); four limbs with battens or lacing √(λ² + 40·A/A_1); three limbs with lacing, with 42·A/(A_1·(1.5 − cos²θ)) and 42·A/(A_1·cos²θ). Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-2405",
+        "mechanical/G-2302",
+        "mechanical/G-2104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2404.yaml"
+      },
+      "name_zh": "国标格构式轴压构件换算长细比（双肢、四肢、三肢，缀条与缀板）",
+      "keywords": [
+        "GB 50017 laced column",
+        "battened column equivalent slenderness",
+        "built-up compression member",
+        "lattice column virtual axis",
+        "换算长细比",
+        "格构式轴心受压构件",
+        "缀条柱",
+        "缀板柱",
+        "虚轴换算长细比"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2404-gb-lattice-equivalent-slenderness",
+      "guidance": "Use this for columns built from two, three or four limbs joined by battens or lacing. About an axis that passes through the open space between limbs, the connection deforms in shear and the column buckles earlier than its plain slenderness suggests. Put the equivalent slenderness into the column stability check (G-2302). Lacing costs only a few percent; battens cost more unless the limbs are stocky between battens.",
+      "updated": "2026-12-19T01:07:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 324,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/324"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2404-V1"
+    },
+    {
+      "id": "mechanical/G-2405",
+      "name": "Limb slenderness and shear of laced and battened columns (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design shear V = A·f/(85·ε_k) of an axially compressed lattice member and the limits on the slenderness of its limbs, GB 50017 clauses 7.2.4, 7.2.5 and 7.2.7. From the shear it also gives the force in a diagonal lacing bar, or the shear and end moment of a batten.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gross_area",
+          "description": "Gross area of all limbs together.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f of the steel, for example 215 MPa for Q235 and 305 MPa for Q355 up to 16 mm. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel, for ε_k.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "connection",
+          "description": "How the limbs are connected: lacing or battens.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "lacing",
+            "battens"
+          ]
+        },
+        {
+          "name": "plane_count",
+          "description": "Number of lacing or batten planes that share the shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 4,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "a two-limb member with lacing or battens on both faces",
+            "unit": "1"
+          },
+          "symbol_latex": "n_p"
+        },
+        {
+          "name": "limb_slenderness",
+          "description": "Slenderness of one limb between connection points.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{1}"
+        },
+        {
+          "name": "member_slenderness",
+          "description": "Larger of the slendernesses of the member in its two directions, with the equivalent slenderness (G-2404) for an open axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_max",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{\\max}"
+        },
+        {
+          "name": "lacing_angle",
+          "description": "Angle between a diagonal lacing bar and the member axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "lacing_bars_per_plane",
+          "description": "Diagonal bars cut by a cross-section in one lacing plane: 1 for single lacing, 2 for crossed lacing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 2,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "single lacing",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{d}"
+        },
+        {
+          "name": "batten_pitch",
+          "description": "Centre-to-centre distance of the battens along the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{1}"
+        },
+        {
+          "name": "limb_spacing",
+          "description": "Distance between the axes of the two limbs joined by a batten.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear",
+          "description": "Design shear of the member.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "shear_per_plane",
+          "description": "Shear carried by one lacing or batten plane.",
+          "unit": "kN",
+          "symbol": "V_1",
+          "symbol_latex": "V_{1}"
+        },
+        {
+          "name": "limb_slenderness_limit",
+          "description": "Largest slenderness allowed for a limb.",
+          "unit": "1",
+          "symbol": "λ_1,max",
+          "symbol_latex": "λ_{1,\\max}"
+        },
+        {
+          "name": "limb_utilization",
+          "description": "Limb slenderness divided by its limit.",
+          "unit": "1",
+          "symbol": "λ_1/λ_1,max",
+          "symbol_latex": "λ_{\\mathrm{1/λ_1},\\max}"
+        },
+        {
+          "name": "lacing_force",
+          "description": "Axial force in one diagonal lacing bar.",
+          "unit": "kN",
+          "symbol": "N_d",
+          "symbol_latex": "N_{d}"
+        },
+        {
+          "name": "batten_shear",
+          "description": "Shear force in one batten.",
+          "unit": "kN",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "batten_moment",
+          "description": "Bending moment in a batten at the limb axis.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "steel_grade_factor",
+          "description": "ε_k = √(235/f_y).",
+          "unit": "1",
+          "symbol": "ε_k",
+          "symbol_latex": "ε_{k}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V = A·f/(85·ε_k)",
+          "latex": "V = \\frac{A f}{85\\, \\varepsilon_k}"
+        },
+        {
+          "text": "V_1 = V/n_p",
+          "latex": "V_1 = \\frac{V}{n_p}"
+        },
+        {
+          "text": "lacing: λ_1 ≤ 0.7·λ_max",
+          "latex": "\\lambda_1 \\le 0.7\\, \\lambda_{max}"
+        },
+        {
+          "text": "battens: λ_1 ≤ 40·ε_k and λ_1 ≤ 0.5·λ_max, with λ_max ≥ 50",
+          "latex": "\\lambda_1 \\le 40\\, \\varepsilon_k, \\quad \\lambda_1 \\le 0.5\\, \\lambda_{max}"
+        },
+        {
+          "text": "N_d = V_1/(n_d·sin α)",
+          "latex": "N_d = \\frac{V_1}{n_d \\sin\\alpha}"
+        },
+        {
+          "text": "T = V_1·l_1/c, M_b = V_1·l_1/2",
+          "latex": "T = \\frac{V_1 l_1}{c}, \\quad M_b = \\frac{V_1 l_1}{2}"
+        }
+      ],
+      "assumptions": [
+        "The shear is constant along the member and shared equally by the lacing or batten planes.",
+        "Lacing bar force: the bars cut by a section in one plane carry the plane's shear by their components across the member.",
+        "Batten forces: points of contraflexure at mid-height of each limb panel and at the middle of the batten, the usual frame model of a battened member with two limbs."
+      ],
+      "limitations": [
+        "The strut check of the lacing bars and the strength check of the battens and their welds are not carried out here.",
+        "For battened members the standard also asks that the battens at one cross-section have at least 6 times the line stiffness of the larger limb, and for diaphragms at no more than 9 times the larger side of the section or 8 m; these are not checked.",
+        "Members that also carry bending have a real shear to compare with V; that is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.2.4, 7.2.5 and 7.2.7",
+          "note": "Shear in an axially compressed member V = A·f/(85·ε_k), constant along the length and shared by the lacing or batten planes; limb slenderness λ_1 ≤ 0.7·λ_max for laced members, and λ_1 ≤ 40·ε_k and ≤ 0.5·λ_max (λ_max not less than 50) for battened members; lacing inclined at 40° to 70°. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19. The forces in a lacing bar and in a batten follow from statics and are derived here, not taken from the standard."
+        }
+      ],
+      "related": [
+        "mechanical/G-2404",
+        "mechanical/G-2302",
+        "mechanical/G-4407"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2405.yaml"
+      },
+      "name_zh": "国标格构柱分肢长细比限值与缀材剪力",
+      "keywords": [
+        "GB 50017 lacing shear",
+        "battened column limb slenderness",
+        "lattice column shear force",
+        "lacing bar force",
+        "batten moment",
+        "格构柱缀材剪力",
+        "分肢长细比",
+        "缀条内力",
+        "缀板内力",
+        "分肢稳定"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2405-gb-lattice-limb-shear",
+      "guidance": "Use this after G-2404 to design the lacing or battens of a built-up column and to check that a single limb will not buckle first. The column is given a notional shear that depends only on its area and steel grade. Split it between the connecting planes, then size the lacing bars as struts or the battens for shear and bending.",
+      "updated": "2026-12-19T01:07:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 324,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/324"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2405-V1"
+    },
+    {
       "id": "mechanical/G-2501",
       "name": "Effective length factor K for ideal end conditions",
       "version": "1.0.0",
@@ -45297,6 +45865,202 @@
       "featured_case": "G-4405-V1"
     },
     {
+      "id": "mechanical/G-4407",
+      "name": "Bracing force for compression members (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Force that a brace must resist to reduce the buckling length of an axially compressed member, GB 50017 clause 7.5.1: one brace at mid-height or elsewhere, several braces along one column, or one brace line for a row of columns. Also the node bracing force of clause 7.5.2 for the lateral bracing of truss compression chords.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "arrangement",
+          "description": "single_brace: one brace on one column; multiple_braces: m braces at about equal spacing on one column; column_row: one brace near mid-height for a row of n columns; truss_chords: lateral bracing of the compression chords of n trusses with m longitudinal tie lines.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "single_brace",
+            "multiple_braces",
+            "column_row",
+            "truss_chords"
+          ]
+        },
+        {
+          "name": "axial_force",
+          "description": "Largest axial compression N of the braced member; for column_row and truss_chords the sum of the compressions that act together in all braced members.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "brace_position",
+          "description": "Position of a single brace as a fraction α of the column length from one end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "a brace at mid-height",
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "brace_count",
+          "description": "Number m of braces along the column, or of longitudinal tie lines of the truss bracing (bracing panels minus one).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 50,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "m"
+        },
+        {
+          "name": "member_count",
+          "description": "Number n of columns in the row, or of trusses braced.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 100,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bracing_force",
+          "description": "Force the brace must resist at each braced point.",
+          "unit": "kN",
+          "symbol": "F_b",
+          "symbol_latex": "F_b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "force_ratio",
+          "description": "Bracing force divided by the axial force entered.",
+          "unit": "1",
+          "symbol": "F_b/N",
+          "symbol_latex": "F_{\\mathrm{b/N}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "one brace at mid-height: F_b1 = N/60",
+          "latex": "F_{b1} = \\frac{N}{60}"
+        },
+        {
+          "text": "one brace at α·l: F_b1 = N/(240·α·(1 − α))",
+          "latex": "F_{b1} = \\frac{N}{240\\, \\alpha (1 - \\alpha)}"
+        },
+        {
+          "text": "m braces: F_bm = N/(42·√(m + 1))",
+          "latex": "F_{bm} = \\frac{N}{42 \\sqrt{m + 1}}"
+        },
+        {
+          "text": "row of n columns: F_bn = ΣN_i/60·(0.6 + 0.4/n)",
+          "latex": "F_{bn} = \\frac{\\sum N_i}{60} \\left(0.6 + \\frac{0.4}{n}\\right)"
+        },
+        {
+          "text": "truss chords: F = ΣN/(42·√(m + 1))·(0.6 + 0.4/n)",
+          "latex": "F = \\frac{\\sum N}{42 \\sqrt{m + 1}} \\left(0.6 + \\frac{0.4}{n}\\right)"
+        }
+      ],
+      "assumptions": [
+        "For several braces the spacing is equal, or differs from the average by no more than 20 %.",
+        "The brace holds the member at the braced point against both translation and twist."
+      ],
+      "limitations": [
+        "When the brace also carries other effects, combine them with the bracing force as they can actually occur together; that combination is not made here.",
+        "The stiffness of the brace is not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.5.1 expressions (7.5.1-1) to (7.5.1-4), 7.5.2",
+          "note": "Force in a brace that shortens the buckling length of a compression member: N/60 for one brace at mid-height, N/(240·α·(1 − α)) for one brace at α·l, N/(42·√(m + 1)) at each of m braces, ΣN_i/60·(0.6 + 0.4/n) for a row of n columns with one brace near mid-height, and ΣN/(42·√(m + 1))·(0.6 + 0.4/n) for the bracing of truss compression chords. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-4401",
+        "mechanical/G-4405",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-4407.yaml"
+      },
+      "name_zh": "国标轴压构件支撑力（单根柱、多道支撑、柱列、桁架弦杆）",
+      "keywords": [
+        "GB 50017 bracing force",
+        "column brace force N/60",
+        "strut bracing force",
+        "truss chord lateral bracing force",
+        "支撑力",
+        "轴心受压构件支撑",
+        "柱间支撑力 N/60",
+        "桁架受压弦杆支撑力",
+        "减小计算长度的支撑"
+      ],
+      "group": "steel-stability",
+      "slug": "g-4407-gb-column-bracing-force",
+      "guidance": "Use this to size a brace, tie or strut whose job is to shorten the buckling length of a column or a truss chord. The force is a small fraction of the compression in the braced member, about 1/60 for one brace at mid-height. When one brace line holds several columns, their forces add up with a reduction for the number of columns. Add any other force the brace carries at the same time.",
+      "updated": "2026-12-19T01:07:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 324,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/324"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-4407-V1"
+    },
+    {
       "id": "mechanical/G-4410",
       "name": "Member forces in a bracing panel under a horizontal force",
       "version": "1.0.0",
@@ -48845,7 +49609,7 @@
       "group": "steel-plates",
       "slug": "g-5105-gb-post-buckling-shear",
       "guidance": "Use this for welded I-beams under static load whose thin web is allowed to buckle in shear. After buckling the web still carries shear through a diagonal tension field, so the resistance is well above the buckling load. The price is extra force in the stiffeners: an axial force in the intermediate ones and a horizontal pull on the support stiffener. Not for crane girders.",
-      "updated": "2026-12-19T00:51:16+00:00",
+      "updated": "2026-12-19T01:03:24+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -49240,7 +50004,7 @@
       "group": "steel-plates",
       "slug": "g-5106-gb-post-buckling-moment",
       "guidance": "Use this with G-5105 for welded I-beams whose web is slender in bending. Part of the compressed web is taken as ineffective, which lowers the section modulus slightly; for most girders the loss is a few percent. Where high moment and high shear occur at the same section, the interaction limits them: shear up to half of V_u does not reduce the moment resistance, and a moment the flanges can carry alone does not reduce the shear resistance.",
-      "updated": "2026-12-19T00:51:16+00:00",
+      "updated": "2026-12-19T01:03:24+00:00",
       "changes": [
         {
           "version": "1.0.0",

@@ -1898,3 +1898,47 @@ def test_steel_batch_32_gb_post_buckling_strength():
         assert interaction_value(moment, shear, m_f, m_eu, v_u) == pytest.approx(1.0)
     assert interaction_value(m_eu, 100.0, m_f, m_eu, v_u) == pytest.approx(1.0)
     assert interaction_value(500.0, v_u, m_f, m_eu, v_u) == pytest.approx(1.0)
+
+
+def test_steel_batch_33_gb_lattice_columns_and_bracing_force():
+    from calcbasis_mechanical.steel.g4407_gb_column_bracing_force import bracing_force
+
+    # (7.5.1-2) reduces to N/60 at mid-height, is symmetric in α and grows towards the ends
+    assert bracing_force("single_brace", 600.0, 0.5, 1, 1) == pytest.approx(10.0)
+    assert bracing_force("single_brace", 600.0, 0.2, 1, 1) == pytest.approx(
+        bracing_force("single_brace", 600.0, 0.8, 1, 1)
+    )
+    assert bracing_force("single_brace", 600.0, 0.2, 1, 1) > bracing_force("single_brace", 600.0, 0.4, 1, 1)
+    # a row of one column is the single column, and (7.5.2) is (7.5.1-3) times the group factor of (7.5.1-4)
+    assert bracing_force("column_row", 600.0, 0.5, 1, 1) == pytest.approx(10.0)
+    assert bracing_force("truss_chords", 900.0, 0.5, 4, 6) == pytest.approx(
+        bracing_force("multiple_braces", 900.0, 0.5, 4, 1) * (0.6 + 0.4 / 6)
+    )
+    # equivalent slenderness: a four-limb battened member about x equals the two-limb battened one
+    two = _run("G-2404", member_type="two_limb_battened", slenderness_x=48.0, limb_slenderness=20.0)
+    four = _run("G-2404", member_type="four_limb_battened", slenderness_x=48.0, limb_slenderness=20.0)
+    assert two["equivalent_slenderness_x"] == pytest.approx(52.0)
+    assert four["equivalent_slenderness_x"] == pytest.approx(52.0)
+    # lacing: the bar forces of one plane balance the plane's shear across the member
+    r = _run(
+        "G-2405",
+        gross_area="12000 mm**2",
+        design_strength="295 MPa",
+        yield_strength="345 MPa",
+        connection="lacing",
+        lacing_angle="50 deg",
+        lacing_bars_per_plane=2,
+    )
+    assert 2 * r["lacing_force"] * math.sin(math.radians(50.0)) == pytest.approx(r["shear_per_plane"])
+    assert r["shear"] == pytest.approx(12000.0 * 295.0 / 85.0 / math.sqrt(235.0 / 345.0) * 1e-3)
+    # battens: moment equilibrium of the batten, T·c/2 = M_b
+    b = _run(
+        "G-2405",
+        gross_area="12000 mm**2",
+        design_strength="215 MPa",
+        yield_strength="235 MPa",
+        connection="battens",
+        batten_pitch="800 mm",
+        limb_spacing="320 mm",
+    )
+    assert b["batten_shear"] * 0.320 / 2.0 == pytest.approx(b["batten_moment"])

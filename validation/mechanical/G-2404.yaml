@@ -1,0 +1,191 @@
+calculation: mechanical/G-2404
+cases:
+- id: G-2404-V1
+  title: Two channels with battens, λ_x = 60, λ_1 = 30
+  kind: hand_calculation
+  source: λ_0x = √(60² + 30²) = 67.08, 12 % more than λ_x.
+  inputs:
+    member_type: two_limb_battened
+    slenderness_x: 60
+    limb_slenderness: 30
+  expect:
+    no_warnings: true
+    results:
+      slenderness_increase:
+        value: 1.11803
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness_x:
+        value: 67.08
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2404-V2
+  title: Two channels with lacing, A = 9000 mm², lacing bars 2 x 350 mm²
+  kind: hand_calculation
+  source: λ_0x = √(60² + 27 x 9000/700) = √(3600 + 347.1) = 62.83.
+  inputs:
+    member_type: two_limb_laced
+    slenderness_x: 60
+    gross_area: 9000 mm**2
+    lacing_area_x: 700 mm**2
+  expect:
+    no_warnings: true
+    results:
+      slenderness_increase:
+        value: 1.0471
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness_x:
+        value: 62.83
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2404-V3
+  title: Four angles with lacing, A = 12,000 mm², 900 mm² of lacing each way
+  kind: hand_calculation
+  source: 40 x 12,000/900 = 533.3. λ_0x = √(50² + 533.3) = 55.08; λ_0y = √(55² + 533.3) = 59.65.
+  inputs:
+    member_type: four_limb_laced
+    slenderness_x: 50
+    slenderness_y: 55
+    gross_area: 12000 mm**2
+    lacing_area_x: 900 mm**2
+    lacing_area_y: 900 mm**2
+  expect:
+    no_warnings: true
+    results:
+      slenderness_increase:
+        value: 1.10151
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness_x:
+        value: 55.08
+        unit: '1'
+        rel_tol: 0.0001
+      equivalent_slenderness_y:
+        value: 59.65
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2404-V4
+  title: Three tubes with lacing, θ = 30°
+  kind: hand_calculation
+  source: 'cos²θ = 0.75. x axis: 42 x 9000/(1200 x (1.5 − 0.75)) = 420; y axis: 42 x 9000/(1200 x 0.75) = 420. Both
+    give √(50² + 420) = 54.04; at θ = 30° the two expressions happen to coincide.'
+  inputs:
+    member_type: three_limb_laced
+    slenderness_x: 50
+    slenderness_y: 50
+    gross_area: 9000 mm**2
+    lacing_area_x: 1200 mm**2
+    lacing_plane_angle: 30 deg
+  expect:
+    no_warnings: true
+    results:
+      slenderness_increase:
+        value: 1.08074
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness_x:
+        value: 54.04
+        unit: '1'
+        rel_tol: 0.0001
+      equivalent_slenderness_y:
+        value: 54.04
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2404-V5
+  title: Four angles with battens
+  kind: hand_calculation
+  source: λ_0x = √(50² + 25²) = 55.90; λ_0y = √(70² + 25²) = 74.33.
+  inputs:
+    member_type: four_limb_battened
+    slenderness_x: 50
+    slenderness_y: 70
+    limb_slenderness: 25
+  expect:
+    no_warnings: true
+    results:
+      slenderness_increase:
+        value: 1.11803
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness_x:
+        value: 55.9
+        unit: '1'
+        rel_tol: 0.0001
+      equivalent_slenderness_y:
+        value: 74.33
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2404-B1
+  title: 'Three tubes, θ = 60°: the y axis is much softer'
+  kind: boundary
+  source: 'cos²θ = 0.25. x axis: 42 x 9000/(1200 x 1.25) = 252, λ_0x = 52.46. y axis: 42 x 9000/(1200 x 0.25) =
+    1260, λ_0y = 61.32.'
+  inputs:
+    member_type: three_limb_laced
+    slenderness_x: 50
+    slenderness_y: 50
+    gross_area: 9000 mm**2
+    lacing_area_x: 1200 mm**2
+    lacing_plane_angle: 60 deg
+  expect:
+    no_warnings: true
+    results:
+      slenderness_increase:
+        value: 1.04919
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness_x:
+        value: 52.46
+        unit: '1'
+        rel_tol: 0.0001
+      equivalent_slenderness_y:
+        value: 61.32
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2404-B2
+  title: 'Heavy lacing: almost no increase'
+  kind: boundary
+  source: With A_1x = A/2 the shear term is 27 x 2 = 54 and λ_0x = √(3600 + 54) = 60.45, under 1 % more.
+  inputs:
+    member_type: two_limb_laced
+    slenderness_x: 60
+    gross_area: 9000 mm**2
+    lacing_area_x: 4500 mm**2
+  expect:
+    no_warnings: true
+    results:
+      slenderness_increase:
+        value: 1.00747
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness_x:
+        value: 60.45
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2404-R1
+  title: Battened member without limb slenderness
+  kind: reject
+  inputs:
+    member_type: two_limb_battened
+    slenderness_x: 60
+  expect_error: invalid_value
+- id: G-2404-R2
+  title: Laced member without lacing area
+  kind: reject
+  inputs:
+    member_type: two_limb_laced
+    slenderness_x: 60
+    gross_area: 9000 mm**2
+  expect_error: invalid_value
+- id: G-2404-R3
+  title: Three-limb member with the lacing planes at 90° and λ_y asked
+  kind: reject
+  inputs:
+    member_type: three_limb_laced
+    slenderness_x: 60
+    slenderness_y: 50
+    gross_area: 9000 mm**2
+    lacing_area_x: 1200 mm**2
+    lacing_plane_angle: 90 deg
+  expect_error: out_of_scope

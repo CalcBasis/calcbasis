@@ -1,0 +1,159 @@
+calculation: mechanical/G-4407
+cases:
+- id: G-4407-V1
+  title: One brace at mid-height, N = 1200 kN
+  kind: hand_calculation
+  source: F_b1 = 1200/60 = 20 kN.
+  inputs:
+    arrangement: single_brace
+    axial_force: 1200 kN
+  expect:
+    no_warnings: true
+    results:
+      force_ratio:
+        value: 0.0166667
+        unit: '1'
+        rel_tol: 1.0e-05
+      bracing_force:
+        value: 20
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4407-V2
+  title: One brace at 0.3·l
+  kind: hand_calculation
+  source: F_b1 = 1200/(240 x 0.3 x 0.7) = 1200/50.4 = 23.81 kN.
+  inputs:
+    arrangement: single_brace
+    axial_force: 1200 kN
+    brace_position: 0.3
+  expect:
+    no_warnings: true
+    results:
+      force_ratio:
+        value: 0.0198413
+        unit: '1'
+        rel_tol: 1.0e-05
+      bracing_force:
+        value: 23.81
+        unit: kN
+        rel_tol: 0.0001
+- id: G-4407-V3
+  title: Three braces at equal spacing
+  kind: hand_calculation
+  source: F_bm = 1200/(42 x √4) = 1200/84 = 14.286 kN at each brace.
+  inputs:
+    arrangement: multiple_braces
+    axial_force: 1200 kN
+    brace_count: 3
+  expect:
+    no_warnings: true
+    results:
+      force_ratio:
+        value: 0.0119048
+        unit: '1'
+        rel_tol: 1.0e-05
+      bracing_force:
+        value: 14.286
+        unit: kN
+        rel_tol: 0.0001
+- id: G-4407-V4
+  title: Row of 5 columns with 6000 kN in total, one brace line
+  kind: hand_calculation
+  source: F_bn = 6000/60 x (0.6 + 0.4/5) = 100 x 0.68 = 68 kN.
+  inputs:
+    arrangement: column_row
+    axial_force: 6000 kN
+    member_count: 5
+  expect:
+    no_warnings: true
+    results:
+      force_ratio:
+        value: 0.0113333
+        unit: '1'
+        rel_tol: 1.0e-05
+      bracing_force:
+        value: 68
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4407-V5
+  title: Chords of 4 trusses, 4000 kN in total, 3 tie lines
+  kind: hand_calculation
+  source: F = 4000/(42 x √4) x (0.6 + 0.4/4) = 47.62 x 0.70 = 33.33 kN.
+  inputs:
+    arrangement: truss_chords
+    axial_force: 4000 kN
+    member_count: 4
+    brace_count: 3
+  expect:
+    no_warnings: true
+    results:
+      force_ratio:
+        value: 0.00833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      bracing_force:
+        value: 33.33
+        unit: kN
+        rel_tol: 0.0002
+- id: G-4407-B1
+  title: One brace by the expression for m braces
+  kind: boundary
+  source: 'With m = 1: 1200/(42 x √2) = 20.20 kN, 1 % above the N/60 = 20 kN of the single-brace expression.'
+  inputs:
+    arrangement: multiple_braces
+    axial_force: 1200 kN
+    brace_count: 1
+  expect:
+    no_warnings: true
+    results:
+      force_ratio:
+        value: 0.0168359
+        unit: '1'
+        rel_tol: 1.0e-05
+      bracing_force:
+        value: 20.2
+        unit: kN
+        rel_tol: 0.0002
+- id: G-4407-B2
+  title: Row of 10 columns
+  kind: boundary
+  source: 6000/60 x (0.6 + 0.04) = 64 kN; the result notes that a bracing frame should not brace more than 8 columns.
+  inputs:
+    arrangement: column_row
+    axial_force: 6000 kN
+    member_count: 10
+  expect:
+    warnings:
+    - many_columns
+    results:
+      force_ratio:
+        value: 0.0106667
+        unit: '1'
+        rel_tol: 1.0e-05
+      bracing_force:
+        value: 64
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4407-R1
+  title: Truss bracing without the number of tie lines
+  kind: reject
+  inputs:
+    arrangement: truss_chords
+    axial_force: 4000 kN
+    member_count: 4
+  expect_error: invalid_value
+- id: G-4407-R2
+  title: Brace at the end of the column
+  kind: reject
+  inputs:
+    arrangement: single_brace
+    axial_force: 1200 kN
+    brace_position: 1.0
+  expect_error: out_of_scope
+- id: G-4407-R3
+  title: Column row without the number of columns
+  kind: reject
+  inputs:
+    arrangement: column_row
+    axial_force: 6000 kN
+  expect_error: invalid_value
