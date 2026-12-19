@@ -1,0 +1,147 @@
+calculation: mechanical/G-2001
+cases:
+- id: G-2001-V1
+  title: Brace angle within the limit
+  kind: hand_calculation
+  source: L/r = 4500/19.8 = 227.3 < 300; r_min = 15; L_max = 5940.
+  inputs:
+    length: 4500 mm
+    radius_of_gyration: 19.8 mm
+  expect:
+    no_warnings: true
+    results:
+      suggested_limit:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio:
+        value: 0.757576
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 227.27272727272725
+        unit: '1'
+        rel_tol: 1.0e-09
+      minimum_radius:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-09
+      maximum_length:
+        value: 5940.0
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-2001-V2
+  title: Long tie over the suggestion
+  kind: hand_calculation
+  source: L/r = 6000/15 = 400 > 300; r_min = 20.
+  inputs:
+    length: 6000 mm
+    radius_of_gyration: 15 mm
+  expect:
+    warnings:
+    - over_suggested_limit
+    results:
+      slenderness:
+        value: 400.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      suggested_limit:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      maximum_length:
+        value: 4500.0
+        unit: mm
+        rel_tol: 1.0e-05
+      ratio:
+        value: 1.3333333333333333
+        unit: '1'
+        rel_tol: 1.0e-09
+      minimum_radius:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-2001-V3
+  title: 'Rod: suggestion does not apply'
+  kind: hand_calculation
+  source: L/r = 8000/5 = 1600, reported only.
+  inputs:
+    length: 8000 mm
+    radius_of_gyration: 5 mm
+    member_kind: rod_or_hanger
+  expect:
+    warnings:
+    - no_limit_for_rods
+    results:
+      slenderness:
+        value: 1600.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2001-V4
+  title: Single angle about z
+  kind: hand_calculation
+  source: 'L 75×75×6, r_z ≈ 14.7 mm, L = 4000: L/r = 272.1.'
+  inputs:
+    length: 4000 mm
+    radius_of_gyration: 14.7 mm
+  expect:
+    no_warnings: true
+    results:
+      suggested_limit:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio:
+        value: 0.907029
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_radius:
+        value: 13.3333
+        unit: mm
+        rel_tol: 1.0e-05
+      maximum_length:
+        value: 4410.0
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 272.108843537415
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2001-B1
+  title: 'Boundary: exactly 300'
+  kind: boundary
+  source: L/r = 3000/10 = 300, ratio 1, no warning.
+  inputs:
+    length: 3000 mm
+    radius_of_gyration: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      suggested_limit:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_radius:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      maximum_length:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2001-R1
+  title: 'Reject: zero radius'
+  kind: reject
+  source: r > 0.
+  inputs:
+    length: 3000 mm
+    radius_of_gyration: 0 mm
+  expect_error: out_of_scope

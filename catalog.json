@@ -184,7 +184,7 @@
     }
   },
   "counts": {
-    "available": 803,
+    "available": 806,
     "hosted": 82,
     "planned": 0
   },
@@ -6964,7 +6964,7 @@
           "description": "R_n for one bolt, before the tension factor.",
           "unit": "N",
           "symbol": "R_n",
-          "symbol_latex": "R_{n}"
+          "symbol_latex": "R_n"
         },
         {
           "name": "tension_factor",
@@ -15486,6 +15486,254 @@
       ]
     },
     {
+      "id": "mechanical/G-1006",
+      "name": "LRFD and ASD available strength and the φ–Ω relation (AISC 360 B3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Converts a nominal strength R_n into the LRFD design strength φ·R_n and the ASD allowable strength R_n/Ω by AISC 360 section B3, gives the safety factor Ω = 1.5/φ that the Commentary derives by making both methods give the same member at a live-to-dead load ratio of 3, and, with dead and live load effects, compares the utilization under 1.2D + 1.6L (LRFD) and D + L (ASD) to show which method is more demanding at that load ratio.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "nominal_strength",
+          "description": "Nominal strength R_n of the limit state, from Chapters D to K. Give it in kN (or the moment in kN·m entered as the same number); the outputs are in the same unit.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_n",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_n"
+        },
+        {
+          "name": "resistance_factor",
+          "description": "Resistance factor φ of the limit state, for example 0.90 for yielding, 0.75 for rupture.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "soft_min": 0.6,
+            "unit": "1",
+            "reason": "The resistance factors in AISC 360 Chapters D to K run from about 0.6 to 1.0."
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "safety_factor",
+          "description": "Safety factor Ω of the same limit state as tabulated in the Specification (for example 1.67 with φ = 0.90). Optional: when left out, Ω = 1.5/φ is used.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Ω",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\\\Omega"
+        },
+        {
+          "name": "dead_effect",
+          "description": "Load effect from dead load D, in the unit of R_n. Optional, with the live load effect.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "live_effect",
+          "description": "Load effect from live load L, in the unit of R_n. Optional, with the dead load effect.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_strength",
+          "description": "LRFD design strength φ·R_n.",
+          "unit": "kN",
+          "symbol": "φR_n",
+          "symbol_latex": "\\\\phi R_n"
+        },
+        {
+          "name": "allowable_strength",
+          "description": "ASD allowable strength R_n/Ω.",
+          "unit": "kN",
+          "symbol": "R_n/Ω",
+          "symbol_latex": "R_n/\\\\Omega"
+        },
+        {
+          "name": "calibrated_safety_factor",
+          "description": "Ω = 1.5/φ from the Commentary calibration.",
+          "unit": "1",
+          "symbol": "Ω_cal",
+          "symbol_latex": "\\\\Omega_{cal}"
+        },
+        {
+          "name": "safety_factor_used",
+          "description": "Ω used for the allowable strength.",
+          "unit": "1",
+          "symbol": "Ω",
+          "symbol_latex": "\\\\Omega"
+        },
+        {
+          "name": "required_lrfd",
+          "description": "Required strength 1.2D + 1.6L.",
+          "unit": "kN",
+          "symbol": "R_u",
+          "symbol_latex": "R_u"
+        },
+        {
+          "name": "required_asd",
+          "description": "Required strength D + L.",
+          "unit": "kN",
+          "symbol": "R_a",
+          "symbol_latex": "R_a"
+        },
+        {
+          "name": "utilization_lrfd",
+          "description": "R_u/(φ·R_n).",
+          "unit": "1"
+        },
+        {
+          "name": "utilization_asd",
+          "description": "R_a/(R_n/Ω).",
+          "unit": "1"
+        },
+        {
+          "name": "asd_to_lrfd_ratio",
+          "description": "ASD utilization divided by LRFD utilization; above 1 ASD is more demanding at this load ratio.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "live_dead_ratio",
+          "description": "L/D.",
+          "unit": "1",
+          "symbol": "L/D",
+          "symbol_latex": "L/D"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "LRFD: R_u ≤ φ·R_n   (B3-1);   ASD: R_a ≤ R_n/Ω   (B3-2)",
+          "latex": "\\text{LRFD: } R_u \\le \\phi R_n\\ \\text{(B3-1)}; \\quad \\text{ASD: } R_a \\le R_n/\\Omega\\ \\text{(B3-2)}"
+        },
+        {
+          "text": "φ·R_n = 1.2D + 1.6L = 6D  and  R_n/Ω = D + L = 4D  at L = 3D",
+          "latex": "\\phi R_n = 1.2D + 1.6L = 6D \\quad \\text{and} \\quad R_n/\\Omega = D + L = 4D \\quad \\text{at } L = 3D"
+        },
+        {
+          "text": "Ω = (6D/φ)/(4D) = 1.5/φ   (C-B3-5)",
+          "latex": "\\Omega = \\dfrac{6D/\\phi}{4D} = \\dfrac{1.5}{\\phi}\\ \\text{(C-B3-5)}"
+        },
+        {
+          "text": "R_u = 1.2D + 1.6L;   R_a = D + L",
+          "latex": "R_u = 1.2D + 1.6L; \\quad R_a = D + L"
+        },
+        {
+          "text": "ratio = (R_a/(R_n/Ω))/(R_u/(φ·R_n)) = Ω·φ·(D + L)/(1.2D + 1.6L)",
+          "latex": "\\text{ratio} = \\dfrac{R_a/(R_n/\\Omega)}{R_u/(\\phi R_n)} = \\dfrac{\\Omega\\,\\phi\\,(D + L)}{1.2D + 1.6L}"
+        }
+      ],
+      "assumptions": [
+        "The nominal strength and φ, Ω belong to the same limit state.",
+        "The comparison uses only the dead plus live combinations of the Commentary derivation, 1.2D + 1.6L and D + L."
+      ],
+      "limitations": [
+        "Other load combinations of the applicable building code (wind, snow, earthquake, dead load alone) are not checked and may govern.",
+        "Converts strengths only; it does not compute R_n for any limit state."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, section B3.1 and B3.2, with Commentary section B3",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "Equations B3-1 and B3-2; Commentary equations C-B3-3 to C-B3-5",
+          "note": "LRFD: R_u ≤ φ·R_n; ASD: R_a ≤ R_n/Ω. The Commentary relates the two factors by equating the nominal strength needed under 1.2D + 1.6L (LRFD) and D + L (ASD) at L = 3D, which gives Ω = 1.5/φ. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-3001",
+        "mechanical/G-2101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-1006.yaml"
+      },
+      "name_zh": "美标 LRFD 与 ASD 换算：设计强度、容许强度与 Ω = 1.5/φ（AISC 360 B3 节）",
+      "keywords": [
+        "AISC 360",
+        "B3",
+        "LRFD",
+        "ASD",
+        "resistance factor",
+        "safety factor",
+        "phi omega",
+        "design strength",
+        "allowable strength",
+        "nominal strength",
+        "美标",
+        "荷载抗力系数设计法",
+        "容许强度设计法",
+        "抗力系数",
+        "安全系数",
+        "设计方法换算"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1006-aisc-lrfd-asd-conversion",
+      "guidance": "Use this to turn a nominal strength R_n into the AISC 360 LRFD design strength φR_n and ASD allowable strength R_n/Ω, to get Ω = 1.5/φ from the Commentary calibration, and, with dead and live load effects, to see whether LRFD (1.2D + 1.6L) or ASD (D + L) is more demanding at that load ratio.",
+      "updated": "2026-12-19T18:37:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 376,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/376"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-1006-V1"
+    },
+    {
       "id": "mechanical/G-1107",
       "name": "Physical constants of structural steel by design code",
       "version": "1.0.0",
@@ -21851,6 +22099,173 @@
       "featured_case": "G-1406-V1"
     },
     {
+      "id": "mechanical/G-2001",
+      "name": "Suggested slenderness limit of tension members (AISC 360 D1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Slenderness L/r of a tension member compared with the limit of 300 that the User Note to AISC 360 section D1 suggests, with the smallest radius of gyration and the longest length that meet it. The limit is advisory (handling, slapping and vibration) and does not apply to rods or hangers; for a single angle use r about the z axis. For GB 50017 limits see G-2307.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Length of the tension member between points of lateral support.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Smallest radius of gyration of the section; for a single angle, r about the z (principal minor) axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "member_kind",
+          "description": "member: a tension member of rolled or built-up shape, to which the suggestion applies. rod_or_hanger: a rod or hanger in tension, to which it does not apply.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "member",
+            "rod_or_hanger"
+          ],
+          "default": {
+            "value": "member",
+            "reason": "the suggestion is written for ordinary tension members"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "slenderness",
+          "description": "Slenderness ratio L/r.",
+          "unit": "1",
+          "symbol": "L/r",
+          "symbol_latex": "L/r"
+        },
+        {
+          "name": "suggested_limit",
+          "description": "Suggested upper limit of L/r.",
+          "unit": "1",
+          "symbol": "(L/r)_max",
+          "symbol_latex": "(L/r)_{max}"
+        },
+        {
+          "name": "ratio",
+          "description": "(L/r) divided by the suggested limit.",
+          "unit": "1"
+        },
+        {
+          "name": "minimum_radius",
+          "description": "Smallest radius of gyration that meets the limit, L/300.",
+          "unit": "mm",
+          "symbol": "r_min",
+          "symbol_latex": "r_{min}"
+        },
+        {
+          "name": "maximum_length",
+          "description": "Longest length that meets the limit, 300·r.",
+          "unit": "mm",
+          "symbol": "L_max",
+          "symbol_latex": "L_{max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "L/r ≤ 300   (suggested, D1 User Note; not for rods or hangers)",
+          "latex": "L/r \\le 300 \\quad \\text{(suggested, D1 User Note; not for rods or hangers)}"
+        },
+        {
+          "text": "r_min = L/300;   L_max = 300·r",
+          "latex": "r_{min} = L/300; \\quad L_{max} = 300\\,r"
+        }
+      ],
+      "assumptions": [
+        "The member is designed on the basis of tension."
+      ],
+      "limitations": [
+        "Advisory only: AISC 360 sets no maximum slenderness for tension members, and the tensile strength checks of section D2 are separate.",
+        "Members that can go into compression under any load combination need the compression rules."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, section D1, with Commentary section D1",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "D1 and its User Note",
+          "note": "There is no maximum slenderness limit for tension members; the User Note suggests L/r preferably not over 300, not applying to rods or hangers in tension. The Commentary says the limit is advisory, for handling and to avoid slapping or vibration, and that for single angles r about the z axis gives the largest L/r. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-2307",
+        "mechanical/G-2002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-2001.yaml"
+      },
+      "name_zh": "美标受拉构件长细比建议限值 L/r ≤ 300（AISC 360 D1 节）",
+      "keywords": [
+        "AISC 360",
+        "D1",
+        "tension member",
+        "slenderness limit",
+        "L/r 300",
+        "tie",
+        "radius of gyration",
+        "美标",
+        "受拉构件",
+        "长细比限值",
+        "容许长细比",
+        "拉杆"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2001-aisc-tension-slenderness",
+      "guidance": "Use this to compare the slenderness L/r of a tension member with the limit of 300 suggested in the User Note to AISC 360 D1, and to get the smallest radius of gyration or longest length that meets it. The limit is advisory and not for rods or hangers; for a single angle use r_z. For GB 50017 use G-2307.",
+      "updated": "2026-12-19T18:37:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 376,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/376"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2001-V1"
+    },
+    {
       "id": "mechanical/G-2002",
       "name": "Tension resistance N_t,Rd (EN 1993-1-1)",
       "version": "1.0.0",
@@ -27127,7 +27542,7 @@
       "group": "steel-columns",
       "slug": "g-2303-gb-compression-section-class",
       "guidance": "Use this to find the section class a, b, c or d about each axis of an axially compressed member to GB 50017 tables 7.2.1-1 (t < 40 mm) and 7.2.1-2 (t ≥ 40 mm). Give the section type, plate thickness and steel grade, plus b/h for rolled I or H sections, the flange edge preparation for welded sections and the plate ratio for boxes; add slenderness to get φ.",
-      "updated": "2026-12-19T18:23:36+00:00",
+      "updated": "2026-12-19T18:35:12+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -40897,7 +41312,7 @@
       "group": "steel-beams",
       "slug": "g-3207-gb-channel-cantilever-stability",
       "guidance": "Use this to find the overall stability factor φ_b of a simply supported rolled channel beam (GB 50017 C.0.3) or of a doubly symmetric I-section cantilever with β_b from table C.0.4 (C.0.4), with the replacement φ_b' when above 0.6 and the check M_x/(φ_b W_x f) ≤ 1.",
-      "updated": "2026-12-19T18:23:36+00:00",
+      "updated": "2026-12-19T18:35:12+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -41321,7 +41736,7 @@
       "group": "steel-beams",
       "slug": "g-3209-gb-biaxial-beam-stability",
       "guidance": "Use this to check the overall stability of an H-section or I-section beam bent about both principal axes to GB 50017 clause 6.2.3. Give M_x, M_y, W_x, W_y, the strong-axis stability factor φ_b from appendix C, γ_y and f.",
-      "updated": "2026-12-19T18:23:36+00:00",
+      "updated": "2026-12-19T18:35:12+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -43005,6 +43420,357 @@
         }
       ],
       "featured_case": "G-3307-V1"
+    },
+    {
+      "id": "mechanical/G-3310",
+      "name": "Longest unbraced length for a required moment (AISC 360 F2, inverted)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "For a doubly symmetric compact I-shaped beam bent about its major axis, finds the longest distance between lateral braces for which the AISC 360 section F2 flexural strength still carries a required moment, by solving the inelastic (F2-2) or elastic (F2-3, F2-4) lateral-torsional buckling equation for L_b. Also gives L_p, L_r and L_m, the length up to which C_b raises the strength to M_p. Use it to space braces; check the result with G-3001.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "required_strength",
+          "description": "Required flexural strength: M_u for LRFD or M_a for ASD.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_r",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_r"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ_b = 0.90 with factored moment. ASD: Ω_b = 1.67 with service moment. No default: it must match the moment.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress, for example 50 ksi (345 MPa) for ASTM A992. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by the Specification have yield stresses of about 36 to 100 ksi."
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic section modulus about the major axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Z_x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "Z_x"
+        },
+        {
+          "name": "elastic_section_modulus",
+          "description": "Elastic section modulus about the major axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "S_x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "S_x"
+        },
+        {
+          "name": "radius_of_gyration_y",
+          "description": "Radius of gyration about the minor axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{y}"
+        },
+        {
+          "name": "rts",
+          "description": "Effective radius of gyration r_ts from the shape tables; r_ts² = √(I_y·C_w)/S_x.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_ts",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{ts}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsional constant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "J",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "J"
+        },
+        {
+          "name": "flange_centre_distance",
+          "description": "Distance between the flange centroids.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_o"
+        },
+        {
+          "name": "cb",
+          "description": "Lateral-torsional buckling modification factor for the segment (see G-3013).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "uniform moment over the unbraced length, which is the safe choice",
+            "unit": "1"
+          },
+          "symbol_latex": "C_b"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi, the value AISC 360 states for steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Proposed unbraced length, to compare with the result. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_unbraced_length",
+          "description": "Longest unbraced length with enough strength.",
+          "unit": "mm",
+          "symbol": "L_b,max",
+          "symbol_latex": "L_{b,max}"
+        },
+        {
+          "name": "limiting_length_lp",
+          "description": "Limiting unbraced length for yielding.",
+          "unit": "mm",
+          "symbol": "L_p",
+          "symbol_latex": "L_{p}"
+        },
+        {
+          "name": "limiting_length_lr",
+          "description": "Limiting unbraced length for inelastic lateral-torsional buckling.",
+          "unit": "mm",
+          "symbol": "L_r",
+          "symbol_latex": "L_{r}"
+        },
+        {
+          "name": "full_plastic_length",
+          "description": "Length up to which C_b·(F2-2) reaches M_p.",
+          "unit": "mm",
+          "symbol": "L_m",
+          "symbol_latex": "L_m"
+        },
+        {
+          "name": "required_nominal",
+          "description": "Required nominal strength M_r/φ_b or Ω_b·M_r.",
+          "unit": "kN*m",
+          "symbol": "M_n,req",
+          "symbol_latex": "M_{n,req}"
+        },
+        {
+          "name": "plastic_moment",
+          "description": "Plastic moment F_y·Z_x.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "length_ratio",
+          "description": "Proposed L_b divided by L_b,max (when given).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "zone",
+          "description": "0: L_b,max = L_p (needs full yielding with C_b = 1); 1: inelastic range; 2: elastic range.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_n,req = M_u/φ_b (φ_b = 0.90)  or  Ω_b·M_a (Ω_b = 1.67);   M_n,req ≤ M_p = F_y·Z_x",
+          "latex": "M_{n,req} = M_u/\\phi_b\\ (\\phi_b = 0.90)\\ \\text{or}\\ \\Omega_b M_a\\ (\\Omega_b = 1.67) \\le M_p = F_y Z_x"
+        },
+        {
+          "text": "L_p = 1.76·r_y·√(E/F_y);   L_r from (F2-6)",
+          "latex": "L_p = 1.76\\, r_y \\sqrt{E/F_y};\\quad L_r\\ \\text{from (F2-6)}"
+        },
+        {
+          "text": "M_n,req/C_b ≥ 0.7·F_y·S_x:",
+          "latex": "M_{n,req}/C_b \\ge 0.7 F_y S_x:"
+        },
+        {
+          "text": "   L_b,max = L_p + (M_p − M_n,req/C_b)·(L_r − L_p)/(M_p − 0.7·F_y·S_x) ≥ L_p",
+          "latex": "L_{b,max} = L_p + \\frac{(M_p - M_{n,req}/C_b)(L_r - L_p)}{M_p - 0.7 F_y S_x} \\ge L_p"
+        },
+        {
+          "text": "otherwise: q = M_n,req/(S_x·C_b·π²·E),  X = J/(S_x·h_o)",
+          "latex": "\\text{otherwise: } q = \\frac{M_{n,req}}{S_x C_b \\pi^2 E},\\quad X = \\frac{J}{S_x h_o}"
+        },
+        {
+          "text": "   u = (0.078·X + √((0.078·X)² + 4·q²))/(2·q²);   L_b,max = r_ts·√u",
+          "latex": "u = \\frac{0.078X + \\sqrt{(0.078X)^2 + 4q^2}}{2q^2};\\quad L_{b,max} = r_{ts}\\sqrt{u}"
+        },
+        {
+          "text": "L_m = L_p + (M_p − M_p/C_b)·(L_r − L_p)/(M_p − 0.7·F_y·S_x)",
+          "latex": "L_m = L_p + \\frac{(M_p - M_p/C_b)(L_r - L_p)}{M_p - 0.7 F_y S_x}"
+        }
+      ],
+      "assumptions": [
+        "Doubly symmetric I shape with compact flanges and web, bent about the major axis (c = 1).",
+        "C_b is the same for any brace spacing tried; in practice C_b changes with the spacing."
+      ],
+      "limitations": [
+        "Not for channels, noncompact or slender flanges or webs, singly symmetric shapes or minor-axis bending.",
+        "Lateral-torsional buckling only; shear, web local effects and deflection are separate checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter F, section F2 (doubly symmetric compact I-shaped members bent about their major axis)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Yielding (M_p = F_y·Z_x) and lateral-torsional buckling with the limiting lengths L_p and L_r; φ_b = 0.90, Ω_b = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read."
+        },
+        {
+          "title": "Inversion of AISC 360 equations F2-2 to F2-4 for the unbraced length",
+          "license_status": "own_derivation",
+          "note": "F2-2 is linear in L_b and is solved directly; F2-3 with F2-4 becomes a quadratic in (L_b/r_ts)², q²·u² − 0.078·X·u − 1 = 0 with q = F_cr/(C_b·π²·E) and X = J/(S_x·h_o). L_m, the length up to which C_b lifts M_n to M_p, follows from F2-2 with M_n = M_p. Derived for this calculation and checked by putting the result back into G-3001."
+        }
+      ],
+      "related": [
+        "mechanical/G-3001",
+        "mechanical/G-3013"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-3310.yaml"
+      },
+      "name_zh": "美标紧凑工字形梁按所需弯矩反算最大侧向无支撑长度（AISC 360 F2 节）",
+      "keywords": [
+        "AISC 360",
+        "F2",
+        "unbraced length",
+        "brace spacing",
+        "lateral bracing",
+        "Lp Lr",
+        "Lm",
+        "lateral-torsional buckling",
+        "W shape beam",
+        "美标",
+        "侧向支撑间距",
+        "无支撑长度",
+        "侧扭屈曲",
+        "整体稳定",
+        "支撑间距反算"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3310-aisc-max-unbraced-length",
+      "guidance": "Use this to find the longest distance between lateral braces for a compact doubly symmetric I-shaped beam that must carry a given moment by AISC 360 F2, solving the inelastic or elastic lateral-torsional buckling equation for L_b; it also gives L_p, L_r and L_m. Check the chosen spacing with G-3001.",
+      "updated": "2026-12-19T18:37:24+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 376,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/376"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3310-V1"
     },
     {
       "id": "mechanical/G-3401",
@@ -66374,7 +67140,7 @@
           "description": "Nominal strength, after any reduction near the member end.",
           "unit": "kN",
           "symbol": "R_n",
-          "symbol_latex": "R_{n}"
+          "symbol_latex": "R_n"
         },
         {
           "name": "utilization",
@@ -66637,7 +67403,7 @@
           "description": "Nominal strength.",
           "unit": "kN",
           "symbol": "R_n",
-          "symbol_latex": "R_{n}"
+          "symbol_latex": "R_n"
         },
         {
           "name": "utilization",
@@ -66918,7 +67684,7 @@
           "description": "Nominal strength.",
           "unit": "kN",
           "symbol": "R_n",
-          "symbol_latex": "R_{n}"
+          "symbol_latex": "R_n"
         },
         {
           "name": "utilization",
@@ -67180,7 +67946,7 @@
           "description": "Nominal strength, when the limit state applies.",
           "unit": "kN",
           "symbol": "R_n",
-          "symbol_latex": "R_{n}"
+          "symbol_latex": "R_n"
         },
         {
           "name": "utilization",
@@ -67464,7 +68230,7 @@
           "description": "Nominal strength, after any reduction near the member end.",
           "unit": "kN",
           "symbol": "R_n",
-          "symbol_latex": "R_{n}"
+          "symbol_latex": "R_n"
         },
         {
           "name": "utilization",
@@ -72697,7 +73463,7 @@
           "description": "Nominal panel-zone shear strength.",
           "unit": "kN",
           "symbol": "R_n",
-          "symbol_latex": "R_{n}"
+          "symbol_latex": "R_n"
         },
         {
           "name": "utilization",
@@ -74594,7 +75360,7 @@
           "description": "Nominal strength of the pair.",
           "unit": "kN",
           "symbol": "R_n",
-          "symbol_latex": "R_{n}"
+          "symbol_latex": "R_n"
         },
         {
           "name": "stiffener_area",
@@ -77618,7 +78384,7 @@
           "description": "Nominal bearing strength.",
           "unit": "kN",
           "symbol": "R_n",
-          "symbol_latex": "R_{n}"
+          "symbol_latex": "R_n"
         },
         {
           "name": "utilization",
@@ -78340,7 +79106,7 @@
           "description": "R_n.",
           "unit": "kN",
           "symbol": "R_n",
-          "symbol_latex": "R_{n}"
+          "symbol_latex": "R_n"
         },
         {
           "name": "nominal_moment",
@@ -132646,7 +133412,7 @@
           "description": "Reaction at installation temperature.",
           "unit": "kN",
           "symbol": "R_a",
-          "symbol_latex": "R_{a}"
+          "symbol_latex": "R_a"
         },
         {
           "name": "self_spring_factor",
@@ -134950,7 +135716,7 @@
           "description": "Suggested maximum distance between supports.",
           "unit": "m",
           "symbol": "L_max",
-          "symbol_latex": "L_{\\max}"
+          "symbol_latex": "L_{max}"
         },
         {
           "name": "number_of_spans",
@@ -136275,7 +137041,7 @@
           "description": "Longest spacing between intermediate guides.",
           "unit": "m",
           "symbol": "L_max",
-          "symbol_latex": "L_{\\max}"
+          "symbol_latex": "L_{max}"
         },
         {
           "name": "axial_force",
@@ -207840,7 +208606,7 @@
           "description": "R_n per unit length.",
           "unit": "N/mm",
           "symbol": "R_n",
-          "symbol_latex": "R_{n}"
+          "symbol_latex": "R_n"
         },
         {
           "name": "throat_thickness",
@@ -208233,7 +208999,7 @@
           "description": "R_n = 0.60 · F_EXX · E.",
           "unit": "N/mm",
           "symbol": "R_n",
-          "symbol_latex": "R_{n}"
+          "symbol_latex": "R_n"
         }
       ],
       "formulas": [
@@ -210029,7 +210795,7 @@
           "description": "R_n = 0.60 · F_EXX · A · n.",
           "unit": "N",
           "symbol": "R_n",
-          "symbol_latex": "R_{n}"
+          "symbol_latex": "R_n"
         }
       ],
       "formulas": [
@@ -211371,7 +212137,7 @@
           "description": "R_n = 0.60 · F_EXX · E.",
           "unit": "N/mm",
           "symbol": "R_n",
-          "symbol_latex": "R_{n}"
+          "symbol_latex": "R_n"
         }
       ],
       "formulas": [
@@ -212566,7 +213332,7 @@
           "description": "Larger of the two rules.",
           "unit": "N",
           "symbol": "R_n",
-          "symbol_latex": "R_{n}"
+          "symbol_latex": "R_n"
         },
         {
           "name": "available_strength",

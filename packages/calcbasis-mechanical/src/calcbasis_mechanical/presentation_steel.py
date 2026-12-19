@@ -83,6 +83,20 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "R_n": r"R_n",
+    "φR_n": r"\\phi R_n",
+    "R_n/Ω": r"R_n/\\Omega",
+    "Ω_cal": r"\\Omega_{cal}",
+    "Ω": r"\\Omega",
+    "R_u": r"R_u",
+    "R_a": r"R_a",
+    "L/D": r"L/D",
+    "L/r": r"L/r",
+    "(L/r)_max": r"(L/r)_{max}",
+    "r_min": r"r_{min}",
+    "L_max": r"L_{max}",
+    "L_b,max": r"L_{b,max}",
+    "M_n,req": r"M_{n,req}",
     "b/h": r"b/h",
     "λ_x": r"\lambda_x",
     "λ_y": r"\lambda_y",
@@ -5068,6 +5082,50 @@ STEEL = {
         ),
         "formulas_latex": [
             r"\dfrac{M_x}{\varphi_b W_x f} + \dfrac{M_y}{\gamma_y W_y f} \le 1.0",
+        ],
+    },
+    "mechanical/G-1006": {
+        "group": "steel-sections",
+        "slug": "g-1006-aisc-lrfd-asd-conversion",
+        "featured_case": "G-1006-V1",
+        "guidance": (
+            'Use this to turn a nominal strength R_n into the AISC 360 LRFD design strength φR_n and ASD allowable strength R_n/Ω, to get Ω = 1.5/φ from the Commentary calibration, and, with dead and live load effects, to see whether LRFD (1.2D + 1.6L) or ASD (D + L) is more demanding at that load ratio.'
+        ),
+        "formulas_latex": [
+            r"\text{LRFD: } R_u \le \phi R_n\ \text{(B3-1)}; \quad \text{ASD: } R_a \le R_n/\Omega\ \text{(B3-2)}",
+            r"\phi R_n = 1.2D + 1.6L = 6D \quad \text{and} \quad R_n/\Omega = D + L = 4D \quad \text{at } L = 3D",
+            r"\Omega = \dfrac{6D/\phi}{4D} = \dfrac{1.5}{\phi}\ \text{(C-B3-5)}",
+            r"R_u = 1.2D + 1.6L; \quad R_a = D + L",
+            r"\text{ratio} = \dfrac{R_a/(R_n/\Omega)}{R_u/(\phi R_n)} = \dfrac{\Omega\,\phi\,(D + L)}{1.2D + 1.6L}",
+        ],
+    },
+    "mechanical/G-2001": {
+        "group": "steel-columns",
+        "slug": "g-2001-aisc-tension-slenderness",
+        "featured_case": "G-2001-V1",
+        "guidance": (
+            'Use this to compare the slenderness L/r of a tension member with the limit of 300 suggested in the User Note to AISC 360 D1, and to get the smallest radius of gyration or longest length that meets it. The limit is advisory and not for rods or hangers; for a single angle use r_z. For GB 50017 use G-2307.'
+        ),
+        "formulas_latex": [
+            r"L/r \le 300 \quad \text{(suggested, D1 User Note; not for rods or hangers)}",
+            r"r_{min} = L/300; \quad L_{max} = 300\,r",
+        ],
+    },
+    "mechanical/G-3310": {
+        "group": "steel-beams",
+        "slug": "g-3310-aisc-max-unbraced-length",
+        "featured_case": "G-3310-V1",
+        "guidance": (
+            'Use this to find the longest distance between lateral braces for a compact doubly symmetric I-shaped beam that must carry a given moment by AISC 360 F2, solving the inelastic or elastic lateral-torsional buckling equation for L_b; it also gives L_p, L_r and L_m. Check the chosen spacing with G-3001.'
+        ),
+        "formulas_latex": [
+            r"M_{n,req} = M_u/\phi_b\ (\phi_b = 0.90)\ \text{or}\ \Omega_b M_a\ (\Omega_b = 1.67) \le M_p = F_y Z_x",
+            r"L_p = 1.76\, r_y \sqrt{E/F_y};\quad L_r\ \text{from (F2-6)}",
+            r"M_{n,req}/C_b \ge 0.7 F_y S_x:",
+            r"L_{b,max} = L_p + \frac{(M_p - M_{n,req}/C_b)(L_r - L_p)}{M_p - 0.7 F_y S_x} \ge L_p",
+            r"\text{otherwise: } q = \frac{M_{n,req}}{S_x C_b \pi^2 E},\quad X = \frac{J}{S_x h_o}",
+            r"u = \frac{0.078X + \sqrt{(0.078X)^2 + 4q^2}}{2q^2};\quad L_{b,max} = r_{ts}\sqrt{u}",
+            r"L_m = L_p + \frac{(M_p - M_p/C_b)(L_r - L_p)}{M_p - 0.7 F_y S_x}",
         ],
     },
 }

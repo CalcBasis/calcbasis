@@ -1,0 +1,344 @@
+calculation: mechanical/G-3310
+cases:
+- id: G-3310-V1
+  title: Beam with W460×74-like properties, LRFD 450 kN·m, inelastic range
+  kind: hand_calculation
+  source: M_n,req = 450/0.9 = 500; L_p = 1775; F2-2 solved for L_b; checked by bisection on F2.
+  inputs:
+    yield_strength: 345 MPa
+    plastic_modulus: 1655000 mm**3
+    elastic_section_modulus: 1457000 mm**3
+    radius_of_gyration_y: 41.9 mm
+    rts: 50.3 mm
+    torsion_constant: 516000 mm**4
+    flange_centre_distance: 442 mm
+    required_strength: 450 kN*m
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      limiting_length_lr:
+        value: 5163.09
+        unit: mm
+        rel_tol: 1.0e-05
+      full_plastic_length:
+        value: 1775.32
+        unit: mm
+        rel_tol: 1.0e-05
+      required_nominal:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 570.975
+        unit: kN*m
+        rel_tol: 1.0e-05
+      zone:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_unbraced_length:
+        value: 2872.7009230929707
+        unit: mm
+        rel_tol: 1.0e-07
+      limiting_length_lp:
+        value: 1775.3158563151896
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-3310-V2
+  title: Same beam, LRFD 200 kN·m, elastic range
+  kind: hand_calculation
+  source: M_n,req = 222.2 < 0.7·F_y·S_x = 351.9, so the quadratic in (L_b/r_ts)²; checked by bisection on F2-3/F2-4.
+  inputs:
+    yield_strength: 345 MPa
+    plastic_modulus: 1655000 mm**3
+    elastic_section_modulus: 1457000 mm**3
+    radius_of_gyration_y: 41.9 mm
+    rts: 50.3 mm
+    torsion_constant: 516000 mm**4
+    flange_centre_distance: 442 mm
+    required_strength: 200 kN*m
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      limiting_length_lp:
+        value: 1775.32
+        unit: mm
+        rel_tol: 1.0e-05
+      limiting_length_lr:
+        value: 5163.09
+        unit: mm
+        rel_tol: 1.0e-05
+      full_plastic_length:
+        value: 1775.32
+        unit: mm
+        rel_tol: 1.0e-05
+      required_nominal:
+        value: 222.222
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 570.975
+        unit: kN*m
+        rel_tol: 1.0e-05
+      zone:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_unbraced_length:
+        value: 6967.501397500553
+        unit: mm
+        rel_tol: 1.0e-07
+- id: G-3310-V3
+  title: ASD 120 kN·m
+  kind: hand_calculation
+  source: M_n,req = 1.67·120 = 200.4.
+  inputs:
+    yield_strength: 345 MPa
+    plastic_modulus: 1655000 mm**3
+    elastic_section_modulus: 1457000 mm**3
+    radius_of_gyration_y: 41.9 mm
+    rts: 50.3 mm
+    torsion_constant: 516000 mm**4
+    flange_centre_distance: 442 mm
+    required_strength: 120 kN*m
+    design_basis: ASD
+  expect:
+    no_warnings: true
+    results:
+      limiting_length_lp:
+        value: 1775.32
+        unit: mm
+        rel_tol: 1.0e-05
+      limiting_length_lr:
+        value: 5163.09
+        unit: mm
+        rel_tol: 1.0e-05
+      full_plastic_length:
+        value: 1775.32
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 570.975
+        unit: kN*m
+        rel_tol: 1.0e-05
+      zone:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_unbraced_length:
+        value: 7487.143495700326
+        unit: mm
+        rel_tol: 1.0e-07
+      required_nominal:
+        value: 200.4
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-3310-V4
+  title: C_b = 1.3 lengthens the spacing and gives L_m
+  kind: hand_calculation
+  source: M_n,req/C_b = 384.6; L_m = L_p + (M_p − M_p/1.3)(L_r − L_p)/(M_p − 0.7F_yS_x).
+  inputs:
+    yield_strength: 345 MPa
+    plastic_modulus: 1655000 mm**3
+    elastic_section_modulus: 1457000 mm**3
+    radius_of_gyration_y: 41.9 mm
+    rts: 50.3 mm
+    torsion_constant: 516000 mm**4
+    flange_centre_distance: 442 mm
+    required_strength: 450 kN*m
+    design_basis: LRFD
+    cb: 1.3
+  expect:
+    no_warnings: true
+    results:
+      limiting_length_lp:
+        value: 1775.32
+        unit: mm
+        rel_tol: 1.0e-05
+      limiting_length_lr:
+        value: 5163.09
+        unit: mm
+        rel_tol: 1.0e-05
+      full_plastic_length:
+        value: 3812.59
+        unit: mm
+        rel_tol: 1.0e-05
+      required_nominal:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 570.975
+        unit: kN*m
+        rel_tol: 1.0e-05
+      zone:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_unbraced_length:
+        value: 4656.7284519267105
+        unit: mm
+        rel_tol: 1.0e-07
+- id: G-3310-V5
+  title: Proposed spacing too long
+  kind: hand_calculation
+  source: L_b = 3500 mm against L_b,max ≈ 2873 mm.
+  inputs:
+    yield_strength: 345 MPa
+    plastic_modulus: 1655000 mm**3
+    elastic_section_modulus: 1457000 mm**3
+    radius_of_gyration_y: 41.9 mm
+    rts: 50.3 mm
+    torsion_constant: 516000 mm**4
+    flange_centre_distance: 442 mm
+    required_strength: 450 kN*m
+    design_basis: LRFD
+    unbraced_length: 3500 mm
+  expect:
+    warnings:
+    - bracing_too_far
+    results:
+      max_unbraced_length:
+        value: 2872.7
+        unit: mm
+        rel_tol: 1.0e-05
+      limiting_length_lp:
+        value: 1775.32
+        unit: mm
+        rel_tol: 1.0e-05
+      limiting_length_lr:
+        value: 5163.09
+        unit: mm
+        rel_tol: 1.0e-05
+      full_plastic_length:
+        value: 1775.32
+        unit: mm
+        rel_tol: 1.0e-05
+      required_nominal:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 570.975
+        unit: kN*m
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 1.21837
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3310-V6
+  title: Proposed spacing fine
+  kind: hand_calculation
+  source: L_b = 2500 mm < L_b,max.
+  inputs:
+    yield_strength: 345 MPa
+    plastic_modulus: 1655000 mm**3
+    elastic_section_modulus: 1457000 mm**3
+    radius_of_gyration_y: 41.9 mm
+    rts: 50.3 mm
+    torsion_constant: 516000 mm**4
+    flange_centre_distance: 442 mm
+    required_strength: 450 kN*m
+    design_basis: LRFD
+    unbraced_length: 2500 mm
+  expect:
+    no_warnings: true
+    results:
+      max_unbraced_length:
+        value: 2872.7
+        unit: mm
+        rel_tol: 1.0e-05
+      limiting_length_lp:
+        value: 1775.32
+        unit: mm
+        rel_tol: 1.0e-05
+      limiting_length_lr:
+        value: 5163.09
+        unit: mm
+        rel_tol: 1.0e-05
+      full_plastic_length:
+        value: 1775.32
+        unit: mm
+        rel_tol: 1.0e-05
+      required_nominal:
+        value: 500.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 570.975
+        unit: kN*m
+        rel_tol: 1.0e-05
+      zone:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 0.8702611468890078
+        unit: '1'
+        rel_tol: 1.0e-07
+- id: G-3310-B1
+  title: 'Boundary: M_n,req = M_p gives L_p'
+  kind: boundary
+  source: M_p = 345·1655000 = 570.975 kN·m; φM_p = 513.8775.
+  inputs:
+    yield_strength: 345 MPa
+    plastic_modulus: 1655000 mm**3
+    elastic_section_modulus: 1457000 mm**3
+    radius_of_gyration_y: 41.9 mm
+    rts: 50.3 mm
+    torsion_constant: 516000 mm**4
+    flange_centre_distance: 442 mm
+    required_strength: 513.8775 kN*m
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      limiting_length_lp:
+        value: 1775.32
+        unit: mm
+        rel_tol: 1.0e-05
+      limiting_length_lr:
+        value: 5163.09
+        unit: mm
+        rel_tol: 1.0e-05
+      full_plastic_length:
+        value: 1775.32
+        unit: mm
+        rel_tol: 1.0e-05
+      required_nominal:
+        value: 570.975
+        unit: kN*m
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 570.975
+        unit: kN*m
+        rel_tol: 1.0e-05
+      zone:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      max_unbraced_length:
+        value: 1775.3158563151896
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-3310-R1
+  title: 'Reject: moment above φM_p'
+  kind: reject
+  source: M_n,req = 520/0.9 = 577.8 > M_p = 571.0.
+  inputs:
+    yield_strength: 345 MPa
+    plastic_modulus: 1655000 mm**3
+    elastic_section_modulus: 1457000 mm**3
+    radius_of_gyration_y: 41.9 mm
+    rts: 50.3 mm
+    torsion_constant: 516000 mm**4
+    flange_centre_distance: 442 mm
+    required_strength: 520 kN*m
+    design_basis: LRFD
+  expect_error: out_of_scope
