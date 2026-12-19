@@ -509,6 +509,8 @@ def test_published_slugs_never_change():
         "mechanical/G-4108": "g-4108-en-equivalent-moment-factor",
         "mechanical/G-4203": "g-4203-gb-out-of-plane",
         "mechanical/G-4204": "g-4204-gb-equivalent-moment-factors",
+        "mechanical/G-2105": "g-2105-aisc-slender-element-column",
+        "mechanical/G-5010": "g-5010-aisc-slender-effective-width",
         "mechanical/G-3008": "g-3008-tee-double-angle-flexure",
         "mechanical/G-4004": "g-4004-aisc-flange-hole-rupture",
         "mechanical/G-3003": "g-3003-aisc-noncompact-web-flexure",

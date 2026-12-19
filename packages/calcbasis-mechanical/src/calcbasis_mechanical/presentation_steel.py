@@ -77,6 +77,9 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "A_e/A_g": r"A_e/A_g",
+    "b_e/b": r"b_e/b",
+    "ΔA": r"\Delta A",
     "d/t_w": r"d/t_w",
     "h_c/t_w": r"h_c/t_w",
     "λ_f": r"\lambda_f",
@@ -3897,6 +3900,43 @@ STEEL = {
             r"\text{otherwise: } M_n = M_p = F_y Z_x",
             r"Y_t = 1.0 \ (F_y/F_u \le 0.8), \quad 1.1 \ \text{otherwise}",
             r"M_{cx} = 0.90\, M_n \ \text{(LRFD)}, \quad \frac{M_n}{1.67} \ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-2105": {
+        "group": "steel-columns",
+        "slug": "g-2105-aisc-slender-element-column",
+        "featured_case": "G-2105-V1",
+        "guidance": (
+            "Use this for the axial compressive strength of a column with thin plates, such as a thin-walled box, a built-up section with a slender web, or a thin round tube. The member buckling stress is found first with the full section; each slender plate is then cut to its effective width at that stress, and the strength is the buckling stress times the effective area. List only the plates that might be slender."
+        ),
+        "formulas_latex": [
+            r"P_n = F_{cr} A_e",
+            r"F_e = \frac{\pi^2 E}{(L_c/r)^2}",
+            r"\frac{F_y}{F_e} \le 2.25: \ F_{cr} = 0.658^{F_y/F_e} F_y",
+            r"\frac{F_y}{F_e} > 2.25: \ F_{cr} = 0.877 F_e",
+            r"\lambda > \lambda_r \sqrt{\frac{F_y}{F_{cr}}}: \ b_e = b \left(1 - c_1 \sqrt{\frac{F_{el}}{F_{cr}}}\right) \sqrt{\frac{F_{el}}{F_{cr}}}",
+            r"F_{el} = \left(c_2 \frac{\lambda_r}{\lambda}\right)^2 F_y, \quad c_2 = \frac{1 - \sqrt{1 - 4 c_1}}{2 c_1}",
+            r"A_e = A_g - \sum (b - b_e)\, t",
+            r"\text{round HSS, } \frac{D}{t} \le 0.11 \frac{E}{F_y}: \ A_e = A_g",
+            r"0.11 \frac{E}{F_y} < \frac{D}{t} < 0.45 \frac{E}{F_y}:",
+            r"A_e = \left(\frac{0.038 E}{F_y (D/t)} + \frac{2}{3}\right) A_g \le A_g",
+            r"P_c = 0.90\, P_n \ \text{(LRFD)}, \quad \frac{P_n}{1.67} \ \text{(ASD)}",
+        ],
+    },
+    "mechanical/G-5010": {
+        "group": "steel-plates",
+        "slug": "g-5010-aisc-slender-effective-width",
+        "featured_case": "G-5010-V1",
+        "guidance": (
+            "Use this to find how much of one thin plate of a column counts when the column is loaded to its buckling stress. A plate is only reduced if it is slender at the stress the member actually reaches, so a column that buckles at a low stress may keep its full width. The area lost is what you subtract from the gross area."
+        ),
+        "formulas_latex": [
+            r"\lambda \le \lambda_r \sqrt{\frac{F_y}{F_{cr}}}: \ b_e = b",
+            r"\lambda > \lambda_r \sqrt{\frac{F_y}{F_{cr}}}: \ b_e = b \left(1 - c_1 \sqrt{\frac{F_{el}}{F_{cr}}}\right) \sqrt{\frac{F_{el}}{F_{cr}}}",
+            r"F_{el} = \left(c_2 \frac{\lambda_r}{\lambda}\right)^2 F_y",
+            r"c_2 = \frac{1 - \sqrt{1 - 4 c_1}}{2 c_1}",
+            r"c_1 = 0.18 \ \text{(stiffened)}, \ 0.20 \ \text{(rectangular HSS walls)}, \ 0.22 \ \text{(other)}",
+            r"A_e = A_g - \sum (b - b_e)\, t, \quad P_n = F_{cr} A_e",
         ],
     },
 }

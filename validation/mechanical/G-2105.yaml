@@ -1,0 +1,466 @@
+calculation: mechanical/G-2105
+cases:
+- id: G-2105-V1
+  title: Square HSS with four slender walls b = 282, t = 6, A_g = 6840 mm², L_c/r = 50, LRFD
+  kind: hand_calculation
+  source: 'F_e = π²E/50² = 789.4 MPa; F_y/F_e = 0.437: F_cr = 0.658^0.437·345 = 287.3 MPa. Each wall: b_e ≈ 239.7
+    mm (as G-5010 V1, with this F_cr); A_e = 6840 − 4·(282 − b_e)·6. P_n = F_cr·A_e, P_c = 0.90·P_n.'
+  inputs:
+    section: plates
+    gross_area: 6840 mm**2
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    elements:
+    - width: 282 mm
+      thickness: 6 mm
+      limit_coefficient: 1.4
+      c1: 0.2
+      count: 4
+    slenderness: 50
+  expect:
+    warnings:
+    - local_buckling_reduction
+    results:
+      nominal_strength:
+        value: 1673.76
+        unit: kN
+        rel_tol: 1.0e-05
+      area_ratio:
+        value: 0.851656
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 789.363
+        unit: MPa
+        rel_tol: 1.0e-05
+      area_reduction:
+        value: 1014.67
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slender_elements:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 287.3245020869469
+        unit: MPa
+        rel_tol: 1.0e-09
+      effective_area:
+        value: 5825.329181130727
+        unit: mm**2
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 1506.3838258148535
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2105-V2
+  title: Same HSS with F_cr = 200 MPa given from E4, ASD, 600 kN
+  kind: hand_calculation
+  source: 'λ_r·√(345/200) = 44.3 < 47: still reduced, but less. P_c = F_cr·A_e/1.67.'
+  inputs:
+    section: plates
+    gross_area: 6840 mm**2
+    yield_strength: 345 MPa
+    design_basis: ASD
+    elements:
+    - width: 282 mm
+      thickness: 6 mm
+      limit_coefficient: 1.4
+      c1: 0.2
+      count: 4
+    critical_stress: 200 MPa
+    required_strength: 600 kN
+  expect:
+    warnings:
+    - local_buckling_reduction
+    results:
+      available_strength:
+        value: 788.976
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1317.59
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.76048
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_ratio:
+        value: 0.96315
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      area_reduction:
+        value: 252.053
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slender_elements:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 6587.947066304978
+        unit: mm**2
+        rel_tol: 1.0e-09
+- id: G-2105-V3
+  title: 'Built-up I column: web 600 × 6 (h/t_w = 100), flanges 4 × 120 × 12 not slender, A_g = 10,080 mm², L_c/r
+    = 80'
+  kind: hand_calculation
+  source: 'Web λ_r = 1.49·24.07 = 35.87, c_1 = 0.18. Flange outstands b/t = 10 < 0.56·24.07·√(F_y/F_cr): full. A_e
+    = 10,080 − (600 − b_e)·6.'
+  inputs:
+    section: plates
+    gross_area: 10080 mm**2
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    elements:
+    - width: 600 mm
+      thickness: 6 mm
+      limit_coefficient: 1.49
+      c1: 0.18
+      count: 1
+    - width: 120 mm
+      thickness: 12 mm
+      limit_coefficient: 0.56
+      c1: 0.22
+      count: 4
+    slenderness: 80
+  expect:
+    warnings:
+    - local_buckling_reduction
+    results:
+      available_strength:
+        value: 1630.32
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1811.46
+        unit: kN
+        rel_tol: 1.0e-05
+      area_ratio:
+        value: 0.832018
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 215.991
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 308.345
+        unit: MPa
+        rel_tol: 1.0e-05
+      area_reduction:
+        value: 1693.25
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slender_elements:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      effective_area:
+        value: 8386.745034876509
+        unit: mm**2
+        rel_tol: 1.0e-09
+- id: G-2105-V4
+  title: Round HSS 500 × 6 (D/t = 83.3), L_c/r = 60
+  kind: hand_calculation
+  source: '0.11E/F_y = 63.8 < 83.3 < 0.45E/F_y = 260.8: A_e = (0.038E/(F_y·D/t) + 2/3)·A_g with A_g = π·494·6 =
+    9312 mm².'
+  inputs:
+    section: round_hss
+    gross_area: 9311.680625240147 mm**2
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    diameter: 500 mm
+    wall_thickness: 6 mm
+    slenderness: 60
+  expect:
+    warnings:
+    - local_buckling_reduction
+    results:
+      available_strength:
+        value: 2068.29
+        unit: kN
+        rel_tol: 1.0e-05
+      area_ratio:
+        value: 0.930946
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 265.104
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 548.169
+        unit: MPa
+        rel_tol: 1.0e-05
+      slender_elements:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 83.3333
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 8668.66912582926
+        unit: mm**2
+        rel_tol: 1.0e-09
+      nominal_strength:
+        value: 2298.0986057414852
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2105-V5
+  title: 'Round HSS 240 × 6 (D/t = 40): not slender'
+  kind: hand_calculation
+  source: 'D/t = 40 ≤ 63.8: A_e = A_g.'
+  inputs:
+    section: round_hss
+    gross_area: 4410.79608564007 mm**2
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    diameter: 240 mm
+    wall_thickness: 6 mm
+    slenderness: 60
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 1052.39
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1169.32
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 4410.8
+        unit: mm**2
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 265.104
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 548.169
+        unit: MPa
+        rel_tol: 1.0e-05
+      slender_elements:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      width_to_thickness:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_ratio:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2105-B1
+  title: F_y/F_e exactly 2.25
+  kind: boundary
+  source: 'L_c/r = π·√(2.25E/F_y) = 113.4 gives F_y/F_e = 2.25: the inelastic equation still applies, F_cr = 0.658^2.25·F_y.'
+  inputs:
+    section: plates
+    gross_area: 6840 mm**2
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    elements:
+    - width: 100 mm
+      thickness: 10 mm
+      limit_coefficient: 1.4
+      c1: 0.2
+      count: 4
+    slenderness: 113.44623125940474
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 828.182
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 920.203
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 6840.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      area_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 153.333
+        unit: MPa
+        rel_tol: 1.0e-05
+      area_reduction:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      slender_elements:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      critical_stress:
+        value: 134.53254429659393
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-2105-B2
+  title: L_c/r = 220, above the preferred limit
+  kind: boundary
+  source: F_e = π²E/220² = 40.8 MPa; F_cr = 0.877·F_e; the calculation warns that L_c/r is above 200.
+  inputs:
+    section: plates
+    gross_area: 6840 mm**2
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    elements:
+    - width: 100 mm
+      thickness: 10 mm
+      limit_coefficient: 1.4
+      c1: 0.2
+      count: 4
+    slenderness: 220
+  expect:
+    warnings:
+    - slenderness_above_200
+    results:
+      available_strength:
+        value: 220.125
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 244.583
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 6840.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      area_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 40.7729
+        unit: MPa
+        rel_tol: 1.0e-05
+      area_reduction:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      slender_elements:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      critical_stress:
+        value: 35.7578134769885
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-2105-B3
+  title: Round HSS just past D/t = 0.11E/F_y, where E7-7 gives slightly more than A_g
+  kind: boundary
+  source: 'D/t = 0.112E/F_y = 64.9: E7-7 gives 0.038/0.112 + 2/3 = 1.006·A_g, kept at A_g.'
+  inputs:
+    section: round_hss
+    gross_area: 7228.123331997214 mm**2
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    diameter: 389.46385252173917 mm
+    wall_thickness: 6 mm
+    slenderness: 60
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 1724.58
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1916.2
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 7228.12
+        unit: mm**2
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 265.104
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 548.169
+        unit: MPa
+        rel_tol: 1.0e-05
+      slender_elements:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      width_to_thickness:
+        value: 64.9106
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_ratio:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2105-R1
+  title: Round HSS with D/t above 0.45E/F_y
+  kind: reject
+  inputs:
+    section: round_hss
+    gross_area: 5000 mm**2
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    diameter: 1000 mm
+    wall_thickness: 3 mm
+    slenderness: 60
+  expect_error: out_of_scope
+- id: G-2105-R2
+  title: c_1 not a table E7.1 value
+  kind: reject
+  inputs:
+    section: plates
+    gross_area: 6840 mm**2
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    elements:
+    - width: 282 mm
+      thickness: 6 mm
+      limit_coefficient: 1.4
+      c1: 0.25
+      count: 4
+    slenderness: 50
+  expect_error: invalid_value
+- id: G-2105-R3
+  title: Neither L_c/r nor F_cr
+  kind: reject
+  inputs:
+    section: plates
+    gross_area: 6840 mm**2
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    elements:
+    - width: 282 mm
+      thickness: 6 mm
+      limit_coefficient: 1.4
+      c1: 0.2
+      count: 4
+  expect_error: missing_input
+- id: G-2105-R4
+  title: Plates without element rows
+  kind: reject
+  inputs:
+    section: plates
+    gross_area: 6840 mm**2
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    slenderness: 50
+  expect_error: out_of_scope

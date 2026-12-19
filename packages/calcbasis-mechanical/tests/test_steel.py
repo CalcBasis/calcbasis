@@ -2912,3 +2912,31 @@ def test_aisc_f9_tees_double_angles_and_h4_flange_rupture():
     asd = _run("G-4004", required_axial="100 kN", required_moment="100 kN*m", **{**h4, "design_basis": "ASD"})
     assert asd["axial_capacity"] / lrfd["axial_capacity"] == pytest.approx(1 / (0.75 * 2.0))
     assert asd["flexural_capacity"] / lrfd["flexural_capacity"] == pytest.approx(1 / (0.90 * 1.67))
+
+
+def test_aisc_e7_effective_width_and_slender_columns():
+    from calcbasis_mechanical.steel.g2105_aisc_slender_element_column import round_hss_area
+    from calcbasis_mechanical.steel.g5010_aisc_slender_effective_width import c2_factor, effective_width
+
+    # c_2 of E7-4 reproduces the rounded values printed in table E7.1
+    for c1, printed in ((0.18, 1.31), (0.20, 1.38), (0.22, 1.49)):
+        assert round(c2_factor(c1), 2) == printed
+    e, fy = 199947.96, 345.0
+    lam_r = 1.40 * (e / fy) ** 0.5
+    # b_e is continuous at λ = λ_r·√(F_y/F_cr): with F_cr = F_y, F_el/F_cr = c_2² there
+    edge = lam_r
+    full, _, _ = effective_width(edge * 6.0, edge, lam_r, fy, fy, 0.20)
+    just_above, _, _ = effective_width(edge * 6.0 * 1.000001, edge * 1.000001, lam_r, fy, fy, 0.20)
+    c2 = c2_factor(0.20)
+    assert full == pytest.approx(edge * 6.0)
+    assert just_above / (edge * 6.0) == pytest.approx((1 - 0.20 * c2) * c2, rel=1e-4)
+    assert (1 - 0.20 * c2) * c2 == pytest.approx(1.0, abs=1e-9)
+    # round HSS: E7-7 would give 0.038/0.11 + 2/3 = 1.012·A_g just past 0.11E/F_y; A_e is kept at A_g
+    lim = 0.11 * e / fy
+    assert round_hss_area(1000.0, lim, e, fy) == 1000.0
+    assert round_hss_area(1000.0, lim * 1.0001, e, fy) == 1000.0
+    assert round_hss_area(1000.0, 0.2 * e / fy, e, fy) == pytest.approx(1000.0 * (0.038 / 0.2 + 2 / 3))
+    # a lower member stress leaves more of a slender plate effective
+    low, _, _ = effective_width(282.0, 47.0, lam_r, fy, 150.0, 0.20)
+    high, _, _ = effective_width(282.0, 47.0, lam_r, fy, 300.0, 0.20)
+    assert low > high

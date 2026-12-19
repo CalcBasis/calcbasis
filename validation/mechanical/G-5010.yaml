@@ -1,0 +1,285 @@
+calculation: mechanical/G-5010
+cases:
+- id: G-5010-V1
+  title: 'Wall of a square HSS: b = 282 mm, t = 6 mm, F_y = 345 MPa, F_cr = 286.4 MPa'
+  kind: hand_calculation
+  source: 'λ = 47.0; λ_r = 1.40·24.07 = 33.70; λ_r·√(F_y/F_cr) = 37.0 < 47: reduced. c_1 = 0.20, c_2 = (1 − √0.2)/0.4
+    = 1.382. F_el = (1.382·33.70/47)²·345 = 338.8 MPa; √(F_el/F_cr) = 1.0877; b_e/b = (1 − 0.2·1.0877)·1.0877 =
+    0.851.'
+  inputs:
+    element: hss_wall
+    width: 282 mm
+    thickness: 6 mm
+    yield_strength: 345 MPa
+    critical_stress: 286.4 MPa
+  expect:
+    warnings:
+    - width_reduced
+    results:
+      width_ratio:
+        value: 0.851068
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_reduction:
+        value: 251.993
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 47.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 33.7037
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction_limit:
+        value: 36.9913
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_local_stress:
+        value: 338.822
+        unit: MPa
+        rel_tol: 1.0e-05
+      c1:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      c2:
+        value: 1.3819660112501053
+        unit: '1'
+        rel_tol: 1.0e-09
+      effective_width:
+        value: 240.00121819781697
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-5010-V2
+  title: Rolled flange b/t = 15 in a member with F_cr = 200 MPa
+  kind: hand_calculation
+  source: 'λ_r = 0.56·24.07 = 13.48 but λ_r·√(345/200) = 17.71 > 15: the low member stress means the full width
+    is effective.'
+  inputs:
+    element: rolled_flange
+    width: 150 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    critical_stress: 200 MPa
+  expect:
+    no_warnings: true
+    results:
+      width_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_reduction:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      slenderness:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 13.4815
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_local_stress:
+        value: 614.916
+        unit: MPa
+        rel_tol: 1.0e-05
+      c1:
+        value: 0.22
+        unit: '1'
+        rel_tol: 1.0e-05
+      c2:
+        value: 1.48543
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 150
+        unit: mm
+        rel_tol: 1.0e-12
+      reduction_limit:
+        value: 17.706450838042052
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5010-V3
+  title: Web h/t_w = 60 of a stocky member, F_cr = F_y
+  kind: hand_calculation
+  source: λ_r = 1.49·24.07 = 35.87; c_1 = 0.18, c_2 = 1.308. F_el = (1.308·35.87/60)²·345; b_e from E7-3.
+  inputs:
+    element: i_web
+    width: 600 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    critical_stress: 345 MPa
+  expect:
+    warnings:
+    - width_reduced
+    results:
+      width_ratio:
+        value: 0.67187
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_reduction:
+        value: 1968.78
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 35.8703
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction_limit:
+        value: 35.8703
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_local_stress:
+        value: 210.934
+        unit: MPa
+        rel_tol: 1.0e-05
+      c2:
+        value: 1.30792
+        unit: '1'
+        rel_tol: 1.0e-05
+      c1:
+        value: 0.18
+        unit: '1'
+        rel_tol: 1.0e-12
+      effective_width:
+        value: 403.12206102551335
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-5010-V4
+  title: Built-up flange b/t = 14 with h/t_w = 100, F_cr = 250 MPa
+  kind: hand_calculation
+  source: 'k_c = 4/√100 = 0.40; λ_r = 0.64·√(0.40·E/F_y) = 9.75; λ_r·√(345/250) = 11.45 < 14: reduced with c_1 =
+    0.22.'
+  inputs:
+    element: built_up_flange
+    width: 140 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    critical_stress: 250 MPa
+    web_slenderness: 100
+  expect:
+    warnings:
+    - width_reduced
+    results:
+      width_ratio:
+        value: 0.890031
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_reduction:
+        value: 153.957
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction_limit:
+        value: 11.4472
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_local_stress:
+        value: 368.796
+        unit: MPa
+        rel_tol: 1.0e-05
+      c1:
+        value: 0.22
+        unit: '1'
+        rel_tol: 1.0e-05
+      c2:
+        value: 1.48543
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 9.74448543661223
+        unit: '1'
+        rel_tol: 1.0e-09
+      effective_width:
+        value: 124.6043353840402
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-5010-B1
+  title: λ exactly λ_r with F_cr = F_y
+  kind: boundary
+  source: At λ = λ_r·√(F_y/F_cr) the full width is effective.
+  inputs:
+    element: angle_leg
+    width: 86.666536 mm
+    thickness: 8 mm
+    yield_strength: 345 MPa
+    critical_stress: 345 MPa
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 86.6665
+        unit: mm
+        rel_tol: 1.0e-05
+      area_reduction:
+        value: 0.0
+        unit: mm**2
+        abs_tol: 1.0e-09
+      slenderness:
+        value: 10.8333
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit:
+        value: 10.8333
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction_limit:
+        value: 10.8333
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_local_stress:
+        value: 761.245
+        unit: MPa
+        rel_tol: 1.0e-05
+      c1:
+        value: 0.22
+        unit: '1'
+        rel_tol: 1.0e-05
+      c2:
+        value: 1.48543
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5010-R1
+  title: F_cr above F_y
+  kind: reject
+  inputs:
+    element: hss_wall
+    width: 282 mm
+    thickness: 6 mm
+    yield_strength: 345 MPa
+    critical_stress: 400 MPa
+  expect_error: invalid_value
+- id: G-5010-R2
+  title: Built-up flange without h/t_w
+  kind: reject
+  inputs:
+    element: built_up_flange
+    width: 140 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    critical_stress: 250 MPa
+  expect_error: missing_input
+- id: G-5010-R3
+  title: Round HSS is not an element here
+  kind: reject
+  inputs:
+    element: round_hss
+    width: 282 mm
+    thickness: 6 mm
+    yield_strength: 345 MPa
+    critical_stress: 250 MPa
+  expect_error: invalid_value
