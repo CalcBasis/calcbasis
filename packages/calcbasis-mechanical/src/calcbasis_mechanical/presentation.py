@@ -2334,6 +2334,13 @@ PIPING = {
             "Use this when the critical wind speed of a tall vertical vessel, column or stack falls within the wind speeds of the site and you need the size of the vibration: it gives the largest cross-wind displacement at the tip to Eurocode 1 annex E (approach 1), the Scruton number and the inertia force per unit length for the cross-wind bending moment. Get the natural frequency from the period calculation first. It is part of the hosted service."
         ),
     },
+    "mechanical/V-6405": {
+        "group": "vessel-supports",
+        "slug": "v-6405-housner-liquid-sloshing",
+        "guidance": (
+            "Use this for the earthquake response of the liquid in an upright tank or vessel standing on the ground: it splits the liquid into the part that moves with the tank and the part that sloshes, and gives the sloshing period, the two horizontal forces, the overturning moments on the wall and on the foundation, and the wave height for the freeboard, by Housner's model. Run it once for the period, read the spectral velocity from your design spectrum, then run it again. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",
