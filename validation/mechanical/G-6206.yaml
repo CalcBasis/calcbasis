@@ -1,0 +1,456 @@
+calculation: mechanical/G-6206
+cases:
+- id: G-6206-V1
+  title: Q235 gusset 10 mm with a vertical, N = 400 kN at 45°, c = 180 mm
+  kind: hand_calculation
+  source: 'Σb = 90 + 160 + 100 = 350 mm. λ = 2.77 x (150, 180, 130)/10 = 41.55, 49.86, 36.01; class b φ = 0.8925,
+    0.8570, 0.9141. BA: 90/350 x 400,000 x sin45°/(120 x 10 x 0.8925 x 215) = 0.316. AC: 160/350 x 400,000/(160
+    x 10 x 0.8570 x 215) = 0.620. CD: 100/350 x 400,000 x cos45°/(140 x 10 x 0.9141 x 215) = 0.294. Capacity 400/0.620
+    = 644.9 kN.'
+  inputs:
+    gusset_type: with_vertical
+    force: 400 kN
+    thickness: 10 mm
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    clear_distance: 180 mm
+    diagonal_angle: 45 deg
+    fold_length_1: 120 mm
+    projection_1: 90 mm
+    strip_length_1: 150 mm
+    fold_length_2: 160 mm
+    projection_2: 160 mm
+    fold_length_3: 140 mm
+    projection_3: 100 mm
+    strip_length_3: 130 mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      simple_limit:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_limit:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_slenderness_3:
+        value: 36.01
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_slenderness_1:
+        value: 41.55
+        unit: '1'
+        rel_tol: 1.0e-09
+      zone_slenderness_2:
+        value: 49.86
+        unit: '1'
+        rel_tol: 1.0e-09
+      stability_factor_1:
+        value: 0.892486
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_2:
+        value: 0.85696
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_3:
+        value: 0.914056
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_utilisation_1:
+        value: 0.315863
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_utilisation_2:
+        value: 0.620288
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_utilisation_3:
+        value: 0.293723
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 644.862
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.620288
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6206-V2
+  title: The same gusset 8 mm thick
+  kind: hand_calculation
+  source: c/t = 22.5, above 22. λ_2 = 62.33, φ_2 = 0.7948; zone AC 0.836; capacity 478.5 kN.
+  inputs:
+    gusset_type: with_vertical
+    force: 400 kN
+    thickness: 8 mm
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    clear_distance: 180 mm
+    diagonal_angle: 45 deg
+    fold_length_1: 120 mm
+    projection_1: 90 mm
+    strip_length_1: 150 mm
+    fold_length_2: 160 mm
+    projection_2: 160 mm
+    fold_length_3: 140 mm
+    projection_3: 100 mm
+    strip_length_3: 130 mm
+  expect:
+    warnings:
+    - slenderness_limit_exceeded
+    results:
+      utilisation:
+        value: 0.835971
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_utilisation_1:
+        value: 0.415841
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_utilisation_3:
+        value: 0.382148
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 22.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      simple_limit:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_limit:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_slenderness_1:
+        value: 51.9375
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_slenderness_2:
+        value: 62.325
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_slenderness_3:
+        value: 45.0125
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_1:
+        value: 0.847387
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_3:
+        value: 0.87819
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_2:
+        value: 0.794827
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_utilisation_2:
+        value: 0.835971
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 478.486
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-6206-V3
+  title: Q355 gusset 12 mm, N = 500 kN at 50°, c = 200 mm
+  kind: hand_calculation
+  source: Σb = 380 mm. λ = 36.93, 46.17, 32.32; with f_y = 355 MPa φ = 0.8766, 0.8241, 0.8998. Zones 0.242, 0.436,
+    0.188. Capacity 500/0.436 = 1146 kN.
+  inputs:
+    gusset_type: with_vertical
+    force: 500 kN
+    thickness: 12 mm
+    design_strength: 305 MPa
+    yield_strength: 355 MPa
+    clear_distance: 200 mm
+    diagonal_angle: 50 deg
+    fold_length_1: 130 mm
+    projection_1: 100 mm
+    strip_length_1: 160 mm
+    fold_length_2: 170 mm
+    projection_2: 170 mm
+    fold_length_3: 150 mm
+    projection_3: 110 mm
+    strip_length_3: 140 mm
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.436254
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 16.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      simple_limit:
+        value: 12.2042
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_limit:
+        value: 17.8996
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_slenderness_1:
+        value: 36.9333
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_slenderness_2:
+        value: 46.1667
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_slenderness_3:
+        value: 32.3167
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_1:
+        value: 0.876572
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_2:
+        value: 0.824074
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_3:
+        value: 0.899779
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_utilisation_1:
+        value: 0.241673
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_utilisation_2:
+        value: 0.436254
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_utilisation_3:
+        value: 0.188338
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 1146.122
+        unit: kN
+        rel_tol: 1.0e-05
+- id: G-6206-V4
+  title: Gusset without a vertical, c/t = 9, b_e = 260 mm
+  kind: hand_calculation
+  source: 'c/t ≤ 10: capacity 0.8 x 260 x 10 x 215 = 447.2 kN; 400/447.2 = 0.894.'
+  inputs:
+    gusset_type: without_vertical
+    force: 400 kN
+    thickness: 10 mm
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    clear_distance: 90 mm
+    effective_width: 260 mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      simple_limit:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_limit:
+        value: 17.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 447.2
+        unit: kN
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 0.894454
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6206-V5
+  title: Gusset of V1 under 700 kN
+  kind: hand_calculation
+  source: '700/644.9 = 1.086: fails.'
+  inputs:
+    gusset_type: with_vertical
+    force: 700 kN
+    thickness: 10 mm
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    clear_distance: 180 mm
+    diagonal_angle: 45 deg
+    fold_length_1: 120 mm
+    projection_1: 90 mm
+    strip_length_1: 150 mm
+    fold_length_2: 160 mm
+    projection_2: 160 mm
+    fold_length_3: 140 mm
+    projection_3: 100 mm
+    strip_length_3: 130 mm
+  expect:
+    warnings:
+    - check_fails
+    results:
+      capacity:
+        value: 644.862
+        unit: kN
+        rel_tol: 1.0e-05
+      zone_utilisation_1:
+        value: 0.55276
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_utilisation_2:
+        value: 1.0855
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_utilisation_3:
+        value: 0.514015
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 18.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      simple_limit:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_limit:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_slenderness_1:
+        value: 41.55
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_slenderness_2:
+        value: 49.86
+        unit: '1'
+        rel_tol: 1.0e-05
+      zone_slenderness_3:
+        value: 36.01
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_1:
+        value: 0.892486
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_2:
+        value: 0.85696
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_3:
+        value: 0.914056
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.085504
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6206-V6
+  title: Gusset with a vertical and c/t = 12, no zone data
+  kind: hand_calculation
+  source: '12 ≤ 15: no stability check is asked for.'
+  inputs:
+    gusset_type: with_vertical
+    force: 400 kN
+    thickness: 10 mm
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    clear_distance: 120 mm
+  expect:
+    warnings:
+    - stability_check_not_needed
+    results:
+      upper_limit:
+        value: 22.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 12
+        unit: '1'
+        rel_tol: 1.0e-12
+      simple_limit:
+        value: 15
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6206-B1
+  title: Gusset without a vertical at c/t = 10
+  kind: boundary
+  source: 'At the limit the simple capacity still applies: 0.8 x 200 x 10 x 215 = 344 kN.'
+  inputs:
+    gusset_type: without_vertical
+    force: 400 kN
+    thickness: 10 mm
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    clear_distance: 100 mm
+    effective_width: 200 mm
+  expect:
+    warnings:
+    - check_fails
+    results:
+      utilisation:
+        value: 1.16279
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      simple_limit:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      upper_limit:
+        value: 17.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 344
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6206-R1
+  title: Zone data incomplete
+  kind: reject
+  inputs:
+    gusset_type: with_vertical
+    force: 400 kN
+    thickness: 10 mm
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    clear_distance: 180 mm
+    fold_length_1: 120 mm
+  expect_error: invalid_value
+- id: G-6206-R2
+  title: Stocky gusset without a vertical and no effective width
+  kind: reject
+  inputs:
+    gusset_type: without_vertical
+    force: 400 kN
+    thickness: 10 mm
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    clear_distance: 90 mm
+  expect_error: invalid_value
+- id: G-6206-R3
+  title: c/t above the simple limit and no zone data
+  kind: reject
+  inputs:
+    gusset_type: with_vertical
+    force: 400 kN
+    thickness: 10 mm
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    clear_distance: 180 mm
+  expect_error: invalid_value

@@ -174,7 +174,7 @@
     }
   },
   "counts": {
-    "available": 720,
+    "available": 723,
     "hosted": 82,
     "planned": 0
   },
@@ -61108,6 +61108,263 @@
       "featured_case": "G-6005-V1"
     },
     {
+      "id": "mechanical/G-6204",
+      "name": "Truss gusset plate slenderness and free edge limits (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Limits on a truss gusset plate under a compression diagonal per GB 50017 clauses 12.2.3 and 12.2.4: c/t against the value below which no Annex G stability check is needed and against its largest value, the free edge length against 60·ε_k·t, the least thickness, and the angle rules.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gusset_type",
+          "description": "Gusset with a vertical web member attached, or without one.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "with_vertical",
+            "without_vertical"
+          ]
+        },
+        {
+          "name": "clear_distance",
+          "description": "Clear distance along the diagonal from the middle of the end of its connected leg to the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "thickness",
+          "description": "Gusset plate thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the gusset steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "free_edge_length",
+          "description": "Length of the free edge of the gusset.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{f}"
+        },
+        {
+          "name": "edge_angle",
+          "description": "Angle between the plate edge and the axis of the web member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "diagonal_angle",
+          "description": "Angle between the diagonal and the chord.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "slenderness",
+          "description": "c/t.",
+          "unit": "1",
+          "symbol": "c/t",
+          "symbol_latex": "c/t"
+        },
+        {
+          "name": "simple_limit",
+          "description": "c/t up to which Annex G is not needed.",
+          "unit": "1",
+          "symbol": "k_1·ε_k",
+          "symbol_latex": "k_1 \\varepsilon_k"
+        },
+        {
+          "name": "upper_limit",
+          "description": "Largest c/t allowed.",
+          "unit": "1",
+          "symbol": "k_2·ε_k",
+          "symbol_latex": "k_2 \\varepsilon_k"
+        },
+        {
+          "name": "minimum_thickness",
+          "description": "Least thickness for the c/t and free edge limits.",
+          "unit": "mm",
+          "symbol": "t_min",
+          "symbol_latex": "t_{min}"
+        },
+        {
+          "name": "simple_thickness",
+          "description": "Thickness at which Annex G is no longer needed.",
+          "unit": "mm",
+          "symbol": "t_1",
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "free_edge_slenderness",
+          "description": "l_f/t.",
+          "unit": "1",
+          "symbol": "l_f/t",
+          "symbol_latex": "l_f/t"
+        },
+        {
+          "name": "free_edge_limit",
+          "description": "60·ε_k.",
+          "unit": "1",
+          "symbol": "60·ε_k",
+          "symbol_latex": "60\\, \\varepsilon_k"
+        },
+        {
+          "name": "largest_free_edge",
+          "description": "Longest free edge for the thickness entered.",
+          "unit": "mm",
+          "symbol": "l_f,max",
+          "symbol_latex": "l_{f,max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "epsilon",
+          "description": "ε_k = √(235/f_y).",
+          "unit": "1",
+          "symbol": "ε_k",
+          "symbol_latex": "ε_{k}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ε_k = √(235/f_y)",
+          "latex": "\\varepsilon_k = \\sqrt{\\frac{235}{f_y}}"
+        },
+        {
+          "text": "with a vertical: c/t ≤ 15·ε_k no stability check; c/t ≤ 22·ε_k always",
+          "latex": "\\text{with a vertical:} \\quad \\frac{c}{t} \\le 15\\, \\varepsilon_k \\;\\text{(no check)}, \\quad \\frac{c}{t} \\le 22\\, \\varepsilon_k"
+        },
+        {
+          "text": "without a vertical: c/t ≤ 10·ε_k simple capacity; c/t ≤ 17.5·ε_k always",
+          "latex": "\\text{without a vertical:} \\quad \\frac{c}{t} \\le 10\\, \\varepsilon_k \\;\\text{(simple)}, \\quad \\frac{c}{t} \\le 17.5\\, \\varepsilon_k"
+        },
+        {
+          "text": "l_f/t ≤ 60·ε_k",
+          "latex": "\\frac{l_f}{t} \\le 60\\, \\varepsilon_k"
+        }
+      ],
+      "assumptions": [
+        "The diagonal is in compression; a gusset under a tension diagonal has no c/t limit here."
+      ],
+      "limitations": [
+        "Limits only. Strength is checked by clauses 12.2.1 and 12.2.2 (G-6205) and stability by Annex G (G-6206).",
+        "A free edge longer than 60·ε_k·t needs an edge stiffener; its design is not covered.",
+        "The limits of other codes for gusset free edges are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "12.2.3; 12.2.4",
+          "note": "Truss gusset plates under a compression diagonal. With a vertical web member attached: no stability calculation when c/t ≤ 15·ε_k, otherwise Annex G, and c/t never above 22·ε_k. Without a vertical: capacity 0.8·b_e·t·f when c/t ≤ 10·ε_k, otherwise Annex G, and c/t never above 17.5·ε_k. c is the clear distance along the diagonal axis from the middle of the end of its connected leg to the chord. The free edge length l_f is not more than 60·ε_k·t; the plate edge makes at least 15° with the axis of a web member; the diagonal meets the chord at 30° to 60°. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-6205",
+        "mechanical/G-6206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-6204.yaml"
+      },
+      "name_zh": "国标桁架节点板宽厚比与自由边长度限值",
+      "keywords": [
+        "GB 50017 gusset plate free edge length limit",
+        "truss gusset c/t slenderness limit",
+        "gusset plate minimum thickness compression diagonal",
+        "gusset free edge stiffening 60 epsilon",
+        "节点板自由边长度限值",
+        "节点板 c/t 限值",
+        "桁架节点板 最小厚度",
+        "节点板 自由边 加劲"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6204-gb-gusset-slenderness-limits",
+      "guidance": "Use this when you size a truss gusset plate that a compression diagonal pushes on. A thin plate with a long unsupported stretch between the end of the diagonal and the chord can buckle, and so can a long free edge. The calculation compares both with their limits, tells you whether a full stability check is needed, and gives the least thickness.",
+      "updated": "2026-12-19T04:56:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 344,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/344"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6204-V1"
+    },
+    {
       "id": "mechanical/G-6205",
       "name": "Gusset plate strength: tear-out and effective width (GB 50017)",
       "version": "1.0.0",
@@ -61337,6 +61594,448 @@
       "featured_case": "G-6205-V1"
     },
     {
+      "id": "mechanical/G-6206",
+      "name": "Truss gusset plate stability under a compression diagonal (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Stability of a truss gusset plate under the compression of a diagonal per GB 50017 clause 12.2.3 and Annex G: the three-zone fold line check with class b stability factors, or the simple capacity 0.8·b_e·t·f for a stocky gusset without a vertical member.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gusset_type",
+          "description": "Gusset with a vertical web member attached, or without one.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "with_vertical",
+            "without_vertical"
+          ]
+        },
+        {
+          "name": "force",
+          "description": "Design compression in the diagonal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "thickness",
+          "description": "Gusset plate thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the gusset steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the gusset steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "clear_distance",
+          "description": "Clear distance c along the diagonal from the middle of the end of its connected leg to the chord; also the centre line length of zone AC.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "diagonal_angle",
+          "description": "Angle θ_1 between the compression diagonal and the chord.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_1",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 89.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_{1}"
+        },
+        {
+          "name": "fold_length_1",
+          "description": "Length of fold segment BA.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{1}"
+        },
+        {
+          "name": "projection_1",
+          "description": "Projection of BA on the effective length line (WA).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{1}"
+        },
+        {
+          "name": "strip_length_1",
+          "description": "Centre line length of zone BA (QR).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{1}"
+        },
+        {
+          "name": "fold_length_2",
+          "description": "Length of fold segment AC.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{2}"
+        },
+        {
+          "name": "projection_2",
+          "description": "Projection of AC on the effective length line (AC).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{2}"
+        },
+        {
+          "name": "fold_length_3",
+          "description": "Length of fold segment CD.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{3}"
+        },
+        {
+          "name": "projection_3",
+          "description": "Projection of CD on the effective length line (CZ).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{3}"
+        },
+        {
+          "name": "strip_length_3",
+          "description": "Centre line length of zone CD (UV).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "m_{3}"
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective width b_e of the gusset, used for a gusset without a vertical when c/t ≤ 10·ε_k.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{e}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "Value of Table 4.4.8 of GB 50017-2017.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "capacity",
+          "description": "Largest diagonal compression the gusset can carry.",
+          "unit": "kN",
+          "symbol": "N_max",
+          "symbol_latex": "N_{max}"
+        },
+        {
+          "name": "utilisation",
+          "description": "N divided by the capacity.",
+          "unit": "1",
+          "symbol": "N/N_max",
+          "symbol_latex": "N/N_{max}"
+        },
+        {
+          "name": "zone_utilisation_1",
+          "description": "Utilisation of zone BA.",
+          "unit": "1",
+          "symbol": "u_1",
+          "symbol_latex": "u_{1}"
+        },
+        {
+          "name": "zone_utilisation_2",
+          "description": "Utilisation of zone AC.",
+          "unit": "1",
+          "symbol": "u_2",
+          "symbol_latex": "u_{2}"
+        },
+        {
+          "name": "zone_utilisation_3",
+          "description": "Utilisation of zone CD.",
+          "unit": "1",
+          "symbol": "u_3",
+          "symbol_latex": "u_{3}"
+        },
+        {
+          "name": "slenderness",
+          "description": "c/t.",
+          "unit": "1",
+          "symbol": "c/t",
+          "symbol_latex": "c/t"
+        },
+        {
+          "name": "simple_limit",
+          "description": "c/t up to which Annex G is not needed.",
+          "unit": "1",
+          "symbol": "k_1·ε_k",
+          "symbol_latex": "k_1 \\varepsilon_k"
+        },
+        {
+          "name": "upper_limit",
+          "description": "Largest c/t allowed.",
+          "unit": "1",
+          "symbol": "k_2·ε_k",
+          "symbol_latex": "k_2 \\varepsilon_k"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "zone_slenderness_1",
+          "description": "λ_1 = 2.77·m_1/t.",
+          "unit": "1",
+          "symbol": "λ_1",
+          "symbol_latex": "λ_{1}"
+        },
+        {
+          "name": "zone_slenderness_2",
+          "description": "λ_2 = 2.77·c/t.",
+          "unit": "1",
+          "symbol": "λ_2",
+          "symbol_latex": "λ_{2}"
+        },
+        {
+          "name": "zone_slenderness_3",
+          "description": "λ_3 = 2.77·m_3/t.",
+          "unit": "1",
+          "symbol": "λ_3",
+          "symbol_latex": "λ_{3}"
+        },
+        {
+          "name": "stability_factor_1",
+          "description": "Class b stability factor of zone BA.",
+          "unit": "1",
+          "symbol": "φ_1",
+          "symbol_latex": "\\varphi_{1}"
+        },
+        {
+          "name": "stability_factor_2",
+          "description": "Class b stability factor of zone AC.",
+          "unit": "1",
+          "symbol": "φ_2",
+          "symbol_latex": "\\varphi_{2}"
+        },
+        {
+          "name": "stability_factor_3",
+          "description": "Class b stability factor of zone CD.",
+          "unit": "1",
+          "symbol": "φ_3",
+          "symbol_latex": "\\varphi_{3}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "BA: b_1/(b_1 + b_2 + b_3)·N·sinθ_1 ≤ l_1·t·φ_1·f",
+          "latex": "\\frac{b_1}{b_1 + b_2 + b_3} N \\sin\\theta_1 \\le l_1 t \\varphi_1 f"
+        },
+        {
+          "text": "AC: b_2/(b_1 + b_2 + b_3)·N ≤ l_2·t·φ_2·f",
+          "latex": "\\frac{b_2}{b_1 + b_2 + b_3} N \\le l_2 t \\varphi_2 f"
+        },
+        {
+          "text": "CD: b_3/(b_1 + b_2 + b_3)·N·cosθ_1 ≤ l_3·t·φ_3·f",
+          "latex": "\\frac{b_3}{b_1 + b_2 + b_3} N \\cos\\theta_1 \\le l_3 t \\varphi_3 f"
+        },
+        {
+          "text": "λ_1 = 2.77·m_1/t, λ_2 = 2.77·c/t, λ_3 = 2.77·m_3/t; φ_i from class b",
+          "latex": "\\lambda_1 = 2.77 \\frac{m_1}{t}, \\quad \\lambda_2 = 2.77 \\frac{c}{t}, \\quad \\lambda_3 = 2.77 \\frac{m_3}{t}"
+        },
+        {
+          "text": "without a vertical, c/t ≤ 10·ε_k: N ≤ 0.8·b_e·t·f",
+          "latex": "\\frac{c}{t} \\le 10\\, \\varepsilon_k \\;\\text{(no vertical)}: \\quad N \\le 0.8\\, b_e t f"
+        }
+      ],
+      "assumptions": [
+        "The fold line and the zone lengths are measured from the joint drawing as in Figure G.0.1.",
+        "When the simple capacity applies and the effective width is entered, it is used in place of Annex G."
+      ],
+      "limitations": [
+        "A gusset without a vertical whose stiffened free edge is longer than 60·ε_k·t (G.0.3) is not covered: the public copy of the text does not show clearly which zones that clause checks.",
+        "The stability factor for λ_n ≤ 0.215 follows G-2302, see its source note.",
+        "The angle and free edge rules of clause 12.2.4 are checked in G-6204."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "12.2.3; Annex G, G.0.1 and G.0.2, expressions (G.0.2-1) to (G.0.2-3); Annex D, class b",
+          "note": "The gusset buckles along the fold line B-A-C-D. The diagonal force N is shared between the three zones in proportion to the projections b_1, b_2, b_3 of the fold segments on the effective length line. Zone BA: b_1/Σb·N·sinθ_1 ≤ l_1·t·φ_1·f. Zone AC: b_2/Σb·N ≤ l_2·t·φ_2·f. Zone CD: b_3/Σb·N·cosθ_1 ≤ l_3·t·φ_3·f. l_i are the fold segment lengths; φ_i are class b stability factors for λ_i = 2.77·(centre line length of the zone)/t, the centre line of zone AC being c. By clause 12.2.3 a gusset without a vertical web member and with c/t ≤ 10·ε_k may take 0.8·b_e·t·f. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-6204",
+        "mechanical/G-6205",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-6206.yaml"
+      },
+      "name_zh": "国标桁架节点板在斜腹杆压力下的稳定（附录 G）",
+      "keywords": [
+        "GB 50017 gusset plate stability Annex G",
+        "truss gusset buckling compression diagonal",
+        "gusset plate fold line three zones",
+        "gusset plate compression capacity",
+        "节点板稳定",
+        "桁架节点板 斜腹杆压力",
+        "附录G 节点板",
+        "节点板 屈折线"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6206-gb-gusset-plate-stability",
+      "guidance": "Use this to check that a truss gusset plate does not buckle under a compression diagonal. The plate is taken to fold along a line that runs around the end of the diagonal. That line splits the plate into three strips, and each strip is checked as a short column carrying its share of the force. The strip lengths come from the joint drawing.",
+      "updated": "2026-12-19T04:56:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 344,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/344"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6206-V1"
+    },
+    {
       "id": "mechanical/G-6309",
       "name": "Embedment depth of an embedded column base (GB 50017)",
       "version": "1.0.0",
@@ -61549,7 +62248,7 @@
       "group": "steel-joints",
       "slug": "g-6309-gb-embedded-column-base",
       "guidance": "Use this for a steel column whose foot is cast into a concrete foundation. The moment and shear at the foot make the column lean on the concrete, pressing one way near the top of the embedment and the other way near the bottom. The deeper the column goes in, the lower this pressure. The calculation gives the pressure for a chosen depth and the least depth at which the concrete can take it.",
-      "updated": "2026-12-19T04:41:27+00:00",
+      "updated": "2026-12-19T04:54:18+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -61808,7 +62507,7 @@
       "group": "steel-joints",
       "slug": "g-6310-gb-socket-base-depth",
       "guidance": "Use this for a steel column that is lowered into a socket left in the foundation and then grouted in. The column must go in deep enough to act as fixed. Solid columns and two-limb lattice columns have different least depths. A lattice column also needs enough depth to stay upright while it is erected, and a limb in tension must not pull out of the grout.",
-      "updated": "2026-12-19T04:41:27+00:00",
+      "updated": "2026-12-19T04:54:18+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -62040,7 +62739,7 @@
       "group": "steel-joints",
       "slug": "g-6311-gb-bearing-contact",
       "guidance": "Use this for the steel bearing under the end of a beam or truss. A curved bearing or a roller touches the plate below along a line, so the steel there is squeezed very hard. A larger radius, a longer contact line or stronger steel lets it carry more. A pin bearing sits in a matching seat and is checked for the pressure on that seat.",
-      "updated": "2026-12-19T04:41:27+00:00",
+      "updated": "2026-12-19T04:54:18+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -62057,6 +62756,328 @@
         }
       ],
       "featured_case": "G-6311-V1"
+    },
+    {
+      "id": "mechanical/G-6407",
+      "name": "Stiffness of unstiffened circular tube joints and rigid joint test (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial and bending stiffness of unstiffened directly welded circular tube T, Y and X joints per GB 50017 Annex H, and the test of clause H.0.3 that tells whether a Vierendeel truss joint may be modelled as rigid.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "joint_type",
+          "description": "Plane T or Y joint, or plane or slightly curved X joint.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "t_or_y",
+            "x"
+          ]
+        },
+        {
+          "name": "chord_diameter",
+          "description": "Outside diameter of the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "chord_thickness",
+          "description": "Wall thickness of the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "branch_diameter",
+          "description": "Outside diameter of the branch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "branch_thickness",
+          "description": "Wall thickness of the branch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "angle",
+          "description": "Angle between the branch and chord axes, not above 90°.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "lift_angle",
+          "description": "X joint: angle by which the branch axis is lifted out of the plane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ'",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "A plane joint has no lift.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi'"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "Value of Table 4.4.8 of GB 50017-2017.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "branch_line_stiffness",
+          "description": "Line stiffness E·I/l of the branch at the joint, for the rigid joint test.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i_b",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "i_{b}"
+        },
+        {
+          "name": "chord_line_stiffness",
+          "description": "Line stiffness E·I/l of the chord at the joint, for the rigid joint test.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i_c",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "i_{c}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "in_plane_stiffness",
+          "description": "Joint stiffness for in-plane bending of the branch, per radian.",
+          "unit": "kN*m",
+          "symbol": "K_m",
+          "symbol_latex": "K_m"
+        },
+        {
+          "name": "axial_stiffness",
+          "description": "Joint stiffness for axial force in the branch.",
+          "unit": "kN/mm",
+          "symbol": "K_n",
+          "symbol_latex": "K_{n}"
+        },
+        {
+          "name": "out_of_plane_stiffness",
+          "description": "X joint stiffness for out-of-plane bending of the branch, per radian.",
+          "unit": "kN*m",
+          "symbol": "K_mo",
+          "symbol_latex": "K_{mo}"
+        },
+        {
+          "name": "stiffness_ratio",
+          "description": "In-plane stiffness divided by the branch line stiffness.",
+          "unit": "1",
+          "symbol": "K_m/i_b",
+          "symbol_latex": "K_m/i_b"
+        },
+        {
+          "name": "rigid_limit",
+          "description": "60/(1 + G).",
+          "unit": "1",
+          "symbol": "60/(1+G)",
+          "symbol_latex": "60/(1+G)"
+        },
+        {
+          "name": "line_stiffness_ratio",
+          "description": "G = i_b/i_c.",
+          "unit": "1",
+          "symbol": "G",
+          "symbol_latex": "G"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "beta",
+          "description": "Branch to chord diameter ratio.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "gamma",
+          "description": "Chord radius to wall thickness ratio.",
+          "unit": "1",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "tau",
+          "description": "Branch to chord wall thickness ratio.",
+          "unit": "1",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "β = d/D, γ = D/(2T), τ = t/T",
+          "latex": "\\beta = \\frac{d}{D}, \\quad \\gamma = \\frac{D}{2T}, \\quad \\tau = \\frac{t}{T}"
+        },
+        {
+          "text": "T, Y: K_n = 0.105·E·D·(sinθ)^(−2.36)·γ^(−1.90)·τ^(−0.12)·e^(2.44β)",
+          "latex": "K_n = 0.105\\, E D (\\sin\\theta)^{-2.36} \\gamma^{-1.90} \\tau^{-0.12} e^{2.44 \\beta} \\quad \\text{(T, Y)}"
+        },
+        {
+          "text": "T, Y: K_m = 0.362·E·D³·(sinθ)^(−1.47)·γ^(−1.79)·τ^(−0.08)·β^2.29",
+          "latex": "K_m = 0.362\\, E D^3 (\\sin\\theta)^{-1.47} \\gamma^{-1.79} \\tau^{-0.08} \\beta^{2.29} \\quad \\text{(T, Y)}"
+        },
+        {
+          "text": "X: K_n = 0.952·E·D·(sinθ)^(−1.74)·γ^(0.97β^2.58 − 2.65)·exp(1.16β)",
+          "latex": "K_n = 0.952\\, E D (\\sin\\theta)^{-1.74} \\gamma^{0.97 \\beta^{2.58} - 2.65} e^{1.16 \\beta} \\quad \\text{(X)}"
+        },
+        {
+          "text": "X: K_m = 0.303·E·D³·β^2.35·γ^(0.3β^13.62 − 1.75)·(sinθ)^(2.89β − 2.52)",
+          "latex": "K_m = 0.303\\, E D^3 \\beta^{2.35} \\gamma^{0.3 \\beta^{13.62} - 1.75} (\\sin\\theta)^{2.89 \\beta - 2.52} \\quad \\text{(X)}"
+        },
+        {
+          "text": "X: K_mo = 2.083·E·D³·(sinθ)^(−1.23)·(cosφ')^6.85·γ^(−2.44)·β^2.27",
+          "latex": "K_{mo} = 2.083\\, E D^3 (\\sin\\theta)^{-1.23} (\\cos\\varphi')^{6.85} \\gamma^{-2.44} \\beta^{2.27} \\quad \\text{(X)}"
+        },
+        {
+          "text": "rigid if K_m/i_b ≥ 60/(1 + G), G = i_b/i_c",
+          "latex": "\\frac{K_m}{i_b} \\ge \\frac{60}{1 + G}, \\quad G = \\frac{i_b}{i_c}"
+        }
+      ],
+      "assumptions": [
+        "Bending stiffness is moment per radian of rotation of the branch relative to the chord.",
+        "In a Vierendeel truss with an odd number of panels the test is made at the joints next to midspan."
+      ],
+      "limitations": [
+        "Circular tubes only. The square and rectangular tube expressions of H.0.2 are not included.",
+        "Empirical expressions: outside the stated ranges of θ, β, γ and τ the calculation is refused.",
+        "Joint strength is a separate check under chapter 13."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "Annex H, H.0.1, expressions (H.0.1-1) to (H.0.1-5); H.0.3; 13.1.5",
+          "note": "Stiffness of unstiffened directly welded circular tube joints. Plane T and Y joints: axial 0.105·E·D·(sinθ)^-2.36·γ^-1.90·τ^-0.12·e^(2.44β); in-plane bending 0.362·E·D³·(sinθ)^-1.47·γ^-1.79·τ^-0.08·β^2.29; for 30° ≤ θ ≤ 90°, 0.2 ≤ β ≤ 1.0, 5 ≤ γ ≤ 50, 0.2 ≤ τ ≤ 1.0. Plane or slightly curved X joints: axial 0.952·E·D·(sinθ)^-1.74·γ^(0.97β^2.58 − 2.65)·exp(1.16β) for 60° ≤ θ ≤ 90°, 0.5 ≤ β ≤ 0.9, 5 ≤ γ ≤ 25, 0.5 ≤ τ ≤ 1.0; in-plane bending 0.303·E·D³·β^2.35·γ^(0.3β^13.62 − 1.75)·(sinθ)^(2.89β − 2.52); out-of-plane bending 2.083·E·D³·(sinθ)^-1.23·(cosφ')^6.85·γ^-2.44·β^2.27; for 30° ≤ θ ≤ 90°, 0° ≤ φ' ≤ 30°, 0.2 ≤ β ≤ 0.9, 5 ≤ γ ≤ 50, 0.2 ≤ τ ≤ 0.8. β is the branch to chord diameter ratio, γ the chord radius to wall thickness ratio, τ the branch to chord wall thickness ratio. In a Vierendeel truss a joint whose in-plane stiffness divided by the line stiffness of the branch is at least 60/(1 + G) may be taken as rigid, G being the branch line stiffness divided by the chord line stiffness; otherwise it is semi-rigid. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19. The range printed after (H.0.1-5) is applied here to both X joint bending expressions."
+        }
+      ],
+      "related": [
+        "mechanical/G-3609",
+        "mechanical/G-6506"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 6,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-6407.yaml"
+      },
+      "name_zh": "国标无加劲圆钢管直接焊接节点刚度与刚接判别（附录 H）",
+      "keywords": [
+        "GB 50017 Annex H tube joint stiffness",
+        "unstiffened CHS joint rotational stiffness",
+        "Vierendeel truss joint rigid or semi-rigid",
+        "circular hollow section T joint axial stiffness",
+        "钢管节点刚度",
+        "无加劲钢管直接焊接节点 刚度判别",
+        "空腹桁架 节点 刚接 半刚接",
+        "附录H 圆钢管节点"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6407-gb-tube-joint-stiffness",
+      "guidance": "Use this for a joint where one round tube is welded straight onto another with no stiffeners. The wall of the main tube flexes under the branch, so the joint is neither a pin nor fully rigid. The calculation gives how stiff the joint is when the branch pushes or bends. For a Vierendeel truss it also tells you whether the joint is stiff enough to be modelled as rigid.",
+      "updated": "2026-12-19T04:56:35+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 344,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/344"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6407-V1"
     },
     {
       "id": "mechanical/G-6506",
