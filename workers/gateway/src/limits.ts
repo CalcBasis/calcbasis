@@ -11,6 +11,9 @@
  * nothing but numbers for the current UTC day and erases itself afterwards. The address is only the
  * object's name; it is not written to storage, logs or statistics.
  *
+ * One more object ("visitor-salt") holds a random value for the current UTC day. The statistics use it
+ * to turn an address into a visitor id that means nothing the next day (usage.ts).
+ *
  * The deployment's own checks carry a secret that changes with every deployment; they skip layer 2.
  * So does the owner's test agent, with a secret of its own that stops working on a set date.
  *
@@ -126,8 +129,30 @@ export class QuotaCounter extends DurableObject {
 		return { allowed: true, full: Object.entries(limits).some(([name, limit]) => this.counts[name] >= limit) };
 	}
 
+	/**
+	 * The random value of one UTC day, made on first use. The value of the day before is overwritten, so
+	 * the visitor ids of an earlier day can never be recomputed from an address.
+	 */
+	async salt(day: string): Promise<string> {
+		const stored = await this.ctx.storage.get<{ day: string; salt: string }>("salt");
+		if (stored?.day === day) return stored.salt;
+		const salt = Array.from(crypto.getRandomValues(new Uint8Array(32)), (byte) => byte.toString(16).padStart(2, "0")).join("");
+		await this.ctx.storage.put("salt", { day, salt });
+		if (day > this.day) this.day = day;
+		await this.ctx.storage.setAlarm(Date.parse(`${day}T00:00:00Z`) + DAY_MS + 60 * 60 * 1000);
+		return salt;
+	}
+
 	async alarm(): Promise<void> {
 		const today = new Date().toISOString().slice(0, 10);
+		if (!this.day) {
+			// The object was restarted since it was last used: its day is in storage only.
+			const [state, salt] = await Promise.all([
+				this.ctx.storage.get<{ day: string }>("state"),
+				this.ctx.storage.get<{ day: string }>("salt"),
+			]);
+			this.day = [state?.day ?? "", salt?.day ?? ""].sort().pop() ?? "";
+		}
 		if (this.day && this.day >= today) {
 			// Still in use (the alarm of an earlier day fired late): look again after this day.
 			await this.ctx.storage.setAlarm(Date.parse(`${this.day}T00:00:00Z`) + DAY_MS + 60 * 60 * 1000);
@@ -135,6 +160,7 @@ export class QuotaCounter extends DurableObject {
 		}
 		this.day = "";
 		this.counts = {};
+		this.loaded = false;
 		await this.ctx.storage.deleteAll();
 	}
 }

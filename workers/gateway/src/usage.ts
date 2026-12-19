@@ -3,10 +3,11 @@
  * often calls fail and why, and how long they take. One data point per tool call, written to Workers
  * Analytics Engine. usage-fields.ts decides what goes into a data point and lists the columns.
  *
- * What is NOT recorded: input values, results, report text, network addresses.
+ * What is NOT recorded: input values, results, report text, network addresses. A caller is told apart
+ * from others by a visitor id that only holds for one day (see `visitorOf`).
  */
-import { type LimitsEnv, selfTest, tester } from "./limits";
-import { type Asked, type CallResult, dataPoint } from "./usage-fields";
+import { type LimitsEnv, callerKey, selfTest, tester } from "./limits";
+import { type Asked, type CallResult, dataPoint, requestsSeen } from "./usage-fields";
 
 interface AnalyticsDataset {
 	writeDataPoint(point: { indexes?: string[]; blobs?: string[]; doubles?: number[] }): void;
@@ -30,7 +31,38 @@ function clientOf(env: UsageEnv, request: Request): string {
 	return product ? product.toLowerCase() : "unknown";
 }
 
-export function recordCall(
+/** The random value of the day, kept for the life of this isolate so that most calls need no round trip. */
+let saltOfDay: { day: string; salt: Promise<string> } | null = null;
+
+/**
+ * Visitor id: the caller's address (IPv6 by /64) hashed together with a random value that is replaced
+ * every UTC day. The same caller has the same id for one day, which is what counting visitors and
+ * following search -> describe -> run needs; the next day the id is different and the old random value
+ * is gone, so an id cannot be turned back into an address or followed across days. "" if it cannot be made.
+ */
+async function visitorOf(env: UsageEnv, request: Request): Promise<string> {
+	try {
+		if (!env.QUOTA) return "";
+		const caller = callerKey(request);
+		if (caller === "unknown") return "";
+		const day = new Date().toISOString().slice(0, 10);
+		if (saltOfDay?.day !== day) {
+			const salt = env.QUOTA.get(env.QUOTA.idFromName("visitor-salt")).salt(day);
+			saltOfDay = { day, salt };
+			salt.catch(() => {
+				if (saltOfDay?.salt === salt) saltOfDay = null;
+			});
+		}
+		const digest = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`${await saltOfDay.salt}\n${caller}`));
+		return Array.from(new Uint8Array(digest).slice(0, 8), (byte) => byte.toString(16).padStart(2, "0")).join("");
+	} catch (error) {
+		console.error(`usage: no visitor id: ${error instanceof Error ? error.message : String(error)}`);
+		return "";
+	}
+}
+
+/** Record one tool call. Resolves when the data point is written; never rejects. Run it with waitUntil. */
+export async function recordCall(
 	env: UsageEnv,
 	request: Request,
 	tool: string,
@@ -39,8 +71,9 @@ export function recordCall(
 	startedAt: number,
 	limited: boolean,
 	asked?: Asked,
-): void {
+): Promise<void> {
 	if (!env.USAGE) return;
+	const durationMs = Date.now() - startedAt;
 	try {
 		env.USAGE.writeDataPoint(
 			dataPoint({
@@ -48,10 +81,11 @@ export function recordCall(
 				requestedId,
 				result,
 				limited,
-				durationMs: Date.now() - startedAt,
+				durationMs,
 				client: clientOf(env, request),
 				ownTester: !selfTest(env, request) && tester(env, request),
 				userAgent: request.headers.get("user-agent") ?? "",
+				visitor: await visitorOf(env, request),
 				protocol: request.headers.get("mcp-protocol-version") ?? "",
 				country: (request as Request & { cf?: { country?: unknown } }).cf?.country,
 				environment: env.ENVIRONMENT ?? "unknown",
@@ -60,5 +94,32 @@ export function recordCall(
 		);
 	} catch (error) {
 		console.error(`usage: not recorded: ${error instanceof Error ? error.message : String(error)}`);
+	}
+}
+
+/**
+ * Record what a request to the MCP endpoint was when it is not a tool call: connecting, listing the
+ * tools, an old-style GET. `body` is the request body as text, or null if it was not read.
+ */
+export async function recordRequest(
+	env: UsageEnv,
+	request: Request,
+	body: string | null,
+	status: number,
+	startedAt: number,
+): Promise<void> {
+	if (!env.USAGE) return;
+	const failed = status >= 400;
+	for (const seen of requestsSeen(request.method, body)) {
+		await recordCall(
+			env,
+			request,
+			seen.name,
+			undefined,
+			failed ? { status: "error", error: { code: `http_${status}` } } : { status: "ok" },
+			startedAt,
+			false,
+			{ clientInfo: seen.clientInfo },
+		);
 	}
 }
