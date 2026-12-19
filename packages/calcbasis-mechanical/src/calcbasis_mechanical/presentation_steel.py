@@ -77,6 +77,15 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "λ_pd,w": r"\lambda_{pd,w}",
+    "λ_pd,f": r"\lambda_{pd,f}",
+    "λ_pd,D": r"\lambda_{pd,D}",
+    "M_1'/M_2": r"M_1'/M_2",
+    "R_act": r"R_{act}",
+    "M_mid": r"M_{mid}",
+    "L_pd": r"L_{pd}",
+    "L_bx": r"L_{bx}",
+    "β_act": r"\beta_{act}",
     "x̄": r"\bar{x}",
     "U_table": r"U_{\mathrm{table}}",
     "A_conn": r"A_{\mathrm{conn}}",
@@ -4143,6 +4152,37 @@ STEEL = {
             r"D/t \le 50 \ (T), \ 40 \ (\text{cross}); \ 0.2 < B_b/D \le 1.0; \ F_y \le 360\ \text{MPa}; \ F_y/F_u \le 0.8",
             r"l_{\mathrm{end}} \ge D\left(1.25 - \frac{B_b/D}{2}\right)",
             r"\text{rectangular HSS: } B_e = \frac{10}{B/t} \cdot \frac{F_y t}{F_{yb} t_b} B_b \le B_b",
+        ],
+    },
+    "mechanical/G-4404": {
+        "group": "steel-stability",
+        "slug": "g-4404-aisc-beam-column-bracing",
+        "featured_case": "G-4404-V1",
+        "guidance": (
+            "Use this to size a lateral brace for a member that carries both axial compression and bending, to AISC 360. The column part and the beam part of the bracing demand are worked out separately and added. Give the axial force, the moment, the distance between flange centroids and the actual unbraced length; use C_d = 2 for the brace nearest an inflection point. If both flanges end up in compression, both need bracing."
+        ),
+        "formulas_latex": [
+            r"\text{panel: } V_{br} = 0.005\,P_r + 0.01\,\frac{M_r C_d}{h_o}",
+            r"\text{panel: } \beta_{br} = \frac{1}{\phi}\,\frac{2 P_r + 4 M_r C_d / h_o}{L_{br}}",
+            r"\text{point: } P_{br} = 0.01\,P_r + 0.02\,\frac{M_r C_d}{h_o}",
+            r"\text{point: } \beta_{br} = \frac{1}{\phi}\,\frac{8 P_r + 10 M_r C_d / h_o}{L_{br}}",
+            r"\phi = 0.75\ \text{(LRFD)};\qquad \text{ASD: } \Omega = 2.00 \text{ in place of } 1/\phi",
+        ],
+    },
+    "mechanical/G-4503": {
+        "group": "steel-beams",
+        "slug": "g-4503-aisc-plastic-hinge-requirements",
+        "featured_case": "G-4503-V1",
+        "guidance": (
+            "Use this before relying on a plastic hinge in an inelastic or plastic analysis to AISC 360. Give the section type, the yield stress and the width-to-thickness ratios; for the hinge segment add the unbraced length, r_y and the end moments. Axial compression tightens the web limit and adds length limits about both axes and a cap of 0.75·F_y·A_g. Each requirement that fails comes back as a warning."
+        ),
+        "formulas_latex": [
+            r"\frac{P_u}{\phi_c P_y} \le 0.125: \ \lambda_{pd} = 3.76\sqrt{\frac{E}{F_y}}\left(1 - \frac{2.75 P_u}{\phi_c P_y}\right)",
+            r"\frac{P_u}{\phi_c P_y} > 0.125: \ \lambda_{pd} = 1.12\sqrt{\frac{E}{F_y}}\left(2.33 - \frac{P_u}{\phi_c P_y}\right) \ge 1.49\sqrt{\frac{E}{F_y}}",
+            r"\text{box flange: } \lambda_{pd} = 0.94\sqrt{E/F_y}; \quad \text{round HSS: } \lambda_{pd} = 0.045\,E/F_y",
+            r"\text{I-shape: } L_{pd} = \left(0.12 - 0.076\,\frac{M_1'}{M_2}\right)\frac{E}{F_y}\,r_y",
+            r"\text{box, bar: } L_{pd} = \left(0.17 - 0.10\,\frac{M_1'}{M_2}\right)\frac{E}{F_y}\,r_y \ge 0.10\,\frac{E}{F_y}\,r_y",
+            r"\text{with compression: } L_b \le 4.71\,r\sqrt{E/F_y}; \quad P_u \le 0.75\,F_y A_g",
         ],
     },
 }

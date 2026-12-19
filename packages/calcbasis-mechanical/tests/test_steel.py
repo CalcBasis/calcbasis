@@ -3095,3 +3095,36 @@ def test_aisc_shear_lag_cases_and_plate_to_round_hss_trends():
     assert unloaded["nominal_strength"] == pytest.approx(tension["nominal_strength"], rel=1e-6)
     wider = _run("G-6401", plate_orientation="transverse", plate_width="250 mm", chord_face="tension", **hss)
     assert wider["nominal_strength"] > tension["nominal_strength"]
+
+
+def test_aisc_plastic_hinge_web_limit_floor_and_beam_column_bracing_sum():
+    from calcbasis_mechanical.steel import g4503_aisc_plastic_hinge_requirements as g4503
+
+    root = math.sqrt(200000.0 / 345.0)
+    assert g4503.web_limit("i_shape", 345.0, 1.2) == pytest.approx(1.49 * root)
+    below = g4503.web_limit("i_shape", 345.0, 0.125)
+    above = g4503.web_limit("i_shape", 345.0, 0.125 + 1e-9)
+    assert abs(below - above) / below < 1e-3
+    assert g4503.moment_ratio(100.0, 400.0, 450.0, False) == 1.0
+    common = dict(unbraced_length="4 m", design_basis="LRFD")
+    for kind in ("panel", "point"):
+        both = _run(
+            "G-4404",
+            bracing_type=kind,
+            required_axial="900 kN",
+            required_moment="240 kN*m",
+            flange_centroid_distance="480 mm",
+            curvature_factor="2",
+            **common,
+        )
+        col = _run("G-4401", bracing_type=kind, required_axial="900 kN", **common)
+        beam = _run(
+            "G-4402",
+            bracing_type=kind,
+            required_moment="240 kN*m",
+            flange_centroid_distance="480 mm",
+            curvature_factor="2",
+            **common,
+        )
+        for key in ("required_strength", "required_stiffness"):
+            assert both[key] == pytest.approx(col[key] + beam[key], rel=1e-5)

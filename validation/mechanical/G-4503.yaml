@@ -1,0 +1,711 @@
+calculation: mechanical/G-4503
+cases:
+- id: G-4503-V1
+  title: W-shape hinge, flexure only, F_y = 345 MPa, h/t_w = 40, b/t = 7, L_b = 2.5 m, r_y = 50 mm, M2 = 400, M1
+    = −200 kN·m (reverse curvature)
+  kind: hand_calculation
+  source: λ_pd,w = 3.76·√(E/F_y) = 90.5; λ_pd,f = 0.38·√(E/F_y) = 9.15; M1′/M2 = −0.5; L_pd = (0.12 + 0.038)·579.7·50
+    = 4580 mm.
+  inputs:
+    member_type: i_shape
+    yield_strength: 345 MPa
+    web_ratio: '40'
+    flange_ratio: '7'
+    unbraced_length: 2.5 m
+    minor_radius: 50 mm
+    end_moment_large: 400 kN*m
+    end_moment_small: -200 kN*m
+  expect:
+    no_warnings: true
+    results:
+      web_utilization:
+        value: 0.441842
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_utilization:
+        value: 0.765084
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 90.53016152049844
+        unit: '1'
+        rel_tol: 1.0e-09
+      flange_limit:
+        value: 9.14932483451846
+        unit: '1'
+        rel_tol: 1.0e-09
+      lpd:
+        value: 4.579710144927536
+        unit: m
+        rel_tol: 1.0e-09
+      unbraced_utilization:
+        value: 0.5458860759493671
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4503-V2
+  title: Same with P_u = 500 kN, A_g = 10 000 mm², r_x = 150 mm, L_bx = 6 m
+  kind: hand_calculation
+  source: 'P_y = 3450 kN; P_u/(φ_c·P_y) = 0.161 > 0.125: λ_pd,w = 1.12·24.08·(2.33 − 0.161) = 58.5; 0.75·F_y·A_g
+    = 2587.5 kN; 4.71·r_y·√(E/F_y) = 5.67 m, 4.71·r_x·√(E/F_y) = 17.0 m.'
+  inputs:
+    member_type: i_shape
+    yield_strength: 345 MPa
+    web_ratio: '40'
+    flange_ratio: '7'
+    unbraced_length: 2.5 m
+    minor_radius: 50 mm
+    end_moment_large: 400 kN*m
+    end_moment_small: -200 kN*m
+    axial_compression: 500 kN
+    gross_area: 10000 mm**2
+    major_radius: 150 mm
+    major_unbraced_length: 6 m
+  expect:
+    no_warnings: true
+    results:
+      web_utilization:
+        value: 0.683885
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 9.14932
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_utilization:
+        value: 0.765084
+        unit: '1'
+        rel_tol: 1.0e-05
+      lpd:
+        value: 4.57971
+        unit: m
+        rel_tol: 1.0e-05
+      unbraced_utilization:
+        value: 0.545886
+        unit: '1'
+        rel_tol: 1.0e-05
+      minor_length_utilization:
+        value: 0.440904
+        unit: '1'
+        rel_tol: 1.0e-05
+      major_length_utilization:
+        value: 0.352723
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_utilization:
+        value: 0.193237
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.1610305958132045
+        unit: '1'
+        rel_tol: 1.0e-09
+      web_limit:
+        value: 58.48936397695103
+        unit: '1'
+        rel_tol: 1.0e-09
+      axial_cap:
+        value: 2587.5
+        unit: kN
+        rel_tol: 1.0e-09
+      minor_length_limit:
+        value: 5.670173680339729
+        unit: m
+        rel_tol: 1.0e-09
+      major_length_limit:
+        value: 17.010521041019185
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-4503-V3
+  title: Light compression P_u = 200 kN, no r_x given
+  kind: hand_calculation
+  source: 'P_u/(φ_c·P_y) = 0.0644 ≤ 0.125: λ_pd,w = 3.76·24.08·(1 − 2.75·0.0644) = 74.5; the major-axis 4.71·r_x
+    limit is not checked.'
+  inputs:
+    member_type: i_shape
+    yield_strength: 345 MPa
+    web_ratio: '40'
+    flange_ratio: '7'
+    unbraced_length: 2.5 m
+    minor_radius: 50 mm
+    end_moment_large: 400 kN*m
+    end_moment_small: -200 kN*m
+    axial_compression: 200 kN
+    gross_area: 10000 mm**2
+  expect:
+    warnings:
+    - major_length_not_checked
+    results:
+      web_utilization:
+        value: 0.536954
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 9.14932
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_utilization:
+        value: 0.765084
+        unit: '1'
+        rel_tol: 1.0e-05
+      lpd:
+        value: 4.57971
+        unit: m
+        rel_tol: 1.0e-05
+      unbraced_utilization:
+        value: 0.545886
+        unit: '1'
+        rel_tol: 1.0e-05
+      minor_length_limit:
+        value: 5.67017
+        unit: m
+        rel_tol: 1.0e-05
+      minor_length_utilization:
+        value: 0.440904
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_cap:
+        value: 2587.5
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0644122
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 74.49422308691578
+        unit: '1'
+        rel_tol: 1.0e-09
+      axial_utilization:
+        value: 0.07729468599033816
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4503-V4
+  title: Rectangular box, major axis, flexure only, h/t_w = 30, b/t = 20, r_y = 60 mm, M1 = M2 = 400 kN·m, L_b =
+    3 m
+  kind: hand_calculation
+  source: 'Web λ_p = 2.42·√(E/F_y) = 58.3; flange 0.94·√(E/F_y) = 22.6; M1′/M2 = 1: (0.17 − 0.10)·579.7·60 = 2435
+    mm < 0.10·579.7·60 = 3478 mm, so L_pd = 3.48 m.'
+  inputs:
+    member_type: box
+    yield_strength: 345 MPa
+    web_ratio: '30'
+    flange_ratio: '20'
+    unbraced_length: 3 m
+    minor_radius: 60 mm
+    end_moment_large: 400 kN*m
+    end_moment_small: 400 kN*m
+  expect:
+    no_warnings: true
+    results:
+      web_utilization:
+        value: 0.514873
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_utilization:
+        value: 0.883683
+        unit: '1'
+        rel_tol: 1.0e-05
+      unbraced_utilization:
+        value: 0.8625
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 58.26675289351229
+        unit: '1'
+        rel_tol: 1.0e-09
+      flange_limit:
+        value: 22.63254038012461
+        unit: '1'
+        rel_tol: 1.0e-09
+      moment_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      lpd:
+        value: 3.4782608695652173
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-4503-V5
+  title: W-shape where the span moment exceeds M2 (M1 = 100, M2 = 400 kN·m), L_b = 2.5 m
+  kind: hand_calculation
+  source: 'M1′/M2 = +1 (A-1-6a): L_pd = 0.044·579.7·50 = 1275 mm < 2.5 m: too long.'
+  inputs:
+    member_type: i_shape
+    yield_strength: 345 MPa
+    web_ratio: '40'
+    flange_ratio: '7'
+    unbraced_length: 2.5 m
+    minor_radius: 50 mm
+    end_moment_large: 400 kN*m
+    end_moment_small: 100 kN*m
+    moment_exceeds_end: 'yes'
+  expect:
+    warnings:
+    - unbraced_too_long
+    results:
+      web_limit:
+        value: 90.5302
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_utilization:
+        value: 0.441842
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 9.14932
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_utilization:
+        value: 0.765084
+        unit: '1'
+        rel_tol: 1.0e-05
+      unbraced_utilization:
+        value: 1.96023
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      lpd:
+        value: 1.2753623188405798
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-4503-V6
+  title: W-shape, M1 = 0, M2 = 400, M_mid = 300 kN·m, L_b = 2.0 m
+  kind: hand_calculation
+  source: 'M_mid = 300 > (0 + 400)/2: M1′ = 2·300 − 400 = 200, M1′/M2 = 0.5; L_pd = (0.12 − 0.038)·579.7·50 = 2377
+    mm.'
+  inputs:
+    member_type: i_shape
+    yield_strength: 345 MPa
+    web_ratio: '40'
+    flange_ratio: '7'
+    unbraced_length: 2.0 m
+    minor_radius: 50 mm
+    end_moment_large: 400 kN*m
+    end_moment_small: 0 kN*m
+    mid_moment: 300 kN*m
+  expect:
+    no_warnings: true
+    results:
+      web_limit:
+        value: 90.5302
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_utilization:
+        value: 0.441842
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 9.14932
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_utilization:
+        value: 0.765084
+        unit: '1'
+        rel_tol: 1.0e-05
+      unbraced_utilization:
+        value: 0.841463
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-12
+      lpd:
+        value: 2.376811594202898
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-4503-V7
+  title: Round HSS in flexure, F_y = 290 MPa, D/t = 40
+  kind: hand_calculation
+  source: 'λ_pd = 0.045·200000/290 = 31.0 < 40: too slender; round section without compression has no L_pd limit.'
+  inputs:
+    member_type: round_hss
+    yield_strength: 290 MPa
+    diameter_ratio: '40'
+  expect:
+    warnings:
+    - diameter_too_slender
+    - no_lpd_limit
+    results:
+      diameter_limit:
+        value: 31.03448275862069
+        unit: '1'
+        rel_tol: 1.0e-09
+      diameter_utilization:
+        value: 1.2888888888888888
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4503-V8
+  title: W-shape bent about its minor axis, flexure only
+  kind: hand_calculation
+  source: Section limits as V1; no L_pd limit for minor-axis bending without compression.
+  inputs:
+    member_type: i_shape
+    yield_strength: 345 MPa
+    web_ratio: '40'
+    flange_ratio: '7'
+    bending_axis: minor
+  expect:
+    warnings:
+    - no_lpd_limit
+    results:
+      web_utilization:
+        value: 0.441842
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 9.14932
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_limit:
+        value: 90.53016152049844
+        unit: '1'
+        rel_tol: 1.0e-09
+      flange_utilization:
+        value: 0.7650837768477173
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4503-V9
+  title: W-shape in F_y = 485 MPa steel, L_b = 2.0 m
+  kind: hand_calculation
+  source: 'F_y > 450 MPa is not allowed for plastic hinges; limits still reported: λ_pd,f = 0.38·√(200000/485) =
+    7.72, L_pd = 0.158·412.4·50 = 3258 mm.'
+  inputs:
+    member_type: i_shape
+    yield_strength: 485 MPa
+    web_ratio: '40'
+    flange_ratio: '7'
+    unbraced_length: 2.0 m
+    minor_radius: 50 mm
+    end_moment_large: 400 kN*m
+    end_moment_small: -200 kN*m
+  expect:
+    warnings:
+    - yield_too_high
+    results:
+      web_limit:
+        value: 76.354
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_utilization:
+        value: 0.523875
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_utilization:
+        value: 0.907132
+        unit: '1'
+        rel_tol: 1.0e-05
+      unbraced_utilization:
+        value: 0.613924
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 7.716630855015505
+        unit: '1'
+        rel_tol: 1.0e-09
+      lpd:
+        value: 3.257731958762886
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-4503-V10
+  title: W-shape with P_u = 2700 kN > 0.75·F_y·A_g
+  kind: hand_calculation
+  source: 'Cap 2587.5 kN exceeded; P_u/(φ_c·P_y) = 0.870: λ_pd,w = 1.12·24.08·(2.33 − 0.870) = 39.4 < 40.'
+  inputs:
+    member_type: i_shape
+    yield_strength: 345 MPa
+    web_ratio: '40'
+    flange_ratio: '7'
+    unbraced_length: 2.5 m
+    minor_radius: 50 mm
+    end_moment_large: 400 kN*m
+    end_moment_small: -200 kN*m
+    axial_compression: 2700 kN
+    gross_area: 10000 mm**2
+  expect:
+    warnings:
+    - axial_cap_exceeded
+    - web_too_slender
+    - major_length_not_checked
+    results:
+      web_utilization:
+        value: 1.01567
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 9.14932
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_utilization:
+        value: 0.765084
+        unit: '1'
+        rel_tol: 1.0e-05
+      lpd:
+        value: 4.57971
+        unit: m
+        rel_tol: 1.0e-05
+      unbraced_utilization:
+        value: 0.545886
+        unit: '1'
+        rel_tol: 1.0e-05
+      minor_length_limit:
+        value: 5.67017
+        unit: m
+        rel_tol: 1.0e-05
+      minor_length_utilization:
+        value: 0.440904
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_cap:
+        value: 2587.5
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.869565
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_utilization:
+        value: 1.0434782608695652
+        unit: '1'
+        rel_tol: 1.0e-09
+      web_limit:
+        value: 39.382713928427016
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4503-V11
+  title: Square solid bar 50 × 50 mm with P_u = 100 kN, M2 = 10, M1 = 5 kN·m, L_b = 0.5 m
+  kind: hand_calculation
+  source: 'Square but compressed, so A-1-7 applies: r_y = 50/√12 = 14.43 mm, L_pd = (0.17 − 0.05)·579.7·14.43 =
+    1004 mm; 4.71·r_y·√(E/F_y) = 1637 mm; cap 0.75·345·2500 = 646.9 kN.'
+  inputs:
+    member_type: solid_bar
+    yield_strength: 345 MPa
+    square_section: 'yes'
+    axial_compression: 100 kN
+    gross_area: 2500 mm**2
+    unbraced_length: 0.5 m
+    minor_radius: 14.433756729740645 mm
+    end_moment_large: 10 kN*m
+    end_moment_small: 5 kN*m
+  expect:
+    warnings:
+    - major_length_not_checked
+    results:
+      unbraced_utilization:
+        value: 0.497965
+        unit: '1'
+        rel_tol: 1.0e-05
+      minor_length_utilization:
+        value: 0.305467
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_utilization:
+        value: 0.154589
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.128824
+        unit: '1'
+        rel_tol: 1.0e-05
+      lpd:
+        value: 1.0040874246776101
+        unit: m
+        rel_tol: 1.0e-09
+      minor_length_limit:
+        value: 1.6368381503480371
+        unit: m
+        rel_tol: 1.0e-09
+      axial_cap:
+        value: 646.875
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4503-B1
+  title: P_u/(φ_c·P_y) exactly 0.125 (P_u = 388.125 kN)
+  kind: boundary
+  source: 'A-1-1 applies at the limit: λ_pd,w = 3.76·24.08·(1 − 0.34375) = 59.4; A-1-2 would give 59.5, so the two
+    meet.'
+  inputs:
+    member_type: i_shape
+    yield_strength: 345 MPa
+    web_ratio: '40'
+    flange_ratio: '7'
+    unbraced_length: 2.5 m
+    minor_radius: 50 mm
+    end_moment_large: 400 kN*m
+    end_moment_small: -200 kN*m
+    axial_compression: 388.125 kN
+    gross_area: 10000 mm**2
+  expect:
+    warnings:
+    - major_length_not_checked
+    results:
+      web_utilization:
+        value: 0.673283
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 9.14932
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_utilization:
+        value: 0.765084
+        unit: '1'
+        rel_tol: 1.0e-05
+      lpd:
+        value: 4.57971
+        unit: m
+        rel_tol: 1.0e-05
+      unbraced_utilization:
+        value: 0.545886
+        unit: '1'
+        rel_tol: 1.0e-05
+      minor_length_limit:
+        value: 5.67017
+        unit: m
+        rel_tol: 1.0e-05
+      minor_length_utilization:
+        value: 0.440904
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_cap:
+        value: 2587.5
+        unit: kN
+        rel_tol: 1.0e-05
+      axial_utilization:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-09
+      web_limit:
+        value: 59.4104184978271
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4503-B2
+  title: Full reverse curvature, M1 = −M2 = −400 kN·m
+  kind: boundary
+  source: 'M1′/M2 = −1: L_pd = 0.196·579.7·50 = 5681 mm, the longest I-shape value.'
+  inputs:
+    member_type: i_shape
+    yield_strength: 345 MPa
+    web_ratio: '40'
+    flange_ratio: '7'
+    unbraced_length: 2.5 m
+    minor_radius: 50 mm
+    end_moment_large: 400 kN*m
+    end_moment_small: -400 kN*m
+  expect:
+    no_warnings: true
+    results:
+      web_limit:
+        value: 90.5302
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_utilization:
+        value: 0.441842
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_limit:
+        value: 9.14932
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_utilization:
+        value: 0.765084
+        unit: '1'
+        rel_tol: 1.0e-05
+      unbraced_utilization:
+        value: 0.440051
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: -1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      lpd:
+        value: 5.681159420289855
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-4503-R1
+  title: W-shape without the flange b/t
+  kind: reject
+  inputs:
+    member_type: i_shape
+    yield_strength: 345 MPa
+    web_ratio: '40'
+    unbraced_length: 2.5 m
+    minor_radius: 50 mm
+    end_moment_large: 400 kN*m
+    end_moment_small: -200 kN*m
+  expect_error: missing_input
+- id: G-4503-R2
+  title: '|M1| larger than M2'
+  kind: reject
+  inputs:
+    member_type: i_shape
+    yield_strength: 345 MPa
+    web_ratio: '40'
+    flange_ratio: '7'
+    unbraced_length: 2.5 m
+    minor_radius: 50 mm
+    end_moment_large: 400 kN*m
+    end_moment_small: -500 kN*m
+  expect_error: invalid_value
+- id: G-4503-R3
+  title: Axial compression without A_g
+  kind: reject
+  inputs:
+    member_type: i_shape
+    yield_strength: 345 MPa
+    web_ratio: '40'
+    flange_ratio: '7'
+    unbraced_length: 2.5 m
+    minor_radius: 50 mm
+    end_moment_large: 400 kN*m
+    end_moment_small: -200 kN*m
+    axial_compression: 300 kN
+  expect_error: missing_input
+- id: G-4503-R4
+  title: Major-axis W-shape without L_b
+  kind: reject
+  inputs:
+    member_type: i_shape
+    yield_strength: 345 MPa
+    web_ratio: '40'
+    flange_ratio: '7'
+    minor_radius: 50 mm
+    end_moment_large: 400 kN*m
+    end_moment_small: -200 kN*m
+  expect_error: missing_input

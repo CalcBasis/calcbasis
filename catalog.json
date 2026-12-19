@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 764,
+    "available": 766,
     "hosted": 82,
     "planned": 0
   },
@@ -53846,7 +53846,7 @@
             "hard_min_exclusive": true,
             "unit": "kN/mm"
           },
-          "symbol_latex": "\\beta_{\\mathrm{act}}"
+          "symbol_latex": "\\beta_{act}"
         }
       ],
       "outputs": [
@@ -54072,7 +54072,7 @@
             "hard_min_exclusive": true,
             "unit": "kN/mm"
           },
-          "symbol_latex": "\\beta_{\\mathrm{act}}"
+          "symbol_latex": "\\beta_{act}"
         }
       ],
       "outputs": [
@@ -54542,6 +54542,303 @@
         }
       ],
       "featured_case": "G-4403-V1"
+    },
+    {
+      "id": "mechanical/G-4404",
+      "name": "Beam-column bracing: required strength and stiffness (AISC 360 appendix 6.4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength and stiffness that a lateral brace needs in order to hold a member carrying both axial compression and bending, by AISC 360 appendix 6.4. The column part (appendix 6.2) and the beam part (appendix 6.3.1) are each worked out and added, for panel or point bracing, with the actual unbraced length.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bracing_type",
+          "description": "panel (formerly relative) or point (formerly nodal) bracing.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "panel",
+            "point"
+          ]
+        },
+        {
+          "name": "required_axial",
+          "description": "Required axial compression of the member within the panel or next to the brace.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{r}"
+        },
+        {
+          "name": "required_moment",
+          "description": "Required flexural strength of the member within the panel or next to the brace.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_r",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{r}"
+        },
+        {
+          "name": "flange_centroid_distance",
+          "description": "Distance between flange centroids.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_o"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Actual unbraced length between brace points.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_br",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{\\mathrm{br}}"
+        },
+        {
+          "name": "curvature_factor",
+          "description": "1.0, or 2.0 for the brace closest to the inflection point of a member bent in reverse curvature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "single curvature",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{d}"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD or ASD.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "both_flanges_compressed",
+          "description": "Do axial force and bending together put both flanges in compression?",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "one flange in tension"
+          }
+        },
+        {
+          "name": "provided_stiffness",
+          "description": "Stiffness that the brace provides. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_act",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "\\beta_{act}"
+        },
+        {
+          "name": "provided_strength",
+          "description": "Available strength of the brace. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_act",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{act}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_strength",
+          "description": "Required shear (panel) or axial (point) strength of the bracing.",
+          "unit": "kN",
+          "symbol": "P_br",
+          "symbol_latex": "P_{\\mathrm{br}}"
+        },
+        {
+          "name": "required_stiffness",
+          "description": "Required stiffness of the bracing.",
+          "unit": "kN/mm",
+          "symbol": "β_br",
+          "symbol_latex": "\\beta_{\\mathrm{br}}"
+        },
+        {
+          "name": "stiffness_utilization",
+          "description": "β_br/β_act, when the provided stiffness is given.",
+          "unit": "1"
+        },
+        {
+          "name": "strength_utilization",
+          "description": "P_br over the provided strength, when given.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "axial_strength",
+          "description": "Axial part of the strength (A-6-1 or A-6-3).",
+          "unit": "kN"
+        },
+        {
+          "name": "flexure_strength",
+          "description": "Flexural part of the strength (A-6-5 or A-6-7).",
+          "unit": "kN"
+        },
+        {
+          "name": "axial_stiffness",
+          "description": "Axial part of the stiffness (A-6-2 or A-6-4).",
+          "unit": "kN/mm"
+        },
+        {
+          "name": "flexure_stiffness",
+          "description": "Flexural part of the stiffness (A-6-6 or A-6-8).",
+          "unit": "kN/mm"
+        },
+        {
+          "name": "flange_force",
+          "description": "M_r·C_d/h_o.",
+          "unit": "kN"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "panel: V_br = 0.005·P_r + 0.01·M_r·C_d/h_o",
+          "latex": "\\text{panel: } V_{br} = 0.005\\,P_r + 0.01\\,\\frac{M_r C_d}{h_o}"
+        },
+        {
+          "text": "panel: β_br = (1/φ)·(2·P_r + 4·M_r·C_d/h_o)/L_br",
+          "latex": "\\text{panel: } \\beta_{br} = \\frac{1}{\\phi}\\,\\frac{2 P_r + 4 M_r C_d / h_o}{L_{br}}"
+        },
+        {
+          "text": "point: P_br = 0.01·P_r + 0.02·M_r·C_d/h_o",
+          "latex": "\\text{point: } P_{br} = 0.01\\,P_r + 0.02\\,\\frac{M_r C_d}{h_o}"
+        },
+        {
+          "text": "point: β_br = (1/φ)·(8·P_r + 10·M_r·C_d/h_o)/L_br",
+          "latex": "\\text{point: } \\beta_{br} = \\frac{1}{\\phi}\\,\\frac{8 P_r + 10 M_r C_d / h_o}{L_{br}}"
+        },
+        {
+          "text": "φ = 0.75 (LRFD);   ASD: Ω = 2.00 in place of 1/φ",
+          "latex": "\\phi = 0.75\\ \\text{(LRFD)};\\qquad \\text{ASD: } \\Omega = 2.00 \\text{ in place of } 1/\\phi"
+        }
+      ],
+      "assumptions": [
+        "The brace acts laterally near the compression flange, perpendicular to the member.",
+        "L_br is the actual unbraced length, as appendix 6.4(b) requires for beam-columns."
+      ],
+      "limitations": [
+        "Torsional bracing for the flexural part (appendix 6.4(c)) is not combined here; see G-4403.",
+        "This follows the 2016 edition; AISC 360-22 was not read, so check the edition your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 6 (Member stability bracing), section 6.4 (Beam-column bracing)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "Appendix 6.4 (a), (b), (d); equations A-6-1 to A-6-8 of sections 6.2 and 6.3.1",
+          "note": "The axial part follows 6.2 and the flexural part 6.3. Panel bracing: required strength = A-6-1 + A-6-5 = 0.005·P_r + 0.01·M_r·C_d/h_o, required stiffness = A-6-2 + A-6-6 = (1/φ)·(2·P_r + 4·M_r·C_d/h_o)/L_br. Point bracing: A-6-3 + A-6-7 = 0.01·P_r + 0.02·M_r·C_d/h_o and A-6-4 + A-6-8 = (1/φ)·(8·P_r + 10·M_r·C_d/h_o)/L_br, with L_br the actual unbraced length (the 'need not be taken less than' provisions of 6.2.2 and 6.3.1b do not apply). φ = 0.75 (LRFD); Ω = 2.00 replaces 1/φ for ASD. Torsional bracing for flexure (6.4(c)) is combined to suit the actual details. When both flanges are in compression, both need lateral bracing or a combination of lateral and torsional bracing (6.4(d)). Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-4401",
+        "mechanical/G-4402",
+        "mechanical/G-4403"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-4404.yaml"
+      },
+      "name_zh": "压弯构件（梁柱）的侧向支撑：所需强度与刚度（AISC 360 附录 6.4）",
+      "keywords": [
+        "AISC 360",
+        "beam-column bracing",
+        "beam column brace",
+        "stability bracing",
+        "brace stiffness",
+        "appendix 6",
+        "lateral bracing",
+        "point bracing",
+        "panel bracing",
+        "美标",
+        "压弯构件支撑",
+        "梁柱支撑",
+        "支撑刚度",
+        "支撑力",
+        "侧向支撑要求"
+      ],
+      "group": "steel-stability",
+      "slug": "g-4404-aisc-beam-column-bracing",
+      "guidance": "Use this to size a lateral brace for a member that carries both axial compression and bending, to AISC 360. The column part and the beam part of the bracing demand are worked out separately and added. Give the axial force, the moment, the distance between flange centroids and the actual unbraced length; use C_d = 2 for the brace nearest an inflection point. If both flanges end up in compression, both need bracing.",
+      "updated": "2026-12-19T09:42:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 360,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/360"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-4404-V1"
     },
     {
       "id": "mechanical/G-4405",
@@ -55828,6 +56125,443 @@
         }
       ],
       "featured_case": "G-4502-V2"
+    },
+    {
+      "id": "mechanical/G-4503",
+      "name": "Plastic hinge ductility requirements: steel, section and bracing (AISC 360 appendix 1.3.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks a member where a plastic hinge forms against the ductility requirements of AISC 360 appendix 1.3.2: yield stress at most 450 MPa, width-to-thickness ratios within λ_pd (reduced for webs that also carry compression), unbraced length within L_pd, the 4.71·r·√(E/F_y) limits under compression, and design compression strength at most 0.75·F_y·A_g.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member_type",
+          "description": "Cross-section type.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "i_shape",
+            "box",
+            "round_hss",
+            "solid_bar"
+          ]
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "bending_axis",
+          "description": "Axis of bending at the hinge.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "major",
+            "minor"
+          ],
+          "default": {
+            "value": "major",
+            "reason": "usual case for beams and frame members"
+          }
+        },
+        {
+          "name": "axial_compression",
+          "description": "Required axial compression P_u (LRFD); 0 for flexure only or flexure with tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "flexure only",
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{u}"
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area, needed with axial compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{g}"
+        },
+        {
+          "name": "web_ratio",
+          "description": "Web h/t_w (I-shape or box).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h/t_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "h/t_w"
+        },
+        {
+          "name": "flange_ratio",
+          "description": "Flange b/t (I-shape or box).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b/t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "b/t"
+        },
+        {
+          "name": "diameter_ratio",
+          "description": "D/t of a round HSS.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D/t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "D/t"
+        },
+        {
+          "name": "square_section",
+          "description": "Square box, square HSS or square bar (no L_pd limit without compression).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "rectangular section"
+          }
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Unbraced length L_b of the segment with the hinge (lateral and twist bracing).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{b}"
+        },
+        {
+          "name": "minor_radius",
+          "description": "Radius of gyration about the minor axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{y}"
+        },
+        {
+          "name": "end_moment_large",
+          "description": "Larger end moment of the unbraced length, magnitude.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_2",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_2"
+        },
+        {
+          "name": "end_moment_small",
+          "description": "Smaller end moment; positive when it compresses the same flange as M2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_1",
+          "unit": "kN*m",
+          "symbol_latex": "M_1"
+        },
+        {
+          "name": "mid_moment",
+          "description": "Moment at mid-length, same sign rule; leave out for a straight moment diagram.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_mid",
+          "unit": "kN*m",
+          "symbol_latex": "M_{mid}"
+        },
+        {
+          "name": "moment_exceeds_end",
+          "description": "Does the moment anywhere in the length exceed M2?",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "peak moment at an end"
+          }
+        },
+        {
+          "name": "major_radius",
+          "description": "Radius of gyration about the major axis (compression members).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{x}"
+        },
+        {
+          "name": "major_unbraced_length",
+          "description": "Unbraced length about the major axis (compression members).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_bx",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{bx}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "web_limit",
+          "description": "λ_pd for the web h/t_w.",
+          "unit": "1",
+          "symbol": "λ_pd,w",
+          "symbol_latex": "\\lambda_{pd,w}"
+        },
+        {
+          "name": "web_utilization",
+          "description": "(h/t_w)/λ_pd.",
+          "unit": "1"
+        },
+        {
+          "name": "flange_limit",
+          "description": "λ_pd for the flange b/t.",
+          "unit": "1",
+          "symbol": "λ_pd,f",
+          "symbol_latex": "\\lambda_{pd,f}"
+        },
+        {
+          "name": "flange_utilization",
+          "description": "(b/t)/λ_pd.",
+          "unit": "1"
+        },
+        {
+          "name": "diameter_limit",
+          "description": "λ_pd for D/t of a round HSS.",
+          "unit": "1",
+          "symbol": "λ_pd,D",
+          "symbol_latex": "\\lambda_{pd,D}"
+        },
+        {
+          "name": "diameter_utilization",
+          "description": "(D/t)/λ_pd.",
+          "unit": "1"
+        },
+        {
+          "name": "lpd",
+          "description": "Largest unbraced length for the hinge segment.",
+          "unit": "m",
+          "symbol": "L_pd",
+          "symbol_latex": "L_{pd}"
+        },
+        {
+          "name": "unbraced_utilization",
+          "description": "L_b/L_pd.",
+          "unit": "1"
+        },
+        {
+          "name": "minor_length_limit",
+          "description": "4.71·r_y·√(E/F_y), under compression.",
+          "unit": "m"
+        },
+        {
+          "name": "minor_length_utilization",
+          "description": "L_b over the minor-axis limit.",
+          "unit": "1"
+        },
+        {
+          "name": "major_length_limit",
+          "description": "4.71·r_x·√(E/F_y), under compression.",
+          "unit": "m"
+        },
+        {
+          "name": "major_length_utilization",
+          "description": "L_bx over the major-axis limit.",
+          "unit": "1"
+        },
+        {
+          "name": "axial_cap",
+          "description": "0.75·F_y·A_g, the cap on design compression strength.",
+          "unit": "kN"
+        },
+        {
+          "name": "axial_utilization",
+          "description": "P_u/(0.75·F_y·A_g).",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "moment_ratio",
+          "description": "M1′/M2 used for L_pd.",
+          "unit": "1",
+          "symbol": "M_1'/M_2",
+          "symbol_latex": "M_1'/M_2"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "P_u/(φ_c·P_y).",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "P_u/(φ_c·P_y) ≤ 0.125: λ_pd = 3.76·√(E/F_y)·(1 − 2.75·P_u/(φ_c·P_y))",
+          "latex": "\\frac{P_u}{\\phi_c P_y} \\le 0.125: \\ \\lambda_{pd} = 3.76\\sqrt{\\frac{E}{F_y}}\\left(1 - \\frac{2.75 P_u}{\\phi_c P_y}\\right)"
+        },
+        {
+          "text": "P_u/(φ_c·P_y) > 0.125: λ_pd = 1.12·√(E/F_y)·(2.33 − P_u/(φ_c·P_y)) ≥ 1.49·√(E/F_y)",
+          "latex": "\\frac{P_u}{\\phi_c P_y} > 0.125: \\ \\lambda_{pd} = 1.12\\sqrt{\\frac{E}{F_y}}\\left(2.33 - \\frac{P_u}{\\phi_c P_y}\\right) \\ge 1.49\\sqrt{\\frac{E}{F_y}}"
+        },
+        {
+          "text": "box flange: λ_pd = 0.94·√(E/F_y);   round HSS: λ_pd = 0.045·E/F_y",
+          "latex": "\\text{box flange: } \\lambda_{pd} = 0.94\\sqrt{E/F_y}; \\quad \\text{round HSS: } \\lambda_{pd} = 0.045\\,E/F_y"
+        },
+        {
+          "text": "I-shape: L_pd = (0.12 − 0.076·M1′/M2)·(E/F_y)·r_y",
+          "latex": "\\text{I-shape: } L_{pd} = \\left(0.12 - 0.076\\,\\frac{M_1'}{M_2}\\right)\\frac{E}{F_y}\\,r_y"
+        },
+        {
+          "text": "box, bar: L_pd = (0.17 − 0.10·M1′/M2)·(E/F_y)·r_y ≥ 0.10·(E/F_y)·r_y",
+          "latex": "\\text{box, bar: } L_{pd} = \\left(0.17 - 0.10\\,\\frac{M_1'}{M_2}\\right)\\frac{E}{F_y}\\,r_y \\ge 0.10\\,\\frac{E}{F_y}\\,r_y"
+        },
+        {
+          "text": "with compression: L_b ≤ 4.71·r·√(E/F_y);   P_u ≤ 0.75·F_y·A_g",
+          "latex": "\\text{with compression: } L_b \\le 4.71\\,r\\sqrt{E/F_y}; \\quad P_u \\le 0.75\\,F_y A_g"
+        }
+      ],
+      "assumptions": [
+        "E = 200 000 MPa and φ_c = 0.90; the section is doubly symmetric, as appendix 1.3.2b requires.",
+        "Without compression the web and flange limits are λ_p of Table B4.1b (3.76 or 2.42, and 0.38 for I-shape flanges).",
+        "A missing mid-length moment means a straight moment diagram, so M1′ = M1."
+      ],
+      "limitations": [
+        "Only the member requirements of appendix 1.3.2; the inelastic analysis itself (1.3.3) is not done here.",
+        "Cover plates and diaphragm plates (also 0.94·√(E/F_y)) are not listed separately; use flange_ratio.",
+        "This follows the 2016 edition; AISC 360-22 was not read, so check the edition your project uses."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, appendix 1 (Design by advanced analysis), section 1.3.2 (Ductility requirements)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "Appendix 1.3.2a to 1.3.2d, equations A-1-1 to A-1-7; Table B4.1b",
+          "note": "F_y ≤ 450 MPa. Cross section doubly symmetric with λ ≤ λ_pd = λ_p of Table B4.1b, except: webs of I-shapes, rectangular HSS and boxes in flexure and compression, λ_pd = 3.76·√(E/F_y)·(1 − 2.75·P_u/(φ_c·P_y)) when P_u/(φ_c·P_y) ≤ 0.125, else 1.12·√(E/F_y)·(2.33 − P_u/(φ_c·P_y)) ≥ 1.49·√(E/F_y); flanges of rectangular HSS and boxes 0.94·√(E/F_y); round HSS in flexure 0.045·E/F_y; φ_c = 0.90, P_y = F_y·A_g. Unbraced length: I-shapes, major axis, L_pd = (0.12 − 0.076·M1′/M2)·(E/F_y)·r_y; solid rectangular bars, rectangular HSS and boxes, major axis, L_pd = (0.17 − 0.10·M1′/M2)·(E/F_y)·r_y ≥ 0.10·(E/F_y)·r_y; M1′/M2 = +1 when the moment anywhere in the length exceeds M2, M1′ = M1 when M_mid ≤ (M1 + M2)/2, otherwise M1′ = 2·M_mid − M2 < M2. With axial compression L_b ≤ 4.71·r·√(E/F_y) about each axis. No L_pd limit for round or square sections without compression, minor-axis bending without compression, or tension only. Design compression strength ≤ 0.75·F_y·A_g. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-1402",
+        "mechanical/G-4501",
+        "mechanical/G-4502",
+        "mechanical/G-4408"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 17,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 11,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-4503.yaml"
+      },
+      "name_zh": "塑性设计构件的延性要求：钢材、宽厚比、侧向支撑长度与轴力上限（AISC 360 附录 1.3.2）",
+      "keywords": [
+        "AISC 360",
+        "appendix 1",
+        "plastic hinge",
+        "plastic design",
+        "inelastic analysis",
+        "lambda pd",
+        "Lpd",
+        "ductility requirements",
+        "plastic hinge bracing",
+        "美标",
+        "塑性设计",
+        "延性要求",
+        "塑性铰宽厚比",
+        "塑性铰侧向支撑长度"
+      ],
+      "group": "steel-beams",
+      "slug": "g-4503-aisc-plastic-hinge-requirements",
+      "guidance": "Use this before relying on a plastic hinge in an inelastic or plastic analysis to AISC 360. Give the section type, the yield stress and the width-to-thickness ratios; for the hinge segment add the unbraced length, r_y and the end moments. Axial compression tightens the web limit and adds length limits about both axes and a cap of 0.75·F_y·A_g. Each requirement that fails comes back as a warning.",
+      "updated": "2026-12-19T09:42:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 360,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/360"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-4503-V1"
     },
     {
       "id": "mechanical/G-4504",
@@ -68864,7 +69598,7 @@
       "group": "steel-joints",
       "slug": "g-6207-aisc-shear-lag-factor",
       "guidance": "Use this for the end connection of a tension member, when only part of the section is bolted or welded. Pick the Table D3.1 case that matches the connection and give the dimensions it needs; it returns the shear lag factor U, the effective net area and, if you give F_u, the net-section rupture strength.",
-      "updated": "2026-12-19T09:18:36+00:00",
+      "updated": "2026-12-19T09:29:34+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -70306,7 +71040,7 @@
       "group": "steel-joints",
       "slug": "g-6401-aisc-plate-to-hss",
       "guidance": "Use this when a plate is welded to the wall of a round HSS, across it (a transverse plate, such as a beam flange) or along it (a longitudinal plate, such as a shear tab). It gives the force and the bending the HSS wall can take, reduced when the HSS is in compression. For a rectangular HSS it gives the effective width of a plate or branch on its face.",
-      "updated": "2026-12-19T09:18:36+00:00",
+      "updated": "2026-12-19T09:29:34+00:00",
       "changes": [
         {
           "version": "1.0.0",
