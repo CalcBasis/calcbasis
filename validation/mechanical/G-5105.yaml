@@ -1,0 +1,298 @@
+calculation: mechanical/G-5105
+cases:
+- id: G-5105-V1
+  title: 1500 x 8 web in Q235, support stiffeners only, simply supported
+  kind: hand_calculation
+  source: 'h_0/t_w = 187.5, h_0/a = 0: λ_n,s = 187.5/(37 x 1.11 x √5.34) = 1.976. V_u = 1500 x 8 x 125/1.976^1.2
+    = 1,500,000/2.264 = 662.6 kN. τ_cr = 1.1 x 125/1.976² = 35.2 MPa, so the web buckles at 422.7 kN.'
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    shear_design_strength: 125 MPa
+    beam_type: simply_supported
+  expect:
+    no_warnings: true
+    results:
+      stiffener_force:
+        value: 239.85
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 1.976
+        unit: '1'
+        rel_tol: 0.0003
+      ultimate_shear:
+        value: 662.6
+        unit: kN
+        rel_tol: 0.0001
+      critical_shear_stress:
+        value: 35.23
+        unit: MPa
+        rel_tol: 0.0003
+      buckling_shear:
+        value: 422.7
+        unit: kN
+        rel_tol: 0.0002
+- id: G-5105-V2
+  title: Same web with stiffeners at 2000 mm, V = 600 kN, 100 kN on the stiffener, end plate 200 mm out
+  kind: hand_calculation
+  source: 'h_0/a = 0.75, a/h_0 > 1: λ_n,s = 187.5/(41.07 x √(5.34 + 4 x 0.5625)) = 1.657. V_u = 1,500,000/1.657^1.2
+    = 818.2 kN; 600/818.2 = 0.733. τ_cr = 1.1 x 125/1.657² = 50.07 MPa, buckling shear 600.9 kN. N_s = 818.2 − 600.9
+    + 100 = 317.4 kN. H = 217.4 x √(1 + 1.333²) = 362.3 kN. A_c = 3 x 1500 x 362,251/(16 x 200 x 215) = 2369 mm².'
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    shear_design_strength: 125 MPa
+    beam_type: simply_supported
+    stiffener_spacing: 2000 mm
+    design_shear: 600 kN
+    stiffener_load: 100 kN
+    end_plate_distance: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_shear_stress:
+        value: 50.0716
+        unit: MPa
+        rel_tol: 1.0e-05
+      buckling_shear:
+        value: 600.859
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 1.657
+        unit: '1'
+        rel_tol: 0.0002
+      ultimate_shear:
+        value: 818.2
+        unit: kN
+        rel_tol: 0.0001
+      utilization:
+        value: 0.7333
+        unit: '1'
+        rel_tol: 0.0001
+      stiffener_force:
+        value: 317.4
+        unit: kN
+        rel_tol: 0.0002
+      horizontal_force:
+        value: 362.3
+        unit: kN
+        rel_tol: 0.0002
+      end_plate_area:
+        value: 2369
+        unit: mm**2
+        rel_tol: 0.0002
+- id: G-5105-V3
+  title: Stiffeners at 1000 mm, a/h_0 below 1
+  kind: hand_calculation
+  source: 'h_0/a = 1.5: λ_n,s = 187.5/(41.07 x √(4 + 5.34 x 2.25)) = 1.141, in the middle range. V_u = 1,500,000
+    x (1 − 0.5 x 0.341) = 1244.4 kN. τ_cr = (1 − 0.59 x 0.341) x 125 = 99.87 MPa.'
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    shear_design_strength: 125 MPa
+    beam_type: simply_supported
+    stiffener_spacing: 1000 mm
+  expect:
+    no_warnings: true
+    results:
+      stiffener_force:
+        value: 46.0093
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_force:
+        value: 55.2963
+        unit: kN
+        rel_tol: 1.0e-05
+      buckling_shear:
+        value: 1198.38
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 1.141
+        unit: '1'
+        rel_tol: 0.0002
+      ultimate_shear:
+        value: 1244.4
+        unit: kN
+        rel_tol: 0.0001
+      critical_shear_stress:
+        value: 99.87
+        unit: MPa
+        rel_tol: 0.0001
+- id: G-5105-V4
+  title: Frame beam end in Q355, 1200 x 10 web, stiffeners at 1200 mm
+  kind: hand_calculation
+  source: 'ε_k = √(235/355) = 0.8136, η = 1, a/h_0 = 1: λ_n,s = 120/(37 x √9.34)/0.8136 = 1.304. V_u = 1200 x 10
+    x 175/1.304^1.2 = 2,100,000/1.375 = 1527 kN.'
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 10 mm
+    yield_strength: 355 MPa
+    shear_design_strength: 175 MPa
+    beam_type: frame_beam_end
+    stiffener_spacing: 1200 mm
+  expect:
+    no_warnings: true
+    results:
+      stiffener_force:
+        value: 168.896
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_force:
+        value: 238.855
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_shear_stress:
+        value: 113.151
+        unit: MPa
+        rel_tol: 1.0e-05
+      buckling_shear:
+        value: 1357.81
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 1.304
+        unit: '1'
+        rel_tol: 0.0003
+      ultimate_shear:
+        value: 1527
+        unit: kN
+        rel_tol: 0.0005
+- id: G-5105-B1
+  title: Stocky web, λ_n,s below 0.8
+  kind: boundary
+  source: '800 x 12 web, stiffeners at 800 mm: λ_n,s = 66.67/(41.07 x √9.34) = 0.531. V_u = 800 x 12 x 125 = 1200
+    kN, τ_cr = f_v, so no force goes into the stiffeners and H = 0.'
+  inputs:
+    web_depth: 800 mm
+    web_thickness: 12 mm
+    yield_strength: 235 MPa
+    shear_design_strength: 125 MPa
+    beam_type: simply_supported
+    stiffener_spacing: 800 mm
+  expect:
+    no_warnings: true
+    results:
+      shear_slenderness:
+        value: 0.531142
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_shear_stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      buckling_shear:
+        value: 1200.0
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ultimate_shear:
+        value: 1200
+        unit: kN
+        rel_tol: 1.0e-09
+      stiffener_force:
+        value: 0
+        unit: kN
+        rel_tol: 1.0e-09
+      horizontal_force:
+        value: 0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5105-B2
+  title: Web at h_0/t_w = 260
+  kind: boundary
+  source: '2080 x 8 web: above the limit of 250 for beams using post-buckling strength; the result carries a note.'
+  inputs:
+    web_depth: 2080 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    shear_design_strength: 125 MPa
+    beam_type: simply_supported
+    stiffener_spacing: 2080 mm
+  expect:
+    warnings:
+    - web_too_slender
+    results:
+      ultimate_shear:
+        value: 868.027
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffener_force:
+        value: 334.808
+        unit: kN
+        rel_tol: 1.0e-05
+      horizontal_force:
+        value: 473.49
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 2.07145
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_shear_stress:
+        value: 32.0444
+        unit: MPa
+        rel_tol: 1.0e-05
+      buckling_shear:
+        value: 533.219
+        unit: kN
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5105-R1
+  title: Zero web thickness
+  kind: reject
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 0 mm
+    yield_strength: 235 MPa
+    shear_design_strength: 125 MPa
+    beam_type: simply_supported
+  expect_error: out_of_scope
+- id: G-5105-R2
+  title: Zero stiffener spacing
+  kind: reject
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    shear_design_strength: 125 MPa
+    beam_type: simply_supported
+    stiffener_spacing: 0 mm
+  expect_error: out_of_scope
+- id: G-5105-R3
+  title: Zero shear strength
+  kind: reject
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 8 mm
+    yield_strength: 235 MPa
+    shear_design_strength: 0 MPa
+    beam_type: simply_supported
+  expect_error: out_of_scope

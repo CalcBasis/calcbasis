@@ -1,0 +1,354 @@
+calculation: mechanical/G-5106
+cases:
+- id: G-5106-V1
+  title: Girder with 1500 x 8 web and 400 x 20 flanges in Q235, flange not restrained
+  kind: hand_calculation
+  source: I_x = 8 x 1500³/12 + 2 x 8000 x 760² = 1.14916e10 mm⁴, W_x = I_x/770 = 14,924,156 mm³. λ_n,b = 187.5/138
+    = 1.359. ρ = (1 − 0.2/1.359)/1.359 = 0.6277. α_e = 1 − 0.3723 x 750³ x 8/(2 x 1.14916e10) = 0.9453. M_eu = 1.0
+    x 0.9453 x 14,924,156 x 215 = 3033 kN·m.
+  inputs:
+    web_thickness: 8 mm
+    compression_depth: 750 mm
+    moment_of_inertia: 11491600000.0 mm**4
+    section_modulus: 14924155.844155844 mm**3
+    plasticity_factor: 1.0
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    flange_restraint: unrestrained
+  expect:
+    no_warnings: true
+    results:
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_slenderness:
+        value: 1.359
+        unit: '1'
+        rel_tol: 0.0003
+      effective_depth_factor:
+        value: 0.6277
+        unit: '1'
+        rel_tol: 0.0001
+      modulus_reduction:
+        value: 0.9453
+        unit: '1'
+        rel_tol: 0.0001
+      bending_resistance:
+        value: 3033
+        unit: kN*m
+        rel_tol: 0.0002
+- id: G-5106-V2
+  title: Same girder with M = 2900 kN·m and V = 700 kN, V_u = 950 kN
+  kind: hand_calculation
+  source: M_f = (8000 x 760²/760 + 8000 x 760) x 215 = 2614.4 kN·m. (700/475 − 1)² = 0.2244; (2900 − 2614.4)/(3033.3
+    − 2614.4) = 0.6819; sum 0.906. M/M_eu = 0.956 is the largest ratio.
+  inputs:
+    web_thickness: 8 mm
+    compression_depth: 750 mm
+    moment_of_inertia: 11491600000.0 mm**4
+    section_modulus: 14924155.844155844 mm**3
+    plasticity_factor: 1.0
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    flange_restraint: unrestrained
+    design_moment: 2900 kN*m
+    design_shear: 700 kN
+    ultimate_shear: 950 kN
+    larger_flange_area: 8000 mm**2
+    larger_flange_distance: 760 mm
+    smaller_flange_area: 8000 mm**2
+    smaller_flange_distance: 760 mm
+  expect:
+    no_warnings: true
+    results:
+      bending_resistance:
+        value: 3033.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_utilization:
+        value: 0.956069
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.736842
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_reduction:
+        value: 0.945323
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_depth_factor:
+        value: 0.627661
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_slenderness:
+        value: 1.3587
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 2614.4
+        unit: kN*m
+        rel_tol: 0.0001
+      interaction:
+        value: 0.906
+        unit: '1'
+        rel_tol: 0.0005
+      utilization:
+        value: 0.956
+        unit: '1'
+        rel_tol: 0.0003
+- id: G-5106-V3
+  title: Flange restrained against twisting
+  kind: hand_calculation
+  source: λ_n,b = 187.5/177 = 1.059. ρ = 1 − 0.82 x (1.059 − 0.85) = 0.8284. α_e = 1 − 0.1716 x 0.14685 = 0.9748.
+    M_eu = 0.9748 x 14,924,156 x 215 = 3128 kN·m.
+  inputs:
+    web_thickness: 8 mm
+    compression_depth: 750 mm
+    moment_of_inertia: 11491600000.0 mm**4
+    section_modulus: 14924155.844155844 mm**3
+    plasticity_factor: 1.0
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    flange_restraint: restrained
+  expect:
+    no_warnings: true
+    results:
+      modulus_reduction:
+        value: 0.974795
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_slenderness:
+        value: 1.059
+        unit: '1'
+        rel_tol: 0.0004
+      effective_depth_factor:
+        value: 0.8284
+        unit: '1'
+        rel_tol: 0.0002
+      bending_resistance:
+        value: 3128
+        unit: kN*m
+        rel_tol: 0.0003
+- id: G-5106-B1
+  title: 'Low shear and low moment: both terms vanish'
+  kind: boundary
+  source: V = 400 kN is below 0.5·V_u = 475 kN and M = 2000 kN·m is below M_f, so both are raised to those values
+    and the interaction value is 0. The governing ratio is M/M_eu = 0.659.
+  inputs:
+    web_thickness: 8 mm
+    compression_depth: 750 mm
+    moment_of_inertia: 11491600000.0 mm**4
+    section_modulus: 14924155.844155844 mm**3
+    plasticity_factor: 1.0
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    flange_restraint: unrestrained
+    design_moment: 2000 kN*m
+    design_shear: 400 kN
+    ultimate_shear: 950 kN
+    larger_flange_area: 8000 mm**2
+    larger_flange_distance: 760 mm
+    smaller_flange_area: 8000 mm**2
+    smaller_flange_distance: 760 mm
+  expect:
+    no_warnings: true
+    results:
+      bending_resistance:
+        value: 3033.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 2614.4
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_utilization:
+        value: 0.659358
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.421053
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_reduction:
+        value: 0.945323
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_depth_factor:
+        value: 0.627661
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_slenderness:
+        value: 1.3587
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.6594
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-5106-B2
+  title: Full shear with a moment above M_f
+  kind: boundary
+  source: 'V = V_u = 950 kN makes the first term 1.0; any moment above M_f then fails. M = 2700 kN·m: 1 + (2700
+    − 2614.4)/418.9 = 1.204.'
+  inputs:
+    web_thickness: 8 mm
+    compression_depth: 750 mm
+    moment_of_inertia: 11491600000.0 mm**4
+    section_modulus: 14924155.844155844 mm**3
+    plasticity_factor: 1.0
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    flange_restraint: unrestrained
+    design_moment: 2700 kN*m
+    design_shear: 950 kN
+    ultimate_shear: 950 kN
+    larger_flange_area: 8000 mm**2
+    larger_flange_distance: 760 mm
+    smaller_flange_area: 8000 mm**2
+    smaller_flange_distance: 760 mm
+  expect:
+    warnings:
+    - resistance_exceeded
+    results:
+      bending_resistance:
+        value: 3033.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 2614.4
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.20437
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_utilization:
+        value: 0.890134
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_reduction:
+        value: 0.945323
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_depth_factor:
+        value: 0.627661
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_slenderness:
+        value: 1.3587
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction:
+        value: 1.204
+        unit: '1'
+        rel_tol: 0.0005
+- id: G-5106-B3
+  title: 'Stocky web: no reduction'
+  kind: boundary
+  source: A 16 mm web has λ_n,b = 93.75/138 = 0.679 ≤ 0.85, so ρ = 1 and α_e = 1 (the section properties are kept
+    the same for comparison).
+  inputs:
+    web_thickness: 16 mm
+    compression_depth: 750 mm
+    moment_of_inertia: 11491600000.0 mm**4
+    section_modulus: 14924155.844155844 mm**3
+    plasticity_factor: 1.0
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    flange_restraint: unrestrained
+  expect:
+    no_warnings: true
+    results:
+      bending_resistance:
+        value: 3208.69
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bending_slenderness:
+        value: 0.679348
+        unit: '1'
+        rel_tol: 1.0e-05
+      steel_grade_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_depth_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      modulus_reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5106-R1
+  title: Moment and shear given without V_u
+  kind: reject
+  inputs:
+    web_thickness: 8 mm
+    compression_depth: 750 mm
+    moment_of_inertia: 11491600000.0 mm**4
+    section_modulus: 14924155.844155844 mm**3
+    plasticity_factor: 1.0
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    flange_restraint: unrestrained
+    design_moment: 2000 kN*m
+    design_shear: 400 kN
+    larger_flange_area: 8000 mm**2
+    larger_flange_distance: 760 mm
+    smaller_flange_area: 8000 mm**2
+    smaller_flange_distance: 760 mm
+  expect_error: invalid_value
+- id: G-5106-R2
+  title: Only one flange given
+  kind: reject
+  inputs:
+    web_thickness: 8 mm
+    compression_depth: 750 mm
+    moment_of_inertia: 11491600000.0 mm**4
+    section_modulus: 14924155.844155844 mm**3
+    plasticity_factor: 1.0
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    flange_restraint: unrestrained
+    larger_flange_area: 8000 mm**2
+    larger_flange_distance: 760 mm
+  expect_error: invalid_value
+- id: G-5106-R3
+  title: Zero web thickness
+  kind: reject
+  inputs:
+    web_thickness: 0 mm
+    compression_depth: 750 mm
+    moment_of_inertia: 11491600000.0 mm**4
+    section_modulus: 14924155.844155844 mm**3
+    plasticity_factor: 1.0
+    design_strength: 215 MPa
+    yield_strength: 235 MPa
+    flange_restraint: unrestrained
+  expect_error: out_of_scope
