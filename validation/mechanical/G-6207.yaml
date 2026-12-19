@@ -1,0 +1,363 @@
+calculation: mechanical/G-6207
+cases:
+- id: G-6207-V1
+  title: W-shape connected by its flanges only, x̄ = 40 mm, l = 300 mm, A_n = 5000 mm² (case 2), F_u = 450 MPa,
+    LRFD
+  kind: hand_calculation
+  source: U = 1 − 40/300 = 0.867; A_e = 4333 mm²; φP_n = 0.75·450·4333 = 1462.5 kN.
+  inputs:
+    case: case_2
+    net_area: 5000 mm**2
+    eccentricity: 40 mm
+    connection_length: 300 mm
+    tensile_strength: 450 MPa
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      rupture_strength:
+        value: 1950.0
+        unit: kN
+        rel_tol: 1.0e-05
+      table_value:
+        value: 0.866667
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 0.8666666666666667
+        unit: '1'
+        rel_tol: 1.0e-12
+      effective_net_area:
+        value: 4333.333333333333
+        unit: mm**2
+        rel_tol: 1.0e-09
+      available_rupture_strength:
+        value: 1462.5
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6207-V2
+  title: Plate 120 mm wide welded along both edges, l_1 = 160, l_2 = 140 mm, x̄ = 10 mm, A_n = 1200 mm² (case 4)
+  kind: hand_calculation
+  source: l = (160 + 140)/2 = 150 mm; U = 3·150²/(3·150² + 120²)·(1 − 10/150) = 0.769.
+  inputs:
+    case: case_4
+    net_area: 1200 mm**2
+    eccentricity: 10 mm
+    weld_length_1: 160 mm
+    weld_length_2: 140 mm
+    plate_width: 120 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_net_area:
+        value: 923.077
+        unit: mm**2
+        rel_tol: 1.0e-05
+      table_value:
+        value: 0.769231
+        unit: '1'
+        rel_tol: 1.0e-05
+      connection_length_used:
+        value: 150
+        unit: mm
+        rel_tol: 1.0e-12
+      shear_lag_factor:
+        value: 0.7692307692307692
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6207-V3
+  title: Round HSS D = 168 mm with a slotted gusset, l = 200 mm, A_n = 3000 mm², F_u = 450 MPa, ASD (case 5)
+  kind: hand_calculation
+  source: 'D ≤ l < 1.3D = 218.4: x̄ = 168/π = 53.5 mm, U = 1 − 53.5/200 = 0.733; P_n/Ω = 450·A_e/2.00.'
+  inputs:
+    case: case_5
+    net_area: 3000 mm**2
+    diameter: 168 mm
+    connection_length: 200 mm
+    tensile_strength: 450 MPa
+    design_basis: ASD
+  expect:
+    no_warnings: true
+    results:
+      effective_net_area:
+        value: 2197.86
+        unit: mm**2
+        rel_tol: 1.0e-05
+      rupture_strength:
+        value: 989.037
+        unit: kN
+        rel_tol: 1.0e-05
+      table_value:
+        value: 0.73262
+        unit: '1'
+        rel_tol: 1.0e-05
+      eccentricity_used:
+        value: 53.47606087887684
+        unit: mm
+        rel_tol: 1.0e-12
+      shear_lag_factor:
+        value: 0.7326196956056158
+        unit: '1'
+        rel_tol: 1.0e-12
+      available_rupture_strength:
+        value: 494.51829453379065
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6207-V4
+  title: Rectangular HSS B = 150, H = 200 with one central gusset, l = 250 mm, A_n = 4000 mm² (case 6)
+  kind: hand_calculation
+  source: x̄ = (150² + 2·150·200)/(4·350) = 58.9 mm; U = 1 − 58.9/250 = 0.764.
+  inputs:
+    case: case_6_single
+    net_area: 4000 mm**2
+    width: 150 mm
+    height: 200 mm
+    connection_length: 250 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_net_area:
+        value: 3057.14
+        unit: mm**2
+        rel_tol: 1.0e-05
+      table_value:
+        value: 0.764286
+        unit: '1'
+        rel_tol: 1.0e-05
+      eccentricity_used:
+        value: 58.92857142857143
+        unit: mm
+        rel_tol: 1.0e-12
+      shear_lag_factor:
+        value: 0.7642857142857142
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6207-V5
+  title: Same HSS with two side gussets
+  kind: hand_calculation
+  source: x̄ = 150²/(4·350) = 16.1 mm; U = 1 − 16.1/250 = 0.936.
+  inputs:
+    case: case_6_double
+    net_area: 4000 mm**2
+    width: 150 mm
+    height: 200 mm
+    connection_length: 250 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_net_area:
+        value: 3742.86
+        unit: mm**2
+        rel_tol: 1.0e-05
+      table_value:
+        value: 0.935714
+        unit: '1'
+        rel_tol: 1.0e-05
+      eccentricity_used:
+        value: 16.071428571428573
+        unit: mm
+        rel_tol: 1.0e-12
+      shear_lag_factor:
+        value: 0.9357142857142857
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6207-V6
+  title: W-shape flange bolted, 3 bolts per line, b_f = 200, d = 310 mm (case 7)
+  kind: hand_calculation
+  source: 'b_f = 200 < 2d/3 = 206.7 mm: U = 0.85.'
+  inputs:
+    case: case_7_flange
+    net_area: 6000 mm**2
+    fasteners_per_line: '3'
+    flange_width: 200 mm
+    depth: 310 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_net_area:
+        value: 5100.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      table_value:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6207-V7
+  title: Angle with three bolts per line; case 2 with x̄ = 20, l = 150 mm also given (case 8)
+  kind: hand_calculation
+  source: Table value U = 0.60; case 2 gives 1 − 20/150 = 0.867, larger, and may be used.
+  inputs:
+    case: case_8
+    net_area: 1500 mm**2
+    fasteners_per_line: '3'
+    eccentricity: 20 mm
+    connection_length: 150 mm
+  expect:
+    warnings:
+    - case_2_used
+    results:
+      effective_net_area:
+        value: 1300.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      case_2_value:
+        value: 0.866667
+        unit: '1'
+        rel_tol: 1.0e-05
+      table_value:
+        value: 0.8666666666666667
+        unit: '1'
+        rel_tol: 1.0e-12
+      shear_lag_factor:
+        value: 0.8666666666666667
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6207-V8
+  title: Angle with 4 bolts, A_n = 1500, A_g = 1800, connected leg 1100 mm² (case 8, open section)
+  kind: hand_calculation
+  source: Table value 0.80; A_conn/A_g = 0.611 is lower, so U = 0.80.
+  inputs:
+    case: case_8
+    net_area: 1500 mm**2
+    fasteners_per_line: '4'
+    gross_area: 1800 mm**2
+    connected_area: 1100 mm**2
+  expect:
+    no_warnings: true
+    results:
+      effective_net_area:
+        value: 1200.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      table_value:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-12
+      area_ratio:
+        value: 0.6111111111111112
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6207-B1
+  title: Round HSS with l exactly 1.3D = 218.4 mm
+  kind: boundary
+  source: At l = 1.3D, U = 1.0.
+  inputs:
+    case: case_5
+    net_area: 3000 mm**2
+    diameter: 168 mm
+    connection_length: 218.4 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_net_area:
+        value: 3000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      table_value:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      eccentricity_used:
+        value: 53.4761
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6207-B2
+  title: W flange bolted with b_f exactly 2d/3 (b_f = 200, d = 300)
+  kind: boundary
+  source: 'b_f ≥ 2d/3 holds: U = 0.90.'
+  inputs:
+    case: case_7_flange
+    net_area: 6000 mm**2
+    fasteners_per_line: '3'
+    flange_width: 200 mm
+    depth: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_net_area:
+        value: 5400.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      table_value:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6207-B3
+  title: 'Channel with a large connected web: case 2 U = 0.70 but A_conn/A_g = 0.75'
+  kind: boundary
+  source: For open sections U need not be less than A_conn/A_g, so U = 0.75.
+  inputs:
+    case: case_2
+    net_area: 2000 mm**2
+    eccentricity: 45 mm
+    connection_length: 150 mm
+    gross_area: 2400 mm**2
+    connected_area: 1800 mm**2
+  expect:
+    warnings:
+    - area_ratio_used
+    results:
+      effective_net_area:
+        value: 1500.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      table_value:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_lag_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6207-R1
+  title: Round HSS with l = 150 mm < D = 168 mm
+  kind: reject
+  inputs:
+    case: case_5
+    net_area: 3000 mm**2
+    diameter: 168 mm
+    connection_length: 150 mm
+  expect_error: out_of_scope
+- id: G-6207-R2
+  title: Angle with two bolts per line (case 8)
+  kind: reject
+  inputs:
+    case: case_8
+    net_area: 1500 mm**2
+    fasteners_per_line: '2'
+  expect_error: out_of_scope
+- id: G-6207-R3
+  title: Case 2 without x̄
+  kind: reject
+  inputs:
+    case: case_2
+    net_area: 2000 mm**2
+    connection_length: 150 mm
+  expect_error: missing_input
+- id: G-6207-R4
+  title: Unknown case
+  kind: reject
+  inputs:
+    case: case_9
+    net_area: 2000 mm**2
+  expect_error: invalid_value

@@ -3062,3 +3062,36 @@ def test_aisc_stud_reduction_factors_and_load_transfer_split():
     on_steel = _run("G-7606", load_applied_to="steel", **common)
     on_concrete = _run("G-7606", load_applied_to="concrete", **common)
     assert on_steel["transfer_force"] + on_concrete["transfer_force"] == pytest.approx(1000)
+
+
+def test_aisc_shear_lag_cases_and_plate_to_round_hss_trends():
+    common = dict(net_area="4000 mm**2", width="150 mm", height="200 mm", connection_length="250 mm")
+    single = _run("G-6207", case="case_6_single", **common)
+    double = _run("G-6207", case="case_6_double", **common)
+    assert double["shear_lag_factor"] > single["shear_lag_factor"]
+    # Case 4 tends to case 2 as the plate gets narrow.
+    narrow = _run(
+        "G-6207",
+        case="case_4",
+        net_area="500 mm**2",
+        eccentricity="10 mm",
+        weld_length_1="150 mm",
+        weld_length_2="150 mm",
+        plate_width="0.01 mm",
+    )
+    assert narrow["shear_lag_factor"] == pytest.approx(1 - 10 / 150, rel=1e-6)
+
+    hss = dict(shape="round", wall_thickness="8 mm", yield_strength="317 MPa", design_basis="LRFD", diameter="273 mm")
+    tension = _run("G-6401", plate_orientation="transverse", plate_width="200 mm", chord_face="tension", **hss)
+    unloaded = _run(
+        "G-6401",
+        plate_orientation="transverse",
+        plate_width="200 mm",
+        chord_face="compression",
+        chord_axial_force="0.0001 kN",
+        chord_area="6660 mm**2",
+        **hss,
+    )
+    assert unloaded["nominal_strength"] == pytest.approx(tension["nominal_strength"], rel=1e-6)
+    wider = _run("G-6401", plate_orientation="transverse", plate_width="250 mm", chord_face="tension", **hss)
+    assert wider["nominal_strength"] > tension["nominal_strength"]
