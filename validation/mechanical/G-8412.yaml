@@ -1,0 +1,299 @@
+calculation: mechanical/G-8412
+cases:
+- id: G-8412-V1
+  title: Column at 540 °C (1004 °F)
+  kind: hand_calculation
+  source: k_y = 0.6538, k_E = 0.4846 (interpolated at 1004 °F); F_y(T) = 225.6 MPa, E(T) = 96,895 MPa; L_c/r = 62.5;
+    F_e(T) = 244.8 MPa; F_cr(T) = 0.42^√(225.6/244.8)·225.6 = 98.1 MPa; φP_n = 0.9·98.1·9290/1000 = 820.1 kN.
+  inputs:
+    member: compression
+    temperature: 540 degC
+    yield_strength: 345 MPa
+    gross_area: 9290 mm**2
+    effective_length: 4 m
+    radius_of_gyration: 64 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 820.146
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 911.273
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_factor:
+        value: 0.6538
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.4846
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_at_temperature:
+        value: 225.561
+        unit: MPa
+        rel_tol: 1.0e-05
+      modulus_at_temperature:
+        value: 96894.8
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 62.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_buckling_stress:
+        value: 244.816
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 98.0918
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-8412-V2
+  title: Tension member at 650 °C (1202 °F)
+  kind: hand_calculation
+  source: k_y ≈ 0.35; φP_n = 0.9·0.3496·345·5000/1000.
+  inputs:
+    member: tension
+    temperature: 650 degC
+    yield_strength: 345 MPa
+    gross_area: 5000 mm**2
+    required_force: 400 kN
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 540.425
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 600.472
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.740158
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_factor:
+        value: 0.3481
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.2189
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_at_temperature:
+        value: 120.094
+        unit: MPa
+        rel_tol: 1.0e-05
+      modulus_at_temperature:
+        value: 43768.6
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-8412-V3
+  title: Beam, L_b = 3 m ≤ L_r(T)
+  kind: hand_calculation
+  source: F_L(T) = 345(0.2868 − 0.3·0.6538) = 31.28 MPa; c_x = 0.6 + 540/250 = 2.76; M_n(T) from (A-4-3) with C_b
+    = 1.
+  inputs:
+    member: flexure
+    temperature: 540 degC
+    yield_strength: 345 MPa
+    plastic_modulus: 1.6e6 mm**3
+    elastic_modulus_section: 1.4e6 mm**3
+    unbraced_length: 3 m
+    rts: 55 mm
+    torsion_constant: 6.2e5 mm**4
+    flange_distance: 420 mm
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 202.105
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 224.562
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_factor:
+        value: 0.6538
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.4846
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_at_temperature:
+        value: 225.561
+        unit: MPa
+        rel_tol: 1.0e-05
+      modulus_at_temperature:
+        value: 96894.8
+        unit: MPa
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 360.898
+        unit: kN*m
+        rel_tol: 1.0e-05
+      limiting_moment:
+        value: 43.7888
+        unit: kN*m
+        rel_tol: 1.0e-05
+      limiting_length:
+        value: 16.2839
+        unit: m
+        rel_tol: 1.0e-05
+      exponent_cx:
+        value: 2.76
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8412-V4
+  title: Beam, L_b = 20 m > L_r(T)
+  kind: hand_calculation
+  source: (A-4-4) and (A-4-5) govern.
+  inputs:
+    member: flexure
+    temperature: 540 degC
+    yield_strength: 345 MPa
+    plastic_modulus: 1.6e6 mm**3
+    elastic_modulus_section: 1.4e6 mm**3
+    unbraced_length: 20 m
+    rts: 55 mm
+    torsion_constant: 6.2e5 mm**4
+    flange_distance: 420 mm
+    required_moment: 20 kN*m
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 31.4022
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 34.8913
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.636899
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_factor:
+        value: 0.6538
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.4846
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_at_temperature:
+        value: 225.561
+        unit: MPa
+        rel_tol: 1.0e-05
+      modulus_at_temperature:
+        value: 96894.8
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 24.9223
+        unit: MPa
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 360.898
+        unit: kN*m
+        rel_tol: 1.0e-05
+      limiting_moment:
+        value: 43.7888
+        unit: kN*m
+        rel_tol: 1.0e-05
+      limiting_length:
+        value: 16.2839
+        unit: m
+        rel_tol: 1.0e-05
+      exponent_cx:
+        value: 2.76
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8412-B1
+  title: 'Boundary: c_x capped at 3.0 above 600 °C'
+  kind: boundary
+  source: 'T = 700 °C: 0.6 + 2.8 = 3.4 → 3.0.'
+  inputs:
+    member: flexure
+    temperature: 700 degC
+    yield_strength: 345 MPa
+    plastic_modulus: 1.6e6 mm**3
+    elastic_modulus_section: 1.4e6 mm**3
+    unbraced_length: 3 m
+    rts: 55 mm
+    torsion_constant: 6.2e5 mm**4
+    flange_distance: 420 mm
+  expect:
+    no_warnings: true
+    results:
+      design_moment:
+        value: 92.9841
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 103.316
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_factor:
+        value: 0.2626
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.1694
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_at_temperature:
+        value: 90.597
+        unit: MPa
+        rel_tol: 1.0e-05
+      modulus_at_temperature:
+        value: 33871.2
+        unit: MPa
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 144.955
+        unit: kN*m
+        rel_tol: 1.0e-05
+      limiting_moment:
+        value: 9.18666
+        unit: kN*m
+        rel_tol: 1.0e-05
+      limiting_length:
+        value: 26.1015
+        unit: m
+        rel_tol: 1.0e-05
+      exponent_cx:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8412-R1
+  title: 'Reject: 200 °C, no temperature effects'
+  kind: reject
+  source: Use ambient design.
+  inputs:
+    member: tension
+    temperature: 200 degC
+    yield_strength: 345 MPa
+    gross_area: 5000 mm**2
+  expect_error: out_of_scope
+- id: G-8412-R2
+  title: 'Reject: flexure without r_ts'
+  kind: reject
+  source: Missing input.
+  inputs:
+    member: flexure
+    temperature: 540 degC
+    yield_strength: 345 MPa
+    plastic_modulus: 1.6e6 mm**3
+    elastic_modulus_section: 1.4e6 mm**3
+    unbraced_length: 3 m
+    torsion_constant: 6.2e5 mm**4
+    flange_distance: 420 mm
+  expect_error: missing_input

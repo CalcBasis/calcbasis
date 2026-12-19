@@ -1,0 +1,212 @@
+calculation: mechanical/G-8408
+cases:
+- id: G-8408-V1
+  title: Column at 500 °C, both axes
+  kind: hand_calculation
+  source: λ_1 = π√(210000/355) = 76.4; λ̄_z = (3000/75.8)/76.4 = 0.518; λ̄_θ,z = 0.518·√(0.78/0.60) = 0.591; α =
+    0.65√(235/355) = 0.529; φ = 0.831; χ_z,fi = 0.707; N_b,fi = 0.707·14,900·0.78·355/1000 = 2917 kN.
+  inputs:
+    member: compression
+    temperature: 500 degC
+    yield_strength: 355 MPa
+    area: 14900 mm**2
+    buckling_length_y: 3 m
+    radius_y: 130 mm
+    buckling_length_z: 3 m
+    radius_z: 75.8 mm
+  expect:
+    no_warnings: true
+    results:
+      fire_resistance:
+        value: 2916.71
+        unit: kN
+        rel_tol: 1.0e-05
+      yield_factor:
+        value: 0.78
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 0.344353
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_z:
+        value: 0.59058
+        unit: '1'
+        rel_tol: 1.0e-05
+      chi_y:
+        value: 0.831917
+        unit: '1'
+        rel_tol: 1.0e-05
+      chi_z:
+        value: 0.706942
+        unit: '1'
+        rel_tol: 1.0e-05
+      chi_fi:
+        value: 0.70694
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-8408-V2
+  title: Tension member at 600 °C
+  kind: hand_calculation
+  source: N_Rd = 5000·355 = 1775 kN; N_fi = 0.47·1775 = 834.3 kN.
+  inputs:
+    member: tension
+    temperature: 600 degC
+    yield_strength: 355 MPa
+    area: 5000 mm**2
+    fire_design_force: 500 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.599341
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_factor:
+        value: 0.47
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.31
+        unit: '1'
+        rel_tol: 1.0e-05
+      normal_resistance:
+        value: 1775.0
+        unit: kN
+        rel_tol: 1.0e-05
+      fire_resistance:
+        value: 834.25
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8408-V3
+  title: Beam at 600 °C, unprotected, slab on top (κ_1 = 0.7)
+  kind: hand_calculation
+  source: M_Rd = 1869e3·355 = 663.5 kN·m; M_fi = 0.47·663.5/0.7 = 445.5 kN·m.
+  inputs:
+    member: bending
+    temperature: 600 degC
+    yield_strength: 355 MPa
+    section_modulus: 1869e3 mm**3
+    exposure: three_sides_unprotected
+  expect:
+    no_warnings: true
+    results:
+      yield_factor:
+        value: 0.47
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.31
+        unit: '1'
+        rel_tol: 1.0e-05
+      normal_moment:
+        value: 663.495
+        unit: kN*m
+        rel_tol: 1.0e-05
+      adaptation_product:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_moment:
+        value: 445.4895
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-8408-V4
+  title: Lateral-torsional buckling at 550 °C, compression flange 500 °C
+  kind: hand_calculation
+  source: 'θ_a,com = 500 °C: k_y = 0.78, k_E = 0.60; λ̄_LT,θ = 0.8·√(0.78/0.6) = 0.912; α = 0.65√(235/275) = 0.601.'
+  inputs:
+    member: lateral_torsional
+    temperature: 550 degC
+    yield_strength: 275 MPa
+    section_modulus: 1000e3 mm**3
+    lt_slenderness: 0.8
+    compression_flange_temperature: 500 degC
+    fire_design_moment: 80 kN*m
+  expect:
+    no_warnings: true
+    results:
+      fire_moment:
+        value: 109.754
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.7289
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_factor:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.455
+        unit: '1'
+        rel_tol: 1.0e-05
+      lt_slenderness_fire:
+        value: 0.91214
+        unit: '1'
+        rel_tol: 1.0e-05
+      chi_lt_fi:
+        value: 0.511675
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8408-B1
+  title: 'Boundary: κ_1κ_2 product cap at M_Rd near 20 °C'
+  kind: boundary
+  source: 'At 100 °C k_y = 1; κ_1 = 0.70 and κ_2 = 0.85: 1/(0.595) > 1, so M_fi is capped at M_Rd; warning capped_at_mrd.'
+  inputs:
+    member: bending
+    temperature: 100 degC
+    yield_strength: 355 MPa
+    section_modulus: 1000e3 mm**3
+    exposure: three_sides_unprotected
+    indeterminate_support: 1
+  expect:
+    warnings:
+    - capped_at_mrd
+    results:
+      yield_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      normal_moment:
+        value: 355.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      adaptation_product:
+        value: 0.595
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_moment:
+        value: 355.0
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-8408-R1
+  title: 'Reject: 1200 °C, no strength left'
+  kind: reject
+  source: k_y = 0.
+  inputs:
+    member: tension
+    temperature: 1200 degC
+    yield_strength: 355 MPa
+    area: 5000 mm**2
+  expect_error: out_of_scope
+- id: G-8408-R2
+  title: 'Reject: compression without buckling length'
+  kind: reject
+  source: Missing l_fi,y.
+  inputs:
+    member: compression
+    temperature: 500 degC
+    yield_strength: 355 MPa
+    area: 14900 mm**2
+    radius_y: 130 mm
+  expect_error: missing_input

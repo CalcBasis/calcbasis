@@ -3427,3 +3427,40 @@ def test_fire_factors_return_table_rows_and_critical_temperatures_match_table_4_
         assert factors("aisc_360_16", (row[0] - 32.0) * 5.0 / 9.0) == pytest.approx(row[1:], abs=1e-9)
     for mu0, theta in ((0.22, 711), (0.30, 664), (0.40, 620), (0.50, 585), (0.60, 554), (0.62, 549), (0.70, 526)):
         assert abs(critical_temperature(mu0) - theta) <= 0.5
+
+
+def test_fire_member_checks_reduce_to_ambient_and_i_section_geometry_is_consistent():
+    import math
+
+    from calcbasis_mechanical.steel.g8402_en_fire_section_factor import i_section
+    from calcbasis_mechanical.steel.g8408_en_fire_member_resistance import chi_fi
+
+    # Without fillets the I section is three plates; each fillet adds (1 - π/4)r² of area.
+    area0, per0 = i_section(300, 300, 11, 19, 0)
+    assert area0 == pytest.approx(2 * 300 * 19 + 262 * 11)
+    assert per0 == pytest.approx(2 * 300 + 4 * 300 - 2 * 11)
+    area, per = i_section(300, 300, 11, 19, 27)
+    assert area - area0 == pytest.approx(4 * (1 - math.pi / 4) * 27**2)
+    assert per0 - per == pytest.approx(4 * (2 - math.pi / 2) * 27)
+    # χ_fi tends to 1 at zero slenderness and matches the closed form elsewhere.
+    assert chi_fi(0.0, 355) == pytest.approx(1.0)
+    lam, alpha = 1.0, 0.65 * math.sqrt(235 / 275)
+    phi = 0.5 * (1 + alpha * lam + lam**2)
+    assert chi_fi(lam, 275) == pytest.approx(1 / (phi + math.sqrt(phi**2 - lam**2)))
+    # Tension in fire at 20 °C equals the normal-temperature resistance.
+    cold = _run("G-8408", member="tension", temperature="20 degC", yield_strength="355 MPa", area="5000 mm**2")
+    assert cold["fire_resistance"] == pytest.approx(cold["normal_resistance"])
+    # AISC flexure at L_b → 0 reaches M_p(T) when C_b = 1.
+    beam = _run(
+        "G-8412",
+        member="flexure",
+        temperature="540 degC",
+        yield_strength="345 MPa",
+        plastic_modulus="1.6e6 mm**3",
+        elastic_modulus_section="1.4e6 mm**3",
+        unbraced_length="0.001 m",
+        rts="55 mm",
+        torsion_constant="6.2e5 mm**4",
+        flange_distance="420 mm",
+    )
+    assert beam["nominal_moment"] == pytest.approx(beam["plastic_moment"], rel=1e-3)

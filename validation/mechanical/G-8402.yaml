@@ -1,0 +1,226 @@
+calculation: mechanical/G-8402
+cases:
+- id: G-8402-V1
+  title: Rolled I 300×300×11×19, r = 27, unprotected, four sides
+  kind: hand_calculation
+  source: A = 2·300·19 + 262·11 + (4 − π)·27² = 14,908 mm²; P = 600 + 1200 − 22 + (2π − 8)·27 = 1731.6 mm; A_m/V
+    = 116.2 m⁻¹; box 2·600/A = 80.5 m⁻¹; k_sh = 0.9·80.5/116.2 = 0.624.
+  inputs:
+    shape: i_section
+    exposure: unprotected
+    height: 300 mm
+    width: 300 mm
+    web_thickness: 11 mm
+    flange_thickness: 19 mm
+    root_radius: 27 mm
+  expect:
+    no_warnings: true
+    results:
+      section_factor:
+        value: 116.157
+        unit: 1/m
+        rel_tol: 1.0e-05
+      shadow_factor:
+        value: 0.623684
+        unit: '1'
+        rel_tol: 1.0e-05
+      box_factor:
+        value: 80.4949
+        unit: 1/m
+        rel_tol: 1.0e-05
+      perimeter:
+        value: 1731.65
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 14907.77896
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: G-8402-V2
+  title: Same section, three sides, contour protection
+  kind: hand_calculation
+  source: A_p/V = (1731.6 − 300)/14,908 = 96.0 m⁻¹.
+  inputs:
+    shape: i_section
+    exposure: contour_protection
+    height: 300 mm
+    width: 300 mm
+    web_thickness: 11 mm
+    flange_thickness: 19 mm
+    root_radius: 27 mm
+    sides_exposed: 3
+  expect:
+    no_warnings: true
+    results:
+      section_factor:
+        value: 96.0335
+        unit: 1/m
+        rel_tol: 1.0e-05
+      box_factor:
+        value: 60.3712
+        unit: 1/m
+        rel_tol: 1.0e-05
+      area:
+        value: 14907.8
+        unit: mm**2
+        rel_tol: 1.0e-05
+      perimeter:
+        value: 1731.65
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-8402-V3
+  title: Same section, hollow board protection, four sides
+  kind: hand_calculation
+  source: A_p/V = 2(300 + 300)/14,908 = 80.5 m⁻¹.
+  inputs:
+    shape: i_section
+    exposure: hollow_protection
+    height: 300 mm
+    width: 300 mm
+    web_thickness: 11 mm
+    flange_thickness: 19 mm
+    root_radius: 27 mm
+  expect:
+    no_warnings: true
+    results:
+      section_factor:
+        value: 80.4949
+        unit: 1/m
+        rel_tol: 1.0e-05
+      box_factor:
+        value: 80.4949
+        unit: 1/m
+        rel_tol: 1.0e-05
+      area:
+        value: 14907.8
+        unit: mm**2
+        rel_tol: 1.0e-05
+      perimeter:
+        value: 1731.65
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-8402-V4
+  title: Welded I 600×250×10×20, unprotected, three sides
+  kind: hand_calculation
+  source: A = 2·250·20 + 560·10 = 15,600 mm²; P = 1200 + 1000 − 20 = 2180 mm; three sides 1930 mm → 123.7 m⁻¹; box
+    (1200 + 250)/15,600 = 92.9 m⁻¹; k_sh = 0.9·92.9/123.7 = 0.676.
+  inputs:
+    shape: i_section
+    exposure: unprotected
+    height: 600 mm
+    width: 250 mm
+    web_thickness: 10 mm
+    flange_thickness: 20 mm
+    sides_exposed: 3
+  expect:
+    no_warnings: true
+    results:
+      shadow_factor:
+        value: 0.676166
+        unit: '1'
+        rel_tol: 1.0e-05
+      box_factor:
+        value: 92.9487
+        unit: 1/m
+        rel_tol: 1.0e-05
+      area:
+        value: 15600.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      perimeter:
+        value: 2180.0
+        unit: mm
+        rel_tol: 1.0e-05
+      section_factor:
+        value: 123.71794871794873
+        unit: 1/m
+        rel_tol: 1.0e-09
+- id: G-8402-V5
+  title: CHS 219.1×8, unprotected
+  kind: hand_calculation
+  source: A = π(219.1² − 203.1²)/4 = 5306 mm²; A_m/V = π·219.1/5306 = 129.7 m⁻¹ (table 4.2 approximation 1/t = 125);
+    k_sh = 1.
+  inputs:
+    shape: chs
+    exposure: unprotected
+    width: 219.1 mm
+    wall_thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      section_factor:
+        value: 129.737
+        unit: 1/m
+        rel_tol: 1.0e-05
+      box_factor:
+        value: 165.186
+        unit: 1/m
+        rel_tol: 1.0e-05
+      area:
+        value: 5305.52
+        unit: mm**2
+        rel_tol: 1.0e-05
+      perimeter:
+        value: 688.323
+        unit: mm
+        rel_tol: 1.0e-05
+      shadow_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8402-B1
+  title: 'Boundary: thick RHS with A_m/V below 10 m⁻¹'
+  kind: boundary
+  source: 'RHS 2000×2000×150: A = 2000² − 1700² = 1.11e6 mm², A_m/V = 8000/1.11e6·1000 = 7.2 m⁻¹ < 10: warning below_10.'
+  inputs:
+    shape: rhs
+    exposure: unprotected
+    width: 2000 mm
+    height: 2000 mm
+    wall_thickness: 150 mm
+  expect:
+    warnings:
+    - below_10
+    results:
+      section_factor:
+        value: 7.20721
+        unit: 1/m
+        rel_tol: 1.0e-05
+      shadow_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      box_factor:
+        value: 7.20721
+        unit: 1/m
+        rel_tol: 1.0e-05
+      area:
+        value: 1110000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      perimeter:
+        value: 8000.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-8402-R1
+  title: 'Reject: flanges thicker than half the depth'
+  kind: reject
+  source: 2t_f ≥ h.
+  inputs:
+    shape: i_section
+    exposure: unprotected
+    height: 300 mm
+    width: 300 mm
+    web_thickness: 11 mm
+    flange_thickness: 160 mm
+    root_radius: 27 mm
+  expect_error: invalid_value
+- id: G-8402-R2
+  title: 'Reject: hollow section without wall thickness'
+  kind: reject
+  source: Missing t.
+  inputs:
+    shape: chs
+    exposure: unprotected
+    width: 219.1 mm
+  expect_error: missing_input
