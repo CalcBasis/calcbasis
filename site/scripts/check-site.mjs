@@ -44,6 +44,70 @@ for (const c of closed) {
 const sitemap = read('dist/sitemap-0.xml');
 for (const c of open) if (!sitemap.includes(`/${c.slug}/</loc><lastmod>`)) problems.push(`${c.id}: not in the sitemap with a lastmod`);
 
+// Sitemap completeness: every calculation with a page, and every calculation page linked from /calculations/, is in the sitemap, and nothing else is.
+{
+  const withPage = [...open, ...closed.map((c) => catalog.calculations.find((x) => x.id === c.id))];
+  const expected = new Set(withPage.map((c) => `/calculations/${c.id.split('/')[0]}/${c.slug}/`));
+  const groupPaths = new Set(catalog.calculations.map((c) => `/calculations/${c.id.split('/')[0]}/${c.group}/`));
+  const inSitemap = new Set([...sitemap.matchAll(/<loc>https?:\/\/[^/]+(\/calculations\/[^/]+\/[^/<]+\/)<\/loc>/g)].map((m) => m[1]).filter((u) => !groupPaths.has(u)));
+  for (const u of expected) if (!inSitemap.has(u)) problems.push(`sitemap: ${u} is missing`);
+  for (const u of inSitemap) if (!expected.has(u)) problems.push(`sitemap: ${u} is not a calculation page of the catalog`);
+  if (inSitemap.size !== expected.size) problems.push(`sitemap: ${inSitemap.size} calculation pages, the catalog has ${expected.size} with a page`);
+  const index = read('dist/calculations/index.html') + read('dist/calculations/mechanical/index.html') + [...groupPaths].map((g) => read(`dist${g}index.html`)).join('');
+  for (const u of new Set([...index.matchAll(/href="(\/calculations\/[^/"]+\/[^/"]+\/)"/g)].map((m) => m[1]))) if (!groupPaths.has(u) && !inSitemap.has(u)) problems.push(`sitemap: ${u} is linked from the calculation lists but missing`);
+  // llms.txt states the number of calculations.
+  const stated = /There are (\d+) calculations/.exec(read('dist/llms.txt'))?.[1];
+  if (Number(stated) !== catalog.calculations.length) problems.push(`llms.txt: says ${stated} calculations, the catalog has ${catalog.calculations.length}`);
+}
+
+// Search titles, descriptions and structured data of every calculation page.
+{
+  const unescape = (t) => t.replace(/&#39;|&#x27;/g, "'").replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&');
+  const ids = new Set(catalog.calculations.map((c) => c.id.split('/')[1]));
+  const meta = (html, prop) => unescape(new RegExp(`<meta (?:property|name)="${prop}" content="([^"]*)"`).exec(html)?.[1] ?? '');
+  const seen = new Map();
+  for (const c of [...open, ...closed]) {
+    const file = `dist/calculations/${c.id.split('/')[0]}/${c.slug}/index.html`;
+    if (!existsSync(new URL(file, root))) continue;
+    const html = read(file);
+    const title = unescape(/<title>([^<]*)<\/title>/.exec(html)?.[1] ?? '');
+    const d = meta(html, 'description');
+    if (!title) problems.push(`${c.id}: no title`);
+    if (seen.has(title)) problems.push(`${c.id}: same title as ${seen.get(title)}`);
+    seen.set(title, c.id);
+    if (d.length < 50) problems.push(`${c.id}: meta description is missing or too short`);
+    if (d.endsWith('…') || d.endsWith('...')) problems.push(`${c.id}: meta description is cut off`);
+    const firstOutput = (c.outputs ?? [])[0]?.name.replace(/_/g, ' ');
+    if (firstOutput && d.includes(`Returns ${firstOutput},`)) problems.push(`${c.id}: meta description lists output names`);
+    for (const m of d.matchAll(/(?<![\w/-])(?:[a-z]+\/)?([A-Z]-\d+(?:-[a-z]+)?)(?![\w-])/g)) if (ids.has(m[1])) problems.push(`${c.id}: meta description names ${m[1]}; write one in src/lib/seo.ts`);
+    for (const prop of ['og:description', 'twitter:description']) if (meta(html, prop) !== d) problems.push(`${c.id}: ${prop} differs from the meta description`);
+    if (!html.includes('id="glance-h"')) problems.push(`${c.id}: no "At a glance" block`);
+    if (html.includes('not open to the public yet') && html.includes('public beta')) problems.push(`${c.id}: page says both that the hosted service is closed and in public beta`);
+    let graph = [];
+    for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) {
+      try { graph = graph.concat(JSON.parse(m[1])['@graph'] ?? []); } catch { problems.push(`${c.id}: structured data does not parse`); }
+    }
+    const article = graph.find((g) => g['@type'] === 'TechArticle');
+    const crumbs = graph.find((g) => g['@type'] === 'BreadcrumbList');
+    if (!article) problems.push(`${c.id}: no TechArticle data`);
+    else {
+      if (article.description !== d) problems.push(`${c.id}: TechArticle description differs from the meta description`);
+      if (!article.datePublished || !article.dateModified) problems.push(`${c.id}: TechArticle has no datePublished or dateModified`);
+      if (!article.citation?.length) problems.push(`${c.id}: TechArticle has no citation`);
+      if (article.license && !open.includes(c)) problems.push(`${c.id}: closed page claims a licence in its structured data`);
+    }
+    if (!crumbs || crumbs.itemListElement.at(-1).name !== c.name) problems.push(`${c.id}: last breadcrumb is not the calculation name`);
+  }
+  // Every other page: structured data parses and does not carry the old status line.
+  const all = [];
+  (function walk(dir) { for (const e of readdirSync(new URL(dir, root), { withFileTypes: true })) { if (e.isDirectory()) walk(`${dir}${e.name}/`); else if (e.name.endsWith('.html')) all.push(`${dir}${e.name}`); } })('dist/');
+  for (const page of all) {
+    const html = read(page);
+    if (html.includes('Early development.')) problems.push(`${page}: still says "Early development."`);
+    for (const m of html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) { try { JSON.parse(m[1]); } catch { problems.push(`${page}: structured data does not parse`); } }
+  }
+}
+
 // Change history: every recorded change must be on the calculation's page and in the changelog, with its references.
 // The newest days are on /changelog/, every day is on its month page; together they must hold every reference.
 if (!existsSync(new URL('dist/changelog/index.html', root))) problems.push('no page at dist/changelog/index.html');

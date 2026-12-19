@@ -7,9 +7,11 @@ import { notes, noteUrl, longDate } from '../../lib/notes';
 import Figure from '../figures/Figure.astro';
 import { FIGURES } from '../../lib/figures';
 import { GITHUB_REPO } from '../../i18n';
+import { MCP_LIVE, MCP_ENDPOINT } from '../../site.config';
+import { SEO } from '../../lib/seo';
 import {
   type Calculation, type Param, DOMAINS, groups, domainOf, shortId, generatedFor, groupUrl, calcUrl, byId,
-  tex, unit, num, quantity, plainSymbol, isOpen, inGroup, hasPage, metaTitle, metaDescription, rangeText, KIND, LICENSE, CHANGE_KIND, date, linkIds, firstSentence,
+  tex, unit, num, quantity, plainSymbol, isOpen, inGroup, hasPage, metaTitle, metaDescription, rangeText, KIND, LICENSE, CHANGE_KIND, date, linkIds, firstSentence, relatedTo,
 } from '../../lib/catalog';
 
 interface Props { calc: Calculation }
@@ -51,7 +53,7 @@ const checks = calc.applicability_checks ?? [];
 const sources = calc.sources ?? [];
 const v = calc.verification!;
 const kinds = Object.entries(v.by_kind).map(([k, n]) => `${n} ${KIND[k].toLowerCase()}`).join(', ');
-const related = calc.related.map(byId).filter((c): c is Calculation => !!c);
+const related = relatedTo(calc);
 // Previous and next calculation with a page in the same group, in catalog order.
 const siblings = inGroup(domain, calc.group).filter(hasPage);
 const at = siblings.findIndex((c) => c.id === calc.id);
@@ -96,6 +98,16 @@ const sections = [
 ];
 const n = (key: string) => String(sections.findIndex((s) => s[0] === key) + 1).padStart(2, '0');
 
+// At a glance: a short summary under the lead, built only from what the page already states further down.
+const withUnit = (p: Param) => `${p.name.replace(/_/g, ' ')}${p.kind !== 'choice' && p.kind !== 'table' && p.unit && p.unit !== '1' ? ` (${unit(p.unit)})` : ''}`;
+const listed = (ps: Param[], max = 10) => ps.slice(0, max).map(withUnit).join(', ') + (ps.length > max ? `, and ${ps.length - max} more` : '');
+const methods = sources.slice(0, 3).map((x) => `${x.title}${x.year && !x.title.includes(String(x.year)) ? ` (${x.year})` : ''}`);
+const keyFormula = calc.formulas?.[0]?.text;
+const mainLimit = calc.limitations?.[0] ? firstSentence(calc.limitations[0]) : '';
+const exampleTitle = f?.title ?? published[0]?.title;
+const seeAlso = SEO[calc.id]?.seeAlso ?? [];
+const added = changes.filter((ch) => ch.kind === 'added').map((ch) => ch.date).sort()[0];
+
 const title = metaTitle(calc);
 const description = metaDescription(calc);
 const graph = [
@@ -106,12 +118,15 @@ const graph = [
     description,
     url,
     mainEntityOfPage: url,
+    ...(added ? { datePublished: added } : {}),
     dateModified: calc.updated,
     inLanguage: 'en',
     author: { '@id': `${site.href}#org` },
     publisher: { '@id': `${site.href}#org` },
     isPartOf: { '@id': `${site.href}#website` },
     about: group.name,
+    keywords: [calc.name, group.name, DOMAINS[domain].name].join(', '),
+    ...(sources.length ? { citation: sources.map((x) => x.title) } : {}),
     ...(open ? { license: 'https://www.gnu.org/licenses/agpl-3.0.html' } : {}),
   },
   {
@@ -120,7 +135,7 @@ const graph = [
       { name: 'Calculations', item: new URL('/calculations/', site).href },
       { name: DOMAINS[domain].name, item: new URL(`/calculations/${domain}/`, site).href },
       { name: group.name, item: new URL(groupUrl(domain, calc.group), site).href },
-      { name: id, item: url },
+      { name: calc.name, item: url },
     ].map((x, i) => ({ '@type': 'ListItem', position: i + 1, ...x })),
   },
 ];
@@ -140,6 +155,20 @@ const graph = [
   <h1 class="calc-title">{calc.name}</h1>
   <p class="calc-lead" set:html={linkIds(calc.summary, domain)} />
   {!open && <p class="closed-note">The method, formulas, limits and sources of this calculation are public and listed here. Its code is closed source, and it runs only on the hosted CalcBasis service.</p>}
+
+  <section class="glance" aria-labelledby="glance-h">
+    <h2 id="glance-h" class="glance-h">At a glance</h2>
+    <dl>
+      {methods.length > 0 && <div><dt>Method / standard</dt><dd>{methods.map((m) => <span class="block">{m}</span>)}{sources.length > methods.length && <a class="small" href="#sources">All {sources.length} sources</a>}</dd></div>}
+      {inputs.length > 0 && <div><dt>Inputs</dt><dd>{listed(inputs)}</dd></div>}
+      {outputs.length > 0 && <div><dt>Outputs</dt><dd>{listed(outputs)}</dd></div>}
+      {keyFormula && <div><dt>Key formula</dt><dd><code>{keyFormula}</code></dd></div>}
+      {mainLimit && <div><dt>Main limit</dt><dd set:html={linkIds(mainLimit, domain)} /></div>}
+      {exampleTitle && <div><dt>{open ? 'Worked example' : 'Published case'}</dt><dd><a href="#example">{exampleTitle}</a></dd></div>}
+      {seeAlso.length > 0 && <div><dt>See also</dt><dd>{seeAlso.map((x) => <a class="block" href={x.href}>{x.text}</a>)}</dd></div>}
+      <div><dt>Category</dt><dd><a href={groupUrl(domain, calc.group)}>All {siblings.length} calculations in {group.name}</a></dd></div>
+    </dl>
+  </section>
 
   <div class="calc-layout">
     <article class="calc-main">
@@ -358,8 +387,12 @@ const graph = [
         <p class="measure">From an AI assistant connected to {open ? 'a CalcBasis MCP server' : 'the hosted CalcBasis MCP server'}, with the inputs of the {open ? 'worked example' : 'published case'}:</p>
         <pre class="code">{call}</pre>
         {open
-          ? <p class="small after">There is no calculator on this page. The engine runs from source today; see the <a href={`${GITHUB_REPO}#readme`}>repository</a> for how to connect.</p>
-          : <p class="small after">This calculation cannot be run from the open-source code. The hosted service is not open to the public yet.</p>}
+          ? <p class="small after">There is no interactive calculator on this page. {MCP_LIVE
+              ? <>Run this calculation from an AI assistant connected to the CalcBasis MCP server (public beta, free, no sign-in): see <a href="/agents/">how to connect an agent</a>. It also runs from the <a href={`${GITHUB_REPO}#readme`}>open-source engine</a>.</>
+              : <>The engine runs from source today; see the <a href={`${GITHUB_REPO}#readme`}>repository</a> for how to connect.</>}</p>
+          : <p class="small after">{MCP_LIVE
+              ? <>This calculation is closed source and cannot be run from the open-source code. It runs on the hosted CalcBasis MCP endpoint (public beta, free, no sign-in): <code>{MCP_ENDPOINT}</code>. See <a href="/agents/">how to connect an agent</a>.</>
+              : <>This calculation cannot be run from the open-source code. The hosted service is not open to the public yet.</>}</p>}
       </section>
 
       {related.length > 0 && (

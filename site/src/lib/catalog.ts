@@ -4,6 +4,7 @@ import generatedJson from '../data/generated.json';
 // Public description of the closed-source calculations, exported by the private repository's own tooling.
 // The site never reads the private repository; it only reads this file.
 import closedJson from '../data/closed-catalog.json';
+import { SEO } from './seo';
 
 export interface Range {
   hard_min?: number; hard_min_exclusive?: boolean; hard_max?: number; hard_max_exclusive?: boolean;
@@ -24,7 +25,7 @@ export interface Calculation {
   formulas?: { text: string; latex: string }[];
   assumptions?: string[]; limitations?: string[]; applicability_checks?: Check[]; sources?: Source[];
   verification?: { cases: number; by_kind: Record<string, number>; file: string };
-  featured_case?: string; methods?: string[]; note?: string;
+  featured_case?: string; methods?: string[]; note?: string; keywords?: string[];
   featured_cases?: PublishedCase[];
   changes?: Change[];
 }
@@ -204,65 +205,77 @@ export function plainSymbol(latex?: string): string {
     .replace(/[{}]/g, '');
 }
 
+const BRAND = ' | CalcBasis';
 /**
- * Title for the browser tab and the search result: the calculation name, then the site name once.
- * Google sets no length limit and shortens long title links itself, so the name is never cut here.
+ * "Name | CalcBasis" when the whole title stays within 65 characters, otherwise the name alone.
+ * The name is never shortened to make room for the site name.
  */
-/** "Name | CalcBasis", or the name alone when the suffix would push the title past about 60 characters (search results cut it there). */
 export function brandTitle(name: string): string {
-  return `${name} | CalcBasis`.length <= 60 ? `${name} | CalcBasis` : name;
+  return name.length + BRAND.length <= 65 ? `${name}${BRAND}` : name;
 }
+/** Title for the browser tab and the search result: the hand-written one where there is one, else the name with the site name. */
 export function metaTitle(c: Calculation): string {
-  return brandTitle(c.name);
+  return SEO[c.id]?.title ?? brandTitle(c.name);
 }
-/** Whole sentences up to max characters; the first sentence cut at a word when it alone is longer. */
+const SENTENCES = /(?<=[.!?])\s+(?=[A-Z])/;
+/** Whole sentences up to max characters; the whole first sentence when it alone is longer. */
 export function clip(text: string, max = 160): string {
   let out = '';
-  for (const s of text.split(/(?<=[.!?])\s+(?=[A-Z])/)) {
+  for (const s of text.split(SENTENCES)) {
     if ((out ? out.length + 1 : 0) + s.length > max) break;
     out = out ? `${out} ${s}` : s;
   }
-  return out || `${text.slice(0, text.lastIndexOf(' ', max - 2)).replace(/[,;:\s]+$/, '')}…`;
+  return out || text.split(SENTENCES)[0];
 }
+const ID = /(?<![\w/-])(?:[a-z]+\/)?([A-Z]-\d+(?:-[a-z]+)?)(?![\w-])/g;
+/** Ids of other calculations of the catalog that a text names, in order of appearance. */
+export function idsIn(text: string, domain = 'mechanical'): string[] {
+  return [...text.matchAll(ID)].map((m) => `${domain}/${m[1]}`).filter((id, i, all) => byId(id) && all.indexOf(id) === i);
+}
+const namesCalc = (text: string) => idsIn(text).length > 0;
 /**
- * Meta description: what the calculation is, then what it returns, in at most about 160 characters.
- * Whole sentences of the summary are used while they fit. A first sentence that is too long is cut
- * where its list of results starts (the colon) or at the start of a clause, never inside a list or
- * a bracket; if no such place exists it is cut at a word and marked with an ellipsis. A short
- * result is completed with the names of the outputs.
+ * Meta description, from the summary at the top of the page.
+ * The first sentence; a second one is added when the first is shorter than 110 characters and both fit in 155,
+ * or when the first is shorter than 60 characters.
+ * A first sentence longer than 160 characters is ended where its list of results starts (the colon) or
+ * at the start of a clause, never inside a list or a bracket, and closed with a full stop; where there is
+ * no such place, or fewer than 80 characters would be left, the whole sentence is used (a search engine
+ * shortens a long description itself). Nothing is cut inside a clause and no ellipsis is added.
+ * Calculation ids mean nothing in a search result: a bracket or a closing clause that names one is left out.
+ * A hand-written description in seo.ts replaces all of this.
  */
 export function metaDescription(c: Calculation, max = 160): string {
-  const text = c.summary.replace(/\b[a-z]+\/([A-Z]-\d+(?:-[a-z]+)?)\b/g, '$1');
-  const sentences = text.split(/(?<=[.!?])\s+(?=[A-Z])/).map((x) => x.trim());
-  let out = '';
-  for (const sentence of sentences) {
-    if ((out ? out.length + 1 : 0) + sentence.length > max) break;
-    out = out ? `${out} ${sentence}` : sentence;
+  const own = SEO[c.id]?.description;
+  if (own) return own;
+  const balanced = (h: string) => (h.match(/\(/g)?.length ?? 0) === (h.match(/\)/g)?.length ?? 0);
+  const sentences = c.summary.split(SENTENCES).map((x) => x.trim());
+  // Brackets that only point at another calculation, e.g. "(G-3301)" or "(mechanical/W-15)".
+  let first = sentences[0].replace(/\s*\(([^()]*)\)/g, (m, inner) => (namesCalc(inner) ? '' : m));
+  // A closing clause that names another calculation, e.g. ", using the heat balance of P-802".
+  while (namesCalc(first)) {
+    const at = [...first.matchAll(ID)].find((m) => byId(`mechanical/${m[1]}`))!.index!;
+    const comma = first.lastIndexOf(', ', at);
+    if (comma < 40 || !balanced(first.slice(0, comma))) break;
+    first = `${first.slice(0, comma).replace(/,?\s+(?:and|or)$/, '')}.`;
   }
-  if (!out) {
-    const first = sentences[0];
-    const balanced = (h: string) => (h.match(/\(/g)?.length ?? 0) === (h.match(/\)/g)?.length ?? 0);
-    const colon = first.indexOf(':');
-    let cut = colon >= 40 && colon < max ? colon : -1;
-    if (cut < 0) for (const m of first.matchAll(/, (?=(?:with|for|from|by|in|including|using|which|where|when|plus|to|as|so|on)\b)/g)) if (m.index! >= 60 && m.index! < max && balanced(first.slice(0, m.index!))) cut = m.index!;
-    if (cut > 0) out = `${first.slice(0, cut).replace(/,?\s+(?:and|or)$/, '')}.`;
-    else {
-      let head = first.slice(0, first.lastIndexOf(' ', max - 2));
-      while (!balanced(head)) head = head.slice(0, head.lastIndexOf('(')).trimEnd();
-      out = `${head.replace(/[,;:\s]+$/, '')}…`;
-    }
+  if (first.length > max) {
+    // Too little is left when the cut comes early: then the whole sentence says more than a stub does.
+    const colon = first.indexOf(': ');
+    let cut = colon >= 80 && colon < max ? colon : -1;
+    if (cut < 0 && colon < 0) for (const m of first.matchAll(/, (?=(?:with|for|from|by|in|including|using|which|where|when|plus|to|as|so|on)\b)/g)) if (m.index! >= 80 && m.index! < max && balanced(first.slice(0, m.index!))) cut = m.index!;
+    if (cut > 0) first = `${first.slice(0, cut).replace(/,?\s+(?:and|or)$/, '')}.`;
   }
-  // Short: say what comes back, using the output names.
-  const names = (c.outputs ?? []).map((o) => o.name.replace(/_/g, ' '));
-  if (out.length < 105 && names.length && !out.endsWith('…')) {
-    let list = '';
-    for (const [i, name] of names.entries()) {
-      const next = list ? `${list}, ${name}` : name;
-      if (out.length + ' Returns '.length + next.length + 1 > max) break;
-      list = next;
-      if (i === 5) break;
-    }
-    if (list) out = `${out} Returns ${list}.`;
-  }
-  return out;
+  const second = sentences[1];
+  // A first sentence under 60 characters says too little alone: the second one follows whatever its length.
+  if (second && !namesCalc(second) && (first.length < 60 || (first.length < 110 && first.length + 1 + second.length <= 155))) return `${first} ${second}`;
+  return first;
+}
+/**
+ * Up to max calculations to read next: the ones the catalog names as related, then the ones the page's
+ * own text refers to. Only calculations that have a page. The rest of the group is one link away (pager and group page).
+ */
+export function relatedTo(c: Calculation, max = 6): Calculation[] {
+  const text = [c.summary, c.guidance, ...(c.assumptions ?? []), ...(c.limitations ?? []), ...(c.inputs ?? []).map((p) => p.description)].join(' ');
+  const ids = [...c.related, ...idsIn(text, domainOf(c))].filter((id, i, all) => id !== c.id && all.indexOf(id) === i);
+  return ids.map(byId).filter((x): x is Calculation => !!x && hasPage(x)).slice(0, max);
 }
