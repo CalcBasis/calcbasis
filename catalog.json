@@ -169,7 +169,7 @@
     }
   },
   "counts": {
-    "available": 672,
+    "available": 675,
     "hosted": 78,
     "planned": 0
   },
@@ -48643,7 +48643,7 @@
       "group": "steel-plates",
       "slug": "g-5206-en-transverse-force-resistance",
       "guidance": "Use this where a concentrated load or a reaction enters a girder through its flange and there is no stiffener under it: a crane wheel, a beam resting on the top flange, a support during launching. Choose the load type from how the force leaves the web. The stiff bearing length is the width of the load after spreading at 45 degrees through any plates on the flange. If the resistance is too low, a longer bearing or a stiffener under the load is the usual answer.",
-      "updated": "2026-12-18T23:44:31+00:00",
+      "updated": "2026-12-18T23:56:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -48817,7 +48817,7 @@
       "group": "steel-plates",
       "slug": "g-5207-en-transverse-force-interaction",
       "guidance": "Use this after G-5206 when the concentrated force acts where the girder is also heavily bent, with the force on the compression flange. Enter the bending utilization of the effective section as a number. The check only bites when both utilizations are high; the result also tells you how much force or bending the other one still leaves room for.",
-      "updated": "2026-12-18T23:44:31+00:00",
+      "updated": "2026-12-18T23:56:26+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -48834,6 +48834,732 @@
         }
       ],
       "featured_case": "G-5207-V1"
+    },
+    {
+      "id": "mechanical/G-5302",
+      "name": "EN 1993-1-5 rigid end post of a plate girder",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Minimum size of a rigid end post, which lets the end panel of a plate girder web develop its post-buckling shear resistance, to EN 1993-1-5 clause 9.3.1. For an end post of two double-sided stiffeners: area of each at least 4·h_w·t²/e with their distance e more than 0.1·h_w. For a rolled section used as end post: section modulus at least 4·h_w·t².",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_depth",
+          "description": "Clear depth of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "stiffener_distance",
+          "description": "Centre-to-centre distance between the two double-sided stiffeners of the end post.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "stiffener_area",
+          "description": "Cross-sectional area of each double-sided stiffener (both flats together).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_e",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Section modulus of a rolled section used as end post, for bending about a horizontal axis perpendicular to the web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_area",
+          "description": "Minimum area of each double-sided stiffener.",
+          "unit": "mm**2",
+          "symbol": "A_e,min",
+          "symbol_latex": "A_{e,\\min}"
+        },
+        {
+          "name": "area_utilization",
+          "description": "Required area divided by the area provided.",
+          "unit": "1",
+          "symbol": "A_e,min/A_e",
+          "symbol_latex": "A_{e,\\mathrm{min/A_e}}"
+        },
+        {
+          "name": "minimum_distance",
+          "description": "Distance that e has to exceed.",
+          "unit": "mm",
+          "symbol": "e_min",
+          "symbol_latex": "e_{min}"
+        },
+        {
+          "name": "required_section_modulus",
+          "description": "Minimum section modulus of a rolled end post.",
+          "unit": "mm**3",
+          "symbol": "W_min",
+          "symbol_latex": "W_{\\min}"
+        },
+        {
+          "name": "modulus_utilization",
+          "description": "Required section modulus divided by that provided.",
+          "unit": "1",
+          "symbol": "W_min/W",
+          "symbol_latex": "W_{\\mathrm{min/W}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_e,min = 4·h_w·t²/e",
+          "latex": "A_{e,min} = \\frac{4 h_w t^2}{e}"
+        },
+        {
+          "text": "e_min = 0.1·h_w",
+          "latex": "e_{min} = 0.1\\, h_w"
+        },
+        {
+          "text": "W_min = 4·h_w·t²",
+          "latex": "W_{min} = 4 h_w t^2"
+        }
+      ],
+      "assumptions": [
+        "The end post is either two double-sided transverse stiffeners of flats that form the flanges of a short beam of length h_w, with the web strip between them as its web, or a rolled section connected to the end of the web."
+      ],
+      "limitations": [
+        "The end post also acts as a bearing stiffener and has to carry the support reaction (clause 9.4); that check is not part of this calculation.",
+        "A girder end with a single double-sided stiffener is a non-rigid end post; use that option in G-5101."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-5, Eurocode 3: Design of steel structures — Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "9.3.1(2) and (3), figures 5.1 and 9.6 (2006 edition with corrigendum AC:2009)",
+          "note": "Each double-sided stiffener of flats in a rigid end post needs a cross-sectional area of at least 4·h_w·t²/e, with e the centre-to-centre distance of the stiffeners and e > 0.1·h_w; a rolled section used as end post needs a section modulus of at least 4·h_w·t² about a horizontal axis perpendicular to the web. Method cited; text not reproduced. Checked against the text of EN 1993-1-5:2006 (BS EN copy with the corrigendum) on 2026-12-18."
+        }
+      ],
+      "related": [
+        "mechanical/G-5101",
+        "mechanical/G-5305",
+        "mechanical/G-5206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5302.yaml"
+      },
+      "name_zh": "欧标刚性端柱（端部加劲肋最小面积与间距）",
+      "keywords": [
+        "rigid end post",
+        "end post plate girder",
+        "end stiffener area",
+        "EN 1993-1-5 clause 9.3.1",
+        "anchorage of tension field at girder end",
+        "刚性端柱",
+        "板梁端部加劲肋",
+        "端柱最小面积",
+        "欧标支承加劲肋"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5302-en-rigid-end-post",
+      "guidance": "Use this when you rely on a rigid end post in the shear buckling check (G-5101) and need to size it. A rigid end post is a pair of double-sided stiffeners at the girder end that works as a short vertical beam and anchors the tension field of the end panel. Move the stiffeners apart to reduce the area each one needs. If you only have one stiffener at the end, the end post is non-rigid.",
+      "updated": "2026-12-19T00:02:59+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 320,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/320"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5302-V1"
+    },
+    {
+      "id": "mechanical/G-5305",
+      "name": "EN 1993-1-5 intermediate transverse stiffener: stiffness and axial force",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks whether a double-sided flat transverse stiffener is stiff enough to act as a rigid support for the web panels of a plate girder in shear, EN 1993-1-5 clause 9.3.3(3): I_st ≥ 1.5·h_w³·t³/a² for a/h_w < √2, otherwise 0.75·h_w·t³. The stiffener section includes 15·ε·t of web on each side. Also returns the axial force from shear for which the stiffener may be designed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_depth",
+          "description": "Clear depth of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "stiffener_spacing",
+          "description": "Distance between transverse stiffeners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "web_yield_strength",
+          "description": "Yield strength of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{yw}}"
+        },
+        {
+          "name": "stiffener_outstand",
+          "description": "Width of the flat on each side of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{s}"
+        },
+        {
+          "name": "stiffener_thickness",
+          "description": "Thickness of the flats.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{s}"
+        },
+        {
+          "name": "design_shear",
+          "description": "Design shear force, for the axial force in the stiffener.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "web_slenderness",
+          "description": "Modified slenderness of the web panel, from G-5101; needed for the axial force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ_{w}"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor γ_M1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value recommended by EN 1993-1-1 for buildings; the National Annex and the application part (for bridges, EN 1993-2) may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M1}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_inertia",
+          "description": "Minimum second moment of area of the stiffener.",
+          "unit": "mm**4",
+          "symbol": "I_st,min",
+          "symbol_latex": "I_{\\mathrm{st},\\min}"
+        },
+        {
+          "name": "provided_inertia",
+          "description": "Second moment of area provided, about the web mid-plane.",
+          "unit": "mm**4",
+          "symbol": "I_st",
+          "symbol_latex": "I_{\\mathrm{st}}"
+        },
+        {
+          "name": "stiffness_ratio",
+          "description": "Required divided by provided; it should not exceed 1.0.",
+          "unit": "1",
+          "symbol": "I_st,min/I_st",
+          "symbol_latex": "I_{\\mathrm{st},\\mathrm{min/I_st}}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Axial force from shear for the design of the stiffener.",
+          "unit": "kN",
+          "symbol": "N_st",
+          "symbol_latex": "N_{\\mathrm{st}}"
+        },
+        {
+          "name": "effective_area",
+          "description": "Area of the stiffener section with the web strip.",
+          "unit": "mm**2",
+          "symbol": "A_st",
+          "symbol_latex": "A_{\\mathrm{st}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "web_width",
+          "description": "Width of web counted with the stiffener.",
+          "unit": "mm",
+          "symbol": "b_w,eff",
+          "symbol_latex": "b_{w,\\mathrm{eff}}"
+        },
+        {
+          "name": "aspect_ratio",
+          "description": "Stiffener spacing divided by web depth.",
+          "unit": "1",
+          "symbol": "a/h_w",
+          "symbol_latex": "\\mathrm{a/h}_{w}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "I_st,min = 1.5·h_w³·t³/a²",
+          "latex": "I_{st,min} = \\frac{1.5\\, h_w^3 t^3}{a^2}"
+        },
+        {
+          "text": "I_st,min = 0.75·h_w·t³",
+          "latex": "I_{st,min} = 0.75\\, h_w t^3"
+        },
+        {
+          "text": "I_st = t_s·(2·b_s + t)³/12 + (b_w,eff − t_s)·t³/12",
+          "latex": "I_{st} = \\frac{t_s (2 b_s + t)^3}{12} + \\frac{(b_{w,eff} - t_s)\\, t^3}{12}"
+        },
+        {
+          "text": "b_w,eff = 30·ε·t + t_s",
+          "latex": "b_{w,eff} = 30\\, \\varepsilon\\, t + t_s"
+        },
+        {
+          "text": "N_st = V_Ed − f_yw·h_w·t/(λ_w²·√3·γ_M1)",
+          "latex": "N_{st} = V_{Ed} - \\frac{f_{yw} h_w t}{\\bar{\\lambda}_w^2 \\sqrt{3}\\, \\gamma_{M1}}"
+        },
+        {
+          "text": "A_st = 2·b_s·t_s + b_w,eff·t",
+          "latex": "A_{st} = 2 b_s t_s + b_{w,eff}\\, t"
+        }
+      ],
+      "assumptions": [
+        "The first expression for I_st,min applies when a/h_w < √2 and the second when a/h_w ≥ √2.",
+        "The stiffener is a pair of equal flats, one on each side of the web, so its centroid lies in the web mid-plane. The web strip is 15·ε·t on each side of the stiffener with ε = √(235/f_yw), not more than the stiffener spacing in total.",
+        "The axial force is not taken below zero. With a varying shear it is worked out for the shear at 0.5·h_w from the edge of the panel with the largest shear."
+      ],
+      "limitations": [
+        "Single-sided and other asymmetric stiffeners, whose eccentricity has to be allowed for, are not covered.",
+        "The buckling check of the stiffener as a strut (clause 9.4, buckling curve c, length not less than 0.75·h_w), external loads on it, the requirements of clause 9.2.1 for stiffeners of plates in compression and the torsional buckling criterion (G-5309) are separate checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-5, Eurocode 3: Design of steel structures — Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "9.1(2), 9.3.3(3) with its note, figure 9.1 (2006 edition with corrigendum AC:2009)",
+          "note": "I_st ≥ 1.5·h_w³·t³/a² when a/h_w < √2 and I_st ≥ 0.75·h_w·t³ otherwise. The stiffener section may include a width of web of 15·ε·t on each side. Rigid intermediate stiffeners may be designed for an axial force V_Ed − f_yw·h_w·t/(λ_w²·√3·γ_M1). Method cited; text not reproduced. Checked against the text of EN 1993-1-5:2006 (BS EN copy with the corrigendum) on 2026-12-18."
+        }
+      ],
+      "related": [
+        "mechanical/G-5101",
+        "mechanical/G-5309",
+        "mechanical/G-5302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5305.yaml"
+      },
+      "name_zh": "欧标中间横向加劲肋最小刚度与轴力",
+      "keywords": [
+        "intermediate transverse stiffener",
+        "stiffener minimum second moment of area",
+        "rigid transverse stiffener",
+        "EN 1993-1-5 clause 9.3.3",
+        "stiffener axial force from shear",
+        "中间横向加劲肋",
+        "加劲肋最小惯性矩",
+        "欧标加劲肋刚度",
+        "加劲肋轴力"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5305-en-intermediate-transverse-stiffener",
+      "guidance": "Use this for the stiffeners between the supports of a plate girder. To count as a rigid support in the shear buckling check, a stiffener needs a minimum second moment of area, which grows quickly as the stiffeners move closer together. Give the design shear and the web slenderness from G-5101 to get the axial force for the strut check of the stiffener.",
+      "updated": "2026-12-19T00:02:59+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 320,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/320"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5305-V1"
+    },
+    {
+      "id": "mechanical/G-5309",
+      "name": "EN 1993-1-5 torsional buckling criterion for open stiffeners",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Criterion of EN 1993-1-5 clause 9.2.1(8) that keeps a stiffener with an open cross-section from buckling torsionally: I_T/I_p ≥ 5.3·f_y/E. For a flat stiffener the properties are worked out from its outstand and thickness and the largest permitted width-to-thickness ratio is returned; for other open sections enter I_T and I_p.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the stiffener.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "the value of EN 1993-1-1 clause 3.2.6 for structural steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "outstand",
+          "description": "Width of a flat stiffener, from the plate to its free edge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of a flat stiffener.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "St Venant torsional constant of the stiffener alone, for sections other than a flat.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_T",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{T}"
+        },
+        {
+          "name": "polar_moment",
+          "description": "Polar second moment of area of the stiffener alone about the edge fixed to the plate, for sections other than a flat.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_p",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{p}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "Required ratio divided by the ratio provided; it should not exceed 1.0.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        },
+        {
+          "name": "ratio",
+          "description": "I_T/I_p of the stiffener.",
+          "unit": "1",
+          "symbol": "I_T/I_p",
+          "symbol_latex": "I_{\\mathrm{T/I_p}}"
+        },
+        {
+          "name": "required_ratio",
+          "description": "5.3·f_y/E.",
+          "unit": "1",
+          "symbol": "(I_T/I_p)_min",
+          "symbol_latex": "\\mathrm{(I}_{\\mathrm{T/I_p)_min}}"
+        },
+        {
+          "name": "width_to_thickness",
+          "description": "b/t of a flat stiffener.",
+          "unit": "1",
+          "symbol": "b/t",
+          "symbol_latex": "b/t"
+        },
+        {
+          "name": "limit_width_to_thickness",
+          "description": "Largest b/t of a flat that meets the criterion.",
+          "unit": "1",
+          "symbol": "(b/t)_max",
+          "symbol_latex": "\\mathrm{(b/t)}_{\\max}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "torsion_constant_used",
+          "description": "Torsional constant used.",
+          "unit": "mm**4",
+          "symbol": "I_T",
+          "symbol_latex": "I_{T}"
+        },
+        {
+          "name": "polar_moment_used",
+          "description": "Polar second moment of area used.",
+          "unit": "mm**4",
+          "symbol": "I_p",
+          "symbol_latex": "I_{p}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "I_T/I_p ≥ 5.3·f_y/E",
+          "latex": "\\frac{I_T}{I_p} \\ge 5.3\\, \\frac{f_y}{E}"
+        },
+        {
+          "text": "I_T = b·t³/3",
+          "latex": "I_T = \\frac{b t^3}{3}"
+        },
+        {
+          "text": "I_p = b³·t/3 + b·t³/12",
+          "latex": "I_p = \\frac{b^3 t}{3} + \\frac{b t^3}{12}"
+        },
+        {
+          "text": "(b/t)_max = √(E/(5.3·f_y) − 1/4)",
+          "latex": "\\left(\\frac{b}{t}\\right)_{max} = \\sqrt{\\frac{E}{5.3 f_y} - \\frac{1}{4}}"
+        }
+      ],
+      "assumptions": [
+        "For a flat, I_p is taken about the middle of the edge welded to the plate: b³·t/3 about the axis along the weld plus b·t³/12 about the mid-plane of the flat.",
+        "The largest b/t follows from the criterion with these two properties."
+      ],
+      "limitations": [
+        "Warping stiffness is not counted; clause 9.2.1(9), which allows it for stiffeners with warping stiffness, is not covered. Closed stiffeners do not need this check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-5, Eurocode 3: Design of steel structures — Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "9.2.1(8) (2006 edition with corrigendum AC:2009)",
+          "note": "I_T/I_p ≥ 5.3·f_y/E, with I_p the polar second moment of area of the stiffener alone about the edge fixed to the plate and I_T its St Venant torsional constant. Method cited; text not reproduced. Checked against the text of EN 1993-1-5:2006 (BS EN copy with the corrigendum) on 2026-12-18. The section properties of a flat are elementary geometry."
+        }
+      ],
+      "related": [
+        "mechanical/G-5305",
+        "mechanical/G-5005",
+        "mechanical/G-1210"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5309.yaml"
+      },
+      "name_zh": "欧标开口加劲肋抗扭屈曲要求（IT/Ip）",
+      "keywords": [
+        "stiffener torsional buckling",
+        "flat stiffener width to thickness limit",
+        "EN 1993-1-5 clause 9.2.1",
+        "open stiffener tripping",
+        "IT over Ip",
+        "加劲肋扭转屈曲",
+        "板式加劲肋宽厚比",
+        "开口加劲肋抗扭要求",
+        "欧标加劲肋"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5309-en-stiffener-torsional-buckling",
+      "guidance": "Use this for flat, tee, angle or bulb stiffeners on webs and compression plates. A slender open stiffener can twist about its welded edge before the plate it stiffens buckles. For a flat the check comes down to a width-to-thickness limit, about 10.5 for S355 and 13 for S235; the result gives it for your steel.",
+      "updated": "2026-12-19T00:02:59+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 320,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/320"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5309-V1"
     },
     {
       "id": "mechanical/G-5401",
@@ -109944,7 +110670,7 @@
       "group": "vessel-basics",
       "slug": "v-1008-ped-equipment-category",
       "guidance": "Use this to find which conformity assessment category of the EU Pressure Equipment Directive a vessel, steam generator or pipe falls in, or whether it stays under Article 4(3) and needs only sound engineering practice. Give the maximum allowable pressure, the volume or nominal size, whether the fluid counts as a gas or a liquid and its fluid group. Classify the fluid first; this calculation does not do that.",
-      "updated": "2026-12-18T23:49:30+00:00",
+      "updated": "2026-12-18T23:48:35+00:00",
       "changes": [
         {
           "version": "1.0.0",

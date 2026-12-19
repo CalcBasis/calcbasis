@@ -2526,4 +2526,47 @@ STEEL = {
             r"F_{max} = F_{Rd} \left(1.4 - 0.8\, \eta_1\right) \le F_{Rd}",
         ],
     },
+    "mechanical/G-5302": {
+        "group": "steel-plates",
+        "slug": "g-5302-en-rigid-end-post",
+        "featured_case": "G-5302-V1",
+        "guidance": (
+            "Use this when you rely on a rigid end post in the shear buckling check (G-5101) and need to size it. A rigid end post is a pair of double-sided stiffeners at the girder end that works as a short vertical beam and anchors the tension field of the end panel. Move the stiffeners apart to reduce the area each one needs. If you only have one stiffener at the end, the end post is non-rigid."
+        ),
+        "formulas_latex": [
+            r"A_{e,min} = \frac{4 h_w t^2}{e}",
+            r"e_{min} = 0.1\, h_w",
+            r"W_{min} = 4 h_w t^2",
+        ],
+    },
+    "mechanical/G-5305": {
+        "group": "steel-plates",
+        "slug": "g-5305-en-intermediate-transverse-stiffener",
+        "featured_case": "G-5305-V1",
+        "guidance": (
+            "Use this for the stiffeners between the supports of a plate girder. To count as a rigid support in the shear buckling check, a stiffener needs a minimum second moment of area, which grows quickly as the stiffeners move closer together. Give the design shear and the web slenderness from G-5101 to get the axial force for the strut check of the stiffener."
+        ),
+        "formulas_latex": [
+            r"I_{st,min} = \frac{1.5\, h_w^3 t^3}{a^2}",
+            r"I_{st,min} = 0.75\, h_w t^3",
+            r"I_{st} = \frac{t_s (2 b_s + t)^3}{12} + \frac{(b_{w,eff} - t_s)\, t^3}{12}",
+            r"b_{w,eff} = 30\, \varepsilon\, t + t_s",
+            r"N_{st} = V_{Ed} - \frac{f_{yw} h_w t}{\bar{\lambda}_w^2 \sqrt{3}\, \gamma_{M1}}",
+            r"A_{st} = 2 b_s t_s + b_{w,eff}\, t",
+        ],
+    },
+    "mechanical/G-5309": {
+        "group": "steel-plates",
+        "slug": "g-5309-en-stiffener-torsional-buckling",
+        "featured_case": "G-5309-V1",
+        "guidance": (
+            "Use this for flat, tee, angle or bulb stiffeners on webs and compression plates. A slender open stiffener can twist about its welded edge before the plate it stiffens buckles. For a flat the check comes down to a width-to-thickness limit, about 10.5 for S355 and 13 for S235; the result gives it for your steel."
+        ),
+        "formulas_latex": [
+            r"\frac{I_T}{I_p} \ge 5.3\, \frac{f_y}{E}",
+            r"I_T = \frac{b t^3}{3}",
+            r"I_p = \frac{b^3 t}{3} + \frac{b t^3}{12}",
+            r"\left(\frac{b}{t}\right)_{max} = \sqrt{\frac{E}{5.3 f_y} - \frac{1}{4}}",
+        ],
+    },
 }

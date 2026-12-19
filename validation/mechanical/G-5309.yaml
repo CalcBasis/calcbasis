@@ -1,0 +1,220 @@
+calculation: mechanical/G-5309
+cases:
+- id: G-5309-V1
+  title: 120 x 12 flat in S355
+  kind: hand_calculation
+  source: 'I_T = 120 x 12³/3 = 69,120 mm⁴. I_p = 120³ x 12/3 + 120 x 12³/12 = 6,912,000 + 17,280 = 6,929,280 mm⁴.
+    I_T/I_p = 0.009975. Required 5.3 x 355/210,000 = 0.008960; ratio 0.898. Largest b/t: √(1/0.008960 − 0.25) =
+    10.55; here b/t = 10.'
+  inputs:
+    yield_strength: 355 MPa
+    outstand: 120 mm
+    thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      width_to_thickness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant_used:
+        value: 69120
+        unit: mm**4
+        rel_tol: 1.0e-09
+      polar_moment_used:
+        value: 6929280
+        unit: mm**4
+        rel_tol: 1.0e-09
+      ratio:
+        value: 0.009975
+        unit: '1'
+        rel_tol: 0.0001
+      required_ratio:
+        value: 0.00896
+        unit: '1'
+        rel_tol: 0.0001
+      utilization:
+        value: 0.898
+        unit: '1'
+        rel_tol: 0.0003
+      limit_width_to_thickness:
+        value: 10.55
+        unit: '1'
+        rel_tol: 0.0003
+- id: G-5309-V2
+  title: 200 x 15 flat in S355
+  kind: hand_calculation
+  source: b/t = 13.33 is above 10.55. I_T = 225,000 mm⁴, I_p = 40,000,000 + 56,250 = 40,056,250 mm⁴, I_T/I_p = 0.005617;
+    0.008960/0.005617 = 1.595.
+  inputs:
+    yield_strength: 355 MPa
+    outstand: 200 mm
+    thickness: 15 mm
+  expect:
+    warnings:
+    - torsional_buckling
+    results:
+      required_ratio:
+        value: 0.00895952
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 13.3333
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_width_to_thickness:
+        value: 10.5529
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant_used:
+        value: 225000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      polar_moment_used:
+        value: 40056200.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      ratio:
+        value: 0.005617
+        unit: '1'
+        rel_tol: 0.0001
+      utilization:
+        value: 1.595
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-5309-V3
+  title: Other open section with I_T = 2.0e5 mm⁴ and I_p = 4.0e7 mm⁴
+  kind: hand_calculation
+  source: 'I_T/I_p = 0.005 against 0.008960 required: ratio 1.792, not satisfied.'
+  inputs:
+    yield_strength: 355 MPa
+    torsion_constant: 2.0e5 mm**4
+    polar_moment: 4.0e7 mm**4
+  expect:
+    warnings:
+    - torsional_buckling
+    results:
+      required_ratio:
+        value: 0.00895952
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant_used:
+        value: 200000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      polar_moment_used:
+        value: 40000000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      ratio:
+        value: 0.005
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 1.792
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-5309-B1
+  title: S235 flat just beyond the limit
+  kind: boundary
+  source: 'For S235 the requirement is 5.3 x 235/210,000 = 0.005931 and the largest b/t is √(168.6 − 0.25) = 12.975.
+    A 130 x 10 flat (b/t = 13) just fails: ratio 1.004.'
+  inputs:
+    yield_strength: 235 MPa
+    outstand: 130 mm
+    thickness: 10 mm
+  expect:
+    warnings:
+    - torsional_buckling
+    results:
+      ratio:
+        value: 0.00590842
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_ratio:
+        value: 0.00593095
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant_used:
+        value: 43333.3
+        unit: mm**4
+        rel_tol: 1.0e-05
+      polar_moment_used:
+        value: 7334170.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      limit_width_to_thickness:
+        value: 12.975
+        unit: '1'
+        rel_tol: 0.0001
+      utilization:
+        value: 1.004
+        unit: '1'
+        rel_tol: 0.0003
+- id: G-5309-B2
+  title: S355 flat just inside the limit
+  kind: boundary
+  source: 'A 105.26 x 10 flat has b/t = 10.526, just under 10.553: ratio 0.995.'
+  inputs:
+    yield_strength: 355 MPa
+    outstand: 105.26 mm
+    thickness: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 0.00900522
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_ratio:
+        value: 0.00895952
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_width_to_thickness:
+        value: 10.5529
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsion_constant_used:
+        value: 35086.7
+        unit: mm**4
+        rel_tol: 1.0e-05
+      polar_moment_used:
+        value: 3896260.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 10.526
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.995
+        unit: '1'
+        rel_tol: 0.0003
+- id: G-5309-R1
+  title: Outstand without thickness
+  kind: reject
+  inputs:
+    yield_strength: 355 MPa
+    outstand: 120 mm
+  expect_error: invalid_value
+- id: G-5309-R2
+  title: Flat dimensions mixed with a torsion constant
+  kind: reject
+  inputs:
+    yield_strength: 355 MPa
+    outstand: 120 mm
+    thickness: 12 mm
+    torsion_constant: 1e5 mm**4
+  expect_error: invalid_value
+- id: G-5309-R3
+  title: Zero yield strength
+  kind: reject
+  inputs:
+    yield_strength: 0 MPa
+    outstand: 120 mm
+    thickness: 12 mm
+  expect_error: out_of_scope

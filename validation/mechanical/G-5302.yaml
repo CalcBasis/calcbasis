@@ -1,0 +1,161 @@
+calculation: mechanical/G-5302
+cases:
+- id: G-5302-V1
+  title: 1500 x 10 web, stiffeners 300 mm apart, each 2 x 100 x 12
+  kind: hand_calculation
+  source: e = 300 mm exceeds 0.1 x 1500 = 150 mm. Each double-sided stiffener needs 4 x 1500 x 10²/300 = 2000 mm²;
+    2400 mm² is provided, ratio 0.833.
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_distance: 300 mm
+    stiffener_area: 2400 mm**2
+  expect:
+    no_warnings: true
+    results:
+      required_section_modulus:
+        value: 600000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      required_area:
+        value: 2000
+        unit: mm**2
+        rel_tol: 1.0e-09
+      area_utilization:
+        value: 0.8333
+        unit: '1'
+        rel_tol: 0.0001
+      minimum_distance:
+        value: 150
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-5302-V2
+  title: Same stiffeners 200 mm apart
+  kind: hand_calculation
+  source: 4 x 1500 x 100/200 = 3000 mm² is needed; 2400 mm² gives a ratio of 1.25, so the stiffeners are too small
+    at this distance.
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_distance: 200 mm
+    stiffener_area: 2400 mm**2
+  expect:
+    warnings:
+    - stiffener_area_too_small
+    results:
+      minimum_distance:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      required_section_modulus:
+        value: 600000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      required_area:
+        value: 3000
+        unit: mm**2
+        rel_tol: 1.0e-09
+      area_utilization:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5302-V3
+  title: Rolled section as end post
+  kind: hand_calculation
+  source: Required section modulus 4 x 1500 x 10² = 600,000 mm³. A section with 700,000 mm³ gives 0.857.
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    section_modulus: 7.0e5 mm**3
+  expect:
+    no_warnings: true
+    results:
+      minimum_distance:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      required_section_modulus:
+        value: 600000
+        unit: mm**3
+        rel_tol: 1.0e-09
+      modulus_utilization:
+        value: 0.8571
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-5302-B1
+  title: Stiffeners exactly 0.1·h_w apart
+  kind: boundary
+  source: e = 150 mm equals 0.1·h_w; the distance has to be more than that, so the result carries a note. The area
+    needed, 4 x 1500 x 100/150 = 4000 mm², is still returned.
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_distance: 150 mm
+    stiffener_area: 5000 mm**2
+  expect:
+    warnings:
+    - stiffeners_too_close
+    results:
+      minimum_distance:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      required_section_modulus:
+        value: 600000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      required_area:
+        value: 4000
+        unit: mm**2
+        rel_tol: 1.0e-09
+      area_utilization:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5302-B2
+  title: Only the distance given
+  kind: boundary
+  source: 'Without an area the calculation returns what is needed: 2000 mm² per double-sided stiffener at e = 300
+    mm.'
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_distance: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      minimum_distance:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      required_section_modulus:
+        value: 600000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      required_area:
+        value: 2000
+        unit: mm**2
+        rel_tol: 1.0e-09
+- id: G-5302-R1
+  title: Neither distance nor section modulus
+  kind: reject
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+  expect_error: invalid_value
+- id: G-5302-R2
+  title: Zero web thickness
+  kind: reject
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 0 mm
+    stiffener_distance: 300 mm
+  expect_error: out_of_scope
+- id: G-5302-R3
+  title: Zero distance
+  kind: reject
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_distance: 0 mm
+  expect_error: out_of_scope

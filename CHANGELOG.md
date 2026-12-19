@@ -14,6 +14,12 @@ Every change to a calculation is recorded here and in the `changes` list of its 
 
 A calculation's version changes whenever a result or the accepted input range can change. CI compares a fingerprint of each calculation's inputs, outputs, formulas and code with `catalog.lock.json` and fails if it changed without a new version and an entry here.
 
+## 2026-12-19
+
+- `mechanical/G-5302` 1.0.0 · added · First release. ([#320](https://github.com/CalcBasis/calcbasis/pull/320))
+- `mechanical/G-5305` 1.0.0 · added · First release. ([#320](https://github.com/CalcBasis/calcbasis/pull/320))
+- `mechanical/G-5309` 1.0.0 · added · First release. ([#320](https://github.com/CalcBasis/calcbasis/pull/320))
+
 ## 2026-12-18
 
 - `mechanical/G-1107` 1.0.0 · verification · E, G and Poisson's ratio of the AISC row were checked against the text of ANSI/AISC 360-16, and E, G, Poisson's ratio and the thermal expansion of the Eurocode row against EN 1993-1-1:2005 (BS EN copy with the corrigenda), clause 3.2.6. No difference was found. The GB 50017 row, the densities and the US thermal expansion are still to be checked. ([#303](https://github.com/CalcBasis/calcbasis/pull/303))
