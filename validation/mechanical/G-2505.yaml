@@ -1,0 +1,365 @@
+calculation: mechanical/G-2505
+cases:
+- id: G-2505-V1
+  title: Sway frame, G_A = G_B = 1 from equal column and girder stiffness
+  kind: hand_calculation
+  source: Σ(EI/L)col = 2·E·1e8/4, Σ(EI/L)g = 2·E·2e8/8 so G = 1 at both joints; girder far ends 'other' with M_F/M_N
+    = 1 give L_g′ = L_g. The sway chart equation gives K = 1.32 (the tabulated chart value for G_A = G_B = 1).
+  inputs:
+    frame: sway_uninhibited
+    members:
+    - joint: 1
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+    - joint: 2
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+    - joint: 1
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+    - joint: 2
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+    top_support: framed
+    bottom_support: framed
+    column_length: 4 m
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 5.2691
+        unit: m
+        rel_tol: 1.0e-05
+      g_top:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      g_bottom:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k_factor:
+        value: 1.32
+        unit: '1'
+        rel_tol: 0.005
+- id: G-2505-V2
+  title: Braced frame, girder far ends pinned (×1.5)
+  kind: hand_calculation
+  source: 'Sidesway inhibited, girders pinned at the far end: (EI/L)g ×1.5, so G = 1/1.5 = 0.667 at both joints;
+    braced chart equation.'
+  inputs:
+    frame: sway_inhibited
+    members:
+    - joint: 1
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+    - joint: 2
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+    - joint: 1
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+      far_end: 2
+    - joint: 2
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+      far_end: 2
+    top_support: framed
+    bottom_support: framed
+  expect:
+    no_warnings: true
+    results:
+      k_factor:
+        value: 0.722329
+        unit: '1'
+        rel_tol: 1.0e-05
+      g_bottom:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      g_top:
+        value: 0.6666666666666666
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2505-V3
+  title: Sway frame, inelastic column αP_r/P_ns = 0.75 (τ_b = 0.75)
+  kind: hand_calculation
+  source: τ_b = 4·0.75·(1 − 0.75) = 0.75 on both column rows, so G = 0.75 at both joints.
+  inputs:
+    frame: sway_uninhibited
+    members:
+    - joint: 1
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+      axial_ratio: 0.75
+    - joint: 2
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+      axial_ratio: 0.75
+    - joint: 1
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+    - joint: 2
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+    top_support: framed
+    bottom_support: framed
+  expect:
+    no_warnings: true
+    results:
+      k_factor:
+        value: 1.24214
+        unit: '1'
+        rel_tol: 1.0e-05
+      g_bottom:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      g_top:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2505-V4
+  title: Sway frame on a pinned footing (G_B = 10)
+  kind: hand_calculation
+  source: Bottom support pinned_footing sets G_B = 10; top joint G_A = 1.
+  inputs:
+    frame: sway_uninhibited
+    members:
+    - joint: 1
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+    - joint: 1
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+    top_support: framed
+    bottom_support: pinned_footing
+    column_length: 4 m
+  expect:
+    no_warnings: true
+    results:
+      k_factor:
+        value: 1.90297
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 7.61188
+        unit: m
+        rel_tol: 1.0e-05
+      g_top:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      g_bottom:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2505-V5
+  title: Sway frame, M_F/M_N = 0.5 so L_g′ = 1.5L_g
+  kind: hand_calculation
+  source: Girder stiffness divided by 2 − 0.5 = 1.5, so G = 1.5 at both joints.
+  inputs:
+    frame: sway_uninhibited
+    members:
+    - joint: 1
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+    - joint: 2
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+    - joint: 1
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+      moment_ratio: 0.5
+    - joint: 2
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+      moment_ratio: 0.5
+    top_support: framed
+    bottom_support: framed
+  expect:
+    no_warnings: true
+    results:
+      k_factor:
+        value: 1.45866
+        unit: '1'
+        rel_tol: 1.0e-05
+      g_bottom:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      g_top:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2505-V6
+  title: Braced frame, girder axial load Q/Q_cr = 0.2 and fixed far ends
+  kind: hand_calculation
+  source: 'Fixed far end ×2, axial load ×(1 − 0.2) = 0.8: G = 1/(2·0.8) = 0.625 at both joints; fixed footing at
+    the bottom sets G_B = 1.'
+  inputs:
+    frame: sway_inhibited
+    members:
+    - joint: 1
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+    - joint: 1
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+      far_end: 1
+      axial_ratio: 0.2
+    top_support: framed
+    bottom_support: fixed_footing
+  expect:
+    no_warnings: true
+    results:
+      k_factor:
+        value: 0.743447
+        unit: '1'
+        rel_tol: 1.0e-05
+      g_top:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-09
+      g_bottom:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2505-B1
+  title: 'Boundary: αP_r/P_ns = 0.5 exactly keeps τ_b = 1'
+  kind: boundary
+  source: At the limit both branches of (C2-2) give τ_b = 1, so G stays 1.
+  inputs:
+    frame: sway_uninhibited
+    members:
+    - joint: 1
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+      axial_ratio: 0.5
+    - joint: 2
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+      axial_ratio: 0.5
+    - joint: 1
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+    - joint: 2
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+    top_support: framed
+    bottom_support: framed
+  expect:
+    no_warnings: true
+    results:
+      k_factor:
+        value: 1.31728
+        unit: '1'
+        rel_tol: 1.0e-05
+      g_bottom:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      g_top:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2505-R1
+  title: 'Reject: M_F/M_N = 2 makes L_g′ zero'
+  kind: reject
+  source: L_g′ = L_g(2 − 2) = 0.
+  inputs:
+    frame: sway_uninhibited
+    members:
+    - joint: 1
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+    - joint: 2
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+    - joint: 1
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+      moment_ratio: 2
+    - joint: 2
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+    top_support: framed
+    bottom_support: framed
+  expect_error: out_of_scope
+- id: G-2505-R2
+  title: 'Reject: no girder at the top joint'
+  kind: reject
+  source: G_A would be infinite.
+  inputs:
+    frame: sway_uninhibited
+    members:
+    - joint: 1
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+    - joint: 2
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+    - joint: 2
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+    top_support: framed
+    bottom_support: framed
+  expect_error: out_of_scope
+- id: G-2505-R3
+  title: 'Reject: αP_r/P_ns = 1'
+  kind: reject
+  source: Column at its cross-section strength.
+  inputs:
+    frame: sway_uninhibited
+    members:
+    - joint: 1
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+      axial_ratio: 1.0
+    - joint: 2
+      kind: 1
+      inertia: 1e8 mm**4
+      length: 4 m
+    - joint: 1
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+    - joint: 2
+      kind: 2
+      inertia: 2e8 mm**4
+      length: 8 m
+    top_support: framed
+    bottom_support: framed
+  expect_error: out_of_scope

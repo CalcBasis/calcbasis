@@ -3369,3 +3369,49 @@ def test_joint_classes_follow_the_moment_and_stiffness_limits():
             )["connection_type"]
         )
     assert types == [3, 2, 2, 1]
+
+
+def test_tau_b_is_continuous_and_net_modulus_matches_exact_even_rows():
+    from calcbasis_mechanical.steel.g2505_aisc_alignment_chart_adjusted import tau_b
+    from calcbasis_mechanical.steel.g6315_aisc_connecting_element_flexure import net_plastic_modulus
+
+    assert tau_b(0.5) == pytest.approx(1.0)
+    assert tau_b(0.5 + 1e-9) == pytest.approx(1.0, rel=1e-8)
+    assert tau_b(1.0) == pytest.approx(0.0)
+
+    def exact(t, s, dh, n):
+        # Plastic modulus about mid-depth of a plate of depth n·s with holes centred at s/2, 3s/2, ...
+        d = n * s
+        edges = [0.0, d]
+        for i in range(n):
+            c = (i + 0.5) * s
+            edges += [c - dh / 2, c + dh / 2]
+        edges.sort()
+        z = 0.0
+        for lo, hi in zip(edges[0::2], edges[1::2], strict=True):
+            ya, yb = lo - d / 2, hi - d / 2
+            if ya >= 0 or yb <= 0:
+                z += t * abs(yb * abs(yb) - ya * abs(ya)) / 2
+            else:
+                z += t * (yb * yb + ya * ya) / 2
+        return z
+
+    for n in (2, 4, 6):
+        assert net_plastic_modulus(10, 75, 24, n) == pytest.approx(exact(10, 75, 24, n), rel=1e-12)
+    for n in (1, 3, 5):
+        gap = exact(10, 75, 24, n) - net_plastic_modulus(10, 75, 24, n)
+        assert gap == pytest.approx(10 * 24 * (75 - 24) / 2, rel=1e-9)
+
+
+def test_story_buckling_k2_returns_alignment_chart_k_for_a_uniform_story():
+    out = _run(
+        "G-2506",
+        method="story_buckling",
+        story_load="4000 kN",
+        column_load="1000 kN",
+        inertia="1.5e8 mm**4",
+        column_length="4 m",
+        story_buckling_sum=f"{4 * 18500.69 / 1.3**2:.10g} kN",
+        chart_k=1.3,
+    )
+    assert out["k2"] == pytest.approx(1.3, rel=1e-5)

@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 785,
+    "available": 788,
     "hosted": 82,
     "planned": 0
   },
@@ -22659,7 +22659,7 @@
             "hard_min_exclusive": false,
             "unit": "kN"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         }
       ],
       "outputs": [
@@ -23378,7 +23378,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         }
       ],
       "outputs": [
@@ -24625,7 +24625,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         }
       ],
       "outputs": [
@@ -24872,7 +24872,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "P_{e}"
+          "symbol_latex": "P_e"
         },
         {
           "name": "area",
@@ -30610,7 +30610,7 @@
           "description": "Elastic buckling load (when L, E and I are given).",
           "unit": "kN",
           "symbol": "P_e",
-          "symbol_latex": "P_{e}"
+          "symbol_latex": "P_e"
         }
       ],
       "intermediates": [],
@@ -30749,7 +30749,7 @@
             "hard_max": 1000.0,
             "unit": "1"
           },
-          "symbol_latex": "G_{A}"
+          "symbol_latex": "G_A"
         },
         {
           "name": "g_bottom",
@@ -30764,7 +30764,7 @@
             "hard_max": 1000.0,
             "unit": "1"
           },
-          "symbol_latex": "G_{B}"
+          "symbol_latex": "G_B"
         },
         {
           "name": "length",
@@ -30953,7 +30953,7 @@
             "hard_min_exclusive": false,
             "unit": "1"
           },
-          "symbol_latex": "K_{2}"
+          "symbol_latex": "K_2"
         },
         {
           "name": "column_height",
@@ -31259,6 +31259,683 @@
       "featured_case": "G-2504-V1"
     },
     {
+      "id": "mechanical/G-2505",
+      "name": "Alignment chart K with Commentary adjustments: τ_b, girder far ends, L_g′, girder axial load (AISC 360 appendix 7)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective length factor K from the alignment chart equations with the AISC 360-16 Commentary adjustments to G: column inelasticity through τ_b, girders with fixed or pinned far ends, the modified girder length L_g′ = L_g(2 − M_F/M_N) in sway frames, girder axial load and footing values G = 10 or 1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "frame",
+          "description": "sway_inhibited or sway_uninhibited.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "sway_inhibited",
+            "sway_uninhibited"
+          ]
+        },
+        {
+          "name": "members",
+          "description": "Columns and girders rigidly connected at the two joints, one per row.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "joint",
+              "description": "1 = joint A (top), 2 = joint B (bottom).",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 2.0,
+                "unit": "1"
+              },
+              "whole_number": true
+            },
+            {
+              "name": "kind",
+              "description": "1 = column, 2 = girder.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "1",
+              "range": {
+                "hard_min": 1.0,
+                "hard_min_exclusive": false,
+                "hard_max": 2.0,
+                "unit": "1"
+              },
+              "whole_number": true
+            },
+            {
+              "name": "inertia",
+              "description": "Second moment of area in the plane of buckling.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm**4",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm**4"
+              }
+            },
+            {
+              "name": "length",
+              "description": "Unsupported length of the member.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "m",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "m"
+              }
+            },
+            {
+              "name": "elastic_modulus",
+              "description": "E of the member.",
+              "kind": "quantity",
+              "required": false,
+              "unit": "MPa",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "MPa"
+              },
+              "default": {
+                "value": 199947.96,
+                "reason": "29,000 ksi, the value AISC 360 states for steel",
+                "unit": "MPa"
+              }
+            },
+            {
+              "name": "axial_ratio",
+              "description": "Columns: αP_r/P_ns for τ_b. Girders: Q/Q_cr.",
+              "kind": "quantity",
+              "required": false,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "1"
+              },
+              "default": {
+                "value": 0.0,
+                "reason": "no axial force unless entered",
+                "unit": "1"
+              }
+            },
+            {
+              "name": "far_end",
+              "description": "Girders: 0 = rigidly framed as the chart assumes, 1 = far end fixed, 2 = far end pinned.",
+              "kind": "quantity",
+              "required": false,
+              "unit": "1",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 2.0,
+                "unit": "1"
+              },
+              "whole_number": true,
+              "default": {
+                "value": 0.0,
+                "reason": "far end framed as the chart assumes",
+                "unit": "1"
+              }
+            },
+            {
+              "name": "moment_ratio",
+              "description": "Girders in sway frames with far_end 0: M_F/M_N, positive for reverse curvature.",
+              "kind": "quantity",
+              "required": false,
+              "unit": "1",
+              "default": {
+                "value": 1.0,
+                "reason": "equal end moments in reverse curvature, as the chart assumes",
+                "unit": "1"
+              }
+            }
+          ],
+          "min_rows": 2,
+          "max_rows": 200
+        },
+        {
+          "name": "top_support",
+          "description": "framed (use the table), pinned_footing (G = 10) or fixed_footing (G = 1).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "framed",
+            "pinned_footing",
+            "fixed_footing"
+          ],
+          "default": {
+            "value": "framed",
+            "reason": "joint A is framed by the members in the table"
+          }
+        },
+        {
+          "name": "bottom_support",
+          "description": "framed (use the table), pinned_footing (G = 10) or fixed_footing (G = 1).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "framed",
+            "pinned_footing",
+            "fixed_footing"
+          ],
+          "default": {
+            "value": "framed",
+            "reason": "joint B is framed by the members in the table"
+          }
+        },
+        {
+          "name": "column_length",
+          "description": "Length L of the column, for L_c = KL.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "k_factor",
+          "description": "Effective length factor K.",
+          "unit": "1",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "effective_length",
+          "description": "L_c = KL.",
+          "unit": "m",
+          "symbol": "L_c",
+          "symbol_latex": "L_c"
+        },
+        {
+          "name": "g_top",
+          "description": "G_A with the adjustments.",
+          "unit": "1",
+          "symbol": "G_A",
+          "symbol_latex": "G_A"
+        },
+        {
+          "name": "g_bottom",
+          "description": "G_B with the adjustments.",
+          "unit": "1",
+          "symbol": "G_B",
+          "symbol_latex": "G_B"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "G = Σ(τ_b·EI/L)col / Σ(EI/L)g′",
+          "latex": "G = \\dfrac{\\Sigma(\\tau_b EI/L)_{\\mathrm{col}}}{\\Sigma(EI/L)'_g}"
+        },
+        {
+          "text": "τ_b = 1 (αP_r/P_ns ≤ 0.5),   τ_b = 4(αP_r/P_ns)(1 − αP_r/P_ns)",
+          "latex": "\\tau_b = 1 \\ (\\alpha P_r/P_{ns} \\le 0.5), \\quad \\tau_b = 4\\dfrac{\\alpha P_r}{P_{ns}}\\left(1 - \\dfrac{\\alpha P_r}{P_{ns}}\\right)"
+        },
+        {
+          "text": "braced: far end fixed ×2, pinned ×1.5",
+          "latex": "\\text{braced: far end fixed} \\times 2, \\ \\text{pinned} \\times 1.5"
+        },
+        {
+          "text": "sway: far end fixed ×2/3, pinned ×1/2, otherwise L_g′ = L_g(2 − M_F/M_N)",
+          "latex": "\\text{sway: fixed} \\times \\tfrac{2}{3}, \\ \\text{pinned} \\times \\tfrac{1}{2}, \\ L'_g = L_g(2 - M_F/M_N)"
+        },
+        {
+          "text": "girder axial load: (EI/L)g × (1 − Q/Q_cr)",
+          "latex": "\\text{girder axial load: } (EI/L)_g \\times (1 - Q/Q_{cr})"
+        },
+        {
+          "text": "footing: G = 10 (not rigidly connected),   G = 1.0 (rigid)",
+          "latex": "\\text{footing: } G = 10 \\ \\text{(not rigid)}, \\quad G = 1.0 \\ \\text{(rigid)}"
+        }
+      ],
+      "assumptions": [
+        "Only girders with fully restrained connections enter the table; shear-only connections give no restraint.",
+        "K is solved from the chart equations (C-A-7-1) and (C-A-7-2), as in G-2502."
+      ],
+      "limitations": [
+        "Partially restrained connections need their own adjustment of (EI/L)g (ASCE 1997), not made here.",
+        "M_F/M_N ≥ 2 (negative L_g′) is not handled.",
+        "For leaning columns in the story use the story methods of G-2506."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings, Commentary",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "Commentary appendix 7.2 (C-A-7-1) to (C-A-7-4) and the adjustments that follow; section C2.3 (C2-2)",
+          "note": "G = Σ(EI/L)col/Σ(EI/L)g. Footing not rigidly connected: G = 10; rigidly attached footing: G = 1.0. Girder far end, sidesway inhibited: fixed ×2, pinned ×1.5; sidesway uninhibited: fixed ×2/3, pinned ×1/2, otherwise L_g′ = L_g(2 − M_F/M_N). Girder axial load: ×(1 − Q/Q_cr). Column inelasticity: τ_b·EI with τ_b = 1 for αP_r/P_ns ≤ 0.5, 4(αP_r/P_ns)[1 − αP_r/P_ns] above (C2-2). Shear-only connections are left out of Σ(EI/L)g. K from the chart equations (C-A-7-1) and (C-A-7-2). Method cited; text not reproduced. Checked against the AISC 360-16 text (2016-07-07 printing) on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-2502",
+        "mechanical/G-2506",
+        "mechanical/G-2501"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2505.yaml"
+      },
+      "name_zh": "美标诺模图计算长度系数的修正：τ_b 非弹性折减、梁远端约束、L_g′ 与梁轴力（AISC 360 条文说明附录 7.2）",
+      "keywords": [
+        "AISC 360 appendix 7 commentary",
+        "alignment chart adjustment",
+        "tau b inelastic stiffness reduction",
+        "modified girder length Lg'",
+        "girder far end pinned fixed",
+        "G factor",
+        "美标",
+        "诺模图修正",
+        "非弹性刚度折减",
+        "梁远端约束"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2505-aisc-alignment-chart-adjusted",
+      "guidance": "Use this to find the effective length factor K of a column in a moment frame from the alignment chart equations with the adjustments to G in the AISC 360-16 commentary on appendix 7. Enter each column and girder that frames rigidly into the top joint (1) and the bottom joint (2), with its second moment of area and length. For columns give αP_r/P_ns to apply the inelastic reduction τ_b; for girders give the far-end condition, M_F/M_N in sway frames and Q/Q_cr for axial load. A footing can be set to G = 10 (pinned) or G = 1 (fixed).",
+      "updated": "2026-12-19T16:05:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 370,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/370"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2505-V1"
+    },
+    {
+      "id": "mechanical/G-2506",
+      "name": "Story effective length factor K2 with leaning columns: story stiffness, story buckling, LeMessurier (AISC 360 appendix 7)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective length factor K_2 of a moment-frame column that also stabilises leaning columns, by the three approaches of the AISC 360-16 Commentary to appendix 7.2: story stiffness (C-A-7-5) with its lower limit, story buckling (C-A-7-8) and LeMessurier (C-A-7-10), with the buckling load P_e2 and its cap.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "story_stiffness, story_buckling or lemessurier.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "story_stiffness",
+            "story_buckling",
+            "lemessurier"
+          ]
+        },
+        {
+          "name": "story_load",
+          "description": "P_story, total vertical load on all columns of the story.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_story",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{\\mathrm{story}}"
+        },
+        {
+          "name": "column_load",
+          "description": "P_r of the column considered.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_r"
+        },
+        {
+          "name": "inertia",
+          "description": "I of the column in the plane of sway.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "column_length",
+          "description": "Story height L.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi, the value AISC 360 states for steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "story_shear",
+          "description": "H, total story shear used for Δ_H.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "story_drift",
+          "description": "Δ_H, first-order interstory drift under H.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δ_H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Delta_H"
+        },
+        {
+          "name": "column_shear",
+          "description": "H_col, shear in the column considered under H.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_col",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "H_{\\mathrm{col}}"
+        },
+        {
+          "name": "moment_frame_load",
+          "description": "P_mf, vertical load on the moment-frame columns of the story.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_mf",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{mf}"
+        },
+        {
+          "name": "story_buckling_sum",
+          "description": "Σπ²EI/(K_n2·L)² over the moment-frame columns of the story.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΣP_e,n2",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\Sigma P_{e,n2}"
+        },
+        {
+          "name": "chart_k",
+          "description": "K_n2 of the column from the sway alignment chart.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K_n2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "K_{n2}"
+        },
+        {
+          "name": "end_moment_ratio",
+          "description": "M_1/M_2 from a first-order lateral analysis, as magnitudes (0 for a pinned base, 1 for equal end moments).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_1/M_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "M_1/M_2"
+        },
+        {
+          "name": "yield_sum",
+          "description": "ΣP_ymf, axial yield strength of the moment-frame columns, for (C-A-7-11).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΣP_ymf",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\Sigma P_{ymf}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "k2",
+          "description": "Effective length factor K_2.",
+          "unit": "1",
+          "symbol": "K_2",
+          "symbol_latex": "K_2"
+        },
+        {
+          "name": "effective_length",
+          "description": "K_2·L.",
+          "unit": "m",
+          "symbol": "L_c",
+          "symbol_latex": "L_c"
+        },
+        {
+          "name": "buckling_load",
+          "description": "P_e2 with its cap (C-A-7-7 or C-A-7-9).",
+          "unit": "kN",
+          "symbol": "P_e2",
+          "symbol_latex": "P_{e2}"
+        },
+        {
+          "name": "k2_minimum",
+          "description": "Lower limit of K_2.",
+          "unit": "1",
+          "symbol": "K_2,min",
+          "symbol_latex": "K_{2,\\min}"
+        },
+        {
+          "name": "moment_frame_factor",
+          "description": "R_M = 1 − 0.15P_mf/P_story.",
+          "unit": "1",
+          "symbol": "R_M",
+          "symbol_latex": "R_M"
+        },
+        {
+          "name": "accuracy_index",
+          "description": "(ΣP_ymf/(HL/Δ_H))(P_story/P_mf), at most 0.45.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "euler_load",
+          "description": "π²EI/L².",
+          "unit": "kN",
+          "symbol": "P_e",
+          "symbol_latex": "P_e"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "story stiffness: K_2 = √[(P_story/(R_M·P_r))(π²EI/L²)(Δ_H/(HL))]",
+          "latex": "K_2 = \\sqrt{\\dfrac{P_{\\mathrm{story}}}{R_M P_r}\\dfrac{\\pi^2 EI}{L^2}\\dfrac{\\Delta_H}{HL}}"
+        },
+        {
+          "text": "K_2 ≥ √[(π²EI/L²)·Δ_H/(1.7H_col·L)],   R_M = 1 − 0.15P_mf/P_story",
+          "latex": "K_2 \\ge \\sqrt{\\dfrac{\\pi^2 EI}{L^2}\\dfrac{\\Delta_H}{1.7 H_{\\mathrm{col}} L}}, \\quad R_M = 1 - 0.15\\dfrac{P_{mf}}{P_{\\mathrm{story}}}"
+        },
+        {
+          "text": "P_e2 = (HL/Δ_H)(P_r/P_story)R_M ≤ 1.7H_col·L/Δ_H",
+          "latex": "P_{e2} = \\dfrac{HL}{\\Delta_H}\\dfrac{P_r}{P_{\\mathrm{story}}} R_M \\le \\dfrac{1.7 H_{\\mathrm{col}} L}{\\Delta_H}"
+        },
+        {
+          "text": "story buckling: K_2 = √[(π²EI/L²)/P_r · P_story/Σπ²EI/(K_n2·L)²] ≥ √(5/8)·K_n2",
+          "latex": "K_2 = \\sqrt{\\dfrac{\\pi^2 EI/L^2}{P_r}\\dfrac{P_{\\mathrm{story}}}{\\Sigma P_{e,n2}}} \\ge \\sqrt{5/8}\\,K_{n2}"
+        },
+        {
+          "text": "P_e2 = (P_r/P_story)Σπ²EI/(K_n2·L)² ≤ 1.6π²EI/(K_n2·L)²",
+          "latex": "P_{e2} = \\dfrac{P_r}{P_{\\mathrm{story}}}\\Sigma P_{e,n2} \\le \\dfrac{1.6\\pi^2 EI}{(K_{n2}L)^2}"
+        },
+        {
+          "text": "LeMessurier: K_2 = [1 + (1 − M_1/M_2)⁴]·√[1 + (5/6)(P_story − P_mf)/P_mf]",
+          "latex": "K_2 = \\left[1 + (1 - M_1/M_2)^4\\right]\\sqrt{1 + \\tfrac{5}{6}\\dfrac{P_{\\mathrm{story}} - P_{mf}}{P_{mf}}}"
+        },
+        {
+          "text": "(ΣP_ymf/(HL/Δ_H))(P_story/P_mf) ≤ 0.45",
+          "latex": "\\dfrac{\\Sigma P_{ymf}}{HL/\\Delta_H}\\dfrac{P_{\\mathrm{story}}}{P_{mf}} \\le 0.45"
+        }
+      ],
+      "assumptions": [
+        "P_story includes the leaning (gravity-only) columns; P_r is the load on the column considered.",
+        "M_1/M_2 is entered as a magnitude ratio from 0 to 1 (own reading of the Commentary: it gives K_2 = 2 for a pinned base and K_2 = 1 for equal end moments without leaning load)."
+      ],
+      "limitations": [
+        "P_c from K_2 may not exceed P_c for sidesway-inhibited buckling (Commentary appendix 7.2); check that separately.",
+        "K_2 is not to be used to sum π²EI/(K_2L)² for the story buckling load."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings, Commentary",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "Commentary appendix 7.2 (C-A-7-5) to (C-A-7-11); appendix 8 (A-8-8)",
+          "note": "Story stiffness: K_2 = √[(P_story/(R_M·P_r))(π²EI/L²)(Δ_H/(HL))] ≥ √[(π²EI/L²)(Δ_H/(1.7H_col·L))], R_M = 1 − 0.15P_mf/P_story; P_e2 = (HL/Δ_H)(P_r/P_story)R_M ≤ 1.7H_col·L/Δ_H. Story buckling: K_2 = √[(π²EI/L²)/P_r · P_story/Σπ²EI/(K_n2·L)²] ≥ √(5/8)K_n2; P_e2 = (P_r/P_story)Σπ²EI/(K_n2·L)² ≤ 1.6π²EI/(K_n2·L)². LeMessurier: K_2 = [1 + (1 − M_1/M_2)⁴]√[1 + (5/6)(P_story − P_mf)/P_mf], error under 3% when (ΣP_ymf/(HL/Δ_H))(P_story/P_mf) ≤ 0.45. P_story includes leaning columns. Method cited; text not reproduced. Checked against the AISC 360-16 text (2016-07-07 printing) on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-2505",
+        "mechanical/G-2502",
+        "mechanical/G-2508"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2506.yaml"
+      },
+      "name_zh": "美标层计算长度系数 K_2（含摇摆柱）：层刚度法、层失稳法与 LeMessurier 法（AISC 360 条文说明附录 7.2）",
+      "keywords": [
+        "AISC 360 appendix 7 commentary",
+        "K2 story stability",
+        "leaning column",
+        "story stiffness approach",
+        "story buckling approach",
+        "LeMessurier",
+        "美标",
+        "层刚度法",
+        "层屈曲法",
+        "摇摆柱"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2506-aisc-story-effective-length",
+      "guidance": "Use this to find the effective length factor K_2 of a column in a sway story that also carries leaning (gravity-only) columns, by one of the three approaches in the AISC 360-16 commentary on appendix 7: story stiffness, story buckling or LeMessurier's simplified formula. Give the total story load P_story and the data the chosen approach needs; the result also gives the elastic buckling load P_e2 where the approach defines it.",
+      "updated": "2026-12-19T16:05:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 370,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/370"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2506-V1"
+    },
+    {
       "id": "mechanical/G-2507",
       "name": "Effective length of stepped columns (GB 50017)",
       "version": "1.0.0",
@@ -31497,7 +32174,7 @@
           "description": "K_2 = (I_m/I_l)·(H_l/H_m).",
           "unit": "1",
           "symbol": "K_2",
-          "symbol_latex": "K_{2}"
+          "symbol_latex": "K_2"
         },
         {
           "name": "eta_2",
@@ -32508,7 +33185,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{r}"
+          "symbol_latex": "M_r"
         }
       ],
       "outputs": [
@@ -32517,7 +33194,7 @@
           "description": "φ_b·M_n (LRFD) or M_n/Ω_b (ASD).",
           "unit": "kN*m",
           "symbol": "M_c",
-          "symbol_latex": "M_{c}"
+          "symbol_latex": "M_c"
         },
         {
           "name": "nominal_strength",
@@ -32820,7 +33497,7 @@
             "hard_min_exclusive": false,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{r}"
+          "symbol_latex": "M_r"
         }
       ],
       "outputs": [
@@ -32829,7 +33506,7 @@
           "description": "φ_b·M_n (LRFD) or M_n/Ω_b (ASD) for flange local buckling.",
           "unit": "kN*m",
           "symbol": "M_c",
-          "symbol_latex": "M_{c}"
+          "symbol_latex": "M_c"
         },
         {
           "name": "nominal_strength",
@@ -33205,7 +33882,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{r}"
+          "symbol_latex": "M_r"
         },
         {
           "name": "symmetry",
@@ -33308,7 +33985,7 @@
           "description": "φ_b·M_n (LRFD) or M_n/Ω_b (ASD).",
           "unit": "kN*m",
           "symbol": "M_c",
-          "symbol_latex": "M_{c}"
+          "symbol_latex": "M_c"
         },
         {
           "name": "nominal_moment",
@@ -33809,7 +34486,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{r}"
+          "symbol_latex": "M_r"
         }
       ],
       "outputs": [
@@ -33818,7 +34495,7 @@
           "description": "φ_b·M_n (LRFD) or M_n/Ω_b (ASD).",
           "unit": "kN*m",
           "symbol": "M_c",
-          "symbol_latex": "M_{c}"
+          "symbol_latex": "M_c"
         },
         {
           "name": "nominal_moment",
@@ -34175,7 +34852,7 @@
             "hard_min_exclusive": false,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{r}"
+          "symbol_latex": "M_r"
         }
       ],
       "outputs": [
@@ -34184,7 +34861,7 @@
           "description": "φ_b·M_n (LRFD) or M_n/Ω_b (ASD).",
           "unit": "kN*m",
           "symbol": "M_c",
-          "symbol_latex": "M_{c}"
+          "symbol_latex": "M_c"
         },
         {
           "name": "nominal_strength",
@@ -34448,7 +35125,7 @@
             "hard_min_exclusive": false,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{r}"
+          "symbol_latex": "M_r"
         }
       ],
       "outputs": [
@@ -34457,7 +35134,7 @@
           "description": "φ_b·M_n (LRFD) or M_n/Ω_b (ASD).",
           "unit": "kN*m",
           "symbol": "M_c",
-          "symbol_latex": "M_{c}"
+          "symbol_latex": "M_c"
         },
         {
           "name": "nominal_strength",
@@ -34697,7 +35374,7 @@
             "hard_min_exclusive": false,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{r}"
+          "symbol_latex": "M_r"
         }
       ],
       "outputs": [
@@ -34706,7 +35383,7 @@
           "description": "φ_b·M_n (LRFD) or M_n/Ω_b (ASD).",
           "unit": "kN*m",
           "symbol": "M_c",
-          "symbol_latex": "M_{c}"
+          "symbol_latex": "M_c"
         },
         {
           "name": "nominal_strength",
@@ -35088,7 +35765,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{r}"
+          "symbol_latex": "M_r"
         }
       ],
       "outputs": [
@@ -35097,7 +35774,7 @@
           "description": "φ_b·M_n (LRFD) or M_n/Ω_b (ASD).",
           "unit": "kN*m",
           "symbol": "M_c",
-          "symbol_latex": "M_{c}"
+          "symbol_latex": "M_c"
         },
         {
           "name": "nominal_strength",
@@ -35533,7 +36210,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{r}"
+          "symbol_latex": "M_r"
         }
       ],
       "outputs": [
@@ -35542,7 +36219,7 @@
           "description": "φ_b·M_n (LRFD) or M_n/Ω_b (ASD).",
           "unit": "kN*m",
           "symbol": "M_c",
-          "symbol_latex": "M_{c}"
+          "symbol_latex": "M_c"
         },
         {
           "name": "nominal_strength",
@@ -35849,7 +36526,7 @@
             "hard_min_exclusive": false,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{r}"
+          "symbol_latex": "M_r"
         }
       ],
       "outputs": [
@@ -35858,7 +36535,7 @@
           "description": "φ_b·M_n (LRFD) or M_n/Ω_b (ASD).",
           "unit": "kN*m",
           "symbol": "M_c",
-          "symbol_latex": "M_{c}"
+          "symbol_latex": "M_c"
         },
         {
           "name": "nominal_strength",
@@ -36111,7 +36788,7 @@
           "description": "φ_b·M_n or M_n/Ω_b for tensile rupture at the holes (only when the ratio is below 1.0).",
           "unit": "kN*m",
           "symbol": "M_c",
-          "symbol_latex": "M_{c}"
+          "symbol_latex": "M_c"
         },
         {
           "name": "nominal_strength",
@@ -44132,7 +44809,7 @@
             "hard_min_exclusive": false,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{r}"
+          "symbol_latex": "M_r"
         },
         {
           "name": "available_moment",
@@ -44146,7 +44823,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{c}"
+          "symbol_latex": "M_c"
         },
         {
           "name": "required_axial",
@@ -44165,7 +44842,7 @@
             "reason": "no axial force unless you give it",
             "unit": "kN"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "available_axial",
@@ -48411,7 +49088,7 @@
             "hard_min_exclusive": false,
             "unit": "kN"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "available_axial",
@@ -48620,7 +49297,7 @@
             "hard_min_exclusive": false,
             "unit": "kN"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "required_moment",
@@ -49063,7 +49740,7 @@
           "required": true,
           "symbol": "P_r",
           "unit": "kN",
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "required_moment",
@@ -54105,7 +54782,7 @@
             "hard_min_exclusive": false,
             "unit": "kN"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "euler_load",
@@ -54149,7 +54826,7 @@
             "reason": "uniform single-curvature moment, the most severe case",
             "unit": "1"
           },
-          "symbol_latex": "M_{\\mathrm{1/M_2}}"
+          "symbol_latex": "M_1/M_2"
         },
         {
           "name": "design_basis",
@@ -54376,7 +55053,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "\\Delta_{H}"
+          "symbol_latex": "\\Delta_H"
         },
         {
           "name": "moment_frame_load",
@@ -54395,7 +55072,7 @@
             "reason": "braced frame, R_M = 1",
             "unit": "kN"
           },
-          "symbol_latex": "P_{\\mathrm{mf}}"
+          "symbol_latex": "P_{mf}"
         },
         {
           "name": "design_basis",
@@ -54451,7 +55128,7 @@
           "description": "Factor for P-δ influence on story stiffness.",
           "unit": "1",
           "symbol": "R_M",
-          "symbol_latex": "R_{M}"
+          "symbol_latex": "R_M"
         },
         {
           "name": "load_ratio",
@@ -54582,7 +55259,7 @@
             "hard_min_exclusive": false,
             "unit": "kN"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "axial_yield_strength",
@@ -54810,7 +55487,7 @@
             "hard_min_exclusive": false,
             "unit": "kN"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "yield_axial",
@@ -56621,7 +57298,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "unbraced_length",
@@ -56813,7 +57490,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{r}"
+          "symbol_latex": "M_r"
         },
         {
           "name": "flange_centroid_distance",
@@ -57035,7 +57712,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{r}"
+          "symbol_latex": "M_r"
         },
         {
           "name": "span",
@@ -57387,7 +58064,7 @@
             "hard_min_exclusive": false,
             "unit": "kN"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "required_moment",
@@ -57401,7 +58078,7 @@
             "hard_min_exclusive": false,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{r}"
+          "symbol_latex": "M_r"
         },
         {
           "name": "flange_centroid_distance",
@@ -70077,7 +70754,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{r}"
+          "symbol_latex": "M_r"
         }
       ],
       "outputs": [
@@ -71142,7 +71819,7 @@
             "hard_min_exclusive": false,
             "unit": "kN"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "panel_deformation",
@@ -76257,6 +76934,281 @@
       "featured_case": "G-6314-V1"
     },
     {
+      "id": "mechanical/G-6315",
+      "name": "Connecting plate in-plane flexure: gross yielding and Z_net flexural rupture (AISC 360 J4.5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Available flexural strength of a connecting plate (gusset, shear tab, splice plate) bent in its plane, to AISC 360-16 J4.5 and its Commentary: flexural yielding on the gross plastic modulus and flexural rupture on the plastic modulus Z_net left by one line of fasteners (C-J4-1, C-J4-2), with the elastic check 0.9F_yS_gross when deflection matters.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_method",
+          "description": "LRFD or ASD.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Plate thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "depth",
+          "description": "Plate depth d in the plane of bending.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "yield_strength",
+          "description": "F_y of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "tensile_strength",
+          "description": "F_u of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{u}"
+        },
+        {
+          "name": "bolt_rows",
+          "description": "Number of bolts n in the line across the depth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "pitch",
+          "description": "Bolt spacing s.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "hole_diameter",
+          "description": "Hole width d_h′ deducted for the net section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_h′",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_h'"
+        },
+        {
+          "name": "required_moment",
+          "description": "Required flexural strength M_r.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_r",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "Lower of the yielding and rupture strengths.",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_c"
+        },
+        {
+          "name": "yield_strength_moment",
+          "description": "0.9F_yZ_gross or F_yZ_gross/1.67.",
+          "unit": "kN*m",
+          "symbol": "M_c,y",
+          "symbol_latex": "M_{c,y}"
+        },
+        {
+          "name": "rupture_strength_moment",
+          "description": "0.75F_uZ_net or F_uZ_net/2.00.",
+          "unit": "kN*m",
+          "symbol": "M_c,r",
+          "symbol_latex": "M_{c,r}"
+        },
+        {
+          "name": "elastic_strength_moment",
+          "description": "0.9F_yS_gross or F_yS_gross/1.67, for deflection.",
+          "unit": "kN*m",
+          "symbol": "M_c,e",
+          "symbol_latex": "M_{c,e}"
+        },
+        {
+          "name": "utilization",
+          "description": "M_r/M_c.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "gross_plastic_modulus",
+          "description": "Z_gross = td²/4.",
+          "unit": "mm**3",
+          "symbol": "Z_gross",
+          "symbol_latex": "Z_{\\mathrm{gross}}"
+        },
+        {
+          "name": "net_plastic_modulus",
+          "description": "Z_net (C-J4-1 or C-J4-2).",
+          "unit": "mm**3",
+          "symbol": "Z_net",
+          "symbol_latex": "Z_{\\mathrm{net}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "LRFD: M_c = min(0.9F_y·Z_gross, 0.75F_u·Z_net)",
+          "latex": "\\text{LRFD: } M_c = \\min(0.9 F_y Z_{\\mathrm{gross}},\\ 0.75 F_u Z_{\\mathrm{net}})"
+        },
+        {
+          "text": "ASD: M_c = min(F_y·Z_gross/1.67, F_u·Z_net/2.00)",
+          "latex": "\\text{ASD: } M_c = \\min(F_y Z_{\\mathrm{gross}}/1.67,\\ F_u Z_{\\mathrm{net}}/2.00)"
+        },
+        {
+          "text": "Z_gross = td²/4,   S_gross = td²/6",
+          "latex": "Z_{\\mathrm{gross}} = td^2/4, \\quad S_{\\mathrm{gross}} = td^2/6"
+        },
+        {
+          "text": "n odd: Z_net = (1/4)t(s − d_h′)(n²s − d_h′)",
+          "latex": "n \\text{ odd: } Z_{\\mathrm{net}} = \\tfrac{1}{4} t (s - d'_h)(n^2 s - d'_h)"
+        },
+        {
+          "text": "n even: Z_net = (1/4)t(s − d_h′)n²s",
+          "latex": "n \\text{ even: } Z_{\\mathrm{net}} = \\tfrac{1}{4} t (s - d'_h) n^2 s"
+        }
+      ],
+      "assumptions": [
+        "Rectangular plate bent in its own plane, with one line of n bolts at pitch s and edge distances of s/2.",
+        "Z_net is taken as the Commentary gives it; for an odd n it is a little below the exact net plastic modulus."
+      ],
+      "limitations": [
+        "Lateral-torsional and local buckling of long thin plates are not checked here; see G-3010 (section F11).",
+        "Coped beams, prying and extended single-plate connections follow AISC Manual parts 9 and 10, not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings, with Commentary",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "J4.5; Commentary J4.5 (C-J4-1), (C-J4-2)",
+          "note": "Available flexural strength of connecting elements: LRFD min(0.9F_yZ_gross, 0.75F_uZ_net), ASD min(F_yZ_gross/1.67, F_uZ_net/2.00); if deflection is a concern also check the factored loads against 0.9F_yS_gross. Z_net = (1/4)t(s − d_h′)(n²s − d_h′) for an odd number of bolt rows, (1/4)t(s − d_h′)n²s for an even number. Local buckling and lateral-torsional buckling of long thin plates go to section F11. Method cited; text not reproduced. Checked against the AISC 360-16 text (2016-07-07 printing) on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-3010",
+        "mechanical/G-6314",
+        "mechanical/G-6207"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-6315.yaml"
+      },
+      "name_zh": "美标连接板平面内受弯：毛截面屈服与开孔净截面断裂 Z_net（AISC 360 第 J4.5 条）",
+      "keywords": [
+        "AISC 360 J4.5",
+        "connecting element flexure",
+        "plate in-plane bending",
+        "Znet flexural rupture of plate",
+        "flexural rupture",
+        "shear tab moment",
+        "美标",
+        "连接板受弯",
+        "节点板弯矩",
+        "净截面塑性模量"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6315-aisc-connecting-element-flexure",
+      "guidance": "Use this to find the in-plane flexural strength of a connecting plate with one line of bolt holes, such as a shear tab or splice plate, to AISC 360-16 section J4.5. Give the plate thickness and depth, F_y and F_u, the number of bolts, their pitch and the hole width. It returns the lower of gross-section yielding and net-section rupture, with Z_net from the commentary, and the elastic check for deflection.",
+      "updated": "2026-12-19T16:05:14+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 370,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/370"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6315-V1"
+    },
+    {
       "id": "mechanical/G-6401",
       "name": "Plate-to-HSS connections: round HSS wall strength and rectangular HSS effective width (AISC 360 K1, K2)",
       "version": "1.0.0",
@@ -76504,7 +77456,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "required_moment",
@@ -76518,7 +77470,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{r}"
+          "symbol_latex": "M_r"
         },
         {
           "name": "width",
@@ -76581,7 +77533,7 @@
           "description": "φ·M_n or M_n/Ω for plate bending (round HSS).",
           "unit": "kN*m",
           "symbol": "M_c",
-          "symbol_latex": "M_{c}"
+          "symbol_latex": "M_c"
         },
         {
           "name": "moment_utilization",
@@ -77605,7 +78557,7 @@
       "group": "steel-joints",
       "slug": "g-6502-en-joint-strength-class",
       "guidance": "Use this to classify a beam-to-column joint by strength to Eurocode 3 part 1-8 clause 5.2.3. Give the joint's design moment resistance M_j,Rd, the plastic moment resistances of the beam and column next to it, and whether the joint is at the top of the column or within its height. It returns the class (1 full-strength, 2 partial-strength, 3 nominally pinned) and the limits it was compared with.",
-      "updated": "2026-12-19T15:41:06+00:00",
+      "updated": "2026-12-19T15:51:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -77937,7 +78889,7 @@
       "group": "steel-joints",
       "slug": "g-6504-en-joint-rotation-capacity",
       "guidance": "Use this to check the rotation capacity of a beam-to-column joint at a plastic hinge to Eurocode 3 part 1-8 clause 6.4. Choose which component governs the joint's moment resistance and give the yield strength (S235 to S355) and the data that case needs. M_j,Rd ≥ 1.2M_pl,Rd of the member exempts the joint from the check.",
-      "updated": "2026-12-19T15:41:06+00:00",
+      "updated": "2026-12-19T15:51:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -78205,7 +79157,7 @@
       "group": "steel-joints",
       "slug": "g-6505-aisc-connection-classification",
       "guidance": "Use this to classify a beam-to-column connection as fully restrained, partially restrained or simple to the AISC 360-16 commentary on B3.4. Give the moment and rotation of the connection at service loads, and the beam length and second moment of area. Optionally give the connection strength and the beam's plastic moment, and the rotation capacity.",
-      "updated": "2026-12-19T15:41:06+00:00",
+      "updated": "2026-12-19T15:51:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -82177,7 +83129,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "required_tension",
@@ -82252,7 +83204,7 @@
           "description": "Elastic critical buckling load π²·EI_eff/L_c².",
           "unit": "kN",
           "symbol": "P_e",
-          "symbol_latex": "P_{e}"
+          "symbol_latex": "P_e"
         },
         {
           "name": "load_ratio",
@@ -82716,7 +83668,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "required_tension",
@@ -82786,7 +83738,7 @@
           "description": "Elastic critical buckling load π²·EI_eff/L_c².",
           "unit": "kN",
           "symbol": "P_e",
-          "symbol_latex": "P_{e}"
+          "symbol_latex": "P_e"
         },
         {
           "name": "load_ratio",
@@ -83001,7 +83953,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "steel_area",
@@ -86254,7 +87206,7 @@
           "description": "Largest bending moment in a chord, at the ends of the end panel.",
           "unit": "kN*m",
           "symbol": "M_c",
-          "symbol_latex": "M_{c}"
+          "symbol_latex": "M_c"
         },
         {
           "name": "chord_axial_force",
@@ -93014,7 +93966,7 @@
           "description": "Working pressure of the given class at the temperature.",
           "unit": "bar",
           "symbol": "P_r",
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "pressure_ratio",
@@ -100619,7 +101571,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         }
       ],
       "outputs": [
@@ -106934,7 +107886,7 @@
           "description": "The same loss as a K on the velocity in the larger pipe, K_1/β⁴.",
           "unit": "1",
           "symbol": "K_2",
-          "symbol_latex": "K_{2}"
+          "symbol_latex": "K_2"
         }
       ],
       "intermediates": [
@@ -113315,7 +114267,7 @@
           "description": "Electrical input power, when motor_efficiency is given.",
           "unit": "kW",
           "symbol": "P_e",
-          "symbol_latex": "P_{e}"
+          "symbol_latex": "P_e"
         }
       ],
       "intermediates": [],
@@ -127954,7 +128906,7 @@
             "hard_min_exclusive": false,
             "unit": "N*m"
           },
-          "symbol_latex": "M_{c}"
+          "symbol_latex": "M_c"
         },
         {
           "name": "combined_diameter",
@@ -179137,7 +180089,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "P_{e}"
+          "symbol_latex": "P_e"
         },
         {
           "name": "factor_b",
@@ -191434,7 +192386,7 @@
           "description": "P/P_c (shah).",
           "unit": "1",
           "symbol": "P_r",
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         }
       ],
       "formulas": [
@@ -191808,7 +192760,7 @@
           "description": "P/P_c.",
           "unit": "1",
           "symbol": "P_r",
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "liquid_prandtl_number",
@@ -192147,7 +193099,7 @@
           "description": "P/P_c.",
           "unit": "1",
           "symbol": "P_r",
-          "symbol_latex": "P_{r}"
+          "symbol_latex": "P_r"
         },
         {
           "name": "bundle_geometry_factor",
