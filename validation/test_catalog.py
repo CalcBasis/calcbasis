@@ -461,6 +461,7 @@ def test_published_slugs_never_change():
         "mechanical/V-6405": "v-6405-housner-liquid-sloshing",
         "mechanical/V-7108": "v-7108-shell-junction-edge-loads",
         "mechanical/V-6105": "v-6105-anchor-bolts-neutral-axis",
+        "mechanical/V-6602": "v-6602-upending-lug-loads",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",
         "mechanical/G-1201": "g-1201-welded-i-section-properties",
