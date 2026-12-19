@@ -77,6 +77,17 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "α_f·Δσ": r"\alpha_f \Delta\sigma",
+    "γ_t·[Δσ]": r"\gamma_t [\Delta\sigma]",
+    "Δσ": r"\Delta\sigma",
+    "α_f": r"\alpha_f",
+    "γ_t": r"\gamma_t",
+    "s/s_max": r"s/s_{max}",
+    "e/e_max": r"e/e_{max}",
+    "[u]": r"[u]",
+    "H/[u]": r"H/[u]",
+    "u/[u]": r"u/[u]",
+    "H/u": r"H/u",
     "v_l1/v_lu1": r"v_{l,1}/v_{lu,1}",
     "v_l1": r"v_{l,1}",
     "v_lu1": r"v_{lu,1}",
@@ -3518,6 +3529,45 @@ STEEL = {
         "formulas_latex": [
             r"H_k = \alpha\, P_{k,max}",
             r"\alpha = 0.1,\ 0.15,\ 0.2",
+        ],
+    },
+    "mechanical/G-7513": {
+        "group": "steel-composite",
+        "slug": "g-7513-gb-composite-connector-spacing",
+        "featured_case": "G-7513-V1",
+        "guidance": (
+            "Use this when the top flange of the steel beam in a composite beam is too thin to count as compact on its own. The shear connectors pin the flange to the slab, and if they are close enough together and close enough to the flange edges the flange cannot buckle, so the beam may still be designed plastically. The calculation gives the largest spacing and edge distance that achieve this."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_k = \sqrt{235/f_y}",
+            r"s \le 22\, t_f\, \varepsilon_k \ \text{(whole-length contact)}, \quad s \le 15\, t_f\, \varepsilon_k \ \text{(partial contact)}",
+            r"e \le 9\, t_f\, \varepsilon_k",
+        ],
+    },
+    "mechanical/G-8002": {
+        "group": "steel-systems",
+        "slug": "g-8002-gb-drift-limits",
+        "featured_case": "G-8002-V1",
+        "guidance": (
+            "Use this to find how far a steel building may move sideways. Pick the kind of structure and load: a single-storey building in wind, a crane column under the sideways crane load, or a storey of a multi-storey frame. The calculation gives the allowed movement for the height you enter and, if you give the calculated movement, tells you whether it is within the limit."
+        ),
+        "formulas_latex": [
+            r"[u] = \frac{H}{k}",
+            r"[u] = 0.9\, \frac{H_c}{k} \quad \text{(workshop columns, A8 cranes)}",
+        ],
+    },
+    "mechanical/G-8211": {
+        "group": "steel-beams",
+        "slug": "g-8211-gb-crane-girder-fatigue",
+        "featured_case": "G-8211-V1",
+        "guidance": (
+            "Use this for the fatigue check of a crane runway girder. A crane rarely lifts its full load, so the largest stress swing is scaled down by a factor that depends on how hard the crane works. The scaled swing is compared with what the welded or bolted detail can take for two million cycles."
+        ),
+        "formulas_latex": [
+            r"\alpha_f\, \Delta\sigma \le \gamma_t\, [\Delta\sigma]_{2 \times 10^6}",
+            r"\alpha_f\, \Delta\tau \le [\Delta\tau]_{2 \times 10^6}",
+            r"\alpha_f = 1.0,\ 0.8,\ 0.5",
+            r"\gamma_t = \left(\frac{25}{t}\right)^{0.25} \ (t > 25), \quad \left(\frac{30}{d}\right)^{0.25} \ (d > 30), \quad \text{otherwise } 1.0",
         ],
     },
 }
