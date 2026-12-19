@@ -77,6 +77,28 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "M_j,Rd": r"M_{j,Rd}",
+    "M_b,pl,Rd": r"M_{b,pl,Rd}",
+    "M_c,pl,Rd": r"M_{c,pl,Rd}",
+    "M_full": r"M_{\mathrm{full}}",
+    "M_pin": r"M_{\mathrm{pin}}",
+    "N_Ed/N_pl,Rd": r"N_{Ed}/N_{pl,Rd}",
+    "M_pl,Rd": r"M_{pl,Rd}",
+    "h_b": r"h_b",
+    "φ_req": r"\varphi_{\mathrm{req}}",
+    "φ_Cd": r"\varphi_{Cd}",
+    "f_ub": r"f_{ub}",
+    "t_max": r"t_{\max}",
+    "d_wc/t_w": r"d_{wc}/t_w",
+    "θ_s": r"\theta_s",
+    "M_n": r"M_n",
+    "M_p": r"M_p",
+    "θ_u": r"\theta_u",
+    "θ_req": r"\theta_{\mathrm{req}}",
+    "K_sL/EI": r"K_s L/EI",
+    "K_s": r"K_s",
+    "M_n/M_p": r"M_n/M_p",
+    "θ_u/θ_req": r"\theta_u/\theta_{\mathrm{req}}",
     "V_wp,Rd": r"V_{wp,Rd}",
     "V_wp,0": r"V_{wp,0}",
     "V_wp,add,Rd": r"V_{wp,add,Rd}",
@@ -4562,6 +4584,49 @@ STEEL = {
             r"0.5 < \beta < 1: \ \omega = \omega_1 + 2(1 - \beta)(1 - \omega_1)",
             r"1 \le \beta \le 2: \ \omega = \omega_1 + (\beta - 1)(\omega_2 - \omega_1)",
             r"F_{t,wc,Rd} = \frac{\omega b_{\mathrm{eff},t,wc} t_{wc} f_{y,wc}}{\gamma_{M0}}",
+        ],
+    },
+    "mechanical/G-6502": {
+        "group": "steel-joints",
+        "slug": "g-6502-en-joint-strength-class",
+        "featured_case": "G-6502-V1",
+        "guidance": (
+            "Use this to classify a beam-to-column joint by strength to Eurocode 3 part 1-8 clause 5.2.3. Give the joint's design moment resistance M_j,Rd, the plastic moment resistances of the beam and column next to it, and whether the joint is at the top of the column or within its height. It returns the class (1 full-strength, 2 partial-strength, 3 nominally pinned) and the limits it was compared with."
+        ),
+        "formulas_latex": [
+            r"\text{top of column: } M_{\mathrm{full}} = \min(M_{b,pl,Rd},\ M_{c,pl,Rd})",
+            r"\text{within column height: } M_{\mathrm{full}} = \min(M_{b,pl,Rd},\ 2M_{c,pl,Rd})",
+            r"\text{full-strength: } M_{j,Rd} \ge M_{\mathrm{full}}",
+            r"\text{nominally pinned: } M_{j,Rd} \le 0.25 M_{\mathrm{full}}",
+        ],
+    },
+    "mechanical/G-6504": {
+        "group": "steel-joints",
+        "slug": "g-6504-en-joint-rotation-capacity",
+        "featured_case": "G-6504-V1",
+        "guidance": (
+            "Use this to check the rotation capacity of a beam-to-column joint at a plastic hinge to Eurocode 3 part 1-8 clause 6.4. Choose which component governs the joint's moment resistance and give the yield strength (S235 to S355) and the data that case needs. M_j,Rd ≥ 1.2M_pl,Rd of the member exempts the joint from the check."
+        ),
+        "formulas_latex": [
+            r"M_{j,Rd} \ge 1.2 M_{pl,Rd}: \ \text{no check needed}",
+            r"\text{bolted, web panel: } d_{wc}/t_w \le 69\varepsilon",
+            r"\text{bolted, plate bending: } t \le 0.36 d \sqrt{f_{ub}/f_y}",
+            r"\text{welded, stiffened in compression: } \varphi_{Cd} = 0.025 h_c/h_b",
+            r"\text{welded, unstiffened: } \varphi_{Cd} = 0.015\ \text{rad}",
+        ],
+    },
+    "mechanical/G-6505": {
+        "group": "steel-joints",
+        "slug": "g-6505-aisc-connection-classification",
+        "featured_case": "G-6505-V1",
+        "guidance": (
+            "Use this to classify a beam-to-column connection as fully restrained, partially restrained or simple to the AISC 360-16 commentary on B3.4. Give the moment and rotation of the connection at service loads, and the beam length and second moment of area. Optionally give the connection strength and the beam's plastic moment, and the rotation capacity."
+        ),
+        "formulas_latex": [
+            r"K_s = M_s/\theta_s",
+            r"K_s L/EI \ge 20: \ \text{fully restrained}; \quad K_s L/EI \le 2: \ \text{simple}",
+            r"M_n < 0.2 M_p: \ \text{no flexural strength}",
+            r"\theta_u \ge 0.03\ \text{rad without an accurate analysis}",
         ],
     },
 }

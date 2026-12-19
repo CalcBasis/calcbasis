@@ -1,0 +1,191 @@
+calculation: mechanical/G-6504
+cases:
+- id: G-6504-V1
+  title: Welded joint stiffened in compression, HEB 300 column, IPE 400 beam
+  kind: hand_calculation
+  source: φ_Cd = 0.025·300/400 = 0.01875 rad ≥ 0.015 required.
+  inputs:
+    joint: welded_stiffened
+    yield_strength: 355 MPa
+    column_depth: 300 mm
+    beam_depth: 400 mm
+    required_rotation: 0.015 rad
+  expect:
+    no_warnings: true
+    results:
+      rotation_capacity:
+        value: 0.01875
+        unit: rad
+        rel_tol: 1.0e-12
+      adequate:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6504-V2
+  title: Unstiffened welded joint, 0.02 rad required
+  kind: hand_calculation
+  source: φ_Cd = 0.015 < 0.02 rad.
+  inputs:
+    joint: welded_unstiffened
+    yield_strength: 355 MPa
+    required_rotation: 0.02 rad
+  expect:
+    warnings:
+    - rotation_short
+    results:
+      rotation_capacity:
+        value: 0.015
+        unit: rad
+        rel_tol: 1.0e-12
+      adequate:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6504-V3
+  title: End-plate governed by plate bending, S275 plate t = 15 mm, M20 8.8 bolts
+  kind: hand_calculation
+  source: 't_max = 0.36·20·√(800/275) = 12.28 mm < 15 mm: not adequate.'
+  inputs:
+    joint: bolted_plate_bending
+    yield_strength: 275 MPa
+    plate_thickness: 15 mm
+    bolt_diameter: 20 mm
+    bolt_ultimate: 800 MPa
+  expect:
+    warnings:
+    - plate_too_thick
+    results:
+      thickness_ratio:
+        value: 1.22146
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_limit:
+        value: 12.28036126208316
+        unit: mm
+        rel_tol: 1.0e-09
+      adequate:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6504-V4
+  title: Same with a 12 mm plate and M24 10.9 bolts
+  kind: hand_calculation
+  source: 't_max = 0.36·24·√(1000/275) = 16.48 mm ≥ 12 mm: adequate.'
+  inputs:
+    joint: bolted_plate_bending
+    yield_strength: 275 MPa
+    plate_thickness: 12 mm
+    bolt_diameter: 24 mm
+    bolt_ultimate: 1000 MPa
+  expect:
+    no_warnings: true
+    results:
+      thickness_limit:
+        value: 16.475833542163837
+        unit: mm
+        rel_tol: 1.0e-09
+      thickness_ratio:
+        value: 0.7283394778959384
+        unit: '1'
+        rel_tol: 1.0e-09
+      adequate:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6504-V5
+  title: Bolted joint governed by the web panel, HEB 300 S355
+  kind: hand_calculation
+  source: 'd_wc/t_w = 208/11 = 18.9 ≤ 69ε = 56.1: adequate.'
+  inputs:
+    joint: bolted_web_panel
+    yield_strength: 355 MPa
+    web_depth: 208 mm
+    web_thickness: 11 mm
+  expect:
+    no_warnings: true
+    results:
+      web_slenderness:
+        value: 18.90909090909091
+        unit: '1'
+        rel_tol: 1.0e-09
+      web_limit:
+        value: 56.13953942921107
+        unit: '1'
+        rel_tol: 1.0e-09
+      adequate:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6504-V6
+  title: Governed by bolt shear
+  kind: hand_calculation
+  source: '6.4.2(3): not adequate.'
+  inputs:
+    joint: bolted_bolt_shear
+    yield_strength: 355 MPa
+  expect:
+    warnings:
+    - bolt_shear
+    results:
+      adequate:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6504-V7
+  title: 'Overstrength joint: M_j,Rd = 1.3M_pl,Rd, S460'
+  kind: hand_calculation
+  source: '6.4.1(3): no check needed, even outside the grade range.'
+  inputs:
+    joint: bolted_bolt_shear
+    yield_strength: 460 MPa
+    joint_moment: 390 kN*m
+    member_plastic_moment: 300 kN*m
+  expect:
+    warnings:
+    - no_check_needed
+    results:
+      overstrength_ratio:
+        value: 1.3
+        unit: '1'
+        rel_tol: 1.0e-12
+      adequate:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6504-B1
+  title: N_Ed/N_pl,Rd exactly 0.05
+  kind: boundary
+  source: 'Within 6.4.1(2): φ_Cd = 0.015 rad.'
+  inputs:
+    joint: welded_unstiffened
+    yield_strength: 355 MPa
+    axial_ratio: '0.05'
+  expect:
+    no_warnings: true
+    results:
+      rotation_capacity:
+        value: 0.015
+        unit: rad
+        rel_tol: 1.0e-12
+- id: G-6504-R1
+  title: S460 without the exemption
+  kind: reject
+  inputs:
+    joint: welded_unstiffened
+    yield_strength: 460 MPa
+  expect_error: out_of_scope
+- id: G-6504-R2
+  title: Axial ratio 0.1
+  kind: reject
+  inputs:
+    joint: welded_unstiffened
+    yield_strength: 355 MPa
+    axial_ratio: '0.1'
+  expect_error: out_of_scope
+- id: G-6504-R3
+  title: Stiffened welded joint without depths
+  kind: reject
+  inputs:
+    joint: welded_stiffened
+    yield_strength: 355 MPa
+  expect_error: missing_input

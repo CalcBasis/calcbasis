@@ -3341,3 +3341,31 @@ def test_unstiffened_flange_width_never_exceeds_the_plate_in_the_resistance():
     assert narrow["effective_width"] == pytest.approx(wide["effective_width"])
     assert narrow["flange_resistance"] == pytest.approx(150 * 13.5 * 355 / 1000, rel=1e-5)
     assert wide["flange_resistance"] == pytest.approx(198 * 13.5 * 355 / 1000, rel=1e-5)
+
+
+def test_joint_classes_follow_the_moment_and_stiffness_limits():
+    classes = [
+        _run(
+            "G-6502",
+            location="within_column_height",
+            joint_moment=f"{m} kN*m",
+            beam_plastic_moment="200 kN*m",
+            column_plastic_moment="80 kN*m",
+        )["strength_class"]
+        for m in (30, 40, 41, 159, 160, 250)
+    ]
+    assert classes == [3, 3, 2, 2, 1, 1]
+    ei = 199947.96 * 231.3e6 / 1e9
+    types = []
+    for index in (1.0, 2.5, 19.0, 21.0):
+        rotation = 60 * 6 / (index * ei)
+        types.append(
+            _run(
+                "G-6505",
+                service_moment="60 kN*m",
+                service_rotation=f"{rotation:.12g} rad",
+                beam_length="6 m",
+                beam_inertia="231.3e6 mm**4",
+            )["connection_type"]
+        )
+    assert types == [3, 2, 2, 1]
