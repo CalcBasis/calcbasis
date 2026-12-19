@@ -13343,7 +13343,7 @@ Related: `mechanical/G-4310`, `mechanical/G-4311`, `mechanical/G-4305`, `mechani
 
 **History**
 
-- 2026-12-19 · 1.0.0 · added · First release. ([#337](https://github.com/CalcBasis/calcbasis/pull/337))
+- 2026-12-19 · 1.0.0 · added · First release. ([#338](https://github.com/CalcBasis/calcbasis/pull/338))
 
 ## mechanical/G-4310
 
@@ -13403,7 +13403,7 @@ Related: `mechanical/G-4309`, `mechanical/G-4311`, `mechanical/G-4307`, `mechani
 
 **History**
 
-- 2026-12-19 · 1.0.0 · added · First release. ([#337](https://github.com/CalcBasis/calcbasis/pull/337))
+- 2026-12-19 · 1.0.0 · added · First release. ([#338](https://github.com/CalcBasis/calcbasis/pull/338))
 
 ## mechanical/G-4311
 
@@ -13460,7 +13460,7 @@ Related: `mechanical/G-4309`, `mechanical/G-4310`, `mechanical/G-4308`, `mechani
 
 **History**
 
-- 2026-12-19 · 1.0.0 · added · First release. ([#337](https://github.com/CalcBasis/calcbasis/pull/337))
+- 2026-12-19 · 1.0.0 · added · First release. ([#338](https://github.com/CalcBasis/calcbasis/pull/338))
 
 ## mechanical/G-4312
 
