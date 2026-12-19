@@ -1,0 +1,246 @@
+calculation: mechanical/G-5305
+cases:
+- id: G-5305-V1
+  title: 1500 x 10 web in S355, stiffeners 2 x 100 x 12 at 2000 mm, V_Ed = 1500 kN
+  kind: hand_calculation
+  source: 'a/h_w = 1.333 < √2: I_st,min = 1.5 x 1500³ x 10³/2000² = 1,265,625 mm⁴. Web strip 30 x 0.8136 x 10 +
+    12 = 256.1 mm. I_st = 12 x 210³/12 + 244.1 x 10³/12 = 9,261,000 + 20,340 = 9,281,340 mm⁴; ratio 0.136. With
+    λ_w = 1.7893 the web carries 355 x 1500 x 10/(1.7893² x √3) = 960.3 kN before buckling, so N_st = 1500 − 960.3
+    = 539.7 kN. A_st = 2 x 100 x 12 + 256.1 x 10 = 4961 mm².'
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 2000 mm
+    web_yield_strength: 355 MPa
+    stiffener_outstand: 100 mm
+    stiffener_thickness: 12 mm
+    design_shear: 1500 kN
+    web_slenderness: 1.7893
+  expect:
+    no_warnings: true
+    results:
+      web_width:
+        value: 256.085
+        unit: mm
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 1.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 1265625
+        unit: mm**4
+        rel_tol: 1.0e-05
+      provided_inertia:
+        value: 9281340
+        unit: mm**4
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.1364
+        unit: '1'
+        rel_tol: 0.001
+      axial_force:
+        value: 539.7
+        unit: kN
+        rel_tol: 0.0001
+      effective_area:
+        value: 4961
+        unit: mm**2
+        rel_tol: 0.0001
+- id: G-5305-V2
+  title: Same girder with stiffeners at 3000 mm
+  kind: hand_calculation
+  source: 'a/h_w = 2 ≥ √2: I_st,min = 0.75 x 1500 x 10³ = 1,125,000 mm⁴.'
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 3000 mm
+    web_yield_strength: 355 MPa
+    stiffener_outstand: 100 mm
+    stiffener_thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      provided_inertia:
+        value: 9281340.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.121211
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 4960.85
+        unit: mm**2
+        rel_tol: 1.0e-05
+      web_width:
+        value: 256.085
+        unit: mm
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 1125000
+        unit: mm**4
+        rel_tol: 1.0e-09
+      aspect_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5305-V3
+  title: 'Close stiffeners of small flats: 2 x 60 x 8 at 750 mm'
+  kind: hand_calculation
+  source: 'a/h_w = 0.5: I_st,min = 1.5 x 1500³ x 1000/750² = 9,000,000 mm⁴. Provided: 8 x 130³/12 + (252.1 − 8)
+    x 1000/12 = 1,464,667 + 20,340 = 1,485,007 mm⁴, only one sixth of what is needed.'
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 750 mm
+    web_yield_strength: 355 MPa
+    stiffener_outstand: 60 mm
+    stiffener_thickness: 8 mm
+  expect:
+    warnings:
+    - stiffener_too_flexible
+    results:
+      effective_area:
+        value: 3480.85
+        unit: mm**2
+        rel_tol: 1.0e-05
+      web_width:
+        value: 252.085
+        unit: mm
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 9000000
+        unit: mm**4
+        rel_tol: 1.0e-09
+      provided_inertia:
+        value: 1485007
+        unit: mm**4
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 6.061
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-5305-B1
+  title: Shear below what the web carries without buckling
+  kind: boundary
+  source: 'With V_Ed = 300 kN, less than the 960.3 kN of V1, the stiffener takes no axial force from shear: N_st
+    = 0.'
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 2000 mm
+    web_yield_strength: 355 MPa
+    stiffener_outstand: 100 mm
+    stiffener_thickness: 12 mm
+    design_shear: 300 kN
+    web_slenderness: 1.7893
+  expect:
+    no_warnings: true
+    results:
+      required_inertia:
+        value: 1265620.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      provided_inertia:
+        value: 9281340.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.136362
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 4960.85
+        unit: mm**2
+        rel_tol: 1.0e-05
+      web_width:
+        value: 256.085
+        unit: mm
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 1.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_force:
+        value: 0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5305-B2
+  title: Aspect ratio just below √2
+  kind: boundary
+  source: '2000 x 12 web with stiffeners at 2828 mm: a/h_w = 1.4140, just under √2 = 1.4142, so the first expression
+    applies: 1.5 x 2000³ x 12³/2828² = 2,592,780 mm⁴. The second expression gives 0.75 x 2000 x 12³ = 2,592,000
+    mm⁴, 0.03 % less: the two meet at √2.'
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 12 mm
+    stiffener_spacing: 2828 mm
+    web_yield_strength: 355 MPa
+    stiffener_outstand: 100 mm
+    stiffener_thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      provided_inertia:
+        value: 9570310.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 0.27092
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 6058.82
+        unit: mm**2
+        rel_tol: 1.0e-05
+      web_width:
+        value: 304.902
+        unit: mm
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 1.414
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_inertia:
+        value: 2592780
+        unit: mm**4
+        rel_tol: 1.0e-05
+- id: G-5305-R1
+  title: Zero outstand
+  kind: reject
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 2000 mm
+    web_yield_strength: 355 MPa
+    stiffener_outstand: 0 mm
+    stiffener_thickness: 12 mm
+  expect_error: out_of_scope
+- id: G-5305-R2
+  title: Zero spacing
+  kind: reject
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 0 mm
+    web_yield_strength: 355 MPa
+    stiffener_outstand: 100 mm
+    stiffener_thickness: 12 mm
+  expect_error: out_of_scope
+- id: G-5305-R3
+  title: γ_M1 below 1
+  kind: reject
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 2000 mm
+    web_yield_strength: 355 MPa
+    stiffener_outstand: 100 mm
+    stiffener_thickness: 12 mm
+    gamma_m1: 0.9
+  expect_error: out_of_scope

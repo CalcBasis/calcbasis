@@ -1770,3 +1770,34 @@ def test_steel_batch_28_en_transverse_force_limits():
     assert at_force["interaction"] == pytest.approx(1.4)
     at_eta = _run("G-5207", design_force="500 kN", force_resistance="800 kN", eta_1=r["allowable_eta_1"])
     assert at_eta["interaction"] <= 1.4 + 1e-12
+
+
+def test_steel_batch_29_en_stiffener_requirements():
+    # (9.6): the two expressions meet at a/h_w = √2, and the provided I_st agrees with G-1206 (plates)
+    from calcbasis_mechanical.steel.g5305_en_intermediate_transverse_stiffener import required_inertia
+
+    assert required_inertia(1000.0, 8.0, 1000.0 * math.sqrt(2.0) * (1 - 1e-12)) == pytest.approx(
+        required_inertia(1000.0, 8.0, 1000.0 * math.sqrt(2.0))
+    )
+    r = _run(
+        "G-5305",
+        web_depth="1200 mm",
+        web_thickness="8 mm",
+        stiffener_spacing="1500 mm",
+        web_yield_strength="235 MPa",
+        stiffener_outstand="90 mm",
+        stiffener_thickness="10 mm",
+    )
+    web_strip = 30.0 * 8.0 + 10.0
+    by_parts = 10.0 * 188.0**3 / 12.0 + (web_strip - 10.0) * 8.0**3 / 12.0
+    assert r["provided_inertia"] == pytest.approx(by_parts)
+    assert r["effective_area"] == pytest.approx(2 * 90.0 * 10.0 + web_strip * 8.0)
+    # (9.3): a flat exactly at the limiting b/t has a utilization of 1
+    limit = _run("G-5309", yield_strength="355 MPa", outstand="100 mm", thickness="10 mm")["limit_width_to_thickness"]
+    at_limit = _run("G-5309", yield_strength="355 MPa", outstand=f"{limit * 10.0} mm", thickness="10 mm")
+    assert at_limit["utilization"] == pytest.approx(1.0)
+    # end post: the area needed is inversely proportional to the stiffener distance
+    near = _run("G-5302", web_depth="1800 mm", web_thickness="12 mm", stiffener_distance="250 mm")
+    far = _run("G-5302", web_depth="1800 mm", web_thickness="12 mm", stiffener_distance="500 mm")
+    assert near["required_area"] == pytest.approx(2.0 * far["required_area"])
+    assert near["required_area"] * 250.0 == pytest.approx(near["required_section_modulus"])
