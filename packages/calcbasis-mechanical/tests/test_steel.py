@@ -1995,3 +1995,46 @@ def test_steel_batch_34_gb_torsional_slenderness_and_plate_limits():
     )
     assert r["effective_factor"] == pytest.approx(r["effective_factor_flange"])
     assert r["effective_area"] == pytest.approx(r["effective_factor"] * 4 * 480 * 8 + 4 * 64)
+
+
+def test_steel_batch_35_gb_effective_lengths_and_single_angles():
+    from calcbasis_mechanical.steel.g2305_gb_single_angle_one_leg import slender_leg_factor, stability_reduction
+    from calcbasis_mechanical.steel.g2307_gb_allowable_slenderness import COMPRESSION, TENSION, allowable
+    from calcbasis_mechanical.steel.g2308_gb_truss_member_effective_length import FACTORS, length_factor
+    from calcbasis_mechanical.steel.g2309_gb_varying_force_and_crossed_members import (
+        chord_length_factor,
+        crossed_length_factor,
+    )
+
+    # η: the two sloping expressions cross the constant 0.7 at λ = 66.7 and λ = 80, and reach 1 at λ = 266.7 and 200
+    assert stability_reduction("equal", 200.0 / 3.0) == pytest.approx(0.7)
+    assert stability_reduction("unequal_short_leg_connected", 80.0) == pytest.approx(0.7)
+    assert stability_reduction("unequal_short_leg_connected", 200.0) == pytest.approx(1.0)
+    assert stability_reduction("equal", 5.0) == stability_reduction("equal", 20.0)
+    # ρ_e is continuous at w/t = 14·ε_k and falls by 0.3 for every further 14·ε_k
+    assert slender_leg_factor(14.0, 1.0) == 1.0
+    assert slender_leg_factor(14.0001, 1.0) == pytest.approx(1.0, abs=1e-5)
+    assert slender_leg_factor(28.0, 1.0) == pytest.approx(0.7)
+    # allowable slenderness: no flag can raise a tension limit, and every table value is 120 to 400
+    flags = dict.fromkeys(("crane_truss_bottom_chord", "hard_hook_crane", "compression_under_wind", "long_span"), False)
+    for member in TENSION:
+        base = allowable(member, "general", False, flags)
+        for name in flags:
+            assert allowable(member, "general", False, {**flags, name: True}) <= base
+    assert all(120.0 <= x <= 200.0 for x in COMPRESSION.values())
+    assert all(200.0 <= x <= 400.0 for row in TENSION.values() for x in row if x is not None)
+    # effective length factors of clause 7.4.1 are 0.8, 0.9 or 1, or the lateral support spacing
+    assert set(FACTORS.values()) == {0.8, 0.9, 1.0, "l1"}
+    assert length_factor("gusset_plate", "other_web", "inclined") == 0.9
+    # (7.4.3) is linear between 0.5 at N_2 = −N_1 and 1 at N_2 = N_1
+    assert chord_length_factor(0.0) == pytest.approx(0.75)
+    assert chord_length_factor(-1.0) == pytest.approx(0.5)
+    # crossed diagonals: with no force in the other bar the spliced tension bar gives no help (l_0 = l) and a
+    # continuous one gives l/√2; a spliced tension bar never helps more than a continuous one
+    assert crossed_length_factor("crossed_tension_spliced", 0.0) == pytest.approx(1.0)
+    assert crossed_length_factor("crossed_both_continuous", 0.0) == pytest.approx(math.sqrt(0.5))
+    for ratio in (0.0, 0.3, 0.6, 1.0, 1.5):
+        assert crossed_length_factor("crossed_both_continuous", ratio) <= crossed_length_factor(
+            "crossed_tension_spliced", ratio
+        )
+        assert crossed_length_factor("crossed_tension_spliced", ratio) >= 0.5
