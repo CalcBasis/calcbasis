@@ -43,6 +43,12 @@ STEEL_GROUPS = {
         "of trusses, approximate frame analysis, and the forces in slings and lifting points when steelwork "
         "is lifted.",
     },
+    "steel-joints": {
+        "name": "Steel joints and connection details",
+        "name_zh": "钢结构节点与连接构造",
+        "description": "Beam-to-column joints, panel zones, gusset plates and other joint details of steel "
+        "structures: the checks on the connected parts rather than on the bolts and welds themselves.",
+    },
     "steel-plates": {
         "name": "Steel plate buckling and plate girders",
         "name_zh": "钢结构板件屈曲与板梁",
@@ -65,6 +71,12 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "τ_p/f_ps": r"\tau_p/f_{ps}",
+    "[λ_n,s]": r"[\lambda_{n,s}]",
+    "λ_n,s": r"\lambda_{n,s}",
+    "t_w,min": r"t_{w,min}",
+    "t_c,min": r"t_{c,min}",
+    "Σ(η_i·l_i)": r"\sum (\eta_i l_i)",
     "N/N_max": r"N/N_{max}",
     "t/t_0": r"t/t_0",
     "h_f/t": r"h_f/t",
@@ -3218,6 +3230,48 @@ STEEL = {
             r"\text{rectangular:} \quad h_t \ge 0.25 h, \quad s \ge h, \quad s \ge a_0",
             r"\frac{a_0}{h_t} \le 12, \quad c \ge h",
             r"\text{circular, } d_0 \le \frac{h}{3}: \quad \text{no reinforcement}",
+        ],
+    },
+    "mechanical/G-6004": {
+        "group": "steel-joints",
+        "slug": "g-6004-gb-panel-zone-shear",
+        "featured_case": "G-6004-V1",
+        "guidance": (
+            "Use this for a rigid beam-to-column joint. The beam moments enter the column as a pair of flange forces, and the piece of column web between them, the panel zone, carries those forces in shear. A stocky panel can take more than the ordinary shear strength because the column flanges help. A slender panel can take less because it may buckle. A column that is heavily loaded in compression has less to spare for shear."
+        ),
+        "formulas_latex": [
+            r"\frac{M_{b1} + M_{b2}}{V_p} \le f_{ps}",
+            r"V_p = h_{b1} h_{c1} t_w \;\text{(H)}, \quad 1.8\, h_{b1} h_{c1} t_w \;\text{(box)}, \quad \frac{\pi}{2} h_{b1} d_c t_c \;\text{(tube)}",
+            r"\lambda_{n,s} \le 0.6: \quad f_{ps} = \frac{4}{3} f_v",
+            r"0.6 < \lambda_{n,s} \le 0.8: \quad f_{ps} = \frac{1}{3} (7 - 5 \lambda_{n,s}) f_v",
+            r"0.8 < \lambda_{n,s} \le 1.2: \quad f_{ps} = [1 - 0.75 (\lambda_{n,s} - 0.8)] f_v",
+            r"n > 0.4,\; \lambda_{n,s} \le 0.8: \quad f_{ps} \sqrt{1 - n^2}",
+        ],
+    },
+    "mechanical/G-6005": {
+        "group": "steel-joints",
+        "slug": "g-6005-gb-unstiffened-column-check",
+        "featured_case": "G-6005-V1",
+        "guidance": (
+            "Use this to decide whether a column needs stiffeners where a beam is welded to its flange. The beam compression flange pushes on the column web, which can yield or buckle. The beam tension flange pulls on the column flange, which can bend away from the web. If the web and the flange are thick enough, the stiffeners can be left out. If not, fit stiffeners in line with the beam flanges."
+        ),
+        "formulas_latex": [
+            r"t_w \ge \frac{A_{fb} f_b}{b_e f_c}, \quad b_e = t_f + 5 h_y",
+            r"t_w \ge \frac{h_c}{30\, \varepsilon_{k,c}}, \quad \varepsilon_{k,c} = \sqrt{\frac{235}{f_{yc}}}",
+            r"t_c \ge 0.4 \sqrt{\frac{A_{ft} f_b}{f_c}}",
+        ],
+    },
+    "mechanical/G-6205": {
+        "group": "steel-joints",
+        "slug": "g-6205-gb-gusset-plate-strength",
+        "featured_case": "G-6205-V1",
+        "guidance": (
+            "Use this for the plate that joins a member to the rest of a truss or frame. The member can tear a piece out of the plate along a line that follows the end and the sides of the connection. Parts of the line that lie across the force are pulled apart and count in full. Parts that lie along the force are sheared and count for less. For truss gussets you can also use the simpler effective width check."
+        ),
+        "formulas_latex": [
+            r"N \le \sum (\eta_i A_i)\, f, \quad A_i = t\, l_i",
+            r"\eta_i = \frac{1}{\sqrt{1 + 2 \cos^2 \alpha_i}}",
+            r"\sigma = \frac{N}{b_e t} \le f",
         ],
     },
 }

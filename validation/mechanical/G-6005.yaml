@@ -1,0 +1,220 @@
+calculation: mechanical/G-6005
+cases:
+- id: G-6005-V1
+  title: Q355 beam flange 200 x 16 on a Q355 welded column
+  kind: hand_calculation
+  source: 'b_e = 16 + 5 x 40 = 216 mm. Strength: 3200 x 305/(216 x 305) = 14.81 mm. Stability: 400/(30 x 0.8136)
+    = 16.39 mm, which governs. Flange: 0.4 x √3200 = 22.63 mm. With an 18 mm web and 25 mm flange: 0.910 and 0.905.'
+  inputs:
+    compression_flange_area: 3200 mm**2
+    tension_flange_area: 3200 mm**2
+    beam_strength: 305 MPa
+    column_strength: 305 MPa
+    beam_flange_thickness: 16 mm
+    edge_distance: 40 mm
+    web_depth: 400 mm
+    column_yield_strength: 355 MPa
+    web_thickness: 18 mm
+    flange_thickness: 25 mm
+  expect:
+    no_warnings: true
+    results:
+      required_web_thickness:
+        value: 16.3877
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_length:
+        value: 216
+        unit: mm
+        rel_tol: 1.0e-12
+      web_strength_thickness:
+        value: 14.8148
+        unit: mm
+        rel_tol: 1.0e-05
+      web_stability_thickness:
+        value: 16.3879
+        unit: mm
+        rel_tol: 1.0e-05
+      required_flange_thickness:
+        value: 22.6274
+        unit: mm
+        rel_tol: 1.0e-05
+      web_utilisation:
+        value: 0.910437
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_utilisation:
+        value: 0.905097
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6005-V2
+  title: Q355 beam on a Q235 column
+  kind: hand_calculation
+  source: 'Strength: 3200 x 305/(216 x 215) = 21.02 mm. Stability: 400/30 = 13.33 mm. Flange: 0.4 x √(3200 x 305/215)
+    = 26.95 mm. A 20 mm web and 25 mm flange are not enough.'
+  inputs:
+    compression_flange_area: 3200 mm**2
+    tension_flange_area: 3200 mm**2
+    beam_strength: 305 MPa
+    column_strength: 215 MPa
+    beam_flange_thickness: 16 mm
+    edge_distance: 40 mm
+    web_depth: 400 mm
+    column_yield_strength: 235 MPa
+    web_thickness: 20 mm
+    flange_thickness: 25 mm
+  expect:
+    warnings:
+    - stiffeners_needed
+    results:
+      flange_utilisation:
+        value: 1.07802
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_strength_thickness:
+        value: 21.0164
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_length:
+        value: 216.0
+        unit: mm
+        rel_tol: 1.0e-05
+      required_web_thickness:
+        value: 21.0164
+        unit: mm
+        rel_tol: 1.0e-05
+      web_stability_thickness:
+        value: 13.3333
+        unit: mm
+        rel_tol: 1.0e-05
+      required_flange_thickness:
+        value: 26.9504
+        unit: mm
+        rel_tol: 1.0e-05
+      web_utilisation:
+        value: 1.050818
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6005-V3
+  title: Heavier beam flange 300 x 20, thicknesses required only
+  kind: hand_calculation
+  source: b_e = 20 + 5 x 45 = 245 mm. Strength 6000/245 = 24.49 mm; stability 500/(30 x 0.8136) = 20.48 mm. Flange
+    0.4 x √6000 = 30.98 mm.
+  inputs:
+    compression_flange_area: 6000 mm**2
+    tension_flange_area: 6000 mm**2
+    beam_strength: 305 MPa
+    column_strength: 305 MPa
+    beam_flange_thickness: 20 mm
+    edge_distance: 45 mm
+    web_depth: 500 mm
+    column_yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      web_strength_thickness:
+        value: 24.4898
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_length:
+        value: 245.0
+        unit: mm
+        rel_tol: 1.0e-05
+      required_web_thickness:
+        value: 24.4898
+        unit: mm
+        rel_tol: 1.0e-05
+      web_stability_thickness:
+        value: 20.4847
+        unit: mm
+        rel_tol: 1.0e-05
+      required_flange_thickness:
+        value: 30.9839
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-6005-B1
+  title: Thicknesses exactly as required
+  kind: boundary
+  source: b_e = 15 + 185 = 200 mm; 2800/200 = 14 mm; 420/30 = 14 mm; 0.4 x √2500 = 20 mm. A 14 mm web and a 20 mm
+    flange just pass.
+  inputs:
+    compression_flange_area: 2800 mm**2
+    tension_flange_area: 2500 mm**2
+    beam_strength: 215 MPa
+    column_strength: 215 MPa
+    beam_flange_thickness: 15 mm
+    edge_distance: 37 mm
+    web_depth: 420 mm
+    column_yield_strength: 235 MPa
+    web_thickness: 14 mm
+    flange_thickness: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      web_strength_thickness:
+        value: 14.0
+        unit: mm
+        rel_tol: 1.0e-05
+      web_stability_thickness:
+        value: 14.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      required_web_thickness:
+        value: 14
+        unit: mm
+        rel_tol: 1.0e-09
+      required_flange_thickness:
+        value: 20
+        unit: mm
+        rel_tol: 1.0e-09
+      web_utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      flange_utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6005-R1
+  title: Zero edge distance
+  kind: reject
+  inputs:
+    compression_flange_area: 3200 mm**2
+    tension_flange_area: 3200 mm**2
+    beam_strength: 305 MPa
+    column_strength: 305 MPa
+    beam_flange_thickness: 16 mm
+    edge_distance: 0 mm
+    web_depth: 400 mm
+    column_yield_strength: 355 MPa
+  expect_error: out_of_scope
+- id: G-6005-R2
+  title: Zero column yield strength
+  kind: reject
+  inputs:
+    compression_flange_area: 3200 mm**2
+    tension_flange_area: 3200 mm**2
+    beam_strength: 305 MPa
+    column_strength: 305 MPa
+    beam_flange_thickness: 16 mm
+    edge_distance: 40 mm
+    web_depth: 400 mm
+    column_yield_strength: 0 MPa
+  expect_error: out_of_scope
+- id: G-6005-R3
+  title: Negative web depth
+  kind: reject
+  inputs:
+    compression_flange_area: 3200 mm**2
+    tension_flange_area: 3200 mm**2
+    beam_strength: 305 MPa
+    column_strength: 305 MPa
+    beam_flange_thickness: 16 mm
+    edge_distance: 40 mm
+    web_depth: -400 mm
+    column_yield_strength: 355 MPa
+  expect_error: out_of_scope

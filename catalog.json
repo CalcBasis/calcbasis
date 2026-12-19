@@ -112,6 +112,11 @@
       "name_zh": "钢结构桁架、框架与吊装",
       "description": "Whole-structure calculations by structural mechanics: member forces and deflections of trusses, approximate frame analysis, and the forces in slings and lifting points when steelwork is lifted."
     },
+    "steel-joints": {
+      "name": "Steel joints and connection details",
+      "name_zh": "钢结构节点与连接构造",
+      "description": "Beam-to-column joints, panel zones, gusset plates and other joint details of steel structures: the checks on the connected parts rather than on the bolts and welds themselves."
+    },
     "steel-plates": {
       "name": "Steel plate buckling and plate girders",
       "name_zh": "钢结构板件屈曲与板梁",
@@ -169,7 +174,7 @@
     }
   },
   "counts": {
-    "available": 714,
+    "available": 717,
     "hosted": 82,
     "planned": 0
   },
@@ -21783,7 +21788,7 @@
       "group": "steel-columns",
       "slug": "g-2004-gb-effective-section-factor",
       "guidance": "Use this when a member is joined through only part of its section, such as an angle bolted or welded by one leg. The force must spread from the connected part into the rest of the section, and near the joint the unconnected part carries less than its share. The standard allows for this by counting only a fraction of the area at the joint. The fraction depends on the section and on which part is connected.",
-      "updated": "2026-12-19T04:17:00+00:00",
+      "updated": "2026-12-19T04:29:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -55160,7 +55165,7 @@
           "description": "Thinnest web that meets the limit, for a straight girder.",
           "unit": "mm",
           "symbol": "t_w,min",
-          "symbol_latex": "t_{w,\\min}"
+          "symbol_latex": "t_{w,min}"
         }
       ],
       "intermediates": [
@@ -56319,7 +56324,7 @@
           "description": "Normalized slenderness of the web in shear.",
           "unit": "1",
           "symbol": "λ_n,s",
-          "symbol_latex": "λ_{n,s}"
+          "symbol_latex": "\\lambda_{n,s}"
         },
         {
           "name": "critical_shear_stress",
@@ -59669,7 +59674,7 @@
       "group": "steel-plates",
       "slug": "g-5403-gb-cover-plate-cutoff",
       "guidance": "Use this when a welded beam has a second flange plate only where the moment is high. The plate could stop where the beam without it is just strong enough. That is the theoretical cut-off point. The plate must run a little further, so that its welds can bring it fully into action before that point. The calculation gives the point for a simply supported beam under uniform load and the extra length the standard asks for.",
-      "updated": "2026-12-19T04:17:00+00:00",
+      "updated": "2026-12-19T04:29:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59985,7 +59990,7 @@
       "group": "steel-plates",
       "slug": "g-5407-gb-web-opening-limits",
       "guidance": "Use this when services pass through the web of a steel beam. An opening removes web that carries shear and leaves two small tee sections to bridge across it. The standard keeps openings within sizes and positions that are known to work: not too deep, not too long, not too close to each other or to the beam end, and with enough section left above and below. It also says when a round opening must be reinforced.",
-      "updated": "2026-12-19T04:17:00+00:00",
+      "updated": "2026-12-19T04:29:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -60524,6 +60529,812 @@
         }
       ],
       "featured_case": "G-5410-V1"
+    },
+    {
+      "id": "mechanical/G-6004",
+      "name": "Panel zone shear at rigid beam-to-column joints (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear check of the column panel zone of a rigid beam-to-column joint with transverse stiffeners per GB 50017 clause 12.3.3: panel volume for H, box and circular tube columns, shear strength from the normalised slenderness, and the correction for high axial force.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "column_type",
+          "description": "Section of the column.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "h_section",
+            "box",
+            "circular_tube"
+          ]
+        },
+        {
+          "name": "moment_1",
+          "description": "Design end moment of the beam on one side of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_b1",
+          "unit": "kN*m",
+          "symbol_latex": "M_{\\mathrm{b1}}"
+        },
+        {
+          "name": "moment_2",
+          "description": "Design end moment of the beam on the other side, with the sign that adds to the panel shear.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_b2",
+          "unit": "kN*m",
+          "default": {
+            "value": 0.0,
+            "reason": "A joint with a beam on one side only.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{b2}}"
+        },
+        {
+          "name": "beam_depth",
+          "description": "Distance between the centre lines of the beam flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_b1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{\\mathrm{b1}}"
+        },
+        {
+          "name": "panel_width",
+          "description": "Distance between the centre lines of the column flanges; for a circular tube, the diameter to the centre line of the wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{\\mathrm{c1}}"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness of the column web in the panel, or of the tube wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design shear strength of the panel steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{v}"
+        },
+        {
+          "name": "slenderness",
+          "description": "Normalised shear slenderness of the panel zone, from clause 12.3.3.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ_n,s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda_{n,s}"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "Axial force ratio of the column, N/(A·f).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No axial force correction unless the ratio is given.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "building",
+          "description": "Ordinary building, or single-storey or low-rise light building.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "ordinary",
+            "light_low_rise"
+          ],
+          "default": {
+            "value": "ordinary",
+            "reason": "The stricter limit on λ_n,s applies unless the building is light and low."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilisation",
+          "description": "Panel stress divided by its strength.",
+          "unit": "1",
+          "symbol": "τ_p/f_ps",
+          "symbol_latex": "\\tau_p/f_{ps}"
+        },
+        {
+          "name": "panel_stress",
+          "description": "Shear stress in the panel, (M_b1 + M_b2)/V_p.",
+          "unit": "MPa",
+          "symbol": "τ_p",
+          "symbol_latex": "\\tau_{p}"
+        },
+        {
+          "name": "panel_strength",
+          "description": "Shear strength of the panel zone.",
+          "unit": "MPa",
+          "symbol": "f_ps",
+          "symbol_latex": "f_{\\mathrm{ps}}"
+        },
+        {
+          "name": "slenderness_limit",
+          "description": "Limit on λ_n,s.",
+          "unit": "1",
+          "symbol": "[λ_n,s]",
+          "symbol_latex": "[\\lambda_{n,s}]"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "panel_volume",
+          "description": "Volume of the panel zone.",
+          "unit": "mm**3",
+          "symbol": "V_p",
+          "symbol_latex": "V_{p}"
+        },
+        {
+          "name": "strength_factor",
+          "description": "f_ps/f_v before the axial correction.",
+          "unit": "1",
+          "symbol": "k_ps",
+          "symbol_latex": "k_{\\mathrm{ps}}"
+        },
+        {
+          "name": "axial_correction",
+          "description": "Correction for axial force.",
+          "unit": "1",
+          "symbol": "k_N",
+          "symbol_latex": "k_{N}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "(M_b1 + M_b2)/V_p ≤ f_ps",
+          "latex": "\\frac{M_{b1} + M_{b2}}{V_p} \\le f_{ps}"
+        },
+        {
+          "text": "V_p = h_b1·h_c1·t_w (H), 1.8·h_b1·h_c1·t_w (box), (π/2)·h_b1·d_c·t_c (tube)",
+          "latex": "V_p = h_{b1} h_{c1} t_w \\;\\text{(H)}, \\quad 1.8\\, h_{b1} h_{c1} t_w \\;\\text{(box)}, \\quad \\frac{\\pi}{2} h_{b1} d_c t_c \\;\\text{(tube)}"
+        },
+        {
+          "text": "λ_n,s ≤ 0.6: f_ps = 4/3·f_v",
+          "latex": "\\lambda_{n,s} \\le 0.6: \\quad f_{ps} = \\frac{4}{3} f_v"
+        },
+        {
+          "text": "0.6 < λ_n,s ≤ 0.8: f_ps = (7 − 5·λ_n,s)/3·f_v",
+          "latex": "0.6 < \\lambda_{n,s} \\le 0.8: \\quad f_{ps} = \\frac{1}{3} (7 - 5 \\lambda_{n,s}) f_v"
+        },
+        {
+          "text": "0.8 < λ_n,s ≤ 1.2: f_ps = [1 − 0.75·(λ_n,s − 0.8)]·f_v",
+          "latex": "0.8 < \\lambda_{n,s} \\le 1.2: \\quad f_{ps} = [1 - 0.75 (\\lambda_{n,s} - 0.8)] f_v"
+        },
+        {
+          "text": "n > 0.4, λ_n,s ≤ 0.8: f_ps·√(1 − n²)",
+          "latex": "n > 0.4,\\; \\lambda_{n,s} \\le 0.8: \\quad f_{ps} \\sqrt{1 - n^2}"
+        }
+      ],
+      "assumptions": [
+        "Transverse stiffeners at least as thick as the beam flanges are fitted at both beam flanges."
+      ],
+      "limitations": [
+        "λ_n,s must be worked out from clause 12.3.3 and entered; it is not calculated here.",
+        "With an axial force ratio above 0.4 and λ_n,s above 0.8 the calculation is refused, because the standard gives no correction for that case.",
+        "Seismic design has further panel zone requirements in chapter 17 and GB 50011."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "12.3.3, expressions (12.3.3-3) to (12.3.3-6)",
+          "note": "Panel zone with transverse stiffeners at the beam flanges: (M_b1 + M_b2)/V_p ≤ f_ps, with the panel volume V_p = h_b1·h_c1·t_w for H columns, 1.8·h_b1·h_c1·t_w for box columns and (π/2)·h_b1·d_c·t_c for circular tubes. f_ps = 4/3·f_v for λ_n,s ≤ 0.6, (7 − 5·λ_n,s)/3·f_v for 0.6 < λ_n,s ≤ 0.8, and [1 − 0.75·(λ_n,s − 0.8)]·f_v for 0.8 < λ_n,s ≤ 1.2. With N/(A·f) above 0.4 and λ_n,s ≤ 0.8, f_ps is multiplied by √(1 − (N/(A·f))²). λ_n,s should not exceed 0.8, or 1.2 for single-storey and low-rise light buildings. The normalised slenderness λ_n,s is an input here, because one of its two expressions is not legible in the public copy consulted. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-6005",
+        "mechanical/G-5105",
+        "mechanical/G-6506"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-6004.yaml"
+      },
+      "name_zh": "国标节点域受剪承载力（H 形、箱形、圆管柱）",
+      "keywords": [
+        "GB 50017 panel zone shear",
+        "beam-column joint panel zone strength",
+        "column web panel doubler plate check",
+        "panel zone volume box column tube",
+        "节点域受剪承载力",
+        "节点域 抗剪强度",
+        "梁柱刚接 节点域",
+        "节点域 正则化宽厚比"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6004-gb-panel-zone-shear",
+      "guidance": "Use this for a rigid beam-to-column joint. The beam moments enter the column as a pair of flange forces, and the piece of column web between them, the panel zone, carries those forces in shear. A stocky panel can take more than the ordinary shear strength because the column flanges help. A slender panel can take less because it may buckle. A column that is heavily loaded in compression has less to spare for shear.",
+      "updated": "2026-12-19T04:29:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 342,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/342"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6004-V1"
+    },
+    {
+      "id": "mechanical/G-6005",
+      "name": "Column without stiffeners at beam flanges (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Least thickness of the web and flange of an H column that receives the flanges of a rigidly welded beam without transverse stiffeners, per GB 50017 clause 12.3.4: web strength and stability at the compression flange, and flange bending at the tension flange.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "compression_flange_area",
+          "description": "Area of the beam compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_fb",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{fb}}"
+        },
+        {
+          "name": "tension_flange_area",
+          "description": "Area of the beam tension flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_ft",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{ft}}"
+        },
+        {
+          "name": "beam_strength",
+          "description": "Design strength of the beam steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_b",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{b}"
+        },
+        {
+          "name": "column_strength",
+          "description": "Design strength of the column steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "beam_flange_thickness",
+          "description": "Thickness of the beam compression flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Distance from the outer face of the column flange to the edge of the web's calculated depth: to the start of the root fillet for rolled columns, the flange thickness for welded columns.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{y}"
+        },
+        {
+          "name": "web_depth",
+          "description": "Width of the column web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "column_yield_strength",
+          "description": "Nominal yield strength of the column steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yc",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{yc}}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the column web, to be checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the column flange, to be checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{c}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_web_thickness",
+          "description": "Least column web thickness.",
+          "unit": "mm",
+          "symbol": "t_w,min",
+          "symbol_latex": "t_{w,min}"
+        },
+        {
+          "name": "required_flange_thickness",
+          "description": "Least column flange thickness.",
+          "unit": "mm",
+          "symbol": "t_c,min",
+          "symbol_latex": "t_{c,min}"
+        },
+        {
+          "name": "web_utilisation",
+          "description": "Least web thickness over the thickness provided.",
+          "unit": "1",
+          "symbol": "u_w",
+          "symbol_latex": "u_{w}"
+        },
+        {
+          "name": "flange_utilisation",
+          "description": "Least flange thickness over the thickness provided.",
+          "unit": "1",
+          "symbol": "u_c",
+          "symbol_latex": "u_{c}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "web_strength_thickness",
+          "description": "Web thickness for strength.",
+          "unit": "mm",
+          "symbol": "t_w1",
+          "symbol_latex": "t_{\\mathrm{w1}}"
+        },
+        {
+          "name": "web_stability_thickness",
+          "description": "Web thickness for stability.",
+          "unit": "mm",
+          "symbol": "t_w2",
+          "symbol_latex": "t_{\\mathrm{w2}}"
+        },
+        {
+          "name": "bearing_length",
+          "description": "Assumed length of the compressive stress in the web.",
+          "unit": "mm",
+          "symbol": "b_e",
+          "symbol_latex": "b_{e}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "t_w ≥ A_fb·f_b/(b_e·f_c), b_e = t_f + 5·h_y",
+          "latex": "t_w \\ge \\frac{A_{fb} f_b}{b_e f_c}, \\quad b_e = t_f + 5 h_y"
+        },
+        {
+          "text": "t_w ≥ h_c/(30·ε_k,c), ε_k,c = √(235/f_yc)",
+          "latex": "t_w \\ge \\frac{h_c}{30\\, \\varepsilon_{k,c}}, \\quad \\varepsilon_{k,c} = \\sqrt{\\frac{235}{f_{yc}}}"
+        },
+        {
+          "text": "t_c ≥ 0.4·√(A_ft·f_b/f_c)",
+          "latex": "t_c \\ge 0.4 \\sqrt{\\frac{A_{ft} f_b}{f_c}}"
+        }
+      ],
+      "assumptions": [
+        "The beam flanges develop their full design strength, as the expressions assume."
+      ],
+      "limitations": [
+        "For I beams joined by full-penetration welds to the flange of an H column.",
+        "If either thickness is not met, transverse stiffeners are needed and the panel zone is checked by clause 12.3.3 (G-6004)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "12.3.4, expressions (12.3.4-1) to (12.3.4-4)",
+          "note": "Rigid joint of an I beam welded with full-penetration welds to the flange of an H column that has no horizontal stiffeners. At the beam compression flange the column web thickness satisfies both t_w ≥ A_fb·f_b/(b_e·f_c) and t_w ≥ h_c/(30·ε_k,c), with b_e = t_f + 5·h_y. At the beam tension flange the column flange thickness satisfies t_c ≥ 0.4·√(A_ft·f_b/f_c). Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-6004",
+        "mechanical/G-5208",
+        "mechanical/G-6506"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-6005.yaml"
+      },
+      "name_zh": "国标梁柱刚接不设横向加劲肋时柱腹板与翼缘厚度校核",
+      "keywords": [
+        "GB 50017 column without stiffeners",
+        "column web crippling beam flange force",
+        "column flange bending beam tension flange",
+        "unstiffened beam to column joint",
+        "柱腹板厚度 不设横向加劲肋",
+        "梁柱刚接 柱翼缘厚度",
+        "柱腹板 梁受压翼缘",
+        "水平加劲肋 是否需要"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6005-gb-unstiffened-column-check",
+      "guidance": "Use this to decide whether a column needs stiffeners where a beam is welded to its flange. The beam compression flange pushes on the column web, which can yield or buckle. The beam tension flange pulls on the column flange, which can bend away from the web. If the web and the flange are thick enough, the stiffeners can be left out. If not, fit stiffeners in line with the beam flanges.",
+      "updated": "2026-12-19T04:29:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 342,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/342"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6005-V1"
+    },
+    {
+      "id": "mechanical/G-6205",
+      "name": "Gusset plate strength: tear-out and effective width (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength of a connection plate under the force of a member per GB 50017 clauses 12.2.1 and 12.2.2: tear-out along a failure line of several segments, each weighted by its angle to the force, and the effective width method for truss gusset plates.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "thickness",
+          "description": "Thickness of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the plate steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "segments",
+          "description": "Segments of the most dangerous failure line, each with its net length and its angle to the line of the force (90° for a segment in pure tension, 0° for one in pure shear).",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "length",
+              "description": "Net length of the segment.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "angle",
+              "description": "Angle between the segment and the line of the force.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "deg",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "hard_max": 90.0,
+                "unit": "deg"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 200
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective width of the plate at the end of the member, less holes, for the effective width method.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{e}"
+        },
+        {
+          "name": "force",
+          "description": "Design force of the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "capacity",
+          "description": "Force the plate can carry, the smaller of the methods used.",
+          "unit": "kN",
+          "symbol": "N_max",
+          "symbol_latex": "N_{max}"
+        },
+        {
+          "name": "tearout_capacity",
+          "description": "Capacity by the tear-out method.",
+          "unit": "kN",
+          "symbol": "N_t",
+          "symbol_latex": "N_t"
+        },
+        {
+          "name": "width_capacity",
+          "description": "Capacity by the effective width method.",
+          "unit": "kN",
+          "symbol": "N_e",
+          "symbol_latex": "N_e"
+        },
+        {
+          "name": "utilisation",
+          "description": "N divided by the capacity.",
+          "unit": "1",
+          "symbol": "N/N_max",
+          "symbol_latex": "N/N_{max}"
+        },
+        {
+          "name": "required_thickness",
+          "description": "Plate thickness at which the utilisation is 1.0.",
+          "unit": "mm",
+          "symbol": "t_req",
+          "symbol_latex": "t_{\\mathrm{req}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_length",
+          "description": "Σ η_i·l_i.",
+          "unit": "mm",
+          "symbol": "Σ(η_i·l_i)",
+          "symbol_latex": "\\sum (\\eta_i l_i)"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N ≤ Σ(η_i·A_i)·f, A_i = t·l_i",
+          "latex": "N \\le \\sum (\\eta_i A_i)\\, f, \\quad A_i = t\\, l_i"
+        },
+        {
+          "text": "η_i = 1/√(1 + 2·cos²α_i)",
+          "latex": "\\eta_i = \\frac{1}{\\sqrt{1 + 2 \\cos^2 \\alpha_i}}"
+        },
+        {
+          "text": "σ = N/(b_e·t) ≤ f",
+          "latex": "\\sigma = \\frac{N}{b_e t} \\le f"
+        }
+      ],
+      "assumptions": [
+        "The failure line entered is the most dangerous one; try several lines and keep the lowest capacity.",
+        "When both methods are entered the smaller capacity is reported, although the standard allows either."
+      ],
+      "limitations": [
+        "The effective width b_e is entered, not derived: the standard spreads the force at 30° from the ends of the connection.",
+        "Not for truss members of rolled or welded tee section.",
+        "Stability of the gusset under a compression diagonal is a separate check (clause 12.2.3)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "12.2.1, expressions (12.2.1-1) to (12.2.1-3); 12.2.2, expression (12.2.2)",
+          "note": "Tear-out of a plate under tension and shear: N/Σ(η_i·A_i) ≤ f with A_i = t·l_i and η_i = 1/√(1 + 2·cos²α_i), where l_i is the length of segment i of the most dangerous failure line and α_i its angle to the line of the force; net lengths are used at bolt holes. Truss gusset plates may instead be checked by the effective width method, σ = N/(b_e·t) ≤ f, with the hole diameter taken 4 mm above the nominal bolt size when b_e is reduced for holes. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-6004",
+        "mechanical/G-2004",
+        "mechanical/G-9001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-6205.yaml"
+      },
+      "name_zh": "国标节点板强度（拉剪撕裂法与有效宽度法）",
+      "keywords": [
+        "GB 50017 gusset plate strength",
+        "plate tear-out tension and shear",
+        "block shear failure line segments",
+        "gusset effective width 30 degree",
+        "节点板强度",
+        "板件拉剪撕裂",
+        "节点板 有效宽度法",
+        "桁架节点板 厚度"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6205-gb-gusset-plate-strength",
+      "guidance": "Use this for the plate that joins a member to the rest of a truss or frame. The member can tear a piece out of the plate along a line that follows the end and the sides of the connection. Parts of the line that lie across the force are pulled apart and count in full. Parts that lie along the force are sheared and count for less. For truss gussets you can also use the simpler effective width check.",
+      "updated": "2026-12-19T04:29:53+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 342,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/342"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6205-V1"
     },
     {
       "id": "mechanical/G-6506",
