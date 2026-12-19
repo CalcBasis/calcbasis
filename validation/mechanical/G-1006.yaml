@@ -1,0 +1,336 @@
+calculation: mechanical/G-1006
+cases:
+- id: G-1006-V1
+  title: 'Calibration point: φ = 0.90, Ω = 1.67, L = 3D'
+  kind: hand_calculation
+  source: φR_n = 900; R_n/Ω = 598.80; R_u = 1.2·100 + 1.6·300 = 600; R_a = 400; ratio = 1.67·0.9·400/600 = 1.002.
+  inputs:
+    nominal_strength: 1000 kN
+    resistance_factor: 0.9
+    safety_factor: 1.67
+    dead_effect: 100 kN
+    live_effect: 300 kN
+  expect:
+    no_warnings: true
+    results:
+      safety_factor_used:
+        value: 1.67
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_lrfd:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-05
+      required_asd:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization_lrfd:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization_asd:
+        value: 0.668
+        unit: '1'
+        rel_tol: 1.0e-05
+      live_dead_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_strength:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-09
+      allowable_strength:
+        value: 598.8023952095808
+        unit: kN
+        rel_tol: 1.0e-09
+      calibrated_safety_factor:
+        value: 1.6666666666666665
+        unit: '1'
+        rel_tol: 1.0e-09
+      asd_to_lrfd_ratio:
+        value: 1.0019999999999998
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1006-V2
+  title: 'Rupture: φ = 0.75 with Ω = 1.5/φ = 2.00'
+  kind: hand_calculation
+  source: Ω left out, so Ω = 1.5/0.75 = 2.00; R_n/Ω = 250; φR_n = 375.
+  inputs:
+    nominal_strength: 500 kN
+    resistance_factor: 0.75
+  expect:
+    no_warnings: true
+    results:
+      calibrated_safety_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      safety_factor_used:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 250.0
+        unit: kN
+        rel_tol: 1.0e-09
+      design_strength:
+        value: 375.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-1006-V3
+  title: 'Dead-load dominated: L/D = 0.5, ASD is more demanding'
+  kind: hand_calculation
+  source: R_u = 1.2·200 + 1.6·100 = 400; R_a = 300; ratio = (1.5/0.9)·0.9·300/400 = 1.125.
+  inputs:
+    nominal_strength: 800 kN
+    resistance_factor: 0.9
+    dead_effect: 200 kN
+    live_effect: 100 kN
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 720.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 480.0
+        unit: kN
+        rel_tol: 1.0e-05
+      calibrated_safety_factor:
+        value: 1.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+      safety_factor_used:
+        value: 1.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_lrfd:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-05
+      required_asd:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization_asd:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      live_dead_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      asd_to_lrfd_ratio:
+        value: 1.125
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization_lrfd:
+        value: 0.5555555555555556
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1006-V4
+  title: 'Live-load dominated: L/D = 6, LRFD is more demanding'
+  kind: hand_calculation
+  source: R_u = 1.2·50 + 1.6·300 = 540; R_a = 350; ratio = 1.5·350/540 = 0.972.
+  inputs:
+    nominal_strength: 800 kN
+    resistance_factor: 0.9
+    dead_effect: 50 kN
+    live_effect: 300 kN
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 720.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 480.0
+        unit: kN
+        rel_tol: 1.0e-05
+      calibrated_safety_factor:
+        value: 1.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+      safety_factor_used:
+        value: 1.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_lrfd:
+        value: 540.0
+        unit: kN
+        rel_tol: 1.0e-05
+      required_asd:
+        value: 350.0
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization_lrfd:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization_asd:
+        value: 0.729167
+        unit: '1'
+        rel_tol: 1.0e-05
+      asd_to_lrfd_ratio:
+        value: 0.9722222222222222
+        unit: '1'
+        rel_tol: 1.0e-09
+      live_dead_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1006-V5
+  title: Ω entered off the calibration
+  kind: hand_calculation
+  source: 'Ω = 2.0 with φ = 0.9: 1.5/0.9 = 1.667, 20 % off.'
+  inputs:
+    nominal_strength: 1000 kN
+    resistance_factor: 0.9
+    safety_factor: 2.0
+  expect:
+    warnings:
+    - omega_not_matched
+    results:
+      design_strength:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-05
+      calibrated_safety_factor:
+        value: 1.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+      safety_factor_used:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-1006-V6
+  title: Overloaded
+  kind: hand_calculation
+  source: R_u = 1.2·300 + 1.6·400 = 1000 > φR_n = 900.
+  inputs:
+    nominal_strength: 1000 kN
+    resistance_factor: 0.9
+    dead_effect: 300 kN
+    live_effect: 400 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      design_strength:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-05
+      calibrated_safety_factor:
+        value: 1.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+      safety_factor_used:
+        value: 1.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_lrfd:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      required_asd:
+        value: 700.0
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization_lrfd:
+        value: 1.11111
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization_asd:
+        value: 1.16667
+        unit: '1'
+        rel_tol: 1.0e-05
+      asd_to_lrfd_ratio:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      live_dead_ratio:
+        value: 1.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1006-V7
+  title: Only the dead load given
+  kind: hand_calculation
+  source: Both load effects are needed for the comparison.
+  inputs:
+    nominal_strength: 1000 kN
+    resistance_factor: 0.9
+    dead_effect: 300 kN
+  expect:
+    warnings:
+    - load_incomplete
+    results:
+      design_strength:
+        value: 900.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-05
+      calibrated_safety_factor:
+        value: 1.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+      safety_factor_used:
+        value: 1.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-1006-B1
+  title: 'Boundary: φ = 1.00 gives Ω = 1.50'
+  kind: boundary
+  source: Bearing and shear of rolled I webs use φ = 1.00, Ω = 1.50.
+  inputs:
+    nominal_strength: 300 kN
+    resistance_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-05
+      safety_factor_used:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      calibrated_safety_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1006-R1
+  title: 'Reject: φ above 1'
+  kind: reject
+  source: φ ≤ 1.0.
+  inputs:
+    nominal_strength: 300 kN
+    resistance_factor: 1.1
+  expect_error: out_of_scope
+- id: G-1006-R2
+  title: 'Reject: zero nominal strength'
+  kind: reject
+  source: R_n > 0.
+  inputs:
+    nominal_strength: 0 kN
+    resistance_factor: 0.9
+  expect_error: out_of_scope

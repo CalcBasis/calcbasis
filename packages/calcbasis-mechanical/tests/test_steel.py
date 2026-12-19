@@ -3594,3 +3594,41 @@ def test_gb_section_class_cantilever_beta_and_biaxial_stability_are_consistent()
     y = _run("G-3209", moment_x="0 kN*m", moment_y="5 kN*m", **both)["utilization"]
     xy = _run("G-3209", moment_x="60 kN*m", moment_y="5 kN*m", **both)["utilization"]
     assert xy == pytest.approx(x + y)
+
+
+def test_batch76_lrfd_asd_tension_slenderness_brace_spacing():
+    # Ω = 1.5/φ makes LRFD and ASD identical at L/D = 3 for any φ
+    for phi in (0.75, 0.85, 0.9, 1.0):
+        r = _run("G-1006", nominal_strength="1000 kN", resistance_factor=phi, dead_effect="10 kN", live_effect="30 kN")
+        assert r["asd_to_lrfd_ratio"] == pytest.approx(1.0, rel=1e-12)
+    # the suggested tension limit: r_min and L_max are consistent
+    t = _run("G-2001", length="5000 mm", radius_of_gyration="25 mm")
+    assert t["minimum_radius"] * 300 == pytest.approx(5000.0)
+    assert t["maximum_length"] == pytest.approx(7500.0)
+    # the inverted F2 length puts G-3001 exactly at the required moment, in every zone and both bases
+    sec = dict(
+        yield_strength="345 MPa",
+        plastic_modulus="1655000 mm**3",
+        elastic_section_modulus="1457000 mm**3",
+        radius_of_gyration_y="41.9 mm",
+        rts="50.3 mm",
+        torsion_constant="516000 mm**4",
+        flange_centre_distance="442 mm",
+    )
+    for mr, cb, basis in (
+        (480, 1.0, "LRFD"),
+        (300, 1.0, "LRFD"),
+        (150, 1.0, "LRFD"),
+        (250, 1.0, "ASD"),
+        (480, 1.5, "LRFD"),
+    ):
+        inv = _run("G-3310", required_strength=f"{mr} kN*m", design_basis=basis, cb=cb, **sec)
+        lb = inv["max_unbraced_length"]
+        fwd = _run("G-3001", unbraced_length=f"{lb} mm", design_basis=basis, cb=cb, **sec)
+        assert fwd["available_strength"] == pytest.approx(mr, rel=1e-9)
+        longer = _run("G-3001", unbraced_length=f"{lb * 1.01} mm", design_basis=basis, cb=cb, **sec)
+        assert longer["available_strength"] < mr
+    # L_m: with C_b the strength stays at M_p up to L_m
+    inv = _run("G-3310", required_strength="100 kN*m", design_basis="LRFD", cb=1.5, **sec)
+    at_lm = _run("G-3001", unbraced_length=f"{inv['full_plastic_length']} mm", design_basis="LRFD", cb=1.5, **sec)
+    assert at_lm["nominal_strength"] == pytest.approx(inv["plastic_moment"], rel=1e-9)
