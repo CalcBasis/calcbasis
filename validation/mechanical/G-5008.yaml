@@ -1,0 +1,348 @@
+calculation: mechanical/G-5008
+cases:
+- id: G-5008-V1
+  title: Span region of a box girder flange, b_0 = 2000 mm, L_e = 20 m
+  kind: hand_calculation
+  source: 'κ = 2000/20000 = 0.1. β_1 = 1/(1 + 6.4 x 0.01) = 0.9398, b_eff = 1880 mm. Ultimate limit state: 0.9398^0.1
+    = 0.9938. Edge stress ratio 1.25 x (0.9398 − 0.20) = 0.9248.'
+  inputs:
+    flange_width: 2000 mm
+    effective_length: 20000 mm
+    location: sagging
+  expect:
+    no_warnings: true
+    results:
+      ultimate_effective_width:
+        value: 1987.63
+        unit: mm
+        rel_tol: 1.0e-05
+      kappa:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha_0:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width_factor:
+        value: 0.9398
+        unit: '1'
+        rel_tol: 0.0001
+      effective_width:
+        value: 1879.7
+        unit: mm
+        rel_tol: 0.0001
+      ultimate_factor:
+        value: 0.9938
+        unit: '1'
+        rel_tol: 0.0001
+      edge_stress_ratio:
+        value: 0.9248
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-5008-V2
+  title: Same flange over an inner support
+  kind: hand_calculation
+  source: κ = 0.1. β_2 = 1/(1 + 6.0 x (0.1 − 1/250) + 1.6 x 0.01) = 1/1.592 = 0.6281, b_eff = 1256 mm.
+  inputs:
+    flange_width: 2000 mm
+    effective_length: 20000 mm
+    location: hogging
+  expect:
+    no_warnings: true
+    results:
+      ultimate_factor:
+        value: 0.954565
+        unit: '1'
+        rel_tol: 1.0e-05
+      ultimate_effective_width:
+        value: 1909.13
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_stress_ratio:
+        value: 0.535176
+        unit: '1'
+        rel_tol: 1.0e-05
+      kappa:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha_0:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width_factor:
+        value: 0.6281
+        unit: '1'
+        rel_tol: 0.0001
+      effective_width:
+        value: 1256.3
+        unit: mm
+        rel_tol: 0.0001
+- id: G-5008-V3
+  title: 'Stiffened flange: 12 mm plate with 8000 mm² of stiffeners, L_e = 10 m'
+  kind: hand_calculation
+  source: α_0 = √(1 + 8000/(2000 x 12)) = 1.1547, κ = 1.1547 x 2000/10000 = 0.2309. β_1 = 1/(1 + 6.4 x 0.05333)
+    = 0.7455.
+  inputs:
+    flange_width: 2000 mm
+    effective_length: 10000 mm
+    location: sagging
+    stiffener_area: 8000 mm**2
+    plate_thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 1491.05
+        unit: mm
+        rel_tol: 1.0e-05
+      ultimate_factor:
+        value: 0.93443
+        unit: '1'
+        rel_tol: 1.0e-05
+      ultimate_effective_width:
+        value: 1868.86
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_stress_ratio:
+        value: 0.681909
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha_0:
+        value: 1.1547
+        unit: '1'
+        rel_tol: 0.0001
+      kappa:
+        value: 0.2309
+        unit: '1'
+        rel_tol: 0.0002
+      effective_width_factor:
+        value: 0.7455
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-5008-V4
+  title: End support
+  kind: hand_calculation
+  source: 'κ = 0.1: β_0 = (0.55 + 0.025/0.1) x 0.9398 = 0.80 x 0.9398 = 0.7519.'
+  inputs:
+    flange_width: 2000 mm
+    effective_length: 20000 mm
+    location: end_support
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 1503.76
+        unit: mm
+        rel_tol: 1.0e-05
+      ultimate_factor:
+        value: 0.971885
+        unit: '1'
+        rel_tol: 1.0e-05
+      ultimate_effective_width:
+        value: 1943.77
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_stress_ratio:
+        value: 0.68985
+        unit: '1'
+        rel_tol: 1.0e-05
+      kappa:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha_0:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width_factor:
+        value: 0.7519
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-5008-V5
+  title: Short hogging length, κ = 1.0
+  kind: hand_calculation
+  source: 'κ = 2000/2000 = 1.0 is above 0.70: β_2 = 1/(8.6 x 1.0) = 0.1163. β is below 0.20, so the stress at the
+    far edge is zero. With κ = 1 the ultimate factor equals β.'
+  inputs:
+    flange_width: 2000 mm
+    effective_length: 2000 mm
+    location: hogging
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 232.558
+        unit: mm
+        rel_tol: 1.0e-05
+      ultimate_effective_width:
+        value: 232.558
+        unit: mm
+        rel_tol: 1.0e-05
+      kappa:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha_0:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width_factor:
+        value: 0.1163
+        unit: '1'
+        rel_tol: 0.0002
+      edge_stress_ratio:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-09
+      ultimate_factor:
+        value: 0.1163
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-5008-B1
+  title: κ exactly 0.02
+  kind: boundary
+  source: b_0 = 400 mm and L_e = 20 m give κ = 0.02, the upper end of the range where β = 1.0. b_0 equals L_e/50,
+    so the note about neglecting shear lag is not raised.
+  inputs:
+    flange_width: 400 mm
+    effective_length: 20000 mm
+    location: sagging
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      ultimate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ultimate_effective_width:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_stress_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      kappa:
+        value: 0.02
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha_0:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5008-B2
+  title: κ exactly 0.70, sagging
+  kind: boundary
+  source: 'κ = 1400/2000 = 0.70 still uses the first expression: β_1 = 1/(1 + 6.4 x 0.49) = 0.2418. The expression
+    for larger κ would give 1/(5.9 x 0.70) = 0.2421; the two branches meet here.'
+  inputs:
+    flange_width: 1400 mm
+    effective_length: 2000 mm
+    location: sagging
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 338.491
+        unit: mm
+        rel_tol: 1.0e-05
+      ultimate_factor:
+        value: 0.370164
+        unit: '1'
+        rel_tol: 1.0e-05
+      ultimate_effective_width:
+        value: 518.229
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_stress_ratio:
+        value: 0.0522244
+        unit: '1'
+        rel_tol: 1.0e-05
+      kappa:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha_0:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width_factor:
+        value: 0.2418
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-5008-B3
+  title: Narrow flange, b_0 below L_e/50
+  kind: boundary
+  source: 'b_0 = 300 mm is below 20000/50 = 400 mm: κ = 0.015, β = 1.0 and the result notes that shear lag may be
+    neglected.'
+  inputs:
+    flange_width: 300 mm
+    effective_length: 20000 mm
+    location: sagging
+  expect:
+    warnings:
+    - shear_lag_negligible
+    results:
+      effective_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-05
+      ultimate_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ultimate_effective_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-05
+      edge_stress_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      kappa:
+        value: 0.015
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha_0:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5008-R1
+  title: Stiffener area without plate thickness
+  kind: reject
+  inputs:
+    flange_width: 2000 mm
+    effective_length: 20000 mm
+    location: sagging
+    stiffener_area: 8000 mm**2
+  expect_error: invalid_value
+- id: G-5008-R2
+  title: Zero effective length
+  kind: reject
+  inputs:
+    flange_width: 2000 mm
+    effective_length: 0 mm
+    location: sagging
+  expect_error: out_of_scope
+- id: G-5008-R3
+  title: Zero flange width
+  kind: reject
+  inputs:
+    flange_width: 0 mm
+    effective_length: 20000 mm
+    location: sagging
+  expect_error: out_of_scope

@@ -1,0 +1,349 @@
+calculation: mechanical/G-5410
+cases:
+- id: G-5410-V1
+  title: 1200 x 5 web in S355, folds 200 mm flat, 160 mm projection, 120 mm deep
+  kind: hand_calculation
+  source: 'a_2 = √(160² + 120²) = 200 mm, α = 36.9°, w = 360 mm, s = 400 mm. Local: τ_cr,l = 4.83 x 210,000 x (5/200)²
+    = 633.9 MPa, λ = √(355/(633.9 x √3)) = 0.5686, χ_c,l = 1.15/1.4686 = 0.7831. Global: I_z = 5 x 120² x (600 +
+    200)/12 = 4,800,000 mm⁴, D_x = 210,000 x 125/10.92 x 0.9 = 2,163,462 N·mm, D_z = 210,000 x 4,800,000/360 = 2.8e9
+    N·mm, τ_cr,g = 32.4/(5 x 1200²) x (D_x·D_z³)^0.25 = 2101 MPa, λ = 0.3124, χ_c,g = 1.0. V_bw,Rd = 0.7831 x 355/√3
+    x 1200 x 5 = 963.0 kN.'
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 5 mm
+    web_yield_strength: 355 MPa
+    flat_length: 200 mm
+    inclined_projection: 160 mm
+    corrugation_depth: 120 mm
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.783056
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.568605
+        unit: '1'
+        rel_tol: 1.0e-05
+      global_slenderness:
+        value: 0.312356
+        unit: '1'
+        rel_tol: 1.0e-05
+      corrugation_angle:
+        value: 36.8699
+        unit: deg
+        rel_tol: 1.0e-05
+      local_critical_stress:
+        value: 633.9
+        unit: MPa
+        rel_tol: 0.0001
+      local_factor:
+        value: 0.7831
+        unit: '1'
+        rel_tol: 0.0001
+      corrugation_inertia:
+        value: 4800000
+        unit: mm**4
+        rel_tol: 1.0e-09
+      global_critical_stress:
+        value: 2101
+        unit: MPa
+        rel_tol: 0.0003
+      global_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      shear_resistance:
+        value: 963.0
+        unit: kN
+        rel_tol: 0.0001
+- id: G-5410-V2
+  title: Same web with 300 x 20 flanges in S355, σ_x(M_z) = 50 MPa
+  kind: hand_calculation
+  source: 'f_T = 1 − 0.4 x √(50/355) = 0.8499. Flange force 300 x 20 x 355 x 0.8499 = 1810.3 kN; the buckling term
+    with χ = 1 is 2130 kN, so the reduced yield governs. Lever arm 1200 + 20 = 1220 mm: M_y,Rd = 2208.5 kN·m. M_Ed
+    = 2000 kN·m gives 0.906; V_Ed = 800 kN gives 0.831.'
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 5 mm
+    web_yield_strength: 355 MPa
+    flat_length: 200 mm
+    inclined_projection: 160 mm
+    corrugation_depth: 120 mm
+    design_shear: 800 kN
+    transverse_stress: 50 MPa
+    design_moment: 2000 kN*m
+    compression_flange_width: 300 mm
+    compression_flange_thickness: 20 mm
+    tension_flange_width: 300 mm
+    tension_flange_thickness: 20 mm
+    flange_yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 962.968
+        unit: kN
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.783056
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_factor:
+        value: 0.783056
+        unit: '1'
+        rel_tol: 1.0e-05
+      global_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.568605
+        unit: '1'
+        rel_tol: 1.0e-05
+      global_slenderness:
+        value: 0.312356
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_critical_stress:
+        value: 633.938
+        unit: MPa
+        rel_tol: 1.0e-05
+      global_critical_stress:
+        value: 2100.72
+        unit: MPa
+        rel_tol: 1.0e-05
+      corrugation_inertia:
+        value: 4800000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      corrugation_angle:
+        value: 36.8699
+        unit: deg
+        rel_tol: 1.0e-05
+      transverse_factor:
+        value: 0.8499
+        unit: '1'
+        rel_tol: 0.0001
+      moment_resistance:
+        value: 2208.5
+        unit: kN*m
+        rel_tol: 0.0001
+      moment_utilization:
+        value: 0.906
+        unit: '1'
+        rel_tol: 0.0005
+      shear_utilization:
+        value: 0.831
+        unit: '1'
+        rel_tol: 0.0005
+- id: G-5410-V3
+  title: 'Deep thin web with shallow corrugation: global buckling governs'
+  kind: hand_calculation
+  source: '3000 x 3 web with 100 mm flat folds, 50 mm projection and 60 mm depth: a_2 = 78.1 mm, α = 50.2°, I_z
+    = 3 x 60² x (300 + 78.1)/12 = 340,292 mm⁴. Local: τ_cr,l = 4.83 x 210,000 x (3/100)² = 912.9 MPa, χ_c,l = 0.837.
+    Global: τ_cr,g = 99.5 MPa, λ = √(355/(99.5 x √3)) = 1.435, χ_c,g = 1.5/(0.5 + 1.435²) = 0.586, which governs.
+    V_bw,Rd = 0.586 x 355/√3 x 3000 x 3 = 1081 kN.'
+  inputs:
+    web_depth: 3000 mm
+    web_thickness: 3 mm
+    web_yield_strength: 355 MPa
+    flat_length: 100 mm
+    inclined_projection: 50 mm
+    corrugation_depth: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.586004
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.473837
+        unit: '1'
+        rel_tol: 1.0e-05
+      global_slenderness:
+        value: 1.43517
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_critical_stress:
+        value: 912.87
+        unit: MPa
+        rel_tol: 1.0e-05
+      corrugation_angle:
+        value: 50.1944
+        unit: deg
+        rel_tol: 1.0e-05
+      corrugation_inertia:
+        value: 340292
+        unit: mm**4
+        rel_tol: 1.0e-05
+      local_factor:
+        value: 0.837
+        unit: '1'
+        rel_tol: 0.0003
+      global_critical_stress:
+        value: 99.5
+        unit: MPa
+        rel_tol: 0.0003
+      global_factor:
+        value: 0.586
+        unit: '1'
+        rel_tol: 0.0003
+      shear_resistance:
+        value: 1081
+        unit: kN
+        rel_tol: 0.0003
+- id: G-5410-B1
+  title: 'Thick web: both factors capped at 1.0'
+  kind: boundary
+  source: '12 mm web with 150 mm folds: τ_cr,l = 4.83 x 210,000 x (12/150)² = 6492 MPa, λ = 0.178, 1.15/(0.9 + 0.178)
+    is above 1 and is capped. V_bw,Rd = 355/√3 x 1200 x 12 = 2951.4 kN, the plastic shear resistance of the web.'
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 12 mm
+    web_yield_strength: 355 MPa
+    flat_length: 150 mm
+    inclined_projection: 120 mm
+    corrugation_depth: 90 mm
+  expect:
+    no_warnings: true
+    results:
+      local_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      global_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.177689
+        unit: '1'
+        rel_tol: 1.0e-05
+      global_slenderness:
+        value: 0.311387
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_critical_stress:
+        value: 6491.52
+        unit: MPa
+        rel_tol: 1.0e-05
+      global_critical_stress:
+        value: 2113.81
+        unit: MPa
+        rel_tol: 1.0e-05
+      corrugation_inertia:
+        value: 4860000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      corrugation_angle:
+        value: 36.8699
+        unit: deg
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      shear_resistance:
+        value: 2951.4
+        unit: kN
+        rel_tol: 0.0001
+- id: G-5410-B2
+  title: Fold angle below 30°
+  kind: boundary
+  source: Projection 200 mm with depth 100 mm gives 26.6°, outside the geometry of Figure D.1; the result carries
+    a note.
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 5 mm
+    web_yield_strength: 355 MPa
+    flat_length: 200 mm
+    inclined_projection: 200 mm
+    corrugation_depth: 100 mm
+  expect:
+    warnings:
+    - corrugation_angle
+    results:
+      shear_resistance:
+        value: 920.884
+        unit: kN
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.748835
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_factor:
+        value: 0.748835
+        unit: '1'
+        rel_tol: 1.0e-05
+      global_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_slenderness:
+        value: 0.63572
+        unit: '1'
+        rel_tol: 1.0e-05
+      global_slenderness:
+        value: 0.366312
+        unit: '1'
+        rel_tol: 1.0e-05
+      local_critical_stress:
+        value: 507.15
+        unit: MPa
+        rel_tol: 1.0e-05
+      global_critical_stress:
+        value: 1527.44
+        unit: MPa
+        rel_tol: 1.0e-05
+      corrugation_inertia:
+        value: 3431690.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      corrugation_angle:
+        value: 26.57
+        unit: deg
+        rel_tol: 0.0003
+- id: G-5410-R1
+  title: Only one flange given
+  kind: reject
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 5 mm
+    web_yield_strength: 355 MPa
+    flat_length: 200 mm
+    inclined_projection: 160 mm
+    corrugation_depth: 120 mm
+    compression_flange_width: 300 mm
+    compression_flange_thickness: 20 mm
+  expect_error: invalid_value
+- id: G-5410-R2
+  title: Transverse stress above the flange yield strength
+  kind: reject
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 5 mm
+    web_yield_strength: 355 MPa
+    flat_length: 200 mm
+    inclined_projection: 160 mm
+    corrugation_depth: 120 mm
+    transverse_stress: 400 MPa
+    compression_flange_width: 300 mm
+    compression_flange_thickness: 20 mm
+    tension_flange_width: 300 mm
+    tension_flange_thickness: 20 mm
+    flange_yield_strength: 355 MPa
+  expect_error: out_of_scope
+- id: G-5410-R3
+  title: Zero web thickness
+  kind: reject
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 0 mm
+    web_yield_strength: 355 MPa
+    flat_length: 200 mm
+    inclined_projection: 160 mm
+    corrugation_depth: 120 mm
+  expect_error: out_of_scope
