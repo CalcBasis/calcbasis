@@ -1,0 +1,356 @@
+calculation: mechanical/G-2401
+cases:
+- id: G-2401-V1
+  title: 'Two-chord laced column: N_Ed = 1500 kN, L = 8 m, h0 = 400 mm, A_ch = 3000 mm², alternating diagonals,
+    a = 800 mm, A_d = 400 mm², two planes'
+  kind: hand_calculation
+  source: d = √(400² + 400²) = 565.7 mm; S_v = 2·210000·400·800·400²/(2·565.7³); I_eff = 0.5·400²·3000 = 2.4e8 mm⁴;
+    N_cr = π²·E·I_eff/L²; e0 = 16 mm; M_Ed = 1500·0.016/(1 − N_Ed/N_cr − N_Ed/S_v); N_ch,Ed = 750 + M_Ed·h0·A_ch/(2·I_eff);
+    V_Ed = π·M_Ed/L.
+  inputs:
+    axial_force: 1500 kN
+    length: 8 m
+    chord_distance: 400 mm
+    chord_area: 3000 mm**2
+    lacing_system: alternating
+    module_length: 800 mm
+    diagonal_area: 400 mm**2
+  expect:
+    no_warnings: true
+    results:
+      bow_imperfection:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 565.685
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 59396.96961966999
+        unit: kN
+        rel_tol: 1.0e-09
+      effective_inertia:
+        value: 240000000.0
+        unit: mm**4
+        rel_tol: 1.0e-12
+      critical_force:
+        value: 7772.313465857869
+        unit: kN
+        rel_tol: 1.0e-09
+      mid_moment:
+        value: 30.700216067975166
+        unit: kN*m
+        rel_tol: 1.0e-09
+      chord_force:
+        value: 826.7505401699378
+        unit: kN
+        rel_tol: 1.0e-09
+      panel_shear:
+        value: 12.055946657846265
+        unit: kN
+        rel_tol: 1.0e-09
+      diagonal_force:
+        value: 8.524841635386387
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2401-V2
+  title: Diagonals with horizontals, a = 600 mm, first-order moment 40 kN·m
+  kind: hand_calculation
+  source: d = √(400² + 600²) = 721.1 mm; S_v = n·E·A_d·a·h0²/d³; M_Ed = (N_Ed·e0 + 40)/(1 − N_Ed/N_cr − N_Ed/S_v).
+  inputs:
+    axial_force: 1500 kN
+    length: 8 m
+    chord_distance: 400 mm
+    chord_area: 3000 mm**2
+    lacing_system: alternating_with_horizontals
+    module_length: 600 mm
+    diagonal_area: 400 mm**2
+    first_order_moment: 40 kN*m
+  expect:
+    no_warnings: true
+    results:
+      panel_shear:
+        value: 32.5498
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 29.34
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 240000000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      critical_force:
+        value: 7772.31
+        unit: kN
+        rel_tol: 1.0e-05
+      bow_imperfection:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 721.11
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 43010.59983038699
+        unit: kN
+        rel_tol: 1.0e-09
+      mid_moment:
+        value: 82.88736635156116
+        unit: kN*m
+        rel_tol: 1.0e-09
+      chord_force:
+        value: 957.2184158789029
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2401-V3
+  title: Parallel diagonals with posts, a = 600 mm, A_v = 300 mm²
+  kind: hand_calculation
+  source: S_v = n·E·A_d·a·h0²/(d³·(1 + A_d·h0³/(A_v·d³))) with d = 721.1 mm.
+  inputs:
+    axial_force: 1500 kN
+    length: 8 m
+    chord_distance: 400 mm
+    chord_area: 3000 mm**2
+    lacing_system: parallel_with_posts
+    module_length: 600 mm
+    diagonal_area: 400 mm**2
+    post_area: 300 mm**2
+  expect:
+    no_warnings: true
+    results:
+      diagonal_force:
+        value: 11.1168
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 240000000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      critical_force:
+        value: 7772.31
+        unit: kN
+        rel_tol: 1.0e-05
+      mid_moment:
+        value: 31.4056
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bow_imperfection:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 721.11
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 35037.20680816268
+        unit: kN
+        rel_tol: 1.0e-09
+      chord_force:
+        value: 828.5139263635913
+        unit: kN
+        rel_tol: 1.0e-09
+      panel_shear:
+        value: 12.332938713417436
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2401-V4
+  title: V1 with chord buckling resistance N_b,Rd = 700 kN
+  kind: hand_calculation
+  source: 'N_ch,Ed from V1 exceeds 700 kN: 6.71 not met.'
+  inputs:
+    axial_force: 1500 kN
+    length: 8 m
+    chord_distance: 400 mm
+    chord_area: 3000 mm**2
+    lacing_system: alternating
+    module_length: 800 mm
+    diagonal_area: 400 mm**2
+    chord_buckling_resistance: 700 kN
+  expect:
+    warnings:
+    - chord_buckling_exceeded
+    results:
+      chord_force:
+        value: 826.751
+        unit: kN
+        rel_tol: 1.0e-05
+      panel_shear:
+        value: 12.0559
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 8.52484
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 59397.0
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 240000000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      critical_force:
+        value: 7772.31
+        unit: kN
+        rel_tol: 1.0e-05
+      mid_moment:
+        value: 30.7002
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bow_imperfection:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 565.685
+        unit: mm
+        rel_tol: 1.0e-05
+      chord_utilization:
+        value: 1.1810722002427683
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2401-V5
+  title: Single plane of lacing (n = 1)
+  kind: hand_calculation
+  source: S_v halves; I_eff unchanged; the diagonal force is V_Ed·d/h0.
+  inputs:
+    axial_force: 1500 kN
+    length: 8 m
+    chord_distance: 400 mm
+    chord_area: 3000 mm**2
+    lacing_system: alternating
+    module_length: 800 mm
+    diagonal_area: 400 mm**2
+    lacing_planes: '1'
+  expect:
+    no_warnings: true
+    results:
+      chord_force:
+        value: 829.313
+        unit: kN
+        rel_tol: 1.0e-05
+      panel_shear:
+        value: 12.4584
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 240000000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      critical_force:
+        value: 7772.31
+        unit: kN
+        rel_tol: 1.0e-05
+      mid_moment:
+        value: 31.7251
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bow_imperfection:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 565.685
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 29698.484809834994
+        unit: kN
+        rel_tol: 1.0e-09
+      diagonal_force:
+        value: 17.618843518280514
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2401-B1
+  title: Exactly three modules (L = 2.4 m, a = 800 mm)
+  kind: boundary
+  source: L/a = 3, the least 6.4.1(2) allows.
+  inputs:
+    axial_force: 1500 kN
+    length: 2.4 m
+    chord_distance: 400 mm
+    chord_area: 3000 mm**2
+    lacing_system: alternating
+    module_length: 800 mm
+    diagonal_area: 400 mm**2
+  expect:
+    no_warnings: true
+    results:
+      panel_shear:
+        value: 9.84438
+        unit: kN
+        rel_tol: 1.0e-05
+      diagonal_force:
+        value: 6.96103
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_stiffness:
+        value: 59397.0
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_inertia:
+        value: 240000000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      critical_force:
+        value: 86359.0
+        unit: kN
+        rel_tol: 1.0e-05
+      mid_moment:
+        value: 7.52055
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bow_imperfection:
+        value: 4.8
+        unit: mm
+        rel_tol: 1.0e-05
+      diagonal_length:
+        value: 565.685
+        unit: mm
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 768.8013739588301
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2401-R1
+  title: Only two modules (L = 1.6 m, a = 800 mm)
+  kind: reject
+  inputs:
+    axial_force: 1500 kN
+    length: 1.6 m
+    chord_distance: 400 mm
+    chord_area: 3000 mm**2
+    lacing_system: alternating
+    module_length: 800 mm
+    diagonal_area: 400 mm**2
+  expect_error: out_of_scope
+- id: G-2401-R2
+  title: N_Ed beyond the stability of the member
+  kind: reject
+  inputs:
+    axial_force: 9000 kN
+    length: 8 m
+    chord_distance: 400 mm
+    chord_area: 3000 mm**2
+    lacing_system: alternating
+    module_length: 800 mm
+    diagonal_area: 400 mm**2
+  expect_error: out_of_scope
+- id: G-2401-R3
+  title: Posts system without A_v
+  kind: reject
+  inputs:
+    axial_force: 1500 kN
+    length: 8 m
+    chord_distance: 400 mm
+    chord_area: 3000 mm**2
+    lacing_system: parallel_with_posts
+    module_length: 800 mm
+    diagonal_area: 400 mm**2
+  expect_error: missing_input

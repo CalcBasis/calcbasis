@@ -3150,3 +3150,39 @@ def test_beam_end_bearing_length_solution_and_splice_shear_symmetry():
     right = _run("G-6301", code="AISC", required_compression="800 kN", member_length="5 m", splice_position="3.5 m")
     assert left["splice_moment"] == pytest.approx(right["splice_moment"])
     assert left["splice_shear"] == pytest.approx(right["splice_shear"])
+
+
+def test_en_built_up_efficiency_continuity_and_amplification_limit():
+    from calcbasis_mechanical.steel import g2401_en_laced_column as g2401
+    from calcbasis_mechanical.steel import g2402_en_battened_column as g2402
+
+    assert g2402.efficiency(75.0) == 1.0
+    assert g2402.efficiency(75.0 + 1e-9) == pytest.approx(1.0)
+    assert g2402.efficiency(150.0 - 1e-9) == pytest.approx(0.0, abs=1e-8)
+    assert g2402.efficiency(150.0) == 0.0
+    # tiny axial force: the chord takes half of N_Ed plus a vanishing bow moment share
+    ncr, e0, m_ed, n_ch, v_ed = g2401.chord_forces(1.0, 0.0, 8000.0, 400.0, 3000.0, 2.4e8, 1e12, 210000.0)
+    assert m_ed == pytest.approx(e0, rel=1e-6)
+    assert n_ch == pytest.approx(0.5 + e0 * 400.0 * 3000.0 / (2 * 2.4e8), rel=1e-6)
+    stiffer = _run(
+        "G-2401",
+        axial_force="1500 kN",
+        length="8 m",
+        chord_distance="400 mm",
+        chord_area="3000 mm**2",
+        lacing_system="alternating",
+        module_length="800 mm",
+        diagonal_area="800 mm**2",
+    )
+    softer = _run(
+        "G-2401",
+        axial_force="1500 kN",
+        length="8 m",
+        chord_distance="400 mm",
+        chord_area="3000 mm**2",
+        lacing_system="alternating",
+        module_length="800 mm",
+        diagonal_area="200 mm**2",
+    )
+    assert stiffer["shear_stiffness"] == pytest.approx(4 * softer["shear_stiffness"], rel=1e-5)
+    assert stiffer["chord_force"] < softer["chord_force"]

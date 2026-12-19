@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 768,
+    "available": 771,
     "hosted": 82,
     "planned": 0
   },
@@ -24805,7 +24805,7 @@
           "description": "Design buckling resistance.",
           "unit": "kN",
           "symbol": "N_b,Rd",
-          "symbol_latex": "N_{b,\\mathrm{Rd}}"
+          "symbol_latex": "N_{b,Rd}"
         },
         {
           "name": "reduction_factor",
@@ -24826,7 +24826,7 @@
           "description": "Elastic critical force of the gross section.",
           "unit": "kN",
           "symbol": "N_cr",
-          "symbol_latex": "N_{\\mathrm{cr}}"
+          "symbol_latex": "N_{cr}"
         },
         {
           "name": "utilization",
@@ -27505,6 +27505,911 @@
       "featured_case": "G-2309-V3"
     },
     {
+      "id": "mechanical/G-2401",
+      "name": "Laced built-up column: chord and lacing forces (EN 1993-1-1 6.4.1, 6.4.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Two-chord laced compression member by EN 1993-1-1 6.4: shear stiffness of the lacing (Figure 6.9), effective second moment of area, critical force, mid-length moment with the L/500 bow and second-order amplification, design chord force (6.69), end-panel shear (6.70) and the force in one diagonal.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "axial_force",
+          "description": "Design compression N_Ed on the built-up member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "first_order_moment",
+          "description": "First-order design moment at mid-length, M_Ed^I (0 for pure compression).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_Ed^I",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "concentric compression",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{Ed}^{I}"
+        },
+        {
+          "name": "length",
+          "description": "Member length between the hinged ends.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "chord_distance",
+          "description": "Distance between chord centroids.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{0}"
+        },
+        {
+          "name": "chord_area",
+          "description": "Area of one chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_ch",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{ch}"
+        },
+        {
+          "name": "lacing_system",
+          "description": "Figure 6.9 system: alternating diagonals, alternating diagonals with horizontals, or parallel diagonals with posts.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "alternating",
+            "alternating_with_horizontals",
+            "parallel_with_posts"
+          ]
+        },
+        {
+          "name": "module_length",
+          "description": "Module length a as drawn in Figure 6.9.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "diagonal_area",
+          "description": "Area of one diagonal.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_d",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{d}"
+        },
+        {
+          "name": "post_area",
+          "description": "Area of one post (parallel_with_posts only).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_v",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{v}"
+        },
+        {
+          "name": "lacing_planes",
+          "description": "Number of planes of lacing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "two parallel laced planes, the usual two-chord column",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "design value for steel in EN 1993-1-1 clause 3.2.6",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "chord_buckling_resistance",
+          "description": "Buckling resistance N_b,Rd of one chord over L_ch (Figure 6.8). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_b,Rd",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{b,Rd}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "chord_force",
+          "description": "Design chord force at mid-length (6.69).",
+          "unit": "kN",
+          "symbol": "N_ch,Ed",
+          "symbol_latex": "N_{ch,Ed}"
+        },
+        {
+          "name": "chord_utilization",
+          "description": "N_ch,Ed/N_b,Rd (6.71), when N_b,Rd is given.",
+          "unit": "1"
+        },
+        {
+          "name": "panel_shear",
+          "description": "Shear in the end panel, π·M_Ed/L (6.70).",
+          "unit": "kN",
+          "symbol": "V_Ed",
+          "symbol_latex": "V_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "diagonal_force",
+          "description": "Axial force in one diagonal of the end panel, V_Ed·d/(n·h0).",
+          "unit": "kN",
+          "symbol": "N_d",
+          "symbol_latex": "N_d"
+        },
+        {
+          "name": "shear_stiffness",
+          "description": "Shear stiffness of the lacing (Figure 6.9).",
+          "unit": "kN",
+          "symbol": "S_v",
+          "symbol_latex": "S_v"
+        },
+        {
+          "name": "effective_inertia",
+          "description": "0.5·h0²·A_ch (6.72).",
+          "unit": "mm**4",
+          "symbol": "I_eff",
+          "symbol_latex": "I_{\\mathrm{eff}}"
+        },
+        {
+          "name": "critical_force",
+          "description": "π²·E·I_eff/L².",
+          "unit": "kN",
+          "symbol": "N_cr",
+          "symbol_latex": "N_{cr}"
+        },
+        {
+          "name": "mid_moment",
+          "description": "Mid-length moment with second-order effects.",
+          "unit": "kN*m",
+          "symbol": "M_Ed",
+          "symbol_latex": "M_{\\mathrm{Ed}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "bow_imperfection",
+          "description": "e0 = L/500.",
+          "unit": "mm",
+          "symbol": "e_0",
+          "symbol_latex": "e_{0}"
+        },
+        {
+          "name": "diagonal_length",
+          "description": "Length of a diagonal between chord centroids.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "I_eff = 0.5·h0²·A_ch,   N_cr = π²·E·I_eff/L²,   e0 = L/500",
+          "latex": "I_{\\mathrm{eff}} = 0.5\\,h_0^2 A_{ch}, \\quad N_{cr} = \\frac{\\pi^2 E I_{\\mathrm{eff}}}{L^2}, \\quad e_0 = \\frac{L}{500}"
+        },
+        {
+          "text": "S_v = n·E·A_d·a·h0²/(2d³), n·E·A_d·a·h0²/d³, or n·E·A_d·a·h0²/(d³·(1 + A_d·h0³/(A_v·d³)))",
+          "latex": "S_v = \\frac{n E A_d a h_0^2}{2 d^3}, \\quad \\frac{n E A_d a h_0^2}{d^3}, \\quad \\frac{n E A_d a h_0^2}{d^3\\left(1 + \\frac{A_d h_0^3}{A_v d^3}\\right)}"
+        },
+        {
+          "text": "M_Ed = (N_Ed·e0 + M_Ed^I)/(1 − N_Ed/N_cr − N_Ed/S_v)",
+          "latex": "M_{Ed} = \\frac{N_{Ed} e_0 + M_{Ed}^{I}}{1 - \\frac{N_{Ed}}{N_{cr}} - \\frac{N_{Ed}}{S_v}}"
+        },
+        {
+          "text": "N_ch,Ed = 0.5·N_Ed + M_Ed·h0·A_ch/(2·I_eff),   V_Ed = π·M_Ed/L",
+          "latex": "N_{ch,Ed} = 0.5\\,N_{Ed} + \\frac{M_{Ed} h_0 A_{ch}}{2 I_{\\mathrm{eff}}}, \\quad V_{Ed} = \\pi \\frac{M_{Ed}}{L}"
+        },
+        {
+          "text": "N_d = V_Ed·d/(n·h0);   N_ch,Ed/N_b,Rd ≤ 1.0",
+          "latex": "N_d = \\frac{V_{Ed}\\,d}{n\\,h_0}; \\quad \\frac{N_{ch,Ed}}{N_{b,Rd}} \\le 1.0"
+        }
+      ],
+      "assumptions": [
+        "Two identical chords, hinged ends, laterally supported, with equal modules (6.4.1).",
+        "d is taken between chord centroids from h0 and the module geometry of Figure 6.9; the diagonal force is statics of the end panel with V_Ed shared equally by the n planes."
+      ],
+      "limitations": [
+        "The chord buckling resistance N_b,Rd (with L_ch from Figure 6.8) and the diagonal buckling check are left to the user.",
+        "Follows EN 1993-1-1:2005; clause numbers and some rules differ in the 2022 edition."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1, 6.4 (Uniform built-up compression members)",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.4.1(1), (2), (6), (7), equations 6.69 and 6.70; 6.4.2.1, equations 6.71 and 6.72, Figure 6.9",
+          "note": "Hinged member with bow imperfection e0 = L/500 and at least three equal modules. N_ch,Ed = 0.5·N_Ed + M_Ed·h0·A_ch/(2·I_eff), M_Ed = (N_Ed·e0 + M_Ed^I)/(1 − N_Ed/N_cr − N_Ed/S_v), N_cr = π²·E·I_eff/L²; end-panel shear V_Ed = π·M_Ed/L. Laced members: I_eff = 0.5·h0²·A_ch; S_v from Figure 6.9: n·E·A_d·a·h0²/(2d³) for alternating diagonals, n·E·A_d·a·h0²/d³ for diagonals with horizontals, n·E·A_d·a·h0²/(d³·[1 + A_d·h0³/(A_v·d³)]) for parallel diagonals with posts; chord check N_ch,Ed/N_b,Rd ≤ 1.0. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-19; clause numbers differ in the 2022 edition."
+        }
+      ],
+      "related": [
+        "mechanical/G-2402",
+        "mechanical/G-2403",
+        "mechanical/G-2202",
+        "mechanical/G-2405"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2401.yaml"
+      },
+      "name_zh": "欧标缀条式格构柱：缀条剪切刚度、分肢轴力与缀条内力（EN 1993-1-1 第 6.4.1、6.4.2 条）",
+      "keywords": [
+        "EN 1993-1-1 6.4",
+        "laced column",
+        "built-up compression member",
+        "lacing shear stiffness",
+        "chord force",
+        "Sv",
+        "Ieff",
+        "lattice column",
+        "欧标",
+        "格构柱",
+        "缀条柱",
+        "缀条剪切刚度",
+        "分肢轴力",
+        "组合压杆"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2401-en-laced-column",
+      "guidance": "Use this for a two-chord laced column to Eurocode 3. Give the axial force, any first-order mid-length moment, the length, the chord spacing and area, and the lacing: its Figure 6.9 layout, module length, diagonal area and number of planes. It adds the L/500 bow, amplifies the moment for the lacing flexibility and returns the chord force, the end-panel shear and the force in one diagonal. Check the chord buckling with the force returned.",
+      "updated": "2026-12-19T13:06:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 362,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/362"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2401-V1"
+    },
+    {
+      "id": "mechanical/G-2402",
+      "name": "Battened built-up column: chord and batten forces (EN 1993-1-1 6.4.1, 6.4.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Two-chord battened compression member by EN 1993-1-1 6.4: shear stiffness of the battened panels (6.73), efficiency factor μ (Table 6.8), effective second moment of area (6.74), mid-length moment with the L/500 bow and second-order amplification, design chord force (6.69), end-panel shear (6.70) and the end-panel moments and forces of Figure 6.11.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "axial_force",
+          "description": "Design compression N_Ed on the built-up member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "first_order_moment",
+          "description": "First-order design moment at mid-length, M_Ed^I (0 for pure compression).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_Ed^I",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "concentric compression",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{Ed}^{I}"
+        },
+        {
+          "name": "length",
+          "description": "Member length between the hinged ends.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "chord_distance",
+          "description": "Distance between chord centroids.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{0}"
+        },
+        {
+          "name": "chord_area",
+          "description": "Area of one chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_ch",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{ch}"
+        },
+        {
+          "name": "chord_inertia",
+          "description": "In-plane second moment of area of one chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_ch",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{ch}"
+        },
+        {
+          "name": "batten_inertia",
+          "description": "In-plane second moment of area of one batten.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_b",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{b}"
+        },
+        {
+          "name": "module_length",
+          "description": "Distance between battens, a.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "batten_planes",
+          "description": "Number of planes of battens.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "battens on both faces, the usual two-chord column",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "design value for steel in EN 1993-1-1 clause 3.2.6",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "chord_force",
+          "description": "Design chord force at mid-length (6.69).",
+          "unit": "kN",
+          "symbol": "N_ch,Ed",
+          "symbol_latex": "N_{ch,Ed}"
+        },
+        {
+          "name": "panel_shear",
+          "description": "Shear in the end panel, π·M_Ed/L (6.70).",
+          "unit": "kN",
+          "symbol": "V_Ed",
+          "symbol_latex": "V_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "chord_moment",
+          "description": "Chord moment in the end panel, V_Ed·a/4.",
+          "unit": "kN*m",
+          "symbol": "M_ch",
+          "symbol_latex": "M_{ch}"
+        },
+        {
+          "name": "batten_shear",
+          "description": "Shear in the battens of the end panel, V_Ed·a/h0.",
+          "unit": "kN",
+          "symbol": "V_b",
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "batten_moment",
+          "description": "Moment at the batten ends, V_Ed·a/2.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "shear_stiffness",
+          "description": "Shear stiffness of the battened panels (6.73).",
+          "unit": "kN",
+          "symbol": "S_v",
+          "symbol_latex": "S_v"
+        },
+        {
+          "name": "effective_inertia",
+          "description": "0.5·h0²·A_ch + 2·μ·I_ch (6.74).",
+          "unit": "mm**4",
+          "symbol": "I_eff",
+          "symbol_latex": "I_{\\mathrm{eff}}"
+        },
+        {
+          "name": "efficiency_factor",
+          "description": "μ from Table 6.8.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "critical_force",
+          "description": "π²·E·I_eff/L².",
+          "unit": "kN",
+          "symbol": "N_cr",
+          "symbol_latex": "N_{cr}"
+        },
+        {
+          "name": "mid_moment",
+          "description": "Mid-length moment with second-order effects.",
+          "unit": "kN*m",
+          "symbol": "M_Ed",
+          "symbol_latex": "M_{\\mathrm{Ed}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slenderness",
+          "description": "λ = L/i0 for Table 6.8.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "i0 = √(I1/(2A_ch)).",
+          "unit": "mm",
+          "symbol": "i_0",
+          "symbol_latex": "i_{0}"
+        },
+        {
+          "name": "bow_imperfection",
+          "description": "e0 = L/500.",
+          "unit": "mm",
+          "symbol": "e_0",
+          "symbol_latex": "e_{0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "S_v = 24·E·I_ch/(a²·(1 + 2·I_ch·h0/(n·I_b·a))) ≤ 2π²·E·I_ch/a²",
+          "latex": "S_v = \\frac{24 E I_{ch}}{a^2\\left(1 + \\frac{2 I_{ch} h_0}{n I_b a}\\right)} \\le \\frac{2\\pi^2 E I_{ch}}{a^2}"
+        },
+        {
+          "text": "I1 = 0.5·h0²·A_ch + 2·I_ch,   i0 = √(I1/(2A_ch)),   λ = L/i0",
+          "latex": "I_1 = 0.5\\,h_0^2 A_{ch} + 2 I_{ch}, \\quad i_0 = \\sqrt{\\frac{I_1}{2 A_{ch}}}, \\quad \\lambda = \\frac{L}{i_0}"
+        },
+        {
+          "text": "μ = 1.0 (λ ≤ 75),   2 − λ/75 (75 < λ < 150),   0 (λ ≥ 150)",
+          "latex": "\\mu = 1.0\\ (\\lambda \\le 75), \\quad 2 - \\frac{\\lambda}{75}\\ (75 < \\lambda < 150), \\quad 0\\ (\\lambda \\ge 150)"
+        },
+        {
+          "text": "I_eff = 0.5·h0²·A_ch + 2·μ·I_ch",
+          "latex": "I_{\\mathrm{eff}} = 0.5\\,h_0^2 A_{ch} + 2\\mu I_{ch}"
+        },
+        {
+          "text": "M_Ed = (N_Ed·e0 + M_Ed^I)/(1 − N_Ed/N_cr − N_Ed/S_v),   e0 = L/500",
+          "latex": "M_{Ed} = \\frac{N_{Ed} e_0 + M_{Ed}^{I}}{1 - \\frac{N_{Ed}}{N_{cr}} - \\frac{N_{Ed}}{S_v}}, \\quad e_0 = \\frac{L}{500}"
+        },
+        {
+          "text": "N_ch,Ed = 0.5·N_Ed + M_Ed·h0·A_ch/(2·I_eff),   V_Ed = π·M_Ed/L",
+          "latex": "N_{ch,Ed} = 0.5\\,N_{Ed} + \\frac{M_{Ed} h_0 A_{ch}}{2 I_{\\mathrm{eff}}}, \\quad V_{Ed} = \\pi \\frac{M_{Ed}}{L}"
+        },
+        {
+          "text": "end panel: M_ch = V_Ed·a/4,   V_b = V_Ed·a/h0,   M_b = V_Ed·a/2",
+          "latex": "\\text{end panel: } M_{ch} = \\frac{V_{Ed} a}{4}, \\quad V_b = \\frac{V_{Ed} a}{h_0}, \\quad M_b = \\frac{V_{Ed} a}{2}"
+        }
+      ],
+      "assumptions": [
+        "Two identical chords, hinged ends, laterally supported, with equal modules and battens at each end (6.4.1, 6.4.3.2).",
+        "The end-panel values are those of Figure 6.11 for the member as a whole; with n planes of battens each plane carries its share."
+      ],
+      "limitations": [
+        "The chord check under N_ch,Ed with the end-panel moment, and the batten and connection checks, are left to the user.",
+        "Follows EN 1993-1-1:2005; clause numbers and some rules differ in the 2022 edition."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1, 6.4 (Uniform built-up compression members)",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.4.1(6), (7), equations 6.69 and 6.70; 6.4.3.1, equations 6.73 and 6.74, Table 6.8, Figure 6.11",
+          "note": "Battened members: S_v = 24·E·I_ch/(a²·[1 + 2·I_ch·h0/(n·I_b·a)]) ≤ 2π²·E·I_ch/a²; I_eff = 0.5·h0²·A_ch + 2·μ·I_ch, μ = 0 for λ ≥ 150, 2 − λ/75 for 75 < λ < 150, 1.0 for λ ≤ 75, with λ = L/i0, i0 = √(I1/(2A_ch)), I1 = 0.5·h0²·A_ch + 2·I_ch; n = number of planes of battens (AC2). Chord force and end-panel shear as 6.69, 6.70; Figure 6.11 end panel: chord moment V_Ed·a/4, batten shear V_Ed·a/h0, batten end moment V_Ed·a/2. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-19; clause numbers differ in the 2022 edition."
+        }
+      ],
+      "related": [
+        "mechanical/G-2401",
+        "mechanical/G-2403",
+        "mechanical/G-2406"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2402.yaml"
+      },
+      "name_zh": "欧标缀板式格构柱：有效惯性矩、分肢轴力与缀板内力（EN 1993-1-1 第 6.4.1、6.4.3 条）",
+      "keywords": [
+        "EN 1993-1-1 6.4.3",
+        "battened column",
+        "batten plate",
+        "built-up compression member",
+        "efficiency factor mu",
+        "chord force",
+        "Vierendeel column",
+        "欧标",
+        "缀板柱",
+        "缀板",
+        "格构柱",
+        "分肢轴力",
+        "缀板内力"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2402-en-battened-column",
+      "guidance": "Use this for a two-chord battened column to Eurocode 3. Give the axial force, any first-order mid-length moment, the length, the chord spacing, the area and in-plane inertia of one chord, the inertia of one batten, the batten spacing and the number of batten planes. It returns the chord force at mid-length, the end-panel shear and the moments and forces in the end panel for checking the chords, battens and their joints.",
+      "updated": "2026-12-19T13:06:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 362,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/362"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2402-V1"
+    },
+    {
+      "id": "mechanical/G-2403",
+      "name": "Closely spaced built-up members: interconnection spacing (EN 1993-1-1 6.4.4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks whether back-to-back or star-battened built-up members may be designed as one integral member by EN 1993-1-1 6.4.4: interconnections at most 15·i_min apart for packed members connected by bolts or welds, or 70·i_min for star-battened angles with pairs of battens. For unequal-leg star-battened angles it also gives i_y = i0/1.15 (6.75).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member_type",
+          "description": "packed: chords in contact or close, connected through packing plates by bolts or welds (Figure 6.12); star_battened: angles connected by pairs of battens in two perpendicular planes (Figure 6.13).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "packed",
+            "star_battened"
+          ]
+        },
+        {
+          "name": "chord_radius",
+          "description": "Minimum radius of gyration of one chord or one angle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "i_min",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i_{\\min}"
+        },
+        {
+          "name": "spacing",
+          "description": "Centre-to-centre distance of interconnections.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "unequal_angles",
+          "description": "Star-battened unequal-leg angles?",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "equal-leg angles or other sections"
+          }
+        },
+        {
+          "name": "member_radius",
+          "description": "Minimum radius of gyration of the built-up member (unequal angles).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i_{0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "max_spacing",
+          "description": "Largest spacing of interconnections, 15·i_min or 70·i_min.",
+          "unit": "mm",
+          "symbol": "s_max",
+          "symbol_latex": "s_{\\max}"
+        },
+        {
+          "name": "spacing_ratio",
+          "description": "s/s_max.",
+          "unit": "1"
+        },
+        {
+          "name": "radius_y",
+          "description": "i_y = i0/1.15 for unequal-leg star-battened angles (6.75).",
+          "unit": "mm",
+          "symbol": "i_y",
+          "symbol_latex": "i_{y}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "packed (Figure 6.12): s ≤ 15·i_min",
+          "latex": "\\text{packed (Figure 6.12): } s \\le 15\\,i_{\\min}"
+        },
+        {
+          "text": "star battened (Figure 6.13): s ≤ 70·i_min",
+          "latex": "\\text{star battened (Figure 6.13): } s \\le 70\\,i_{\\min}"
+        },
+        {
+          "text": "unequal-leg angles: i_y = i0/1.15",
+          "latex": "\\text{unequal-leg angles: } i_y = \\frac{i_0}{1.15}"
+        }
+      ],
+      "assumptions": [
+        "When the spacing is met, the member is checked for buckling as one integral member (S_v = ∞)."
+      ],
+      "limitations": [
+        "The buckling check of the integral member itself is G-2202; the battens' shear follows 6.4.3.1(1).",
+        "Follows EN 1993-1-1:2005; clause numbers and some rules differ in the 2022 edition."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1, 6.4.4 (Closely spaced built-up members)",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.4.4(1) to (3), Table 6.9, equation 6.75",
+          "note": "Members with chords in contact or closely spaced and connected through packing plates (Figure 6.12), or star-battened angles connected by pairs of battens in two perpendicular planes (Figure 6.13), are checked for buckling as a single integral member (S_v = ∞) when the centre-to-centre spacing of interconnections does not exceed 15·i_min (Figure 6.12, bolted or welded) or 70·i_min (Figure 6.13, pairs of battens), i_min being the minimum radius of gyration of one chord or one angle. Battens carry the shear of 6.4.3.1(1). For unequal-leg angles (Figure 6.13) buckling about y-y may be verified with i_y = i0/1.15, i0 the minimum radius of gyration of the built-up member. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-19; clause numbers differ in the 2022 edition."
+        }
+      ],
+      "related": [
+        "mechanical/G-2401",
+        "mechanical/G-2402",
+        "mechanical/G-2202",
+        "mechanical/G-2408"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2403.yaml"
+      },
+      "name_zh": "欧标密排组合构件（双角钢、十字形角钢）的连接间距（EN 1993-1-1 第 6.4.4 条）",
+      "keywords": [
+        "EN 1993-1-1 6.4.4",
+        "closely spaced built-up member",
+        "back-to-back angles",
+        "packing plates",
+        "star battened angles",
+        "interconnection spacing",
+        "15 imin",
+        "欧标",
+        "双角钢",
+        "填板间距",
+        "十字形组合角钢",
+        "密排组合构件"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2403-en-closely-spaced-members",
+      "guidance": "Use this for back-to-back angles or channels with packing plates, or star-battened angles, to Eurocode 3. If the interconnections are close enough, the member can be checked for buckling as one solid member; otherwise treat it as a laced or battened member. Give the type, the smallest radius of gyration of one component and the spacing.",
+      "updated": "2026-12-19T13:06:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 362,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/362"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2403-V1"
+    },
+    {
       "id": "mechanical/G-2404",
       "name": "Equivalent slenderness of laced and battened columns (GB 50017)",
       "version": "1.0.0",
@@ -27949,7 +28854,7 @@
           "description": "Axial force in one diagonal lacing bar.",
           "unit": "kN",
           "symbol": "N_d",
-          "symbol_latex": "N_{d}"
+          "symbol_latex": "N_d"
         },
         {
           "name": "batten_shear",
@@ -30060,7 +30965,7 @@
           "description": "Axial force at the base at buckling.",
           "unit": "kN",
           "symbol": "N_cr",
-          "symbol_latex": "N_{\\mathrm{cr}}"
+          "symbol_latex": "N_{cr}"
         },
         {
           "name": "effective_length_factor",
@@ -49689,7 +50594,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "N_{\\mathrm{cr}}"
+          "symbol_latex": "N_{cr}"
         }
       ],
       "outputs": [
@@ -55583,7 +56488,7 @@
           "description": "Axial force in each working diagonal.",
           "unit": "kN",
           "symbol": "N_d",
-          "symbol_latex": "N_{d}"
+          "symbol_latex": "N_d"
         },
         {
           "name": "column_force",
@@ -63375,7 +64280,7 @@
       "group": "steel-plates",
       "slug": "g-5209-aisc-beam-end-bearing",
       "guidance": "Use this when a beam sits on a wall, a bracket or a bearing plate at its end and you would rather not add bearing stiffeners. Give the web and flange thicknesses, the depth, k from the section table and the bearing length. It returns the lower of the web yielding and web crippling strengths and, for a given reaction, the shortest bearing length that works without stiffeners.",
-      "updated": "2026-12-19T09:56:16+00:00",
+      "updated": "2026-12-19T10:08:50+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -70191,7 +71096,7 @@
       "group": "steel-joints",
       "slug": "g-6301-compression-splice-forces",
       "guidance": "Use this for the least force a compression splice must be designed for, to AISC 360 or EN 1993-1-8. With AISC, for a strut or chord finished to bear, give P_u, the member length and where the splice is; you get the 50 % tension option and the shear and moment from a 2 % side load, and may design for the lesser. With EN, a splice in full contact needs 25 % of the maximum compression; otherwise give the weaker section's resistances for the minimum moments and shear.",
-      "updated": "2026-12-19T09:56:16+00:00",
+      "updated": "2026-12-19T10:08:50+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -160507,7 +161412,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "S_{v}"
+          "symbol_latex": "S_v"
         },
         {
           "name": "nozzle_allowable_stress",
@@ -160943,7 +161848,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "S_{v}"
+          "symbol_latex": "S_v"
         },
         {
           "name": "nozzle_allowable_stress",

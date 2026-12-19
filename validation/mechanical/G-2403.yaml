@@ -1,0 +1,131 @@
+calculation: mechanical/G-2403
+cases:
+- id: G-2403-V1
+  title: Back-to-back angles with packing plates, i_min = 15.2 mm, spacing 200 mm
+  kind: hand_calculation
+  source: '15·15.2 = 228 mm ≥ 200 mm: one integral member.'
+  inputs:
+    member_type: packed
+    chord_radius: 15.2 mm
+    spacing: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      max_spacing:
+        value: 228
+        unit: mm
+        rel_tol: 1.0e-12
+      spacing_ratio:
+        value: 0.8771929824561403
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2403-V2
+  title: Same angles at 300 mm
+  kind: hand_calculation
+  source: '300 > 228 mm: not allowed as integral member.'
+  inputs:
+    member_type: packed
+    chord_radius: 15.2 mm
+    spacing: 300 mm
+  expect:
+    warnings:
+    - spacing_too_large
+    results:
+      max_spacing:
+        value: 228.0
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_ratio:
+        value: 1.3157894736842106
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2403-V3
+  title: Star-battened equal angles, i_min = 19.5 mm, battens every 1200 mm
+  kind: hand_calculation
+  source: 70·19.5 = 1365 mm ≥ 1200 mm.
+  inputs:
+    member_type: star_battened
+    chord_radius: 19.5 mm
+    spacing: 1200 mm
+  expect:
+    no_warnings: true
+    results:
+      spacing_ratio:
+        value: 0.879121
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_spacing:
+        value: 1365
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-2403-V4
+  title: Star-battened unequal angles, i0 = 34.5 mm
+  kind: hand_calculation
+  source: i_y = 34.5/1.15 = 30.0 mm (6.75).
+  inputs:
+    member_type: star_battened
+    chord_radius: 19.5 mm
+    spacing: 1000 mm
+    unequal_angles: 'yes'
+    member_radius: 34.5 mm
+  expect:
+    no_warnings: true
+    results:
+      max_spacing:
+        value: 1365.0
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_ratio:
+        value: 0.732601
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_y:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-2403-B1
+  title: Spacing exactly 15·i_min
+  kind: boundary
+  source: 's = 228 mm = 15·15.2 mm: ratio 1.0, accepted.'
+  inputs:
+    member_type: packed
+    chord_radius: 15.2 mm
+    spacing: 228 mm
+  expect:
+    no_warnings: true
+    results:
+      max_spacing:
+        value: 228.0
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2403-R1
+  title: Unequal angles flagged on a packed member
+  kind: reject
+  inputs:
+    member_type: packed
+    chord_radius: 15.2 mm
+    spacing: 200 mm
+    unequal_angles: 'yes'
+    member_radius: 30 mm
+  expect_error: invalid_value
+- id: G-2403-R2
+  title: Unequal star angles without i0
+  kind: reject
+  inputs:
+    member_type: star_battened
+    chord_radius: 19.5 mm
+    spacing: 1000 mm
+    unequal_angles: 'yes'
+  expect_error: missing_input
+- id: G-2403-R3
+  title: Unknown member type
+  kind: reject
+  inputs:
+    member_type: laced
+    chord_radius: 15 mm
+    spacing: 200 mm
+  expect_error: invalid_value
