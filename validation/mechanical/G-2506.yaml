@@ -1,0 +1,204 @@
+calculation: mechanical/G-2506
+cases:
+- id: G-2506-V1
+  title: Story stiffness approach (C-A-7-5)
+  kind: hand_calculation
+  source: P_e = π²·199947.96·1.5e8/4000² = 18,501 kN; R_M = 1 − 0.15·3000/6000 = 0.925; K_2 = √[(6000/(0.925·1000))·18501·12/(300·4000)]
+    = 1.096; minimum √(18501·12/(1.7·80·4000)) = 0.639.
+  inputs:
+    method: story_stiffness
+    story_load: 6000 kN
+    column_load: 1000 kN
+    inertia: 1.5e8 mm**4
+    column_length: 4 m
+    story_shear: 300 kN
+    story_drift: 12 mm
+    column_shear: 80 kN
+    moment_frame_load: 3000 kN
+  expect:
+    no_warnings: true
+    results:
+      k2:
+        value: 1.09547
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 4.38186
+        unit: m
+        rel_tol: 1.0e-05
+      buckling_load:
+        value: 15416.7
+        unit: kN
+        rel_tol: 1.0e-05
+      k2_minimum:
+        value: 0.63883
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 18500.7
+        unit: kN
+        rel_tol: 1.0e-05
+      moment_frame_factor:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2506-V2
+  title: Story buckling approach (C-A-7-8)
+  kind: hand_calculation
+  source: 'Σπ²EI/(K_n2L)² = 40,000 kN, K_n2 = 1.3: K_2 = √[(18501/1000)(6000/40000)] = 1.666 ≥ √(5/8)·1.3 = 1.028.'
+  inputs:
+    method: story_buckling
+    story_load: 6000 kN
+    column_load: 1000 kN
+    inertia: 1.5e8 mm**4
+    column_length: 4 m
+    story_buckling_sum: 40000 kN
+    chart_k: 1.3
+  expect:
+    no_warnings: true
+    results:
+      k2:
+        value: 1.66586
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 6.66346
+        unit: m
+        rel_tol: 1.0e-05
+      buckling_load:
+        value: 6666.67
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_load:
+        value: 18500.7
+        unit: kN
+        rel_tol: 1.0e-05
+      k2_minimum:
+        value: 1.0277402395547235
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2506-V3
+  title: LeMessurier (C-A-7-11), M_1/M_2 = 0.5, accuracy index within 0.45
+  kind: hand_calculation
+  source: K_2 = (1 + 0.5⁴)√(1 + (5/6)(6000 − 2000)/2000) = 1.0625·1.6330 = 1.735; HL/Δ_H = 300·4000/12 = 100,000
+    kN; index = 10,000/100,000 · 3 = 0.30.
+  inputs:
+    method: lemessurier
+    story_load: 6000 kN
+    moment_frame_load: 2000 kN
+    end_moment_ratio: 0.5
+    yield_sum: 10000 kN
+    story_shear: 300 kN
+    story_drift: 12 mm
+    column_length: 4 m
+  expect:
+    no_warnings: true
+    results:
+      k2:
+        value: 1.73506
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 6.94022
+        unit: m
+        rel_tol: 1.0e-05
+      accuracy_index:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2506-V4
+  title: LeMessurier accuracy index above 0.45
+  kind: hand_calculation
+  source: 'Index = 20,000/100,000 · 3 = 0.60 > 0.45: warning lemessurier_error.'
+  inputs:
+    method: lemessurier
+    story_load: 6000 kN
+    moment_frame_load: 2000 kN
+    end_moment_ratio: 0.5
+    yield_sum: 20000 kN
+    story_shear: 300 kN
+    story_drift: 12 mm
+    column_length: 4 m
+  expect:
+    warnings:
+    - lemessurier_error
+    results:
+      k2:
+        value: 1.73506
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 6.94022
+        unit: m
+        rel_tol: 1.0e-05
+      accuracy_index:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2506-B1
+  title: 'Boundary: equal end moments, no leaning load gives K_2 = 1'
+  kind: boundary
+  source: 'M_1/M_2 = 1 and P_mf = P_story: K_2 = (1 + 0)·√1 = 1.'
+  inputs:
+    method: lemessurier
+    story_load: 6000 kN
+    moment_frame_load: 6000 kN
+    end_moment_ratio: 1.0
+  expect:
+    no_warnings: true
+    results:
+      k2:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2506-B2
+  title: 'Boundary: pinned base (M_1/M_2 = 0), no leaning load gives K_2 = 2'
+  kind: boundary
+  source: K_2 = (1 + 1)·√1 = 2, the cantilever value.
+  inputs:
+    method: lemessurier
+    story_load: 6000 kN
+    moment_frame_load: 6000 kN
+    end_moment_ratio: 0.0
+  expect:
+    no_warnings: true
+    results:
+      k2:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2506-R1
+  title: 'Reject: P_r above P_story'
+  kind: reject
+  source: The column cannot carry more than the whole story.
+  inputs:
+    method: story_buckling
+    story_load: 6000 kN
+    column_load: 7000 kN
+    inertia: 1.5e8 mm**4
+    column_length: 4 m
+    story_buckling_sum: 40000 kN
+    chart_k: 1.3
+  expect_error: out_of_scope
+- id: G-2506-R2
+  title: 'Reject: story stiffness approach without the drift'
+  kind: reject
+  source: Δ_H, H and H_col are missing.
+  inputs:
+    method: story_stiffness
+    story_load: 6000 kN
+    column_load: 1000 kN
+    inertia: 1.5e8 mm**4
+    column_length: 4 m
+    moment_frame_load: 3000 kN
+  expect_error: missing_input
+- id: G-2506-R3
+  title: 'Reject: P_mf above P_story'
+  kind: reject
+  source: Moment-frame load cannot exceed the story load.
+  inputs:
+    method: lemessurier
+    story_load: 6000 kN
+    moment_frame_load: 7000 kN
+    end_moment_ratio: 0.5
+  expect_error: out_of_scope
