@@ -1,0 +1,315 @@
+calculation: mechanical/G-2206
+cases:
+- id: G-2206-V1
+  title: Welded I, flanges 400×12, web 800×8, S355, N_Ed = 3000 kN, L_cr = 6 m, I = 1.28e8 mm⁴, curve c
+  kind: hand_calculation
+  source: Flange c = 196 mm, λ̄_p = (196/12)/(28.4·0.8136·√0.43) = 1.078, ρ = (1.078 − 0.188)/1.078² = 0.766; web
+    λ̄_p = 100/(28.4·0.8136·2) = 2.164, ρ = (2.164 − 0.22)/2.164² = 0.415; A_eff = 2·(8 + 2·0.766·196)·12 + 0.415·6400
+    = 10054 mm²; N_c,Rd = 3569 kN; N_cr = π²·210000·1.28e8/6000²; λ̄ = √(A_eff·f_y/N_cr); N_b,Rd = χ·A_eff·f_y.
+  inputs:
+    shape: welded_i
+    top_flange_width: 400 mm
+    top_flange_thickness: 12 mm
+    web_depth: 800 mm
+    web_thickness: 8 mm
+    yield_strength: 355 MPa
+    design_force: 3000 kN
+    length: 6 m
+    inertia: 1.28e8 mm**4
+    curve: c
+  expect:
+    no_warnings: true
+    results:
+      additional_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      utilization:
+        value: 0.840496
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_flange_reduction:
+        value: 0.765888
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottom_flange_reduction:
+        value: 0.765888
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_reduction:
+        value: 0.415149
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_force:
+        value: 7369.3
+        unit: kN
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.695953
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.727193
+        unit: '1'
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 16000
+        unit: mm**2
+        rel_tol: 1.0e-12
+      effective_area:
+        value: 10054.430032597953
+        unit: mm**2
+        rel_tol: 1.0e-09
+      centroid_shift:
+        value: 0
+        unit: mm
+        rel_tol: 1.0e-12
+      resistance:
+        value: 3569.3226615722733
+        unit: kN
+        rel_tol: 1.0e-09
+      buckling_resistance:
+        value: 2595.586242665966
+        unit: kN
+        rel_tol: 1.0e-09
+      buckling_utilization:
+        value: 1.1558082527508908
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2206-V2
+  title: 'Monosymmetric: top flange 400×12, bottom 250×20, same web, N_Ed = 3000 kN'
+  kind: hand_calculation
+  source: 'The slender top flange loses area, the stocky bottom flange does not: the effective centroid moves towards
+    the bottom, e_N < 0; ΔM_Ed = N_Ed·e_N.'
+  inputs:
+    shape: welded_i
+    top_flange_width: 400 mm
+    top_flange_thickness: 12 mm
+    web_depth: 800 mm
+    web_thickness: 8 mm
+    yield_strength: 355 MPa
+    bottom_flange_width: 250 mm
+    bottom_flange_thickness: 20 mm
+    design_force: 3000 kN
+  expect:
+    warnings:
+    - shift_moment
+    results:
+      resistance:
+        value: 4031.27
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.744182
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_flange_reduction:
+        value: 0.765888
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottom_flange_reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_reduction:
+        value: 0.415149
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 16200
+        unit: mm**2
+        rel_tol: 1.0e-12
+      effective_area:
+        value: 11355.692519176282
+        unit: mm**2
+        rel_tol: 1.0e-09
+      centroid_shift:
+        value: -42.03834675283002
+        unit: mm
+        rel_tol: 1.0e-09
+      additional_moment:
+        value: -126.11504025849007
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-2206-V3
+  title: Welded box 600×600, all plates 10 mm, S355
+  kind: hand_calculation
+  source: Flange c = 600 − 20 = 580 mm, web 600 mm, both internal with k_σ = 4; A_eff = 2·(20 + ρ_f·580)·10 + 2·ρ_w·600·10.
+  inputs:
+    shape: box
+    top_flange_width: 600 mm
+    top_flange_thickness: 10 mm
+    web_depth: 600 mm
+    web_thickness: 10 mm
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      centroid_shift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      top_flange_reduction:
+        value: 0.657113
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottom_flange_reduction:
+        value: 0.657113
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_reduction:
+        value: 0.63971
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 24000
+        unit: mm**2
+        rel_tol: 1.0e-12
+      effective_area:
+        value: 15699.030818150219
+        unit: mm**2
+        rel_tol: 1.0e-09
+      resistance:
+        value: 5573.155940443327
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2206-V4
+  title: 'Stocky I (flanges 200×20, web 200×12, S235): not class 4'
+  kind: hand_calculation
+  source: 'Flange c/t = 4.7, web c/t = 16.7: ρ = 1 everywhere; A_eff = A = 10400 mm².'
+  inputs:
+    shape: welded_i
+    top_flange_width: 200 mm
+    top_flange_thickness: 20 mm
+    web_depth: 200 mm
+    web_thickness: 12 mm
+    yield_strength: 235 MPa
+  expect:
+    warnings:
+    - not_class_4
+    results:
+      gross_area:
+        value: 10400.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      centroid_shift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      top_flange_reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottom_flange_reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 16.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 10400
+        unit: mm**2
+        rel_tol: 1.0e-12
+      resistance:
+        value: 2444
+        unit: kN
+        rel_tol: 1.0e-12
+- id: G-2206-B1
+  title: γ_M0 = 1.1 scales N_c,Rd only
+  kind: boundary
+  source: N_c,Rd = 10054·355/1.1.
+  inputs:
+    shape: welded_i
+    top_flange_width: 400 mm
+    top_flange_thickness: 12 mm
+    web_depth: 800 mm
+    web_thickness: 8 mm
+    yield_strength: 355 MPa
+    gamma_m0: '1.1'
+  expect:
+    no_warnings: true
+    results:
+      effective_area:
+        value: 10054.4
+        unit: mm**2
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 16000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      centroid_shift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      top_flange_reduction:
+        value: 0.765888
+        unit: '1'
+        rel_tol: 1.0e-05
+      bottom_flange_reduction:
+        value: 0.765888
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_reduction:
+        value: 0.415149
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_ratio:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance:
+        value: 3244.838783247521
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2206-R1
+  title: Buckling length without inertia and curve
+  kind: reject
+  inputs:
+    shape: welded_i
+    top_flange_width: 400 mm
+    top_flange_thickness: 12 mm
+    web_depth: 800 mm
+    web_thickness: 8 mm
+    yield_strength: 355 MPa
+    length: 6 m
+  expect_error: missing_input
+- id: G-2206-R2
+  title: Flange narrower than the web
+  kind: reject
+  inputs:
+    shape: welded_i
+    top_flange_width: 6 mm
+    top_flange_thickness: 12 mm
+    web_depth: 800 mm
+    web_thickness: 8 mm
+    yield_strength: 355 MPa
+  expect_error: out_of_scope
+- id: G-2206-R3
+  title: Unknown shape
+  kind: reject
+  inputs:
+    shape: channel
+    top_flange_width: 400 mm
+    top_flange_thickness: 12 mm
+    web_depth: 800 mm
+    web_thickness: 8 mm
+    yield_strength: 355 MPa
+  expect_error: invalid_value

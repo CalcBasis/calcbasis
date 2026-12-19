@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 775,
+    "available": 777,
     "hosted": 82,
     "planned": 0
   },
@@ -15977,7 +15977,7 @@
           "description": "Plastic section modulus, weak axis.",
           "unit": "mm**3",
           "symbol": "W_pl,y",
-          "symbol_latex": "W_{\\mathrm{pl},y}"
+          "symbol_latex": "W_{pl,y}"
         },
         {
           "name": "radius_of_gyration_x",
@@ -16297,7 +16297,7 @@
           "description": "Plastic section modulus about y.",
           "unit": "mm**3",
           "symbol": "W_pl,y",
-          "symbol_latex": "W_{\\mathrm{pl},y}"
+          "symbol_latex": "W_{pl,y}"
         },
         {
           "name": "radius_of_gyration_x",
@@ -17862,7 +17862,7 @@
           "description": "Plastic section modulus about the vertical axis.",
           "unit": "mm**3",
           "symbol": "W_pl,y",
-          "symbol_latex": "W_{\\mathrm{pl},y}"
+          "symbol_latex": "W_{pl,y}"
         },
         {
           "name": "plastic_axis_y",
@@ -18602,7 +18602,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{2}"
+          "symbol_latex": "b_2"
         },
         {
           "name": "bottom_flange_thickness",
@@ -19050,7 +19050,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{1}"
+          "symbol_latex": "b_1"
         },
         {
           "name": "top_flange_thickness",
@@ -19092,7 +19092,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{2}"
+          "symbol_latex": "b_2"
         },
         {
           "name": "bottom_flange_thickness",
@@ -19807,7 +19807,7 @@
       "group": "steel-sections",
       "slug": "g-1215-en-shear-area",
       "guidance": "Use this to get the shear area A_v of a steel section for the plastic shear resistance to Eurocode 3. Pick the section type and load direction and give the area and the plate sizes from the section table. It returns A_v by clause 6.2.6(3), V_pl,Rd if f_y is given, and the web area AISC 360-16 uses for the same shape so the two codes can be compared.",
-      "updated": "2026-12-19T13:51:39+00:00",
+      "updated": "2026-12-19T14:05:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -25130,7 +25130,7 @@
           "description": "Design compression resistance of the cross-section.",
           "unit": "kN",
           "symbol": "N_c,Rd",
-          "symbol_latex": "N_{c,\\mathrm{Rd}}"
+          "symbol_latex": "N_{c,Rd}"
         },
         {
           "name": "utilization",
@@ -25275,7 +25275,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "L_{\\mathrm{cr}}"
+          "symbol_latex": "L_{cr}"
         },
         {
           "name": "radius_of_gyration",
@@ -25932,6 +25932,433 @@
         }
       ],
       "featured_case": "G-2205-V1"
+    },
+    {
+      "id": "mechanical/G-2206",
+      "name": "Class 4 welded I and box sections in compression: A_eff and e_N (EN 1993-1-1 6.2.2.5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective area of a welded I-section (equal or unequal flanges) or a box section in uniform compression, from the EN 1993-1-5 effective widths of its flanges and webs, with the shift e_N of the effective centroid and the moment ΔM_Ed = N_Ed·e_N it causes (EN 1993-1-1 6.2.2.5). Returns N_c,Rd = A_eff·f_y/γ_M0 and, with a buckling length, N_b,Rd = χ·A_eff·f_y/γ_M1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "welded_i (one web) or box (two webs at the flange edges).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "welded_i",
+            "box"
+          ]
+        },
+        {
+          "name": "top_flange_width",
+          "description": "Width b of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "top_flange_thickness",
+          "description": "Thickness of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "bottom_flange_width",
+          "description": "Width of the bottom flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_2"
+        },
+        {
+          "name": "bottom_flange_thickness",
+          "description": "Thickness of the bottom flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "web_depth",
+          "description": "Clear depth of the web between the flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of each web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "design_force",
+          "description": "Design compression N_Ed. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "length",
+          "description": "Buckling length, for N_b,Rd. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_cr",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{cr}"
+        },
+        {
+          "name": "inertia",
+          "description": "Gross second moment of area about the buckling axis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "curve",
+          "description": "Buckling curve a0, a, b, c or d (table 6.2).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "a0",
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "name": "gamma_m0",
+          "description": "Partial factor γ_M0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value recommended by EN 1993-1-1; the National Annex may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M0}}"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor γ_M1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value recommended by EN 1993-1-1; the National Annex may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M1}}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "E = 210000 MPa in EN 1993-1-1 3.2.6",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_area",
+          "description": "Effective area A_eff in uniform compression.",
+          "unit": "mm**2",
+          "symbol": "A_eff",
+          "symbol_latex": "A_{\\mathrm{eff}}"
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area A.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "centroid_shift",
+          "description": "Shift e_N of the effective centroid, positive towards the top flange.",
+          "unit": "mm",
+          "symbol": "e_N",
+          "symbol_latex": "e_N"
+        },
+        {
+          "name": "additional_moment",
+          "description": "ΔM_Ed = N_Ed·e_N.",
+          "unit": "kN*m",
+          "symbol": "ΔM_Ed",
+          "symbol_latex": "\\Delta M_{Ed}"
+        },
+        {
+          "name": "resistance",
+          "description": "N_c,Rd = A_eff·f_y/γ_M0.",
+          "unit": "kN",
+          "symbol": "N_c,Rd",
+          "symbol_latex": "N_{c,Rd}"
+        },
+        {
+          "name": "utilization",
+          "description": "N_Ed/N_c,Rd.",
+          "unit": "1"
+        },
+        {
+          "name": "buckling_resistance",
+          "description": "N_b,Rd = χ·A_eff·f_y/γ_M1.",
+          "unit": "kN",
+          "symbol": "N_b,Rd",
+          "symbol_latex": "N_{b,Rd}"
+        },
+        {
+          "name": "buckling_utilization",
+          "description": "N_Ed/N_b,Rd.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "top_flange_reduction",
+          "description": "ρ of the top flange.",
+          "unit": "1"
+        },
+        {
+          "name": "bottom_flange_reduction",
+          "description": "ρ of the bottom flange.",
+          "unit": "1"
+        },
+        {
+          "name": "web_reduction",
+          "description": "ρ of the web.",
+          "unit": "1"
+        },
+        {
+          "name": "web_ratio",
+          "description": "h_w/t_w.",
+          "unit": "1"
+        },
+        {
+          "name": "critical_force",
+          "description": "N_cr from gross properties.",
+          "unit": "kN",
+          "symbol": "N_cr",
+          "symbol_latex": "N_{cr}"
+        },
+        {
+          "name": "slenderness",
+          "description": "λ̄ = √(A_eff·f_y/N_cr).",
+          "unit": "1",
+          "symbol": "λ̄",
+          "symbol_latex": "\\bar{\\lambda}"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "χ.",
+          "unit": "1",
+          "symbol": "χ",
+          "symbol_latex": "χ"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "outstand (I flange): c = (b − t_w)/2, k_σ = 0.43;   internal (web, box flange): k_σ = 4",
+          "latex": "\\text{I flange: } c = \\frac{b - t_w}{2},\\ k_\\sigma = 0.43; \\quad \\text{web, box flange: } k_\\sigma = 4"
+        },
+        {
+          "text": "λ̄_p = (c/t)/(28.4ε√k_σ);   ρ from EN 1993-1-5 (4.2), (4.3);   A_eff = ΣA_i,eff",
+          "latex": "\\bar{\\lambda}_p = \\frac{c/t}{28.4\\varepsilon\\sqrt{k_\\sigma}}, \\quad \\rho \\text{ from EN 1993-1-5 (4.2), (4.3)}, \\quad A_{\\mathrm{eff}} = \\sum A_{i,\\mathrm{eff}}"
+        },
+        {
+          "text": "e_N = y_eff − y_gross,   ΔM_Ed = N_Ed·e_N;   N_c,Rd = A_eff·f_y/γ_M0",
+          "latex": "e_N = y_{\\mathrm{eff}} - y_{\\mathrm{gross}}, \\quad \\Delta M_{Ed} = N_{Ed} e_N, \\quad N_{c,Rd} = \\frac{A_{\\mathrm{eff}} f_y}{\\gamma_{M0}}"
+        },
+        {
+          "text": "λ̄ = √(A_eff·f_y/N_cr),   N_b,Rd = χ·A_eff·f_y/γ_M1",
+          "latex": "\\bar{\\lambda} = \\sqrt{\\frac{A_{\\mathrm{eff}} f_y}{N_{cr}}}, \\quad N_{b,Rd} = \\frac{\\chi A_{\\mathrm{eff}} f_y}{\\gamma_{M1}}"
+        }
+      ],
+      "assumptions": [
+        "Uniform compression on the gross section (ψ = 1 in every plate); the web's ineffective zone is centred, so e_N comes from unequal flange reductions only.",
+        "Welds are ignored: c is taken to the web face ((b − t_w)/2) for I flanges and b − 2t_w between the webs of a box, which is conservative.",
+        "The flanges of the box span between webs at their edges; there are no flange outstands."
+      ],
+      "limitations": [
+        "No bending in the section here: for N + M use the interaction (6.44) with W_eff.",
+        "No longitudinal stiffeners, no cold-formed sections (EN 1993-1-3), no circular hollow sections (EN 1993-1-6).",
+        "Effective widths are found at f_y; no iteration for a lower compression stress."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.2.2.5, 6.2.4(2), (4), 6.2.9.3(2), 6.3.1.1, 6.3.1.2",
+          "note": "Class 4 properties from the effective widths of EN 1993-1-5. Under axial compression the centroid of A_eff may shift by e_N, giving ΔM_Ed = N_Ed·e_N (6.4), used in the interaction (6.44). N_c,Rd = A_eff·f_y/γ_M0 (6.11); N_b,Rd = χ·A_eff·f_y/γ_M1 (6.48) with λ̄ = √(A_eff·f_y/N_cr), N_cr from gross properties, χ from (6.49) and table 6.1. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-19; clause numbers differ in the 2022 edition."
+        },
+        {
+          "title": "EN 1993-1-5:2006, Eurocode 3: Design of steel structures, part 1-5: Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.4(2), tables 4.1 and 4.2",
+          "note": "Uniform compression (ψ = 1): internal parts k_σ = 4, b_eff = ρ·b̄ split equally at both edges; outstands k_σ = 0.43; λ̄_p = (b̄/t)/(28.4ε√k_σ); ρ from (4.2) and (4.3), as in G-5004 and G-5005. Checked against the text on 2026-12-18."
+        }
+      ],
+      "related": [
+        "mechanical/G-5004",
+        "mechanical/G-5005",
+        "mechanical/G-2202",
+        "mechanical/G-1404"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2206.yaml"
+      },
+      "name_zh": "欧标 4 类焊接工字形与箱形截面受压：有效面积、形心偏移附加弯矩与屈曲承载力（EN 1993-1-1 第 6.2.2.5、6.3.1 条）",
+      "keywords": [
+        "EN 1993-1-1 6.2.2.5",
+        "class 4 compression",
+        "effective area Aeff",
+        "centroid shift eN",
+        "slender welded column",
+        "Nb,Rd class 4",
+        "欧标",
+        "4 类截面",
+        "有效截面面积",
+        "形心偏移",
+        "薄壁焊接截面"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2206-en-class4-compression",
+      "guidance": "Use this for a slender (class 4) welded I or box column in compression to Eurocode 3. Give the plate sizes, f_y and optionally N_Ed and a buckling length with the gross inertia and curve. It finds the effective width of each flange and web by EN 1993-1-5, the effective area, the shift e_N of the effective centroid for unequal flanges and the moment N_Ed·e_N, N_c,Rd and N_b,Rd. With bending, use A_eff and e_N in the interaction (6.44).",
+      "updated": "2026-12-19T14:09:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 365,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/365"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2206-V1"
     },
     {
       "id": "mechanical/G-2301",
@@ -36452,7 +36879,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**3"
           },
-          "symbol_latex": "W_{\\mathrm{pl},y}"
+          "symbol_latex": "W_{pl,y}"
         },
         {
           "name": "web_depth",
@@ -39689,7 +40116,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{1}"
+          "symbol_latex": "b_1"
         },
         {
           "name": "flange_thickness",
@@ -48565,7 +48992,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**3"
           },
-          "symbol_latex": "W_{\\mathrm{pl},y}"
+          "symbol_latex": "W_{pl,y}"
         },
         {
           "name": "yield_strength",
@@ -49188,7 +49615,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**3"
           },
-          "symbol_latex": "W_{\\mathrm{pl},y}"
+          "symbol_latex": "W_{pl,y}"
         },
         {
           "name": "web_depth",
@@ -50378,7 +50805,7 @@
           "description": "Equivalent uniform moment factor.",
           "unit": "1",
           "symbol": "C_m",
-          "symbol_latex": "C_{m}"
+          "symbol_latex": "C_m"
         }
       ],
       "intermediates": [
@@ -53307,7 +53734,7 @@
           "description": "Equivalent uniform moment factor.",
           "unit": "1",
           "symbol": "C_m",
-          "symbol_latex": "C_{m}"
+          "symbol_latex": "C_m"
         },
         {
           "name": "load_ratio",
@@ -57179,7 +57606,7 @@
       "group": "steel-stability",
       "slug": "g-4406-en-splice-hinge-bracing",
       "guidance": "Use this to size the bracing at a point where compression members or beams are spliced, or where a plastic hinge forms, to Eurocode 3. Give the member force (or the beam moment and depth) and the number of members braced there. It returns the local force from each member and their total; for plastic hinges also the 2.5 % force for the flange connection and the h/2 limit for the restraint position. Add external loads on the bracing yourself.",
-      "updated": "2026-12-19T13:51:39+00:00",
+      "updated": "2026-12-19T14:05:02+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59285,6 +59712,422 @@
         }
       ],
       "featured_case": "G-4505-V1"
+    },
+    {
+      "id": "mechanical/G-4506",
+      "name": "Stable lengths of segments with plastic hinges (EN 1993-1-1 6.3.5.3, annex BB.3.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Lengths up to which lateral-torsional buckling can be ignored next to a rotated plastic hinge, for uniform rolled or equivalent welded I-sections: L_stable of 6.3.5.3 (6.68), L_m between lateral restraints (BB.5), L_k between torsional restraints under constant moment (BB.6) and L_s for moment gradients (BB.7, BB.8).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "radius_z",
+          "description": "Radius of gyration about the minor axis i_z.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "i_z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i_{z}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth h.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness t_f.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "design_force",
+          "description": "Design compression N_Ed in the member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no axial force",
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "area",
+          "description": "Cross-section area A, for L_m.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic modulus W_pl,y, for L_m.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_pl,y",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{pl,y}"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant I_T, for L_m.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_T",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_T"
+        },
+        {
+          "name": "kc",
+          "description": "Correction factor k_c of table 6.6 (C_1 = k_c⁻²).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_c",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "k_c = 1 for constant moment, the lowest C_1 and so the shortest L_m",
+            "unit": "1"
+          },
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "ψ = M_Ed,min/M_pl,Rd of the segment, for L_stable of (6.68). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "ψ"
+        },
+        {
+          "name": "cm",
+          "description": "C_m of BB.3.3.1, for L_s with a linear gradient. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_m"
+        },
+        {
+          "name": "cn",
+          "description": "C_n of BB.3.3.2, for L_s with a non-linear gradient. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C_n"
+        },
+        {
+          "name": "plastic_moment",
+          "description": "M_pl,y,Rk, for BB.7.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_pl,y,Rk",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{pl,y,Rk}"
+        },
+        {
+          "name": "reduced_moment",
+          "description": "M_N,y,Rk reduced for N_Ed, for BB.7.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_N,y,Rk",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{N,y,Rk}"
+        },
+        {
+          "name": "restraint_offset",
+          "description": "Distance a from the member centroid to the centroid of the restraining members, for BB.7.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "restraint at the member centroid",
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "segment_length",
+          "description": "Length L of the segment to compare. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "E = 210000 MPa in EN 1993-1-1 3.2.6",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stable_length",
+          "description": "L_stable of (6.68).",
+          "unit": "m",
+          "symbol": "L_stable",
+          "symbol_latex": "L_{\\mathrm{stable}}"
+        },
+        {
+          "name": "lateral_stable_length",
+          "description": "L_m between lateral restraints (BB.5).",
+          "unit": "m",
+          "symbol": "L_m",
+          "symbol_latex": "L_m"
+        },
+        {
+          "name": "torsional_stable_length",
+          "description": "L_k between torsional restraints, constant moment (BB.6).",
+          "unit": "m",
+          "symbol": "L_k",
+          "symbol_latex": "L_k"
+        },
+        {
+          "name": "gradient_stable_length",
+          "description": "L_s with a moment gradient (BB.7 or BB.8).",
+          "unit": "m",
+          "symbol": "L_s",
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "length_ratio",
+          "description": "L divided by the smaller of L_stable and L_m.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "epsilon",
+          "description": "ε = √(235/f_y).",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "c1_used",
+          "description": "C_1 = k_c⁻².",
+          "unit": "1",
+          "symbol": "C_1",
+          "symbol_latex": "C_1"
+        },
+        {
+          "name": "depth_ratio",
+          "description": "h/t_f.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "L_stable = 35εi_z (0.625 ≤ ψ ≤ 1),   (60 − 40ψ)εi_z (−1 ≤ ψ ≤ 0.625)",
+          "latex": "L_{\\mathrm{stable}} = 35\\varepsilon i_z\\ (0.625 \\le \\psi \\le 1), \\quad (60 - 40\\psi)\\varepsilon i_z\\ (-1 \\le \\psi \\le 0.625)"
+        },
+        {
+          "text": "L_m = 38i_z/√[(1/57.4)(N_Ed/A) + (1/(756C_1²))(W_pl,y²/(A·I_T))(f_y/235)²]",
+          "latex": "L_m = \\frac{38 i_z}{\\sqrt{\\frac{1}{57.4}\\frac{N_{Ed}}{A} + \\frac{1}{756 C_1^2}\\frac{W_{pl,y}^2}{A I_T}\\left(\\frac{f_y}{235}\\right)^2}}"
+        },
+        {
+          "text": "L_k = (5.4 + 600f_y/E)(h/t_f)i_z/√(5.4(f_y/E)(h/t_f)² − 1)",
+          "latex": "L_k = \\frac{\\left(5.4 + \\frac{600 f_y}{E}\\right)\\frac{h}{t_f} i_z}{\\sqrt{5.4\\frac{f_y}{E}\\left(\\frac{h}{t_f}\\right)^2 - 1}}"
+        },
+        {
+          "text": "L_s = √C_m·L_k·M_pl,y,Rk/(M_N,y,Rk + aN_Ed)   or   √C_n·L_k",
+          "latex": "L_s = \\sqrt{C_m}\\,L_k \\frac{M_{pl,y,Rk}}{M_{N,y,Rk} + a N_{Ed}} \\quad \\text{or} \\quad \\sqrt{C_n}\\,L_k"
+        }
+      ],
+      "assumptions": [
+        "Uniform rolled or equivalent welded I-section, restrained at the hinge as required by 6.3.5.2.",
+        "BB.5 is evaluated in N and mm as written in the standard."
+      ],
+      "limitations": [
+        "C_m and C_n are inputs; their expressions in BB.3.3 are not evaluated here.",
+        "Haunched and tapered segments (BB.3.2) are not covered.",
+        "Rotation capacity of the hinge is not checked; clauses marked B (buildings)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.3.5.3(1)B (6.68); annex BB.3.1.1 (BB.5), BB.3.1.2 (BB.6), (BB.7), (BB.8), with AC2",
+          "note": "6.3.5.3: for uniform I or H segments with h/t_f ≤ 40ε, linear moment and no significant compression, L_stable = 35εi_z for 0.625 ≤ ψ ≤ 1 and (60 − 40ψ)εi_z for −1 ≤ ψ ≤ 0.625, ψ = M_Ed,min/M_pl,Rd. BB.5: L_m = 38i_z/√[(1/57.4)(N_Ed/A) + (1/(756C_1²))(W_pl,y²/(A·I_T))(f_y/235)²] (N, mm), C_1 = k_c⁻² with k_c from table 6.6. BB.6: L_k = (5.4 + 600f_y/E)(h/t_f)i_z/√(5.4(f_y/E)(h/t_f)² − 1) for constant moment between torsional restraints; BB.7: L_s = √C_m·L_k·M_pl,y,Rk/(M_N,y,Rk + aN_Ed) for a linear gradient with compression; BB.8: L_s = √C_n·L_k for a non-linear gradient. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-19; clause numbers differ in the 2022 edition."
+        }
+      ],
+      "related": [
+        "mechanical/G-4503",
+        "mechanical/G-4406",
+        "mechanical/G-3107",
+        "mechanical/G-3104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-4506.yaml"
+      },
+      "name_zh": "欧标塑性设计构件区段的稳定长度 L_stable、L_m、L_k、L_s（EN 1993-1-1 第 6.3.5.3 条、附录 BB.3.1）",
+      "keywords": [
+        "EN 1993-1-1 6.3.5.3",
+        "annex BB.3",
+        "stable length Lm",
+        "Lk Ls torsional restraint",
+        "plastic hinge segment",
+        "35 epsilon iz",
+        "欧标",
+        "稳定长度",
+        "塑性设计",
+        "侧向支撑间距",
+        "扭转约束"
+      ],
+      "group": "steel-beams",
+      "slug": "g-4506-en-plastic-stable-length",
+      "guidance": "Use this in plastic design to Eurocode 3 to see how far the next restraint may be from a rotated plastic hinge. Give i_z, f_y, h and t_f, and as needed A, W_pl,y and I_T (for L_m), ψ (for L_stable of 6.3.5.3) and C_m or C_n with the plastic moments (for L_s). Lateral-torsional buckling can be ignored in segments no longer than these lengths.",
+      "updated": "2026-12-19T14:09:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 365,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/365"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-4506-V1"
     },
     {
       "id": "mechanical/G-5001",
@@ -67530,7 +68373,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**4"
           },
-          "symbol_latex": "I_{T}"
+          "symbol_latex": "I_T"
         },
         {
           "name": "polar_moment",
@@ -67590,7 +68433,7 @@
           "description": "Torsional constant used.",
           "unit": "mm**4",
           "symbol": "I_T",
-          "symbol_latex": "I_{T}"
+          "symbol_latex": "I_T"
         },
         {
           "name": "polar_moment_used",
@@ -68660,7 +69503,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{1}"
+          "symbol_latex": "b_1"
         },
         {
           "name": "compression_flange_thickness",
@@ -68688,7 +69531,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{2}"
+          "symbol_latex": "b_2"
         },
         {
           "name": "tension_flange_thickness",
@@ -71291,7 +72134,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{1}"
+          "symbol_latex": "b_1"
         },
         {
           "name": "strip_length_1",
@@ -71333,7 +72176,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{2}"
+          "symbol_latex": "b_2"
         },
         {
           "name": "fold_length_3",
@@ -75159,14 +76002,14 @@
           "description": "Slab width counted on the outer side.",
           "unit": "mm",
           "symbol": "b_1",
-          "symbol_latex": "b_{1}"
+          "symbol_latex": "b_1"
         },
         {
           "name": "inner_width",
           "description": "Slab width counted on the inner side.",
           "unit": "mm",
           "symbol": "b_2",
-          "symbol_latex": "b_{2}"
+          "symbol_latex": "b_2"
         }
       ],
       "intermediates": [
@@ -75279,7 +76122,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{1}"
+          "symbol_latex": "b_1"
         },
         {
           "name": "top_flange_thickness",
@@ -75335,7 +76178,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{2}"
+          "symbol_latex": "b_2"
         },
         {
           "name": "bottom_flange_thickness",
@@ -75611,7 +76454,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{1}"
+          "symbol_latex": "b_1"
         },
         {
           "name": "top_flange_thickness",
@@ -75667,7 +76510,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{2}"
+          "symbol_latex": "b_2"
         },
         {
           "name": "bottom_flange_thickness",
@@ -75992,7 +76835,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{1}"
+          "symbol_latex": "b_1"
         },
         {
           "name": "top_flange_thickness",
@@ -76048,7 +76891,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{2}"
+          "symbol_latex": "b_2"
         },
         {
           "name": "bottom_flange_thickness",
@@ -77526,7 +78369,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{1}"
+          "symbol_latex": "b_1"
         },
         {
           "name": "right_width",
@@ -77540,7 +78383,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{2}"
+          "symbol_latex": "b_2"
         },
         {
           "name": "effective_width",
@@ -77726,7 +78569,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{1}"
+          "symbol_latex": "b_1"
         },
         {
           "name": "top_flange_thickness",
@@ -77782,7 +78625,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "b_{2}"
+          "symbol_latex": "b_2"
         },
         {
           "name": "bottom_flange_thickness",
@@ -177429,7 +178272,7 @@
             "hard_min_exclusive": false,
             "unit": "1"
           },
-          "symbol_latex": "C_{m}"
+          "symbol_latex": "C_m"
         },
         {
           "name": "axial_force",
@@ -193415,7 +194258,7 @@
             "hard_min_exclusive": true,
             "unit": "W/K"
           },
-          "symbol_latex": "C_{m}"
+          "symbol_latex": "C_m"
         }
       ],
       "outputs": [
