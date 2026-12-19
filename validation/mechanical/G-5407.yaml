@@ -1,0 +1,459 @@
+calculation: mechanical/G-5407
+cases:
+- id: G-5407-V1
+  title: Circular opening of 300 mm at mid-depth of a 600 mm beam
+  kind: hand_calculation
+  source: 'Limit 0.7 x 600 = 420 mm: 300/420 = 0.714. Tees 150 mm against 0.15 x 600 = 90 mm: 0.6. 300/150 = 2 against
+    12. Spacing 200 mm against 150 mm: 0.75. End distance 800 mm against 600 mm: 0.75. Diameter above 600/3 = 200
+    mm: reinforce.'
+  inputs:
+    shape: circular
+    beam_depth: 600 mm
+    opening_depth: 300 mm
+    tee_depth_top: 150 mm
+    clear_spacing: 200 mm
+    end_distance: 800 mm
+  expect:
+    warnings:
+    - reinforcement_needed
+    results:
+      tee_slenderness_utilisation:
+        value: 0.166667
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_limit:
+        value: 420.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_depth_limit:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_limit:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_distance_limit:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      unreinforced_limit:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_depth_bottom:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_slenderness:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_utilisation:
+        value: 0.714286
+        unit: '1'
+        rel_tol: 1.0e-05
+      tee_utilisation:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-09
+      spacing_utilisation:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-09
+      end_distance_utilisation:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-09
+      governing_utilisation:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5407-V2
+  title: Small circular opening of 180 mm
+  kind: hand_calculation
+  source: '180 mm is below 200 mm: no reinforcement. 180/420 = 0.429; tees 210 mm: 90/210 = 0.429.'
+  inputs:
+    shape: circular
+    beam_depth: 600 mm
+    opening_depth: 180 mm
+    tee_depth_top: 210 mm
+  expect:
+    no_warnings: true
+    results:
+      governing_utilisation:
+        value: 0.428571
+        unit: '1'
+        rel_tol: 1.0e-05
+      tee_slenderness_utilisation:
+        value: 0.0714286
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_limit:
+        value: 420.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_depth_limit:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_limit:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_distance_limit:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_depth_bottom:
+        value: 210.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_slenderness:
+        value: 0.857143
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_utilisation:
+        value: 0.428571
+        unit: '1'
+        rel_tol: 1.0e-05
+      tee_utilisation:
+        value: 0.428571
+        unit: '1'
+        rel_tol: 1.0e-05
+      unreinforced_limit:
+        value: 200
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-5407-V3
+  title: Rectangular opening 500 x 250 in a 600 mm beam
+  kind: hand_calculation
+  source: 'Depth 250/300 = 0.833. Length limit min(600, 750) = 600: 0.833. Tees 175 mm against 0.25 x 600 = 150
+    mm: 0.857. Spacing limit max(600, 500) = 600 mm: 600/900 = 0.667.'
+  inputs:
+    shape: rectangular
+    beam_depth: 600 mm
+    opening_depth: 250 mm
+    tee_depth_top: 175 mm
+    opening_length: 500 mm
+    clear_spacing: 900 mm
+  expect:
+    warnings:
+    - stiffen_edges
+    results:
+      tee_slenderness_utilisation:
+        value: 0.238095
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_limit:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-05
+      length_limit:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_depth_limit:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_limit:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_distance_limit:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_depth_bottom:
+        value: 175.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_slenderness:
+        value: 2.85714
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_utilisation:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_utilisation:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      tee_utilisation:
+        value: 0.857143
+        unit: '1'
+        rel_tol: 1.0e-05
+      spacing_utilisation:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_utilisation:
+        value: 0.857143
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5407-V4
+  title: Rectangular opening 700 x 350, too large
+  kind: hand_calculation
+  source: 'Depth 350/300 = 1.167. Length 700/600 = 1.167. Tees 125 mm against 150 mm: 1.2.'
+  inputs:
+    shape: rectangular
+    beam_depth: 600 mm
+    opening_depth: 350 mm
+    tee_depth_top: 125 mm
+    opening_length: 700 mm
+  expect:
+    warnings:
+    - limits_exceeded
+    - stiffen_edges
+    results:
+      tee_utilisation:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      tee_slenderness_utilisation:
+        value: 0.466667
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_limit:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-05
+      length_limit:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_depth_limit:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_limit:
+        value: 700.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_distance_limit:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_depth_bottom:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_slenderness:
+        value: 5.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_utilisation:
+        value: 1.166667
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_utilisation:
+        value: 1.166667
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_utilisation:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5407-V5
+  title: Small circular opening in a Q460 beam
+  kind: hand_calculation
+  source: The geometry passes, but the yield strength of 460 MPa is above the 420 MPa allowed for beams with web
+    openings.
+  inputs:
+    shape: circular
+    beam_depth: 600 mm
+    opening_depth: 180 mm
+    tee_depth_top: 210 mm
+    yield_strength: 460 MPa
+  expect:
+    warnings:
+    - yield_strength_too_high
+    results:
+      depth_utilisation:
+        value: 0.428571
+        unit: '1'
+        rel_tol: 1.0e-05
+      tee_utilisation:
+        value: 0.428571
+        unit: '1'
+        rel_tol: 1.0e-05
+      tee_slenderness_utilisation:
+        value: 0.0714286
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_limit:
+        value: 420.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_depth_limit:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_limit:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_distance_limit:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      unreinforced_limit:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_depth_bottom:
+        value: 210.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_slenderness:
+        value: 0.857143
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_utilisation:
+        value: 0.428571
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5407-B1
+  title: Circular opening at the 0.7·h limit with the least tee depth
+  kind: boundary
+  source: 'd_0 = 420 mm = 0.7 x 600 and tees of 90 mm = 0.15 x 600: both ratios are 1.0, which still passes.'
+  inputs:
+    shape: circular
+    beam_depth: 600 mm
+    opening_depth: 420 mm
+    tee_depth_top: 90 mm
+    yield_strength: 420 MPa
+  expect:
+    warnings:
+    - reinforcement_needed
+    results:
+      tee_slenderness_utilisation:
+        value: 0.388889
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_limit:
+        value: 420.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_depth_limit:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_limit:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_distance_limit:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      unreinforced_limit:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_depth_bottom:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_slenderness:
+        value: 4.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      tee_utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      governing_utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5407-B2
+  title: Circular opening of exactly one third of the depth
+  kind: boundary
+  source: 'd_0 = 200 mm = h/3: no reinforcement needed.'
+  inputs:
+    shape: circular
+    beam_depth: 600 mm
+    opening_depth: 200 mm
+    tee_depth_top: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      governing_utilisation:
+        value: 0.47619
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_utilisation:
+        value: 0.47619
+        unit: '1'
+        rel_tol: 1.0e-05
+      tee_utilisation:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-05
+      tee_slenderness_utilisation:
+        value: 0.0833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_limit:
+        value: 420.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_depth_limit:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_limit:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_distance_limit:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_depth_bottom:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      tee_slenderness:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      unreinforced_limit:
+        value: 200
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-5407-R1
+  title: Rectangular opening without its length
+  kind: reject
+  inputs:
+    shape: rectangular
+    beam_depth: 600 mm
+    opening_depth: 250 mm
+    tee_depth_top: 175 mm
+  expect_error: invalid_value
+- id: G-5407-R2
+  title: Circular opening with a length
+  kind: reject
+  inputs:
+    shape: circular
+    beam_depth: 600 mm
+    opening_depth: 300 mm
+    tee_depth_top: 150 mm
+    opening_length: 400 mm
+  expect_error: invalid_value
+- id: G-5407-R3
+  title: Opening and top tee as deep as the beam
+  kind: reject
+  inputs:
+    shape: circular
+    beam_depth: 600 mm
+    opening_depth: 400 mm
+    tee_depth_top: 200 mm
+  expect_error: invalid_value

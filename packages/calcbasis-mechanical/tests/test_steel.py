@@ -2333,3 +2333,44 @@ def test_steel_batch_41_gb_plastic_design():
     limits = [slenderness_limit(-1.0 + 0.1 * k, 1.0) for k in range(21)]
     assert all(a > b for a, b in zip(limits, limits[1:], strict=False))
     assert limits[0] == pytest.approx(100.0) and limits[-1] == pytest.approx(35.0)
+
+
+def test_steel_batch_42_gb_section_factor_cover_plate_opening():
+    from calcbasis_mechanical.steel.g2004_gb_effective_section_factor import FACTORS
+    from calcbasis_mechanical.steel.g5403_gb_cover_plate_cutoff import extension, theoretical_point
+
+    # the factored capacity is η times the capacity of the fully connected member (G-2003)
+    full = _run(
+        "G-2003", area="2000 mm**2", design_strength="215 MPa", net_area="1800 mm**2", ultimate_strength="370 MPa"
+    )
+    for kind, eta in FACTORS.items():
+        part = _run(
+            "G-2004",
+            connection=kind,
+            area="2000 mm**2",
+            design_strength="215 MPa",
+            net_area="1800 mm**2",
+            ultimate_strength="370 MPa",
+        )
+        assert part["capacity"] == pytest.approx(eta * full["capacity"])
+    # at the theoretical point the parabolic moment diagram equals the reduced resistance
+    span, m_max = 12000.0, 1200.0
+    for m_r in (100.0, 432.0, 900.0, 1199.0):
+        x = theoretical_point(span, m_r / m_max)
+        assert 4.0 * m_max * x * (span - x) / span**2 == pytest.approx(m_r)
+    assert extension(300.0, 16.0, 12.0) == 300.0 and extension(300.0, 16.0, 11.9) == 450.0
+    # web opening: the two tees and the opening make up the beam depth, and the governing ratio is the largest
+    w = _run(
+        "G-5407",
+        shape="rectangular",
+        beam_depth="600 mm",
+        opening_depth="250 mm",
+        opening_length="500 mm",
+        tee_depth_top="200 mm",
+        clear_spacing="900 mm",
+        end_distance="700 mm",
+    )
+    assert w["tee_depth_bottom"] == pytest.approx(600.0 - 250.0 - 200.0)
+    ratios = [v for k, v in w.items() if k.endswith("_utilisation") and k != "governing_utilisation"]
+    assert w["governing_utilisation"] == pytest.approx(max(ratios))
+    assert w["tee_utilisation"] == pytest.approx(150.0 / 150.0)

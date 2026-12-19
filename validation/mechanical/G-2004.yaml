@@ -1,0 +1,206 @@
+calculation: mechanical/G-2004
+cases:
+- id: G-2004-V1
+  title: Angle connected by one leg, A = 2000 mm², Q235
+  kind: hand_calculation
+  source: 'Table 7.1.3: η = 0.85. Capacity 0.85 x 2000 x 215 = 365.5 kN; 300/365.5 = 0.821.'
+  inputs:
+    connection: angle_one_leg
+    area: 2000 mm**2
+    design_strength: 215 MPa
+    axial_force: 300 kN
+  expect:
+    no_warnings: true
+    results:
+      gross_capacity:
+        value: 365.5
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 1700.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      effective_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-12
+      capacity:
+        value: 365.5
+        unit: kN
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 0.820793
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-2004-V2
+  title: H section connected by its flanges, with bolt holes
+  kind: hand_calculation
+  source: η = 0.90. Gross 0.9 x 10,000 x 305 = 2745 kN. Net 0.7 x 470 x 0.9 x 8800 = 2605.7 kN, which governs.
+  inputs:
+    connection: i_section_flanges
+    area: 10000 mm**2
+    design_strength: 305 MPa
+    net_area: 8800 mm**2
+    ultimate_strength: 470 MPa
+  expect:
+    warnings:
+    - net_section_governs
+    results:
+      effective_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 9000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      effective_net_area:
+        value: 7920.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      gross_capacity:
+        value: 2745
+        unit: kN
+        rel_tol: 1.0e-09
+      net_capacity:
+        value: 2605.68
+        unit: kN
+        rel_tol: 1.0e-09
+      capacity:
+        value: 2605.68
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2004-V3
+  title: H section connected by its web only
+  kind: hand_calculation
+  source: η = 0.70. Capacity 0.7 x 10,000 x 305 = 2135 kN.
+  inputs:
+    connection: i_section_web
+    area: 10000 mm**2
+    design_strength: 305 MPa
+  expect:
+    no_warnings: true
+    results:
+      gross_capacity:
+        value: 2135.0
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-12
+      capacity:
+        value: 2135
+        unit: kN
+        rel_tol: 1.0e-09
+      effective_area:
+        value: 7000
+        unit: mm**2
+        rel_tol: 1.0e-09
+- id: G-2004-V4
+  title: Angle with holes carrying 400 kN
+  kind: hand_calculation
+  source: 'Gross 365.5 kN. Net 0.7 x 370 x 0.85 x 1800 = 396.3 kN. Gross governs; 400/365.5 = 1.094: fails.'
+  inputs:
+    connection: angle_one_leg
+    area: 2000 mm**2
+    design_strength: 215 MPa
+    net_area: 1800 mm**2
+    ultimate_strength: 370 MPa
+    axial_force: 400 kN
+  expect:
+    warnings:
+    - check_fails
+    results:
+      gross_capacity:
+        value: 365.5
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 1700.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      effective_net_area:
+        value: 1530.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      net_capacity:
+        value: 396.27
+        unit: kN
+        rel_tol: 1.0e-09
+      capacity:
+        value: 365.5
+        unit: kN
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 1.094391
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-2004-B1
+  title: Net area equal to the gross area
+  kind: boundary
+  source: Net 0.7 x 370 x 0.85 x 2000 = 440.3 kN; gross 365.5 kN governs.
+  inputs:
+    connection: angle_one_leg
+    area: 2000 mm**2
+    design_strength: 215 MPa
+    net_area: 2000 mm**2
+    ultimate_strength: 370 MPa
+  expect:
+    no_warnings: true
+    results:
+      gross_capacity:
+        value: 365.5
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_area:
+        value: 1700.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      effective_net_area:
+        value: 1700.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      net_capacity:
+        value: 440.3
+        unit: kN
+        rel_tol: 1.0e-09
+      capacity:
+        value: 365.5
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2004-R1
+  title: Net area without the tensile strength
+  kind: reject
+  inputs:
+    connection: angle_one_leg
+    area: 2000 mm**2
+    design_strength: 215 MPa
+    net_area: 1800 mm**2
+  expect_error: invalid_value
+- id: G-2004-R2
+  title: Net area larger than the gross area
+  kind: reject
+  inputs:
+    connection: angle_one_leg
+    area: 2000 mm**2
+    design_strength: 215 MPa
+    net_area: 2100 mm**2
+    ultimate_strength: 370 MPa
+  expect_error: invalid_value
+- id: G-2004-R3
+  title: Connection type that is not in the table
+  kind: reject
+  inputs:
+    connection: channel_web
+    area: 2000 mm**2
+    design_strength: 215 MPa
+  expect_error: invalid_value
