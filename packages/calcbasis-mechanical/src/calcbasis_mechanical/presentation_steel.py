@@ -2697,4 +2697,50 @@ STEEL = {
             r"\left(\frac{V}{0.5 V_u} - 1\right)^2 + \frac{M - M_f}{M_{eu} - M_f} \le 1.0",
         ],
     },
+    "mechanical/G-2404": {
+        "group": "steel-columns",
+        "slug": "g-2404-gb-lattice-equivalent-slenderness",
+        "featured_case": "G-2404-V1",
+        "guidance": (
+            "Use this for columns built from two, three or four limbs joined by battens or lacing. About an axis that passes through the open space between limbs, the connection deforms in shear and the column buckles earlier than its plain slenderness suggests. Put the equivalent slenderness into the column stability check (G-2302). Lacing costs only a few percent; battens cost more unless the limbs are stocky between battens."
+        ),
+        "formulas_latex": [
+            r"\lambda_{0x} = \sqrt{\lambda_x^2 + \lambda_1^2}",
+            r"\lambda_{0x} = \sqrt{\lambda_x^2 + 27 \frac{A}{A_{1x}}}",
+            r"\lambda_{0x} = \sqrt{\lambda_x^2 + 40 \frac{A}{A_{1x}}}, \quad \lambda_{0y} = \sqrt{\lambda_y^2 + 40 \frac{A}{A_{1y}}}",
+            r"\lambda_{0x} = \sqrt{\lambda_x^2 + \frac{42 A}{A_1 (1.5 - \cos^2\theta)}}",
+            r"\lambda_{0y} = \sqrt{\lambda_y^2 + \frac{42 A}{A_1 \cos^2\theta}}",
+        ],
+    },
+    "mechanical/G-2405": {
+        "group": "steel-columns",
+        "slug": "g-2405-gb-lattice-limb-shear",
+        "featured_case": "G-2405-V1",
+        "guidance": (
+            "Use this after G-2404 to design the lacing or battens of a built-up column and to check that a single limb will not buckle first. The column is given a notional shear that depends only on its area and steel grade. Split it between the connecting planes, then size the lacing bars as struts or the battens for shear and bending."
+        ),
+        "formulas_latex": [
+            r"V = \frac{A f}{85\, \varepsilon_k}",
+            r"V_1 = \frac{V}{n_p}",
+            r"\lambda_1 \le 0.7\, \lambda_{max}",
+            r"\lambda_1 \le 40\, \varepsilon_k, \quad \lambda_1 \le 0.5\, \lambda_{max}",
+            r"N_d = \frac{V_1}{n_d \sin\alpha}",
+            r"T = \frac{V_1 l_1}{c}, \quad M_b = \frac{V_1 l_1}{2}",
+        ],
+    },
+    "mechanical/G-4407": {
+        "group": "steel-stability",
+        "slug": "g-4407-gb-column-bracing-force",
+        "featured_case": "G-4407-V1",
+        "guidance": (
+            "Use this to size a brace, tie or strut whose job is to shorten the buckling length of a column or a truss chord. The force is a small fraction of the compression in the braced member, about 1/60 for one brace at mid-height. When one brace line holds several columns, their forces add up with a reduction for the number of columns. Add any other force the brace carries at the same time."
+        ),
+        "formulas_latex": [
+            r"F_{b1} = \frac{N}{60}",
+            r"F_{b1} = \frac{N}{240\, \alpha (1 - \alpha)}",
+            r"F_{bm} = \frac{N}{42 \sqrt{m + 1}}",
+            r"F_{bn} = \frac{\sum N_i}{60} \left(0.6 + \frac{0.4}{n}\right)",
+            r"F = \frac{\sum N}{42 \sqrt{m + 1}} \left(0.6 + \frac{0.4}{n}\right)",
+        ],
+    },
 }
