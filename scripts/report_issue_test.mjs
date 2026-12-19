@@ -129,6 +129,16 @@ function check(condition, label, detail) {
 
 const finding = { summary: "Torque is 5 % low", category: "units", calculation_id: "mechanical/B-02-long" };
 
+// The local rate limiter counts in windows aligned to the wall clock (miniflare buckets by
+// Math.floor(now / period)). The four reports below must land in one window for the
+// "fourth report" check to mean anything, so start well clear of a minute boundary.
+const intoMinute = Date.now() % 60_000;
+if (intoMinute > 40_000) {
+	const wait = 60_000 - intoMinute + 1_000;
+	console.log(`waiting ${Math.ceil(wait / 1000)} s for a fresh rate-limit window`);
+	await new Promise((resolve) => setTimeout(resolve, wait));
+}
+
 const first = await report({ ...finding, contact: "pat@example.invalid" });
 check(first.data.submitted === true && first.data.issue_number === 1, "a report is filed as an issue", first.data);
 check(
