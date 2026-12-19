@@ -1,0 +1,386 @@
+calculation: mechanical/G-6006
+cases:
+- id: G-6006-V1
+  title: Tension stiffeners 2 × 100 × 12 mm for 171.2 kN, beam flange 200 × 20, column t_w = 11.2, d = 356, LRFD
+  kind: hand_calculation
+  source: A_st = 2·100·12 = 2400 mm²; φR_n = 0.90·345·2400 = 745.2 kN. Width ≥ 200/3 − 5.6 = 61.1 mm; thickness
+    ≥ max(10, 100/16) = 10 mm.
+  inputs:
+    force_type: tension
+    stiffener_force: 171.2 kN
+    stiffener_width: 100 mm
+    stiffener_thickness: 12 mm
+    web_thickness: 11.2 mm
+    depth: 356 mm
+    plate_width: 200 mm
+    plate_thickness: 20 mm
+    yield_strength: 345 MPa
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      size_rules_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      min_length:
+        value: 178.0
+        unit: mm
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 828.0
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffener_area:
+        value: 2400.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 62.6474
+        unit: mm
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 745.2
+        unit: kN
+        rel_tol: 1.0e-09
+      min_width:
+        value: 61.06666666666667
+        unit: mm
+        rel_tol: 1.0e-09
+      min_thickness:
+        value: 10
+        unit: mm
+        rel_tol: 1.0e-12
+      utilization:
+        value: 0.22973698336017173
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6006-V2
+  title: Same pair in compression, L_c = 240 mm
+  kind: hand_calculation
+  source: 'r = √(12·(211.2³ − 11.2³)/12/2400) = 62.6 mm; L_c/r = 3.8 ≤ 25: R_n = F_y·A_st (J4-6).'
+  inputs:
+    force_type: compression
+    stiffener_force: 300 kN
+    stiffener_width: 100 mm
+    stiffener_thickness: 12 mm
+    web_thickness: 11.2 mm
+    depth: 356 mm
+    plate_width: 200 mm
+    plate_thickness: 20 mm
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    effective_length: 240 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 745.2
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.402576
+        unit: '1'
+        rel_tol: 1.0e-05
+      size_rules_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      min_width:
+        value: 61.0667
+        unit: mm
+        rel_tol: 1.0e-05
+      min_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      min_length:
+        value: 178.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_area:
+        value: 2400.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 3.83097
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 62.64737291645463
+        unit: mm
+        rel_tol: 1.0e-09
+      nominal_strength:
+        value: 828.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6006-V3
+  title: Small compression stiffeners 2 × 40 × 10 on a 6 mm web, L_c = 1000 mm
+  kind: hand_calculation
+  source: 'r = √(10·(86³ − 6³)/12/800) = 25.7 mm; L_c/r = 38.9 > 25: chapter E, F_cr = 0.658^(F_y/F_e)·F_y.'
+  inputs:
+    force_type: compression
+    stiffener_force: 100 kN
+    stiffener_width: 40 mm
+    stiffener_thickness: 10 mm
+    web_thickness: 6 mm
+    depth: 356 mm
+    plate_width: 120 mm
+    plate_thickness: 16 mm
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    effective_length: 1000 mm
+  expect:
+    warnings:
+    - chapter_e
+    results:
+      available_strength:
+        value: 222.419
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.449602
+        unit: '1'
+        rel_tol: 1.0e-05
+      size_rules_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      min_width:
+        value: 37.0
+        unit: mm
+        rel_tol: 1.0e-05
+      min_thickness:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-05
+      min_length:
+        value: 178.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_area:
+        value: 800.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 25.7358
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 38.85632238944664
+        unit: '1'
+        rel_tol: 1.0e-09
+      nominal_strength:
+        value: 247.13221088343843
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6006-V4
+  title: 'Thin, short stiffeners: t_s = 6 against a 20 mm flange, length 150 mm'
+  kind: hand_calculation
+  source: 't_s = 6 < 20/2 = 10 mm and length 150 < 356/2 = 178 mm: both J10.8 limits fail.'
+  inputs:
+    force_type: tension
+    stiffener_force: 100 kN
+    stiffener_width: 100 mm
+    stiffener_thickness: 6 mm
+    web_thickness: 11.2 mm
+    depth: 356 mm
+    plate_width: 200 mm
+    plate_thickness: 20 mm
+    yield_strength: 345 MPa
+    design_basis: LRFD
+    stiffener_length: 150 mm
+  expect:
+    warnings:
+    - size_rule_not_met
+    results:
+      available_strength:
+        value: 372.6
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.268384
+        unit: '1'
+        rel_tol: 1.0e-05
+      min_width:
+        value: 61.0667
+        unit: mm
+        rel_tol: 1.0e-05
+      min_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 414.0
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffener_area:
+        value: 1200.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 62.6474
+        unit: mm
+        rel_tol: 1.0e-05
+      size_rules_met:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+      min_length:
+        value: 178
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-6006-V5
+  title: 'Overloaded pair, ASD: 2 × 80 × 10 for 400 kN'
+  kind: hand_calculation
+  source: R_n/Ω = 345·1600/1.67 = 330.5 kN < 400 kN.
+  inputs:
+    force_type: tension
+    stiffener_force: 400 kN
+    stiffener_width: 80 mm
+    stiffener_thickness: 10 mm
+    web_thickness: 11.2 mm
+    depth: 356 mm
+    plate_width: 200 mm
+    plate_thickness: 16 mm
+    yield_strength: 345 MPa
+    design_basis: ASD
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      utilization:
+        value: 1.21014
+        unit: '1'
+        rel_tol: 1.0e-05
+      size_rules_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      min_width:
+        value: 61.0667
+        unit: mm
+        rel_tol: 1.0e-05
+      min_thickness:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-05
+      min_length:
+        value: 178.0
+        unit: mm
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 552.0
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffener_area:
+        value: 1600.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 51.1145
+        unit: mm
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 330.5389221556886
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6006-B1
+  title: Width exactly b_p/3 − t_w/2 (210/3 − 5 = 65 mm)
+  kind: boundary
+  source: b_s = 65 mm meets the width limit exactly.
+  inputs:
+    force_type: tension
+    stiffener_force: 100 kN
+    stiffener_width: 65 mm
+    stiffener_thickness: 10 mm
+    web_thickness: 10 mm
+    depth: 356 mm
+    plate_width: 210 mm
+    plate_thickness: 16 mm
+    yield_strength: 345 MPa
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 403.65
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.247739
+        unit: '1'
+        rel_tol: 1.0e-05
+      min_thickness:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-05
+      min_length:
+        value: 178.0
+        unit: mm
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 448.5
+        unit: kN
+        rel_tol: 1.0e-05
+      stiffener_area:
+        value: 1300.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 41.9325
+        unit: mm
+        rel_tol: 1.0e-05
+      size_rules_met:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      min_width:
+        value: 65
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-6006-R1
+  title: Compression without L_c
+  kind: reject
+  inputs:
+    force_type: compression
+    stiffener_force: 100 kN
+    stiffener_width: 100 mm
+    stiffener_thickness: 12 mm
+    web_thickness: 11.2 mm
+    depth: 356 mm
+    plate_width: 200 mm
+    plate_thickness: 20 mm
+    yield_strength: 345 MPa
+    design_basis: LRFD
+  expect_error: missing_input
+- id: G-6006-R2
+  title: Zero stiffener thickness
+  kind: reject
+  inputs:
+    force_type: tension
+    stiffener_force: 100 kN
+    stiffener_width: 100 mm
+    stiffener_thickness: 0 mm
+    web_thickness: 11.2 mm
+    depth: 356 mm
+    plate_width: 200 mm
+    plate_thickness: 20 mm
+    yield_strength: 345 MPa
+    design_basis: LRFD
+  expect_error: out_of_scope
+- id: G-6006-R3
+  title: Unknown design basis
+  kind: reject
+  inputs:
+    force_type: tension
+    stiffener_force: 100 kN
+    stiffener_width: 100 mm
+    stiffener_thickness: 12 mm
+    web_thickness: 11.2 mm
+    depth: 356 mm
+    plate_width: 200 mm
+    plate_thickness: 20 mm
+    yield_strength: 345 MPa
+    design_basis: WSD
+  expect_error: invalid_value

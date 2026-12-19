@@ -2940,3 +2940,49 @@ def test_aisc_e7_effective_width_and_slender_columns():
     low, _, _ = effective_width(282.0, 47.0, lam_r, fy, 150.0, 0.20)
     high, _, _ = effective_width(282.0, 47.0, lam_r, fy, 300.0, 0.20)
     assert low > high
+
+
+def test_aisc_column_stiffeners_and_tie_plates():
+    from calcbasis_mechanical.steel.g6006_aisc_column_stiffener_design import pair_properties
+
+    # pair about the web plane: two plates of b_s plus the gap t_w, minus the gap's own share
+    area, inertia, r = pair_properties(100.0, 12.0, 0.0)
+    assert area == 2400.0
+    assert inertia == pytest.approx(12.0 * 200.0**3 / 12.0)
+    assert r == pytest.approx(200.0 / 12**0.5)
+    _, wide, _ = pair_properties(100.0, 12.0, 20.0)
+    assert wide > inertia
+
+    column = dict(
+        depth="356 mm",
+        web_thickness="11.2 mm",
+        flange_thickness="18 mm",
+        k_distance="33 mm",
+        web_clear_depth="290 mm",
+        loading_length="20 mm",
+        end_distance="2000 mm",
+        yield_strength="345 MPa",
+        forces_on_both_flanges="no",
+    )
+    lrfd = _run("G-6009", force_type="tension", required_strength="100 kN", design_basis="LRFD", **column)
+    asd = _run("G-6009", force_type="tension", required_strength="100 kN", design_basis="ASD", **column)
+    # flange local bending governs both; φ·Ω = 0.90·1.67
+    assert lrfd["available_strength"] / asd["available_strength"] == pytest.approx(0.90 * 1.67)
+    # one compressive force on one flange: J10.5 not checked, so no buckling strength reported
+    single = _run("G-6009", force_type="compression", required_strength="100 kN", design_basis="LRFD", **column)
+    assert "web_buckling_strength" not in single
+    both = _run(
+        "G-6009",
+        force_type="compression",
+        required_strength="100 kN",
+        design_basis="LRFD",
+        **{**column, "forces_on_both_flanges": "yes"},
+    )
+    assert both["available_strength"] <= single["available_strength"]
+
+    tie = _run(
+        "G-2007", line_distance="450 mm", plate_length="300 mm", plate_thickness="9 mm", connector_spacing="150 mm"
+    )
+    assert tie["requirements_met"] == 1.0
+    assert tie["min_length"] == pytest.approx(300.0)
+    assert tie["min_thickness"] == pytest.approx(9.0)
