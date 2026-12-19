@@ -71,6 +71,15 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "l_f/t": r"l_f/t",
+    "k_1·ε_k": r"k_1 \varepsilon_k",
+    "k_2·ε_k": r"k_2 \varepsilon_k",
+    "60·ε_k": r"60\, \varepsilon_k",
+    "l_f,max": r"l_{f,max}",
+    "K_m/i_b": r"K_m/i_b",
+    "60/(1+G)": r"60/(1+G)",
+    "φ'": r"\varphi'",
+    "K_mo": r"K_{mo}",
     "R/R_max": r"R/R_{max}",
     "u_σ": r"u_{\sigma}",
     "τ_p/f_ps": r"\tau_p/f_{ps}",
@@ -3313,6 +3322,52 @@ STEEL = {
         "formulas_latex": [
             r"R \le \frac{40\, n\, d\, l\, f^2}{E}",
             r"\sigma = \frac{2R}{d\, l} \le f",
+        ],
+    },
+    "mechanical/G-6204": {
+        "group": "steel-joints",
+        "slug": "g-6204-gb-gusset-slenderness-limits",
+        "featured_case": "G-6204-V1",
+        "guidance": (
+            "Use this when you size a truss gusset plate that a compression diagonal pushes on. A thin plate with a long unsupported stretch between the end of the diagonal and the chord can buckle, and so can a long free edge. The calculation compares both with their limits, tells you whether a full stability check is needed, and gives the least thickness."
+        ),
+        "formulas_latex": [
+            r"\varepsilon_k = \sqrt{\frac{235}{f_y}}",
+            r"\text{with a vertical:} \quad \frac{c}{t} \le 15\, \varepsilon_k \;\text{(no check)}, \quad \frac{c}{t} \le 22\, \varepsilon_k",
+            r"\text{without a vertical:} \quad \frac{c}{t} \le 10\, \varepsilon_k \;\text{(simple)}, \quad \frac{c}{t} \le 17.5\, \varepsilon_k",
+            r"\frac{l_f}{t} \le 60\, \varepsilon_k",
+        ],
+    },
+    "mechanical/G-6206": {
+        "group": "steel-joints",
+        "slug": "g-6206-gb-gusset-plate-stability",
+        "featured_case": "G-6206-V1",
+        "guidance": (
+            "Use this to check that a truss gusset plate does not buckle under a compression diagonal. The plate is taken to fold along a line that runs around the end of the diagonal. That line splits the plate into three strips, and each strip is checked as a short column carrying its share of the force. The strip lengths come from the joint drawing."
+        ),
+        "formulas_latex": [
+            r"\frac{b_1}{b_1 + b_2 + b_3} N \sin\theta_1 \le l_1 t \varphi_1 f",
+            r"\frac{b_2}{b_1 + b_2 + b_3} N \le l_2 t \varphi_2 f",
+            r"\frac{b_3}{b_1 + b_2 + b_3} N \cos\theta_1 \le l_3 t \varphi_3 f",
+            r"\lambda_1 = 2.77 \frac{m_1}{t}, \quad \lambda_2 = 2.77 \frac{c}{t}, \quad \lambda_3 = 2.77 \frac{m_3}{t}",
+            r"\frac{c}{t} \le 10\, \varepsilon_k \;\text{(no vertical)}: \quad N \le 0.8\, b_e t f",
+        ],
+    },
+    "mechanical/G-6407": {
+        "group": "steel-joints",
+        "slug": "g-6407-gb-tube-joint-stiffness",
+        "featured_case": "G-6407-V1",
+        "guidance": (
+            "Use this for a joint where one round tube is welded straight onto another with no stiffeners. The wall of the main tube flexes under the branch, so the joint is neither a pin nor fully rigid. The calculation gives how stiff the joint is when the branch pushes or bends. For a Vierendeel truss it also tells you whether the joint is stiff enough to be modelled as rigid."
+        ),
+        "formulas_latex": [
+            r"\beta = \frac{d}{D}, \quad \gamma = \frac{D}{2T}, \quad \tau = \frac{t}{T}",
+            r"K_n = 0.105\, E D (\sin\theta)^{-2.36} \gamma^{-1.90} \tau^{-0.12} e^{2.44 \beta} \quad \text{(T, Y)}",
+            r"K_m = 0.362\, E D^3 (\sin\theta)^{-1.47} \gamma^{-1.79} \tau^{-0.08} \beta^{2.29} \quad \text{(T, Y)}",
+            r"K_n = 0.952\, E D (\sin\theta)^{-1.74} \gamma^{0.97 \beta^{2.58} - 2.65} e^{1.16 \beta} \quad \text{(X)}",
+            r"K_m = 0.303\, E D^3 \beta^{2.35} \gamma^{0.3 \beta^{13.62} - 1.75} (\sin\theta)^{2.89 \beta - 2.52} \quad \text{(X)}",
+            r"K_{mo} = 2.083\, E D^3 (\sin\theta)^{-1.23} (\cos\varphi')^{6.85} \gamma^{-2.44} \beta^{2.27} \quad \text{(X)}",
+            r"\frac{K_m}{i_b} \ge \frac{60}{1 + G}, \quad G = \frac{i_b}{i_c}",
         ],
     },
 }

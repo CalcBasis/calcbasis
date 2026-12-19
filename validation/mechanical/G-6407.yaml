@@ -1,0 +1,400 @@
+calculation: mechanical/G-6407
+cases:
+- id: G-6407-V1
+  title: T joint, chord 300 x 10, branch 150 x 8, 90°
+  kind: hand_calculation
+  source: β = 0.5, γ = 15, τ = 0.8. K_n = 0.105 x 206,000 x 300 x 15^-1.90 x 0.8^-0.12 x e^1.22 = 131,545 N/mm.
+    K_m = 0.362 x 206,000 x 300³ x 15^-1.79 x 0.8^-0.08 x 0.5^2.29 = 3.2895 x 10⁹ N·mm.
+  inputs:
+    joint_type: t_or_y
+    chord_diameter: 300 mm
+    chord_thickness: 10 mm
+    branch_diameter: 150 mm
+    branch_thickness: 8 mm
+    angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      beta:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-12
+      gamma:
+        value: 15
+        unit: '1'
+        rel_tol: 1.0e-12
+      tau:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-12
+      axial_stiffness:
+        value: 131.5445
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      in_plane_stiffness:
+        value: 3289.503
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-6407-V2
+  title: Y joint at 60°
+  kind: hand_calculation
+  source: 'sin60° = 0.8660 raises both: K_n = 131.54 x 0.8660^-2.36 = 184.7 kN/mm; K_m = 3289.5 x 0.8660^-1.47 =
+    4064 kN·m.'
+  inputs:
+    joint_type: t_or_y
+    chord_diameter: 300 mm
+    chord_thickness: 10 mm
+    branch_diameter: 150 mm
+    branch_thickness: 8 mm
+    angle: 60 deg
+  expect:
+    no_warnings: true
+    results:
+      beta:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      gamma:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      tau:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_stiffness:
+        value: 184.7143
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      in_plane_stiffness:
+        value: 4064.062
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-6407-V3
+  title: X joint, chord 300 x 10, branches 180 x 8, 90°
+  kind: hand_calculation
+  source: β = 0.6, γ = 15. K_n = 0.952 x 206,000 x 300 x 15^(0.97 x 0.6^2.58 − 2.65) x e^0.696 = 182.2 kN/mm. K_m
+    = 0.303 x 206,000 x 300³ x 0.6^2.35 x 15^(0.3 x 0.6^13.62 − 1.75) = 4441 kN·m. K_mo = 2.083 x 206,000 x 300³
+    x 15^-2.44 x 0.6^2.27 = 4905 kN·m.
+  inputs:
+    joint_type: x
+    chord_diameter: 300 mm
+    chord_thickness: 10 mm
+    branch_diameter: 180 mm
+    branch_thickness: 8 mm
+    angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      beta:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      gamma:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      tau:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_stiffness:
+        value: 182.236
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      in_plane_stiffness:
+        value: 4441.248
+        unit: kN*m
+        rel_tol: 1.0e-05
+      out_of_plane_stiffness:
+        value: 4905.247
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-6407-V4
+  title: X joint at 70° with the branches lifted 15°
+  kind: hand_calculation
+  source: sin70° = 0.9397, cos15° = 0.9659. K_n = 203.1 kN/mm, K_m = 4664 kN·m, K_mo = 4905.2 x 0.9397^-1.23 x 0.9659^6.85
+    = 4176 kN·m.
+  inputs:
+    joint_type: x
+    chord_diameter: 300 mm
+    chord_thickness: 10 mm
+    branch_diameter: 180 mm
+    branch_thickness: 8 mm
+    angle: 70 deg
+    lift_angle: 15 deg
+  expect:
+    no_warnings: true
+    results:
+      beta:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      gamma:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      tau:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_stiffness:
+        value: 203.0668
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      in_plane_stiffness:
+        value: 4663.782
+        unit: kN*m
+        rel_tol: 1.0e-05
+      out_of_plane_stiffness:
+        value: 4175.93
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-6407-V5
+  title: 'Rigid joint test: i_b = 40 kN·m, i_c = 120 kN·m'
+  kind: hand_calculation
+  source: 'G = 1/3; limit 60/1.3333 = 45. K_m/i_b = 3289.5/40 = 82.2 ≥ 45: rigid.'
+  inputs:
+    joint_type: t_or_y
+    chord_diameter: 300 mm
+    chord_thickness: 10 mm
+    branch_diameter: 150 mm
+    branch_thickness: 8 mm
+    angle: 90 deg
+    branch_line_stiffness: 40 kN*m
+    chord_line_stiffness: 120 kN*m
+  expect:
+    no_warnings: true
+    results:
+      in_plane_stiffness:
+        value: 3289.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_stiffness:
+        value: 131.545
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      line_stiffness_ratio:
+        value: 0.333333
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      gamma:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      tau:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_limit:
+        value: 45
+        unit: '1'
+        rel_tol: 1.0e-09
+      stiffness_ratio:
+        value: 82.2376
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6407-V6
+  title: Rigid joint test with a stiffer branch, i_b = i_c = 120 kN·m
+  kind: hand_calculation
+  source: 'G = 1; limit 30. K_m/i_b = 3289.5/120 = 27.4 < 30: semi-rigid.'
+  inputs:
+    joint_type: t_or_y
+    chord_diameter: 300 mm
+    chord_thickness: 10 mm
+    branch_diameter: 150 mm
+    branch_thickness: 8 mm
+    angle: 90 deg
+    branch_line_stiffness: 120 kN*m
+    chord_line_stiffness: 120 kN*m
+  expect:
+    warnings:
+    - semi_rigid
+    results:
+      in_plane_stiffness:
+        value: 3289.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_stiffness:
+        value: 131.545
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      line_stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      gamma:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      tau:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_limit:
+        value: 30
+        unit: '1'
+        rel_tol: 1.0e-09
+      stiffness_ratio:
+        value: 27.4125
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6407-B1
+  title: X joint with β = 0.4
+  kind: boundary
+  source: 'Inside the range of the bending expressions but below β = 0.5 of the axial one: no axial stiffness is
+    given.'
+  inputs:
+    joint_type: x
+    chord_diameter: 300 mm
+    chord_thickness: 10 mm
+    branch_diameter: 120 mm
+    branch_thickness: 8 mm
+    angle: 90 deg
+  expect:
+    warnings:
+    - axial_stiffness_out_of_range
+    results:
+      in_plane_stiffness:
+        value: 1711.42
+        unit: kN*m
+        rel_tol: 1.0e-05
+      out_of_plane_stiffness:
+        value: 1954.04
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beta:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      gamma:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      tau:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6407-B2
+  title: T joint with β = 1.0 and τ = 1.0
+  kind: boundary
+  source: The upper ends of the β and τ ranges.
+  inputs:
+    joint_type: t_or_y
+    chord_diameter: 300 mm
+    chord_thickness: 10 mm
+    branch_diameter: 300 mm
+    branch_thickness: 10 mm
+    angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      in_plane_stiffness:
+        value: 15802.9
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_stiffness:
+        value: 433.793
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      gamma:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      tau:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6407-B3
+  title: T joint with γ = 50
+  kind: boundary
+  source: 'Chord 300 x 3: the upper end of the γ range.'
+  inputs:
+    joint_type: t_or_y
+    chord_diameter: 300 mm
+    chord_thickness: 3 mm
+    branch_diameter: 150 mm
+    branch_thickness: 3 mm
+    angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      in_plane_stiffness:
+        value: 374.476
+        unit: kN*m
+        rel_tol: 1.0e-05
+      axial_stiffness:
+        value: 13.0009
+        unit: kN/mm
+        rel_tol: 1.0e-05
+      beta:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      tau:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gamma:
+        value: 50
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6407-R1
+  title: β below 0.2
+  kind: reject
+  inputs:
+    joint_type: t_or_y
+    chord_diameter: 300 mm
+    chord_thickness: 10 mm
+    branch_diameter: 50 mm
+    branch_thickness: 8 mm
+    angle: 90 deg
+  expect_error: out_of_scope
+- id: G-6407-R2
+  title: T joint with a lift angle
+  kind: reject
+  inputs:
+    joint_type: t_or_y
+    chord_diameter: 300 mm
+    chord_thickness: 10 mm
+    branch_diameter: 150 mm
+    branch_thickness: 8 mm
+    angle: 90 deg
+    lift_angle: 10 deg
+  expect_error: invalid_value
+- id: G-6407-R3
+  title: X joint with line stiffnesses
+  kind: reject
+  inputs:
+    joint_type: x
+    chord_diameter: 300 mm
+    chord_thickness: 10 mm
+    branch_diameter: 180 mm
+    branch_thickness: 8 mm
+    angle: 90 deg
+    branch_line_stiffness: 40 kN*m
+    chord_line_stiffness: 120 kN*m
+  expect_error: invalid_value
+- id: G-6407-R4
+  title: Branch at 20°
+  kind: reject
+  inputs:
+    joint_type: t_or_y
+    chord_diameter: 300 mm
+    chord_thickness: 10 mm
+    branch_diameter: 150 mm
+    branch_thickness: 8 mm
+    angle: 20 deg
+  expect_error: out_of_scope

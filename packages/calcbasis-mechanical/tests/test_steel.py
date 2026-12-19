@@ -2453,3 +2453,50 @@ def test_gb_bearings_and_column_bases():
         limb_tube_diameter="300 mm",
     )
     assert s["pullout_depth"] * 1.43 * math.pi * 400.0 == pytest.approx(900e3)
+
+
+def test_gb_gusset_stability_and_tube_joint_stiffness():
+    from calcbasis_mechanical.steel.g6206_gb_gusset_plate_stability import zone_factor
+    from calcbasis_mechanical.steel.g6407_gb_tube_joint_stiffness import ty_in_plane, x_in_plane, x_out_of_plane
+
+    # 2.77 is 0.8·√12: the zone is a strip of effective length 0.8·m and radius of gyration t/√12
+    lam, phi = zone_factor(150.0, 10.0, 235.0, 206000.0)
+    assert lam == pytest.approx(0.8 * 150.0 / (10.0 / math.sqrt(12.0)), rel=1e-3)
+    assert 0.0 < phi < 1.0
+    # zone capacities are linear in N: the capacity is N divided by the largest zone utilisation
+    zones = dict(
+        diagonal_angle="45 deg",
+        fold_length_1="120 mm",
+        projection_1="90 mm",
+        strip_length_1="150 mm",
+        fold_length_2="160 mm",
+        projection_2="160 mm",
+        fold_length_3="140 mm",
+        projection_3="100 mm",
+        strip_length_3="130 mm",
+    )
+    base = dict(
+        gusset_type="with_vertical",
+        thickness="10 mm",
+        design_strength="215 MPa",
+        yield_strength="235 MPa",
+        clear_distance="180 mm",
+    )
+    a = _run("G-6206", force="400 kN", **base, **zones)
+    b = _run("G-6206", force=f"{a['capacity']} kN", **base, **zones)
+    assert b["utilisation"] == pytest.approx(1.0)
+    assert max(b[f"zone_utilisation_{i}"] for i in (1, 2, 3)) == pytest.approx(1.0)
+    # the limits of G-6204 are the ones G-6206 reports
+    g = _run(
+        "G-6204", gusset_type="without_vertical", clear_distance="100 mm", thickness="8 mm", yield_strength="355 MPa"
+    )
+    assert g["simple_limit"] == pytest.approx(10.0 * math.sqrt(235.0 / 355.0))
+    assert g["upper_limit"] == pytest.approx(17.5 * math.sqrt(235.0 / 355.0))
+    # bending stiffness scales with E·D³ at fixed β, γ, τ
+    k1 = ty_in_plane(206000.0, 300.0, math.pi / 2, 0.5, 15.0, 0.8)
+    assert ty_in_plane(206000.0, 600.0, math.pi / 2, 0.5, 15.0, 0.8) == pytest.approx(8.0 * k1)
+    # at 90° the angle terms of the X joint expressions drop out
+    assert x_in_plane(1.0, 1.0, math.pi / 2, 0.6, 15.0) == pytest.approx(
+        0.303 * 0.6**2.35 * 15.0 ** (0.3 * 0.6**13.62 - 1.75)
+    )
+    assert x_out_of_plane(1.0, 1.0, math.pi / 2, 0.0, 0.6, 15.0) == pytest.approx(2.083 * 15.0**-2.44 * 0.6**2.27)
