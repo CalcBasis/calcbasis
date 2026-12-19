@@ -2038,3 +2038,77 @@ def test_steel_batch_35_gb_effective_lengths_and_single_angles():
             "crossed_tension_spliced", ratio
         )
         assert crossed_length_factor("crossed_tension_spliced", ratio) >= 0.5
+
+
+def test_steel_batch_36_gb_biaxial_beam_columns_and_fillers():
+    from calcbasis_mechanical.steel.g2408_gb_filler_plate_spacing import LIMITS, filler_count
+    from calcbasis_mechanical.steel.g4205_gb_biaxial_beam_column import euler_parameter
+    from calcbasis_mechanical.steel.g4206_gb_tube_beam_column import direction_factor, moment_ratio
+
+    # fillers: the count always keeps the gap within the limit, and one fewer would not (above the minimum of 2)
+    for force in LIMITS:
+        for length in (500.0, 984.0, 985.0, 2952.0, 5000.0, 12345.0):
+            n = filler_count(force, length, 24.6)
+            assert length / (n + 1) <= LIMITS[force] * 24.6 + 1e-9
+            if n > (2 if force == "compression" else 0):
+                assert length / n > LIMITS[force] * 24.6
+    assert filler_count("compression", 100.0, 24.6) == 2
+    # N'_E is the Euler load over 1.1
+    assert euler_parameter(206000.0, 10000.0, 100.0) == pytest.approx(math.pi**2 * 206000.0 * 10000.0 / 1e4 / 1.1)
+    # tube factors: ratio is the smaller end moment over the larger, whichever end is given first
+    assert moment_ratio(60.0, 30.0) == moment_ratio(30.0, 60.0) == 0.5
+    assert moment_ratio(-60.0, 30.0) == -0.5
+    assert moment_ratio(0.0, 0.0) == 1.0
+    assert direction_factor(0.25, 1.0) == pytest.approx(1.0)
+    assert direction_factor(0.25, -1.0) == pytest.approx(1.0 - 0.35)
+    assert direction_factor(0.0, -1.0) == pytest.approx(1.0)
+    # (8.2.5) with a moment about x only is the pair of checks of clause 8.2.1 (G-4202 in plane, G-4203 out of plane)
+    common = dict(
+        axial_force="800 kN",
+        moment_x="150 kN*m",
+        design_strength="215 MPa",
+    )
+    r = _run(
+        "G-4205",
+        moment_y="0 kN*m",
+        area="12000 mm**2",
+        section_modulus_x="1.8e6 mm**3",
+        section_modulus_y="4.5e5 mm**3",
+        slenderness_x=50,
+        slenderness_y=80,
+        stability_factor_x=0.856,
+        stability_factor_y=0.688,
+        beam_stability_factor_x=0.9,
+        beta_mx=1.0,
+        beta_my=1.0,
+        beta_tx=0.8,
+        beta_ty=1.0,
+        gamma_x=1.05,
+        gamma_y=1.2,
+        section="open",
+        **common,
+    )
+    out_of_plane = _run(
+        "G-4203",
+        area="12000 mm**2",
+        section_modulus_1x="1.8e6 mm**3",
+        stability_factor_y=0.688,
+        beam_stability_factor=0.9,
+        beta_tx=0.8,
+        section="open",
+        **common,
+    )
+    assert r["utilization_y"] == pytest.approx(out_of_plane["utilization"])
+    # the tube check with the y moments left out equals the same check with the x and y moments swapped
+    tube = dict(
+        axial_force="600 kN",
+        area="9896 mm**2",
+        section_modulus="7.52e5 mm**3",
+        design_strength="215 MPa",
+        slenderness=70,
+        stability_factor=0.751,
+        section_grade="s3_or_better",
+    )
+    a = _run("G-4206", moment_x_a="60 kN*m", moment_x_b="30 kN*m", **tube)
+    b = _run("G-4206", moment_x_a="0 kN*m", moment_x_b="0 kN*m", moment_y_a="60 kN*m", moment_y_b="30 kN*m", **tube)
+    assert a["utilization"] == pytest.approx(b["utilization"])

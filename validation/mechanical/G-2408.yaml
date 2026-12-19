@@ -1,0 +1,225 @@
+calculation: mechanical/G-2408
+cases:
+- id: G-2408-V1
+  title: Double-angle strut, i = 24.6 mm, 3000 mm between lateral supports
+  kind: hand_calculation
+  source: a_max = 40 x 24.6 = 984 mm. 3000/984 = 3.05, so 4 gaps and 3 fillers at 750 mm.
+  inputs:
+    member_force: compression
+    component_radius: 24.6 mm
+    length: 3000 mm
+  expect:
+    no_warnings: true
+    results:
+      maximum_spacing:
+        value: 984
+        unit: mm
+        rel_tol: 1.0e-09
+      minimum_fillers:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-12
+      spacing_with_minimum:
+        value: 750
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-2408-V2
+  title: Double-angle tie, 6000 mm long
+  kind: hand_calculation
+  source: 'a_max = 80 x 24.6 = 1968 mm. 6000/1968 = 3.05: 3 fillers at 1500 mm.'
+  inputs:
+    member_force: tension
+    component_radius: 24.6 mm
+    length: 6000 mm
+  expect:
+    no_warnings: true
+    results:
+      maximum_spacing:
+        value: 1968
+        unit: mm
+        rel_tol: 1.0e-09
+      minimum_fillers:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-12
+      spacing_with_minimum:
+        value: 1500
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-2408-V3
+  title: Short strut, 1500 mm
+  kind: hand_calculation
+  source: 'Spacing alone would need 1 filler (1500/984 = 1.52), but a compression member needs at least 2: spacing
+    500 mm.'
+  inputs:
+    member_force: compression
+    component_radius: 24.6 mm
+    length: 1500 mm
+  expect:
+    no_warnings: true
+    results:
+      maximum_spacing:
+        value: 984.0
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_fillers:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-12
+      spacing_with_minimum:
+        value: 500
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-2408-V4
+  title: Strut with fillers at 800 mm
+  kind: hand_calculation
+  source: 800/984 = 0.813.
+  inputs:
+    member_force: compression
+    component_radius: 24.6 mm
+    length: 3000 mm
+    filler_spacing: 800 mm
+  expect:
+    no_warnings: true
+    results:
+      maximum_spacing:
+        value: 984.0
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_fillers:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      spacing_with_minimum:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_utilization:
+        value: 0.813
+        unit: '1'
+        rel_tol: 0.0001
+- id: G-2408-B1
+  title: Length exactly three times the limit
+  kind: boundary
+  source: '2952/984 = 3 gaps: 2 fillers at exactly 984 mm.'
+  inputs:
+    member_force: compression
+    component_radius: 24.6 mm
+    length: 2952 mm
+  expect:
+    no_warnings: true
+    results:
+      maximum_spacing:
+        value: 984.0
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_fillers:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-12
+      spacing_with_minimum:
+        value: 984
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-2408-B2
+  title: Components joined by ordinary bolts
+  kind: boundary
+  source: The spacing limit is unchanged, but the result says the member is to be designed as a lattice member.
+  inputs:
+    member_force: compression
+    component_radius: 24.6 mm
+    length: 3000 mm
+    connection: ordinary_bolts
+  expect:
+    warnings:
+    - lattice_member
+    results:
+      minimum_fillers:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      spacing_with_minimum:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-05
+      maximum_spacing:
+        value: 984
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-2408-B3
+  title: Short tie, 1000 mm
+  kind: boundary
+  source: '1000 mm is within 80·i = 1968 mm: no filler is required.'
+  inputs:
+    member_force: tension
+    component_radius: 24.6 mm
+    length: 1000 mm
+  expect:
+    no_warnings: true
+    results:
+      maximum_spacing:
+        value: 1968.0
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_fillers:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+      spacing_with_minimum:
+        value: 1000
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-2408-B4
+  title: Fillers too far apart
+  kind: boundary
+  source: '1100/984 = 1.118: over the limit.'
+  inputs:
+    member_force: compression
+    component_radius: 24.6 mm
+    length: 3000 mm
+    filler_spacing: 1100 mm
+  expect:
+    warnings:
+    - spacing_exceeded
+    results:
+      maximum_spacing:
+        value: 984.0
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_fillers:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      spacing_with_minimum:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-05
+      spacing_utilization:
+        value: 1.118
+        unit: '1'
+        rel_tol: 0.0002
+- id: G-2408-R1
+  title: Zero radius of gyration
+  kind: reject
+  inputs:
+    member_force: compression
+    component_radius: 0 mm
+    length: 3000 mm
+  expect_error: out_of_scope
+- id: G-2408-R2
+  title: Zero length
+  kind: reject
+  inputs:
+    member_force: compression
+    component_radius: 24.6 mm
+    length: 0 mm
+  expect_error: out_of_scope
+- id: G-2408-R3
+  title: Negative filler spacing
+  kind: reject
+  inputs:
+    member_force: compression
+    component_radius: 24.6 mm
+    length: 3000 mm
+    filler_spacing: -100 mm
+  expect_error: out_of_scope
