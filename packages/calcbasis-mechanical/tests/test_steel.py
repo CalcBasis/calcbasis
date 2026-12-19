@@ -1801,3 +1801,38 @@ def test_steel_batch_29_en_stiffener_requirements():
     far = _run("G-5302", web_depth="1800 mm", web_thickness="12 mm", stiffener_distance="500 mm")
     assert near["required_area"] == pytest.approx(2.0 * far["required_area"])
     assert near["required_area"] * 250.0 == pytest.approx(near["required_section_modulus"])
+
+
+def test_steel_batch_30_en_shear_lag_welds_corrugated_web():
+    from calcbasis_mechanical.steel.g5008_en_shear_lag_effective_width import shear_lag_factor
+    from calcbasis_mechanical.steel.g5410_en_corrugated_web_girder import corrugation
+
+    # Table 3.1: the two ranges of κ meet at 0.70 to within half a percent, and β never rises with κ
+    for location, large in (("sagging", 5.9), ("hogging", 8.6)):
+        assert shear_lag_factor(0.70, location) == pytest.approx(1.0 / (large * 0.70), rel=7e-3)
+        values = [shear_lag_factor(0.02 + 0.01 * i, location) for i in range(200)]
+        assert all(b <= a + 1e-12 for a, b in zip(values, values[1:], strict=False))
+    assert shear_lag_factor(0.5, "end_support") == pytest.approx(0.6 * shear_lag_factor(0.5, "sagging"))
+    assert shear_lag_factor(0.03, "end_support") == shear_lag_factor(0.03, "sagging")
+    # I_z of a corrugation by numerical integration along the folded centre line
+    flat, projection, depth, t = 180.0, 110.0, 95.0, 4.0
+    g = corrugation(flat, projection, depth, t)
+    n = 20000
+    inclined = sum((-depth / 2.0 + depth * (i + 0.5) / n) ** 2 for i in range(n)) * t * g["inclined"] / n
+    assert g["inertia"] == pytest.approx(t * flat * (depth / 2.0) ** 2 + inclined, rel=1e-8)
+    # a web stocky in both modes reaches the plastic shear resistance h_w·t_w·f_yw/√3
+    stocky = _run(
+        "G-5410",
+        web_depth="800 mm",
+        web_thickness="10 mm",
+        web_yield_strength="235 MPa",
+        flat_length="120 mm",
+        inclined_projection="90 mm",
+        corrugation_depth="80 mm",
+    )
+    assert stocky["shear_resistance"] == pytest.approx(235.0 / math.sqrt(3.0) * 800.0 * 10.0 * 1e-3)
+    # weld flow: the two branches are equal when V_Ed = V_lim and χ_w = η
+    web = dict(web_depth="1000 mm", web_thickness="10 mm", web_yield_strength="355 MPa", web_factor=1.2)
+    low = _run("G-5308", design_shear="100 kN", **web)
+    assert low["limit_shear"] * 1e3 / 1000.0 == pytest.approx(low["full_shear_flow"])
+    assert low["shear_flow"] == pytest.approx(100.0)

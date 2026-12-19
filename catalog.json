@@ -169,7 +169,7 @@
     }
   },
   "counts": {
-    "available": 675,
+    "available": 678,
     "hosted": 78,
     "planned": 0
   },
@@ -47198,6 +47198,241 @@
       "featured_case": "G-5005-V1"
     },
     {
+      "id": "mechanical/G-5008",
+      "name": "EN 1993-1-5 effective width of a wide flange for shear lag",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective width of a wide flange allowing for shear lag, EN 1993-1-5 section 3: b_eff = β·b_0 with β from Table 3.1 for sagging and hogging regions, end supports and cantilevers, as a function of κ = α_0·b_0/L_e. Longitudinal stiffeners enter through α_0. Also returns the factor β^κ for the ultimate limit state with limited plastic strains and the ratio of the stress at the flange edge to the stress at the web.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flange_width",
+          "description": "Width b_0: the flange outstand, or half the width of an internal flange between webs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{0}"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length L_e: the distance between points of zero bending moment. For continuous beams with similar spans Figure 3.1 gives 0.85·L_1 for an end span, 0.70·L_2 for an inner span, 0.25·(L_1 + L_2) over an inner support and 2·L_3 for a cantilever.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_e"
+        },
+        {
+          "name": "location",
+          "description": "Where the width is needed: sagging (span region, β_1), hogging (over an inner support, β_2), end_support (β_0) or cantilever (β_2 at the support and at the end).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "sagging",
+            "hogging",
+            "end_support",
+            "cantilever"
+          ]
+        },
+        {
+          "name": "stiffener_area",
+          "description": "Total area of the longitudinal stiffeners within the width b_0. Leave out for an unstiffened flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_sl",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{sl}}"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the flange plate; needed with stiffener_area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_width_factor",
+          "description": "Factor β for elastic shear lag.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective width for serviceability and fatigue checks.",
+          "unit": "mm",
+          "symbol": "b_eff",
+          "symbol_latex": "b_{\\mathrm{eff}}"
+        },
+        {
+          "name": "ultimate_factor",
+          "description": "Factor for the ultimate limit state with limited plastic strains, β^κ but not below β.",
+          "unit": "1",
+          "symbol": "β^κ",
+          "symbol_latex": "\\mathrm{\\beta^κ}"
+        },
+        {
+          "name": "ultimate_effective_width",
+          "description": "Width b_0 multiplied by the ultimate limit state factor.",
+          "unit": "mm",
+          "symbol": "b_eff,ult",
+          "symbol_latex": "b_{\\mathrm{eff},\\mathrm{ult}}"
+        },
+        {
+          "name": "edge_stress_ratio",
+          "description": "Stress at the far edge of the width b_0 divided by the stress at the web, Figure 3.3.",
+          "unit": "1",
+          "symbol": "σ_2/σ_1",
+          "symbol_latex": "\\sigma_{\\mathrm{2/\\sigma_1}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "kappa",
+          "description": "Parameter κ = α_0·b_0/L_e.",
+          "unit": "1",
+          "symbol": "κ",
+          "symbol_latex": "κ"
+        },
+        {
+          "name": "alpha_0",
+          "description": "Factor for longitudinal stiffeners.",
+          "unit": "1",
+          "symbol": "α_0",
+          "symbol_latex": "\\alpha_{0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "b_eff = β·b_0",
+          "latex": "b_{eff} = \\beta\\, b_0"
+        },
+        {
+          "text": "κ = α_0·b_0/L_e with α_0 = √(1 + A_sl/(b_0·t))",
+          "latex": "\\kappa = \\frac{\\alpha_0 b_0}{L_e}, \\quad \\alpha_0 = \\sqrt{1 + \\frac{A_{sl}}{b_0 t}}"
+        },
+        {
+          "text": "κ ≤ 0.02: β = 1.0",
+          "latex": "\\kappa \\le 0.02: \\quad \\beta = 1.0"
+        },
+        {
+          "text": "0.02 < κ ≤ 0.70: β_1 = 1/(1 + 6.4·κ²), β_2 = 1/(1 + 6.0·(κ − 1/(2500·κ)) + 1.6·κ²)",
+          "latex": "\\beta_1 = \\frac{1}{1 + 6.4 \\kappa^2}, \\quad \\beta_2 = \\frac{1}{1 + 6.0 \\left(\\kappa - \\frac{1}{2500 \\kappa}\\right) + 1.6 \\kappa^2}"
+        },
+        {
+          "text": "κ > 0.70: β_1 = 1/(5.9·κ), β_2 = 1/(8.6·κ)",
+          "latex": "\\kappa > 0.70: \\quad \\beta_1 = \\frac{1}{5.9 \\kappa}, \\quad \\beta_2 = \\frac{1}{8.6 \\kappa}"
+        },
+        {
+          "text": "end support: β_0 = (0.55 + 0.025/κ)·β_1 ≤ β_1",
+          "latex": "\\beta_0 = \\left(0.55 + \\frac{0.025}{\\kappa}\\right) \\beta_1 \\le \\beta_1"
+        },
+        {
+          "text": "ultimate limit state: A_eff = A_c,eff·β^κ ≥ A_c,eff·β",
+          "latex": "A_{eff} = A_{c,eff}\\, \\beta^{\\kappa} \\ge A_{c,eff}\\, \\beta"
+        },
+        {
+          "text": "σ_2/σ_1 = 1.25·(β − 0.20) for β > 0.20, otherwise 0",
+          "latex": "\\frac{\\sigma_2}{\\sigma_1} = 1.25\\, (\\beta - 0.20) \\ge 0"
+        }
+      ],
+      "assumptions": [
+        "β_1 applies to sagging regions, β_2 to hogging regions and cantilevers, β_0 to end supports, as in Table 3.1.",
+        "The ultimate limit state factor follows NOTE 3 of clause 3.3 (elastic-plastic shear lag), which is the method the standard recommends unless the National Annex or the application part says otherwise. For a compression flange it multiplies the area that is effective for plate buckling."
+      ],
+      "limitations": [
+        "The effective lengths of Figure 3.1 hold when adjacent spans differ by no more than 50 % and a cantilever is no longer than half the adjacent span; otherwise take L_e as the distance between points of zero moment.",
+        "The combined method of clause 3.3 NOTE 2, with α_0 based on the area effective for plate buckling, is not included.",
+        "Stresses under patch loads in the plane of the web (clause 3.2.3) are not covered.",
+        "The variation of the effective width along the span (Figure 3.1) is not worked out; the result is the value at the location chosen."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-5, Eurocode 3: Design of steel structures — Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.1, 3.2.1 with Table 3.1, 3.2.2 with Figure 3.3, 3.3 NOTE 3 (2006 edition with corrigendum AC:2009)",
+          "note": "Effective width b_eff = β·b_0 with β from Table 3.1 as a function of κ = α_0·b_0/L_e; edge stress ratio of Figure 3.3; ultimate limit state factor β^κ of expression (3.5). Method cited; text not reproduced. Checked against the text of EN 1993-1-5:2006 (BS EN copy with the corrigendum) on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-5004",
+        "mechanical/G-5005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5008.yaml"
+      },
+      "name_zh": "欧标剪力滞有效宽度（β 系数，弹性与极限状态）",
+      "keywords": [
+        "shear lag effective width",
+        "effective width wide flange",
+        "EN 1993-1-5 table 3.1",
+        "shear lag factor beta",
+        "box girder flange shear lag",
+        "effective s width",
+        "剪力滞有效宽度",
+        "剪力滞系数",
+        "宽翼缘有效宽度",
+        "欧标剪力滞"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5008-en-shear-lag-width",
+      "guidance": "Use this for wide flanges, such as box girder flanges or the deck plate of a bridge, where the parts far from the web carry less stress than simple beam theory gives. Shear lag matters once the flange width b_0 exceeds one fiftieth of the length between points of zero moment. Use the elastic width for serviceability and fatigue, and the larger ultimate limit state width for resistance.",
+      "updated": "2026-12-19T00:20:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 321,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/321"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5008-V1"
+    },
+    {
       "id": "mechanical/G-5015",
       "name": "EN 1993-1-5 flange induced buckling limit for a web",
       "version": "1.0.0",
@@ -49016,7 +49251,7 @@
       "group": "steel-plates",
       "slug": "g-5302-en-rigid-end-post",
       "guidance": "Use this when you rely on a rigid end post in the shear buckling check (G-5101) and need to size it. A rigid end post is a pair of double-sided stiffeners at the girder end that works as a short vertical beam and anchors the tension field of the end panel. Move the stiffeners apart to reduce the area each one needs. If you only have one stiffener at the end, the end post is non-rigid.",
-      "updated": "2026-12-19T00:02:59+00:00",
+      "updated": "2026-12-19T00:14:59+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -49306,7 +49541,7 @@
       "group": "steel-plates",
       "slug": "g-5305-en-intermediate-transverse-stiffener",
       "guidance": "Use this for the stiffeners between the supports of a plate girder. To count as a rigid support in the shear buckling check, a stiffener needs a minimum second moment of area, which grows quickly as the stiffeners move closer together. Give the design shear and the web slenderness from G-5101 to get the axial force for the strut check of the stiffener.",
-      "updated": "2026-12-19T00:02:59+00:00",
+      "updated": "2026-12-19T00:14:59+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -49323,6 +49558,267 @@
         }
       ],
       "featured_case": "G-5305-V1"
+    },
+    {
+      "id": "mechanical/G-5308",
+      "name": "EN 1993-1-5 shear flow for web-to-flange welds",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design shear flow for the welds between web and flange of a plate girder, EN 1993-1-5 clause 9.3.5: the nominal flow V_Ed/h_w while the shear does not exceed χ_w·f_yw·h_w·t/(√3·γ_M1), and the full web flow η·f_yw·t/(√3·γ_M1) above that. Returns the flow per unit length in total and per weld.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_shear",
+          "description": "Design shear force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "web_depth",
+          "description": "Clear depth of the web between flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "web_yield_strength",
+          "description": "Yield strength of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{yw}}"
+        },
+        {
+          "name": "web_factor",
+          "description": "Factor χ_w for the contribution of the web to the shear buckling resistance, from G-5101.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "χ_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "symbol_latex": "χ_{w}"
+        },
+        {
+          "name": "eta",
+          "description": "Factor η for strain hardening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.2,
+            "reason": "the value recommended by EN 1993-1-5 for grades up to S460; 1.0 is recommended for higher grades and the National Annex may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "η"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor γ_M1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value recommended by EN 1993-1-1 for buildings; the National Annex and the application part (for bridges, EN 1993-2) may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M1}}"
+        },
+        {
+          "name": "weld_count",
+          "description": "Number of welds that share the flow at one flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 2,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "a fillet weld on each side of the web",
+            "unit": "1"
+          },
+          "symbol_latex": "n_{w}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_flow",
+          "description": "Design shear flow between web and one flange.",
+          "unit": "N/mm",
+          "symbol": "v_Ed",
+          "symbol_latex": "v_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "shear_flow_per_weld",
+          "description": "Design shear flow divided by the number of welds.",
+          "unit": "N/mm",
+          "symbol": "v_Ed/n_w",
+          "symbol_latex": "v_{\\mathrm{Ed/n_w}}"
+        },
+        {
+          "name": "limit_shear",
+          "description": "Shear up to which the nominal flow may be used.",
+          "unit": "kN",
+          "symbol": "V_lim",
+          "symbol_latex": "V_{\\mathrm{lim}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "nominal_shear_flow",
+          "description": "Nominal shear flow V_Ed/h_w.",
+          "unit": "N/mm",
+          "symbol": "V_Ed/h_w",
+          "symbol_latex": "V_{\\mathrm{Ed/h_w}}"
+        },
+        {
+          "name": "full_shear_flow",
+          "description": "Full shear flow of the web.",
+          "unit": "N/mm",
+          "symbol": "v_full",
+          "symbol_latex": "v_{\\mathrm{full}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_lim = χ_w·f_yw·h_w·t/(√3·γ_M1)",
+          "latex": "V_{lim} = \\frac{\\chi_w f_{yw} h_w t}{\\sqrt{3}\\, \\gamma_{M1}}"
+        },
+        {
+          "text": "V_Ed ≤ V_lim: v_Ed = V_Ed/h_w",
+          "latex": "V_{Ed} \\le V_{lim}: \\quad v_{Ed} = \\frac{V_{Ed}}{h_w}"
+        },
+        {
+          "text": "V_Ed > V_lim: v_Ed = η·f_yw·t/(√3·γ_M1)",
+          "latex": "V_{Ed} > V_{lim}: \\quad v_{Ed} = \\frac{\\eta f_{yw} t}{\\sqrt{3}\\, \\gamma_{M1}}"
+        }
+      ],
+      "assumptions": [
+        "The flow is the longitudinal shear per unit length of girder between the web and one flange."
+      ],
+      "limitations": [
+        "Only the design force is given here; check the weld itself with the weld calculations for EN 1993-1-8.",
+        "Forces across the weld, for example from a load on the flange without a stiffener, and welds of stiffeners are not included (clause 9.3.5(2))."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-5, Eurocode 3: Design of steel structures — Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "9.3.5(1) (2006 edition with corrigendum AC:2009)",
+          "note": "Web-to-flange welds may be designed for the nominal shear flow V_Ed/h_w while V_Ed does not exceed χ_w·f_yw·h_w·t/(√3·γ_M1); for larger shear they are designed for η·f_yw·t/(√3·γ_M1). Method cited; text not reproduced. Checked against the text of EN 1993-1-5:2006 (BS EN copy with the corrigendum) on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-5101",
+        "mechanical/G-3409"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5308.yaml"
+      },
+      "name_zh": "欧标腹板与翼缘连接焊缝的剪力流",
+      "keywords": [
+        "web to flange weld shear flow",
+        "plate girder weld design force",
+        "EN 1993-1-5 clause 9.3.5",
+        "longitudinal shear web flange weld",
+        "fillet weld plate girder",
+        "腹板翼缘连接焊缝",
+        "翼缘焊缝剪力流",
+        "板梁焊缝受力",
+        "欧标焊缝剪力流"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5308-en-web-flange-weld",
+      "guidance": "Use this to get the force for the fillet welds between the web and the flanges of a welded plate girder. While the shear stays below what the web contributes to the buckling resistance, the welds only need to carry the nominal flow. Above that the web works with a tension field and the welds have to develop the full shear strength of the web. Take the result to a weld calculation to size the throat.",
+      "updated": "2026-12-19T00:20:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 321,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/321"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5308-V1"
     },
     {
       "id": "mechanical/G-5309",
@@ -49543,7 +50039,7 @@
       "group": "steel-plates",
       "slug": "g-5309-en-stiffener-torsional-buckling",
       "guidance": "Use this for flat, tee, angle or bulb stiffeners on webs and compression plates. A slender open stiffener can twist about its welded edge before the plate it stiffens buckles. For a flat the check comes down to a width-to-thickness limit, about 10.5 for S355 and 13 for S235; the result gives it for your steel.",
-      "updated": "2026-12-19T00:02:59+00:00",
+      "updated": "2026-12-19T00:14:59+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -49838,6 +50334,528 @@
         }
       ],
       "featured_case": "G-5401-V1"
+    },
+    {
+      "id": "mechanical/G-5410",
+      "name": "EN 1993-1-5 girder with a trapezoidally corrugated web",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear resistance of a trapezoidally corrugated web to EN 1993-1-5 Annex D: V_bw,Rd = χ_c·f_yw·h_w·t_w/(γ_M1·√3), with χ_c the smaller of the factors for local buckling of a single fold and global buckling of the whole web. When the flanges are given, also the moment resistance, which comes from the flanges alone because a corrugated web carries no longitudinal stress.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_depth",
+          "description": "Depth of the web between flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "web_yield_strength",
+          "description": "Yield strength of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{yw}}"
+        },
+        {
+          "name": "flat_length",
+          "description": "Length of a flat fold parallel to the girder axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{1}"
+        },
+        {
+          "name": "inclined_projection",
+          "description": "Length of an inclined fold measured along the girder axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_4",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{4}"
+        },
+        {
+          "name": "corrugation_depth",
+          "description": "Depth of the corrugation, between the centre lines of the two rows of flat folds.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{3}"
+        },
+        {
+          "name": "design_shear",
+          "description": "Design shear force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "compression_flange_width",
+          "description": "Width of the compression flange; use the effective width when it is reduced for plate buckling (clause D.2.1(2)).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{1}"
+        },
+        {
+          "name": "compression_flange_thickness",
+          "description": "Thickness of the compression flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "tension_flange_width",
+          "description": "Width of the tension flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{2}"
+        },
+        {
+          "name": "tension_flange_thickness",
+          "description": "Thickness of the tension flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "flange_yield_strength",
+          "description": "Yield strength of the flanges.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_yf",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{yf}}"
+        },
+        {
+          "name": "transverse_stress",
+          "description": "Stress in the flange from the transverse bending moment that the shear flow of the corrugated web causes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_x(M_z)",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no reduction for transverse bending of the flange; enter the stress to allow for it",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{\\mathrm{x(M_z)}}"
+        },
+        {
+          "name": "buckling_factor",
+          "description": "Reduction factor χ for out-of-plane buckling of the compression flange, EN 1993-1-1 clause 6.3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "χ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "a compression flange held against lateral buckling",
+            "unit": "1"
+          },
+          "symbol_latex": "χ"
+        },
+        {
+          "name": "design_moment",
+          "description": "Design bending moment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "the value of EN 1993-1-1 clause 3.2.6 for structural steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "the value of EN 1993-1-1 clause 3.2.6 for structural steel",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "gamma_m0",
+          "description": "Partial factor γ_M0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value recommended by EN 1993-1-1 for buildings; the National Annex may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M0}}"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor γ_M1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value recommended by EN 1993-1-1 for buildings; the National Annex and the application part (for bridges, EN 1993-2) may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M1}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_resistance",
+          "description": "Design shear resistance of the corrugated web.",
+          "unit": "kN",
+          "symbol": "V_bw,Rd",
+          "symbol_latex": "V_{\\mathrm{bw},\\mathrm{Rd}}"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "Governing reduction factor, the smaller of the two.",
+          "unit": "1",
+          "symbol": "χ_c",
+          "symbol_latex": "χ_{c}"
+        },
+        {
+          "name": "local_factor",
+          "description": "Reduction factor for local buckling of a fold.",
+          "unit": "1",
+          "symbol": "χ_c,l",
+          "symbol_latex": "χ_{c,l}"
+        },
+        {
+          "name": "global_factor",
+          "description": "Reduction factor for global buckling of the web.",
+          "unit": "1",
+          "symbol": "χ_c,g",
+          "symbol_latex": "χ_{c,g}"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "Design shear divided by the resistance, when given.",
+          "unit": "1",
+          "symbol": "V_Ed/V_bw,Rd",
+          "symbol_latex": "V_{\\mathrm{Ed/V_bw},\\mathrm{Rd}}"
+        },
+        {
+          "name": "moment_resistance",
+          "description": "Design moment resistance, when the flanges are given.",
+          "unit": "kN*m",
+          "symbol": "M_y,Rd",
+          "symbol_latex": "M_{y,\\mathrm{Rd}}"
+        },
+        {
+          "name": "moment_utilization",
+          "description": "Design moment divided by the resistance, when given.",
+          "unit": "1",
+          "symbol": "M_Ed/M_y,Rd",
+          "symbol_latex": "M_{\\mathrm{Ed/M_y},\\mathrm{Rd}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "local_slenderness",
+          "description": "Slenderness for local buckling.",
+          "unit": "1",
+          "symbol": "λ_c,l",
+          "symbol_latex": "λ_{c,l}"
+        },
+        {
+          "name": "global_slenderness",
+          "description": "Slenderness for global buckling.",
+          "unit": "1",
+          "symbol": "λ_c,g",
+          "symbol_latex": "λ_{c,g}"
+        },
+        {
+          "name": "local_critical_stress",
+          "description": "Critical shear stress for local buckling.",
+          "unit": "MPa",
+          "symbol": "τ_cr,l",
+          "symbol_latex": "\\tau_{\\mathrm{cr},l}"
+        },
+        {
+          "name": "global_critical_stress",
+          "description": "Critical shear stress for global buckling.",
+          "unit": "MPa",
+          "symbol": "τ_cr,g",
+          "symbol_latex": "\\tau_{\\mathrm{cr},g}"
+        },
+        {
+          "name": "corrugation_inertia",
+          "description": "Second moment of area of one corrugation of length w about the web centre line.",
+          "unit": "mm**4",
+          "symbol": "I_z",
+          "symbol_latex": "I_{z}"
+        },
+        {
+          "name": "corrugation_angle",
+          "description": "Inclination of the inclined folds.",
+          "unit": "deg",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "transverse_factor",
+          "description": "Reduction of the flange yield strength for transverse bending.",
+          "unit": "1",
+          "symbol": "f_T",
+          "symbol_latex": "f_{T}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V_bw,Rd = χ_c·f_yw·h_w·t_w/(γ_M1·√3) with χ_c = min(χ_c,l; χ_c,g)",
+          "latex": "V_{bw,Rd} = \\chi_c \\frac{f_{yw}}{\\gamma_{M1} \\sqrt{3}} h_w t_w, \\quad \\chi_c = \\min(\\chi_{c,l};\\, \\chi_{c,g})"
+        },
+        {
+          "text": "χ_c,l = 1.15/(0.9 + λ_c,l) ≤ 1.0 with λ_c,l = √(f_yw/(τ_cr,l·√3))",
+          "latex": "\\chi_{c,l} = \\frac{1.15}{0.9 + \\bar{\\lambda}_{c,l}} \\le 1.0, \\quad \\bar{\\lambda}_{c,l} = \\sqrt{\\frac{f_{yw}}{\\tau_{cr,l} \\sqrt{3}}}"
+        },
+        {
+          "text": "τ_cr,l = 4.83·E·(t_w/a_max)², a_max = max(a_1; a_2)",
+          "latex": "\\tau_{cr,l} = 4.83\\, E \\left(\\frac{t_w}{a_{max}}\\right)^2"
+        },
+        {
+          "text": "χ_c,g = 1.5/(0.5 + λ_c,g²) ≤ 1.0 with λ_c,g = √(f_yw/(τ_cr,g·√3))",
+          "latex": "\\chi_{c,g} = \\frac{1.5}{0.5 + \\bar{\\lambda}_{c,g}^2} \\le 1.0, \\quad \\bar{\\lambda}_{c,g} = \\sqrt{\\frac{f_{yw}}{\\tau_{cr,g} \\sqrt{3}}}"
+        },
+        {
+          "text": "τ_cr,g = 32.4/(t_w·h_w²)·(D_x·D_z³)^(1/4)",
+          "latex": "\\tau_{cr,g} = \\frac{32.4}{t_w h_w^2} \\sqrt[4]{D_x D_z^3}"
+        },
+        {
+          "text": "D_x = E·t_w³/(12·(1 − ν²))·w/s, D_z = E·I_z/w",
+          "latex": "D_x = \\frac{E t_w^3}{12 (1 - \\nu^2)} \\frac{w}{s}, \\quad D_z = \\frac{E I_z}{w}"
+        },
+        {
+          "text": "a_2 = √(a_3² + a_4²), w = a_1 + a_4, s = a_1 + a_2, I_z = t_w·a_3²·(3·a_1 + a_2)/12",
+          "latex": "a_2 = \\sqrt{a_3^2 + a_4^2}, \\quad w = a_1 + a_4, \\quad s = a_1 + a_2, \\quad I_z = \\frac{t_w a_3^2 (3 a_1 + a_2)}{12}"
+        },
+        {
+          "text": "M_y,Rd = min(b_2·t_2·f_yf·f_T/γ_M0; b_1·t_1·f_yf·f_T/γ_M0; b_1·t_1·χ·f_yf/γ_M1)·(h_w + (t_1 + t_2)/2)",
+          "latex": "M_{y,Rd} = \\min\\left(\\frac{b_2 t_2 f_{yf} f_T}{\\gamma_{M0}};\\, \\frac{b_1 t_1 f_{yf} f_T}{\\gamma_{M0}};\\, \\frac{b_1 t_1 \\chi f_{yf}}{\\gamma_{M1}}\\right) \\left(h_w + \\frac{t_1 + t_2}{2}\\right)"
+        },
+        {
+          "text": "f_T = 1 − 0.4·√(σ_x(M_z)/(f_yf/γ_M0))",
+          "latex": "f_T = 1 - 0.4 \\sqrt{\\frac{\\sigma_x(M_z)}{f_{yf} / \\gamma_{M0}}}"
+        }
+      ],
+      "assumptions": [
+        "The corrugation is trapezoidal and symmetric about the web centre line, with equal flat folds on both sides. One half wave of length w = a_1 + a_4 holds one flat fold and one inclined fold.",
+        "I_z is taken for the folded web as a thin line: a flat fold at a_3/2 from the centre line and an inclined fold crossing it.",
+        "Expression (D.10) for global buckling assumes the web is hinged along the flanges.",
+        "The web takes no part in bending; the moment is carried by the flanges with a lever arm between their centroids."
+      ],
+      "limitations": [
+        "Sinusoidal corrugations are not covered.",
+        "The transverse flange stress σ_x(M_z) and the buckling factor χ of the compression flange are inputs; they are not worked out here.",
+        "The effective width of a slender compression flange (clause D.2.1(2), with k_σ from (D.2) and (D.3)) has to be found beforehand and entered as the flange width.",
+        "Annex D is informative; its use may be restricted by the National Annex.",
+        "End stiffeners are designed to section 9 and are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-5, Eurocode 3: Design of steel structures — Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex D (informative), D.2.1 and D.2.2 (2006 edition with corrigendum AC:2009)",
+          "note": "Shear resistance (D.4) with the reduction factors for local buckling (D.5) to (D.7) and global buckling (D.8) to (D.10); moment resistance (D.1) from the flanges alone. Method cited; text not reproduced. Checked against the text of EN 1993-1-5:2006 (BS EN copy with the corrigendum) on 2026-12-19. The second moment of area of one corrugation is worked out here from the fold geometry as a thin-walled line; that expression is a derivation, not taken from the standard."
+        }
+      ],
+      "related": [
+        "mechanical/G-5101",
+        "mechanical/G-5005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5410.yaml"
+      },
+      "name_zh": "欧标梯形波纹腹板梁受剪与受弯承载力",
+      "keywords": [
+        "corrugated web girder",
+        "trapezoidal corrugated web shear",
+        "EN 1993-1-5 annex D",
+        "corrugated web local buckling",
+        "corrugated web global buckling",
+        "波纹腹板梁",
+        "波形腹板受剪承载力",
+        "梯形波纹腹板",
+        "波纹腹板屈曲"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5410-en-corrugated-web-girder",
+      "guidance": "Use this for I-girders with a trapezoidally folded web. The folds keep a thin web from buckling in shear without stiffeners. Two modes are checked: buckling of one flat fold between fold lines, and buckling of the whole web across several folds. Deeper corrugations raise the global resistance; shorter folds raise the local one. The web carries no bending, so the moment resistance comes from the flanges alone.",
+      "updated": "2026-12-19T00:20:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 321,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/321"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5410-V1"
     },
     {
       "id": "mechanical/G-6506",

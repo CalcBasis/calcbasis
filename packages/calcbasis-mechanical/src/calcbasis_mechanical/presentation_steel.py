@@ -2569,4 +2569,54 @@ STEEL = {
             r"\left(\frac{b}{t}\right)_{max} = \sqrt{\frac{E}{5.3 f_y} - \frac{1}{4}}",
         ],
     },
+    "mechanical/G-5008": {
+        "group": "steel-plates",
+        "slug": "g-5008-en-shear-lag-width",
+        "featured_case": "G-5008-V1",
+        "guidance": (
+            "Use this for wide flanges, such as box girder flanges or the deck plate of a bridge, where the parts far from the web carry less stress than simple beam theory gives. Shear lag matters once the flange width b_0 exceeds one fiftieth of the length between points of zero moment. Use the elastic width for serviceability and fatigue, and the larger ultimate limit state width for resistance."
+        ),
+        "formulas_latex": [
+            r"b_{eff} = \beta\, b_0",
+            r"\kappa = \frac{\alpha_0 b_0}{L_e}, \quad \alpha_0 = \sqrt{1 + \frac{A_{sl}}{b_0 t}}",
+            r"\kappa \le 0.02: \quad \beta = 1.0",
+            r"\beta_1 = \frac{1}{1 + 6.4 \kappa^2}, \quad \beta_2 = \frac{1}{1 + 6.0 \left(\kappa - \frac{1}{2500 \kappa}\right) + 1.6 \kappa^2}",
+            r"\kappa > 0.70: \quad \beta_1 = \frac{1}{5.9 \kappa}, \quad \beta_2 = \frac{1}{8.6 \kappa}",
+            r"\beta_0 = \left(0.55 + \frac{0.025}{\kappa}\right) \beta_1 \le \beta_1",
+            r"A_{eff} = A_{c,eff}\, \beta^{\kappa} \ge A_{c,eff}\, \beta",
+            r"\frac{\sigma_2}{\sigma_1} = 1.25\, (\beta - 0.20) \ge 0",
+        ],
+    },
+    "mechanical/G-5308": {
+        "group": "steel-plates",
+        "slug": "g-5308-en-web-flange-weld",
+        "featured_case": "G-5308-V1",
+        "guidance": (
+            "Use this to get the force for the fillet welds between the web and the flanges of a welded plate girder. While the shear stays below what the web contributes to the buckling resistance, the welds only need to carry the nominal flow. Above that the web works with a tension field and the welds have to develop the full shear strength of the web. Take the result to a weld calculation to size the throat."
+        ),
+        "formulas_latex": [
+            r"V_{lim} = \frac{\chi_w f_{yw} h_w t}{\sqrt{3}\, \gamma_{M1}}",
+            r"V_{Ed} \le V_{lim}: \quad v_{Ed} = \frac{V_{Ed}}{h_w}",
+            r"V_{Ed} > V_{lim}: \quad v_{Ed} = \frac{\eta f_{yw} t}{\sqrt{3}\, \gamma_{M1}}",
+        ],
+    },
+    "mechanical/G-5410": {
+        "group": "steel-plates",
+        "slug": "g-5410-en-corrugated-web-girder",
+        "featured_case": "G-5410-V1",
+        "guidance": (
+            "Use this for I-girders with a trapezoidally folded web. The folds keep a thin web from buckling in shear without stiffeners. Two modes are checked: buckling of one flat fold between fold lines, and buckling of the whole web across several folds. Deeper corrugations raise the global resistance; shorter folds raise the local one. The web carries no bending, so the moment resistance comes from the flanges alone."
+        ),
+        "formulas_latex": [
+            r"V_{bw,Rd} = \chi_c \frac{f_{yw}}{\gamma_{M1} \sqrt{3}} h_w t_w, \quad \chi_c = \min(\chi_{c,l};\, \chi_{c,g})",
+            r"\chi_{c,l} = \frac{1.15}{0.9 + \bar{\lambda}_{c,l}} \le 1.0, \quad \bar{\lambda}_{c,l} = \sqrt{\frac{f_{yw}}{\tau_{cr,l} \sqrt{3}}}",
+            r"\tau_{cr,l} = 4.83\, E \left(\frac{t_w}{a_{max}}\right)^2",
+            r"\chi_{c,g} = \frac{1.5}{0.5 + \bar{\lambda}_{c,g}^2} \le 1.0, \quad \bar{\lambda}_{c,g} = \sqrt{\frac{f_{yw}}{\tau_{cr,g} \sqrt{3}}}",
+            r"\tau_{cr,g} = \frac{32.4}{t_w h_w^2} \sqrt[4]{D_x D_z^3}",
+            r"D_x = \frac{E t_w^3}{12 (1 - \nu^2)} \frac{w}{s}, \quad D_z = \frac{E I_z}{w}",
+            r"a_2 = \sqrt{a_3^2 + a_4^2}, \quad w = a_1 + a_4, \quad s = a_1 + a_2, \quad I_z = \frac{t_w a_3^2 (3 a_1 + a_2)}{12}",
+            r"M_{y,Rd} = \min\left(\frac{b_2 t_2 f_{yf} f_T}{\gamma_{M0}};\, \frac{b_1 t_1 f_{yf} f_T}{\gamma_{M0}};\, \frac{b_1 t_1 \chi f_{yf}}{\gamma_{M1}}\right) \left(h_w + \frac{t_1 + t_2}{2}\right)",
+            r"f_T = 1 - 0.4 \sqrt{\frac{\sigma_x(M_z)}{f_{yf} / \gamma_{M0}}}",
+        ],
+    },
 }
