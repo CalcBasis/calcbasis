@@ -503,6 +503,8 @@ def test_published_slugs_never_change():
         "mechanical/G-4108": "g-4108-en-equivalent-moment-factor",
         "mechanical/G-4203": "g-4203-gb-out-of-plane",
         "mechanical/G-4204": "g-4204-gb-equivalent-moment-factors",
+        "mechanical/G-5105": "g-5105-gb-post-buckling-shear",
+        "mechanical/G-5106": "g-5106-gb-post-buckling-moment",
         "mechanical/G-5208": "g-5208-gb-local-compression-stress",
         "mechanical/G-5306": "g-5306-gb-transverse-stiffener-sizing",
         "mechanical/G-5307": "g-5307-gb-longitudinal-stiffener",

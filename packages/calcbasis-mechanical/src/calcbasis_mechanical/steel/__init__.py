@@ -135,6 +135,8 @@ from . import (  # noqa: F401
     g5101_en_web_shear_buckling_resistance,
     g5102_en_flange_shear_contribution,
     g5103_en_shear_bending_interaction,
+    g5105_gb_post_buckling_shear,
+    g5106_gb_post_buckling_moment_shear,
     g5206_en_transverse_force_resistance,
     g5207_en_transverse_force_interaction,
     g5208_gb_local_compression_stress,

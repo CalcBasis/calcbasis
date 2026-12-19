@@ -1864,3 +1864,37 @@ def test_steel_batch_31_gb_local_compression_and_stiffeners():
     stiff = _run("G-5208", flange_inertia="8.0e5 mm**4", **base)
     assert stiff["distribution_length"] == pytest.approx(3.25 * (8.0e5 / 8.0) ** (1.0 / 3.0))
     assert stiff["local_stress"] * stiff["distribution_length"] == pytest.approx(200e3 / 8.0)
+
+
+def test_steel_batch_32_gb_post_buckling_strength():
+    from calcbasis_mechanical.steel.g5105_gb_post_buckling_shear import (
+        critical_shear_stress,
+        shear_slenderness,
+        ultimate_shear_factor,
+    )
+    from calcbasis_mechanical.steel.g5106_gb_post_buckling_moment_shear import (
+        effective_depth_factor,
+        interaction_value,
+    )
+
+    # the three ranges of V_u, τ_cr and ρ join: continuous at the lower limit, a small step down at the upper
+    assert ultimate_shear_factor(0.8) == pytest.approx(ultimate_shear_factor(0.8 + 1e-9))
+    assert ultimate_shear_factor(1.2 + 1e-9) == pytest.approx(ultimate_shear_factor(1.2), rel=5e-3)
+    assert critical_shear_stress(1.2 + 1e-9, 100.0) == pytest.approx(critical_shear_stress(1.2, 100.0), rel=2e-3)
+    assert effective_depth_factor(1.25 + 1e-9) == pytest.approx(effective_depth_factor(1.25), rel=1e-3)
+    # post-buckling resistance never falls below the buckling load
+    for i in range(1, 60):
+        lam = 0.05 * i
+        assert ultimate_shear_factor(lam) >= critical_shear_stress(lam, 1.0) - 1e-12
+    # the two slenderness expressions agree at a = h_0, and h_0/a = 0 gives the long-panel limit
+    assert shear_slenderness(1000.0, 8.0, 1000.0, 1.0, 1.0) == pytest.approx(125.0 / (37.0 * math.sqrt(9.34)))
+    assert shear_slenderness(1000.0, 8.0, None, 1.0, 1.0) == pytest.approx(
+        shear_slenderness(1000.0, 8.0, 1e9, 1.0, 1.0), rel=1e-9
+    )
+    # interaction: on the boundary curve the value is exactly 1
+    m_f, m_eu, v_u = 2000.0, 3000.0, 900.0
+    for shear in (450.0, 600.0, 750.0, 900.0):
+        moment = m_f + (m_eu - m_f) * (1.0 - (shear / (0.5 * v_u) - 1.0) ** 2)
+        assert interaction_value(moment, shear, m_f, m_eu, v_u) == pytest.approx(1.0)
+    assert interaction_value(m_eu, 100.0, m_f, m_eu, v_u) == pytest.approx(1.0)
+    assert interaction_value(500.0, v_u, m_f, m_eu, v_u) == pytest.approx(1.0)

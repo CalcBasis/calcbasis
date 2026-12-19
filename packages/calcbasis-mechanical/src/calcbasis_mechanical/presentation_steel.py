@@ -2660,4 +2660,41 @@ STEEL = {
             r"\frac{h_c}{2.5} \le h_1 \le \frac{h_c}{2}",
         ],
     },
+    "mechanical/G-5105": {
+        "group": "steel-plates",
+        "slug": "g-5105-gb-post-buckling-shear",
+        "featured_case": "G-5105-V1",
+        "guidance": (
+            "Use this for welded I-beams under static load whose thin web is allowed to buckle in shear. After buckling the web still carries shear through a diagonal tension field, so the resistance is well above the buckling load. The price is extra force in the stiffeners: an axial force in the intermediate ones and a horizontal pull on the support stiffener. Not for crane girders."
+        ),
+        "formulas_latex": [
+            r"\lambda_{n,s} \le 0.8: \quad V_u = h_w t_w f_v",
+            r"0.8 < \lambda_{n,s} \le 1.2: \quad V_u = h_w t_w f_v \left[1 - 0.5 (\lambda_{n,s} - 0.8)\right]",
+            r"\lambda_{n,s} > 1.2: \quad V_u = \frac{h_w t_w f_v}{\lambda_{n,s}^{1.2}}",
+            r"\frac{a}{h_0} \le 1: \quad \lambda_{n,s} = \frac{h_0 / t_w}{37 \eta \sqrt{4 + 5.34 (h_0/a)^2}} \cdot \frac{1}{\varepsilon_k}",
+            r"\frac{a}{h_0} > 1: \quad \lambda_{n,s} = \frac{h_0 / t_w}{37 \eta \sqrt{5.34 + 4 (h_0/a)^2}} \cdot \frac{1}{\varepsilon_k}",
+            r"\tau_{cr} = f_v, \quad \left[1 - 0.59 (\lambda_{n,s} - 0.8)\right] f_v, \quad \frac{1.1 f_v}{\lambda_{n,s}^2}",
+            r"N_s = V_u - \tau_{cr} h_w t_w + F",
+            r"H = (V_u - \tau_{cr} h_w t_w) \sqrt{1 + (a/h_0)^2}",
+            r"A_c = \frac{3 h_0 H}{16 e f}",
+        ],
+    },
+    "mechanical/G-5106": {
+        "group": "steel-plates",
+        "slug": "g-5106-gb-post-buckling-moment",
+        "featured_case": "G-5106-V1",
+        "guidance": (
+            "Use this with G-5105 for welded I-beams whose web is slender in bending. Part of the compressed web is taken as ineffective, which lowers the section modulus slightly; for most girders the loss is a few percent. Where high moment and high shear occur at the same section, the interaction limits them: shear up to half of V_u does not reduce the moment resistance, and a moment the flanges can carry alone does not reduce the shear resistance."
+        ),
+        "formulas_latex": [
+            r"M_{eu} = \gamma_x \alpha_e W_x f",
+            r"\alpha_e = 1 - \frac{(1 - \rho) h_c^3 t_w}{2 I_x}",
+            r"\lambda_{n,b} \le 0.85: \quad \rho = 1.0",
+            r"0.85 < \lambda_{n,b} \le 1.25: \quad \rho = 1 - 0.82 (\lambda_{n,b} - 0.85)",
+            r"\lambda_{n,b} > 1.25: \quad \rho = \frac{1}{\lambda_{n,b}} \left(1 - \frac{0.2}{\lambda_{n,b}}\right)",
+            r"\lambda_{n,b} = \frac{2 h_c / t_w}{177} \cdot \frac{1}{\varepsilon_k} \quad \text{or} \quad \frac{2 h_c / t_w}{138} \cdot \frac{1}{\varepsilon_k}",
+            r"M_f = \left(A_{f1} \frac{h_{m1}^2}{h_{m2}} + A_{f2} h_{m2}\right) f",
+            r"\left(\frac{V}{0.5 V_u} - 1\right)^2 + \frac{M - M_f}{M_{eu} - M_f} \le 1.0",
+        ],
+    },
 }

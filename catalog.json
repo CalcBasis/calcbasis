@@ -169,7 +169,7 @@
     }
   },
   "counts": {
-    "available": 681,
+    "available": 683,
     "hosted": 78,
     "planned": 0
   },
@@ -48516,6 +48516,749 @@
       "featured_case": "G-5103-V1"
     },
     {
+      "id": "mechanical/G-5105",
+      "name": "Shear resistance of a beam web with post-buckling strength (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear resistance V_u of the web of a welded I-beam allowing for post-buckling strength, GB 50017 clause 6.4.1, from the normalized slenderness λ_n,s of clause 6.3.3. Also returns the elastic buckling stress τ_cr, the axial force for the strut check of an intermediate stiffener and the horizontal tension-field force on the support stiffener of clause 6.4.2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_depth",
+          "description": "Depth of the web of the welded I-beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{0}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the web steel, for ε_k.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "shear_design_strength",
+          "description": "Shear design strength f_v of the web steel, for example 125 MPa for Q235 and 175 MPa for Q355 up to 16 mm. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{v}"
+        },
+        {
+          "name": "beam_type",
+          "description": "simply_supported (η = 1.11) or frame_beam_end, the region of largest stress at the end of a frame beam (η = 1).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "simply_supported",
+            "frame_beam_end"
+          ]
+        },
+        {
+          "name": "stiffener_spacing",
+          "description": "Spacing of the transverse stiffeners. Leave out for a web with support stiffeners only; h_0/a is then taken as zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "design_shear",
+          "description": "Design shear force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "stiffener_load",
+          "description": "Concentrated compressive load on top of the intermediate stiffener.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "a stiffener without a concentrated load on it",
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "anchorage_length",
+          "description": "Length a for the horizontal force at the support: the stiffener spacing of the end panel, or for a web without intermediate stiffeners the distance from the support to the point of zero shear. Leave out to use stiffener_spacing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{H}"
+        },
+        {
+          "name": "end_plate_distance",
+          "description": "Distance e between the support stiffener and the end plate, for the end detail of Figure 6.4.2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f of the end plate steel; used with end_plate_distance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 215.0,
+            "reason": "the value for Q235 up to 16 mm; enter the value for the steel used",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ultimate_shear",
+          "description": "Shear resistance of the web with post-buckling strength.",
+          "unit": "kN",
+          "symbol": "V_u",
+          "symbol_latex": "V_{u}"
+        },
+        {
+          "name": "utilization",
+          "description": "Design shear divided by V_u, when given.",
+          "unit": "1",
+          "symbol": "V/V_u",
+          "symbol_latex": "\\mathrm{V/V}_{u}"
+        },
+        {
+          "name": "stiffener_force",
+          "description": "Axial force for the strut check of an intermediate stiffener.",
+          "unit": "kN",
+          "symbol": "N_s",
+          "symbol_latex": "N_s"
+        },
+        {
+          "name": "horizontal_force",
+          "description": "Horizontal component of the tension field on the support stiffener; zero for λ_n,s ≤ 0.8.",
+          "unit": "kN",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "end_plate_area",
+          "description": "Minimum area of the end plate of Figure 6.4.2.",
+          "unit": "mm**2",
+          "symbol": "A_c",
+          "symbol_latex": "A_{c}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "shear_slenderness",
+          "description": "Normalized slenderness of the web in shear.",
+          "unit": "1",
+          "symbol": "λ_n,s",
+          "symbol_latex": "λ_{n,s}"
+        },
+        {
+          "name": "critical_shear_stress",
+          "description": "Critical shear stress of the web panel.",
+          "unit": "MPa",
+          "symbol": "τ_cr",
+          "symbol_latex": "\\tau_{\\mathrm{cr}}"
+        },
+        {
+          "name": "buckling_shear",
+          "description": "Shear at which the web buckles.",
+          "unit": "kN",
+          "symbol": "τ_cr·h_w·t_w",
+          "symbol_latex": "\\tau_{\\mathrm{cr·h_w·t_w}}"
+        },
+        {
+          "name": "steel_grade_factor",
+          "description": "ε_k = √(235/f_y).",
+          "unit": "1",
+          "symbol": "ε_k",
+          "symbol_latex": "ε_{k}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ_n,s ≤ 0.8: V_u = h_w·t_w·f_v",
+          "latex": "\\lambda_{n,s} \\le 0.8: \\quad V_u = h_w t_w f_v"
+        },
+        {
+          "text": "0.8 < λ_n,s ≤ 1.2: V_u = h_w·t_w·f_v·(1 − 0.5·(λ_n,s − 0.8))",
+          "latex": "0.8 < \\lambda_{n,s} \\le 1.2: \\quad V_u = h_w t_w f_v \\left[1 - 0.5 (\\lambda_{n,s} - 0.8)\\right]"
+        },
+        {
+          "text": "λ_n,s > 1.2: V_u = h_w·t_w·f_v/λ_n,s^1.2",
+          "latex": "\\lambda_{n,s} > 1.2: \\quad V_u = \\frac{h_w t_w f_v}{\\lambda_{n,s}^{1.2}}"
+        },
+        {
+          "text": "a/h_0 ≤ 1: λ_n,s = (h_0/t_w)/(37·η·√(4 + 5.34·(h_0/a)²))/ε_k",
+          "latex": "\\frac{a}{h_0} \\le 1: \\quad \\lambda_{n,s} = \\frac{h_0 / t_w}{37 \\eta \\sqrt{4 + 5.34 (h_0/a)^2}} \\cdot \\frac{1}{\\varepsilon_k}"
+        },
+        {
+          "text": "a/h_0 > 1: λ_n,s = (h_0/t_w)/(37·η·√(5.34 + 4·(h_0/a)²))/ε_k",
+          "latex": "\\frac{a}{h_0} > 1: \\quad \\lambda_{n,s} = \\frac{h_0 / t_w}{37 \\eta \\sqrt{5.34 + 4 (h_0/a)^2}} \\cdot \\frac{1}{\\varepsilon_k}"
+        },
+        {
+          "text": "τ_cr = f_v (λ_n,s ≤ 0.8); (1 − 0.59·(λ_n,s − 0.8))·f_v (≤ 1.2); 1.1·f_v/λ_n,s² (> 1.2)",
+          "latex": "\\tau_{cr} = f_v, \\quad \\left[1 - 0.59 (\\lambda_{n,s} - 0.8)\\right] f_v, \\quad \\frac{1.1 f_v}{\\lambda_{n,s}^2}"
+        },
+        {
+          "text": "N_s = V_u − τ_cr·h_w·t_w + F",
+          "latex": "N_s = V_u - \\tau_{cr} h_w t_w + F"
+        },
+        {
+          "text": "H = (V_u − τ_cr·h_w·t_w)·√(1 + (a/h_0)²)",
+          "latex": "H = (V_u - \\tau_{cr} h_w t_w) \\sqrt{1 + (a/h_0)^2}"
+        },
+        {
+          "text": "A_c = 3·h_0·H/(16·e·f)",
+          "latex": "A_c = \\frac{3 h_0 H}{16 e f}"
+        }
+      ],
+      "assumptions": [
+        "Welded I-section, so the web depth h_w equals the effective depth h_0.",
+        "With no intermediate stiffeners h_0/a is taken as zero in the slenderness, as clause 6.4.1 says.",
+        "The horizontal force acts on the support stiffener only when λ_n,s of the end panel exceeds 0.8."
+      ],
+      "limitations": [
+        "The clause is for beams under static or indirect dynamic load; it is not used for crane girders.",
+        "The interaction of shear with bending is in G-5106.",
+        "The strut check of the stiffeners themselves, and the beam-column check of the support stiffener under H acting h_0/4 below the top of the web, are not carried out here.",
+        "For a > 2.5·h_0 and for webs without intermediate stiffeners the standard allows H = 0 when the panel passes the stability check of clause 6.3.3; that check is not made here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.4.1 expressions (6.4.1-8) to (6.4.1-10), 6.3.3 expressions (6.3.3-8) to (6.3.3-12), 6.4.2",
+          "note": "Shear resistance V_u of an I-section web allowing for post-buckling strength as a function of the normalized slenderness λ_n,s; elastic buckling stress τ_cr; axial force N_s = V_u − τ_cr·h_w·t_w + F in intermediate stiffeners and horizontal tension-field force H = (V_u − τ_cr·h_w·t_w)·√(1 + (a/h_0)²) at the support. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-5106",
+        "mechanical/G-5306",
+        "mechanical/G-3202",
+        "mechanical/G-5101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5105.yaml"
+      },
+      "name_zh": "国标考虑腹板屈曲后强度的受剪承载力 Vu 与加劲肋内力",
+      "keywords": [
+        "GB 50017 post-buckling shear",
+        "web post-buckling strength Vu",
+        "tension field GB 50017",
+        "normalized web slenderness shear",
+        "stiffener axial force tension field",
+        "腹板屈曲后强度",
+        "受剪承载力 Vu",
+        "拉力场水平分力",
+        "正则化宽厚比",
+        "考虑屈曲后强度的梁"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5105-gb-post-buckling-shear",
+      "guidance": "Use this for welded I-beams under static load whose thin web is allowed to buckle in shear. After buckling the web still carries shear through a diagonal tension field, so the resistance is well above the buckling load. The price is extra force in the stiffeners: an axial force in the intermediate ones and a horizontal pull on the support stiffener. Not for crane girders.",
+      "updated": "2026-12-19T00:51:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 323,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/323"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5105-V1"
+    },
+    {
+      "id": "mechanical/G-5106",
+      "name": "Bending resistance with post-buckling web and moment-shear interaction (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending resistance M_eu = γ_x·α_e·W_x·f of a welded I-beam whose web is allowed to buckle, GB 50017 clause 6.4.1, with the effective depth factor ρ from the normalized slenderness λ_n,b. With the flange data and the shear resistance V_u it also gives the moment M_f of the flanges alone and the interaction of moment and shear.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "compression_depth",
+          "description": "Depth of the web in bending compression with the whole section effective; h_0/2 for a doubly symmetric section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "moment_of_inertia",
+          "description": "Second moment of area of the beam about the x axis with the whole section effective.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_x",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{x}"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Gross section modulus of the beam for the extreme fibre in tension or compression, whichever is being checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{x}"
+        },
+        {
+          "name": "plasticity_factor",
+          "description": "Section plasticity factor γ_x: 1.05 for I-sections of grade S1 to S3, 1.0 for grade S4 or S5 or where fatigue is checked (see G-3201).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{x}"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f of the steel, for example 215 MPa for Q235 and 305 MPa for Q355 up to 16 mm. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the web steel, for ε_k.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "flange_restraint",
+          "description": "Whether the compression flange is restrained against twisting (restrained, divisor 177) or not (unrestrained, divisor 138).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "restrained",
+            "unrestrained"
+          ]
+        },
+        {
+          "name": "larger_flange_area",
+          "description": "Area of the larger flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_f1",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{f1}}"
+        },
+        {
+          "name": "larger_flange_distance",
+          "description": "Distance from the centroid of the larger flange to the neutral axis of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_m1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{\\mathrm{m1}}"
+        },
+        {
+          "name": "smaller_flange_area",
+          "description": "Area of the smaller flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_f2",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{f2}}"
+        },
+        {
+          "name": "smaller_flange_distance",
+          "description": "Distance from the centroid of the smaller flange to the neutral axis of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_m2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{\\mathrm{m2}}"
+        },
+        {
+          "name": "design_moment",
+          "description": "Design bending moment at the section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "design_shear",
+          "description": "Design shear force at the same section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "ultimate_shear",
+          "description": "Shear resistance of the web with post-buckling strength, from G-5105.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{u}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bending_resistance",
+          "description": "Bending resistance with the effective web.",
+          "unit": "kN*m",
+          "symbol": "M_eu",
+          "symbol_latex": "M_{\\mathrm{eu}}"
+        },
+        {
+          "name": "flange_moment",
+          "description": "Moment the two flanges can carry alone.",
+          "unit": "kN*m",
+          "symbol": "M_f",
+          "symbol_latex": "M_{f}"
+        },
+        {
+          "name": "interaction",
+          "description": "Left side of the moment-shear interaction.",
+          "unit": "1",
+          "symbol": "(V/(0.5·V_u) − 1)² + (M − M_f)/(M_eu − M_f)",
+          "symbol_latex": "\\mathrm{(V/(0.5·V}_{\\mathrm{u) − 1)² + (M − M_f)/(M_eu − M_f)}}"
+        },
+        {
+          "name": "utilization",
+          "description": "Largest of the interaction value, M/M_eu and V/V_u.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        },
+        {
+          "name": "moment_utilization",
+          "description": "Design moment divided by M_eu.",
+          "unit": "1",
+          "symbol": "M/M_eu",
+          "symbol_latex": "\\mathrm{M/M}_{\\mathrm{eu}}"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "Design shear divided by V_u.",
+          "unit": "1",
+          "symbol": "V/V_u",
+          "symbol_latex": "\\mathrm{V/V}_{u}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "modulus_reduction",
+          "description": "Reduction of the section modulus for the effective web.",
+          "unit": "1",
+          "symbol": "α_e",
+          "symbol_latex": "\\alpha_{e}"
+        },
+        {
+          "name": "effective_depth_factor",
+          "description": "Effective depth factor of the compressed part of the web.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "bending_slenderness",
+          "description": "Normalized slenderness of the web in bending.",
+          "unit": "1",
+          "symbol": "λ_n,b",
+          "symbol_latex": "λ_{n,b}"
+        },
+        {
+          "name": "steel_grade_factor",
+          "description": "ε_k = √(235/f_y).",
+          "unit": "1",
+          "symbol": "ε_k",
+          "symbol_latex": "ε_{k}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_eu = γ_x·α_e·W_x·f",
+          "latex": "M_{eu} = \\gamma_x \\alpha_e W_x f"
+        },
+        {
+          "text": "α_e = 1 − (1 − ρ)·h_c³·t_w/(2·I_x)",
+          "latex": "\\alpha_e = 1 - \\frac{(1 - \\rho) h_c^3 t_w}{2 I_x}"
+        },
+        {
+          "text": "λ_n,b ≤ 0.85: ρ = 1.0",
+          "latex": "\\lambda_{n,b} \\le 0.85: \\quad \\rho = 1.0"
+        },
+        {
+          "text": "0.85 < λ_n,b ≤ 1.25: ρ = 1 − 0.82·(λ_n,b − 0.85)",
+          "latex": "0.85 < \\lambda_{n,b} \\le 1.25: \\quad \\rho = 1 - 0.82 (\\lambda_{n,b} - 0.85)"
+        },
+        {
+          "text": "λ_n,b > 1.25: ρ = (1 − 0.2/λ_n,b)/λ_n,b",
+          "latex": "\\lambda_{n,b} > 1.25: \\quad \\rho = \\frac{1}{\\lambda_{n,b}} \\left(1 - \\frac{0.2}{\\lambda_{n,b}}\\right)"
+        },
+        {
+          "text": "λ_n,b = (2·h_c/t_w)/177/ε_k (flange restrained) or (2·h_c/t_w)/138/ε_k (not restrained)",
+          "latex": "\\lambda_{n,b} = \\frac{2 h_c / t_w}{177} \\cdot \\frac{1}{\\varepsilon_k} \\quad \\text{or} \\quad \\frac{2 h_c / t_w}{138} \\cdot \\frac{1}{\\varepsilon_k}"
+        },
+        {
+          "text": "M_f = (A_f1·h_m1²/h_m2 + A_f2·h_m2)·f",
+          "latex": "M_f = \\left(A_{f1} \\frac{h_{m1}^2}{h_{m2}} + A_{f2} h_{m2}\\right) f"
+        },
+        {
+          "text": "(V/(0.5·V_u) − 1)² + (M − M_f)/(M_eu − M_f) ≤ 1.0, with V ≥ 0.5·V_u and M ≥ M_f",
+          "latex": "\\left(\\frac{V}{0.5 V_u} - 1\\right)^2 + \\frac{M - M_f}{M_{eu} - M_f} \\le 1.0"
+        }
+      ],
+      "assumptions": [
+        "In the interaction V is taken as not less than 0.5·V_u and M as not less than M_f, as the clause says. So shear up to half of V_u leaves the full M_eu, and a moment up to M_f leaves the full V_u.",
+        "M and V are the design values at the same cross-section."
+      ],
+      "limitations": [
+        "The clause is for welded I-beams under static or indirect dynamic load; it is not used for crane girders.",
+        "Section properties (I_x, W_x, h_c, flange areas and distances) are inputs.",
+        "Overall (lateral-torsional) stability of the beam is a separate check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.4.1 expressions (6.4.1-1) to (6.4.1-7), with (6.3.3-6) and (6.3.3-7)",
+          "note": "Bending resistance M_eu = γ_x·α_e·W_x·f with the reduction α_e for the effective depth of the web, the effective depth factor ρ as a function of λ_n,b, the moment M_f carried by the flanges alone, and the interaction (V/(0.5·V_u) − 1)² + (M − M_f)/(M_eu − M_f) ≤ 1. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-5105",
+        "mechanical/G-3201",
+        "mechanical/G-5103"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5106.yaml"
+      },
+      "name_zh": "国标考虑腹板屈曲后强度的受弯承载力 Meu 与弯剪相关式",
+      "keywords": [
+        "GB 50017 post-buckling bending",
+        "effective web depth factor rho",
+        "moment shear interaction post-buckling",
+        "Meu bending resistance slender web",
+        "flange moment Mf",
+        "屈曲后强度受弯承载力",
+        "Meu 弯剪相关",
+        "腹板有效高度系数",
+        "弯剪共同作用屈曲后强度",
+        "梁截面模量折减系数"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5106-gb-post-buckling-moment",
+      "guidance": "Use this with G-5105 for welded I-beams whose web is slender in bending. Part of the compressed web is taken as ineffective, which lowers the section modulus slightly; for most girders the loss is a few percent. Where high moment and high shear occur at the same section, the interaction limits them: shear up to half of V_u does not reduce the moment resistance, and a moment the flanges can carry alone does not reduce the shear resistance.",
+      "updated": "2026-12-19T00:51:16+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 323,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/323"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5106-V1"
+    },
+    {
       "id": "mechanical/G-5206",
       "name": "EN 1993-1-5 web resistance to a transverse force (patch loading)",
       "version": "1.0.0",
@@ -49320,7 +50063,7 @@
       "group": "steel-plates",
       "slug": "g-5208-gb-local-compression-stress",
       "guidance": "Use this when a concentrated load, such as a crane wheel, a secondary beam or a support reaction, bears on a beam flange where the web has no bearing stiffener. The load is taken to spread through the flange (and rail) over a length l_z of web. If the stress is too high, add a bearing stiffener or thicken the web. For crane girders of heavy duty class the load is increased by 1.35.",
-      "updated": "2026-12-19T00:36:19+00:00",
+      "updated": "2026-12-19T00:48:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -50085,7 +50828,7 @@
       "group": "steel-plates",
       "slug": "g-5306-gb-transverse-stiffener-sizing",
       "guidance": "Use this to pick or check the plate stiffeners across a beam web. The rules set how far apart they may be, how far they stand out from the web, and how thick they are for that outstand. Stiffeners on one side need to stand out 20 % more. When the web also has a longitudinal stiffener, the transverse ones must be stiff enough to support it.",
-      "updated": "2026-12-19T00:36:19+00:00",
+      "updated": "2026-12-19T00:48:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -50297,7 +51040,7 @@
       "group": "steel-plates",
       "slug": "g-5307-gb-longitudinal-stiffener",
       "guidance": "Use this for deep, thin webs that need a longitudinal stiffener in the compression zone. It gives where the stiffener goes, between h_c/2.5 and h_c/2 from the compression edge, and how stiff it has to be. The stiffness needed rises quickly once the transverse stiffeners are more than 0.85 web depths apart.",
-      "updated": "2026-12-19T00:36:19+00:00",
+      "updated": "2026-12-19T00:48:23+00:00",
       "changes": [
         {
           "version": "1.0.0",
