@@ -2162,3 +2162,34 @@ def test_steel_batch_37_gb_lattice_beam_column_effective_web_and_secondary_momen
     assert (eps, beta) == (pytest.approx(0.4), 1.13)
     assert stress == pytest.approx(125.0 + 0.80 * 40e6 / 9.6e5)
     assert FACTORS["h_web_in_plane"] == (0.85, 1.15) and FACTORS["h_web_perpendicular"] == (0.60, 1.08)
+
+
+def test_steel_batch_38_gb_frame_column_effective_length():
+    from calcbasis_mechanical.steel.g2503_gb_frame_column_length_factor import length_factor, simplified_factor
+    from calcbasis_mechanical.steel.g2508_gb_leaning_column_amplification import amplification, storey_factor
+    from calcbasis_mechanical.steel.g9106_gb_strong_bracing_criterion import required_stiffness
+
+    # classical limits of the two buckling equations
+    assert length_factor("sway", 1e9, 1e9) == pytest.approx(1.0, rel=1e-6)  # both ends fixed against rotation
+    assert length_factor("sway", 1e9, 0.0) == pytest.approx(2.0, rel=1e-6)  # one end free to rotate
+    assert length_factor("braced", 1e9, 1e9) == pytest.approx(0.5, rel=1e-6)
+    assert length_factor("braced", 1e9, 0.0) == pytest.approx(0.6992, rel=1e-4)  # fixed-pinned column
+    assert length_factor("braced", 0.0, 0.0) == 1.0
+    # symmetric in the two ends, falling as restraint grows, and the simplified expressions stay close
+    for frame in ("sway", "braced"):
+        previous = None
+        for k in (0.05, 0.2, 0.5, 1.0, 3.0, 10.0):
+            mu = length_factor(frame, k, 0.3)
+            assert mu == pytest.approx(length_factor(frame, 0.3, k))
+            assert previous is None or mu < previous
+            previous = mu
+            assert simplified_factor(frame, k, 0.3) == pytest.approx(mu, rel=0.04)
+    # the alignment chart of G-2502 is the same sway equation with G = 1/K
+    from calcbasis_mechanical.steel.g2502_alignment_chart_k_factor import k_factor
+
+    assert length_factor("sway", 0.5, 2.0) == pytest.approx(k_factor("sway_uninhibited", 2.0, 0.5), rel=1e-6)
+    # leaning columns: the storey expression with equal columns and no leaning load reduces to √(1.2·N_E·n/(K·h))
+    assert amplification(600.0, 0.0) == 1.0
+    assert amplification(600.0, 600.0) == pytest.approx(2**0.5)
+    assert storey_factor(2.0e7, 8.0e5, 2.0e4, 600.0, 300.0) == pytest.approx((25.0 * 1020.0 / 2.0e4) ** 0.5)
+    assert required_stiffness(12000.0, 12000.0, 235.0) == pytest.approx(4.4 * 100.0 / 235.0 * 12000.0)

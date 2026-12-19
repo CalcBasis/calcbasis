@@ -169,7 +169,7 @@
     }
   },
   "counts": {
-    "available": 699,
+    "available": 702,
     "hosted": 79,
     "planned": 0
   },
@@ -27334,7 +27334,7 @@
       "group": "steel-columns",
       "slug": "g-2406-gb-lattice-beam-column",
       "guidance": "Use this for a laced or battened column that carries compression together with bending that pushes one limb harder than the other. The whole member is checked in the plane of the lattice on a first-yield basis. Out of that plane, the member is safe if each limb is, so the calculation also gives the axial force in each limb. Check each limb as a column in both directions with those forces.",
-      "updated": "2026-12-19T02:28:35+00:00",
+      "updated": "2026-12-19T02:38:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -27948,6 +27948,191 @@
       "featured_case": "G-2502-V1"
     },
     {
+      "id": "mechanical/G-2503",
+      "name": "Effective length factor of frame columns (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective length factor μ of a uniform column in a sway or braced frame from the beam-to-column stiffness ratios K_1 and K_2 at its ends, by solving the equations behind Tables E.0.1 and E.0.2 of GB 50017 Annex E, together with the simplified expressions of clause 8.3.1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "frame",
+          "description": "sway (unbraced frame, Table E.0.2) or braced (strongly braced frame, Table E.0.1).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "sway",
+            "braced"
+          ]
+        },
+        {
+          "name": "stiffness_ratio_top",
+          "description": "Sum of beam line stiffnesses I/l over sum of column line stiffnesses I/h at the top joint, after the corrections of Annex E.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "K_1"
+        },
+        {
+          "name": "stiffness_ratio_bottom",
+          "description": "The same ratio at the bottom joint. At a base: 0 pinned, 10 fixed, 0.1 for a flat bearing.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "K_{2}"
+        },
+        {
+          "name": "column_height",
+          "description": "Storey height of the column, to get the effective length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "length_factor",
+          "description": "Effective length factor from the Annex E equation.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "simplified_factor",
+          "description": "Factor from the simplified expression of clause 8.3.1.",
+          "unit": "1",
+          "symbol": "μ_s",
+          "symbol_latex": "\\mu_s"
+        },
+        {
+          "name": "effective_length",
+          "description": "μ·H.",
+          "unit": "mm",
+          "symbol": "H_0",
+          "symbol_latex": "H_0"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "difference",
+          "description": "μ_s/μ − 1.",
+          "unit": "1",
+          "symbol": "Δ",
+          "symbol_latex": "\\Delta"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "x = π/μ, a = K_1 + K_2, b = K_1·K_2",
+          "latex": "x = \\frac{\\pi}{\\mu}, \\quad a = K_1 + K_2, \\quad b = K_1 K_2"
+        },
+        {
+          "text": "sway: (36·b − x²)·sin x + 6·a·x·cos x = 0",
+          "latex": "\\text{sway: }\\; (36 b - x^2) \\sin x + 6 a x \\cos x = 0"
+        },
+        {
+          "text": "braced: (x² + 2·a − 4·b)·x·sin x − 2·(a·x² + 4·b)·cos x + 8·b = 0",
+          "latex": "\\text{braced: }\\; (x^2 + 2 a - 4 b)\\, x \\sin x - 2 (a x^2 + 4 b) \\cos x + 8 b = 0"
+        },
+        {
+          "text": "sway, simplified: μ = √((7.5·K_1·K_2 + 4·(K_1 + K_2) + 1.52)/(7.5·K_1·K_2 + K_1 + K_2))",
+          "latex": "\\text{sway, simplified: }\\; \\mu = \\sqrt{\\frac{7.5 K_1 K_2 + 4 (K_1 + K_2) + 1.52}{7.5 K_1 K_2 + K_1 + K_2}}"
+        },
+        {
+          "text": "braced, simplified: μ = √((1 + 0.41·K_1)·(1 + 0.41·K_2)/((1 + 0.82·K_1)·(1 + 0.82·K_2)))",
+          "latex": "\\text{braced, simplified: }\\; \\mu = \\sqrt{\\frac{(1 + 0.41 K_1)(1 + 0.41 K_2)}{(1 + 0.82 K_1)(1 + 0.82 K_2)}}"
+        }
+      ],
+      "assumptions": [
+        "Elastic material, loads at the joints only, all columns of the storey buckling together, and beam end rotations equal and opposite (braced) or equal and in the same direction (sway)."
+      ],
+      "limitations": [
+        "K_1 and K_2 must already include the Annex E corrections. A beam pinned to the column counts as zero. Sway frames: multiply the line stiffness of a beam by 0.5 if its far end is pinned and by 2/3 if it is fixed. Braced frames: by 1.5 if pinned and by 2 if fixed. A beam with a large axial compression is reduced further by the factor α_N of Annex E.",
+        "The braced case applies only to a strongly braced frame (G-9106).",
+        "With second-order elastic analysis and notional forces, the standard allows μ = 1.0 instead.",
+        "Columns of a storey with different N/I, and frames with leaning columns, are covered in G-2508."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.3.1, expressions (8.3.1-1) and (8.3.1-7); Annex E, E.0.1 and E.0.2 with the notes to Tables E.0.1 and E.0.2",
+          "note": "Effective length factor μ of a uniform frame column from K_1 and K_2, the ratios of the sum of beam line stiffnesses to the sum of column line stiffnesses at the top and bottom joints. The notes to the two tables give the equations the tabulated values were computed from; these are solved here, so the tables themselves are not stored. Simplified expressions: sway frames μ = √((7.5·K_1·K_2 + 4·(K_1 + K_2) + 1.52)/(7.5·K_1·K_2 + K_1 + K_2)); braced frames μ = √((1 + 0.41·K_1)·(1 + 0.41·K_2)/((1 + 0.82·K_1)·(1 + 0.82·K_2))). Method cited; text and tables not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-2508",
+        "mechanical/G-9106",
+        "mechanical/G-2502",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 3,
+          "published": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2503.yaml"
+      },
+      "name_zh": "国标框架柱计算长度系数 μ（有侧移与无侧移，附录 E 方程与简化式）",
+      "keywords": [
+        "GB 50017 effective length factor frame column",
+        "column effective length sway frame K1 K2",
+        "braced frame column effective length factor",
+        "Annex E effective length factor table",
+        "框架柱计算长度系数",
+        "有侧移框架柱计算长度",
+        "无侧移框架柱计算长度",
+        "附录E 计算长度系数 μ"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2503-gb-frame-column-length",
+      "guidance": "Use this to find the effective length of a column in a rigid-jointed frame when the forces come from first-order analysis. The factor depends on how stiff the beams are compared with the columns at each end of the column, and on whether the frame can sway. A sway column always has a factor of at least 1; a column in a strongly braced frame has a factor between 0.5 and 1. The calculation solves the same equations the tables of the standard were built from, so no interpolation is needed.",
+      "updated": "2026-12-19T02:55:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 333,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/333"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2503-V1"
+    },
+    {
       "id": "mechanical/G-2504",
       "name": "Effective length of frame columns by Wood's method",
       "version": "1.0.0",
@@ -28111,6 +28296,268 @@
         }
       ],
       "featured_case": "G-2504-V1"
+    },
+    {
+      "id": "mechanical/G-2508",
+      "name": "Leaning columns and storey-based effective length (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective length of columns in an unbraced frame, GB 50017 clause 8.3.1: the amplification η for frame columns that also stabilise leaning (pin-ended) columns, and the storey-based factor μ_i from the storey sway stiffness for columns with different N/I, with or without leaning columns.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "frame_load_sum",
+          "description": "Sum over the frame columns of the storey of axial force divided by column height, Σ(N_f/h_f).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Σ(N_f/h_f)",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "\\sum (N_f/h_f)"
+        },
+        {
+          "name": "leaning_load_sum",
+          "description": "The same sum over the leaning columns of the storey, Σ(N_1/h_1).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Σ(N_1/h_1)",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No leaning columns unless stated.",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "\\sum (N_1/h_1)"
+        },
+        {
+          "name": "simple_factor",
+          "description": "Factor μ of the frame column without leaning columns (G-2503), to be amplified by η.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "storey_stiffness",
+          "description": "Storey sway stiffness: force for unit relative storey displacement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "kN/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/mm"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "axial_force",
+          "description": "Axial force of the column considered.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_i",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{i}"
+        },
+        {
+          "name": "inertia",
+          "description": "Moment of inertia of that column in the plane of the frame.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_i",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{i}"
+        },
+        {
+          "name": "column_height",
+          "description": "Height of that column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{i}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "GB 50017 Table 4.4.8.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "amplification",
+          "description": "Factor on μ of the frame columns for leaning columns.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        },
+        {
+          "name": "amplified_factor",
+          "description": "η·μ.",
+          "unit": "1",
+          "symbol": "ημ",
+          "symbol_latex": "\\eta \\mu"
+        },
+        {
+          "name": "storey_factor",
+          "description": "Storey-based effective length factor, not less than 1.0.",
+          "unit": "1",
+          "symbol": "μ_i",
+          "symbol_latex": "\\mu_{i}"
+        },
+        {
+          "name": "effective_length",
+          "description": "μ_i·h_i.",
+          "unit": "mm",
+          "symbol": "H_0",
+          "symbol_latex": "H_0"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "storey_factor_raw",
+          "description": "μ_i before the lower limit.",
+          "unit": "1",
+          "symbol": "μ_i,0",
+          "symbol_latex": "\\mu_{i,0}"
+        },
+        {
+          "name": "euler_force",
+          "description": "N_Ei = π²·E·I_i/h_i².",
+          "unit": "kN",
+          "symbol": "N_Ei",
+          "symbol_latex": "N_{\\mathrm{Ei}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "η = √(1 + Σ(N_1/h_1)/Σ(N_f/h_f))",
+          "latex": "\\eta = \\sqrt{1 + \\frac{\\sum (N_1/h_1)}{\\sum (N_f/h_f)}}"
+        },
+        {
+          "text": "μ_i = √(N_Ei/N_i · 1.2/K · Σ(N_i/h_i))",
+          "latex": "\\mu_i = \\sqrt{\\frac{N_{Ei}}{N_i} \\cdot \\frac{1.2}{K} \\sum \\frac{N_i}{h_i}}"
+        },
+        {
+          "text": "μ_i = √(N_Ei/N_i · (1.2·Σ(N_i/h_i) + Σ(N_1j/h_j))/K) with leaning columns",
+          "latex": "\\mu_i = \\sqrt{\\frac{N_{Ei}}{N_i} \\cdot \\frac{1.2 \\sum (N_i/h_i) + \\sum (N_{1j}/h_j)}{K}}"
+        },
+        {
+          "text": "N_Ei = π²·E·I_i/h_i²; μ_i ≥ 1.0",
+          "latex": "N_{Ei} = \\frac{\\pi^2 E I_i}{h_i^2}, \\quad \\mu_i \\ge 1.0"
+        }
+      ],
+      "assumptions": [
+        "First-order elastic analysis of an unbraced frame."
+      ],
+      "limitations": [
+        "Leaning columns themselves are designed with an effective length factor of 1.0.",
+        "The storey sway stiffness comes from a frame analysis; it is not computed here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.3.1, item 1, expressions (8.3.1-2) to (8.3.1-5)",
+          "note": "Unbraced frames. With leaning (pin-ended) columns the effective length factor of the frame columns is multiplied by η = √(1 + Σ(N_1/h_1)/Σ(N_f/h_f)); the leaning columns themselves use 1.0. When the columns of a storey have different N/I, μ_i = √(N_Ei/N_i·1.2/K·Σ(N_i/h_i)) with N_Ei = π²·E·I_i/h_i² and K the storey sway stiffness; with leaning columns μ_i = √(N_Ei/N_i·(1.2·Σ(N_i/h_i) + Σ(N_1j/h_j))/K). A value below 1.0 is taken as 1.0. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-2503",
+        "mechanical/G-9106",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2508.yaml"
+      },
+      "name_zh": "国标带摇摆柱框架的计算长度放大系数与按层侧移刚度的计算长度系数",
+      "keywords": [
+        "GB 50017 leaning column amplification",
+        "leaning column effective length frame",
+        "storey buckling effective length factor",
+        "sway stiffness effective length",
+        "摇摆柱",
+        "带摇摆柱框架计算长度",
+        "计算长度放大系数 η",
+        "层侧移刚度 计算长度系数"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2508-gb-leaning-column-amplification",
+      "guidance": "Use this for an unbraced frame in which some columns are pinned at both ends and lean on the rigid frame for stability. Those leaning columns add to the load the frame columns must stabilise, so the effective length of the frame columns grows. The second part gives the effective length factor of one column from the sway stiffness of the whole storey. Use it when the columns of a storey are loaded unevenly for their size.",
+      "updated": "2026-12-19T02:55:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 333,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/333"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2508-V3"
     },
     {
       "id": "mechanical/G-2510",
@@ -46608,7 +47055,7 @@
       "group": "steel-combined",
       "slug": "g-4207-gb-effective-web-width",
       "guidance": "Use this when the web of an I-section or box beam-column is more slender than the grade S4 limit. Such a web buckles before the section yields, but the member still carries load on the parts of the web next to the flanges. The calculation gives the width of web that still works and where it sits. Work out the properties of the reduced section from those widths, enter them, and the strength and stability checks are made on that section.",
-      "updated": "2026-12-19T02:28:35+00:00",
+      "updated": "2026-12-19T02:38:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -46829,7 +47276,7 @@
       "group": "steel-combined",
       "slug": "g-4208-gb-truss-secondary-moment",
       "guidance": "Use this for a truss made of H-sections or box sections with welded, rigid joints. Such joints put bending into the members even when loads act only at the joints. If the bending stress is no more than a fifth of the axial stress, it can be ignored for section strength. If it is larger, the section is checked with part of the moment on its plastic modulus against a raised limit, which allows for stress redistribution.",
-      "updated": "2026-12-19T02:28:35+00:00",
+      "updated": "2026-12-19T02:38:44+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -61005,6 +61452,161 @@
         }
       ],
       "featured_case": "G-9105-V1"
+    },
+    {
+      "id": "mechanical/G-9106",
+      "name": "Strongly braced frame criterion (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Storey sway stiffness a bracing system (braced bay, shear wall) needs for the frame to count as strongly braced under GB 50017 clause 8.3.1, so that its columns may use the no-sway effective length factors, and the comparison with the stiffness provided.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "braced_resistance_sum",
+          "description": "Sum of the axial buckling resistances of all frame columns of the storey, with no-sway effective length factors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΣN_bi",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\sum N_{bi}"
+        },
+        {
+          "name": "sway_resistance_sum",
+          "description": "The same sum with sway effective length factors.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΣN_0i",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\sum N_{0i}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "bracing_stiffness",
+          "description": "Storey sway stiffness of the bracing: horizontal force divided by the storey drift angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_b",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "S_{b}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_stiffness",
+          "description": "Smallest S_b for a strongly braced frame.",
+          "unit": "kN",
+          "symbol": "S_b,min",
+          "symbol_latex": "S_{b,\\min}"
+        },
+        {
+          "name": "utilization",
+          "description": "S_b,min/S_b; not more than 1.0 for a strongly braced frame.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "S_b ≥ 4.4·[(1 + 100/f_y)·ΣN_bi − ΣN_0i]",
+          "latex": "S_b \\ge 4.4 \\left[\\left(1 + \\frac{100}{f_y}\\right) \\sum N_{bi} - \\sum N_{0i}\\right]"
+        }
+      ],
+      "assumptions": [
+        "The column resistances are φ·A·f with φ from the respective effective length."
+      ],
+      "limitations": [
+        "If the criterion is not met the frame is designed as unbraced; the standard gives no intermediate rule.",
+        "The bracing must also be designed for strength under the lateral loads and stability forces."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.3.1, item 2, expression (8.3.1-6)",
+          "note": "A frame is strongly braced, and its columns may use the no-sway effective length factors, when the storey sway stiffness of the bracing system satisfies S_b ≥ 4.4·[(1 + 100/f_y)·ΣN_bi − ΣN_0i], with ΣN_bi and ΣN_0i the sums of the axial buckling resistances of all frame columns of the storey computed with the no-sway and the sway effective length factors, and S_b the horizontal force divided by the storey drift angle it causes. The 2017 edition no longer gives rules for weakly braced frames. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-2503",
+        "mechanical/G-2508",
+        "mechanical/G-4407"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-9106.yaml"
+      },
+      "name_zh": "国标强支撑框架判别（支撑结构层侧移刚度要求）",
+      "keywords": [
+        "GB 50017 strongly braced frame",
+        "bracing stiffness requirement frame",
+        "braced frame criterion sway stiffness",
+        "no-sway effective length condition",
+        "强支撑框架",
+        "支撑结构层侧移刚度",
+        "强支撑判别",
+        "有支撑框架 计算长度"
+      ],
+      "group": "steel-stability",
+      "slug": "g-9106-gb-strong-bracing-criterion",
+      "guidance": "Use this to decide whether braced bays or shear walls are stiff enough for the frame columns to be designed with the shorter, no-sway effective lengths. Add up the buckling resistances of all frame columns in the storey twice, once with no-sway and once with sway effective lengths. The bracing must be stiffer than the limit computed from those two sums. If it is not, design the columns as in an unbraced frame.",
+      "updated": "2026-12-19T02:55:31+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 333,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/333"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9106-V1"
     },
     {
       "id": "mechanical/G-9306",

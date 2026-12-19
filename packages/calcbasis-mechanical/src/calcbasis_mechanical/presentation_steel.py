@@ -65,6 +65,11 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "Σ(N_f/h_f)": r"\sum (N_f/h_f)",
+    "Σ(N_1/h_1)": r"\sum (N_1/h_1)",
+    "ΣN_bi": r"\sum N_{bi}",
+    "ΣN_0i": r"\sum N_{0i}",
+    "ημ": r"\eta \mu",
     "βf": r"\beta f",
     "a_max": r"a_{max}",
     "a_n": r"a_n",
@@ -2974,6 +2979,46 @@ STEEL = {
             r"\varepsilon \le 0.2: \quad \frac{N}{A} \le f",
             r"\varepsilon > 0.2: \quad \frac{N}{A} + \alpha \frac{M}{W_p} \le \beta f",
             r"(\alpha, \beta) = (0.85, 1.15),\; (0.60, 1.08),\; (0.80, 1.13)",
+        ],
+    },
+    "mechanical/G-2503": {
+        "group": "steel-columns",
+        "slug": "g-2503-gb-frame-column-length",
+        "featured_case": "G-2503-V1",
+        "guidance": (
+            "Use this to find the effective length of a column in a rigid-jointed frame when the forces come from first-order analysis. The factor depends on how stiff the beams are compared with the columns at each end of the column, and on whether the frame can sway. A sway column always has a factor of at least 1; a column in a strongly braced frame has a factor between 0.5 and 1. The calculation solves the same equations the tables of the standard were built from, so no interpolation is needed."
+        ),
+        "formulas_latex": [
+            r"x = \frac{\pi}{\mu}, \quad a = K_1 + K_2, \quad b = K_1 K_2",
+            r"\text{sway: }\; (36 b - x^2) \sin x + 6 a x \cos x = 0",
+            r"\text{braced: }\; (x^2 + 2 a - 4 b)\, x \sin x - 2 (a x^2 + 4 b) \cos x + 8 b = 0",
+            r"\text{sway, simplified: }\; \mu = \sqrt{\frac{7.5 K_1 K_2 + 4 (K_1 + K_2) + 1.52}{7.5 K_1 K_2 + K_1 + K_2}}",
+            r"\text{braced, simplified: }\; \mu = \sqrt{\frac{(1 + 0.41 K_1)(1 + 0.41 K_2)}{(1 + 0.82 K_1)(1 + 0.82 K_2)}}",
+        ],
+    },
+    "mechanical/G-2508": {
+        "group": "steel-columns",
+        "slug": "g-2508-gb-leaning-column-amplification",
+        "featured_case": "G-2508-V3",
+        "guidance": (
+            "Use this for an unbraced frame in which some columns are pinned at both ends and lean on the rigid frame for stability. Those leaning columns add to the load the frame columns must stabilise, so the effective length of the frame columns grows. The second part gives the effective length factor of one column from the sway stiffness of the whole storey. Use it when the columns of a storey are loaded unevenly for their size."
+        ),
+        "formulas_latex": [
+            r"\eta = \sqrt{1 + \frac{\sum (N_1/h_1)}{\sum (N_f/h_f)}}",
+            r"\mu_i = \sqrt{\frac{N_{Ei}}{N_i} \cdot \frac{1.2}{K} \sum \frac{N_i}{h_i}}",
+            r"\mu_i = \sqrt{\frac{N_{Ei}}{N_i} \cdot \frac{1.2 \sum (N_i/h_i) + \sum (N_{1j}/h_j)}{K}}",
+            r"N_{Ei} = \frac{\pi^2 E I_i}{h_i^2}, \quad \mu_i \ge 1.0",
+        ],
+    },
+    "mechanical/G-9106": {
+        "group": "steel-stability",
+        "slug": "g-9106-gb-strong-bracing-criterion",
+        "featured_case": "G-9106-V1",
+        "guidance": (
+            "Use this to decide whether braced bays or shear walls are stiff enough for the frame columns to be designed with the shorter, no-sway effective lengths. Add up the buckling resistances of all frame columns in the storey twice, once with no-sway and once with sway effective lengths. The bracing must be stiffer than the limit computed from those two sums. If it is not, design the columns as in an unbraced frame."
+        ),
+        "formulas_latex": [
+            r"S_b \ge 4.4 \left[\left(1 + \frac{100}{f_y}\right) \sum N_{bi} - \sum N_{0i}\right]",
         ],
     },
 }
