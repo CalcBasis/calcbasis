@@ -1,0 +1,217 @@
+calculation: mechanical/G-6309
+cases:
+- id: G-6309-V1
+  title: H column, b_f = 300 mm, h_c = 400 mm, M = 300 kN·m, V = 100 kN, C30, d = 900 mm
+  kind: hand_calculation
+  source: a = 100,000/(300 x 900) = 0.3704; b = 2 x 300 x 10⁶/(300 x 900²) = 2.4691. σ_c = 2.8395 + ½·√(5.6790²
+    + 4 x 0.3704²) = 2.8395 + 2.8636 = 5.703 MPa; 5.703/14.3 = 0.399. Table depth 1.5 x 400 = 600 mm, which is more
+    than the depth needed for the stress; 600/900 = 0.667.
+  inputs:
+    column_type: h_or_box
+    moment: 300 kN*m
+    shear: 100 kN
+    width: 300 mm
+    concrete_strength: 14.3 MPa
+    section_depth: 400 mm
+    embedment_depth: 900 mm
+  expect:
+    no_warnings: true
+    results:
+      strength_depth:
+        value: 553.222
+        unit: mm
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 14.3
+        unit: MPa
+        rel_tol: 1.0e-05
+      concrete_stress:
+        value: 5.703065
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_utilisation:
+        value: 0.398816
+        unit: '1'
+        rel_tol: 1.0e-05
+      table_depth:
+        value: 600
+        unit: mm
+        rel_tol: 1.0e-12
+      minimum_depth:
+        value: 600
+        unit: mm
+        rel_tol: 1.0e-12
+      depth_utilisation:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6309-V2
+  title: Circular tube D = 400 mm, M = 200 kN·m, V = 80 kN, f_c = 16.7 MPa, d = 700 mm
+  kind: hand_calculation
+  source: Limit 0.8 x 16.7 = 13.36 MPa. a = 80,000/(400 x 700) = 0.2857; b = 2 x 200 x 10⁶/(400 x 700²) = 2.0408.
+    σ_c = 2.3265 + ½·√(4.6531² + 4 x 0.2857²) = 2.3265 + 2.3440 = 4.671 MPa; 4.671/13.36 = 0.350. Table depth 1.5
+    x 400 = 600 mm.
+  inputs:
+    column_type: circular_tube
+    moment: 200 kN*m
+    shear: 80 kN
+    width: 400 mm
+    concrete_strength: 16.7 MPa
+    embedment_depth: 700 mm
+  expect:
+    no_warnings: true
+    results:
+      minimum_depth:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      strength_depth:
+        value: 402.46
+        unit: mm
+        rel_tol: 1.0e-05
+      depth_utilisation:
+        value: 0.857143
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 13.36
+        unit: MPa
+        rel_tol: 1.0e-09
+      concrete_stress:
+        value: 4.67054
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_utilisation:
+        value: 0.349591
+        unit: '1'
+        rel_tol: 1.0e-05
+      table_depth:
+        value: 600
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-6309-V3
+  title: Embedment of V1 reduced to 500 mm
+  kind: hand_calculation
+  source: 'a = 0.6667; b = 8.0. σ_c = 8.6667 + ½·√(17.3333² + 4 x 0.6667²) = 8.6667 + 8.6923 = 17.359 MPa; 17.359/14.3
+    = 1.214. 600/500 = 1.2: too shallow.'
+  inputs:
+    column_type: h_or_box
+    moment: 300 kN*m
+    shear: 100 kN
+    width: 300 mm
+    concrete_strength: 14.3 MPa
+    section_depth: 400 mm
+    embedment_depth: 500 mm
+  expect:
+    warnings:
+    - embedment_too_shallow
+    results:
+      minimum_depth:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      strength_depth:
+        value: 553.222
+        unit: mm
+        rel_tol: 1.0e-05
+      table_depth:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 14.3
+        unit: MPa
+        rel_tol: 1.0e-05
+      concrete_stress:
+        value: 17.358937
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_utilisation:
+        value: 1.213912
+        unit: '1'
+        rel_tol: 1.0e-05
+      depth_utilisation:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6309-B1
+  title: Moment only
+  kind: boundary
+  source: With V = 0 the stress is 4M/(b_f·d²), so d = √(4 x 300 x 10⁶/(300 x 14.3)) = 528.9 mm.
+  inputs:
+    column_type: h_or_box
+    moment: 300 kN*m
+    shear: 0 kN
+    width: 300 mm
+    concrete_strength: 14.3 MPa
+  expect:
+    no_warnings: true
+    results:
+      stress_limit:
+        value: 14.3
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_depth:
+        value: 528.886
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_depth:
+        value: 528.886
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-6309-B2
+  title: Shear only
+  kind: boundary
+  source: With M = 0 the stress is (1 + √2)·V/(b_f·d), so d = 2.41421 x 100,000/(300 x 14.3) = 56.28 mm.
+  inputs:
+    column_type: h_or_box
+    moment: 0 kN*m
+    shear: 100 kN
+    width: 300 mm
+    concrete_strength: 14.3 MPa
+  expect:
+    no_warnings: true
+    results:
+      minimum_depth:
+        value: 56.2754
+        unit: mm
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 14.3
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_depth:
+        value: 56.2754
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-6309-R1
+  title: Moment and shear both zero
+  kind: reject
+  inputs:
+    column_type: h_or_box
+    moment: 0 kN*m
+    shear: 0 kN
+    width: 300 mm
+    concrete_strength: 14.3 MPa
+  expect_error: invalid_value
+- id: G-6309-R2
+  title: Circular tube with a section depth
+  kind: reject
+  inputs:
+    column_type: circular_tube
+    moment: 300 kN*m
+    shear: 100 kN
+    width: 300 mm
+    concrete_strength: 14.3 MPa
+    section_depth: 400 mm
+  expect_error: invalid_value
+- id: G-6309-R3
+  title: Zero width
+  kind: reject
+  inputs:
+    column_type: h_or_box
+    moment: 300 kN*m
+    shear: 100 kN
+    width: 0 mm
+    concrete_strength: 14.3 MPa
+  expect_error: out_of_scope
