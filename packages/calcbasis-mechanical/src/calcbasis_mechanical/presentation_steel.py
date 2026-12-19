@@ -77,6 +77,17 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "R_n,y": r"R_{n,y}",
+    "R_n,c": r"R_{n,c}",
+    "N_Ed,max": r"N_{Ed,\max}",
+    "M_y,Rd": r"M_{y,Rd}",
+    "M_z,Rd": r"M_{z,Rd}",
+    "N_Rd": r"N_{Rd}",
+    "T_s": r"T_s",
+    "V_s": r"V_s",
+    "M_s": r"M_s",
+    "F_s": r"F_s",
+    "F_yw": r"F_{yw}",
     "λ_pd,w": r"\lambda_{pd,w}",
     "λ_pd,f": r"\lambda_{pd,f}",
     "λ_pd,D": r"\lambda_{pd,D}",
@@ -4183,6 +4194,34 @@ STEEL = {
             r"\text{I-shape: } L_{pd} = \left(0.12 - 0.076\,\frac{M_1'}{M_2}\right)\frac{E}{F_y}\,r_y",
             r"\text{box, bar: } L_{pd} = \left(0.17 - 0.10\,\frac{M_1'}{M_2}\right)\frac{E}{F_y}\,r_y \ge 0.10\,\frac{E}{F_y}\,r_y",
             r"\text{with compression: } L_b \le 4.71\,r\sqrt{E/F_y}; \quad P_u \le 0.75\,F_y A_g",
+        ],
+    },
+    "mechanical/G-5209": {
+        "group": "steel-plates",
+        "slug": "g-5209-aisc-beam-end-bearing",
+        "featured_case": "G-5209-V1",
+        "guidance": (
+            "Use this when a beam sits on a wall, a bracket or a bearing plate at its end and you would rather not add bearing stiffeners. Give the web and flange thicknesses, the depth, k from the section table and the bearing length. It returns the lower of the web yielding and web crippling strengths and, for a given reaction, the shortest bearing length that works without stiffeners."
+        ),
+        "formulas_latex": [
+            r"R_{n,y} = F_{yw} t_w (2.5k + l_b), \quad l_b \ge k; \quad \phi = 1.00,\ \Omega = 1.50",
+            r"\frac{l_b}{d} \le 0.2: \ R_{n,c} = 0.40\,t_w^2\left[1 + 3\frac{l_b}{d}\left(\frac{t_w}{t_f}\right)^{1.5}\right]\sqrt{\frac{E F_{yw} t_f}{t_w}}",
+            r"\frac{l_b}{d} > 0.2: \ R_{n,c} = 0.40\,t_w^2\left[1 + \left(\frac{4 l_b}{d} - 0.2\right)\left(\frac{t_w}{t_f}\right)^{1.5}\right]\sqrt{\frac{E F_{yw} t_f}{t_w}}",
+            r"R_c = \min(\phi_y R_{n,y},\ \phi_c R_{n,c}); \quad \phi_c = 0.75,\ \Omega_c = 2.00",
+        ],
+    },
+    "mechanical/G-6301": {
+        "group": "steel-joints",
+        "slug": "g-6301-compression-splice-forces",
+        "featured_case": "G-6301-V1",
+        "guidance": (
+            "Use this for the least force a compression splice must be designed for, to AISC 360 or EN 1993-1-8. With AISC, for a strut or chord finished to bear, give P_u, the member length and where the splice is; you get the 50 % tension option and the shear and moment from a 2 % side load, and may design for the lesser. With EN, a splice in full contact needs 25 % of the maximum compression; otherwise give the weaker section's resistances for the minimum moments and shear."
+        ),
+        "formulas_latex": [
+            r"\text{AISC (1): } T_s = 0.5\,P_u",
+            r"\text{AISC (2): } H = 0.02\,P_u, \quad V_s = H\,\frac{\max(a,\,L - a)}{L}, \quad M_s = H\,\frac{a (L - a)}{L}",
+            r"\text{EN, contact bearing: } F_s = 0.25\,N_{Ed,\max}",
+            r"\text{EN, no contact: } M \ge 0.25\,M_{Rd}\ (y, z), \quad V \ge 0.025\,N_{Rd}",
         ],
     },
 }

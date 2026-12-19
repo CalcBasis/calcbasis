@@ -1,0 +1,162 @@
+calculation: mechanical/G-6301
+cases:
+- id: G-6301-V1
+  title: Truss chord splice, P_u = 1000 kN, member 6 m long pinned, splice 2 m from one end (AISC)
+  kind: hand_calculation
+  source: (1) T = 0.5·1000 = 500 kN; (2) H = 20 kN, V = 20·4/6 = 13.3 kN, M = 20·2·4/6 = 26.7 kN·m.
+  inputs:
+    code: AISC
+    required_compression: 1000 kN
+    member_length: 6 m
+    splice_position: 2 m
+  expect:
+    no_warnings: true
+    results:
+      splice_tension:
+        value: 500
+        unit: kN
+        rel_tol: 1.0e-12
+      transverse_load:
+        value: 20
+        unit: kN
+        rel_tol: 1.0e-12
+      splice_shear:
+        value: 13.333333333333334
+        unit: kN
+        rel_tol: 1.0e-12
+      splice_moment:
+        value: 26.666666666666668
+        unit: kN*m
+        rel_tol: 1.0e-12
+- id: G-6301-V2
+  title: Splice at mid-length of a 4 m strut, P_u = 600 kN
+  kind: hand_calculation
+  source: H = 12 kN; V = 6 kN; M = 12·2·2/4 = 12 kN·m.
+  inputs:
+    code: AISC
+    required_compression: 600 kN
+    member_length: 4 m
+    splice_position: 2 m
+  expect:
+    no_warnings: true
+    results:
+      transverse_load:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-05
+      splice_shear:
+        value: 6
+        unit: kN
+        rel_tol: 1.0e-12
+      splice_moment:
+        value: 12
+        unit: kN*m
+        rel_tol: 1.0e-12
+      splice_tension:
+        value: 300
+        unit: kN
+        rel_tol: 1.0e-12
+- id: G-6301-V3
+  title: EN column splice prepared for full contact, N_Ed,max = 2400 kN
+  kind: hand_calculation
+  source: '6.2.7.1(14): splice material for 0.25·2400 = 600 kN.'
+  inputs:
+    code: EN
+    max_compression: 2400 kN
+  expect:
+    no_warnings: true
+    results:
+      splice_force:
+        value: 600
+        unit: kN
+        rel_tol: 1.0e-12
+- id: G-6301-V4
+  title: 'EN splice not prepared for contact: weaker section M_y,Rd = 300, M_z,Rd = 100 kN·m, N_Rd = 2000 kN'
+  kind: hand_calculation
+  source: '6.2.7.1(13): at least 75 kN·m, 25 kN·m and a shear of 50 kN in each direction.'
+  inputs:
+    code: EN
+    contact_bearing: 'no'
+    moment_capacity_y: 300 kN*m
+    moment_capacity_z: 100 kN*m
+    axial_capacity: 2000 kN
+  expect:
+    warnings:
+    - minimum_only
+    results:
+      min_moment_y:
+        value: 75
+        unit: kN*m
+        rel_tol: 1.0e-12
+      min_moment_z:
+        value: 25
+        unit: kN*m
+        rel_tol: 1.0e-12
+      min_shear:
+        value: 50
+        unit: kN
+        rel_tol: 1.0e-12
+- id: G-6301-B1
+  title: Splice very close to the end (a = 0.1 m of 6 m)
+  kind: boundary
+  source: 'H = 20 kN: V → 20·5.9/6 = 19.7 kN, M = 20·0.1·5.9/6 = 1.97 kN·m; the shear tends to H as the splice nears
+    the support.'
+  inputs:
+    code: AISC
+    required_compression: 1000 kN
+    member_length: 6 m
+    splice_position: 0.1 m
+  expect:
+    no_warnings: true
+    results:
+      splice_tension:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-05
+      transverse_load:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-05
+      splice_shear:
+        value: 19.666666666666668
+        unit: kN
+        rel_tol: 1.0e-12
+      splice_moment:
+        value: 1.9666666666666668
+        unit: kN*m
+        rel_tol: 1.0e-12
+- id: G-6301-R1
+  title: AISC column finished to bear (J1.4(a) gives no force)
+  kind: reject
+  inputs:
+    code: AISC
+    required_compression: 1000 kN
+    member_length: 6 m
+    splice_position: 2 m
+    member: column
+  expect_error: out_of_scope
+- id: G-6301-R2
+  title: AISC splice not finished to bear
+  kind: reject
+  inputs:
+    code: AISC
+    required_compression: 1000 kN
+    member_length: 6 m
+    splice_position: 2 m
+    contact_bearing: 'no'
+  expect_error: out_of_scope
+- id: G-6301-R3
+  title: Splice position beyond the member length
+  kind: reject
+  inputs:
+    code: AISC
+    required_compression: 1000 kN
+    member_length: 6 m
+    splice_position: 7 m
+  expect_error: invalid_value
+- id: G-6301-R4
+  title: EN contact splice without N_Ed,max
+  kind: reject
+  inputs:
+    code: EN
+  expect_error: missing_input

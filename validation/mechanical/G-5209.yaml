@@ -1,0 +1,415 @@
+calculation: mechanical/G-5209
+cases:
+- id: G-5209-V1
+  title: 'Beam end on a 100 mm bearing: t_w = 8, t_f = 12, d = 400, k = 25 mm, F_yw = 345 MPa, LRFD, R_u = 300 kN'
+  kind: hand_calculation
+  source: 'Yielding: 1.00·345·8·(2.5·25 + 100) = 448.5 kN. Crippling, l_b/d = 0.25 > 0.2: 0.75·0.40·8²·[1 + (1.0
+    − 0.2)(8/12)^1.5]·√(E·345·12/8) = 280.4 kN governs; 300 kN needs l_b = 118.5 mm.'
+  inputs:
+    web_thickness: 8 mm
+    flange_thickness: 12 mm
+    depth: 400 mm
+    k_distance: 25 mm
+    bearing_length: 100 mm
+    web_yield_strength: 345 MPa
+    design_basis: LRFD
+    required_reaction: 300 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      utilization:
+        value: 1.07007
+        unit: '1'
+        rel_tol: 1.0e-05
+      crippling_bearing_length:
+        value: 118.479
+        unit: mm
+        rel_tol: 1.0e-05
+      yielding_nominal:
+        value: 448.5
+        unit: kN
+        rel_tol: 1.0e-05
+      crippling_nominal:
+        value: 373.806
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      crippling_term:
+        value: 1.43546
+        unit: '1'
+        rel_tol: 1.0e-05
+      yielding_strength:
+        value: 448.5
+        unit: kN
+        rel_tol: 1.0e-09
+      crippling_strength:
+        value: 280.3544506367939
+        unit: kN
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 280.3544506367939
+        unit: kN
+        rel_tol: 1.0e-09
+      required_bearing_length:
+        value: 118.4793279062541
+        unit: mm
+        rel_tol: 1.0e-09
+      yielding_bearing_length:
+        value: 46.19565217391305
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-5209-V2
+  title: Same beam, 60 mm bearing (l_b/d = 0.15), R_u = 200 kN
+  kind: hand_calculation
+  source: 'Crippling bracket 1 + 3·0.15·0.544 = 1.245: φR_n = 0.75·260.4·1.245 = 243.2 kN; yielding 1.00·345·8·(62.5
+    + 60) = 338.1 kN. 200 kN needs l_b = 200000/(345·8) − 62.5 = 10.0 mm for yielding and 5.9 mm for crippling,
+    so 10.0 mm.'
+  inputs:
+    web_thickness: 8 mm
+    flange_thickness: 12 mm
+    depth: 400 mm
+    k_distance: 25 mm
+    bearing_length: 60 mm
+    web_yield_strength: 345 MPa
+    design_basis: LRFD
+    required_reaction: 200 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 243.146
+        unit: kN
+        rel_tol: 1.0e-05
+      yielding_bearing_length:
+        value: 9.96377
+        unit: mm
+        rel_tol: 1.0e-05
+      crippling_bearing_length:
+        value: 5.88752
+        unit: mm
+        rel_tol: 1.0e-05
+      yielding_nominal:
+        value: 338.1
+        unit: kN
+        rel_tol: 1.0e-05
+      crippling_nominal:
+        value: 324.194
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      crippling_term:
+        value: 1.24495
+        unit: '1'
+        rel_tol: 1.0e-05
+      crippling_strength:
+        value: 243.14561754500662
+        unit: kN
+        rel_tol: 1.0e-09
+      yielding_strength:
+        value: 338.1
+        unit: kN
+        rel_tol: 1.0e-09
+      required_bearing_length:
+        value: 9.963768115942031
+        unit: mm
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.8225523536856661
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5209-V3
+  title: ASD, 100 mm bearing, R_a = 150 kN
+  kind: hand_calculation
+  source: Yielding 448.5/1.50 = 299.0 kN; crippling 373.8/2.00 = 186.9 kN governs; utilization 0.80.
+  inputs:
+    web_thickness: 8 mm
+    flange_thickness: 12 mm
+    depth: 400 mm
+    k_distance: 25 mm
+    bearing_length: 100 mm
+    web_yield_strength: 345 MPa
+    design_basis: ASD
+    required_reaction: 150 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 186.903
+        unit: kN
+        rel_tol: 1.0e-05
+      required_bearing_length:
+        value: 37.2421
+        unit: mm
+        rel_tol: 1.0e-05
+      yielding_bearing_length:
+        value: 19.0217
+        unit: mm
+        rel_tol: 1.0e-05
+      crippling_bearing_length:
+        value: 37.2421
+        unit: mm
+        rel_tol: 1.0e-05
+      yielding_nominal:
+        value: 448.5
+        unit: kN
+        rel_tol: 1.0e-05
+      crippling_nominal:
+        value: 373.806
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      crippling_term:
+        value: 1.43546
+        unit: '1'
+        rel_tol: 1.0e-05
+      yielding_strength:
+        value: 299.0
+        unit: kN
+        rel_tol: 1.0e-09
+      crippling_strength:
+        value: 186.90296709119593
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.8025554774997777
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5209-V4
+  title: 'Thick web where yielding governs: t_w = 14, t_f = 12 mm, l_b = 150 mm, LRFD'
+  kind: hand_calculation
+  source: Yielding 345·14·(62.5 + 150) = 1026.4 kN; crippling 0.75·0.40·14²·[1 + (1.5 − 0.2)(14/12)^1.5]·√(E·345·12/14)
+    is larger.
+  inputs:
+    web_thickness: 14 mm
+    flange_thickness: 12 mm
+    depth: 400 mm
+    k_distance: 25 mm
+    bearing_length: 150 mm
+    web_yield_strength: 345 MPa
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      yielding_nominal:
+        value: 1026.38
+        unit: kN
+        rel_tol: 1.0e-05
+      crippling_nominal:
+        value: 1590.44
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      crippling_term:
+        value: 2.63819
+        unit: '1'
+        rel_tol: 1.0e-05
+      yielding_strength:
+        value: 1026.375
+        unit: kN
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 1026.375
+        unit: kN
+        rel_tol: 1.0e-09
+      crippling_strength:
+        value: 1192.8273317800347
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5209-V5
+  title: Short bearing l_b = 20 mm < k = 25 mm
+  kind: hand_calculation
+  source: 'J10.2 takes l_b = k for an end reaction: yielding 345·8·(62.5 + 25) = 241.5 kN; crippling uses l_b =
+    20 mm.'
+  inputs:
+    web_thickness: 8 mm
+    flange_thickness: 12 mm
+    depth: 400 mm
+    k_distance: 25 mm
+    bearing_length: 20 mm
+    web_yield_strength: 345 MPa
+    design_basis: LRFD
+  expect:
+    warnings:
+    - bearing_length_raised
+    results:
+      available_strength:
+        value: 211.252
+        unit: kN
+        rel_tol: 1.0e-05
+      yielding_nominal:
+        value: 241.5
+        unit: kN
+        rel_tol: 1.0e-05
+      crippling_nominal:
+        value: 281.67
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      crippling_term:
+        value: 1.08165
+        unit: '1'
+        rel_tol: 1.0e-05
+      yielding_strength:
+        value: 241.5
+        unit: kN
+        rel_tol: 1.0e-09
+      crippling_strength:
+        value: 211.25233203776043
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5209-B1
+  title: l_b/d exactly 0.2 (l_b = 80 mm)
+  kind: boundary
+  source: Both crippling expressions give 1 + 0.6·(8/12)^1.5 = 1.327 here, so the strength is continuous.
+  inputs:
+    web_thickness: 8 mm
+    flange_thickness: 12 mm
+    depth: 400 mm
+    k_distance: 25 mm
+    bearing_length: 80 mm
+    web_yield_strength: 345 MPa
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 259.092
+        unit: kN
+        rel_tol: 1.0e-05
+      yielding_strength:
+        value: 393.3
+        unit: kN
+        rel_tol: 1.0e-05
+      yielding_nominal:
+        value: 393.3
+        unit: kN
+        rel_tol: 1.0e-05
+      crippling_nominal:
+        value: 345.456
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      crippling_term:
+        value: 1.3265986323710903
+        unit: '1'
+        rel_tol: 1.0e-09
+      crippling_strength:
+        value: 259.09226029862975
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5209-B2
+  title: Small reaction that the web carries with no bearing length
+  kind: boundary
+  source: 'R_u = 50 kN < 0.75·0.40·t_w²·√(E·F_yw·t_f/t_w) = 195.3 kN and < 1.00·345·8·62.5 = 172.5 kN: required
+    l_b = 0.'
+  inputs:
+    web_thickness: 8 mm
+    flange_thickness: 12 mm
+    depth: 400 mm
+    k_distance: 25 mm
+    bearing_length: 100 mm
+    web_yield_strength: 345 MPa
+    design_basis: LRFD
+    required_reaction: 50 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 280.354
+        unit: kN
+        rel_tol: 1.0e-05
+      yielding_strength:
+        value: 448.5
+        unit: kN
+        rel_tol: 1.0e-05
+      crippling_strength:
+        value: 280.354
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.178346
+        unit: '1'
+        rel_tol: 1.0e-05
+      yielding_bearing_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      crippling_bearing_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      yielding_nominal:
+        value: 448.5
+        unit: kN
+        rel_tol: 1.0e-05
+      crippling_nominal:
+        value: 373.806
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      crippling_term:
+        value: 1.43546
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_bearing_length:
+        value: 0.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-5209-R1
+  title: k not larger than t_f
+  kind: reject
+  inputs:
+    web_thickness: 8 mm
+    flange_thickness: 12 mm
+    depth: 400 mm
+    k_distance: 12 mm
+    bearing_length: 100 mm
+    web_yield_strength: 345 MPa
+    design_basis: LRFD
+  expect_error: invalid_value
+- id: G-5209-R2
+  title: Bearing length 0
+  kind: reject
+  inputs:
+    web_thickness: 8 mm
+    flange_thickness: 12 mm
+    depth: 400 mm
+    k_distance: 25 mm
+    bearing_length: 0 mm
+    web_yield_strength: 345 MPa
+    design_basis: LRFD
+  expect_error: out_of_scope
+- id: G-5209-R3
+  title: Unknown design basis
+  kind: reject
+  inputs:
+    web_thickness: 8 mm
+    flange_thickness: 12 mm
+    depth: 400 mm
+    k_distance: 25 mm
+    bearing_length: 100 mm
+    web_yield_strength: 345 MPa
+    design_basis: WSD
+  expect_error: invalid_value
