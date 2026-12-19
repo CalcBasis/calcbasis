@@ -509,6 +509,8 @@ def test_published_slugs_never_change():
         "mechanical/G-4108": "g-4108-en-equivalent-moment-factor",
         "mechanical/G-4203": "g-4203-gb-out-of-plane",
         "mechanical/G-4204": "g-4204-gb-equivalent-moment-factors",
+        "mechanical/G-3003": "g-3003-aisc-noncompact-web-flexure",
+        "mechanical/G-3004": "g-3004-aisc-slender-web-flexure",
         "mechanical/G-5301": "g-5301-aisc-bearing-stiffener",
         "mechanical/G-5304": "g-5304-aisc-transverse-stiffener",
         "mechanical/G-6001": "g-6001-aisc-panel-zone-shear",

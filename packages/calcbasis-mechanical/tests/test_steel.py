@@ -2801,3 +2801,55 @@ def test_aisc_stiffeners_panel_zone_and_bearing():
         total += thick * (width / n) * y**2
     assert inertia == pytest.approx(total, rel=1e-5)
     assert area == pytest.approx(2 * bs * ts + strip * tw)
+
+
+def test_aisc_f4_f5_i_shaped_flexure():
+    from calcbasis_mechanical.steel.g3003_aisc_noncompact_web_flexure import kc_factor, rt_rect
+    from calcbasis_mechanical.steel.g3004_aisc_slender_web_flexure import bending_reduction
+
+    # R_pg is 1 at h_c/t_w = 5.7·√(E/F_y) and falls linearly beyond
+    e, fy = 2.0e5, 345.0
+    edge = 5.7 * (e / fy) ** 0.5
+    assert bending_reduction(1.6, edge, e, fy) == pytest.approx(1.0)
+    assert bending_reduction(1.6, edge - 10, e, fy) == 1.0
+    assert bending_reduction(1.6, edge + 30, e, fy) == pytest.approx(1 - 1.6 / 1680 * 30)
+    assert kc_factor(1600, 10) == pytest.approx(0.35)
+    assert kc_factor(100, 10) == pytest.approx(0.76)
+    assert rt_rect(400, 0.0) == pytest.approx(400 / 12**0.5)
+
+    common = dict(
+        yield_strength="345 MPa",
+        compression_flange_width="400 mm",
+        compression_flange_thickness="25 mm",
+        web_thickness="10 mm",
+        web_depth="1100 mm",
+        unbraced_length="2000 mm",
+        flange_type="built_up",
+        design_basis="LRFD",
+    )
+    # 400 x 25 flanges on an 1100 x 10 web: noncompact web, F5 is never above F4
+    ix = 2 * (400 * 25**3 / 12 + 400 * 25 * 562.5**2) + 10 * 1100**3 / 12
+    sx = ix / 575.0
+    zx = 2 * 400 * 25 * 562.5 + 10 * 550**2
+    f5 = _run(
+        "G-3004",
+        compression_modulus=f"{sx} mm**3",
+        tension_modulus=f"{sx} mm**3",
+        web_compression_depth="1100 mm",
+        **common,
+    )
+    f4 = _run(
+        "G-3003",
+        compression_modulus=f"{sx} mm**3",
+        tension_modulus=f"{sx} mm**3",
+        web_compression_depth="1100 mm",
+        symmetry="doubly",
+        plastic_modulus=f"{zx} mm**3",
+        minor_inertia=f"{2 * 25 * 400**3 / 12 + 1100 * 1000 / 12} mm**4",
+        flange_inertia=f"{25 * 400**3 / 12} mm**4",
+        torsion_constant=f"{(2 * 400 * 25**3 + 1100 * 1000) / 3} mm**4",
+        flange_centroid_distance="1125 mm",
+        **common,
+    )
+    assert f5["nominal_moment"] <= f4["nominal_moment"] + 1e-9
+    assert f4["nominal_moment"] <= 345 * zx / 1e6

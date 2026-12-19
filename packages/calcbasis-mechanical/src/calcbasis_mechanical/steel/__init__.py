@@ -60,6 +60,8 @@ from . import (  # noqa: F401
     g2511_spring_braced_column,
     g3001_aisc_flexure_compact_i,
     g3002_aisc_flange_local_buckling,
+    g3003_aisc_noncompact_web_flexure,
+    g3004_aisc_slender_web_flexure,
     g3005_aisc_minor_axis_flexure,
     g3006_aisc_box_flexure,
     g3007_aisc_round_hss_flexure,

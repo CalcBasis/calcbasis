@@ -1,0 +1,572 @@
+calculation: mechanical/G-3004
+cases:
+- id: G-3004-V1
+  title: 'Plate girder: flanges 400 × 25, web 1600 × 10, F_y = 345 MPa, braced at 2 m, LRFD'
+  kind: hand_calculation
+  source: 'a_w = 16,000/10,000 = 1.6; R_pg = 1 − 1.6/1680·(160 − 5.7·24.07) = 0.9783. r_t = 400/√(12·(1 + 1.6/6))
+    = 102.6 mm; L_p = 1.1·102.6·24.07 = 2717 mm > 2000: no LTB. Flange b/2t = 8 < 0.38·24.07 = 9.15: compact. M_n
+    = R_pg·F_y·S_xc.'
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 20142424.242424242 mm**3
+    tension_modulus: 20142424.242424242 mm**3
+    compression_flange_width: 400 mm
+    compression_flange_thickness: 25 mm
+    web_thickness: 10 mm
+    web_compression_depth: 1600.0 mm
+    web_depth: 1600 mm
+    unbraced_length: 2000 mm
+    flange_type: built_up
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      yield_moment:
+        value: 6798.39
+        unit: kN*m
+        rel_tol: 1.0e-05
+      aw:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      lp:
+        value: 2716.94
+        unit: mm
+        rel_tol: 1.0e-05
+      lr:
+        value: 9274.45
+        unit: mm
+        rel_tol: 1.0e-05
+      fl_stress:
+        value: 241.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 160.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rw:
+        value: 137.222
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_pf:
+        value: 9.14813
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rf:
+        value: 16.1718
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      rpg:
+        value: 0.9783066823321424
+        unit: '1'
+        rel_tol: 1.0e-09
+      rt:
+        value: 102.59783520851542
+        unit: mm
+        rel_tol: 1.0e-09
+      nominal_moment:
+        value: 6798.386540982739
+        unit: kN*m
+        rel_tol: 1.0e-09
+      available_moment:
+        value: 6118.547886884465
+        unit: kN*m
+        rel_tol: 1.0e-09
+      governing:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-3004-V2
+  title: Same girder braced at 6 m, C_b = 1
+  kind: hand_calculation
+  source: 'L_p = 2717 < 6000 ≤ L_r = π·102.6·√(E/(0.7F_y)) = 9274 mm: F_cr = 345 − 0.3·345·(6000 − 2717)/(9274 −
+    2717) = 293.2 MPa. M_n = R_pg·F_cr·S_xc.'
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 20142424.242424242 mm**3
+    tension_modulus: 20142424.242424242 mm**3
+    compression_flange_width: 400 mm
+    compression_flange_thickness: 25 mm
+    web_thickness: 10 mm
+    web_compression_depth: 1600.0 mm
+    web_depth: 1600 mm
+    unbraced_length: 6000 mm
+    flange_type: built_up
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_moment:
+        value: 5199.56
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 6798.39
+        unit: kN*m
+        rel_tol: 1.0e-05
+      ltb_moment:
+        value: 5777.29
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rpg:
+        value: 0.978307
+        unit: '1'
+        rel_tol: 1.0e-05
+      aw:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      rt:
+        value: 102.598
+        unit: mm
+        rel_tol: 1.0e-05
+      lp:
+        value: 2716.94
+        unit: mm
+        rel_tol: 1.0e-05
+      fl_stress:
+        value: 241.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 160.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rw:
+        value: 137.222
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_pf:
+        value: 9.14813
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rf:
+        value: 16.1718
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      lr:
+        value: 9274.446306869288
+        unit: mm
+        rel_tol: 1.0e-09
+      nominal_moment:
+        value: 5777.2888265851325
+        unit: kN*m
+        rel_tol: 1.0e-09
+      governing:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-3004-V3
+  title: Same girder braced at 15 m, ASD, 2000 kN·m
+  kind: hand_calculation
+  source: 'L_b > L_r: F_cr = π²E/(15,000/102.6)² = 92.3 MPa. M_n/1.67; utilization = 2000/(M_n/1.67).'
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 20142424.242424242 mm**3
+    tension_modulus: 20142424.242424242 mm**3
+    compression_flange_width: 400 mm
+    compression_flange_thickness: 25 mm
+    web_thickness: 10 mm
+    web_compression_depth: 1600.0 mm
+    web_depth: 1600 mm
+    unbraced_length: 15000 mm
+    flange_type: built_up
+    design_basis: ASD
+    required_moment: 2000 kN*m
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      available_moment:
+        value: 1089.38
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 6798.39
+        unit: kN*m
+        rel_tol: 1.0e-05
+      ltb_moment:
+        value: 1819.27
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rpg:
+        value: 0.978307
+        unit: '1'
+        rel_tol: 1.0e-05
+      aw:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      rt:
+        value: 102.598
+        unit: mm
+        rel_tol: 1.0e-05
+      lp:
+        value: 2716.94
+        unit: mm
+        rel_tol: 1.0e-05
+      lr:
+        value: 9274.45
+        unit: mm
+        rel_tol: 1.0e-05
+      fl_stress:
+        value: 241.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 160.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rw:
+        value: 137.222
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_pf:
+        value: 9.14813
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rf:
+        value: 16.1718
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 1819.2708395063771
+        unit: kN*m
+        rel_tol: 1.0e-09
+      utilization:
+        value: 1.835900365943447
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3004-V4
+  title: Wide thin flanges 500 × 16 on the same web, braced at 2 m
+  kind: hand_calculation
+  source: 'b/2t = 15.63. k_c = 4/√160 = 0.316 → 0.35. λ_rf = 0.95·√(0.35·E/(0.7·345)) = 16.17 > 15.63 > λ_pf = 9.15:
+    noncompact, F_cr = 345 − 103.5·(15.63 − 9.15)/(16.17 − 9.15) = 249.5 MPa.'
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 16984679.738562092 mm**3
+    tension_modulus: 16984679.738562092 mm**3
+    compression_flange_width: 500 mm
+    compression_flange_thickness: 16 mm
+    web_thickness: 10 mm
+    web_compression_depth: 1600.0 mm
+    web_depth: 1600 mm
+    unbraced_length: 2000 mm
+    flange_type: built_up
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_moment:
+        value: 3718.24
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 4131.37
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 5711.41
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rpg:
+        value: 0.974691
+        unit: '1'
+        rel_tol: 1.0e-05
+      aw:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rt:
+        value: 125.0
+        unit: mm
+        rel_tol: 1.0e-05
+      lp:
+        value: 3310.18
+        unit: mm
+        rel_tol: 1.0e-05
+      lr:
+        value: 11299.5
+        unit: mm
+        rel_tol: 1.0e-05
+      fl_stress:
+        value: 241.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 160.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rw:
+        value: 137.222
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 15.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_pf:
+        value: 9.14813
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-12
+      lambda_rf:
+        value: 16.17176972650045
+        unit: '1'
+        rel_tol: 1.0e-09
+      flb_moment:
+        value: 4131.373301261402
+        unit: kN*m
+        rel_tol: 1.0e-09
+      governing:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-3004-V5
+  title: Girder with a non-slender web 1000 × 12 (h_c/t_w = 83)
+  kind: hand_calculation
+  source: '83.3 ≤ 5.70·24.07 = 137.2: F5 is conservative here and the calculation says so. R_pg = 1.'
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 11912698.412698414 mm**3
+    tension_modulus: 11912698.412698414 mm**3
+    compression_flange_width: 400 mm
+    compression_flange_thickness: 25 mm
+    web_thickness: 12 mm
+    web_compression_depth: 1000.0 mm
+    web_depth: 1000 mm
+    unbraced_length: 2000 mm
+    flange_type: built_up
+    design_basis: LRFD
+  expect:
+    warnings:
+    - web_not_slender
+    results:
+      available_moment:
+        value: 3698.89
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 4109.88
+        unit: kN*m
+        rel_tol: 1.0e-05
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 4109.88
+        unit: kN*m
+        rel_tol: 1.0e-05
+      aw:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      rt:
+        value: 105.409
+        unit: mm
+        rel_tol: 1.0e-05
+      lp:
+        value: 2791.39
+        unit: mm
+        rel_tol: 1.0e-05
+      lr:
+        value: 9528.59
+        unit: mm
+        rel_tol: 1.0e-05
+      fl_stress:
+        value: 241.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 83.3333
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rw:
+        value: 137.222
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_pf:
+        value: 9.14813
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rf:
+        value: 18.0946
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.438178
+        unit: '1'
+        rel_tol: 1.0e-05
+      rpg:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-3004-B1
+  title: L_b exactly L_p
+  kind: boundary
+  source: At L_b = L_p lateral-torsional buckling does not apply; yielding governs.
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 20142424.242424242 mm**3
+    tension_modulus: 20142424.242424242 mm**3
+    compression_flange_width: 400 mm
+    compression_flange_thickness: 25 mm
+    web_thickness: 10 mm
+    web_compression_depth: 1600.0 mm
+    web_depth: 1600 mm
+    unbraced_length: 2716.938598 mm
+    flange_type: built_up
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_moment:
+        value: 6118.55
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 6798.39
+        unit: kN*m
+        rel_tol: 1.0e-05
+      yield_moment:
+        value: 6798.39
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rpg:
+        value: 0.978307
+        unit: '1'
+        rel_tol: 1.0e-05
+      aw:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      rt:
+        value: 102.598
+        unit: mm
+        rel_tol: 1.0e-05
+      lp:
+        value: 2716.94
+        unit: mm
+        rel_tol: 1.0e-05
+      lr:
+        value: 9274.45
+        unit: mm
+        rel_tol: 1.0e-05
+      fl_stress:
+        value: 241.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 160.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rw:
+        value: 137.222
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_slenderness:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_pf:
+        value: 9.14813
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_rf:
+        value: 16.1718
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-3004-R1
+  title: 'a_w above 10: flange 150 × 10 on the 1600 × 10 web'
+  kind: reject
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 6614115.22633745 mm**3
+    tension_modulus: 6614115.22633745 mm**3
+    compression_flange_width: 150 mm
+    compression_flange_thickness: 10 mm
+    web_thickness: 10 mm
+    web_compression_depth: 1600.0 mm
+    web_depth: 1600 mm
+    unbraced_length: 2000 mm
+    flange_type: built_up
+    design_basis: LRFD
+  expect_error: out_of_scope
+- id: G-3004-R2
+  title: C_b below 1
+  kind: reject
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 20142424.242424242 mm**3
+    tension_modulus: 20142424.242424242 mm**3
+    compression_flange_width: 400 mm
+    compression_flange_thickness: 25 mm
+    web_thickness: 10 mm
+    web_compression_depth: 1600.0 mm
+    web_depth: 1600 mm
+    unbraced_length: 2000 mm
+    flange_type: built_up
+    design_basis: LRFD
+    cb: 0.8
+  expect_error: out_of_scope
+- id: G-3004-R3
+  title: Unknown flange type
+  kind: reject
+  inputs:
+    yield_strength: 345 MPa
+    compression_modulus: 20142424.242424242 mm**3
+    tension_modulus: 20142424.242424242 mm**3
+    compression_flange_width: 400 mm
+    compression_flange_thickness: 25 mm
+    web_thickness: 10 mm
+    web_compression_depth: 1600.0 mm
+    web_depth: 1600 mm
+    unbraced_length: 2000 mm
+    flange_type: welded
+    design_basis: LRFD
+  expect_error: invalid_value

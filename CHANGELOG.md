@@ -32,6 +32,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-2503` 1.0.0 · added · First release. ([#333](https://github.com/CalcBasis/calcbasis/pull/333))
 - `mechanical/G-2507` 1.0.0 · added · First release. ([#335](https://github.com/CalcBasis/calcbasis/pull/335))
 - `mechanical/G-2508` 1.0.0 · added · First release. ([#333](https://github.com/CalcBasis/calcbasis/pull/333))
+- `mechanical/G-3003` 1.0.0 · added · First release. ([#353](https://github.com/CalcBasis/calcbasis/pull/353))
+- `mechanical/G-3004` 1.0.0 · added · First release. ([#353](https://github.com/CalcBasis/calcbasis/pull/353))
 - `mechanical/G-3211` 1.0.0 · added · First release. ([#335](https://github.com/CalcBasis/calcbasis/pull/335))
 - `mechanical/G-3212` 1.0.0 · added · First release. ([#335](https://github.com/CalcBasis/calcbasis/pull/335))
 - `mechanical/G-3612` 1.0.0 · added · First release. ([#350](https://github.com/CalcBasis/calcbasis/pull/350))
