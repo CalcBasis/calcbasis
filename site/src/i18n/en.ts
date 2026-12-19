@@ -3,7 +3,7 @@ export default {
   meta: {
     title: 'CalcBasis: trustworthy engineering calculations for AI agents',
     description:
-      'CalcBasis is an open-source engineering calculation engine with an MCP server. Results carry units, validity checks and cited sources. Early development.',
+      'Open-source engineering calculation engine and MCP server for AI agents. Results carry units, validity checks and cited sources. Free public beta.',
   },
   nav: { calculations: 'Calculations', search: 'Search calculations', searchShort: 'Search', checks: 'Checks', connect: 'Connect', errata: 'Errata', changelog: 'Changelog', notes: 'Notes', about: 'About', github: 'GitHub', toTop: 'Back to top' },
   hero: {
