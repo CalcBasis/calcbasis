@@ -1,0 +1,207 @@
+calculation: mechanical/G-8405
+cases:
+- id: G-8405-P1
+  title: EN 1993-1-2 table 3.1 at 600 °C
+  kind: published
+  source: 'Table 3.1 row 600 °C: k_y = 0.470, k_p = 0.180, k_E = 0.310.'
+  inputs:
+    standard: en_1993_1_2
+    temperature: 600 degC
+  expect:
+    no_warnings: true
+    results:
+      yield_factor:
+        value: 0.47
+        unit: '1'
+        rel_tol: 1.0e-12
+      proportional_factor:
+        value: 0.18
+        unit: '1'
+        rel_tol: 1.0e-12
+      modulus_factor:
+        value: 0.31
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8405-P2
+  title: AISC 360-16 table A-4.2.1 at 1200 °F (649 °C)
+  kind: published
+  source: 'Row 1200 °F (650 °C): k_E = 0.22, k_p = 0.13, k_y = 0.35. Input 648.888… °C = 1200 °F exactly.'
+  inputs:
+    standard: aisc_360_16
+    temperature: 648.8888888889 degC
+  expect:
+    no_warnings: true
+    results:
+      yield_factor:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      proportional_factor:
+        value: 0.13
+        unit: '1'
+        rel_tol: 1.0e-06
+      modulus_factor:
+        value: 0.22
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-8405-V1
+  title: EN, S355 at 550 °C, interpolated
+  kind: hand_calculation
+  source: 'Halfway between 500 and 600 °C: k_y = (0.78 + 0.47)/2 = 0.625, k_p = 0.27, k_E = 0.455; f_y,θ = 0.625·355
+    = 221.9 MPa, E_a,θ = 0.455·210,000 = 95,550 MPa.'
+  inputs:
+    standard: en_1993_1_2
+    temperature: 550 degC
+    yield_strength: 355 MPa
+    elastic_modulus: 210000 MPa
+  expect:
+    no_warnings: true
+    results:
+      yield_factor:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      proportional_factor:
+        value: 0.27
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.455
+        unit: '1'
+        rel_tol: 1.0e-05
+      proportional_limit:
+        value: 95.85
+        unit: MPa
+        rel_tol: 1.0e-05
+      yield_at_temperature:
+        value: 221.875
+        unit: MPa
+        rel_tol: 1.0e-09
+      modulus_at_temperature:
+        value: 95550.0
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8405-V2
+  title: AISC at 900 °F (482.2 °C), interpolated on the °F column
+  kind: hand_calculation
+  source: 'Halfway between 800 °F and 1000 °F: k_y = (0.94 + 0.66)/2 = 0.80, k_p = 0.345, k_E = 0.58.'
+  inputs:
+    standard: aisc_360_16
+    temperature: 482.2222222222 degC
+    yield_strength: 345 MPa
+  expect:
+    no_warnings: true
+    results:
+      proportional_factor:
+        value: 0.345
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_at_temperature:
+        value: 276.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      proportional_limit:
+        value: 119.025
+        unit: MPa
+        rel_tol: 1.0e-05
+      yield_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      modulus_factor:
+        value: 0.58
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-8405-V3
+  title: 'AISC at 300 °C: ambient yield, reduced stiffness'
+  kind: hand_calculation
+  source: '300 °C = 572 °F between 400 °F and 600 °F: k_y = 1 (ambient), k_E = 0.90 − 0.12·172/200 = 0.7968, k_p
+    = 0.80 − 0.22·0.86 = 0.6108.'
+  inputs:
+    standard: aisc_360_16
+    temperature: 300 degC
+  expect:
+    no_warnings: true
+    results:
+      yield_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.7968
+        unit: '1'
+        rel_tol: 1.0e-09
+      proportional_factor:
+        value: 0.6108
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8405-B1
+  title: 'Boundary: 20 °C gives 1.0 for every factor (EN)'
+  kind: boundary
+  source: First table row.
+  inputs:
+    standard: en_1993_1_2
+    temperature: 20 degC
+    yield_strength: 275 MPa
+  expect:
+    no_warnings: true
+    results:
+      yield_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      proportional_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      proportional_limit:
+        value: 275.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      yield_at_temperature:
+        value: 275.0
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-8405-B2
+  title: 'Boundary: 1200 °C, last row, all zero'
+  kind: boundary
+  source: 'Table end: k = 0, warning no_strength.'
+  inputs:
+    standard: en_1993_1_2
+    temperature: 1200 degC
+  expect:
+    warnings:
+    - no_strength
+    results:
+      yield_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      proportional_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      modulus_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-8405-R1
+  title: 'Reject: above 1200 °C'
+  kind: reject
+  source: Beyond the table.
+  inputs:
+    standard: aisc_360_16
+    temperature: 1250 degC
+  expect_error: out_of_scope
+- id: G-8405-R2
+  title: 'Reject: below 20 °C'
+  kind: reject
+  source: Below the first row.
+  inputs:
+    standard: en_1993_1_2
+    temperature: 0 degC
+  expect_error: out_of_scope

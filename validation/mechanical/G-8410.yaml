@@ -1,0 +1,131 @@
+calculation: mechanical/G-8410
+cases:
+- id: G-8410-V1
+  title: Combination 6.10, Q_k,1/G_k = 0.5, ψ_fi = 0.5
+  kind: hand_calculation
+  source: η_fi = (100 + 0.5·50)/(1.35·100 + 1.5·50) = 125/210 = 0.5952.
+  inputs:
+    combination: '6.10'
+    permanent_load: 100 kN
+    variable_load: 50 kN
+    fire_combination_factor: 0.5
+    permanent_factor: 1.35
+    variable_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      load_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      eta_fi:
+        value: 0.5952380952380952
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8410-V2
+  title: Combination 6.10a/6.10b, ψ_0,1 = 0.7, ξ = 0.85
+  kind: hand_calculation
+  source: '(2.5a): 125/(135 + 1.5·0.7·50) = 125/187.5 = 0.6667; (2.5b): 125/(0.85·135 + 75) = 125/189.75 = 0.6588;
+    η_fi = 0.6588.'
+  inputs:
+    combination: 6.10a_6.10b
+    permanent_load: 100 kN
+    variable_load: 50 kN
+    fire_combination_factor: 0.5
+    permanent_factor: 1.35
+    variable_factor: 1.5
+    combination_factor: 0.7
+    reduction_xi: 0.85
+  expect:
+    no_warnings: true
+    results:
+      eta_6_10b:
+        value: 0.658762
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      eta_6_10a:
+        value: 0.6666666666666666
+        unit: '1'
+        rel_tol: 1.0e-09
+      eta_fi:
+        value: 0.6587615283267457
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8410-V3
+  title: E_d,fi from a normal-temperature design force
+  kind: hand_calculation
+  source: 'Q_k,1/G_k = 2, ψ_fi = 0.3: η_fi = (100 + 60)/(135 + 300) = 0.3678; E_d,fi = 0.3678·800 = 294.3 kN.'
+  inputs:
+    combination: '6.10'
+    permanent_load: 100 kN
+    variable_load: 200 kN
+    fire_combination_factor: 0.3
+    permanent_factor: 1.35
+    variable_factor: 1.5
+    design_effect: 800 kN
+  expect:
+    no_warnings: true
+    results:
+      eta_fi:
+        value: 0.367816
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_design_effect:
+        value: 294.2528735632184
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8410-B1
+  title: 'Boundary: no variable action gives η_fi = 1/γ_G'
+  kind: boundary
+  source: 'Q_k,1 = 0: η_fi = 100/135 = 0.7407.'
+  inputs:
+    combination: '6.10'
+    permanent_load: 100 kN
+    variable_load: 0 kN
+    fire_combination_factor: 0.5
+    permanent_factor: 1.35
+    variable_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      load_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      eta_fi:
+        value: 0.7407407407407407
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8410-R1
+  title: 'Reject: 6.10a/6.10b without ξ'
+  kind: reject
+  source: Missing ξ.
+  inputs:
+    combination: 6.10a_6.10b
+    permanent_load: 100 kN
+    variable_load: 50 kN
+    fire_combination_factor: 0.5
+    permanent_factor: 1.35
+    variable_factor: 1.5
+    combination_factor: 0.7
+  expect_error: missing_input
+- id: G-8410-R2
+  title: 'Reject: ψ_fi above 1'
+  kind: reject
+  source: Out of range.
+  inputs:
+    combination: '6.10'
+    permanent_load: 100 kN
+    variable_load: 50 kN
+    fire_combination_factor: 1.2
+    permanent_factor: 1.35
+    variable_factor: 1.5
+  expect_error: out_of_scope
