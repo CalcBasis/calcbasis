@@ -2419,3 +2419,37 @@ def test_steel_batch_43_gb_joints():
         segments=[{"length": "100 mm", "angle": "90 deg"}, {"length": "300 mm", "angle": "0 deg"}],
     )
     assert g["capacity"] == pytest.approx((100.0 + 300.0 / math.sqrt(3.0)) * 10.0 * 215.0 * 1e-3)
+
+
+def test_gb_bearings_and_column_bases():
+    from calcbasis_mechanical.steel.g6309_gb_embedded_column_base import bearing_stress, required_depth
+    from calcbasis_mechanical.steel.g6311_gb_bearing_contact import line_contact_capacity
+
+    # at the required depth the concrete stress equals the limit, and it falls as the depth grows
+    for moment, shear, width, limit in (
+        (300e6, 100e3, 300.0, 14.3),
+        (0.0, 80e3, 400.0, 13.36),
+        (500e6, 0.0, 350.0, 19.1),
+    ):
+        d = required_depth(moment, shear, width, limit)
+        assert bearing_stress(moment, shear, width, d) == pytest.approx(limit, rel=1e-9)
+        assert bearing_stress(moment, shear, width, 1.1 * d) < limit
+    # closed forms of the two limits: moment only 4M/(b·d²), shear only (1 + √2)·V/(b·d)
+    assert bearing_stress(300e6, 0.0, 300.0, 600.0) == pytest.approx(4.0 * 300e6 / (300.0 * 600.0**2))
+    assert bearing_stress(0.0, 100e3, 300.0, 600.0) == pytest.approx((1.0 + math.sqrt(2.0)) * 100e3 / (300.0 * 600.0))
+    # line contact capacity is linear in n, d and l and quadratic in f
+    base = line_contact_capacity(1, 200.0, 300.0, 215.0, 206000.0)
+    assert line_contact_capacity(3, 200.0, 300.0, 215.0, 206000.0) == pytest.approx(3.0 * base)
+    assert line_contact_capacity(1, 200.0, 300.0, 430.0, 206000.0) == pytest.approx(4.0 * base)
+    r = _run("G-6311", bearing_type="roller", diameter="200 mm", contact_length="300 mm", design_strength="215 MPa")
+    assert r["capacity"] == pytest.approx(base * 1e-3)
+    s = _run(
+        "G-6310",
+        column_type="lattice_two_limb",
+        section_size="1000 mm",
+        limb_width="300 mm",
+        limb_tension="900 kN",
+        grout_tensile_strength="1.43 MPa",
+        limb_tube_diameter="300 mm",
+    )
+    assert s["pullout_depth"] * 1.43 * math.pi * 400.0 == pytest.approx(900e3)

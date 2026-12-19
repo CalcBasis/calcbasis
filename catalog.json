@@ -174,7 +174,7 @@
     }
   },
   "counts": {
-    "available": 717,
+    "available": 720,
     "hosted": 82,
     "planned": 0
   },
@@ -60806,7 +60806,7 @@
       "group": "steel-joints",
       "slug": "g-6004-gb-panel-zone-shear",
       "guidance": "Use this for a rigid beam-to-column joint. The beam moments enter the column as a pair of flange forces, and the piece of column web between them, the panel zone, carries those forces in shear. A stocky panel can take more than the ordinary shear strength because the column flanges help. A slender panel can take less because it may buckle. A column that is heavily loaded in compression has less to spare for shear.",
-      "updated": "2026-12-19T04:29:53+00:00",
+      "updated": "2026-12-19T04:39:21+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -61089,7 +61089,7 @@
       "group": "steel-joints",
       "slug": "g-6005-gb-unstiffened-column-check",
       "guidance": "Use this to decide whether a column needs stiffeners where a beam is welded to its flange. The beam compression flange pushes on the column web, which can yield or buckle. The beam tension flange pulls on the column flange, which can bend away from the web. If the web and the flange are thick enough, the stiffeners can be left out. If not, fit stiffeners in line with the beam flanges.",
-      "updated": "2026-12-19T04:29:53+00:00",
+      "updated": "2026-12-19T04:39:21+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -61318,7 +61318,7 @@
       "group": "steel-joints",
       "slug": "g-6205-gb-gusset-plate-strength",
       "guidance": "Use this for the plate that joins a member to the rest of a truss or frame. The member can tear a piece out of the plate along a line that follows the end and the sides of the connection. Parts of the line that lie across the force are pulled apart and count in full. Parts that lie along the force are sheared and count for less. For truss gussets you can also use the simpler effective width check.",
-      "updated": "2026-12-19T04:29:53+00:00",
+      "updated": "2026-12-19T04:39:21+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -61335,6 +61335,728 @@
         }
       ],
       "featured_case": "G-6205-V1"
+    },
+    {
+      "id": "mechanical/G-6309",
+      "name": "Embedment depth of an embedded column base (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Embedment depth of a steel column cast into a reinforced concrete foundation per GB 50017 clause 12.7.9: the concrete bearing stress from the moment and shear at the column bottom for H, box and circular tube columns, the depth at which it meets the limit, and the least depth of Table 12.7.10.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "column_type",
+          "description": "H or box column, or circular tube column.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "h_or_box",
+            "circular_tube"
+          ]
+        },
+        {
+          "name": "moment",
+          "description": "Design moment at the bottom of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "shear",
+          "description": "Design shear at the bottom of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "width",
+          "description": "Flange width of the column, or outside diameter of the tube.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{f}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Design compressive strength of the concrete (GB 50010).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_c",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{c}"
+        },
+        {
+          "name": "section_depth",
+          "description": "Depth of the H or box section, for the least depth of Table 12.7.10.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "embedment_depth",
+          "description": "Embedment depth to be checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_depth",
+          "description": "Least embedment depth.",
+          "unit": "mm",
+          "symbol": "d_min",
+          "symbol_latex": "d_{\\min}"
+        },
+        {
+          "name": "strength_depth",
+          "description": "Depth at which the concrete stress equals its limit.",
+          "unit": "mm",
+          "symbol": "d_s",
+          "symbol_latex": "d_{s}"
+        },
+        {
+          "name": "table_depth",
+          "description": "Least depth of Table 12.7.10.",
+          "unit": "mm",
+          "symbol": "d_t",
+          "symbol_latex": "d_{t}"
+        },
+        {
+          "name": "concrete_stress",
+          "description": "Concrete bearing stress at the depth entered.",
+          "unit": "MPa",
+          "symbol": "σ_c",
+          "symbol_latex": "\\sigma_c"
+        },
+        {
+          "name": "stress_utilisation",
+          "description": "Concrete stress divided by its limit.",
+          "unit": "1",
+          "symbol": "u_σ",
+          "symbol_latex": "u_{\\sigma}"
+        },
+        {
+          "name": "depth_utilisation",
+          "description": "Least depth divided by the depth entered.",
+          "unit": "1",
+          "symbol": "u_d",
+          "symbol_latex": "u_{d}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stress_limit",
+          "description": "f_c, or 0.8·f_c for circular tubes.",
+          "unit": "MPa",
+          "symbol": "f_lim",
+          "symbol_latex": "f_{\\mathrm{lim}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "a = V/(b_f·d), b = 2M/(b_f·d²)",
+          "latex": "a = \\frac{V}{b_f d}, \\quad b = \\frac{2M}{b_f d^2}"
+        },
+        {
+          "text": "σ_c = a + b + ½·√((2a + 2b)² + 4a²)",
+          "latex": "\\sigma_c = a + b + \\frac{1}{2} \\sqrt{(2a + 2b)^2 + 4a^2}"
+        },
+        {
+          "text": "H, box: σ_c ≤ f_c; circular tube (b_f = D): σ_c ≤ 0.8·f_c",
+          "latex": "\\sigma_c \\le f_c \\;\\text{(H, box)}, \\quad \\sigma_c \\le 0.8 f_c \\;\\text{(tube, } b_f = D\\text{)}"
+        },
+        {
+          "text": "d ≥ 1.5·h_c or 1.5·D",
+          "latex": "d \\ge 1.5\\, h_c \\;\\text{or}\\; 1.5\\, D"
+        }
+      ],
+      "assumptions": [
+        "The moment and shear act in the plane for which the width is entered."
+      ],
+      "limitations": [
+        "Reinforcement around the embedded column, cover and edge distances, and the base plate follow clauses 12.7.7 and 12.7.8 and GB 50010; they are not checked here.",
+        "The same expressions serve solid columns set in a socket (clause 12.7.10)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "12.7.9, expressions (12.7.9-1) and (12.7.9-2); Table 12.7.10",
+          "note": "Embedment depth d of an embedded column base. H and box columns: V/(b_f·d) + 2M/(b_f·d²) + ½·√[(2V/(b_f·d) + 4M/(b_f·d²))² + 4V²/(b_f²·d²)] ≤ f_c. Circular tubes: the same expression with the outside diameter D in place of b_f, limited to 0.8·f_c. M and V are the design moment and shear at the bottom of the column, f_c the design compressive strength of the concrete. The depth is also not less than the value of Table 12.7.10 for solid columns: 1.5 times the section depth, or 1.5·D. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-6310",
+        "mechanical/G-6311",
+        "mechanical/G-6005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-6309.yaml"
+      },
+      "name_zh": "国标埋入式柱脚埋入深度（混凝土承压应力）",
+      "keywords": [
+        "GB 50017 embedded column base depth",
+        "column embedment concrete bearing stress",
+        "embedded base moment shear check",
+        "steel column cast into foundation",
+        "埋入式柱脚 埋深",
+        "柱脚埋入深度",
+        "埋入式柱脚 混凝土承压",
+        "插入式柱脚 实腹柱 计算"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6309-gb-embedded-column-base",
+      "guidance": "Use this for a steel column whose foot is cast into a concrete foundation. The moment and shear at the foot make the column lean on the concrete, pressing one way near the top of the embedment and the other way near the bottom. The deeper the column goes in, the lower this pressure. The calculation gives the pressure for a chosen depth and the least depth at which the concrete can take it.",
+      "updated": "2026-12-19T04:41:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 343,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/343"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6309-V1"
+    },
+    {
+      "id": "mechanical/G-6310",
+      "name": "Insertion depth of a socket column base (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Least depth to which a steel column is set into the socket of a concrete foundation per GB 50017 clause 12.7.10: the table values for solid and two-limb lattice columns, the erection limits, and the pull-out check of a lattice limb in tension.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "column_type",
+          "description": "Solid H or box column, solid circular tube, or two-limb lattice column.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "solid_h_or_box",
+            "solid_circular_tube",
+            "lattice_two_limb"
+          ]
+        },
+        {
+          "name": "section_size",
+          "description": "Section depth (long side) of an H or box column, outside diameter of a tube, or for a lattice column the overall distance over the two limbs across the virtual axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "limb_width",
+          "description": "Lattice column: limb width along the virtual axis, or limb tube diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{c}"
+        },
+        {
+          "name": "limb_tension",
+          "description": "Lattice column: design tension in a limb.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "grout_tensile_strength",
+          "description": "Design tensile strength of the concrete cast in the socket.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_t",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{t}"
+        },
+        {
+          "name": "limb_perimeter",
+          "description": "Perimeter of the outline of the limb.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "limb_tube_diameter",
+          "description": "Outside diameter of a circular tube limb, for S = π·(D + 100).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "erection_length",
+          "description": "Lattice column: length of the column when it is erected.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "insertion_depth",
+          "description": "Insertion depth to be checked.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_depth",
+          "description": "Least insertion depth.",
+          "unit": "mm",
+          "symbol": "d_min",
+          "symbol_latex": "d_{\\min}"
+        },
+        {
+          "name": "table_depth",
+          "description": "Depth from Table 12.7.10.",
+          "unit": "mm",
+          "symbol": "d_t",
+          "symbol_latex": "d_{t}"
+        },
+        {
+          "name": "pullout_depth",
+          "description": "Depth for the tension in a lattice limb.",
+          "unit": "mm",
+          "symbol": "d_N",
+          "symbol_latex": "d_{N}"
+        },
+        {
+          "name": "erection_depth",
+          "description": "One twentieth of the erection length.",
+          "unit": "mm",
+          "symbol": "d_L",
+          "symbol_latex": "d_{L}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Least depth divided by the depth entered.",
+          "unit": "1",
+          "symbol": "u_d",
+          "symbol_latex": "u_{d}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "perimeter",
+          "description": "Perimeter used in the pull-out check.",
+          "unit": "mm",
+          "symbol": "S_0",
+          "symbol_latex": "S_{0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "solid: d ≥ 1.5·h_c or 1.5·D",
+          "latex": "d \\ge 1.5\\, h_c \\;\\text{or}\\; 1.5\\, D \\quad \\text{(solid)}"
+        },
+        {
+          "text": "lattice: d ≥ max(0.5·h_c, 1.5·b_c), d ≥ 500 mm, d ≥ L/20",
+          "latex": "d \\ge \\max(0.5\\, h_c,\\; 1.5\\, b_c), \\quad d \\ge 500\\ \\text{mm}, \\quad d \\ge \\frac{L}{20} \\quad \\text{(lattice)}"
+        },
+        {
+          "text": "d ≥ N/(f_t·S), S = π·(D + 100) for a tube limb",
+          "latex": "d \\ge \\frac{N}{f_t S}, \\quad S = \\pi (D + 100)"
+        }
+      ],
+      "assumptions": [
+        "Lengths in the tube limb perimeter expression are in millimetres, as in the standard."
+      ],
+      "limitations": [
+        "Solid columns are also checked for moment and shear by clause 12.7.9 (G-6309).",
+        "The socket walls, the foundation below the column and the detailing of clause 12.7.11 are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "12.7.10, expressions (12.7.10-1) and (12.7.10-2), Table 12.7.10 and its notes",
+          "note": "Least insertion depth of a steel column in a concrete socket: 1.5·h_c or 1.5·D for solid columns; for two-limb lattice columns the larger of 0.5·h_c and 1.5·b_c (or D), and not less than 500 mm nor 1/20 of the column length at erection. h_c is the section depth, or for lattice columns the overall distance over the two limbs; b_c is the limb width along the virtual axis. A limb in tension also needs d ≥ N/(f_t·S), with f_t the design tensile strength of the fine-aggregate concrete cast in the socket and S the perimeter of the limb outline, π·(D + 100) for a circular tube limb. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-6309",
+        "mechanical/G-6311",
+        "mechanical/G-2406"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-6310.yaml"
+      },
+      "name_zh": "国标插入式柱脚最小插入深度（实腹柱与双肢格构柱）",
+      "keywords": [
+        "GB 50017 socket column base depth",
+        "column insertion depth foundation cup",
+        "lattice column limb pull-out socket",
+        "pocket base minimum embedment",
+        "插入式柱脚",
+        "最小插入深度",
+        "杯口基础 钢柱",
+        "双肢格构柱 柱脚"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6310-gb-socket-base-depth",
+      "guidance": "Use this for a steel column that is lowered into a socket left in the foundation and then grouted in. The column must go in deep enough to act as fixed. Solid columns and two-limb lattice columns have different least depths. A lattice column also needs enough depth to stay upright while it is erected, and a limb in tension must not pull out of the grout.",
+      "updated": "2026-12-19T04:41:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 343,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/343"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6310-V3"
+    },
+    {
+      "id": "mechanical/G-6311",
+      "name": "Curved, roller and pin bearings: contact strength (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Largest reaction of a curved (rocker) bearing or a roller bearing on a flat plate per GB 50017 clause 12.6.2, and the bearing stress of a pin bearing per clause 12.6.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bearing_type",
+          "description": "Curved (rocker) bearing, roller bearing or pin bearing.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "curved",
+            "roller",
+            "pin"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Twice the radius of the curved surface at the contact, the roller diameter, or the pin diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "contact_length",
+          "description": "Length of the contact line, or of the pin contact surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "reaction",
+          "description": "Design reaction of the bearing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "roller_count",
+          "description": "Number of rollers.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 20,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "A curved bearing and a single roller have one contact line.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "Value of Table 4.4.8 of GB 50017-2017.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "contact_angle",
+          "description": "Pin bearing: central angle of the free contact surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 180.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "capacity",
+          "description": "Largest reaction the bearing can carry.",
+          "unit": "kN",
+          "symbol": "R_max",
+          "symbol_latex": "R_{max}"
+        },
+        {
+          "name": "utilisation",
+          "description": "R divided by the capacity.",
+          "unit": "1",
+          "symbol": "R/R_max",
+          "symbol_latex": "R/R_{max}"
+        },
+        {
+          "name": "bearing_stress",
+          "description": "Pin bearing stress 2R/(d·l).",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "curved, roller: R ≤ 40·n·d·l·f²/E",
+          "latex": "R \\le \\frac{40\\, n\\, d\\, l\\, f^2}{E}"
+        },
+        {
+          "text": "pin: σ = 2R/(d·l) ≤ f",
+          "latex": "\\sigma = \\frac{2R}{d\\, l} \\le f"
+        }
+      ],
+      "assumptions": [
+        "The load is shared equally by the rollers."
+      ],
+      "limitations": [
+        "Contact strength only. The plates, the bearing of the masonry or concrete below, and the anchorage are separate checks.",
+        "Flat plate bearings, elastomeric pads and spherical bearings are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "12.6.2, expression (12.6.2); 12.6.3, expression (12.6.3); Table 4.4.8",
+          "note": "Curved (rocker) and roller bearings: R ≤ 40·n·d·l·f²/E, with d twice the radius of the curved surface at the contact point or the roller diameter, n the number of rollers (1 for a curved bearing) and l the contact length. Pin bearings whose two cylindrical surfaces of equal radius are in free contact over a central angle of at least 90°: σ = 2R/(d·l) ≤ f, with d the pin diameter and l its contact length. E = 206,000 MPa from Table 4.4.8. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-5208",
+        "mechanical/G-6309",
+        "mechanical/G-6310"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-6311.yaml"
+      },
+      "name_zh": "国标弧形支座、辊轴支座与铰轴支座承载力",
+      "keywords": [
+        "GB 50017 roller bearing reaction",
+        "rocker bearing line contact strength",
+        "pin bearing stress hinge support",
+        "steel bearing Hertz contact design",
+        "弧形支座",
+        "辊轴支座 承载力",
+        "铰轴支座 承压应力",
+        "支座反力 接触强度"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6311-gb-bearing-contact",
+      "guidance": "Use this for the steel bearing under the end of a beam or truss. A curved bearing or a roller touches the plate below along a line, so the steel there is squeezed very hard. A larger radius, a longer contact line or stronger steel lets it carry more. A pin bearing sits in a matching seat and is checked for the pressure on that seat.",
+      "updated": "2026-12-19T04:41:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 343,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/343"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6311-V1"
     },
     {
       "id": "mechanical/G-6506",

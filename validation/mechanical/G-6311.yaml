@@ -1,0 +1,159 @@
+calculation: mechanical/G-6311
+cases:
+- id: G-6311-V1
+  title: Curved bearing, r = 200 mm, 300 mm long, f = 215 MPa
+  kind: hand_calculation
+  source: d = 2 x 200 = 400 mm. R = 40 x 1 x 400 x 300 x 215²/206,000 = 1,077,087 N = 1077.1 kN. 800/1077.1 = 0.743.
+  inputs:
+    bearing_type: curved
+    diameter: 400 mm
+    contact_length: 300 mm
+    design_strength: 215 MPa
+    reaction: 800 kN
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 1077.087
+        unit: kN
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 0.742744
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6311-V2
+  title: Three rollers of 120 mm diameter, 400 mm long
+  kind: hand_calculation
+  source: R = 40 x 3 x 120 x 400 x 215²/206,000 = 1,292,505 N = 1292.5 kN.
+  inputs:
+    bearing_type: roller
+    diameter: 120 mm
+    contact_length: 400 mm
+    design_strength: 215 MPa
+    roller_count: 3
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 1292.505
+        unit: kN
+        rel_tol: 1.0e-06
+- id: G-6311-V3
+  title: Pin of 100 mm diameter, 250 mm contact length, R = 2000 kN
+  kind: hand_calculation
+  source: σ = 2 x 2,000,000/(100 x 250) = 160 MPa. Largest reaction 100 x 250 x 215/2 = 2687.5 kN. 2000/2687.5 =
+    0.744.
+  inputs:
+    bearing_type: pin
+    diameter: 100 mm
+    contact_length: 250 mm
+    design_strength: 215 MPa
+    reaction: 2000 kN
+  expect:
+    no_warnings: true
+    results:
+      bearing_stress:
+        value: 160
+        unit: MPa
+        rel_tol: 1.0e-09
+      capacity:
+        value: 2687.5
+        unit: kN
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 0.744186
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6311-V4
+  title: Curved bearing of V1 with R = 1200 kN
+  kind: hand_calculation
+  source: '1200/1077.1 = 1.114: fails.'
+  inputs:
+    bearing_type: curved
+    diameter: 400 mm
+    contact_length: 300 mm
+    design_strength: 215 MPa
+    reaction: 1200 kN
+  expect:
+    warnings:
+    - check_fails
+    results:
+      capacity:
+        value: 1077.09
+        unit: kN
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.114116
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6311-B1
+  title: Pin bearing with a contact angle of exactly 90°
+  kind: boundary
+  source: 'The expression applies from 90°: capacity 2687.5 kN.'
+  inputs:
+    bearing_type: pin
+    diameter: 100 mm
+    contact_length: 250 mm
+    design_strength: 215 MPa
+    contact_angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 2687.5
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6311-B2
+  title: Pin bearing loaded to its capacity
+  kind: boundary
+  source: σ = 2 x 2,687,500/(100 x 250) = 215 MPa = f.
+  inputs:
+    bearing_type: pin
+    diameter: 100 mm
+    contact_length: 250 mm
+    design_strength: 215 MPa
+    reaction: 2687.5 kN
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 2687.5
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_stress:
+        value: 215
+        unit: MPa
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6311-R1
+  title: Pin bearing with a contact angle of 80°
+  kind: reject
+  inputs:
+    bearing_type: pin
+    diameter: 100 mm
+    contact_length: 250 mm
+    design_strength: 215 MPa
+    contact_angle: 80 deg
+  expect_error: out_of_scope
+- id: G-6311-R2
+  title: Curved bearing with two rollers
+  kind: reject
+  inputs:
+    bearing_type: curved
+    diameter: 400 mm
+    contact_length: 300 mm
+    design_strength: 215 MPa
+    roller_count: 2
+  expect_error: invalid_value
+- id: G-6311-R3
+  title: Zero diameter
+  kind: reject
+  inputs:
+    bearing_type: curved
+    diameter: 0 mm
+    contact_length: 300 mm
+    design_strength: 215 MPa
+  expect_error: out_of_scope

@@ -71,6 +71,8 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "R/R_max": r"R/R_{max}",
+    "u_σ": r"u_{\sigma}",
     "τ_p/f_ps": r"\tau_p/f_{ps}",
     "[λ_n,s]": r"[\lambda_{n,s}]",
     "λ_n,s": r"\lambda_{n,s}",
@@ -3272,6 +3274,45 @@ STEEL = {
             r"N \le \sum (\eta_i A_i)\, f, \quad A_i = t\, l_i",
             r"\eta_i = \frac{1}{\sqrt{1 + 2 \cos^2 \alpha_i}}",
             r"\sigma = \frac{N}{b_e t} \le f",
+        ],
+    },
+    "mechanical/G-6309": {
+        "group": "steel-joints",
+        "slug": "g-6309-gb-embedded-column-base",
+        "featured_case": "G-6309-V1",
+        "guidance": (
+            "Use this for a steel column whose foot is cast into a concrete foundation. The moment and shear at the foot make the column lean on the concrete, pressing one way near the top of the embedment and the other way near the bottom. The deeper the column goes in, the lower this pressure. The calculation gives the pressure for a chosen depth and the least depth at which the concrete can take it."
+        ),
+        "formulas_latex": [
+            r"a = \frac{V}{b_f d}, \quad b = \frac{2M}{b_f d^2}",
+            r"\sigma_c = a + b + \frac{1}{2} \sqrt{(2a + 2b)^2 + 4a^2}",
+            r"\sigma_c \le f_c \;\text{(H, box)}, \quad \sigma_c \le 0.8 f_c \;\text{(tube, } b_f = D\text{)}",
+            r"d \ge 1.5\, h_c \;\text{or}\; 1.5\, D",
+        ],
+    },
+    "mechanical/G-6310": {
+        "group": "steel-joints",
+        "slug": "g-6310-gb-socket-base-depth",
+        "featured_case": "G-6310-V3",
+        "guidance": (
+            "Use this for a steel column that is lowered into a socket left in the foundation and then grouted in. The column must go in deep enough to act as fixed. Solid columns and two-limb lattice columns have different least depths. A lattice column also needs enough depth to stay upright while it is erected, and a limb in tension must not pull out of the grout."
+        ),
+        "formulas_latex": [
+            r"d \ge 1.5\, h_c \;\text{or}\; 1.5\, D \quad \text{(solid)}",
+            r"d \ge \max(0.5\, h_c,\; 1.5\, b_c), \quad d \ge 500\ \text{mm}, \quad d \ge \frac{L}{20} \quad \text{(lattice)}",
+            r"d \ge \frac{N}{f_t S}, \quad S = \pi (D + 100)",
+        ],
+    },
+    "mechanical/G-6311": {
+        "group": "steel-joints",
+        "slug": "g-6311-gb-bearing-contact",
+        "featured_case": "G-6311-V1",
+        "guidance": (
+            "Use this for the steel bearing under the end of a beam or truss. A curved bearing or a roller touches the plate below along a line, so the steel there is squeezed very hard. A larger radius, a longer contact line or stronger steel lets it carry more. A pin bearing sits in a matching seat and is checked for the pressure on that seat."
+        ),
+        "formulas_latex": [
+            r"R \le \frac{40\, n\, d\, l\, f^2}{E}",
+            r"\sigma = \frac{2R}{d\, l} \le f",
         ],
     },
 }

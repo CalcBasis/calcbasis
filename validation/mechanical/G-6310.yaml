@@ -1,0 +1,228 @@
+calculation: mechanical/G-6310
+cases:
+- id: G-6310-V1
+  title: Solid H column 500 mm deep, inserted 800 mm
+  kind: hand_calculation
+  source: 1.5 x 500 = 750 mm; 750/800 = 0.9375.
+  inputs:
+    column_type: solid_h_or_box
+    section_size: 500 mm
+    insertion_depth: 800 mm
+  expect:
+    no_warnings: true
+    results:
+      table_depth:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_depth:
+        value: 750
+        unit: mm
+        rel_tol: 1.0e-12
+      utilisation:
+        value: 0.9375
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6310-V2
+  title: Solid circular tube, D = 400 mm
+  kind: hand_calculation
+  source: 1.5 x 400 = 600 mm.
+  inputs:
+    column_type: solid_circular_tube
+    section_size: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      table_depth:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_depth:
+        value: 600
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-6310-V3
+  title: Lattice column 1500 mm over the limbs, limbs 400 mm wide, 12 m long at erection
+  kind: hand_calculation
+  source: max(0.5 x 1500, 1.5 x 400) = 750 mm; 12,000/20 = 600 mm; floor 500 mm. 750 mm governs.
+  inputs:
+    column_type: lattice_two_limb
+    section_size: 1500 mm
+    limb_width: 400 mm
+    erection_length: 12 m
+  expect:
+    no_warnings: true
+    results:
+      table_depth:
+        value: 750
+        unit: mm
+        rel_tol: 1.0e-12
+      erection_depth:
+        value: 600
+        unit: mm
+        rel_tol: 1.0e-12
+      minimum_depth:
+        value: 750
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-6310-V4
+  title: 'Lattice limb in tension: N = 1200 kN, f_t = 1.43 MPa, S = 1200 mm'
+  kind: hand_calculation
+  source: 'Table: max(0.5 x 1000, 1.5 x 300) = 500 mm. Pull-out: 1,200,000/(1.43 x 1200) = 699.3 mm, which governs.'
+  inputs:
+    column_type: lattice_two_limb
+    section_size: 1000 mm
+    limb_width: 300 mm
+    limb_tension: 1200 kN
+    grout_tensile_strength: 1.43 MPa
+    limb_perimeter: 1200 mm
+  expect:
+    no_warnings: true
+    results:
+      perimeter:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      pullout_depth:
+        value: 699.301
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_depth:
+        value: 699.301
+        unit: mm
+        rel_tol: 1.0e-06
+      table_depth:
+        value: 500
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-6310-V5
+  title: Tube limbs of 300 mm diameter, N = 900 kN
+  kind: hand_calculation
+  source: 'S = π x (300 + 100) = 1256.6 mm. Pull-out: 900,000/(1.43 x 1256.6) = 500.8 mm. Table: max(0.5 x 1200,
+    1.5 x 300) = 600 mm, which governs.'
+  inputs:
+    column_type: lattice_two_limb
+    section_size: 1200 mm
+    limb_width: 300 mm
+    limb_tension: 900 kN
+    grout_tensile_strength: 1.43 MPa
+    limb_tube_diameter: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      table_depth:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      perimeter:
+        value: 1256.637
+        unit: mm
+        rel_tol: 1.0e-06
+      pullout_depth:
+        value: 500.837
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_depth:
+        value: 600
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-6310-V6
+  title: Lattice column of V3 inserted 700 mm
+  kind: hand_calculation
+  source: '750/700 = 1.071: too shallow.'
+  inputs:
+    column_type: lattice_two_limb
+    section_size: 1500 mm
+    limb_width: 400 mm
+    erection_length: 12 m
+    insertion_depth: 700 mm
+  expect:
+    warnings:
+    - insertion_too_shallow
+    results:
+      minimum_depth:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-05
+      table_depth:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-05
+      erection_depth:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 1.071429
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6310-B1
+  title: 'Small lattice column: the 500 mm floor governs'
+  kind: boundary
+  source: max(0.5 x 800, 1.5 x 200) = 400 mm, less than 500 mm.
+  inputs:
+    column_type: lattice_two_limb
+    section_size: 800 mm
+    limb_width: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      table_depth:
+        value: 400
+        unit: mm
+        rel_tol: 1.0e-12
+      minimum_depth:
+        value: 500
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-6310-B2
+  title: 'Long column: the erection length governs'
+  kind: boundary
+  source: 16,000/20 = 800 mm, more than the table value of 500 mm.
+  inputs:
+    column_type: lattice_two_limb
+    section_size: 1000 mm
+    limb_width: 300 mm
+    erection_length: 16 m
+  expect:
+    no_warnings: true
+    results:
+      table_depth:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-05
+      erection_depth:
+        value: 800
+        unit: mm
+        rel_tol: 1.0e-12
+      minimum_depth:
+        value: 800
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-6310-R1
+  title: Solid column with a limb width
+  kind: reject
+  inputs:
+    column_type: solid_h_or_box
+    section_size: 500 mm
+    limb_width: 200 mm
+  expect_error: invalid_value
+- id: G-6310-R2
+  title: Lattice column without the limb width
+  kind: reject
+  inputs:
+    column_type: lattice_two_limb
+    section_size: 1500 mm
+  expect_error: invalid_value
+- id: G-6310-R3
+  title: Pull-out check with both a perimeter and a tube diameter
+  kind: reject
+  inputs:
+    column_type: lattice_two_limb
+    section_size: 1500 mm
+    limb_width: 300 mm
+    limb_tension: 900 kN
+    grout_tensile_strength: 1.43 MPa
+    limb_perimeter: 1200 mm
+    limb_tube_diameter: 300 mm
+  expect_error: invalid_value
