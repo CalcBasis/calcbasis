@@ -1,0 +1,259 @@
+calculation: mechanical/G-5203
+cases:
+- id: G-5203-V1
+  title: Web 10 mm, flange 16 mm, d = 400 mm, 100 mm bearing, F_y = 345 MPa, force 1 m from the end, LRFD
+  kind: hand_calculation
+  source: (t_w/t_f)^1.5 = 0.4941; B = 1 + 3·0.25·0.4941 = 1.3706; √(E·F_yw·t_f/t_w) = √(199,947.96·345·1.6) = 10,505.8
+    MPa. R_n = 0.80·100·1.3706·10,505.8 = 1,151.9 kN; φR_n = 0.75·R_n = 863.9 kN.
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    depth: 400 mm
+    bearing_length: 100 mm
+    web_yield_strength: 345 MPa
+    end_distance: 1000 mm
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      bearing_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      coefficient:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-12
+      bearing_term:
+        value: 1.3705794133009819
+        unit: '1'
+        rel_tol: 1.0e-09
+      nominal_strength:
+        value: 1151.919735189506
+        unit: kN
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 863.9398013921294
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5203-V2
+  title: Same beam, 60 mm bearing 50 mm from the end, ASD
+  kind: hand_calculation
+  source: 'x < d/2 and l_b/d = 0.15 ≤ 0.2: C = 0.40, B = 1 + 3·0.15·0.4941 = 1.2223. R_n = 513.7 kN; R_n/2.00 =
+    256.8 kN.'
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    depth: 400 mm
+    bearing_length: 60 mm
+    web_yield_strength: 345 MPa
+    end_distance: 50 mm
+    design_basis: ASD
+  expect:
+    no_warnings: true
+    results:
+      bearing_term:
+        value: 1.22235
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      coefficient:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-12
+      nominal_strength:
+        value: 513.6682943384128
+        unit: kN
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 256.8341471692064
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5203-V3
+  title: Same beam, 100 mm bearing 50 mm from the end, 400 kN at LRFD
+  kind: hand_calculation
+  source: 'l_b/d = 0.25 > 0.2: B = 1 + (4·0.25 − 0.2)·0.4941 = 1.3953. R_n = 586.3 kN; φR_n = 439.8 kN; 400/439.8
+    = 0.910.'
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    depth: 400 mm
+    bearing_length: 100 mm
+    web_yield_strength: 345 MPa
+    end_distance: 50 mm
+    design_basis: LRFD
+    required_strength: 400 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 439.756
+        unit: kN
+        rel_tol: 1.0e-05
+      coefficient:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_term:
+        value: 1.3952847075210475
+        unit: '1'
+        rel_tol: 1.0e-09
+      nominal_strength:
+        value: 586.3417964708096
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.9095946025739011
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5203-V4
+  title: E entered as 200,000 MPa and Q_f = 0.9
+  kind: hand_calculation
+  source: 'R_n scales with √E and with Q_f: V1 value·√(200,000/199,947.96)·0.9.'
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    depth: 400 mm
+    bearing_length: 100 mm
+    web_yield_strength: 345 MPa
+    end_distance: 1000 mm
+    design_basis: LRFD
+    elastic_modulus: 200000 MPa
+    chord_stress_factor: 0.9
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 777.647
+        unit: kN
+        rel_tol: 1.0e-05
+      coefficient:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_term:
+        value: 1.37058
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1036.8626662795539
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5203-B1
+  title: Force exactly d/2 from the end
+  kind: boundary
+  source: x = 200 mm = d/2 uses the 0.80 equation.
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    depth: 400 mm
+    bearing_length: 100 mm
+    web_yield_strength: 345 MPa
+    end_distance: 200 mm
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 863.94
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_term:
+        value: 1.37058
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      coefficient:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-12
+      nominal_strength:
+        value: 1151.919735189506
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5203-B2
+  title: Near the end with l_b/d exactly 0.2
+  kind: boundary
+  source: 'l_b = 80 mm: both end equations give B = 1 + 0.6·(t_w/t_f)^1.5.'
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    depth: 400 mm
+    bearing_length: 80 mm
+    web_yield_strength: 345 MPa
+    end_distance: 50 mm
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 408.611
+        unit: kN
+        rel_tol: 1.0e-05
+      coefficient:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_term:
+        value: 1.29646
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-12
+      nominal_strength:
+        value: 544.8140809665829
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5203-R1
+  title: Q_f above 1
+  kind: reject
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    depth: 400 mm
+    bearing_length: 100 mm
+    web_yield_strength: 345 MPa
+    end_distance: 1000 mm
+    design_basis: LRFD
+    chord_stress_factor: 1.2
+  expect_error: out_of_scope
+- id: G-5203-R2
+  title: Zero flange thickness
+  kind: reject
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 0 mm
+    depth: 400 mm
+    bearing_length: 100 mm
+    web_yield_strength: 345 MPa
+    end_distance: 1000 mm
+    design_basis: LRFD
+  expect_error: out_of_scope
+- id: G-5203-R3
+  title: Missing unit on the bearing length
+  kind: reject
+  inputs:
+    web_thickness: 10 mm
+    flange_thickness: 16 mm
+    depth: 400 mm
+    bearing_length: '100'
+    web_yield_strength: 345 MPa
+    end_distance: 1000 mm
+    design_basis: LRFD
+  expect_error: missing_unit

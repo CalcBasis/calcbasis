@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 740,
+    "available": 745,
     "hosted": 82,
     "planned": 0
   },
@@ -15838,7 +15838,7 @@
       "group": "steel-sections",
       "slug": "g-1109-gb-steel-quality-grade",
       "guidance": "Use this to choose the quality grade letter of Chinese structural steel, such as the C in Q345C. Steel turns brittle in the cold, and welded parts that see repeated loading are the most at risk, so they need a tougher grade. Give the steel, how the structure is built and loaded, and its lowest working temperature. The result is the lowest grade allowed, as a number from 0 for A to 4 for E.",
-      "updated": "2026-12-19T06:24:56+00:00",
+      "updated": "2026-12-19T06:35:06+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -43367,7 +43367,7 @@
       "group": "steel-beams",
       "slug": "g-3612-gb-beam-camber",
       "guidance": "Use this to decide how much upward curve to build into a beam so that it ends up roughly level in service. A common choice is the sag from the permanent load plus half the sag from the live load. The calculation gives that camber and the sag that is left once the full load is on, and can compare it with the allowed deflection.",
-      "updated": "2026-12-19T06:24:56+00:00",
+      "updated": "2026-12-19T06:35:06+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -55613,7 +55613,7 @@
       "group": "steel-plates",
       "slug": "g-5014-gb-web-stiffener-arrangement",
       "guidance": "Use this early in the design of a welded plate girder to see what stiffening its web needs. A thin, deep web buckles unless it is divided into panels. Up to a certain depth-to-thickness ratio no stiffeners are needed for stability, above it vertical stiffeners are needed, and for very slender webs a horizontal stiffener in the compressed part as well.",
-      "updated": "2026-12-19T06:24:56+00:00",
+      "updated": "2026-12-19T06:35:06+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -57456,6 +57456,1322 @@
         }
       ],
       "featured_case": "G-5106-V1"
+    },
+    {
+      "id": "mechanical/G-5201",
+      "name": "Flange local bending under a tensile concentrated force (AISC 360 J10.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength of an unstiffened flange of a wide-flange or similar built-up section against a tensile concentrated force applied across it, by AISC 360 section J10.1: R_n = 6.25·F_yf·t_f², halved when the force is within 10·t_f of the member end. φ = 0.90 and Ω = 1.67.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the loaded flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "flange_yield_strength",
+          "description": "Specified minimum yield stress of the loaded flange. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yf",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by AISC 360 lie in this range."
+          },
+          "symbol_latex": "F_{\\mathrm{yf}}"
+        },
+        {
+          "name": "end_distance",
+          "description": "Distance from the member end to the concentrated force. For a force far from the end enter the actual distance; only whether it is below 10·t_f matters.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ·R_n, to compare with factored loads. ASD: R_n/Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "loading_length",
+          "description": "Length of loading measured across the loaded flange, such as the width of the attached plate. Optional; give it with the flange width to see whether the check is required at all.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{l}"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the loaded flange. Optional; used only with the loading length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{f}"
+        },
+        {
+          "name": "required_strength",
+          "description": "Concentrated force to resist, on the same basis (LRFD or ASD). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ·R_n (LRFD) or R_n/Ω (ASD).",
+          "unit": "kN",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal strength, after any reduction near the member end.",
+          "unit": "kN",
+          "symbol": "R_n",
+          "symbol_latex": "R_{n}"
+        },
+        {
+          "name": "utilization",
+          "description": "R_r/R_c, when the required strength is given.",
+          "unit": "1"
+        },
+        {
+          "name": "end_factor",
+          "description": "0.5 when the force is within 10·t_f of the member end, otherwise 1.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "end_zone_length",
+          "description": "10·t_f.",
+          "unit": "mm"
+        },
+        {
+          "name": "loading_ratio",
+          "description": "Loading length over flange width, when both are given.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_n = 6.25·F_yf·t_f²",
+          "latex": "R_n = 6.25\\, F_{yf}\\, t_f^2"
+        },
+        {
+          "text": "R_n is halved when x < 10·t_f",
+          "latex": "x < 10\\, t_f: \\ R_n \\to 0.5\\, R_n"
+        },
+        {
+          "text": "R_c = 0.90·R_n (LRFD) or R_n/1.67 (ASD)",
+          "latex": "R_c = 0.90\\, R_n \\ \\text{(LRFD)}, \\quad R_c = \\frac{R_n}{1.67} \\ \\text{(ASD)}"
+        },
+        {
+          "text": "No check is needed when b_l < 0.15·b_f",
+          "latex": "b_l < 0.15\\, b_f: \\ \\text{no check needed}"
+        }
+      ],
+      "assumptions": [
+        "The force is tensile, acts normal to the flange and is delivered across the flange width, as from the tension flange of a moment-connected beam or a transverse plate.",
+        "The member is a wide-flange section or a similar built-up shape."
+      ],
+      "limitations": [
+        "Web local yielding (G-5202) must be checked for the same force; the other limit states of section J10 apply to compressive forces.",
+        "The design of the stiffeners or doublers needed when the strength is exceeded is not covered.",
+        "Sections other than wide-flange and similar built-up shapes are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.1 (flange local bending)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "J10.1, equation J10-1",
+          "note": "R_n = 6.25·F_yf·t_f² for a tensile concentrated force on the flange; φ = 0.90, Ω = 1.67. The check need not be made when the loading length across the flange is less than 0.15·b_f. R_n is halved when the force is closer to the member end than 10·t_f. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-5202",
+        "mechanical/G-5203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5201.yaml"
+      },
+      "name_zh": "美标集中拉力下翼缘局部弯曲（J10.1）",
+      "keywords": [
+        "AISC 360 J10.1",
+        "flange local bending",
+        "tensile concentrated force on column flange",
+        "beam flange pulling on column flange",
+        "6.25 Fyf tf squared",
+        "need for stiffeners continuity plates",
+        "LRFD",
+        "ASD",
+        "美标",
+        "翼缘局部弯曲",
+        "集中拉力",
+        "柱翼缘",
+        "是否设加劲肋"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5201-aisc-flange-local-bending",
+      "guidance": "Use this where something pulls on the face of a flange, such as the tension flange of a beam welded to a column flange. The pull tries to bend the column flange outward. The calculation gives the force the bare flange can take; if the pull is larger, stiffeners behind the flange are needed.",
+      "updated": "2026-12-19T06:37:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 351,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/351"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5201-V1"
+    },
+    {
+      "id": "mechanical/G-5202",
+      "name": "Web local yielding under a concentrated force (AISC 360 J10.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength of an unstiffened web against yielding under a concentrated force applied through the flange, by AISC 360 section J10.2: R_n = F_yw·t_w·(5k + l_b) away from the member end and F_yw·t_w·(2.5k + l_b) within one member depth of it. φ = 1.00 and Ω = 1.50.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "web_yield_strength",
+          "description": "Specified minimum yield stress of the web. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by AISC 360 lie in this range."
+          },
+          "symbol_latex": "F_{\\mathrm{yw}}"
+        },
+        {
+          "name": "k_distance",
+          "description": "Distance from the outer face of the flange to the web toe of the fillet (k in section tables; flange thickness plus weld leg for a welded shape).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "bearing_length",
+          "description": "Length over which the force bears on the flange, measured along the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{b}"
+        },
+        {
+          "name": "end_distance",
+          "description": "Distance from the member end to the concentrated force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "depth",
+          "description": "Full nominal depth of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ·R_n, to compare with factored loads. ASD: R_n/Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "end_reaction",
+          "description": "yes when the force is the end reaction of a beam: the bearing length is then not taken less than k.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "the minimum bearing length applies only to end reactions of beams"
+          }
+        },
+        {
+          "name": "required_strength",
+          "description": "Concentrated force to resist, on the same basis (LRFD or ASD). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ·R_n (LRFD) or R_n/Ω (ASD).",
+          "unit": "kN",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal strength.",
+          "unit": "kN",
+          "symbol": "R_n",
+          "symbol_latex": "R_{n}"
+        },
+        {
+          "name": "utilization",
+          "description": "R_r/R_c, when the required strength is given.",
+          "unit": "1"
+        },
+        {
+          "name": "yield_length",
+          "description": "Length of web taken to yield, 5k + l_b or 2.5k + l_b.",
+          "unit": "mm",
+          "symbol": "l_y",
+          "symbol_latex": "l_{y}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_bearing_length",
+          "description": "Bearing length used.",
+          "unit": "mm"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_n = F_yw·t_w·(5k + l_b) for x > d",
+          "latex": "R_n = F_{yw}\\, t_w\\, (5k + l_b), \\quad x > d"
+        },
+        {
+          "text": "R_n = F_yw·t_w·(2.5k + l_b) for x ≤ d",
+          "latex": "R_n = F_{yw}\\, t_w\\, (2.5k + l_b), \\quad x \\le d"
+        },
+        {
+          "text": "R_c = 1.00·R_n (LRFD) or R_n/1.50 (ASD)",
+          "latex": "R_c = 1.00\\, R_n \\ \\text{(LRFD)}, \\quad R_c = \\frac{R_n}{1.50} \\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "The force acts normal to the flange of a wide-flange section or similar built-up shape, tensile or compressive."
+      ],
+      "limitations": [
+        "Web local crippling (G-5203) and, where they apply, web sidesway buckling (G-5204) and web compression buckling (G-5205) must be checked for a compressive force, and flange local bending (G-5201) for a tensile force.",
+        "The design of stiffeners or doubler plates is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.2 (web local yielding)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "J10.2, equations J10-2 and J10-3",
+          "note": "R_n = F_yw·t_w·(5k + l_b) when the force is farther from the member end than the member depth d, and R_n = F_yw·t_w·(2.5k + l_b) when it is at d or closer; φ = 1.00, Ω = 1.50. k is the distance from the outer face of the flange to the web toe of the fillet; l_b is not taken less than k for end beam reactions. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-5201",
+        "mechanical/G-5203",
+        "mechanical/G-5208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5202.yaml"
+      },
+      "name_zh": "美标集中力下腹板局部屈服（J10.2）",
+      "keywords": [
+        "AISC 360 J10.2",
+        "web local yielding",
+        "concentrated force on beam web",
+        "beam bearing on support",
+        "5k plus lb",
+        "2.5k plus lb",
+        "bearing length",
+        "LRFD",
+        "ASD",
+        "美标",
+        "腹板局部屈服",
+        "集中力",
+        "支承长度",
+        "梁端支座反力"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5202-aisc-web-local-yielding",
+      "guidance": "Use this where a concentrated force enters a beam or column through its flange, such as a beam resting on a support or a column sitting on a beam. The force spreads into the web over a short length, and the web must not yield there. Give the bearing length and where the force sits along the member; near the member end the force spreads to one side only and the strength is lower.",
+      "updated": "2026-12-19T06:37:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 351,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/351"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5202-V1"
+    },
+    {
+      "id": "mechanical/G-5203",
+      "name": "Web local crippling under a compressive concentrated force (AISC 360 J10.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength of an unstiffened web against local crippling under a compressive concentrated force, by AISC 360 section J10.3. The strength depends on the web and flange thicknesses, the bearing length relative to the member depth, and whether the force is within half the depth of the member end. φ = 0.75 and Ω = 2.00.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the loaded flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "depth",
+          "description": "Full nominal depth of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "bearing_length",
+          "description": "Length over which the force bears on the flange, measured along the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{b}"
+        },
+        {
+          "name": "web_yield_strength",
+          "description": "Specified minimum yield stress of the web. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by AISC 360 lie in this range."
+          },
+          "symbol_latex": "F_{\\mathrm{yw}}"
+        },
+        {
+          "name": "end_distance",
+          "description": "Distance from the member end to the concentrated force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ·R_n, to compare with factored loads. ASD: R_n/Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi, the value AISC 360 states for steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "chord_stress_factor",
+          "description": "Q_f: 1.0 for wide-flange sections. For HSS it comes from AISC 360 Table K3.2, which is not built in.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value AISC 360 gives for wide-flange sections",
+            "unit": "1"
+          },
+          "symbol_latex": "Q_{f}"
+        },
+        {
+          "name": "required_strength",
+          "description": "Concentrated force to resist, on the same basis (LRFD or ASD). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ·R_n (LRFD) or R_n/Ω (ASD).",
+          "unit": "kN",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal strength.",
+          "unit": "kN",
+          "symbol": "R_n",
+          "symbol_latex": "R_{n}"
+        },
+        {
+          "name": "utilization",
+          "description": "R_r/R_c, when the required strength is given.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "coefficient",
+          "description": "0.80 at d/2 or more from the member end, 0.40 closer.",
+          "unit": "1",
+          "symbol": "C",
+          "symbol_latex": "C"
+        },
+        {
+          "name": "bearing_term",
+          "description": "The bracketed term with the bearing length.",
+          "unit": "1",
+          "symbol": "B",
+          "symbol_latex": "B"
+        },
+        {
+          "name": "bearing_ratio",
+          "description": "l_b/d.",
+          "unit": "1",
+          "symbol": "l_b/d",
+          "symbol_latex": "l_b/d"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_n = C·t_w²·B·√(E·F_yw·t_f/t_w)·Q_f",
+          "latex": "R_n = C\\, t_w^2\\, B \\sqrt{\\frac{E\\, F_{yw}\\, t_f}{t_w}}\\, Q_f"
+        },
+        {
+          "text": "x ≥ d/2: C = 0.80, B = 1 + 3·(l_b/d)·(t_w/t_f)^1.5",
+          "latex": "x \\ge \\frac{d}{2}: \\ C = 0.80, \\ B = 1 + 3 \\left(\\frac{l_b}{d}\\right) \\left(\\frac{t_w}{t_f}\\right)^{1.5}"
+        },
+        {
+          "text": "x < d/2 and l_b/d ≤ 0.2: C = 0.40, B = 1 + 3·(l_b/d)·(t_w/t_f)^1.5",
+          "latex": "x < \\frac{d}{2}, \\ \\frac{l_b}{d} \\le 0.2: \\ C = 0.40, \\ B = 1 + 3 \\left(\\frac{l_b}{d}\\right) \\left(\\frac{t_w}{t_f}\\right)^{1.5}"
+        },
+        {
+          "text": "x < d/2 and l_b/d > 0.2: C = 0.40, B = 1 + (4·l_b/d − 0.2)·(t_w/t_f)^1.5",
+          "latex": "x < \\frac{d}{2}, \\ \\frac{l_b}{d} > 0.2: \\ C = 0.40, \\ B = 1 + \\left(\\frac{4 l_b}{d} - 0.2\\right) \\left(\\frac{t_w}{t_f}\\right)^{1.5}"
+        },
+        {
+          "text": "R_c = 0.75·R_n (LRFD) or R_n/2.00 (ASD)",
+          "latex": "R_c = 0.75\\, R_n \\ \\text{(LRFD)}, \\quad R_c = \\frac{R_n}{2.00} \\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "The force is compressive and acts normal to the flange of a wide-flange section or similar built-up shape."
+      ],
+      "limitations": [
+        "Web local yielding (G-5202) must be checked for the same force, and web sidesway buckling (G-5204) or web compression buckling (G-5205) where they apply.",
+        "Q_f for HSS (Table K3.2) is an input and is not calculated.",
+        "The design of stiffeners or doubler plates is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.3 (web local crippling)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "J10.3, equations J10-4, J10-5a and J10-5b",
+          "note": "Force at d/2 or more from the member end: R_n = 0.80·t_w²·[1 + 3(l_b/d)(t_w/t_f)^1.5]·√(E·F_yw·t_f/t_w)·Q_f. Closer than d/2: the factor is 0.40, and for l_b/d > 0.2 the bracket becomes [1 + (4l_b/d − 0.2)(t_w/t_f)^1.5]. φ = 0.75, Ω = 2.00. Q_f = 1.0 for wide-flange sections. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-5202",
+        "mechanical/G-5204",
+        "mechanical/G-5206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5203.yaml"
+      },
+      "name_zh": "美标集中压力下腹板局部压屈（J10.3）",
+      "keywords": [
+        "AISC 360 J10.3",
+        "web local crippling",
+        "web crippling",
+        "compressive concentrated force on web",
+        "beam end bearing",
+        "bearing length over depth",
+        "LRFD",
+        "ASD",
+        "美标",
+        "腹板局部压屈",
+        "腹板压皱",
+        "集中压力",
+        "支承长度"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5203-aisc-web-local-crippling",
+      "guidance": "Use this together with the web yielding check where a compressive concentrated force bears on a flange. A thin web can crumple locally under the load before it yields. The strength depends on the web and flange thicknesses and on the bearing length compared with the member depth, and it is roughly halved close to the member end.",
+      "updated": "2026-12-19T06:37:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 351,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/351"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5203-V1"
+    },
+    {
+      "id": "mechanical/G-5204",
+      "name": "Web sidesway buckling under a compressive concentrated force (AISC 360 J10.4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength of a web against sidesway buckling by AISC 360 section J10.4, for a compressive concentrated force where the loaded compression flange and the tension flange are not held against moving sideways relative to each other at the force. The result depends on (h/t_w)/(L_b/b_f) and on whether the compression flange is restrained against rotation; above 2.3 (restrained) or 1.7 (not restrained) the limit state does not apply. φ = 0.85 and Ω = 1.76.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_clear_depth",
+          "description": "Clear distance between flanges less the fillets for a rolled shape; for a built-up shape the clear distance between flanges (welded) or between lines of fasteners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Largest laterally unbraced length along either flange at the point of load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{b}"
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{f}"
+        },
+        {
+          "name": "flange_restraint",
+          "description": "restrained: the loaded compression flange is restrained against rotation. unrestrained: it is not.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "restrained",
+            "unrestrained"
+          ]
+        },
+        {
+          "name": "moment_level",
+          "description": "below_yield: the required moment at the force is below the yield moment (M_u < M_y for LRFD, 1.5·M_a < M_y for ASD). at_or_above_yield: otherwise.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "below_yield",
+            "at_or_above_yield"
+          ]
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ·R_n, to compare with factored loads. ASD: R_n/Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "required_strength",
+          "description": "Concentrated force to resist, on the same basis (LRFD or ASD). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ·R_n (LRFD) or R_n/Ω (ASD), when the limit state applies.",
+          "unit": "kN",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal strength, when the limit state applies.",
+          "unit": "kN",
+          "symbol": "R_n",
+          "symbol_latex": "R_{n}"
+        },
+        {
+          "name": "utilization",
+          "description": "R_r/R_c, when the required strength is given.",
+          "unit": "1"
+        },
+        {
+          "name": "applies",
+          "description": "1 when the limit state applies, 0 when it does not.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slenderness_ratio",
+          "description": "(h/t_w)/(L_b/b_f).",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "ratio_limit",
+          "description": "2.3 (restrained) or 1.7 (not restrained).",
+          "unit": "1"
+        },
+        {
+          "name": "cr_factor",
+          "description": "C_r.",
+          "unit": "MPa",
+          "symbol": "C_r",
+          "symbol_latex": "C_r"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ρ = (h/t_w)/(L_b/b_f)",
+          "latex": "\\rho = \\frac{h/t_w}{L_b/b_f}"
+        },
+        {
+          "text": "Restrained flange, ρ ≤ 2.3: R_n = C_r·t_w³·t_f/h²·(1 + 0.4·ρ³)",
+          "latex": "\\text{restrained}, \\ \\rho \\le 2.3: \\ R_n = \\frac{C_r\\, t_w^3\\, t_f}{h^2} \\left(1 + 0.4 \\rho^3\\right)"
+        },
+        {
+          "text": "Unrestrained flange, ρ ≤ 1.7: R_n = C_r·t_w³·t_f/h²·(0.4·ρ³)",
+          "latex": "\\text{unrestrained}, \\ \\rho \\le 1.7: \\ R_n = \\frac{C_r\\, t_w^3\\, t_f}{h^2} \\left(0.4 \\rho^3\\right)"
+        },
+        {
+          "text": "C_r = 6.6×10⁶ MPa below the yield moment, 3.3×10⁶ MPa otherwise",
+          "latex": "C_r = 6.6 \\times 10^6\\ \\text{MPa} \\ (M < M_y), \\quad 3.3 \\times 10^6\\ \\text{MPa} \\ \\text{otherwise}"
+        },
+        {
+          "text": "R_c = 0.85·R_n (LRFD) or R_n/1.76 (ASD)",
+          "latex": "R_c = 0.85\\, R_n \\ \\text{(LRFD)}, \\quad R_c = \\frac{R_n}{1.76} \\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "A single compressive concentrated force; the two flanges are free to move sideways relative to each other at the force. Where that movement is prevented this limit state does not arise."
+      ],
+      "limitations": [
+        "When the strength is exceeded, AISC 360 calls for lateral bracing at the tension flange or stiffeners or a doubler (restrained flange), or lateral bracing at both flanges (unrestrained flange); their design is not covered.",
+        "Whether the flange is adequately restrained is for the user to judge (AISC 360 Appendix 6)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.4 (web sidesway buckling)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "J10.4, equations J10-6 and J10-7",
+          "note": "With ρ = (h/t_w)/(L_b/b_f). Compression flange restrained against rotation and ρ ≤ 2.3: R_n = C_r·t_w³·t_f/h²·(1 + 0.4ρ³). Not restrained and ρ ≤ 1.7: R_n = C_r·t_w³·t_f/h²·(0.4ρ³). Above those values of ρ the limit state does not apply. C_r = 6.6×10⁶ MPa (960,000 ksi) when the required moment at the force is below the yield moment (M_u < M_y, or 1.5·M_a < M_y), and 3.3×10⁶ MPa (480,000 ksi) otherwise. φ = 0.85, Ω = 1.76. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-5202",
+        "mechanical/G-5203",
+        "mechanical/G-5205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5204.yaml"
+      },
+      "name_zh": "美标集中压力下腹板侧移屈曲（J10.4）",
+      "keywords": [
+        "AISC 360 J10.4",
+        "web sidesway buckling",
+        "tension flange lateral movement under point load",
+        "concentrated load unbraced tension flange",
+        "Cr 960000 ksi",
+        "LRFD",
+        "ASD",
+        "美标",
+        "腹板侧移屈曲",
+        "集中压力",
+        "受拉翼缘侧移"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5204-aisc-web-sidesway-buckling",
+      "guidance": "Use this for a beam that carries a concentrated load on its compression flange while its tension flange is not braced sideways at the load. The web can then buckle by letting the tension flange kick out sideways. Give the web and flange sizes, the unbraced length and whether the loaded flange is held against rotation. For stocky webs or long unbraced lengths the calculation gives a strength; otherwise it reports that this failure mode does not apply.",
+      "updated": "2026-12-19T06:37:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 351,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/351"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5204-V1"
+    },
+    {
+      "id": "mechanical/G-5205",
+      "name": "Web compression buckling under opposed concentrated forces (AISC 360 J10.5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength of an unstiffened web squeezed between a pair of compressive concentrated forces applied at both flanges at the same location, by AISC 360 section J10.5: R_n = 24·t_w³·√(E·F_yw)/h·Q_f, halved within d/2 of the member end. φ = 0.90 and Ω = 1.67.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "web_clear_depth",
+          "description": "Clear distance between flanges less the fillets for a rolled shape; for a built-up shape the clear distance between flanges (welded) or between lines of fasteners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "web_yield_strength",
+          "description": "Specified minimum yield stress of the web. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by AISC 360 lie in this range."
+          },
+          "symbol_latex": "F_{\\mathrm{yw}}"
+        },
+        {
+          "name": "end_distance",
+          "description": "Distance from the member end to the pair of forces.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "depth",
+          "description": "Full nominal depth of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ·R_n, to compare with factored loads. ASD: R_n/Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi, the value AISC 360 states for steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "chord_stress_factor",
+          "description": "Q_f: 1.0 for wide-flange sections. For HSS it comes from AISC 360 Table K3.2, which is not built in.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_f",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value AISC 360 gives for wide-flange sections",
+            "unit": "1"
+          },
+          "symbol_latex": "Q_{f}"
+        },
+        {
+          "name": "required_strength",
+          "description": "Concentrated force to resist, on the same basis (LRFD or ASD). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ·R_n (LRFD) or R_n/Ω (ASD).",
+          "unit": "kN",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal strength, after any reduction near the member end.",
+          "unit": "kN",
+          "symbol": "R_n",
+          "symbol_latex": "R_{n}"
+        },
+        {
+          "name": "utilization",
+          "description": "R_r/R_c, when the required strength is given.",
+          "unit": "1"
+        },
+        {
+          "name": "end_factor",
+          "description": "0.5 when the forces are within d/2 of the member end, otherwise 1.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "web_slenderness",
+          "description": "h/t_w.",
+          "unit": "1",
+          "symbol": "h/t_w",
+          "symbol_latex": "h/t_w"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_n = 24·t_w³·√(E·F_yw)/h·Q_f",
+          "latex": "R_n = \\frac{24\\, t_w^3 \\sqrt{E\\, F_{yw}}}{h}\\, Q_f"
+        },
+        {
+          "text": "R_n is halved when x < d/2",
+          "latex": "x < \\frac{d}{2}: \\ R_n \\to 0.5\\, R_n"
+        },
+        {
+          "text": "R_c = 0.90·R_n (LRFD) or R_n/1.67 (ASD)",
+          "latex": "R_c = 0.90\\, R_n \\ \\text{(LRFD)}, \\quad R_c = \\frac{R_n}{1.67} \\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "Two compressive forces act on opposite flanges at the same location, as where beams frame into both flanges of a column with moment connections."
+      ],
+      "limitations": [
+        "Web local yielding (G-5202) and web local crippling (G-5203) must be checked as well.",
+        "Q_f for HSS (Table K3.2) is an input and is not calculated.",
+        "The design of stiffeners or doubler plates is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.5 (web compression buckling)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "J10.5, equation J10-8",
+          "note": "R_n = 24·t_w³·√(E·F_yw)/h·Q_f for a pair of compressive concentrated forces applied at both flanges at the same location; φ = 0.90, Ω = 1.67. R_n is halved when the pair is closer to the member end than d/2. Q_f = 1.0 for wide-flange sections. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-5202",
+        "mechanical/G-5203",
+        "mechanical/G-5204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5205.yaml"
+      },
+      "name_zh": "美标两侧对压下腹板受压屈曲（J10.5）",
+      "keywords": [
+        "AISC 360 J10.5",
+        "web compression buckling",
+        "opposed compressive forces on both flanges",
+        "column web between beam compression flanges",
+        "24 tw cubed",
+        "LRFD",
+        "ASD",
+        "美标",
+        "腹板受压屈曲",
+        "两侧对压",
+        "柱腹板"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5205-aisc-web-compression-buckling",
+      "guidance": "Use this where a web is squeezed from both sides at the same place, such as a column web between the compression flanges of two beams framing in from opposite sides. The web acts like a short strut across its depth and can buckle. The strength rises steeply with web thickness and is halved near the member end.",
+      "updated": "2026-12-19T06:37:27+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 351,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/351"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5205-V1"
     },
     {
       "id": "mechanical/G-5206",

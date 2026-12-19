@@ -2725,3 +2725,52 @@ def test_gb_web_stiffener_thresholds_quality_grade_and_camber():
     # with the suggested camber half the live-load deflection remains
     r = _run("G-3612", dead_deflection="13 mm", live_deflection="9 mm")
     assert r["net_deflection"] == pytest.approx(4.5)
+
+
+def test_aisc_concentrated_forces_on_flanges_and_webs():
+    from calcbasis_mechanical.steel.g5203_aisc_web_local_crippling import crippling
+    from calcbasis_mechanical.steel.g5204_aisc_web_sidesway_buckling import sidesway
+
+    # J10-5a and J10-5b meet at l_b/d = 0.2, and the end value is half the interior one there
+    end_a = crippling(10, 16, 400, 80, 345, 2.0e5, 50)[0]
+    end_b = crippling(10, 16, 400, 80.0001, 345, 2.0e5, 50)[0]
+    interior = crippling(10, 16, 400, 80, 345, 2.0e5, 300)[0]
+    assert end_b == pytest.approx(end_a, rel=1e-5)
+    assert interior == pytest.approx(2 * end_a)
+    # restrained minus unrestrained is the bare term C_r·t_w³·t_f/h²
+    rho, _, restrained = sidesway(10, 16, 340, 6000, 200, "restrained", "below_yield")
+    unrestrained = sidesway(10, 16, 340, 6000, 200, "unrestrained", "below_yield")[2]
+    assert restrained - unrestrained == pytest.approx(6.6e6 * 1000 * 16 / 340**2)
+    assert unrestrained == pytest.approx(0.4 * rho**3 * 6.6e6 * 1000 * 16 / 340**2)
+    assert sidesway(10, 16, 340, 3000, 200, "unrestrained", "below_yield")[2] is None
+    # in US units: W-shape web 0.5 in., flange 0.75 in., F_y = 50 ksi
+    out = _run(
+        "G-5201",
+        flange_thickness="0.75 in",
+        flange_yield_strength="50 ksi",
+        end_distance="40 in",
+        design_basis="LRFD",
+    )
+    assert out["nominal_strength"] == pytest.approx(6.25 * 50 * 0.75**2 * 4.4482216, rel=1e-6)
+    out = _run(
+        "G-5202",
+        web_thickness="0.5 in",
+        web_yield_strength="50 ksi",
+        k_distance="1.25 in",
+        bearing_length="4 in",
+        end_distance="2 in",
+        depth="18 in",
+        design_basis="ASD",
+    )
+    assert out["available_strength"] == pytest.approx(50 * 0.5 * (2.5 * 1.25 + 4) / 1.5 * 4.4482216, rel=1e-6)
+    out = _run(
+        "G-5205",
+        web_thickness="0.5 in",
+        web_clear_depth="15 in",
+        web_yield_strength="50 ksi",
+        end_distance="40 in",
+        depth="18 in",
+        design_basis="LRFD",
+        elastic_modulus="29000 ksi",
+    )
+    assert out["nominal_strength"] == pytest.approx(24 * 0.5**3 * (29000 * 50) ** 0.5 / 15 * 4.4482216, rel=1e-6)

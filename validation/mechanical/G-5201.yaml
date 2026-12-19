@@ -1,0 +1,223 @@
+calculation: mechanical/G-5201
+cases:
+- id: G-5201-V1
+  title: Column flange 20 mm thick, F_y = 345 MPa, force far from the column end, LRFD
+  kind: hand_calculation
+  source: R_n = 6.25·345·20² = 862,500 N = 862.5 kN. φR_n = 0.90·862.5 = 776.25 kN.
+  inputs:
+    flange_thickness: 20 mm
+    flange_yield_strength: 345 MPa
+    end_distance: 500 mm
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      end_zone_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 862.5
+        unit: kN
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 776.25
+        unit: kN
+        rel_tol: 1.0e-09
+      end_factor:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5201-V2
+  title: The same flange, ASD, 400 kN required
+  kind: hand_calculation
+  source: R_n/Ω = 862.5/1.67 = 516.47 kN. 400/516.47 = 0.7745.
+  inputs:
+    flange_thickness: 20 mm
+    flange_yield_strength: 345 MPa
+    end_distance: 500 mm
+    design_basis: ASD
+    required_strength: 400 kN
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 862.5
+        unit: kN
+        rel_tol: 1.0e-05
+      end_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_zone_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 516.4670658682635
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.7744927536231884
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5201-V3
+  title: Force 150 mm from the column top
+  kind: hand_calculation
+  source: '150 mm < 10·t_f = 200 mm: R_n = 431.25 kN, φR_n = 388.125 kN. 450 kN required: 1.159.'
+  inputs:
+    flange_thickness: 20 mm
+    flange_yield_strength: 345 MPa
+    end_distance: 150 mm
+    design_basis: LRFD
+    required_strength: 450 kN
+  expect:
+    warnings:
+    - near_member_end
+    - strength_exceeded
+    results:
+      end_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_zone_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 431.25
+        unit: kN
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 388.125
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 1.1594202898550725
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5201-V4
+  title: Plate 40 mm wide on a 300 mm flange
+  kind: hand_calculation
+  source: '40/300 = 0.133 < 0.15: the check need not be made. R_n itself is unchanged.'
+  inputs:
+    flange_thickness: 20 mm
+    flange_yield_strength: 345 MPa
+    end_distance: 500 mm
+    design_basis: LRFD
+    loading_length: 40 mm
+    flange_width: 300 mm
+  expect:
+    warnings:
+    - check_not_required
+    results:
+      available_strength:
+        value: 776.25
+        unit: kN
+        rel_tol: 1.0e-05
+      end_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_zone_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      loading_ratio:
+        value: 0.13333333333333333
+        unit: '1'
+        rel_tol: 1.0e-09
+      nominal_strength:
+        value: 862.5
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5201-B1
+  title: Force exactly 10·t_f from the end
+  kind: boundary
+  source: 'x = 200 mm is not less than 10·t_f: no reduction.'
+  inputs:
+    flange_thickness: 20 mm
+    flange_yield_strength: 345 MPa
+    end_distance: 200 mm
+    design_basis: LRFD
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 776.25
+        unit: kN
+        rel_tol: 1.0e-05
+      end_zone_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_factor:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      nominal_strength:
+        value: 862.5
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5201-B2
+  title: Loading length exactly 0.15·b_f
+  kind: boundary
+  source: '45/300 = 0.15 is not less than 0.15: the check is required.'
+  inputs:
+    flange_thickness: 20 mm
+    flange_yield_strength: 345 MPa
+    end_distance: 500 mm
+    design_basis: LRFD
+    loading_length: 45 mm
+    flange_width: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 776.25
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 862.5
+        unit: kN
+        rel_tol: 1.0e-05
+      end_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_zone_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      loading_ratio:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5201-R1
+  title: Loading length without the flange width
+  kind: reject
+  inputs:
+    flange_thickness: 20 mm
+    flange_yield_strength: 345 MPa
+    end_distance: 500 mm
+    design_basis: LRFD
+    loading_length: 40 mm
+  expect_error: invalid_value
+- id: G-5201-R2
+  title: Zero flange thickness
+  kind: reject
+  inputs:
+    flange_thickness: 0 mm
+    flange_yield_strength: 345 MPa
+    end_distance: 500 mm
+    design_basis: LRFD
+  expect_error: out_of_scope
+- id: G-5201-R3
+  title: Unknown design basis
+  kind: reject
+  inputs:
+    flange_thickness: 20 mm
+    flange_yield_strength: 345 MPa
+    end_distance: 500 mm
+    design_basis: LSD
+  expect_error: invalid_value
