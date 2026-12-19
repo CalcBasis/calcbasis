@@ -2374,3 +2374,48 @@ def test_steel_batch_42_gb_section_factor_cover_plate_opening():
     ratios = [v for k, v in w.items() if k.endswith("_utilisation") and k != "governing_utilisation"]
     assert w["governing_utilisation"] == pytest.approx(max(ratios))
     assert w["tee_utilisation"] == pytest.approx(150.0 / 150.0)
+
+
+def test_steel_batch_43_gb_joints():
+    import math
+
+    from calcbasis_mechanical.steel.g6004_gb_panel_zone_shear import strength_factor
+    from calcbasis_mechanical.steel.g6005_gb_unstiffened_column_check import required_flange, required_web
+    from calcbasis_mechanical.steel.g6205_gb_gusset_plate_strength import segment_factor
+
+    # panel strength is continuous and never rises with slenderness
+    values = [strength_factor(0.05 * k) for k in range(1, 25)]
+    assert all(a >= b - 1e-12 for a, b in zip(values, values[1:], strict=False))
+    assert strength_factor(0.6) == pytest.approx(strength_factor(0.6 + 1e-9))
+    assert strength_factor(0.8) == pytest.approx(strength_factor(0.8 + 1e-9))
+    # the panel stress is the flange force pair M/h_b spread over the web area h_c·t_w
+    p = _run(
+        "G-6004",
+        column_type="h_section",
+        moment_1="300 kN*m",
+        moment_2="200 kN*m",
+        beam_depth="484 mm",
+        panel_width="380 mm",
+        thickness="14 mm",
+        shear_strength="175 MPa",
+        slenderness=0.5,
+    )
+    assert p["panel_stress"] == pytest.approx(500e6 / 484.0 / (380.0 * 14.0))
+    # at the required web thickness the flange force A_fb·f_b equals the web resistance b_e·t_w·f_c
+    b_e, t_1, _ = required_web(3200.0, 305.0, 215.0, 16.0, 40.0, 400.0, 1.0)
+    assert b_e * t_1 * 215.0 == pytest.approx(3200.0 * 305.0)
+    # at the required flange thickness the flange force equals 6.25·t_c²·f_c
+    t_c = required_flange(3200.0, 305.0, 215.0)
+    assert 6.25 * t_c**2 * 215.0 == pytest.approx(3200.0 * 305.0)
+    # η from the von Mises split of the stress on an inclined segment: normal σ·sinα, shear σ·cosα
+    for angle in (0.0, 30.0, 45.0, 60.0, 90.0):
+        eta = segment_factor(angle)
+        a = math.radians(angle)
+        assert math.sqrt((eta * math.sin(a)) ** 2 + 3.0 * (eta * math.cos(a)) ** 2) == pytest.approx(1.0)
+    g = _run(
+        "G-6205",
+        thickness="10 mm",
+        design_strength="215 MPa",
+        segments=[{"length": "100 mm", "angle": "90 deg"}, {"length": "300 mm", "angle": "0 deg"}],
+    )
+    assert g["capacity"] == pytest.approx((100.0 + 300.0 / math.sqrt(3.0)) * 10.0 * 215.0 * 1e-3)

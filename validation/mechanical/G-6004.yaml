@@ -1,0 +1,447 @@
+calculation: mechanical/G-6004
+cases:
+- id: G-6004-V1
+  title: H column with beams on both sides, λ_n,s = 0.5
+  kind: hand_calculation
+  source: V_p = 484 x 380 x 14 = 2,574,880 mm³. Stress (300 + 200) x 10⁶/2,574,880 = 194.2 MPa. f_ps = 4/3 x 175
+    = 233.3 MPa. 194.2/233.3 = 0.832.
+  inputs:
+    column_type: h_section
+    moment_1: 300 kN*m
+    moment_2: 200 kN*m
+    beam_depth: 484 mm
+    panel_width: 380 mm
+    thickness: 14 mm
+    shear_strength: 175 MPa
+    slenderness: 0.5
+  expect:
+    no_warnings: true
+    results:
+      slenderness_limit:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 1.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 2574880
+        unit: mm**3
+        rel_tol: 1.0e-09
+      panel_stress:
+        value: 194.184
+        unit: MPa
+        rel_tol: 1.0e-05
+      panel_strength:
+        value: 233.333
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.832217
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6004-V2
+  title: Box column with a beam on one side, λ_n,s = 0.7
+  kind: hand_calculation
+  source: V_p = 1.8 x 484 x 380 x 10 = 3,310,560 mm³. Stress 300 x 10⁶/3,310,560 = 90.62 MPa. f_ps = (7 − 3.5)/3
+    x 175 = 204.2 MPa. Ratio 0.444.
+  inputs:
+    column_type: box
+    moment_1: 300 kN*m
+    moment_2: 0 kN*m
+    beam_depth: 484 mm
+    panel_width: 380 mm
+    thickness: 10 mm
+    shear_strength: 175 MPa
+    slenderness: 0.7
+  expect:
+    no_warnings: true
+    results:
+      panel_stress:
+        value: 90.6191
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 1.16667
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 3310560
+        unit: mm**3
+        rel_tol: 1.0e-09
+      panel_strength:
+        value: 204.1667
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 0.443848
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6004-V3
+  title: Circular tube column, d_c = 384 mm, wall 12 mm
+  kind: hand_calculation
+  source: V_p = (π/2) x 484 x 384 x 12 = 3,503,303 mm³. Stress 400 x 10⁶/3,503,303 = 114.2 MPa. f_ps = 233.3 MPa.
+    Ratio 0.489.
+  inputs:
+    column_type: circular_tube
+    moment_1: 250 kN*m
+    moment_2: 150 kN*m
+    beam_depth: 484 mm
+    panel_width: 384 mm
+    thickness: 12 mm
+    shear_strength: 175 MPa
+    slenderness: 0.5
+  expect:
+    no_warnings: true
+    results:
+      panel_strength:
+        value: 233.333
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 1.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 3503303
+        unit: mm**3
+        rel_tol: 1.0e-06
+      panel_stress:
+        value: 114.178
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilisation:
+        value: 0.489333
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6004-V4
+  title: Light low-rise building with λ_n,s = 1.0
+  kind: hand_calculation
+  source: f_ps = [1 − 0.75 x 0.2] x 175 = 148.75 MPa. Stress 300 x 10⁶/2,574,880 = 116.5 MPa. Ratio 0.783. λ_n,s
+    is within the 1.2 allowed for this building.
+  inputs:
+    column_type: h_section
+    moment_1: 300 kN*m
+    moment_2: 0 kN*m
+    beam_depth: 484 mm
+    panel_width: 380 mm
+    thickness: 14 mm
+    shear_strength: 175 MPa
+    slenderness: 1.0
+    building: light_low_rise
+  expect:
+    no_warnings: true
+    results:
+      panel_stress:
+        value: 116.51
+        unit: MPa
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 2574880.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_strength:
+        value: 148.75
+        unit: MPa
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 0.783262
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6004-V5
+  title: High axial force, N/(A·f) = 0.6
+  kind: hand_calculation
+  source: 'Correction √(1 − 0.36) = 0.8. f_ps = 0.8 x 233.3 = 186.7 MPa. 194.2/186.7 = 1.040: fails.'
+  inputs:
+    column_type: h_section
+    moment_1: 300 kN*m
+    moment_2: 200 kN*m
+    beam_depth: 484 mm
+    panel_width: 380 mm
+    thickness: 14 mm
+    shear_strength: 175 MPa
+    slenderness: 0.5
+    axial_ratio: 0.6
+  expect:
+    warnings:
+    - check_fails
+    results:
+      panel_stress:
+        value: 194.184
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 2574880.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 1.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_correction:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-09
+      panel_strength:
+        value: 186.6667
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 1.040271
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-6004-V6
+  title: Ordinary building with λ_n,s = 1.0
+  kind: hand_calculation
+  source: Strength as in V4, but λ_n,s exceeds the 0.8 allowed for ordinary buildings.
+  inputs:
+    column_type: h_section
+    moment_1: 300 kN*m
+    moment_2: 0 kN*m
+    beam_depth: 484 mm
+    panel_width: 380 mm
+    thickness: 14 mm
+    shear_strength: 175 MPa
+    slenderness: 1.0
+  expect:
+    warnings:
+    - slenderness_limit_exceeded
+    results:
+      utilisation:
+        value: 0.783262
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_stress:
+        value: 116.51
+        unit: MPa
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 2574880.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_strength:
+        value: 148.75
+        unit: MPa
+        rel_tol: 1.0e-09
+      slenderness_limit:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6004-B1
+  title: λ_n,s = 0.6
+  kind: boundary
+  source: 'The first two expressions meet: (7 − 3)/3 = 4/3.'
+  inputs:
+    column_type: h_section
+    moment_1: 300 kN*m
+    moment_2: 200 kN*m
+    beam_depth: 484 mm
+    panel_width: 380 mm
+    thickness: 14 mm
+    shear_strength: 175 MPa
+    slenderness: 0.6
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.832216
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_stress:
+        value: 194.184
+        unit: MPa
+        rel_tol: 1.0e-05
+      panel_strength:
+        value: 233.333
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 2574880.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      axial_correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 1.333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-6004-B2
+  title: λ_n,s = 0.8
+  kind: boundary
+  source: 'The last two expressions meet: (7 − 4)/3 = 1.0.'
+  inputs:
+    column_type: h_section
+    moment_1: 300 kN*m
+    moment_2: 0 kN*m
+    beam_depth: 484 mm
+    panel_width: 380 mm
+    thickness: 14 mm
+    shear_strength: 175 MPa
+    slenderness: 0.8
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.665773
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_stress:
+        value: 116.51
+        unit: MPa
+        rel_tol: 1.0e-05
+      panel_strength:
+        value: 175.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 2574880.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      axial_correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6004-B3
+  title: λ_n,s = 1.2, the end of the range
+  kind: boundary
+  source: f_ps = [1 − 0.75 x 0.4] x f_v = 0.7 x 175 = 122.5 MPa.
+  inputs:
+    column_type: h_section
+    moment_1: 300 kN*m
+    moment_2: 0 kN*m
+    beam_depth: 484 mm
+    panel_width: 380 mm
+    thickness: 14 mm
+    shear_strength: 175 MPa
+    slenderness: 1.2
+    building: light_low_rise
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.951104
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_stress:
+        value: 116.51
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 2574880.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      axial_correction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-09
+      panel_strength:
+        value: 122.5
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-6004-R1
+  title: λ_n,s above 1.2
+  kind: reject
+  inputs:
+    column_type: h_section
+    moment_1: 300 kN*m
+    moment_2: 200 kN*m
+    beam_depth: 484 mm
+    panel_width: 380 mm
+    thickness: 14 mm
+    shear_strength: 175 MPa
+    slenderness: 1.3
+  expect_error: out_of_scope
+- id: G-6004-R2
+  title: High axial force with λ_n,s above 0.8
+  kind: reject
+  inputs:
+    column_type: h_section
+    moment_1: 300 kN*m
+    moment_2: 200 kN*m
+    beam_depth: 484 mm
+    panel_width: 380 mm
+    thickness: 14 mm
+    shear_strength: 175 MPa
+    slenderness: 1.0
+    axial_ratio: 0.5
+  expect_error: out_of_scope
+- id: G-6004-R3
+  title: Zero panel thickness
+  kind: reject
+  inputs:
+    column_type: h_section
+    moment_1: 300 kN*m
+    moment_2: 200 kN*m
+    beam_depth: 484 mm
+    panel_width: 380 mm
+    thickness: 0 mm
+    shear_strength: 175 MPa
+    slenderness: 0.5
+  expect_error: out_of_scope
