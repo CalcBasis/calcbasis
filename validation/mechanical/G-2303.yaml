@@ -1,0 +1,223 @@
+calculation: mechanical/G-2303
+cases:
+- id: G-2303-V1
+  title: Rolled H, b/h = 0.9, Q235, with slenderness
+  kind: hand_calculation
+  source: 'Table 7.2.1-1: b/h > 0.8 → a*/b*; Q235 → b about x, c about y. φ_x(λ = 60, b) and φ_y(λ = 80, c) from
+    D.0.5.'
+  inputs:
+    section_type: rolled_i_or_h
+    thickness: 16 mm
+    steel_grade: Q235
+    depth_ratio: 0.9
+    slenderness_x: 60
+    slenderness_y: 80
+  expect:
+    no_warnings: true
+    results:
+      stability_factor:
+        value: 0.578081
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_x:
+        value: 0.807295
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_x:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      class_y:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      stability_factor_y:
+        value: 0.5780811267669521
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2303-V2
+  title: Rolled H, b/h = 0.9, Q355
+  kind: hand_calculation
+  source: a* → a, b* → b for Q345 and above (Q355 as Q345).
+  inputs:
+    section_type: rolled_i_or_h
+    thickness: 16 mm
+    steel_grade: Q355
+    depth_ratio: 0.9
+  expect:
+    no_warnings: true
+    results:
+      class_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      class_y:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2303-V3
+  title: Rolled I, b/h = 0.5
+  kind: hand_calculation
+  source: b/h ≤ 0.8 → a about x, b about y.
+  inputs:
+    section_type: rolled_i_or_h
+    thickness: 12 mm
+    steel_grade: Q235
+    depth_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      class_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      class_y:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2303-V4
+  title: Welded I with sheared flanges, Q345, λ_y = 100
+  kind: hand_calculation
+  source: 't < 40: b/c; φ_y(λ = 100, c, f_y = 345).'
+  inputs:
+    section_type: welded_i_or_t
+    thickness: 20 mm
+    steel_grade: Q345
+    flange_edges: rolled_or_sheared
+    slenderness_y: 100
+  expect:
+    no_warnings: true
+    results:
+      class_x:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_y:
+        value: 0.374395
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_y:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      stability_factor:
+        value: 0.374394633875909
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2303-V5
+  title: Box, plate ratio 15
+  kind: hand_calculation
+  source: Width-to-thickness ≤ 20 → c/c.
+  inputs:
+    section_type: box
+    thickness: 20 mm
+    steel_grade: Q345
+    plate_ratio: 15
+  expect:
+    no_warnings: true
+    results:
+      class_x:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      class_y:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2303-V6
+  title: Thick rolled H, t = 85 mm
+  kind: hand_calculation
+  source: 'Table 7.2.1-2: t ≥ 80 mm → c/d.'
+  inputs:
+    section_type: rolled_i_or_h
+    thickness: 85 mm
+    steel_grade: Q345
+  expect:
+    no_warnings: true
+    results:
+      class_x:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      class_y:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2303-V7
+  title: Thick welded I, flame cut, t = 50 mm
+  kind: hand_calculation
+  source: 'Table 7.2.1-2: b/b.'
+  inputs:
+    section_type: welded_i_or_t
+    thickness: 50 mm
+    steel_grade: Q345
+  expect:
+    warnings:
+    - welded_i_thick
+    results:
+      class_x:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      class_y:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2303-B1
+  title: 'Boundary: b/h exactly 0.8'
+  kind: boundary
+  source: b/h ≤ 0.8 includes 0.8 → a/b.
+  inputs:
+    section_type: rolled_i_or_h
+    thickness: 16 mm
+    steel_grade: Q235
+    depth_ratio: 0.8
+  expect:
+    no_warnings: true
+    results:
+      class_y:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2303-B2
+  title: 'Boundary: t = 40 mm switches to table 7.2.1-2'
+  kind: boundary
+  source: 'Rolled H, t = 40 mm < 80: b/c.'
+  inputs:
+    section_type: rolled_i_or_h
+    thickness: 40 mm
+    steel_grade: Q345
+    depth_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      class_x:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      class_y:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2303-R1
+  title: 'Reject: rolled channel with t ≥ 40 mm'
+  kind: reject
+  source: Table 7.2.1-2 has no such row.
+  inputs:
+    section_type: rolled_channel_t_angles_cross
+    thickness: 45 mm
+    steel_grade: Q345
+  expect_error: out_of_scope
+- id: G-2303-R2
+  title: 'Reject: rolled H without b/h'
+  kind: reject
+  source: b/h is needed.
+  inputs:
+    section_type: rolled_i_or_h
+    thickness: 16 mm
+    steel_grade: Q235
+  expect_error: missing_input

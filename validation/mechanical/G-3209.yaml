@@ -1,0 +1,137 @@
+calculation: mechanical/G-3209
+cases:
+- id: G-3209-V1
+  title: I25a purlin-type beam, φ_b = 0.75
+  kind: hand_calculation
+  source: 60e6/(0.75·692,000·215) = 0.5377; 5e6/(1.2·70,000·215) = 0.2769; sum 0.815 ≤ 1.
+  inputs:
+    moment_x: 60 kN*m
+    moment_y: 5 kN*m
+    section_modulus_x: 692000 mm**3
+    section_modulus_y: 70000 mm**3
+    stability_factor: 0.75
+    plastic_factor_y: 1.2
+    design_strength: 215 MPa
+  expect:
+    no_warnings: true
+    results:
+      strong_axis_term:
+        value: 0.537707
+        unit: '1'
+        rel_tol: 1.0e-05
+      weak_axis_term:
+        value: 0.276855
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.8145616090232302
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3209-V2
+  title: Same beam, γ_y = 1.0 (class S4 flange)
+  kind: hand_calculation
+  source: 5e6/(70,000·215) = 0.332; sum 0.870.
+  inputs:
+    moment_x: 60 kN*m
+    moment_y: 5 kN*m
+    section_modulus_x: 692000 mm**3
+    section_modulus_y: 70000 mm**3
+    stability_factor: 0.75
+    plastic_factor_y: 1.0
+    design_strength: 215 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.869933
+        unit: '1'
+        rel_tol: 1.0e-05
+      strong_axis_term:
+        value: 0.537707
+        unit: '1'
+        rel_tol: 1.0e-05
+      weak_axis_term:
+        value: 0.33222591362126247
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3209-V3
+  title: Overloaded
+  kind: hand_calculation
+  source: 'M_x = 90: 0.806 + 0.277 = 1.08 > 1.'
+  inputs:
+    moment_x: 90 kN*m
+    moment_y: 5 kN*m
+    section_modulus_x: 692000 mm**3
+    section_modulus_y: 70000 mm**3
+    stability_factor: 0.75
+    plastic_factor_y: 1.2
+    design_strength: 215 MPa
+  expect:
+    warnings:
+    - stability_exceeded
+    results:
+      utilization:
+        value: 1.08341
+        unit: '1'
+        rel_tol: 1.0e-05
+      strong_axis_term:
+        value: 0.80656
+        unit: '1'
+        rel_tol: 1.0e-05
+      weak_axis_term:
+        value: 0.276855
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-3209-B1
+  title: 'Boundary: M_y = 0 reduces to the strong-axis check'
+  kind: boundary
+  source: η = M_x/(φ_b·W_x·f).
+  inputs:
+    moment_x: 60 kN*m
+    moment_y: 0 kN*m
+    section_modulus_x: 692000 mm**3
+    section_modulus_y: 70000 mm**3
+    stability_factor: 0.75
+    plastic_factor_y: 1.2
+    design_strength: 215 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.537707
+        unit: '1'
+        rel_tol: 1.0e-05
+      strong_axis_term:
+        value: 0.537707
+        unit: '1'
+        rel_tol: 1.0e-05
+      weak_axis_term:
+        value: 0.0
+        unit: '1'
+        rel_tol: 0.0
+- id: G-3209-R1
+  title: 'Reject: φ_b above 1'
+  kind: reject
+  source: φ_b ≤ 1.0.
+  inputs:
+    moment_x: 60 kN*m
+    moment_y: 5 kN*m
+    section_modulus_x: 692000 mm**3
+    section_modulus_y: 70000 mm**3
+    stability_factor: 1.2
+    plastic_factor_y: 1.2
+    design_strength: 215 MPa
+  expect_error: out_of_scope
+- id: G-3209-R2
+  title: 'Reject: γ_y above 1.2'
+  kind: reject
+  source: Table 8.1.1 values are 1.0 to 1.2.
+  inputs:
+    moment_x: 60 kN*m
+    moment_y: 5 kN*m
+    section_modulus_x: 692000 mm**3
+    section_modulus_y: 70000 mm**3
+    stability_factor: 0.75
+    plastic_factor_y: 1.5
+    design_strength: 215 MPa
+  expect_error: out_of_scope
