@@ -1,0 +1,186 @@
+calculation: mechanical/G-2007
+cases:
+- id: G-2007-V1
+  title: Tie plate 250 × 8 mm, lines of fasteners 300 mm apart, connectors at 150 mm; component L = 900 mm, r =
+    20 mm
+  kind: hand_calculation
+  source: 'l_p ≥ 2·300/3 = 200 mm; t_p ≥ 300/50 = 6 mm; s ≤ 150 mm: all met. L/r = 900/20 = 45.'
+  inputs:
+    line_distance: 300 mm
+    plate_length: 250 mm
+    plate_thickness: 8 mm
+    connector_spacing: 150 mm
+    component_length: 900 mm
+    component_radius: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      requirements_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      min_length:
+        value: 200
+        unit: mm
+        rel_tol: 1.0e-12
+      min_thickness:
+        value: 6
+        unit: mm
+        rel_tol: 1.0e-12
+      component_slenderness:
+        value: 45
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2007-V2
+  title: 'Short, thin plate with wide spacing: 180 × 5 mm, s = 200 mm'
+  kind: hand_calculation
+  source: '180 < 200, 5 < 6, 200 > 150: all three limits fail.'
+  inputs:
+    line_distance: 300 mm
+    plate_length: 180 mm
+    plate_thickness: 5 mm
+    connector_spacing: 200 mm
+  expect:
+    warnings:
+    - tie_plate_rule_not_met
+    results:
+      min_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      min_thickness:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-05
+      max_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      requirements_met:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2007-V3
+  title: 'Components too slender between connectors: L = 1600 mm, r = 5 mm'
+  kind: hand_calculation
+  source: 'L/r = 320 > 300: the User Note limit is exceeded.'
+  inputs:
+    line_distance: 300 mm
+    plate_length: 250 mm
+    plate_thickness: 8 mm
+    connector_spacing: 150 mm
+    component_length: 1600 mm
+    component_radius: 5 mm
+  expect:
+    warnings:
+    - component_slenderness_above_300
+    results:
+      requirements_met:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      min_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      min_thickness:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-05
+      max_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      component_slenderness:
+        value: 320
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2007-B1
+  title: 'Every limit met exactly: l_p = 200, t_p = 6, s = 150 mm with g = 300 mm'
+  kind: boundary
+  source: Equal to the limits counts as met.
+  inputs:
+    line_distance: 300 mm
+    plate_length: 200 mm
+    plate_thickness: 6 mm
+    connector_spacing: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      min_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      min_thickness:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-05
+      max_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      requirements_met:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2007-B2
+  title: Component length without its radius of gyration
+  kind: boundary
+  source: The component slenderness is skipped with a note.
+  inputs:
+    line_distance: 300 mm
+    plate_length: 250 mm
+    plate_thickness: 8 mm
+    connector_spacing: 150 mm
+    component_length: 900 mm
+  expect:
+    warnings:
+    - component_check_skipped
+    results:
+      min_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      min_thickness:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-05
+      max_spacing:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      requirements_met:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-2007-R1
+  title: Negative line distance
+  kind: reject
+  inputs:
+    line_distance: -300 mm
+    plate_length: 250 mm
+    plate_thickness: 8 mm
+    connector_spacing: 150 mm
+  expect_error: out_of_scope
+- id: G-2007-R2
+  title: Zero connector spacing
+  kind: reject
+  inputs:
+    line_distance: 300 mm
+    plate_length: 250 mm
+    plate_thickness: 8 mm
+    connector_spacing: 0 mm
+  expect_error: out_of_scope
+- id: G-2007-R3
+  title: Zero plate thickness
+  kind: reject
+  inputs:
+    line_distance: 300 mm
+    plate_length: 250 mm
+    plate_thickness: 0 mm
+    connector_spacing: 150 mm
+  expect_error: out_of_scope

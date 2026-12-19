@@ -77,6 +77,7 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "L/r_i": r"L/r_i",
     "A_e/A_g": r"A_e/A_g",
     "b_e/b": r"b_e/b",
     "ΔA": r"\Delta A",
@@ -3937,6 +3938,60 @@ STEEL = {
             r"c_2 = \frac{1 - \sqrt{1 - 4 c_1}}{2 c_1}",
             r"c_1 = 0.18 \ \text{(stiffened)}, \ 0.20 \ \text{(rectangular HSS walls)}, \ 0.22 \ \text{(other)}",
             r"A_e = A_g - \sum (b - b_e)\, t, \quad P_n = F_{cr} A_e",
+        ],
+    },
+    "mechanical/G-2007": {
+        "group": "steel-columns",
+        "slug": "g-2007-aisc-tension-tie-plates",
+        "featured_case": "G-2007-V1",
+        "guidance": (
+            "Use this when two angles or channels are joined into one tension member by tie plates across an open side. It checks the plates are long and thick enough for the distance between their lines of welds or bolts, that the welds or bolts at the plates are close enough, and, if you give the component data, that each piece is not too slender between connectors."
+        ),
+        "formulas_latex": [
+            r"l_p \ge \frac{2}{3} g",
+            r"t_p \ge \frac{g}{50}",
+            r"s \le 150\ \text{mm (6 in.)}",
+            r"\text{preferably } L/r_i \le 300",
+        ],
+    },
+    "mechanical/G-6006": {
+        "group": "steel-joints",
+        "slug": "g-6006-aisc-column-stiffener-design",
+        "featured_case": "G-6006-V1",
+        "guidance": (
+            "Use this after G-6009 says a column needs stiffeners at a moment connection. Give the force the stiffeners must carry and their size; it checks the strength of the pair and the minimum width, thickness and length that J10.8 sets from the beam flange delivering the force."
+        ),
+        "formulas_latex": [
+            r"A_{st} = 2 b_s t_s, \quad r = \sqrt{\frac{t_s \left[(2 b_s + t_w)^3 - t_w^3\right]}{12 A_{st}}}",
+            r"\text{tension: } R_n = F_y A_{st}",
+            r"\text{compression, } L_c/r \le 25: \ R_n = F_y A_{st}",
+            r"\text{compression, } L_c/r > 25: \ R_n = F_{cr} A_{st} \ \text{(chapter E)}",
+            r"\phi = 0.90, \quad \Omega = 1.67",
+            r"b_s + \frac{t_w}{2} \ge \frac{b_p}{3}",
+            r"t_s \ge \frac{t_p}{2}, \quad t_s \ge \frac{b_s}{16}",
+            r"\text{length} \ge \frac{d}{2} \ \text{(full depth where J10.3, J10.5 or J10.7 require it)}",
+        ],
+    },
+    "mechanical/G-6009": {
+        "group": "steel-joints",
+        "slug": "g-6009-aisc-column-stiffener-check",
+        "featured_case": "G-6009-V1",
+        "guidance": (
+            "Use this at a beam-to-column moment connection to see whether the column flange and web can take the beam flange force without stiffeners. A pulling flange can bend the column flange or yield the web; a pushing flange can yield or crumple the web, and with beams on both sides it can buckle the web. The result is the governing strength and the force left over for stiffeners."
+        ),
+        "formulas_latex": [
+            r"\text{flange local bending: } R_n = 6.25 F_{yf} t_f^2",
+            r"\text{within } 10 t_f \text{ of the end: } R_n \times 0.5",
+            r"\text{web local yielding: } R_n = F_{yw} t_w (5k + l_b)",
+            r"\text{within } d \text{ of the end: } R_n = F_{yw} t_w (2.5k + l_b)",
+            r"\text{web crippling, } d/2 \text{ or more from the end:}",
+            r"R_n = 0.80\, t_w^2 \left[1 + 3 \frac{l_b}{d} \left(\frac{t_w}{t_f}\right)^{1.5}\right] \sqrt{\frac{E F_{yw} t_f}{t_w}}",
+            r"\text{within } d/2 \text{ of the end: } 0.40 \text{ in place of } 0.80",
+            r"\text{and, when } l_b/d > 0.2,\ (4 l_b/d - 0.2) \text{ in place of } 3 l_b/d",
+            r"\text{web compression buckling: } R_n = \frac{24 t_w^3 \sqrt{E F_{yw}}}{h}",
+            r"\text{within } d/2 \text{ of the end: } R_n \times 0.5",
+            r"\phi = 0.90, 1.00, 0.75, 0.90; \quad \Omega = 1.67, 1.50, 2.00, 1.67",
+            r"R_{st} = R_r - \min R_c \ \text{when positive}",
         ],
     },
 }
