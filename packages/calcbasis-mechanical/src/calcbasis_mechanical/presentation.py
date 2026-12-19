@@ -2348,6 +2348,13 @@ PIPING = {
             "Use this where a pressurised cylinder changes wall thickness or meets a hemispherical, part-spherical or flat head and you need the local bending: it gives the edge shear and moment that restore continuity and the axial and hoop stresses on both surfaces at the edge of the cylinder. For a thickness change, run it once from each side to get both cylinders. Cones and ellipsoidal heads are not covered. It is part of the hosted service."
         ),
     },
+    "mechanical/V-6105": {
+        "group": "vessel-supports",
+        "slug": "v-6105-anchor-bolts-neutral-axis",
+        "guidance": (
+            "Use this for the anchor bolts of a skirt or stack base when the overturning moment lifts one side: it finds the neutral axis from equilibrium, with the bolts in tension and the concrete in compression, and gives the largest bolt stress and force and the largest concrete bearing stress. It is less conservative than the simplified bolt-circle formula. Compare the results with your allowable stresses yourself. It is part of the hosted service."
+        ),
+    },
     "mechanical/W-900": {
         "group": "welds",
         "slug": "w-900-nozzle-weld-strength-paths",
