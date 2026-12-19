@@ -1,0 +1,213 @@
+calculation: mechanical/G-8404
+cases:
+- id: G-8404-V1
+  title: Two 30 s steps by hand, A_p/V = 150 m⁻¹, 20 mm board
+  kind: hand_calculation
+  source: 'φ = 1200·300/(439.8·7850)·0.02·150 = 0.313. Step 1: θ_g = θ_a = 20 °C, Δθ_g = 241.1 K, the rise is negative
+    and is set to 0. Step 2: 0.12·150·241.1/(0.02·439.8·7850·1.104)·30 − (e^0.0313 − 1)·88.1 = 1.70 − 2.80 < 0 →
+    0. θ_a stays at 20 °C.'
+  inputs:
+    curve: standard
+    section_factor: 150 1/m
+    protection_conductivity: 0.12 W/(m*K)
+    protection_specific_heat: 1200 J/(kg*K)
+    protection_density: 300 kg/m**3
+    protection_thickness: 20 mm
+    duration: 1 min
+  expect:
+    no_warnings: true
+    results:
+      gas_temperature:
+        value: 349.214
+        unit: degC
+        rel_tol: 1.0e-05
+      max_steel_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-05
+      protection_parameter:
+        value: 900.0
+        unit: W/(m**3*K)
+        rel_tol: 1.0e-05
+      steel_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-09
+      heat_capacity_ratio:
+        value: 0.31282189010429357
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8404-V2
+  title: 60 min, against an independent 1 s integration
+  kind: cross_check
+  source: Forward integration of (4.27) with 1 s steps; the 30 s steps agree within 1%.
+  inputs:
+    curve: standard
+    section_factor: 150 1/m
+    protection_conductivity: 0.12 W/(m*K)
+    protection_specific_heat: 1200 J/(kg*K)
+    protection_density: 300 kg/m**3
+    protection_thickness: 20 mm
+    duration: 60 min
+  expect:
+    no_warnings: true
+    results:
+      gas_temperature:
+        value: 945.34
+        unit: degC
+        rel_tol: 1.0e-05
+      max_steel_temperature:
+        value: 414.396
+        unit: degC
+        rel_tol: 1.0e-05
+      heat_capacity_ratio:
+        value: 0.312822
+        unit: '1'
+        rel_tol: 1.0e-05
+      protection_parameter:
+        value: 900.0
+        unit: W/(m**3*K)
+        rel_tol: 1.0e-05
+      steel_temperature:
+        value: 414.2999519577772
+        unit: degC
+        rel_tol: 0.01
+- id: G-8404-V3
+  title: 120 min, time to 550 °C
+  kind: cross_check
+  source: The steel passes 550 °C near 88 min; end temperature within 1% of the 1 s integration.
+  inputs:
+    curve: standard
+    section_factor: 150 1/m
+    protection_conductivity: 0.12 W/(m*K)
+    protection_specific_heat: 1200 J/(kg*K)
+    protection_density: 300 kg/m**3
+    protection_thickness: 20 mm
+    duration: 120 min
+    critical_temperature: 550 degC
+  expect:
+    no_warnings: true
+    results:
+      time_to_critical:
+        value: 88.3804
+        unit: min
+        rel_tol: 1.0e-05
+      gas_temperature:
+        value: 1049.04
+        unit: degC
+        rel_tol: 1.0e-05
+      max_steel_temperature:
+        value: 661.735
+        unit: degC
+        rel_tol: 1.0e-05
+      heat_capacity_ratio:
+        value: 0.312822
+        unit: '1'
+        rel_tol: 1.0e-05
+      protection_parameter:
+        value: 900.0
+        unit: W/(m**3*K)
+        rel_tol: 1.0e-05
+      steel_temperature:
+        value: 661.2958825466078
+        unit: degC
+        rel_tol: 0.01
+- id: G-8404-V4
+  title: Heavy section, dense spray, 90 min
+  kind: cross_check
+  source: A_p/V = 80 m⁻¹, 25 mm, λ = 0.15, c_p = 1000, ρ_p = 600 (φ larger).
+  inputs:
+    curve: standard
+    section_factor: 80 1/m
+    protection_conductivity: 0.15 W/(m*K)
+    protection_specific_heat: 1000 J/(kg*K)
+    protection_density: 600 kg/m**3
+    protection_thickness: 25 mm
+    duration: 90 min
+  expect:
+    no_warnings: true
+    results:
+      gas_temperature:
+        value: 1005.99
+        unit: degC
+        rel_tol: 1.0e-05
+      max_steel_temperature:
+        value: 377.851
+        unit: degC
+        rel_tol: 1.0e-05
+      heat_capacity_ratio:
+        value: 0.34758
+        unit: '1'
+        rel_tol: 1.0e-05
+      protection_parameter:
+        value: 480.0
+        unit: W/(m**3*K)
+        rel_tol: 1.0e-05
+      steel_temperature:
+        value: 377.8586371575996
+        unit: degC
+        rel_tol: 0.01
+- id: G-8404-B1
+  title: 'Boundary: critical temperature not reached'
+  kind: boundary
+  source: 414 °C at 60 min < 550 °C.
+  inputs:
+    curve: standard
+    section_factor: 150 1/m
+    protection_conductivity: 0.12 W/(m*K)
+    protection_specific_heat: 1200 J/(kg*K)
+    protection_density: 300 kg/m**3
+    protection_thickness: 20 mm
+    duration: 60 min
+    critical_temperature: 550 degC
+  expect:
+    warnings:
+    - critical_not_reached
+    results:
+      steel_temperature:
+        value: 414.396
+        unit: degC
+        rel_tol: 1.0e-05
+      gas_temperature:
+        value: 945.34
+        unit: degC
+        rel_tol: 1.0e-05
+      max_steel_temperature:
+        value: 414.396
+        unit: degC
+        rel_tol: 1.0e-05
+      heat_capacity_ratio:
+        value: 0.312822
+        unit: '1'
+        rel_tol: 1.0e-05
+      protection_parameter:
+        value: 900.0
+        unit: W/(m**3*K)
+        rel_tol: 1.0e-05
+- id: G-8404-R1
+  title: 'Reject: time step above 30 s'
+  kind: reject
+  source: '4.2.5.2 (3): Δt ≤ 30 s.'
+  inputs:
+    curve: standard
+    section_factor: 150 1/m
+    protection_conductivity: 0.12 W/(m*K)
+    protection_specific_heat: 1200 J/(kg*K)
+    protection_density: 300 kg/m**3
+    protection_thickness: 20 mm
+    duration: 60 min
+    time_step: 60 s
+  expect_error: out_of_scope
+- id: G-8404-R2
+  title: 'Reject: zero thickness'
+  kind: reject
+  source: d_p must be positive.
+  inputs:
+    curve: standard
+    section_factor: 150 1/m
+    protection_conductivity: 0.12 W/(m*K)
+    protection_specific_heat: 1200 J/(kg*K)
+    protection_density: 300 kg/m**3
+    protection_thickness: 0 mm
+    duration: 60 min
+  expect_error: out_of_scope

@@ -3509,3 +3509,37 @@ def test_fire_curves_thermal_properties_and_step_heating_are_consistent():
     half = _run("G-8403", curve="standard", section_factor="200 1/m", shadow_factor=0.5, duration="15 min")
     full = _run("G-8403", curve="standard", section_factor="100 1/m", duration="15 min")
     assert half["steel_temperature"] == pytest.approx(full["steel_temperature"], rel=1e-12)
+
+
+def test_protected_heating_thickness_search_and_time_equivalence_are_consistent():
+    board = dict(
+        curve="standard",
+        section_factor="150 1/m",
+        protection_conductivity="0.12 W/(m*K)",
+        protection_specific_heat="1200 J/(kg*K)",
+        protection_density="300 kg/m**3",
+    )
+    # thicker protection keeps the steel cooler; smaller steps converge
+    thin = _run("G-8404", protection_thickness="15 mm", duration="60 min", **board)["steel_temperature"]
+    thick = _run("G-8404", protection_thickness="30 mm", duration="60 min", **board)["steel_temperature"]
+    assert thick < thin
+    fine = _run("G-8404", protection_thickness="15 mm", duration="60 min", time_step="5 s", **board)
+    assert thin == pytest.approx(fine["steel_temperature"], rel=0.01)
+    # the thickness found by G-8411 gives the critical temperature at the required time in G-8404
+    need = _run("G-8411", required_time="75 min", critical_temperature="520 degC", **board)["required_thickness"]
+    back = _run("G-8404", protection_thickness=f"{need} mm", duration="75 min", **board)["steel_temperature"]
+    assert back == pytest.approx(520.0, abs=0.5)
+    # time equivalence is linear in q_f,d and k_c for unprotected steel is 13.7·O
+    base = dict(
+        material="protected_steel", ventilation_method="openings", compartment_height="3 m", vertical_opening_ratio=0.1
+    )
+    one = _run("G-8416", fire_load_density="300 MJ/m**2", **base)["equivalent_time"]
+    two = _run("G-8416", fire_load_density="600 MJ/m**2", **base)["equivalent_time"]
+    assert two == pytest.approx(2 * one)
+    bare = _run(
+        "G-8416",
+        fire_load_density="300 MJ/m**2",
+        opening_factor="0.05 m**0.5",
+        **dict(base, material="unprotected_steel"),
+    )
+    assert bare["equivalent_time"] == pytest.approx(one * 13.7 * 0.05)

@@ -1,0 +1,216 @@
+calculation: mechanical/G-8416
+cases:
+- id: G-8416-V1
+  title: Office, protected steel, F.3 with α_v = 0.10, H = 3 m
+  kind: hand_calculation
+  source: b_v = 12.5(1 + 1 − 0.01) = 24.9; w_f = 2^0.3·(0.62 + 90·0.3⁴) = 1.2311·1.349 = 1.661; t_e,d = 600·0.07·1.661·1.0
+    = 69.8 min.
+  inputs:
+    fire_load_density: 600 MJ/m**2
+    material: protected_steel
+    ventilation_method: openings
+    compartment_height: 3 m
+    vertical_opening_ratio: 0.1
+  expect:
+    no_warnings: true
+    results:
+      conversion_factor:
+        value: 0.07
+        unit: min*m**2/MJ
+        rel_tol: 1.0e-05
+      ventilation_factor:
+        value: 1.66081
+        unit: '1'
+        rel_tol: 1.0e-05
+      material_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      roof_opening_factor:
+        value: 24.875
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_time:
+        value: 69.75418017129628
+        unit: min
+        rel_tol: 1.0e-09
+- id: G-8416-V2
+  title: Small room, unprotected steel, F.4, b = 1500, check against R60
+  kind: hand_calculation
+  source: w_f = 0.06^½·3.5 = 0.857; k_b = 0.055; k_c = 13.7·0.06 = 0.822; t_e,d = 600·0.055·0.857·0.822 = 23.3 min
+    < 60.
+  inputs:
+    fire_load_density: 600 MJ/m**2
+    material: unprotected_steel
+    ventilation_method: opening_factor
+    opening_factor: 0.06 m**0.5
+    area_ratio: 3.5
+    floor_area: 60 m**2
+    thermal_inertia: 1500 J/(m**2*s**0.5*K)
+    fire_resistance: 60 min
+  expect:
+    no_warnings: true
+    results:
+      time_ratio:
+        value: 0.387595
+        unit: '1'
+        rel_tol: 1.0e-05
+      conversion_factor:
+        value: 0.055
+        unit: min*m**2/MJ
+        rel_tol: 1.0e-05
+      ventilation_factor:
+        value: 0.857321
+        unit: '1'
+        rel_tol: 1.0e-05
+      material_factor:
+        value: 0.822
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_time:
+        value: 23.255700566957767
+        unit: min
+        rel_tol: 1.0e-09
+- id: G-8416-V3
+  title: Roof openings, concrete, b > 2500
+  kind: hand_calculation
+  source: 'α_v = 0.05, α_h = 0.02, H = 4 m: b_v = 12.5(1.5 − 0.0025) = 18.72; w_f = 1.5^0.3·(0.62 + 90·0.35⁴/(1
+    + 0.374)) = 1.129·(0.62 + 0.983) = 1.810; k_b = 0.04; t_e,d = 800·0.04·1.810 = 57.9 min.'
+  inputs:
+    fire_load_density: 800 MJ/m**2
+    material: reinforced_concrete
+    ventilation_method: openings
+    compartment_height: 4 m
+    vertical_opening_ratio: 0.05
+    horizontal_opening_ratio: 0.02
+    thermal_inertia: 2600 J/(m**2*s**0.5*K)
+  expect:
+    no_warnings: true
+    results:
+      conversion_factor:
+        value: 0.04
+        unit: min*m**2/MJ
+        rel_tol: 1.0e-05
+      ventilation_factor:
+        value: 1.80997
+        unit: '1'
+        rel_tol: 1.0e-05
+      material_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      roof_opening_factor:
+        value: 18.7188
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_time:
+        value: 57.919196983237995
+        unit: min
+        rel_tol: 1.0e-09
+- id: G-8416-B1
+  title: 'Boundary: large opening ratio and tall room, w_f floored at 0.5'
+  kind: boundary
+  source: 'α_v = 0.25, H = 20 m: (6/20)^0.3·(0.62 + 90·0.15⁴) = 0.697·0.666 = 0.464 < 0.5 → 0.5.'
+  inputs:
+    fire_load_density: 400 MJ/m**2
+    material: protected_steel
+    ventilation_method: openings
+    compartment_height: 20 m
+    vertical_opening_ratio: 0.25
+  expect:
+    warnings:
+    - ventilation_floor
+    results:
+      equivalent_time:
+        value: 14.0
+        unit: min
+        rel_tol: 1.0e-05
+      conversion_factor:
+        value: 0.07
+        unit: min*m**2/MJ
+        rel_tol: 1.0e-05
+      material_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      roof_opening_factor:
+        value: 42.9688
+        unit: '1'
+        rel_tol: 1.0e-05
+      ventilation_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8416-B2
+  title: 'Boundary: (F.5) not met'
+  kind: boundary
+  source: t_e,d = 69.8 min ≥ 60 min.
+  inputs:
+    fire_load_density: 600 MJ/m**2
+    material: protected_steel
+    ventilation_method: openings
+    compartment_height: 3 m
+    vertical_opening_ratio: 0.1
+    fire_resistance: 60 min
+  expect:
+    warnings:
+    - not_verified
+    results:
+      equivalent_time:
+        value: 69.7542
+        unit: min
+        rel_tol: 1.0e-05
+      time_ratio:
+        value: 1.16257
+        unit: '1'
+        rel_tol: 1.0e-05
+      conversion_factor:
+        value: 0.07
+        unit: min*m**2/MJ
+        rel_tol: 1.0e-05
+      ventilation_factor:
+        value: 1.66081
+        unit: '1'
+        rel_tol: 1.0e-05
+      material_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      roof_opening_factor:
+        value: 24.875
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8416-R1
+  title: 'Reject: F.4 for a 150 m² compartment'
+  kind: reject
+  source: (F.4) needs A_f < 100 m².
+  inputs:
+    fire_load_density: 600 MJ/m**2
+    material: protected_steel
+    ventilation_method: opening_factor
+    opening_factor: 0.06 m**0.5
+    area_ratio: 3.5
+    floor_area: 150 m**2
+  expect_error: out_of_scope
+- id: G-8416-R2
+  title: 'Reject: unprotected steel without O'
+  kind: reject
+  source: k_c = 13.7·O needs O.
+  inputs:
+    fire_load_density: 600 MJ/m**2
+    material: unprotected_steel
+    ventilation_method: openings
+    compartment_height: 3 m
+    vertical_opening_ratio: 0.1
+  expect_error: missing_input
+- id: G-8416-R3
+  title: 'Reject: α_v above 0.25'
+  kind: reject
+  source: (F.3) limit 0.025 ≤ α_v ≤ 0.25.
+  inputs:
+    fire_load_density: 600 MJ/m**2
+    material: protected_steel
+    ventilation_method: openings
+    compartment_height: 3 m
+    vertical_opening_ratio: 0.3
+  expect_error: out_of_scope
