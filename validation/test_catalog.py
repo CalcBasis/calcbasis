@@ -509,6 +509,8 @@ def test_published_slugs_never_change():
         "mechanical/G-4108": "g-4108-en-equivalent-moment-factor",
         "mechanical/G-4203": "g-4203-gb-out-of-plane",
         "mechanical/G-4204": "g-4204-gb-equivalent-moment-factors",
+        "mechanical/G-1215": "g-1215-en-shear-area",
+        "mechanical/G-4406": "g-4406-en-splice-hinge-bracing",
         "mechanical/G-1404": "g-1404-en-bending-compression-class",
         "mechanical/G-3106": "g-3106-en-compression-flange-method",
         "mechanical/G-2401": "g-2401-en-laced-column",

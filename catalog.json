@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 773,
+    "available": 775,
     "hosted": 82,
     "planned": 0
   },
@@ -19489,6 +19489,343 @@
       "featured_case": "G-1214-V1"
     },
     {
+      "id": "mechanical/G-1215",
+      "name": "Shear area A_v of steel sections (EN 1993-1-1 6.2.6(3)), with the AISC web area",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear area A_v of rolled and welded I, H, channel and T-sections and of hollow sections by EN 1993-1-1 clause 6.2.6(3), for the plastic shear resistance V_pl,Rd = A_v(f_y/√3)/γ_M0. It also gives the web area that AISC 360-16 chapter G uses for the same shape, for comparison.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Section and load direction: rolled_i, rolled_channel, rolled_tee, welded_tee, welded_web, welded_flanges, rhs_depth, rhs_width, chs.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rolled_i",
+            "rolled_channel",
+            "rolled_tee",
+            "welded_tee",
+            "welded_web",
+            "welded_flanges",
+            "rhs_depth",
+            "rhs_width",
+            "chs"
+          ]
+        },
+        {
+          "name": "area",
+          "description": "Cross-section area A (from the section table).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth h.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "width",
+          "description": "Overall breadth b.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness t_f.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness t_w (the smallest if it varies); for a hollow section the wall thickness, used only for the AISC comparison.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "root_radius",
+          "description": "Root radius r of a rolled section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "web_depth",
+          "description": "Depth of the web h_w between the flanges. For rolled I and H sections it defaults to h − 2t_f.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "webs",
+          "description": "Number of webs for welded sections (2 for a box).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 4.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "one web, as in an I or H section",
+            "unit": "1"
+          },
+          "symbol_latex": "n_w"
+        },
+        {
+          "name": "eta",
+          "description": "Factor η of EN 1993-1-5 (1.2 is recommended there for steels up to S460).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the NOTE to 6.2.6(3) allows η = 1.0 as a conservative value",
+            "unit": "1"
+          },
+          "symbol_latex": "η"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y, to return V_pl,Rd. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "gamma_m0",
+          "description": "Partial factor γ_M0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the value recommended by EN 1993-1-1; the National Annex may set another",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{\\mathrm{M0}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_area",
+          "description": "Shear area A_v by EN 1993-1-1 6.2.6(3).",
+          "unit": "mm**2",
+          "symbol": "A_v",
+          "symbol_latex": "A_v"
+        },
+        {
+          "name": "area_ratio",
+          "description": "A_v/A.",
+          "unit": "1"
+        },
+        {
+          "name": "minimum_area",
+          "description": "η·h_w·t_w, the lower bound for rolled I and H sections.",
+          "unit": "mm**2"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "V_pl,Rd = A_v(f_y/√3)/γ_M0, when f_y is given.",
+          "unit": "kN",
+          "symbol": "V_pl,Rd",
+          "symbol_latex": "V_{pl,Rd}"
+        },
+        {
+          "name": "aisc_web_area",
+          "description": "Area AISC 360-16 chapter G uses for the same shape (A_w, or A_g/2 for round HSS).",
+          "unit": "mm**2",
+          "symbol": "A_w",
+          "symbol_latex": "A_w"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "rolled I, H: A_v = A − 2bt_f + (t_w + 2r)t_f ≥ ηh_wt_w",
+          "latex": "\\text{rolled I, H: } A_v = A - 2bt_f + (t_w + 2r)t_f \\ge \\eta h_w t_w"
+        },
+        {
+          "text": "rolled channel: A_v = A − 2bt_f + (t_w + r)t_f",
+          "latex": "\\text{rolled channel: } A_v = A - 2bt_f + (t_w + r)t_f"
+        },
+        {
+          "text": "rolled T: A − bt_f + (t_w + 2r)t_f/2;   welded T: t_w(h − t_f/2)",
+          "latex": "\\text{rolled T: } A - bt_f + (t_w + 2r)\\frac{t_f}{2}; \\quad \\text{welded T: } t_w\\left(h - \\frac{t_f}{2}\\right)"
+        },
+        {
+          "text": "welded, load parallel to web: ηΣ(h_wt_w);   parallel to flanges: A − Σ(h_wt_w)",
+          "latex": "\\text{welded: } \\eta\\sum h_w t_w\\ \\text{(parallel to web)}, \\quad A - \\sum h_w t_w\\ \\text{(parallel to flanges)}"
+        },
+        {
+          "text": "RHS: Ah/(b + h) (depth), Ab/(b + h) (width);   CHS: 2A/π",
+          "latex": "\\text{RHS: } \\frac{Ah}{b + h},\\ \\frac{Ab}{b + h}; \\quad \\text{CHS: } \\frac{2A}{\\pi}"
+        },
+        {
+          "text": "V_pl,Rd = A_v(f_y/√3)/γ_M0;   AISC: A_w = d·t_w, 2ht (HSS), A_g/2 (round HSS)",
+          "latex": "V_{pl,Rd} = \\frac{A_v f_y}{\\sqrt{3}\\,\\gamma_{M0}}; \\quad \\text{AISC: } A_w = d t_w,\\ 2ht,\\ A_g/2"
+        }
+      ],
+      "assumptions": [
+        "Section dimensions and area are taken as given; the area is not derived from the dimensions.",
+        "For the AISC comparison of rectangular HSS, h = outside dimension − 3t (corner radius not known)."
+      ],
+      "limitations": [
+        "Slender webs need the shear buckling check of EN 1993-1-5 (see G-5101).",
+        "The AISC value is the area only; AISC uses 0.6F_y and C_v1 or C_v2, not f_y/√3."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.2.6(2), (3) (with AC2 for T-sections)",
+          "note": "Shear area A_v: rolled I and H, load parallel to web, A − 2bt_f + (t_w + 2r)t_f but not less than ηh_wt_w; rolled channels A − 2bt_f + (t_w + r)t_f; rolled T-sections A − bt_f + (t_w + 2r)t_f/2; welded T-sections t_w(h − t_f/2); welded I, H and box, load parallel to web, ηΣ(h_wt_w); welded I, H, channel and box, load parallel to flanges, A − Σ(h_wt_w); rolled RHS Ah/(b + h) parallel to depth, Ab/(b + h) parallel to width; CHS 2A/π. η from EN 1993-1-5; the NOTE allows η = 1.0. V_pl,Rd = A_v(f_y/√3)/γ_M0. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-19; clause numbers differ in the 2022 edition."
+        },
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "G2.1, G3, G4, G5",
+          "note": "Web area A_w = d·t_w for I-shapes and channels (G2.1) and other singly or doubly symmetric shapes (G4); tee stems use b·t with b the stem depth (G3); rectangular HSS A_w = 2ht with h the clear depth less the corner radii, or the outside dimension minus 3t when the radius is unknown (G4); round HSS use A_g/2 with F_cr (G5-1). Checked against the text of the 2016 specification (July 7, 2016 printing) on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-3406",
+        "mechanical/G-3401",
+        "mechanical/G-5101"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 9,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-1215.yaml"
+      },
+      "name_zh": "欧标钢截面受剪面积 A_v：轧制与焊接工字形、槽形、T 形及空心截面，附美标腹板面积对照（EN 1993-1-1 第 6.2.6(3) 条）",
+      "keywords": [
+        "EN 1993-1-1 6.2.6(3)",
+        "shear area Av",
+        "rolled I section shear area",
+        "hollow section shear area",
+        "AISC web area Aw",
+        "eta hw tw",
+        "欧标",
+        "受剪面积",
+        "剪切面积",
+        "抗剪面积",
+        "腹板面积"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1215-en-shear-area",
+      "guidance": "Use this to get the shear area A_v of a steel section for the plastic shear resistance to Eurocode 3. Pick the section type and load direction and give the area and the plate sizes from the section table. It returns A_v by clause 6.2.6(3), V_pl,Rd if f_y is given, and the web area AISC 360-16 uses for the same shape so the two codes can be compared.",
+      "updated": "2026-12-19T13:51:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 364,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/364"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-1215-V1"
+    },
+    {
       "id": "mechanical/G-1217",
       "name": "I section reinforced with cover plates",
       "version": "1.0.0",
@@ -21014,7 +21351,7 @@
       "group": "steel-sections",
       "slug": "g-1404-en-bending-compression-class",
       "guidance": "Use this to classify one compression part of a cross-section to Eurocode 3 when it carries bending as well as compression. Give the part type, c/t, the yield strength and, for internal parts and outstands, α (the compressed fraction of c at the plastic stage) and ψ (the elastic stress ratio). It returns the class and the class 1, 2 and 3 limits. Angles have only a class 3 limit; use the section with the worst part as the section class.",
-      "updated": "2026-12-19T13:29:50+00:00",
+      "updated": "2026-12-19T13:42:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -27889,7 +28226,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**2"
           },
-          "symbol_latex": "A_{v}"
+          "symbol_latex": "A_v"
         },
         {
           "name": "lacing_planes",
@@ -36101,7 +36438,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "V_{\\mathrm{pl},\\mathrm{Rd}}"
+          "symbol_latex": "V_{pl,Rd}"
         },
         {
           "name": "plastic_modulus",
@@ -37309,7 +37646,7 @@
       "group": "steel-beams",
       "slug": "g-3106-en-compression-flange-method",
       "guidance": "Use this for a beam whose compression flange is laterally restrained at intervals, to Eurocode 3 clause 6.3.2.4. Give the design moment, the restraint spacing, W_y, f_y, the flange thickness, the depth and whether the section is rolled or welded, plus i_f,z (or the flange and compressed web sizes). If the equivalent flange is slender enough no lateral-torsional buckling check is needed; otherwise it returns the simplified buckling moment k_fl·χ·M_c,Rd.",
-      "updated": "2026-12-19T13:29:50+00:00",
+      "updated": "2026-12-19T13:42:09+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -41698,7 +42035,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**2"
           },
-          "symbol_latex": "A_{v}"
+          "symbol_latex": "A_v"
         },
         {
           "name": "yield_strength",
@@ -41758,7 +42095,7 @@
           "description": "Design plastic shear resistance.",
           "unit": "kN",
           "symbol": "V_pl,Rd",
-          "symbol_latex": "V_{\\mathrm{pl},\\mathrm{Rd}}"
+          "symbol_latex": "V_{pl,Rd}"
         },
         {
           "name": "utilization",
@@ -43359,7 +43696,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "V_{\\mathrm{pl},\\mathrm{Rd}}"
+          "symbol_latex": "V_{pl,Rd}"
         },
         {
           "name": "yield_strength",
@@ -46242,7 +46579,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**2"
           },
-          "symbol_latex": "A_{v}"
+          "symbol_latex": "A_v"
         },
         {
           "name": "shear_modulus",
@@ -48809,7 +49146,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "V_{\\mathrm{pl},\\mathrm{Rd}}"
+          "symbol_latex": "V_{pl,Rd}"
         },
         {
           "name": "area",
@@ -48837,7 +49174,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**2"
           },
-          "symbol_latex": "A_{v}"
+          "symbol_latex": "A_v"
         },
         {
           "name": "plastic_modulus",
@@ -54246,7 +54583,7 @@
           "description": "Reduction factor for the number of columns in a row.",
           "unit": "1",
           "symbol": "α_m",
-          "symbol_latex": "\\alpha_{m}"
+          "symbol_latex": "\\alpha_m"
         }
       ],
       "formulas": [
@@ -56523,7 +56860,7 @@
           "description": "Reduction factor for the number of members.",
           "unit": "1",
           "symbol": "α_m",
-          "symbol_latex": "\\alpha_{m}"
+          "symbol_latex": "\\alpha_m"
         },
         {
           "name": "end_reaction",
@@ -56634,6 +56971,231 @@
         }
       ],
       "featured_case": "G-4405-V1"
+    },
+    {
+      "id": "mechanical/G-4406",
+      "name": "Local bracing forces at splices and plastic hinges (EN 1993-1-1 5.3.3(4), 6.3.5.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Local forces a bracing system has to take where compression members or beams are spliced (α_m·N_Ed/100 per member, EN 1993-1-1 5.3.3(4)) and at rotated plastic hinges (Q_m = 1.5·α_m·N_f,Ed/100, 6.3.5.2(5)), with the 2.5 % force for the connection of the compression flange to its restraint.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "location",
+          "description": "splice or plastic_hinge.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "splice",
+            "plastic_hinge"
+          ]
+        },
+        {
+          "name": "axial_force",
+          "description": "Splice: compression force N_Ed in each spliced member. Plastic hinge: force N_f,Ed in the compressed flange.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "design_moment",
+          "description": "Beam moment M_Ed, used as N = M_Ed/h when no force is given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth h of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "members",
+          "description": "Number m of members braced by the system at that point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "one member, no reduction (α_m = 1)",
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "bracing_resistance",
+          "description": "Resistance of the bracing at that point, to check against. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "local_force",
+          "description": "Local force from one member: α_m·N_Ed/100 (splice) or Q_m (plastic hinge).",
+          "unit": "kN"
+        },
+        {
+          "name": "total_local_force",
+          "description": "m times the local force.",
+          "unit": "kN"
+        },
+        {
+          "name": "flange_connection_force",
+          "description": "2.5 % of N_f,Ed for the flange-to-restraint connection (plastic hinge).",
+          "unit": "kN"
+        },
+        {
+          "name": "restraint_distance",
+          "description": "h/2, the largest distance of the restraint from the hinge.",
+          "unit": "mm"
+        },
+        {
+          "name": "utilization",
+          "description": "Total local force / bracing resistance.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "member_factor",
+          "description": "α_m = √(0.5(1 + 1/m)).",
+          "unit": "1",
+          "symbol": "α_m",
+          "symbol_latex": "\\alpha_m"
+        },
+        {
+          "name": "force_used",
+          "description": "N_Ed or M_Ed/h used.",
+          "unit": "kN"
+        },
+        {
+          "name": "kink_angle",
+          "description": "Φ = α_m/200 at the splice.",
+          "unit": "1",
+          "symbol": "Φ",
+          "symbol_latex": "\\Phi"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "α_m = √(0.5(1 + 1/m));   beam: N_Ed = M_Ed/h",
+          "latex": "\\alpha_m = \\sqrt{0.5\\left(1 + \\frac{1}{m}\\right)}, \\quad N_{Ed} = \\frac{M_{Ed}}{h}"
+        },
+        {
+          "text": "splice: local force = α_m·N_Ed/100 = 2ΦN_Ed,   Φ = α_m/200",
+          "latex": "\\text{splice: } 2\\Phi N_{Ed} = \\frac{\\alpha_m N_{Ed}}{100}, \\quad \\Phi = \\frac{\\alpha_m}{200}"
+        },
+        {
+          "text": "plastic hinge: Q_m = 1.5·α_m·N_f,Ed/100;   flange connection ≥ 0.025·N_f,Ed",
+          "latex": "\\text{plastic hinge: } Q_m = 1.5\\,\\alpha_m \\frac{N_{f,Ed}}{100}; \\quad \\text{connection} \\ge 0.025\\,N_{f,Ed}"
+        }
+      ],
+      "assumptions": [
+        "Taking all m members as spliced, or hinged, at the same point gives the total local force.",
+        "External loads on the bracing are added by the user (5.3.3(5)); the 2.5 % connection force is not combined with other loads."
+      ],
+      "limitations": [
+        "The distributed imperfection force q_d of 5.3.3(1) is G-4405.",
+        "Plastic hinge clauses are marked B in the standard (buildings)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.3.3(1), (3), (4), (5), Figure 5.7; 6.3.5.2(3), (4), (5)",
+          "note": "α_m = √(0.5(1 + 1/m)). At splices of beams or compression members the bracing system resists a local force α_m·N_Ed/100 from each spliced member (Figure 5.7: Φ = α_m·Φ_0, Φ_0 = 1/200, 2ΦN_Ed = α_m·N_Ed/100), transmitted to the adjacent restraint points; external loads are added but the imperfection forces of 5.3.3(1) may be omitted. For a beam N_Ed = M_Ed/h (5.14). At rotated plastic hinges the bracing system also resists Q_m = 1.5·α_m·N_f,Ed/100 at each stabilized member (6.67), N_f,Ed being the force in the compressed flange; the connection of the compression flange to the restraint resists at least 2.5 % of N_f,Ed, without other loads; the restraint may be within h/2 of the hinge. Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-19; clause numbers differ in the 2022 edition."
+        }
+      ],
+      "related": [
+        "mechanical/G-4405",
+        "mechanical/G-4503",
+        "mechanical/G-4401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-4406.yaml"
+      },
+      "name_zh": "欧标构件拼接处与塑性转动截面处的支撑局部力（EN 1993-1-1 第 5.3.3(4)、6.3.5.2 条）",
+      "keywords": [
+        "EN 1993-1-1 5.3.3(4)",
+        "6.3.5.2",
+        "bracing force at splice",
+        "plastic hinge restraint force",
+        "Qm 1.5 alpha_m",
+        "2.5 % flange force",
+        "欧标",
+        "拼接处支撑力",
+        "塑性转动截面支撑",
+        "受压翼缘侧向支撑"
+      ],
+      "group": "steel-stability",
+      "slug": "g-4406-en-splice-hinge-bracing",
+      "guidance": "Use this to size the bracing at a point where compression members or beams are spliced, or where a plastic hinge forms, to Eurocode 3. Give the member force (or the beam moment and depth) and the number of members braced there. It returns the local force from each member and their total; for plastic hinges also the 2.5 % force for the flange connection and the h/2 limit for the restraint position. Add external loads on the bracing yourself.",
+      "updated": "2026-12-19T13:51:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 364,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/364"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-4406-V1"
     },
     {
       "id": "mechanical/G-4407",
@@ -66764,7 +67326,7 @@
             "reason": "a fillet weld on each side of the web",
             "unit": "1"
           },
-          "symbol_latex": "n_{w}"
+          "symbol_latex": "n_w"
         }
       ],
       "outputs": [
@@ -115061,7 +115623,7 @@
           "description": "Volume flow of the mixture at line pressure.",
           "unit": "m**3/h",
           "symbol": "Q_m",
-          "symbol_latex": "Q_{m}"
+          "symbol_latex": "Q_m"
         }
       ],
       "intermediates": [],

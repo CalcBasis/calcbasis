@@ -1,0 +1,278 @@
+calculation: mechanical/G-1215
+cases:
+- id: G-1215-V1
+  title: IPE 300 (A = 5381 mm², b = 150, t_f = 10.7, t_w = 7.1, r = 15 mm), S355
+  kind: hand_calculation
+  source: A_v = 5381 − 2·150·10.7 + (7.1 + 30)·10.7 = 2568 mm² (section tables give 25.7 cm²); η·h_w·t_w = 278.6·7.1
+    = 1978 mm²; V_pl,Rd = 2568·355/√3 = 526.3 kN; AISC A_w = 300·7.1 = 2130 mm².
+  inputs:
+    shape: rolled_i
+    area: 5381 mm**2
+    depth: 300 mm
+    width: 150 mm
+    flange_thickness: 10.7 mm
+    web_thickness: 7.1 mm
+    root_radius: 15 mm
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      area_ratio:
+        value: 0.477229
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 2567.97
+        unit: mm**2
+        rel_tol: 1.0e-09
+      minimum_area:
+        value: 1978.0600000000002
+        unit: mm**2
+        rel_tol: 1.0e-09
+      shear_resistance:
+        value: 526.3294506236637
+        unit: kN
+        rel_tol: 1.0e-09
+      aisc_web_area:
+        value: 2130
+        unit: mm**2
+        rel_tol: 1.0e-12
+- id: G-1215-V2
+  title: Rolled channel, A = 5880 mm², b = 100, t_f = 16, t_w = 10, r = 16 mm
+  kind: hand_calculation
+  source: A_v = 5880 − 2·100·16 + (10 + 16)·16 = 3096 mm².
+  inputs:
+    shape: rolled_channel
+    area: 5880 mm**2
+    depth: 300 mm
+    width: 100 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    root_radius: 16 mm
+  expect:
+    no_warnings: true
+    results:
+      area_ratio:
+        value: 0.526531
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 3096
+        unit: mm**2
+        rel_tol: 1.0e-12
+      aisc_web_area:
+        value: 3000
+        unit: mm**2
+        rel_tol: 1.0e-12
+- id: G-1215-V3
+  title: Rolled T cut from IPE 300 (A = 2690 mm²)
+  kind: hand_calculation
+  source: A_v = 2690 − 150·10.7 + (7.1 + 30)·10.7/2 = 1283.5 mm² (AC2 formula).
+  inputs:
+    shape: rolled_tee
+    area: 2690 mm**2
+    width: 150 mm
+    flange_thickness: 10.7 mm
+    web_thickness: 7.1 mm
+    root_radius: 15 mm
+  expect:
+    no_warnings: true
+    results:
+      area_ratio:
+        value: 0.477132
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 1283.485
+        unit: mm**2
+        rel_tol: 1.0e-09
+- id: G-1215-V4
+  title: Welded T, h = 300, t_f = 20, t_w = 10 mm
+  kind: hand_calculation
+  source: A_v = t_w(h − t_f/2) = 10·290 = 2900 mm².
+  inputs:
+    shape: welded_tee
+    depth: 300 mm
+    flange_thickness: 20 mm
+    web_thickness: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      shear_area:
+        value: 2900
+        unit: mm**2
+        rel_tol: 1.0e-12
+      aisc_web_area:
+        value: 3000
+        unit: mm**2
+        rel_tol: 1.0e-12
+- id: G-1215-V5
+  title: Welded box, two webs 1000×12 mm, η = 1.2, h = 1050 mm
+  kind: hand_calculation
+  source: A_v = 1.2·2·1000·12 = 28800 mm²; AISC A_w = 2·1050·12 = 25200 mm².
+  inputs:
+    shape: welded_web
+    web_depth: 1000 mm
+    web_thickness: 12 mm
+    webs: '2'
+    eta: '1.2'
+    depth: 1050 mm
+  expect:
+    no_warnings: true
+    results:
+      shear_area:
+        value: 28800
+        unit: mm**2
+        rel_tol: 1.0e-12
+      aisc_web_area:
+        value: 25200
+        unit: mm**2
+        rel_tol: 1.0e-12
+- id: G-1215-V6
+  title: 'Welded I, load parallel to flanges: A = 20000 mm², web 800×10 mm'
+  kind: hand_calculation
+  source: A_v = 20000 − 8000 = 12000 mm².
+  inputs:
+    shape: welded_flanges
+    area: 20000 mm**2
+    web_depth: 800 mm
+    web_thickness: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      shear_area:
+        value: 12000
+        unit: mm**2
+        rel_tol: 1.0e-12
+      area_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1215-V7
+  title: RHS 200×100×5 (A = 2880 mm²), load parallel to depth
+  kind: hand_calculation
+  source: A_v = 2880·200/300 = 1920 mm²; AISC A_w = 2·(200 − 15)·5 = 1850 mm².
+  inputs:
+    shape: rhs_depth
+    area: 2880 mm**2
+    depth: 200 mm
+    width: 100 mm
+    web_thickness: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      area_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 1920
+        unit: mm**2
+        rel_tol: 1.0e-12
+      aisc_web_area:
+        value: 1850
+        unit: mm**2
+        rel_tol: 1.0e-12
+- id: G-1215-V8
+  title: Same RHS, load parallel to width
+  kind: hand_calculation
+  source: A_v = 2880·100/300 = 960 mm²; AISC A_w = 2·(100 − 15)·5 = 850 mm².
+  inputs:
+    shape: rhs_width
+    area: 2880 mm**2
+    depth: 200 mm
+    width: 100 mm
+    web_thickness: 5 mm
+  expect:
+    no_warnings: true
+    results:
+      area_ratio:
+        value: 0.333333
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 960
+        unit: mm**2
+        rel_tol: 1.0e-12
+      aisc_web_area:
+        value: 850
+        unit: mm**2
+        rel_tol: 1.0e-12
+- id: G-1215-V9
+  title: CHS, A = 3000 mm²
+  kind: hand_calculation
+  source: A_v = 2·3000/π = 1909.9 mm²; AISC uses A_g/2 = 1500 mm² with F_cr.
+  inputs:
+    shape: chs
+    area: 3000 mm**2
+  expect:
+    no_warnings: true
+    results:
+      area_ratio:
+        value: 0.63662
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 1909.8593171027442
+        unit: mm**2
+        rel_tol: 1.0e-09
+      aisc_web_area:
+        value: 1500
+        unit: mm**2
+        rel_tol: 1.0e-12
+- id: G-1215-B1
+  title: Floor η·h_w·t_w governs (A = 4000 mm² with the IPE 300 plate sizes, η = 1.2)
+  kind: boundary
+  source: Formula 4000 − 3210 + 37.1·10.7 = 1187 mm² < 1.2·278.6·7.1 = 2373.7 mm², so the floor is used.
+  inputs:
+    shape: rolled_i
+    area: 4000 mm**2
+    depth: 300 mm
+    width: 150 mm
+    flange_thickness: 10.7 mm
+    web_thickness: 7.1 mm
+    root_radius: 15 mm
+    eta: '1.2'
+  expect:
+    warnings:
+    - minimum_governs
+    results:
+      area_ratio:
+        value: 0.593418
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_area:
+        value: 2130.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 2373.672
+        unit: mm**2
+        rel_tol: 1.0e-09
+      minimum_area:
+        value: 2373.672
+        unit: mm**2
+        rel_tol: 1.0e-09
+- id: G-1215-R1
+  title: Rolled I with only the area
+  kind: reject
+  inputs:
+    shape: rolled_i
+    area: 5381 mm**2
+  expect_error: missing_input
+- id: G-1215-R2
+  title: Welded T with t_f ≥ h
+  kind: reject
+  inputs:
+    shape: welded_tee
+    depth: 20 mm
+    flange_thickness: 20 mm
+    web_thickness: 10 mm
+  expect_error: out_of_scope
+- id: G-1215-R3
+  title: Unknown shape
+  kind: reject
+  inputs:
+    shape: angle
+    area: 1000 mm**2
+  expect_error: invalid_value

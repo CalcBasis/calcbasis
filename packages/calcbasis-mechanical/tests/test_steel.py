@@ -3217,3 +3217,13 @@ def test_en_part_class_limits_meet_at_branches_and_flange_slenderness_scales_wit
     long = _run("G-3106", restraint_spacing="4 m", **base)
     assert long["flange_slenderness"] == pytest.approx(2 * short["flange_slenderness"], rel=1e-5)
     assert long["slenderness_limit"] == pytest.approx(short["slenderness_limit"], rel=1e-9)
+
+
+def test_en_shear_area_rhs_directions_sum_to_area_and_hinge_force_is_one_and_a_half_splice():
+    rhs = dict(area="2880 mm**2", depth="200 mm", width="100 mm")
+    depth = _run("G-1215", shape="rhs_depth", **rhs)["shear_area"]
+    width = _run("G-1215", shape="rhs_width", **rhs)["shear_area"]
+    assert depth + width == pytest.approx(2880.0, rel=1e-6)
+    splice = _run("G-4406", location="splice", axial_force="900 kN", members="3")
+    hinge = _run("G-4406", location="plastic_hinge", axial_force="900 kN", members="3")
+    assert hinge["local_force"] == pytest.approx(1.5 * splice["local_force"], rel=1e-5)
