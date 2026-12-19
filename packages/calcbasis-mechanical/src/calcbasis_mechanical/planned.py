@@ -963,6 +963,18 @@ _PLANNED = (
         keywords=('vortex shedding amplitude', 'cross-wind vibration', 'vortex-induced vibration', 'Scruton number', 'lateral force coefficient', 'correlation length', 'EN 1991-1-4 annex E', 'stack vibration', '涡激共振振幅', '横风向共振', '横风向振幅', '斯克拉顿数', '塔器涡激振动'),
         related=('mechanical/V-6306', 'mechanical/V-6305', 'mechanical/V-6303', 'mechanical/V-6309'),
     ),
+    PlannedCalculation(
+        id='mechanical/V-6405',
+        name='Liquid sloshing in a ground-supported tank or vessel under earthquake (Housner model)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            "Impulsive and convective (sloshing) masses of the liquid in a cylindrical or rectangular tank on the ground, their heights, the sloshing period, the two horizontal forces, base shear, overturning moments with and without the pressure on the bottom, and the wave height, by Housner's model."
+        ),
+        methods=('Nuclear Reactors and Earthquakes, TID-7024, chapter 6: Dynamic pressure on fluid containers (sections 6.2 to 6.5, equations 6.1 to 6.22, examples 1 and 2)',),
+        keywords=('Housner sloshing', 'liquid sloshing', 'impulsive mass', 'convective mass', 'sloshing period', 'sloshing wave height', 'hydrodynamic pressure tank earthquake', 'TID-7024', '液体晃动', '储液晃动', '脉冲质量', '对流质量', '晃动周期', '晃动波高', '豪斯纳模型'),
+        related=('mechanical/V-6403', 'mechanical/V-6401'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
