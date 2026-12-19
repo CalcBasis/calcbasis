@@ -2774,3 +2774,30 @@ def test_aisc_concentrated_forces_on_flanges_and_webs():
         elastic_modulus="29000 ksi",
     )
     assert out["nominal_strength"] == pytest.approx(24 * 0.5**3 * (29000 * 50) ** 0.5 / 15 * 4.4482216, rel=1e-6)
+
+
+def test_aisc_stiffeners_panel_zone_and_bearing():
+    from calcbasis_mechanical.steel.g5301_aisc_bearing_stiffener import cruciform
+    from calcbasis_mechanical.steel.g5304_aisc_transverse_stiffener import inertia_limits
+    from calcbasis_mechanical.steel.g6001_aisc_panel_zone_shear import panel_zone
+
+    # I_st2 reaches its 0.5·b_p·t_w³ floor exactly at a/h = 1
+    assert inertia_limits(1200, 10, 1200, 345, 345, 2.0e5)[1] == pytest.approx(0.5 * 1200 * 1000)
+    assert inertia_limits(1200, 10, 1199, 345, 345, 2.0e5)[1] > 0.5 * 1199 * 1000
+    # both panel-zone forms are continuous at their axial thresholds
+    lo = panel_zone(345, 360, 12, 0.4, "not_considered")[0]
+    assert panel_zone(345, 360, 12, 0.4 + 1e-9, "not_considered")[0] == pytest.approx(lo)
+    hi = panel_zone(345, 360, 12, 0.75, "considered", 370, 20, 600)[0]
+    assert panel_zone(345, 360, 12, 0.75 + 1e-9, "considered", 370, 20, 600)[0] == pytest.approx(hi)
+    # cruciform inertia against a strip-by-strip sum
+    bs, ts, tw, strip = 120.0, 16.0, 10.0, 250.0
+    area, inertia, _ = cruciform(bs, ts, tw, strip)
+    n = 2000
+    total = 0.0
+    width = 2 * bs + tw
+    for i in range(n):
+        y = -width / 2 + (i + 0.5) * width / n
+        thick = ts if abs(y) > tw / 2 else strip
+        total += thick * (width / n) * y**2
+    assert inertia == pytest.approx(total, rel=1e-5)
+    assert area == pytest.approx(2 * bs * ts + strip * tw)

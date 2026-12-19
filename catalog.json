@@ -179,7 +179,7 @@
     }
   },
   "counts": {
-    "available": 745,
+    "available": 749,
     "hosted": 82,
     "planned": 0
   },
@@ -57674,7 +57674,7 @@
       "group": "steel-plates",
       "slug": "g-5201-aisc-flange-local-bending",
       "guidance": "Use this where something pulls on the face of a flange, such as the tension flange of a beam welded to a column flange. The pull tries to bend the column flange outward. The calculation gives the force the bare flange can take; if the pull is larger, stiffeners behind the flange are needed.",
-      "updated": "2026-12-19T06:37:27+00:00",
+      "updated": "2026-12-19T06:50:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -57930,7 +57930,7 @@
       "group": "steel-plates",
       "slug": "g-5202-aisc-web-local-yielding",
       "guidance": "Use this where a concentrated force enters a beam or column through its flange, such as a beam resting on a support or a column sitting on a beam. The force spreads into the web over a short length, and the web must not yield there. Give the bearing length and where the force sits along the member; near the member end the force spreads to one side only and the strength is lower.",
-      "updated": "2026-12-19T06:37:27+00:00",
+      "updated": "2026-12-19T06:50:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58228,7 +58228,7 @@
       "group": "steel-plates",
       "slug": "g-5203-aisc-web-local-crippling",
       "guidance": "Use this together with the web yielding check where a compressive concentrated force bears on a flange. A thin web can crumple locally under the load before it yields. The strength depends on the web and flange thicknesses and on the bearing length compared with the member depth, and it is roughly halved close to the member end.",
-      "updated": "2026-12-19T06:37:27+00:00",
+      "updated": "2026-12-19T06:50:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58490,7 +58490,7 @@
       "group": "steel-plates",
       "slug": "g-5204-aisc-web-sidesway-buckling",
       "guidance": "Use this for a beam that carries a concentrated load on its compression flange while its tension flange is not braced sideways at the load. The web can then buckle by letting the tension flange kick out sideways. Give the web and flange sizes, the unbraced length and whether the loaded flange is held against rotation. For stocky webs or long unbraced lengths the calculation gives a strength; otherwise it reports that this failure mode does not apply.",
-      "updated": "2026-12-19T06:37:27+00:00",
+      "updated": "2026-12-19T06:50:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -58755,7 +58755,7 @@
       "group": "steel-plates",
       "slug": "g-5205-aisc-web-compression-buckling",
       "guidance": "Use this where a web is squeezed from both sides at the same place, such as a column web between the compression flanges of two beams framing in from opposite sides. The web acts like a short strut across its depth and can buckle. The strength rises steeply with web thickness and is halved near the member end.",
-      "updated": "2026-12-19T06:37:27+00:00",
+      "updated": "2026-12-19T06:50:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59597,6 +59597,331 @@
       "featured_case": "G-5208-V1"
     },
     {
+      "id": "mechanical/G-5301",
+      "name": "Bearing stiffener pair at a support or concentrated load (AISC 360 J10.8, J7)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Strength of a pair of full-depth bearing stiffeners by AISC 360: as a column of the two stiffeners plus a web strip (25·t_w interior, 12·t_w at the member end) with effective length 0.75h (J10.8, J4.4), and in bearing of the fitted ends after the corner clips, R_n = 1.8·F_y·A_pb (J7). The smaller governs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "stiffener_width",
+          "description": "Width of each stiffener, from the web face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{s}"
+        },
+        {
+          "name": "stiffener_thickness",
+          "description": "Thickness of the stiffeners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{s}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "web_depth",
+          "description": "Clear web depth h.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress of stiffeners and web (the lower if they differ). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by AISC 360 lie in this range."
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "location",
+          "description": "interior: web strip 25·t_w. end: at the member end, web strip 12·t_w.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "interior",
+            "end"
+          ]
+        },
+        {
+          "name": "corner_clip",
+          "description": "Size of the clip at the inner corner of each stiffener that clears the web-to-flange weld or fillet; it does not bear.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ·R_n, to compare with factored loads. ASD: R_n/Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi, the value AISC 360 states for steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "required_strength",
+          "description": "Concentrated force to resist, on the same basis (LRFD or ASD). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "Smaller of the column and bearing strengths.",
+          "unit": "kN",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "column_strength",
+          "description": "Available strength as a column.",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_{c}"
+        },
+        {
+          "name": "bearing_strength",
+          "description": "Available bearing strength of the fitted ends.",
+          "unit": "kN",
+          "symbol": "R_b",
+          "symbol_latex": "R_b"
+        },
+        {
+          "name": "utilization",
+          "description": "R_r/R_c, when the required strength is given.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_area",
+          "description": "Area of stiffeners plus web strip.",
+          "unit": "mm**2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "moment_of_inertia",
+          "description": "About the web plane.",
+          "unit": "mm**4",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "r = √(I/A).",
+          "unit": "mm",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "slenderness",
+          "description": "0.75h/r.",
+          "unit": "1",
+          "symbol": "L_c/r",
+          "symbol_latex": "L_c/r"
+        },
+        {
+          "name": "bearing_area",
+          "description": "2·(b_s − c)·t_s.",
+          "unit": "mm**2",
+          "symbol": "A_pb",
+          "symbol_latex": "A_{\\mathrm{pb}}"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "b_s/t_s (limit 16).",
+          "unit": "1",
+          "symbol": "b_s/t_s",
+          "symbol_latex": "b_s/t_s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "A = 2·b_s·t_s + L_w·t_w, L_w = 25·t_w (interior) or 12·t_w (end)",
+          "latex": "A = 2 b_s t_s + L_w t_w, \\quad L_w = 25 t_w \\ \\text{(interior)}, \\ 12 t_w \\ \\text{(end)}"
+        },
+        {
+          "text": "I = t_s·(2b_s + t_w)³/12 + (L_w − t_s)·t_w³/12, r = √(I/A)",
+          "latex": "I = \\frac{t_s (2 b_s + t_w)^3}{12} + \\frac{(L_w - t_s)\\, t_w^3}{12}, \\quad r = \\sqrt{I/A}"
+        },
+        {
+          "text": "L_c/r = 0.75h/r ≤ 25: P_n = F_y·A; otherwise chapter E (E3)",
+          "latex": "\\frac{0.75 h}{r} \\le 25: \\ P_n = F_y A; \\ \\text{otherwise chapter E}"
+        },
+        {
+          "text": "P_c = 0.90·P_n (LRFD) or P_n/1.67 (ASD)",
+          "latex": "P_c = 0.90\\, P_n \\ \\text{(LRFD)}, \\quad \\frac{P_n}{1.67} \\ \\text{(ASD)}"
+        },
+        {
+          "text": "R_n = 1.8·F_y·A_pb, A_pb = 2·(b_s − c)·t_s",
+          "latex": "R_n = 1.8\\, F_y A_{pb}, \\quad A_{pb} = 2 (b_s - c)\\, t_s"
+        },
+        {
+          "text": "R_b = 0.75·R_n (LRFD) or R_n/2.00 (ASD)",
+          "latex": "R_b = 0.75\\, R_n \\ \\text{(LRFD)}, \\quad \\frac{R_n}{2.00} \\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "A symmetric pair of full-depth stiffeners on both sides of the web, with ends fitted to bear on the loaded flange."
+      ],
+      "limitations": [
+        "The stiffener-to-web welds and the J10.8(a) width rule relative to a delivering plate are not checked.",
+        "Local buckling of the stiffener outstand is not checked; see G-1401."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, sections J10.8, J4.4 and J7",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "J10.8; J4.4, equation J4-6; J7, equation J7-1",
+          "note": "Full-depth bearing stiffeners are designed as columns with an effective length of 0.75h and a cross section of the two stiffeners and a web strip 25·t_w wide at interior stiffeners or 12·t_w at member ends. J4.4: for L_c/r ≤ 25, P_n = F_y·A_g with φ = 0.90, Ω = 1.67; above 25 chapter E applies (here section E3 flexural buckling, as in G-2101). (b) the stiffener thickness is not less than the width divided by 16. J7: fitted ends bear with R_n = 1.8·F_y·A_pb, φ = 0.75, Ω = 2.00. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        },
+        {
+          "title": "Area and moment of inertia of the cruciform stiffener section",
+          "license_status": "public_domain",
+          "publisher": "CalcBasis",
+          "note": "A = 2·b_s·t_s + L_w·t_w and I = t_s·(2b_s + t_w)³/12 + (L_w − t_s)·t_w³/12 about the web plane, with L_w the web strip length: elementary section properties, derived here."
+        }
+      ],
+      "related": [
+        "mechanical/G-5202",
+        "mechanical/G-5203",
+        "mechanical/G-5304",
+        "mechanical/G-6314"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5301.yaml"
+      },
+      "name_zh": "美标支承加劲肋（等效压杆与端面承压）",
+      "keywords": [
+        "AISC 360 J10.8",
+        "bearing stiffener",
+        "end bearing stiffener plate girder",
+        "stiffener as column 0.75h 25tw 12tw",
+        "fitted bearing stiffener 1.8 Fy Apb",
+        "LRFD",
+        "ASD",
+        "美标",
+        "支承加劲肋",
+        "端部加劲肋",
+        "十字形截面压杆",
+        "端面承压"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5301-aisc-bearing-stiffener",
+      "guidance": "Use this to size the pair of plates welded to a girder web over a support or under a heavy point load. The plates and a strip of web act together as a short column carrying the load into the web, and their ends bear on the flange. The calculation gives the smaller of the column strength and the bearing strength of the fitted ends.",
+      "updated": "2026-12-19T07:01:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 352,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/352"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5301-V1"
+    },
+    {
       "id": "mechanical/G-5302",
       "name": "EN 1993-1-5 rigid end post of a plate girder",
       "version": "1.0.0",
@@ -59794,6 +60119,351 @@
         }
       ],
       "featured_case": "G-5302-V1"
+    },
+    {
+      "id": "mechanical/G-5304",
+      "name": "Intermediate transverse stiffeners, AISC 360 G2.3",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Requirements for intermediate transverse stiffeners on the web of an I-shaped member by AISC 360 section G2.3: whether stiffeners are needed at all, the width-to-thickness limit of the stiffener, and its minimum moment of inertia, interpolated between that for web shear buckling (I_st2) and that for full post-buckling strength (I_st1).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "web_depth",
+          "description": "Clear web depth h.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "panel_width",
+          "description": "Clear distance between transverse stiffeners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "web_yield_strength",
+          "description": "Specified minimum yield stress of the web. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yw",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by AISC 360 lie in this range."
+          },
+          "symbol_latex": "F_{\\mathrm{yw}}"
+        },
+        {
+          "name": "stiffener_yield_strength",
+          "description": "Specified minimum yield stress of the stiffener. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_yst",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by AISC 360 lie in this range."
+          },
+          "symbol_latex": "F_{\\mathrm{yst}}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi, the value AISC 360 states for steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "required_shear",
+          "description": "Required shear in the panel considered (the larger of the two panels beside the stiffener). Optional, with V_c1 and V_c2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_r"
+        },
+        {
+          "name": "postbuckling_shear",
+          "description": "V_c1: available shear strength from section G2.1 or G2.2 (G-3401 or G-3402). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_c1",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{c1}}"
+        },
+        {
+          "name": "buckling_shear",
+          "description": "V_c2: available shear strength with V_n = 0.6·F_y·A_w·C_v2. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_c2",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{c2}}"
+        },
+        {
+          "name": "provided_inertia",
+          "description": "Moment of inertia of the stiffeners: about the web centre for a pair, about the face in contact with the web for a single stiffener. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_st",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{\\mathrm{st}}"
+        },
+        {
+          "name": "stiffener_width_thickness",
+          "description": "Width-to-thickness ratio of the stiffener. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "(b/t)_st",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "(b/t)_{st}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_inertia",
+          "description": "Minimum moment of inertia of the stiffener.",
+          "unit": "mm**4",
+          "symbol": "I_st,req",
+          "symbol_latex": "I_{st,req}"
+        },
+        {
+          "name": "stiffeners_not_required",
+          "description": "1 when h/t_w ≤ 2.46·√(E/F_y).",
+          "unit": "1"
+        },
+        {
+          "name": "inertia_utilization",
+          "description": "I_st,req/I_st, when I_st is given.",
+          "unit": "1"
+        },
+        {
+          "name": "width_thickness_utilization",
+          "description": "(b/t)_st over its limit, when given.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "ist1",
+          "description": "Inertia for full post-buckling strength.",
+          "unit": "mm**4",
+          "symbol": "I_st1",
+          "symbol_latex": "I_{\\mathrm{st1}}"
+        },
+        {
+          "name": "ist2",
+          "description": "Inertia for web shear buckling strength.",
+          "unit": "mm**4",
+          "symbol": "I_st2",
+          "symbol_latex": "I_{\\mathrm{st2}}"
+        },
+        {
+          "name": "shear_ratio",
+          "description": "ρ_w.",
+          "unit": "1",
+          "symbol": "ρ_w",
+          "symbol_latex": "\\rho_w"
+        },
+        {
+          "name": "strength_ratio",
+          "description": "ρ_st.",
+          "unit": "1",
+          "symbol": "ρ_st",
+          "symbol_latex": "\\rho_{st}"
+        },
+        {
+          "name": "web_slenderness",
+          "description": "h/t_w.",
+          "unit": "1",
+          "symbol": "h/t_w",
+          "symbol_latex": "h/t_w"
+        },
+        {
+          "name": "unstiffened_limit",
+          "description": "2.46·√(E/F_yw).",
+          "unit": "1"
+        },
+        {
+          "name": "width_thickness_limit",
+          "description": "0.56·√(E/F_yst).",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "No stiffeners needed when h/t_w ≤ 2.46·√(E/F_y)",
+          "latex": "\\frac{h}{t_w} \\le 2.46 \\sqrt{\\frac{E}{F_y}}: \\ \\text{no stiffeners needed}"
+        },
+        {
+          "text": "(b/t)_st ≤ 0.56·√(E/F_yst)",
+          "latex": "\\left(\\frac{b}{t}\\right)_{st} \\le 0.56 \\sqrt{\\frac{E}{F_{yst}}}"
+        },
+        {
+          "text": "I_st,req = I_st2 + (I_st1 − I_st2)·ρ_w",
+          "latex": "I_{st} \\ge I_{st2} + (I_{st1} - I_{st2})\\, \\rho_w"
+        },
+        {
+          "text": "I_st1 = h⁴·ρ_st^1.3/40·(F_yw/E)^1.5",
+          "latex": "I_{st1} = \\frac{h^4 \\rho_{st}^{1.3}}{40} \\left(\\frac{F_{yw}}{E}\\right)^{1.5}"
+        },
+        {
+          "text": "I_st2 = [2.5/(a/h)² − 2]·b_p·t_w³ ≥ 0.5·b_p·t_w³, b_p = min(a, h)",
+          "latex": "I_{st2} = \\left[\\frac{2.5}{(a/h)^2} - 2\\right] b_p t_w^3 \\ge 0.5\\, b_p t_w^3"
+        },
+        {
+          "text": "ρ_st = max(F_yw/F_yst, 1)",
+          "latex": "\\rho_{st} = \\max\\left(\\frac{F_{yw}}{F_{yst}}, 1\\right)"
+        },
+        {
+          "text": "ρ_w = max((V_r − V_c2)/(V_c1 − V_c2), 0)",
+          "latex": "\\rho_w = \\max\\left(\\frac{V_r - V_{c2}}{V_{c1} - V_{c2}}, 0\\right)"
+        }
+      ],
+      "assumptions": [
+        "Intermediate stiffeners that do not carry a concentrated load; bearing stiffeners are G-5301."
+      ],
+      "limitations": [
+        "The alternative exemption, that the shear strength with k_v = 5.34 already exceeds the required shear, is checked with G-3401.",
+        "V_c1 and V_c2 are inputs; they are not calculated here.",
+        "Detailing rules on weld termination, bolt and intermittent weld spacing are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter G, section G2.3 (transverse stiffeners)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "G2.3, equations G2-12 to G2-15",
+          "note": "Stiffeners are not required where h/t_w ≤ 2.46·√(E/F_y). (b/t)_st ≤ 0.56·√(E/F_yst). I_st ≥ I_st2 + (I_st1 − I_st2)·ρ_w, with I_st1 = h⁴·ρ_st^1.3/40·(F_yw/E)^1.5 and I_st2 = [2.5/(a/h)² − 2]·b_p·t_w³ ≥ 0.5·b_p·t_w³; ρ_st = larger of F_yw/F_yst and 1.0; ρ_w = largest (V_r − V_c2)/(V_c1 − V_c2) ≥ 0 in the panels on each side; b_p = smaller of a and h. I_st may conservatively be taken as I_st1. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-3401",
+        "mechanical/G-3402",
+        "mechanical/G-5301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5304.yaml"
+      },
+      "name_zh": "美标中间横向加劲肋尺寸与惯性矩（G2.3）",
+      "keywords": [
+        "AISC 360 G2.3",
+        "intermediate transverse stiffener",
+        "stiffener moment of inertia Ist1 Ist2",
+        "plate girder web stiffener sizing",
+        "tension field stiffener",
+        "2.46 sqrt E/Fy",
+        "美标",
+        "中间横向加劲肋",
+        "加劲肋惯性矩",
+        "板梁腹板"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5304-aisc-transverse-stiffener",
+      "guidance": "Use this when designing the vertical stiffeners that divide the web of a plate girder into panels. Stocky webs need none. Otherwise each stiffener must be stiff enough to keep the panel edges straight while the web buckles in shear; it needs more stiffness when the panel relies on its post-buckling strength. Enter the shears in the panel to interpolate, or leave them out for the conservative upper value.",
+      "updated": "2026-12-19T07:01:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 352,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/352"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5304-V1"
     },
     {
       "id": "mechanical/G-5305",
@@ -62450,6 +63120,307 @@
       "featured_case": "G-5410-V1"
     },
     {
+      "id": "mechanical/G-6001",
+      "name": "Column web panel-zone shear (AISC 360 J10.6)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shear strength of the column web panel zone at a moment connection by AISC 360 section J10.6, with the reduction for high axial force, in the two forms: panel-zone deformation not considered in the frame analysis (J10-9, J10-10), or considered (J10-11, J10-12, with the column flange contribution). φ = 0.90 and Ω = 1.67.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress of the column web. No default: it depends on the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by AISC 360 lie in this range."
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "column_depth",
+          "description": "Depth of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Thickness of the column web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{w}"
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross area of the column.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{g}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Required axial strength of the column, on the same basis as the shear (LRFD or ASD). Enter 0 for none.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{r}"
+        },
+        {
+          "name": "panel_deformation",
+          "description": "not_considered: the frame analysis ignores inelastic panel-zone deformation. considered: it accounts for it.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "not_considered",
+            "considered"
+          ]
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ·R_n, to compare with factored loads. ASD: R_n/Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "flange_width",
+          "description": "Width of the column flange. Needed when deformation is considered.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_cf",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{cf}}"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Thickness of the column flange. Needed when deformation is considered.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_cf",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{\\mathrm{cf}}"
+        },
+        {
+          "name": "beam_depth",
+          "description": "Depth of the beam. Needed when deformation is considered.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{b}"
+        },
+        {
+          "name": "required_strength",
+          "description": "Concentrated force to resist, on the same basis (LRFD or ASD). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ·R_n (LRFD) or R_n/Ω (ASD).",
+          "unit": "kN",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal panel-zone shear strength.",
+          "unit": "kN",
+          "symbol": "R_n",
+          "symbol_latex": "R_{n}"
+        },
+        {
+          "name": "utilization",
+          "description": "R_r/R_c, when the required shear is given.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "axial_ratio",
+          "description": "αP_r/P_y.",
+          "unit": "1",
+          "symbol": "αP_r/P_y",
+          "symbol_latex": "\\alpha P_r/P_y"
+        },
+        {
+          "name": "axial_factor",
+          "description": "Reduction for axial force (1 below the threshold).",
+          "unit": "1"
+        },
+        {
+          "name": "flange_factor",
+          "description": "1 + 3b_cf·t_cf²/(d_b·d_c·t_w), or 1.",
+          "unit": "1"
+        },
+        {
+          "name": "yield_axial",
+          "description": "P_y = F_y·A_g.",
+          "unit": "kN",
+          "symbol": "P_y",
+          "symbol_latex": "P_{y}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Not considered, αP_r ≤ 0.4P_y: R_n = 0.60·F_y·d_c·t_w",
+          "latex": "\\alpha P_r \\le 0.4 P_y: \\ R_n = 0.60\\, F_y d_c t_w"
+        },
+        {
+          "text": "Not considered, αP_r > 0.4P_y: R_n = 0.60·F_y·d_c·t_w·(1.4 − αP_r/P_y)",
+          "latex": "\\alpha P_r > 0.4 P_y: \\ R_n = 0.60\\, F_y d_c t_w\\, (1.4 - \\alpha P_r/P_y)"
+        },
+        {
+          "text": "Considered, αP_r ≤ 0.75P_y: R_n = 0.60·F_y·d_c·t_w·(1 + 3b_cf·t_cf²/(d_b·d_c·t_w))",
+          "latex": "\\text{deformation considered: } R_n = 0.60\\, F_y d_c t_w \\left(1 + \\frac{3 b_{cf} t_{cf}^2}{d_b d_c t_w}\\right)"
+        },
+        {
+          "text": "Considered, αP_r > 0.75P_y: the above times (1.9 − 1.2·αP_r/P_y)",
+          "latex": "\\alpha P_r > 0.75 P_y: \\ \\times (1.9 - 1.2\\, \\alpha P_r/P_y)"
+        },
+        {
+          "text": "α = 1.0 (LRFD), 1.6 (ASD); P_y = F_y·A_g",
+          "latex": "\\alpha = 1.0 \\ \\text{(LRFD)}, \\ 1.6 \\ \\text{(ASD)}; \\quad P_y = F_y A_g"
+        },
+        {
+          "text": "R_c = 0.90·R_n (LRFD) or R_n/1.67 (ASD)",
+          "latex": "R_c = 0.90\\, R_n \\ \\text{(LRFD)}, \\quad \\frac{R_n}{1.67} \\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "The required panel-zone shear (from the beam flange forces less the column shear) is found separately and entered as R_r."
+      ],
+      "limitations": [
+        "Doubler plates (section J10.9) and diagonal stiffeners are not designed here.",
+        "Seismic panel-zone requirements of AISC 341 are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J10.6 (web panel-zone shear)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "J10.6, equations J10-9 to J10-12",
+          "note": "φ = 0.90, Ω = 1.67. Panel-zone deformation not accounted for in the analysis: R_n = 0.60·F_y·d_c·t_w for αP_r ≤ 0.4P_y, and 0.60·F_y·d_c·t_w·(1.4 − αP_r/P_y) above. Accounted for: R_n = 0.60·F_y·d_c·t_w·(1 + 3b_cf·t_cf²/(d_b·d_c·t_w)) for αP_r ≤ 0.75P_y, times (1.9 − 1.2αP_r/P_y) above. P_y = F_y·A_g; α = 1.0 (LRFD), 1.6 (ASD). Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-5202",
+        "mechanical/G-5205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-6001.yaml"
+      },
+      "name_zh": "美标柱腹板节点域受剪（J10.6）",
+      "keywords": [
+        "AISC 360 J10.6",
+        "panel zone shear",
+        "column web panel zone",
+        "beam to column moment connection",
+        "doubler plate need",
+        "0.60 Fy dc tw",
+        "LRFD",
+        "ASD",
+        "美标",
+        "节点域受剪",
+        "柱腹板节点域",
+        "梁柱刚接"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6001-aisc-panel-zone-shear",
+      "guidance": "Use this at a beam-to-column moment connection to check the part of the column web between the beam flanges, which the beam moment loads in shear. A heavy axial load in the column lowers that strength. If the analysis of the frame allows for the panel zone deforming, the column flanges add some strength. If the shear is too high, a doubler plate or diagonal stiffeners are needed.",
+      "updated": "2026-12-19T07:01:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 352,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/352"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6001-V1"
+    },
+    {
       "id": "mechanical/G-6004",
       "name": "Panel zone shear at rigid beam-to-column joints (GB 50017)",
       "version": "1.0.0",
@@ -64675,6 +65646,223 @@
         }
       ],
       "featured_case": "G-6311-V1"
+    },
+    {
+      "id": "mechanical/G-6314",
+      "name": "Bearing strength of finished surfaces, pins, rollers and rockers (AISC 360 J7)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bearing (local compressive yielding) strength of steel surfaces in contact by AISC 360 section J7: R_n = 1.8·F_y·A_pb for finished surfaces, pins in reamed, drilled or bored holes and fitted bearing stiffeners, and the roller and rocker equations for expansion bearings. φ = 0.75 and Ω = 2.00.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "surface",
+          "description": "finished: finished surfaces, pins in reamed, drilled or bored holes, ends of fitted bearing stiffeners. roller: expansion rollers and rockers.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "finished",
+            "roller"
+          ]
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress (of the weaker part in contact). No default.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels covered by AISC 360 lie in this range."
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ·R_n, to compare with factored loads. ASD: R_n/Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "bearing_area",
+          "description": "Projected area in bearing (finished surfaces).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_pb",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{pb}}"
+        },
+        {
+          "name": "roller_diameter",
+          "description": "Diameter of the roller or rocker.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "bearing_length",
+          "description": "Length of bearing of the roller or rocker.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{b}"
+        },
+        {
+          "name": "required_strength",
+          "description": "Concentrated force to resist, on the same basis (LRFD or ASD). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ·R_n (LRFD) or R_n/Ω (ASD).",
+          "unit": "kN",
+          "symbol": "R_c",
+          "symbol_latex": "R_c"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "Nominal bearing strength.",
+          "unit": "kN",
+          "symbol": "R_n",
+          "symbol_latex": "R_{n}"
+        },
+        {
+          "name": "utilization",
+          "description": "R_r/R_c, when the required strength is given.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "strength_per_length",
+          "description": "R_n/l_b for rollers.",
+          "unit": "N/mm"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Finished surfaces, pins, fitted stiffeners: R_n = 1.8·F_y·A_pb",
+          "latex": "R_n = 1.8\\, F_y A_{pb}"
+        },
+        {
+          "text": "Rollers, d ≤ 630 mm: R_n = 1.2·(F_y − 90)·l_b·d/20",
+          "latex": "d \\le 630\\ \\text{mm}: \\ R_n = \\frac{1.2 (F_y - 90)\\, l_b\\, d}{20}"
+        },
+        {
+          "text": "Rollers, d > 630 mm: R_n = 30.2·(F_y − 90)·l_b·√d/20",
+          "latex": "d > 630\\ \\text{mm}: \\ R_n = \\frac{30.2 (F_y - 90)\\, l_b \\sqrt{d}}{20}"
+        },
+        {
+          "text": "R_c = 0.75·R_n (LRFD) or R_n/2.00 (ASD)",
+          "latex": "R_c = 0.75\\, R_n \\ \\text{(LRFD)}, \\quad \\frac{R_n}{2.00} \\ \\text{(ASD)}"
+        }
+      ],
+      "assumptions": [
+        "The roller equations are the SI forms: F_y in MPa, l_b and d in mm, R_n in N."
+      ],
+      "limitations": [
+        "Bearing at bolt holes is in section J3.10 and on concrete in J8; neither is covered here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter J, section J7 (bearing strength)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "J7, equations J7-1, J7-2M and J7-3M",
+          "note": "φ = 0.75, Ω = 2.00. Finished surfaces, pins in reamed, drilled or bored holes, and ends of fitted bearing stiffeners: R_n = 1.8·F_y·A_pb. Expansion rollers and rockers (SI form, F_y in MPa, l_b and d in mm, R_n in N): d ≤ 630 mm, R_n = 1.2·(F_y − 90)·l_b·d/20; d > 630 mm, R_n = 30.2·(F_y − 90)·l_b·√d/20. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-19; the 2022 edition was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-5301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-6314.yaml"
+      },
+      "name_zh": "美标端面承压强度（铣平端、销、滚轴与摇轴）",
+      "keywords": [
+        "AISC 360 J7",
+        "bearing strength",
+        "milled surface bearing 1.8 Fy Apb",
+        "pin bearing",
+        "expansion roller rocker bearing",
+        "LRFD",
+        "ASD",
+        "美标",
+        "端面承压",
+        "铣平端",
+        "销孔承压",
+        "滚轴支座",
+        "摇轴支座"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6314-aisc-bearing-strength",
+      "guidance": "Use this for steel parts that press directly on each other: milled column ends or bearing stiffeners on a flange, a pin bearing on the side of its hole, or a girder resting on an expansion roller or rocker. The result is the force the contact can carry before the steel yields locally.",
+      "updated": "2026-12-19T07:01:03+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 352,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/352"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6314-V1"
     },
     {
       "id": "mechanical/G-6406",
