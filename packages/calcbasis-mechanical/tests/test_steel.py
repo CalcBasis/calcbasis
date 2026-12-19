@@ -2658,3 +2658,38 @@ def test_gb_crane_fatigue_connector_spacing_and_drift_limits():
     # the reduction never applies outside the workshop crane-load cases
     assert limit("multi_storey_frame", 3600.0, a8_crane=True) == pytest.approx(14.4)
     assert sum(1 for v in CASES.values() if v[2]) == 3
+
+
+def test_gb_tube_joint_geometry_and_crane_girder_deflection_limits():
+    from calcbasis_mechanical.steel.g6406_gb_tube_joint_geometry import slenderness_limit
+    from calcbasis_mechanical.steel.g8210_gb_crane_girder_deflection import MEMBERS, allowable
+
+    assert slenderness_limit("circular", 235.0) == pytest.approx(100.0)
+    assert slenderness_limit("rectangular", 235.0) == pytest.approx(40.0)
+    # the circular limit falls with ε_k² and the rectangular one with ε_k
+    assert slenderness_limit("circular", 470.0) == pytest.approx(50.0)
+    assert slenderness_limit("rectangular", 470.0) == pytest.approx(40.0 / 2.0**0.5)
+    base = dict(
+        shape="circular",
+        chord_size="219 mm",
+        chord_thickness="8 mm",
+        branch_size="114 mm",
+        branch_thickness="5 mm",
+        yield_strength="355 MPa",
+        angle="45 deg",
+    )
+    # eccentricity range is not symmetric: −0.55 passes, +0.30 does not
+    inside = _run("G-6406", **base, eccentricity=f"{-0.55 * 219} mm")
+    assert inside["failed_rules"] == 0
+    outside = _run("G-6406", **base, eccentricity=f"{0.30 * 219} mm")
+    assert outside["failed_rules"] == 1
+
+    assert allowable("crane_girder_heavy_duty", 12000.0) == pytest.approx(12.0)
+    assert allowable("crane_girder_heavy_duty", 12001.0) == pytest.approx(0.9 * 12.001)
+    # the long-span factor belongs to crane girders and crane trusses only
+    assert allowable("hoist_rail_beam", 15000.0) == pytest.approx(37.5)
+    assert allowable("platform_beam_light_rail", 3000.0, cantilever=True) == pytest.approx(15.0)
+    # stiffer limits for harder-working cranes
+    order = ["manual_or_single_girder", "light_duty", "medium_duty", "heavy_duty"]
+    values = [MEMBERS[f"crane_girder_{name}"][0] for name in order]
+    assert values == sorted(values) == [500.0, 750.0, 900.0, 1000.0]

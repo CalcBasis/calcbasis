@@ -509,6 +509,8 @@ def test_published_slugs_never_change():
         "mechanical/G-4108": "g-4108-en-equivalent-moment-factor",
         "mechanical/G-4203": "g-4203-gb-out-of-plane",
         "mechanical/G-4204": "g-4204-gb-equivalent-moment-factors",
+        "mechanical/G-6406": "g-6406-gb-tube-joint-geometry",
+        "mechanical/G-8210": "g-8210-gb-crane-girder-deflection",
         "mechanical/G-7513": "g-7513-gb-composite-connector-spacing",
         "mechanical/G-8002": "g-8002-gb-drift-limits",
         "mechanical/G-8211": "g-8211-gb-crane-girder-fatigue",
