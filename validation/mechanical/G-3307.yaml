@@ -272,6 +272,42 @@ cases:
         value: 1.1200431360684313
         unit: '1'
         rel_tol: 1.0e-09
+- id: G-3307-B1
+  title: β_t = −1 exactly is used as given
+  kind: boundary
+  source: 'No limiting warning at the limit itself: C_m = 1/(B_0 − B_1 + B_2).'
+  inputs:
+    torsional_spacing: 6 m
+    area: 8446 mm**2
+    inertia_y: 231.3e6 mm**4
+    inertia_z: 13.18e6 mm**4
+    warping_constant: 490e9 mm**6
+    torsion_constant: 510800 mm**4
+    restraint_offset: 270 mm
+    end_moment_ratio: '-1'
+  expect:
+    no_warnings: true
+    results:
+      torsional_critical_force:
+        value: 1226.38
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_force:
+        value: 758.808
+        unit: kN
+        rel_tol: 1.0e-05
+      eta:
+        value: 0.618737
+        unit: '1'
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 319.134
+        unit: mm
+        rel_tol: 1.0e-05
+      linear_factor:
+        value: 3.487418643479619
+        unit: '1'
+        rel_tol: 1.0e-09
 - id: G-3307-R1
   title: Only part of R_1 to R_5
   kind: reject

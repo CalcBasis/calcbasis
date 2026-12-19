@@ -185,7 +185,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-3212`](#mechanicalg-3212) | Beam end restraint and lateral bracing force (GB 50017) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-3301`](#mechanicalg-3301) | Elastic critical moment for lateral-torsional buckling (three-factor formula) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-3302`](#mechanicalg-3302) | Moment distribution factors C_1 and C_2 for M_cr (ENV 1993-1-1 Annex F) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/G-3307`](#mechanicalg-3307) | Members restrained along the tension flange: N_crT, C_m, C_n and taper factor (EN 1993-1-1 BB.3.3) | `open` | available | 1.0.0 | 10 |
+| [`mechanical/G-3307`](#mechanicalg-3307) | Members restrained along the tension flange: N_crT, C_m, C_n and taper factor (EN 1993-1-1 BB.3.3) | `open` | available | 1.0.0 | 11 |
 | [`mechanical/G-3401`](#mechanicalg-3401) | Shear strength of I-shape webs (AISC 360 G2.1) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-3402`](#mechanicalg-3402) | Web shear strength with tension field action (AISC 360 G2.2) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/G-3403`](#mechanicalg-3403) | Shear strength of single angles and tee stems (AISC 360 G3) | `open` | available | 1.0.0 | 7 |
@@ -11097,7 +11097,7 @@ When to use: Use this for an I-section member whose tension flange is held later
 
 - EN 1993-1-1:2005, Eurocode 3: Design of steel structures, part 1-1 (CEN). Status: method_cited. For I-sections with lateral restraint to the tension flange between torsional restraints at spacing L_t: N_crT = (1/i_s²)(π²EI_za²/L_t² + π²EI_w/L_t² + GI_T), i_s² = i_y² + i_z² + a²; N_crE = π²EI_z/L_t²; η = N_crE/N_crT; C_m = 1/(B_0 + B_1β_t + B_2β_t²), B_0 = (1 + 10η)/(1 + 20η), B_1 = 5√η/(π + 10√η), B_2 = 0.5/(1 + π√η) − 0.5/(1 + 20η); β_t = smaller/larger end moment, positive when compressing the unrestrained flange, not below −1. C_n = 12/[R_1 + 3R_2 + 4R_3 + 3R_4 + R_5 + 2(R_S − R_E)], R = (M_y,Ed + aN_Ed)/(f_yW_pl,y), only positive R and (R_S − R_E). Taper factor for h ≥ 1.2b and h/t_f ≥ 20: c = 1 + 3/(h/t_f − 9)·(h_max/h_min − 1)^(2/3) (tapered), 1 + 3/(h/t_f − 9)·(h_h/h_s)^(2/3)·√(L_h/L_y) (haunched). Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-19.
 
-**Verification**: 10 cases (7 hand_calculation, 3 reject), in [`validation/mechanical/G-3307.yaml`](validation/mechanical/G-3307.yaml).
+**Verification**: 11 cases (1 boundary, 7 hand_calculation, 3 reject), in [`validation/mechanical/G-3307.yaml`](validation/mechanical/G-3307.yaml).
 
 Related: `mechanical/G-4506`, `mechanical/G-4409`, `mechanical/G-3301`
 
