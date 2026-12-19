@@ -1,0 +1,234 @@
+calculation: mechanical/G-5403
+cases:
+- id: G-5403-V1
+  title: Outer plate 300 x 16 with 14 mm welds
+  kind: hand_calculation
+  source: h_f = 14 mm is not less than 0.75 x 16 = 12 mm, so l_1 = b = 300 mm.
+  inputs:
+    end_weld: transverse_weld
+    plate_width: 300 mm
+    plate_thickness: 16 mm
+    weld_size: 14 mm
+  expect:
+    no_warnings: true
+    results:
+      extension:
+        value: 300
+        unit: mm
+        rel_tol: 1.0e-12
+      weld_ratio:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5403-V2
+  title: Same plate with 8 mm welds
+  kind: hand_calculation
+  source: h_f = 8 mm is less than 12 mm, so l_1 = 1.5 x 300 = 450 mm.
+  inputs:
+    end_weld: transverse_weld
+    plate_width: 300 mm
+    plate_thickness: 16 mm
+    weld_size: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      weld_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      extension:
+        value: 450
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-5403-V3
+  title: 12 m beam, section without the plate carries 75 % of the midspan moment
+  kind: hand_calculation
+  source: x_t = 6000 x (1 − √(1 − 0.75)) = 6000 x 0.5 = 3000 mm. Plate end at 3000 − 300 = 2700 mm; plate length
+    12,000 − 5400 = 6600 mm. Thickness ratio 16/20 = 0.8.
+  inputs:
+    end_weld: transverse_weld
+    plate_width: 300 mm
+    plate_thickness: 16 mm
+    weld_size: 14 mm
+    inner_thickness: 20 mm
+    span: 12000 mm
+    maximum_moment: 1200 kN*m
+    reduced_resistance: 900 kN*m
+  expect:
+    no_warnings: true
+    results:
+      extension:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_ratio:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      theoretical_distance:
+        value: 3000
+        unit: mm
+        rel_tol: 1.0e-09
+      plate_end_distance:
+        value: 2700
+        unit: mm
+        rel_tol: 1.0e-09
+      plate_length:
+        value: 6600
+        unit: mm
+        rel_tol: 1.0e-09
+      thickness_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5403-V4
+  title: Thin outer plate on a 40 mm flange, 8 mm welds, M_r/M_max = 0.36
+  kind: hand_calculation
+  source: x_t = 6000 x (1 − √0.64) = 1200 mm. Plate end at 1200 − 450 = 750 mm; length 10,500 mm. Thickness ratio
+    16/40 = 0.4, below 0.5.
+  inputs:
+    end_weld: transverse_weld
+    plate_width: 300 mm
+    plate_thickness: 16 mm
+    weld_size: 8 mm
+    inner_thickness: 40 mm
+    span: 12000 mm
+    maximum_moment: 1200 kN*m
+    reduced_resistance: 432 kN*m
+  expect:
+    warnings:
+    - thickness_ratio
+    results:
+      extension:
+        value: 450.0
+        unit: mm
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      weld_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.36
+        unit: '1'
+        rel_tol: 1.0e-05
+      theoretical_distance:
+        value: 1200
+        unit: mm
+        rel_tol: 1.0e-09
+      plate_end_distance:
+        value: 750
+        unit: mm
+        rel_tol: 1.0e-09
+      plate_length:
+        value: 10500
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-5403-B1
+  title: Weld exactly 0.75 times the plate thickness
+  kind: boundary
+  source: 'h_f = 12 mm = 0.75·t: the shorter extension l_1 = b applies.'
+  inputs:
+    end_weld: transverse_weld
+    plate_width: 300 mm
+    plate_thickness: 16 mm
+    weld_size: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      extension:
+        value: 300
+        unit: mm
+        rel_tol: 1.0e-12
+      weld_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5403-B2
+  title: Theoretical point closer to the support than the extension
+  kind: boundary
+  source: 'M_r/M_max = 100/1200 = 0.0833: x_t = 6000 x (1 − √0.9167) = 255.4 mm, less than l_1 = 300 mm, so the
+    plate runs the full length.'
+  inputs:
+    end_weld: transverse_weld
+    plate_width: 300 mm
+    plate_thickness: 16 mm
+    weld_size: 14 mm
+    span: 12000 mm
+    maximum_moment: 1200 kN*m
+    reduced_resistance: 100 kN*m
+  expect:
+    warnings:
+    - plate_full_length
+    results:
+      extension:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-05
+      weld_ratio:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.0833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      theoretical_distance:
+        value: 255.437
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_end_distance:
+        value: 0
+        unit: mm
+        rel_tol: 1.0e-12
+      plate_length:
+        value: 12000
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-5403-R1
+  title: Plate end without a transverse weld
+  kind: reject
+  inputs:
+    end_weld: no_transverse_weld
+    plate_width: 300 mm
+    plate_thickness: 16 mm
+    weld_size: 14 mm
+  expect_error: out_of_scope
+- id: G-5403-R2
+  title: Section without the plate already sufficient
+  kind: reject
+  inputs:
+    end_weld: transverse_weld
+    plate_width: 300 mm
+    plate_thickness: 16 mm
+    weld_size: 14 mm
+    span: 12000 mm
+    maximum_moment: 1200 kN*m
+    reduced_resistance: 1200 kN*m
+  expect_error: out_of_scope
+- id: G-5403-R3
+  title: Weld larger than the plate thickness
+  kind: reject
+  inputs:
+    end_weld: transverse_weld
+    plate_width: 300 mm
+    plate_thickness: 16 mm
+    weld_size: 18 mm
+  expect_error: invalid_value
+- id: G-5403-R4
+  title: Span without the moments
+  kind: reject
+  inputs:
+    end_weld: transverse_weld
+    plate_width: 300 mm
+    plate_thickness: 16 mm
+    weld_size: 14 mm
+    span: 12000 mm
+  expect_error: invalid_value

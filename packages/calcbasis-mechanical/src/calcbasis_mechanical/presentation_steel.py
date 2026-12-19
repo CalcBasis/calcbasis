@@ -65,6 +65,15 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "N/N_max": r"N/N_{max}",
+    "t/t_0": r"t/t_0",
+    "h_f/t": r"h_f/t",
+    "M_r/M_max": r"M_r/M_{max}",
+    "d_0,max": r"d_{0,max}",
+    "a_0,max": r"a_{0,max}",
+    "h_t,min": r"h_{t,min}",
+    "d_0,u": r"d_{0,u}",
+    "a_0/h_t": r"a_0/h_t",
     "M_x/M_u": r"M_x/M_u",
     "N/(0.6A_nf)": r"N/(0.6 A_n f)",
     "V/V_u": r"V/V_u",
@@ -3167,6 +3176,48 @@ STEEL = {
             r"V \le V_u = h_w t_w f_v",
             r"V > 0.5 V_u: \quad f_w = (1 - \rho) f, \quad \rho = \left(\frac{2V}{V_u} - 1\right)^2",
             r"\lambda \le 130\, \varepsilon_k, \quad \varepsilon_k = \sqrt{\frac{235}{f_y}}",
+        ],
+    },
+    "mechanical/G-2004": {
+        "group": "steel-columns",
+        "slug": "g-2004-gb-effective-section-factor",
+        "featured_case": "G-2004-V1",
+        "guidance": (
+            "Use this when a member is joined through only part of its section, such as an angle bolted or welded by one leg. The force must spread from the connected part into the rest of the section, and near the joint the unconnected part carries less than its share. The standard allows for this by counting only a fraction of the area at the joint. The fraction depends on the section and on which part is connected."
+        ),
+        "formulas_latex": [
+            r"\eta = 0.85 \;\text{(angle, one leg)}, \quad 0.90 \;\text{(I or H, flanges)}, \quad 0.70 \;\text{(I or H, web)}",
+            r"N \le \eta A f",
+            r"N \le 0.7 f_u\, \eta A_n",
+        ],
+    },
+    "mechanical/G-5403": {
+        "group": "steel-plates",
+        "slug": "g-5403-gb-cover-plate-cutoff",
+        "featured_case": "G-5403-V3",
+        "guidance": (
+            "Use this when a welded beam has a second flange plate only where the moment is high. The plate could stop where the beam without it is just strong enough. That is the theoretical cut-off point. The plate must run a little further, so that its welds can bring it fully into action before that point. The calculation gives the point for a simply supported beam under uniform load and the extra length the standard asks for."
+        ),
+        "formulas_latex": [
+            r"h_f \ge 0.75 t: \quad l_1 \ge b",
+            r"h_f < 0.75 t: \quad l_1 \ge 1.5 b",
+            r"x_t = \frac{L}{2} \left(1 - \sqrt{1 - \frac{M_r}{M_{max}}}\right)",
+            r"x_e = x_t - l_1, \quad L_p = L - 2 x_e",
+        ],
+    },
+    "mechanical/G-5407": {
+        "group": "steel-plates",
+        "slug": "g-5407-gb-web-opening-limits",
+        "featured_case": "G-5407-V1",
+        "guidance": (
+            "Use this when services pass through the web of a steel beam. An opening removes web that carries shear and leaves two small tee sections to bridge across it. The standard keeps openings within sizes and positions that are known to work: not too deep, not too long, not too close to each other or to the beam end, and with enough section left above and below. It also says when a round opening must be reinforced."
+        ),
+        "formulas_latex": [
+            r"\text{circular:} \quad d_0 \le 0.7 h, \quad h_t \ge 0.15 h, \quad s \ge 0.25 h",
+            r"\text{rectangular:} \quad d_0 \le 0.5 h, \quad a_0 \le h, \quad a_0 \le 3 d_0",
+            r"\text{rectangular:} \quad h_t \ge 0.25 h, \quad s \ge h, \quad s \ge a_0",
+            r"\frac{a_0}{h_t} \le 12, \quad c \ge h",
+            r"\text{circular, } d_0 \le \frac{h}{3}: \quad \text{no reinforcement}",
         ],
     },
 }

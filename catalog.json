@@ -169,7 +169,7 @@
     }
   },
   "counts": {
-    "available": 711,
+    "available": 714,
     "hosted": 82,
     "planned": 0
   },
@@ -21575,6 +21575,231 @@
         }
       ],
       "featured_case": "G-2003-V2"
+    },
+    {
+      "id": "mechanical/G-2004",
+      "name": "Effective section factor at joints of axially loaded members (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective section factor η of GB 50017 Table 7.1.3 for an angle connected by one leg and for I or H sections connected by the flanges or by the web only, with the section strength of the member at the joint that follows from it.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "connection",
+          "description": "Section and the part through which it is connected at the joint or splice.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "angle_one_leg",
+            "i_section_flanges",
+            "i_section_web"
+          ]
+        },
+        {
+          "name": "area",
+          "description": "Gross area of the member.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "net_area",
+          "description": "Net area at the joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_n",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_n"
+        },
+        {
+          "name": "ultimate_strength",
+          "description": "Minimum tensile strength of the steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{u}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design axial force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "capacity",
+          "description": "Axial force the section at the joint can carry.",
+          "unit": "kN",
+          "symbol": "N_max",
+          "symbol_latex": "N_{max}"
+        },
+        {
+          "name": "gross_capacity",
+          "description": "Gross-section capacity η·A·f.",
+          "unit": "kN",
+          "symbol": "N_g",
+          "symbol_latex": "N_{g}"
+        },
+        {
+          "name": "net_capacity",
+          "description": "Net-section capacity 0.7·f_u·η·A_n.",
+          "unit": "kN",
+          "symbol": "N_n",
+          "symbol_latex": "N_{n}"
+        },
+        {
+          "name": "utilisation",
+          "description": "N divided by the capacity.",
+          "unit": "1",
+          "symbol": "N/N_max",
+          "symbol_latex": "N/N_{max}"
+        },
+        {
+          "name": "effective_factor",
+          "description": "Effective section factor.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_area",
+          "description": "η·A.",
+          "unit": "mm**2",
+          "symbol": "A_e",
+          "symbol_latex": "A_e"
+        },
+        {
+          "name": "effective_net_area",
+          "description": "η·A_n.",
+          "unit": "mm**2",
+          "symbol": "A_ne",
+          "symbol_latex": "A_{\\mathrm{ne}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "η = 0.85 (angle, one leg), 0.90 (I or H, flanges), 0.70 (I or H, web)",
+          "latex": "\\eta = 0.85 \\;\\text{(angle, one leg)}, \\quad 0.90 \\;\\text{(I or H, flanges)}, \\quad 0.70 \\;\\text{(I or H, web)}"
+        },
+        {
+          "text": "N ≤ η·A·f",
+          "latex": "N \\le \\eta A f"
+        },
+        {
+          "text": "N ≤ 0.7·f_u·η·A_n",
+          "latex": "N \\le 0.7 f_u\\, \\eta A_n"
+        }
+      ],
+      "assumptions": [
+        "The factor applies at the joint or splice only; the member away from it has its full area."
+      ],
+      "limitations": [
+        "Only the three cases of Table 7.1.3. Members whose parts are all connected directly use G-2003.",
+        "The reduction of the net-section force for friction-type high-strength bolts is not included.",
+        "Stability of compression members is a separate check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "7.1.3, Table 7.1.3; 7.1.1, expressions (7.1.1-1) and (7.1.1-2)",
+          "note": "Where the plates of an axially loaded member do not all transmit force directly at a joint or splice, the area of the critical section is multiplied by the effective section factor η: 0.85 for an angle connected by one leg, 0.90 for an I or H section connected by its flanges, 0.70 for an I or H section connected by its web. The factor is applied here to both the gross-section check N/A ≤ f and the net-section check N/A_n ≤ 0.7·f_u at the joint, which is this implementation's reading of 'critical section'. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-2003",
+        "mechanical/G-2305",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-2004.yaml"
+      },
+      "name_zh": "国标危险截面有效截面系数 η（角钢单边连接、工字形翼缘或腹板连接）",
+      "keywords": [
+        "GB 50017 effective section factor",
+        "shear lag angle connected by one leg",
+        "partially connected tension member strength",
+        "H section web connection only axial",
+        "有效截面系数",
+        "单边连接角钢 强度",
+        "危险截面 非全部直接传力",
+        "工字形 腹板连接 翼缘连接"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2004-gb-effective-section-factor",
+      "guidance": "Use this when a member is joined through only part of its section, such as an angle bolted or welded by one leg. The force must spread from the connected part into the rest of the section, and near the joint the unconnected part carries less than its share. The standard allows for this by counting only a fraction of the area at the joint. The fraction depends on the section and on which part is connected.",
+      "updated": "2026-12-19T04:17:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 341,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/341"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2004-V1"
     },
     {
       "id": "mechanical/G-2005",
@@ -52068,7 +52293,7 @@
       "group": "steel-stability",
       "slug": "g-4408-gb-plastic-hinge-bracing",
       "guidance": "Use this when a beam is designed to form plastic hinges. A hinge can only turn as planned if the beam does not buckle sideways first, so the beam needs a lateral support at the hinge and another one not too far away. How far depends on how the moment changes between the two supports. If the moment stays high along the segment the supports must be close. If it reverses sign they can be further apart.",
-      "updated": "2026-12-19T04:00:28+00:00",
+      "updated": "2026-12-19T04:09:58+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -52910,7 +53135,7 @@
       "group": "steel-beams",
       "slug": "g-4504-gb-moment-redistribution",
       "guidance": "Use this for continuous beams and frame beams analysed elastically. Steel can yield at the supports and pass moment on to the span, so the standard lets you lower the support moments by a set percentage and design the span for the moment that moves there. The price is a compact section at the supports and, for the larger percentages, a small increase of the calculated sway or deflection.",
-      "updated": "2026-12-19T04:00:28+00:00",
+      "updated": "2026-12-19T04:09:58+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -53276,7 +53501,7 @@
       "group": "steel-combined",
       "slug": "g-4505-gb-plastic-hinge-strength",
       "guidance": "Use this to check the section where a plastic hinge forms. The hinge must carry the design moment while it turns. Axial force uses up part of the section, so the moment limit falls as the axial force rises, and above a set axial force no hinge is allowed at all. The web must also carry the shear, and a web that works hard in shear contributes less to bending.",
-      "updated": "2026-12-19T04:00:28+00:00",
+      "updated": "2026-12-19T04:09:58+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -59199,6 +59424,584 @@
         }
       ],
       "featured_case": "G-5401-V1"
+    },
+    {
+      "id": "mechanical/G-5403",
+      "name": "Cover plate cut-off point and end extension (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Where an outer flange plate of a welded beam may stop: the theoretical cut-off point of a simply supported beam under uniform load from statics, and the extension beyond it that GB 50017 clause 6.6.2 requires for a plate end with a transverse fillet weld.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "end_weld",
+          "description": "Whether a fillet weld runs across the end of the outer plate.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "transverse_weld",
+            "no_transverse_weld"
+          ]
+        },
+        {
+          "name": "plate_width",
+          "description": "Width of the outer flange plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the outer flange plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "weld_size",
+          "description": "Leg size of the side and end fillet welds.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_f"
+        },
+        {
+          "name": "inner_thickness",
+          "description": "Thickness of the inner flange plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_0"
+        },
+        {
+          "name": "span",
+          "description": "Span of the simply supported beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "maximum_moment",
+          "description": "Design moment at midspan under the uniform load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_max",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{max}"
+        },
+        {
+          "name": "reduced_resistance",
+          "description": "Moment resistance of the section without the outer plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_r",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{r}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "extension",
+          "description": "Least extension of the plate beyond the theoretical cut-off point.",
+          "unit": "mm",
+          "symbol": "l_1",
+          "symbol_latex": "l_{1}"
+        },
+        {
+          "name": "theoretical_distance",
+          "description": "Theoretical cut-off point, from each support.",
+          "unit": "mm",
+          "symbol": "x_t",
+          "symbol_latex": "x_t"
+        },
+        {
+          "name": "plate_end_distance",
+          "description": "Plate end, from each support.",
+          "unit": "mm",
+          "symbol": "x_e",
+          "symbol_latex": "x_{e}"
+        },
+        {
+          "name": "plate_length",
+          "description": "Length of the outer plate, centred on the span.",
+          "unit": "mm",
+          "symbol": "L_p",
+          "symbol_latex": "L_{p}"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "Outer plate thickness over inner plate thickness.",
+          "unit": "1",
+          "symbol": "t/t_0",
+          "symbol_latex": "t/t_0"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "weld_ratio",
+          "description": "h_f/t.",
+          "unit": "1",
+          "symbol": "h_f/t",
+          "symbol_latex": "h_f/t"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "M_r/M_max.",
+          "unit": "1",
+          "symbol": "M_r/M_max",
+          "symbol_latex": "M_r/M_{max}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "h_f ≥ 0.75·t: l_1 ≥ b",
+          "latex": "h_f \\ge 0.75 t: \\quad l_1 \\ge b"
+        },
+        {
+          "text": "h_f < 0.75·t: l_1 ≥ 1.5·b",
+          "latex": "h_f < 0.75 t: \\quad l_1 \\ge 1.5 b"
+        },
+        {
+          "text": "x_t = L/2·(1 − √(1 − M_r/M_max))",
+          "latex": "x_t = \\frac{L}{2} \\left(1 - \\sqrt{1 - \\frac{M_r}{M_{max}}}\\right)"
+        },
+        {
+          "text": "x_e = x_t − l_1, L_p = L − 2·x_e",
+          "latex": "x_e = x_t - l_1, \\quad L_p = L - 2 x_e"
+        }
+      ],
+      "assumptions": [
+        "The cut-off point is for a simply supported beam under uniform load, with the plate centred on the span.",
+        "For other loadings, find the theoretical point from the moment diagram and add the extension."
+      ],
+      "limitations": [
+        "Plate ends without a transverse fillet weld are refused: the expression is missing from the public copy of the standard that was consulted.",
+        "The welds within the extension must also develop the force in the plate; that check is not made here.",
+        "Fatigue at the plate end is not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.6.2, expressions (6.6.2-1) and (6.6.2-2)",
+          "note": "An outer flange plate that does not run the full length extends beyond its theoretical cut-off point by l_1. With a transverse fillet weld across the plate end: l_1 ≥ b when h_f ≥ 0.75·t, and l_1 ≥ 1.5·b when h_f < 0.75·t, with b and t the width and thickness of the outer plate. The thickness of the outer plate should be 0.5 to 1.0 times that of the inner plate. The expression for a plate end without a transverse weld is not legible in the public copy consulted, so that case is refused. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        },
+        {
+          "title": "Statics of a simply supported beam under uniform load",
+          "license_status": "public_domain",
+          "note": "Derived: M(x) = 4·M_max·x·(L − x)/L², so the moment equals the resistance M_r of the section without the outer plate at x_t = L/2·(1 − √(1 − M_r/M_max)) from each support."
+        }
+      ],
+      "related": [
+        "mechanical/G-1217",
+        "mechanical/G-5401",
+        "mechanical/G-3607"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-5403.yaml"
+      },
+      "name_zh": "焊接梁外层翼缘板理论截断点与外伸长度（国标 6.6.2）",
+      "keywords": [
+        "GB 50017 cover plate cut-off",
+        "theoretical cut-off point flange plate",
+        "outer flange plate extension length",
+        "welded girder flange curtailment",
+        "翼缘板理论截断点",
+        "外层翼缘板 外伸长度",
+        "焊接梁 翼缘变截面",
+        "双层翼缘板 切断"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5403-gb-cover-plate-cutoff",
+      "guidance": "Use this when a welded beam has a second flange plate only where the moment is high. The plate could stop where the beam without it is just strong enough. That is the theoretical cut-off point. The plate must run a little further, so that its welds can bring it fully into action before that point. The calculation gives the point for a simply supported beam under uniform load and the extra length the standard asks for.",
+      "updated": "2026-12-19T04:17:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 341,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/341"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5403-V3"
+    },
+    {
+      "id": "mechanical/G-5407",
+      "name": "Web opening detailing limits (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks a circular or rectangular web opening of a steel beam against the detailing limits of GB 50017 clause 6.5.2: opening size, depth and slenderness of the tee sections, spacing, distance from the beam end, and whether a circular opening needs reinforcement.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shape",
+          "description": "Shape of the opening.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "circular",
+            "rectangular"
+          ]
+        },
+        {
+          "name": "beam_depth",
+          "description": "Overall depth of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "opening_depth",
+          "description": "Diameter of a circular opening or depth of a rectangular one.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{0}"
+        },
+        {
+          "name": "tee_depth_top",
+          "description": "Depth of the tee above the opening, from the opening edge to the outer face of the top flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{t}"
+        },
+        {
+          "name": "opening_length",
+          "description": "Length of a rectangular opening along the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_{0}"
+        },
+        {
+          "name": "clear_spacing",
+          "description": "Clear distance to the next opening.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "end_distance",
+          "description": "Distance from the beam end to the opening edge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Nominal yield strength of the steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "governing_utilisation",
+          "description": "Largest of the limit ratios; 1.0 or less meets all limits.",
+          "unit": "1",
+          "symbol": "u_max",
+          "symbol_latex": "u_{\\max}"
+        },
+        {
+          "name": "depth_utilisation",
+          "description": "Opening depth over its limit.",
+          "unit": "1",
+          "symbol": "u_d",
+          "symbol_latex": "u_{d}"
+        },
+        {
+          "name": "length_utilisation",
+          "description": "Rectangular opening length over its limit.",
+          "unit": "1",
+          "symbol": "u_a",
+          "symbol_latex": "u_{a}"
+        },
+        {
+          "name": "tee_utilisation",
+          "description": "Least tee depth limit over the smaller tee depth.",
+          "unit": "1",
+          "symbol": "u_t",
+          "symbol_latex": "u_{t}"
+        },
+        {
+          "name": "tee_slenderness_utilisation",
+          "description": "Opening length over 12 times the smaller tee depth.",
+          "unit": "1",
+          "symbol": "u_s",
+          "symbol_latex": "u_{s}"
+        },
+        {
+          "name": "spacing_utilisation",
+          "description": "Spacing limit over the clear spacing.",
+          "unit": "1",
+          "symbol": "u_p",
+          "symbol_latex": "u_p"
+        },
+        {
+          "name": "end_distance_utilisation",
+          "description": "Beam depth over the end distance.",
+          "unit": "1",
+          "symbol": "u_e",
+          "symbol_latex": "u_{e}"
+        },
+        {
+          "name": "depth_limit",
+          "description": "Largest opening depth.",
+          "unit": "mm",
+          "symbol": "d_0,max",
+          "symbol_latex": "d_{0,max}"
+        },
+        {
+          "name": "length_limit",
+          "description": "Largest length of a rectangular opening.",
+          "unit": "mm",
+          "symbol": "a_0,max",
+          "symbol_latex": "a_{0,max}"
+        },
+        {
+          "name": "tee_depth_limit",
+          "description": "Least tee depth.",
+          "unit": "mm",
+          "symbol": "h_t,min",
+          "symbol_latex": "h_{t,min}"
+        },
+        {
+          "name": "spacing_limit",
+          "description": "Least clear distance to the next opening.",
+          "unit": "mm",
+          "symbol": "s_min",
+          "symbol_latex": "s_{\\min}"
+        },
+        {
+          "name": "end_distance_limit",
+          "description": "Least distance from the beam end.",
+          "unit": "mm",
+          "symbol": "c_min",
+          "symbol_latex": "c_{min}"
+        },
+        {
+          "name": "unreinforced_limit",
+          "description": "Largest circular opening without reinforcement.",
+          "unit": "mm",
+          "symbol": "d_0,u",
+          "symbol_latex": "d_{0,u}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "tee_depth_bottom",
+          "description": "Depth of the tee below the opening.",
+          "unit": "mm",
+          "symbol": "h_b",
+          "symbol_latex": "h_{b}"
+        },
+        {
+          "name": "tee_slenderness",
+          "description": "Opening length over the smaller tee depth.",
+          "unit": "1",
+          "symbol": "a_0/h_t",
+          "symbol_latex": "a_0/h_t"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "circular: d_0 ≤ 0.7·h, h_t ≥ 0.15·h, s ≥ 0.25·h",
+          "latex": "\\text{circular:} \\quad d_0 \\le 0.7 h, \\quad h_t \\ge 0.15 h, \\quad s \\ge 0.25 h"
+        },
+        {
+          "text": "rectangular: d_0 ≤ 0.5·h, a_0 ≤ h, a_0 ≤ 3·d_0",
+          "latex": "\\text{rectangular:} \\quad d_0 \\le 0.5 h, \\quad a_0 \\le h, \\quad a_0 \\le 3 d_0"
+        },
+        {
+          "text": "rectangular: h_t ≥ 0.25·h, s ≥ h, s ≥ a_0",
+          "latex": "\\text{rectangular:} \\quad h_t \\ge 0.25 h, \\quad s \\ge h, \\quad s \\ge a_0"
+        },
+        {
+          "text": "a_0/h_t ≤ 12, c ≥ h",
+          "latex": "\\frac{a_0}{h_t} \\le 12, \\quad c \\ge h"
+        },
+        {
+          "text": "circular, d_0 ≤ h/3: no reinforcement",
+          "latex": "\\text{circular, } d_0 \\le \\frac{h}{3}: \\quad \\text{no reinforcement}"
+        }
+      ],
+      "assumptions": [
+        "The spacing limit for a circular opening assumes that the next opening is circular too; next to a rectangular opening use the rectangular limit."
+      ],
+      "limitations": [
+        "These are detailing limits only. The bending and shear resistance at the opening and of the tees (clause 6.5.1) must be checked separately.",
+        "Sizes of ring stiffeners, sleeves and edge stiffeners are not checked.",
+        "In seismic design no opening is allowed in the zone of knee braces and beam-to-column joints."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.5.2",
+          "note": "Recommended limits for web openings, with h the beam depth: circular opening diameter up to 0.70·h; rectangular opening depth up to 0.50·h and length up to h and up to 3 times its depth; clear distance between circular openings at least 0.25·h, and from a rectangular opening to the next opening at least h and at least the length of the rectangular opening; tee sections above and below at least 0.15·h deep, and for rectangular openings at least 0.25·h from the opening edge to the outer face of the flange; opening length or diameter not more than 12 times the tee depth; no opening within h of the beam end; circular openings up to h/3 in diameter need no reinforcement; yield strength not above 420 MPa. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [
+        "mechanical/G-5401",
+        "mechanical/G-5403",
+        "mechanical/G-5410"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-5407.yaml"
+      },
+      "name_zh": "国标腹板开孔梁构造限值与补强判别（圆孔、矩形孔）",
+      "keywords": [
+        "GB 50017 web opening limits",
+        "beam web penetration size spacing",
+        "circular web opening reinforcement",
+        "rectangular web opening tee depth",
+        "腹板开孔梁",
+        "腹板开孔 构造限值",
+        "孔口补强",
+        "梁腹板开洞 尺寸"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5407-gb-web-opening-limits",
+      "guidance": "Use this when services pass through the web of a steel beam. An opening removes web that carries shear and leaves two small tee sections to bridge across it. The standard keeps openings within sizes and positions that are known to work: not too deep, not too long, not too close to each other or to the beam end, and with enough section left above and below. It also says when a round opening must be reinforced.",
+      "updated": "2026-12-19T04:17:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 341,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/341"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5407-V1"
     },
     {
       "id": "mechanical/G-5410",
