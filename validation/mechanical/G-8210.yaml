@@ -1,0 +1,180 @@
+calculation: mechanical/G-8210
+cases:
+- id: G-8210-V1
+  title: Heavy-duty crane girder of 15 m span with 12 mm deflection
+  kind: hand_calculation
+  source: 'Span above 12 m: 0.9 x 15,000/1000 = 13.5 mm. 12/13.5 = 0.889.'
+  inputs:
+    member: crane_girder_heavy_duty
+    span: 15 m
+    deflection: 12 mm
+  expect:
+    warnings:
+    - long_span_reduction
+    results:
+      limit_denominator:
+        value: 1111.11
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_deflection:
+        value: 13.5
+        unit: mm
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 0.888889
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 1250
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8210-V2
+  title: Medium-duty crane girder of 9 m span with 11 mm deflection
+  kind: hand_calculation
+  source: '9000/900 = 10 mm; 11/10 = 1.1: exceeds.'
+  inputs:
+    member: crane_girder_medium_duty
+    span: 9 m
+    deflection: 11 mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      limit_denominator:
+        value: 900.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 818.182
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_deflection:
+        value: 10
+        unit: mm
+        rel_tol: 1.0e-12
+      utilisation:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8210-V3
+  title: Light-duty crane girder of 6 m span
+  kind: hand_calculation
+  source: 6000/750 = 8 mm.
+  inputs:
+    member: crane_girder_light_duty
+    span: 6 m
+  expect:
+    no_warnings: true
+    results:
+      allowable_deflection:
+        value: 8
+        unit: mm
+        rel_tol: 1.0e-12
+      limit_denominator:
+        value: 750
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8210-V4
+  title: Hoist rail beam cantilevering 2 m
+  kind: hand_calculation
+  source: l = 2 x 2000 = 4000 mm; 4000/400 = 10 mm, which is 1/200 of the cantilever length.
+  inputs:
+    member: hoist_rail_beam
+    span: 2 m
+    cantilever: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      allowable_deflection:
+        value: 10
+        unit: mm
+        rel_tol: 1.0e-12
+      limit_denominator:
+        value: 200
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8210-V5
+  title: Braking structure of 12 m span with 4 mm horizontal deflection
+  kind: hand_calculation
+  source: 12,000/2200 = 5.45 mm; 4/5.45 = 0.733.
+  inputs:
+    member: braking_structure_horizontal
+    span: 12 m
+    deflection: 4 mm
+  expect:
+    no_warnings: true
+    results:
+      limit_denominator:
+        value: 2200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_ratio:
+        value: 3000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_deflection:
+        value: 5.454545
+        unit: mm
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 0.733333
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-8210-V6
+  title: Platform beam with heavy rail, 6 m span
+  kind: hand_calculation
+  source: 6000/600 = 10 mm.
+  inputs:
+    member: platform_beam_heavy_rail
+    span: 6 m
+  expect:
+    no_warnings: true
+    results:
+      limit_denominator:
+        value: 600.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_deflection:
+        value: 10
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8210-B1
+  title: Heavy-duty crane girder of exactly 12 m span
+  kind: boundary
+  source: 'The 0.9 factor applies above 12 m only: 12,000/1000 = 12 mm.'
+  inputs:
+    member: crane_girder_heavy_duty
+    span: 12 m
+  expect:
+    no_warnings: true
+    results:
+      limit_denominator:
+        value: 1000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_deflection:
+        value: 12
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8210-R1
+  title: Braking structure entered as a cantilever
+  kind: reject
+  inputs:
+    member: braking_structure_horizontal
+    span: 12 m
+    cantilever: 'yes'
+  expect_error: invalid_value
+- id: G-8210-R2
+  title: Unknown member
+  kind: reject
+  inputs:
+    member: roof_purlin
+    span: 6 m
+  expect_error: invalid_value
+- id: G-8210-R3
+  title: Zero span
+  kind: reject
+  inputs:
+    member: crane_girder_light_duty
+    span: 0 m
+  expect_error: out_of_scope

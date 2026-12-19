@@ -77,6 +77,15 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "D_1/t_1": r"D_1/t_1",
+    "e/D": r"e/D",
+    "ΔN": r"\Delta N",
+    "λ_lim": r"\lambda_{lim}",
+    "η_ov": r"\eta_{ov}",
+    "[v]": r"[v]",
+    "l/[v]": r"l/[v]",
+    "v/[v]": r"v/[v]",
+    "l/v": r"l/v",
     "α_f·Δσ": r"\alpha_f \Delta\sigma",
     "γ_t·[Δσ]": r"\gamma_t [\Delta\sigma]",
     "Δσ": r"\Delta\sigma",
@@ -3568,6 +3577,34 @@ STEEL = {
             r"\alpha_f\, \Delta\tau \le [\Delta\tau]_{2 \times 10^6}",
             r"\alpha_f = 1.0,\ 0.8,\ 0.5",
             r"\gamma_t = \left(\frac{25}{t}\right)^{0.25} \ (t > 25), \quad \left(\frac{30}{d}\right)^{0.25} \ (d > 30), \quad \text{otherwise } 1.0",
+        ],
+    },
+    "mechanical/G-6406": {
+        "group": "steel-joints",
+        "slug": "g-6406-gb-tube-joint-geometry",
+        "featured_case": "G-6406-V1",
+        "guidance": (
+            "Use this before designing a welded joint between steel tubes in a truss. The strength formulas for such joints only hold when the tubes and their layout stay inside certain proportions. The calculation checks the wall slenderness, that the branch is not bigger or thicker than the chord, the angle, how far the centre lines miss each other, and the gap or overlap between branches, and lists every rule that is not met."
+        ),
+        "formulas_latex": [
+            r"\frac{D}{t} \le 100\, \varepsilon_k^2 \ \text{(circular)}, \quad \frac{b}{t} \le 40\, \varepsilon_k \ \text{(rectangular)}",
+            r"D_1 \le D, \quad t_1 \le t, \quad \theta \ge 30^\circ",
+            r"-0.55 \le \frac{e}{D} \ \left(\text{or } \frac{e}{h}\right) \le 0.25, \quad M = \Delta N\, e",
+            r"a \ge t_1 + t_2",
+            r"25\% \le \eta_{ov} = \frac{q}{p} \le 100\%",
+        ],
+    },
+    "mechanical/G-8210": {
+        "group": "steel-beams",
+        "slug": "g-8210-gb-crane-girder-deflection",
+        "featured_case": "G-8210-V1",
+        "guidance": (
+            "Use this to find how much a crane runway girder may sag. The harder the crane works, the stiffer the girder has to be, so the limit is a smaller share of the span for heavy-duty cranes. The calculation also covers hoist rail beams, platform beams that carry rails, and the sideways limit for the braking structure beside the girder."
+        ),
+        "formulas_latex": [
+            r"[v] = \frac{l}{k}",
+            r"[v] = 0.9\, \frac{l}{k} \quad (l > 12\ \text{m, crane girders})",
+            r"l \rightarrow 2\, l \quad \text{(cantilever)}",
         ],
     },
 }

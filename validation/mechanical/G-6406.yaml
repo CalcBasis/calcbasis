@@ -1,0 +1,357 @@
+calculation: mechanical/G-6406
+cases:
+- id: G-6406-V1
+  title: 'Circular K joint with a gap: chord 219 x 8, branch 114 x 5, Q355, 45°, e = −30 mm, gap 20 mm'
+  kind: hand_calculation
+  source: Limit 100 x 235/355 = 66.2. D/t = 27.4, D_1/t_1 = 22.8. e/D = −30/219 = −0.137, inside −0.55 to 0.25.
+    Gap 20 mm ≥ 5 + 5 = 10 mm. M = 200 x 0.03 = 6 kN·m for a compression chord.
+  inputs:
+    shape: circular
+    chord_size: 219 mm
+    chord_thickness: 8 mm
+    branch_size: 114 mm
+    branch_thickness: 5 mm
+    yield_strength: 355 MPa
+    angle: 45 deg
+    eccentricity: -30 mm
+    chord_force_difference: 200 kN
+    gap: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 66.19718
+        unit: '1'
+        rel_tol: 1.0e-06
+      chord_slenderness:
+        value: 27.375
+        unit: '1'
+        rel_tol: 1.0e-09
+      branch_slenderness:
+        value: 22.8
+        unit: '1'
+        rel_tol: 1.0e-09
+      eccentricity_ratio:
+        value: -0.1369863
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_moment:
+        value: 6
+        unit: kN*m
+        rel_tol: 1.0e-09
+      least_gap:
+        value: 10
+        unit: mm
+        rel_tol: 1.0e-12
+      failed_rules:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6406-V2
+  title: Square chord 200 x 6 with a 120 x 4 branch, Q235, eccentricity 60 mm
+  kind: hand_calculation
+  source: 'Limit 40. 200/6 = 33.3 and 120/4 = 30. e/h = 60/200 = 0.30 > 0.25: the eccentricity moment must be included.'
+  inputs:
+    shape: rectangular
+    chord_size: 200 mm
+    chord_thickness: 6 mm
+    branch_size: 120 mm
+    branch_thickness: 4 mm
+    yield_strength: 235 MPa
+    angle: 60 deg
+    chord_depth: 200 mm
+    eccentricity: 60 mm
+  expect:
+    warnings:
+    - eccentricity_out_of_range
+    results:
+      branch_slenderness:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 40
+        unit: '1'
+        rel_tol: 1.0e-12
+      chord_slenderness:
+        value: 33.33333
+        unit: '1'
+        rel_tol: 1.0e-06
+      eccentricity_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-09
+      failed_rules:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6406-V3
+  title: 'Overlapped circular joint: chord 168 x 6, branch 89 x 4, f_y = 345 MPa, q = 40 mm of p = 100 mm'
+  kind: hand_calculation
+  source: Limit 100 x 235/345 = 68.1. 168/6 = 28. Overlap 40 %, inside 25 % to 100 %.
+  inputs:
+    shape: circular
+    chord_size: 168 mm
+    chord_thickness: 6 mm
+    branch_size: 89 mm
+    branch_thickness: 4 mm
+    yield_strength: 345 MPa
+    angle: 40 deg
+    overlap_length: 40 mm
+    projected_length: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      chord_slenderness:
+        value: 28.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      branch_slenderness:
+        value: 22.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.529762
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 68.11594
+        unit: '1'
+        rel_tol: 1.0e-06
+      overlap_ratio:
+        value: 40
+        unit: percent
+        rel_tol: 1.0e-09
+      failed_rules:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6406-V4
+  title: 'A joint that breaks five rules: chord 300 x 2.5, branch 325 x 4, Q235, 25°, gap 5 mm'
+  kind: hand_calculation
+  source: D/t = 120 > 100. Branch larger and thicker than the chord. Angle below 30°. Gap 5 mm < 4 + 4 = 8 mm. The
+    branch at 81.25 passes the slenderness limit.
+  inputs:
+    shape: circular
+    chord_size: 300 mm
+    chord_thickness: 2.5 mm
+    branch_size: 325 mm
+    branch_thickness: 4 mm
+    yield_strength: 235 MPa
+    angle: 25 deg
+    gap: 5 mm
+  expect:
+    warnings:
+    - chord_too_slender
+    - branch_larger_than_chord
+    - branch_thicker_than_chord
+    - angle_below_30_degrees
+    - gap_too_small
+    results:
+      slenderness_limit:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 1.08333
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_gap:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 120
+        unit: '1'
+        rel_tol: 1.0e-12
+      branch_slenderness:
+        value: 81.25
+        unit: '1'
+        rel_tol: 1.0e-12
+      failed_rules:
+        value: 5
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6406-B1
+  title: Every rule exactly at its limit
+  kind: boundary
+  source: 'Q235: D/t = 200/2 = 100; branch equal to the chord; 30°; e/D = 50/200 = 0.25; gap 4 mm = 2 + 2. All accepted.'
+  inputs:
+    shape: circular
+    chord_size: 200 mm
+    chord_thickness: 2 mm
+    branch_size: 200 mm
+    branch_thickness: 2 mm
+    yield_strength: 235 MPa
+    angle: 30 deg
+    eccentricity: 50 mm
+    gap: 4 mm
+  expect:
+    no_warnings: true
+    results:
+      branch_slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      least_gap:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 100
+        unit: '1'
+        rel_tol: 1.0e-12
+      width_ratio:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      eccentricity_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-12
+      failed_rules:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6406-B2
+  title: Overlap ratio exactly 25 %
+  kind: boundary
+  source: 'q = 25 mm of p = 100 mm: accepted.'
+  inputs:
+    shape: circular
+    chord_size: 168 mm
+    chord_thickness: 6 mm
+    branch_size: 89 mm
+    branch_thickness: 4 mm
+    yield_strength: 345 MPa
+    angle: 40 deg
+    overlap_length: 25 mm
+    projected_length: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      failed_rules:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      chord_slenderness:
+        value: 28.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      branch_slenderness:
+        value: 22.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_limit:
+        value: 68.1159
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.529762
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      overlap_ratio:
+        value: 25
+        unit: percent
+        rel_tol: 1.0e-12
+- id: G-6406-R1
+  title: Both a gap and an overlap
+  kind: reject
+  inputs:
+    shape: circular
+    chord_size: 168 mm
+    chord_thickness: 6 mm
+    branch_size: 89 mm
+    branch_thickness: 4 mm
+    yield_strength: 345 MPa
+    angle: 40 deg
+    gap: 20 mm
+    overlap_length: 25 mm
+    projected_length: 100 mm
+  expect_error: invalid_value
+- id: G-6406-R2
+  title: Eccentricity of a rectangular chord without its depth
+  kind: reject
+  inputs:
+    shape: rectangular
+    chord_size: 200 mm
+    chord_thickness: 6 mm
+    branch_size: 120 mm
+    branch_thickness: 4 mm
+    yield_strength: 235 MPa
+    angle: 60 deg
+    eccentricity: 20 mm
+  expect_error: invalid_value
+- id: G-6406-R3
+  title: Wall thickness of half the outside size
+  kind: reject
+  inputs:
+    shape: circular
+    chord_size: 168 mm
+    chord_thickness: 6 mm
+    branch_size: 20 mm
+    branch_thickness: 10 mm
+    yield_strength: 345 MPa
+    angle: 40 deg
+  expect_error: invalid_value
+- id: G-6406-R4
+  title: Angle of 95°
+  kind: reject
+  inputs:
+    shape: circular
+    chord_size: 168 mm
+    chord_thickness: 6 mm
+    branch_size: 89 mm
+    branch_thickness: 4 mm
+    yield_strength: 345 MPa
+    angle: 95 deg
+  expect_error: out_of_scope
+- id: G-6406-R5
+  title: Overlap without the projected length
+  kind: reject
+  inputs:
+    shape: circular
+    chord_size: 168 mm
+    chord_thickness: 6 mm
+    branch_size: 89 mm
+    branch_thickness: 4 mm
+    yield_strength: 345 MPa
+    angle: 40 deg
+    overlap_length: 25 mm
+  expect_error: invalid_value
