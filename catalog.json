@@ -184,7 +184,7 @@
     }
   },
   "counts": {
-    "available": 800,
+    "available": 803,
     "hosted": 82,
     "planned": 0
   },
@@ -12860,7 +12860,7 @@
             "hard_min_exclusive": false,
             "unit": "mm"
           },
-          "symbol_latex": "l_{1}"
+          "symbol_latex": "l_1"
         },
         {
           "name": "hole_diameter",
@@ -15961,7 +15961,7 @@
           "description": "Elastic section modulus, strong axis.",
           "unit": "mm**3",
           "symbol": "W_x",
-          "symbol_latex": "W_{x}"
+          "symbol_latex": "W_x"
         },
         {
           "name": "elastic_modulus_y",
@@ -16281,7 +16281,7 @@
           "description": "Elastic section modulus about x.",
           "unit": "mm**3",
           "symbol": "W_x",
-          "symbol_latex": "W_{x}"
+          "symbol_latex": "W_x"
         },
         {
           "name": "elastic_modulus_y",
@@ -20293,7 +20293,7 @@
           "description": "Major-axis elastic modulus at the position.",
           "unit": "mm**3",
           "symbol": "W_x",
-          "symbol_latex": "W_{x}"
+          "symbol_latex": "W_x"
         },
         {
           "name": "plastic_modulus_x",
@@ -26869,6 +26869,283 @@
       "featured_case": "G-2302-V1"
     },
     {
+      "id": "mechanical/G-2303",
+      "name": "Section class a, b, c, d of axially compressed members (GB 50017 tables 7.2.1-1, 7.2.1-2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Section class a, b, c or d about each axis of an axially compressed member to GB 50017 tables 7.2.1-1 and 7.2.1-2, from the section type, plate thickness, steel grade, b/h of rolled I sections, flange edge preparation and box plate width-to-thickness ratio, with the stability factor φ about each axis when the slenderness is given.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section_type",
+          "description": "rolled_round_tube, rolled_i_or_h, rolled_equal_angle, welded_i_or_t, welded_round_tube, rolled_channel_t_angles_cross, box (rolled or welded), welded_cross, welded_built_up_other or lattice.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rolled_round_tube",
+            "rolled_i_or_h",
+            "rolled_equal_angle",
+            "welded_i_or_t",
+            "welded_round_tube",
+            "rolled_channel_t_angles_cross",
+            "box",
+            "welded_cross",
+            "welded_built_up_other",
+            "lattice"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Plate thickness t (the thickest plate of the section).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "steel_grade",
+          "description": "Steel grade, for the a* and b* classes (Q355 is treated as Q345).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "Q235",
+            "Q345",
+            "Q355",
+            "Q390",
+            "Q420",
+            "Q460"
+          ]
+        },
+        {
+          "name": "depth_ratio",
+          "description": "b/h of a rolled I or H section (flange width over depth).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b/h",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "b/h"
+        },
+        {
+          "name": "flange_edges",
+          "description": "Edges of the flanges or plates of welded sections: flame_cut, or rolled_or_sheared.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "flame_cut",
+            "rolled_or_sheared"
+          ],
+          "default": {
+            "value": "flame_cut",
+            "reason": "flame-cut edges, the more common case for welded plates"
+          }
+        },
+        {
+          "name": "plate_ratio",
+          "description": "Plate width-to-thickness ratio of a box section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b/t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "b/t"
+        },
+        {
+          "name": "slenderness_x",
+          "description": "Slenderness λ_x about x, for φ_x.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda_x"
+        },
+        {
+          "name": "slenderness_y",
+          "description": "Slenderness λ_y about y, for φ_y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda_y"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y for λ_n; the nominal value of the grade when not given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "206 × 10³ MPa, GB 50017 table 4.4.8",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "class_x",
+          "description": "Section class about x: 1 = a, 2 = b, 3 = c, 4 = d.",
+          "unit": "1",
+          "symbol": "class_x",
+          "symbol_latex": "\\text{class}_x"
+        },
+        {
+          "name": "class_y",
+          "description": "Section class about y: 1 = a, 2 = b, 3 = c, 4 = d.",
+          "unit": "1",
+          "symbol": "class_y",
+          "symbol_latex": "\\text{class}_y"
+        },
+        {
+          "name": "stability_factor",
+          "description": "Smaller of φ_x and φ_y.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stability_factor_x",
+          "description": "φ_x from appendix D for class_x.",
+          "unit": "1",
+          "symbol": "φ_x",
+          "symbol_latex": "\\varphi_x"
+        },
+        {
+          "name": "stability_factor_y",
+          "description": "φ_y from appendix D for class_y.",
+          "unit": "1",
+          "symbol": "φ_y",
+          "symbol_latex": "\\varphi_y"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "class from table 7.2.1-1 (t < 40 mm) or 7.2.1-2 (t ≥ 40 mm), about x and about y",
+          "latex": "\\text{class from table 7.2.1-1}\\ (t < 40\\ \\mathrm{mm})\\ \\text{or 7.2.1-2}\\ (t \\ge 40\\ \\mathrm{mm})"
+        },
+        {
+          "text": "a* = b for Q235, a for Q345 to Q460;   b* = c for Q235, b for Q345 to Q460",
+          "latex": "a^* = b\\ (\\mathrm{Q235}),\\ a\\ (\\mathrm{Q345{-}Q460}); \\quad b^* = c\\ (\\mathrm{Q235}),\\ b\\ (\\mathrm{Q345{-}Q460})"
+        },
+        {
+          "text": "λ_n = (λ/π)·√(f_y/E),   φ from appendix D (see mechanical/G-2302)",
+          "latex": "\\lambda_n = \\dfrac{\\lambda}{\\pi}\\sqrt{f_y/E}, \\quad \\varphi\\ \\text{from appendix D}"
+        }
+      ],
+      "assumptions": [
+        "Q355 (GB/T 1591-2018) is treated as Q345, the name used in the notes of table 7.2.1-1.",
+        "Without f_y the nominal yield strength of the grade is used for λ_n; thick plates have a lower f_y.",
+        "The class code is numeric: 1 = a, 2 = b, 3 = c, 4 = d."
+      ],
+      "limitations": [
+        "Sections without an axis of symmetry and with the shear centre off the centroid take the class of a similar symmetric section (unequal angles as equal angles), else class c (note 2); choose the type accordingly.",
+        "The figures of the tables are summarised by section_type; check the row against the standard.",
+        "Members that may use post-buckling strength are not covered (7.2.1)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures",
+          "license_status": "method_cited",
+          "publisher": "MOHURD",
+          "section": "7.2.1, tables 7.2.1-1 (t < 40 mm) and 7.2.1-2 (t ≥ 40 mm) with their notes; appendix D",
+          "note": "t < 40 mm: rolled round tube a/a; rolled I or H section b/h ≤ 0.8 a/b, b/h > 0.8 a*/b*; rolled equal angle a*/a*; welded I or T with flame-cut flanges, welded tube, rolled channel, T, double angle and cross sections, rolled or welded box with plate width-to-thickness ratio > 20, other welded built-up and lattice sections b/b; welded I or T with rolled or sheared flange edges b/c; welded cross with rolled or sheared plate edges and rolled or welded box with ratio ≤ 20 c/c. a* is b for Q235 and a for Q345 to Q460; b* is c for Q235 and b for Q345 to Q460. t ≥ 40 mm: rolled I or H b/c (t < 80 mm), c/d (t ≥ 80 mm); welded I with flame-cut flanges b/b, with rolled or sheared flanges c/d; welded box b/b (ratio > 20), c/c (ratio ≤ 20). Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 7,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-2303.yaml"
+      },
+      "name_zh": "国标轴心受压构件截面分类 a 至 d（GB 50017 表 7.2.1-1、7.2.1-2）",
+      "keywords": [
+        "GB 50017 section classification compression a b c d",
+        "column curve class table 7.2.1",
+        "buckling curve selection Chinese code",
+        "国标",
+        "轴心受压构件截面分类",
+        "截面类别 a b c d",
+        "稳定系数",
+        "表7.2.1"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2303-gb-compression-section-class",
+      "guidance": "Use this to find the section class a, b, c or d about each axis of an axially compressed member to GB 50017 tables 7.2.1-1 (t < 40 mm) and 7.2.1-2 (t ≥ 40 mm). Give the section type, plate thickness and steel grade, plus b/h for rolled I or H sections, the flange edge preparation for welded sections and the plate ratio for boxes; add slenderness to get φ.",
+      "updated": "2026-12-19T18:23:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 375,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/375"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2303-V1"
+    },
+    {
       "id": "mechanical/G-2304",
       "name": "Equivalent slenderness for torsional and flexural-torsional buckling (GB 50017)",
       "version": "1.0.0",
@@ -26904,7 +27181,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "λ_{y}"
+          "symbol_latex": "\\lambda_y"
         },
         {
           "name": "slenderness_x",
@@ -26918,7 +27195,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "λ_{x}"
+          "symbol_latex": "\\lambda_x"
         },
         {
           "name": "leg_width",
@@ -28175,7 +28452,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "l_{1}"
+          "symbol_latex": "l_1"
         },
         {
           "name": "radius_of_gyration",
@@ -29462,7 +29739,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "λ_{x}"
+          "symbol_latex": "\\lambda_x"
         },
         {
           "name": "slenderness_y",
@@ -29476,7 +29753,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "λ_{y}"
+          "symbol_latex": "\\lambda_y"
         },
         {
           "name": "limb_slenderness",
@@ -29822,7 +30099,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "l_{1}"
+          "symbol_latex": "l_1"
         },
         {
           "name": "limb_spacing",
@@ -30116,7 +30393,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "\\varphi_{x}"
+          "symbol_latex": "\\varphi_x"
         },
         {
           "name": "beta_mx",
@@ -39333,7 +39610,7 @@
             "reason": "I sections of grade S1 to S3 bent about the y axis (table 8.1.1); box sections use 1.05",
             "unit": "1"
           },
-          "symbol_latex": "\\gamma_{y}"
+          "symbol_latex": "\\gamma_y"
         }
       ],
       "outputs": [
@@ -39857,7 +40134,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**3"
           },
-          "symbol_latex": "W_{x}"
+          "symbol_latex": "W_x"
         },
         {
           "name": "beam_stability_factor",
@@ -39937,7 +40214,7 @@
             "reason": "I and H sections of grade S1 to S3 bent about the y axis (table 8.1.1)",
             "unit": "1"
           },
-          "symbol_latex": "\\gamma_{y}"
+          "symbol_latex": "\\gamma_y"
         }
       ],
       "outputs": [
@@ -40074,7 +40351,7 @@
             "unit": "1",
             "reason": "Values of table C.0.1 lie between about 0.69 and 2.23."
           },
-          "symbol_latex": "\\beta_{b}"
+          "symbol_latex": "\\beta_b"
         },
         {
           "name": "slenderness_y",
@@ -40088,7 +40365,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "λ_{y}"
+          "symbol_latex": "\\lambda_y"
         },
         {
           "name": "area",
@@ -40130,7 +40407,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**3"
           },
-          "symbol_latex": "W_{x}"
+          "symbol_latex": "W_x"
         },
         {
           "name": "flange_thickness",
@@ -40337,6 +40614,308 @@
       "featured_case": "G-3205-V2"
     },
     {
+      "id": "mechanical/G-3207",
+      "name": "Beam stability factor φ_b of rolled channels and I-section cantilevers (GB 50017 C.0.3, C.0.4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Overall stability factor φ_b of a simply supported rolled channel (C.0.3) or of a doubly symmetric I-section cantilever with β_b from table C.0.4 (C.0.4 with C.0.1-1), replaced by φ_b' when above 0.6, and the check M_x/(φ_b·W_x·f) ≤ 1, to GB 50017 appendix C.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member",
+          "description": "channel (C.0.3) or cantilever (C.0.4).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "channel",
+            "cantilever"
+          ]
+        },
+        {
+          "name": "load_case",
+          "description": "Cantilever load (table C.0.4): end_load_top_flange, end_load_bottom_flange or uniform_load_top_flange.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "end_load_top_flange",
+            "end_load_bottom_flange",
+            "uniform_load_top_flange"
+          ],
+          "default": {
+            "value": "end_load_top_flange",
+            "reason": "concentrated load at the free end on the top flange (row 1 of table C.0.4)"
+          }
+        },
+        {
+          "name": "unbraced_length",
+          "description": "l_1: distance between lateral supports of the compression flange; the overhang for a cantilever.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_1"
+        },
+        {
+          "name": "depth",
+          "description": "Section depth h.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width b (channel) or b_1 (compression flange of the I section).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness t (mean thickness for a channel) or t_1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "area",
+          "description": "Gross area A (cantilever).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "section_modulus_x",
+          "description": "Gross section modulus W_x about the strong axis (cantilever, and the check).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_x"
+        },
+        {
+          "name": "radius_of_gyration_y",
+          "description": "Radius of gyration i_y about the weak axis (cantilever).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i_y"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y, for ε_k² = 235/f_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "moment_x",
+          "description": "Design moment M_x, for the check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_x",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f, for the check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stability_factor",
+          "description": "φ_b used (φ_b' when φ_b > 0.6).",
+          "unit": "1",
+          "symbol": "φ_b",
+          "symbol_latex": "\\phi_b"
+        },
+        {
+          "name": "utilization",
+          "description": "M_x/(φ_b·W_x·f).",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stability_factor_elastic",
+          "description": "φ_b before the replacement.",
+          "unit": "1",
+          "symbol": "φ_b,el",
+          "symbol_latex": "\\varphi_{b,el}"
+        },
+        {
+          "name": "xi",
+          "description": "ξ = l_1·t_1/(b_1·h).",
+          "unit": "1",
+          "symbol": "ξ",
+          "symbol_latex": "\\xi"
+        },
+        {
+          "name": "beta_b",
+          "description": "β_b from table C.0.4.",
+          "unit": "1",
+          "symbol": "β_b",
+          "symbol_latex": "\\beta_b"
+        },
+        {
+          "name": "slenderness_y",
+          "description": "λ_y = l_1/i_y.",
+          "unit": "1",
+          "symbol": "λ_y",
+          "symbol_latex": "\\lambda_y"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "channel: φ_b = 570·b·t/(l_1·h)·ε_k²",
+          "latex": "\\text{channel: } \\varphi_b = \\dfrac{570\\,b\\,t}{l_1 h}\\varepsilon_k^2"
+        },
+        {
+          "text": "cantilever: φ_b = β_b·(4320/λ_y²)·(A·h/W_x)·√(1 + (λ_y·t_1/(4.4h))²)·ε_k²,   λ_y = l_1/i_y",
+          "latex": "\\text{cantilever: } \\varphi_b = \\beta_b\\dfrac{4320}{\\lambda_y^2}\\cdot\\dfrac{Ah}{W_x}\\sqrt{1 + \\left(\\dfrac{\\lambda_y t_1}{4.4h}\\right)^2}\\varepsilon_k^2"
+        },
+        {
+          "text": "β_b (table C.0.4) = a + b·ξ,   ξ = l_1·t_1/(b_1·h),   0.60 ≤ ξ ≤ 3.10",
+          "latex": "\\beta_b = a + b\\,\\xi, \\quad \\xi = \\dfrac{l_1 t_1}{b_1 h}, \\quad 0.60 \\le \\xi \\le 3.10"
+        },
+        {
+          "text": "φ_b > 0.6:   φ_b' = 1.07 − 0.282/φ_b ≤ 1.0;   check M_x/(φ_b·W_x·f) ≤ 1.0",
+          "latex": "\\varphi_b > 0.6\\!: \\ \\varphi_b' = 1.07 - \\dfrac{0.282}{\\varphi_b} \\le 1.0; \\quad \\dfrac{M_x}{\\varphi_b W_x f} \\le 1.0"
+        }
+      ],
+      "assumptions": [
+        "ε_k² = 235/f_y. The cantilever is doubly symmetric, so η_b = 0 in C.0.1-1.",
+        "β_b rows: end load on the top flange 0.21 + 0.67ξ, 0.72 + 0.26ξ, 1.17 + 0.03ξ; on the bottom flange 2.94 − 0.65ξ, 2.64 − 0.40ξ, 2.15 − 0.15ξ; uniform load on the top flange 0.62 + 0.82ξ, 1.25 + 0.31ξ, 1.66 + 0.10ξ, for ξ up to 1.24, 1.96 and 3.10."
+      ],
+      "limitations": [
+        "Table C.0.4 assumes a fixed support end; for an overhang of an adjacent span the torsional restraint at the support must be strengthened (note 1).",
+        "Rolled I beams (table C.0.2) and welded I or H beams (C.0.1, mechanical/G-3205) are separate."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures",
+          "license_status": "method_cited",
+          "publisher": "MOHURD",
+          "section": "Appendix C, C.0.3, C.0.4 and table C.0.4; C.0.1-1, C.0.1-7 and note 1 of table C.0.1",
+          "note": "Rolled channel, simply supported, any load and load height: φ_b = 570·b·t/(l_1·h)·ε_k². Doubly symmetric I cantilever: φ_b by C.0.1-1 with β_b from table C.0.4 and l_1 the overhang: concentrated load at the free end on the top flange 0.21 + 0.67ξ (0.60 ≤ ξ ≤ 1.24), 0.72 + 0.26ξ (1.24 < ξ ≤ 1.96), 1.17 + 0.03ξ (1.96 < ξ ≤ 3.10); on the bottom flange 2.94 − 0.65ξ, 2.64 − 0.40ξ, 2.15 − 0.15ξ; uniform load on the top flange 0.62 + 0.82ξ, 1.25 + 0.31ξ, 1.66 + 0.10ξ; ξ = l_1·t_1/(b_1·h). φ_b > 0.6 is replaced by φ_b' = 1.07 − 0.282/φ_b ≤ 1.0. Table C.0.4 is for a fixed support end. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-3207.yaml"
+      },
+      "name_zh": "国标轧制槽钢简支梁与双轴对称工字形悬臂梁的整体稳定系数 φb（GB 50017 附录 C.0.3、C.0.4）",
+      "keywords": [
+        "channel beam stability factor phi b GB 50017",
+        "cantilever beam lateral torsional buckling Chinese code",
+        "GB 50017 appendix C C.0.3 C.0.4",
+        "国标",
+        "槽钢简支梁整体稳定系数",
+        "悬臂梁整体稳定系数",
+        "整体稳定",
+        "附录C"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3207-gb-channel-cantilever-stability",
+      "guidance": "Use this to find the overall stability factor φ_b of a simply supported rolled channel beam (GB 50017 C.0.3) or of a doubly symmetric I-section cantilever with β_b from table C.0.4 (C.0.4), with the replacement φ_b' when above 0.6 and the check M_x/(φ_b W_x f) ≤ 1.",
+      "updated": "2026-12-19T18:23:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 375,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/375"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3207-V3"
+    },
+    {
       "id": "mechanical/G-3208",
       "name": "Approximate beam stability factor φ_b (GB 50017 C.0.5)",
       "version": "1.0.0",
@@ -40367,7 +40946,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "λ_{y}"
+          "symbol_latex": "\\lambda_y"
         },
         {
           "name": "yield_strength",
@@ -40559,6 +41138,208 @@
       "featured_case": "G-3208-V1"
     },
     {
+      "id": "mechanical/G-3209",
+      "name": "Overall stability of I and H beams in biaxial bending (GB 50017 6.2.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Overall stability check of an H-section or I-section beam bent about both principal axes, M_x/(φ_b·W_x·f) + M_y/(γ_y·W_y·f) ≤ 1.0, to GB 50017 6.2.3, from the moments, section moduli, the stability factor φ_b about the strong axis and the plastic adaptation factor γ_y.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "moment_x",
+          "description": "Design moment M_x about the strong axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_x",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "moment_y",
+          "description": "Design moment M_y about the weak axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "section_modulus_x",
+          "description": "Gross section modulus W_x about x for the most compressed fibre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_x"
+        },
+        {
+          "name": "section_modulus_y",
+          "description": "Gross section modulus W_y about y for the most compressed fibre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_y",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_y"
+        },
+        {
+          "name": "stability_factor",
+          "description": "φ_b for bending about the strong axis (appendix C; mechanical/G-3205, G-3207, G-3208), after the φ_b' replacement.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\phi_b"
+        },
+        {
+          "name": "plastic_factor_y",
+          "description": "Plastic adaptation factor γ_y about the weak axis (table 8.1.1).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "γ_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.2,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_y"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "M_x/(φ_b·W_x·f) + M_y/(γ_y·W_y·f); must not exceed 1.0.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "strong_axis_term",
+          "description": "M_x/(φ_b·W_x·f).",
+          "unit": "1",
+          "symbol": "η_x",
+          "symbol_latex": "\\eta_x"
+        },
+        {
+          "name": "weak_axis_term",
+          "description": "M_y/(γ_y·W_y·f).",
+          "unit": "1",
+          "symbol": "η_y",
+          "symbol_latex": "\\eta_y"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_x/(φ_b·W_x·f) + M_y/(γ_y·W_y·f) ≤ 1.0",
+          "latex": "\\dfrac{M_x}{\\varphi_b W_x f} + \\dfrac{M_y}{\\gamma_y W_y f} \\le 1.0"
+        }
+      ],
+      "assumptions": [
+        "φ_b and γ_y are inputs; γ_y follows table 8.1.1 and the section class of 6.1.2."
+      ],
+      "limitations": [
+        "Beams that meet 6.2.1 (a slab or deck preventing lateral displacement of the compression flange) need no overall stability check; this calculation does not decide that.",
+        "Sections other than H or I (channels, Z sections) are outside 6.2.3."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures",
+          "license_status": "method_cited",
+          "publisher": "MOHURD",
+          "section": "6.2.3, equation (6.2.3)",
+          "note": "H or I sections bent about both principal axes (other than the cases of 6.2.1): M_x/(φ_b·W_x·f) + M_y/(γ_y·W_y·f) ≤ 1.0, with W_y the gross section modulus about y for the most compressed fibre and φ_b for bending about the strong axis from appendix C. The commentary calls it an empirical formula. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-19."
+        }
+      ],
+      "related": [],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-3209.yaml"
+      },
+      "name_zh": "国标双向受弯 H 型钢与工字形梁的整体稳定（GB 50017 第 6.2.3 条）",
+      "keywords": [
+        "biaxial bending beam stability GB 50017",
+        "beam bent about both axes lateral torsional buckling",
+        "GB 50017 6.2.3",
+        "国标",
+        "双向受弯梁的稳定",
+        "双向受弯构件整体稳定",
+        "檩条整体稳定"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3209-gb-biaxial-beam-stability",
+      "guidance": "Use this to check the overall stability of an H-section or I-section beam bent about both principal axes to GB 50017 clause 6.2.3. Give M_x, M_y, W_x, W_y, the strong-axis stability factor φ_b from appendix C, γ_y and f.",
+      "updated": "2026-12-19T18:23:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 375,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/375"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3209-V1"
+    },
+    {
       "id": "mechanical/G-3210",
       "name": "Box beam exempt from the overall stability check (GB 50017)",
       "version": "1.0.0",
@@ -40624,7 +41405,7 @@
             "hard_min_exclusive": true,
             "unit": "m"
           },
-          "symbol_latex": "l_{1}"
+          "symbol_latex": "l_1"
         }
       ],
       "outputs": [
@@ -41090,7 +41871,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "l_{1}"
+          "symbol_latex": "l_1"
         },
         {
           "name": "flange_area",
@@ -47680,7 +48461,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**3"
           },
-          "symbol_latex": "W_{x}"
+          "symbol_latex": "W_x"
         },
         {
           "name": "section_modulus_y",
@@ -52444,7 +53225,7 @@
             "reason": "I sections of grade S1 to S3 bent about the y axis (table 8.1.1); box sections use 1.05",
             "unit": "1"
           },
-          "symbol_latex": "\\gamma_{y}"
+          "symbol_latex": "\\gamma_y"
         }
       ],
       "outputs": [
@@ -52635,7 +53416,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "\\varphi_{x}"
+          "symbol_latex": "\\varphi_x"
         },
         {
           "name": "slenderness_x",
@@ -52649,7 +53430,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "λ_{x}"
+          "symbol_latex": "\\lambda_x"
         },
         {
           "name": "section_modulus_1x",
@@ -52925,7 +53706,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "\\varphi_{y}"
+          "symbol_latex": "\\varphi_y"
         },
         {
           "name": "beam_stability_factor",
@@ -53377,7 +54158,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**3"
           },
-          "symbol_latex": "W_{x}"
+          "symbol_latex": "W_x"
         },
         {
           "name": "section_modulus_y",
@@ -53419,7 +54200,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "λ_{x}"
+          "symbol_latex": "\\lambda_x"
         },
         {
           "name": "slenderness_y",
@@ -53433,7 +54214,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "λ_{y}"
+          "symbol_latex": "\\lambda_y"
         },
         {
           "name": "stability_factor_x",
@@ -53448,7 +54229,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "\\varphi_{x}"
+          "symbol_latex": "\\varphi_x"
         },
         {
           "name": "stability_factor_y",
@@ -53463,7 +54244,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "\\varphi_{y}"
+          "symbol_latex": "\\varphi_y"
         },
         {
           "name": "beam_stability_factor_x",
@@ -53584,7 +54365,7 @@
             "hard_max": 1.2,
             "unit": "1"
           },
-          "symbol_latex": "\\gamma_{y}"
+          "symbol_latex": "\\gamma_y"
         },
         {
           "name": "section",
@@ -54265,7 +55046,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "\\varphi_{x}"
+          "symbol_latex": "\\varphi_x"
         },
         {
           "name": "stability_factor_y",
@@ -54280,7 +55061,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "\\varphi_{y}"
+          "symbol_latex": "\\varphi_y"
         },
         {
           "name": "beam_stability_factor",
@@ -57890,7 +58671,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "\\beta_{b}"
+          "symbol_latex": "\\beta_b"
         }
       ],
       "outputs": [
@@ -58996,7 +59777,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**3"
           },
-          "symbol_latex": "W_{x}"
+          "symbol_latex": "W_x"
         },
         {
           "name": "plasticity_factor",
@@ -59067,7 +59848,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "l_{1}"
+          "symbol_latex": "l_1"
         }
       ],
       "outputs": [
@@ -59090,7 +59871,7 @@
           "description": "Weak-axis slenderness of the segment, l_1/i_y.",
           "unit": "1",
           "symbol": "λ_y",
-          "symbol_latex": "λ_{y}"
+          "symbol_latex": "\\lambda_y"
         },
         {
           "name": "utilisation",
@@ -60972,7 +61753,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**3"
           },
-          "symbol_latex": "W_{x}"
+          "symbol_latex": "W_x"
         },
         {
           "name": "plasticity_factor",
@@ -65141,7 +65922,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**3"
           },
-          "symbol_latex": "W_{x}"
+          "symbol_latex": "W_x"
         },
         {
           "name": "plasticity_factor",
@@ -70768,7 +71549,7 @@
           "description": "Least extension of the plate beyond the theoretical cut-off point.",
           "unit": "mm",
           "symbol": "l_1",
-          "symbol_latex": "l_{1}"
+          "symbol_latex": "l_1"
         },
         {
           "name": "theoretical_distance",
@@ -74920,7 +75701,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "l_{1}"
+          "symbol_latex": "l_1"
         },
         {
           "name": "projection_1",
@@ -75327,7 +76108,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "l_{1}"
+          "symbol_latex": "l_1"
         },
         {
           "name": "weld_length_2",
@@ -79559,7 +80340,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**3"
           },
-          "symbol_latex": "W_{x}"
+          "symbol_latex": "W_x"
         },
         {
           "name": "section_modulus_minor",
@@ -87142,7 +87923,7 @@
       "group": "steel-fire",
       "slug": "g-8404-en-protected-steel-heating",
       "guidance": "Use this to find the temperature of a steel member insulated by a fire protection material (board or spray) after a given time in a standard, external or hydrocarbon fire, by equation (4.27) of EN 1993-1-2 clause 4.2.5.2. Give A_p/V, the protection thickness and its λ_p, c_p and ρ_p from the product assessment; add a critical temperature for the time it is reached.",
-      "updated": "2026-12-19T18:07:04+00:00",
+      "updated": "2026-12-19T18:18:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -88704,7 +89485,7 @@
       "group": "steel-fire",
       "slug": "g-8411-en-protection-thickness",
       "guidance": "Use this to find the thickness of a fire protection material needed to keep an insulated steel member at or below its critical temperature for a required fire resistance time (for example R60, R90), by solving equation (4.27) of EN 1993-1-2 clause 4.2.5.2 for d_p. Give A_p/V, the time, the critical temperature and λ_p, c_p and ρ_p of the product.",
-      "updated": "2026-12-19T18:07:04+00:00",
+      "updated": "2026-12-19T18:18:56+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -89473,7 +90254,7 @@
       "group": "steel-fire",
       "slug": "g-8416-en-equivalent-fire-time",
       "guidance": "Use this to convert the design fire load of a compartment into an equivalent time of standard fire exposure t_e,d by EN 1991-1-2 annex F, and to check it against the standard fire resistance t_fi,d of the members. Give q_f,d, the member material, and either the compartment height and opening ratios (F.3) or, for small rooms, the opening factor (F.4).",
-      "updated": "2026-12-19T18:07:04+00:00",
+      "updated": "2026-12-19T18:18:56+00:00",
       "changes": [
         {
           "version": "1.0.0",

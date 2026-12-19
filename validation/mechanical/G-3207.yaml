@@ -1,0 +1,245 @@
+calculation: mechanical/G-3207
+cases:
+- id: G-3207-V1
+  title: Channel [20a, l_1 = 4 m, Q235
+  kind: hand_calculation
+  source: φ_b = 570·75·11/(4000·200) = 0.588 ≤ 0.6, no replacement.
+  inputs:
+    member: channel
+    unbraced_length: 4000 mm
+    depth: 200 mm
+    flange_width: 75 mm
+    flange_thickness: 11 mm
+    yield_strength: 235 MPa
+  expect:
+    no_warnings: true
+    results:
+      stability_factor_elastic:
+        value: 0.587812
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.5878125
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3207-V2
+  title: Channel, l_1 = 2 m, Q355, with check
+  kind: hand_calculation
+  source: 'φ_b = 570·75·11/(2000·200)·235/355 = 0.778 > 0.6 → φ_b'' = 1.07 − 0.282/0.778 = 0.707; M_x = 20 kN·m,
+    W_x = 178,000 mm³, f = 305: η = 20e6/(0.707·178,000·305) = 0.521.'
+  inputs:
+    member: channel
+    unbraced_length: 2000 mm
+    depth: 200 mm
+    flange_width: 75 mm
+    flange_thickness: 11 mm
+    yield_strength: 355 MPa
+    moment_x: 20 kN*m
+    section_modulus_x: 178000 mm**3
+    design_strength: 305 MPa
+  expect:
+    warnings:
+    - replaced
+    results:
+      utilization:
+        value: 0.520593
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_elastic:
+        value: 0.778231
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.7076395534290272
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3207-V3
+  title: Cantilever, end load on top flange, ξ = 0.65
+  kind: hand_calculation
+  source: ξ = 4000·13/(200·400) = 0.65; β_b = 0.21 + 0.67·0.65 = 0.6455; λ_y = 4000/45.4 = 88.1; φ_b = 1.201 → φ_b'
+    = 0.835; η = 50e6/(0.835·1.19e6·215) = 0.234.
+  inputs:
+    member: cantilever
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 13 mm
+    area: 8337 mm**2
+    section_modulus_x: 1190000 mm**3
+    radius_of_gyration_y: 45.4 mm
+    yield_strength: 235 MPa
+    unbraced_length: 4000 mm
+    moment_x: 50 kN*m
+    design_strength: 215 MPa
+  expect:
+    warnings:
+    - replaced
+    results:
+      stability_factor:
+        value: 0.835213
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.233985
+        unit: '1'
+        rel_tol: 1.0e-05
+      xi:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_b:
+        value: 0.6455
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 88.1057
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_elastic:
+        value: 1.2010904064959669
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3207-V4
+  title: Cantilever, end load on bottom flange, ξ = 1.5
+  kind: hand_calculation
+  source: 'l_1 = 9231 mm: ξ = 1.50; β_b = 2.64 − 0.40·1.5 = 2.04.'
+  inputs:
+    member: cantilever
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 13 mm
+    area: 8337 mm**2
+    section_modulus_x: 1190000 mm**3
+    radius_of_gyration_y: 45.4 mm
+    yield_strength: 235 MPa
+    unbraced_length: 9230.76923076923 mm
+    load_case: end_load_bottom_flange
+  expect:
+    warnings:
+    - replaced
+    results:
+      stability_factor:
+        value: 0.808378
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_elastic:
+        value: 1.07789
+        unit: '1'
+        rel_tol: 1.0e-05
+      xi:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 203.321
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_b:
+        value: 2.04
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3207-V5
+  title: Cantilever, uniform load, ξ = 2.5
+  kind: hand_calculation
+  source: β_b = 1.66 + 0.10·2.5 = 1.91.
+  inputs:
+    member: cantilever
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 13 mm
+    area: 8337 mm**2
+    section_modulus_x: 1190000 mm**3
+    radius_of_gyration_y: 45.4 mm
+    yield_strength: 235 MPa
+    unbraced_length: 15384.615384615385 mm
+    load_case: uniform_load_top_flange
+  expect:
+    no_warnings: true
+    results:
+      stability_factor_elastic:
+        value: 0.542746
+        unit: '1'
+        rel_tol: 1.0e-05
+      xi:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 338.868
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_b:
+        value: 1.91
+        unit: '1'
+        rel_tol: 1.0e-09
+      stability_factor:
+        value: 0.5427464382790143
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3207-B1
+  title: 'Boundary: ξ = 1.24, first branch'
+  kind: boundary
+  source: β_b = 0.21 + 0.67·1.24 = 1.0408 (second branch gives 1.0424).
+  inputs:
+    member: cantilever
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 13 mm
+    area: 8337 mm**2
+    section_modulus_x: 1190000 mm**3
+    radius_of_gyration_y: 45.4 mm
+    yield_strength: 235 MPa
+    unbraced_length: 7630.7692307692305 mm
+  expect:
+    warnings:
+    - replaced
+    results:
+      stability_factor:
+        value: 0.673382
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_elastic:
+        value: 0.711012
+        unit: '1'
+        rel_tol: 1.0e-05
+      xi:
+        value: 1.24
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 168.079
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_b:
+        value: 1.0408000000000002
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3207-R1
+  title: 'Reject: ξ below 0.60'
+  kind: reject
+  source: ξ = 2000·13/(200·400) = 0.325.
+  inputs:
+    member: cantilever
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 13 mm
+    area: 8337 mm**2
+    section_modulus_x: 1190000 mm**3
+    radius_of_gyration_y: 45.4 mm
+    yield_strength: 235 MPa
+    unbraced_length: 2000 mm
+  expect_error: out_of_scope
+- id: G-3207-R2
+  title: 'Reject: cantilever without i_y'
+  kind: reject
+  source: Missing input.
+  inputs:
+    member: cantilever
+    depth: 400 mm
+    flange_width: 200 mm
+    flange_thickness: 13 mm
+    area: 8337 mm**2
+    section_modulus_x: 1190000 mm**3
+    radius_of_gyration_y: null
+    yield_strength: 235 MPa
+    unbraced_length: 4000 mm
+  expect_error: missing_input

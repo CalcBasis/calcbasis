@@ -3543,3 +3543,54 @@ def test_protected_heating_thickness_search_and_time_equivalence_are_consistent(
         **dict(base, material="unprotected_steel"),
     )
     assert bare["equivalent_time"] == pytest.approx(one * 13.7 * 0.05)
+
+
+def test_gb_section_class_cantilever_beta_and_biaxial_stability_are_consistent():
+    # the class found by G-2303 gives the same φ as G-2302 with that class
+    cls = _run(
+        "G-2303",
+        section_type="welded_i_or_t",
+        thickness="20 mm",
+        steel_grade="Q345",
+        flange_edges="rolled_or_sheared",
+        slenderness_y=90,
+        yield_strength="345 MPa",
+    )
+    direct = _run(
+        "G-2302",
+        section_class="c",
+        effective_length="9000 mm",
+        radius_of_gyration="100 mm",
+        yield_strength="345 MPa",
+        design_strength="305 MPa",
+        area="10000 mm**2",
+    )
+    assert cls["stability_factor_y"] == pytest.approx(direct["stability_factor"], rel=1e-9)
+    # β_b of table C.0.4 is nearly continuous at the branch limits
+    base = dict(
+        member="cantilever",
+        depth="400 mm",
+        flange_width="200 mm",
+        flange_thickness="13 mm",
+        area="8337 mm**2",
+        section_modulus_x="1190000 mm**3",
+        radius_of_gyration_y="45.4 mm",
+        yield_strength="235 MPa",
+    )
+    for load in ("end_load_top_flange", "end_load_bottom_flange", "uniform_load_top_flange"):
+        for xi in (1.24, 1.96):
+            lo = _run("G-3207", unbraced_length=f"{(xi - 1e-6) * 200 * 400 / 13} mm", load_case=load, **base)
+            hi = _run("G-3207", unbraced_length=f"{(xi + 1e-6) * 200 * 400 / 13} mm", load_case=load, **base)
+            assert lo["beta_b"] == pytest.approx(hi["beta_b"], abs=0.01)
+    # biaxial check is additive
+    both = dict(
+        section_modulus_x="692000 mm**3",
+        section_modulus_y="70000 mm**3",
+        stability_factor=0.75,
+        plastic_factor_y=1.2,
+        design_strength="215 MPa",
+    )
+    x = _run("G-3209", moment_x="60 kN*m", moment_y="0 kN*m", **both)["utilization"]
+    y = _run("G-3209", moment_x="0 kN*m", moment_y="5 kN*m", **both)["utilization"]
+    xy = _run("G-3209", moment_x="60 kN*m", moment_y="5 kN*m", **both)["utilization"]
+    assert xy == pytest.approx(x + y)

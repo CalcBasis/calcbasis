@@ -83,6 +83,23 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "b/h": r"b/h",
+    "λ_x": r"\lambda_x",
+    "λ_y": r"\lambda_y",
+    "class_x": r"\text{class}_x",
+    "class_y": r"\text{class}_y",
+    "φ_x": r"\varphi_x",
+    "φ_y": r"\varphi_y",
+    "l_1": r"l_1",
+    "W_x": r"W_x",
+    "M_x": r"M_x",
+    "M_y": r"M_y",
+    "φ_b": r"\varphi_b",
+    "φ_b,el": r"\varphi_{b,el}",
+    "β_b": r"\beta_b",
+    "γ_y": r"\gamma_y",
+    "η_x": r"\eta_x",
+    "η_y": r"\eta_y",
     "A_p/V": r"A_p/V",
     "d_p": r"d_p",
     "c_p": r"c_p",
@@ -5013,6 +5030,44 @@ STEEL = {
             r"w_f = (6.0/H)^{0.3}\left[0.62 + \dfrac{90(0.4 - \alpha_v)^4}{1 + b_v \alpha_h}\right] \ge 0.5",
             r"b_v = 12.5(1 + 10\alpha_v - \alpha_v^2) \ge 10, \quad 0.025 \le \alpha_v \le 0.25",
             r"A_f < 100\ \mathrm{m^2},\ \text{no roof openings: } w_f = O^{1/2} A_t/A_f",
+        ],
+    },
+    "mechanical/G-2303": {
+        "group": "steel-columns",
+        "slug": "g-2303-gb-compression-section-class",
+        "featured_case": "G-2303-V1",
+        "guidance": (
+            "Use this to find the section class a, b, c or d about each axis of an axially compressed member to GB 50017 tables 7.2.1-1 (t < 40 mm) and 7.2.1-2 (t ≥ 40 mm). Give the section type, plate thickness and steel grade, plus b/h for rolled I or H sections, the flange edge preparation for welded sections and the plate ratio for boxes; add slenderness to get φ."
+        ),
+        "formulas_latex": [
+            r"\text{class from table 7.2.1-1}\ (t < 40\ \mathrm{mm})\ \text{or 7.2.1-2}\ (t \ge 40\ \mathrm{mm})",
+            r"a^* = b\ (\mathrm{Q235}),\ a\ (\mathrm{Q345{-}Q460}); \quad b^* = c\ (\mathrm{Q235}),\ b\ (\mathrm{Q345{-}Q460})",
+            r"\lambda_n = \dfrac{\lambda}{\pi}\sqrt{f_y/E}, \quad \varphi\ \text{from appendix D}",
+        ],
+    },
+    "mechanical/G-3207": {
+        "group": "steel-beams",
+        "slug": "g-3207-gb-channel-cantilever-stability",
+        "featured_case": "G-3207-V3",
+        "guidance": (
+            "Use this to find the overall stability factor φ_b of a simply supported rolled channel beam (GB 50017 C.0.3) or of a doubly symmetric I-section cantilever with β_b from table C.0.4 (C.0.4), with the replacement φ_b' when above 0.6 and the check M_x/(φ_b W_x f) ≤ 1."
+        ),
+        "formulas_latex": [
+            r"\text{channel: } \varphi_b = \dfrac{570\,b\,t}{l_1 h}\varepsilon_k^2",
+            r"\text{cantilever: } \varphi_b = \beta_b\dfrac{4320}{\lambda_y^2}\cdot\dfrac{Ah}{W_x}\sqrt{1 + \left(\dfrac{\lambda_y t_1}{4.4h}\right)^2}\varepsilon_k^2",
+            r"\beta_b = a + b\,\xi, \quad \xi = \dfrac{l_1 t_1}{b_1 h}, \quad 0.60 \le \xi \le 3.10",
+            r"\varphi_b > 0.6\!: \ \varphi_b' = 1.07 - \dfrac{0.282}{\varphi_b} \le 1.0; \quad \dfrac{M_x}{\varphi_b W_x f} \le 1.0",
+        ],
+    },
+    "mechanical/G-3209": {
+        "group": "steel-beams",
+        "slug": "g-3209-gb-biaxial-beam-stability",
+        "featured_case": "G-3209-V1",
+        "guidance": (
+            "Use this to check the overall stability of an H-section or I-section beam bent about both principal axes to GB 50017 clause 6.2.3. Give M_x, M_y, W_x, W_y, the strong-axis stability factor φ_b from appendix C, γ_y and f."
+        ),
+        "formulas_latex": [
+            r"\dfrac{M_x}{\varphi_b W_x f} + \dfrac{M_y}{\gamma_y W_y f} \le 1.0",
         ],
     },
 }
