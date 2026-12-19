@@ -509,6 +509,8 @@ def test_published_slugs_never_change():
         "mechanical/G-4108": "g-4108-en-equivalent-moment-factor",
         "mechanical/G-4203": "g-4203-gb-out-of-plane",
         "mechanical/G-4204": "g-4204-gb-equivalent-moment-factors",
+        "mechanical/G-5209": "g-5209-aisc-beam-end-bearing",
+        "mechanical/G-6301": "g-6301-compression-splice-forces",
         "mechanical/G-4404": "g-4404-aisc-beam-column-bracing",
         "mechanical/G-4503": "g-4503-aisc-plastic-hinge-requirements",
         "mechanical/G-6207": "g-6207-aisc-shear-lag-factor",

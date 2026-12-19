@@ -3128,3 +3128,25 @@ def test_aisc_plastic_hinge_web_limit_floor_and_beam_column_bracing_sum():
         )
         for key in ("required_strength", "required_stiffness"):
             assert both[key] == pytest.approx(col[key] + beam[key], rel=1e-5)
+
+
+def test_beam_end_bearing_length_solution_and_splice_shear_symmetry():
+    common = dict(
+        web_thickness="9 mm",
+        flange_thickness="14 mm",
+        depth="450 mm",
+        k_distance="30 mm",
+        web_yield_strength="345 MPa",
+        design_basis="LRFD",
+    )
+    for reaction in ("150 kN", "320 kN", "480 kN"):
+        need = _run("G-5209", bearing_length="50 mm", required_reaction=reaction, **common)
+        lb = max(need["required_bearing_length"], 1.0)
+        at = _run("G-5209", bearing_length=f"{lb} mm", required_reaction=reaction, **common)
+        assert at["utilization"] <= 1.0 + 1e-4
+        if need["required_bearing_length"] > 31.0:
+            assert at["utilization"] == pytest.approx(1.0, rel=1e-4)
+    left = _run("G-6301", code="AISC", required_compression="800 kN", member_length="5 m", splice_position="1.5 m")
+    right = _run("G-6301", code="AISC", required_compression="800 kN", member_length="5 m", splice_position="3.5 m")
+    assert left["splice_moment"] == pytest.approx(right["splice_moment"])
+    assert left["splice_shear"] == pytest.approx(right["splice_shear"])
