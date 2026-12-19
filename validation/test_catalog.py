@@ -509,6 +509,8 @@ def test_published_slugs_never_change():
         "mechanical/G-4108": "g-4108-en-equivalent-moment-factor",
         "mechanical/G-4203": "g-4203-gb-out-of-plane",
         "mechanical/G-4204": "g-4204-gb-equivalent-moment-factors",
+        "mechanical/G-3307": "g-3307-en-tension-flange-restraint",
+        "mechanical/G-4409": "g-4409-en-continuous-restraint",
         "mechanical/G-2206": "g-2206-en-class4-compression",
         "mechanical/G-4506": "g-4506-en-plastic-stable-length",
         "mechanical/G-1215": "g-1215-en-shear-area",
