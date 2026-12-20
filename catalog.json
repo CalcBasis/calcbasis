@@ -137,6 +137,11 @@
       "name_zh": "冷弯型钢",
       "description": "Thin-walled sections formed cold from sheet and strip: the effect of rounded corners and cold working on section properties and strength, geometric limits, and member design to EN 1993-1-3."
     },
+    "steel-stainless": {
+      "name": "Stainless steel members",
+      "name_zh": "不锈钢结构",
+      "description": "Where stainless steel design differs from carbon steel: the non-linear stress-strain curve and its secant modulus for deflections, section classification and effective widths, and member buckling curves to EN 1993-1-4."
+    },
     "vessel-basics": {
       "name": "Vessel design data, geometry and testing",
       "name_zh": "容器设计基础、几何与试验",
@@ -189,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 818,
+    "available": 821,
     "hosted": 82,
     "planned": 0
   },
@@ -27051,7 +27056,7 @@
       "group": "steel-columns",
       "slug": "g-2204-en-torsional-critical-force",
       "guidance": "Use this to find the elastic critical forces of an open-section compression member for torsional buckling (6.33) and, for sections with one axis of symmetry, torsional-flexural buckling (6.35) of EN 1993-1-3, with the slenderness λ̄_T of EN 1993-1-1 6.3.1.4.",
-      "updated": "2026-12-20T01:43:34+00:00",
+      "updated": "2026-12-20T01:56:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -39460,7 +39465,7 @@
           "description": "Reduction factor for lateral-torsional buckling.",
           "unit": "1",
           "symbol": "χ_LT",
-          "symbol_latex": "χ_{\\mathrm{LT}}"
+          "symbol_latex": "\\chi_{LT}"
         },
         {
           "name": "slenderness",
@@ -39773,7 +39778,7 @@
           "description": "Reduction factor before the modification.",
           "unit": "1",
           "symbol": "χ_LT",
-          "symbol_latex": "χ_{\\mathrm{LT}}"
+          "symbol_latex": "\\chi_{LT}"
         },
         {
           "name": "slenderness",
@@ -53760,7 +53765,7 @@
             "reason": "members not susceptible to lateral-torsional buckling, such as hollow sections",
             "unit": "1"
           },
-          "symbol_latex": "χ_{\\mathrm{LT}}"
+          "symbol_latex": "\\chi_{LT}"
         },
         {
           "name": "design_moment_z",
@@ -84521,7 +84526,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7010-en-cold-formed-buckling",
       "guidance": "Use this for the flexural, torsional or torsional-flexural buckling resistance of a cold-formed compression member, or the lateral-torsional buckling resistance of a cold-formed beam, with the buckling curve of EN 1993-1-3 table 6.3 and the reduction factor of EN 1993-1-1 6.3.",
-      "updated": "2026-12-20T01:43:34+00:00",
+      "updated": "2026-12-20T01:56:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -84685,7 +84690,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7011-en-cold-formed-interaction",
       "guidance": "Use this for the simplified check of a cold-formed member under axial compression and bending by EN 1993-1-3 expression (6.36), with the buckling resistances from G-7010.",
-      "updated": "2026-12-20T01:43:34+00:00",
+      "updated": "2026-12-20T01:56:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -84963,6 +84968,925 @@
         }
       ],
       "featured_case": "G-7301-V1"
+    },
+    {
+      "id": "mechanical/G-7402",
+      "name": "Classification and effective width of stainless steel elements (EN 1993-1-4 5.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Class of a compression part of a stainless steel section by EN 1993-1-4 table 5.2, internal parts, cold-formed or welded outstands, angles and tubes, with ε = √(235/f_y · E/210000), and for class 4 internal and outstand elements the reduction factor ρ of expressions (5.1) to (5.3).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "element",
+          "description": "internal, outstand, angle (equal or unequal leg, compression) or tube (CHS).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "internal",
+            "outstand",
+            "angle",
+            "tube"
+          ]
+        },
+        {
+          "name": "loading",
+          "description": "compression or bending; bending_and_compression (internal); tip_in_compression or tip_in_tension (outstand).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "bending",
+            "bending_and_compression",
+            "tip_in_compression",
+            "tip_in_tension"
+          ]
+        },
+        {
+          "name": "forming",
+          "description": "cold_formed or welded (outstands).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "cold_formed",
+            "welded"
+          ],
+          "default": {
+            "value": "cold_formed",
+            "reason": "most stainless sections are cold-formed"
+          }
+        },
+        {
+          "name": "width",
+          "description": "Width c (internal, outstand), leg h (angle) or diameter d (tube).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "0.2% proof strength f_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 170.0,
+            "soft_max": 650.0,
+            "unit": "MPa",
+            "reason": "Table 2.1 of EN 1993-1-4 runs from about 180 to 480 MPa."
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity E (2.1.3).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "EN 1993-1-4 2.1.3 value for austenitic and duplex grades",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "compression_fraction",
+          "description": "α, the part of c in compression (combined loading).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "buckling_factor",
+          "description": "k_σ from EN 1993-1-5 tables 4.1 and 4.2; defaults for pure compression or bending.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_σ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "k_\\sigma"
+        },
+        {
+          "name": "other_leg_width",
+          "description": "Other leg b of an angle.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "section_class",
+          "description": "Class 1 to 4.",
+          "unit": "1"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "ρ for a class 4 element.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "effective_width",
+          "description": "ρ·c.",
+          "unit": "mm",
+          "symbol": "c_eff",
+          "symbol_latex": "c_{\\mathrm{eff}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "epsilon",
+          "description": "ε = √(235/f_y · E/210000).",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "width_to_thickness",
+          "description": "c/t, h/t or d/t.",
+          "unit": "1"
+        },
+        {
+          "name": "class_1_limit",
+          "description": "Class 1 limit.",
+          "unit": "1"
+        },
+        {
+          "name": "class_2_limit",
+          "description": "Class 2 limit.",
+          "unit": "1"
+        },
+        {
+          "name": "class_3_limit",
+          "description": "Class 3 limit.",
+          "unit": "1"
+        },
+        {
+          "name": "plate_slenderness",
+          "description": "λ̄_p = (c/t)/(28.4ε√k_σ).",
+          "unit": "1",
+          "symbol": "λ̄_p",
+          "symbol_latex": "\\bar{\\lambda}_p"
+        },
+        {
+          "name": "buckling_factor",
+          "description": "k_σ used.",
+          "unit": "1",
+          "symbol": "k_σ",
+          "symbol_latex": "k_\\sigma"
+        },
+        {
+          "name": "mean_leg_ratio",
+          "description": "(b + h)/2t for angles.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ε = √(235/f_y · E/210000)",
+          "latex": "\\varepsilon = \\sqrt{\\dfrac{235}{f_y}\\cdot\\dfrac{E}{210000}}"
+        },
+        {
+          "text": "Internal: bending 56.0ε, 58.2ε, 74.8ε; compression 25.7ε, 26.7ε, 30.7ε",
+          "latex": "\\text{Internal: bending } 56.0\\varepsilon,\\ 58.2\\varepsilon,\\ 74.8\\varepsilon; \\text{ compression } 25.7\\varepsilon,\\ 26.7\\varepsilon,\\ 30.7\\varepsilon"
+        },
+        {
+          "text": "Internal combined, α > 0.5: 308ε/(13α − 1), 320ε/(13α − 1)",
+          "latex": "\\text{Internal combined, } \\alpha > 0.5: \\dfrac{308\\varepsilon}{13\\alpha - 1},\\ \\dfrac{320\\varepsilon}{13\\alpha - 1}"
+        },
+        {
+          "text": "Internal combined, α ≤ 0.5: 28ε/α, 29.1ε/α; class 3: 15.3ε√k_σ",
+          "latex": "\\text{Internal combined, } \\alpha \\le 0.5: \\dfrac{28\\varepsilon}{\\alpha},\\ \\dfrac{29.1\\varepsilon}{\\alpha}; \\text{ class 3: } 15.3\\varepsilon\\sqrt{k_\\sigma}"
+        },
+        {
+          "text": "Outstand compression, cold-formed: 10ε, 10.4ε, 11.9ε",
+          "latex": "\\text{Outstand compression, cold-formed: } 10\\varepsilon,\\ 10.4\\varepsilon,\\ 11.9\\varepsilon"
+        },
+        {
+          "text": "Outstand compression, welded: 9ε, 9.4ε, 11ε",
+          "latex": "\\text{Outstand compression, welded: } 9\\varepsilon,\\ 9.4\\varepsilon,\\ 11\\varepsilon"
+        },
+        {
+          "text": "Outstand combined: tip in compression /α, tip in tension /(α√α)",
+          "latex": "\\text{Outstand combined: tip in compression } /\\alpha, \\text{ tip in tension } /(\\alpha\\sqrt{\\alpha})"
+        },
+        {
+          "text": "Outstand class 3 combined: 18.1ε√k_σ (cold-formed), 16.7ε√k_σ (welded)",
+          "latex": "\\text{Outstand class 3 combined: } 18.1\\varepsilon\\sqrt{k_\\sigma} \\text{ (cold-formed), } 16.7\\varepsilon\\sqrt{k_\\sigma} \\text{ (welded)}"
+        },
+        {
+          "text": "Angles class 3: h/t ≤ 11.9ε and (b + h)/2t ≤ 9.1ε",
+          "latex": "\\text{Angles class 3: } h/t \\le 11.9\\varepsilon \\text{ and } (b + h)/2t \\le 9.1\\varepsilon"
+        },
+        {
+          "text": "Tubes: bending 50ε², 70ε², 280ε²; compression 50ε², 70ε², 90ε²",
+          "latex": "\\text{Tubes: bending } 50\\varepsilon^2,\\ 70\\varepsilon^2,\\ 280\\varepsilon^2; \\text{ compression } 50\\varepsilon^2,\\ 70\\varepsilon^2,\\ 90\\varepsilon^2"
+        },
+        {
+          "text": "λ̄_p = (b̄/t)/(28.4ε√k_σ)",
+          "latex": "\\bar{\\lambda}_p = \\dfrac{\\bar{b}/t}{28.4\\,\\varepsilon\\sqrt{k_\\sigma}}"
+        },
+        {
+          "text": "ρ = 0.772/λ̄_p − 0.125/λ̄_p² ≤ 1 (internal)   (5.1)",
+          "latex": "\\rho = \\dfrac{0.772}{\\bar{\\lambda}_p} - \\dfrac{0.125}{\\bar{\\lambda}_p^2} \\le 1 \\text{ (internal)} \\quad (5.1)"
+        },
+        {
+          "text": "ρ = 1/λ̄_p − 0.231/λ̄_p² ≤ 1 (cold-formed outstand)   (5.2)",
+          "latex": "\\rho = \\dfrac{1}{\\bar{\\lambda}_p} - \\dfrac{0.231}{\\bar{\\lambda}_p^2} \\le 1 \\text{ (cold-formed outstand)} \\quad (5.2)"
+        },
+        {
+          "text": "ρ = 1/λ̄_p − 0.242/λ̄_p² ≤ 1 (welded outstand)   (5.3)",
+          "latex": "\\rho = \\dfrac{1}{\\bar{\\lambda}_p} - \\dfrac{0.242}{\\bar{\\lambda}_p^2} \\le 1 \\text{ (welded outstand)} \\quad (5.3)"
+        }
+      ],
+      "assumptions": [
+        "c is the flat width b̄ of 5.2.3 (h − 2t or b − 2t may be used for RHS).",
+        "Default k_σ: 4.0 internal compression, 23.9 internal bending, 0.43 outstand compression."
+      ],
+      "limitations": [
+        "The distribution of b_eff over the element (EN 1993-1-5 tables 4.1 and 4.2) is left to the user.",
+        "Class 4 tubes are referred to EN 1993-1-6."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-4, Eurocode 3: Design of steel structures — Part 1-4: Supplementary rules for stainless steels",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.2.1 to 5.2.3, table 5.2 and expressions (5.1) to (5.3) (2006 edition)",
+          "note": "ε = √(235/f_y · E/210000). Internal parts, class 1/2/3: bending c/t ≤ 56.0ε/58.2ε/74.8ε, compression 25.7ε/26.7ε/30.7ε; bending and compression 308ε/(13α − 1) and 320ε/(13α − 1) for α > 0.5, 28ε/α and 29.1ε/α for α ≤ 0.5, class 3 15.3ε√k_σ. Outstand flanges, cold-formed/welded: compression 10ε/9ε, 10.4ε/9.4ε, 11.9ε/11ε; tip in compression divide by α, tip in tension by α√α; class 3 18.1ε√k_σ/16.7ε√k_σ. Angles class 3: h/t ≤ 11.9ε and (b + h)/2t ≤ 9.1ε. Tubes: bending d/t ≤ 50ε², 70ε², 280ε²; compression 50ε², 70ε², 90ε². Overall b/t and h/t ≤ 400 (75 where visible distortion matters). Class 4 reduction: ρ = 0.772/λ̄_p − 0.125/λ̄_p² internal (5.1), 1/λ̄_p − 0.231/λ̄_p² cold-formed outstand (5.2), 1/λ̄_p − 0.242/λ̄_p² welded outstand (5.3), ρ ≤ 1, λ̄_p = (b̄/t)/(28.4ε√k_σ). Method cited; text not reproduced. Checked against a public copy of EN 1993-1-4:2006 (PDF pages 14 to 19) on 2026-12-20."
+        },
+        {
+          "title": "EN 1993-1-5, Eurocode 3: Design of steel structures — Part 1-5: Plated structural elements",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Tables 4.1 and 4.2 (2006 edition)",
+          "note": "Default k_σ for the pure cases: 4.0 for an internal element in uniform compression (ψ = 1), 23.9 in pure bending (ψ = −1), 0.43 for an outstand in uniform compression. Same reading as G-5004 and G-5005."
+        }
+      ],
+      "related": [
+        "mechanical/G-1401",
+        "mechanical/G-7403",
+        "mechanical/G-7404"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 9,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7402.yaml"
+      },
+      "name_zh": "不锈钢截面分类与有效宽度（EN 1993-1-4 第 5.2 条）",
+      "keywords": [
+        "EN 1993-1-4",
+        "stainless steel",
+        "cross-section classification",
+        "width-to-thickness ratio",
+        "class 4",
+        "effective width",
+        "reduction factor rho",
+        "local buckling",
+        "table 5.2",
+        "欧标",
+        "不锈钢",
+        "截面分类",
+        "宽厚比",
+        "有效宽度"
+      ],
+      "group": "steel-stainless",
+      "slug": "g-7402-en-stainless-classification",
+      "guidance": "Use this to classify a stainless steel plate element (internal, outstand, angle or tube) by the width-to-thickness limits of EN 1993-1-4 table 5.2 and, for class 4 elements, to find the effective width reduction factor rho of 5.2.3.",
+      "updated": "2026-12-20T02:10:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 381,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/381"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7402-V1"
+    },
+    {
+      "id": "mechanical/G-7403",
+      "name": "Buckling resistance of stainless steel members (EN 1993-1-4 5.4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flexural, torsional and torsional-flexural buckling resistance of a stainless steel compression member, or lateral-torsional buckling resistance of a stainless beam, with the buckling curves of EN 1993-1-4: α and λ̄0 from table 5.3 (plateau 0.4 for cold-formed and hollow sections) and α_LT = 0.34 or 0.76 with plateau 0.4. Recommended γM1 = 1.1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mode",
+          "description": "compression (flexural, torsional, torsional-flexural) or lateral_torsional.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "lateral_torsional"
+          ]
+        },
+        {
+          "name": "column_type",
+          "description": "Member type of table 5.3; torsional for torsional and torsional-flexural buckling of any member.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "cold_formed_open",
+            "hollow",
+            "welded_open_major",
+            "welded_open_minor",
+            "torsional"
+          ]
+        },
+        {
+          "name": "beam_type",
+          "description": "cold_formed_or_hollow (α_LT = 0.34) or welded_open_or_other (0.76).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "cold_formed_or_hollow",
+            "welded_open_or_other"
+          ]
+        },
+        {
+          "name": "yield_strength",
+          "description": "0.2% proof strength f_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 170.0,
+            "soft_max": 650.0,
+            "unit": "MPa",
+            "reason": "Table 2.1 of EN 1993-1-4 runs from about 180 to 480 MPa."
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "area",
+          "description": "A, or A_eff for class 4 sections (compression).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "critical_force",
+          "description": "Elastic critical force N_cr of the mode, gross section (compression).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_cr",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{cr}"
+        },
+        {
+          "name": "section_modulus",
+          "description": "W_y = W_pl, W_el or W_eff by the class (lateral-torsional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_y",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_y"
+        },
+        {
+          "name": "critical_moment",
+          "description": "Elastic critical moment M_cr (lateral-torsional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_cr",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{cr}"
+        },
+        {
+          "name": "gamma_m1",
+          "description": "Partial factor γM1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "soft_max": 1.3,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "value recommended in EN 1993-1-4 table 5.1",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "compression_resistance",
+          "description": "N_b,Rd = χ·A·f_y/γM1.",
+          "unit": "kN",
+          "symbol": "N_b,Rd",
+          "symbol_latex": "N_{b,Rd}"
+        },
+        {
+          "name": "moment_resistance",
+          "description": "M_b,Rd = χ_LT·W_y·f_y/γM1.",
+          "unit": "kN*m",
+          "symbol": "M_b,Rd",
+          "symbol_latex": "M_{b,Rd}"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "χ or χ_LT.",
+          "unit": "1",
+          "symbol": "χ",
+          "symbol_latex": "χ"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slenderness",
+          "description": "λ̄ or λ̄_LT.",
+          "unit": "1",
+          "symbol": "λ̄",
+          "symbol_latex": "\\bar{\\lambda}"
+        },
+        {
+          "name": "phi",
+          "description": "φ or φ_LT.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "imperfection_factor",
+          "description": "α or α_LT.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "plateau_slenderness",
+          "description": "λ̄0 (0.4 for lateral-torsional buckling).",
+          "unit": "1",
+          "symbol": "λ̄_0",
+          "symbol_latex": "\\mathrm{λ̄}_{0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ̄ = √(A·f_y/N_cr) (A_eff for class 4)   (5.8, 5.9)",
+          "latex": "\\bar{\\lambda} = \\sqrt{A f_y / N_{cr}} \\ (A_{eff} \\text{ for class 4}) \\quad (5.8,\\ 5.9)"
+        },
+        {
+          "text": "φ = 0.5(1 + α(λ̄ − λ̄0) + λ̄²); χ = 1/(φ + √(φ² − λ̄²)) ≤ 1   (5.6, 5.7)",
+          "latex": "\\varphi = 0.5\\left[1 + \\alpha(\\bar{\\lambda} - \\bar{\\lambda}_0) + \\bar{\\lambda}^2\\right]; \\quad \\chi = \\dfrac{1}{\\varphi + \\sqrt{\\varphi^2 - \\bar{\\lambda}^2}} \\le 1 \\quad (5.6,\\ 5.7)"
+        },
+        {
+          "text": "Table 5.3: cold-formed open, hollow α = 0.49, λ̄0 = 0.40",
+          "latex": "\\text{Table 5.3: cold-formed open, hollow } \\alpha = 0.49,\\ \\bar{\\lambda}_0 = 0.40"
+        },
+        {
+          "text": "Table 5.3: welded open 0.49/0.20 (major axis), 0.76/0.20 (minor axis)",
+          "latex": "\\text{Table 5.3: welded open } 0.49/0.20 \\text{ (major axis), } 0.76/0.20 \\text{ (minor axis)}"
+        },
+        {
+          "text": "Table 5.3: torsional and torsional-flexural 0.34/0.20",
+          "latex": "\\text{Table 5.3: torsional and torsional-flexural } 0.34/0.20"
+        },
+        {
+          "text": "φ_LT = 0.5(1 + α_LT(λ̄_LT − 0.4) + λ̄_LT²)   (5.11)",
+          "latex": "\\varphi_{LT} = 0.5\\left[1 + \\alpha_{LT}(\\bar{\\lambda}_{LT} - 0.4) + \\bar{\\lambda}_{LT}^2\\right] \\quad (5.11)"
+        },
+        {
+          "text": "λ̄_LT = √(W_y·f_y/M_cr)   (5.12)",
+          "latex": "\\bar{\\lambda}_{LT} = \\sqrt{W_y f_y / M_{cr}} \\quad (5.12)"
+        },
+        {
+          "text": "χ_LT = 1/(φ_LT + √(φ_LT² − λ̄_LT²)) ≤ 1   (5.10)",
+          "latex": "\\chi_{LT} = \\dfrac{1}{\\varphi_{LT} + \\sqrt{\\varphi_{LT}^2 - \\bar{\\lambda}_{LT}^2}} \\le 1 \\quad (5.10)"
+        },
+        {
+          "text": "α_LT = 0.34 (cold-formed, hollow), 0.76 (welded open and others)",
+          "latex": "\\alpha_{LT} = 0.34 \\text{ (cold-formed, hollow)},\\ 0.76 \\text{ (welded open and others)}"
+        },
+        {
+          "text": "N_b,Rd = χ·A·f_y/γM1; M_b,Rd = χ_LT·W_y·f_y/γM1",
+          "latex": "N_{b,Rd} = \\chi A f_y/\\gamma_{M1}; \\quad M_{b,Rd} = \\chi_{LT} W_y f_y/\\gamma_{M1}"
+        }
+      ],
+      "assumptions": [
+        "N_cr and M_cr are computed by the user from the gross section."
+      ],
+      "limitations": [
+        "Not for hollow sections annealed after fabrication (5.4.2.1(2)).",
+        "EN 1993-1-1 6.3.2.3 (rolled and equivalent welded sections) does not apply to stainless steel."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-4, Eurocode 3: Design of steel structures — Part 1-4: Supplementary rules for stainless steels",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.4.2.1, 5.4.3.1 and tables 5.1 and 5.3, expressions (5.6) to (5.12) (2006 edition)",
+          "note": "χ = 1/(φ + √(φ² − λ̄²)) ≤ 1, φ = 0.5(1 + α(λ̄ − λ̄0) + λ̄²), λ̄ = √(A·f_y/N_cr) or √(A_eff·f_y/N_cr) for class 4. Table 5.3: cold-formed open sections α = 0.49, λ̄0 = 0.40; hollow sections 0.49, 0.40; welded open sections 0.49, 0.20 (major axis) and 0.76, 0.20 (minor axis); torsional and torsional-flexural buckling 0.34, 0.20. Buckling may be ignored for λ̄ ≤ λ̄0 or N_Ed/N_cr ≤ λ̄0². Lateral-torsional: χ_LT = 1/(φ_LT + √(φ_LT² − λ̄_LT²)) ≤ 1, φ_LT = 0.5(1 + α_LT(λ̄_LT − 0.4) + λ̄_LT²), λ̄_LT = √(W_y·f_y/M_cr), α_LT = 0.34 for cold-formed and hollow sections, 0.76 for welded open sections and others without test data; ignored for λ̄_LT ≤ 0.4 or M_Ed/M_cr ≤ 0.16. Recommended γM1 = 1.1. The curves do not apply to hollow sections annealed after fabrication. Method cited; text not reproduced. Checked against a public copy of EN 1993-1-4:2006 (PDF pages 14, 20 and 21) on 2026-12-20."
+        }
+      ],
+      "related": [
+        "mechanical/G-2204",
+        "mechanical/G-7402",
+        "mechanical/G-7404"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7403.yaml"
+      },
+      "name_zh": "欧标不锈钢构件屈曲曲线：受压与侧扭（EN 1993-1-4 第 5.4 条）",
+      "keywords": [
+        "EN 1993-1-4",
+        "stainless steel",
+        "buckling curve",
+        "flexural buckling",
+        "lateral-torsional buckling",
+        "torsional-flexural buckling",
+        "column",
+        "table 5.3",
+        "duplex",
+        "austenitic",
+        "欧标",
+        "不锈钢",
+        "屈曲曲线",
+        "稳定系数",
+        "侧扭屈曲"
+      ],
+      "group": "steel-stainless",
+      "slug": "g-7403-en-stainless-buckling",
+      "guidance": "Use this for the flexural, torsional or torsional-flexural buckling resistance of a stainless steel compression member, or the lateral-torsional buckling resistance of a stainless steel beam, with the imperfection factors and plateau slenderness of EN 1993-1-4 5.4.",
+      "updated": "2026-12-20T02:10:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 381,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/381"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7403-V1"
+    },
+    {
+      "id": "mechanical/G-7404",
+      "name": "Secant modulus of stainless steel for deflections (EN 1993-1-4 4.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Secant modulus E_s,ser of a stainless steel member at the serviceability stresses, by expressions (4.1) and (4.2) of EN 1993-1-4, with the exponent n of table 4.1 for the grade and rolling direction. Deflections worked out with E_s,ser instead of E allow for the non-linear stress-strain curve of stainless steel.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "grade",
+          "description": "Stainless steel grade (EN 10088 number) from table 4.1, or other.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1.4003",
+            "1.4016",
+            "1.4512",
+            "1.4301",
+            "1.4306",
+            "1.4307",
+            "1.4318",
+            "1.4541",
+            "1.4401",
+            "1.4404",
+            "1.4432",
+            "1.4435",
+            "1.4539",
+            "1.4571",
+            "1.4462",
+            "1.4362",
+            "other"
+          ]
+        },
+        {
+          "name": "direction",
+          "description": "Stress direction relative to the rolling direction.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "longitudinal",
+            "transverse"
+          ],
+          "default": {
+            "value": "longitudinal",
+            "reason": "EN 1993-1-4 4.2(5): longitudinal when the rolling direction is not known"
+          }
+        },
+        {
+          "name": "yield_strength",
+          "description": "0.2% proof strength f_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 170.0,
+            "soft_max": 650.0,
+            "unit": "MPa",
+            "reason": "Table 2.1 of EN 1993-1-4 runs from about 180 to 480 MPa."
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "tension_stress",
+          "description": "Serviceability stress σ_1,Ed,ser in the tension flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_1,Ed,ser",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{1,\\mathrm{Ed},\\mathrm{ser}}"
+        },
+        {
+          "name": "compression_stress",
+          "description": "Serviceability stress σ_2,Ed,ser in the compression flange (magnitude).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_2,Ed,ser",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{2,\\mathrm{Ed},\\mathrm{ser}}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity E: 200000 austenitic and duplex, 195000 for 1.4539, 1.4529, 1.4547, 220000 ferritic (2.1.3).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "EN 1993-1-4 2.1.3 value for austenitic and duplex grades",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "exponent",
+          "description": "Exponent n, only for grades not in table 4.1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "soft_max": 30.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "secant_modulus",
+          "description": "E_s,ser = (E_s,1 + E_s,2)/2.",
+          "unit": "MPa",
+          "symbol": "E_s,ser",
+          "symbol_latex": "E_{s,ser}"
+        },
+        {
+          "name": "stiffness_ratio",
+          "description": "E_s,ser/E; deflections computed with E are divided by this ratio.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "tension_secant_modulus",
+          "description": "E_s,1 at σ_1.",
+          "unit": "MPa",
+          "symbol": "E_s,1",
+          "symbol_latex": "E_{s,1}"
+        },
+        {
+          "name": "compression_secant_modulus",
+          "description": "E_s,2 at σ_2.",
+          "unit": "MPa",
+          "symbol": "E_s,2",
+          "symbol_latex": "E_{s,2}"
+        },
+        {
+          "name": "exponent",
+          "description": "n from table 4.1.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "E_s,i = E/(1 + 0.002·(E/σ_i,Ed,ser)·(σ_i,Ed,ser/f_y)^n)   (4.2)",
+          "latex": "E_{s,i} = \\dfrac{E}{1 + 0.002\\,\\dfrac{E}{\\sigma_{i,Ed,ser}}\\left(\\dfrac{\\sigma_{i,Ed,ser}}{f_y}\\right)^n} \\quad (4.2)"
+        },
+        {
+          "text": "E_s,ser = (E_s,1 + E_s,2)/2   (4.1)",
+          "latex": "E_{s,ser} = \\dfrac{E_{s,1} + E_{s,2}}{2} \\quad (4.1)"
+        },
+        {
+          "text": "n from table 4.1 for the grade and rolling direction",
+          "latex": "n \\text{ from table 4.1 for the grade and rolling direction}"
+        }
+      ],
+      "assumptions": [
+        "Stresses are the maximum serviceability stresses in the member (4.2(9))."
+      ],
+      "limitations": [
+        "Effective widths for class 4 sections (4.2(3)) and shear lag (4.2(4)) are left to the user.",
+        "Annex C stress-strain curves for annealed material are not reproduced."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-4, Eurocode 3: Design of steel structures — Part 1-4: Supplementary rules for stainless steels",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.2(5) to (9), expressions (4.1) and (4.2), table 4.1; 2.1.3 (2006 edition)",
+          "note": "E_s,ser = (E_s,1 + E_s,2)/2 (4.1), E_s,i = E/(1 + 0.002·(E/σ_i,Ed,ser)·(σ_i,Ed,ser/f_y)^n) (4.2), with σ_1 the stress in the tension flange and σ_2 in the compression flange. Table 4.1 gives n for the longitudinal and transverse directions: 1.4003 7/11, 1.4016 6/14, 1.4512 9/16, 1.4301, 1.4306, 1.4307, 1.4318, 1.4541 6/8, 1.4401, 1.4404, 1.4432, 1.4435, 1.4539, 1.4571 7/9, 1.4462, 1.4362 5/5. Use the longitudinal value when the rolling direction is not known (4.2(5)). The minimum E_s,ser along the member may be used throughout (4.2(9)). Method cited; text not reproduced. Checked against a public copy of EN 1993-1-4:2006 (PDF pages 9, 12 and 13) on 2026-12-20."
+        }
+      ],
+      "related": [
+        "mechanical/G-7402",
+        "mechanical/G-7403"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7404.yaml"
+      },
+      "name_zh": "欧标不锈钢挠度计算用的割线模量（EN 1993-1-4 第 4.2 条）",
+      "keywords": [
+        "EN 1993-1-4",
+        "stainless steel",
+        "secant modulus",
+        "deflection",
+        "serviceability",
+        "Ramberg-Osgood",
+        "nonlinear stress-strain",
+        "1.4301",
+        "1.4401",
+        "1.4462",
+        "duplex",
+        "欧标",
+        "不锈钢",
+        "割线模量",
+        "挠度",
+        "正常使用极限状态"
+      ],
+      "group": "steel-stainless",
+      "slug": "g-7404-en-stainless-secant-modulus",
+      "guidance": "Use this for the secant modulus of a stainless steel member at its serviceability stresses, for deflection calculations to EN 1993-1-4 4.2, with the exponent n of table 4.1.",
+      "updated": "2026-12-20T02:10:12+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 381,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/381"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7404-V1"
     },
     {
       "id": "mechanical/G-7501",
