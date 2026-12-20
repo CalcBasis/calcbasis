@@ -2,6 +2,7 @@
 
 from . import (  # noqa: F401
     g1006_aisc_lrfd_asd_conversion,
+    g1009_aisc_ponding_check,
     g1107_steel_constants,
     g1109_gb_steel_quality_grade,
     g1111_aisc_resistance_factors,
@@ -271,6 +272,8 @@ from . import (  # noqa: F401
     g7301_purlin_biaxial_bending,
     g7302_gb_purlin_wind_suction,
     g7306_gb_wall_girt,
+    g7310_en_sheeting_fastener_shear,
+    g7311_en_sheeting_fastener_tension,
     g7402_en_stainless_classification,
     g7403_en_stainless_buckling,
     g7404_en_stainless_secant_modulus,

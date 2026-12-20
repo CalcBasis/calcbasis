@@ -4159,3 +4159,24 @@ def test_batch93_gb_purlin_wall_girt_and_temperature_blocks():
     assert _run("G-8009", structure="metal_sheet_clad", direction="transverse", block_length="100 m")[
         "limit_length"
     ] == pytest.approx(150)
+
+
+def test_batch94_aisc_ponding_and_en_sheeting_fasteners():
+    roof = dict(
+        secondary_length="12 m", secondary_spacing="2.5 m", secondary_inertia="1.0e8 mm**4", primary_length="12 m"
+    )
+    soft = _run("G-1009", primary_inertia="8.0e8 mm**4", **roof)
+    stiff = _run("G-1009", primary_inertia="1.6e9 mm**4", **roof)
+    # a stiffer girder lowers C_p and both ponding ratios
+    assert stiff["primary_flexibility"] == pytest.approx(soft["primary_flexibility"] / 2)
+    assert stiff["secondary_ponding_ratio"] < soft["secondary_ponding_ratio"]
+    sheet = dict(diameter="5.5 mm", thickness="0.7 mm", ultimate_strength="360 MPa")
+    equal = _run("G-7310", fastener="self_tapping_screw", thickness_thicker="0.7 mm", **sheet)
+    thick = _run("G-7310", fastener="self_tapping_screw", thickness_thicker="3 mm", **sheet)
+    # below 1 mm the screw keeps alpha = 3.2 sqrt(t/d) however thick the support
+    assert thick["alpha"] == pytest.approx(equal["alpha"])
+    pull = dict(fastener="self_tapping_screw", washer_diameter="16 mm", support_thickness="2 mm")
+    pull.update(support_ultimate_strength="360 MPa", thread_pitch="1.8 mm", **sheet)
+    static = _run("G-7311", load_type="static", **pull)
+    wind = _run("G-7311", load_type="wind", **pull)
+    assert wind["pull_through_resistance"] == pytest.approx(static["pull_through_resistance"] / 2)
