@@ -551,6 +551,8 @@ def test_published_slugs_never_change():
         "mechanical/G-8208": "g-8208-en-crane-web-stresses",
         "mechanical/G-8209": "g-8209-en-bottom-flange-bending",
         "mechanical/G-8212": "g-8212-en-crane-fatigue-factors",
+        "mechanical/G-8206": "g-8206-en-crane-beam-ltb",
+        "mechanical/G-8305": "g-8305-en-bolted-joint-fatigue",
         "mechanical/G-8404": "g-8404-en-protected-steel-heating",
         "mechanical/G-8411": "g-8411-en-protection-thickness",
         "mechanical/G-8416": "g-8416-en-equivalent-fire-time",

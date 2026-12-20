@@ -3941,3 +3941,35 @@ def test_batch87_crane_runways():
     for kq, cycles in ((0.25, 5e5), (0.5, 1e6), (1.0, 2e6)):
         r = _run("G-8212", max_wheel_load="100 kN", dynamic_factor=1.1, spectrum_factor=kq, working_cycles=cycles)
         assert abs(r["lambda_normal"] / r["lambda_direct_normal"] - 1.0) < 0.01
+
+
+def test_batch88_crane_ltb_flange_resistance_bolted_fatigue():
+    # G-8206: with no lateral moment or warping, Annex A reduces to M_y/(χ_LT·M_y,Rk) + C_mz·M_z/M_z,Rk
+    r = _run(
+        "G-8206",
+        method="annex_a",
+        moment_y="500 kN*m",
+        moment_y_resistance="1000 kN*m",
+        moment_z_resistance="200 kN*m",
+        chi_lt=0.8,
+        critical_moment="2000 kN*m",
+    )
+    assert abs(r["utilization"] - 500 / 800) < 1e-12
+    # G-8209: F_f,Rd scales with t_f² at fixed geometry
+    g = dict(
+        wheel_load="20 kN",
+        flange_type="parallel",
+        flange_width="200 mm",
+        web_thickness="10 mm",
+        edge_distance="20 mm",
+        yield_strength="275 MPa",
+        root_radius="15 mm",
+    )
+    a = _run("G-8209", flange_thickness="10 mm", **g)
+    b = _run("G-8209", flange_thickness="20 mm", **g)
+    assert abs(b["flange_resistance"] / a["flange_resistance"] - 4.0) < 1e-9
+    # G-8305: doubling the stress range above the fatigue limit cuts the endurance by 2³
+    base = dict(detail="one_sided_preloaded_bolts", min_force="0 kN", gross_area="1000 mm**2", cycles=1e5)
+    a = _run("G-8305", max_force="100 kN", **base)
+    b = _run("G-8305", max_force="200 kN", **base)
+    assert abs(a["endurance"] / b["endurance"] - 8.0) < 1e-9

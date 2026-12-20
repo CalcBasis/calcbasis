@@ -1917,9 +1917,24 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-8209": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 387},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-20",
+            "kind": "change",
+            "summary": "Bottom flange resistance F_f,Rd to the wheel load (6.7, expressions (6.2) to (6.4), Table 6.2) added as optional outputs.",
+            "reason": "The flange resistance of EN 1993-6 6.7 belongs with the local flange stresses of 5.8 for monorail and underslung crane beams.",
+            "effect_on_results": "Existing results are unchanged. New optional inputs give lever_arm, resisting_length, flange_resistance and utilization.",
+            "pr": 388,
+        },
     ],
     "mechanical/G-8212": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 387},
+    ],
+    "mechanical/G-8206": [
+        {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 388},
+    ],
+    "mechanical/G-8305": [
+        {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 388},
     ],
     "mechanical/G-8404": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 374},

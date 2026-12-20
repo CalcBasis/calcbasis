@@ -1,0 +1,348 @@
+calculation: mechanical/G-8305
+cases:
+- id: G-8305-V1
+  title: Double cover preloaded joint, reversing load
+  kind: hand_calculation
+  source: 'Δσ = (300 + 0.6·100)/4000 = 90; γ_Mf 1.35: 121.5 > Δσ_D; N_R = 2e6(112/121.5)³; D = 2e6/N_R.'
+  inputs:
+    detail: double_cover_preloaded_bolts
+    max_force: 300 kN
+    min_force: -100 kN
+    gross_area: 4000 mm**2
+    cycles: 2000000.0
+  expect:
+    warnings:
+    - fatigue_life_exceeded
+    results:
+      detail_category:
+        value: 112.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      cut_off_limit:
+        value: 45.3279
+        unit: MPa
+        rel_tol: 1.0e-05
+      gamma_mf:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      below_fatigue_limit:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      stress_range:
+        value: 90.0
+        unit: MPa
+        rel_tol: 1.0e-12
+      fatigue_limit:
+        value: 82.52230556954466
+        unit: MPa
+        rel_tol: 1.0e-12
+      endurance:
+        value: 1566589.5667175208
+        unit: '1'
+        rel_tol: 1.0e-09
+      damage:
+        value: 1.2766585725389485
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8305-V2
+  title: Double cover fitted bolts below the fatigue limit
+  kind: hand_calculation
+  source: 'Δσ = 150/3200 = 46.875 < 0.737·90 = 66.3 (γ_Mf 1.00): no damage.'
+  inputs:
+    detail: double_cover_fitted_bolts
+    max_force: 200 kN
+    min_force: 50 kN
+    net_area: 3200 mm**2
+    cycles: 10000000.0
+    assessment: damage_tolerant_low
+  expect:
+    no_warnings: true
+    results:
+      detail_category:
+        value: 90.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_limit:
+        value: 66.3126
+        unit: MPa
+        rel_tol: 1.0e-05
+      cut_off_limit:
+        value: 36.4242
+        unit: MPa
+        rel_tol: 1.0e-05
+      gamma_mf:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 46.875
+        unit: MPa
+        rel_tol: 1.0e-12
+      damage:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      below_fatigue_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8305-V3
+  title: One sided preloaded joint
+  kind: hand_calculation
+  source: Δσ = 250/3000; ×1.15; N_R = 2e6(90/95.83)³.
+  inputs:
+    detail: one_sided_preloaded_bolts
+    max_force: 250 kN
+    min_force: 0 kN
+    gross_area: 3000 mm**2
+    cycles: 100000.0
+    assessment: safe_life_low
+  expect:
+    no_warnings: true
+    results:
+      detail_category:
+        value: 90.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 83.3333
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_limit:
+        value: 66.3126
+        unit: MPa
+        rel_tol: 1.0e-05
+      cut_off_limit:
+        value: 36.4242
+        unit: MPa
+        rel_tol: 1.0e-05
+      gamma_mf:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      below_fatigue_limit:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      endurance:
+        value: 1656562.1763787307
+        unit: '1'
+        rel_tol: 1.0e-09
+      damage:
+        value: 0.06036598047807748
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8305-V4
+  title: Non-preloaded bolts, no reversal
+  kind: hand_calculation
+  source: Δσ = 80/2500 = 32 < 0.737·50 = 36.8.
+  inputs:
+    detail: non_preloaded_bolts_normal_clearance
+    max_force: 100 kN
+    min_force: 20 kN
+    net_area: 2500 mm**2
+    cycles: 1000000.0
+    assessment: damage_tolerant_low
+  expect:
+    no_warnings: true
+    results:
+      stress_range:
+        value: 32.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_limit:
+        value: 36.8403
+        unit: MPa
+        rel_tol: 1.0e-05
+      gamma_mf:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      damage:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      detail_category:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-12
+      below_fatigue_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      cut_off_limit:
+        value: 20.23565822351617
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-8305-V5
+  title: Detailing distances
+  kind: hand_calculation
+  source: 'd = 20: e_1 25 < 30, p_1 45 < 50.'
+  inputs:
+    detail: double_cover_preloaded_bolts
+    max_force: 100 kN
+    min_force: 20 kN
+    gross_area: 4000 mm**2
+    cycles: 100000.0
+    bolt_diameter: 20 mm
+    end_distance: 25 mm
+    edge_distance: 35 mm
+    spacing: 45 mm
+    gauge: 60 mm
+  expect:
+    warnings:
+    - end_distance_too_small
+    - spacing_too_small
+    results:
+      detail_category:
+        value: 112.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_limit:
+        value: 82.5223
+        unit: MPa
+        rel_tol: 1.0e-05
+      cut_off_limit:
+        value: 45.3279
+        unit: MPa
+        rel_tol: 1.0e-05
+      gamma_mf:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      damage:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      below_fatigue_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-8305-V6
+  title: Range above 1.5f_y
+  kind: hand_calculation
+  source: (2000 + 0.6·2000)/4000 = 800 > 532.5.
+  inputs:
+    detail: double_cover_preloaded_bolts
+    max_force: 2000 kN
+    min_force: -2000 kN
+    gross_area: 4000 mm**2
+    cycles: 10000.0
+    yield_strength: 355 MPa
+  expect:
+    warnings:
+    - fatigue_life_exceeded
+    - range_above_limit
+    results:
+      detail_category:
+        value: 112.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_limit:
+        value: 82.5223
+        unit: MPa
+        rel_tol: 1.0e-05
+      cut_off_limit:
+        value: 45.3279
+        unit: MPa
+        rel_tol: 1.0e-05
+      gamma_mf:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      endurance:
+        value: 2230.55
+        unit: '1'
+        rel_tol: 1.0e-05
+      damage:
+        value: 4.48319
+        unit: '1'
+        rel_tol: 1.0e-05
+      below_fatigue_limit:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      stress_range:
+        value: 800.0
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-8305-B1
+  title: 'Boundary: fully compressive cycle'
+  kind: boundary
+  source: 'Only 60% counts: 0.6·200/4000 = 30.'
+  inputs:
+    detail: double_cover_preloaded_bolts
+    max_force: -50 kN
+    min_force: -250 kN
+    gross_area: 4000 mm**2
+    cycles: 1000000.0
+  expect:
+    no_warnings: true
+    results:
+      detail_category:
+        value: 112.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_limit:
+        value: 82.5223
+        unit: MPa
+        rel_tol: 1.0e-05
+      cut_off_limit:
+        value: 45.3279
+        unit: MPa
+        rel_tol: 1.0e-05
+      gamma_mf:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      below_fatigue_limit:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 30.0
+        unit: MPa
+        rel_tol: 1.0e-12
+      damage:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8305-R1
+  title: 'Reject: minimum above maximum'
+  kind: reject
+  source: F_min ≥ F_max.
+  inputs:
+    detail: double_cover_preloaded_bolts
+    max_force: 100 kN
+    min_force: 150 kN
+    gross_area: 4000 mm**2
+    cycles: 100000.0
+  expect_error: invalid_value
+- id: G-8305-R2
+  title: 'Reject: detail 13 with load reversal'
+  kind: reject
+  source: No load reversals allowed.
+  inputs:
+    detail: non_preloaded_bolts_normal_clearance
+    max_force: 100 kN
+    min_force: -20 kN
+    net_area: 2500 mm**2
+    cycles: 100000.0
+  expect_error: out_of_scope
+- id: G-8305-R3
+  title: 'Reject: net area missing'
+  kind: reject
+  source: Detail 9 uses the net section.
+  inputs:
+    detail: double_cover_fitted_bolts
+    max_force: 100 kN
+    min_force: 20 kN
+    gross_area: 4000 mm**2
+    cycles: 100000.0
+  expect_error: missing_input

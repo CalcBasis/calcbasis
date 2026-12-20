@@ -524,3 +524,726 @@ cases:
     flange_thickness: 14 mm
     edge_distance: 47.5 mm
   expect_error: invalid_value
+- id: G-8209-V4
+  title: Resistance, rolled section, wheel remote from ends
+  kind: hand_calculation
+  source: m = 95 − 0.8·18 − 20 = 60.6; ℓ_eff = 4√2·80.6; F_f,Rd = ℓ_eff·14²·355/(4m).
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 20 mm
+    yield_strength: 355 MPa
+    root_radius: 18 mm
+  expect:
+    no_warnings: true
+    results:
+      mu:
+        value: 0.210526
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx0:
+        value: 0.207101
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx1:
+        value: 1.94563
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx2:
+        value: 1.2202
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy0:
+        value: -1.66374
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy1:
+        value: 0.963446
+        unit: '1'
+        rel_tol: 1.0e-05
+      sigma_x0:
+        value: 31.6991
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x1:
+        value: 297.801
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x2:
+        value: 186.765
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y0:
+        value: -254.654
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y1:
+        value: 147.466
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y_end:
+        value: 749.223
+        unit: MPa
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 60.599999999999994
+        unit: mm
+        rel_tol: 1.0e-12
+      resisting_length:
+        value: 455.94245250908585
+        unit: mm
+        rel_tol: 1.0e-12
+      flange_resistance:
+        value: 130.87655051807835
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.22922364534551218
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8209-V5
+  title: Resistance, welded section
+  kind: hand_calculation
+  source: m = 95 − 0.8√2·6 − 20.
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 20 mm
+    yield_strength: 355 MPa
+    root_radius: 18 mm
+    section_type: welded
+    weld_throat: 6 mm
+  expect:
+    no_warnings: true
+    results:
+      mu:
+        value: 0.210526
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx0:
+        value: 0.207101
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx1:
+        value: 1.94563
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx2:
+        value: 1.2202
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy0:
+        value: -1.66374
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy1:
+        value: 0.963446
+        unit: '1'
+        rel_tol: 1.0e-05
+      sigma_x0:
+        value: 31.6991
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x1:
+        value: 297.801
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x2:
+        value: 186.765
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y0:
+        value: -254.654
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y1:
+        value: 147.466
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y_end:
+        value: 749.223
+        unit: MPa
+        rel_tol: 1.0e-05
+      resisting_length:
+        value: 499.001
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.235752
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 68.21177490060914
+        unit: mm
+        rel_tol: 1.0e-12
+      flange_resistance:
+        value: 127.25259064567871
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8209-V6
+  title: Resistance with close wheels
+  kind: hand_calculation
+  source: 'x_w = 300 < 4√2·80.6: ℓ_eff = 2√2·80.6 + 150.'
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 20 mm
+    yield_strength: 355 MPa
+    root_radius: 18 mm
+    wheel_spacing: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      mu:
+        value: 0.210526
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx0:
+        value: 0.207101
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx1:
+        value: 1.94563
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx2:
+        value: 1.2202
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy0:
+        value: -1.66374
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy1:
+        value: 0.963446
+        unit: '1'
+        rel_tol: 1.0e-05
+      sigma_x0:
+        value: 31.6991
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x1:
+        value: 297.801
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x2:
+        value: 186.765
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y0:
+        value: -254.654
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y1:
+        value: 147.466
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y_end:
+        value: 749.223
+        unit: MPa
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 60.6
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_resistance:
+        value: 108.495
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.27651
+        unit: '1'
+        rel_tol: 1.0e-05
+      resisting_length:
+        value: 377.9712262545429
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8209-V7
+  title: Wheel next to a simple joint
+  kind: hand_calculation
+  source: ℓ_eff = 2(m + n) = 161.2.
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 20 mm
+    yield_strength: 355 MPa
+    root_radius: 18 mm
+    wheel_position: simple_joint
+  expect:
+    no_warnings: true
+    results:
+      mu:
+        value: 0.210526
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx0:
+        value: 0.207101
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx1:
+        value: 1.94563
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx2:
+        value: 1.2202
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy0:
+        value: -1.66374
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy1:
+        value: 0.963446
+        unit: '1'
+        rel_tol: 1.0e-05
+      sigma_x0:
+        value: 31.6991
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x1:
+        value: 297.801
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x2:
+        value: 186.765
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y0:
+        value: -254.654
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y1:
+        value: 147.466
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y_end:
+        value: 749.223
+        unit: MPa
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 60.6
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_resistance:
+        value: 46.2718
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.648342
+        unit: '1'
+        rel_tol: 1.0e-05
+      resisting_length:
+        value: 161.2
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8209-V8
+  title: Wheel next to an end stop
+  kind: hand_calculation
+  source: 2(m+n)[x_e/m + √(1 + (x_e/m)²)] capped at √2(m+n) + x_e.
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 20 mm
+    yield_strength: 355 MPa
+    root_radius: 18 mm
+    wheel_position: end_stop
+    end_distance: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      mu:
+        value: 0.210526
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx0:
+        value: 0.207101
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx1:
+        value: 1.94563
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx2:
+        value: 1.2202
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy0:
+        value: -1.66374
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy1:
+        value: 0.963446
+        unit: '1'
+        rel_tol: 1.0e-05
+      sigma_x0:
+        value: 31.6991
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x1:
+        value: 297.801
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x2:
+        value: 186.765
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y0:
+        value: -254.654
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y1:
+        value: 147.466
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y_end:
+        value: 749.223
+        unit: MPa
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 60.6
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_resistance:
+        value: 61.4238
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.48841
+        unit: '1'
+        rel_tol: 1.0e-05
+      resisting_length:
+        value: 213.98561312727145
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8209-V9
+  title: Wheel next to a fully supported end
+  kind: hand_calculation
+  source: 2√2(m+n) + x_e + 2(m+n)²/x_e.
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 20 mm
+    yield_strength: 355 MPa
+    root_radius: 18 mm
+    wheel_position: end_supported
+    end_distance: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      mu:
+        value: 0.210526
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx0:
+        value: 0.207101
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx1:
+        value: 1.94563
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx2:
+        value: 1.2202
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy0:
+        value: -1.66374
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy1:
+        value: 0.963446
+        unit: '1'
+        rel_tol: 1.0e-05
+      sigma_x0:
+        value: 31.6991
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x1:
+        value: 297.801
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x2:
+        value: 186.765
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y0:
+        value: -254.654
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y1:
+        value: 147.466
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y_end:
+        value: 749.223
+        unit: MPa
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 60.6
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_resistance:
+        value: 131.438
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.228244
+        unit: '1'
+        rel_tol: 1.0e-05
+      resisting_length:
+        value: 457.89842625454287
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8209-V10
+  title: Global flange stress reduces the resistance
+  kind: hand_calculation
+  source: × [1 − (150/355)²].
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 20 mm
+    yield_strength: 355 MPa
+    root_radius: 18 mm
+    flange_stress: 150 MPa
+  expect:
+    no_warnings: true
+    results:
+      mu:
+        value: 0.210526
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx0:
+        value: 0.207101
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx1:
+        value: 1.94563
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx2:
+        value: 1.2202
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy0:
+        value: -1.66374
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy1:
+        value: 0.963446
+        unit: '1'
+        rel_tol: 1.0e-05
+      sigma_x0:
+        value: 31.6991
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x1:
+        value: 297.801
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x2:
+        value: 186.765
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y0:
+        value: -254.654
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y1:
+        value: 147.466
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y_end:
+        value: 749.223
+        unit: MPa
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 60.6
+        unit: mm
+        rel_tol: 1.0e-05
+      resisting_length:
+        value: 455.942
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.279043
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_resistance:
+        value: 107.51037407168468
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8209-V11
+  title: Overloaded flange
+  kind: hand_calculation
+  source: F = 200 kN > F_f,Rd.
+  inputs:
+    wheel_load: 200 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 20 mm
+    yield_strength: 355 MPa
+    root_radius: 18 mm
+  expect:
+    warnings:
+    - flange_overloaded
+    results:
+      mu:
+        value: 0.210526
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx0:
+        value: 0.207101
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx1:
+        value: 1.94563
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx2:
+        value: 1.2202
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy0:
+        value: -1.66374
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy1:
+        value: 0.963446
+        unit: '1'
+        rel_tol: 1.0e-05
+      sigma_x0:
+        value: 211.327
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x1:
+        value: 1985.34
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x2:
+        value: 1245.1
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y0:
+        value: -1697.69
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y1:
+        value: 983.108
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y_end:
+        value: 4994.82
+        unit: MPa
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 60.6
+        unit: mm
+        rel_tol: 1.0e-05
+      resisting_length:
+        value: 455.942
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_resistance:
+        value: 130.877
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.528157635636748
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8209-R3
+  title: 'Reject: wheel inside the root radius'
+  kind: reject
+  source: 'n = 85: m = 95 − 14.4 − 85 < 0.'
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 85 mm
+    yield_strength: 355 MPa
+    root_radius: 18 mm
+  expect_error: invalid_value
+- id: G-8209-R4
+  title: 'Reject: rolled section without r'
+  kind: reject
+  source: Root radius needed.
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 20 mm
+    yield_strength: 355 MPa
+  expect_error: missing_input
+- id: G-8209-R5
+  title: 'Reject: end stop without x_e'
+  kind: reject
+  source: x_e needed.
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 20 mm
+    yield_strength: 355 MPa
+    root_radius: 18 mm
+    wheel_position: end_stop
+  expect_error: missing_input
+- id: G-8209-R6
+  title: 'Reject: end distance beyond the end cases'
+  kind: reject
+  source: x_e = 300 > 2√2·80.6.
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 20 mm
+    yield_strength: 355 MPa
+    root_radius: 18 mm
+    wheel_position: end_supported
+    end_distance: 300 mm
+  expect_error: invalid_value
+- id: G-8209-R7
+  title: 'Reject: global stress at yield'
+  kind: reject
+  source: σ_f,Ed = f_y.
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 20 mm
+    yield_strength: 355 MPa
+    root_radius: 18 mm
+    flange_stress: 355 MPa
+  expect_error: invalid_value

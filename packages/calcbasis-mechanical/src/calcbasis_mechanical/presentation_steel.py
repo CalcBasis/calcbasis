@@ -97,6 +97,23 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "M_z,Ed": r"M_{z,Ed}",
+    "B_Ed": r"B_{Ed}",
+    "N_f": r"N_f",
+    "k_α": r"k_\alpha",
+    "k_zw": r"k_{zw}",
+    "k_w": r"k_w",
+    "Δσ_C": r"\Delta\sigma_C",
+    "Δσ_D": r"\Delta\sigma_D",
+    "Δσ_L": r"\Delta\sigma_L",
+    "γ_Mf": r"\gamma_{Mf}",
+    "N_R": r"N_R",
+    "F_max": r"F_{max}",
+    "F_min": r"F_{min}",
+    "A_net": r"A_{net}",
+    "F_f,Rd": r"F_{f,Rd}",
+    "σ_f,Ed": r"\sigma_{f,Ed}",
+    "x_e": r"x_e",
     "F_z,Ed": r"F_{z,Ed}",
     "σ_oz,Ed": r"\sigma_{oz,Ed}",
     "τ_oxz,Ed": r"\tau_{oxz,Ed}",
@@ -5759,7 +5776,7 @@ STEEL = {
         "slug": "g-8209-en-bottom-flange-bending",
         "featured_case": "G-8209-V1",
         "guidance": (
-            "Use this for the local longitudinal and transverse bending stresses in the bottom flange of an I-section monorail or underslung crane beam under trolley wheels, by EN 1993-6 5.8."
+            "Use this for the local bending stresses in the bottom flange of an I-section monorail or underslung crane beam under trolley wheels (EN 1993-6 5.8), and for the flange resistance to the wheel load (6.7)."
         ),
         "formulas_latex": [
             r"\mu = 2n/(b - t_w) \quad (5.7)",
@@ -5775,6 +5792,9 @@ STEEL = {
             r"\text{taper: } c_{y0} = -1.096 + 1.095\mu + 0.192e^{-6.000\mu}",
             r"\text{taper: } c_{y1} = 3.965 - 4.835\mu - 3.965e^{-2.675\mu}",
             r"\sigma_{oy,end,Ed} = (5.6 - 3.225\mu - 2.8\mu^3)\, F_{z,Ed}/t_f^2 \quad (5.8)",
+            r"F_{f,Rd} = \dfrac{\ell_{eff} t_f^2 f_y/\gamma_{M0}}{4m}\left[1 - \left(\dfrac{\sigma_{f,Ed}}{f_y/\gamma_{M0}}\right)^2\right] \quad (6.2)",
+            r"m = 0.5(b - t_w) - 0.8r - n \ \text{(rolled)}; \quad 0.5(b - t_w) - 0.8\sqrt{2}\,a - n \ \text{(welded)}",
+            r"\ell_{eff}: \ 2(m+n); \ 4\sqrt{2}(m+n) \text{ or } 2\sqrt{2}(m+n) + 0.5x_w; \ \text{end cases with } x_e",
         ],
     },
     "mechanical/G-8212": {
@@ -5790,6 +5810,35 @@ STEEL = {
             r"\lambda_1 \lambda_2 = (k_Q)^{1/m} (C/N)^{1/m}, \quad N = 2\times10^6, \ m = 3 \text{ or } 5",
             r"\lambda_{dup}: \text{ two classes lower (2 cranes), three lower (3 or more)}",
             r"D = \left[\dfrac{\gamma_{Ff}\Delta\sigma_{E2}}{\Delta\sigma_c/\gamma_{Mf}}\right]^3 + \left[\dfrac{\gamma_{Ff}\Delta\tau_{E2}}{\Delta\tau_c/\gamma_{Mf}}\right]^5 \le 1 \quad (9.4)",
+        ],
+    },
+    "mechanical/G-8206": {
+        "group": "steel-beams",
+        "slug": "g-8206-en-crane-beam-ltb",
+        "featured_case": "G-8206-V1",
+        "guidance": (
+            "Use this to check a simply supported crane runway beam for lateral-torsional buckling by EN 1993-6, either as the compression flange plus one fifth of the web acting as a strut (6.3.2.3) or by the Annex A interaction with warping torsion."
+        ),
+        "formulas_latex": [
+            r"\text{strut: } A = b t_f + h_w t_w/5; \quad I_z = t_f b^3/12 + (h_w/5) t_w^3/12",
+            r"N_f = M_{y,Ed}/h_f; \ \bar{\lambda} = \dfrac{L_{cr}/i_z}{\pi\sqrt{E/f_y}}; \ N_{b,Rd} = \chi A f_y/\gamma_{M1} \ \text{(curve c)}",
+            r"\dfrac{M_{y,Ed}}{\chi_{LT} M_{y,Rk}/\gamma_{M1}} + \dfrac{C_{mz} M_{z,Ed}}{M_{z,Rk}/\gamma_{M1}} + \dfrac{k_w k_{zw} k_\alpha B_{Ed}}{B_{Rk}/\gamma_{M1}} \le 1",
+            r"k_w = 0.7 - \dfrac{0.2 B_{Ed}}{B_{Rk}/\gamma_{M1}}; \quad k_{zw} = 1 - \dfrac{M_{z,Ed}}{M_{z,Rk}/\gamma_{M1}}",
+            r"k_\alpha = \dfrac{1}{1 - M_{y,Ed}/M_{y,cr}} \quad (\mathrm{A.1})",
+        ],
+    },
+    "mechanical/G-8305": {
+        "group": "steel-joints",
+        "slug": "g-8305-en-bolted-joint-fatigue",
+        "featured_case": "G-8305-V1",
+        "guidance": (
+            "Use this for the fatigue check of the plate or member at a bolted joint by EN 1993-1-9, with the Table 8.1 detail categories for preloaded, fitted, injection and normal bolts."
+        ),
+        "formulas_latex": [
+            r"\Delta\sigma = (\Delta F_{tension} + 0.6\,\Delta F_{compression})/A \quad \text{(7.2.1; gross or net)}",
+            r"\Delta\sigma_D = (2/5)^{1/3}\Delta\sigma_C = 0.737\Delta\sigma_C; \quad \Delta\sigma_L = (5/100)^{1/5}\Delta\sigma_D = 0.549\Delta\sigma_D",
+            r"N_R = 2\times10^6 \left[\dfrac{\Delta\sigma_C}{\gamma_{Ff}\gamma_{Mf}\Delta\sigma}\right]^3 \ \text{for } \gamma_{Ff}\gamma_{Mf}\Delta\sigma > \Delta\sigma_D",
+            r"D = n/N_R; \quad \Delta\sigma \le 1.5 f_y \quad (8.1)",
         ],
     },
 }
