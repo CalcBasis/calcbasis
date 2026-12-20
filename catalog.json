@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 849,
+    "available": 852,
     "hosted": 82,
     "planned": 0
   },
@@ -6179,7 +6179,7 @@
           "description": "Factor k_1 for the distances across the force.",
           "unit": "1",
           "symbol": "k_1",
-          "symbol_latex": "k_{1}"
+          "symbol_latex": "k_1"
         },
         {
           "name": "hole_factor",
@@ -26513,7 +26513,7 @@
       "group": "steel-columns",
       "slug": "g-2106-aisc-double-angle-compression",
       "guidance": "Use this for the available compressive strength of two angles back-to-back by AISC 360-16 E3, E4 and E6, from the leg sizes, thickness, gap and connector spacing.",
-      "updated": "2026-12-20T06:03:09+00:00",
+      "updated": "2026-12-20T06:20:53+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -28730,7 +28730,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "l_{0}"
+          "symbol_latex": "l_0"
         },
         {
           "name": "radius_of_gyration",
@@ -30579,7 +30579,7 @@
           "description": "Effective length.",
           "unit": "mm",
           "symbol": "l_0",
-          "symbol_latex": "l_{0}"
+          "symbol_latex": "l_0"
         },
         {
           "name": "slenderness",
@@ -30781,7 +30781,7 @@
           "description": "Out-of-plane effective length.",
           "unit": "mm",
           "symbol": "l_0",
-          "symbol_latex": "l_{0}"
+          "symbol_latex": "l_0"
         },
         {
           "name": "slenderness",
@@ -51253,7 +51253,7 @@
           "description": "Largest bending stress, at the corner where both stresses have the same sign.",
           "unit": "MPa",
           "symbol": "σ_max",
-          "symbol_latex": "\\sigma_{\\max}"
+          "symbol_latex": "\\sigma_{max}"
         },
         {
           "name": "neutral_axis_angle",
@@ -56958,7 +56958,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "\\varphi_{\\mathrm{bx}}"
+          "symbol_latex": "\\varphi_{bx}"
         },
         {
           "name": "beam_stability_factor_y",
@@ -57622,7 +57622,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "\\sigma_{\\max}"
+          "symbol_latex": "\\sigma_{max}"
         },
         {
           "name": "stress_min",
@@ -57631,7 +57631,7 @@
           "required": true,
           "symbol": "σ_min",
           "unit": "MPa",
-          "symbol_latex": "\\sigma_{\\min}"
+          "symbol_latex": "\\sigma_{min}"
         },
         {
           "name": "axial_force",
@@ -66009,14 +66009,14 @@
           "description": "Effective width next to the more compressed edge.",
           "unit": "mm",
           "symbol": "b_e1",
-          "symbol_latex": "b_{\\mathrm{e1}}"
+          "symbol_latex": "b_{e1}"
         },
         {
           "name": "effective_width_edge_2",
           "description": "Effective width at the other edge or, with ψ < 0, next to the neutral axis.",
           "unit": "mm",
           "symbol": "b_e2",
-          "symbol_latex": "b_{\\mathrm{e2}}"
+          "symbol_latex": "b_{e2}"
         },
         {
           "name": "ineffective_width",
@@ -82670,7 +82670,7 @@
           "required": true,
           "symbol": "σ_1",
           "unit": "MPa",
-          "symbol_latex": "\\sigma_{1}"
+          "symbol_latex": "\\sigma_1"
         },
         {
           "name": "principal_stress_2",
@@ -87691,7 +87691,7 @@
           "description": "1.33 − 0.33k.",
           "unit": "1",
           "symbol": "k_1",
-          "symbol_latex": "k_{1}"
+          "symbol_latex": "k_1"
         },
         {
           "name": "k2",
@@ -88614,6 +88614,1214 @@
       "featured_case": "G-7011-V1"
     },
     {
+      "id": "mechanical/G-7201",
+      "name": "Effective width of compressed plate elements of cold-formed members (GB 50018 5.6)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective width of a stiffened, partially stiffened (lipped) or unstiffened plate element of a cold-formed thin-walled member by GB 50018-2002 clause 5.6: the stress gradient ψ, the buckling factor k, the plate-group restraint factor k_1 from the adjacent element, the effective width-to-thickness ratio and its split b_e1, b_e2, with the lip size check of table 5.6.4.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "width",
+          "description": "Width b of the plate element (flat width).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "element_type",
+          "description": "stiffened: both edges connected; partially_stiffened_support / _lip: one edge connected, the other lipped, maximum stress at the supported / lipped edge; unstiffened_support / _free: one edge free, maximum stress at the supported / free edge.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "stiffened",
+            "partially_stiffened_support",
+            "partially_stiffened_lip",
+            "unstiffened_support",
+            "unstiffened_free"
+          ]
+        },
+        {
+          "name": "max_stress",
+          "description": "Larger compressive stress σ_max at an edge (positive).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_max",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{max}"
+        },
+        {
+          "name": "min_stress",
+          "description": "Stress σ_min at the other edge, compression positive, tension negative.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_min",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_{min}"
+        },
+        {
+          "name": "control_stress",
+          "description": "σ_1 of clause 5.6.7 or 5.6.8: φ·f for axial members; f, or the stress scaled by ψ, for members in bending.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_1"
+        },
+        {
+          "name": "adjacent_type",
+          "description": "none: take k_1 = 1; in_tension: the single adjacent element is in tension; otherwise the type of the adjacent element (for a stiffened element, the more compressed one).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "in_tension",
+            "stiffened",
+            "partially_stiffened_support",
+            "partially_stiffened_lip",
+            "unstiffened_support",
+            "unstiffened_free"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "Clause 5.6.1 allows k_1 = 1 when the restraint of adjacent elements is ignored."
+          }
+        },
+        {
+          "name": "adjacent_width",
+          "description": "Width c of the adjacent element.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "adjacent_stress_ratio",
+          "description": "Stress ratio ψ_c of the adjacent element, for its k_c.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_c",
+          "unit": "1",
+          "range": {
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Uniform compression in the adjacent element.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_c"
+        },
+        {
+          "name": "lip_height",
+          "description": "Lip height a, for a partially stiffened element. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_width",
+          "description": "Effective width b_e.",
+          "unit": "mm",
+          "symbol": "b_e",
+          "symbol_latex": "b_{e}"
+        },
+        {
+          "name": "effective_width_1",
+          "description": "Part b_e1 next to the more compressed edge (figure 5.6.5).",
+          "unit": "mm",
+          "symbol": "b_e1",
+          "symbol_latex": "b_{e1}"
+        },
+        {
+          "name": "effective_width_2",
+          "description": "Part b_e2.",
+          "unit": "mm",
+          "symbol": "b_e2",
+          "symbol_latex": "b_{e2}"
+        },
+        {
+          "name": "ineffective_width",
+          "description": "Width b_c − b_e deducted.",
+          "unit": "mm",
+          "symbol": "b_c − b_e",
+          "symbol_latex": "b_c - b_e"
+        },
+        {
+          "name": "effective_ratio",
+          "description": "b_e/t.",
+          "unit": "1",
+          "symbol": "b_e/t",
+          "symbol_latex": "b_e/t"
+        },
+        {
+          "name": "min_lip_ratio",
+          "description": "Minimum a/t from table 5.6.4.",
+          "unit": "1",
+          "symbol": "(a/t)_min",
+          "symbol_latex": "(a/t)_{min}"
+        },
+        {
+          "name": "lip_ratio",
+          "description": "a/t of the lip.",
+          "unit": "1",
+          "symbol": "a/t",
+          "symbol_latex": "a/t"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stress_ratio",
+          "description": "ψ = σ_min/σ_max.",
+          "unit": "1",
+          "symbol": "ψ",
+          "symbol_latex": "ψ"
+        },
+        {
+          "name": "alpha",
+          "description": "α = 1.15 − 0.15ψ.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "compressed_width",
+          "description": "Compressed width b_c.",
+          "unit": "mm",
+          "symbol": "b_c",
+          "symbol_latex": "b_{c}"
+        },
+        {
+          "name": "buckling_factor",
+          "description": "Buckling factor k.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "adjacent_buckling_factor",
+          "description": "Buckling factor k_c of the adjacent element.",
+          "unit": "1",
+          "symbol": "k_c",
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "restraint_parameter",
+          "description": "ξ = (c/b)√(k/k_c).",
+          "unit": "1",
+          "symbol": "ξ",
+          "symbol_latex": "\\xi"
+        },
+        {
+          "name": "restraint_factor",
+          "description": "Plate-group restraint factor k_1.",
+          "unit": "1",
+          "symbol": "k_1",
+          "symbol_latex": "k_1"
+        },
+        {
+          "name": "rho",
+          "description": "ρ = √(205k_1k/σ_1).",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ψ = σ_min/σ_max; α = 1.15 − 0.15ψ (ψ < 0: 1.15); b_c = b (ψ ≥ 0), b/(1 − ψ) (ψ < 0)",
+          "latex": "\\psi = \\sigma_{min}/\\sigma_{max}; \\ \\alpha = 1.15 - 0.15\\psi \\ (\\psi<0: 1.15); \\ b_c = b \\ \\text{or} \\ b/(1-\\psi)"
+        },
+        {
+          "text": "k by (5.6.2-1) to (5.6.2-8), e.g. stiffened k = 7.8 − 8.15ψ + 4.35ψ² (1 ≥ ψ > 0)",
+          "latex": "k \\text{ by (5.6.2-1)--(5.6.2-8)}, \\ \\text{e.g. } k = 7.8 - 8.15\\psi + 4.35\\psi^2"
+        },
+        {
+          "text": "ξ = (c/b)√(k/k_c); k_1 = 1/√ξ (ξ ≤ 1.1), 0.11 + 0.93/(ξ − 0.05)² (ξ > 1.1), ≤ k_1'",
+          "latex": "\\xi = \\dfrac{c}{b}\\sqrt{\\dfrac{k}{k_c}}; \\ k_1 = \\dfrac{1}{\\sqrt{\\xi}} \\ (\\xi \\le 1.1), \\ 0.11 + \\dfrac{0.93}{(\\xi - 0.05)^2} \\le k_1'"
+        },
+        {
+          "text": "ρ = √(205k_1k/σ_1)",
+          "latex": "\\rho = \\sqrt{205k_1k/\\sigma_1}"
+        },
+        {
+          "text": "b/t ≤ 18αρ: b_e = b_c; 18αρ < b/t < 38αρ: b_e/t = (√(21.8αρ/(b/t)) − 0.1)·b_c/t",
+          "latex": "\\dfrac{b}{t} \\le 18\\alpha\\rho: b_e = b_c; \\ 18\\alpha\\rho < \\dfrac{b}{t} < 38\\alpha\\rho: \\dfrac{b_e}{t} = \\left(\\sqrt{\\dfrac{21.8\\alpha\\rho}{b/t}} - 0.1\\right)\\dfrac{b_c}{t}"
+        },
+        {
+          "text": "b/t ≥ 38αρ: b_e/t = 25αρ/(b/t)·b_c/t",
+          "latex": "\\dfrac{b}{t} \\ge 38\\alpha\\rho: \\ \\dfrac{b_e}{t} = \\dfrac{25\\alpha\\rho}{b/t}\\cdot\\dfrac{b_c}{t}"
+        },
+        {
+          "text": "b_e1 = 2b_e/(5 − ψ) (stiffened, ψ ≥ 0), otherwise 0.4b_e; b_e2 = b_e − b_e1",
+          "latex": "b_{e1} = \\dfrac{2b_e}{5 - \\psi} \\ (\\text{stiffened}, \\psi \\ge 0), \\ \\text{else } 0.4b_e; \\ b_{e2} = b_e - b_{e1}"
+        }
+      ],
+      "assumptions": [
+        "σ_1 is entered by the user: φ·f for axial members (clause 5.6.7), or by clause 5.6.8 for members in bending; φ needs table A.1.1, which is not reproduced here.",
+        "k_1' = 1.7, 2.4 and 3.0 for stiffened, partially stiffened and unstiffened elements.",
+        "The minimum lip ratio is interpolated linearly in table 5.6.4 (CalcBasis note).",
+        "Just above b/t = 18αρ, (5.6.1-2) gives b_e slightly above b_c; b_e is capped at b_c (CalcBasis note)."
+      ],
+      "limitations": [
+        "The effective section properties of the whole member are not assembled here.",
+        "Holes in stiffened elements (commentary to 5.2.1) are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50018-2002, Technical code of cold-formed thin-wall steel structures (冷弯薄壁型钢结构技术规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Construction of the PRC",
+          "section": "5.6.1 to 5.6.5, expressions (5.6.1-1) to (5.6.1-3), (5.6.2-1) to (5.6.2-8), (5.6.3-1) to (5.6.3-3), (5.6.5-1) to (5.6.5-3), table 5.6.4",
+          "note": "b_e/t = b_c/t for b/t ≤ 18αρ; (√(21.8αρ/(b/t)) − 0.1)·b_c/t for 18αρ < b/t < 38αρ; 25αρ/(b/t)·b_c/t for b/t ≥ 38αρ. α = 1.15 − 0.15ψ (α = 1.15 for ψ < 0), ψ = σ_min/σ_max; b_c = b for ψ ≥ 0, b/(1 − ψ) otherwise; ρ = √(205k_1·k/σ_1). k: stiffened 7.8 − 8.15ψ + 4.35ψ² (1 ≥ ψ > 0), 7.8 − 6.29ψ + 9.78ψ² (0 ≥ ψ ≥ −1); partially stiffened, maximum at the supported edge 5.89 − 11.59ψ + 6.68ψ², at the lip edge 1.15 − 0.22ψ + 0.045ψ²; unstiffened, maximum at the supported edge 1.70 − 3.025ψ + 1.75ψ² (1 ≥ ψ > 0), 1.70 − 1.75ψ + 55ψ² (0 ≥ ψ > −0.4), 6.07 − 9.51ψ + 8.33ψ² (−0.4 ≥ ψ ≥ −1), at the free edge 0.567 − 0.213ψ + 0.071ψ²; ψ < −1 is taken as −1. k_1 = 1/√ξ (ξ ≤ 1.1), 0.11 + 0.93/(ξ − 0.05)² (ξ > 1.1), ξ = (c/b)·√(k/k_c), capped at 1.7, 2.4 and 3.0 for stiffened, partially stiffened and unstiffened elements, and taken at the cap when the single adjacent element is in tension. b_e1 = 2b_e/(5 − ψ) for stiffened elements with ψ ≥ 0, otherwise b_e1 = 0.4b_e; b_e2 = b_e − b_e1 (0.6b_e). Lips: a/t ≤ 12 and at least the table 5.6.4 value for the flange b/t. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50018-2002 on 2026-12-20."
+        },
+        {
+          "title": "CalcBasis note: interpolation of the minimum lip ratio",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "(5.6.1-2) exceeds b_c by up to 0.05 % just above b/t = 18αρ; b_e is capped at b_c. Table 5.6.4 lists a/t at b/t = 15, 20, ..., 60. Between columns the minimum a/t is interpolated linearly; below b/t = 15 the first column is used; above 60 the table is left and a warning is given."
+        }
+      ],
+      "related": [
+        "mechanical/G-7001",
+        "mechanical/G-7007",
+        "mechanical/G-2306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "published": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7201.yaml"
+      },
+      "name_zh": "国标冷弯薄壁型钢受压板件有效宽厚比与板组约束系数（GB 50018 第 5.6 节）",
+      "keywords": [
+        "GB 50018 effective width",
+        "cold-formed steel effective width",
+        "plate group restraint factor",
+        "lipped channel flange",
+        "冷弯薄壁型钢",
+        "有效宽厚比",
+        "板组约束系数",
+        "部分加劲板件",
+        "受压板件稳定系数",
+        "卷边最小高厚比"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7201-gb-effective-width",
+      "guidance": "Use this for the effective width of a stiffened, lipped or unstiffened plate element of a cold-formed thin-walled member by GB 50018-2002 clause 5.6, including the plate-group restraint factor from the adjacent element.",
+      "updated": "2026-12-20T06:37:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 392,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/392"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7201-V2"
+    },
+    {
+      "id": "mechanical/G-7202",
+      "name": "Strength and overall stability of cold-formed members in bending (GB 50018 5.3, A.2.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending strength, shear stress and overall (lateral-torsional) stability of a simply supported cold-formed thin-walled beam bent about its axis of symmetry by GB 50018-2002 clause 5.3, with the stability factor φ_bx of appendix A.2.1 and the coefficients ξ_1, ξ_2, μ_b of table A.2.1, plus the optional weak-axis moment and bimoment terms of 5.3.2 and 5.3.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "area",
+          "description": "Gross area A.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "depth",
+          "description": "Section depth h.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "inertia_y",
+          "description": "Gross second moment of area I_y about the weak axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_y",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{y}"
+        },
+        {
+          "name": "warping_constant",
+          "description": "Gross sectorial (warping) constant I_ω.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_ω",
+          "unit": "mm**6",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**6"
+          },
+          "symbol_latex": "I_\\omega"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "Torsion constant I_t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_t",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "modulus_x",
+          "description": "Gross section modulus W_x at the compression edge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_x"
+        },
+        {
+          "name": "span",
+          "description": "Span l.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "load_case",
+          "description": "Loading and end moments, as the rows of table A.2.1.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "uniform_load",
+            "central_point_load",
+            "equal_end_moments",
+            "end_moments_half_single_curvature",
+            "one_end_moment",
+            "end_moments_half_double_curvature",
+            "equal_end_moments_double_curvature"
+          ]
+        },
+        {
+          "name": "lateral_bracing",
+          "description": "none: no lateral restraint in the span (μ_b = 1.00); midspan: one at midspan (0.50); two_or_more: at least two at equal spacing (0.33).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "none",
+            "midspan",
+            "two_or_more"
+          ]
+        },
+        {
+          "name": "load_offset",
+          "description": "e_a from the load point to the shear centre: negative when the load points towards the shear centre, positive when away; 0 at the shear centre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_a",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "Load through the shear centre.",
+            "unit": "mm"
+          },
+          "symbol_latex": "e_a"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "moment",
+          "description": "Maximum moment M_x about the x-axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_x",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_x"
+        },
+        {
+          "name": "effective_modulus",
+          "description": "Effective section modulus W_ex at the compression edge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_ex",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{ex}"
+        },
+        {
+          "name": "net_effective_modulus",
+          "description": "Smaller net effective section modulus W_enx.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_enx",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{enx}"
+        },
+        {
+          "name": "moment_y",
+          "description": "Moment M_y about the y-axis (5.3.3). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "effective_modulus_y",
+          "description": "Effective section modulus W_ey at the compression edge.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_ey",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{ey}"
+        },
+        {
+          "name": "net_effective_modulus_y",
+          "description": "Net effective section modulus W_eny.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_eny",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{eny}"
+        },
+        {
+          "name": "bimoment",
+          "description": "Bimoment B at the same section (5.3.2). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "kN*m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m**2"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "sectorial_modulus",
+          "description": "Sectorial modulus W_ω at the checked point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_ω",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "W_\\omega"
+        },
+        {
+          "name": "shear",
+          "description": "Maximum shear V. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "first_moment",
+          "description": "First moment S of the area above the checked point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "S"
+        },
+        {
+          "name": "inertia_x",
+          "description": "Gross second moment of area I about x.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_x",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{x}"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Total web thickness t.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Shear design strength f_v.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{v}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "stability_factor",
+          "description": "φ_bx used (after the replacement above 0.7).",
+          "unit": "1",
+          "symbol": "φ_bx",
+          "symbol_latex": "\\varphi_{bx}"
+        },
+        {
+          "name": "strength_stress",
+          "description": "M_x/W_enx (+ M_y/W_eny + B/W_ω).",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "stability_stress",
+          "description": "M_x/(φ_bx·W_ex) (+ M_y/W_ey + B/W_ω).",
+          "unit": "MPa",
+          "symbol": "σ_st",
+          "symbol_latex": "\\sigma_{st}"
+        },
+        {
+          "name": "strength_utilization",
+          "description": "σ/f.",
+          "unit": "1",
+          "symbol": "η_σ",
+          "symbol_latex": "\\eta_\\sigma"
+        },
+        {
+          "name": "stability_utilization",
+          "description": "σ_st/f.",
+          "unit": "1",
+          "symbol": "η_st",
+          "symbol_latex": "\\eta_{st}"
+        },
+        {
+          "name": "shear_stress",
+          "description": "τ = V·S/(I·t).",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "shear_utilization",
+          "description": "τ/f_v.",
+          "unit": "1",
+          "symbol": "η_τ",
+          "symbol_latex": "\\eta_\\tau"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stability_factor_raw",
+          "description": "φ_bx from (A.2.1-1).",
+          "unit": "1",
+          "symbol": "φ_bx,0",
+          "symbol_latex": "\\varphi_{bx,0}"
+        },
+        {
+          "name": "slenderness_y",
+          "description": "λ_y = l_0/i_y.",
+          "unit": "1",
+          "symbol": "λ_y",
+          "symbol_latex": "\\lambda_y"
+        },
+        {
+          "name": "effective_length",
+          "description": "l_0 = μ_b·l.",
+          "unit": "mm",
+          "symbol": "l_0",
+          "symbol_latex": "l_0"
+        },
+        {
+          "name": "xi_1",
+          "description": "ξ_1 from table A.2.1.",
+          "unit": "1",
+          "symbol": "ξ_1",
+          "symbol_latex": "\\xi_1"
+        },
+        {
+          "name": "xi_2",
+          "description": "ξ_2 from table A.2.1.",
+          "unit": "1",
+          "symbol": "ξ_2",
+          "symbol_latex": "\\xi_2"
+        },
+        {
+          "name": "eta",
+          "description": "η = 2ξ_2e_a/h.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        },
+        {
+          "name": "zeta",
+          "description": "ζ.",
+          "unit": "1",
+          "symbol": "ζ",
+          "symbol_latex": "ζ"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "l_0 = μ_b·l; λ_y = l_0/i_y; ξ_1, ξ_2, μ_b from table A.2.1",
+          "latex": "l_0 = \\mu_b l; \\ \\lambda_y = l_0/i_y; \\ \\xi_1, \\xi_2, \\mu_b \\text{ from table A.2.1}"
+        },
+        {
+          "text": "η = 2ξ_2e_a/h; ζ = 4I_ω/(h²I_y) + 0.156(I_t/I_y)(l_0/h)²",
+          "latex": "\\eta = 2\\xi_2 e_a/h; \\ \\zeta = \\dfrac{4I_\\omega}{h^2I_y} + \\dfrac{0.156I_t}{I_y}\\left(\\dfrac{l_0}{h}\\right)^2"
+        },
+        {
+          "text": "φ_bx = 4320Ah/(λ_y²W_x)·ξ_1(√(η² + ζ) + η)·(235/f_y)",
+          "latex": "\\varphi_{bx} = \\dfrac{4320Ah}{\\lambda_y^2W_x}\\xi_1\\left(\\sqrt{\\eta^2 + \\zeta} + \\eta\\right)\\dfrac{235}{f_y}"
+        },
+        {
+          "text": "φ_bx > 0.7: φ'_bx = 1.091 − 0.274/φ_bx ≤ 1.0",
+          "latex": "\\varphi_{bx} > 0.7: \\ \\varphi'_{bx} = 1.091 - 0.274/\\varphi_{bx} \\le 1.0"
+        },
+        {
+          "text": "σ = M_x/W_enx + M_y/W_eny + B/W_ω ≤ f",
+          "latex": "\\sigma = \\dfrac{M_x}{W_{enx}} + \\dfrac{M_y}{W_{eny}} + \\dfrac{B}{W_\\omega} \\le f"
+        },
+        {
+          "text": "M_x/(φ_bx·W_ex) + M_y/W_ey + B/W_ω ≤ f",
+          "latex": "\\dfrac{M_x}{\\varphi_{bx}W_{ex}} + \\dfrac{M_y}{W_{ey}} + \\dfrac{B}{W_\\omega} \\le f"
+        },
+        {
+          "text": "τ = V·S/(I·t) ≤ f_v",
+          "latex": "\\tau = \\dfrac{VS}{It} \\le f_v"
+        }
+      ],
+      "assumptions": [
+        "Simply supported beam, laterally simply supported at the ends and at the restraints, bent about its axis of symmetry x (A.2.1).",
+        "φ'_bx is not taken above 1.0 (CalcBasis note).",
+        "W_enx defaults to W_ex, and W_ex to the gross W_x with a warning; effective moduli come from clause 5.6 (G-7201)."
+      ],
+      "limitations": [
+        "Beams whose x-axis is not an axis of symmetry (A.2.2) and bending about the weak axis (A.2.3) are not covered.",
+        "Members in axial compression need φ from table A.1.1, not reproduced here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50018-2002, Technical code of cold-formed thin-wall steel structures (冷弯薄壁型钢结构技术规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Construction of the PRC",
+          "section": "5.3.1 to 5.3.3, appendix A.2.1, expressions (5.3.1-1) to (5.3.3-2), (A.2.1-1) to (A.2.1-4), table A.2.1",
+          "note": "Strength M/W_enx (+ M_y/W_eny) (+ B/W_ω) ≤ f; shear τ = V·S/(I·t) ≤ f_v; stability M/(φ_bx·W_ex) (+ M_y/W_ey) (+ B/W_ω) ≤ f. Simply supported beams bent about the symmetry axis x: φ_bx = 4320Ah/(λ_y²W_x)·ξ_1(√(η² + ζ) + η)·(235/f_y), η = 2ξ_2e_a/h, ζ = 4I_ω/(h²I_y) + 0.156(I_t/I_y)(l_0/h)², l_0 = μ_b·l, λ_y = l_0/i_y; φ_bx > 0.7 is replaced by 1.091 − 0.274/φ_bx. Table A.2.1 (no lateral restraint μ_b = 1.00 / one at midspan 0.50 / at least two at equal spacing 0.33): uniform load ξ_1 = 1.13/1.35/1.37, ξ_2 = 0.46/0.14/0.06; central point load 1.35/1.83/1.68, 0.55/0/0.08; equal end moments, single curvature 1.00/1.00/1.00; end moments M and M/2, single curvature 1.32/1.31/1.31; one end moment 1.83/1.77/1.75; end moments M and M/2, double curvature 2.39/2.13/2.03; equal end moments, double curvature 2.24/1.89/1.77; ξ_2 = 0 for the moment cases. e_a is negative when the load points towards the shear centre and positive when it points away. B = 0 and no stability check is needed when decking fixed to the compression flange prevents its lateral movement and twist. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50018-2002 on 2026-12-20."
+        },
+        {
+          "title": "CalcBasis note: upper limit of the beam stability factor",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "1.091 − 0.274/φ_bx exceeds 1 when φ_bx > 3.01. A stability factor above 1 would make the stability check less severe than the strength check on the same modulus, so φ'_bx is not taken above 1.0."
+        }
+      ],
+      "related": [
+        "mechanical/G-7201",
+        "mechanical/G-7301",
+        "mechanical/G-3201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7202.yaml"
+      },
+      "name_zh": "国标冷弯薄壁型钢受弯构件强度与整体稳定系数（GB 50018 第 5.3 节、附录 A.2.1）",
+      "keywords": [
+        "GB 50018 beam stability factor",
+        "cold-formed beam lateral torsional buckling",
+        "phi_bx cold-formed",
+        "冷弯薄壁型钢受弯构件",
+        "冷弯型钢梁整体稳定系数",
+        "双力矩",
+        "卷边槽钢梁"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7202-gb-cold-formed-beam",
+      "guidance": "Use this for the bending strength and overall stability of a simply supported cold-formed thin-walled beam by GB 50018-2002 clause 5.3, with phi_bx from appendix A.2.1 and table A.2.1.",
+      "updated": "2026-12-20T06:37:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 392,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/392"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7202-V1"
+    },
+    {
+      "id": "mechanical/G-7205",
+      "name": "Design strength including the cold-forming effect of cold-formed sections (GB 50018 appendix C)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Raised design strength f' of a cold-formed thin-walled section by GB 50018-2002 appendix C, from the corner angles, thickness and centreline length, the forming factor η and the ratio γ = f_u/f_y; usable only for the strength of fully effective members (clause 4.2.2).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_strength",
+          "description": "Design strength f of the flat steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "thickness",
+          "description": "Thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "forming",
+          "description": "round_to_square_tube: square or rectangular tube reshaped from a high-frequency welded round tube (η = 1.7); other: round tubes, tubes formed directly and open sections (η = 1.0).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "round_to_square_tube",
+            "other"
+          ]
+        },
+        {
+          "name": "steel_grade",
+          "description": "Q235 (γ = 1.58), Q345 (γ = 1.48) or other (give γ).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "Q235",
+            "Q345",
+            "other"
+          ]
+        },
+        {
+          "name": "strength_ratio",
+          "description": "γ = f_u/f_y for other steels.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "corners",
+          "description": "Number n of corners in the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "corner_angle",
+          "description": "Angle θ of each corner.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 180.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 90.0,
+            "reason": "Right-angle corners, as in channels, Z-sections and tubes.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "area",
+          "description": "Section area A, giving l = A/t.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "flat_width",
+          "description": "Total flat width l' of the section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l'",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l'"
+        },
+        {
+          "name": "inner_radius",
+          "description": "Inner bend radius r of the corners.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "enhanced_strength",
+          "description": "Design strength f' including the cold-forming effect.",
+          "unit": "MPa",
+          "symbol": "f'",
+          "symbol_latex": "f'"
+        },
+        {
+          "name": "enhancement_factor",
+          "description": "f'/f.",
+          "unit": "1",
+          "symbol": "f'/f",
+          "symbol_latex": "f'/f"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "centreline_length",
+          "description": "Centreline length l.",
+          "unit": "mm",
+          "symbol": "l",
+          "symbol_latex": "l"
+        },
+        {
+          "name": "angle_sum",
+          "description": "Σθ_i.",
+          "unit": "rad",
+          "symbol": "Σθ",
+          "symbol_latex": "\\Sigma\\theta"
+        },
+        {
+          "name": "forming_factor",
+          "description": "η.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        },
+        {
+          "name": "strength_ratio_used",
+          "description": "γ = f_u/f_y.",
+          "unit": "1",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f' = [1 + η(12γ − 10)·t/l·Σθ_i/(2π)]·f (C.0.1-1)",
+          "latex": "f' = \\left[1 + \\dfrac{\\eta(12\\gamma - 10)t}{l}\\sum_{i=1}^{n}\\dfrac{\\theta_i}{2\\pi}\\right]f \\quad (C.0.1\\text{-}1)"
+        },
+        {
+          "text": "l = A/t, or l = l' + ½Σθ_i(2r_i + t) (C.0.1-2)",
+          "latex": "l = A/t \\ \\text{or} \\ l = l' + \\tfrac{1}{2}\\sum\\theta_i(2r_i + t) \\quad (C.0.1\\text{-}2)"
+        },
+        {
+          "text": "η = 1.7 (round-to-square tubes), 1.0 otherwise; γ = 1.58 (Q235), 1.48 (Q345)",
+          "latex": "\\eta = 1.7 \\ \\text{or} \\ 1.0; \\quad \\gamma = 1.58 \\ (Q235), \\ 1.48 \\ (Q345)"
+        }
+      ],
+      "assumptions": [
+        "All corners have the same angle and inner radius.",
+        "f is entered by the user; table 4.2.1 of GB 50018 was replaced in 2022 by GB 55006-2021."
+      ],
+      "limitations": [
+        "Only for the strength checks of fully effective members in tension, compression or bending, not for stability or members with effective sections.",
+        "Not for members annealed, welded or hot-dip galvanized after forming."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50018-2002, Technical code of cold-formed thin-wall steel structures (冷弯薄壁型钢结构技术规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Construction of the PRC",
+          "section": "4.2.2, 4.2.3, appendix C, expressions (C.0.1-1) and (C.0.1-2)",
+          "note": "f' = [1 + η(12γ − 10)t/l · Σθ_i/(2π)]·f. η = 1.7 for square and rectangular tubes made by high-frequency welding a round tube and then reshaping it; η = 1.0 for round tubes, tubes formed otherwise and open sections. γ = f_u/f_y, 1.58 for Q235 and 1.48 for Q345. θ_i is the angle of the i-th corner in radians; l is the centreline length, A/t or l' + ½Σθ_i(2r_i + t) with l' the total flat width. f' may be used only for the strength of fully effective members in tension, compression or bending (4.2.2), and not after annealing, welding or hot-dip galvanizing (4.2.3, replaced in 2022 by GB 55006-2021). Method cited; text not reproduced. Checked against a public online copy of the text of GB 50018-2002 on 2026-12-20."
+        }
+      ],
+      "related": [
+        "mechanical/G-7002",
+        "mechanical/G-7201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7205.yaml"
+      },
+      "name_zh": "国标考虑冷弯效应的强度设计值（GB 50018 附录 C）",
+      "keywords": [
+        "GB 50018 cold work strength",
+        "cold-forming effect design strength",
+        "corner strength enhancement",
+        "冷弯效应",
+        "考虑冷弯效应的强度设计值",
+        "冷弯薄壁型钢强度提高",
+        "成型方式系数"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7205-gb-cold-work-strength",
+      "guidance": "Use this for the raised design strength of a cold-formed thin-walled section from the cold-forming effect at its corners by GB 50018-2002 appendix C, for fully effective members only.",
+      "updated": "2026-12-20T06:37:21+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 392,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/392"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7205-V1"
+    },
+    {
       "id": "mechanical/G-7301",
       "name": "Purlin on a sloping roof: biaxial bending with sag rods",
       "version": "1.0.0",
@@ -88739,7 +89947,7 @@
           "description": "Largest sum of the two elastic bending stresses along the purlin.",
           "unit": "MPa",
           "symbol": "σ_max",
-          "symbol_latex": "\\sigma_{\\max}"
+          "symbol_latex": "\\sigma_{max}"
         }
       ],
       "intermediates": [
@@ -94159,7 +95367,7 @@
       "group": "steel-composite",
       "slug": "g-7514-en-composite-slab-bending",
       "guidance": "Use this for a composite slab with profiled steel sheeting by EN 1994-1-1: the sheeting deflection as shuttering with ponding, and the sagging and hogging moment resistance of the slab.",
-      "updated": "2026-12-20T06:03:09+00:00",
+      "updated": "2026-12-20T06:20:53+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -100415,7 +101623,7 @@
           "required": false,
           "symbol": "σ_max",
           "unit": "MPa",
-          "symbol_latex": "\\sigma_{\\max}"
+          "symbol_latex": "\\sigma_{max}"
         },
         {
           "name": "stress_min",
@@ -100424,7 +101632,7 @@
           "required": false,
           "symbol": "σ_min",
           "unit": "MPa",
-          "symbol_latex": "\\sigma_{\\min}"
+          "symbol_latex": "\\sigma_{min}"
         },
         {
           "name": "category",
@@ -105920,7 +107128,7 @@
           "description": "Largest axial stress in any member.",
           "unit": "MPa",
           "symbol": "σ_max",
-          "symbol_latex": "\\sigma_{\\max}"
+          "symbol_latex": "\\sigma_{max}"
         }
       ],
       "formulas": [
@@ -109275,7 +110483,7 @@
           "description": "Stress from the horizontal tension in the initial state.",
           "unit": "MPa",
           "symbol": "σ_1",
-          "symbol_latex": "\\sigma_{1}"
+          "symbol_latex": "\\sigma_1"
         }
       ],
       "formulas": [
@@ -176613,7 +177821,7 @@
           "description": "The larger of the two, at the colder surface.",
           "unit": "MPa",
           "symbol": "σ_max",
-          "symbol_latex": "\\sigma_{\\max}"
+          "symbol_latex": "\\sigma_{max}"
         },
         {
           "name": "thin_wall_stress",
@@ -180548,7 +181756,7 @@
           "description": "Largest bending stress in the plate (uniform pressure only).",
           "unit": "MPa",
           "symbol": "σ_max",
-          "symbol_latex": "\\sigma_{\\max}"
+          "symbol_latex": "\\sigma_{max}"
         },
         {
           "name": "center_stress",
@@ -180799,7 +182007,7 @@
           "description": "Largest bending stress in the plate.",
           "unit": "MPa",
           "symbol": "σ_max",
-          "symbol_latex": "\\sigma_{\\max}"
+          "symbol_latex": "\\sigma_{max}"
         },
         {
           "name": "maximum_deflection",
@@ -195413,7 +196621,7 @@
           "description": "Largest surface stress during the transient (magnitude; equal in both surface directions).",
           "unit": "MPa",
           "symbol": "σ_max",
-          "symbol_latex": "\\sigma_{\\max}"
+          "symbol_latex": "\\sigma_{max}"
         },
         {
           "name": "restrained_stress",
@@ -196218,7 +197426,7 @@
           "description": "Largest principal stress.",
           "unit": "MPa",
           "symbol": "σ_1",
-          "symbol_latex": "\\sigma_{1}"
+          "symbol_latex": "\\sigma_1"
         },
         {
           "name": "principal_stress_2",
@@ -196352,7 +197560,7 @@
           "required": true,
           "symbol": "σ_1",
           "unit": "MPa",
-          "symbol_latex": "\\sigma_{1}"
+          "symbol_latex": "\\sigma_1"
         },
         {
           "name": "principal_stress_2",
