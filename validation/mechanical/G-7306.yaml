@@ -1,0 +1,382 @@
+calculation: mechanical/G-7306
+cases:
+- id: G-7306-V1
+  title: 'Girt clad on both sides: strength and shear (8.3.1), B = 0'
+  kind: hand_calculation
+  source: σ = M_x/W_enx + M_y/W_eny; τ_x = 3V_x/(4b_0t), τ_y = 3V_y/(2h_0t).
+  inputs:
+    area: 1000 mm**2
+    depth: 160 mm
+    inertia_y: 0.6e6 mm**4
+    warping_constant: 3.0e9 mm**6
+    torsion_constant: 2000 mm**4
+    modulus_x: 3.5e4 mm**3
+    modulus_y: 9000 mm**3
+    yield_strength: 235 MPa
+    design_strength: 205 MPa
+    thickness: 2 mm
+    flange_height: 50 mm
+    web_height: 150 mm
+    design_shear_strength: 120 MPa
+    span: 6 m
+    moment_x: 4 kN*m
+    moment_y: 0.4 kN*m
+    shear_x: 1.5 kN
+    shear_y: 3 kN
+  expect:
+    no_warnings: true
+    results:
+      strength_utilization:
+        value: 0.774293
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      strength_stress:
+        value: 158.73015873015873
+        unit: MPa
+        rel_tol: 1.0e-09
+      shear_stress_x:
+        value: 11.25
+        unit: MPa
+        rel_tol: 1.0e-09
+      shear_stress_y:
+        value: 15.0
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7306-V2
+  title: Girt with a bimoment
+  kind: hand_calculation
+  source: (5.3.3-1) with B/W_ω.
+  inputs:
+    area: 1000 mm**2
+    depth: 160 mm
+    inertia_y: 0.6e6 mm**4
+    warping_constant: 3.0e9 mm**6
+    torsion_constant: 2000 mm**4
+    modulus_x: 3.5e4 mm**3
+    modulus_y: 9000 mm**3
+    yield_strength: 235 MPa
+    design_strength: 205 MPa
+    thickness: 2 mm
+    flange_height: 50 mm
+    web_height: 150 mm
+    design_shear_strength: 120 MPa
+    span: 6 m
+    moment_x: 4 kN*m
+    moment_y: 0.4 kN*m
+    shear_x: 1.5 kN
+    shear_y: 3 kN
+    bimoment: 0.05 kN*m**2
+    sectorial_modulus: 1.2e6 mm**4
+  expect:
+    no_warnings: true
+    results:
+      strength_utilization:
+        value: 0.977545
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress_x:
+        value: 11.25
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_stress_y:
+        value: 15.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_stress:
+        value: 41.666666666666664
+        unit: MPa
+        rel_tol: 1.0e-09
+      strength_stress:
+        value: 200.3968253968254
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7306-V3
+  title: 'Stability not ensured: φ_bx under M_x alone (8.3.2)'
+  kind: hand_calculation
+  source: μ_b = 0.5, ξ_1 = 1.35, ξ_2 = 0.14, e_a = −h/2 (pressure); (5.3.3-2).
+  inputs:
+    area: 1000 mm**2
+    depth: 160 mm
+    inertia_y: 0.6e6 mm**4
+    warping_constant: 3.0e9 mm**6
+    torsion_constant: 2000 mm**4
+    modulus_x: 3.5e4 mm**3
+    modulus_y: 9000 mm**3
+    yield_strength: 235 MPa
+    design_strength: 205 MPa
+    thickness: 2 mm
+    flange_height: 50 mm
+    web_height: 150 mm
+    design_shear_strength: 120 MPa
+    span: 6 m
+    moment_x: 4 kN*m
+    moment_y: 0.4 kN*m
+    shear_x: 1.5 kN
+    shear_y: 3 kN
+    stability_ensured: 'no'
+    lateral_bracing: midspan
+  expect:
+    no_warnings: true
+    results:
+      strength_stress:
+        value: 158.73
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.774293
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress_x:
+        value: 11.25
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_stress_y:
+        value: 15.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization:
+        value: 0.829418
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      stability_factor_raw:
+        value: 1.51396
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_offset_used:
+        value: -80.0
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 122.474
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.9100177634418591
+        unit: '1'
+        rel_tol: 1.0e-09
+      stability_stress:
+        value: 170.03068998482172
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7306-V4
+  title: 'Window-head girt: L/200 both ways, vertical ≤ 10 mm'
+  kind: hand_calculation
+  source: Horizontal 6 m with I_x; vertical between rods 3 m with I_y.
+  inputs:
+    area: 1000 mm**2
+    depth: 160 mm
+    inertia_y: 0.6e6 mm**4
+    warping_constant: 3.0e9 mm**6
+    torsion_constant: 2000 mm**4
+    modulus_x: 3.5e4 mm**3
+    modulus_y: 9000 mm**3
+    yield_strength: 235 MPa
+    design_strength: 205 MPa
+    thickness: 2 mm
+    flange_height: 50 mm
+    web_height: 150 mm
+    design_shear_strength: 120 MPa
+    span: 6 m
+    moment_x: 2 kN*m
+    moment_y: 0.2 kN*m
+    shear_x: 0.6 kN
+    shear_y: 1.5 kN
+    wall: window_head
+    service_load_horizontal: 0.6 kN/m
+    inertia_x: 3.0e6 mm**4
+    service_load_vertical: 0.2 kN/m
+    vertical_span: 3 m
+  expect:
+    no_warnings: true
+    results:
+      strength_stress:
+        value: 79.3651
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.387147
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress_x:
+        value: 4.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_stress_y:
+        value: 7.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.0625
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      deflection_horizontal:
+        value: 16.383495145631066
+        unit: mm
+        rel_tol: 1.0e-09
+      deflection_limit_horizontal:
+        value: 30
+        unit: mm
+        rel_tol: 1.0e-09
+      deflection_vertical:
+        value: 1.7066140776699028
+        unit: mm
+        rel_tol: 1.0e-09
+      deflection_limit_vertical:
+        value: 10
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-7306-V5
+  title: Large wind shear exceeds f_v
+  kind: hand_calculation
+  source: τ_y = 3V_y/(2h_0t).
+  inputs:
+    area: 1000 mm**2
+    depth: 160 mm
+    inertia_y: 0.6e6 mm**4
+    warping_constant: 3.0e9 mm**6
+    torsion_constant: 2000 mm**4
+    modulus_x: 3.5e4 mm**3
+    modulus_y: 9000 mm**3
+    yield_strength: 235 MPa
+    design_strength: 205 MPa
+    thickness: 2 mm
+    flange_height: 50 mm
+    web_height: 150 mm
+    design_shear_strength: 120 MPa
+    span: 6 m
+    moment_x: 1 kN*m
+    moment_y: 0.1 kN*m
+    shear_x: 0.5 kN
+    shear_y: 25 kN
+  expect:
+    warnings:
+    - shear_exceeded
+    results:
+      strength_stress:
+        value: 39.6825
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.193573
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress_x:
+        value: 3.75
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 1.04167
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      shear_stress_y:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7306-B1
+  title: 'Boundary: cladding girt has no vertical deflection limit'
+  kind: boundary
+  source: 8.3.3 item 1 is horizontal only.
+  inputs:
+    area: 1000 mm**2
+    depth: 160 mm
+    inertia_y: 0.6e6 mm**4
+    warping_constant: 3.0e9 mm**6
+    torsion_constant: 2000 mm**4
+    modulus_x: 3.5e4 mm**3
+    modulus_y: 9000 mm**3
+    yield_strength: 235 MPa
+    design_strength: 205 MPa
+    thickness: 2 mm
+    flange_height: 50 mm
+    web_height: 150 mm
+    design_shear_strength: 120 MPa
+    span: 6 m
+    moment_x: 1 kN*m
+    moment_y: 0.1 kN*m
+    shear_x: 0.5 kN
+    shear_y: 1 kN
+    service_load_vertical: 0.2 kN/m
+  expect:
+    no_warnings: true
+    results:
+      strength_stress:
+        value: 39.6825
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.193573
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress_x:
+        value: 3.75
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_stress_y:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.0416667
+        unit: '1'
+        rel_tol: 1.0e-05
+      warping_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      deflection_vertical:
+        value: 27.305825242718445
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-7306-R1
+  title: 'Reject: bimoment without W_ω'
+  kind: reject
+  source: W_ω needed.
+  inputs:
+    area: 1000 mm**2
+    depth: 160 mm
+    inertia_y: 0.6e6 mm**4
+    warping_constant: 3.0e9 mm**6
+    torsion_constant: 2000 mm**4
+    modulus_x: 3.5e4 mm**3
+    modulus_y: 9000 mm**3
+    yield_strength: 235 MPa
+    design_strength: 205 MPa
+    thickness: 2 mm
+    flange_height: 50 mm
+    web_height: 150 mm
+    design_shear_strength: 120 MPa
+    span: 6 m
+    moment_x: 1 kN*m
+    moment_y: 0.1 kN*m
+    shear_x: 0.5 kN
+    shear_y: 1 kN
+    bimoment: 0.01 kN*m**2
+  expect_error: missing_input

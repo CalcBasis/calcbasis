@@ -97,6 +97,28 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "σ_ω": r"\sigma_\omega",
+    "φ_b,0": r"\varphi_{b,0}",
+    "δ_lim": r"\delta_{lim}",
+    "δ_h": r"\delta_h",
+    "δ_v": r"\delta_v",
+    "δ_h,lim": r"\delta_{h,lim}",
+    "δ_v,lim": r"\delta_{v,lim}",
+    "τ_x": r"\tau_x",
+    "τ_y": r"\tau_y",
+    "V_xmax": r"V_{x,max}",
+    "V_ymax": r"V_{y,max}",
+    "b_0": r"b_0",
+    "h_0": r"h_0",
+    "q_k,x": r"q_{k,x}",
+    "q_k,y": r"q_{k,y}",
+    "L_v": r"L_v",
+    "L_lim": r"L_{lim}",
+    "L/L_lim": r"L/L_{lim}",
+    "d_b": r"d_b",
+    "d_b,lim": r"d_{b,lim}",
+    "ΔL/2": r"\Delta L/2",
+    "ΔT": r"\Delta T",
     "σ_max": r"\sigma_{max}",
     "σ_min": r"\sigma_{min}",
     "σ_1": r"\sigma_1",
@@ -6124,6 +6146,47 @@ STEEL = {
             r"f' = \left[1 + \dfrac{\eta(12\gamma - 10)t}{l}\sum_{i=1}^{n}\dfrac{\theta_i}{2\pi}\right]f \quad (C.0.1\text{-}1)",
             r"l = A/t \ \text{or} \ l = l' + \tfrac{1}{2}\sum\theta_i(2r_i + t) \quad (C.0.1\text{-}2)",
             r"\eta = 1.7 \ \text{or} \ 1.0; \quad \gamma = 1.58 \ (Q235), \ 1.48 \ (Q345)",
+        ],
+    },
+    "mechanical/G-7302": {
+        "group": "steel-cold-formed",
+        "slug": "g-7302-gb-purlin-wind-suction",
+        "featured_case": "G-7302-V1",
+        "guidance": (
+            "Use this to check a simply supported solid-web cold-formed purlin by GB 50018-2002 clause 8.1: strength under biaxial bending, overall stability when wind suction puts the bottom flange in compression or the roof does not restrain it, and the roof deflection limit."
+        ),
+        "formulas_latex": [
+            r"\sigma = \dfrac{M_x}{W_{enx}} + \dfrac{M_y}{W_{eny}} \le f \quad (8.1.1\text{-}1)",
+            r"\dfrac{M_x}{\varphi_b W_{ex}} + \dfrac{M_y}{W_{ey}} \le f \quad (8.1.1\text{-}2)",
+            r"\varphi_b \text{ by (A.2.1-1)--(A.2.1-4)}, \ \text{uniform load}, \ \mu_b = 1.0, 0.5, 0.33",
+            r"\delta = \dfrac{5q_kL^4}{384EI_x} \le \dfrac{L}{150} \ \text{or} \ \dfrac{L}{200} \quad (8.1.6)",
+        ],
+    },
+    "mechanical/G-7306": {
+        "group": "steel-cold-formed",
+        "slug": "g-7306-gb-wall-girt",
+        "featured_case": "G-7306-V1",
+        "guidance": (
+            "Use this to check a simply supported cold-formed wall girt by GB 50018-2002 clause 8.3: biaxial bending with an optional bimoment, the shear stresses from the vertical load and the wind, overall stability where the cladding does not ensure it, and the deflection limits."
+        ),
+        "formulas_latex": [
+            r"\sigma = \dfrac{M_x}{W_{enx}} + \dfrac{M_y}{W_{eny}} + \dfrac{B}{W_\omega} \le f \quad (5.3.3\text{-}1)",
+            r"\tau_x = \dfrac{3V_{x,max}}{4b_0t} \le f_v; \quad \tau_y = \dfrac{3V_{y,max}}{2h_0t} \le f_v \quad (8.3.1)",
+            r"\dfrac{M_x}{\varphi_{bx}W_{ex}} + \dfrac{M_y}{W_{ey}} + \dfrac{B}{W_\omega} \le f \quad (5.3.3\text{-}2)",
+            r"\delta \le L/150 \ \text{or} \ L/200; \ \delta_v \le 10 \text{ mm over windows} \quad (8.3.3)",
+        ],
+    },
+    "mechanical/G-8009": {
+        "group": "steel-systems",
+        "slug": "g-8009-gb-temperature-block-length",
+        "featured_case": "G-8009-V1",
+        "guidance": (
+            "Use this to compare the temperature block length (expansion joint spacing) of a single-storey steel building or open-air structure with table 3.3.5 of GB 50017-2017 and to check where the column bracing sits."
+        ),
+        "formulas_latex": [
+            r"L \le L_{lim} \ \text{(table 3.3.5)}",
+            r"d_b \le 0.6L_{lim,long}",
+            r"\Delta L = \alpha\,\Delta T\,L, \quad \alpha = 12\times10^{-6} \ /^\circ\text{C}",
         ],
     },
 }
