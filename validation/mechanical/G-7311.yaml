@@ -1,0 +1,242 @@
+calculation: mechanical/G-7311
+cases:
+- id: G-7311-V1
+  title: Roof screw under wind at a quarter point, with shear
+  kind: hand_calculation
+  source: 'F_p,Rd = 0.9·0.5·d_w·t·f_u/γ_M2; t_sup/s ≥ 1: F_o,Rd = 0.65·d·t_sup·f_u,sup/γ_M2; (8.2).'
+  inputs:
+    fastener: self_tapping_screw
+    diameter: 5.5 mm
+    washer_diameter: 16 mm
+    thickness: 0.7 mm
+    ultimate_strength: 360 MPa
+    load_type: wind
+    position: one_quarter_point
+    support_thickness: 2 mm
+    support_ultimate_strength: 360 MPa
+    thread_pitch: 1.8 mm
+    tension_force: 1 kN
+    shear_force: 0.3 kN
+    shear_resistance: 1.5 kN
+  expect:
+    no_warnings: true
+    results:
+      tension_resistance:
+        value: 1.45152
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_utilization:
+        value: 0.688933
+        unit: '1'
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      pull_out_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-05
+      pull_through_resistance:
+        value: 1.45152
+        unit: kN
+        rel_tol: 1.0e-09
+      pull_out_resistance:
+        value: 2.0591999999999997
+        unit: kN
+        rel_tol: 1.0e-09
+      interaction:
+        value: 0.8889329805996472
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7311-V2
+  title: 'Screw into a thin support, static load: pull-out governs'
+  kind: hand_calculation
+  source: 't_sup/s < 1: F_o,Rd = 0.45·d·t_sup·f_u,sup/γ_M2 < F_p,Rd.'
+  inputs:
+    fastener: self_tapping_screw
+    diameter: 6.3 mm
+    washer_diameter: 14 mm
+    thickness: 0.9 mm
+    ultimate_strength: 320 MPa
+    load_type: static
+    support_thickness: 1.2 mm
+    support_ultimate_strength: 320 MPa
+    thread_pitch: 1.4 mm
+    tension_force: 0.8 kN
+  expect:
+    warnings:
+    - pull_out_governs
+    results:
+      tension_resistance:
+        value: 0.870912
+        unit: kN
+        rel_tol: 1.0e-05
+      interaction:
+        value: 0.918577
+        unit: '1'
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      pull_out_factor:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-05
+      pull_through_resistance:
+        value: 3.2256
+        unit: kN
+        rel_tol: 1.0e-09
+      pull_out_resistance:
+        value: 0.8709119999999999
+        unit: kN
+        rel_tol: 1.0e-09
+      tension_utilization:
+        value: 0.9185773074661965
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7311-V3
+  title: Fired pin, both quarter points, pull-out not given
+  kind: hand_calculation
+  source: 0.7F_p,Rd per pin.
+  inputs:
+    fastener: cartridge_fired_pin
+    diameter: 4.5 mm
+    washer_diameter: 15 mm
+    thickness: 0.75 mm
+    ultimate_strength: 360 MPa
+    load_type: static
+    position: both_quarter_points
+    support_thickness: 8 mm
+    tension_force: 1 kN
+  expect:
+    warnings:
+    - pull_out_not_checked
+    results:
+      tension_resistance:
+        value: 2.268
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_utilization:
+        value: 0.440917
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction:
+        value: 0.440917
+        unit: '1'
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      pull_through_resistance:
+        value: 2.268
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7311-V4
+  title: 'Sheet thicker than 1.5 mm: outside validity for tension'
+  kind: hand_calculation
+  source: 0.5 ≤ t ≤ 1.5 mm.
+  inputs:
+    fastener: self_tapping_screw
+    diameter: 5.5 mm
+    washer_diameter: 16 mm
+    thickness: 2 mm
+    ultimate_strength: 360 MPa
+    load_type: static
+    support_thickness: 4 mm
+    support_ultimate_strength: 360 MPa
+    thread_pitch: 1.8 mm
+  expect:
+    warnings:
+    - outside_validity
+    - pull_out_governs
+    results:
+      pull_out_resistance:
+        value: 4.1184
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_resistance:
+        value: 4.1184
+        unit: kN
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      pull_out_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-05
+      pull_through_resistance:
+        value: 9.216
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7311-B1
+  title: 'Boundary: t_sup/s = 1 takes 0.65'
+  kind: boundary
+  source: t_sup/s ≥ 1.
+  inputs:
+    fastener: self_tapping_screw
+    diameter: 5.5 mm
+    washer_diameter: 16 mm
+    thickness: 0.7 mm
+    ultimate_strength: 360 MPa
+    load_type: static
+    support_thickness: 1.8 mm
+    support_ultimate_strength: 360 MPa
+    thread_pitch: 1.8 mm
+  expect:
+    warnings:
+    - pull_out_governs
+    results:
+      pull_through_resistance:
+        value: 3.2256
+        unit: kN
+        rel_tol: 1.0e-05
+      pull_out_resistance:
+        value: 1.85328
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_resistance:
+        value: 1.85328
+        unit: kN
+        rel_tol: 1.0e-05
+      position_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      pull_out_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7311-R1
+  title: 'Reject: screw without the thread pitch'
+  kind: reject
+  source: s needed.
+  inputs:
+    fastener: self_tapping_screw
+    diameter: 5.5 mm
+    washer_diameter: 16 mm
+    thickness: 0.7 mm
+    ultimate_strength: 360 MPa
+    load_type: static
+    support_thickness: 2 mm
+    support_ultimate_strength: 360 MPa
+  expect_error: missing_input
+- id: G-7311-R2
+  title: 'Reject: shear force without its resistance'
+  kind: reject
+  source: Both needed for (8.2).
+  inputs:
+    fastener: cartridge_fired_pin
+    diameter: 4.5 mm
+    washer_diameter: 15 mm
+    thickness: 0.75 mm
+    ultimate_strength: 360 MPa
+    load_type: static
+    pull_out_resistance: 2 kN
+    tension_force: 0.5 kN
+    shear_force: 0.2 kN
+  expect_error: missing_input

@@ -1,0 +1,230 @@
+calculation: mechanical/G-7310
+cases:
+- id: G-7310-V1
+  title: Screw 5.5 mm through 0.7 mm sheet into a 2 mm purlin
+  kind: hand_calculation
+  source: 't_1 ≥ 2.5t and t < 1.0 mm: α = 3.2√(t/d); F_b,Rd = αf_u·d·t/γ_M2; net section A_net·f_u/γ_M2.'
+  inputs:
+    fastener: self_tapping_screw
+    diameter: 5.5 mm
+    thickness: 0.7 mm
+    thickness_thicker: 2 mm
+    ultimate_strength: 360 MPa
+    net_area: 50 mm**2
+    shear_force: 1 kN
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 1.26582
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.790004
+        unit: '1'
+        rel_tol: 1.0e-05
+      alpha:
+        value: 1.1416097088202812
+        unit: '1'
+        rel_tol: 1.0e-09
+      bearing_resistance:
+        value: 1.2658168451399276
+        unit: kN
+        rel_tol: 1.0e-09
+      net_section_resistance:
+        value: 14.4
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7310-V2
+  title: 'Screw through 1.25 mm sheet into a 4 mm member: α = 2.1'
+  kind: hand_calculation
+  source: t ≥ 1.0 mm and t_1 ≥ 2.5t.
+  inputs:
+    fastener: self_tapping_screw
+    diameter: 5.5 mm
+    thickness: 1.25 mm
+    thickness_thicker: 4 mm
+    ultimate_strength: 360 MPa
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 4.158
+        unit: kN
+        rel_tol: 1.0e-05
+      alpha:
+        value: 2.1
+        unit: '1'
+        rel_tol: 1.0e-09
+      bearing_resistance:
+        value: 4.158
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7310-V3
+  title: 'Screw with t < t_1 < 2.5t: linear interpolation'
+  kind: hand_calculation
+  source: Between α(t_1 = t) and α(t_1 = 2.5t) = 2.1.
+  inputs:
+    fastener: self_tapping_screw
+    diameter: 6.3 mm
+    thickness: 1 mm
+    thickness_thicker: 1.6 mm
+    ultimate_strength: 360 MPa
+  expect:
+    no_warnings: true
+    results:
+      bearing_resistance:
+        value: 2.91201
+        unit: kN
+        rel_tol: 1.0e-05
+      design_resistance:
+        value: 2.91201
+        unit: kN
+        rel_tol: 1.0e-05
+      alpha:
+        value: 1.604946309974012
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7310-V4
+  title: Blind rivet with end-distance cap and tested shear
+  kind: hand_calculation
+  source: α interpolated from 3.6√(t/d) to 2.1; F_b,Rd ≤ f_u·e_1·t/(1.2γ_M2); F_v,Rd = F_v,Rk/γ_M2 ≥ 1.2F_b,Rd.
+  inputs:
+    fastener: blind_rivet
+    diameter: 4.8 mm
+    thickness: 1 mm
+    thickness_thicker: 1.5 mm
+    ultimate_strength: 360 MPa
+    end_distance: 8 mm
+    shear_resistance_characteristic: 3 kN
+  expect:
+    no_warnings: true
+    results:
+      design_resistance:
+        value: 1.92
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_cap:
+        value: 1.92
+        unit: kN
+        rel_tol: 1.0e-05
+      alpha:
+        value: 1.7954451150103323
+        unit: '1'
+        rel_tol: 1.0e-09
+      bearing_resistance:
+        value: 1.92
+        unit: kN
+        rel_tol: 1.0e-09
+      shear_resistance:
+        value: 2.4
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7310-V5
+  title: Cartridge fired pin 4.5 mm, support too thin
+  kind: hand_calculation
+  source: F_b,Rd = 3.2f_u·d·t/γ_M2; t_sup ≥ 6 mm for d = 4.5.
+  inputs:
+    fastener: cartridge_fired_pin
+    diameter: 4.5 mm
+    thickness: 1 mm
+    ultimate_strength: 360 MPa
+    support_thickness: 5 mm
+  expect:
+    warnings:
+    - outside_validity
+    results:
+      design_resistance:
+        value: 4.1472
+        unit: kN
+        rel_tol: 1.0e-05
+      alpha:
+        value: 3.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_resistance:
+        value: 4.1472
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7310-V6
+  title: Rivet with weak tested shear
+  kind: hand_calculation
+  source: F_v,Rd below 1.2F_b,Rd and below F_b,Rd.
+  inputs:
+    fastener: blind_rivet
+    diameter: 4.8 mm
+    thickness: 1 mm
+    thickness_thicker: 1 mm
+    ultimate_strength: 360 MPa
+    shear_resistance_characteristic: 1.5 kN
+  expect:
+    warnings:
+    - deformation_capacity_not_shown
+    - shear_governs
+    results:
+      bearing_resistance:
+        value: 2.27151
+        unit: kN
+        rel_tol: 1.0e-05
+      design_resistance:
+        value: 2.27151
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 1.2
+        unit: kN
+        rel_tol: 1.0e-05
+      alpha:
+        value: 1.6431676725154984
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7310-B1
+  title: 'Boundary: screw spacing exactly 3d is valid'
+  kind: boundary
+  source: p_1 = 3d, e_1 = 3d, e_2 = 1.5d.
+  inputs:
+    fastener: self_tapping_screw
+    diameter: 5 mm
+    thickness: 1 mm
+    thickness_thicker: 1 mm
+    ultimate_strength: 350 MPa
+    end_distance: 15 mm
+    edge_distance: 7.5 mm
+    spacing_along: 15 mm
+    spacing_across: 15 mm
+  expect:
+    no_warnings: true
+    results:
+      bearing_resistance:
+        value: 2.00352
+        unit: kN
+        rel_tol: 1.0e-05
+      design_resistance:
+        value: 2.00352
+        unit: kN
+        rel_tol: 1.0e-05
+      alpha:
+        value: 1.4310835055998654
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7310-R1
+  title: 'Reject: screw without t_1'
+  kind: reject
+  source: t_1 needed.
+  inputs:
+    fastener: self_tapping_screw
+    diameter: 5.5 mm
+    thickness: 0.7 mm
+    ultimate_strength: 360 MPa
+  expect_error: missing_input
+- id: G-7310-R2
+  title: 'Reject: t_1 thinner than t'
+  kind: reject
+  source: t is the thinner part.
+  inputs:
+    fastener: blind_rivet
+    diameter: 4.8 mm
+    thickness: 1.5 mm
+    thickness_thicker: 1 mm
+    ultimate_strength: 360 MPa
+  expect_error: invalid_value

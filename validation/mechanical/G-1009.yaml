@@ -1,0 +1,340 @@
+calculation: mechanical/G-1009
+cases:
+- id: G-1009-V1
+  title: Girders and beams meeting the simplified conditions
+  kind: hand_calculation
+  source: C_p = 504·L_s·L_p⁴/I_p, C_s = 504·S·L_s⁴/I_s; I_d ≥ 3940·S⁴.
+  inputs:
+    secondary_length: 9 m
+    secondary_spacing: 1.8 m
+    secondary_inertia: 1.2e8 mm**4
+    primary_length: 12 m
+    primary_inertia: 1.0e9 mm**4
+    deck_inertia: 5.0e5 mm**4/m
+  expect:
+    no_warnings: true
+    results:
+      primary_ponding_ratio:
+        value: 0.153981
+        unit: '1'
+        rel_tol: 1.0e-05
+      secondary_ponding_ratio:
+        value: 0.193087
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_ratio:
+        value: 12.0888
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_product:
+        value: 0.00541856
+        unit: '1'
+        rel_tol: 1.0e-05
+      primary_flexibility:
+        value: 0.094058496
+        unit: '1'
+        rel_tol: 1.0e-09
+      secondary_flexibility:
+        value: 0.04960116
+        unit: '1'
+        rel_tol: 1.0e-09
+      combined_flexibility:
+        value: 0.13869954
+        unit: '1'
+        rel_tol: 1.0e-09
+      deck_inertia_required:
+        value: 41360.544
+        unit: mm**4/m
+        rel_tol: 1.0e-09
+      simplified_satisfied:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1009-V2
+  title: Fails the simplified check, passes the improved check
+  kind: hand_calculation
+  source: U = (0.8F_y − f_o)/f_o; Δ_w/Δ_o and δ_w/δ_o by C-A-2-1 to C-A-2-3.
+  inputs:
+    secondary_length: 12 m
+    secondary_spacing: 2.5 m
+    secondary_inertia: 1.0e8 mm**4
+    primary_length: 12 m
+    primary_inertia: 8.0e8 mm**4
+    yield_strength: 345 MPa
+    primary_stress: 70 MPa
+    secondary_stress: 60 MPa
+  expect:
+    warnings:
+    - deck_not_checked
+    results:
+      deck_inertia_required:
+        value: 153906.0
+        unit: mm**4/m
+        rel_tol: 1.0e-05
+      primary_flexibility:
+        value: 0.156764
+        unit: '1'
+        rel_tol: 1.0e-05
+      secondary_flexibility:
+        value: 0.261274
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_product:
+        value: 0.0657521
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_flexibility:
+        value: 0.3919104
+        unit: '1'
+        rel_tol: 1.0e-09
+      primary_ponding_ratio:
+        value: 0.5978451986145796
+        unit: '1'
+        rel_tol: 1.0e-09
+      secondary_ponding_ratio:
+        value: 0.7720357807527087
+        unit: '1'
+        rel_tol: 1.0e-09
+      primary_stress_index:
+        value: 2.942857142857143
+        unit: '1'
+        rel_tol: 1.0e-09
+      secondary_stress_index:
+        value: 3.6
+        unit: '1'
+        rel_tol: 1.0e-09
+      improved_satisfied:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+      simplified_satisfied:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1009-V3
+  title: Wall-bearing beams at C_s = 0.5 (Figure A-2.2, C_p = 0 curve)
+  kind: published
+  source: Figure A-2.2 reads U_s ≈ 1.0 at C_s = 0.5 on the C_p = 0 curve.
+  inputs:
+    secondary_length: 5 m
+    secondary_spacing: 1 m
+    secondary_inertia: 630000 mm**4
+    yield_strength: 250 MPa
+    secondary_stress: 100 MPa
+  expect:
+    warnings:
+    - no_primary
+    - deck_not_checked
+    results:
+      simplified_satisfied:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      combined_flexibility:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_inertia_required:
+        value: 3940.0
+        unit: mm**4/m
+        rel_tol: 1.0e-05
+      improved_satisfied:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      primary_flexibility:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      stiffness_product:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      secondary_flexibility:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-09
+      secondary_ponding_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.03
+      secondary_stress_index:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1009-V4
+  title: 'Stiff girders, flexible beams: improved check fails'
+  kind: hand_calculation
+  source: U = (200 − 190)/190 for both members.
+  inputs:
+    secondary_length: 6 m
+    secondary_spacing: 2 m
+    secondary_inertia: 4.0e7 mm**4
+    primary_length: 10 m
+    primary_inertia: 1.0e8 mm**4
+    yield_strength: 250 MPa
+    primary_stress: 190 MPa
+    secondary_stress: 190 MPa
+    deck_inertia: 2.0e5 mm**4/m
+  expect:
+    warnings:
+    - ponding_check_failed
+    results:
+      simplified_satisfied:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      combined_flexibility:
+        value: 0.331793
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_inertia_required:
+        value: 63040.0
+        unit: mm**4/m
+        rel_tol: 1.0e-05
+      primary_stress_index:
+        value: 0.0526316
+        unit: '1'
+        rel_tol: 1.0e-05
+      primary_flexibility:
+        value: 0.3024
+        unit: '1'
+        rel_tol: 1.0e-05
+      secondary_flexibility:
+        value: 0.0326592
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_ratio:
+        value: 3.17259
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_product:
+        value: 0.0146353
+        unit: '1'
+        rel_tol: 1.0e-05
+      primary_ponding_ratio:
+        value: 0.4886081028221385
+        unit: '1'
+        rel_tol: 1.0e-09
+      secondary_ponding_ratio:
+        value: 0.6078689998835272
+        unit: '1'
+        rel_tol: 1.0e-09
+      secondary_stress_index:
+        value: 0.05263157894736842
+        unit: '1'
+        rel_tol: 1.0e-09
+      improved_satisfied:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1009-V5
+  title: 'Small secondary flexibility: Figure A-2.2 intercept for C_p = 0.1'
+  kind: published
+  source: 'Figure A-2.2: the C_p = 0.1 curve meets C_s = 0 at U_s ≈ 0.14.'
+  inputs:
+    secondary_length: 1 m
+    secondary_spacing: 1 m
+    secondary_inertia: 504000 mm**4
+    primary_length: 4.6058 m
+    primary_inertia: 2252000 mm**4
+  expect:
+    warnings:
+    - deck_not_checked
+    results:
+      simplified_satisfied:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      combined_flexibility:
+        value: 0.101612
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_inertia_required:
+        value: 3940.0
+        unit: mm**4/m
+        rel_tol: 1.0e-05
+      primary_ponding_ratio:
+        value: 0.112963
+        unit: '1'
+        rel_tol: 1.0e-05
+      primary_flexibility:
+        value: 0.100712
+        unit: '1'
+        rel_tol: 1.0e-05
+      secondary_flexibility:
+        value: 0.001
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_product:
+        value: 0.000112103
+        unit: '1'
+        rel_tol: 1.0e-05
+      secondary_ponding_ratio:
+        value: 0.14
+        unit: '1'
+        rel_tol: 0.05
+- id: G-1009-B1
+  title: 'Boundary: C_p + 0.9C_s = 0.25 exactly'
+  kind: boundary
+  source: Equal to the limit passes.
+  inputs:
+    secondary_length: 5 m
+    secondary_spacing: 1 m
+    secondary_inertia: 1134000.0 mm**4
+    deck_inertia: 4000 mm**4/m
+  expect:
+    warnings:
+    - no_primary
+    results:
+      deck_inertia_required:
+        value: 3940.0
+        unit: mm**4/m
+        rel_tol: 1.0e-05
+      secondary_ponding_ratio:
+        value: 0.384615
+        unit: '1'
+        rel_tol: 1.0e-05
+      primary_flexibility:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      secondary_flexibility:
+        value: 0.277778
+        unit: '1'
+        rel_tol: 1.0e-05
+      deck_ratio:
+        value: 1.01523
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_product:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      combined_flexibility:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-09
+      simplified_satisfied:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1009-R1
+  title: 'Reject: primary length without its inertia'
+  kind: reject
+  source: Both needed.
+  inputs:
+    secondary_length: 9 m
+    secondary_spacing: 1.8 m
+    secondary_inertia: 1.2e8 mm**4
+    primary_length: 12 m
+  expect_error: missing_input
+- id: G-1009-R2
+  title: 'Reject: flexibility coefficient of 1 or more'
+  kind: reject
+  source: Framing cannot resist ponding.
+  inputs:
+    secondary_length: 12 m
+    secondary_spacing: 3 m
+    secondary_inertia: 1.0e7 mm**4
+  expect_error: invalid_value
