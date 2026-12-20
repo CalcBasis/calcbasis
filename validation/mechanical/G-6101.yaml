@@ -1,0 +1,162 @@
+calculation: mechanical/G-6101
+cases:
+- id: G-6101-V1
+  title: Direct flange connection, bending only
+  kind: hand_calculation
+  source: P_f = M/(d − t_f) = 300 000/(450 − 15).
+  inputs:
+    moment: 300 kN*m
+    beam_depth: 450 mm
+    flange_thickness: 15 mm
+  expect:
+    no_warnings: true
+    results:
+      lever_arm:
+        value: 435.0
+        unit: mm
+        rel_tol: 1.0e-05
+      couple_force:
+        value: 689.655
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_flange_force:
+        value: 689.6551724137931
+        unit: kN
+        rel_tol: 1.0e-09
+      compression_flange_force:
+        value: 689.6551724137931
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6101-V2
+  title: Flange plates with axial tension
+  kind: hand_calculation
+  source: d_m = d + t_p = 470 mm; P_f = 300 000/470 ± 100/2.
+  inputs:
+    moment: 300 kN*m
+    axial_force: 100 kN
+    beam_depth: 450 mm
+    flange_thickness: 15 mm
+    flange_plate_thickness: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      lever_arm:
+        value: 470.0
+        unit: mm
+        rel_tol: 1.0e-05
+      couple_force:
+        value: 638.298
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_flange_force:
+        value: 688.2978723404256
+        unit: kN
+        rel_tol: 1.0e-09
+      compression_flange_force:
+        value: 588.2978723404256
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6101-V3
+  title: Axial compression
+  kind: hand_calculation
+  source: N = −200 kN adds 100 kN to the compression flange.
+  inputs:
+    moment: 150 kN*m
+    axial_force: -200 kN
+    beam_depth: 300 mm
+    flange_thickness: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      lever_arm:
+        value: 290.0
+        unit: mm
+        rel_tol: 1.0e-05
+      couple_force:
+        value: 517.241
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_flange_force:
+        value: 417.2413793103449
+        unit: kN
+        rel_tol: 1.0e-09
+      compression_flange_force:
+        value: 617.2413793103449
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6101-V4
+  title: Axial tension larger than the couple
+  kind: hand_calculation
+  source: Both flanges end up in tension.
+  inputs:
+    moment: 20 kN*m
+    axial_force: 400 kN
+    beam_depth: 300 mm
+    flange_thickness: 10 mm
+  expect:
+    warnings:
+    - both_flanges_in_tension
+    results:
+      tension_flange_force:
+        value: 268.966
+        unit: kN
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 290.0
+        unit: mm
+        rel_tol: 1.0e-05
+      couple_force:
+        value: 68.9655
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_flange_force:
+        value: -131.0344827586207
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6101-B1
+  title: 'Boundary: zero moment'
+  kind: boundary
+  source: Only the axial force, split equally.
+  inputs:
+    moment: 0 kN*m
+    axial_force: 100 kN
+    beam_depth: 300 mm
+    flange_thickness: 10 mm
+  expect:
+    warnings:
+    - both_flanges_in_tension
+    results:
+      lever_arm:
+        value: 290.0
+        unit: mm
+        rel_tol: 1.0e-05
+      couple_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      tension_flange_force:
+        value: 50
+        unit: kN
+        rel_tol: 1.0e-09
+      compression_flange_force:
+        value: -50
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6101-R1
+  title: 'Reject: flange thicker than half the depth'
+  kind: reject
+  source: t_f ≥ d/2 is not an I-section.
+  inputs:
+    moment: 10 kN*m
+    beam_depth: 20 mm
+    flange_thickness: 12 mm
+  expect_error: invalid_value
+- id: G-6101-R2
+  title: 'Reject: zero depth'
+  kind: reject
+  source: d must be positive.
+  inputs:
+    moment: 10 kN*m
+    beam_depth: 0 mm
+    flange_thickness: 10 mm
+  expect_error: out_of_scope

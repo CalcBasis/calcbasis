@@ -1,0 +1,274 @@
+calculation: mechanical/G-6201
+cases:
+- id: G-6201-V1
+  title: 45° brace at a strong-axis joint
+  kind: hand_calculation
+  source: ᾱ = e_b·tanθ − e_c + β·tanθ = 200 − 150 + 200 = 250 mm; r = √(400² + 400²); H_c = e_c·P/r, V_c = β·P/r,
+    H_b = ᾱ·P/r, V_b = e_b·P/r.
+  inputs:
+    brace_force: 500 kN
+    brace_angle: 45 deg
+    beam_depth: 400 mm
+    column_depth: 300 mm
+    beta: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      beam_interface_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      check_horizontal:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      check_vertical:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      ideal_alpha:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-09
+      control_distance:
+        value: 565.685424949238
+        unit: mm
+        rel_tol: 1.0e-09
+      column_horizontal:
+        value: 132.58252147247765
+        unit: kN
+        rel_tol: 1.0e-09
+      column_vertical:
+        value: 176.7766952966369
+        unit: kN
+        rel_tol: 1.0e-09
+      beam_horizontal:
+        value: 220.9708691207961
+        unit: kN
+        rel_tol: 1.0e-09
+      beam_vertical:
+        value: 176.7766952966369
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6201-V2
+  title: Actual α larger than ideal
+  kind: hand_calculation
+  source: M_b = V_b·(α − ᾱ) = V_b·50 mm.
+  inputs:
+    brace_force: 500 kN
+    brace_angle: 45 deg
+    beam_depth: 400 mm
+    column_depth: 300 mm
+    beta: 200 mm
+    alpha: 300 mm
+  expect:
+    warnings:
+    - interface_moment
+    results:
+      column_horizontal:
+        value: 132.583
+        unit: kN
+        rel_tol: 1.0e-05
+      column_vertical:
+        value: 176.777
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_horizontal:
+        value: 220.971
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_vertical:
+        value: 176.777
+        unit: kN
+        rel_tol: 1.0e-05
+      ideal_alpha:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-05
+      control_distance:
+        value: 565.685
+        unit: mm
+        rel_tol: 1.0e-05
+      check_horizontal:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      check_vertical:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      beam_interface_moment:
+        value: 8.838834764831844
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-6201-V3
+  title: Weak-axis (web) connection, 60° brace
+  kind: hand_calculation
+  source: 'e_c = 0, so the column interface takes no horizontal force: ᾱ = (e_b + β)·tanθ.'
+  inputs:
+    brace_force: 300 kN
+    brace_angle: 60 deg
+    beam_depth: 400 mm
+    column_depth: 300 mm
+    beta: 250 mm
+    column_connection: web
+  expect:
+    no_warnings: true
+    results:
+      column_vertical:
+        value: 83.3333
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_vertical:
+        value: 66.6667
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_interface_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      control_distance:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-05
+      check_horizontal:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      check_vertical:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      ideal_alpha:
+        value: 779.4228634059946
+        unit: mm
+        rel_tol: 1.0e-09
+      column_horizontal:
+        value: 0.0
+        unit: kN
+        rel_tol: 1.0e-09
+      beam_horizontal:
+        value: 259.8076211353316
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6201-V4
+  title: Equilibrium check at 35°
+  kind: cross_check
+  source: Interface forces must sum to the brace components P·sinθ and P·cosθ.
+  inputs:
+    brace_force: 800 kN
+    brace_angle: 35 deg
+    beam_depth: 600 mm
+    column_depth: 350 mm
+    beta: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      column_horizontal:
+        value: 191.135
+        unit: kN
+        rel_tol: 1.0e-05
+      column_vertical:
+        value: 327.661
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_horizontal:
+        value: 267.726
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_vertical:
+        value: 327.661
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_interface_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      ideal_alpha:
+        value: 245.125
+        unit: mm
+        rel_tol: 1.0e-05
+      control_distance:
+        value: 732.465
+        unit: mm
+        rel_tol: 1.0e-05
+      check_horizontal:
+        value: 0.0
+        unit: kN
+        rel_tol: 1.0e-09
+      check_vertical:
+        value: 0.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6201-B1
+  title: 'Boundary: β = 0 (gusset not welded to the column)'
+  kind: boundary
+  source: With β = 0 the column interface takes no vertical force.
+  inputs:
+    brace_force: 500 kN
+    brace_angle: 45 deg
+    beam_depth: 400 mm
+    column_depth: 300 mm
+    beta: 0 mm
+  expect:
+    no_warnings: true
+    results:
+      column_horizontal:
+        value: 265.165
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_horizontal:
+        value: 88.3883
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_vertical:
+        value: 353.553
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_interface_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      ideal_alpha:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-05
+      control_distance:
+        value: 282.843
+        unit: mm
+        rel_tol: 1.0e-05
+      check_horizontal:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      check_vertical:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      column_vertical:
+        value: 0.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6201-R1
+  title: 'Reject: brace too steep for the gusset'
+  kind: reject
+  source: ᾱ ≤ 0.
+  inputs:
+    brace_force: 500 kN
+    brace_angle: 10 deg
+    beam_depth: 300 mm
+    column_depth: 600 mm
+    beta: 100 mm
+  expect_error: out_of_scope
+- id: G-6201-R2
+  title: 'Reject: unknown column connection'
+  kind: reject
+  source: flange or web only.
+  inputs:
+    brace_force: 500 kN
+    brace_angle: 45 deg
+    beam_depth: 400 mm
+    column_depth: 300 mm
+    beta: 200 mm
+    column_connection: seat
+  expect_error: invalid_value
