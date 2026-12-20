@@ -1,0 +1,280 @@
+calculation: mechanical/G-9201
+cases:
+- id: G-9201-V1
+  title: Uniform load on a 32 × 5 grating at 30 mm pitch
+  kind: hand_calculation
+  source: w = 5 × 0.030 = 0.15 N/mm; M = wL²/8; σ = M/(t·d²/6); δ = 5wL⁴/(384EI).
+  inputs:
+    span: 1000 mm
+    bar_depth: 32 mm
+    bar_thickness: 5 mm
+    bar_pitch: 30 mm
+    uniform_load: 5 kN/m**2
+    design_strength: 215 MPa
+    deflection_ratio: '200'
+  expect:
+    no_warnings: true
+    results:
+      bar_moment:
+        value: 0.01875
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.102198
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 1440.04
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_utilisation:
+        value: 0.138885
+        unit: '1'
+        rel_tol: 1.0e-05
+      uniform_load_for_deflection:
+        value: 36.0011
+        unit: kN/m**2
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 853.333
+        unit: mm**3
+        rel_tol: 1.0e-05
+      bars_per_metre:
+        value: 33.3333
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 21.97265625
+        unit: MPa
+        rel_tol: 1.0e-09
+      deflection:
+        value: 0.6944230459268811
+        unit: mm
+        rel_tol: 1.0e-09
+      allowable_uniform_load:
+        value: 48.92444444444445
+        unit: kN/m**2
+        rel_tol: 1.0e-09
+- id: G-9201-V2
+  title: 'Point load over 100 mm: four bars share it, overstressed'
+  kind: hand_calculation
+  source: n = ⌊100/30⌋ + 1 = 4; M = PL/(4n).
+  inputs:
+    span: 1200 mm
+    bar_depth: 40 mm
+    bar_thickness: 5 mm
+    bar_pitch: 30 mm
+    point_load: 4.5 kN
+    load_width: 100 mm
+    design_strength: 215 MPa
+    deflection_limit: 6 mm
+  expect:
+    warnings:
+    - deflection_exceeded
+    - stress_exceeded
+    results:
+      bending_stress:
+        value: 253.125
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 1.17733
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 7.37257
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 162.765
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_utilisation:
+        value: 1.22876
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_uniform_load:
+        value: 53.0864
+        unit: kN/m**2
+        rel_tol: 1.0e-05
+      uniform_load_for_deflection:
+        value: 40.6914
+        unit: kN/m**2
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 1333.33
+        unit: mm**3
+        rel_tol: 1.0e-05
+      bars_per_metre:
+        value: 33.3333
+        unit: '1'
+        rel_tol: 1.0e-05
+      bars_sharing:
+        value: 4
+        unit: '1'
+        rel_tol: 1.0e-12
+      bar_moment:
+        value: 0.33749999999999997
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-9201-V3
+  title: Uniform and point load together
+  kind: hand_calculation
+  source: Moments and deflections add.
+  inputs:
+    span: 900 mm
+    bar_depth: 30 mm
+    bar_thickness: 3 mm
+    bar_pitch: 40 mm
+    uniform_load: 4 kN/m**2
+    point_load: 1 kN
+    load_width: 200 mm
+    design_strength: 215 MPa
+  expect:
+    no_warnings: true
+    results:
+      bar_moment:
+        value: 0.0537
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 119.333
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.555039
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 2.8034
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 321.039
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_uniform_load:
+        value: 23.8889
+        unit: kN/m**2
+        rel_tol: 1.0e-05
+      bars_sharing:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 450.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      bars_per_metre:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9201-V4
+  title: Stainless grating, slender bars
+  kind: hand_calculation
+  source: d/t = 25 > 20.
+  inputs:
+    span: 800 mm
+    bar_depth: 50 mm
+    bar_thickness: 2 mm
+    bar_pitch: 34 mm
+    uniform_load: 3 kN/m**2
+    design_strength: 200 MPa
+    elastic_modulus: 200000 MPa
+  expect:
+    warnings:
+    - slender_bar
+    results:
+      bar_moment:
+        value: 0.00816
+        unit: kN*m
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 9.792
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.04896
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 0.13056
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 6127.45
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_uniform_load:
+        value: 61.2745
+        unit: kN/m**2
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 833.333
+        unit: mm**3
+        rel_tol: 1.0e-05
+      bars_per_metre:
+        value: 29.4118
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9201-B1
+  title: 'Boundary: true point load on one bar'
+  kind: boundary
+  source: b = 0 gives n = 1.
+  inputs:
+    span: 1000 mm
+    bar_depth: 40 mm
+    bar_thickness: 5 mm
+    bar_pitch: 30 mm
+    point_load: 1 kN
+    design_strength: 215 MPa
+  expect:
+    no_warnings: true
+    results:
+      bending_stress:
+        value: 187.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.872093
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 3.79248
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 263.68
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_uniform_load:
+        value: 76.4444
+        unit: kN/m**2
+        rel_tol: 1.0e-05
+      section_modulus:
+        value: 1333.33
+        unit: mm**3
+        rel_tol: 1.0e-05
+      bars_per_metre:
+        value: 33.3333
+        unit: '1'
+        rel_tol: 1.0e-05
+      bars_sharing:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-12
+      bar_moment:
+        value: 0.25
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-9201-R1
+  title: 'Reject: no load'
+  kind: reject
+  source: Neither load given.
+  inputs:
+    span: 1000 mm
+    bar_depth: 40 mm
+    bar_thickness: 5 mm
+    bar_pitch: 30 mm
+    design_strength: 215 MPa
+  expect_error: missing_input

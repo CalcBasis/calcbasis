@@ -1,0 +1,262 @@
+calculation: mechanical/G-3309
+cases:
+- id: G-3309-V1
+  title: 'Uniform moment: closed form'
+  kind: hand_calculation
+  source: M_cr,0 = (π/L)·√(E·I_z·(G·I_t + π²·E·I_w/L²)); for uniform moment the sine series is exact.
+  inputs:
+    length: 6000 mm
+    inertia_z: 6.04e6 mm**4
+    torsion_constant: 1.57e5 mm**4
+    warping_constant: 1.25e11 mm**6
+    end_moment_left: 100 kN*m
+    end_moment_right: 100 kN*m
+  expect:
+    no_warnings: true
+    results:
+      load_factor:
+        value: 0.83215
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 100.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      uniform_moment_mcr:
+        value: 83.215
+        unit: kN*m
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 83.21497401302659
+        unit: kN*m
+        rel_tol: 1.0e-06
+      equivalent_c1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-3309-V2
+  title: 'Uniform load at the shear centre: C_1 ≈ 1.13'
+  kind: cross_check
+  source: 'Classical result for a simply supported beam under uniform load (Timoshenko & Gere): C_1 ≈ 1.13.'
+  inputs:
+    length: 6000 mm
+    inertia_z: 6.04e6 mm**4
+    torsion_constant: 1.57e5 mm**4
+    warping_constant: 1.25e11 mm**6
+    uniform_load: 10 kN/m
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 94.1196
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 2.09155
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      uniform_moment_mcr:
+        value: 83.215
+        unit: kN*m
+        rel_tol: 1.0e-05
+      equivalent_c1:
+        value: 1.13
+        unit: '1'
+        rel_tol: 0.01
+- id: G-3309-V3
+  title: 'Point load at mid-span: C_1 ≈ 1.35'
+  kind: cross_check
+  source: 'Classical result for a central point load at the shear centre: C_1 ≈ 1.35.'
+  inputs:
+    length: 6000 mm
+    inertia_z: 6.04e6 mm**4
+    torsion_constant: 1.57e5 mm**4
+    warping_constant: 1.25e11 mm**6
+    point_load: 50 kN
+    point_load_position: 3000 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 113.297
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.51062
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 75.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      uniform_moment_mcr:
+        value: 83.215
+        unit: kN*m
+        rel_tol: 1.0e-05
+      equivalent_c1:
+        value: 1.35
+        unit: '1'
+        rel_tol: 0.02
+- id: G-3309-V4
+  title: 'Double-curvature end moments ψ = −1: C_1 ≈ 2.7'
+  kind: cross_check
+  source: 'Classical result for equal and opposite end moments: C_1 ≈ 2.7 (depends slightly on the torsion parameter).'
+  inputs:
+    length: 6000 mm
+    inertia_z: 6.04e6 mm**4
+    torsion_constant: 1.57e5 mm**4
+    warping_constant: 1.25e11 mm**6
+    end_moment_left: 100 kN*m
+    end_moment_right: -100 kN*m
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 225.714
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 2.25714
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 100.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      uniform_moment_mcr:
+        value: 83.215
+        unit: kN*m
+        rel_tol: 1.0e-05
+      equivalent_c1:
+        value: 2.7
+        unit: '1'
+        rel_tol: 0.02
+- id: G-3309-V5
+  title: Uniform load on the top flange
+  kind: hand_calculation
+  source: Destabilising load height z_q = +150 mm lowers M_cr below the shear-centre value.
+  inputs:
+    length: 6000 mm
+    inertia_z: 6.04e6 mm**4
+    torsion_constant: 1.57e5 mm**4
+    warping_constant: 1.25e11 mm**6
+    uniform_load: 10 kN/m
+    uniform_load_height: 150 mm
+  expect:
+    warnings:
+    - load_height_in_factor
+    results:
+      critical_moment:
+        value: 70.9124
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.57583
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      equivalent_c1:
+        value: 0.852159
+        unit: '1'
+        rel_tol: 1.0e-05
+      uniform_moment_mcr:
+        value: 83.215
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-3309-V6
+  title: Uniform load hung from the bottom flange
+  kind: hand_calculation
+  source: z_q = −150 mm raises M_cr.
+  inputs:
+    length: 6000 mm
+    inertia_z: 6.04e6 mm**4
+    torsion_constant: 1.57e5 mm**4
+    warping_constant: 1.25e11 mm**6
+    uniform_load: 10 kN/m
+    uniform_load_height: -150 mm
+  expect:
+    warnings:
+    - load_height_in_factor
+    results:
+      critical_moment:
+        value: 124.82
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 2.77378
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      equivalent_c1:
+        value: 1.49997
+        unit: '1'
+        rel_tol: 1.0e-05
+      uniform_moment_mcr:
+        value: 83.215
+        unit: kN*m
+        rel_tol: 1.0e-05
+- id: G-3309-B1
+  title: 'Boundary: one end moment only (ψ = 0)'
+  kind: boundary
+  source: C_1 between 1.75 and 1.9 for ψ = 0.
+  inputs:
+    length: 6000 mm
+    inertia_z: 6.04e6 mm**4
+    torsion_constant: 1.57e5 mm**4
+    warping_constant: 1.25e11 mm**6
+    end_moment_left: 100 kN*m
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 152.445
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.52445
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 100.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      uniform_moment_mcr:
+        value: 83.215
+        unit: kN*m
+        rel_tol: 1.0e-05
+      equivalent_c1:
+        value: 1.83
+        unit: '1'
+        rel_tol: 0.04
+- id: G-3309-R1
+  title: 'Reject: no load'
+  kind: reject
+  source: Nothing to buckle under.
+  inputs:
+    length: 6000 mm
+    inertia_z: 6.04e6 mm**4
+    torsion_constant: 1.57e5 mm**4
+    warping_constant: 1.25e11 mm**6
+  expect_error: missing_input
+- id: G-3309-R2
+  title: 'Reject: point load outside the span'
+  kind: reject
+  source: a > L.
+  inputs:
+    length: 6000 mm
+    inertia_z: 6.04e6 mm**4
+    torsion_constant: 1.57e5 mm**4
+    warping_constant: 1.25e11 mm**6
+    point_load: 10 kN
+    point_load_position: 7000 mm
+  expect_error: invalid_value

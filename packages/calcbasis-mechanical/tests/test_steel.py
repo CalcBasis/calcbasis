@@ -4224,3 +4224,21 @@ def test_batch96_en_partial_factors_sheeting_spans_and_deflection_definitions():
     assert three["end_reaction"] == pytest.approx(0.4)
     d = _run("G-8003", span="8 m", initial_deflection="20 mm", variable_deflection="18 mm", precamber="10 mm")
     assert d["remaining_deflection"] == pytest.approx(28.0)
+
+
+def test_batch97_energy_critical_moment_semi_continuous_purlins_and_grating():
+    sec = dict(length="6000 mm", inertia_z="6.04e6 mm**4", torsion_constant="1.57e5 mm**4",
+               warping_constant="1.25e11 mm**6")  # fmt: skip
+    uniform = _run("G-3309", **sec, end_moment_left="50 kN*m", end_moment_right="50 kN*m")
+    assert uniform["equivalent_c1"] == pytest.approx(1.0, rel=1e-6)
+    top = _run("G-3309", **sec, uniform_load="10 kN/m", uniform_load_height="150 mm")
+    centre = _run("G-3309", **sec, uniform_load="10 kN/m")
+    assert top["critical_moment"] < centre["critical_moment"]
+    rigid = _run("G-7304", span="6 m", number_of_spans="2", load="2 kN/m", second_moment="4e6 mm**4")
+    soft = _run("G-7304", span="6 m", number_of_spans="2", load="2 kN/m", second_moment="4e6 mm**4",
+                rotational_stiffness="500 kN*m")  # fmt: skip
+    assert rigid["support_moment"] == pytest.approx(9.0)
+    assert soft["support_moment"] < rigid["support_moment"] and soft["span_moment"] > rigid["span_moment"]
+    grating = _run("G-9201", span="1000 mm", bar_depth="40 mm", bar_thickness="5 mm", bar_pitch="30 mm",
+                   point_load="1 kN", design_strength="215 MPa")  # fmt: skip
+    assert grating["bar_moment"] == pytest.approx(0.25)

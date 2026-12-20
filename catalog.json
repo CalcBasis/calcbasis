@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 864,
+    "available": 867,
     "hosted": 82,
     "planned": 0
   },
@@ -5806,7 +5806,7 @@
           "description": "Tightening torque M_A for that preload.",
           "unit": "N*m",
           "symbol": "M_A",
-          "symbol_latex": "M_{A}"
+          "symbol_latex": "M_A"
         }
       ],
       "intermediates": [
@@ -16584,7 +16584,7 @@
       "group": "steel-sections",
       "slug": "g-1110-en-partial-factors",
       "guidance": "Use this to look up the partial factor the steel Eurocodes recommend for a resistance, and to divide a characteristic resistance by it. Check the National Annex of the country where the structure is built: it may set other values.",
-      "updated": "2026-12-20T08:24:00+00:00",
+      "updated": "2026-12-20T08:39:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -28013,7 +28013,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**4"
           },
-          "symbol_latex": "I_{z}"
+          "symbol_latex": "I_z"
         },
         {
           "name": "torsion_constant",
@@ -35518,7 +35518,7 @@
           "description": "Multiplier of both loads at elastic buckling.",
           "unit": "1",
           "symbol": "α_cr",
-          "symbol_latex": "\\alpha_{\\mathrm{cr}}"
+          "symbol_latex": "\\alpha_{cr}"
         },
         {
           "name": "critical_base_force",
@@ -40046,7 +40046,7 @@
           "required": true,
           "symbol": "M_A",
           "unit": "kN*m",
-          "symbol_latex": "M_{A}"
+          "symbol_latex": "M_A"
         },
         {
           "name": "moment_centre",
@@ -40055,7 +40055,7 @@
           "required": true,
           "symbol": "M_B",
           "unit": "kN*m",
-          "symbol_latex": "M_{B}"
+          "symbol_latex": "M_B"
         },
         {
           "name": "moment_three_quarter",
@@ -44916,7 +44916,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**4"
           },
-          "symbol_latex": "I_{z}"
+          "symbol_latex": "I_z"
         },
         {
           "name": "torsion_constant",
@@ -45436,7 +45436,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**4"
           },
-          "symbol_latex": "I_{z}"
+          "symbol_latex": "I_z"
         },
         {
           "name": "warping_constant",
@@ -45836,6 +45836,338 @@
         }
       ],
       "featured_case": "G-3307-V1"
+    },
+    {
+      "id": "mechanical/G-3309",
+      "name": "Elastic critical moment by the energy method (any moment diagram)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Elastic critical moment of a doubly symmetric beam with fork supports under any combination of end moments, a uniform load and a point load, each load at its own height above the shear centre. Solves the buckling eigenvalue problem by the Rayleigh-Ritz energy method with sine series, so no C_1 or C_2 factor has to be looked up; the equivalent C_1 is reported for comparison.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Length between fork supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "inertia_z",
+          "description": "Second moment of area about the minor axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_z",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_z"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "St Venant torsion constant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_t",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "warping_constant",
+          "description": "Warping constant.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_w",
+          "unit": "mm**6",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**6"
+          },
+          "symbol_latex": "I_w"
+        },
+        {
+          "name": "end_moment_left",
+          "description": "Moment at the left end, sagging positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_A",
+          "unit": "kN*m",
+          "default": {
+            "value": 0.0,
+            "reason": "No end moment.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_A"
+        },
+        {
+          "name": "end_moment_right",
+          "description": "Moment at the right end, sagging positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_B",
+          "unit": "kN*m",
+          "default": {
+            "value": 0.0,
+            "reason": "No end moment.",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_B"
+        },
+        {
+          "name": "uniform_load",
+          "description": "Uniform load, downward positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "kN/m",
+          "default": {
+            "value": 0.0,
+            "reason": "No uniform load.",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "uniform_load_height",
+          "description": "Height of the uniform load above the shear centre (top flange positive).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_q",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "Load at the shear centre.",
+            "unit": "mm"
+          },
+          "symbol_latex": "z_q"
+        },
+        {
+          "name": "point_load",
+          "description": "Point load, downward positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "No point load.",
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "point_load_position",
+          "description": "Distance of the point load from the left end.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Only needed with a point load.",
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "point_load_height",
+          "description": "Height of the point load above the shear centre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_P",
+          "unit": "mm",
+          "default": {
+            "value": 0.0,
+            "reason": "Load at the shear centre.",
+            "unit": "mm"
+          },
+          "symbol_latex": "z_P"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "Structural steel.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 81000.0,
+            "reason": "Structural steel.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_moment",
+          "description": "Elastic critical moment, at the section of largest moment.",
+          "unit": "kN*m",
+          "symbol": "M_cr",
+          "symbol_latex": "M_{cr}"
+        },
+        {
+          "name": "load_factor",
+          "description": "Factor on the given loads at buckling.",
+          "unit": "1",
+          "symbol": "α_cr",
+          "symbol_latex": "\\alpha_{cr}"
+        },
+        {
+          "name": "max_moment",
+          "description": "Largest moment under the given loads.",
+          "unit": "kN*m",
+          "symbol": "M_max",
+          "symbol_latex": "M_{max}"
+        },
+        {
+          "name": "equivalent_c1",
+          "description": "M_cr/M_cr,0.",
+          "unit": "1",
+          "symbol": "C_1,eq",
+          "symbol_latex": "C_{1,eq}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "uniform_moment_mcr",
+          "description": "M_cr under uniform moment.",
+          "unit": "kN*m",
+          "symbol": "M_cr,0",
+          "symbol_latex": "M_{cr,0}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "U = ½∫(E·I_z·u″² + G·I_t·φ′² + E·I_w·φ″²)dx",
+          "latex": "U = \\tfrac12\\int(EI_zu''^2 + GI_t\\varphi'^2 + EI_w\\varphi''^2)dx"
+        },
+        {
+          "text": "δ²Π = U + ∫M·u″·φ dx − ½∫q·z_q·φ²dx − ½·P·z_P·φ(a)²",
+          "latex": "\\delta^2\\Pi = U + \\int Mu''\\varphi\\,dx - \\tfrac12\\int qz_q\\varphi^2dx - \\tfrac12Pz_P\\varphi(a)^2"
+        },
+        {
+          "text": "u = Σ a_n·sin(nπx/L),   φ = Σ b_n·sin(nπx/L)",
+          "latex": "u = \\sum a_n\\sin\\dfrac{n\\pi x}{L}, \\quad \\varphi = \\sum b_n\\sin\\dfrac{n\\pi x}{L}"
+        },
+        {
+          "text": "det(K − α_cr·G) = 0,   M_cr = α_cr·M_max",
+          "latex": "\\det(K - \\alpha_{cr}G) = 0, \\quad M_{cr} = \\alpha_{cr}M_{max}"
+        },
+        {
+          "text": "M_cr,0 = (π/L)·√(E·I_z·(G·I_t + π²·E·I_w/L²))",
+          "latex": "M_{cr,0} = \\dfrac{\\pi}{L}\\sqrt{EI_z\\left(GI_t + \\dfrac{\\pi^2EI_w}{L^2}\\right)}"
+        }
+      ],
+      "assumptions": [
+        "Doubly symmetric section, fork supports at both ends, no intermediate restraint, small displacements.",
+        "Twenty sine terms for each of u and φ; point loads converge more slowly than distributed ones."
+      ],
+      "limitations": [
+        "Monosymmetric sections, warping or lateral end fixity, cantilevers and continuous restraint are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Energy method for lateral-torsional buckling (Timoshenko & Gere, Theory of Elastic Stability, ch. 6; Trahair, Flexural-Torsional Buckling of Structures)",
+          "license_status": "own_derivation",
+          "note": "Second variation of the total potential: ½∫(E·I_z·u″² + G·I_t·φ′² + E·I_w·φ″²)dx + ∫M·u″·φ dx − ½∫q·z_q·φ²dx − ½·P·z_P·φ(a)². Fork supports (u = φ = 0, u″ = φ″ = 0 at the ends); u and φ are sine series of 20 terms each and the smallest load factor is found from the generalised eigenvalue problem by Jacobi rotations. Checked against the closed form for uniform moment."
+        }
+      ],
+      "related": [
+        "mechanical/G-3301",
+        "mechanical/G-3302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-3309.yaml"
+      },
+      "name_zh": "能量法求任意弯矩图下的弹性临界弯矩（Rayleigh-Ritz 特征值）",
+      "keywords": [
+        "elastic critical moment",
+        "Mcr energy method",
+        "Rayleigh-Ritz lateral torsional buckling",
+        "eigenvalue Mcr",
+        "load height destabilising",
+        "临界弯矩 能量法",
+        "侧扭屈曲 特征值",
+        "任意弯矩图 临界弯矩"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3309-energy-critical-moment",
+      "guidance": "Use this when the moment diagram does not match a table of C1 values: several loads together, a point load off centre, or loads at different heights. Enter the section's minor-axis, torsion and warping constants and the loads; the beam has fork supports at both ends.",
+      "updated": "2026-12-20T09:01:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 397,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/397"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3309-V2"
     },
     {
       "id": "mechanical/G-3310",
@@ -59733,7 +60065,7 @@
           "description": "Elastic critical load factor of the storey.",
           "unit": "1",
           "symbol": "α_cr",
-          "symbol_latex": "\\alpha_{\\mathrm{cr}}"
+          "symbol_latex": "\\alpha_{cr}"
         },
         {
           "name": "ratio",
@@ -59869,7 +60201,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "\\alpha_{\\mathrm{cr}}"
+          "symbol_latex": "\\alpha_{cr}"
         },
         {
           "name": "sway_effect",
@@ -63226,7 +63558,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**4"
           },
-          "symbol_latex": "I_{z}"
+          "symbol_latex": "I_z"
         },
         {
           "name": "warping_constant",
@@ -64671,7 +65003,7 @@
             "hard_min_exclusive": false,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{A}"
+          "symbol_latex": "M_A"
         },
         {
           "name": "support_moment_right",
@@ -64685,7 +65017,7 @@
             "hard_min_exclusive": false,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{B}"
+          "symbol_latex": "M_B"
         },
         {
           "name": "midspan_moment",
@@ -66286,7 +66618,7 @@
           "description": "Factor on all three stresses at which the panel buckles.",
           "unit": "1",
           "symbol": "α_cr",
-          "symbol_latex": "\\alpha_{\\mathrm{cr}}"
+          "symbol_latex": "\\alpha_{cr}"
         }
       ],
       "intermediates": [
@@ -73193,7 +73525,7 @@
           "description": "Moment of inertia about the web mid-plane.",
           "unit": "mm^4",
           "symbol": "I_z",
-          "symbol_latex": "I_{z}"
+          "symbol_latex": "I_z"
         },
         {
           "name": "radius_of_gyration",
@@ -74142,7 +74474,7 @@
           "description": "Second moment of area of the stiffener given.",
           "unit": "mm**4",
           "symbol": "I_z",
-          "symbol_latex": "I_{z}"
+          "symbol_latex": "I_z"
         },
         {
           "name": "outstand_utilization",
@@ -76497,7 +76829,7 @@
           "description": "Second moment of area of one corrugation of length w about the web centre line.",
           "unit": "mm**4",
           "symbol": "I_z",
-          "symbol_latex": "I_{z}"
+          "symbol_latex": "I_z"
         },
         {
           "name": "corrugation_angle",
@@ -91078,6 +91410,369 @@
       "featured_case": "G-7302-V1"
     },
     {
+      "id": "mechanical/G-7304",
+      "name": "Semi-continuous purlins with overlaps or sleeves",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Moments, reactions and deflection of purlins over two to eight equal spans whose continuity comes from overlaps or sleeves, modelled as a rotational spring at each internal support. Shows how much of the fully continuous support moment the joint carries, and the moment and shear at the end of the overlap, where the single section must resist them (EN 1993-1-3 10.1.3.4).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span, equal for all spans.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "number_of_spans",
+          "description": "Number of equal spans.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 2,
+            "hard_min_exclusive": false,
+            "hard_max": 8,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "load",
+          "description": "Design uniform line load on the purlin.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "service_load",
+          "description": "Serviceability line load for the deflection; the design load if not given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_ser",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_{ser}"
+        },
+        {
+          "name": "second_moment",
+          "description": "Second moment of area of the single purlin (effective at serviceability).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "Structural steel.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "rotational_stiffness",
+          "description": "Moment-rotation stiffness of the overlap or sleeve, from tests or the maker.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "lap_length",
+          "description": "Overlap length on each side of the support.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "support_moment_resistance",
+          "description": "Moment resistance of the overlapped or sleeved part.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_Rd,lap",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{Rd,lap}"
+        },
+        {
+          "name": "moment_resistance_outside_lap",
+          "description": "Moment resistance of the single purlin at the end of the overlap.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_Rd",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{Rd}"
+        },
+        {
+          "name": "span_moment_resistance",
+          "description": "Moment resistance in the span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_Rd,span",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{Rd,span}"
+        },
+        {
+          "name": "deflection_limit",
+          "description": "Deflection limit as a span ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L/δ_lim",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "L/\\delta_{lim}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "support_moment",
+          "description": "Largest hogging moment at an internal support.",
+          "unit": "kN*m",
+          "symbol": "M_sup",
+          "symbol_latex": "M_{sup}"
+        },
+        {
+          "name": "span_moment",
+          "description": "Largest sagging moment.",
+          "unit": "kN*m",
+          "symbol": "M_span",
+          "symbol_latex": "M_{span}"
+        },
+        {
+          "name": "end_reaction",
+          "description": "Reaction at an end support.",
+          "unit": "kN",
+          "symbol": "R_end",
+          "symbol_latex": "R_{end}"
+        },
+        {
+          "name": "internal_reaction",
+          "description": "Largest reaction at an internal support.",
+          "unit": "kN",
+          "symbol": "R_int",
+          "symbol_latex": "R_{int}"
+        },
+        {
+          "name": "continuity_ratio",
+          "description": "Support moment over the fully continuous value.",
+          "unit": "1",
+          "symbol": "ρ",
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "lap_end_moment",
+          "description": "Hogging moment at the end of the overlap (negative: sagging).",
+          "unit": "kN*m",
+          "symbol": "M_a",
+          "symbol_latex": "M_a"
+        },
+        {
+          "name": "lap_end_shear",
+          "description": "Shear at the end of the overlap.",
+          "unit": "kN",
+          "symbol": "V_a",
+          "symbol_latex": "V_a"
+        },
+        {
+          "name": "deflection",
+          "description": "Largest deflection under the serviceability load.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "span_over_deflection",
+          "description": "L/δ.",
+          "unit": "1",
+          "symbol": "L/δ",
+          "symbol_latex": "L/\\delta"
+        },
+        {
+          "name": "support_moment_ratio",
+          "description": "M_sup/M_Rd,lap.",
+          "unit": "1",
+          "symbol": "η_sup",
+          "symbol_latex": "\\eta_{sup}"
+        },
+        {
+          "name": "lap_end_moment_ratio",
+          "description": "M_a/M_Rd.",
+          "unit": "1",
+          "symbol": "η_a",
+          "symbol_latex": "\\eta_a"
+        },
+        {
+          "name": "span_moment_ratio",
+          "description": "M_span/M_Rd,span.",
+          "unit": "1",
+          "symbol": "η_span",
+          "symbol_latex": "\\eta_{span}"
+        },
+        {
+          "name": "deflection_utilisation",
+          "description": "Deflection over its limit.",
+          "unit": "1",
+          "symbol": "δ/δ_lim",
+          "symbol_latex": "\\delta/\\delta_{lim}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "M_(i−1) + (4 + 6·E·I/(k·L))·M_i + M_(i+1) = −w·L²/2",
+          "latex": "M_{i-1} + \\left(4 + \\dfrac{6EI}{kL}\\right)M_i + M_{i+1} = -\\dfrac{wL^2}{2}"
+        },
+        {
+          "text": "n = 2:  M_sup = (w·L²/8)/(1 + 1.5·E·I/(k·L))",
+          "latex": "n = 2: \\ M_{sup} = \\dfrac{wL^2/8}{1 + 1.5EI/(kL)}"
+        },
+        {
+          "text": "M_a = M(x = L − a),   V_a = V(x = L − a)",
+          "latex": "M_a = M(L - a), \\quad V_a = V(L - a)"
+        }
+      ],
+      "assumptions": [
+        "Equal spans, all fully loaded; linear rotational spring at every internal support; the extra stiffness of the double section in the overlap is ignored."
+      ],
+      "limitations": [
+        "Non-linear moment-rotation behaviour, slip, pattern loading, unequal spans and lateral-torsional or free-flange stability are not covered; check them separately (G-7301, G-7302)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Three-moment equation with rotational springs at the internal supports",
+          "license_status": "own_derivation",
+          "note": "Equal spans under uniform load; the overlap or sleeve is a rotational spring k between the two spans: M_(i−1) + (4 + 6·E·I/(k·L))·M_i + M_(i+1) = −w·L²/2. For two spans M_sup = (w·L²/8)/(1 + 1.5·E·I/(k·L)). The stiffening of the overlapped length itself is ignored."
+        },
+        {
+          "title": "EN 1993-1-3:2006 Eurocode 3 — Cold-formed members and sheeting",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "10.1.3.4; 7.3(2)",
+          "note": "Moments in purlins made continuous by overlaps or sleeves should account for the stiffness and moment-rotation characteristic of the overlap, its resistance to combined reaction and moment, and the resistance of the part outside it to combined shear and moment. The moment-rotation stiffness is obtained by test or from the maker. Slip in sleeves and overlaps is to be considered in deflections and moments."
+        }
+      ],
+      "related": [
+        "mechanical/G-7301",
+        "mechanical/G-7302",
+        "mechanical/G-7308"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7304.yaml"
+      },
+      "name_zh": "檩条搭接与套管连续：带转动弹簧的半连续檩条内力与挠度",
+      "keywords": [
+        "purlin overlap",
+        "sleeved purlin",
+        "lapped purlin continuity",
+        "semi-continuous purlin",
+        "rotational stiffness overlap",
+        "檩条搭接",
+        "套管连续檩条",
+        "檩条 半连续"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7304-semi-continuous-purlins",
+      "guidance": "Use this for Z or C purlins made continuous by overlaps or sleeves. Enter the rotational stiffness of the joint from the maker's tests; without it the purlin is treated as fully continuous. Give the overlap length to get the moment and shear the single section must carry at the end of the overlap.",
+      "updated": "2026-12-20T09:01:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 397,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/397"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7304-V2"
+    },
+    {
       "id": "mechanical/G-7306",
       "name": "Cold-formed wall girt: biaxial bending, shear, stability and deflection (GB 50018 8.3)",
       "version": "1.0.0",
@@ -92100,7 +92795,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7308-profiled-sheeting-spans",
       "guidance": "Use this for roof or floor sheeting over one or more equal spans under a uniform load. Enter the design load, the serviceability load and the effective second moment per metre width, and the resistances from the manufacturer or from G-7007 and G-7008; the checks follow EN 1993-1-3 6.1.11.",
-      "updated": "2026-12-20T08:24:00+00:00",
+      "updated": "2026-12-20T08:39:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -99106,7 +99801,7 @@
           "description": "Option (a): steel section alone with the chapter G factor.",
           "unit": "kN",
           "symbol": "V_a",
-          "symbol_latex": "V_{a}"
+          "symbol_latex": "V_a"
         },
         {
           "name": "concrete_available",
@@ -101496,7 +102191,7 @@
       "group": "steel-systems",
       "slug": "g-8003-en-deflection-definitions",
       "guidance": "Use this to combine the parts of a deflection as EN 1990 defines them and to check them, and the sway, against the limits agreed for the project or set by the National Annex. The Eurocodes give no limit values, so enter the ratios you have agreed.",
-      "updated": "2026-12-20T08:24:00+00:00",
+      "updated": "2026-12-20T08:39:51+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -104805,14 +105500,14 @@
           "description": "Moment at the base of the left column, positive clockwise.",
           "unit": "kN*m",
           "symbol": "M_A",
-          "symbol_latex": "M_{A}"
+          "symbol_latex": "M_A"
         },
         {
           "name": "right_base_moment",
           "description": "Moment at the base of the right column, positive clockwise.",
           "unit": "kN*m",
           "symbol": "M_B",
-          "symbol_latex": "M_{B}"
+          "symbol_latex": "M_B"
         },
         {
           "name": "left_base_shear",
@@ -111516,7 +112211,7 @@
           "description": "Moment at the left eaves; positive puts tension on the outside of the frame (hogging in the beam).",
           "unit": "kN*m",
           "symbol": "M_B",
-          "symbol_latex": "M_{B}"
+          "symbol_latex": "M_B"
         },
         {
           "name": "eaves_moment_right",
@@ -111537,7 +112232,7 @@
           "description": "Moment at the left base, clockwise on the column positive (0 if pinned).",
           "unit": "kN*m",
           "symbol": "M_A",
-          "symbol_latex": "M_{A}"
+          "symbol_latex": "M_A"
         },
         {
           "name": "base_moment_right",
@@ -112661,6 +113356,340 @@
       "featured_case": "G-9106-V1"
     },
     {
+      "id": "mechanical/G-9201",
+      "name": "Steel grating bearing bars: load and deflection",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending stress and deflection of the bearing bars of a steel grating panel simply supported on two sides, under a uniform load, a concentrated load at mid-span spread over a given width, or both, and the uniform load the panel can carry for strength and for a deflection limit.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Clear span of the bearing bars between supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "bar_depth",
+          "description": "Depth of a bearing bar.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "bar_thickness",
+          "description": "Thickness of a bearing bar.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "bar_pitch",
+          "description": "Centre-to-centre spacing of the bearing bars.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "uniform_load",
+          "description": "Uniform load on the panel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "kN/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m**2"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "point_load",
+          "description": "Concentrated load at mid-span.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "load_width",
+          "description": "Width across the bars over which the point load is applied.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "A true point load is carried by one bar.",
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design bending strength of the bar steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "Steel, as in GB 50017 (use 210 000 for EN, 200 000 for stainless).",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "deflection_ratio",
+          "description": "Deflection limit as a span ratio (200 means L/200).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L/δ_lim",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "L/\\delta_{lim}"
+        },
+        {
+          "name": "deflection_limit",
+          "description": "Absolute deflection limit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_lim",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\delta_{lim}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bar_moment",
+          "description": "Bending moment in the most loaded bar.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Bending stress in that bar.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "σ/f.",
+          "unit": "1",
+          "symbol": "σ/f",
+          "symbol_latex": "\\sigma/f"
+        },
+        {
+          "name": "deflection",
+          "description": "Mid-span deflection.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "span_over_deflection",
+          "description": "L/δ.",
+          "unit": "1",
+          "symbol": "L/δ",
+          "symbol_latex": "L/\\delta"
+        },
+        {
+          "name": "deflection_utilisation",
+          "description": "Deflection over the governing limit.",
+          "unit": "1",
+          "symbol": "δ/δ_lim",
+          "symbol_latex": "\\delta/\\delta_{lim}"
+        },
+        {
+          "name": "allowable_uniform_load",
+          "description": "Uniform load that brings the bars to f.",
+          "unit": "kN/m**2",
+          "symbol": "q_f",
+          "symbol_latex": "q_f"
+        },
+        {
+          "name": "uniform_load_for_deflection",
+          "description": "Uniform load that reaches the deflection limit.",
+          "unit": "kN/m**2",
+          "symbol": "q_δ",
+          "symbol_latex": "q_\\delta"
+        },
+        {
+          "name": "bars_sharing",
+          "description": "Bars sharing the point load.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "section_modulus",
+          "description": "Elastic section modulus of one bar.",
+          "unit": "mm**3",
+          "symbol": "Z",
+          "symbol_latex": "Z"
+        },
+        {
+          "name": "bars_per_metre",
+          "description": "Bearing bars per metre width.",
+          "unit": "1",
+          "symbol": "1000/s",
+          "symbol_latex": "1000/s"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Z = t·d²/6,   I = t·d³/12",
+          "latex": "Z = \\dfrac{td^2}{6}, \\quad I = \\dfrac{td^3}{12}"
+        },
+        {
+          "text": "M = q·s·L²/8 + P·L/(4·n),   n = ⌊b/s⌋ + 1",
+          "latex": "M = \\dfrac{qsL^2}{8} + \\dfrac{PL}{4n}, \\quad n = \\lfloor b/s \\rfloor + 1"
+        },
+        {
+          "text": "δ = 5·q·s·L⁴/(384·E·I) + P·L³/(48·E·I·n)",
+          "latex": "\\delta = \\dfrac{5qsL^4}{384EI} + \\dfrac{PL^3}{48EIn}"
+        },
+        {
+          "text": "q_f = 8·f·Z/(s·L²)",
+          "latex": "q_f = \\dfrac{8fZ}{sL^2}"
+        }
+      ],
+      "assumptions": [
+        "Bearing bars simply supported, load shared only by the bars directly under it; cross bars and banding are ignored."
+      ],
+      "limitations": [
+        "Does not check bar lateral buckling, cross-bar welds, fixing clips or local bearing; maker's load tables based on tests may allow more."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Simply supported rectangular bars (elementary beam theory)",
+          "license_status": "own_derivation",
+          "note": "Each bearing bar is a simply supported rectangular beam: Z = t·d²/6, I = t·d³/12. Uniform load: w = q·s per bar, M = w·L²/8, δ = 5·w·L⁴/(384·E·I). Concentrated load at mid-span shared by the bars inside the load width, n = floor(b/s) + 1 (at least 1): M = P·L/(4·n), δ = P·L³/(48·E·I·n). Load sharing through cross bars is ignored, which is conservative."
+        }
+      ],
+      "related": [
+        "mechanical/G-8006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-9201.yaml"
+      },
+      "name_zh": "钢格栅板承载扁钢的应力、挠度与允许荷载",
+      "keywords": [
+        "steel grating",
+        "bar grating load table",
+        "bearing bar",
+        "grating deflection",
+        "钢格栅板",
+        "格栅板 承载",
+        "承载扁钢",
+        "钢格板 挠度"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9201-steel-grating",
+      "guidance": "Use this to check a steel grating panel spanning between two supports, or to find the uniform load it can carry. Enter the bearing bar size and pitch; a point load spread over a width is shared by the bars under it.",
+      "updated": "2026-12-20T09:01:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 397,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/397"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9201-V1"
+    },
+    {
       "id": "mechanical/G-9306",
       "name": "Sling leg tension and compression in the lifted member",
       "version": "1.0.0",
@@ -112824,7 +113853,7 @@
           "description": "Vertical force at lifting point A.",
           "unit": "kN",
           "symbol": "V_a",
-          "symbol_latex": "V_{a}"
+          "symbol_latex": "V_a"
         },
         {
           "name": "vertical_share_b",
@@ -114899,7 +115928,7 @@
           "description": "Mass added for connections.",
           "unit": "kg",
           "symbol": "M_a",
-          "symbol_latex": "M_{a}"
+          "symbol_latex": "M_a"
         },
         {
           "name": "total_length",
@@ -151936,7 +152965,7 @@
             "reason": "no sustained moment: pressure stress only",
             "unit": "N*m"
           },
-          "symbol_latex": "M_{A}"
+          "symbol_latex": "M_A"
         },
         {
           "name": "occasional_moment",
@@ -151950,7 +152979,7 @@
             "hard_min_exclusive": false,
             "unit": "N*m"
           },
-          "symbol_latex": "M_{B}"
+          "symbol_latex": "M_B"
         },
         {
           "name": "occasional_factor",

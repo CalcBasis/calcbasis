@@ -97,6 +97,25 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "α_cr": r"\alpha_{cr}",
+    "M_max": r"M_{max}",
+    "M_cr,0": r"M_{cr,0}",
+    "C_1,eq": r"C_{1,eq}",
+    "M_A": r"M_A",
+    "M_B": r"M_B",
+    "z_q": r"z_q",
+    "z_P": r"z_P",
+    "I_z": r"I_z",
+    "M_a": r"M_a",
+    "V_a": r"V_a",
+    "η_a": r"\eta_a",
+    "M_Rd,lap": r"M_{Rd,lap}",
+    "M_Rd,span": r"M_{Rd,span}",
+    "w_ser": r"w_{ser}",
+    "σ/f": r"\sigma/f",
+    "q_f": r"q_f",
+    "q_δ": r"q_\delta",
+    "1000/s": r"1000/s",
     "γM": r"\gamma_M",
     "R_k": r"R_k",
     "R_d": r"R_d",
@@ -6411,6 +6430,48 @@ STEEL = {
             r"w_{max} = w_{tot} - w_c",
             r"w_{fin} = w_2 + w_3",
             r"w \le \dfrac{L}{n}, \quad u \le \dfrac{H}{n}, \quad u_i \le \dfrac{H_i}{n}",
+        ],
+    },
+    "mechanical/G-3309": {
+        "group": "steel-beams",
+        "slug": "g-3309-energy-critical-moment",
+        "featured_case": "G-3309-V2",
+        "guidance": (
+            "Use this when the moment diagram does not match a table of C1 values: several loads together, a point load off centre, or loads at different heights. Enter the section's minor-axis, torsion and warping constants and the loads; the beam has fork supports at both ends."
+        ),
+        "formulas_latex": [
+            r"U = \tfrac12\int(EI_zu''^2 + GI_t\varphi'^2 + EI_w\varphi''^2)dx",
+            r"\delta^2\Pi = U + \int Mu''\varphi\,dx - \tfrac12\int qz_q\varphi^2dx - \tfrac12Pz_P\varphi(a)^2",
+            r"u = \sum a_n\sin\dfrac{n\pi x}{L}, \quad \varphi = \sum b_n\sin\dfrac{n\pi x}{L}",
+            r"\det(K - \alpha_{cr}G) = 0, \quad M_{cr} = \alpha_{cr}M_{max}",
+            r"M_{cr,0} = \dfrac{\pi}{L}\sqrt{EI_z\left(GI_t + \dfrac{\pi^2EI_w}{L^2}\right)}",
+        ],
+    },
+    "mechanical/G-7304": {
+        "group": "steel-cold-formed",
+        "slug": "g-7304-semi-continuous-purlins",
+        "featured_case": "G-7304-V2",
+        "guidance": (
+            "Use this for Z or C purlins made continuous by overlaps or sleeves. Enter the rotational stiffness of the joint from the maker's tests; without it the purlin is treated as fully continuous. Give the overlap length to get the moment and shear the single section must carry at the end of the overlap."
+        ),
+        "formulas_latex": [
+            r"M_{i-1} + \left(4 + \dfrac{6EI}{kL}\right)M_i + M_{i+1} = -\dfrac{wL^2}{2}",
+            r"n = 2: \ M_{sup} = \dfrac{wL^2/8}{1 + 1.5EI/(kL)}",
+            r"M_a = M(L - a), \quad V_a = V(L - a)",
+        ],
+    },
+    "mechanical/G-9201": {
+        "group": "steel-systems",
+        "slug": "g-9201-steel-grating",
+        "featured_case": "G-9201-V1",
+        "guidance": (
+            "Use this to check a steel grating panel spanning between two supports, or to find the uniform load it can carry. Enter the bearing bar size and pitch; a point load spread over a width is shared by the bars under it."
+        ),
+        "formulas_latex": [
+            r"Z = \dfrac{td^2}{6}, \quad I = \dfrac{td^3}{12}",
+            r"M = \dfrac{qsL^2}{8} + \dfrac{PL}{4n}, \quad n = \lfloor b/s \rfloor + 1",
+            r"\delta = \dfrac{5qsL^4}{384EI} + \dfrac{PL^3}{48EIn}",
+            r"q_f = \dfrac{8fZ}{sL^2}",
         ],
     },
 }
