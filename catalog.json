@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 833,
+    "available": 836,
     "hosted": 82,
     "planned": 0
   },
@@ -22647,7 +22647,7 @@
       "group": "steel-sections",
       "slug": "g-1408-gb-seismic-ductility-limits",
       "guidance": "Use this for the GB 50017 17.3.4 to 17.3.6 seismic requirements of a steel frame by ductility grade: the lowest width-to-thickness grade and axial and shear limits at the beam-end plastic zone, the lambda_n,b limit of slab-braced I-beams, column slenderness and the panel-zone lambda_n,s.",
-      "updated": "2026-12-20T03:58:09+00:00",
+      "updated": "2026-12-20T04:08:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -72415,7 +72415,7 @@
       "group": "steel-plates",
       "slug": "g-5303-gb-bearing-stiffener",
       "guidance": "Use this to check a pair of plate bearing stiffeners of a beam by GB 50017 6.3.7: out-of-plane stability as a strut of length h_0 with 15 epsilon_k t_w of web each side, and the end bearing stress when the stiffener is planed to bear.",
-      "updated": "2026-12-20T03:58:09+00:00",
+      "updated": "2026-12-20T04:08:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -95907,7 +95907,7 @@
       "group": "steel-sections",
       "slug": "g-8306-gb-brittle-fracture-detailing",
       "guidance": "Use this to check the GB 50017 16.4 detailing rules against brittle fracture for steel structures working at or below -20 degrees C, such as weld toe clearance on gussets, transition radius, splice free length, cut edges, holes and weld grades.",
-      "updated": "2026-12-20T03:58:09+00:00",
+      "updated": "2026-12-20T04:08:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -100680,6 +100680,542 @@
       "featured_case": "G-9003-V2"
     },
     {
+      "id": "mechanical/G-9004",
+      "name": "Buckling lengths of truss members (EN 1993-1-1 Annex BB.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Buckling lengths of chords and web members of triangulated and lattice structures in and out of plane, including I/H and hollow section chords, bolted and welded hollow braces, and the effective slenderness of angle web members, per EN 1993-1-1 Annex BB.1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "member",
+          "description": "Truss member and section type.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "chord",
+            "chord_i_or_h",
+            "chord_hollow",
+            "web",
+            "web_restrained",
+            "web_angle",
+            "web_hollow_bolted",
+            "web_hollow_welded"
+          ]
+        },
+        {
+          "name": "in_plane_length",
+          "description": "System length in the plane of the truss (between joints).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_y"
+        },
+        {
+          "name": "out_of_plane_length",
+          "description": "System length out of plane (between lateral supports).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_z",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{z}"
+        },
+        {
+          "name": "end_bolts",
+          "description": "End connection of restrained or angle web members.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "two_or_more_or_welded",
+            "one"
+          ],
+          "default": {
+            "value": "two_or_more_or_welded",
+            "reason": "BB.1.1(3) and BB.1.2(1) assume at least two bolts; flag a single bolt."
+          }
+        },
+        {
+          "name": "slenderness_v",
+          "description": "Angle: non-dimensional slenderness λ̄_v about the minor axis v-v (6.3.1.2).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ̄_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\bar{\\lambda}_v"
+        },
+        {
+          "name": "slenderness_y",
+          "description": "Angle: λ̄_y about y-y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ̄_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\bar{\\lambda}_y"
+        },
+        {
+          "name": "slenderness_z",
+          "description": "Angle: λ̄_z about z-z.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ̄_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\bar{\\lambda}_z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "in_plane_factor",
+          "description": "Buckling length factor in plane.",
+          "unit": "1"
+        },
+        {
+          "name": "out_of_plane_factor",
+          "description": "Buckling length factor out of plane.",
+          "unit": "1"
+        },
+        {
+          "name": "in_plane_length",
+          "description": "Buckling length in plane.",
+          "unit": "mm",
+          "symbol": "L_cr,y",
+          "symbol_latex": "L_{cr,y}"
+        },
+        {
+          "name": "out_of_plane_length",
+          "description": "Buckling length out of plane.",
+          "unit": "mm",
+          "symbol": "L_cr,z",
+          "symbol_latex": "L_{cr,z}"
+        },
+        {
+          "name": "effective_slenderness_v",
+          "description": "λ_eff,v of an angle web member.",
+          "unit": "1",
+          "symbol": "λ_eff,v",
+          "symbol_latex": "\\lambda_{eff,v}"
+        },
+        {
+          "name": "effective_slenderness_y",
+          "description": "λ_eff,y of an angle web member.",
+          "unit": "1",
+          "symbol": "λ_eff,y",
+          "symbol_latex": "\\lambda_{eff,y}"
+        },
+        {
+          "name": "effective_slenderness_z",
+          "description": "λ_eff,z of an angle web member.",
+          "unit": "1",
+          "symbol": "λ_eff,z",
+          "symbol_latex": "\\lambda_{eff,z}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "chords, webs out of plane: L_cr = L",
+          "latex": "\\text{chords, webs out of plane: } L_{cr} = L"
+        },
+        {
+          "text": "I/H chords: 0.9L in plane, 1.0L out of plane",
+          "latex": "\\text{I/H chords: } 0.9L \\text{ in plane}, \\ 1.0L \\text{ out of plane}"
+        },
+        {
+          "text": "restrained webs (≥ 2 bolts): 0.9L in plane; hollow chords: 0.9L",
+          "latex": "\\text{restrained webs: } 0.9L; \\quad \\text{hollow chords: } 0.9L"
+        },
+        {
+          "text": "hollow braces: 1.0L bolted, 0.75L welded",
+          "latex": "\\text{hollow braces: } 1.0L \\text{ bolted}, \\ 0.75L \\text{ welded}"
+        },
+        {
+          "text": "angles (BB.1): λ_eff,v = 0.35 + 0.7λ̄_v; λ_eff,y|z = 0.50 + 0.7λ̄_y|z",
+          "latex": "\\lambda_{eff,v} = 0.35 + 0.7\\bar{\\lambda}_v; \\quad \\lambda_{eff,y/z} = 0.50 + 0.7\\bar{\\lambda}_{y/z} \\quad (\\mathrm{BB.1})"
+        }
+      ],
+      "assumptions": [
+        "The chords give the web members appropriate end restraint where a reduced length is used.",
+        "λ̄ of angles is computed with the system length."
+      ],
+      "limitations": [
+        "Smaller lengths justified by analysis or tests, and National Annex values, are not covered.",
+        "GB 50017 truss lengths (Table 7.4.1) are in mechanical/G-2308."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005, Eurocode 3, Design of steel structures, Part 1-1, Annex BB.1 (informative)",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "BB.1.1 (1)B to (4)B, BB.1.2 (1)B, (2)B and formula (BB.1), BB.1.3 (1)B to (3)B",
+          "note": "Chords generally and web members out of plane: L_cr = system length L unless analysis justifies less. I or H chords: 0.9L in plane, 1.0L out of plane. Web members with end restraint from the chords and fixed end connections (at least 2 bolts if bolted): 0.9L in plane in normal triangulated structures, except angles. Angle web members with such restraint: λ_eff,v = 0.35 + 0.7λ̄_v, λ_eff,y = 0.50 + 0.7λ̄_y, λ_eff,z = 0.50 + 0.7λ̄_z (BB.1); with one bolt the eccentricity is taken into account by 6.2.9 and L_cr = L. Hollow section chords: 0.9L in and out of plane (out-of-plane system length between lateral supports). Hollow section braces with bolted connections: 1.0L; without cropping or flattening, welded all round to hollow chords: 0.75L in and out of plane. The National Annex may give more information. Method cited; text not reproduced. Checked against a public copy of EN 1993-1-1:2005 (PDF page 82) on 2026-12-20."
+        }
+      ],
+      "related": [
+        "mechanical/G-2308",
+        "mechanical/G-9005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-9004.yaml"
+      },
+      "name_zh": "欧标桁架杆件计算长度与角钢腹杆有效长细比（EN 1993-1-1 附录 BB.1）",
+      "keywords": [
+        "EN 1993-1-1 Annex BB.1 truss member buckling length",
+        "lattice girder chord 0.9L web member 0.9L",
+        "angle web member effective slenderness 0.35 + 0.7λ",
+        "hollow section brace 0.75L welded",
+        "欧标 桁架杆件 计算长度",
+        "桁架弦杆 腹杆 计算长度系数 欧标",
+        "角钢腹杆 有效长细比",
+        "钢管桁架 腹杆 0.75L"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9004-en-truss-buckling-lengths",
+      "guidance": "Use this for the buckling lengths of chords and web members of steel trusses and lattice girders by EN 1993-1-1 Annex BB.1, including hollow section members and the effective slenderness of angle web members.",
+      "updated": "2026-12-20T04:32:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 386,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/386"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9004-V1"
+    },
+    {
+      "id": "mechanical/G-9005",
+      "name": "Moments from joint eccentricity in lattice girders (EN 1993-1-8)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the joint eccentricity of a lattice girder against the EN 1993-1-8 5.1.5 limits and the length-to-depth ratio for neglecting secondary moments, and shares the eccentricity moment between the compression chord members, or between all members when outside the limits, by I/L.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "chord_depth",
+          "description": "Chord diameter d_0 or depth h_0 in the plane of the girder.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{0}"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Eccentricity e of the brace intersection from the chord axis (positive away from the braces, negative towards them, as in figure 5.3).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "mm",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "chord_force_difference",
+          "description": "Difference ΔN_0 of the chord forces either side of the joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΔN_0",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\Delta N_0"
+        },
+        {
+          "name": "chord_inertia_1",
+          "description": "Moment of inertia of chord member 1.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          }
+        },
+        {
+          "name": "chord_length_1",
+          "description": "System length of chord member 1.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "chord_inertia_2",
+          "description": "Moment of inertia of chord member 2.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          }
+        },
+        {
+          "name": "chord_length_2",
+          "description": "System length of chord member 2.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "brace_inertia_1",
+          "description": "Moment of inertia of brace 1.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          }
+        },
+        {
+          "name": "brace_length_1",
+          "description": "System length of brace 1.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "brace_inertia_2",
+          "description": "Moment of inertia of brace 2.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          }
+        },
+        {
+          "name": "brace_length_2",
+          "description": "System length of brace 2.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "length_to_depth_ratio",
+          "description": "Smallest ratio of member system length to its depth in the plane of the girder.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "eccentricity_ratio",
+          "description": "e/d_0 (or e/h_0).",
+          "unit": "1"
+        },
+        {
+          "name": "within_limits",
+          "description": "1 if −0.55 ≤ e/d_0 ≤ 0.25, else 0.",
+          "unit": "1"
+        },
+        {
+          "name": "secondary_moments_neglected",
+          "description": "1 if L/h ≥ 6, else 0.",
+          "unit": "1"
+        },
+        {
+          "name": "joint_moment",
+          "description": "Eccentricity moment ΔN_0·|e|.",
+          "unit": "kN*m",
+          "symbol": "M_e",
+          "symbol_latex": "M_e"
+        },
+        {
+          "name": "chord_moment_1",
+          "description": "Share of chord member 1.",
+          "unit": "kN*m"
+        },
+        {
+          "name": "chord_moment_2",
+          "description": "Share of chord member 2.",
+          "unit": "kN*m"
+        },
+        {
+          "name": "brace_moment_1",
+          "description": "Share of brace 1 (outside the limits).",
+          "unit": "kN*m"
+        },
+        {
+          "name": "brace_moment_2",
+          "description": "Share of brace 2 (outside the limits).",
+          "unit": "kN*m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "−0.55d_0 ≤ e ≤ 0.25d_0 (5.1a), −0.55h_0 ≤ e ≤ 0.25h_0 (5.1b); L/h ≥ 6",
+          "latex": "-0.55d_0 \\le e \\le 0.25d_0 \\ (5.1a), \\quad -0.55h_0 \\le e \\le 0.25h_0 \\ (5.1b); \\quad L/h \\ge 6"
+        },
+        {
+          "text": "M_e = ΔN_0·|e|   (statics)",
+          "latex": "M_e = \\Delta N_0 \\, |e| \\quad \\text{(statics)}"
+        },
+        {
+          "text": "within: M_i = M_e·(I_i/L_i)/Σ(I/L) over the two compression chord members",
+          "latex": "\\text{within: } M_i = M_e \\dfrac{I_i/L_i}{\\Sigma(I/L)_{chord}}"
+        },
+        {
+          "text": "outside: M_i = M_e·(I_i/L_i)/Σ(I/L) over all members at the joint",
+          "latex": "\\text{outside: } M_i = M_e \\dfrac{I_i/L_i}{\\Sigma(I/L)_{all}}"
+        }
+      ],
+      "assumptions": [
+        "Joint geometry is within the validity range of EN 1993-1-8 chapter 7.",
+        "Within the limits the chord is the compression chord; tension chords need not take the moment."
+      ],
+      "limitations": [
+        "Moments from transverse loads between panel points (5.1.5(4)) are not included.",
+        "Effects of the chord moment on the joint factors k_m, k_n, k_p (5.1.5(8)) are left to the joint check.",
+        "GB 50017 secondary moments of trusses (8.5) are in mechanical/G-4208."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-8:2005, Eurocode 3, Design of steel structures, Part 1-8: Design of joints, 5.1.5",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.1.5 (3) to (7), formulas (5.1a) and (5.1b), Table 5.3",
+          "note": "Secondary moments from joint rotational stiffness may be neglected when the joint geometry is within the validity range of chapter 7 and the ratio of system length to member depth in the plane of the girder is at least 6 for buildings, and the eccentricity is within −0.55d_0 ≤ e ≤ 0.25d_0 (circular chords, 5.1a) or −0.55h_0 ≤ e ≤ 0.25h_0 (5.1b). Within the limits, eccentricity moments may be neglected for tension chords, braces and joints but are taken in the compression chord, shared between the chord members on each side by their stiffness I/L. Outside the limits they are taken in joints and members, shared between all members meeting at the joint by I/L. Method cited; text not reproduced. Checked against a public copy of EN 1993-1-8:2005 (PDF pages 52 to 53) on 2026-12-20."
+        },
+        {
+          "title": "CalcBasis note on the joint moment",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "The joint moment is taken as M = ΔN_0·|e|, where ΔN_0 is the difference of the chord forces either side of the joint (equal to the sum of the brace force components along the chord), acting at the eccentricity between the brace intersection and the chord axis. This follows from statics; EN 1993-1-8 gives the sharing rule but not this expression."
+        }
+      ],
+      "related": [
+        "mechanical/G-4208",
+        "mechanical/G-9004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-9005.yaml"
+      },
+      "name_zh": "欧标桁架节点偏心限值与偏心弯矩分配（EN 1993-1-8 第 5.1.5 条）",
+      "keywords": [
+        "EN 1993-1-8 5.1.5 joint eccentricity lattice girder",
+        "eccentricity limits −0.55 d0 0.25 d0",
+        "truss joint eccentricity moment distribution I/L",
+        "secondary moments lattice girder L/h 6",
+        "欧标 桁架节点偏心 弯矩",
+        "节点偏心 限值 −0.55d0 0.25d0",
+        "桁架 偏心弯矩 按刚度分配"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9005-en-lattice-joint-eccentricity",
+      "guidance": "Use this to check the eccentricity of a lattice girder joint against EN 1993-1-8 5.1.5 and share the eccentricity moment between the compression chord members, or between all members at the joint when outside the limits, by I/L.",
+      "updated": "2026-12-20T04:32:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 386,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/386"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9005-V1"
+    },
+    {
       "id": "mechanical/G-9006",
       "name": "Vierendeel girder: approximate analysis",
       "version": "1.0.0",
@@ -103723,6 +104259,197 @@
         }
       ],
       "featured_case": "G-9601-V1"
+    },
+    {
+      "id": "mechanical/G-9610",
+      "name": "Live load rating of an existing floor or roof by load test (AISC 360 Appendix 5)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Tested strength (maximum test load plus in-situ dead load), the live load rating from 1.2D + 1.6L, and the 10 % limit on deformation growth during the one-hour hold, per AISC 360 Appendix 5.4.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "max_test_load",
+          "description": "Maximum applied test load.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          }
+        },
+        {
+          "name": "in_situ_dead_load",
+          "description": "In-situ dead load during the test.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          }
+        },
+        {
+          "name": "nominal_dead_load",
+          "description": "Nominal dead load D for the rating (defaults to the in-situ dead load).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "required_live_load",
+          "description": "Live load the structure must carry.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          }
+        },
+        {
+          "name": "deformation_start_of_hold",
+          "description": "Deformation at the start of the one-hour hold at maximum test load.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "deformation_end_of_hold",
+          "description": "Deformation at the end of the hold.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tested_strength",
+          "description": "Maximum test load plus in-situ dead load.",
+          "unit": "kPa"
+        },
+        {
+          "name": "live_load_rating",
+          "description": "Live load rating L = (tested − 1.2D)/1.6.",
+          "unit": "kPa",
+          "symbol": "L",
+          "symbol_latex": "L"
+        },
+        {
+          "name": "rating_ratio",
+          "description": "Rating divided by the required live load.",
+          "unit": "1"
+        },
+        {
+          "name": "deformation_increase",
+          "description": "Growth of deformation during the hold.",
+          "unit": "1"
+        },
+        {
+          "name": "hold_acceptable",
+          "description": "1 if the growth is at most 10 %, else 0.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "tested strength = test load + in-situ dead load = 1.2D + 1.6L",
+          "latex": "\\text{tested strength} = \\text{test load} + D_{in\\text{-}situ} = 1.2D + 1.6L"
+        },
+        {
+          "text": "L = (tested strength − 1.2D)/1.6   (L_r, S or R for roofs)",
+          "latex": "L = (\\text{tested strength} - 1.2D)/1.6 \\quad (L_r, S, R \\text{ for roofs})"
+        },
+        {
+          "text": "hold at maximum load 1 h: δ_end/δ_start − 1 ≤ 0.10",
+          "latex": "\\delta_{end}/\\delta_{start} - 1 \\le 0.10 \\quad \\text{(1 h hold at maximum load)}"
+        }
+      ],
+      "assumptions": [
+        "Loads are uniform static gravity loads per unit area on the tested bay.",
+        "The rating combination is 1.2D + 1.6L; use a more severe one where a building code requires it."
+      ],
+      "limitations": [
+        "Seismic and moving loads are outside Appendix 5.",
+        "The test plan, safety measures and permanent set after 24 hours are for the engineer of record."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, Appendix 5",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "Appendix 5.2.6, 5.4.1 and 5.4.2",
+          "note": "The tested strength of a floor or roof is the maximum applied test load plus the in-situ dead load. The live load rating is found by setting the tested strength equal to 1.2D + 1.6L, with L_r, S or R in place of L for roofs; more severe combinations are used where building codes require. While the maximum test load is held for one hour, the deformation shall not increase by more than 10 % above that at the start of the holding period; the sequence may be repeated. Permanent set is recorded 24 hours after unloading, with no limit specified. Unidentified bolts may be assumed ASTM A307 and rivets ASTM A502 Grade 1 (5.2.6). Applies to static vertical gravity loads only. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-20."
+        }
+      ],
+      "related": [
+        "mechanical/G-1006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-9610.yaml"
+      },
+      "name_zh": "既有结构荷载试验的活荷载评定与持荷变形（AISC 360 附录 5）",
+      "keywords": [
+        "AISC Appendix 5 load test live load rating",
+        "existing structure evaluation load test 1.2D + 1.6L",
+        "load test hold one hour deformation 10 %",
+        "既有钢结构 荷载试验 活荷载评定",
+        "现有结构评估 静载试验 美标",
+        "荷载试验 持荷 变形增长 10%"
+      ],
+      "group": "steel-sections",
+      "slug": "g-9610-aisc-load-test-rating",
+      "guidance": "Use this to rate the live load capacity of an existing steel floor or roof from a load test by AISC 360 Appendix 5.4, and to check the 10 percent limit on deformation growth during the one-hour hold.",
+      "updated": "2026-12-20T04:32:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 386,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/386"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9610-V1"
     },
     {
       "id": "mechanical/L-1005",

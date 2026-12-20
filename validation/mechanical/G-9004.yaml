@@ -1,0 +1,261 @@
+calculation: mechanical/G-9004
+cases:
+- id: G-9004-V1
+  title: I-section chord
+  kind: hand_calculation
+  source: 0.9·3000 = 2700 in plane; 1.0·6000 out of plane.
+  inputs:
+    member: chord_i_or_h
+    in_plane_length: 3000 mm
+    out_of_plane_length: 6000 mm
+  expect:
+    no_warnings: true
+    results:
+      in_plane_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_length:
+        value: 2700.0
+        unit: mm
+        rel_tol: 1.0e-12
+      out_of_plane_length:
+        value: 6000.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-9004-V2
+  title: Restrained web member, two bolts
+  kind: hand_calculation
+  source: 0.9·2500 = 2250 in plane.
+  inputs:
+    member: web_restrained
+    in_plane_length: 2500 mm
+    out_of_plane_length: 2500 mm
+  expect:
+    no_warnings: true
+    results:
+      in_plane_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_length:
+        value: 2500.0
+        unit: mm
+        rel_tol: 1.0e-05
+      in_plane_length:
+        value: 2250.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-9004-V3
+  title: Hollow section chord
+  kind: hand_calculation
+  source: '0.9 both ways: 2700 and 8100.'
+  inputs:
+    member: chord_hollow
+    in_plane_length: 3000 mm
+    out_of_plane_length: 9000 mm
+  expect:
+    no_warnings: true
+    results:
+      in_plane_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_length:
+        value: 2700.0
+        unit: mm
+        rel_tol: 1.0e-05
+      out_of_plane_length:
+        value: 8100.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-9004-V4
+  title: Welded hollow brace
+  kind: hand_calculation
+  source: 0.75·2000 = 1500.
+  inputs:
+    member: web_hollow_welded
+    in_plane_length: 2000 mm
+    out_of_plane_length: 2000 mm
+  expect:
+    no_warnings: true
+    results:
+      in_plane_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_length:
+        value: 1500.0
+        unit: mm
+        rel_tol: 1.0e-12
+      out_of_plane_length:
+        value: 1500.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-9004-V5
+  title: Angle web member effective slenderness
+  kind: hand_calculation
+  source: 0.35 + 0.7·1.2 = 1.19; 0.50 + 0.7·1.0 = 1.20.
+  inputs:
+    member: web_angle
+    in_plane_length: 1800 mm
+    out_of_plane_length: 1800 mm
+    slenderness_v: 1.2
+    slenderness_y: 1.0
+  expect:
+    no_warnings: true
+    results:
+      in_plane_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_length:
+        value: 1800.0
+        unit: mm
+        rel_tol: 1.0e-05
+      out_of_plane_length:
+        value: 1800.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_slenderness_v:
+        value: 1.19
+        unit: '1'
+        rel_tol: 1.0e-12
+      effective_slenderness_y:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-9004-V6
+  title: Angle web member with one bolt
+  kind: hand_calculation
+  source: 'BB.1.2(2): L_cr = L, eccentricity by 6.2.9.'
+  inputs:
+    member: web_angle
+    in_plane_length: 1800 mm
+    out_of_plane_length: 1800 mm
+    end_bolts: one
+    slenderness_v: 1.2
+  expect:
+    warnings:
+    - single_bolt
+    results:
+      in_plane_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_length:
+        value: 1800.0
+        unit: mm
+        rel_tol: 1.0e-05
+      in_plane_length:
+        value: 1800.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-9004-V7
+  title: Bolted hollow brace
+  kind: hand_calculation
+  source: 1.0L.
+  inputs:
+    member: web_hollow_bolted
+    in_plane_length: 2200 mm
+    out_of_plane_length: 2200 mm
+  expect:
+    no_warnings: true
+    results:
+      out_of_plane_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_length:
+        value: 2200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      out_of_plane_length:
+        value: 2200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      in_plane_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-9004-B1
+  title: 'Boundary: angle with λ̄ = 0'
+  kind: boundary
+  source: 'Constants only: 0.35 and 0.50.'
+  inputs:
+    member: web_angle
+    in_plane_length: 1000 mm
+    out_of_plane_length: 1000 mm
+    slenderness_v: 0
+    slenderness_z: 0
+  expect:
+    no_warnings: true
+    results:
+      in_plane_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_length:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      out_of_plane_length:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_slenderness_v:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-12
+      effective_slenderness_z:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-9004-R1
+  title: 'Reject: angle slenderness for a chord'
+  kind: reject
+  source: (BB.1) is for angle webs.
+  inputs:
+    member: chord
+    in_plane_length: 3000 mm
+    out_of_plane_length: 3000 mm
+    slenderness_v: 1.0
+  expect_error: invalid_value
+- id: G-9004-R2
+  title: 'Reject: single bolt on a chord'
+  kind: reject
+  source: end_bolts applies to web members only.
+  inputs:
+    member: chord
+    in_plane_length: 3000 mm
+    out_of_plane_length: 3000 mm
+    end_bolts: one
+  expect_error: invalid_value
