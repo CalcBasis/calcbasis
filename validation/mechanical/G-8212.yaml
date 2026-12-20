@@ -1,0 +1,513 @@
+calculation: mechanical/G-8212
+cases:
+- id: G-8212-V1
+  title: Class from k_Q and C
+  kind: hand_calculation
+  source: k_Q 0.2 → Q3, C 6e5 → U6, S = 3 + 6 − 5 = 4; λ 0.500 / 0.660; φ_fat = 1.05; Q_e = 105 and 138.6 kN.
+  inputs:
+    max_wheel_load: 200 kN
+    dynamic_factor: 1.1
+    spectrum_factor: 0.2
+    working_cycles: 600000.0
+  expect:
+    no_warnings: true
+    results:
+      spectrum_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycle_class:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      crane_class_index:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      lambda_normal:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-12
+      lambda_shear:
+        value: 0.66
+        unit: '1'
+        rel_tol: 1.0e-12
+      phi_fat:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-12
+      equivalent_load_normal:
+        value: 105.0
+        unit: kN
+        rel_tol: 1.0e-12
+      equivalent_load_shear:
+        value: 138.6
+        unit: kN
+        rel_tol: 1.0e-12
+      lambda_direct_normal:
+        value: 0.3914867641168864
+        unit: '1'
+        rel_tol: 1.0e-09
+      lambda_direct_shear:
+        value: 0.5696790520283511
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8212-V2
+  title: Class given as S7
+  kind: hand_calculation
+  source: λ = 1.00; Q_e = 1.1·200 = 220 kN with φ = 1.2.
+  inputs:
+    max_wheel_load: 200 kN
+    dynamic_factor: 1.2
+    crane_class: S7
+  expect:
+    no_warnings: true
+    results:
+      crane_class_index:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_shear:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi_fat:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_load_shear:
+        value: 220.0
+        unit: kN
+        rel_tol: 1.0e-05
+      lambda_normal:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      equivalent_load_normal:
+        value: 220.0
+        unit: kN
+        rel_tol: 1.0e-12
+- id: G-8212-V3
+  title: Heaviest class S9
+  kind: hand_calculation
+  source: 'k_Q 0.8 → Q5, C 7e6 → U9, S9: 1.587 / 1.320.'
+  inputs:
+    max_wheel_load: 200 kN
+    dynamic_factor: 1.1
+    spectrum_factor: 0.8
+    working_cycles: 7000000.0
+  expect:
+    no_warnings: true
+    results:
+      spectrum_class:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycle_class:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_direct_normal:
+        value: 1.40946
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_direct_shear:
+        value: 1.22866
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi_fat:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_load_normal:
+        value: 333.27
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_load_shear:
+        value: 277.2
+        unit: kN
+        rel_tol: 1.0e-05
+      crane_class_index:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      lambda_normal:
+        value: 1.587
+        unit: '1'
+        rel_tol: 1.0e-12
+      lambda_shear:
+        value: 1.32
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8212-V4
+  title: Light class S0
+  kind: hand_calculation
+  source: 'Q0, U0 → S0: 0.198 / 0.379.'
+  inputs:
+    max_wheel_load: 200 kN
+    dynamic_factor: 1.1
+    spectrum_factor: 0.02
+    working_cycles: 10000.0
+  expect:
+    no_warnings: true
+    results:
+      spectrum_class:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      cycle_class:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      lambda_shear:
+        value: 0.379
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_direct_normal:
+        value: 0.0464159
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_direct_shear:
+        value: 0.158489
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi_fat:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_load_normal:
+        value: 41.58
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_load_shear:
+        value: 79.59
+        unit: kN
+        rel_tol: 1.0e-05
+      crane_class_index:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      lambda_normal:
+        value: 0.198
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8212-V5
+  title: Two cranes together
+  kind: hand_calculation
+  source: 'S4 − 2 = S2: λ_dup 0.315 / 0.500.'
+  inputs:
+    max_wheel_load: 200 kN
+    dynamic_factor: 1.1
+    crane_class: S4
+    cranes_together: 2
+  expect:
+    no_warnings: true
+    results:
+      crane_class_index:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_normal:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_shear:
+        value: 0.66
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi_fat:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_load_normal:
+        value: 105.0
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_load_shear:
+        value: 138.6
+        unit: kN
+        rel_tol: 1.0e-05
+      lambda_dup_normal:
+        value: 0.315
+        unit: '1'
+        rel_tol: 1.0e-12
+      lambda_dup_shear:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8212-V6
+  title: Three cranes, light class
+  kind: hand_calculation
+  source: 'S2 − 3 < S0: S0 used.'
+  inputs:
+    max_wheel_load: 200 kN
+    dynamic_factor: 1.1
+    crane_class: S2
+    cranes_together: 3
+  expect:
+    warnings:
+    - dup_below_s0
+    results:
+      crane_class_index:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_normal:
+        value: 0.315
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_shear:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi_fat:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_load_normal:
+        value: 66.15
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_load_shear:
+        value: 105.0
+        unit: kN
+        rel_tol: 1.0e-05
+      lambda_dup_shear:
+        value: 0.379
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_dup_normal:
+        value: 0.198
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8212-V7
+  title: Fatigue damage
+  kind: hand_calculation
+  source: (40/(71/1.15))³ + (30/(80/1.15))⁵.
+  inputs:
+    max_wheel_load: 200 kN
+    dynamic_factor: 1.1
+    crane_class: S4
+    stress_range: 40 MPa
+    detail_category: 71 MPa
+    shear_stress_range: 30 MPa
+    shear_detail_category: 80 MPa
+    gamma_mf: 1.15
+  expect:
+    no_warnings: true
+    results:
+      crane_class_index:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_normal:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_shear:
+        value: 0.66
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi_fat:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_load_normal:
+        value: 105.0
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_load_shear:
+        value: 138.6
+        unit: kN
+        rel_tol: 1.0e-05
+      damage:
+        value: 0.28687164257506015
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8212-V8
+  title: Damage over 1
+  kind: hand_calculation
+  source: (80/(71/1.35))³ = 3.56.
+  inputs:
+    max_wheel_load: 200 kN
+    dynamic_factor: 1.1
+    crane_class: S4
+    stress_range: 80 MPa
+    detail_category: 71 MPa
+    gamma_mf: 1.35
+  expect:
+    warnings:
+    - damage_exceeded
+    results:
+      crane_class_index:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_normal:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_shear:
+        value: 0.66
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi_fat:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_load_normal:
+        value: 105.0
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_load_shear:
+        value: 138.6
+        unit: kN
+        rel_tol: 1.0e-05
+      damage:
+        value: 3.5196235935749405
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8212-B1
+  title: 'Boundary: k_Q = 0.25 and C = 5e5 on the class limits'
+  kind: boundary
+  source: 'Q3 and U5: S3, λ 0.397.'
+  inputs:
+    max_wheel_load: 200 kN
+    dynamic_factor: 1.1
+    spectrum_factor: 0.25
+    working_cycles: 500000.0
+  expect:
+    no_warnings: true
+    results:
+      crane_class_index:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_shear:
+        value: 0.575
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_direct_normal:
+        value: 0.39685
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_direct_shear:
+        value: 0.574349
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi_fat:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_load_normal:
+        value: 83.37
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_load_shear:
+        value: 120.75
+        unit: kN
+        rel_tol: 1.0e-05
+      spectrum_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      cycle_class:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      lambda_normal:
+        value: 0.397
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8212-B2
+  title: 'Boundary: C = 1.6e4'
+  kind: boundary
+  source: U0.
+  inputs:
+    max_wheel_load: 200 kN
+    dynamic_factor: 1.1
+    spectrum_factor: 1.0
+    working_cycles: 16000.0
+  expect:
+    no_warnings: true
+    results:
+      spectrum_class:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_normal:
+        value: 0.198
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_shear:
+        value: 0.379
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_direct_normal:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      lambda_direct_shear:
+        value: 0.380731
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi_fat:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_load_normal:
+        value: 41.58
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_load_shear:
+        value: 79.59
+        unit: kN
+        rel_tol: 1.0e-05
+      cycle_class:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      crane_class_index:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8212-R1
+  title: 'Reject: no class information'
+  kind: reject
+  source: Neither S nor k_Q and C.
+  inputs:
+    max_wheel_load: 200 kN
+    dynamic_factor: 1.1
+  expect_error: missing_input
+- id: G-8212-R2
+  title: 'Reject: more cycles than Table 2.11'
+  kind: reject
+  source: C > 8e6.
+  inputs:
+    max_wheel_load: 200 kN
+    dynamic_factor: 1.1
+    spectrum_factor: 0.2
+    working_cycles: 10000000.0
+  expect_error: invalid_value
+- id: G-8212-R3
+  title: 'Reject: stress range without category'
+  kind: reject
+  source: Both needed.
+  inputs:
+    max_wheel_load: 200 kN
+    dynamic_factor: 1.1
+    crane_class: S4
+    stress_range: 40 MPa
+    gamma_mf: 1.15
+  expect_error: missing_input
+- id: G-8212-R4
+  title: 'Reject: damage without γ_Mf'
+  kind: reject
+  source: γ_Mf needed.
+  inputs:
+    max_wheel_load: 200 kN
+    dynamic_factor: 1.1
+    crane_class: S4
+    stress_range: 40 MPa
+    detail_category: 71 MPa
+  expect_error: missing_input

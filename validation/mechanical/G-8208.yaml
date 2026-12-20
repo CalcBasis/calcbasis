@@ -1,0 +1,467 @@
+calculation: mechanical/G-8208
+cases:
+- id: G-8208-V1
+  title: Rail not rigidly fixed
+  kind: hand_calculation
+  source: b_eff = 125 + 105 + 25 = 255; I_f = 255·25³/12; ℓ_eff = 3.25((1.2e7 + I_f)/12)^(1/3); σ = 200000/(ℓ_eff·12).
+  inputs:
+    wheel_load: 200 kN
+    rail_fixing: rail_not_rigidly_fixed
+    web_thickness: 12 mm
+    flange_thickness: 25 mm
+    flange_width: 400 mm
+    rail_foot_width: 125 mm
+    rail_height: 105 mm
+    rail_inertia: 1.2e7 mm**4
+  expect:
+    no_warnings: true
+    results:
+      flange_inertia:
+        value: 332031.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 255.0
+        unit: mm
+        rel_tol: 1.0e-12
+      effective_length:
+        value: 327.97027537686955
+        unit: mm
+        rel_tol: 1.0e-09
+      local_stress:
+        value: 50.817613417908234
+        unit: MPa
+        rel_tol: 1.0e-09
+      local_shear:
+        value: 10.163522683581647
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8208-V2
+  title: Rail rigidly fixed
+  kind: hand_calculation
+  source: ℓ_eff = 3.25·(4.5e7/12)^(1/3).
+  inputs:
+    wheel_load: 200 kN
+    rail_fixing: rail_rigidly_fixed
+    web_thickness: 12 mm
+    flange_thickness: 25 mm
+    flange_width: 400 mm
+    rail_foot_width: 125 mm
+    rail_height: 105 mm
+    rail_inertia: 1.2e7 mm**4
+    rail_flange_inertia: 4.5e7 mm**4
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 255.0
+        unit: mm
+        rel_tol: 1.0e-05
+      local_shear:
+        value: 6.60164
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 504.92528221750194
+        unit: mm
+        rel_tol: 1.0e-09
+      local_stress:
+        value: 33.00818408908137
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8208-V3
+  title: Rail on an elastomeric pad
+  kind: hand_calculation
+  source: Coefficient 4.25 instead of 3.25.
+  inputs:
+    wheel_load: 200 kN
+    rail_fixing: rail_on_elastomeric_pad
+    web_thickness: 12 mm
+    flange_thickness: 25 mm
+    flange_width: 400 mm
+    rail_foot_width: 125 mm
+    rail_height: 105 mm
+    rail_inertia: 1.2e7 mm**4
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 255.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_inertia:
+        value: 332031.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 38.8605
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_shear:
+        value: 7.77211
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 428.88420626206016
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-8208-V4
+  title: Stress 100 mm below the flange
+  kind: hand_calculation
+  source: σ = F/((ℓ_eff + 200)·12)·(1 − (100/900)²).
+  inputs:
+    wheel_load: 200 kN
+    rail_fixing: rail_not_rigidly_fixed
+    web_thickness: 12 mm
+    flange_thickness: 25 mm
+    flange_width: 400 mm
+    rail_foot_width: 125 mm
+    rail_height: 105 mm
+    rail_inertia: 1.2e7 mm**4
+    web_depth: 900 mm
+    depth_below_flange: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 255.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_inertia:
+        value: 332031.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 327.97
+        unit: mm
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 50.8176
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_shear:
+        value: 10.1635
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_at_depth:
+        value: 31.17771230216381
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8208-V5
+  title: Web bending from wheel eccentricity
+  kind: hand_calculation
+  source: e_y = 0.25·65 = 16.25; T = 3.25 kN·m; η from (5.3) with πh_w/a = 0.6π; σ_T = 6T/(a·t_w²)·η·tanh η.
+  inputs:
+    wheel_load: 200 kN
+    rail_fixing: rail_not_rigidly_fixed
+    web_thickness: 12 mm
+    flange_thickness: 25 mm
+    flange_width: 400 mm
+    rail_foot_width: 125 mm
+    rail_height: 105 mm
+    rail_inertia: 1.2e7 mm**4
+    web_depth: 900 mm
+    stiffener_spacing: 1500 mm
+    flange_torsion_constant: 2.1e6 mm**4
+    rail_head_width: 65 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 255.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_inertia:
+        value: 332031.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 327.97
+        unit: mm
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 50.8176
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_shear:
+        value: 10.1635
+        unit: MPa
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: 16.25
+        unit: mm
+        rel_tol: 1.0e-12
+      torsional_moment:
+        value: 3.25
+        unit: kN*m
+        rel_tol: 1.0e-12
+      eta:
+        value: 0.7314715182807149
+        unit: '1'
+        rel_tol: 1.0e-09
+      bending_stress:
+        value: 41.203903340191836
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8208-V6
+  title: 'Narrow rail head: e_y = 0.5t_w governs'
+  kind: hand_calculation
+  source: 0.25·20 = 5 < 0.5·12 = 6.
+  inputs:
+    wheel_load: 200 kN
+    rail_fixing: rail_not_rigidly_fixed
+    web_thickness: 12 mm
+    flange_thickness: 25 mm
+    flange_width: 400 mm
+    rail_foot_width: 125 mm
+    rail_height: 105 mm
+    rail_inertia: 1.2e7 mm**4
+    web_depth: 900 mm
+    stiffener_spacing: 1500 mm
+    flange_torsion_constant: 2.1e6 mm**4
+    rail_head_width: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 255.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_inertia:
+        value: 332031.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 327.97
+        unit: mm
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 50.8176
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_shear:
+        value: 10.1635
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_moment:
+        value: 1.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      eta:
+        value: 0.731472
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 15.2137
+        unit: MPa
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8208-V7
+  title: Close wheels
+  kind: hand_calculation
+  source: 'x_w = 300 < ℓ_eff: superpose.'
+  inputs:
+    wheel_load: 200 kN
+    rail_fixing: rail_not_rigidly_fixed
+    web_thickness: 12 mm
+    flange_thickness: 25 mm
+    flange_width: 400 mm
+    rail_foot_width: 125 mm
+    rail_height: 105 mm
+    rail_inertia: 1.2e7 mm**4
+    wheel_spacing: 300 mm
+  expect:
+    warnings:
+    - superpose
+    results:
+      effective_width:
+        value: 255.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_inertia:
+        value: 332031.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 50.8176
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_shear:
+        value: 10.1635
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 327.97027537686955
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-8208-V8
+  title: Deep point in the web
+  kind: hand_calculation
+  source: 'z = 300 > 0.2·900: local shear may be neglected.'
+  inputs:
+    wheel_load: 200 kN
+    rail_fixing: rail_not_rigidly_fixed
+    web_thickness: 12 mm
+    flange_thickness: 25 mm
+    flange_width: 400 mm
+    rail_foot_width: 125 mm
+    rail_height: 105 mm
+    rail_inertia: 1.2e7 mm**4
+    web_depth: 900 mm
+    depth_below_flange: 300 mm
+  expect:
+    warnings:
+    - shear_negligible
+    results:
+      effective_width:
+        value: 255.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_inertia:
+        value: 332031.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 327.97
+        unit: mm
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 50.8176
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_shear:
+        value: 10.1635
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_at_depth:
+        value: 15.964751466633118
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8208-B1
+  title: 'Boundary: b_eff limited to the flange width'
+  kind: boundary
+  source: 125 + 105 + 25 = 255 > b = 200.
+  inputs:
+    wheel_load: 200 kN
+    rail_fixing: rail_not_rigidly_fixed
+    web_thickness: 12 mm
+    flange_thickness: 25 mm
+    flange_width: 200 mm
+    rail_foot_width: 125 mm
+    rail_height: 105 mm
+    rail_inertia: 1.2e7 mm**4
+  expect:
+    no_warnings: true
+    results:
+      flange_inertia:
+        value: 260417.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 327.334
+        unit: mm
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 50.9164
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_shear:
+        value: 10.1833
+        unit: MPa
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8208-B2
+  title: 'Boundary: bottom of the web'
+  kind: boundary
+  source: 'z = h_w: 1 − 1 = 0.'
+  inputs:
+    wheel_load: 200 kN
+    rail_fixing: rail_not_rigidly_fixed
+    web_thickness: 12 mm
+    flange_thickness: 25 mm
+    flange_width: 400 mm
+    rail_foot_width: 125 mm
+    rail_height: 105 mm
+    rail_inertia: 1.2e7 mm**4
+    web_depth: 900 mm
+    depth_below_flange: 900 mm
+  expect:
+    warnings:
+    - shear_negligible
+    results:
+      effective_width:
+        value: 255.0
+        unit: mm
+        rel_tol: 1.0e-05
+      flange_inertia:
+        value: 332031.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 327.97
+        unit: mm
+        rel_tol: 1.0e-05
+      local_stress:
+        value: 50.8176
+        unit: MPa
+        rel_tol: 1.0e-05
+      local_shear:
+        value: 10.1635
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_at_depth:
+        value: 0.0
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-8208-R1
+  title: 'Reject: rigid rail without I_rf'
+  kind: reject
+  source: Combined inertia needed.
+  inputs:
+    wheel_load: 200 kN
+    rail_fixing: rail_rigidly_fixed
+    web_thickness: 12 mm
+    flange_thickness: 25 mm
+    flange_width: 400 mm
+    rail_foot_width: 125 mm
+    rail_height: 105 mm
+    rail_inertia: 1.2e7 mm**4
+  expect_error: missing_input
+- id: G-8208-R2
+  title: 'Reject: depth below the web'
+  kind: reject
+  source: z > h_w.
+  inputs:
+    wheel_load: 200 kN
+    rail_fixing: rail_not_rigidly_fixed
+    web_thickness: 12 mm
+    flange_thickness: 25 mm
+    flange_width: 400 mm
+    rail_foot_width: 125 mm
+    rail_height: 105 mm
+    rail_inertia: 1.2e7 mm**4
+    web_depth: 900 mm
+    depth_below_flange: 950 mm
+  expect_error: invalid_value
+- id: G-8208-R3
+  title: 'Reject: incomplete web bending data'
+  kind: reject
+  source: a given without I_t and b_r.
+  inputs:
+    wheel_load: 200 kN
+    rail_fixing: rail_not_rigidly_fixed
+    web_thickness: 12 mm
+    flange_thickness: 25 mm
+    flange_width: 400 mm
+    rail_foot_width: 125 mm
+    rail_height: 105 mm
+    rail_inertia: 1.2e7 mm**4
+    web_depth: 900 mm
+    stiffener_spacing: 1500 mm
+  expect_error: missing_input
