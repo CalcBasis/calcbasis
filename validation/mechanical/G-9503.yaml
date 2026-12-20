@@ -1,0 +1,162 @@
+calculation: mechanical/G-9503
+cases:
+- id: G-9503-V1
+  title: Locked coil stay, 200 m span, 500 MPa
+  kind: hand_calculation
+  source: E_t = E/(1 + (w·l)²·E/(12σ³)), w = 830×10⁻⁷ N/mm³, l = 200 000 mm.
+  inputs:
+    elastic_modulus: 165000 MPa
+    span: 200 m
+    stress: 500 MPa
+  expect:
+    no_warnings: true
+    results:
+      modulus_ratio:
+        value: 0.97058
+        unit: '1'
+        rel_tol: 1.0e-05
+      sag_term:
+        value: 0.0303116
+        unit: '1'
+        rel_tol: 1.0e-05
+      tangent_modulus:
+        value: 160145.72678789598
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-9503-V2
+  title: Same stay at 300 MPa with the secant modulus to 450 MPa
+  kind: hand_calculation
+  source: E_s = E/(1 + (w·l)²(σ1 + σ2)E/(24σ1²σ2²)).
+  inputs:
+    elastic_modulus: 165000 MPa
+    span: 200 m
+    stress: 300 MPa
+    second_stress: 450 MPa
+  expect:
+    no_warnings: true
+    results:
+      modulus_ratio:
+        value: 0.876938
+        unit: '1'
+        rel_tol: 1.0e-05
+      sag_term:
+        value: 0.140331
+        unit: '1'
+        rel_tol: 1.0e-05
+      tangent_modulus:
+        value: 144694.7687400837
+        unit: MPa
+        rel_tol: 1.0e-09
+      secant_modulus:
+        value: 153066.62950870366
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-9503-V3
+  title: Strand rope, w = 930×10⁻⁷ N/mm³
+  kind: hand_calculation
+  source: Table 2.2 row 3.
+  inputs:
+    elastic_modulus: 100000 MPa
+    span: 80 m
+    stress: 250 MPa
+    rope_type: strand_rope
+  expect:
+    no_warnings: true
+    results:
+      modulus_ratio:
+        value: 0.971325
+        unit: '1'
+        rel_tol: 1.0e-05
+      sag_term:
+        value: 0.0295219
+        unit: '1'
+        rel_tol: 1.0e-05
+      tangent_modulus:
+        value: 97132.46319223585
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-9503-V4
+  title: Sheathed strand stay, w given as 95 kN/m³
+  kind: hand_calculation
+  source: w = 95 kN/m³ = 95×10⁻⁶ N/mm³.
+  inputs:
+    elastic_modulus: 195000 MPa
+    span: 300 m
+    stress: 600 MPa
+    unit_weight: 95 kN/m**3
+  expect:
+    no_warnings: true
+    results:
+      modulus_ratio:
+        value: 0.942412
+        unit: '1'
+        rel_tol: 1.0e-05
+      sag_term:
+        value: 0.0611068
+        unit: '1'
+        rel_tol: 1.0e-05
+      tangent_modulus:
+        value: 183770.38518645774
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-9503-V5
+  title: 'Slack stay: large sag effect'
+  kind: hand_calculation
+  source: σ = 150 MPa over 300 m.
+  inputs:
+    elastic_modulus: 165000 MPa
+    span: 300 m
+    stress: 150 MPa
+  expect:
+    warnings:
+    - large_sag_effect
+    results:
+      modulus_ratio:
+        value: 0.28361
+        unit: '1'
+        rel_tol: 1.0e-05
+      sag_term:
+        value: 2.52597
+        unit: '1'
+        rel_tol: 1.0e-05
+      tangent_modulus:
+        value: 46795.67778103405
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-9503-B1
+  title: 'Boundary: equal stresses make the secant equal to the tangent'
+  kind: boundary
+  source: σ1 = σ2.
+  inputs:
+    elastic_modulus: 165000 MPa
+    span: 200 m
+    stress: 400 MPa
+    second_stress: 400 MPa
+  expect:
+    no_warnings: true
+    results:
+      tangent_modulus:
+        value: 155778.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      modulus_ratio:
+        value: 0.944107
+        unit: '1'
+        rel_tol: 1.0e-05
+      sag_term:
+        value: 0.0592023
+        unit: '1'
+        rel_tol: 1.0e-05
+      secant_modulus:
+        value: 155777.60092168415
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-9503-R1
+  title: 'Reject: Zero stress'
+  kind: reject
+  source: Rejected.
+  inputs:
+    elastic_modulus: 165000 MPa
+    span: 200 m
+    stress: 0 MPa
+  expect_error: out_of_scope

@@ -1,0 +1,192 @@
+calculation: mechanical/G-9505
+cases:
+- id: G-9505-V1
+  title: 150 m stay, taut-string frequency, low damping
+  kind: hand_calculation
+  source: f1 = 1/(2·150)·√(3 000 000/60) = 0.745 Hz; L/500 = 300 mm; ζ = 0.3 % ≤ 0.5 %.
+  inputs:
+    cable_length: 150 m
+    tension: 3000 kN
+    mass_per_length: 60 kg/m
+    structure_frequency: 0.5 Hz
+    damping_ratio: 0.3 percent
+    amplitude: 200 mm
+  expect:
+    warnings:
+    - damping_too_low
+    results:
+      required_damping:
+        value: 0.5
+        unit: percent
+        rel_tol: 1.0e-05
+      frequency_ratio:
+        value: 1.49071
+        unit: '1'
+        rel_tol: 1.0e-05
+      double_frequency_ratio:
+        value: 0.745356
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplitude_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      cable_frequency:
+        value: 0.7453559924999299
+        unit: Hz
+        rel_tol: 1.0e-09
+      amplitude_limit:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-09
+      length_class:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9505-V2
+  title: 'Short stay: no risk class'
+  kind: hand_calculation
+  source: L = 50 m < 70 m; L/500 = 100 mm.
+  inputs:
+    cable_length: 50 m
+    cable_frequency: 2 Hz
+  expect:
+    no_warnings: true
+    results:
+      cable_frequency:
+        value: 2.0
+        unit: Hz
+        rel_tol: 1.0e-05
+      length_class:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+      amplitude_limit:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-9505-V3
+  title: Cable frequency close to twice the deck frequency
+  kind: hand_calculation
+  source: 'f/(2f_s) = 0.95/(2 × 0.5) = 0.95: within 20 %.'
+  inputs:
+    cable_length: 120 m
+    cable_frequency: 0.95 Hz
+    structure_frequency: 0.5 Hz
+    damping_ratio: 0.8 percent
+  expect:
+    warnings:
+    - frequency_overlap
+    results:
+      length_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_damping:
+        value: 0.5
+        unit: percent
+        rel_tol: 1.0e-05
+      cable_frequency:
+        value: 0.95
+        unit: Hz
+        rel_tol: 1.0e-05
+      amplitude_limit:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-05
+      double_frequency_ratio:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-09
+      frequency_ratio:
+        value: 1.9
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9505-V4
+  title: Long stay with no damping given, amplitude too large
+  kind: hand_calculation
+  source: L = 200 m, L/500 = 400 mm; a = 500 mm.
+  inputs:
+    cable_length: 200 m
+    cable_frequency: 0.6 Hz
+    amplitude: 500 mm
+  expect:
+    warnings:
+    - amplitude_exceeded
+    - dampers_needed
+    results:
+      length_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_damping:
+        value: 0.5
+        unit: percent
+        rel_tol: 1.0e-05
+      cable_frequency:
+        value: 0.6
+        unit: Hz
+        rel_tol: 1.0e-05
+      amplitude_limit:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      amplitude_ratio:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9505-V5
+  title: Second mode of a 75 m stay
+  kind: hand_calculation
+  source: f2 = 2/(2·75)·√(2 000 000/40); 70 m ≤ L ≤ 80 m.
+  inputs:
+    cable_length: 75 m
+    tension: 2000 kN
+    mass_per_length: 40 kg/m
+    mode_number: '2'
+  expect:
+    warnings:
+    - transition_length
+    results:
+      amplitude_limit:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      cable_frequency:
+        value: 2.9814239699997196
+        unit: Hz
+        rel_tol: 1.0e-09
+      length_class:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9505-B1
+  title: 'Boundary: exactly 80 m stays in the transition class'
+  kind: boundary
+  source: L = 80 m.
+  inputs:
+    cable_length: 80 m
+    cable_frequency: 1.2 Hz
+  expect:
+    warnings:
+    - transition_length
+    results:
+      cable_frequency:
+        value: 1.2
+        unit: Hz
+        rel_tol: 1.0e-05
+      amplitude_limit:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-05
+      length_class:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9505-R1
+  title: 'Reject: No frequency and no tension'
+  kind: reject
+  source: Rejected.
+  inputs:
+    cable_length: 100 m
+  expect_error: missing_input

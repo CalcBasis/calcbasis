@@ -97,6 +97,28 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "F_uk": r"F_{uk}",
+    "F_k": r"F_k",
+    "F_Ed/F_Rd": r"F_{Ed}/F_{Rd}",
+    "γR": r"\gamma_R",
+    "A_m": r"A_m",
+    "g_k": r"g_k",
+    "σ_uk": r"\sigma_{uk}",
+    "f_lim": r"f_{lim}",
+    "σ/f_lim": r"\sigma/f_{lim}",
+    "F_k,ser": r"F_{k,ser}",
+    "f_uk": r"f_{uk}",
+    "R_r": r"R_r",
+    "E_t": r"E_t",
+    "E_t/E": r"E_t/E",
+    "E_s": r"E_s",
+    "σ_2": r"\sigma_2",
+    "ζ_min": r"\zeta_{min}",
+    "f_s": r"f_s",
+    "f/f_s": r"f/f_s",
+    "f/(2·f_s)": r"f/(2f_s)",
+    "a_lim": r"a_{lim}",
+    "a/a_lim": r"a/a_{lim}",
     "C_p": r"C_p",
     "C_s": r"C_s",
     "C_p + 0.9C_s": r"C_p + 0.9C_s",
@@ -6266,6 +6288,47 @@ STEEL = {
             r"F_{p,Rd} = k_{pos}\,d_w t f_u/\gamma_{M2} \ (\text{static}), \ 0.5k_{pos}\,d_w t f_u/\gamma_{M2} \ (\text{wind})",
             r"F_{o,Rd} = 0.45 \text{ or } 0.65 \cdot d\,t_{sup}f_{u,sup}/\gamma_{M2}",
             r"\dfrac{F_{t,Ed}}{\min(F_{p,Rd}, F_{o,Rd})} + \dfrac{F_{v,Ed}}{\min(F_{b,Rd}, F_{n,Rd})} \le 1",
+        ],
+    },
+    "mechanical/G-9501": {
+        "group": "steel-columns",
+        "slug": "g-9501-en-cable-resistance",
+        "featured_case": "G-9501-V1",
+        "guidance": (
+            "Use this for the design tension resistance of a wire rope, strand bundle or prestressing bar by EN 1993-1-11. For a rope, enter K, d and the rope grade from EN 12385-2 or the maker, and the end termination; for a bar or parallel strands, the metallic area and tensile strength. Give the proof strength unless the rope is one where it never governs."
+        ),
+        "formulas_latex": [
+            r"F_{Rd} = \min\left(\dfrac{F_{uk}}{1.5\gamma_R}, \dfrac{F_k}{\gamma_R}\right)",
+            r"F_{uk} = A_m f_{uk} \quad (\text{bars, group C})",
+            r"F_{uk} = \dfrac{K d^2 R_r}{1000} k_e \quad (\text{group B, kN})",
+            r"A_m = \dfrac{\pi d^2 f}{4}",
+            r"g_k = w A_m",
+            r"\sigma_{uk} = \dfrac{F_{uk}}{A_m}, \quad \sigma \le f_{lim} = (0.45 \ldots 0.60)\sigma_{uk}",
+        ],
+    },
+    "mechanical/G-9503": {
+        "group": "steel-columns",
+        "slug": "g-9503-en-cable-effective-modulus",
+        "featured_case": "G-9503-V1",
+        "guidance": (
+            "Use this to model a sagging stay cable as a straight bar in a linear analysis: it reduces the modulus for the sag under self weight. Enter the cable stress under permanent load; give a second stress to get the secant modulus between two load levels."
+        ),
+        "formulas_latex": [
+            r"E_t = \dfrac{E}{1 + \dfrac{(w l)^2 E}{12\sigma^3}}",
+            r"E_s = \dfrac{E}{1 + \dfrac{(w l)^2 (\sigma_1 + \sigma_2) E}{24\sigma_1^2\sigma_2^2}}",
+        ],
+    },
+    "mechanical/G-9505": {
+        "group": "steel-columns",
+        "slug": "g-9505-en-cable-vibration",
+        "featured_case": "G-9505-V1",
+        "guidance": (
+            "Use this early in the design of a cable-stayed structure to see which stays need provision for dampers and whether a cable frequency sits too close to a deck or pylon frequency. It applies the screening rules of EN 1993-1-11 8.3; it does not predict amplitudes."
+        ),
+        "formulas_latex": [
+            r"f_n = \dfrac{n}{2L}\sqrt{\dfrac{T}{m}}",
+            r"\left|\dfrac{f}{f_s} - 1\right| > 0.2, \quad \left|\dfrac{f}{2f_s} - 1\right| > 0.2",
+            r"a \le \dfrac{L}{500}",
         ],
     },
 }

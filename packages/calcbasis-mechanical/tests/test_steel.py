@@ -4180,3 +4180,34 @@ def test_batch94_aisc_ponding_and_en_sheeting_fasteners():
     static = _run("G-7311", load_type="static", **pull)
     wind = _run("G-7311", load_type="wind", **pull)
     assert wind["pull_through_resistance"] == pytest.approx(static["pull_through_resistance"] / 2)
+
+
+def test_batch95_en_cable_resistance_modulus_and_vibration():
+    rope = _run(
+        "G-9501",
+        component="group_b_rope",
+        bending_measures="no",
+        diameter="60 mm",
+        breaking_force_factor="0.6",
+        rope_grade="1570 MPa",
+        rope_construction="locked_2_z_layers",
+    )
+    assert rope["breaking_strength"] == pytest.approx(0.6 * 60**2 * 1570 / 1000)
+    assert rope["tension_resistance"] == pytest.approx(rope["breaking_strength"] / 1.5)
+    swaged = _run(
+        "G-9501",
+        component="group_b_rope",
+        bending_measures="yes",
+        diameter="60 mm",
+        breaking_force_factor="0.6",
+        rope_grade="1570 MPa",
+        termination="swaged_socket",
+    )
+    assert swaged["tension_resistance"] == pytest.approx(rope["breaking_strength"] * 0.9 / 1.35)
+    tight = _run("G-9503", elastic_modulus="165000 MPa", span="200 m", stress="600 MPa")
+    slack = _run("G-9503", elastic_modulus="165000 MPa", span="200 m", stress="200 MPa")
+    assert slack["tangent_modulus"] < tight["tangent_modulus"] < 165000
+    short = _run("G-9505", cable_length="60 m", cable_frequency="2 Hz")
+    long = _run("G-9505", cable_length="160 m", tension="3000 kN", mass_per_length="60 kg/m")
+    assert short["length_class"] == 1 and long["length_class"] == 3
+    assert long["cable_frequency"] == pytest.approx((3e6 / 60) ** 0.5 / 320)

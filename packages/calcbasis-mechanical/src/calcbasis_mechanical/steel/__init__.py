@@ -339,8 +339,11 @@ from . import (  # noqa: F401
     g9306_sling_angle_forces,
     g9307_multi_point_lift,
     g9405_equipment_support_legs,
+    g9501_en_cable_resistance,
     g9502_cable_sag_tension,
+    g9503_en_cable_effective_modulus,
     g9504_cable_state_change,
+    g9505_en_cable_vibration,
     g9601_member_weight_summary,
     g9610_aisc_load_test_rating,
 )
