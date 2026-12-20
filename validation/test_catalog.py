@@ -586,6 +586,8 @@ def test_published_slugs_never_change():
         "mechanical/G-8101": "g-8101-floor-natural-frequency",
         "mechanical/G-6302": "g-6302-beam-splice-forces",
         "mechanical/G-9403": "g-9403-en-vortex-shedding",
+        "mechanical/G-9107": "g-9107-diaphragm-chord-collector",
+        "mechanical/G-9407": "g-9407-sign-post",
         "mechanical/G-8404": "g-8404-en-protected-steel-heating",
         "mechanical/G-8411": "g-8411-en-protection-thickness",
         "mechanical/G-8416": "g-8416-en-equivalent-fire-time",
