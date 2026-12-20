@@ -75,6 +75,13 @@ STEEL_GROUPS = {
         "and cold working on section properties and strength, geometric limits, and member design to "
         "EN 1993-1-3.",
     },
+    "steel-stainless": {
+        "name": "Stainless steel members",
+        "name_zh": "不锈钢结构",
+        "description": "Where stainless steel design differs from carbon steel: the non-linear stress-strain "
+        "curve and its secant modulus for deflections, section classification and effective widths, and "
+        "member buckling curves to EN 1993-1-4.",
+    },
 }
 
 STEEL_SYMBOLS = {
@@ -90,6 +97,12 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "E_s,ser": r"E_{s,ser}",
+    "E_s,1": r"E_{s,1}",
+    "E_s,2": r"E_{s,2}",
+    "λ̄_p": r"\bar{\lambda}_p",
+    "χ_LT": r"\chi_{LT}",
+    "α_LT": r"\alpha_{LT}",
     "M_cr": r"M_{cr}",
     "N_cr,T": r"N_{cr,T}",
     "N_cr,TF": r"N_{cr,TF}",
@@ -5384,6 +5397,63 @@ STEEL = {
         ),
         "formulas_latex": [
             r"\left(\dfrac{N_{Ed}}{N_{b,Rd}}\right)^{0.8} + \left(\dfrac{M_{Ed}}{M_{b,Rd}}\right)^{0.8} \le 1.0 \quad (6.36)",
+        ],
+    },
+    "mechanical/G-7402": {
+        "group": "steel-stainless",
+        "slug": "g-7402-en-stainless-classification",
+        "featured_case": "G-7402-V1",
+        "guidance": (
+            "Use this to classify a stainless steel plate element (internal, outstand, angle or tube) by the width-to-thickness limits of EN 1993-1-4 table 5.2 and, for class 4 elements, to find the effective width reduction factor rho of 5.2.3."
+        ),
+        "formulas_latex": [
+            r"\varepsilon = \sqrt{\dfrac{235}{f_y}\cdot\dfrac{E}{210000}}",
+            r"\text{Internal: bending } 56.0\varepsilon,\ 58.2\varepsilon,\ 74.8\varepsilon; \text{ compression } 25.7\varepsilon,\ 26.7\varepsilon,\ 30.7\varepsilon",
+            r"\text{Internal combined, } \alpha > 0.5: \dfrac{308\varepsilon}{13\alpha - 1},\ \dfrac{320\varepsilon}{13\alpha - 1}",
+            r"\text{Internal combined, } \alpha \le 0.5: \dfrac{28\varepsilon}{\alpha},\ \dfrac{29.1\varepsilon}{\alpha}; \text{ class 3: } 15.3\varepsilon\sqrt{k_\sigma}",
+            r"\text{Outstand compression, cold-formed: } 10\varepsilon,\ 10.4\varepsilon,\ 11.9\varepsilon",
+            r"\text{Outstand compression, welded: } 9\varepsilon,\ 9.4\varepsilon,\ 11\varepsilon",
+            r"\text{Outstand combined: tip in compression } /\alpha, \text{ tip in tension } /(\alpha\sqrt{\alpha})",
+            r"\text{Outstand class 3 combined: } 18.1\varepsilon\sqrt{k_\sigma} \text{ (cold-formed), } 16.7\varepsilon\sqrt{k_\sigma} \text{ (welded)}",
+            r"\text{Angles class 3: } h/t \le 11.9\varepsilon \text{ and } (b + h)/2t \le 9.1\varepsilon",
+            r"\text{Tubes: bending } 50\varepsilon^2,\ 70\varepsilon^2,\ 280\varepsilon^2; \text{ compression } 50\varepsilon^2,\ 70\varepsilon^2,\ 90\varepsilon^2",
+            r"\bar{\lambda}_p = \dfrac{\bar{b}/t}{28.4\,\varepsilon\sqrt{k_\sigma}}",
+            r"\rho = \dfrac{0.772}{\bar{\lambda}_p} - \dfrac{0.125}{\bar{\lambda}_p^2} \le 1 \text{ (internal)} \quad (5.1)",
+            r"\rho = \dfrac{1}{\bar{\lambda}_p} - \dfrac{0.231}{\bar{\lambda}_p^2} \le 1 \text{ (cold-formed outstand)} \quad (5.2)",
+            r"\rho = \dfrac{1}{\bar{\lambda}_p} - \dfrac{0.242}{\bar{\lambda}_p^2} \le 1 \text{ (welded outstand)} \quad (5.3)",
+        ],
+    },
+    "mechanical/G-7403": {
+        "group": "steel-stainless",
+        "slug": "g-7403-en-stainless-buckling",
+        "featured_case": "G-7403-V1",
+        "guidance": (
+            "Use this for the flexural, torsional or torsional-flexural buckling resistance of a stainless steel compression member, or the lateral-torsional buckling resistance of a stainless steel beam, with the imperfection factors and plateau slenderness of EN 1993-1-4 5.4."
+        ),
+        "formulas_latex": [
+            r"\bar{\lambda} = \sqrt{A f_y / N_{cr}} \ (A_{eff} \text{ for class 4}) \quad (5.8,\ 5.9)",
+            r"\varphi = 0.5\left[1 + \alpha(\bar{\lambda} - \bar{\lambda}_0) + \bar{\lambda}^2\right]; \quad \chi = \dfrac{1}{\varphi + \sqrt{\varphi^2 - \bar{\lambda}^2}} \le 1 \quad (5.6,\ 5.7)",
+            r"\text{Table 5.3: cold-formed open, hollow } \alpha = 0.49,\ \bar{\lambda}_0 = 0.40",
+            r"\text{Table 5.3: welded open } 0.49/0.20 \text{ (major axis), } 0.76/0.20 \text{ (minor axis)}",
+            r"\text{Table 5.3: torsional and torsional-flexural } 0.34/0.20",
+            r"\varphi_{LT} = 0.5\left[1 + \alpha_{LT}(\bar{\lambda}_{LT} - 0.4) + \bar{\lambda}_{LT}^2\right] \quad (5.11)",
+            r"\bar{\lambda}_{LT} = \sqrt{W_y f_y / M_{cr}} \quad (5.12)",
+            r"\chi_{LT} = \dfrac{1}{\varphi_{LT} + \sqrt{\varphi_{LT}^2 - \bar{\lambda}_{LT}^2}} \le 1 \quad (5.10)",
+            r"\alpha_{LT} = 0.34 \text{ (cold-formed, hollow)},\ 0.76 \text{ (welded open and others)}",
+            r"N_{b,Rd} = \chi A f_y/\gamma_{M1}; \quad M_{b,Rd} = \chi_{LT} W_y f_y/\gamma_{M1}",
+        ],
+    },
+    "mechanical/G-7404": {
+        "group": "steel-stainless",
+        "slug": "g-7404-en-stainless-secant-modulus",
+        "featured_case": "G-7404-V1",
+        "guidance": (
+            "Use this for the secant modulus of a stainless steel member at its serviceability stresses, for deflection calculations to EN 1993-1-4 4.2, with the exponent n of table 4.1."
+        ),
+        "formulas_latex": [
+            r"E_{s,i} = \dfrac{E}{1 + 0.002\,\dfrac{E}{\sigma_{i,Ed,ser}}\left(\dfrac{\sigma_{i,Ed,ser}}{f_y}\right)^n} \quad (4.2)",
+            r"E_{s,ser} = \dfrac{E_{s,1} + E_{s,2}}{2} \quad (4.1)",
+            r"n \text{ from table 4.1 for the grade and rolling direction}",
         ],
     },
 }

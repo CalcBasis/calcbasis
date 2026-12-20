@@ -3763,3 +3763,32 @@ def test_batch80_cold_formed_buckling():
     r = _run("G-7011", design_axial_force="50 kN", buckling_resistance="100 kN", design_moment="4 kN*m",
              moment_resistance="8 kN*m")  # fmt: skip
     assert r["interaction_value"] == pytest.approx(2 * 0.5**0.8) and r["interaction_value"] > 1.0
+
+
+def test_batch81_stainless():
+    # (4.2) at σ = f_y gives the 0.2 % offset secant E/(1 + 0.002E/f_y) whatever n is
+    for grade in ("1.4301", "1.4462", "1.4003"):
+        r = _run("G-7404", yield_strength="210 MPa", grade=grade, tension_stress="210 MPa",
+                 compression_stress="210 MPa")  # fmt: skip
+        assert r["secant_modulus"] == pytest.approx(200000 / (1 + 0.002 * 200000 / 210), rel=1e-9)
+    # below f_y a larger n (transverse) reduces the modulus less
+    lo = _run(
+        "G-7404", yield_strength="210 MPa", grade="1.4301", tension_stress="150 MPa", compression_stress="150 MPa"
+    )
+    tr = _run("G-7404", yield_strength="210 MPa", grade="1.4301", tension_stress="150 MPa", compression_stress="150 MPa",
+              direction="transverse")  # fmt: skip
+    assert tr["secant_modulus"] > lo["secant_modulus"]
+    # χ = 1 on the plateau, and the minor-axis welded curve lies below the major-axis one
+    col = dict(yield_strength="210 MPa", mode="compression", area="1000 mm**2")
+    assert _run("G-7403", column_type="hollow", critical_force="1400 kN", **col)["reduction_factor"] == 1.0
+    major = _run("G-7403", column_type="welded_open_major", critical_force="300 kN", **col)["reduction_factor"]
+    minor = _run("G-7403", column_type="welded_open_minor", critical_force="300 kN", **col)["reduction_factor"]
+    assert minor < major < 1.0
+    # (5.1) gives ρ ≈ 1 at the class 3 limit of an internal element in compression (k_σ = 4)
+    eps = (235 / 210 * 200000 / 210000) ** 0.5
+    t = 2.0
+    c = 30.7 * eps * t * 1.001
+    r = _run("G-7402", yield_strength="210 MPa", element="internal", loading="compression", width=f"{c} mm",
+             thickness="2 mm")  # fmt: skip
+    assert r["section_class"] == 4
+    assert r["effective_width"] == pytest.approx(c, rel=2e-3)

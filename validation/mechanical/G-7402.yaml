@@ -1,0 +1,448 @@
+calculation: mechanical/G-7402
+cases:
+- id: G-7402-V1
+  title: Internal flange in compression, class 4
+  kind: hand_calculation
+  source: ε = √(235/210·200000/210000) = 1.0324; c/t = 60 > 30.7ε = 31.69; λ̄_p = 60/(28.4·1.0324·2) = 1.0232; ρ
+    = 0.772/1.0232 − 0.125/1.0232² = 0.6351.
+  inputs:
+    yield_strength: 210 MPa
+    element: internal
+    loading: compression
+    width: 120 mm
+    thickness: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_width:
+        value: 76.2102
+        unit: mm
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 1.03236
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_1_limit:
+        value: 26.5316
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_2_limit:
+        value: 27.5639
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_3_limit:
+        value: 31.6933
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 1.02323
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      reduction_factor:
+        value: 0.6350847885161655
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7402-V2
+  title: Web in bending, class 1
+  kind: hand_calculation
+  source: 'c/t = 57 ≤ 56.0ε = 57.81: class 1.'
+  inputs:
+    yield_strength: 210 MPa
+    element: internal
+    loading: bending
+    width: 114 mm
+    thickness: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      epsilon:
+        value: 1.03236
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 57.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_2_limit:
+        value: 60.0831
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_3_limit:
+        value: 77.2203
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      class_1_limit:
+        value: 57.81195570314346
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7402-V3
+  title: Web in bending just above the class 1 limit
+  kind: hand_calculation
+  source: '57.81 < c/t = 59 ≤ 58.2ε = 60.08: class 2.'
+  inputs:
+    yield_strength: 210 MPa
+    element: internal
+    loading: bending
+    width: 118 mm
+    thickness: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      epsilon:
+        value: 1.03236
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 59.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_1_limit:
+        value: 57.812
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_2_limit:
+        value: 60.0831
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_3_limit:
+        value: 77.2203
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7402-V4
+  title: Web in bending and compression, α = 0.7
+  kind: hand_calculation
+  source: 'class 1 308ε/(13·0.7 − 1) = 39.26, class 2 40.79, class 3 15.3ε√k_σ with k_σ = 7.81: 44.14; c/t = 42
+    → class 3.'
+  inputs:
+    yield_strength: 210 MPa
+    element: internal
+    loading: bending_and_compression
+    width: 84 mm
+    thickness: 2 mm
+    compression_fraction: 0.7
+    buckling_factor: 7.81
+  expect:
+    no_warnings: true
+    results:
+      epsilon:
+        value: 1.03236
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 42.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_2_limit:
+        value: 40.7844
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      class_1_limit:
+        value: 39.255031650282596
+        unit: '1'
+        rel_tol: 1.0e-09
+      class_3_limit:
+        value: 44.14144865991507
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7402-V5
+  title: Cold-formed outstand in compression, class 4
+  kind: hand_calculation
+  source: c/t = 15 > 11.9ε = 12.29; λ̄_p = 15/(28.4·1.0324·√0.43) = 0.7802; ρ = 1/0.7802 − 0.231/0.7802² = 0.9022.
+  inputs:
+    yield_strength: 210 MPa
+    element: outstand
+    loading: compression
+    width: 30 mm
+    thickness: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      section_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 27.0669
+        unit: mm
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 1.03236
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_1_limit:
+        value: 10.3236
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_2_limit:
+        value: 10.7365
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_3_limit:
+        value: 12.285
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 0.780206
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 0.43
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.9022291075663942
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7402-V6
+  title: Welded outstand of a duplex girder, class 4
+  kind: hand_calculation
+  source: 1.4462, ε = 0.698; c/t = 10 > 11ε = 7.68; ρ by (5.3).
+  inputs:
+    element: outstand
+    forming: welded
+    loading: compression
+    width: 100 mm
+    thickness: 10 mm
+    yield_strength: 460 MPa
+  expect:
+    no_warnings: true
+    results:
+      section_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 89.0653
+        unit: mm
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.697526
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_1_limit:
+        value: 6.27773
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_2_limit:
+        value: 6.55674
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_3_limit:
+        value: 7.67279
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_slenderness:
+        value: 0.769816
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_factor:
+        value: 0.43
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.8906531586011337
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7402-V7
+  title: Outstand, tip in tension, α = 0.5
+  kind: hand_calculation
+  source: class 1 10ε/(0.5√0.5) = 29.2; c/t = 20 → class 1.
+  inputs:
+    yield_strength: 210 MPa
+    element: outstand
+    loading: tip_in_tension
+    width: 40 mm
+    thickness: 2 mm
+    compression_fraction: 0.5
+    buckling_factor: 0.57
+  expect:
+    no_warnings: true
+    results:
+      epsilon:
+        value: 1.03236
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_2_limit:
+        value: 30.3674
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_3_limit:
+        value: 14.1074
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      class_1_limit:
+        value: 29.199447079535027
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7402-V8
+  title: CHS in compression, class 2
+  kind: hand_calculation
+  source: 'd/t = 60: 50ε² = 53.29 < 60 ≤ 70ε² = 74.60.'
+  inputs:
+    yield_strength: 210 MPa
+    element: tube
+    loading: compression
+    width: 120 mm
+    thickness: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      epsilon:
+        value: 1.03236
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_1_limit:
+        value: 53.288
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_3_limit:
+        value: 95.9184
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      class_2_limit:
+        value: 74.60317460317458
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7402-V9
+  title: Equal angle, class 4 by the mean leg ratio
+  kind: hand_calculation
+  source: h/t = 10 ≤ 11.9ε = 12.29 but (b + h)/2t = 10 > 9.1ε = 9.39.
+  inputs:
+    yield_strength: 210 MPa
+    element: angle
+    loading: compression
+    width: 30 mm
+    thickness: 3 mm
+    other_leg_width: 30 mm
+  expect:
+    warnings:
+    - angle_class_3_only
+    results:
+      epsilon:
+        value: 1.03236
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_3_limit:
+        value: 12.285
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_leg_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7402-B1
+  title: 'Boundary: c/t exactly at the class 3 limit'
+  kind: boundary
+  source: c/t = 30.7ε is still class 3.
+  inputs:
+    yield_strength: 210 MPa
+    element: internal
+    loading: compression
+    width: 63.386680003089 mm
+    thickness: 2 mm
+  expect:
+    no_warnings: true
+    results:
+      epsilon:
+        value: 1.03236
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_to_thickness:
+        value: 31.6933
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_1_limit:
+        value: 26.5316
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_2_limit:
+        value: 27.5639
+        unit: '1'
+        rel_tol: 1.0e-05
+      class_3_limit:
+        value: 31.6933
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7402-R1
+  title: 'Reject: b/t above 400'
+  kind: reject
+  source: c/t = 410 > 400 (5.2.1).
+  inputs:
+    yield_strength: 210 MPa
+    element: internal
+    loading: compression
+    width: 820 mm
+    thickness: 2 mm
+  expect_error: out_of_scope
+- id: G-7402-R2
+  title: 'Reject: combined loading without α'
+  kind: reject
+  source: α is needed.
+  inputs:
+    yield_strength: 210 MPa
+    element: internal
+    loading: bending_and_compression
+    width: 84 mm
+    thickness: 2 mm
+    buckling_factor: 7.81
+  expect_error: missing_input

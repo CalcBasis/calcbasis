@@ -1,0 +1,309 @@
+calculation: mechanical/G-7403
+cases:
+- id: G-7403-V1
+  title: Square hollow section column, 1.4301
+  kind: hand_calculation
+  source: λ̄ = √(1000·210/300e3) = 0.8367; α = 0.49, λ̄0 = 0.40; χ = 0.7035; N_b,Rd = 0.7035·210/1.1 = 134.30 kN.
+  inputs:
+    yield_strength: 210 MPa
+    mode: compression
+    column_type: hollow
+    area: 1000 mm**2
+    critical_force: 300 kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.703463
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.83666
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 0.956982
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.49
+        unit: '1'
+        rel_tol: 1.0e-05
+      plateau_slenderness:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 134.297418174223
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7403-V2
+  title: Cold-formed channel column
+  kind: hand_calculation
+  source: α = 0.49, λ̄0 = 0.40, λ̄ = √(800·230/150e3).
+  inputs:
+    mode: compression
+    column_type: cold_formed_open
+    yield_strength: 230 MPa
+    area: 800 mm**2
+    critical_force: 150 kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.515045
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.10755
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 1.28668
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.49
+        unit: '1'
+        rel_tol: 1.0e-05
+      plateau_slenderness:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 86.15300558523505
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7403-V3
+  title: Welded I column about the minor axis
+  kind: hand_calculation
+  source: α = 0.76, λ̄0 = 0.20.
+  inputs:
+    mode: compression
+    column_type: welded_open_minor
+    yield_strength: 460 MPa
+    area: 3000 mm**2
+    critical_force: 1500 kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.488358
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.959166
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 1.24848
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.76
+        unit: '1'
+        rel_tol: 1.0e-05
+      plateau_slenderness:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 612.6677331072858
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7403-V4
+  title: Welded I column about the major axis
+  kind: hand_calculation
+  source: α = 0.49, λ̄0 = 0.20.
+  inputs:
+    mode: compression
+    column_type: welded_open_major
+    yield_strength: 460 MPa
+    area: 3000 mm**2
+    critical_force: 4000 kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.792847
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.587367
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 0.767405
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.49
+        unit: '1'
+        rel_tol: 1.0e-05
+      plateau_slenderness:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 994.6623769207669
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7403-V5
+  title: Torsional-flexural buckling of a channel
+  kind: hand_calculation
+  source: α = 0.34, λ̄0 = 0.20.
+  inputs:
+    mode: compression
+    column_type: torsional
+    yield_strength: 230 MPa
+    area: 800 mm**2
+    critical_force: 120 kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.457791
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.23828
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 1.44317
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      plateau_slenderness:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 76.57600826064558
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7403-V6
+  title: Welded I beam, lateral-torsional buckling
+  kind: hand_calculation
+  source: λ̄_LT = √(100000·230/30e6) = 0.8756; α_LT = 0.76; χ_LT = 0.5993; M_b,Rd = 0.5993·23/1.1 = 12.53 kN·m.
+  inputs:
+    mode: lateral_torsional
+    beam_type: welded_open_or_other
+    yield_strength: 230 MPa
+    section_modulus: 100000 mm**3
+    critical_moment: 30 kN*m
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.599279
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.875595
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 1.06406
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.76
+        unit: '1'
+        rel_tol: 1.0e-05
+      plateau_slenderness:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_resistance:
+        value: 12.530381095936711
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-7403-V7
+  title: RHS beam, α_LT = 0.34
+  kind: hand_calculation
+  source: λ̄_LT = √(60000·210/10e6).
+  inputs:
+    yield_strength: 210 MPa
+    mode: lateral_torsional
+    beam_type: cold_formed_or_hollow
+    section_modulus: 60000 mm**3
+    critical_moment: 10 kN*m
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.552726
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.1225
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 1.25282
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      plateau_slenderness:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_resistance:
+        value: 6.3312273600180875
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-7403-B1
+  title: 'Boundary: λ̄ = λ̄0 gives χ = 1 and the negligible-buckling note'
+  kind: boundary
+  source: 'N_cr = A·f_y/0.16: λ̄ = 0.40.'
+  inputs:
+    yield_strength: 210 MPa
+    mode: compression
+    column_type: hollow
+    area: 1000 mm**2
+    critical_force: 1312.5 kN
+  expect:
+    warnings:
+    - buckling_negligible
+    results:
+      compression_resistance:
+        value: 190.909
+        unit: kN
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 0.58
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.49
+        unit: '1'
+        rel_tol: 1.0e-05
+      plateau_slenderness:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7403-R1
+  title: 'Reject: compression without the critical force'
+  kind: reject
+  source: N_cr is needed.
+  inputs:
+    yield_strength: 210 MPa
+    mode: compression
+    column_type: hollow
+    area: 1000 mm**2
+  expect_error: missing_input

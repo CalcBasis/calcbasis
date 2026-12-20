@@ -1,0 +1,239 @@
+calculation: mechanical/G-7404
+cases:
+- id: G-7404-V1
+  title: 1.4301 beam, equal flange stresses, longitudinal
+  kind: hand_calculation
+  source: 'n = 6: E_s = 200000/(1 + 0.002·200000/150·(150/210)^6) = 147693 MPa.'
+  inputs:
+    yield_strength: 210 MPa
+    grade: '1.4301'
+    tension_stress: 150 MPa
+    compression_stress: 150 MPa
+  expect:
+    no_warnings: true
+    results:
+      stiffness_ratio:
+        value: 0.738465
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_secant_modulus:
+        value: 147693.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      compression_secant_modulus:
+        value: 147693.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      exponent:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      secant_modulus:
+        value: 147692.94503365437
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7404-V2
+  title: Unequal flange stresses averaged by (4.1)
+  kind: hand_calculation
+  source: σ1 = 120, σ2 = 160, n = 6.
+  inputs:
+    yield_strength: 210 MPa
+    grade: '1.4301'
+    tension_stress: 120 MPa
+    compression_stress: 160 MPa
+  expect:
+    no_warnings: true
+    results:
+      stiffness_ratio:
+        value: 0.783795
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_secant_modulus:
+        value: 179203.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      compression_secant_modulus:
+        value: 134315.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      exponent:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      secant_modulus:
+        value: 156758.9821266444
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7404-V3
+  title: Transverse direction, n = 8
+  kind: hand_calculation
+  source: 'Table 4.1: 1.4301 transverse n = 8.'
+  inputs:
+    yield_strength: 210 MPa
+    grade: '1.4301'
+    direction: transverse
+    tension_stress: 150 MPa
+    compression_stress: 150 MPa
+  expect:
+    no_warnings: true
+    results:
+      stiffness_ratio:
+        value: 0.846959
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_secant_modulus:
+        value: 169392.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      compression_secant_modulus:
+        value: 169392.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      exponent:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      secant_modulus:
+        value: 169391.85734274404
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7404-V4
+  title: Duplex 1.4462, n = 5
+  kind: hand_calculation
+  source: f_y = 460, σ = 300.
+  inputs:
+    grade: '1.4462'
+    yield_strength: 460 MPa
+    tension_stress: 300 MPa
+    compression_stress: 300 MPa
+  expect:
+    no_warnings: true
+    results:
+      stiffness_ratio:
+        value: 0.864073
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_secant_modulus:
+        value: 172815.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      compression_secant_modulus:
+        value: 172815.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      exponent:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      secant_modulus:
+        value: 172814.5699942931
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7404-V5
+  title: Ferritic 1.4016 with E = 220000
+  kind: hand_calculation
+  source: n = 6 longitudinal, E = 220000.
+  inputs:
+    grade: '1.4016'
+    yield_strength: 260 MPa
+    tension_stress: 180 MPa
+    compression_stress: 180 MPa
+    elastic_modulus: 220000 MPa
+  expect:
+    no_warnings: true
+    results:
+      stiffness_ratio:
+        value: 0.787936
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_secant_modulus:
+        value: 173346.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      compression_secant_modulus:
+        value: 173346.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      exponent:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      secant_modulus:
+        value: 173345.99544523103
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7404-V6
+  title: Grade not in table 4.1 with a given n
+  kind: hand_calculation
+  source: n = 6.5.
+  inputs:
+    yield_strength: 210 MPa
+    grade: other
+    exponent: 6.5
+    tension_stress: 150 MPa
+    compression_stress: 150 MPa
+  expect:
+    no_warnings: true
+    results:
+      stiffness_ratio:
+        value: 0.769633
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_secant_modulus:
+        value: 153927.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      compression_secant_modulus:
+        value: 153927.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      exponent:
+        value: 6.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      secant_modulus:
+        value: 153926.60697039677
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7404-B1
+  title: 'Boundary: zero stress gives E'
+  kind: boundary
+  source: σ = 0 in both flanges.
+  inputs:
+    yield_strength: 210 MPa
+    grade: '1.4401'
+    tension_stress: 0 MPa
+    compression_stress: 0 MPa
+  expect:
+    no_warnings: true
+    results:
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_secant_modulus:
+        value: 200000.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      compression_secant_modulus:
+        value: 200000.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      exponent:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      secant_modulus:
+        value: 200000.0
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-7404-R1
+  title: 'Reject: grade other without n'
+  kind: reject
+  source: n is needed.
+  inputs:
+    yield_strength: 210 MPa
+    grade: other
+    tension_stress: 150 MPa
+    compression_stress: 150 MPa
+  expect_error: missing_input
