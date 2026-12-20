@@ -97,6 +97,24 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "Δ_L": r"\Delta_L",
+    "Δ_S/W": r"\Delta_{S/W}",
+    "Δ_D": r"\Delta_D",
+    "Δ_D+L": r"\Delta_{D+L}",
+    "l/n_L": r"l/n_L",
+    "l/n_S/W": r"l/n_{S/W}",
+    "l/n_D+L": r"l/n_{D+L}",
+    "Δ_L/lim": r"\Delta_L/\text{lim}",
+    "Δ_S/W/lim": r"\Delta_{S/W}/\text{lim}",
+    "Δ_D+L/lim": r"\Delta_{D+L}/\text{lim}",
+    "A_e": r"A_e",
+    "G_e": r"G_e",
+    "ψ_cQ": r"\psi_c Q",
+    "ψ_fQ": r"\psi_f Q",
+    "ψ_qQ": r"\psi_q Q",
+    "A − A_e": r"A - A_e",
+    "Q_op": r"Q_{op}",
+    "μG_e": r"\mu G_e",
     "W_p": r"W_p",
     "W_r": r"W_r",
     "M_m": r"M_m",
@@ -6767,6 +6785,32 @@ STEEL = {
             r"10\ \text{in} \le s \le 14\ \text{in}, \quad b \ge 16\ \text{in}, \quad c_b \ge 7\ \text{in}, \quad e \ge 42\ \text{in}",
             r"c_s \ge 15\ \text{in}, \quad c_c \ge 30\ \text{in}\ (24\ \text{in with deflector})",
             r"H > 24\ \text{ft}: \text{fall arrest}, \quad n_{rest} = \lceil H/150\ \text{ft} \rceil - 1",
+        ],
+    },
+    "mechanical/G-8004": {
+        "group": "steel-systems",
+        "slug": "g-8004-ibc-deflection-limits",
+        "featured_case": "G-8004-V1",
+        "guidance": (
+            "Use this to check computed deflections against the US building code limits of IBC Table 1604.3, such as l/360 under live load for floors and roofs with plaster ceilings. It applies the cantilever rule and takes the dead load as zero for steel members."
+        ),
+        "formulas_latex": [
+            r"\text{floor: } \Delta_L \le l/360, \quad \Delta_{D+L} \le l/240",
+            r"\text{walls: } \Delta_W \le l/240\ (\text{brittle}),\ l/120\ (\text{flexible}); \quad \text{metal roofing } l/60",
+            r"\text{steel: } \Delta_D = 0, \quad \text{cantilever: } l = 2 \times \text{length}",
+        ],
+    },
+    "mechanical/G-9207": {
+        "group": "steel-systems",
+        "slug": "g-9207-gb-platform-live-load",
+        "featured_case": "G-9207-V1",
+        "guidance": (
+            "Use this for the live load on a steel working platform in an industrial building to GB 50009: the 2.0 kN/m² operating load outside the equipment footprint, 3.5 kN/m² for workshop stairs and visitor corridors, equipment weight with a dynamic factor, and the beam line load and combination values."
+        ),
+        "formulas_latex": [
+            r"q = 2.0\ \text{kN/m}^2\ (\text{platform}), \quad 3.5\ \text{kN/m}^2\ (\text{stair, corridor})",
+            r"Q = q(A - A_e) + \mu G_e, \quad w = q b",
+            r"\psi_c \ge 0.7, \quad \psi_f \ge 0.7, \quad \psi_q \ge 0.6",
         ],
     },
 }

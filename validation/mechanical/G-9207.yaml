@@ -1,0 +1,288 @@
+calculation: mechanical/G-9207
+cases:
+- id: G-9207-V1
+  title: Working platform 6 × 4 m with a 6 m² pump skid
+  kind: hand_calculation
+  source: 'GB 50009 5.2.2: q = 2.0 kN/m² on 24 − 6 = 18 m², Q_op = 36 kN; skid 40 kN × μ 1.1 = 44 kN; Q = 80 kN;
+    ψ 0.7/0.7/0.6.'
+  inputs:
+    area_use: working_platform
+    area: 24 m**2
+    equipment_area: 6 m**2
+    equipment_load: 40 kN
+    dynamic_factor: '1.1'
+    tributary_width: 2 m
+  expect:
+    no_warnings: true
+    results:
+      live_load_used:
+        value: 2.0
+        unit: kN/m**2
+        rel_tol: 1.0e-05
+      frequent_value:
+        value: 56.0
+        unit: kN
+        rel_tol: 1.0e-05
+      loaded_area:
+        value: 18.0
+        unit: m**2
+        rel_tol: 1.0e-05
+      equipment_load_dynamic:
+        value: 44.0
+        unit: kN
+        rel_tol: 1.0e-05
+      operating_load:
+        value: 36.0
+        unit: kN
+        rel_tol: 1.0e-09
+      total_live_load:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-09
+      line_load:
+        value: 4.0
+        unit: kN/m
+        rel_tol: 1.0e-09
+      combination_value:
+        value: 56.0
+        unit: kN
+        rel_tol: 1.0e-09
+      quasi_permanent_value:
+        value: 48.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9207-V2
+  title: Workshop stair
+  kind: hand_calculation
+  source: '5.2.2: not less than 3.5 kN/m²; 3 m² gives 10.5 kN.'
+  inputs:
+    area_use: production_stair
+    area: 3 m**2
+  expect:
+    no_warnings: true
+    results:
+      live_load_used:
+        value: 3.5
+        unit: kN/m**2
+        rel_tol: 1.0e-05
+      combination_value:
+        value: 7.35
+        unit: kN
+        rel_tol: 1.0e-05
+      frequent_value:
+        value: 7.35
+        unit: kN
+        rel_tol: 1.0e-05
+      quasi_permanent_value:
+        value: 6.3
+        unit: kN
+        rel_tol: 1.0e-05
+      loaded_area:
+        value: 3.0
+        unit: m**2
+        rel_tol: 1.0e-05
+      operating_load:
+        value: 10.5
+        unit: kN
+        rel_tol: 1.0e-05
+      equipment_load_dynamic:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      total_live_load:
+        value: 10.5
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9207-V3
+  title: Machining shop platform at 2.5 kN/m²
+  kind: hand_calculation
+  source: Commentary 5.2.2 suggests 2.5 kN/m²; 10 m² → 25 kN.
+  inputs:
+    area_use: working_platform
+    area: 10 m**2
+    live_load: 2.5 kN/m**2
+  expect:
+    no_warnings: true
+    results:
+      live_load_used:
+        value: 2.5
+        unit: kN/m**2
+        rel_tol: 1.0e-05
+      total_live_load:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-05
+      combination_value:
+        value: 17.5
+        unit: kN
+        rel_tol: 1.0e-05
+      frequent_value:
+        value: 17.5
+        unit: kN
+        rel_tol: 1.0e-05
+      quasi_permanent_value:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-05
+      loaded_area:
+        value: 10.0
+        unit: m**2
+        rel_tol: 1.0e-05
+      equipment_load_dynamic:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      operating_load:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9207-V4
+  title: Corridor load set too low
+  kind: hand_calculation
+  source: 2.0 < 3.5 kN/m² for visitor corridors.
+  inputs:
+    area_use: visitor_corridor
+    area: 8 m**2
+    live_load: 2.0 kN/m**2
+  expect:
+    warnings:
+    - below_code_value
+    results:
+      live_load_used:
+        value: 2.0
+        unit: kN/m**2
+        rel_tol: 1.0e-05
+      combination_value:
+        value: 11.2
+        unit: kN
+        rel_tol: 1.0e-05
+      frequent_value:
+        value: 11.2
+        unit: kN
+        rel_tol: 1.0e-05
+      quasi_permanent_value:
+        value: 9.6
+        unit: kN
+        rel_tol: 1.0e-05
+      loaded_area:
+        value: 8.0
+        unit: m**2
+        rel_tol: 1.0e-05
+      operating_load:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-05
+      equipment_load_dynamic:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      total_live_load:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9207-V5
+  title: Factors below the 5.2.3 minimums
+  kind: hand_calculation
+  source: ψq = 0.5 < 0.6.
+  inputs:
+    area_use: working_platform
+    area: 10 m**2
+    psi_q: '0.5'
+  expect:
+    warnings:
+    - factor_below_minimum
+    results:
+      live_load_used:
+        value: 2.0
+        unit: kN/m**2
+        rel_tol: 1.0e-05
+      total_live_load:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-05
+      combination_value:
+        value: 14.0
+        unit: kN
+        rel_tol: 1.0e-05
+      frequent_value:
+        value: 14.0
+        unit: kN
+        rel_tol: 1.0e-05
+      loaded_area:
+        value: 10.0
+        unit: m**2
+        rel_tol: 1.0e-05
+      operating_load:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-05
+      equipment_load_dynamic:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      quasi_permanent_value:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9207-B1
+  title: 'Boundary: equipment covers the whole area'
+  kind: boundary
+  source: No operating load remains.
+  inputs:
+    area_use: working_platform
+    area: 5 m**2
+    equipment_area: 5 m**2
+    equipment_load: 20 kN
+  expect:
+    no_warnings: true
+    results:
+      live_load_used:
+        value: 2.0
+        unit: kN/m**2
+        rel_tol: 1.0e-05
+      combination_value:
+        value: 14.0
+        unit: kN
+        rel_tol: 1.0e-05
+      frequent_value:
+        value: 14.0
+        unit: kN
+        rel_tol: 1.0e-05
+      quasi_permanent_value:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-05
+      loaded_area:
+        value: 0.0
+        unit: m**2
+        abs_tol: 1.0e-09
+      equipment_load_dynamic:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-05
+      operating_load:
+        value: 0.0
+        unit: kN
+        rel_tol: 1.0e-09
+      total_live_load:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9207-R1
+  title: 'Reject: equipment area larger than the platform'
+  kind: reject
+  source: A_e > A.
+  inputs:
+    area_use: working_platform
+    area: 5 m**2
+    equipment_area: 6 m**2
+  expect_error: invalid_value
+- id: G-9207-R2
+  title: 'Reject: dynamic factor below 1'
+  kind: reject
+  source: μ ≥ 1.
+  inputs:
+    area_use: working_platform
+    area: 5 m**2
+    dynamic_factor: '0.9'
+  expect_error: out_of_scope
