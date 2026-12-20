@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 876,
+    "available": 878,
     "hosted": 82,
     "planned": 0
   },
@@ -36935,7 +36935,7 @@
           "description": "F_L.",
           "unit": "MPa",
           "symbol": "F_L",
-          "symbol_latex": "F_{L}"
+          "symbol_latex": "F_L"
         },
         {
           "name": "lambda_pw",
@@ -37445,7 +37445,7 @@
           "description": "F_L.",
           "unit": "MPa",
           "symbol": "F_L",
-          "symbol_latex": "F_{L}"
+          "symbol_latex": "F_L"
         },
         {
           "name": "web_slenderness",
@@ -103953,6 +103953,445 @@
       "featured_case": "G-8101-V1"
     },
     {
+      "id": "mechanical/G-8201",
+      "name": "Crane vertical wheel loads and dynamic factor (GB 50009)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Characteristic crane wheel loads for crane girders (with the GB 50009 dynamic factor 1.05 or 1.1) and for bents (with the multi-crane reduction factor), plus the combination, frequent and quasi-permanent factors of the crane load.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "max_wheel_load",
+          "description": "Maximum wheel load from the crane maker.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_max",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{max}"
+        },
+        {
+          "name": "min_wheel_load",
+          "description": "Minimum wheel load from the crane maker.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_min",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{min}"
+        },
+        {
+          "name": "crane_class",
+          "description": "Crane working class A1 to A8 (enter 1 to 8).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 8,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "A"
+        },
+        {
+          "name": "hook",
+          "description": "soft: hook crane (suspended cranes and hoists too). hard: clamp, rake or other rigid hook crane.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "soft",
+            "hard"
+          ]
+        },
+        {
+          "name": "cranes",
+          "description": "Number of cranes combined on the bent (1 to 4).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 4,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "GB 50009 6.2.1: up to 2 cranes per bent for a single-span building.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "girder_wheel_load",
+          "description": "Wheel load for crane girders and connections, μ·P_max.",
+          "unit": "kN",
+          "symbol": "μP_max",
+          "symbol_latex": "\\mu P_{max}"
+        },
+        {
+          "name": "bent_wheel_load_max",
+          "description": "Maximum wheel load for the bent, β·P_max.",
+          "unit": "kN",
+          "symbol": "βP_max",
+          "symbol_latex": "\\beta P_{max}"
+        },
+        {
+          "name": "bent_wheel_load_min",
+          "description": "Minimum wheel load for the bent, β·P_min.",
+          "unit": "kN",
+          "symbol": "βP_min",
+          "symbol_latex": "\\beta P_{min}"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Dynamic factor μ.",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "Multi-crane reduction factor β.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "combination_factor",
+          "description": "ψ_c.",
+          "unit": "1",
+          "symbol": "ψ_c",
+          "symbol_latex": "\\psi_c"
+        },
+        {
+          "name": "frequent_factor",
+          "description": "ψ_f.",
+          "unit": "1",
+          "symbol": "ψ_f",
+          "symbol_latex": "\\psi_f"
+        },
+        {
+          "name": "quasi_permanent_factor",
+          "description": "ψ_q.",
+          "unit": "1",
+          "symbol": "ψ_q",
+          "symbol_latex": "\\psi_q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "μ = 1.05 (soft hook A1–A5, suspended) or 1.1 (A6–A8, hard hook)",
+          "latex": "\\mu = 1.05\\ (\\text{soft hook A1–A5}) \\ \\text{or}\\ 1.1\\ (\\text{A6–A8, hard hook})"
+        },
+        {
+          "text": "β = 0.90/0.85/0.80 (A1–A5) or 0.95/0.90/0.85 (A6–A8) for 2/3/4 cranes",
+          "latex": "\\beta = 0.90/0.85/0.80\\ (\\text{A1–A5}),\\ 0.95/0.90/0.85\\ (\\text{A6–A8})"
+        },
+        {
+          "text": "girder: μ·P_max;   bent: β·P_max, β·P_min",
+          "latex": "\\text{girder: } \\mu P_{max}, \\quad \\text{bent: } \\beta P_{max},\\ \\beta P_{min}"
+        }
+      ],
+      "assumptions": [
+        "Wheel loads are characteristic values from the crane maker."
+      ],
+      "limitations": [
+        "Horizontal crane loads are in G-8202; ASCE 7 and EN 1991-3 crane rules are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50009-2012 Load code for the design of building structures, chapter 6 (crane loads)",
+          "license_status": "method_cited",
+          "publisher": "China Architecture & Building Press",
+          "section": "6.1.1, 6.2.1, 6.2.2 Table 6.2.2, 6.3.1, 6.4.1 Table 6.4.1",
+          "note": "Vertical crane load: maximum or minimum wheel load from the crane maker (6.1.1). Dynamic factor for crane girders and their connections: 1.05 for suspended cranes, hoists and soft-hook cranes of class A1 to A5; 1.1 for soft-hook A6 to A8, hard-hook and special cranes (6.3.1). Bents: at most 2 cranes per bent for a single span, 4 for multiple spans (6.2.1); reduction factors for 2, 3, 4 cranes: 0.90, 0.85, 0.80 for A1 to A5 and 0.95, 0.90, 0.85 for A6 to A8 (Table 6.2.2). ψc/ψf/ψq: soft hook A1 to A3 0.70/0.60/0.50, A4 and A5 0.70/0.70/0.60, A6 and A7 0.70/0.70/0.70; hard hook and soft hook A8 0.95/0.95/0.95 (Table 6.4.1). Read from the text of the yuanlin8.com copy of GB 50009-2012 on 2026-12-20; chapter 6 is not marked as superseded by GB 55001-2021 there."
+        }
+      ],
+      "related": [
+        "mechanical/G-8202",
+        "mechanical/G-8212"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8201.yaml"
+      },
+      "name_zh": "国标吊车竖向轮压：动力系数、多台吊车折减与组合值系数",
+      "keywords": [
+        "crane wheel load",
+        "crane dynamic factor",
+        "GB 50009 crane",
+        "multiple crane reduction",
+        "吊车轮压",
+        "吊车 动力系数",
+        "多台吊车 折减系数",
+        "吊车荷载 组合值系数"
+      ],
+      "group": "steel-beams",
+      "slug": "g-8201-gb-crane-vertical-loads",
+      "guidance": "Use this to turn the crane maker's wheel loads into the characteristic values for crane girders (with the dynamic factor) and for the bents of a crane building (with the reduction for several cranes acting together). It also gives the crane load's combination, frequent and quasi-permanent factors.",
+      "updated": "2026-12-20T10:43:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 402,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/402"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8201-V1"
+    },
+    {
+      "id": "mechanical/G-8202",
+      "name": "Crane transverse and longitudinal horizontal loads (GB 50009)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Characteristic transverse horizontal crane load from the trolley braking (percentage of trolley weight plus rated capacity, GB 50009 Table 6.1.2), shared equally by the two ends and the wheels on each rail, and the longitudinal braking load of 10 % of the maximum wheel loads of the braked wheels on one rail.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rated_capacity",
+          "description": "Rated lifting capacity in tonnes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q (t)",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "Q\\ (\\text{t})"
+        },
+        {
+          "name": "trolley_weight",
+          "description": "Trolley weight in tonnes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g (t)",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "g\\ (\\text{t})"
+        },
+        {
+          "name": "hook",
+          "description": "soft: hook crane. hard: clamp, rake or other rigid hook crane.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "soft",
+            "hard"
+          ]
+        },
+        {
+          "name": "wheels_per_side",
+          "description": "Number of crane wheels on each rail.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "Usual four-wheel bridge crane.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_w"
+        },
+        {
+          "name": "braked_wheels_per_rail",
+          "description": "Number of braked wheels on one rail; leave empty to skip the longitudinal force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_b"
+        },
+        {
+          "name": "max_wheel_load",
+          "description": "Maximum wheel load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_max",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{max}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "transverse_per_wheel",
+          "description": "Transverse horizontal load per wheel.",
+          "unit": "kN",
+          "symbol": "T_w",
+          "symbol_latex": "T_w"
+        },
+        {
+          "name": "transverse_per_side",
+          "description": "Transverse horizontal load on each rail.",
+          "unit": "kN",
+          "symbol": "T/2",
+          "symbol_latex": "T/2"
+        },
+        {
+          "name": "transverse_total",
+          "description": "Total transverse horizontal load.",
+          "unit": "kN",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "longitudinal_force",
+          "description": "Longitudinal braking load on one rail.",
+          "unit": "kN",
+          "symbol": "F_L",
+          "symbol_latex": "F_L"
+        },
+        {
+          "name": "transverse_percentage",
+          "description": "Percentage α from Table 6.1.2.",
+          "unit": "percent",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T = α·(Q + g)·g_n,   α = 12/10/8 % (soft hook ≤ 10 t / 16–50 t / ≥ 75 t), 20 % (hard hook)",
+          "latex": "T = \\alpha(Q + g)g_n, \\quad \\alpha = 12/10/8\\,\\%\\ (\\text{soft}),\\ 20\\,\\%\\ (\\text{hard})"
+        },
+        {
+          "text": "T_w = T/(2·n_w)",
+          "latex": "T_w = \\dfrac{T}{2n_w}"
+        },
+        {
+          "text": "F_L = 0.10·n_b·P_max",
+          "latex": "F_L = 0.10\\,n_bP_{max}"
+        }
+      ],
+      "assumptions": [
+        "Bridge crane; transverse load in both directions; g_n = 9.81 m/s²."
+      ],
+      "limitations": [
+        "Rail-skewing (crabbing) forces, hand-operated cranes and hoists (no horizontal load per 6.1.2 Note 2) and ASCE 7 or EN 1991-3 rules are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50009-2012 Load code for the design of building structures, chapter 6 (crane loads)",
+          "license_status": "method_cited",
+          "publisher": "China Architecture & Building Press",
+          "section": "6.1.1, 6.2.1, 6.2.2 Table 6.2.2, 6.3.1, 6.4.1 Table 6.4.1",
+          "note": "Vertical crane load: maximum or minimum wheel load from the crane maker (6.1.1). Dynamic factor for crane girders and their connections: 1.05 for suspended cranes, hoists and soft-hook cranes of class A1 to A5; 1.1 for soft-hook A6 to A8, hard-hook and special cranes (6.3.1). Bents: at most 2 cranes per bent for a single span, 4 for multiple spans (6.2.1); reduction factors for 2, 3, 4 cranes: 0.90, 0.85, 0.80 for A1 to A5 and 0.95, 0.90, 0.85 for A6 to A8 (Table 6.2.2). ψc/ψf/ψq: soft hook A1 to A3 0.70/0.60/0.50, A4 and A5 0.70/0.70/0.60, A6 and A7 0.70/0.70/0.70; hard hook and soft hook A8 0.95/0.95/0.95 (Table 6.4.1). Read from the text of the yuanlin8.com copy of GB 50009-2012 on 2026-12-20; chapter 6 is not marked as superseded by GB 55001-2021 there."
+        },
+        {
+          "title": "Rated capacities between the bands of GB 50009 Table 6.1.2",
+          "license_status": "own_derivation",
+          "note": "Table 6.1.2 gives soft-hook percentages for ≤ 10 t, 16 to 50 t and ≥ 75 t only. Capacities between 10 and 16 t take 12 % and between 50 and 75 t take 10 % here, the higher of the neighbouring bands."
+        }
+      ],
+      "related": [
+        "mechanical/G-8201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8202.yaml"
+      },
+      "name_zh": "国标吊车横向水平荷载（小车制动）与纵向制动力",
+      "keywords": [
+        "crane horizontal load",
+        "crane lateral load",
+        "crane longitudinal braking force",
+        "trolley braking",
+        "吊车横向水平荷载",
+        "吊车纵向水平荷载",
+        "小车制动力",
+        "吊车 刹车力"
+      ],
+      "group": "steel-beams",
+      "slug": "g-8202-gb-crane-horizontal-loads",
+      "guidance": "Use this for the horizontal crane loads on crane girders, their braking girders and the bents: the transverse load from trolley braking and the longitudinal load from bridge braking. Enter the rated capacity and trolley weight in tonnes, as crane data sheets give them.",
+      "updated": "2026-12-20T10:43:50+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 402,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/402"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8202-V1"
+    },
+    {
       "id": "mechanical/G-8203",
       "name": "Crane sway (rail-jamming) transverse force at a wheel (GB 50017)",
       "version": "1.0.0",
@@ -114805,7 +115244,7 @@
       "group": "steel-systems",
       "slug": "g-9107-diaphragm-chord-collector",
       "guidance": "Use this for a roof or floor diaphragm (deck or horizontal bracing) that spans between two walls or braced frames. It gives the force the edge members must carry as chords, the shear per metre the deck must transfer, and the collector force where the wall or frame does not run the full depth of the building.",
-      "updated": "2026-12-20T10:21:51+00:00",
+      "updated": "2026-12-20T10:39:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -116870,7 +117309,7 @@
       "group": "steel-systems",
       "slug": "g-9407-sign-post",
       "guidance": "Use this for a sign or small billboard on a single round post. Enter the design wind pressure from your wind code; if the panel hangs to one side of the post, give the offset to include torsion. Add the wind on the post itself as a line load if it matters.",
-      "updated": "2026-12-20T10:21:51+00:00",
+      "updated": "2026-12-20T10:39:25+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -137293,7 +137732,7 @@
             "unit": "1",
             "reason": "published F_L values lie between about 0.3 and 0.95."
           },
-          "symbol_latex": "F_{L}"
+          "symbol_latex": "F_L"
         },
         {
           "name": "valve_size",
@@ -140128,7 +140567,7 @@
             "unit": "1",
             "reason": "outside the range of Durand's chart."
           },
-          "symbol_latex": "F_{L}"
+          "symbol_latex": "F_L"
         },
         {
           "name": "volume_concentration",
@@ -169842,7 +170281,7 @@
             "reason": "593 °C (1100 °F) is the API 521 recommendation for carbon steel plate; alloy steels may justify a higher value",
             "unit": "degC"
           },
-          "symbol_latex": "T_{w}"
+          "symbol_latex": "T_w"
         }
       ],
       "outputs": [
@@ -215846,7 +216285,7 @@
             "hard_max": 2000.0,
             "unit": "degC"
           },
-          "symbol_latex": "T_{w}"
+          "symbol_latex": "T_w"
         },
         {
           "name": "caloric_fraction",
@@ -220383,7 +220822,7 @@
             "hard_max": 2000.0,
             "unit": "degC"
           },
-          "symbol_latex": "T_{w}"
+          "symbol_latex": "T_w"
         },
         {
           "name": "liquid_density",
@@ -224483,7 +224922,7 @@
           "description": "Tube wall temperature at the cold end.",
           "unit": "degC",
           "symbol": "T_w",
-          "symbol_latex": "T_{w}"
+          "symbol_latex": "T_w"
         },
         {
           "name": "wall_margin",

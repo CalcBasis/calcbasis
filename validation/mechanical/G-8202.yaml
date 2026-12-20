@@ -1,0 +1,191 @@
+calculation: mechanical/G-8202
+cases:
+- id: G-8202-V1
+  title: 20 t soft-hook crane
+  kind: hand_calculation
+  source: α = 10 % (16–50 t); T = 0.10·(20 + 7.5)·9.81; T_w = T/(2·2); F_L = 0.10·1·200.
+  inputs:
+    rated_capacity: '20'
+    trolley_weight: '7.5'
+    hook: soft
+    braked_wheels_per_rail: '1'
+    max_wheel_load: 200 kN
+  expect:
+    no_warnings: true
+    results:
+      transverse_per_side:
+        value: 13.4888
+        unit: kN
+        rel_tol: 1.0e-05
+      transverse_percentage:
+        value: 10.0
+        unit: percent
+        rel_tol: 1.0e-05
+      transverse_total:
+        value: 26.977500000000003
+        unit: kN
+        rel_tol: 1.0e-09
+      transverse_per_wheel:
+        value: 6.744375000000001
+        unit: kN
+        rel_tol: 1.0e-09
+      longitudinal_force:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8202-V2
+  title: 5 t soft-hook crane
+  kind: hand_calculation
+  source: α = 12 % for ≤ 10 t.
+  inputs:
+    rated_capacity: '5'
+    trolley_weight: '2'
+    hook: soft
+  expect:
+    no_warnings: true
+    results:
+      transverse_per_wheel:
+        value: 2.0601
+        unit: kN
+        rel_tol: 1.0e-05
+      transverse_per_side:
+        value: 4.1202
+        unit: kN
+        rel_tol: 1.0e-05
+      transverse_percentage:
+        value: 12.0
+        unit: percent
+        rel_tol: 1.0e-05
+      transverse_total:
+        value: 8.2404
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8202-V3
+  title: 100 t crane with four wheels per rail
+  kind: hand_calculation
+  source: α = 8 % for ≥ 75 t; T_w = T/8.
+  inputs:
+    rated_capacity: '100'
+    trolley_weight: '35'
+    hook: soft
+    wheels_per_side: '4'
+  expect:
+    no_warnings: true
+    results:
+      transverse_per_side:
+        value: 52.974
+        unit: kN
+        rel_tol: 1.0e-05
+      transverse_total:
+        value: 105.948
+        unit: kN
+        rel_tol: 1.0e-05
+      transverse_percentage:
+        value: 8.0
+        unit: percent
+        rel_tol: 1.0e-05
+      transverse_per_wheel:
+        value: 13.243500000000001
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8202-V4
+  title: Hard-hook crane
+  kind: hand_calculation
+  source: α = 20 %.
+  inputs:
+    rated_capacity: '10'
+    trolley_weight: '5'
+    hook: hard
+  expect:
+    no_warnings: true
+    results:
+      transverse_per_wheel:
+        value: 7.3575
+        unit: kN
+        rel_tol: 1.0e-05
+      transverse_per_side:
+        value: 14.715
+        unit: kN
+        rel_tol: 1.0e-05
+      transverse_percentage:
+        value: 20.0
+        unit: percent
+        rel_tol: 1.0e-05
+      transverse_total:
+        value: 29.43
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8202-V5
+  title: 12.5 t crane between bands
+  kind: hand_calculation
+  source: Between 10 and 16 t the higher 12 % is used.
+  inputs:
+    rated_capacity: '12.5'
+    trolley_weight: '4'
+    hook: soft
+  expect:
+    warnings:
+    - capacity_between_bands
+    results:
+      transverse_per_wheel:
+        value: 4.85595
+        unit: kN
+        rel_tol: 1.0e-05
+      transverse_per_side:
+        value: 9.7119
+        unit: kN
+        rel_tol: 1.0e-05
+      transverse_total:
+        value: 19.4238
+        unit: kN
+        rel_tol: 1.0e-05
+      transverse_percentage:
+        value: 12.0
+        unit: percent
+        rel_tol: 1.0e-09
+- id: G-8202-B1
+  title: 'Boundary: exactly 50 t'
+  kind: boundary
+  source: 50 t is still in the 16–50 t band.
+  inputs:
+    rated_capacity: '50'
+    trolley_weight: '15'
+    hook: soft
+  expect:
+    no_warnings: true
+    results:
+      transverse_per_wheel:
+        value: 15.9413
+        unit: kN
+        rel_tol: 1.0e-05
+      transverse_per_side:
+        value: 31.8825
+        unit: kN
+        rel_tol: 1.0e-05
+      transverse_total:
+        value: 63.765
+        unit: kN
+        rel_tol: 1.0e-05
+      transverse_percentage:
+        value: 10.0
+        unit: percent
+        rel_tol: 1.0e-09
+- id: G-8202-R1
+  title: 'Reject: braked wheels without wheel load'
+  kind: reject
+  source: F_L needs P_max.
+  inputs:
+    rated_capacity: '20'
+    trolley_weight: '7.5'
+    hook: soft
+    braked_wheels_per_rail: '1'
+  expect_error: missing_input
+- id: G-8202-R2
+  title: 'Reject: zero capacity'
+  kind: reject
+  source: Q must be positive.
+  inputs:
+    rated_capacity: '0'
+    trolley_weight: '7.5'
+    hook: soft
+  expect_error: out_of_scope
