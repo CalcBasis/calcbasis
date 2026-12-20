@@ -1,0 +1,465 @@
+calculation: mechanical/G-5107
+cases:
+- id: G-5107-V1
+  title: 'Slender square panel: all four models by hand'
+  kind: hand_calculation
+  source: k_τ = 5.34 + 4 = 9.34; τ_cr = k_τ·π²E/(12(1−ν²))·(t/h)²; λ̄_w = h/(37.4·t·ε·√k_τ), χ_w = 0.83/λ̄_w (EN
+    Table 5.1); λ_n,s = (h/t)/(37η√(4 + 5.34(h/a)²))/ε_k, ρ = 1/λ^1.2 (GB 6.4.1); C_v2 = 1.51·k_v·E/((h/t)²F_y),
+    ρ = [C_v2 + (1 − C_v2)/(1.15√(1 + (a/h)²))]·0.6√3 (AISC G2.2).
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 1500 mm
+    yield_strength: 355 MPa
+    elastic_modulus: 210000 MPa
+  expect:
+    no_warnings: true
+    results:
+      elastic_shear:
+        value: 1181.82
+        unit: kN
+        rel_tol: 1.0e-05
+      basler_shear:
+        value: 2453.02
+        unit: kN
+        rel_tol: 1.0e-05
+      hoeglund_shear:
+        value: 1582.02
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_shear:
+        value: 1938.17
+        unit: kN
+        rel_tol: 1.0e-05
+      lowest_model:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      spread:
+        value: 1.55057
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 9.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_shear_stress:
+        value: 78.7881
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_ratio:
+        value: 0.3844085460275644
+        unit: '1'
+        rel_tol: 1.0e-06
+      hoeglund_ratio:
+        value: 0.5145784900264943
+        unit: '1'
+        rel_tol: 1.0e-06
+      gb_ratio:
+        value: 0.6304228758853565
+        unit: '1'
+        rel_tol: 1.0e-06
+      basler_ratio:
+        value: 0.7978880098291821
+        unit: '1'
+        rel_tol: 1.0e-06
+      en_slenderness:
+        value: 1.6129706470188163
+        unit: '1'
+        rel_tol: 1.0e-06
+      gb_slenderness:
+        value: 1.4688361869613766
+        unit: '1'
+        rel_tol: 1.0e-06
+      cv2:
+        value: 0.39699530516431925
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-5107-V2
+  title: Same panel with a rigid end post
+  kind: hand_calculation
+  source: 'Rigid end post: χ_w = 1.37/(0.7 + λ̄_w) (EN Table 5.1).'
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 1500 mm
+    yield_strength: 355 MPa
+    elastic_modulus: 210000 MPa
+    end_post: rigid
+  expect:
+    no_warnings: true
+    results:
+      elastic_ratio:
+        value: 0.384409
+        unit: '1'
+        rel_tol: 1.0e-05
+      basler_ratio:
+        value: 0.797888
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_ratio:
+        value: 0.630423
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_shear:
+        value: 1181.82
+        unit: kN
+        rel_tol: 1.0e-05
+      basler_shear:
+        value: 2453.02
+        unit: kN
+        rel_tol: 1.0e-05
+      hoeglund_shear:
+        value: 1821.0
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_shear:
+        value: 1938.17
+        unit: kN
+        rel_tol: 1.0e-05
+      lowest_model:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      spread:
+        value: 1.34707
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 9.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_shear_stress:
+        value: 78.7881
+        unit: MPa
+        rel_tol: 1.0e-05
+      en_slenderness:
+        value: 1.61297
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_slenderness:
+        value: 1.46884
+        unit: '1'
+        rel_tol: 1.0e-05
+      cv2:
+        value: 0.396995
+        unit: '1'
+        rel_tol: 1.0e-05
+      hoeglund_ratio:
+        value: 0.5923118833201756
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-5107-V3
+  title: 'Long panel a/h = 3.5: no AISC tension field'
+  kind: hand_calculation
+  source: AISC G2.2 allows a tension field only for a/h ≤ 3; beyond that C_v2 alone is used.
+  inputs:
+    web_depth: 2000 mm
+    web_thickness: 7.5 mm
+    stiffener_spacing: 7000 mm
+    yield_strength: 355 MPa
+    end_post: rigid
+  expect:
+    warnings:
+    - no_tension_field_aisc
+    - very_slender_web
+    results:
+      elastic_ratio:
+        value: 0.0737919
+        unit: '1'
+        rel_tol: 1.0e-05
+      basler_ratio:
+        value: 0.0697082
+        unit: '1'
+        rel_tol: 1.0e-05
+      hoeglund_ratio:
+        value: 0.312682
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_ratio:
+        value: 0.234186
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_shear:
+        value: 226.865
+        unit: kN
+        rel_tol: 1.0e-05
+      basler_shear:
+        value: 214.31
+        unit: kN
+        rel_tol: 1.0e-05
+      hoeglund_shear:
+        value: 961.306
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_shear:
+        value: 719.98
+        unit: kN
+        rel_tol: 1.0e-05
+      lowest_model:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      spread:
+        value: 4.48559
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 5.66653
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_shear_stress:
+        value: 15.1243
+        unit: MPa
+        rel_tol: 1.0e-05
+      en_slenderness:
+        value: 3.68145
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_slenderness:
+        value: 3.35248
+        unit: '1'
+        rel_tol: 1.0e-05
+      cv2:
+        value: 0.0670767
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5107-V4
+  title: Moderate web 1200 × 10, a = 1800, S235
+  kind: hand_calculation
+  source: Mid-range slenderness, all models active.
+  inputs:
+    web_depth: 1200 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 1800 mm
+    yield_strength: 235 MPa
+  expect:
+    no_warnings: true
+    results:
+      elastic_ratio:
+        value: 0.691466
+        unit: '1'
+        rel_tol: 1.0e-05
+      basler_ratio:
+        value: 0.865342
+        unit: '1'
+        rel_tol: 1.0e-05
+      hoeglund_ratio:
+        value: 0.690146
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_ratio:
+        value: 0.852411
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_shear:
+        value: 1125.8
+        unit: kN
+        rel_tol: 1.0e-05
+      basler_shear:
+        value: 1408.89
+        unit: kN
+        rel_tol: 1.0e-05
+      hoeglund_shear:
+        value: 1123.65
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_shear:
+        value: 1387.83
+        unit: kN
+        rel_tol: 1.0e-05
+      lowest_model:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      spread:
+        value: 1.25385
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 7.11778
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_shear_stress:
+        value: 93.8163
+        unit: MPa
+        rel_tol: 1.0e-05
+      en_slenderness:
+        value: 1.20264
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_slenderness:
+        value: 1.09518
+        unit: '1'
+        rel_tol: 1.0e-05
+      cv2:
+        value: 0.676763
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5107-V5
+  title: η = 1.0 for a high-strength web
+  kind: hand_calculation
+  source: 'EN 1993-1-5 5.1(2) Note 2: η = 1.00 above S460.'
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 1500 mm
+    yield_strength: 460 MPa
+    eta: '1.0'
+  expect:
+    no_warnings: true
+    results:
+      elastic_ratio:
+        value: 0.296663
+        unit: '1'
+        rel_tol: 1.0e-05
+      basler_ratio:
+        value: 0.761619
+        unit: '1'
+        rel_tol: 1.0e-05
+      hoeglund_ratio:
+        value: 0.45205
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_ratio:
+        value: 0.539653
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_shear:
+        value: 1181.82
+        unit: kN
+        rel_tol: 1.0e-05
+      basler_shear:
+        value: 3034.08
+        unit: kN
+        rel_tol: 1.0e-05
+      hoeglund_shear:
+        value: 1800.84
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_shear:
+        value: 2149.82
+        unit: kN
+        rel_tol: 1.0e-05
+      lowest_model:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      spread:
+        value: 1.68481
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 9.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_shear_stress:
+        value: 78.7881
+        unit: MPa
+        rel_tol: 1.0e-05
+      en_slenderness:
+        value: 1.83608
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_slenderness:
+        value: 1.67201
+        unit: '1'
+        rel_tol: 1.0e-05
+      cv2:
+        value: 0.306377
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-5107-B1
+  title: 'Boundary: stocky web, no buckling'
+  kind: boundary
+  source: 'h/t = 66.7: every model reaches full plastic shear; Basler''s 0.6F_y basis gives 0.6√3 = 1.039.'
+  inputs:
+    web_depth: 800 mm
+    web_thickness: 12 mm
+    stiffener_spacing: 1600 mm
+    yield_strength: 235 MPa
+  expect:
+    no_warnings: true
+    results:
+      elastic_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      hoeglund_ratio:
+        value: 1.17243
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_shear:
+        value: 1302.5
+        unit: kN
+        rel_tol: 1.0e-05
+      basler_shear:
+        value: 1353.6
+        unit: kN
+        rel_tol: 1.0e-05
+      hoeglund_shear:
+        value: 1527.09
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_shear:
+        value: 1302.5
+        unit: kN
+        rel_tol: 1.0e-05
+      lowest_model:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      spread:
+        value: 1.17243
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_factor:
+        value: 6.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_shear_stress:
+        value: 270.75
+        unit: MPa
+        rel_tol: 1.0e-05
+      en_slenderness:
+        value: 0.707934
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_slenderness:
+        value: 0.644673
+        unit: '1'
+        rel_tol: 1.0e-05
+      cv2:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      basler_ratio:
+        value: 1.0392304845413263
+        unit: '1'
+        rel_tol: 1.0e-06
+      gb_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5107-R1
+  title: 'Reject: panel narrower than half the depth'
+  kind: reject
+  source: a/h_w = 0.4 is outside the models.
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 600 mm
+    yield_strength: 355 MPa
+  expect_error: out_of_scope
+- id: G-5107-R2
+  title: 'Reject: unknown end post'
+  kind: reject
+  source: end_post must be rigid or non_rigid.
+  inputs:
+    web_depth: 1500 mm
+    web_thickness: 10 mm
+    stiffener_spacing: 1500 mm
+    yield_strength: 355 MPa
+    elastic_modulus: 210000 MPa
+    end_post: welded
+  expect_error: invalid_value

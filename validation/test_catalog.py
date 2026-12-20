@@ -579,6 +579,8 @@ def test_published_slugs_never_change():
         "mechanical/G-3309": "g-3309-energy-critical-moment",
         "mechanical/G-7304": "g-7304-semi-continuous-purlins",
         "mechanical/G-9201": "g-9201-steel-grating",
+        "mechanical/G-5107": "g-5107-tension-field-comparison",
+        "mechanical/G-9202": "g-9202-floor-plate",
         "mechanical/G-8404": "g-8404-en-protected-steel-heating",
         "mechanical/G-8411": "g-8411-en-protection-thickness",
         "mechanical/G-8416": "g-8416-en-equivalent-fire-time",

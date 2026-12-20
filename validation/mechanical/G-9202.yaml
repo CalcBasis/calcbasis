@@ -1,0 +1,364 @@
+calculation: mechanical/G-9202
+cases:
+- id: G-9202-V1
+  title: 'Square plate: Navier coefficients α = 0.00406, β = 0.0479'
+  kind: cross_check
+  source: Timoshenko & Woinowsky-Krieger, Theory of Plates and Shells, Table 8 (ν = 0.3), b/a = 1.0.
+  inputs:
+    thickness: 8 mm
+    load: 5 kN/m**2
+    design_strength: 215 MPa
+    short_span: 1000 mm
+    long_span: 1000 mm
+    support: four_edges
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 2.10297
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_short:
+        value: 0.239431
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      moment_long:
+        value: 0.239431
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 22.4467
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.104403
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_rigidity:
+        value: 9.65861
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection_coefficient:
+        value: 0.00406
+        unit: '1'
+        rel_tol: 0.005
+      moment_coefficient:
+        value: 0.0479
+        unit: '1'
+        rel_tol: 0.005
+- id: G-9202-V2
+  title: 'b/a = 1.5: α = 0.00772, β = 0.0812'
+  kind: cross_check
+  source: Timoshenko Table 8, b/a = 1.5.
+  inputs:
+    thickness: 8 mm
+    load: 5 kN/m**2
+    design_strength: 215 MPa
+    short_span: 1000 mm
+    long_span: 1500 mm
+    support: four_edges
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 3.99852
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_short:
+        value: 0.4058
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      moment_long:
+        value: 0.249213
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 38.0437
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.176948
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_rigidity:
+        value: 9.65861
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection_coefficient:
+        value: 0.00772
+        unit: '1'
+        rel_tol: 0.005
+      moment_coefficient:
+        value: 0.0812
+        unit: '1'
+        rel_tol: 0.005
+- id: G-9202-V3
+  title: 'b/a = 2: α = 0.01013, β = 0.1017'
+  kind: cross_check
+  source: Timoshenko Table 8, b/a = 2.0.
+  inputs:
+    thickness: 8 mm
+    load: 5 kN/m**2
+    design_strength: 215 MPa
+    short_span: 1000 mm
+    long_span: 2000 mm
+    support: four_edges
+  expect:
+    warnings:
+    - large_deflection
+    results:
+      deflection:
+        value: 5.24333
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_short:
+        value: 0.508415
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      moment_long:
+        value: 0.23175
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 47.6639
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.221692
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_rigidity:
+        value: 9.65861
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection_coefficient:
+        value: 0.01013
+        unit: '1'
+        rel_tol: 0.005
+      moment_coefficient:
+        value: 0.1017
+        unit: '1'
+        rel_tol: 0.005
+- id: G-9202-V4
+  title: One-way strip on the long edges
+  kind: hand_calculation
+  source: w = 5qa⁴/(384D), M = qa²/8 per unit width, D = Et³/(12(1 − ν²)).
+  inputs:
+    thickness: 8 mm
+    load: 5 kN/m**2
+    design_strength: 215 MPa
+    short_span: 1000 mm
+    long_span: 3000 mm
+    support: two_edges
+    deflection_ratio: '125'
+  expect:
+    warnings:
+    - large_deflection
+    results:
+      moment_long:
+        value: 0.1875
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 58.5938
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.272529
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_rigidity:
+        value: 9.65861
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection_coefficient:
+        value: 0.0130208
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_coefficient:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 6.740533032463592
+        unit: mm
+        rel_tol: 1.0e-06
+      moment_short:
+        value: 0.625
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+      deflection_utilisation:
+        value: 0.842566629057949
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: G-9202-V5
+  title: Spans given long-side first are swapped
+  kind: hand_calculation
+  source: a is always the shorter span.
+  inputs:
+    thickness: 8 mm
+    load: 5 kN/m**2
+    design_strength: 215 MPa
+    short_span: 1500 mm
+    long_span: 1000 mm
+    support: four_edges
+  expect:
+    no_warnings: true
+    results:
+      deflection:
+        value: 3.99852
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_short:
+        value: 0.4058
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      moment_long:
+        value: 0.249213
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 38.0437
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.176948
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_rigidity:
+        value: 9.65861
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_coefficient:
+        value: 0.08116
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_coefficient:
+        value: 0.00772
+        unit: '1'
+        rel_tol: 0.005
+- id: G-9202-V6
+  title: Overloaded 6 mm plate
+  kind: hand_calculation
+  source: Stress and deflection both exceed their limits.
+  inputs:
+    thickness: 6 mm
+    load: 20 kN/m**2
+    design_strength: 215 MPa
+    short_span: 1200 mm
+    long_span: 1500 mm
+    support: four_edges
+    deflection_ratio: '150'
+  expect:
+    warnings:
+    - deflection_exceeded
+    - large_deflection
+    - stress_exceeded
+    results:
+      deflection:
+        value: 61.3424
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_short:
+        value: 1.90365
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      moment_long:
+        value: 1.44758
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 317.276
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 1.4757
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_utilisation:
+        value: 7.6678
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_rigidity:
+        value: 4.07473
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection_coefficient:
+        value: 0.00602704
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_coefficient:
+        value: 0.0660991
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9202-B1
+  title: 'Boundary: very long plate tends to the strip'
+  kind: boundary
+  source: 'b/a = 5: α → 5/384 = 0.01302 and β → 0.125 (Timoshenko Table 8, b/a = ∞).'
+  inputs:
+    thickness: 8 mm
+    load: 5 kN/m**2
+    design_strength: 215 MPa
+    short_span: 1000 mm
+    long_span: 5000 mm
+    support: four_edges
+  expect:
+    warnings:
+    - large_deflection
+    results:
+      deflection:
+        value: 6.71465
+        unit: mm
+        rel_tol: 1.0e-05
+      moment_short:
+        value: 0.62312
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      moment_long:
+        value: 0.188718
+        unit: kN*m/m
+        rel_tol: 1.0e-05
+      bending_stress:
+        value: 58.4175
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.271709
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_rigidity:
+        value: 9.65861
+        unit: kN*m
+        rel_tol: 1.0e-05
+      deflection_coefficient:
+        value: 0.01302
+        unit: '1'
+        rel_tol: 0.005
+      moment_coefficient:
+        value: 0.125
+        unit: '1'
+        rel_tol: 0.005
+- id: G-9202-R1
+  title: 'Reject: zero thickness'
+  kind: reject
+  source: A plate needs a thickness.
+  inputs:
+    thickness: 0 mm
+    load: 5 kN/m**2
+    design_strength: 215 MPa
+    short_span: 1000 mm
+    long_span: 1000 mm
+    support: four_edges
+  expect_error: out_of_scope
+- id: G-9202-R2
+  title: 'Reject: unknown support'
+  kind: reject
+  source: support must be four_edges or two_edges.
+  inputs:
+    thickness: 8 mm
+    load: 5 kN/m**2
+    design_strength: 215 MPa
+    short_span: 1000 mm
+    long_span: 1000 mm
+    support: fixed
+  expect_error: invalid_value

@@ -97,6 +97,23 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "ρ_el": r"\rho_{el}",
+    "ρ_B": r"\rho_B",
+    "χ_w": r"\chi_w",
+    "ρ_GB": r"\rho_{GB}",
+    "V_cr": r"V_{cr}",
+    "V_B": r"V_B",
+    "V_bw": r"V_{bw}",
+    "V_u": r"V_u",
+    "max/min": r"\max/\min",
+    "τ_cr": r"\tau_{cr}",
+    "C_v2": r"C_{v2}",
+    "η": r"\eta",
+    "σ": r"\sigma",
+    "w/w_lim": r"w/w_{lim}",
+    "α": r"\alpha",
+    "β": r"\beta",
+    "a/δ_lim": r"a/\delta_{lim}",
     "α_cr": r"\alpha_{cr}",
     "M_max": r"M_{max}",
     "M_cr,0": r"M_{cr,0}",
@@ -6472,6 +6489,34 @@ STEEL = {
             r"M = \dfrac{qsL^2}{8} + \dfrac{PL}{4n}, \quad n = \lfloor b/s \rfloor + 1",
             r"\delta = \dfrac{5qsL^4}{384EI} + \dfrac{PL^3}{48EIn}",
             r"q_f = \dfrac{8fZ}{sL^2}",
+        ],
+    },
+    "mechanical/G-5107": {
+        "group": "steel-plates",
+        "slug": "g-5107-tension-field-comparison",
+        "featured_case": "G-5107-V1",
+        "guidance": (
+            "Use this to see how much the three common tension field models disagree for one web panel. All results are nominal, on the common basis of the web's plastic shear h_w·t_w·f_y/√3, so the ratios can be compared directly. For a design check use the code calculation for your code."
+        ),
+        "formulas_latex": [
+            r"\tau_{cr} = k_\tau\dfrac{\pi^2E}{12(1-\nu^2)}\left(\dfrac{t_w}{h_w}\right)^2",
+            r"\rho_B = 0.6\sqrt3\left[C_{v2} + \dfrac{1 - C_{v2}}{1.15\sqrt{1 + (a/h)^2}}\right]",
+            r"\chi_w = \dfrac{0.83}{\bar\lambda_w}\ \text{or}\ \dfrac{1.37}{0.7 + \bar\lambda_w}, \quad \bar\lambda_w = \dfrac{h_w}{37.4t_w\varepsilon\sqrt{k_\tau}}",
+            r"\rho_{GB} = 1 - 0.5(\lambda_{n,s} - 0.8)\ \text{or}\ 1/\lambda_{n,s}^{1.2}",
+        ],
+    },
+    "mechanical/G-9202": {
+        "group": "steel-systems",
+        "slug": "g-9202-floor-plate",
+        "featured_case": "G-9202-V1",
+        "guidance": (
+            "Use this to check a flat or chequer plate used as platform or floor decking. Enter the spans between supporting beams and the plain plate thickness; choose whether the plate rests on all four edges or spans one way between two."
+        ),
+        "formulas_latex": [
+            r"D = \dfrac{Et^3}{12(1-\nu^2)}",
+            r"w = \dfrac{16q}{\pi^6D}\sum_m\sum_n\dfrac{\sin\frac{m\pi}{2}\sin\frac{n\pi}{2}}{mn\left[(m/a)^2 + (n/b)^2\right]^2}",
+            r"M_x = -D(w_{,xx} + \nu w_{,yy}), \quad \sigma = \dfrac{6M}{t^2}",
+            r"\text{two edges: } w = \dfrac{5qa^4}{384D}, \quad M = \dfrac{qa^2}{8}",
         ],
     },
 }

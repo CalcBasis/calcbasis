@@ -4242,3 +4242,19 @@ def test_batch97_energy_critical_moment_semi_continuous_purlins_and_grating():
     grating = _run("G-9201", span="1000 mm", bar_depth="40 mm", bar_thickness="5 mm", bar_pitch="30 mm",
                    point_load="1 kN", design_strength="215 MPa")  # fmt: skip
     assert grating["bar_moment"] == pytest.approx(0.25)
+
+
+def test_batch98_tension_field_comparison_and_floor_plate():
+    web = dict(web_depth="1500 mm", web_thickness="10 mm", stiffener_spacing="1500 mm", yield_strength="355 MPa")
+    soft = _run("G-5107", **web)
+    rigid = _run("G-5107", **web, end_post="rigid")
+    assert soft["hoeglund_ratio"] == pytest.approx(0.83 / soft["en_slenderness"])
+    assert rigid["hoeglund_ratio"] > soft["hoeglund_ratio"]
+    assert soft["elastic_ratio"] < min(soft["basler_ratio"], soft["hoeglund_ratio"], soft["gb_ratio"])
+    square = _run("G-9202", short_span="1000 mm", long_span="1000 mm", thickness="8 mm", load="5 kN/m**2",
+                  support="four_edges", design_strength="215 MPa")  # fmt: skip
+    assert square["deflection_coefficient"] == pytest.approx(0.00406, rel=5e-3)
+    assert square["moment_short"] == pytest.approx(square["moment_long"])
+    strip = _run("G-9202", short_span="1000 mm", long_span="3000 mm", thickness="8 mm", load="5 kN/m**2",
+                 support="two_edges", design_strength="215 MPa")  # fmt: skip
+    assert strip["moment_short"] == pytest.approx(0.625)
