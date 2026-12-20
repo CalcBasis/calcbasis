@@ -3823,3 +3823,23 @@ def test_batch82_webs_doublers_hybrid():
     r = _run("G-5404", flange_yield_strength="355 MPa", web_yield_strength="355 MPa", web_depth="1500 mm",
              web_thickness="12 mm")  # fmt: skip
     assert r["web_reduction"] == pytest.approx(r["homogeneous_reduction"])
+
+
+def test_batch83_joints():
+    # J4-6 and chapter E nearly meet at L_c/r = 25 (the commentary calls J4-6 a very slight increase)
+    g = dict(yield_strength="345 MPa", thickness="12 mm", whitmore_width="250 mm", design_basis="LRFD")
+    r = 12 / 12**0.5
+    at = _run("G-6203", unbraced_length=f"{25 * r} mm", **g)["nominal_strength"]
+    past = _run("G-6203", unbraced_length=f"{25.001 * r} mm", **g)["nominal_strength"]
+    assert past < at and past / at > 0.95  # 0.658^(Fy/Fe) at L_c/r = 25
+    # von Mises is unchanged by adding the same stress to all three principal stresses (only β_f can change)
+    a = _run("G-6313", principal_stress_1="150 MPa", principal_stress_2="20 MPa", principal_stress_3="-40 MPa",
+             design_strength="230 MPa")  # fmt: skip
+    b = _run("G-6313", principal_stress_1="100 MPa", principal_stress_2="-30 MPa", principal_stress_3="-90 MPa",
+             design_strength="230 MPa")  # fmt: skip
+    assert a["equivalent_stress"] == pytest.approx(b["equivalent_stress"], rel=1e-12)
+    # the arc of radius r through the chord b has sagitta c
+    rb = _run("G-6107", flange_width="200 mm", beam_depth="500 mm", flange_thickness="16 mm", cut_start="120 mm",
+              cut_length="375 mm", cut_depth="40 mm")  # fmt: skip
+    rad = rb["cut_radius"]
+    assert rad - (rad**2 - (375 / 2) ** 2) ** 0.5 == pytest.approx(40.0, rel=1e-9)

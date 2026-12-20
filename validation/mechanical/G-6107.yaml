@@ -1,0 +1,385 @@
+calculation: mechanical/G-6107
+cases:
+- id: G-6107-V1
+  title: Dog-bone within the 17.3.8 ranges
+  kind: hand_calculation
+  source: a/b_f = 0.6, b/h_b = 0.75, c/b_f = 0.2; r = (4·40² + 375²)/(8·40) = 459.5 mm; hinge at 120 + 187.5.
+  inputs:
+    flange_width: 200 mm
+    beam_depth: 500 mm
+    flange_thickness: 16 mm
+    cut_start: 120 mm
+    cut_length: 375 mm
+    cut_depth: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      reduced_flange_width:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-05
+      cut_start_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_length_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_depth_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      drift_limit_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_limit_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_radius:
+        value: 459.453125
+        unit: mm
+        rel_tol: 1.0e-12
+      hinge_distance:
+        value: 307.5
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-6107-V2
+  title: Reduced plastic modulus and moment
+  kind: hand_calculation
+  source: W_p,r = 2.2e6 − 2·40·16·484 = 1.580e6 mm³; M_p,r = 1.580e6·345 = 545.1 kN·m.
+  inputs:
+    flange_width: 200 mm
+    beam_depth: 500 mm
+    flange_thickness: 16 mm
+    cut_start: 120 mm
+    cut_length: 375 mm
+    cut_depth: 40 mm
+    plastic_modulus: 2.2e6 mm**3
+    yield_strength: 345 MPa
+  expect:
+    no_warnings: true
+    results:
+      cut_radius:
+        value: 459.453
+        unit: mm
+        rel_tol: 1.0e-05
+      reduced_flange_width:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 307.5
+        unit: mm
+        rel_tol: 1.0e-05
+      reduced_plastic_modulus:
+        value: 1580480.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      modulus_ratio:
+        value: 0.7184
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_start_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_length_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_depth_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      drift_limit_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_limit_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduced_plastic_moment:
+        value: 545.2656
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-6107-V3
+  title: 0.80 factor on the end moment
+  kind: hand_calculation
+  source: M_end = 600 kN·m → 480 kN·m.
+  inputs:
+    flange_width: 200 mm
+    beam_depth: 500 mm
+    flange_thickness: 16 mm
+    cut_start: 120 mm
+    cut_length: 375 mm
+    cut_depth: 40 mm
+    end_moment: 600 kN*m
+  expect:
+    no_warnings: true
+    results:
+      cut_radius:
+        value: 459.453
+        unit: mm
+        rel_tol: 1.0e-05
+      reduced_flange_width:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 307.5
+        unit: mm
+        rel_tol: 1.0e-05
+      cut_start_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_length_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_depth_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      drift_limit_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_limit_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduced_section_moment:
+        value: 480.0
+        unit: kN*m
+        rel_tol: 1.0e-12
+- id: G-6107-V4
+  title: Cut too deep for 17.3.8
+  kind: hand_calculation
+  source: c/b_f = 0.3 > 0.25.
+  inputs:
+    flange_width: 200 mm
+    beam_depth: 500 mm
+    flange_thickness: 16 mm
+    cut_start: 120 mm
+    cut_length: 375 mm
+    cut_depth: 60 mm
+  expect:
+    warnings:
+    - outside_17_3_8_ranges
+    results:
+      cut_radius:
+        value: 322.969
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 307.5
+        unit: mm
+        rel_tol: 1.0e-05
+      cut_start_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_length_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_depth_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      drift_limit_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_limit_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduced_flange_width:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-6107-V5
+  title: Cut starts too close to the column
+  kind: hand_calculation
+  source: a/b_f = 0.4 < 0.5.
+  inputs:
+    flange_width: 200 mm
+    beam_depth: 500 mm
+    flange_thickness: 16 mm
+    cut_start: 80 mm
+    cut_length: 375 mm
+    cut_depth: 40 mm
+  expect:
+    warnings:
+    - outside_17_3_8_ranges
+    results:
+      cut_radius:
+        value: 459.453
+        unit: mm
+        rel_tol: 1.0e-05
+      reduced_flange_width:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 267.5
+        unit: mm
+        rel_tol: 1.0e-05
+      cut_length_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_depth_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      drift_limit_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_limit_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_start_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6107-V6
+  title: Wide-flange beam at the upper limits
+  kind: hand_calculation
+  source: 'b_f = 300, h_b = 700: a = 225, b = 595, c = 75.'
+  inputs:
+    flange_width: 300 mm
+    beam_depth: 700 mm
+    flange_thickness: 24 mm
+    cut_start: 225 mm
+    cut_length: 595 mm
+    cut_depth: 75 mm
+  expect:
+    no_warnings: true
+    results:
+      reduced_flange_width:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 522.5
+        unit: mm
+        rel_tol: 1.0e-05
+      cut_start_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_length_ratio:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_depth_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      drift_limit_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_limit_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_radius:
+        value: 627.5416666666666
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-6107-B1
+  title: 'Boundary: lower limits exactly'
+  kind: boundary
+  source: a = 0.5b_f, b = 0.65h_b, c = 0.15b_f.
+  inputs:
+    flange_width: 200 mm
+    beam_depth: 500 mm
+    flange_thickness: 16 mm
+    cut_start: 100 mm
+    cut_length: 325 mm
+    cut_depth: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      cut_radius:
+        value: 455.104
+        unit: mm
+        rel_tol: 1.0e-05
+      hinge_distance:
+        value: 262.5
+        unit: mm
+        rel_tol: 1.0e-05
+      cut_start_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_length_ratio:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-05
+      cut_depth_ratio:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      drift_limit_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_limit_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduced_flange_width:
+        value: 140.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-6107-R1
+  title: 'Reject: cuts remove the whole flange'
+  kind: reject
+  source: 2c ≥ b_f.
+  inputs:
+    flange_width: 200 mm
+    beam_depth: 500 mm
+    flange_thickness: 16 mm
+    cut_start: 120 mm
+    cut_length: 375 mm
+    cut_depth: 100 mm
+  expect_error: out_of_scope
