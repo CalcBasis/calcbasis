@@ -97,6 +97,20 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "P_max": r"P_{max}",
+    "P_min": r"P_{min}",
+    "μP_max": r"\mu P_{max}",
+    "βP_max": r"\beta P_{max}",
+    "βP_min": r"\beta P_{min}",
+    "μ": r"\mu",
+    "ψ_f": r"\psi_f",
+    "ψ_q": r"\psi_q",
+    "T_w": r"T_w",
+    "T/2": r"T/2",
+    "F_L": r"F_L",
+    "Q (t)": r"Q\ (\text{t})",
+    "g (t)": r"g\ (\text{t})",
+    "n_b": r"n_b",
     "σ_eq/f": r"\sigma_{eq}/f",
     "φ": r"\varphi",
     "τ": r"\tau",
@@ -6667,6 +6681,32 @@ STEEL = {
             r"F = qBH, \quad M = Fz + \dfrac{wL^2}{2}, \quad T = Fe, \quad V = F + wL",
             r"\sigma = \dfrac{M}{W}, \quad \tau = \dfrac{T}{2W} + \dfrac{2V}{A}, \quad \sigma_{eq} = \sqrt{\sigma^2 + 3\tau^2}",
             r"\delta = \dfrac{Fz^3}{3EI} + \dfrac{wz^2(6L^2 - 4Lz + z^2)}{24EI}, \quad \varphi = \dfrac{Tz}{GJ}",
+        ],
+    },
+    "mechanical/G-8201": {
+        "group": "steel-beams",
+        "slug": "g-8201-gb-crane-vertical-loads",
+        "featured_case": "G-8201-V1",
+        "guidance": (
+            "Use this to turn the crane maker's wheel loads into the characteristic values for crane girders (with the dynamic factor) and for the bents of a crane building (with the reduction for several cranes acting together). It also gives the crane load's combination, frequent and quasi-permanent factors."
+        ),
+        "formulas_latex": [
+            r"\mu = 1.05\ (\text{soft hook A1–A5}) \ \text{or}\ 1.1\ (\text{A6–A8, hard hook})",
+            r"\beta = 0.90/0.85/0.80\ (\text{A1–A5}),\ 0.95/0.90/0.85\ (\text{A6–A8})",
+            r"\text{girder: } \mu P_{max}, \quad \text{bent: } \beta P_{max},\ \beta P_{min}",
+        ],
+    },
+    "mechanical/G-8202": {
+        "group": "steel-beams",
+        "slug": "g-8202-gb-crane-horizontal-loads",
+        "featured_case": "G-8202-V1",
+        "guidance": (
+            "Use this for the horizontal crane loads on crane girders, their braking girders and the bents: the transverse load from trolley braking and the longitudinal load from bridge braking. Enter the rated capacity and trolley weight in tonnes, as crane data sheets give them."
+        ),
+        "formulas_latex": [
+            r"T = \alpha(Q + g)g_n, \quad \alpha = 12/10/8\,\%\ (\text{soft}),\ 20\,\%\ (\text{hard})",
+            r"T_w = \dfrac{T}{2n_w}",
+            r"F_L = 0.10\,n_bP_{max}",
         ],
     },
 }

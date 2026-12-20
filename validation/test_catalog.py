@@ -588,6 +588,8 @@ def test_published_slugs_never_change():
         "mechanical/G-9403": "g-9403-en-vortex-shedding",
         "mechanical/G-9107": "g-9107-diaphragm-chord-collector",
         "mechanical/G-9407": "g-9407-sign-post",
+        "mechanical/G-8201": "g-8201-gb-crane-vertical-loads",
+        "mechanical/G-8202": "g-8202-gb-crane-horizontal-loads",
         "mechanical/G-8404": "g-8404-en-protected-steel-heating",
         "mechanical/G-8411": "g-8411-en-protection-thickness",
         "mechanical/G-8416": "g-8416-en-equivalent-fire-time",

@@ -384,6 +384,8 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/G-8006",
         "mechanical/G-8009",
         "mechanical/G-8101",
+        "mechanical/G-8201",
+        "mechanical/G-8202",
         "mechanical/G-8203",
         "mechanical/G-8205",
         "mechanical/G-8206",

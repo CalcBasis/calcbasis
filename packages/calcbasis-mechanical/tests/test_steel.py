@@ -4297,3 +4297,12 @@ def test_batch101_diaphragm_and_sign_post():
     centred = _run("G-9407", **sign, eccentricity="0 m")
     assert offset["equivalent_stress"] > centred["equivalent_stress"]
     assert offset["base_moment"] == pytest.approx(30.0)
+
+
+def test_batch102_gb_crane_loads():
+    soft = _run("G-8201", max_wheel_load="200 kN", crane_class="5", hook="soft")
+    hard = _run("G-8201", max_wheel_load="200 kN", crane_class="5", hook="hard")
+    assert soft["girder_wheel_load"] == pytest.approx(210.0)
+    assert hard["girder_wheel_load"] == pytest.approx(220.0)
+    lateral = _run("G-8202", rated_capacity="20", trolley_weight="7.5", hook="soft")
+    assert lateral["transverse_total"] == pytest.approx(0.10 * 27.5 * 9.81)
