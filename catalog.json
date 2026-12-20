@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 878,
+    "available": 881,
     "hosted": 82,
     "planned": 0
   },
@@ -52714,7 +52714,7 @@
           "description": "Sagging moment at midspan.",
           "unit": "kN*m",
           "symbol": "M_m",
-          "symbol_latex": "M_{m}"
+          "symbol_latex": "M_m"
         },
         {
           "name": "midspan_deflection",
@@ -61004,7 +61004,7 @@
           "required": false,
           "symbol": "M_q",
           "unit": "kN*m",
-          "symbol_latex": "M_{q}"
+          "symbol_latex": "M_q"
         },
         {
           "name": "sway_moment",
@@ -84170,7 +84170,7 @@
           "description": "One twentieth of the erection length.",
           "unit": "mm",
           "symbol": "d_L",
-          "symbol_latex": "d_{L}"
+          "symbol_latex": "d_L"
         },
         {
           "name": "utilisation",
@@ -87593,7 +87593,7 @@
           "description": "Sagging moment at midspan.",
           "unit": "kN*m",
           "symbol": "M_m",
-          "symbol_latex": "M_{m}"
+          "symbol_latex": "M_m"
         },
         {
           "name": "secant_stiffness",
@@ -104156,7 +104156,7 @@
       "group": "steel-beams",
       "slug": "g-8201-gb-crane-vertical-loads",
       "guidance": "Use this to turn the crane maker's wheel loads into the characteristic values for crane girders (with the dynamic factor) and for the bents of a crane building (with the reduction for several cranes acting together). It also gives the crane load's combination, frequent and quasi-permanent factors.",
-      "updated": "2026-12-20T10:43:50+00:00",
+      "updated": "2026-12-20T11:00:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -104373,7 +104373,7 @@
       "group": "steel-beams",
       "slug": "g-8202-gb-crane-horizontal-loads",
       "guidance": "Use this for the horizontal crane loads on crane girders, their braking girders and the bents: the transverse load from trolley braking and the longitudinal load from bridge braking. Enter the rated capacity and trolley weight in tonnes, as crane data sheets give them.",
-      "updated": "2026-12-20T10:43:50+00:00",
+      "updated": "2026-12-20T11:00:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -115866,6 +115866,894 @@
         }
       ],
       "featured_case": "G-9202-V1"
+    },
+    {
+      "id": "mechanical/G-9203",
+      "name": "Guardrail to OSHA 1910.29: height, openings and post and rail bending",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks a guardrail against the OSHA general-industry rule: top rail height 42 in ± 3 in, midrail or openings no wider than 19 in, then the bending of a post and of the top rail under the 200 lb test load (and the midrail under 150 lb).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "top_rail_height",
+          "description": "Height of the top edge of the top rail above the walking surface.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "post_spacing",
+          "description": "Spacing of the posts (span of the top rail).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "post_section_modulus",
+          "description": "Elastic section modulus of a post about the outward bending axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_p",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_p"
+        },
+        {
+          "name": "rail_section_modulus",
+          "description": "Elastic section modulus of the top rail about the outward bending axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_r",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_r"
+        },
+        {
+          "name": "design_strength",
+          "description": "Stress the members may reach under the OSHA load (the user's choice, for example the yield strength).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "midrail_height",
+          "description": "Height of the midrail, if there is one.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_m"
+        },
+        {
+          "name": "largest_opening",
+          "description": "Largest opening between balusters or in a screen, if they are used instead of a midrail.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "wall_height",
+          "description": "Height of a wall or parapet under the rail.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Open edge.",
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "rail_size",
+          "description": "Smallest diameter or thickness of the rails.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "post_inertia",
+          "description": "Second moment of area of a post, for the deflection at the top.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_p",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_p"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, as in AISC 360.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "post_moment",
+          "description": "Post base moment under 200 lb at the top.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "post_stress",
+          "description": "M_p/W_p.",
+          "unit": "MPa",
+          "symbol": "σ_p",
+          "symbol_latex": "\\sigma_p"
+        },
+        {
+          "name": "post_ratio",
+          "description": "σ_p/f.",
+          "unit": "1",
+          "symbol": "σ_p/f",
+          "symbol_latex": "\\sigma_p/f"
+        },
+        {
+          "name": "rail_moment",
+          "description": "Top rail moment under 200 lb at mid-span.",
+          "unit": "kN*m",
+          "symbol": "M_r",
+          "symbol_latex": "M_r"
+        },
+        {
+          "name": "rail_stress",
+          "description": "M_r/W_r.",
+          "unit": "MPa",
+          "symbol": "σ_r",
+          "symbol_latex": "\\sigma_r"
+        },
+        {
+          "name": "rail_ratio",
+          "description": "σ_r/f.",
+          "unit": "1",
+          "symbol": "σ_r/f",
+          "symbol_latex": "\\sigma_r/f"
+        },
+        {
+          "name": "midrail_moment",
+          "description": "Midrail moment under 150 lb at mid-span.",
+          "unit": "kN*m",
+          "symbol": "M_m",
+          "symbol_latex": "M_m"
+        },
+        {
+          "name": "max_post_deflection",
+          "description": "Outward deflection of the post top under 200 lb.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "top_load",
+          "description": "OSHA top rail load, 200 lb.",
+          "unit": "N",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "midrail_load",
+          "description": "OSHA midrail load, 150 lb.",
+          "unit": "N",
+          "symbol": "P_m",
+          "symbol_latex": "P_m"
+        },
+        {
+          "name": "ideal_midrail_height",
+          "description": "Midway between the top edge and the walking surface, (b)(2)(i).",
+          "unit": "mm",
+          "symbol": "h_m,mid",
+          "symbol_latex": "h_{m,mid}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "39 in ≤ h ≤ 45 in (42 in ± 3 in),   openings ≤ 19 in",
+          "latex": "39\\ \\text{in} \\le h \\le 45\\ \\text{in}, \\quad \\text{openings} \\le 19\\ \\text{in}"
+        },
+        {
+          "text": "P = 200 lb = 890 N,   M_p = P·h,   M_r = P·s/4,   M_m = 150 lb·s/4",
+          "latex": "P = 200\\ \\text{lb} = 890\\ \\text{N}, \\quad M_p = P h, \\quad M_r = \\dfrac{P s}{4}"
+        },
+        {
+          "text": "σ = M/W,   δ = P·h³/(3EI_p)",
+          "latex": "\\sigma = \\dfrac{M}{W}, \\quad \\delta = \\dfrac{P h^3}{3 E I_p}"
+        }
+      ],
+      "assumptions": [
+        "The post is fixed at its base; the load is outward at the top rail; the rail spans simply between posts."
+      ],
+      "limitations": [
+        "OSHA general industry (Part 1910) only; ASCE 7 4.5, IBC and GB 4053.3 loads are not covered. The base plate, anchors and welds of the post are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "29 CFR 1910.29(b), Guardrail systems (OSHA walking-working surfaces, 2016 rule)",
+          "license_status": "public_domain",
+          "note": "(b)(1) top edge 42 in (107 cm) ± 3 in above the walking-working surface; (b)(2) midrails, screens or mesh unless a wall or parapet at least 21 in high; (b)(2)(i) midrail midway between the top edge and the surface; (b)(2)(iii)/(iv) balusters no more than 19 in apart, openings not more than 19 in wide; (b)(3) top edge withstands at least 200 lb (890 N) downward or outward within 2 in of the top edge; (b)(4) under that load the top edge must not deflect below 39 in; (b)(5) midrails and screens withstand 150 lb (667 N) in any downward or outward direction; (b)(9) rails at least 0.25 in in diameter or thickness. US federal regulation, public domain."
+        },
+        {
+          "title": "Post as a cantilever and rail as a simple span (elementary statics)",
+          "license_status": "own_derivation",
+          "note": "The OSHA load is applied outward at the top of one post (post base moment P·h) and at mid-span of the top rail between posts, taken as simply supported (M = P·s/4, conservative for a continuous rail). The rule gives a load to withstand, not a stress limit: the strength the user enters decides the margin."
+        }
+      ],
+      "related": [
+        "mechanical/G-9204",
+        "mechanical/G-9205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 7,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-9203.yaml"
+      },
+      "name_zh": "OSHA 防护栏杆：高度、开口限值与立柱和扶手受弯",
+      "keywords": [
+        "guardrail",
+        "OSHA 1910.29",
+        "handrail post",
+        "railing post 200 lb",
+        "platform railing",
+        "防护栏杆",
+        "栏杆立柱"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9203-osha-guardrail",
+      "guidance": "Use this to check a platform or mezzanine guardrail against the US OSHA general-industry rule: the top rail height, the midrail or the openings, and whether the posts and top rail carry the 200 lb test load at the stress you allow. Lengths may be entered in inches.",
+      "updated": "2026-12-20T11:14:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 403,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/403"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9203-V1"
+    },
+    {
+      "id": "mechanical/G-9204",
+      "name": "Industrial stairs to OSHA 1910.25: geometry and stringer load",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the angle, riser, tread, width, headroom and landing depth of standard, spiral, ship and alternating tread stairs against the OSHA general-industry rule, and gives the stringer moment for five times the live load or the 1,000 lb concentrated load.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "stair_type",
+          "description": "Kind of stair.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "type",
+          "choices": [
+            "standard",
+            "spiral",
+            "ship",
+            "alternating_tread"
+          ],
+          "symbol_latex": "\\mathrm{type}"
+        },
+        {
+          "name": "riser_height",
+          "description": "Riser height (vertical rise between treads).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "tread_depth",
+          "description": "Tread depth (for spiral stairs measured 12 in from the narrow edge).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "width",
+          "description": "Clear width between vertical barriers (tread width for ship and alternating tread stairs).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "angle",
+          "description": "Stair angle from the horizontal; leave empty to take atan(r/g).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "headroom",
+          "description": "Clear headroom above the tread nosings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "landing_depth",
+          "description": "Depth of the landings in the direction of travel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_L"
+        },
+        {
+          "name": "stringer_span",
+          "description": "Horizontal span of the stringers between supports.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "live_load",
+          "description": "Normal anticipated live load on the stair.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "kN/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Concentrated load only.",
+            "unit": "kN/m**2"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "stringers",
+          "description": "Number of stringers sharing the uniform load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "One stringer each side.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "stringer_capacity",
+          "description": "Bending capacity of one stringer.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_c",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_c"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "angle",
+          "description": "Stair angle used.",
+          "unit": "deg",
+          "symbol": "θ",
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "checks_failed",
+          "description": "Number of geometric limits not met.",
+          "unit": "1",
+          "symbol": "n_fail",
+          "symbol_latex": "n_{fail}"
+        },
+        {
+          "name": "stringer_moment",
+          "description": "Moment one stringer must withstand.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "stringer_ratio",
+          "description": "M/M_c.",
+          "unit": "1",
+          "symbol": "M/M_c",
+          "symbol_latex": "M/M_c"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "uniform_moment",
+          "description": "From five times the live load.",
+          "unit": "kN*m",
+          "symbol": "M_q",
+          "symbol_latex": "M_q"
+        },
+        {
+          "name": "concentrated_moment",
+          "description": "From 1,000 lb at mid-span.",
+          "unit": "kN*m",
+          "symbol": "M_P",
+          "symbol_latex": "M_P"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "standard: 30° ≤ θ ≤ 50°, r ≤ 9.5 in, g ≥ 9.5 in, b ≥ 22 in",
+          "latex": "\\text{standard: } 30^\\circ \\le \\theta \\le 50^\\circ,\\ r \\le 9.5\\ \\text{in},\\ g \\ge 9.5\\ \\text{in},\\ b \\ge 22\\ \\text{in}"
+        },
+        {
+          "text": "ship: 50°–70°, 6.5 ≤ r ≤ 12 in, g ≥ 4 in;   spiral: b ≥ 26 in, g ≥ 7.5 in",
+          "latex": "\\text{ship: } 50^\\circ\\text{–}70^\\circ,\\ 6.5 \\le r \\le 12\\ \\text{in},\\ g \\ge 4\\ \\text{in}; \\quad \\text{spiral: } b \\ge 26\\ \\text{in},\\ g \\ge 7.5\\ \\text{in}"
+        },
+        {
+          "text": "headroom ≥ 6 ft 8 in (spiral 6 ft 6 in),   landing ≥ 30 in",
+          "latex": "\\text{headroom} \\ge 6\\ \\text{ft}\\ 8\\ \\text{in}, \\quad \\text{landing} \\ge 30\\ \\text{in}"
+        },
+        {
+          "text": "M = max(5·q·b·L²/(8n), 1000 lb·L/4)",
+          "latex": "M = \\max\\left(\\dfrac{5 q b L^2}{8 n},\\ \\dfrac{1000\\ \\text{lb} \\cdot L}{4}\\right)"
+        }
+      ],
+      "assumptions": [
+        "The stringer is simply supported on its horizontal span."
+      ],
+      "limitations": [
+        "OSHA general industry (Part 1910) only; the Table D-1 alternative for stairs built before 17 January 2017 and the GB 4053 and EN ISO 14122 rules are not covered. Treads and handrails are not checked here (see G-9203 for rails)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "29 CFR 1910.25, Stairways (OSHA walking-working surfaces, 2016 rule)",
+          "license_status": "public_domain",
+          "note": "(b)(2) headroom at least 6 ft 8 in; (b)(4) landings at least 30 in deep and as wide as the stair; (b)(6) stairs designed for at least five times the normal anticipated live load, never less than a concentrated 1,000 lb at any point; (c) standard stairs 30 to 50 degrees, riser at most 9.5 in, tread at least 9.5 in, width at least 22 in between vertical barriers; (d) spiral stairs clear width 26 in, riser 9.5 in, headroom 6 ft 6 in, tread 7.5 in measured 12 in from the narrow edge; (e) ship stairs 50 to 70 degrees, rise 6.5 to 12 in, tread 4 in, tread width 18 in; (f) alternating tread stairs 50 to 70 degrees, handrails 17 to 24 in apart, tread 8.5 in (open risers below 9.5 in), tread width 7 in. US federal regulation, public domain."
+        },
+        {
+          "title": "Stringer as a simply supported inclined beam (elementary statics)",
+          "license_status": "own_derivation",
+          "note": "Stringer bending on the horizontal span L: the uniform live load q on the stair width b shared by the n stringers, multiplied by 5 as (b)(6) requires, gives 5·q·b·L²/(8n); the 1,000 lb concentrated load at mid-span on one stringer gives P·L/4. The larger is the moment the stringer must withstand. Angle from riser and tread: θ = atan(r/g)."
+        }
+      ],
+      "related": [
+        "mechanical/G-9203",
+        "mechanical/G-9205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-9204.yaml"
+      },
+      "name_zh": "OSHA 工业钢梯：坡度、踏步尺寸限值与梯梁荷载",
+      "keywords": [
+        "stair OSHA 1910.25",
+        "ship stairs",
+        "alternating tread stair",
+        "stair riser tread limits",
+        "stair stringer",
+        "钢梯",
+        "钢梯 踏步 梯梁"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9204-osha-stairs",
+      "guidance": "Use this to check the geometry of standard, spiral, ship or alternating tread stairs against the US OSHA general-industry rule, and to find the moment a stringer must withstand from five times the live load or the 1,000 lb concentrated load.",
+      "updated": "2026-12-20T11:14:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 403,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/403"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9204-V1"
+    },
+    {
+      "id": "mechanical/G-9205",
+      "name": "Fixed ladder to OSHA 1910.23: rungs, clearances and fall protection",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks rung spacing, clear width, clearance behind the rungs, side rail extension and climbing-side clearances of a fixed ladder against the OSHA general-industry rule, and says whether a personal fall arrest or ladder safety system is required (over 24 ft) and how many rest platforms are needed.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ladder_height",
+          "description": "Climb height above the lower level.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "rung_spacing",
+          "description": "Rung spacing, centre to centre.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "clear_width",
+          "description": "Clear width between the side rails.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "installed",
+          "description": "Installation date relative to 19 November 2018.",
+          "kind": "choice",
+          "required": false,
+          "symbol": "date",
+          "choices": [
+            "before_2018_11_19",
+            "after_2018_11_19"
+          ],
+          "default": {
+            "value": "after_2018_11_19",
+            "reason": "New ladder."
+          },
+          "symbol_latex": "\\mathrm{date}"
+        },
+        {
+          "name": "clearance_behind",
+          "description": "Clearance from the rung centreline to the wall or obstruction behind.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c_b"
+        },
+        {
+          "name": "rail_extension",
+          "description": "Extension of the side rails or grab bars above the landing.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "side_clearance",
+          "description": "Clear width each side of the ladder centreline (no cage or well).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c_s"
+        },
+        {
+          "name": "climbing_clearance",
+          "description": "Clearance on the climbing side, from the rung centreline.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "c_c"
+        },
+        {
+          "name": "deflector_plate",
+          "description": "Whether deflector plates are fitted at an unavoidable obstruction.",
+          "kind": "choice",
+          "required": false,
+          "symbol": "plate",
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "No obstruction."
+          },
+          "symbol_latex": "\\mathrm{plate}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "checks_failed",
+          "description": "Number of geometric limits not met.",
+          "unit": "1",
+          "symbol": "n_fail",
+          "symbol_latex": "n_{fail}"
+        },
+        {
+          "name": "fall_protection_required",
+          "description": "1 when the climb exceeds 24 ft.",
+          "unit": "1",
+          "symbol": "PFAS",
+          "symbol_latex": "\\text{PFAS}"
+        },
+        {
+          "name": "rest_platforms",
+          "description": "Rest platforms at no more than 150 ft intervals.",
+          "unit": "1",
+          "symbol": "n_rest",
+          "symbol_latex": "n_{rest}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "rungs",
+          "description": "Approximate number of rungs, H/s.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "10 in ≤ s ≤ 14 in,   b ≥ 16 in,   c_b ≥ 7 in,   e ≥ 42 in",
+          "latex": "10\\ \\text{in} \\le s \\le 14\\ \\text{in}, \\quad b \\ge 16\\ \\text{in}, \\quad c_b \\ge 7\\ \\text{in}, \\quad e \\ge 42\\ \\text{in}"
+        },
+        {
+          "text": "c_s ≥ 15 in each side,   c_c ≥ 30 in (24 in with deflector)",
+          "latex": "c_s \\ge 15\\ \\text{in}, \\quad c_c \\ge 30\\ \\text{in}\\ (24\\ \\text{in with deflector})"
+        },
+        {
+          "text": "H > 24 ft: fall arrest or ladder safety system,   n_rest = ⌈H/150 ft⌉ − 1",
+          "latex": "H > 24\\ \\text{ft}: \\text{fall arrest}, \\quad n_{rest} = \\lceil H/150\\ \\text{ft} \\rceil - 1"
+        }
+      ],
+      "assumptions": [
+        "A through or side-step fixed ladder of rungs in a general-industry workplace."
+      ],
+      "limitations": [
+        "OSHA general industry (Part 1910) only; GB 4053.1 and EN ISO 14122-4 cage dimensions, the strength of rungs and rails, and step-across distances are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "29 CFR 1910.23, Ladders, and 1910.28(b)(9), Fixed ladders (OSHA walking-working surfaces, 2016 rule)",
+          "license_status": "public_domain",
+          "note": "1910.23(b)(2) rungs, steps and cleats spaced not less than 10 in and not more than 14 in apart; (b)(4) minimum clear width 16 in on fixed ladders; (d)(2) 7 in clearance behind the rungs; (d)(4) side rails of through or side-step ladders extend at least 42 in above the landing; (d)(11) pitch not over 90 degrees; (d)(13)(i) 15 in clear on each side of the centreline without cage or well; (d)(13)(ii) 30 in clear on the climbing side, 24 in with deflector plates. 1910.28(b)(9)(i): fixed ladders extending more than 24 ft above a lower level: installed on and after 19 November 2018 need a personal fall arrest or ladder safety system; older ones may keep a cage or well until 18 November 2036, after which all need one; (b)(9)(ii)(B) rest platforms at intervals of at most 150 ft. US federal regulation, public domain."
+        }
+      ],
+      "related": [
+        "mechanical/G-9203",
+        "mechanical/G-9204"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-9205.yaml"
+      },
+      "name_zh": "OSHA 固定直爬梯：踏棍间距、净空与防坠落要求",
+      "keywords": [
+        "fixed ladder",
+        "OSHA 1910.23",
+        "ladder cage",
+        "ladder safety system",
+        "rung spacing",
+        "直爬梯",
+        "护笼"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9205-osha-fixed-ladder",
+      "guidance": "Use this to check a fixed ladder against the US OSHA general-industry rule: rung spacing, clear width, clearances and side rail extension, and whether a climb over 24 ft needs a personal fall arrest or ladder safety system instead of a cage.",
+      "updated": "2026-12-20T11:14:05+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 403,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/403"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9205-V1"
     },
     {
       "id": "mechanical/G-9306",

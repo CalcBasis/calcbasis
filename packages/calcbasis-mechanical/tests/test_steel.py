@@ -4306,3 +4306,17 @@ def test_batch102_gb_crane_loads():
     assert hard["girder_wheel_load"] == pytest.approx(220.0)
     lateral = _run("G-8202", rated_capacity="20", trolley_weight="7.5", hook="soft")
     assert lateral["transverse_total"] == pytest.approx(0.10 * 27.5 * 9.81)
+
+
+def test_batch103_osha_access():
+    base = dict(post_spacing="1.8 m", post_section_modulus="12000 mm**3", rail_section_modulus="8000 mm**3",
+                design_strength="235 MPa", midrail_height="21 in")  # fmt: skip
+    short = _run("G-9203", top_rail_height="40 in", **base)
+    tall = _run("G-9203", top_rail_height="44 in", **base)
+    assert tall["post_moment"] / short["post_moment"] == pytest.approx(44 / 40)
+    assert short["post_moment"] == pytest.approx(200 * 4.4482216152605 * 40 * 25.4e-6)
+    steep = _run("G-9204", stair_type="standard", riser_height="9 in", tread_depth="10 in", width="30 in")
+    assert steep["angle"] == pytest.approx(math.degrees(math.atan(0.9)))
+    old = _run("G-9205", ladder_height="100 m", rung_spacing="12 in", clear_width="18 in",
+               installed="before_2018_11_19")  # fmt: skip
+    assert old["rest_platforms"] == 2

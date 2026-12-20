@@ -1,0 +1,523 @@
+calculation: mechanical/G-9203
+cases:
+- id: G-9203-V1
+  title: 42 in rail with midrail, posts at 1.8 m
+  kind: hand_calculation
+  source: '29 CFR 1910.29(b)(3): P = 200 lb = 889.6 N at the top. M_p = P·h = 889.6 × 1066.8; M_r = P·s/4.'
+  inputs:
+    top_rail_height: 42 in
+    post_spacing: 1800 mm
+    post_section_modulus: 12000 mm**3
+    rail_section_modulus: 8000 mm**3
+    design_strength: 235 MPa
+    midrail_height: 21 in
+  expect:
+    no_warnings: true
+    results:
+      post_ratio:
+        value: 0.336551
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_stress:
+        value: 50.0425
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_ratio:
+        value: 0.212947
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_load:
+        value: 889.644
+        unit: N
+        rel_tol: 1.0e-05
+      midrail_load:
+        value: 667.233
+        unit: N
+        rel_tol: 1.0e-05
+      ideal_midrail_height:
+        value: 533.4
+        unit: mm
+        rel_tol: 1.0e-05
+      post_moment:
+        value: 0.9490725638319801
+        unit: kN*m
+        rel_tol: 1.0e-09
+      post_stress:
+        value: 79.08938031933168
+        unit: MPa
+        rel_tol: 1.0e-09
+      rail_moment:
+        value: 0.40033994537344497
+        unit: kN*m
+        rel_tol: 1.0e-09
+      midrail_moment:
+        value: 0.30025495903008376
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-9203-V2
+  title: Post deflection from its inertia
+  kind: hand_calculation
+  source: δ = P·h³/(3EI), E = 200000 MPa, I = 3.0e5 mm⁴.
+  inputs:
+    top_rail_height: 42 in
+    post_spacing: 1800 mm
+    post_section_modulus: 12000 mm**3
+    rail_section_modulus: 8000 mm**3
+    design_strength: 235 MPa
+    midrail_height: 21 in
+    post_inertia: 300000 mm**4
+  expect:
+    no_warnings: true
+    results:
+      post_moment:
+        value: 0.949073
+        unit: kN*m
+        rel_tol: 1.0e-05
+      post_stress:
+        value: 79.0894
+        unit: MPa
+        rel_tol: 1.0e-05
+      post_ratio:
+        value: 0.336551
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_moment:
+        value: 0.40034
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rail_stress:
+        value: 50.0425
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_ratio:
+        value: 0.212947
+        unit: '1'
+        rel_tol: 1.0e-05
+      midrail_moment:
+        value: 0.300255
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_load:
+        value: 889.644
+        unit: N
+        rel_tol: 1.0e-05
+      midrail_load:
+        value: 667.233
+        unit: N
+        rel_tol: 1.0e-05
+      ideal_midrail_height:
+        value: 533.4
+        unit: mm
+        rel_tol: 1.0e-05
+      max_post_deflection:
+        value: 6.000575821762034
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-9203-V3
+  title: Rail too low and post overstressed
+  kind: hand_calculation
+  source: h = 38 in < 39 in; σ_p = P·965.2/3000 = 286 MPa > 235 MPa.
+  inputs:
+    top_rail_height: 38 in
+    post_spacing: 1800 mm
+    post_section_modulus: 3000 mm**3
+    rail_section_modulus: 8000 mm**3
+    design_strength: 235 MPa
+    midrail_height: 21 in
+  expect:
+    warnings:
+    - post_overstressed
+    - top_rail_too_low
+    results:
+      post_moment:
+        value: 0.858685
+        unit: kN*m
+        rel_tol: 1.0e-05
+      post_stress:
+        value: 286.228
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_moment:
+        value: 0.40034
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rail_stress:
+        value: 50.0425
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_ratio:
+        value: 0.212947
+        unit: '1'
+        rel_tol: 1.0e-05
+      midrail_moment:
+        value: 0.300255
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_load:
+        value: 889.644
+        unit: N
+        rel_tol: 1.0e-05
+      midrail_load:
+        value: 667.233
+        unit: N
+        rel_tol: 1.0e-05
+      ideal_midrail_height:
+        value: 482.6
+        unit: mm
+        rel_tol: 1.0e-05
+      post_ratio:
+        value: 1.2179924831345912
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9203-V4
+  title: Balusters at 150 mm instead of a midrail
+  kind: hand_calculation
+  source: Openings 150 mm ≤ 19 in (482.6 mm).
+  inputs:
+    top_rail_height: 42 in
+    post_spacing: 1800 mm
+    post_section_modulus: 12000 mm**3
+    rail_section_modulus: 8000 mm**3
+    design_strength: 235 MPa
+    largest_opening: 150 mm
+  expect:
+    no_warnings: true
+    results:
+      post_moment:
+        value: 0.949073
+        unit: kN*m
+        rel_tol: 1.0e-05
+      post_stress:
+        value: 79.0894
+        unit: MPa
+        rel_tol: 1.0e-05
+      post_ratio:
+        value: 0.336551
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_moment:
+        value: 0.40034
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rail_stress:
+        value: 50.0425
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_ratio:
+        value: 0.212947
+        unit: '1'
+        rel_tol: 1.0e-05
+      midrail_moment:
+        value: 0.300255
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_load:
+        value: 889.644
+        unit: N
+        rel_tol: 1.0e-05
+      midrail_load:
+        value: 667.233
+        unit: N
+        rel_tol: 1.0e-05
+      ideal_midrail_height:
+        value: 533.4
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-9203-V5
+  title: Open edge without midrail or screen
+  kind: hand_calculation
+  source: '(b)(2): an intermediate member is needed.'
+  inputs:
+    top_rail_height: 42 in
+    post_spacing: 1800 mm
+    post_section_modulus: 12000 mm**3
+    rail_section_modulus: 8000 mm**3
+    design_strength: 235 MPa
+  expect:
+    warnings:
+    - no_intermediate_member
+    results:
+      post_moment:
+        value: 0.949073
+        unit: kN*m
+        rel_tol: 1.0e-05
+      post_stress:
+        value: 79.0894
+        unit: MPa
+        rel_tol: 1.0e-05
+      post_ratio:
+        value: 0.336551
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_moment:
+        value: 0.40034
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rail_stress:
+        value: 50.0425
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_ratio:
+        value: 0.212947
+        unit: '1'
+        rel_tol: 1.0e-05
+      midrail_moment:
+        value: 0.300255
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_load:
+        value: 889.644
+        unit: N
+        rel_tol: 1.0e-05
+      midrail_load:
+        value: 667.233
+        unit: N
+        rel_tol: 1.0e-05
+      ideal_midrail_height:
+        value: 533.4
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-9203-V6
+  title: Parapet 600 mm high, no midrail
+  kind: hand_calculation
+  source: A wall of at least 21 in removes the midrail need.
+  inputs:
+    top_rail_height: 42 in
+    post_spacing: 1800 mm
+    post_section_modulus: 12000 mm**3
+    rail_section_modulus: 8000 mm**3
+    design_strength: 235 MPa
+    wall_height: 600 mm
+  expect:
+    no_warnings: true
+    results:
+      post_moment:
+        value: 0.949073
+        unit: kN*m
+        rel_tol: 1.0e-05
+      post_stress:
+        value: 79.0894
+        unit: MPa
+        rel_tol: 1.0e-05
+      post_ratio:
+        value: 0.336551
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_moment:
+        value: 0.40034
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rail_stress:
+        value: 50.0425
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_ratio:
+        value: 0.212947
+        unit: '1'
+        rel_tol: 1.0e-05
+      midrail_moment:
+        value: 0.300255
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_load:
+        value: 889.644
+        unit: N
+        rel_tol: 1.0e-05
+      midrail_load:
+        value: 667.233
+        unit: N
+        rel_tol: 1.0e-05
+      ideal_midrail_height:
+        value: 533.4
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-9203-V7
+  title: Wire rope rail 5 mm thick, screen with 500 mm openings
+  kind: hand_calculation
+  source: 0.25 in = 6.35 mm minimum; 500 mm > 19 in.
+  inputs:
+    top_rail_height: 42 in
+    post_spacing: 1800 mm
+    post_section_modulus: 12000 mm**3
+    rail_section_modulus: 8000 mm**3
+    design_strength: 235 MPa
+    rail_size: 5 mm
+    largest_opening: 500 mm
+  expect:
+    warnings:
+    - opening_too_large
+    - rail_too_thin
+    results:
+      post_moment:
+        value: 0.949073
+        unit: kN*m
+        rel_tol: 1.0e-05
+      post_stress:
+        value: 79.0894
+        unit: MPa
+        rel_tol: 1.0e-05
+      post_ratio:
+        value: 0.336551
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_moment:
+        value: 0.40034
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rail_stress:
+        value: 50.0425
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_ratio:
+        value: 0.212947
+        unit: '1'
+        rel_tol: 1.0e-05
+      midrail_moment:
+        value: 0.300255
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_load:
+        value: 889.644
+        unit: N
+        rel_tol: 1.0e-05
+      midrail_load:
+        value: 667.233
+        unit: N
+        rel_tol: 1.0e-05
+      ideal_midrail_height:
+        value: 533.4
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-9203-B1
+  title: 'Boundary: rail exactly 45 in'
+  kind: boundary
+  source: 42 + 3 in is still allowed.
+  inputs:
+    top_rail_height: 45 in
+    post_spacing: 1800 mm
+    post_section_modulus: 12000 mm**3
+    rail_section_modulus: 8000 mm**3
+    design_strength: 235 MPa
+    midrail_height: 21 in
+  expect:
+    no_warnings: true
+    results:
+      post_stress:
+        value: 84.7386
+        unit: MPa
+        rel_tol: 1.0e-05
+      post_ratio:
+        value: 0.36059
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_moment:
+        value: 0.40034
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rail_stress:
+        value: 50.0425
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_ratio:
+        value: 0.212947
+        unit: '1'
+        rel_tol: 1.0e-05
+      midrail_moment:
+        value: 0.300255
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_load:
+        value: 889.644
+        unit: N
+        rel_tol: 1.0e-05
+      midrail_load:
+        value: 667.233
+        unit: N
+        rel_tol: 1.0e-05
+      ideal_midrail_height:
+        value: 571.5
+        unit: mm
+        rel_tol: 1.0e-05
+      post_moment:
+        value: 1.01686346124855
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-9203-B2
+  title: 'Boundary: rail at 46 in'
+  kind: boundary
+  source: '(b)(1)(ii): above 45 in only if other criteria are met.'
+  inputs:
+    top_rail_height: 46 in
+    post_spacing: 1800 mm
+    post_section_modulus: 12000 mm**3
+    rail_section_modulus: 8000 mm**3
+    design_strength: 235 MPa
+    midrail_height: 21 in
+  expect:
+    warnings:
+    - top_rail_above_45_in
+    results:
+      post_moment:
+        value: 1.03946
+        unit: kN*m
+        rel_tol: 1.0e-05
+      post_stress:
+        value: 86.6217
+        unit: MPa
+        rel_tol: 1.0e-05
+      post_ratio:
+        value: 0.368603
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_moment:
+        value: 0.40034
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rail_stress:
+        value: 50.0425
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_ratio:
+        value: 0.212947
+        unit: '1'
+        rel_tol: 1.0e-05
+      midrail_moment:
+        value: 0.300255
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_load:
+        value: 889.644
+        unit: N
+        rel_tol: 1.0e-05
+      midrail_load:
+        value: 667.233
+        unit: N
+        rel_tol: 1.0e-05
+      ideal_midrail_height:
+        value: 584.2
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-9203-R1
+  title: 'Reject: midrail above the top rail'
+  kind: reject
+  source: h_m ≥ h.
+  inputs:
+    top_rail_height: 42 in
+    post_spacing: 1800 mm
+    post_section_modulus: 12000 mm**3
+    rail_section_modulus: 8000 mm**3
+    design_strength: 235 MPa
+    midrail_height: 1200 mm
+  expect_error: invalid_value
+- id: G-9203-R2
+  title: 'Reject: zero post spacing'
+  kind: reject
+  source: s must be positive.
+  inputs:
+    top_rail_height: 42 in
+    post_spacing: 0 mm
+    post_section_modulus: 12000 mm**3
+    rail_section_modulus: 8000 mm**3
+    design_strength: 235 MPa
+    midrail_height: 21 in
+  expect_error: out_of_scope
