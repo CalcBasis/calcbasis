@@ -1,0 +1,516 @@
+calculation: mechanical/G-1409
+cases:
+- id: G-1409-V1
+  title: CHS 219.1×6, S355
+  kind: hand_calculation
+  source: 'D/t = 36.52; ε² = 235/355 = 0.662: EN class 2 (33.1 < 36.5 ≤ 46.3), GB S2; AISC 0.07E/F_y = 39.4 so compact.'
+  inputs:
+    diameter: 219.1 mm
+    thickness: 6 mm
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      aisc_compression_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flexure_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_compression_ratio:
+        value: 0.551635
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_compression_limit:
+        value: 61.9557
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_noncompact_limit:
+        value: 174.602
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flexure_maximum:
+        value: 253.455
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class1_limit:
+        value: 33.0986
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class3_limit:
+        value: 59.5775
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s1_limit:
+        value: 33.0986
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s2_limit:
+        value: 46.338
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s3_limit:
+        value: 59.5775
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s4_limit:
+        value: 66.1972
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_compression_limit:
+        value: 66.1972
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_to_thickness:
+        value: 36.516666666666666
+        unit: '1'
+        rel_tol: 1.0e-09
+      en_class2_limit:
+        value: 46.33802816901409
+        unit: '1'
+        rel_tol: 1.0e-09
+      aisc_compact_limit:
+        value: 39.426358309859154
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1409-V2
+  title: Thin tube D/t = 125, 345 MPa
+  kind: hand_calculation
+  source: 90ε² = 61.3 and 100ε_k² = 68.1 exceeded; AISC 0.11E/F_y = 63.8 so slender in compression, noncompact in
+    flexure.
+  inputs:
+    diameter: 500 mm
+    thickness: 4 mm
+    yield_strength: 345 MPa
+  expect:
+    warnings:
+    - en_shell_rules
+    - gb_limit_exceeded
+    results:
+      diameter_to_thickness:
+        value: 125.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_compression_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flexure_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_grade:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_compression_ratio:
+        value: 1.83511
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_compact_limit:
+        value: 40.5692
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_noncompact_limit:
+        value: 179.663
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flexure_maximum:
+        value: 260.802
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class1_limit:
+        value: 34.058
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class2_limit:
+        value: 47.6812
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class3_limit:
+        value: 61.3043
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s1_limit:
+        value: 34.058
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s2_limit:
+        value: 47.6812
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s3_limit:
+        value: 61.3043
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s4_limit:
+        value: 68.1159
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_compression_limit:
+        value: 63.75152347826087
+        unit: '1'
+        rel_tol: 1.0e-09
+      gb_compression_limit:
+        value: 68.1159420289855
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1409-V3
+  title: Q235 tube D/t = 60
+  kind: hand_calculation
+  source: 'ε = 1: EN class 2 (50 < 60 ≤ 70), GB S2.'
+  inputs:
+    diameter: 300 mm
+    thickness: 5 mm
+    yield_strength: 235 MPa
+  expect:
+    no_warnings: true
+    results:
+      diameter_to_thickness:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_compression_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flexure_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_compression_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_compression_limit:
+        value: 93.5927
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_compact_limit:
+        value: 59.559
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_noncompact_limit:
+        value: 263.761
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flexure_maximum:
+        value: 382.879
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class1_limit:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class2_limit:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class3_limit:
+        value: 90.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s1_limit:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s2_limit:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s3_limit:
+        value: 90.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s4_limit:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_compression_limit:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      gb_grade:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1409-V4
+  title: Q235 tube D/t = 95, GB S4
+  kind: hand_calculation
+  source: '90 < 95 ≤ 100: GB S4, EN class 4.'
+  inputs:
+    diameter: 285 mm
+    thickness: 3 mm
+    yield_strength: 235 MPa
+  expect:
+    warnings:
+    - en_shell_rules
+    results:
+      diameter_to_thickness:
+        value: 95.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_compression_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flexure_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_compression_ratio:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_compression_limit:
+        value: 93.5927
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_compact_limit:
+        value: 59.559
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_noncompact_limit:
+        value: 263.761
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flexure_maximum:
+        value: 382.879
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class1_limit:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class2_limit:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class3_limit:
+        value: 90.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s1_limit:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s2_limit:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s3_limit:
+        value: 90.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s4_limit:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_compression_limit:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      gb_grade:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1409-V5
+  title: Very thin tube beyond AISC F8
+  kind: hand_calculation
+  source: D/t = 300 > 0.45E/F_y = 260.8 at 345 MPa.
+  inputs:
+    diameter: 600 mm
+    thickness: 2 mm
+    yield_strength: 345 MPa
+  expect:
+    warnings:
+    - aisc_f8_not_applicable
+    - en_shell_rules
+    - gb_limit_exceeded
+    results:
+      diameter_to_thickness:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_compression_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_grade:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_compression_ratio:
+        value: 4.40426
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_compression_limit:
+        value: 63.7515
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_compact_limit:
+        value: 40.5692
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_noncompact_limit:
+        value: 179.663
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flexure_maximum:
+        value: 260.802
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class1_limit:
+        value: 34.058
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class2_limit:
+        value: 47.6812
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class3_limit:
+        value: 61.3043
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s1_limit:
+        value: 34.058
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s2_limit:
+        value: 47.6812
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s3_limit:
+        value: 61.3043
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s4_limit:
+        value: 68.1159
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_compression_limit:
+        value: 68.1159
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flexure_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1409-B1
+  title: 'Boundary: D/t = 50 at 235 MPa is class 1 and S1'
+  kind: boundary
+  source: 50·ε² with ε = 1.
+  inputs:
+    diameter: 250 mm
+    thickness: 5 mm
+    yield_strength: 235 MPa
+  expect:
+    no_warnings: true
+    results:
+      diameter_to_thickness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_compression_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flexure_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_compression_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_compression_limit:
+        value: 93.5927
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_compact_limit:
+        value: 59.559
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_noncompact_limit:
+        value: 263.761
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flexure_maximum:
+        value: 382.879
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class1_limit:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class2_limit:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class3_limit:
+        value: 90.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s1_limit:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s2_limit:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s3_limit:
+        value: 90.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_s4_limit:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_compression_limit:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      gb_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1409-R1
+  title: 'Reject: zero thickness'
+  kind: reject
+  source: t > 0.
+  inputs:
+    diameter: 250 mm
+    thickness: 0 mm
+    yield_strength: 235 MPa
+  expect_error: out_of_scope
