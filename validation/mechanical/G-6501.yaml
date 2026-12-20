@@ -1,0 +1,391 @@
+calculation: mechanical/G-6501
+cases:
+- id: G-6501-V1
+  title: Braced frame, semi-rigid beam-to-column joint
+  kind: hand_calculation
+  source: E·I_b/L_b = 8095.5 kN·m; limits 8× and 0.5×.
+  inputs:
+    joint_type: beam_to_column
+    beam_inertia: 231.3e6 mm**4
+    beam_span: 6 m
+    frame: braced
+    initial_stiffness: 30000 kN*m
+  expect:
+    no_warnings: true
+    results:
+      stiffness_factor:
+        value: 3.70576
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_limit:
+        value: 64764.0
+        unit: kN*m
+        rel_tol: 1.0e-09
+      pinned_limit:
+        value: 4047.75
+        unit: kN*m
+        rel_tol: 1.0e-09
+      stiffness_class:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6501-V2
+  title: Braced frame, rigid joint
+  kind: hand_calculation
+  source: S_j,ini = 70000 ≥ 64764.
+  inputs:
+    joint_type: beam_to_column
+    beam_inertia: 231.3e6 mm**4
+    beam_span: 6 m
+    frame: braced
+    initial_stiffness: 70000 kN*m
+  expect:
+    no_warnings: true
+    results:
+      rigid_limit:
+        value: 64764.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      pinned_limit:
+        value: 4047.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 8.64678
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_class:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6501-V3
+  title: Nominally pinned joint
+  kind: hand_calculation
+  source: S_j,ini = 3000 ≤ 4047.75.
+  inputs:
+    joint_type: beam_to_column
+    beam_inertia: 231.3e6 mm**4
+    beam_span: 6 m
+    frame: braced
+    initial_stiffness: 3000 kN*m
+  expect:
+    warnings:
+    - check_rotation
+    results:
+      rigid_limit:
+        value: 64764.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      pinned_limit:
+        value: 4047.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 0.370576
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_class:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6501-V4
+  title: Unbraced frame, K_b/K_c = 0.2, rigid
+  kind: hand_calculation
+  source: 'k_b = 25: limit 202387.5 kN·m.'
+  inputs:
+    joint_type: beam_to_column
+    beam_inertia: 231.3e6 mm**4
+    beam_span: 6 m
+    frame: unbraced
+    beam_column_ratio: 0.2
+    initial_stiffness: 250000 kN*m
+  expect:
+    no_warnings: true
+    results:
+      pinned_limit:
+        value: 4047.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 30.8814
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_limit:
+        value: 202387.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+      stiffness_class:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6501-V5
+  title: Unbraced frame, K_b/K_c < 0.1, stiff joint still semi-rigid
+  kind: hand_calculation
+  source: Figure 5.4 note.
+  inputs:
+    joint_type: beam_to_column
+    beam_inertia: 231.3e6 mm**4
+    beam_span: 6 m
+    frame: unbraced
+    beam_column_ratio: 0.05
+    initial_stiffness: 250000 kN*m
+  expect:
+    warnings:
+    - low_beam_column_ratio
+    results:
+      rigid_limit:
+        value: 202388.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      pinned_limit:
+        value: 4047.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 30.8814
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_class:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6501-V6
+  title: Column base, braced frame, λ̄0 = 1.2
+  kind: hand_calculation
+  source: '(5.2b): 7(2·1.2 − 1) = 9.8 × E·I_c/L_c.'
+  inputs:
+    joint_type: column_base
+    column_inertia: 54.1e6 mm**4
+    column_height: 4 m
+    frame: braced
+    column_slenderness: 1.2
+    initial_stiffness: 20000 kN*m
+  expect:
+    no_warnings: true
+    results:
+      pinned_limit:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      stiffness_factor:
+        value: 7.04163
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_limit:
+        value: 27834.45
+        unit: kN*m
+        rel_tol: 1.0e-09
+      stiffness_class:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6501-V7
+  title: 'Column base, braced frame, λ̄0 = 0.4: rigid'
+  kind: hand_calculation
+  source: '(5.2a): λ̄0 ≤ 0.5.'
+  inputs:
+    joint_type: column_base
+    column_inertia: 54.1e6 mm**4
+    column_height: 4 m
+    frame: braced
+    column_slenderness: 0.4
+    initial_stiffness: 100 kN*m
+  expect:
+    no_warnings: true
+    results:
+      pinned_limit:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      stiffness_factor:
+        value: 0.0352082
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_limit:
+        value: 0.0
+        unit: kN*m
+        rel_tol: 1.0e-09
+      stiffness_class:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6501-V8
+  title: Column base, braced frame, λ̄0 = 4.5
+  kind: hand_calculation
+  source: '(5.2c): 48 E·I_c/L_c.'
+  inputs:
+    joint_type: column_base
+    column_inertia: 54.1e6 mm**4
+    column_height: 4 m
+    frame: braced
+    column_slenderness: 4.5
+    initial_stiffness: 150000 kN*m
+  expect:
+    no_warnings: true
+    results:
+      pinned_limit:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      stiffness_factor:
+        value: 52.8123
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_limit:
+        value: 136332.0
+        unit: kN*m
+        rel_tol: 1.0e-09
+      stiffness_class:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6501-V9
+  title: Column base, unbraced frame
+  kind: hand_calculation
+  source: '(5.2d): 30 E·I_c/L_c.'
+  inputs:
+    joint_type: column_base
+    column_inertia: 54.1e6 mm**4
+    column_height: 4 m
+    frame: unbraced
+    initial_stiffness: 50000 kN*m
+  expect:
+    no_warnings: true
+    results:
+      pinned_limit:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      stiffness_factor:
+        value: 17.6041
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_limit:
+        value: 85207.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+      stiffness_class:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6501-B1
+  title: 'Boundary: S_j,ini equal to the rigid limit'
+  kind: boundary
+  source: ≥ counts as rigid.
+  inputs:
+    joint_type: beam_to_column
+    beam_inertia: 231.3e6 mm**4
+    beam_span: 6 m
+    frame: braced
+    initial_stiffness: 64764.0 kN*m
+  expect:
+    no_warnings: true
+    results:
+      rigid_limit:
+        value: 64764.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      pinned_limit:
+        value: 4047.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_class:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6501-B2
+  title: 'Boundary: S_j,ini equal to the pinned limit'
+  kind: boundary
+  source: ≤ counts as pinned.
+  inputs:
+    joint_type: beam_to_column
+    beam_inertia: 231.3e6 mm**4
+    beam_span: 6 m
+    frame: braced
+    initial_stiffness: 4047.75 kN*m
+  expect:
+    warnings:
+    - check_rotation
+    results:
+      rigid_limit:
+        value: 64764.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      pinned_limit:
+        value: 4047.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stiffness_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_class:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6501-B3
+  title: 'Boundary: λ̄0 = 3.93 switches to 48'
+  kind: boundary
+  source: (5.2c) from λ̄0 = 3.93.
+  inputs:
+    joint_type: column_base
+    column_inertia: 54.1e6 mm**4
+    column_height: 4 m
+    frame: braced
+    column_slenderness: 3.93
+    initial_stiffness: 100000 kN*m
+  expect:
+    no_warnings: true
+    results:
+      stiffness_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      pinned_limit:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      stiffness_factor:
+        value: 35.2082
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_limit:
+        value: 136332.0
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-6501-R1
+  title: 'Reject: beam inertia missing'
+  kind: reject
+  source: Needed for E·I_b/L_b.
+  inputs:
+    joint_type: beam_to_column
+    frame: braced
+    beam_span: 6 m
+    initial_stiffness: 30000 kN*m
+  expect_error: missing_input
+- id: G-6501-R2
+  title: 'Reject: unbraced frame without K_b/K_c'
+  kind: reject
+  source: k_b = 25 needs K_b/K_c ≥ 0.1.
+  inputs:
+    joint_type: beam_to_column
+    beam_inertia: 231.3e6 mm**4
+    beam_span: 6 m
+    frame: unbraced
+    initial_stiffness: 30000 kN*m
+  expect_error: missing_input
+- id: G-6501-R3
+  title: 'Reject: braced column base without λ̄0'
+  kind: reject
+  source: (5.2a) to (5.2c) need λ̄0.
+  inputs:
+    joint_type: column_base
+    column_inertia: 54.1e6 mm**4
+    column_height: 4 m
+    frame: braced
+    initial_stiffness: 30000 kN*m
+  expect_error: missing_input

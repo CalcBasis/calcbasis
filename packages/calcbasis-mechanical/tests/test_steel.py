@@ -3973,3 +3973,44 @@ def test_batch88_crane_ltb_flange_resistance_bolted_fatigue():
     a = _run("G-8305", max_force="100 kN", **base)
     b = _run("G-8305", max_force="200 kN", **base)
     assert abs(a["endurance"] / b["endurance"] - 8.0) < 1e-9
+
+
+def test_batch89_joint_stiffness_class_column_base_stiffness_composite_shear():
+    joint = dict(joint_type="beam_to_column", beam_inertia="231.3e6 mm**4", beam_span="6 m")
+    braced = _run("G-6501", frame="braced", initial_stiffness="30000 kN*m", **joint)
+    assert braced["rigid_limit"] == pytest.approx(8 * 210000 * 231.3e6 / 6000 / 1e6)
+    assert braced["stiffness_class"] == 2
+    unbraced = _run("G-6501", frame="unbraced", beam_column_ratio=0.2, initial_stiffness="30000 kN*m", **joint)
+    assert unbraced["rigid_limit"] == pytest.approx(25 / 8 * braced["rigid_limit"])
+    base = dict(
+        concrete_modulus="33000 MPa",
+        compression_width="60 mm",
+        compression_length="300 mm",
+        tension_length="150 mm",
+        plate_thickness="30 mm",
+        bolt_distance="40 mm",
+        anchor_area="490 mm**2",
+        anchor_diameter="24 mm",
+        grout_thickness="30 mm",
+        washer_thickness="4 mm",
+        nut_height="19 mm",
+        tension_lever_arm="200 mm",
+        compression_lever_arm="140 mm",
+    )
+    bending = _run("G-6308", axial_force="0 kN", moment="50 kN*m", **base)
+    compressed = _run("G-6308", axial_force="-500 kN", moment="100 kN*m", **base)
+    tensioned = _run("G-6308", axial_force="200 kN", moment="100 kN*m", **base)
+    # compression stiffens the base and tension softens it, relative to pure bending
+    assert compressed["initial_stiffness"] > bending["initial_stiffness"] > tensioned["initial_stiffness"]
+    reduced = _run("G-6308", axial_force="0 kN", moment="150 kN*m", moment_resistance="180 kN*m", **base)
+    assert reduced["rotational_stiffness"] == pytest.approx(reduced["initial_stiffness"] / 1.25**2.7)
+    shear = _run(
+        "G-7519",
+        member_type="filled_or_encased",
+        design_basis="LRFD",
+        steel_shear="500 kN",
+        steel_web_case="other",
+        reinforced_concrete_shear="400 kN",
+        reinforcement_shear="150 kN",
+    )
+    assert shear["available_shear"] == pytest.approx(max(450, 300, 0.75 * 650))
