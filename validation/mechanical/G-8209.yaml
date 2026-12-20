@@ -1,0 +1,526 @@
+calculation: mechanical/G-8209
+cases:
+- id: G-8209-P1
+  title: Table 5.3 cross-check, parallel flange, μ = 0.15
+  kind: published
+  source: n = 0.15·190/2 = 14.25; EN 1993-6 Table 5.3 gives c_x0 0.2, c_x1 2.1, c_x2 1.7, c_y0 −1.8.
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 14.25 mm
+  expect:
+    no_warnings: true
+    results:
+      mu:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy1:
+        value: 0.75905
+        unit: '1'
+        rel_tol: 1.0e-05
+      sigma_x0:
+        value: 29.9438
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x1:
+        value: 320.725
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x2:
+        value: 256.549
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y0:
+        value: -274.471
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y1:
+        value: 116.181
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y_end:
+        value: 781.653
+        unit: MPa
+        rel_tol: 1.0e-05
+      cx0:
+        value: 0.2
+        unit: '1'
+        rel_tol: 0.03
+      cx1:
+        value: 2.1
+        unit: '1'
+        rel_tol: 0.03
+      cx2:
+        value: 1.7
+        unit: '1'
+        rel_tol: 0.03
+      cy0:
+        value: -1.8
+        unit: '1'
+        rel_tol: 0.03
+- id: G-8209-P2
+  title: Table 5.3 cross-check, parallel flange, μ = 0.10
+  kind: published
+  source: n = 9.5; Table 5.3 gives c_x0 0.2, c_x1 2.3, c_x2 2.2, c_y0 −1.9.
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 9.5 mm
+  expect:
+    no_warnings: true
+    results:
+      mu:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy1:
+        value: 0.548035
+        unit: '1'
+        rel_tol: 1.0e-05
+      sigma_x0:
+        value: 29.3998
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x1:
+        value: 352.547
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x2:
+        value: 331.996
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y0:
+        value: -290.464
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y1:
+        value: 83.8829
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y_end:
+        value: 807.352
+        unit: MPa
+        rel_tol: 1.0e-05
+      cx0:
+        value: 0.2
+        unit: '1'
+        rel_tol: 0.05
+      cx1:
+        value: 2.3
+        unit: '1'
+        rel_tol: 0.03
+      cx2:
+        value: 2.2
+        unit: '1'
+        rel_tol: 0.03
+      cy0:
+        value: -1.9
+        unit: '1'
+        rel_tol: 0.03
+- id: G-8209-P3
+  title: Table 5.3 cross-check, taper flange, μ = 0.15
+  kind: published
+  source: Table 5.3 gives c_x1 2.0 and c_x2 2.0 for taper flanges.
+  inputs:
+    wheel_load: 30 kN
+    flange_type: taper
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 14.25 mm
+  expect:
+    no_warnings: true
+    results:
+      mu:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx0:
+        value: 0.162798
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy0:
+        value: -0.853689
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy1:
+        value: 0.585251
+        unit: '1'
+        rel_tol: 1.0e-05
+      sigma_x0:
+        value: 24.918
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x1:
+        value: 301.754
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x2:
+        value: 303.7
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y0:
+        value: -130.667
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y1:
+        value: 89.5793
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y_end:
+        value: 781.653
+        unit: MPa
+        rel_tol: 1.0e-05
+      cx1:
+        value: 2.0
+        unit: '1'
+        rel_tol: 0.03
+      cx2:
+        value: 2.0
+        unit: '1'
+        rel_tol: 0.03
+- id: G-8209-V1
+  title: Wheel at mid outstand
+  kind: hand_calculation
+  source: μ = 2·47.5/190 = 0.5; σ = c·30000/14².
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 47.5 mm
+  expect:
+    no_warnings: true
+    results:
+      cx0:
+        value: 0.428283
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx1:
+        value: 1.48515
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx2:
+        value: 0.0848804
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy0:
+        value: -0.922531
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy1:
+        value: 1.29335
+        unit: '1'
+        rel_tol: 1.0e-05
+      sigma_y_end:
+        value: 556.76
+        unit: MPa
+        rel_tol: 1.0e-05
+      mu:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-12
+      sigma_x0:
+        value: 65.55357536234965
+        unit: MPa
+        rel_tol: 1.0e-09
+      sigma_x1:
+        value: 227.31818071994567
+        unit: MPa
+        rel_tol: 1.0e-09
+      sigma_x2:
+        value: 12.99189320670674
+        unit: MPa
+        rel_tol: 1.0e-09
+      sigma_y0:
+        value: -141.2037484392467
+        unit: MPa
+        rel_tol: 1.0e-09
+      sigma_y1:
+        value: 197.96127173595892
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8209-V2
+  title: Unstiffened end with mean thickness
+  kind: hand_calculation
+  source: (5.6 − 3.225·0.5 − 2.8·0.125)·30000/12².
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 47.5 mm
+    mean_flange_thickness: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      mu:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx0:
+        value: 0.428283
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx1:
+        value: 1.48515
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx2:
+        value: 0.0848804
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy0:
+        value: -0.922531
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy1:
+        value: 1.29335
+        unit: '1'
+        rel_tol: 1.0e-05
+      sigma_x0:
+        value: 65.5536
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x1:
+        value: 227.318
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x2:
+        value: 12.9919
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y0:
+        value: -141.204
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y1:
+        value: 197.961
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y_end:
+        value: 757.8124999999999
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8209-V3
+  title: Wheels too close
+  kind: hand_calculation
+  source: x_w = 250 < 1.5·200 = 300.
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 47.5 mm
+    wheel_spacing: 250 mm
+  expect:
+    warnings:
+    - close_wheels
+    results:
+      cx0:
+        value: 0.428283
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx1:
+        value: 1.48515
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx2:
+        value: 0.0848804
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy0:
+        value: -0.922531
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy1:
+        value: 1.29335
+        unit: '1'
+        rel_tol: 1.0e-05
+      sigma_x0:
+        value: 65.5536
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x1:
+        value: 227.318
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x2:
+        value: 12.9919
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y0:
+        value: -141.204
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y1:
+        value: 197.961
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y_end:
+        value: 556.76
+        unit: MPa
+        rel_tol: 1.0e-05
+      mu:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8209-B1
+  title: 'Boundary: wheel at the root, μ = 1'
+  kind: boundary
+  source: n = (200 − 10)/2 = 95.
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 95 mm
+  expect:
+    no_warnings: true
+    results:
+      cx0:
+        value: 2.48759
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx1:
+        value: 0.74
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx2:
+        value: -0.842787
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy0:
+        value: 5.07603
+        unit: '1'
+        rel_tol: 1.0e-05
+      sigma_x0:
+        value: 380.753
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x1:
+        value: 113.265
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x2:
+        value: -128.998
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y0:
+        value: 776.943
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y1:
+        value: 17.7596
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y_end:
+        value: -65.051
+        unit: MPa
+        rel_tol: 1.0e-05
+      mu:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      cy1:
+        value: 0.1160294481153481
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8209-B2
+  title: 'Boundary: wheel spacing exactly 1.5b'
+  kind: boundary
+  source: 'x_w = 300 = 1.5b: no warning.'
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 47.5 mm
+    wheel_spacing: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      cx0:
+        value: 0.428283
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx1:
+        value: 1.48515
+        unit: '1'
+        rel_tol: 1.0e-05
+      cx2:
+        value: 0.0848804
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy0:
+        value: -0.922531
+        unit: '1'
+        rel_tol: 1.0e-05
+      cy1:
+        value: 1.29335
+        unit: '1'
+        rel_tol: 1.0e-05
+      sigma_x0:
+        value: 65.5536
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x1:
+        value: 227.318
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_x2:
+        value: 12.9919
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y0:
+        value: -141.204
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y1:
+        value: 197.961
+        unit: MPa
+        rel_tol: 1.0e-05
+      sigma_y_end:
+        value: 556.76
+        unit: MPa
+        rel_tol: 1.0e-05
+      mu:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8209-R1
+  title: 'Reject: wheel beyond the outstand'
+  kind: reject
+  source: n = 100 > 95.
+  inputs:
+    wheel_load: 30 kN
+    flange_type: parallel
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 100 mm
+  expect_error: invalid_value
+- id: G-8209-R2
+  title: 'Reject: unknown flange type'
+  kind: reject
+  source: Only parallel or taper.
+  inputs:
+    wheel_load: 30 kN
+    flange_type: box
+    flange_width: 200 mm
+    web_thickness: 10 mm
+    flange_thickness: 14 mm
+    edge_distance: 47.5 mm
+  expect_error: invalid_value

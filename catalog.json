@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 836,
+    "available": 839,
     "hosted": 82,
     "planned": 0
   },
@@ -48381,7 +48381,7 @@
             "hard_min_exclusive": false,
             "unit": "kN*m"
           },
-          "symbol_latex": "T_{\\mathrm{Ed}}"
+          "symbol_latex": "T_{Ed}"
         },
         {
           "name": "torsion_resistance",
@@ -94645,6 +94645,749 @@
       "featured_case": "G-8205-V1"
     },
     {
+      "id": "mechanical/G-8208",
+      "name": "Local web stresses under crane wheel loads (EN 1993-6)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective loaded length, local vertical compressive stress and local shear stress in the web of a crane runway beam under a wheel load on the top flange, the stress lower in the web, and the web bending stress from the lateral eccentricity of the wheel load, per EN 1993-6 5.7.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wheel_load",
+          "description": "Design wheel load F_z,Ed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_{z,Ed}",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{\\mathrm{{z},\\mathrm{Ed}}}"
+        },
+        {
+          "name": "rail_fixing",
+          "description": "Rail fixing case of Table 5.1.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rail_rigidly_fixed",
+            "rail_not_rigidly_fixed",
+            "rail_on_elastomeric_pad"
+          ]
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness t_w.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Top flange thickness t_f.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "flange_width",
+          "description": "Overall top flange width b.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "rail_foot_width",
+          "description": "Width of the rail foot b_fr.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_{fr}",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{{fr}}}"
+        },
+        {
+          "name": "rail_height",
+          "description": "Rail height h_r (allowing for wear).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_r"
+        },
+        {
+          "name": "rail_inertia",
+          "description": "Second moment of area of the rail I_r (allowing for wear); for a rail not rigidly fixed.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_r",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_{r}"
+        },
+        {
+          "name": "flange_inertia",
+          "description": "Second moment of area I_f,eff of the flange of width b_eff; default b_eff·t_f³/12.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_{f,eff}",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_{\\mathrm{{f},\\mathrm{eff}}}"
+        },
+        {
+          "name": "rail_flange_inertia",
+          "description": "Second moment of area I_rf of the rail and flange of width b_eff together; for a rigidly fixed rail.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_{rf}",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_{\\mathrm{{rf}}}"
+        },
+        {
+          "name": "wheel_spacing",
+          "description": "Distance x_w between adjacent wheels.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "web_depth",
+          "description": "Overall depth of the web h_w, clear between flanges.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "depth_below_flange",
+          "description": "Depth z below the underside of the top flange for the stress lower in the web.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "stiffener_spacing",
+          "description": "Spacing a of the transverse web stiffeners.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "flange_torsion_constant",
+          "description": "Torsion constant I_t of the flange (including the rail if rigidly fixed).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_t",
+          "unit": "mm^4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^4"
+          },
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "rail_head_width",
+          "description": "Rail head width b_r.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_r"
+        },
+        {
+          "name": "eccentricity_factor",
+          "description": "Wheel eccentricity as a fraction of b_r.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.25,
+            "reason": "Recommended value e = 0.25b_r of EN 1991-3 2.5.2.1(2).",
+            "unit": "1"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_width",
+          "description": "Effective flange width b_eff.",
+          "unit": "mm",
+          "symbol": "b_eff",
+          "symbol_latex": "b_{\\mathrm{eff}}"
+        },
+        {
+          "name": "flange_inertia",
+          "description": "I_f,eff used.",
+          "unit": "mm^4",
+          "symbol": "I_f,eff",
+          "symbol_latex": "I_{f,eff}"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective loaded length ℓ_eff.",
+          "unit": "mm",
+          "symbol": "ℓ_eff",
+          "symbol_latex": "\\ell_{\\mathrm{eff}}"
+        },
+        {
+          "name": "local_stress",
+          "description": "Local vertical stress under the flange σ_oz,Ed.",
+          "unit": "MPa",
+          "symbol": "σ_oz,Ed",
+          "symbol_latex": "\\sigma_{oz,Ed}"
+        },
+        {
+          "name": "local_shear",
+          "description": "Local shear stress τ_oxz,Ed = 0.2σ_oz,Ed.",
+          "unit": "MPa",
+          "symbol": "τ_oxz,Ed",
+          "symbol_latex": "\\tau_{oxz,Ed}"
+        },
+        {
+          "name": "stress_at_depth",
+          "description": "Local vertical stress at depth z, remote from supports.",
+          "unit": "MPa",
+          "symbol": "σ_oz(z)",
+          "symbol_latex": "\\sigma_{oz}(z)"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Wheel eccentricity e_y.",
+          "unit": "mm",
+          "symbol": "e_y",
+          "symbol_latex": "e_{y}"
+        },
+        {
+          "name": "torsional_moment",
+          "description": "Torsional moment T_Ed = F·e_y.",
+          "unit": "kN*m",
+          "symbol": "T_Ed",
+          "symbol_latex": "T_{Ed}"
+        },
+        {
+          "name": "eta",
+          "description": "Parameter η of (5.3).",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        },
+        {
+          "name": "bending_stress",
+          "description": "Web bending stress σ_T,Ed.",
+          "unit": "MPa",
+          "symbol": "σ_T,Ed",
+          "symbol_latex": "\\sigma_{T,Ed}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "σ_oz,Ed = F_z,Ed/(ℓ_eff·t_w)   (5.1)",
+          "latex": "\\sigma_{oz,Ed} = \\dfrac{F_{z,Ed}}{\\ell_{eff}\\, t_w} \\quad (5.1)"
+        },
+        {
+          "text": "ℓ_eff = 3.25(I_rf/t_w)^(1/3) | 3.25((I_r + I_f,eff)/t_w)^(1/3) | 4.25(...)^(1/3)",
+          "latex": "\\ell_{eff} = 3.25 (I_{rf}/t_w)^{1/3} \\ | \\ 3.25 ((I_r + I_{f,eff})/t_w)^{1/3} \\ | \\ 4.25(\\ldots)^{1/3}"
+        },
+        {
+          "text": "b_eff = b_fr + h_r + t_f ≤ b; τ_oxz,Ed = 0.2σ_oz,Ed",
+          "latex": "b_{eff} = b_{fr} + h_r + t_f \\le b; \\quad \\tau_{oxz,Ed} = 0.2\\,\\sigma_{oz,Ed}"
+        },
+        {
+          "text": "σ_oz(z) = F/((ℓ_eff + 2z)·t_w)·[1 − (z/h_w)²]",
+          "latex": "\\sigma_{oz}(z) = \\dfrac{F}{(\\ell_{eff} + 2z)\\, t_w}\\left[1 - (z/h_w)^2\\right]"
+        },
+        {
+          "text": "σ_T,Ed = 6T_Ed/(a·t_w²)·η·tanh η; T_Ed = F_z,Ed·e_y, e_y = max(0.25b_r, 0.5t_w)",
+          "latex": "\\sigma_{T,Ed} = \\dfrac{6 T_{Ed}}{a t_w^2}\\, \\eta \\tanh\\eta; \\quad T_{Ed} = F_{z,Ed}\\, e_y, \\ e_y = \\max(0.25 b_r, 0.5 t_w)"
+        },
+        {
+          "text": "η = [0.75a·t_w³/I_t · sinh²(πh_w/a)/(sinh(2πh_w/a) − 2πh_w/a)]^0.5",
+          "latex": "\\eta = \\left[\\dfrac{0.75 a t_w^3}{I_t} \\cdot \\dfrac{\\sinh^2(\\pi h_w/a)}{\\sinh(2\\pi h_w/a) - 2\\pi h_w/a}\\right]^{0.5}"
+        }
+      ],
+      "assumptions": [
+        "The wheel load acts on the top flange of an I-section runway beam with a transversely stiffened web.",
+        "Rail wear (EN 1993-6 5.6.2) is allowed for in the rail data entered."
+      ],
+      "limitations": [
+        "Adjacent wheels are not superposed; a warning is given when their spread lengths overlap.",
+        "Near supports the dispersed support reaction (5.7.1(6)) must also be checked.",
+        "The GB 50017 6.1.4 local compression check is mechanical/G-5208."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-6:2007, Eurocode 3, Design of steel structures, Part 6: Crane supporting structures, 5.7",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.7.1 (5.1) and Table 5.1, 5.7.2, 5.7.3 (5.2) to (5.4)",
+          "note": "Local vertical stress σ_oz,Ed = F_z,Ed/(ℓ_eff·t_w). Table 5.1: ℓ_eff = 3.25(I_rf/t_w)^(1/3) for a rail rigidly fixed to the flange, 3.25((I_r + I_f,eff)/t_w)^(1/3) for a rail not rigidly fixed, and 4.25((I_r + I_f,eff)/t_w)^(1/3) for a rail on a resilient elastomeric pad at least 6 mm thick, with b_eff = b_fr + h_r + t_f ≤ b. Lower in the web the load spreads at 45° (ℓ_eff + 2z) and, remote from supports, the stress is multiplied by 1 − (z/h_w)². Local shear 20% of σ_oz,Ed, negligible below z = 0.2h_w. Web bending from wheel eccentricity σ_T,Ed = 6T_Ed/(a·t_w²)·η·tanh(η), η = [0.75a·t_w³/I_t · sinh²(πh_w/a)/(sinh(2πh_w/a) − 2πh_w/a)]^0.5, T_Ed = F_z,Ed·e_y, e_y ≥ 0.5t_w. Method cited; text not reproduced. Checked against a public copy of EN 1993-6:2007 (PDF pages 17 to 19) on 2026-12-20."
+        },
+        {
+          "title": "EN 1991-3:2006, Eurocode 1, Actions on structures, Part 3: Actions induced by cranes and machinery",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "2.5.2.1 (2) and Figure 2.2",
+          "note": "The eccentricity of a wheel load on the rail is a portion of the rail head width b_r; the recommended value is e = 0.25b_r (the National Annex may differ). Checked against a public copy of EN 1991-3:2006 (PDF page 20) on 2026-12-20."
+        },
+        {
+          "title": "CalcBasis note on the flange inertia",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Where I_f,eff is not entered it is taken as b_eff·t_f³/12, the second moment of area of a rectangular flange strip of width b_eff about its own centroid."
+        }
+      ],
+      "related": [
+        "mechanical/G-5208",
+        "mechanical/G-8205",
+        "mechanical/G-8209"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 8,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-8208.yaml"
+      },
+      "name_zh": "欧标吊车梁轮压下腹板局部压应力与轨道偏心腹板弯曲（EN 1993-6 第 5.7 条）",
+      "keywords": [
+        "EN 1993-6 5.7 local vertical stress web wheel load",
+        "crane runway effective loaded length leff 3.25 (Irf/tw)^1/3",
+        "crane rail eccentricity web bending sigma T eta tanh",
+        "wheel load eccentricity 0.25 br",
+        "欧标 吊车梁 轮压 腹板局部压应力",
+        "吊车轮压 有效分布长度 欧标",
+        "轨道偏心 腹板弯曲应力"
+      ],
+      "group": "steel-beams",
+      "slug": "g-8208-en-crane-web-stresses",
+      "guidance": "Use this for the local vertical compressive stress, local shear stress and eccentricity bending stress in the web of a crane runway beam under a wheel load on the top flange, by EN 1993-6 5.7.",
+      "updated": "2026-12-20T04:44:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 387,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/387"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8208-V1"
+    },
+    {
+      "id": "mechanical/G-8209",
+      "name": "Local bending of a bottom flange under trolley wheels (EN 1993-6)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Local longitudinal and transverse bending stresses in the bottom flange of an I-section runway or monorail beam under the wheels of an underslung trolley or hoist, at the root, under the wheel and at the flange edge, and the transverse stress at an unstiffened beam end, per EN 1993-6 5.8.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wheel_load",
+          "description": "Vertical wheel load F_z,Ed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_{z,Ed}",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_{\\mathrm{{z},\\mathrm{Ed}}}"
+        },
+        {
+          "name": "flange_type",
+          "description": "Parallel flanges, or taper flanges (slope 14% or 8°).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "parallel",
+            "taper"
+          ]
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width b.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness t_w.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "edge_distance",
+          "description": "Distance n from the wheel load centreline to the free edge of the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness t_1 at the wheel centreline.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "mean_flange_thickness",
+          "description": "Mean flange thickness t_f for the end check; default t_1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "wheel_spacing",
+          "description": "Distance x_w between adjacent wheels.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mu",
+          "description": "Ratio μ = 2n/(b − t_w).",
+          "unit": "1",
+          "symbol": "μ",
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "cx0",
+          "description": "Coefficient c_x0.",
+          "unit": "1",
+          "symbol": "c_x0",
+          "symbol_latex": "c_{\\mathrm{x0}}"
+        },
+        {
+          "name": "cx1",
+          "description": "Coefficient c_x1.",
+          "unit": "1",
+          "symbol": "c_x1",
+          "symbol_latex": "c_{\\mathrm{x1}}"
+        },
+        {
+          "name": "cx2",
+          "description": "Coefficient c_x2.",
+          "unit": "1",
+          "symbol": "c_x2",
+          "symbol_latex": "c_{\\mathrm{x2}}"
+        },
+        {
+          "name": "cy0",
+          "description": "Coefficient c_y0.",
+          "unit": "1",
+          "symbol": "c_y0",
+          "symbol_latex": "c_{\\mathrm{y0}}"
+        },
+        {
+          "name": "cy1",
+          "description": "Coefficient c_y1 (c_y2 = 0).",
+          "unit": "1",
+          "symbol": "c_y1",
+          "symbol_latex": "c_{\\mathrm{y1}}"
+        },
+        {
+          "name": "sigma_x0",
+          "description": "Longitudinal stress at the web-to-flange transition.",
+          "unit": "MPa",
+          "symbol": "σ_ox0",
+          "symbol_latex": "\\sigma_{ox,0}"
+        },
+        {
+          "name": "sigma_x1",
+          "description": "Longitudinal stress under the wheel.",
+          "unit": "MPa",
+          "symbol": "σ_ox1",
+          "symbol_latex": "\\sigma_{ox,1}"
+        },
+        {
+          "name": "sigma_x2",
+          "description": "Longitudinal stress at the flange edge.",
+          "unit": "MPa",
+          "symbol": "σ_ox2",
+          "symbol_latex": "\\sigma_{ox,2}"
+        },
+        {
+          "name": "sigma_y0",
+          "description": "Transverse stress at the web-to-flange transition.",
+          "unit": "MPa",
+          "symbol": "σ_oy0",
+          "symbol_latex": "\\sigma_{oy,0}"
+        },
+        {
+          "name": "sigma_y1",
+          "description": "Transverse stress under the wheel.",
+          "unit": "MPa",
+          "symbol": "σ_oy1",
+          "symbol_latex": "\\sigma_{oy,1}"
+        },
+        {
+          "name": "sigma_y_end",
+          "description": "Transverse stress at an unstiffened beam end.",
+          "unit": "MPa",
+          "symbol": "σ_oy,end",
+          "symbol_latex": "\\sigma_{oy,end}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "μ = 2n/(b − t_w)   (5.7)",
+          "latex": "\\mu = 2n/(b - t_w) \\quad (5.7)"
+        },
+        {
+          "text": "σ_ox,Ed = c_x·F_z,Ed/t_1²; σ_oy,Ed = c_y·F_z,Ed/t_1²; c_y2 = 0   (5.5), (5.6)",
+          "latex": "\\sigma_{ox,Ed} = c_x F_{z,Ed}/t_1^2; \\quad \\sigma_{oy,Ed} = c_y F_{z,Ed}/t_1^2; \\quad c_{y2} = 0 \\quad (5.5),\\ (5.6)"
+        },
+        {
+          "text": "parallel c_x0 = 0.050 − 0.580μ + 0.148e^(3.015μ)",
+          "latex": "\\text{parallel: } c_{x0} = 0.050 - 0.580\\mu + 0.148e^{3.015\\mu}"
+        },
+        {
+          "text": "parallel c_x1 = 2.230 − 1.490μ + 1.390e^(−18.33μ)",
+          "latex": "\\text{parallel: } c_{x1} = 2.230 - 1.490\\mu + 1.390e^{-18.33\\mu}"
+        },
+        {
+          "text": "parallel c_x2 = 0.730 − 1.580μ + 2.910e^(−6.000μ)",
+          "latex": "\\text{parallel: } c_{x2} = 0.730 - 1.580\\mu + 2.910e^{-6.000\\mu}"
+        },
+        {
+          "text": "parallel c_y0 = −2.110 + 1.977μ + 0.0076e^(6.530μ)",
+          "latex": "\\text{parallel: } c_{y0} = -2.110 + 1.977\\mu + 0.0076e^{6.530\\mu}"
+        },
+        {
+          "text": "parallel c_y1 = 10.108 − 7.408μ − 10.108e^(−1.364μ)",
+          "latex": "\\text{parallel: } c_{y1} = 10.108 - 7.408\\mu - 10.108e^{-1.364\\mu}"
+        },
+        {
+          "text": "taper c_x0 = −0.981 − 1.479μ + 1.120e^(1.322μ)",
+          "latex": "\\text{taper: } c_{x0} = -0.981 - 1.479\\mu + 1.120e^{1.322\\mu}"
+        },
+        {
+          "text": "taper c_x1 = 1.810 − 1.150μ + 1.060e^(−7.700μ)",
+          "latex": "\\text{taper: } c_{x1} = 1.810 - 1.150\\mu + 1.060e^{-7.700\\mu}"
+        },
+        {
+          "text": "taper c_x2 = 1.990 − 2.810μ + 0.840e^(−4.690μ)",
+          "latex": "\\text{taper: } c_{x2} = 1.990 - 2.810\\mu + 0.840e^{-4.690\\mu}"
+        },
+        {
+          "text": "taper c_y0 = −1.096 + 1.095μ + 0.192e^(−6.000μ)",
+          "latex": "\\text{taper: } c_{y0} = -1.096 + 1.095\\mu + 0.192e^{-6.000\\mu}"
+        },
+        {
+          "text": "taper c_y1 = 3.965 − 4.835μ − 3.965e^(−2.675μ)",
+          "latex": "\\text{taper: } c_{y1} = 3.965 - 4.835\\mu - 3.965e^{-2.675\\mu}"
+        },
+        {
+          "text": "σ_oy,end,Ed = (5.6 − 3.225μ − 2.8μ³)·F_z,Ed/t_f²   (5.8)",
+          "latex": "\\sigma_{oy,end,Ed} = (5.6 - 3.225\\mu - 2.8\\mu^3)\\, F_{z,Ed}/t_f^2 \\quad (5.8)"
+        }
+      ],
+      "assumptions": [
+        "Positive stresses are tension at the bottom face of the flange.",
+        "The location 0 to 2 stresses apply to wheels more than b from the beam end."
+      ],
+      "limitations": [
+        "Table 5.3 approximate values near the flange edge are not used.",
+        "Taper coefficients are for 14% or 8° slopes; for smaller slopes the parallel ones are conservative.",
+        "The flange stresses must still be combined with global bending and checked by the user."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-6:2007, Eurocode 3, Design of steel structures, Part 6: Crane supporting structures, 5.8",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.8 (5.5) to (5.8), Table 5.2",
+          "note": "Bottom flange of an I-section loaded by wheels: σ_ox,Ed = c_x·F_z,Ed/t_1², σ_oy,Ed = c_y·F_z,Ed/t_1² at location 0 (web-to-flange transition), 1 (wheel centreline) and 2 (flange edge), with μ = 2n/(b − t_w) and the Table 5.2 coefficients for parallel or taper (14% or 8°) flanges; signs positive for tension at the bottom face. Valid for wheels more than b from the beam end and spaced x_w ≥ 1.5b. At an unstiffened perpendicular end σ_oy,end,Ed = (5.6 − 3.225μ − 2.8μ³)F_z,Ed/t_f². Method cited; text not reproduced. Checked against a public copy of EN 1993-6:2007 (PDF pages 20 to 21) on 2026-12-20."
+        }
+      ],
+      "related": [
+        "mechanical/G-8208",
+        "mechanical/G-8205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8209.yaml"
+      },
+      "name_zh": "欧标单轨吊与悬挂吊车下翼缘局部受弯（EN 1993-6 第 5.8 条）",
+      "keywords": [
+        "EN 1993-6 5.8 bottom flange local bending wheel load",
+        "monorail underslung trolley flange bending cx cy mu",
+        "hoist trolley bottom flange stress table 5.2",
+        "欧标 单轨吊 下翼缘局部受弯",
+        "悬挂吊车 电动葫芦 下翼缘 轮压 弯曲应力"
+      ],
+      "group": "steel-beams",
+      "slug": "g-8209-en-bottom-flange-bending",
+      "guidance": "Use this for the local longitudinal and transverse bending stresses in the bottom flange of an I-section monorail or underslung crane beam under trolley wheels, by EN 1993-6 5.8.",
+      "updated": "2026-12-20T04:44:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 387,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/387"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8209-V1"
+    },
+    {
       "id": "mechanical/G-8210",
       "name": "Deflection limits of crane girders and rail beams (GB 50017)",
       "version": "1.0.0",
@@ -95034,6 +95777,361 @@
         }
       ],
       "featured_case": "G-8211-V1"
+    },
+    {
+      "id": "mechanical/G-8212",
+      "name": "Fatigue damage equivalent factors for crane runways (EN 1991-3, EN 1993-6)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Classifies a crane from its load spectrum factor and number of working cycles, returns the damage equivalent factors λ for normal and shear stresses, the dynamic factor φ_fat and the equivalent wheel loads Q_e, the λ_dup for cranes acting together, and the fatigue damage from stress ranges under Q_e, per EN 1991-3 2.12 and EN 1993-6 chapter 9.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "max_wheel_load",
+          "description": "Maximum characteristic wheel load Q_max,i.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_{max}",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_{\\mathrm{{max}}}"
+        },
+        {
+          "name": "dynamic_factor",
+          "description": "Dynamic factor φ_1 or φ_2 of EN 1991-3 for the effect considered.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "crane_class",
+          "description": "Crane class S0 to S9, if specified; otherwise it is found from k_Q and C.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "S0",
+            "S1",
+            "S2",
+            "S3",
+            "S4",
+            "S5",
+            "S6",
+            "S7",
+            "S8",
+            "S9"
+          ]
+        },
+        {
+          "name": "spectrum_factor",
+          "description": "Load spectrum factor k_Q for all tasks of the crane.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_Q",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "k_{Q}"
+        },
+        {
+          "name": "working_cycles",
+          "description": "Total number C of working cycles in the design life (use stress cycles if more, 9.3.2(3)).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "cranes_together",
+          "description": "Number of cranes occasionally acting together (the class entered is the lowest of them).",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 2.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          }
+        },
+        {
+          "name": "stress_range",
+          "description": "Direct stress range Δσ_E2 under Q_e.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "detail_category",
+          "description": "Detail category Δσ_c.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "shear_stress_range",
+          "description": "Shear stress range Δτ_E2 under Q_e.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "shear_detail_category",
+          "description": "Detail category Δτ_c.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          }
+        },
+        {
+          "name": "gamma_ff",
+          "description": "Partial factor for fatigue loads γ_Ff.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Recommended value of EN 1993-6 9.2(1).",
+            "unit": "1"
+          }
+        },
+        {
+          "name": "gamma_mf",
+          "description": "Partial factor for fatigue strength γ_Mf.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "spectrum_class",
+          "description": "Load spectrum class Q0 to Q5 (index).",
+          "unit": "1"
+        },
+        {
+          "name": "cycle_class",
+          "description": "Class of total number of cycles U0 to U9 (index).",
+          "unit": "1"
+        },
+        {
+          "name": "crane_class_index",
+          "description": "Crane class S0 to S9 (index).",
+          "unit": "1",
+          "symbol": "S",
+          "symbol_latex": "S"
+        },
+        {
+          "name": "lambda_normal",
+          "description": "λ for normal stresses (Table 2.12).",
+          "unit": "1",
+          "symbol": "λ_σ",
+          "symbol_latex": "\\lambda_\\sigma"
+        },
+        {
+          "name": "lambda_shear",
+          "description": "λ for shear stresses (Table 2.12).",
+          "unit": "1",
+          "symbol": "λ_τ",
+          "symbol_latex": "\\lambda_\\tau"
+        },
+        {
+          "name": "lambda_direct_normal",
+          "description": "(k_Q·C/N)^(1/3) from (2.17) and (2.18).",
+          "unit": "1"
+        },
+        {
+          "name": "lambda_direct_shear",
+          "description": "(k_Q·C/N)^(1/5) from (2.17) and (2.18).",
+          "unit": "1"
+        },
+        {
+          "name": "phi_fat",
+          "description": "Damage equivalent dynamic factor φ_fat.",
+          "unit": "1",
+          "symbol": "φ_fat",
+          "symbol_latex": "\\varphi_{fat}"
+        },
+        {
+          "name": "equivalent_load_normal",
+          "description": "Q_e for normal stresses.",
+          "unit": "kN",
+          "symbol": "Q_e,σ",
+          "symbol_latex": "Q_{e,\\sigma}"
+        },
+        {
+          "name": "equivalent_load_shear",
+          "description": "Q_e for shear stresses.",
+          "unit": "kN",
+          "symbol": "Q_e,τ",
+          "symbol_latex": "Q_{e,\\tau}"
+        },
+        {
+          "name": "lambda_dup_normal",
+          "description": "λ_dup for normal stresses.",
+          "unit": "1",
+          "symbol": "λ_dup,σ",
+          "symbol_latex": "\\lambda_{dup,\\sigma}"
+        },
+        {
+          "name": "lambda_dup_shear",
+          "description": "λ_dup for shear stresses.",
+          "unit": "1",
+          "symbol": "λ_dup,τ",
+          "symbol_latex": "\\lambda_{dup,\\tau}"
+        },
+        {
+          "name": "damage",
+          "description": "Fatigue damage D by (9.4).",
+          "unit": "1",
+          "symbol": "D",
+          "symbol_latex": "D"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "S = max(0, U + Q − 5)   (Table 2.11)",
+          "latex": "S = \\max(0,\\ U + Q - 5) \\quad \\text{(Table 2.11)}"
+        },
+        {
+          "text": "Q_e = φ_fat·λ_i·Q_max,i   (2.16); φ_fat = (1 + φ)/2   (2.19)",
+          "latex": "Q_e = \\varphi_{fat}\\, \\lambda_i\\, Q_{max,i} \\ (2.16); \\quad \\varphi_{fat} = (1 + \\varphi)/2 \\ (2.19)"
+        },
+        {
+          "text": "λ_1·λ_2 = (k_Q)^(1/m)·(C/N)^(1/m), N = 2×10⁶, m = 3 or 5",
+          "latex": "\\lambda_1 \\lambda_2 = (k_Q)^{1/m} (C/N)^{1/m}, \\quad N = 2\\times10^6, \\ m = 3 \\text{ or } 5"
+        },
+        {
+          "text": "λ_dup: λ two classes below the lower class (2 cranes), three below (3 or more)",
+          "latex": "\\lambda_{dup}: \\text{ two classes lower (2 cranes), three lower (3 or more)}"
+        },
+        {
+          "text": "D = [γ_Ff·Δσ_E2/(Δσ_c/γ_Mf)]³ + [γ_Ff·Δτ_E2/(Δτ_c/γ_Mf)]⁵ ≤ 1   (9.4)",
+          "latex": "D = \\left[\\dfrac{\\gamma_{Ff}\\Delta\\sigma_{E2}}{\\Delta\\sigma_c/\\gamma_{Mf}}\\right]^3 + \\left[\\dfrac{\\gamma_{Ff}\\Delta\\tau_{E2}}{\\Delta\\tau_c/\\gamma_{Mf}}\\right]^5 \\le 1 \\quad (9.4)"
+        }
+      ],
+      "assumptions": [
+        "Normal service conditions; the simplified fatigue load model of EN 1991-3 2.12.1(4) applies.",
+        "The table λ values assume a Gaussian spectrum, Miner's rule and slopes m = 3 and m = 5."
+      ],
+      "limitations": [
+        "Stress ranges under Q_e come from the user's analysis; detail categories from EN 1993-1-9 Tables 8.1 to 8.10.",
+        "National Annex values of λ_dup, γ_Ff and γ_Mf may differ from the recommendations.",
+        "GB 50017 crane girder fatigue is mechanical/G-8211."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-3:2006, Eurocode 1, Actions on structures, Part 3: Actions induced by cranes and machinery",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "2.12.1, Tables 2.11 and 2.12, (2.16) to (2.19)",
+          "note": "Fatigue damage equivalent wheel load Q_e = φ_fat·λ_i·Q_max,i (2.16), related to N = 2×10⁶ cycles. Table 2.11 classifies the crane by load spectrum class Q0 to Q5 (k_Q) and class of total number of working cycles U0 to U9 (C) into S0 to S9; in every cell the class index equals U + Q − 5, and not less than 0. Table 2.12 gives λ for normal stresses (S-N slope m = 3) and shear stresses (m = 5). λ_1 = (k_Q)^(1/m) and λ_2 = (C/N)^(1/m) by (2.17) and (2.18). φ_fat,1 = (1 + φ_1)/2, φ_fat,2 = (1 + φ_2)/2 (2.19). Method cited; Table 2.12 values reproduced as numbers. Checked against a public copy of EN 1991-3:2006 (PDF pages 35 to 36) on 2026-12-20."
+        },
+        {
+          "title": "EN 1993-6:2007, Eurocode 3, Design of steel structures, Part 6: Crane supporting structures, 9.2 to 9.4",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "9.2, 9.3.2 (9.1) and (9.2), 9.4.2 (9.3) to (9.5) and NOTE to (5)",
+          "note": "Δσ_E2 = |σ_p,max − σ_p,min| and Δτ_E2 = |τ_p,max − τ_p,min| under Q_e. Damage D = [γ_Ff·Δσ_E2/(Δσ_c/γ_Mf)]³ + [γ_Ff·Δτ_E2/(Δτ_c/γ_Mf)]⁵, and for several cranes ΣD_i + D_dup ≤ 1. Recommended γ_Ff = 1.0. Recommended λ_dup: Table 2.12 value two classes below the lower crane class for two cranes, three classes below the lowest for three or more. Method cited; text not reproduced. Checked against a public copy of EN 1993-6:2007 (PDF pages 36 to 38) on 2026-12-20."
+        }
+      ],
+      "related": [
+        "mechanical/G-8211",
+        "mechanical/G-8302",
+        "mechanical/G-8208"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 8,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-8212.yaml"
+      },
+      "name_zh": "欧标吊车梁疲劳损伤等效系数 λ 与等效轮压（EN 1991-3 第 2.12 条）",
+      "keywords": [
+        "EN 1991-3 2.12 damage equivalent factor lambda crane",
+        "crane classification S0 S9 Table 2.11 2.12",
+        "fatigue equivalent wheel load Qe phi fat lambda Qmax",
+        "EN 1993-6 9.4 crane runway fatigue damage lambda dup",
+        "欧标 吊车梁 疲劳 损伤等效系数 λ",
+        "吊车 疲劳等效轮压 Qe",
+        "吊车分级 S0 至 S9 欧标"
+      ],
+      "group": "steel-beams",
+      "slug": "g-8212-en-crane-fatigue-factors",
+      "guidance": "Use this to classify a crane by EN 1991-3 Table 2.11, take the fatigue damage equivalent factors and equivalent wheel loads of 2.12, and check fatigue damage of a crane runway detail by EN 1993-6 chapter 9.",
+      "updated": "2026-12-20T04:44:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 387,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/387"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8212-V1"
     },
     {
       "id": "mechanical/G-8215",
@@ -100907,7 +102005,7 @@
       "group": "steel-systems",
       "slug": "g-9004-en-truss-buckling-lengths",
       "guidance": "Use this for the buckling lengths of chords and web members of steel trusses and lattice girders by EN 1993-1-1 Annex BB.1, including hollow section members and the effective slenderness of angle web members.",
-      "updated": "2026-12-20T04:32:05+00:00",
+      "updated": "2026-12-20T04:43:18+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -101197,7 +102295,7 @@
       "group": "steel-systems",
       "slug": "g-9005-en-lattice-joint-eccentricity",
       "guidance": "Use this to check the eccentricity of a lattice girder joint against EN 1993-1-8 5.1.5 and share the eccentricity moment between the compression chord members, or between all members at the joint when outside the limits, by I/L.",
-      "updated": "2026-12-20T04:32:05+00:00",
+      "updated": "2026-12-20T04:43:18+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -104433,7 +105531,7 @@
       "group": "steel-sections",
       "slug": "g-9610-aisc-load-test-rating",
       "guidance": "Use this to rate the live load capacity of an existing steel floor or roof from a load test by AISC 360 Appendix 5.4, and to check the 10 percent limit on deformation growth during the one-hour hold.",
-      "updated": "2026-12-20T04:32:05+00:00",
+      "updated": "2026-12-20T04:43:18+00:00",
       "changes": [
         {
           "version": "1.0.0",

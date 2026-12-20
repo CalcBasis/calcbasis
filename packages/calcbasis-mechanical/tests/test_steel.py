@@ -3909,3 +3909,35 @@ def test_batch86_trusses_and_load_tests():
     from calcbasis_mechanical.steel.g9004_en_truss_buckling_lengths import effective_slenderness
 
     assert abs(effective_slenderness("y", 2.0) - effective_slenderness("y", 1.0) - 0.7) < 1e-12
+
+
+def test_batch87_crane_runways():
+    # G-8208: l_eff grows with the cube root of the inertia, so 8x the rail inertia doubles l_eff with I_rf
+    base = dict(
+        wheel_load="150 kN",
+        rail_fixing="rail_rigidly_fixed",
+        web_thickness="10 mm",
+        flange_thickness="20 mm",
+        flange_width="300 mm",
+        rail_foot_width="100 mm",
+        rail_height="80 mm",
+    )
+    a = _run("G-8208", rail_flange_inertia="1e7 mm**4", **base)
+    b = _run("G-8208", rail_flange_inertia="8e7 mm**4", **base)
+    assert abs(b["effective_length"] / a["effective_length"] - 2.0) < 1e-9
+    # G-8209: at mu = 0.15 Table 5.2 agrees with the Table 5.3 values for parallel flanges within 3 %
+    r = _run(
+        "G-8209",
+        wheel_load="20 kN",
+        flange_type="parallel",
+        flange_width="210 mm",
+        web_thickness="10 mm",
+        edge_distance="15 mm",
+        flange_thickness="12 mm",
+    )
+    for key, value in (("cx0", 0.2), ("cx1", 2.1), ("cx2", 1.7), ("cy0", -1.8)):
+        assert abs(r[key] - value) <= 0.03 * abs(value)
+    # G-8212: at the upper corner of a Table 2.11 cell, Table 2.12 matches (k_Q·C/N)^(1/m) within 1 %
+    for kq, cycles in ((0.25, 5e5), (0.5, 1e6), (1.0, 2e6)):
+        r = _run("G-8212", max_wheel_load="100 kN", dynamic_factor=1.1, spectrum_factor=kq, working_cycles=cycles)
+        assert abs(r["lambda_normal"] / r["lambda_direct_normal"] - 1.0) < 0.01
