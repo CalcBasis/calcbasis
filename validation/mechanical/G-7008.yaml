@@ -1,0 +1,757 @@
+calculation: mechanical/G-7008
+cases:
+- id: G-7008-V1
+  title: End support, lipped channel (6.15a)
+  kind: hand_calculation
+  source: k1 = 1.33 − 0.33·350/228 = 0.8234, k2 = 1.15 − 0.15·1.5 = 0.925, k3 = 1; R = k1k2k3(9.04 − 100/60)(1 +
+    0.01·50)·2²·350 = 11.79 kN.
+  inputs:
+    basic_yield_strength: 350 MPa
+    thickness: 2 mm
+    web_height: 200 mm
+    inner_radius: 3 mm
+    bearing_length: 100 mm
+    end_distance: 0 mm
+    loading: single
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 8.42401
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_free_end:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k:
+        value: 1.53509
+        unit: '1'
+        rel_tol: 1.0e-05
+      k1:
+        value: 0.823421
+        unit: '1'
+        rel_tol: 1.0e-05
+      k2:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-05
+      k3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k4:
+        value: 0.882281
+        unit: '1'
+        rel_tol: 1.0e-05
+      k5:
+        value: 0.97
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 11.793612710526311
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-V2
+  title: End support, plain channel, s_s/t ≤ 60 (6.15b)
+  kind: hand_calculation
+  source: k1k2k3(5.92 − 100/132)(1 + 0.01·50)·4·350.
+  inputs:
+    basic_yield_strength: 350 MPa
+    thickness: 2 mm
+    web_height: 200 mm
+    inner_radius: 3 mm
+    bearing_length: 100 mm
+    end_distance: 0 mm
+    loading: single
+    stiffened_flanges: 'no'
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 5.89805
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_free_end:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k:
+        value: 1.53509
+        unit: '1'
+        rel_tol: 1.0e-05
+      k1:
+        value: 0.823421
+        unit: '1'
+        rel_tol: 1.0e-05
+      k2:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-05
+      k3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k4:
+        value: 0.882281
+        unit: '1'
+        rel_tol: 1.0e-05
+      k5:
+        value: 0.97
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 8.257273801435403
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-V3
+  title: End support, plain channel, long bearing (6.15c)
+  kind: hand_calculation
+  source: 's_s/t = 80: k1k2k3(5.92 − 100/132)(0.71 + 0.015·80)·4·350.'
+  inputs:
+    basic_yield_strength: 350 MPa
+    thickness: 2 mm
+    web_height: 200 mm
+    inner_radius: 3 mm
+    bearing_length: 160 mm
+    end_distance: 50 mm
+    loading: single
+    stiffened_flanges: 'no'
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 7.51019
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_free_end:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k:
+        value: 1.53509
+        unit: '1'
+        rel_tol: 1.0e-05
+      k1:
+        value: 0.823421
+        unit: '1'
+        rel_tol: 1.0e-05
+      k2:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-05
+      k3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k4:
+        value: 0.882281
+        unit: '1'
+        rel_tol: 1.0e-05
+      k5:
+        value: 0.97
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 10.514261973827749
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-V4
+  title: Interior load (6.15d)
+  kind: hand_calculation
+  source: 'c = 500 > 300: k3k4k5(14.7 − 100/49.5)(1 + 0.007·50)·4·350.'
+  inputs:
+    basic_yield_strength: 350 MPa
+    thickness: 2 mm
+    web_height: 200 mm
+    inner_radius: 3 mm
+    bearing_length: 100 mm
+    end_distance: 500 mm
+    loading: single
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 14.6496
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_free_end:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      k:
+        value: 1.53509
+        unit: '1'
+        rel_tol: 1.0e-05
+      k1:
+        value: 0.823421
+        unit: '1'
+        rel_tol: 1.0e-05
+      k2:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-05
+      k3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k4:
+        value: 0.882281
+        unit: '1'
+        rel_tol: 1.0e-05
+      k5:
+        value: 0.97
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 20.509385704784687
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-V5
+  title: Interior support, long bearing (6.15e)
+  kind: hand_calculation
+  source: 's_s/t = 75: (0.75 + 0.011·75).'
+  inputs:
+    basic_yield_strength: 350 MPa
+    thickness: 2 mm
+    web_height: 200 mm
+    inner_radius: 3 mm
+    bearing_length: 150 mm
+    end_distance: 1000 mm
+    loading: single
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 17.0912
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_free_end:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      k:
+        value: 1.53509
+        unit: '1'
+        rel_tol: 1.0e-05
+      k1:
+        value: 0.823421
+        unit: '1'
+        rel_tol: 1.0e-05
+      k2:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-05
+      k3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k4:
+        value: 0.882281
+        unit: '1'
+        rel_tol: 1.0e-05
+      k5:
+        value: 0.97
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 23.927616655582135
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-V6
+  title: Two opposing forces near the end (6.15f)
+  kind: hand_calculation
+  source: k1k2k3(6.66 − 100/64)(1 + 0.5)·4·350.
+  inputs:
+    basic_yield_strength: 350 MPa
+    thickness: 2 mm
+    web_height: 200 mm
+    inner_radius: 3 mm
+    bearing_length: 100 mm
+    end_distance: 100 mm
+    loading: opposing
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 5.82388
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_free_end:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k:
+        value: 1.53509
+        unit: '1'
+        rel_tol: 1.0e-05
+      k1:
+        value: 0.823421
+        unit: '1'
+        rel_tol: 1.0e-05
+      k2:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-05
+      k3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k4:
+        value: 0.882281
+        unit: '1'
+        rel_tol: 1.0e-05
+      k5:
+        value: 0.97
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 8.153427774671052
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-V7
+  title: Two opposing forces away from the end (6.15g)
+  kind: hand_calculation
+  source: k3k4k5(21.0 − 100/16.3)(1 + 0.0013·50)·4·350.
+  inputs:
+    basic_yield_strength: 350 MPa
+    thickness: 2 mm
+    web_height: 200 mm
+    inner_radius: 3 mm
+    bearing_length: 100 mm
+    end_distance: 400 mm
+    loading: opposing
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 13.5486
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_free_end:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      k:
+        value: 1.53509
+        unit: '1'
+        rel_tol: 1.0e-05
+      k1:
+        value: 0.823421
+        unit: '1'
+        rel_tol: 1.0e-05
+      k2:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-05
+      k3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k4:
+        value: 0.882281
+        unit: '1'
+        rel_tol: 1.0e-05
+      k5:
+        value: 0.97
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 18.968018624572167
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-V8
+  title: Back-to-back channels at the end (6.16a)
+  kind: hand_calculation
+  source: k7 = 1 + 200/(750·2) = 1.1333; R = k7(8.8 + 1.1√50)·4·350.
+  inputs:
+    basic_yield_strength: 350 MPa
+    thickness: 2 mm
+    web_height: 200 mm
+    inner_radius: 3 mm
+    bearing_length: 100 mm
+    end_distance: 0 mm
+    loading: single
+    rotation_restrained: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 18.7886
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_free_end:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k:
+        value: 1.53509
+        unit: '1'
+        rel_tol: 1.0e-05
+      k1:
+        value: 0.823421
+        unit: '1'
+        rel_tol: 1.0e-05
+      k2:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-05
+      k3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k4:
+        value: 0.882281
+        unit: '1'
+        rel_tol: 1.0e-05
+      k5:
+        value: 0.97
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 26.30403702097588
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-V9
+  title: Back-to-back channels, interior (6.16b)
+  kind: hand_calculation
+  source: k5* = max(1.49 − 0.53k, 0.6) = 0.6764, k6 = 0.88 − 0.12·2/1.9; R = k5*k6(13.2 + 2.87√50)·4·350.
+  inputs:
+    basic_yield_strength: 350 MPa
+    thickness: 2 mm
+    web_height: 200 mm
+    inner_radius: 3 mm
+    bearing_length: 100 mm
+    end_distance: 600 mm
+    loading: single
+    rotation_restrained: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 17.075
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_free_end:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      k:
+        value: 1.53509
+        unit: '1'
+        rel_tol: 1.0e-05
+      k1:
+        value: 0.823421
+        unit: '1'
+        rel_tol: 1.0e-05
+      k2:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-05
+      k3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k4:
+        value: 0.882281
+        unit: '1'
+        rel_tol: 1.0e-05
+      k5:
+        value: 0.97
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 23.905061301207777
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-V10
+  title: Opposing loads on back-to-back channels near the end (6.16c)
+  kind: hand_calculation
+  source: k10 = (0.98 − 200/1730)/k, k11 = 0.64 + 0.31·2/1.9; R = k10k11(8.8 + 1.1√50)·4·350.
+  inputs:
+    basic_yield_strength: 350 MPa
+    thickness: 2 mm
+    web_height: 200 mm
+    inner_radius: 3 mm
+    bearing_length: 100 mm
+    end_distance: 100 mm
+    loading: opposing
+    rotation_restrained: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 9.02057
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_free_end:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k:
+        value: 1.53509
+        unit: '1'
+        rel_tol: 1.0e-05
+      k1:
+        value: 0.823421
+        unit: '1'
+        rel_tol: 1.0e-05
+      k2:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-05
+      k3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k4:
+        value: 0.882281
+        unit: '1'
+        rel_tol: 1.0e-05
+      k5:
+        value: 0.97
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 12.628794505781883
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-V11
+  title: Opposing loads on back-to-back channels, long bearing (6.16d)
+  kind: hand_calculation
+  source: 's_s/t = 75 > 66.5: k8 = (1.10 − 200/1330)/k, k9 = 0.82 + 0.15·2/1.9.'
+  inputs:
+    basic_yield_strength: 350 MPa
+    thickness: 2 mm
+    web_height: 200 mm
+    inner_radius: 3 mm
+    bearing_length: 150 mm
+    end_distance: 800 mm
+    loading: opposing
+    rotation_restrained: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 23.0209
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 11.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_free_end:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      k:
+        value: 1.53509
+        unit: '1'
+        rel_tol: 1.0e-05
+      k1:
+        value: 0.823421
+        unit: '1'
+        rel_tol: 1.0e-05
+      k2:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-05
+      k3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k4:
+        value: 0.882281
+        unit: '1'
+        rel_tol: 1.0e-05
+      k5:
+        value: 0.97
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 32.22920357251523
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-V12
+  title: Sloping web of a sheeting-like section, φ = 60°, with a design force
+  kind: hand_calculation
+  source: k3 = 0.7 + 0.3(60/90)² = 0.8333; (6.15a) with F_Ed = 8 kN.
+  inputs:
+    basic_yield_strength: 350 MPa
+    thickness: 2 mm
+    web_height: 200 mm
+    inner_radius: 3 mm
+    web_angle: 60 deg
+    bearing_length: 100 mm
+    end_distance: 0 mm
+    loading: single
+    design_force: 8 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.814
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance_factor:
+        value: 7.02001
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_free_end:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k:
+        value: 1.53509
+        unit: '1'
+        rel_tol: 1.0e-05
+      k1:
+        value: 0.823421
+        unit: '1'
+        rel_tol: 1.0e-05
+      k2:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-05
+      k3:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      k4:
+        value: 0.882281
+        unit: '1'
+        rel_tol: 1.0e-05
+      k5:
+        value: 0.97
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 9.828010592105258
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-B1
+  title: 'Boundary: c = 1.5h_w still counts as near the end'
+  kind: boundary
+  source: 'c = 300 = 1.5·200: (6.15a).'
+  inputs:
+    basic_yield_strength: 350 MPa
+    thickness: 2 mm
+    web_height: 200 mm
+    inner_radius: 3 mm
+    bearing_length: 100 mm
+    end_distance: 300 mm
+    loading: single
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 8.42401
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      near_free_end:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k:
+        value: 1.53509
+        unit: '1'
+        rel_tol: 1.0e-05
+      k1:
+        value: 0.823421
+        unit: '1'
+        rel_tol: 1.0e-05
+      k2:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-05
+      k3:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k4:
+        value: 0.882281
+        unit: '1'
+        rel_tol: 1.0e-05
+      k5:
+        value: 0.97
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 11.793612710526311
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-R1
+  title: 'Reject: h_w/t above 200'
+  kind: reject
+  source: h_w/t = 250 > 200 (6.14a).
+  inputs:
+    basic_yield_strength: 350 MPa
+    thickness: 2 mm
+    web_height: 500 mm
+    inner_radius: 3 mm
+    bearing_length: 100 mm
+    end_distance: 0 mm
+    loading: single
+  expect_error: out_of_scope
+- id: G-7008-R2
+  title: 'Reject: web flatter than 45°'
+  kind: reject
+  source: φ = 40° < 45° (6.14c).
+  inputs:
+    basic_yield_strength: 350 MPa
+    thickness: 2 mm
+    web_height: 200 mm
+    inner_radius: 3 mm
+    web_angle: 40 deg
+    bearing_length: 100 mm
+    end_distance: 0 mm
+    loading: single
+  expect_error: out_of_scope

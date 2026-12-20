@@ -1,0 +1,211 @@
+calculation: mechanical/G-7009
+cases:
+- id: G-7009-V1
+  title: Interior support of a continuous purlin
+  kind: hand_calculation
+  source: 10/12 = 0.833; 20/40 = 0.5; sum 1.333 > 1.25, so (6.28c) fails.
+  inputs:
+    design_moment: 10 kN*m
+    moment_resistance: 12 kN*m
+    design_force: 20 kN
+    web_resistance: 40 kN
+  expect:
+    warnings:
+    - interaction_fails
+    results:
+      moment_ratio:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_value:
+        value: 1.3333333333333335
+        unit: '1'
+        rel_tol: 1.0e-12
+      utilization:
+        value: 1.0666666666666669
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7009-V2
+  title: Passes all three checks
+  kind: hand_calculation
+  source: 6/12 + 15/40 = 0.875 ≤ 1.25; utilization 0.875/1.25 = 0.7.
+  inputs:
+    design_moment: 6 kN*m
+    moment_resistance: 12 kN*m
+    design_force: 15 kN
+    web_resistance: 40 kN
+  expect:
+    no_warnings: true
+    results:
+      moment_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_ratio:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_value:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-12
+      utilization:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7009-V3
+  title: Hogging moment entered as negative
+  kind: hand_calculation
+  source: '|−9|/12 = 0.75; 0.75 + 0.4 = 1.15.'
+  inputs:
+    design_moment: -9 kN*m
+    moment_resistance: 12 kN*m
+    design_force: 16 kN
+    web_resistance: 40 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.92
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_value:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-12
+      moment_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7009-V4
+  title: Web crippling alone fails
+  kind: hand_calculation
+  source: F/R = 45/40 = 1.125 > 1.
+  inputs:
+    design_moment: 1 kN*m
+    moment_resistance: 12 kN*m
+    design_force: 45 kN
+    web_resistance: 40 kN
+  expect:
+    warnings:
+    - bearing_check_fails
+    results:
+      interaction_value:
+        value: 1.20833
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.0833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_ratio:
+        value: 1.125
+        unit: '1'
+        rel_tol: 1.0e-12
+      utilization:
+        value: 1.125
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7009-V5
+  title: Moment alone fails
+  kind: hand_calculation
+  source: 13/12 = 1.083 > 1; sum 1.108 ≤ 1.25.
+  inputs:
+    design_moment: 13 kN*m
+    moment_resistance: 12 kN*m
+    design_force: 1 kN
+    web_resistance: 40 kN
+  expect:
+    warnings:
+    - moment_check_fails
+    results:
+      utilization:
+        value: 1.08333
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_value:
+        value: 1.10833
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_ratio:
+        value: 0.025
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 1.0833333333333333
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7009-V6
+  title: 'Sheeting with two webs: R_w,Rd summed'
+  kind: hand_calculation
+  source: R = 2·12 = 24 kN; 2/3 + 12/24 = 1.1667.
+  inputs:
+    design_moment: 2 kN*m
+    moment_resistance: 3 kN*m
+    design_force: 12 kN
+    web_resistance: 24 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.933333
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_value:
+        value: 1.1666666666666665
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7009-B1
+  title: 'Boundary: sum exactly 1.25'
+  kind: boundary
+  source: 0.75 + 0.5 = 1.25 passes.
+  inputs:
+    design_moment: 9 kN*m
+    moment_resistance: 12 kN*m
+    design_force: 20 kN
+    web_resistance: 40 kN
+  expect:
+    no_warnings: true
+    results:
+      moment_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_value:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-12
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7009-R1
+  title: 'Reject: zero moment resistance'
+  kind: reject
+  source: M_c,Rd must be positive.
+  inputs:
+    design_moment: 9 kN*m
+    moment_resistance: 0 kN*m
+    design_force: 20 kN
+    web_resistance: 40 kN
+  expect_error: out_of_scope
