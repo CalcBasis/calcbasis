@@ -1,0 +1,329 @@
+calculation: mechanical/G-7010
+cases:
+- id: G-7010-V1
+  title: Lipped channel column, curve b
+  kind: hand_calculation
+  source: λ̄ = √(400·350/300e3) = 0.6831; α = 0.34; Φ = 0.8155; χ = 0.7932; N_b,Rd = 0.7932·140 = 111.04 kN.
+  inputs:
+    yield_strength: 350 MPa
+    mode: flexural
+    section: channel_or_z
+    effective_area: 400 mm**2
+    critical_force: 300 kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.793151
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.68313
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 0.815465
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 111.0411676402197
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7010-V2
+  title: Same channel in torsional-flexural buckling with N_cr,TF from G-2204
+  kind: hand_calculation
+  source: 'N_cr = 61.81 kN: λ̄ = 1.505, curve b.'
+  inputs:
+    yield_strength: 350 MPa
+    mode: torsional
+    section: channel_or_z
+    effective_area: 400 mm**2
+    critical_force: 61.810623 kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.340407
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 1.50499
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 1.85434
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 47.656933159315244
+        unit: kN
+        rel_tol: 1.0e-06
+- id: G-7010-V3
+  title: Back-to-back channels about y-y, curve a
+  kind: hand_calculation
+  source: α = 0.21, λ̄ = √(800·350/900e3).
+  inputs:
+    yield_strength: 350 MPa
+    mode: flexural
+    section: i_built_up
+    axis: y
+    effective_area: 800 mm**2
+    critical_force: 900 kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.905313
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.557773
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 0.693122
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.21
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 253.48756749296618
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7010-V4
+  title: Back-to-back channels about z-z, curve b
+  kind: hand_calculation
+  source: α = 0.34.
+  inputs:
+    yield_strength: 350 MPa
+    mode: flexural
+    section: i_built_up
+    axis: z
+    effective_area: 800 mm**2
+    critical_force: 400 kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.701577
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.83666
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 0.958232
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 196.44151509307727
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7010-V5
+  title: Closed built-up box with f_ya, curve c
+  kind: hand_calculation
+  source: 'Fully effective, f_ya = 380: α = 0.49, λ̄ = √(1200·380/1500e3).'
+  inputs:
+    mode: flexural
+    section: closed_built_up
+    yield_basis: average
+    fully_effective: 'yes'
+    yield_strength: 380 MPa
+    effective_area: 1200 mm**2
+    critical_force: 1500 kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.813826
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.551362
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 0.738084
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.49
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 371.1045185651767
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7010-V6
+  title: Closed built-up box with f_yb, curve b
+  kind: hand_calculation
+  source: α = 0.34, λ̄ = √(1200·350/1500e3).
+  inputs:
+    yield_strength: 350 MPa
+    mode: flexural
+    section: closed_built_up
+    effective_area: 1200 mm**2
+    critical_force: 1500 kN
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.871072
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.52915
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 0.695956
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 365.8501582035833
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7010-V7
+  title: Lipped angle, curve c
+  kind: hand_calculation
+  source: α = 0.49, λ̄ = √(250·350/100e3).
+  inputs:
+    yield_strength: 350 MPa
+    mode: flexural
+    section: other
+    effective_area: 250 mm**2
+    critical_force: 100 kN
+  expect:
+    warnings:
+    - curve_c_assumed
+    results:
+      reduction_factor:
+        value: 0.578237
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.935414
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 1.11768
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.49
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 50.595697785758276
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7010-V8
+  title: Z purlin, lateral-torsional buckling with curve b
+  kind: hand_calculation
+  source: λ̄_LT = √(25000·350/10e6) = 0.9354; χ_LT = 0.6384; M_b,Rd = 0.6384·8.75 = 5.586 kN·m.
+  inputs:
+    yield_strength: 350 MPa
+    mode: lateral_torsional
+    section: channel_or_z
+    effective_modulus: 25000 mm**3
+    critical_moment: 10 kN*m
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.638384
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.935414
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 1.06252
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_resistance:
+        value: 5.585862337476002
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-7010-B1
+  title: 'Boundary: λ̄ = 0.2 gives χ = 1'
+  kind: boundary
+  source: N_cr = A_eff·f_y/0.04.
+  inputs:
+    yield_strength: 350 MPa
+    mode: flexural
+    section: channel_or_z
+    effective_area: 400 mm**2
+    critical_force: 3500 kN
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      phi:
+        value: 0.52
+        unit: '1'
+        rel_tol: 1.0e-05
+      imperfection_factor:
+        value: 0.34
+        unit: '1'
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      compression_resistance:
+        value: 140.0
+        unit: kN
+        rel_tol: 1.0e-12
+- id: G-7010-R1
+  title: 'Reject: f_ya on a channel'
+  kind: reject
+  source: Table 6.3 gives a curve for f_ya only for closed built-up sections.
+  inputs:
+    mode: flexural
+    section: channel_or_z
+    yield_basis: average
+    fully_effective: 'yes'
+    yield_strength: 380 MPa
+    effective_area: 400 mm**2
+    critical_force: 300 kN
+  expect_error: out_of_scope
+- id: G-7010-R2
+  title: 'Reject: f_ya with A_eff < A_g'
+  kind: reject
+  source: f_ya only when the section is fully effective.
+  inputs:
+    mode: flexural
+    section: closed_built_up
+    yield_basis: average
+    yield_strength: 380 MPa
+    effective_area: 1000 mm**2
+    critical_force: 1500 kN
+  expect_error: out_of_scope

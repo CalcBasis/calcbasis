@@ -90,6 +90,19 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "M_cr": r"M_{cr}",
+    "N_cr,T": r"N_{cr,T}",
+    "N_cr,TF": r"N_{cr,TF}",
+    "N_cr,T/TF": r"N_{cr,T/TF}",
+    "N_cr,y": r"N_{cr,y}",
+    "N_cr,z": r"N_{cr,z}",
+    "λ̄_T": r"\bar{\lambda}_T",
+    "N_Ed": r"N_{Ed}",
+    "I_t": r"I_t",
+    "y_0": r"y_0",
+    "z_0": r"z_0",
+    "i_0": r"i_0",
+    "l_T": r"l_T",
     "F_n,Rd": r"F_{n,Rd}",
     "W_el": r"W_{el}",
     "W_eff": r"W_{eff}",
@@ -5324,6 +5337,53 @@ STEEL = {
             r"M_{Ed}/M_{c,Rd} \le 1 \quad (6.28\mathrm{a})",
             r"F_{Ed}/R_{w,Rd} \le 1 \quad (6.28\mathrm{b})",
             r"\dfrac{M_{Ed}}{M_{c,Rd}} + \dfrac{F_{Ed}}{R_{w,Rd}} \le 1.25 \quad (6.28\mathrm{c})",
+        ],
+    },
+    "mechanical/G-2204": {
+        "group": "steel-columns",
+        "slug": "g-2204-en-torsional-critical-force",
+        "featured_case": "G-2204-V1",
+        "guidance": (
+            "Use this to find the elastic critical forces of an open-section compression member for torsional buckling (6.33) and, for sections with one axis of symmetry, torsional-flexural buckling (6.35) of EN 1993-1-3, with the slenderness λ̄_T of EN 1993-1-1 6.3.1.4."
+        ),
+        "formulas_latex": [
+            r"i_0^2 = i_y^2 + i_z^2 + y_0^2 + z_0^2 \quad (6.33\mathrm{b})",
+            r"N_{cr,T} = \dfrac{1}{i_0^2}\left(G I_t + \dfrac{\pi^2 E I_w}{l_T^2}\right) \quad (6.33\mathrm{a})",
+            r"N_{cr,y} = \dfrac{\pi^2 E I_y}{l_y^2}; \quad N_{cr,z} = \dfrac{\pi^2 E I_z}{l_z^2}",
+            r"\beta = 1 - \left(y_0/i_0\right)^2",
+            r"N_{cr,TF} = \dfrac{N_{cr,y}}{2\beta}\left[1 + \dfrac{N_{cr,T}}{N_{cr,y}}\right.",
+            r"\left. - \sqrt{\left(1 - \dfrac{N_{cr,T}}{N_{cr,y}}\right)^2 + 4\left(\dfrac{y_0}{i_0}\right)^2\dfrac{N_{cr,T}}{N_{cr,y}}}\,\right] \quad (6.35)",
+            r"\text{doubly symmetric: } N_{cr} = \min(N_{cr,y},\, N_{cr,z},\, N_{cr,T}) \quad (6.34)",
+            r"\bar{\lambda}_T = \sqrt{A_{eff} f_y / N_{cr}}, \quad N_{cr} = N_{cr,TF} \le N_{cr,T}",
+        ],
+    },
+    "mechanical/G-7010": {
+        "group": "steel-cold-formed",
+        "slug": "g-7010-en-cold-formed-buckling",
+        "featured_case": "G-7010-V1",
+        "guidance": (
+            "Use this for the flexural, torsional or torsional-flexural buckling resistance of a cold-formed compression member, or the lateral-torsional buckling resistance of a cold-formed beam, with the buckling curve of EN 1993-1-3 table 6.3 and the reduction factor of EN 1993-1-1 6.3."
+        ),
+        "formulas_latex": [
+            r"\text{Table 6.3: closed built-up } b\ (f_{yb}) \text{ or } c\ (f_{ya}); \text{ I built-up } a\ (y\text{-}y),\ b\ (z\text{-}z)",
+            r"\text{Table 6.3: C and Z } b; \text{ angles, T and other } c; \text{ torsional modes: curve for } z\text{-}z",
+            r"\text{Lateral-torsional buckling: curve } b \ (6.2.4)",
+            r"\alpha = 0.21\ (a),\ 0.34\ (b),\ 0.49\ (c)",
+            r"\bar{\lambda} = \sqrt{A_{eff} f_y / N_{cr}}; \quad \Phi = 0.5\left[1 + \alpha(\bar{\lambda} - 0.2) + \bar{\lambda}^2\right]",
+            r"\chi = \dfrac{1}{\Phi + \sqrt{\Phi^2 - \bar{\lambda}^2}} \le 1; \quad N_{b,Rd} = \chi A_{eff} f_y/\gamma_{M1}",
+            r"\bar{\lambda}_{LT} = \sqrt{W_{eff} f_y / M_{cr}}; \quad \Phi_{LT} = 0.5\left[1 + \alpha_{LT}(\bar{\lambda}_{LT} - 0.2) + \bar{\lambda}_{LT}^2\right]",
+            r"\chi_{LT} = \dfrac{1}{\Phi_{LT} + \sqrt{\Phi_{LT}^2 - \bar{\lambda}_{LT}^2}} \le 1; \quad M_{b,Rd} = \chi_{LT} W_{eff} f_y/\gamma_{M1}",
+        ],
+    },
+    "mechanical/G-7011": {
+        "group": "steel-cold-formed",
+        "slug": "g-7011-en-cold-formed-interaction",
+        "featured_case": "G-7011-V1",
+        "guidance": (
+            "Use this for the simplified check of a cold-formed member under axial compression and bending by EN 1993-1-3 expression (6.36), with the buckling resistances from G-7010."
+        ),
+        "formulas_latex": [
+            r"\left(\dfrac{N_{Ed}}{N_{b,Rd}}\right)^{0.8} + \left(\dfrac{M_{Ed}}{M_{b,Rd}}\right)^{0.8} \le 1.0 \quad (6.36)",
         ],
     },
 }

@@ -1,0 +1,206 @@
+calculation: mechanical/G-7011
+cases:
+- id: G-7011-V1
+  title: Channel column with end moment
+  kind: hand_calculation
+  source: 0.5^0.8 + 0.375^0.8 = 0.5743 + 0.4563 = 1.0306 > 1.
+  inputs:
+    design_axial_force: 50 kN
+    buckling_resistance: 100 kN
+    design_moment: 3 kN*m
+    moment_resistance: 8 kN*m
+  expect:
+    warnings:
+    - interaction_fails
+    results:
+      axial_term:
+        value: 0.574349
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_term:
+        value: 0.456273
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_value:
+        value: 1.0306224339184218
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7011-V2
+  title: Passes
+  kind: hand_calculation
+  source: 0.4^0.8 + 0.25^0.8 = 0.4804 + 0.3299 = 0.8103.
+  inputs:
+    design_axial_force: 40 kN
+    buckling_resistance: 100 kN
+    design_moment: 2 kN*m
+    moment_resistance: 8 kN*m
+  expect:
+    no_warnings: true
+    results:
+      axial_term:
+        value: 0.48045
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_term:
+        value: 0.329877
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_value:
+        value: 0.8103267512857961
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7011-V3
+  title: Moment includes the shift of the neutral axis
+  kind: hand_calculation
+  source: 'M_Ed = 1.5 + 60·0.010 = 2.1 kN·m: 0.6^0.8 + (2.1/8)^0.8.'
+  inputs:
+    design_axial_force: 60 kN
+    buckling_resistance: 100 kN
+    design_moment: 2.1 kN*m
+    moment_resistance: 8 kN*m
+  expect:
+    warnings:
+    - interaction_fails
+    results:
+      axial_term:
+        value: 0.66454
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_term:
+        value: 0.343007
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.2625
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_value:
+        value: 1.0075471716978104
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7011-V4
+  title: Negative moment uses its magnitude
+  kind: hand_calculation
+  source: Same as V2 with M_Ed = −2 kN·m.
+  inputs:
+    design_axial_force: 40 kN
+    buckling_resistance: 100 kN
+    design_moment: -2 kN*m
+    moment_resistance: 8 kN*m
+  expect:
+    no_warnings: true
+    results:
+      axial_term:
+        value: 0.48045
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_term:
+        value: 0.329877
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_value:
+        value: 0.8103267512857961
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7011-V5
+  title: Axial force only
+  kind: hand_calculation
+  source: 0.9^0.8 = 0.9192.
+  inputs:
+    design_axial_force: 90 kN
+    buckling_resistance: 100 kN
+    design_moment: 0 kN*m
+    moment_resistance: 8 kN*m
+  expect:
+    no_warnings: true
+    results:
+      axial_term:
+        value: 0.919166
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_term:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      axial_ratio:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      interaction_value:
+        value: 0.9191661188401216
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7011-B1
+  title: 'Boundary: each ratio 0.5^1.25 sums to exactly 1'
+  kind: boundary
+  source: 2·(0.5^1.25)^0.8 = 2·0.5 = 1.
+  inputs:
+    design_axial_force: 42.044820762686 kN
+    buckling_resistance: 100 kN
+    design_moment: 3.363585661015 kN*m
+    moment_resistance: 8 kN*m
+  expect:
+    no_warnings: true
+    results:
+      axial_term:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_term:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.420448
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_ratio:
+        value: 0.420448
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction_value:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7011-R1
+  title: 'Reject: zero buckling resistance'
+  kind: reject
+  source: N_b,Rd must be positive.
+  inputs:
+    design_axial_force: 40 kN
+    buckling_resistance: 0 kN
+    design_moment: 2 kN*m
+    moment_resistance: 8 kN*m
+  expect_error: out_of_scope

@@ -1,0 +1,352 @@
+calculation: mechanical/G-2204
+cases:
+- id: G-2204-V1
+  title: Lipped channel column, torsional-flexural mode governs
+  kind: hand_calculation
+  source: i_0² = (2.07e6 + 3.3e5)/584 + 50² = 6609.6 mm²; N_cr,T = (81000·779 + π²·210000·1.6e9/3000²)/6609.6 =
+    65.29 kN; N_cr,y = 476.7 kN; β = 0.6218; (6.35) gives N_cr,TF = 61.81 kN.
+  inputs:
+    area: 584 mm**2
+    inertia_y: 2.07e6 mm**4
+    inertia_z: 3.3e5 mm**4
+    torsion_constant: 779 mm**4
+    warping_constant: 1.6e9 mm**6
+    shear_centre_y: -50 mm
+    length_y: 3000 mm
+    length_z: 1500 mm
+    torsional_length: 3000 mm
+  expect:
+    no_warnings: true
+    results:
+      torsional_mode_force:
+        value: 61.8106
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_force_y:
+        value: 476.702
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_force_z:
+        value: 303.984
+        unit: kN
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 81.2994
+        unit: mm
+        rel_tol: 1.0e-05
+      beta:
+        value: 0.621762
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_force:
+        value: 65.29365567067812
+        unit: kN
+        rel_tol: 1.0e-09
+      torsional_flexural_force:
+        value: 61.81062336727946
+        unit: kN
+        rel_tol: 1.0e-09
+      critical_force:
+        value: 61.81062336727946
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2204-V2
+  title: Same column with λ̄_T for a class 4 section
+  kind: hand_calculation
+  source: λ̄_T = √(400·350/(61.81e3)) = 1.505.
+  inputs:
+    area: 584 mm**2
+    inertia_y: 2.07e6 mm**4
+    inertia_z: 3.3e5 mm**4
+    torsion_constant: 779 mm**4
+    warping_constant: 1.6e9 mm**6
+    shear_centre_y: -50 mm
+    length_y: 3000 mm
+    length_z: 1500 mm
+    torsional_length: 3000 mm
+    yield_strength: 350 MPa
+    effective_area: 400 mm**2
+  expect:
+    no_warnings: true
+    results:
+      critical_force:
+        value: 61.8106
+        unit: kN
+        rel_tol: 1.0e-05
+      torsional_mode_force:
+        value: 61.8106
+        unit: kN
+        rel_tol: 1.0e-05
+      torsional_force:
+        value: 65.2937
+        unit: kN
+        rel_tol: 1.0e-05
+      torsional_flexural_force:
+        value: 61.8106
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_force_y:
+        value: 476.702
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_force_z:
+        value: 303.984
+        unit: kN
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 81.2994
+        unit: mm
+        rel_tol: 1.0e-05
+      beta:
+        value: 0.621762
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_slenderness:
+        value: 1.5049859865361894
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2204-V3
+  title: 'Doubly symmetric section: N_cr = min of the three modes'
+  kind: hand_calculation
+  source: i_0² = 5.64e6/1168 = 4828.8; N_cr,T = (81000·1558 + π²·210000·6e9/4000²)/4828.8; N_cr,z = π²·210000·1.5e6/4000².
+  inputs:
+    area: 1168 mm**2
+    inertia_y: 4.14e6 mm**4
+    inertia_z: 1.5e6 mm**4
+    torsion_constant: 1558 mm**4
+    warping_constant: 6.0e9 mm**6
+    length_y: 4000 mm
+    length_z: 4000 mm
+    torsional_length: 4000 mm
+  expect:
+    no_warnings: true
+    results:
+      torsional_mode_force:
+        value: 187.093
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_force_y:
+        value: 536.29
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_force_z:
+        value: 194.308
+        unit: kN
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 69.4893
+        unit: mm
+        rel_tol: 1.0e-05
+      torsional_force:
+        value: 187.09316964755303
+        unit: kN
+        rel_tol: 1.0e-09
+      critical_force:
+        value: 187.09316964755303
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2204-V4
+  title: Warping restrained at both ends, l_T = 0.7L
+  kind: hand_calculation
+  source: l_T = 2800 mm in (6.33a).
+  inputs:
+    area: 1168 mm**2
+    inertia_y: 4.14e6 mm**4
+    inertia_z: 1.5e6 mm**4
+    torsion_constant: 1558 mm**4
+    warping_constant: 6.0e9 mm**6
+    length_y: 4000 mm
+    length_z: 4000 mm
+    torsional_length: 2800 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_force:
+        value: 194.308
+        unit: kN
+        rel_tol: 1.0e-05
+      torsional_mode_force:
+        value: 354.621
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_force_y:
+        value: 536.29
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_force_z:
+        value: 194.308
+        unit: kN
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 69.4893
+        unit: mm
+        rel_tol: 1.0e-05
+      torsional_force:
+        value: 354.6214546867127
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2204-V5
+  title: 'Shear centre given on z: axes interchanged'
+  kind: hand_calculation
+  source: 'Same channel turned: I_y and I_z swapped, z_0 = −50 mm gives the same N_cr,TF.'
+  inputs:
+    area: 584 mm**2
+    inertia_y: 3.3e5 mm**4
+    inertia_z: 2.07e6 mm**4
+    torsion_constant: 779 mm**4
+    warping_constant: 1.6e9 mm**6
+    shear_centre_z: -50 mm
+    length_y: 1500 mm
+    length_z: 3000 mm
+    torsional_length: 3000 mm
+  expect:
+    warnings:
+    - axes_swapped
+    results:
+      critical_force:
+        value: 61.8106
+        unit: kN
+        rel_tol: 1.0e-05
+      torsional_mode_force:
+        value: 61.8106
+        unit: kN
+        rel_tol: 1.0e-05
+      torsional_force:
+        value: 65.2937
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_force_y:
+        value: 303.984
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_force_z:
+        value: 476.702
+        unit: kN
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 81.2994
+        unit: mm
+        rel_tol: 1.0e-05
+      beta:
+        value: 0.621762
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_flexural_force:
+        value: 61.81062336727946
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2204-V6
+  title: 'Unequal l_y and l_T: approximate result'
+  kind: hand_calculation
+  source: (6.35) needs l_y = l_T; warning.
+  inputs:
+    area: 584 mm**2
+    inertia_y: 2.07e6 mm**4
+    inertia_z: 3.3e5 mm**4
+    torsion_constant: 779 mm**4
+    warping_constant: 1.6e9 mm**6
+    shear_centre_y: -50 mm
+    length_y: 3000 mm
+    length_z: 1500 mm
+    torsional_length: 2100 mm
+  expect:
+    warnings:
+    - unequal_lengths
+    results:
+      critical_force:
+        value: 110.662
+        unit: kN
+        rel_tol: 1.0e-05
+      torsional_mode_force:
+        value: 110.662
+        unit: kN
+        rel_tol: 1.0e-05
+      torsional_flexural_force:
+        value: 110.662
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_force_y:
+        value: 476.702
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_force_z:
+        value: 303.984
+        unit: kN
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 81.2994
+        unit: mm
+        rel_tol: 1.0e-05
+      beta:
+        value: 0.621762
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_force:
+        value: 123.316117547223
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2204-B1
+  title: 'Boundary: y_0 → 0 gives N_cr,TF → min(N_cr,y, N_cr,T)'
+  kind: boundary
+  source: With y_0 = 1e-6 mm, β = 1 and (6.35) reduces to the smaller of N_cr,y and N_cr,T.
+  inputs:
+    area: 584 mm**2
+    inertia_y: 2.07e6 mm**4
+    inertia_z: 3.3e5 mm**4
+    torsion_constant: 779 mm**4
+    warping_constant: 1.6e9 mm**6
+    shear_centre_y: 0.000001 mm
+    length_y: 3000 mm
+    length_z: 1500 mm
+    torsional_length: 3000 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_force:
+        value: 105.014
+        unit: kN
+        rel_tol: 1.0e-05
+      torsional_mode_force:
+        value: 105.014
+        unit: kN
+        rel_tol: 1.0e-05
+      torsional_force:
+        value: 105.014
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_force_y:
+        value: 476.702
+        unit: kN
+        rel_tol: 1.0e-05
+      flexural_force_z:
+        value: 303.984
+        unit: kN
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 64.1061
+        unit: mm
+        rel_tol: 1.0e-05
+      beta:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      torsional_flexural_force:
+        value: 105.01396287034066
+        unit: kN
+        rel_tol: 1.0e-06
+- id: G-2204-R1
+  title: 'Reject: no axis of symmetry'
+  kind: reject
+  source: y_0 and z_0 both non-zero.
+  inputs:
+    area: 584 mm**2
+    inertia_y: 2.07e6 mm**4
+    inertia_z: 3.3e5 mm**4
+    torsion_constant: 779 mm**4
+    warping_constant: 1.6e9 mm**6
+    shear_centre_y: -50 mm
+    shear_centre_z: 10 mm
+    length_y: 3000 mm
+    length_z: 1500 mm
+    torsional_length: 3000 mm
+  expect_error: out_of_scope
