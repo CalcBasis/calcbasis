@@ -3792,3 +3792,34 @@ def test_batch81_stainless():
              thickness="2 mm")  # fmt: skip
     assert r["section_class"] == 4
     assert r["effective_width"] == pytest.approx(c, rel=2e-3)
+
+
+def test_batch82_webs_doublers_hybrid():
+    # (6.18) scales with α, so category 2 sheeting with l_a = 10 mm is exactly twice category 1
+    sh = dict(webs="two_or_more", basic_yield_strength="350 MPa", thickness="0.75 mm", web_height="100 mm",
+              inner_radius="3 mm", web_angle="70 deg", bearing_length="100 mm", end_distance="500 mm",
+              profile="sheeting")  # fmt: skip
+    c1 = _run("G-7008", category="category_1", **sh)["web_resistance"]
+    c2 = _run("G-7008", category="category_2", shear_larger="6 kN", shear_smaller="2 kN", **sh)["web_resistance"]
+    assert c2 == pytest.approx(2 * c1, rel=1e-12)
+    # l_a is continuous across the interpolation band of (6.19)
+    lo = _run("G-7008", category="category_2", shear_larger="6 kN", shear_smaller="4.000001 kN", **sh)
+    hi = _run("G-7008", category="category_2", shear_larger="6.5 kN", shear_smaller="3.5 kN", **sh)
+    assert lo["web_resistance"] == pytest.approx(_run("G-7008", category="category_2", shear_larger="5 kN",
+                                                      shear_smaller="5 kN", **sh)["web_resistance"], rel=1e-5)  # fmt: skip
+    assert hi["web_resistance"] == pytest.approx(c2, rel=1e-12)
+    # F12: the strength is the least limit-state stress times S_min, whichever order they are given in
+    ap = dict(yield_strength="345 MPa", min_section_modulus="200000 mm**3", design_basis="LRFD")
+    a = _run("G-3011", ltb_critical_stress="280 MPa", local_critical_stress="300 MPa", **ap)
+    b = _run("G-3011", ltb_critical_stress="300 MPa", local_critical_stress="280 MPa", **ap)
+    assert a["nominal_moment"] == b["nominal_moment"] == pytest.approx(280 * 200000 / 1e6)
+    # a doubler of exactly the required thickness brings the utilization to 1
+    pz = dict(yield_strength="345 MPa", column_depth="360 mm", web_thickness="11 mm", gross_area="16000 mm**2",
+              axial_force="1000 kN", panel_deformation="not_considered", design_basis="LRFD",
+              doubler_yield_strength="345 MPa", required_shear="1200 kN")  # fmt: skip
+    t_req = _run("G-6007", **pz)["required_thickness"]
+    assert _run("G-6007", doubler_thickness=f"{t_req} mm", **pz)["utilization"] == pytest.approx(1.0, rel=1e-9)
+    # with f_yf = f_yw the hybrid web equals the homogeneous web
+    r = _run("G-5404", flange_yield_strength="355 MPa", web_yield_strength="355 MPa", web_depth="1500 mm",
+             web_thickness="12 mm")  # fmt: skip
+    assert r["web_reduction"] == pytest.approx(r["homogeneous_reduction"])

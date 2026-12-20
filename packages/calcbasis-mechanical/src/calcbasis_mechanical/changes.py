@@ -1836,6 +1836,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7008": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 379},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-20",
+            "kind": "change",
+            "summary": "Sections with two or more webs (6.1.7.3, expression (6.18)) and stiffened webs (6.1.7.4, factor (6.22)) added; loading now defaults to single.",
+            "reason": "EN 1993-1-3 6.1.7 covers sheeting, liner trays and hat sections and webs with folded stiffeners, which version 1.0.0 did not.",
+            "effect_on_results": "Results for single unstiffened webs are unchanged. New inputs webs, category, profile, shear forces and stiffener geometry; loading may now be left out (single).",
+            "pr": 382,
+        },
     ],
     "mechanical/G-7009": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 379},
@@ -1857,6 +1866,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-7404": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 381},
+    ],
+    "mechanical/G-3011": [
+        {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 382},
+    ],
+    "mechanical/G-5404": [
+        {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 382},
+    ],
+    "mechanical/G-6007": [
+        {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 382},
     ],
     "mechanical/G-8404": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 374},

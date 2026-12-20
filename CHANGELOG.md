@@ -17,8 +17,12 @@ A calculation's version changes whenever a result or the accepted input range ca
 ## 2026-12-20
 
 - `mechanical/G-2204` 1.0.0 · added · First release. ([#380](https://github.com/CalcBasis/calcbasis/pull/380))
+- `mechanical/G-3011` 1.0.0 · added · First release. ([#382](https://github.com/CalcBasis/calcbasis/pull/382))
+- `mechanical/G-5404` 1.0.0 · added · First release. ([#382](https://github.com/CalcBasis/calcbasis/pull/382))
+- `mechanical/G-6007` 1.0.0 · added · First release. ([#382](https://github.com/CalcBasis/calcbasis/pull/382))
 - `mechanical/G-7007` 1.0.0 · added · First release. ([#379](https://github.com/CalcBasis/calcbasis/pull/379))
 - `mechanical/G-7008` 1.0.0 · added · First release. ([#379](https://github.com/CalcBasis/calcbasis/pull/379))
+- `mechanical/G-7008` 1.1.0 · change · Sections with two or more webs (6.1.7.3, expression (6.18)) and stiffened webs (6.1.7.4, factor (6.22)) added; loading now defaults to single. Reason: EN 1993-1-3 6.1.7 covers sheeting, liner trays and hat sections and webs with folded stiffeners, which version 1.0.0 did not. Effect on results: Results for single unstiffened webs are unchanged. New inputs webs, category, profile, shear forces and stiffener geometry; loading may now be left out (single). ([#382](https://github.com/CalcBasis/calcbasis/pull/382))
 - `mechanical/G-7009` 1.0.0 · added · First release. ([#379](https://github.com/CalcBasis/calcbasis/pull/379))
 - `mechanical/G-7010` 1.0.0 · added · First release. ([#380](https://github.com/CalcBasis/calcbasis/pull/380))
 - `mechanical/G-7011` 1.0.0 · added · First release. ([#380](https://github.com/CalcBasis/calcbasis/pull/380))

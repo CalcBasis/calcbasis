@@ -1,0 +1,251 @@
+calculation: mechanical/G-3011
+cases:
+- id: G-3011-V1
+  title: Z purlin, LTB from the matching channel halved
+  kind: hand_calculation
+  source: F_cr = 0.5·400 = 200 MPa < F_y; M_n = 200·250000 = 50.0 kN·m; φM_n = 45.0 kN·m.
+  inputs:
+    yield_strength: 345 MPa
+    min_section_modulus: 250000 mm**3
+    design_basis: LRFD
+    ltb_critical_stress: 400 MPa
+    z_shape: 'yes'
+    required_moment: 40 kN*m
+  expect:
+    no_warnings: true
+    results:
+      nominal_moment:
+        value: 50.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.888889
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_limit_state:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ltb_stress_used:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      available_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-3011-V2
+  title: Yielding governs when both F_cr exceed F_y
+  kind: hand_calculation
+  source: M_n = 345·250000 = 86.25 kN·m.
+  inputs:
+    yield_strength: 345 MPa
+    min_section_modulus: 250000 mm**3
+    design_basis: LRFD
+    ltb_critical_stress: 500 MPa
+    local_critical_stress: 420 MPa
+  expect:
+    no_warnings: true
+    results:
+      available_moment:
+        value: 77.625
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_stress:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_limit_state:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ltb_stress_used:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 86.25
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-3011-V3
+  title: Local buckling governs, ASD
+  kind: hand_calculation
+  source: F_n = 300 MPa; M_n = 75 kN·m; M_n/1.67 = 44.91.
+  inputs:
+    yield_strength: 345 MPa
+    min_section_modulus: 250000 mm**3
+    design_basis: ASD
+    ltb_critical_stress: 330 MPa
+    local_critical_stress: 300 MPa
+  expect:
+    no_warnings: true
+    results:
+      nominal_moment:
+        value: 75.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_stress:
+        value: 300.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_limit_state:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ltb_stress_used:
+        value: 330.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      available_moment:
+        value: 44.91017964071857
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-3011-V4
+  title: LTB governs, LRFD utilization
+  kind: hand_calculation
+  source: F_n = 250; M_n = 62.5; φM_n = 56.25; 50/56.25.
+  inputs:
+    yield_strength: 345 MPa
+    min_section_modulus: 250000 mm**3
+    design_basis: LRFD
+    ltb_critical_stress: 250 MPa
+    local_critical_stress: 310 MPa
+    required_moment: 50 kN*m
+  expect:
+    no_warnings: true
+    results:
+      available_moment:
+        value: 56.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 62.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_stress:
+        value: 250.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_limit_state:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ltb_stress_used:
+        value: 250.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.8888888888888888
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3011-V5
+  title: Required moment above the available strength
+  kind: hand_calculation
+  source: φM_n = 45; M_r = 60.
+  inputs:
+    yield_strength: 345 MPa
+    min_section_modulus: 250000 mm**3
+    design_basis: LRFD
+    ltb_critical_stress: 200 MPa
+    required_moment: 60 kN*m
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      available_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 50.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_limit_state:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ltb_stress_used:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.3333333333333333
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-3011-V6
+  title: Only yielding checked when no F_cr is given
+  kind: hand_calculation
+  source: M_n = F_y·S_min with a warning.
+  inputs:
+    yield_strength: 345 MPa
+    min_section_modulus: 250000 mm**3
+    design_basis: LRFD
+  expect:
+    warnings:
+    - yielding_only
+    results:
+      available_moment:
+        value: 77.625
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_stress:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_limit_state:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 86.25
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-3011-B1
+  title: 'Boundary: F_cr equal to F_y'
+  kind: boundary
+  source: Ties go to yielding.
+  inputs:
+    yield_strength: 345 MPa
+    min_section_modulus: 250000 mm**3
+    design_basis: LRFD
+    ltb_critical_stress: 345 MPa
+  expect:
+    no_warnings: true
+    results:
+      available_moment:
+        value: 77.625
+        unit: kN*m
+        rel_tol: 1.0e-05
+      nominal_stress:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_limit_state:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ltb_stress_used:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      nominal_moment:
+        value: 86.25
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-3011-R1
+  title: 'Reject: zero section modulus'
+  kind: reject
+  source: S_min must be positive.
+  inputs:
+    yield_strength: 345 MPa
+    min_section_modulus: 0 mm**3
+    design_basis: LRFD
+  expect_error: out_of_scope
