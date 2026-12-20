@@ -1,0 +1,363 @@
+calculation: mechanical/G-8302
+cases:
+- id: G-8302-V1
+  title: 'GB: 10^5 cycles need a check'
+  kind: hand_calculation
+  source: n ≥ 5×10^4.
+  inputs:
+    code: gb_50017
+    cycles: 100000.0
+  expect:
+    no_warnings: true
+    results:
+      further_evaluation_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycle_threshold:
+        value: 50000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8302-V2
+  title: 'GB: 3×10^4 cycles need none'
+  kind: hand_calculation
+  source: n < 5×10^4.
+  inputs:
+    code: gb_50017
+    cycles: 30000.0
+  expect:
+    no_warnings: true
+    results:
+      fatigue_check_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      cycle_threshold:
+        value: 50000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      further_evaluation_required:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8302-V3
+  title: 'GB: range below the Z5 cut-off limit'
+  kind: hand_calculation
+  source: Δσ = 30 − (−5) = 35 < 41 MPa.
+  inputs:
+    code: gb_50017
+    cycles: 2000000.0
+    stress_max: 30 MPa
+    stress_min: -5 MPa
+    category: Z5
+  expect:
+    no_warnings: true
+    results:
+      fatigue_check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycle_threshold:
+        value: 50000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold_stress_range:
+        value: 41.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_ratio:
+        value: 0.853659
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 35.0
+        unit: MPa
+        rel_tol: 1.0e-12
+      further_evaluation_required:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8302-V4
+  title: 'GB: thick transverse weld, γ_t applied'
+  kind: hand_calculation
+  source: γ_t = (25/40)^0.25 = 0.8891; 0.8891·29 = 25.78 > 25 MPa.
+  inputs:
+    code: gb_50017
+    cycles: 2000000.0
+    stress_max: 25 MPa
+    stress_min: 0 MPa
+    category: Z8
+    plate_thickness: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      fatigue_check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycle_threshold:
+        value: 50000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 25.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      thickness_factor:
+        value: 0.88914
+        unit: '1'
+        rel_tol: 1.0e-05
+      range_ratio:
+        value: 0.969554
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold_stress_range:
+        value: 25.78505144556438
+        unit: MPa
+        rel_tol: 1.0e-09
+      further_evaluation_required:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8302-V5
+  title: 'GB: non-welded detail without tension'
+  kind: hand_calculation
+  source: σ_max = −10 MPa ≤ 0 (16.1.3).
+  inputs:
+    code: gb_50017
+    cycles: 1000000.0
+    detail: non_welded
+    stress_max: -10 MPa
+    stress_min: -80 MPa
+  expect:
+    warnings:
+    - no_tension
+    results:
+      further_evaluation_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      cycle_threshold:
+        value: 50000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 46.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_check_required:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8302-V6
+  title: 'GB: non-welded range above the Z1 cut-off'
+  kind: hand_calculation
+  source: Δσ = 150 − 0.7·50 = 115 > 85 MPa.
+  inputs:
+    code: gb_50017
+    cycles: 1000000.0
+    detail: non_welded
+    stress_max: 150 MPa
+    stress_min: 50 MPa
+    category: Z1
+  expect:
+    no_warnings: true
+    results:
+      fatigue_check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycle_threshold:
+        value: 50000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold_stress_range:
+        value: 85.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_ratio:
+        value: 1.35294
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 115.0
+        unit: MPa
+        rel_tol: 1.0e-12
+      further_evaluation_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8302-V7
+  title: 'AISC: range below F_TH'
+  kind: hand_calculation
+  source: Δσ = 40 + 20 = 60 < 69 MPa; 0.66·345 = 227.7.
+  inputs:
+    code: aisc_360
+    cycles: 30000.0
+    stress_max: 40 MPa
+    stress_min: -20 MPa
+    threshold_stress_range: 69 MPa
+    yield_strength: 345 MPa
+  expect:
+    no_warnings: true
+    results:
+      fatigue_check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycle_threshold:
+        value: 20000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 60.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold_stress_range:
+        value: 69.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      range_ratio:
+        value: 0.869565
+        unit: '1'
+        rel_tol: 1.0e-05
+      further_evaluation_required:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      peak_stress_limit:
+        value: 227.7
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-8302-V8
+  title: 'AISC: HSS under code wind'
+  kind: hand_calculation
+  source: Exempt by 3.1.
+  inputs:
+    code: aisc_360
+    cycles: 1000000.0
+    hss_under_wind: 'yes'
+  expect:
+    warnings:
+    - hss_wind
+    results:
+      further_evaluation_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      cycle_threshold:
+        value: 20000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_check_required:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8302-V9
+  title: 'AISC: peak above 0.66F_y'
+  kind: hand_calculation
+  source: 250 > 0.66·345 = 227.7 MPa.
+  inputs:
+    code: aisc_360
+    cycles: 100000.0
+    stress_max: 250 MPa
+    stress_min: 50 MPa
+    yield_strength: 345 MPa
+  expect:
+    warnings:
+    - peak_exceeded
+    results:
+      fatigue_check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycle_threshold:
+        value: 20000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      peak_stress_limit:
+        value: 227.7
+        unit: MPa
+        rel_tol: 1.0e-05
+      further_evaluation_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8302-B1
+  title: 'Boundary: GB n exactly 5×10^4'
+  kind: boundary
+  source: ≥ triggers the check.
+  inputs:
+    code: gb_50017
+    cycles: 50000.0
+  expect:
+    no_warnings: true
+    results:
+      further_evaluation_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      cycle_threshold:
+        value: 50000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8302-B2
+  title: 'Boundary: AISC n exactly 20,000'
+  kind: boundary
+  source: Only more than 20,000 triggers it.
+  inputs:
+    code: aisc_360
+    cycles: 20000.0
+  expect:
+    no_warnings: true
+    results:
+      further_evaluation_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      cycle_threshold:
+        value: 20000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_check_required:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8302-R1
+  title: 'Reject: AISC threshold with the GB code'
+  kind: reject
+  source: F_TH belongs to AISC.
+  inputs:
+    code: gb_50017
+    cycles: 100000.0
+    threshold_stress_range: 69 MPa
+  expect_error: invalid_value
+- id: G-8302-R2
+  title: 'Reject: maximum stress without the minimum'
+  kind: reject
+  source: Both are needed for the range.
+  inputs:
+    code: gb_50017
+    cycles: 100000.0
+    stress_max: 50 MPa
+  expect_error: missing_input

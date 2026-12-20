@@ -3843,3 +3843,22 @@ def test_batch83_joints():
               cut_length="375 mm", cut_depth="40 mm")  # fmt: skip
     rad = rb["cut_radius"]
     assert rad - (rad**2 - (375 / 2) ** 2) ** 0.5 == pytest.approx(40.0, rel=1e-9)
+
+
+def test_batch84_serviceability_fatigue():
+    # G-7508: I_LB equals the parallel-axis sum about Y_ENA, which is the first-moment centroid
+    from calcbasis_mechanical.steel.g7508_aisc_composite_lower_bound_inertia import lower_bound_inertia
+
+    a, i, d1, d3, aq = 6650.0, 2.29e8, 100.0, 225.0, 2898.55
+    y, i_lb = lower_bound_inertia(a, i, d1, d3, aq)
+    assert abs(a * (y - d3) + aq * (y - 2 * d3 - d1)) < 1e-6
+    # moving the axis away from Y_ENA can only increase the second moment
+    assert i_lb <= i + a * (y + 1 - d3) ** 2 + aq * (2 * d3 + d1 - y - 1) ** 2
+    # G-8001: the 0.9 crane factor starts just above 12 m
+    at = _run("G-8001", case="crane_girder_heavy_duty", span="12000 mm")["allowable_total"]
+    past = _run("G-8001", case="crane_girder_heavy_duty", span="12001 mm")["allowable_total"]
+    assert abs(at - 12.0) < 1e-12 and abs(past - 0.9 * 12.001) < 1e-9
+    # G-8302: a welded range is independent of a shift of mean stress; non-welded is not
+    r1 = _run("G-8302", code="gb_50017", cycles=1e6, stress_max="60 MPa", stress_min="10 MPa")["stress_range"]
+    r2 = _run("G-8302", code="gb_50017", cycles=1e6, stress_max="80 MPa", stress_min="30 MPa")["stress_range"]
+    assert abs(r1 - r2) < 1e-12

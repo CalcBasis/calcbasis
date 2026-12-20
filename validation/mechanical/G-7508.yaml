@@ -1,0 +1,281 @@
+calculation: mechanical/G-7508
+cases:
+- id: G-7508-V1
+  title: Lower bound inertia of a partially composite beam
+  kind: hand_calculation
+  source: ΣQ_n/F_y = 1e6/345 = 2898.6 mm²; Y_ENA = (6650·225 + 2898.6·550)/9548.6 = 323.7 mm; I_LB by C-I3-1.
+  inputs:
+    steel_area: 6650 mm**2
+    steel_inertia: 2.29e8 mm**4
+    yield_strength: 345 MPa
+    concrete_force_distance: 100 mm
+    steel_force_distance: 225 mm
+    anchor_strength_sum: 1000 kN
+  expect:
+    no_warnings: true
+    results:
+      anchor_equivalent_area:
+        value: 2898.55
+        unit: mm^2
+        rel_tol: 1.0e-05
+      neutral_axis_height:
+        value: 323.65675039842154
+        unit: mm
+        rel_tol: 1.0e-09
+      lower_bound_inertia:
+        value: 442221901.79858845
+        unit: mm**4
+        rel_tol: 1.0e-09
+- id: G-7508-V2
+  title: Equivalent inertia with C_f given
+  kind: hand_calculation
+  source: ΣQ_n/C_f = 1000/2294.25 = 0.4359; I_equiv = 2.29e8 + √0.4359·(7.5e8 − 2.29e8).
+  inputs:
+    steel_area: 6650 mm**2
+    steel_inertia: 2.29e8 mm**4
+    yield_strength: 345 MPa
+    concrete_force_distance: 100 mm
+    steel_force_distance: 225 mm
+    anchor_strength_sum: 1000 kN
+    full_composite_force: 2294.25 kN
+    transformed_inertia: 7.5e8 mm**4
+  expect:
+    no_warnings: true
+    results:
+      anchor_equivalent_area:
+        value: 2898.55
+        unit: mm^2
+        rel_tol: 1.0e-05
+      neutral_axis_height:
+        value: 323.657
+        unit: mm
+        rel_tol: 1.0e-05
+      lower_bound_inertia:
+        value: 442222000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      full_composite_force:
+        value: 2294.25
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_ratio:
+        value: 0.435872
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_inertia:
+        value: 572967455.0189846
+        unit: mm**4
+        rel_tol: 1.0e-09
+- id: G-7508-V3
+  title: C_f from the slab and the effective modulus
+  kind: hand_calculation
+  source: C_f = min(6650·345, 0.85·28·280000) = 2294.25 kN; S_eff = 1.0e6 + √0.4359·0.35e6.
+  inputs:
+    steel_area: 6650 mm**2
+    steel_inertia: 2.29e8 mm**4
+    yield_strength: 345 MPa
+    concrete_force_distance: 100 mm
+    steel_force_distance: 225 mm
+    anchor_strength_sum: 1000 kN
+    concrete_strength: 28 MPa
+    slab_area: 280000 mm**2
+    steel_modulus: 1.0e6 mm**3
+    transformed_modulus: 1.35e6 mm**3
+  expect:
+    no_warnings: true
+    results:
+      anchor_equivalent_area:
+        value: 2898.55
+        unit: mm^2
+        rel_tol: 1.0e-05
+      neutral_axis_height:
+        value: 323.657
+        unit: mm
+        rel_tol: 1.0e-05
+      lower_bound_inertia:
+        value: 442222000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      composite_ratio:
+        value: 0.435872
+        unit: '1'
+        rel_tol: 1.0e-05
+      full_composite_force:
+        value: 2294.25
+        unit: kN
+        rel_tol: 1.0e-12
+      effective_modulus:
+        value: 1231072.1866730223
+        unit: mm**3
+        rel_tol: 1.0e-09
+- id: G-7508-V4
+  title: 'ΣQ_n above C_f: fully composite'
+  kind: hand_calculation
+  source: '2500 > 2294.25: ratio 1, I_equiv = I_tr.'
+  inputs:
+    steel_area: 6650 mm**2
+    steel_inertia: 2.29e8 mm**4
+    yield_strength: 345 MPa
+    concrete_force_distance: 100 mm
+    steel_force_distance: 225 mm
+    anchor_strength_sum: 2500 kN
+    full_composite_force: 2294.25 kN
+    transformed_inertia: 7.5e8 mm**4
+  expect:
+    warnings:
+    - full_composite
+    results:
+      anchor_equivalent_area:
+        value: 7246.38
+        unit: mm^2
+        rel_tol: 1.0e-05
+      neutral_axis_height:
+        value: 394.474
+        unit: mm
+        rel_tol: 1.0e-05
+      lower_bound_inertia:
+        value: 595275000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      full_composite_force:
+        value: 2294.25
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_inertia:
+        value: 750000000.0
+        unit: mm**4
+        rel_tol: 1.0e-12
+- id: G-7508-V5
+  title: 'Low composite ratio: only I_LB'
+  kind: hand_calculation
+  source: 400/2294.25 = 0.174 < 0.25.
+  inputs:
+    steel_area: 6650 mm**2
+    steel_inertia: 2.29e8 mm**4
+    yield_strength: 345 MPa
+    concrete_force_distance: 100 mm
+    steel_force_distance: 225 mm
+    anchor_strength_sum: 400 kN
+    full_composite_force: 2294.25 kN
+    transformed_inertia: 7.5e8 mm**4
+  expect:
+    warnings:
+    - low_composite_ratio
+    results:
+      anchor_equivalent_area:
+        value: 1159.42
+        unit: mm^2
+        rel_tol: 1.0e-05
+      neutral_axis_height:
+        value: 273.251
+        unit: mm
+        rel_tol: 1.0e-05
+      full_composite_force:
+        value: 2294.25
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_ratio:
+        value: 0.174349
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_bound_inertia:
+        value: 333282267.7925211
+        unit: mm**4
+        rel_tol: 1.0e-09
+- id: G-7508-V6
+  title: Concrete force at the steel top (d_1 = 0)
+  kind: hand_calculation
+  source: d_1 = 0 gives the smallest lever arm.
+  inputs:
+    steel_area: 6650 mm**2
+    steel_inertia: 2.29e8 mm**4
+    yield_strength: 345 MPa
+    concrete_force_distance: 0 mm
+    steel_force_distance: 225 mm
+    anchor_strength_sum: 1000 kN
+  expect:
+    no_warnings: true
+    results:
+      anchor_equivalent_area:
+        value: 2898.55
+        unit: mm^2
+        rel_tol: 1.0e-05
+      lower_bound_inertia:
+        value: 331195000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      neutral_axis_height:
+        value: 293.3008271989072
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-7508-B1
+  title: 'Boundary: ΣQ_n/C_f exactly 0.25'
+  kind: boundary
+  source: 'ΣQ_n = 0.25·2000 = 500 kN: C-I3-3 still used.'
+  inputs:
+    steel_area: 6650 mm**2
+    steel_inertia: 2.29e8 mm**4
+    yield_strength: 345 MPa
+    concrete_force_distance: 100 mm
+    steel_force_distance: 225 mm
+    anchor_strength_sum: 500 kN
+    full_composite_force: 2000 kN
+    transformed_inertia: 7.5e8 mm**4
+  expect:
+    no_warnings: true
+    results:
+      anchor_equivalent_area:
+        value: 1449.28
+        unit: mm^2
+        rel_tol: 1.0e-05
+      neutral_axis_height:
+        value: 283.155
+        unit: mm
+        rel_tol: 1.0e-05
+      lower_bound_inertia:
+        value: 354688000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      full_composite_force:
+        value: 2000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      composite_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_inertia:
+        value: 489500000.0
+        unit: mm**4
+        rel_tol: 1.0e-09
+- id: G-7508-R1
+  title: 'Reject: I_tr below I_s'
+  kind: reject
+  source: The transformed section cannot be weaker than the steel.
+  inputs:
+    steel_area: 6650 mm**2
+    steel_inertia: 2.29e8 mm**4
+    yield_strength: 345 MPa
+    concrete_force_distance: 100 mm
+    steel_force_distance: 225 mm
+    anchor_strength_sum: 1000 kN
+    full_composite_force: 2000 kN
+    transformed_inertia: 1.0e8 mm**4
+  expect_error: invalid_value
+- id: G-7508-R2
+  title: 'Reject: I_tr without C_f'
+  kind: reject
+  source: C_f is needed for the ratio.
+  inputs:
+    steel_area: 6650 mm**2
+    steel_inertia: 2.29e8 mm**4
+    yield_strength: 345 MPa
+    concrete_force_distance: 100 mm
+    steel_force_distance: 225 mm
+    anchor_strength_sum: 1000 kN
+    transformed_inertia: 7.5e8 mm**4
+  expect_error: missing_input

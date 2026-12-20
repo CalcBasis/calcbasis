@@ -1,0 +1,249 @@
+calculation: mechanical/G-8001
+cases:
+- id: G-8001-V1
+  title: Heavy-duty crane girder, 9 m
+  kind: hand_calculation
+  source: '[v_T] = 9000/1000 = 9 mm; 8/9.'
+  inputs:
+    case: crane_girder_heavy_duty
+    span: 9000 mm
+    total_deflection: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      design_span:
+        value: 9000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_denominator:
+        value: 1000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_total_deflection:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-05
+      allowable_total:
+        value: 9.0
+        unit: mm
+        rel_tol: 1.0e-12
+      total_utilisation:
+        value: 0.8888888888888888
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8001-V2
+  title: Heavy-duty crane girder over 12 m (note 3)
+  kind: hand_calculation
+  source: 15000/1000·0.9 = 13.5 mm.
+  inputs:
+    case: crane_girder_heavy_duty
+    span: 15000 mm
+  expect:
+    warnings:
+    - long_crane_girder
+    results:
+      design_span:
+        value: 15000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_denominator:
+        value: 1111.11
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_total:
+        value: 13.5
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8001-V3
+  title: Main floor beam with camber
+  kind: hand_calculation
+  source: '[v_T] = 9000/400 = 22.5, [v_Q] = 9000/500 = 18; net 20 − 5 = 15 → 0.667; 12/18 = 0.667.'
+  inputs:
+    case: main_beam_or_truss
+    span: 9000 mm
+    total_deflection: 20 mm
+    camber: 5 mm
+    variable_deflection: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      design_span:
+        value: 9000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      allowable_total:
+        value: 22.5
+        unit: mm
+        rel_tol: 1.0e-05
+      total_denominator:
+        value: 400.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_variable:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-05
+      variable_denominator:
+        value: 500.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_total_deflection:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_utilisation:
+        value: 0.6666666666666666
+        unit: '1'
+        rel_tol: 1.0e-12
+      variable_utilisation:
+        value: 0.6666666666666666
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8001-V4
+  title: Cantilever, l = twice the overhang (note 1)
+  kind: hand_calculation
+  source: 'l = 4000: l/250 = 16, l/300 = 13.33.'
+  inputs:
+    case: other_beam
+    span: 2000 mm
+    cantilever: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      design_span:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_denominator:
+        value: 250.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      variable_denominator:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_total:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-12
+      allowable_variable:
+        value: 13.333333333333334
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8001-V5
+  title: Purlin under metal roofing over the limit
+  kind: hand_calculation
+  source: 6000/150 = 40 < 45 mm.
+  inputs:
+    case: purlin_profiled_metal_roofing
+    span: 6000 mm
+    total_deflection: 45 mm
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      design_span:
+        value: 6000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      allowable_total:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_denominator:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      net_total_deflection:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_utilisation:
+        value: 1.125
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8001-V6
+  title: Wall column with ductile cladding (note 4)
+  kind: hand_calculation
+  source: 'l/300 in place of l/400: 20 mm.'
+  inputs:
+    case: wall_column_horizontal
+    span: 6000 mm
+    ductile_cladding: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      design_span:
+        value: 6000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      variable_denominator:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_variable:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8001-V7
+  title: Braking structure, A7/A8 cranes (B.1.2)
+  kind: hand_calculation
+  source: l/2200 = 11000/2200 = 5 mm.
+  inputs:
+    case: crane_braking_structure_a7_a8
+    span: 11000 mm
+  expect:
+    no_warnings: true
+    results:
+      design_span:
+        value: 11000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_denominator:
+        value: 2200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_total:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8001-B1
+  title: 'Boundary: crane girder of exactly 12 m keeps the full limit'
+  kind: boundary
+  source: 12000/900 = 13.33 mm.
+  inputs:
+    case: crane_girder_medium_duty
+    span: 12000 mm
+  expect:
+    no_warnings: true
+    results:
+      design_span:
+        value: 12000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_denominator:
+        value: 900.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_total:
+        value: 13.333333333333334
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8001-R1
+  title: 'Reject: total deflection for wall framing'
+  kind: reject
+  source: No [v_T] for wall columns.
+  inputs:
+    case: wall_column_horizontal
+    span: 6000 mm
+    total_deflection: 10 mm
+  expect_error: invalid_value
+- id: G-8001-R2
+  title: 'Reject: ductile cladding note on a floor beam'
+  kind: reject
+  source: Note 4 is for wall framing only.
+  inputs:
+    case: main_beam_or_truss
+    span: 6000 mm
+    ductile_cladding: 'yes'
+  expect_error: invalid_value
