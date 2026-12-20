@@ -4014,3 +4014,40 @@ def test_batch89_joint_stiffness_class_column_base_stiffness_composite_shear():
         reinforcement_shear="150 kN",
     )
     assert shear["available_shear"] == pytest.approx(max(450, 300, 0.75 * 650))
+
+
+def test_batch90_composite_creep_slab_shear_load_width():
+    beam = dict(
+        concrete_modulus="33000 MPa",
+        steel_area="5381 mm**2",
+        steel_inertia="83.56e6 mm**4",
+        steel_depth="300 mm",
+        effective_width="2000 mm",
+        slab_thickness="80 mm",
+        rib_height="50 mm",
+    )
+    long_term = _run("G-7509", method="general", creep_coefficient=2.5, **beam)
+    assert long_term["permanent_ratio"] == pytest.approx(210000 / 33000 * (1 + 1.1 * 2.5))
+    # more creep means a softer section, but never softer than the steel alone
+    assert 83.56e6 < long_term["permanent_inertia"] < long_term["shrinkage_inertia"] < long_term["short_term_inertia"]
+    mk = dict(
+        method="m_k",
+        width="1000 mm",
+        effective_depth="120 mm",
+        sheet_area="1500 mm**2",
+        m_factor="180 MPa",
+        k_factor="0.1 MPa",
+    )
+    simple = _run("G-7515", span="3 m", **mk)
+    internal = _run("G-7515", span="3 m", span_type="continuous_internal", **mk)
+    assert internal["shear_resistance"] > simple["shear_resistance"]
+    width = _run(
+        "G-7516",
+        load_width="100 mm",
+        concrete_depth="70 mm",
+        rib_height="60 mm",
+        span="3 m",
+        load_distance="1500 mm",
+        span_type="simple_or_exterior",
+    )
+    assert width["bending_width"] == pytest.approx(240 + 2 * 1500 * 0.5)
