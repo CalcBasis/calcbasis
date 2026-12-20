@@ -3740,3 +3740,26 @@ def test_batch79_cold_formed_resistances():
     r = _run("G-7009", design_moment="1 kN*m", moment_resistance="1 kN*m", design_force="1 kN",
              web_resistance="4 kN")  # fmt: skip
     assert r["interaction_value"] == pytest.approx(1.25) and r["utilization"] == pytest.approx(1.0)
+
+
+def test_batch80_cold_formed_buckling():
+    # (6.35) lies below both N_cr,y and N_cr,T and tends to the smaller one as y_0 → 0
+    sec = dict(area="584 mm**2", inertia_y="2.07e6 mm**4", inertia_z="3.3e5 mm**4", torsion_constant="779 mm**4",
+               warping_constant="1.6e9 mm**6", length_y="3000 mm", length_z="1500 mm", torsional_length="3000 mm")  # fmt: skip
+    r = _run("G-2204", shear_centre_y="-50 mm", **sec)
+    assert r["torsional_flexural_force"] < min(r["flexural_force_y"], r["torsional_force"])
+    near = _run("G-2204", shear_centre_y="-0.001 mm", **sec)
+    assert near["torsional_flexural_force"] == pytest.approx(min(near["flexural_force_y"], near["torsional_force"]))
+    # the root of (6.35) satisfies the coupled equation (N_y − N)(N_T − N) − N²(y_0/i_0)² = 0
+    n, ny, nt, i0 = r["torsional_flexural_force"], r["flexural_force_y"], r["torsional_force"], r["polar_radius"]
+    assert (ny - n) * (nt - n) == pytest.approx(n**2 * (50 / i0) ** 2, rel=1e-9)
+    # χ falls with the curve letter at the same slenderness
+    base = dict(yield_strength="350 MPa", mode="flexural", effective_area="800 mm**2", critical_force="400 kN")
+    a = _run("G-7010", section="i_built_up", axis="y", **base)["reduction_factor"]
+    b = _run("G-7010", section="channel_or_z", **base)["reduction_factor"]
+    c = _run("G-7010", section="other", **base)["reduction_factor"]
+    assert a > b > c
+    # x^0.8 > x for x < 1, so (6.36) is stricter than the linear sum: 0.5 + 0.5 fails
+    r = _run("G-7011", design_axial_force="50 kN", buckling_resistance="100 kN", design_moment="4 kN*m",
+             moment_resistance="8 kN*m")  # fmt: skip
+    assert r["interaction_value"] == pytest.approx(2 * 0.5**0.8) and r["interaction_value"] > 1.0
