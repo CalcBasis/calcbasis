@@ -1,0 +1,368 @@
+calculation: mechanical/G-9501
+cases:
+- id: G-9501-V1
+  title: Fully locked rope, socketed, no bending measures
+  kind: hand_calculation
+  source: F_min = K·d²·R_r/1000; F_uk = F_min·1.0; F_Rd = F_uk/(1.5·1.00); A_m = π·d²·0.84/4; σ_uk = F_uk/A_m; f_SLS
+    = 0.45σ_uk.
+  inputs:
+    component: group_b_rope
+    bending_measures: 'no'
+    diameter: 60 mm
+    breaking_force_factor: '0.6'
+    rope_grade: 1570 MPa
+    termination: metal_socket
+    rope_construction: locked_2_z_layers
+    design_force: 1500 kN
+    service_force: 1000 kN
+  expect:
+    warnings:
+    - proof_not_checked
+    results:
+      utilisation:
+        value: 0.663482
+        unit: '1'
+        rel_tol: 1.0e-05
+      service_stress:
+        value: 421.045
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.655291
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_breaking_force:
+        value: 3391.2
+        unit: kN
+        rel_tol: 1.0e-05
+      partial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      breaking_stress:
+        value: 1427.85
+        unit: MPa
+        rel_tol: 1.0e-05
+      breaking_strength:
+        value: 3391.2
+        unit: kN
+        rel_tol: 1.0e-09
+      tension_resistance:
+        value: 2260.7999999999997
+        unit: kN
+        rel_tol: 1.0e-09
+      metallic_area:
+        value: 2375.0440461138833
+        unit: mm**2
+        rel_tol: 1.0e-09
+      self_weight:
+        value: 0.19712865582745231
+        unit: kN/m
+        rel_tol: 1.0e-09
+      stress_limit:
+        value: 642.5312416824232
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-9501-V2
+  title: 'Parallel strand bundle with bending measures: breaking term governs'
+  kind: hand_calculation
+  source: F_uk = A_m·f_uk = 2850 × 1860; γR = 0.90; F_uk/1.35 = 3927 < F_k/0.9 = 5222.
+  inputs:
+    component: bar_or_group_c
+    bending_measures: 'yes'
+    metallic_area: 2850 mm**2
+    tensile_strength: 1860 MPa
+    proof_strength: 4700 kN
+    design_force: 3000 kN
+    service_force: 2000 kN
+    stress_stage: construction_first
+  expect:
+    no_warnings: true
+    results:
+      metallic_area:
+        value: 2850.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      service_stress:
+        value: 701.754
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.628812
+        unit: '1'
+        rel_tol: 1.0e-05
+      partial_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      breaking_stress:
+        value: 1860.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      breaking_strength:
+        value: 5301.0
+        unit: kN
+        rel_tol: 1.0e-09
+      tension_resistance:
+        value: 3926.6666666666665
+        unit: kN
+        rel_tol: 1.0e-09
+      stress_limit:
+        value: 1116.0
+        unit: MPa
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 0.7640067911714771
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9501-V3
+  title: 'Strand rope with swaged socket: loss factor 0.9'
+  kind: hand_calculation
+  source: F_uk = 0.356 × 40² × 1770/1000 × 0.9; A_m = π·40²·0.56/4; g_k = 930×10⁻⁷·A_m.
+  inputs:
+    component: group_b_rope
+    bending_measures: 'no'
+    diameter: 40 mm
+    breaking_force_factor: '0.356'
+    rope_grade: 1770 MPa
+    termination: swaged_socket
+    rope_construction: strand_rope
+    proof_strength: 700 kN
+    service_force: 300 kN
+    stress_stage: service_with_bending
+  expect:
+    no_warnings: true
+    results:
+      service_stress:
+        value: 426.308
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 0.66125
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_breaking_force:
+        value: 1008.19
+        unit: kN
+        rel_tol: 1.0e-05
+      partial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      breaking_stress:
+        value: 1289.4
+        unit: MPa
+        rel_tol: 1.0e-05
+      breaking_strength:
+        value: 907.3728
+        unit: kN
+        rel_tol: 1.0e-09
+      tension_resistance:
+        value: 604.9152
+        unit: kN
+        rel_tol: 1.0e-09
+      metallic_area:
+        value: 703.7167544041138
+        unit: mm**2
+        rel_tol: 1.0e-09
+      self_weight:
+        value: 0.06544565815958257
+        unit: kN/m
+        rel_tol: 1.0e-09
+      stress_limit:
+        value: 644.7002961925612
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-9501-V4
+  title: Proof strength governs, design force too large
+  kind: hand_calculation
+  source: 'Bar: F_uk = 1000 × 1030/1000 = 1030; F_k = 600; F_Rd = min(686.7, 600) = 600.'
+  inputs:
+    component: bar_or_group_c
+    bending_measures: 'no'
+    metallic_area: 1000 mm**2
+    tensile_strength: 1030 MPa
+    proof_strength: 600 kN
+    design_force: 650 kN
+  expect:
+    warnings:
+    - resistance_exceeded
+    results:
+      breaking_strength:
+        value: 1030.0
+        unit: kN
+        rel_tol: 1.0e-05
+      metallic_area:
+        value: 1000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 463.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      partial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      breaking_stress:
+        value: 1030.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      tension_resistance:
+        value: 600.0
+        unit: kN
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 1.0833333333333333
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9501-V5
+  title: U-bolt grips, service stress above the limit
+  kind: hand_calculation
+  source: F_uk = 0.6 × 50² × 1570/1000 × 0.8; A_m given; σ = 1800/1500 = 1.2 kN/mm².
+  inputs:
+    component: group_b_rope
+    bending_measures: 'yes'
+    diameter: 50 mm
+    breaking_force_factor: '0.6'
+    rope_grade: 1570 MPa
+    termination: u_bolt_grip
+    metallic_area: 1500 mm**2
+    proof_strength: 1800 kN
+    service_force: 1800 kN
+    stress_stage: construction_after
+  expect:
+    warnings:
+    - stress_limit_exceeded
+    results:
+      metallic_area:
+        value: 1500.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      stress_ratio:
+        value: 1.73712
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_breaking_force:
+        value: 2355.0
+        unit: kN
+        rel_tol: 1.0e-05
+      partial_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      breaking_stress:
+        value: 1256.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      breaking_strength:
+        value: 1884.0
+        unit: kN
+        rel_tol: 1.0e-09
+      tension_resistance:
+        value: 1395.5555555555554
+        unit: kN
+        rel_tol: 1.0e-09
+      service_stress:
+        value: 1200.0
+        unit: MPa
+        rel_tol: 1.0e-09
+      stress_limit:
+        value: 690.8
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-9501-V6
+  title: 'Rope without area: stress limit skipped'
+  kind: hand_calculation
+  source: No metallic area or construction, so only the resistance is given.
+  inputs:
+    component: group_b_rope
+    bending_measures: 'no'
+    diameter: 60 mm
+    breaking_force_factor: '0.6'
+    rope_grade: 1570 MPa
+    proof_strength: 3000 kN
+    service_force: 1000 kN
+  expect:
+    warnings:
+    - stress_not_checked
+    results:
+      breaking_strength:
+        value: 3391.2
+        unit: kN
+        rel_tol: 1.0e-05
+      minimum_breaking_force:
+        value: 3391.2
+        unit: kN
+        rel_tol: 1.0e-05
+      partial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_resistance:
+        value: 2260.7999999999997
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9501-B1
+  title: 'Boundary: F_k = F_uk/1.5 makes both terms equal'
+  kind: boundary
+  source: 'F_uk = 1500 kN, F_k = 1000 kN, γR = 1.0: both give 1000 kN.'
+  inputs:
+    component: bar_or_group_c
+    bending_measures: 'no'
+    metallic_area: 1000 mm**2
+    tensile_strength: 1500 MPa
+    proof_strength: 1000 kN
+    design_force: 1000 kN
+  expect:
+    no_warnings: true
+    results:
+      breaking_strength:
+        value: 1500.0
+        unit: kN
+        rel_tol: 1.0e-05
+      metallic_area:
+        value: 1000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      stress_limit:
+        value: 675.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      partial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      breaking_stress:
+        value: 1500.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      tension_resistance:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-09
+      utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9501-R1
+  title: 'Reject: Rope without its rope grade'
+  kind: reject
+  source: Rejected.
+  inputs:
+    component: group_b_rope
+    bending_measures: 'no'
+    diameter: 60 mm
+    breaking_force_factor: '0.6'
+  expect_error: missing_input
+- id: G-9501-R2
+  title: 'Reject: Proof strength above breaking strength'
+  kind: reject
+  source: Rejected.
+  inputs:
+    component: bar_or_group_c
+    bending_measures: 'no'
+    metallic_area: 1000 mm**2
+    tensile_strength: 1000 MPa
+    proof_strength: 1200 kN
+  expect_error: invalid_value
