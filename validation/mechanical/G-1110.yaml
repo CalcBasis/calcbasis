@@ -1,0 +1,165 @@
+calculation: mechanical/G-1110
+cases:
+- id: G-1110-V1
+  title: 'EN 1993-1-1 member buckling: γM1 = 1.00'
+  kind: published
+  source: EN 1993-1-1 6.1(1) Note 2B.
+  inputs:
+    resistance: member_buckling
+    characteristic_resistance: 850 kN
+  expect:
+    warnings:
+    - national_annex
+    results:
+      reciprocal:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      partial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      design_resistance:
+        value: 850.0
+        unit: kN
+        rel_tol: 1.0e-12
+- id: G-1110-V2
+  title: 'EN 1993-1-1 net section fracture: γM2 = 1.25'
+  kind: published
+  source: EN 1993-1-1 6.1(1) Note 2B.
+  inputs:
+    resistance: tension_fracture
+    characteristic_resistance: 500 kN
+  expect:
+    warnings:
+    - national_annex
+    results:
+      reciprocal:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      partial_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-12
+      design_resistance:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-12
+- id: G-1110-V3
+  title: 'EN 1993-1-8 slip at serviceability: γM3,ser = 1.1'
+  kind: published
+  source: EN 1993-1-8 Table 2.1 note.
+  inputs:
+    resistance: slip_serviceability
+    characteristic_resistance: 110 kN
+  expect:
+    warnings:
+    - national_annex
+    results:
+      reciprocal:
+        value: 0.909091
+        unit: '1'
+        rel_tol: 1.0e-05
+      partial_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-12
+      design_resistance:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-12
+- id: G-1110-V4
+  title: 'EN 1993-1-4 stainless cross-section: γM0 = 1.1'
+  kind: published
+  source: EN 1993-1-4 Table 5.1 note.
+  inputs:
+    resistance: stainless_cross_section
+  expect:
+    warnings:
+    - national_annex
+    results:
+      reciprocal:
+        value: 0.909091
+        unit: '1'
+        rel_tol: 1.0e-05
+      partial_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1110-V5
+  title: 'EN 1993-1-9 safe life, high consequence: γMf = 1.35'
+  kind: published
+  source: EN 1993-1-9 Table 3.1.
+  inputs:
+    resistance: fatigue_safe_life_high_consequence
+    characteristic_resistance: 81 kN
+  expect:
+    warnings:
+    - national_annex
+    results:
+      reciprocal:
+        value: 0.740741
+        unit: '1'
+        rel_tol: 1.0e-05
+      partial_factor:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-12
+      design_resistance:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-12
+- id: G-1110-V6
+  title: 'EN 1994-1-1 shear connection: γV = 1.25'
+  kind: published
+  source: EN 1994-1-1 2.4.1.2(5)P.
+  inputs:
+    resistance: shear_connection
+    characteristic_resistance: 100 kN
+  expect:
+    warnings:
+    - national_annex
+    results:
+      reciprocal:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      partial_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-12
+      design_resistance:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-12
+- id: G-1110-B1
+  title: 'Boundary: γR = 0.90 increases the resistance'
+  kind: boundary
+  source: EN 1993-1-11 Table 6.2; R_k/0.9.
+  inputs:
+    resistance: tension_component_bending_reduced
+    characteristic_resistance: 900 kN
+  expect:
+    warnings:
+    - national_annex
+    results:
+      reciprocal:
+        value: 1.11111
+        unit: '1'
+        rel_tol: 1.0e-05
+      partial_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-12
+      design_resistance:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-12
+- id: G-1110-R1
+  title: 'Reject: unknown resistance'
+  kind: reject
+  source: Not in the list.
+  inputs:
+    resistance: gamma_m9
+  expect_error: invalid_value
