@@ -4320,3 +4320,11 @@ def test_batch103_osha_access():
     old = _run("G-9205", ladder_height="100 m", rung_spacing="12 in", clear_width="18 in",
                installed="before_2018_11_19")  # fmt: skip
     assert old["rest_platforms"] == 2
+
+
+def test_batch104_ibc_deflection_and_platform_load():
+    simple = _run("G-8004", member_type="floor", span="6 m", live_deflection="10 mm")
+    cant = _run("G-8004", member_type="floor", span="3 m", cantilever="yes", live_deflection="10 mm")
+    assert simple["live_limit"] == pytest.approx(cant["live_limit"]) == pytest.approx(6000 / 360)
+    plat = _run("G-9207", area_use="working_platform", area="12 m**2", equipment_area="2 m**2")
+    assert plat["total_live_load"] == pytest.approx(20.0)

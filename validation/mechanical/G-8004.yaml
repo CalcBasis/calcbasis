@@ -1,0 +1,294 @@
+calculation: mechanical/G-8004
+cases:
+- id: G-8004-V1
+  title: Steel floor beam, 9 m span
+  kind: hand_calculation
+  source: 'IBC Table 1604.3 floor members: L ≤ l/360 = 25 mm, D + L ≤ l/240 = 37.5 mm with D = 0 for steel (note
+    g).'
+  inputs:
+    member_type: floor
+    span: 9 m
+    live_deflection: 20 mm
+    dead_deflection: 15 mm
+  expect:
+    no_warnings: true
+    results:
+      design_length:
+        value: 9000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_deflection:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      live_limit:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-09
+      total_limit:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-09
+      live_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-09
+      total_ratio:
+        value: 0.5333333333333333
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8004-V2
+  title: Same beam in timber or concrete
+  kind: hand_calculation
+  source: 'Dead load counts: (15 + 20)/37.5.'
+  inputs:
+    member_type: floor
+    span: 9 m
+    live_deflection: 20 mm
+    dead_deflection: 15 mm
+    material: other
+  expect:
+    no_warnings: true
+    results:
+      live_limit:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_limit:
+        value: 37.5
+        unit: mm
+        rel_tol: 1.0e-05
+      live_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_length:
+        value: 9000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_deflection:
+        value: 35.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_ratio:
+        value: 0.9333333333333333
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8004-V3
+  title: Roof beam with plaster ceiling under snow
+  kind: hand_calculation
+  source: S ≤ l/360 = 20 mm; 24 mm fails.
+  inputs:
+    member_type: roof_plaster_ceiling
+    span: 7.2 m
+    snow_wind_deflection: 24 mm
+  expect:
+    warnings:
+    - snow_wind_limit_exceeded
+    results:
+      live_limit:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_limit:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-05
+      design_length:
+        value: 7200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      snow_wind_limit:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-09
+      snow_wind_ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8004-V4
+  title: Girt with brittle finish under wind
+  kind: hand_calculation
+  source: W ≤ l/240 = 25 mm for l = 6 m.
+  inputs:
+    member_type: wall_brittle_finish
+    span: 6 m
+    snow_wind_deflection: 18 mm
+  expect:
+    no_warnings: true
+    results:
+      snow_wind_limit:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-05
+      design_length:
+        value: 6000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      snow_wind_ratio:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8004-V5
+  title: Purlin as a secondary roof member
+  kind: hand_calculation
+  source: 'Note a: live ≤ l/150 = 40 mm for l = 6 m.'
+  inputs:
+    member_type: secondary_roof_member
+    span: 6 m
+    live_deflection: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      live_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_length:
+        value: 6000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      live_limit:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-8004-V6
+  title: Cantilever roof member without ceiling
+  kind: hand_calculation
+  source: 'Note i: l = 2 × 2 m = 4 m; L ≤ l/180 = 22.2 mm; D + L ≤ l/120 = 33.3 mm.'
+  inputs:
+    member_type: roof_no_ceiling
+    span: 2 m
+    cantilever: 'yes'
+    live_deflection: 15 mm
+  expect:
+    no_warnings: true
+    results:
+      snow_wind_limit:
+        value: 22.2222
+        unit: mm
+        rel_tol: 1.0e-05
+      live_ratio:
+        value: 0.675
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_ratio:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_deflection:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-05
+      design_length:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-09
+      live_limit:
+        value: 22.22222222222222
+        unit: mm
+        rel_tol: 1.0e-09
+      total_limit:
+        value: 33.333333333333336
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-8004-V7
+  title: Formed metal roofing, total load
+  kind: hand_calculation
+  source: 'Note a: total ≤ l/60 = 30 mm for l = 1.8 m.'
+  inputs:
+    member_type: metal_roofing_siding
+    span: 1.8 m
+    live_deflection: 12 mm
+    snow_wind_deflection: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      total_limit:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-05
+      design_length:
+        value: 1800.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_deflection:
+        value: 22.0
+        unit: mm
+        rel_tol: 1.0e-09
+      total_ratio:
+        value: 0.7333333333333333
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8004-B1
+  title: 'Boundary: deflection exactly l/360'
+  kind: boundary
+  source: Equal to the limit passes.
+  inputs:
+    member_type: floor
+    span: 3.6 m
+    live_deflection: 10 mm
+  expect:
+    no_warnings: true
+    results:
+      live_limit:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_limit:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_length:
+        value: 3600.0
+        unit: mm
+        rel_tol: 1.0e-05
+      total_deflection:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      live_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8004-B2
+  title: 'Boundary: no limit applies'
+  kind: boundary
+  source: Walls have no live load limit in the table.
+  inputs:
+    member_type: wall_flexible_finish
+    span: 4 m
+    live_deflection: 10 mm
+  expect:
+    warnings:
+    - nothing_checked
+    results:
+      snow_wind_limit:
+        value: 33.3333
+        unit: mm
+        rel_tol: 1.0e-05
+      design_length:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-05
+- id: G-8004-R1
+  title: 'Reject: no deflection given'
+  kind: reject
+  source: At least one deflection is needed.
+  inputs:
+    member_type: floor
+    span: 9 m
+  expect_error: missing_input
+- id: G-8004-R2
+  title: 'Reject: zero span'
+  kind: reject
+  source: l must be positive.
+  inputs:
+    member_type: floor
+    span: 0 m
+    live_deflection: 10 mm
+  expect_error: out_of_scope
