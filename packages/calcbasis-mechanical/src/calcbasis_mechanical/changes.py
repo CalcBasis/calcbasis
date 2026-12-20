@@ -1969,6 +1969,15 @@ CATALOG_CHANGES = {
     "mechanical/G-7205": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 392},
     ],
+    "mechanical/G-7302": [
+        {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 393},
+    ],
+    "mechanical/G-7306": [
+        {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 393},
+    ],
+    "mechanical/G-8009": [
+        {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 393},
+    ],
     "mechanical/G-8404": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 374},
     ],

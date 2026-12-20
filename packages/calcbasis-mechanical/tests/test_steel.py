@@ -4119,3 +4119,43 @@ def test_batch92_gb_cold_formed_effective_width_beam_and_cold_work():
     welded_tube = _run("G-7205", forming="round_to_square_tube", **cold)
     open_section = _run("G-7205", forming="other", **cold)
     assert welded_tube["enhanced_strength"] - 205 == pytest.approx(1.7 * (open_section["enhanced_strength"] - 205))
+
+
+def test_batch93_gb_purlin_wall_girt_and_temperature_blocks():
+    sec = dict(
+        area="1000 mm**2",
+        depth="160 mm",
+        inertia_y="0.6e6 mm**4",
+        warping_constant="3.0e9 mm**6",
+        torsion_constant="2000 mm**4",
+        modulus_x="3.5e4 mm**3",
+        modulus_y="9000 mm**3",
+        yield_strength="235 MPa",
+        design_strength="205 MPa",
+    )
+    purlin = dict(sec, span="6 m", moment_x="4 kN*m")
+    free = _run("G-7302", check="wind_suction", lateral_bracing="none", **purlin)
+    rods = _run("G-7302", check="wind_suction", lateral_bracing="midspan", **purlin)
+    # sag rods shorten the buckling length, so the stability stress falls
+    assert rods["stability_stress"] < free["stability_stress"]
+    assert "stability_stress" not in _run("G-7302", check="restrained", lateral_bracing="midspan", **purlin)
+    girt = dict(
+        sec,
+        span="6 m",
+        moment_x="4 kN*m",
+        moment_y="0.4 kN*m",
+        shear_x="1.5 kN",
+        shear_y="3 kN",
+        thickness="2 mm",
+        flange_height="50 mm",
+        web_height="150 mm",
+        design_shear_strength="120 MPa",
+        stability_ensured="no",
+    )
+    pressure = _run("G-7306", **girt)
+    suction = _run("G-7306", load_offset="80 mm", **girt)
+    # pressure on the compression flange is the less favourable case
+    assert pressure["stability_factor"] < suction["stability_factor"]
+    assert _run("G-8009", structure="metal_sheet_clad", direction="transverse", block_length="100 m")[
+        "limit_length"
+    ] == pytest.approx(150)

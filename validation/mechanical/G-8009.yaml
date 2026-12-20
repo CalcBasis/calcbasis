@@ -1,0 +1,163 @@
+calculation: mechanical/G-8009
+cases:
+- id: G-8009-V1
+  title: Heated building, longitudinal 200 m, bracing at 140 m
+  kind: hand_calculation
+  source: 'Table 3.3.5: 220 m; 0.6 × 220 = 132 m; ΔL = 12e-6 × 40 × 200 m.'
+  inputs:
+    structure: heated_building
+    direction: longitudinal
+    block_length: 200 m
+    bracing_distance: 140 m
+    temperature_change: 40 delta_degC
+  expect:
+    warnings:
+    - bracing_too_far
+    results:
+      length_ratio:
+        value: 0.909091
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_movement:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-05
+      limit_length:
+        value: 220
+        unit: m
+        rel_tol: 1.0e-09
+      bracing_distance_limit:
+        value: 132
+        unit: m
+        rel_tol: 1.0e-09
+      free_expansion:
+        value: 96
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-8009-V2
+  title: Hot shop, transverse, rigid column tops
+  kind: published
+  source: 'Table 3.3.5: 100 m.'
+  inputs:
+    structure: hot_shop_or_unheated
+    direction: transverse
+    column_top: rigid
+    block_length: 110 m
+  expect:
+    warnings:
+    - temperature_effects_required
+    results:
+      limit_length:
+        value: 100
+        unit: m
+        rel_tol: 1.0e-09
+      length_ratio:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8009-V3
+  title: Hot shop, transverse, pinned column tops
+  kind: published
+  source: 'Table 3.3.5: 125 m.'
+  inputs:
+    structure: hot_shop_or_unheated
+    direction: transverse
+    column_top: pinned
+    block_length: 90 m
+  expect:
+    no_warnings: true
+    results:
+      length_ratio:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_length:
+        value: 125
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-8009-V4
+  title: Metal-sheet clad building, longitudinal
+  kind: published
+  source: 'Table 3.3.5: 250 m.'
+  inputs:
+    structure: metal_sheet_clad
+    direction: longitudinal
+    block_length: 240 m
+  expect:
+    no_warnings: true
+    results:
+      length_ratio:
+        value: 0.96
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_length:
+        value: 250
+        unit: m
+        rel_tol: 1.0e-09
+- id: G-8009-V5
+  title: Open-air structure, longitudinal
+  kind: published
+  source: 'Table 3.3.5: 120 m.'
+  inputs:
+    structure: open_air
+    direction: longitudinal
+    block_length: 100 m
+    temperature_change: 60 delta_degC
+  expect:
+    no_warnings: true
+    results:
+      length_ratio:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      free_expansion:
+        value: 72.0
+        unit: mm
+        rel_tol: 1.0e-05
+      limit_length:
+        value: 120
+        unit: m
+        rel_tol: 1.0e-09
+      end_movement:
+        value: 36
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-8009-B1
+  title: 'Boundary: block exactly at the limit'
+  kind: boundary
+  source: L = L_lim passes.
+  inputs:
+    structure: heated_building
+    direction: transverse
+    column_top: pinned
+    block_length: 150 m
+  expect:
+    no_warnings: true
+    results:
+      limit_length:
+        value: 150.0
+        unit: m
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8009-R1
+  title: 'Reject: transverse length of an open-air structure'
+  kind: reject
+  source: Table has no value.
+  inputs:
+    structure: open_air
+    direction: transverse
+    block_length: 50 m
+  expect_error: out_of_scope
+- id: G-8009-R2
+  title: 'Reject: bracing rule in the transverse direction'
+  kind: reject
+  source: 60 % rule is longitudinal.
+  inputs:
+    structure: heated_building
+    direction: transverse
+    block_length: 100 m
+    bracing_distance: 20 m
+  expect_error: invalid_value

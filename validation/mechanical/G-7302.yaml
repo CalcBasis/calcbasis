@@ -1,0 +1,321 @@
+calculation: mechanical/G-7302
+cases:
+- id: G-7302-V1
+  title: Z purlin under wind suction, one row of sag rods (8.1.2)
+  kind: hand_calculation
+  source: μ_b = 0.5, ξ_1 = 1.35, ξ_2 = 0.14, e_a = +h/2; (8.1.1-1), (8.1.1-2); δ = 5qL⁴/(384EI) ≤ L/200.
+  inputs:
+    area: 1000 mm**2
+    depth: 160 mm
+    inertia_y: 0.6e6 mm**4
+    warping_constant: 3.0e9 mm**6
+    torsion_constant: 2000 mm**4
+    modulus_x: 3.5e4 mm**3
+    modulus_y: 9000 mm**3
+    yield_strength: 235 MPa
+    design_strength: 205 MPa
+    check: wind_suction
+    span: 6 m
+    moment_x: 4 kN*m
+    moment_y: 0.3 kN*m
+    lateral_bracing: midspan
+    service_load: 0.6 kN/m
+    inertia_x: 3.0e6 mm**4
+  expect:
+    no_warnings: true
+    results:
+      strength_utilization:
+        value: 0.720093
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization:
+        value: 0.746489
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_offset_used:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 122.474
+        unit: '1'
+        rel_tol: 1.0e-05
+      xi_1:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      xi_2:
+        value: 0.14
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_raw:
+        value: 2.0116247356547228
+        unit: '1'
+        rel_tol: 1.0e-09
+      stability_factor:
+        value: 0.9547916927826892
+        unit: '1'
+        rel_tol: 1.0e-09
+      strength_stress:
+        value: 147.61904761904762
+        unit: MPa
+        rel_tol: 1.0e-09
+      stability_stress:
+        value: 153.0303469852166
+        unit: MPa
+        rel_tol: 1.0e-09
+      deflection:
+        value: 16.383495145631066
+        unit: mm
+        rel_tol: 1.0e-09
+      deflection_limit:
+        value: 30
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-7302-V2
+  title: Unrestrained purlin, no sag rods, load at the shear centre
+  kind: hand_calculation
+  source: 'μ_b = 1.0, ξ_1 = 1.13, ξ_2 = 0.46, e_a = 0: φ_b < 0.7 used as is.'
+  inputs:
+    area: 1000 mm**2
+    depth: 160 mm
+    inertia_y: 0.6e6 mm**4
+    warping_constant: 3.0e9 mm**6
+    torsion_constant: 2000 mm**4
+    modulus_x: 3.5e4 mm**3
+    modulus_y: 9000 mm**3
+    yield_strength: 235 MPa
+    design_strength: 205 MPa
+    check: unrestrained
+    span: 6 m
+    moment_x: 2 kN*m
+    lateral_bracing: none
+    load_offset: 0 mm
+  expect:
+    warnings:
+    - sag_rods_required
+    results:
+      strength_stress:
+        value: 57.1429
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.278746
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization:
+        value: 0.609393
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_raw:
+        value: 0.457415
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_offset_used:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      slenderness_y:
+        value: 244.949
+        unit: '1'
+        rel_tol: 1.0e-05
+      xi_1:
+        value: 1.13
+        unit: '1'
+        rel_tol: 1.0e-05
+      xi_2:
+        value: 0.46
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.4574151764898769
+        unit: '1'
+        rel_tol: 1.0e-09
+      stability_stress:
+        value: 124.92558200924009
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7302-V3
+  title: Two rows of sag rods, effective modulus given
+  kind: hand_calculation
+  source: μ_b = 0.33, ξ_1 = 1.37, ξ_2 = 0.06; φ' = 1.091 − 0.274/φ capped at 1.0.
+  inputs:
+    area: 1000 mm**2
+    depth: 160 mm
+    inertia_y: 0.6e6 mm**4
+    warping_constant: 3.0e9 mm**6
+    torsion_constant: 2000 mm**4
+    modulus_x: 3.5e4 mm**3
+    modulus_y: 9000 mm**3
+    yield_strength: 235 MPa
+    design_strength: 205 MPa
+    check: wind_suction
+    span: 4 m
+    moment_x: 3 kN*m
+    lateral_bracing: two_or_more
+    effective_modulus: 3.2e4 mm**3
+  expect:
+    no_warnings: true
+    results:
+      strength_stress:
+        value: 93.75
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.457317
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization:
+        value: 0.457317
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor_raw:
+        value: 8.99683
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_offset_used:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 53.8888
+        unit: '1'
+        rel_tol: 1.0e-05
+      xi_1:
+        value: 1.37
+        unit: '1'
+        rel_tol: 1.0e-05
+      xi_2:
+        value: 0.06
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      stability_stress:
+        value: 93.75
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7302-V4
+  title: 'Roof restrains the purlin: strength only, net effective moduli'
+  kind: hand_calculation
+  source: σ = M_x/W_enx + M_y/W_eny; no stability check (8.1.1).
+  inputs:
+    area: 1000 mm**2
+    depth: 160 mm
+    inertia_y: 0.6e6 mm**4
+    warping_constant: 3.0e9 mm**6
+    torsion_constant: 2000 mm**4
+    modulus_x: 3.5e4 mm**3
+    modulus_y: 9000 mm**3
+    yield_strength: 235 MPa
+    design_strength: 205 MPa
+    check: restrained
+    span: 6 m
+    moment_x: 6 kN*m
+    moment_y: 0.5 kN*m
+    lateral_bracing: midspan
+    net_effective_modulus: 3.0e4 mm**3
+    net_effective_modulus_y: 8000 mm**3
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      strength_utilization:
+        value: 1.28049
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_stress:
+        value: 262.5
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7302-V5
+  title: 'Corrugated iron roof: L/150'
+  kind: hand_calculation
+  source: 8.1.6 item 1.
+  inputs:
+    area: 1000 mm**2
+    depth: 160 mm
+    inertia_y: 0.6e6 mm**4
+    warping_constant: 3.0e9 mm**6
+    torsion_constant: 2000 mm**4
+    modulus_x: 3.5e4 mm**3
+    modulus_y: 9000 mm**3
+    yield_strength: 235 MPa
+    design_strength: 205 MPa
+    check: restrained
+    span: 6 m
+    moment_x: 2 kN*m
+    lateral_bracing: midspan
+    service_load: 1.0 kN/m
+    inertia_x: 3.0e6 mm**4
+    roof: corrugated_iron
+  expect:
+    no_warnings: true
+    results:
+      strength_stress:
+        value: 57.1429
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.278746
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 27.305825242718445
+        unit: mm
+        rel_tol: 1.0e-09
+      deflection_limit:
+        value: 40
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-7302-B1
+  title: 'Boundary: 4 m span without rods needs none (8.2.3)'
+  kind: boundary
+  source: Rods required only above 4 m.
+  inputs:
+    area: 1000 mm**2
+    depth: 160 mm
+    inertia_y: 0.6e6 mm**4
+    warping_constant: 3.0e9 mm**6
+    torsion_constant: 2000 mm**4
+    modulus_x: 3.5e4 mm**3
+    modulus_y: 9000 mm**3
+    yield_strength: 235 MPa
+    design_strength: 205 MPa
+    check: restrained
+    span: 4 m
+    moment_x: 1 kN*m
+    lateral_bracing: none
+  expect:
+    no_warnings: true
+    results:
+      strength_utilization:
+        value: 0.139373
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_stress:
+        value: 28.571428571428573
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7302-R1
+  title: 'Reject: deflection without I_x'
+  kind: reject
+  source: I_x needed.
+  inputs:
+    area: 1000 mm**2
+    depth: 160 mm
+    inertia_y: 0.6e6 mm**4
+    warping_constant: 3.0e9 mm**6
+    torsion_constant: 2000 mm**4
+    modulus_x: 3.5e4 mm**3
+    modulus_y: 9000 mm**3
+    yield_strength: 235 MPa
+    design_strength: 205 MPa
+    check: restrained
+    span: 6 m
+    moment_x: 2 kN*m
+    lateral_bracing: midspan
+    service_load: 1 kN/m
+  expect_error: missing_input
