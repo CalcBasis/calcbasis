@@ -1,0 +1,166 @@
+calculation: mechanical/G-9107
+cases:
+- id: G-9107-V1
+  title: Roof diaphragm 40 m × 20 m, short wall at one end
+  kind: hand_calculation
+  source: R = 10·40/2 = 200 kN; M = 10·40²/8 = 2000 kN·m; C = M/b = 100 kN; v = R/b = 10 kN/m; F_col = v(b − L_w)
+    = 120 kN; v_w = R/L_w = 25 kN/m.
+  inputs:
+    lateral_load: 10 kN/m
+    span: 40 m
+    depth: 20 m
+    wall_length: 8 m
+  expect:
+    no_warnings: true
+    results:
+      reaction:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-09
+      moment:
+        value: 2000.0
+        unit: kN*m
+        rel_tol: 1.0e-09
+      chord_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-09
+      unit_shear:
+        value: 10.0
+        unit: kN/m
+        rel_tol: 1.0e-09
+      collector_force:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-09
+      wall_unit_shear:
+        value: 25.0
+        unit: kN/m
+        rel_tol: 1.0e-09
+- id: G-9107-V2
+  title: Wall centred on the line
+  kind: hand_calculation
+  source: F_col = v(b − L_w)/2 = 60 kN.
+  inputs:
+    lateral_load: 10 kN/m
+    span: 40 m
+    depth: 20 m
+    wall_length: 8 m
+    wall_position: centre
+  expect:
+    no_warnings: true
+    results:
+      chord_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      unit_shear:
+        value: 10.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      wall_unit_shear:
+        value: 25.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      reaction:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-05
+      moment:
+        value: 2000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      collector_force:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9107-V3
+  title: Slender diaphragm
+  kind: hand_calculation
+  source: L/b = 5 triggers the slenderness warning.
+  inputs:
+    lateral_load: 5 kN/m
+    span: 50 m
+    depth: 10 m
+  expect:
+    warnings:
+    - slender_diaphragm
+    results:
+      unit_shear:
+        value: 12.5
+        unit: kN/m
+        rel_tol: 1.0e-05
+      collector_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      wall_unit_shear:
+        value: 12.5
+        unit: kN/m
+        rel_tol: 1.0e-05
+      reaction:
+        value: 125.0
+        unit: kN
+        rel_tol: 1.0e-05
+      moment:
+        value: 1562.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_force:
+        value: 156.25
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9107-B1
+  title: 'Boundary: full-length wall'
+  kind: boundary
+  source: 'L_w = b: no collector force.'
+  inputs:
+    lateral_load: 10 kN/m
+    span: 40 m
+    depth: 20 m
+  expect:
+    no_warnings: true
+    results:
+      chord_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      unit_shear:
+        value: 10.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      wall_unit_shear:
+        value: 10.0
+        unit: kN/m
+        rel_tol: 1.0e-05
+      reaction:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-05
+      moment:
+        value: 2000.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      collector_force:
+        value: 0.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-9107-R1
+  title: 'Reject: wall longer than the diaphragm depth'
+  kind: reject
+  source: L_w > b.
+  inputs:
+    lateral_load: 10 kN/m
+    span: 40 m
+    depth: 20 m
+    wall_length: 25 m
+  expect_error: invalid_value
+- id: G-9107-R2
+  title: 'Reject: zero span'
+  kind: reject
+  source: L must be positive.
+  inputs:
+    lateral_load: 10 kN/m
+    span: 0 m
+    depth: 20 m
+  expect_error: out_of_scope

@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 874,
+    "available": 876,
     "hosted": 82,
     "planned": 0
   },
@@ -83292,7 +83292,7 @@
       "group": "steel-joints",
       "slug": "g-6302-beam-splice-forces",
       "guidance": "Use this to find the forces a bolted or welded beam splice must carry when the splice is designed for the actual moment and shear. The moment is shared between flanges and web by their stiffness; the web bolts also take the moment from their eccentricity to the splice line. Check whether your code asks for a minimum splice strength as well.",
-      "updated": "2026-12-20T10:02:14+00:00",
+      "updated": "2026-12-20T10:19:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -114623,6 +114623,207 @@
       "featured_case": "G-9106-V1"
     },
     {
+      "id": "mechanical/G-9107",
+      "name": "Floor and roof diaphragm chord and collector forces",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Treats a horizontal diaphragm under a uniform lateral load as a simply supported deep beam between two supporting lines: reaction, moment, chord tension and compression, unit shear at the supports, and the collector (drag strut) force where the wall or braced frame is shorter than the support line.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "lateral_load",
+          "description": "Uniform lateral load along the span (wind or seismic).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "span",
+          "description": "Distance between the two supporting lines.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "depth",
+          "description": "Diaphragm depth, measured along the supporting lines.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "wall_length",
+          "description": "Length of the wall or braced frame on a supporting line; leave empty for full length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_w",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_w"
+        },
+        {
+          "name": "wall_position",
+          "description": "end: the wall or frame sits at one end of the line. centre: in the middle.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "end",
+            "centre"
+          ],
+          "default": {
+            "value": "end",
+            "reason": "Gives the larger collector force."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "chord_force",
+          "description": "Chord tension and compression at mid-span.",
+          "unit": "kN",
+          "symbol": "C = T",
+          "symbol_latex": "C = T"
+        },
+        {
+          "name": "unit_shear",
+          "description": "Diaphragm shear per unit length at the support.",
+          "unit": "kN/m",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "collector_force",
+          "description": "Largest collector force on the support line.",
+          "unit": "kN",
+          "symbol": "F_col",
+          "symbol_latex": "F_{col}"
+        },
+        {
+          "name": "wall_unit_shear",
+          "description": "Shear per unit length in the wall or frame.",
+          "unit": "kN/m",
+          "symbol": "v_w",
+          "symbol_latex": "v_w"
+        },
+        {
+          "name": "reaction",
+          "description": "End reaction on each supporting line.",
+          "unit": "kN",
+          "symbol": "R",
+          "symbol_latex": "R"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "moment",
+          "description": "Diaphragm moment at mid-span.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R = wL/2,   M = wL²/8,   C = T = M/b",
+          "latex": "R = \\dfrac{wL}{2}, \\quad M = \\dfrac{wL^2}{8}, \\quad C = T = \\dfrac{M}{b}"
+        },
+        {
+          "text": "v = R/b,   v_w = R/L_w",
+          "latex": "v = \\dfrac{R}{b}, \\quad v_w = \\dfrac{R}{L_w}"
+        },
+        {
+          "text": "F_col = v·(b − L_w)  (end)   or   v·(b − L_w)/2  (centre)",
+          "latex": "F_{col} = v(b - L_w)\\ \\text{(end)} \\quad \\text{or} \\quad \\dfrac{v(b - L_w)}{2}\\ \\text{(centre)}"
+        }
+      ],
+      "assumptions": [
+        "Flexible diaphragm spanning simply between two lines; uniform load; chords at the edges."
+      ],
+      "limitations": [
+        "Openings, continuous diaphragms, torsion of rigid diaphragms and the diaphragm strength are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Floor or roof diaphragm treated as a simply supported deep beam (statics)",
+          "license_status": "own_derivation",
+          "note": "Uniform lateral load w on a diaphragm of span L between two supporting lines (walls or braced frames) and depth b: end reaction R = wL/2, moment M = wL²/8, chord force C = T = M/b, unit shear at the support v = R/b. If the vertical element on a support line is only L_w long, a collector (drag strut) gathers the diaphragm shear along the rest of the line: with the element at one end of the line the collector force at the element is v·(b − L_w); with the element centred it is v·(b − L_w)/2. Element unit shear R/L_w. Equilibrium only."
+        }
+      ],
+      "related": [
+        "mechanical/G-9104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-9107.yaml"
+      },
+      "name_zh": "楼盖与屋盖水平隔板的弦杆力、单位剪力与集力杆力",
+      "keywords": [
+        "diaphragm chord force",
+        "collector force",
+        "drag strut",
+        "roof diaphragm",
+        "unit shear diaphragm",
+        "水平隔板 弦杆力",
+        "集力杆",
+        "屋盖 水平支撑 弦杆"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9107-diaphragm-chord-collector",
+      "guidance": "Use this for a roof or floor diaphragm (deck or horizontal bracing) that spans between two walls or braced frames. It gives the force the edge members must carry as chords, the shear per metre the deck must transfer, and the collector force where the wall or frame does not run the full depth of the building.",
+      "updated": "2026-12-20T10:21:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 401,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/401"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9107-V1"
+    },
+    {
       "id": "mechanical/G-9201",
       "name": "Steel grating bearing bars: load and deflection",
       "version": "1.0.0",
@@ -116078,7 +116279,7 @@
       "group": "steel-systems",
       "slug": "g-9403-en-vortex-shedding",
       "guidance": "Use this for a free-standing steel chimney, mast, lighting column or pole of circular section. Enter the first natural frequency, the equivalent mass per metre near the top and the damping; the calculation tells you whether vortex shedding needs checking and, if so, how far the top moves and the cross-wind inertia load. Give a design life to get the number of load cycles for a fatigue check.",
-      "updated": "2026-12-20T10:02:14+00:00",
+      "updated": "2026-12-20T10:19:30+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -116357,6 +116558,335 @@
         }
       ],
       "featured_case": "G-9405-V1"
+    },
+    {
+      "id": "mechanical/G-9407",
+      "name": "Sign or billboard on a single post: bending and torsion",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Base moment, torque and shear of a single circular hollow post carrying a sign panel under wind, with the sign centre offset from the post axis; bending, torsional and shear stress combined by von Mises, deflection and twist at the sign centre.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "wind_pressure",
+          "description": "Design wind pressure on the sign, force coefficient included.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "kN/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m**2"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "sign_width",
+          "description": "Sign width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "sign_height",
+          "description": "Sign height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "sign_centre_height",
+          "description": "Height of the sign centre above the post base.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Horizontal distance from the post axis to the sign centre (0 for a centred sign).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "post_diameter",
+          "description": "Post outside diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "post_thickness",
+          "description": "Post wall thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the post steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "post_length",
+          "description": "Post length above the base; leave empty to stop at the top of the sign.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "post_wind_load",
+          "description": "Wind load on the post itself per unit length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Sign load only.",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity (G = E/2.6).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "Steel, as in GB 50017.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "base_moment",
+          "description": "Bending moment at the post base.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "base_torque",
+          "description": "Torque in the post.",
+          "unit": "kN*m",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "base_shear",
+          "description": "Shear at the post base.",
+          "unit": "kN",
+          "symbol": "V",
+          "symbol_latex": "V"
+        },
+        {
+          "name": "equivalent_stress",
+          "description": "Von Mises stress at the base.",
+          "unit": "MPa",
+          "symbol": "σ_eq",
+          "symbol_latex": "\\sigma_{eq}"
+        },
+        {
+          "name": "stress_ratio",
+          "description": "σ_eq/f.",
+          "unit": "1",
+          "symbol": "σ_eq/f",
+          "symbol_latex": "\\sigma_{eq}/f"
+        },
+        {
+          "name": "deflection",
+          "description": "Horizontal deflection at the sign centre.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "twist",
+          "description": "Twist of the post at the sign centre.",
+          "unit": "deg",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "sign_force",
+          "description": "Wind force on the sign.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "bending_stress",
+          "description": "M/W.",
+          "unit": "MPa",
+          "symbol": "σ",
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "shear_stress",
+          "description": "T/W_t + 2V/A.",
+          "unit": "MPa",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "section_modulus",
+          "description": "W.",
+          "unit": "mm**3",
+          "symbol": "W",
+          "symbol_latex": "W"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F = q·B·H,   M = F·z + w·L²/2,   T = F·e,   V = F + w·L",
+          "latex": "F = qBH, \\quad M = Fz + \\dfrac{wL^2}{2}, \\quad T = Fe, \\quad V = F + wL"
+        },
+        {
+          "text": "σ = M/W,   τ = T/(2W) + 2V/A,   σ_eq = √(σ² + 3τ²)",
+          "latex": "\\sigma = \\dfrac{M}{W}, \\quad \\tau = \\dfrac{T}{2W} + \\dfrac{2V}{A}, \\quad \\sigma_{eq} = \\sqrt{\\sigma^2 + 3\\tau^2}"
+        },
+        {
+          "text": "δ = F·z³/(3EI) + w·z²(6L² − 4Lz + z²)/(24EI),   φ = T·z/(GJ)",
+          "latex": "\\delta = \\dfrac{Fz^3}{3EI} + \\dfrac{wz^2(6L^2 - 4Lz + z^2)}{24EI}, \\quad \\varphi = \\dfrac{Tz}{GJ}"
+        }
+      ],
+      "assumptions": [
+        "Post fixed at the base; circular hollow section; elastic small deflection."
+      ],
+      "limitations": [
+        "Wind pressures, fatigue of the base detail, local buckling of thin tubes and two-post signs are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Cantilever post under an eccentric sign load (statics and elementary beam and torsion theory)",
+          "license_status": "own_derivation",
+          "note": "Wind force on the sign F = q·B·H at the sign centre, height z above the base and eccentric by e from the post axis; optional wind on the post w per unit length up to the post top L. Base moment M = F·z + w·L²/2, torque T = F·e, shear V = F + w·L. Circular hollow section: W = π(D⁴ − d⁴)/(32D), W_t = 2W, A = π(D² − d²)/4; σ = M/W, τ = T/W_t + 2V/A (peak shear of a thin tube at the neutral axis, taken as coincident, which is conservative), σ_eq = √(σ² + 3τ²). Deflection at the sign centre F·z³/(3EI) + w·z²(6L² − 4Lz + z²)/(24EI); twist T·z/(GJ). No code coefficient; the wind pressure comes from the wind code in use."
+        }
+      ],
+      "related": [
+        "mechanical/G-9403"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-9407.yaml"
+      },
+      "name_zh": "广告牌与标志牌单立柱的弯扭应力与变形",
+      "keywords": [
+        "sign post",
+        "billboard post",
+        "signboard torsion",
+        "single pole sign",
+        "广告牌",
+        "标志牌 立柱",
+        "单立柱 弯扭"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9407-sign-post",
+      "guidance": "Use this for a sign or small billboard on a single round post. Enter the design wind pressure from your wind code; if the panel hangs to one side of the post, give the offset to include torsion. Add the wind on the post itself as a line load if it matters.",
+      "updated": "2026-12-20T10:21:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 401,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/401"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9407-V1"
     },
     {
       "id": "mechanical/G-9501",

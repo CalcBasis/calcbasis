@@ -4285,3 +4285,15 @@ def test_batch100_beam_splice_and_vortex_shedding():
     light = _run("G-9403", **stack, log_decrement="0.012")
     assert damped["critical_velocity"] == pytest.approx(1.2 / 0.18)
     assert light["amplitude"] > damped["amplitude"] * 3
+
+
+def test_batch101_diaphragm_and_sign_post():
+    dia = _run("G-9107", lateral_load="10 kN/m", span="40 m", depth="20 m", wall_length="8 m")
+    assert dia["chord_force"] == pytest.approx(100.0)
+    assert dia["collector_force"] == pytest.approx(120.0)
+    sign = dict(wind_pressure="1.0 kN/m**2", sign_width="3 m", sign_height="2 m", sign_centre_height="5 m",
+                post_diameter="273 mm", post_thickness="8 mm", design_strength="215 MPa")  # fmt: skip
+    offset = _run("G-9407", **sign, eccentricity="1.5 m")
+    centred = _run("G-9407", **sign, eccentricity="0 m")
+    assert offset["equivalent_stress"] > centred["equivalent_stress"]
+    assert offset["base_moment"] == pytest.approx(30.0)

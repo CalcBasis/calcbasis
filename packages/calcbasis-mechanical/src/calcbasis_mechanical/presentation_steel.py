@@ -97,6 +97,13 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "σ_eq/f": r"\sigma_{eq}/f",
+    "φ": r"\varphi",
+    "τ": r"\tau",
+    "C = T": r"C = T",
+    "F_col": r"F_{col}",
+    "v_w": r"v_w",
+    "L_w": r"L_w",
     "V_w": r"V_w",
     "N_w": r"N_w",
     "M_w,d": r"M_{w,d}",
@@ -6634,6 +6641,32 @@ STEEL = {
             r"K_w = 3\dfrac{L_j/b}{\lambda}\left[1 - \dfrac{L_j/b}{\lambda} + \dfrac13\left(\dfrac{L_j/b}{\lambda}\right)^2\right] \le 0.6",
             r"F_w = m_e(2\pi n)^2y_{F,max}",
             r"N = 2Tn\varepsilon_0\left(\dfrac{v_{crit}}{v_0}\right)^2\exp\left[-\left(\dfrac{v_{crit}}{v_0}\right)^2\right]",
+        ],
+    },
+    "mechanical/G-9107": {
+        "group": "steel-systems",
+        "slug": "g-9107-diaphragm-chord-collector",
+        "featured_case": "G-9107-V1",
+        "guidance": (
+            "Use this for a roof or floor diaphragm (deck or horizontal bracing) that spans between two walls or braced frames. It gives the force the edge members must carry as chords, the shear per metre the deck must transfer, and the collector force where the wall or frame does not run the full depth of the building."
+        ),
+        "formulas_latex": [
+            r"R = \dfrac{wL}{2}, \quad M = \dfrac{wL^2}{8}, \quad C = T = \dfrac{M}{b}",
+            r"v = \dfrac{R}{b}, \quad v_w = \dfrac{R}{L_w}",
+            r"F_{col} = v(b - L_w)\ \text{(end)} \quad \text{or} \quad \dfrac{v(b - L_w)}{2}\ \text{(centre)}",
+        ],
+    },
+    "mechanical/G-9407": {
+        "group": "steel-systems",
+        "slug": "g-9407-sign-post",
+        "featured_case": "G-9407-V1",
+        "guidance": (
+            "Use this for a sign or small billboard on a single round post. Enter the design wind pressure from your wind code; if the panel hangs to one side of the post, give the offset to include torsion. Add the wind on the post itself as a line load if it matters."
+        ),
+        "formulas_latex": [
+            r"F = qBH, \quad M = Fz + \dfrac{wL^2}{2}, \quad T = Fe, \quad V = F + wL",
+            r"\sigma = \dfrac{M}{W}, \quad \tau = \dfrac{T}{2W} + \dfrac{2V}{A}, \quad \sigma_{eq} = \sqrt{\sigma^2 + 3\tau^2}",
+            r"\delta = \dfrac{Fz^3}{3EI} + \dfrac{wz^2(6L^2 - 4Lz + z^2)}{24EI}, \quad \varphi = \dfrac{Tz}{GJ}",
         ],
     },
 }
