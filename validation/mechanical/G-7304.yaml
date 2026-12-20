@@ -1,0 +1,262 @@
+calculation: mechanical/G-7304
+cases:
+- id: G-7304-V1
+  title: Two spans, fully continuous
+  kind: hand_calculation
+  source: M_sup = wL²/8 = 9; R_int = 1.25wL = 15; δ = 0.005416wL⁴/(EI).
+  inputs:
+    span: 6 m
+    number_of_spans: '2'
+    load: 2 kN/m
+    second_moment: 4.0e6 mm**4
+  expect:
+    warnings:
+    - full_continuity
+    results:
+      end_reaction:
+        value: 4.5
+        unit: kN
+        rel_tol: 1.0e-05
+      continuity_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 359.013
+        unit: '1'
+        rel_tol: 1.0e-05
+      support_moment:
+        value: 9.0
+        unit: kN*m
+        rel_tol: 1.0e-09
+      internal_reaction:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-09
+      span_moment:
+        value: 5.0625
+        unit: kN*m
+        rel_tol: 1.0e-09
+      deflection:
+        value: 16.71222857142857
+        unit: mm
+        rel_tol: 0.001
+- id: G-7304-V2
+  title: Two spans, overlap stiffness 500 kN·m/rad, check at lap end
+  kind: hand_calculation
+  source: M_sup = (wL²/8)/(1 + 1.5·E·I/(k·L)); M at L − a by statics.
+  inputs:
+    span: 6 m
+    number_of_spans: '2'
+    load: 2 kN/m
+    second_moment: 4.0e6 mm**4
+    rotational_stiffness: 500 kN*m
+    lap_length: 600 mm
+    moment_resistance_outside_lap: 8 kN*m
+    support_moment_resistance: 12 kN*m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 6.10995
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_reaction:
+        value: 4.94366
+        unit: kN
+        rel_tol: 1.0e-05
+      internal_reaction:
+        value: 14.1127
+        unit: kN
+        rel_tol: 1.0e-05
+      lap_end_shear:
+        value: 5.85634
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection:
+        value: 23.4544
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 255.816
+        unit: '1'
+        rel_tol: 1.0e-05
+      support_moment_ratio:
+        value: 0.528169
+        unit: '1'
+        rel_tol: 1.0e-05
+      lap_end_moment_ratio:
+        value: 0.308028
+        unit: '1'
+        rel_tol: 1.0e-05
+      support_moment:
+        value: 6.338028169014085
+        unit: kN*m
+        rel_tol: 1.0e-09
+      continuity_ratio:
+        value: 0.7042253521126761
+        unit: '1'
+        rel_tol: 1.0e-09
+      lap_end_moment:
+        value: 2.4642253521126776
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-7304-V3
+  title: Four spans with sleeves, deflection check
+  kind: hand_calculation
+  source: Three-moment equation with 6EI/(kL) added on the diagonal.
+  inputs:
+    span: 6 m
+    number_of_spans: '4'
+    load: 2 kN/m
+    second_moment: 4.0e6 mm**4
+    rotational_stiffness: 300 kN*m
+    deflection_limit: '200'
+  expect:
+    no_warnings: true
+    results:
+      support_moment:
+        value: 4.71971
+        unit: kN*m
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 6.79484
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_reaction:
+        value: 5.21338
+        unit: kN
+        rel_tol: 1.0e-05
+      internal_reaction:
+        value: 12.9222
+        unit: kN
+        rel_tol: 1.0e-05
+      continuity_ratio:
+        value: 0.611814
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 27.6605
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 216.916
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_utilisation:
+        value: 0.922015
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7304-V4
+  title: 'Soft overlap: the span moment governs'
+  kind: hand_calculation
+  source: k = 100 kN·m/rad; the support moment drops to 36 % and the lap end is in sagging.
+  inputs:
+    span: 7 m
+    number_of_spans: '3'
+    load: 3 kN/m
+    second_moment: 5.0e6 mm**4
+    rotational_stiffness: 100 kN*m
+    lap_length: 700 mm
+    moment_resistance_outside_lap: 3 kN*m
+    span_moment_resistance: 15 kN*m
+  expect:
+    warnings:
+    - resistance_exceeded
+    results:
+      support_moment:
+        value: 5.25
+        unit: kN*m
+        rel_tol: 1.0e-05
+      span_moment:
+        value: 15.8438
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_reaction:
+        value: 9.75
+        unit: kN
+        rel_tol: 1.0e-05
+      internal_reaction:
+        value: 21.75
+        unit: kN
+        rel_tol: 1.0e-05
+      continuity_ratio:
+        value: 0.357143
+        unit: '1'
+        rel_tol: 1.0e-05
+      lap_end_moment:
+        value: -1.89
+        unit: kN*m
+        rel_tol: 1.0e-05
+      lap_end_shear:
+        value: 9.15
+        unit: kN
+        rel_tol: 1.0e-05
+      deflection:
+        value: 74.0807
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 94.4915
+        unit: '1'
+        rel_tol: 1.0e-05
+      lap_end_moment_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      span_moment_ratio:
+        value: 1.05625
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7304-B1
+  title: 'Boundary: very stiff overlap approaches full continuity'
+  kind: boundary
+  source: k = 10⁷ kN·m/rad.
+  inputs:
+    span: 6 m
+    number_of_spans: '2'
+    load: 2 kN/m
+    second_moment: 4.0e6 mm**4
+    rotational_stiffness: 1e7 kN*m
+  expect:
+    no_warnings: true
+    results:
+      span_moment:
+        value: 5.06257
+        unit: kN*m
+        rel_tol: 1.0e-05
+      end_reaction:
+        value: 4.50003
+        unit: kN
+        rel_tol: 1.0e-05
+      internal_reaction:
+        value: 14.9999
+        unit: kN
+        rel_tol: 1.0e-05
+      continuity_ratio:
+        value: 0.999979
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection:
+        value: 16.713
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_deflection:
+        value: 359.003
+        unit: '1'
+        rel_tol: 1.0e-05
+      support_moment:
+        value: 9.0
+        unit: kN*m
+        rel_tol: 0.001
+- id: G-7304-R1
+  title: 'Reject: overlap reaching mid-span'
+  kind: reject
+  source: a ≥ L/2.
+  inputs:
+    span: 6 m
+    number_of_spans: '2'
+    load: 2 kN/m
+    second_moment: 4.0e6 mm**4
+    lap_length: 3000 mm
+  expect_error: invalid_value
