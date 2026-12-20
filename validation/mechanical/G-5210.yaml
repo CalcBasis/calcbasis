@@ -1,0 +1,304 @@
+calculation: mechanical/G-5210
+cases:
+- id: G-5210-V1
+  title: Plate 300×200 on full concrete area, LRFD
+  kind: hand_calculation
+  source: P_p = 0.85·25·60000 = 1275 kN, φ_cP_p = 828.75; f_p = 6.667 MPa; n = 120; t = 120·√(2·6.667/(0.9·250))
+    = 29.21 mm.
+  inputs:
+    design_basis: LRFD
+    plate_width: 300 mm
+    bearing_length: 200 mm
+    k_distance: 30 mm
+    plate_yield_strength: 250 MPa
+    concrete_strength: 25 MPa
+    reaction: 400 kN
+  expect:
+    no_warnings: true
+    results:
+      bearing_available:
+        value: 828.75
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_utilization:
+        value: 0.482655
+        unit: '1'
+        rel_tol: 1.0e-05
+      area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 6.66667
+        unit: MPa
+        rel_tol: 1.0e-05
+      cantilever_length:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_nominal:
+        value: 1275.0
+        unit: kN
+        rel_tol: 1.0e-09
+      required_thickness:
+        value: 29.21186973360886
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-5210-V2
+  title: Large support, ASD, proposed plate too thin
+  kind: hand_calculation
+  source: A_2/A_1 = 4, √ = 2 so P_p = 1.7·f'c·A_1 = 2550 kN; P_p/Ω_c = 1103.9; t = 120·√(2·6.667·1.67/250) = 35.81
+    > 25.
+  inputs:
+    design_basis: ASD
+    plate_width: 300 mm
+    bearing_length: 200 mm
+    k_distance: 30 mm
+    plate_yield_strength: 250 MPa
+    concrete_strength: 25 MPa
+    reaction: 400 kN
+    support_area: 240000 mm**2
+    plate_thickness: 25 mm
+  expect:
+    warnings:
+    - plate_too_thin
+    results:
+      bearing_utilization:
+        value: 0.362353
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 1.43251
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_nominal:
+        value: 2550.0
+        unit: kN
+        rel_tol: 1.0e-05
+      area_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 6.66667
+        unit: MPa
+        rel_tol: 1.0e-05
+      cantilever_length:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_available:
+        value: 1103.8961038961038
+        unit: kN
+        rel_tol: 1.0e-09
+      required_thickness:
+        value: 35.81284685695903
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-5210-V3
+  title: Support 1.5 times the plate
+  kind: hand_calculation
+  source: '√1.5 = 1.2247: P_p = 1275·1.2247 = 1561.5 kN.'
+  inputs:
+    design_basis: LRFD
+    plate_width: 300 mm
+    bearing_length: 200 mm
+    k_distance: 30 mm
+    plate_yield_strength: 250 MPa
+    concrete_strength: 25 MPa
+    reaction: 400 kN
+    support_area: 90000 mm**2
+  expect:
+    no_warnings: true
+    results:
+      bearing_available:
+        value: 1015.01
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_utilization:
+        value: 0.394086
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_thickness:
+        value: 29.2119
+        unit: mm
+        rel_tol: 1.0e-05
+      area_factor:
+        value: 1.22474
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 6.66667
+        unit: MPa
+        rel_tol: 1.0e-05
+      cantilever_length:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_nominal:
+        value: 1561.549711024276
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-5210-V4
+  title: Overloaded concrete
+  kind: hand_calculation
+  source: R = 900 > 828.75 kN.
+  inputs:
+    design_basis: LRFD
+    plate_width: 300 mm
+    bearing_length: 200 mm
+    k_distance: 30 mm
+    plate_yield_strength: 250 MPa
+    concrete_strength: 25 MPa
+    reaction: 900 kN
+  expect:
+    warnings:
+    - bearing_exceeded
+    results:
+      bearing_available:
+        value: 828.75
+        unit: kN
+        rel_tol: 1.0e-05
+      required_thickness:
+        value: 43.8178
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_nominal:
+        value: 1275.0
+        unit: kN
+        rel_tol: 1.0e-05
+      area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 15.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      cantilever_length:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_utilization:
+        value: 1.085972850678733
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5210-V5
+  title: Adequate plate
+  kind: hand_calculation
+  source: t = 32 mm ≥ 29.21 mm.
+  inputs:
+    design_basis: LRFD
+    plate_width: 300 mm
+    bearing_length: 200 mm
+    k_distance: 30 mm
+    plate_yield_strength: 250 MPa
+    concrete_strength: 25 MPa
+    reaction: 400 kN
+    plate_thickness: 32 mm
+  expect:
+    no_warnings: true
+    results:
+      bearing_available:
+        value: 828.75
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_utilization:
+        value: 0.482655
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_thickness:
+        value: 29.2119
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_nominal:
+        value: 1275.0
+        unit: kN
+        rel_tol: 1.0e-05
+      area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 6.66667
+        unit: MPa
+        rel_tol: 1.0e-05
+      cantilever_length:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 0.9128709291752769
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-5210-B1
+  title: 'Boundary: A_2 = 4·A_1 reaches the 1.7·f''c·A_1 cap'
+  kind: boundary
+  source: '√4 = 2, so 0.85·2 = 1.7: P_p = 2550 kN.'
+  inputs:
+    design_basis: LRFD
+    plate_width: 300 mm
+    bearing_length: 200 mm
+    k_distance: 30 mm
+    plate_yield_strength: 250 MPa
+    concrete_strength: 25 MPa
+    reaction: 400 kN
+    support_area: 240000 mm**2
+  expect:
+    no_warnings: true
+    results:
+      bearing_available:
+        value: 1657.5
+        unit: kN
+        rel_tol: 1.0e-05
+      bearing_utilization:
+        value: 0.241327
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_thickness:
+        value: 29.2119
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 6.66667
+        unit: MPa
+        rel_tol: 1.0e-05
+      cantilever_length:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-05
+      bearing_nominal:
+        value: 2550.0
+        unit: kN
+        rel_tol: 1.0e-09
+      area_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-5210-R1
+  title: 'Reject: A_2 smaller than the plate'
+  kind: reject
+  source: A_2 ≥ A_1 = 60000 mm².
+  inputs:
+    design_basis: LRFD
+    plate_width: 300 mm
+    bearing_length: 200 mm
+    k_distance: 30 mm
+    plate_yield_strength: 250 MPa
+    concrete_strength: 25 MPa
+    reaction: 400 kN
+    support_area: 50000 mm**2
+  expect_error: invalid_value
+- id: G-5210-R2
+  title: 'Reject: plate narrower than 2k'
+  kind: reject
+  source: B/2 − k = 25 − 30 < 0.
+  inputs:
+    design_basis: LRFD
+    plate_width: 50 mm
+    bearing_length: 200 mm
+    k_distance: 30 mm
+    plate_yield_strength: 250 MPa
+    concrete_strength: 25 MPa
+    reaction: 400 kN
+  expect_error: out_of_scope

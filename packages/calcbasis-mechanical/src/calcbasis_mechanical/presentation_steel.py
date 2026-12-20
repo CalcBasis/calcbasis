@@ -83,11 +83,20 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "λ_r,c": r"\lambda_{r,c}",
+    "λ_r": r"\lambda_r",
+    "(D/t)_F8": r"(D/t)_{F8}",
+    "P_c": r"P_c",
+    "P_p": r"P_p",
+    "t_min": r"t_{min}",
+    "f_p": r"f_p",
+    "f'c": r"f'_c",
+    "A_2": r"A_2",
     "R_n": r"R_n",
-    "φR_n": r"\\phi R_n",
-    "R_n/Ω": r"R_n/\\Omega",
-    "Ω_cal": r"\\Omega_{cal}",
-    "Ω": r"\\Omega",
+    "φR_n": r"\phi R_n",
+    "R_n/Ω": r"R_n/\Omega",
+    "Ω_cal": r"\Omega_{cal}",
+    "Ω": r"\Omega",
     "R_u": r"R_u",
     "R_a": r"R_a",
     "L/D": r"L/D",
@@ -5126,6 +5135,48 @@ STEEL = {
             r"\text{otherwise: } q = \frac{M_{n,req}}{S_x C_b \pi^2 E},\quad X = \frac{J}{S_x h_o}",
             r"u = \frac{0.078X + \sqrt{(0.078X)^2 + 4q^2}}{2q^2};\quad L_{b,max} = r_{ts}\sqrt{u}",
             r"L_m = L_p + \frac{(M_p - M_p/C_b)(L_r - L_p)}{M_p - 0.7 F_y S_x}",
+        ],
+    },
+    "mechanical/G-1111": {
+        "group": "steel-sections",
+        "slug": "g-1111-aisc-resistance-factors",
+        "featured_case": "G-1111-V1",
+        "guidance": (
+            "Use this to look up the LRFD resistance factor φ and the ASD safety factor Ω that AISC 360 gives for a limit state (tension, compression, flexure, shear, torsion, composite anchors, welds, bolts, slip, connecting elements, bearing, concentrated forces on webs) and to apply them to a nominal strength."
+        ),
+        "formulas_latex": [
+            r"\text{LRFD: } R_u \le \phi R_n; \quad \text{ASD: } R_a \le R_n/\Omega",
+            r"\phi,\ \Omega\ \text{from the section of AISC 360 that covers the limit state}",
+        ],
+    },
+    "mechanical/G-1409": {
+        "group": "steel-sections",
+        "slug": "g-1409-round-tube-slenderness",
+        "featured_case": "G-1409-V1",
+        "guidance": (
+            "Use this to compare the diameter-to-thickness limits of a circular hollow section in AISC 360 (table B4.1), EN 1993-1-1 (table 5.2) and GB 50017 (table 3.5.1, clause 7.3.1) for one D/t and yield strength, with the class or grade each code gives."
+        ),
+        "formulas_latex": [
+            r"\text{AISC 360 compression: } \lambda_r = 0.11\,E/F_y",
+            r"\text{AISC 360 flexure: } \lambda_p = 0.07\,E/F_y,\ \lambda_r = 0.31\,E/F_y",
+            r"\text{AISC 360 F8 applies only for } D/t < 0.45\,E/F_y",
+            r"\text{EN 1993-1-1: } \varepsilon^2 = 235/f_y; \quad \text{class 1, 2, 3: } d/t \le 50\varepsilon^2,\ 70\varepsilon^2,\ 90\varepsilon^2",
+            r"\text{GB 50017: } \varepsilon_k^2 = 235/f_y; \quad \text{S1 to S4: } D/t \le 50,\ 70,\ 90,\ 100\,\varepsilon_k^2",
+            r"\text{GB 50017 compression members: } D/t \le 100\,\varepsilon_k^2",
+        ],
+    },
+    "mechanical/G-5210": {
+        "group": "steel-beams",
+        "slug": "g-5210-aisc-beam-bearing-plate",
+        "featured_case": "G-5210-V1",
+        "guidance": (
+            "Use this to size a steel bearing plate under a beam end on a concrete wall or pier: concrete bearing by AISC 360 J8 (0.85 f'c A_1, raised by the square root of A_2/A_1 up to 2) and the plate thickness from the cantilever B/2 − k under the bearing pressure."
+        ),
+        "formulas_latex": [
+            r"A_1 = BN; \quad P_p = 0.85 f'_c A_1 \sqrt{A_2/A_1} \le 1.7 f'_c A_1 \quad \text{(J8-1, J8-2)}",
+            r"\text{LRFD: } \phi_c P_p,\ \phi_c = 0.65; \quad \text{ASD: } P_p/\Omega_c,\ \Omega_c = 2.31",
+            r"f_p = R/(BN); \quad n = B/2 - k",
+            r"\text{LRFD: } t_{min} = n\sqrt{\dfrac{2 f_p}{0.90 F_y}}; \quad \text{ASD: } t_{min} = n\sqrt{\dfrac{2 f_p \cdot 1.67}{F_y}}",
         ],
     },
 }

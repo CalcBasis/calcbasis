@@ -1,0 +1,213 @@
+calculation: mechanical/G-1111
+cases:
+- id: G-1111-V1
+  title: Tension yielding
+  kind: hand_calculation
+  source: 'D2(a): φ = 0.90, Ω = 1.67; R_n = 500: 450 and 299.4.'
+  inputs:
+    limit_state: tension_yielding
+    nominal_strength: 500 kN
+  expect:
+    no_warnings: true
+    results:
+      design_strength:
+        value: 450.0
+        unit: kN
+        rel_tol: 1.0e-05
+      calibrated_ratio:
+        value: 1.002
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-12
+      safety_factor:
+        value: 1.67
+        unit: '1'
+        rel_tol: 1.0e-12
+      allowable_strength:
+        value: 299.4011976047904
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-1111-V2
+  title: Web local yielding
+  kind: hand_calculation
+  source: 'J10.2: φ = 1.00, Ω = 1.50.'
+  inputs:
+    limit_state: web_local_yielding
+  expect:
+    no_warnings: true
+    results:
+      calibrated_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      safety_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1111-V3
+  title: Slip, long-slotted holes
+  kind: hand_calculation
+  source: 'J3.8(c): φ = 0.70, Ω = 2.14; φ·Ω/1.5 = 0.9987.'
+  inputs:
+    limit_state: slip_long_slot
+    nominal_strength: 100 kN
+  expect:
+    no_warnings: true
+    results:
+      allowable_strength:
+        value: 46.729
+        unit: kN
+        rel_tol: 1.0e-05
+      calibrated_ratio:
+        value: 0.998667
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-12
+      safety_factor:
+        value: 2.14
+        unit: '1'
+        rel_tol: 1.0e-12
+      design_strength:
+        value: 70.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-1111-V4
+  title: Concrete bearing
+  kind: hand_calculation
+  source: 'J8: φ_c = 0.65, Ω_c = 2.31.'
+  inputs:
+    limit_state: concrete_bearing
+  expect:
+    no_warnings: true
+    results:
+      calibrated_ratio:
+        value: 1.001
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-12
+      safety_factor:
+        value: 2.31
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1111-V5
+  title: Stud anchor shear
+  kind: hand_calculation
+  source: 'I8.3a: φ_v = 0.65, Ω_v = 2.31.'
+  inputs:
+    limit_state: stud_anchor_shear
+  expect:
+    no_warnings: true
+    results:
+      safety_factor:
+        value: 2.31
+        unit: '1'
+        rel_tol: 1.0e-05
+      calibrated_ratio:
+        value: 1.001
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1111-V6
+  title: Web sidesway buckling
+  kind: hand_calculation
+  source: 'J10.4: φ = 0.85, Ω = 1.76.'
+  inputs:
+    limit_state: web_sidesway_buckling
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-05
+      calibrated_ratio:
+        value: 0.997333
+        unit: '1'
+        rel_tol: 1.0e-05
+      safety_factor:
+        value: 1.76
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1111-V7
+  title: Block shear
+  kind: hand_calculation
+  source: 'J4.3: φ = 0.75, Ω = 2.00.'
+  inputs:
+    limit_state: block_shear
+    nominal_strength: 300 kN
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      safety_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      calibrated_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_strength:
+        value: 225.0
+        unit: kN
+        rel_tol: 1.0e-09
+      allowable_strength:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-1111-B1
+  title: 'Boundary: φ = 1.00, the largest factor, gives Ω = 1.50'
+  kind: boundary
+  source: G2.1(a) rolled I webs with h/t_w ≤ 2.24√(E/F_y).
+  inputs:
+    limit_state: shear_rolled_i_stocky_web
+    nominal_strength: 400 kN
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      safety_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_strength:
+        value: 266.667
+        unit: kN
+        rel_tol: 1.0e-05
+      design_strength:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-12
+      calibrated_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1111-R1
+  title: 'Reject: unknown limit state'
+  kind: reject
+  source: Only the listed limit states.
+  inputs:
+    limit_state: yield_line
+  expect_error: invalid_value

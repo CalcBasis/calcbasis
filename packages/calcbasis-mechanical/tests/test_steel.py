@@ -3632,3 +3632,33 @@ def test_batch76_lrfd_asd_tension_slenderness_brace_spacing():
     inv = _run("G-3310", required_strength="100 kN*m", design_basis="LRFD", cb=1.5, **sec)
     at_lm = _run("G-3001", unbraced_length=f"{inv['full_plastic_length']} mm", design_basis="LRFD", cb=1.5, **sec)
     assert at_lm["nominal_strength"] == pytest.approx(inv["plastic_moment"], rel=1e-9)
+
+
+def test_batch77_factors_tube_limits_bearing_plate():
+    from calcbasis_mechanical.steel.g1111_aisc_resistance_factors import FACTORS
+
+    # every tabulated Ω is 1.5/φ to the rounding used in AISC 360
+    for phi, omega, _ in FACTORS.values():
+        assert omega == pytest.approx(1.5 / phi, abs=0.006)
+    # tube limits: EN and GB coincide up to S3/class 3 and all scale with 235/f_y
+    a = _run("G-1409", diameter="200 mm", thickness="5 mm", yield_strength="235 MPa")
+    b = _run("G-1409", diameter="200 mm", thickness="5 mm", yield_strength="470 MPa")
+    assert a["en_class3_limit"] == a["gb_s3_limit"] == pytest.approx(90.0)
+    assert b["gb_s4_limit"] == pytest.approx(50.0)
+    assert b["aisc_compression_limit"] == pytest.approx(a["aisc_compression_limit"] / 2)
+    # bearing plate: the required thickness exactly develops M_p of the cantilever strip
+    base = dict(
+        design_basis="LRFD",
+        plate_width="360 mm",
+        bearing_length="250 mm",
+        k_distance="35 mm",
+        plate_yield_strength="345 MPa",
+        concrete_strength="30 MPa",
+    )
+    r = _run("G-5210", reaction="600 kN", **base)
+    fp, n, t = r["bearing_pressure"], r["cantilever_length"], r["required_thickness"]
+    assert 0.9 * 345 * t**2 / 4 == pytest.approx(fp * n**2 / 2, rel=1e-12)
+    # the support enlargement is capped at 2
+    big = _run("G-5210", reaction="600 kN", support_area="10000000 mm**2", **base)
+    assert big["area_factor"] == pytest.approx(2.0)
+    assert big["bearing_nominal"] == pytest.approx(1.7 * 30 * 360 * 250 / 1000)
