@@ -1,0 +1,631 @@
+calculation: mechanical/G-2106
+cases:
+- id: G-2106-V1
+  title: '2L100×100×10 welded at 1000 mm, LRFD: flexural buckling about x governs'
+  kind: hand_calculation
+  source: Sharp-corner properties; a/r_z > 40 so (L_c/r)_m = √((L/r_y)² + (0.5a/r_z)²); F_cr by E3-2.
+  inputs:
+    back_leg: 100 mm
+    outstanding_leg: 100 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    length_x: 3000 mm
+    length_y: 3000 mm
+    design_basis: LRFD
+    connector_spacing: 1000 mm
+  expect:
+    no_warnings: true
+    results:
+      radius_x:
+        value: 30.7797
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_y:
+        value: 45.6291
+        unit: mm
+        rel_tol: 1.0e-05
+      angle_radius_z:
+        value: 19.6583
+        unit: mm
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 59.9195
+        unit: mm
+        rel_tol: 1.0e-05
+      flexural_constant:
+        value: 0.843764
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 97.4668
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 70.4957
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexural_stress_x:
+        value: 207.786
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_stress:
+        value: 716.736
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_torsional_stress:
+        value: 346.521
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 654.323
+        unit: kN
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 3800
+        unit: mm**2
+        rel_tol: 1.0e-09
+      torsion_constant:
+        value: 126666.66666666667
+        unit: mm**4
+        rel_tol: 1.0e-09
+      shear_centre_offset:
+        value: 23.68421052631579
+        unit: mm
+        rel_tol: 1.0e-09
+      critical_stress:
+        value: 172.1902512966574
+        unit: MPa
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 588.8906594345683
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-2106-V2
+  title: '2L100×75×8 long legs back-to-back, ASD: flexural-torsional buckling governs'
+  kind: hand_calculation
+  source: No connector spacing given; F_e by E4 with H; Ω_c = 1.67.
+  inputs:
+    back_leg: 100 mm
+    outstanding_leg: 75 mm
+    thickness: 8 mm
+    yield_strength: 250 MPa
+    length_x: 2500 mm
+    length_y: 2500 mm
+    design_basis: ASD
+    required_strength: 200 kN
+  expect:
+    warnings:
+    - connectors_not_checked
+    results:
+      gross_area:
+        value: 2672.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_x:
+        value: 31.7724
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_y:
+        value: 32.6997
+        unit: mm
+        rel_tol: 1.0e-05
+      angle_radius_z:
+        value: 16.1712
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 57002.7
+        unit: mm**4
+        rel_tol: 1.0e-05
+      shear_centre_offset:
+        value: 27.5449
+        unit: mm
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 53.268
+        unit: mm
+        rel_tol: 1.0e-05
+      flexural_constant:
+        value: 0.732607
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 78.6846
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 76.4534
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexural_stress_x:
+        value: 318.823
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_stress:
+        value: 580.422
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_torsional_stress:
+        value: 272.928
+        unit: MPa
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 455.274
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 170.38700810893474
+        unit: MPa
+        rel_tol: 1.0e-09
+      available_strength:
+        value: 272.6192129742956
+        unit: kN
+        rel_tol: 1.0e-09
+      governing_mode:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.7336240091737679
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2106-V3
+  title: 'Snug-tight bolts: (L_c/r)_m = √((L/r)² + (a/r_i)²)'
+  kind: hand_calculation
+  source: E6-1.
+  inputs:
+    back_leg: 100 mm
+    outstanding_leg: 100 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    length_x: 3000 mm
+    length_y: 3000 mm
+    design_basis: LRFD
+    connector_spacing: 1000 mm
+    connectors: snug_tight_bolts
+  expect:
+    no_warnings: true
+    results:
+      gross_area:
+        value: 3800.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_x:
+        value: 30.7797
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_y:
+        value: 45.6291
+        unit: mm
+        rel_tol: 1.0e-05
+      angle_radius_z:
+        value: 19.6583
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 126667.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      shear_centre_offset:
+        value: 23.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 59.9195
+        unit: mm
+        rel_tol: 1.0e-05
+      flexural_constant:
+        value: 0.843764
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 97.4668
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 83.1288
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexural_stress_x:
+        value: 207.786
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_stress:
+        value: 716.736
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_torsional_stress:
+        value: 262.05
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 654.323
+        unit: kN
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 588.891
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 172.1902512966574
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-2106-V4
+  title: 'Long strut: elastic range F_cr = 0.877F_e and L/r > 200'
+  kind: hand_calculation
+  source: L = 7000 mm.
+  inputs:
+    back_leg: 100 mm
+    outstanding_leg: 100 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    length_x: 7000 mm
+    length_y: 7000 mm
+    design_basis: LRFD
+    connector_spacing: 1000 mm
+  expect:
+    warnings:
+    - slender_member
+    results:
+      gross_area:
+        value: 3800.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_x:
+        value: 30.7797
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_y:
+        value: 45.6291
+        unit: mm
+        rel_tol: 1.0e-05
+      angle_radius_z:
+        value: 19.6583
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 126667.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      shear_centre_offset:
+        value: 23.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 59.9195
+        unit: mm
+        rel_tol: 1.0e-05
+      flexural_constant:
+        value: 0.843764
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 227.422
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 155.505
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexural_stress_x:
+        value: 38.1648
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_stress:
+        value: 716.736
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_torsional_stress:
+        value: 80.0557
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 127.188
+        unit: kN
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 114.469
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 33.47054165634198
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-2106-V5
+  title: Connectors too far apart
+  kind: hand_calculation
+  source: a/r_z = 2000/19.66 > 3/4 of the governing slenderness.
+  inputs:
+    back_leg: 100 mm
+    outstanding_leg: 100 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    length_x: 3000 mm
+    length_y: 3000 mm
+    design_basis: LRFD
+    connector_spacing: 2000 mm
+  expect:
+    warnings:
+    - connectors_too_far
+    results:
+      gross_area:
+        value: 3800.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_x:
+        value: 30.7797
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_y:
+        value: 45.6291
+        unit: mm
+        rel_tol: 1.0e-05
+      angle_radius_z:
+        value: 19.6583
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 126667.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      shear_centre_offset:
+        value: 23.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 59.9195
+        unit: mm
+        rel_tol: 1.0e-05
+      flexural_constant:
+        value: 0.843764
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 97.4668
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 83.1288
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexural_stress_x:
+        value: 207.786
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_stress:
+        value: 716.736
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_torsional_stress:
+        value: 262.05
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 654.323
+        unit: kN
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 588.891
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 172.1902512966574
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-2106-V6
+  title: Required strength above the design strength
+  kind: hand_calculation
+  source: P_r = 700 kN.
+  inputs:
+    back_leg: 100 mm
+    outstanding_leg: 100 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    length_x: 3000 mm
+    length_y: 3000 mm
+    design_basis: LRFD
+    connector_spacing: 1000 mm
+    required_strength: 700 kN
+  expect:
+    warnings:
+    - strength_exceeded
+    results:
+      gross_area:
+        value: 3800.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_x:
+        value: 30.7797
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_y:
+        value: 45.6291
+        unit: mm
+        rel_tol: 1.0e-05
+      angle_radius_z:
+        value: 19.6583
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 126667.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      shear_centre_offset:
+        value: 23.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 59.9195
+        unit: mm
+        rel_tol: 1.0e-05
+      flexural_constant:
+        value: 0.843764
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 97.4668
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 70.4957
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexural_stress_x:
+        value: 207.786
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_stress:
+        value: 716.736
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_torsional_stress:
+        value: 346.521
+        unit: MPa
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 172.19
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 654.323
+        unit: kN
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 588.891
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.1886756714261946
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-2106-B1
+  title: 'Boundary: angles in contact (s = 0) and a/r_z ≤ 40 leaves L/r unchanged'
+  kind: boundary
+  source: a = 500 mm, a/r_z = 25.4.
+  inputs:
+    back_leg: 100 mm
+    outstanding_leg: 100 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    length_x: 3000 mm
+    length_y: 3000 mm
+    design_basis: LRFD
+    gap: 0 mm
+    connector_spacing: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      gross_area:
+        value: 3800.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_x:
+        value: 30.7797
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_y:
+        value: 42.0735
+        unit: mm
+        rel_tol: 1.0e-05
+      angle_radius_z:
+        value: 19.6583
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 126667.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      shear_centre_offset:
+        value: 23.6842
+        unit: mm
+        rel_tol: 1.0e-05
+      polar_radius:
+        value: 57.2583
+        unit: mm
+        rel_tol: 1.0e-05
+      flexural_constant:
+        value: 0.828903
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 97.4668
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 71.3039
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexural_stress_x:
+        value: 207.786
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_stress:
+        value: 784.91
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_torsional_stress:
+        value: 342.775
+        unit: MPa
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 654.323
+        unit: kN
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 588.891
+        unit: kN
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 172.1902512966574
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-2106-R1
+  title: 'Reject: thickness not less than the leg'
+  kind: reject
+  source: t < b, d.
+  inputs:
+    back_leg: 100 mm
+    outstanding_leg: 100 mm
+    thickness: 100 mm
+    yield_strength: 345 MPa
+    length_x: 3000 mm
+    length_y: 3000 mm
+    design_basis: LRFD
+  expect_error: invalid_value
+- id: G-2106-R2
+  title: 'Reject: slender legs (E7)'
+  kind: reject
+  source: b/t = 150/8 > 0.45√(E/F_y).
+  inputs:
+    back_leg: 150 mm
+    outstanding_leg: 75 mm
+    thickness: 8 mm
+    yield_strength: 250 MPa
+    length_x: 2500 mm
+    length_y: 2500 mm
+    design_basis: ASD
+  expect_error: out_of_scope

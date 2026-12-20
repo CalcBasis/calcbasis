@@ -559,6 +559,8 @@ def test_published_slugs_never_change():
         "mechanical/G-7509": "g-7509-en-composite-creep-shrinkage",
         "mechanical/G-7515": "g-7515-en-composite-slab-shear",
         "mechanical/G-7516": "g-7516-en-slab-load-width",
+        "mechanical/G-2106": "g-2106-aisc-double-angle-compression",
+        "mechanical/G-7514": "g-7514-en-composite-slab-bending",
         "mechanical/G-8404": "g-8404-en-protected-steel-heating",
         "mechanical/G-8411": "g-8411-en-protection-thickness",
         "mechanical/G-8416": "g-8416-en-equivalent-fire-time",

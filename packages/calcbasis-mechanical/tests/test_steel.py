@@ -4051,3 +4051,36 @@ def test_batch90_composite_creep_slab_shear_load_width():
         span_type="simple_or_exterior",
     )
     assert width["bending_width"] == pytest.approx(240 + 2 * 1500 * 0.5)
+
+
+def test_batch91_double_angle_compression_and_composite_slab_bending():
+    pair = dict(
+        back_leg="100 mm",
+        outstanding_leg="100 mm",
+        thickness="10 mm",
+        yield_strength="345 MPa",
+        length_x="3000 mm",
+        length_y="3000 mm",
+        design_basis="LRFD",
+    )
+    close = _run("G-2106", connector_spacing="500 mm", **pair)
+    far = _run("G-2106", connector_spacing="2000 mm", **pair)
+    # widely spaced connectors raise the modified slenderness about the axis of symmetry
+    assert far["slenderness_y"] > close["slenderness_y"]
+    assert far["flexural_torsional_stress"] < close["flexural_torsional_stress"]
+    asd = _run("G-2106", connector_spacing="500 mm", **{**pair, "design_basis": "ASD"})
+    assert asd["available_strength"] == pytest.approx(close["nominal_strength"] / 1.67)
+    slab = dict(
+        width="1000 mm",
+        overall_depth="150 mm",
+        concrete_depth="90 mm",
+        sheet_yield="350 MPa",
+        concrete_strength="20 MPa",
+        sheet_centroid="30 mm",
+        sheet_neutral_axis="30 mm",
+        sheet_moment="8 kN*m",
+    )
+    light = _run("G-7514", effective_area="1500 mm**2", **slab)
+    heavy = _run("G-7514", effective_area="6000 mm**2", **slab)
+    assert light["neutral_axis_in_sheeting"] == 0 and heavy["neutral_axis_in_sheeting"] == 1
+    assert heavy["sagging_resistance"] > light["sagging_resistance"]

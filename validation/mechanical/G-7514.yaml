@@ -1,0 +1,342 @@
+calculation: mechanical/G-7514
+cases:
+- id: G-7514-V1
+  title: Sagging, neutral axis above the sheeting
+  kind: hand_calculation
+  source: x = 525000/(0.85·20·1000) = 30.9 mm; M = 525(150 − 30 − x/2).
+  inputs:
+    width: 1000 mm
+    overall_depth: 150 mm
+    concrete_depth: 90 mm
+    effective_area: 1500 mm**2
+    sheet_yield: 350 MPa
+    concrete_strength: 20 MPa
+    sheet_centroid: 30 mm
+    sheet_neutral_axis: 30 mm
+    sheet_moment: 8 kN*m
+  expect:
+    no_warnings: true
+    results:
+      neutral_axis_in_sheeting:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      lever_arm:
+        value: 104.559
+        unit: mm
+        rel_tol: 1.0e-05
+      compression_force:
+        value: 525
+        unit: kN
+        rel_tol: 1.0e-09
+      sagging_resistance:
+        value: 54.89338235294118
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-7514-V2
+  title: Sagging, neutral axis in the sheeting with (9.5) and (9.6), hogging and construction stage
+  kind: hand_calculation
+  source: N_cf = 0.85·13.33·1000·60; z by (9.5); M_pr by (9.6); hogging x = A_s f_sd/(0.85f_cd b_r).
+  inputs:
+    width: 1000 mm
+    overall_depth: 120 mm
+    concrete_depth: 60 mm
+    effective_area: 2000 mm**2
+    sheet_yield: 350 MPa
+    concrete_strength: 13.33 MPa
+    sheet_centroid: 30 mm
+    sheet_neutral_axis: 28 mm
+    sheet_moment: 9 kN*m
+    rebar_area: 400 mm**2
+    rebar_strength: 435 MPa
+    rebar_height: 95 mm
+    rib_concrete_width: 400 mm
+    sagging_moment: 30 kN*m
+    shuttering_span: 3.0 m
+    sheet_inertia: 1.2e6 mm**4/m
+    sheet_weight: 0.15 kN/m**2
+    wet_concrete_density: 25 kN/m**3
+    concrete_volume: 95 mm
+  expect:
+    no_warnings: true
+    results:
+      construction_load:
+        value: 2.525
+        unit: kN/m**2
+        rel_tol: 1.0e-05
+      deflection_limit:
+        value: 16.6667
+        unit: mm
+        rel_tol: 1.0e-05
+      ponding:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      neutral_axis_in_sheeting:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_force:
+        value: 679.83
+        unit: kN
+        rel_tol: 1.0e-05
+      hogging_compression_depth:
+        value: 38.392
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 60.05762857142857
+        unit: mm
+        rel_tol: 1.0e-09
+      reduced_sheet_moment:
+        value: 0.3241607142857164
+        unit: kN*m
+        rel_tol: 1.0e-09
+      sagging_resistance:
+        value: 41.15313834599999
+        unit: kN*m
+        rel_tol: 1.0e-09
+      sagging_utilization:
+        value: 0.728984500471662
+        unit: '1'
+        rel_tol: 1.0e-09
+      hogging_resistance:
+        value: 13.189900269184943
+        unit: kN*m
+        rel_tol: 1.0e-09
+      sheet_deflection:
+        value: 10.567801339285714
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-7514-V3
+  title: 'Construction stage with ponding: δ ≥ h/10 adds 0.7δ of concrete'
+  kind: hand_calculation
+  source: L = 4.2 m; w increased once by γ_c·0.7δ.
+  inputs:
+    width: 1000 mm
+    overall_depth: 120 mm
+    concrete_depth: 60 mm
+    effective_area: 2000 mm**2
+    sheet_yield: 350 MPa
+    concrete_strength: 13.33 MPa
+    sheet_centroid: 30 mm
+    sheet_neutral_axis: 28 mm
+    sheet_moment: 9 kN*m
+    shuttering_span: 4.2 m
+    sheet_inertia: 1.2e6 mm**4/m
+    sheet_weight: 0.15 kN/m**2
+    wet_concrete_density: 25 kN/m**3
+    concrete_volume: 95 mm
+  expect:
+    warnings:
+    - ponding
+    - deflection_exceeded
+    results:
+      deflection_limit:
+        value: 23.3333
+        unit: mm
+        rel_tol: 1.0e-05
+      ponding:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      neutral_axis_in_sheeting:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_force:
+        value: 679.83
+        unit: kN
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 60.0576
+        unit: mm
+        rel_tol: 1.0e-05
+      reduced_sheet_moment:
+        value: 0.324161
+        unit: kN*m
+        rel_tol: 1.0e-05
+      sagging_resistance:
+        value: 41.1531
+        unit: kN*m
+        rel_tol: 1.0e-05
+      construction_load:
+        value: 3.2354521484375
+        unit: kN/m**2
+        rel_tol: 1.0e-09
+      sheet_deflection:
+        value: 52.020004074096676
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-7514-V4
+  title: Sagging moment above the resistance
+  kind: hand_calculation
+  source: M_Ed = 60 kN·m.
+  inputs:
+    width: 1000 mm
+    overall_depth: 150 mm
+    concrete_depth: 90 mm
+    effective_area: 1500 mm**2
+    sheet_yield: 350 MPa
+    concrete_strength: 20 MPa
+    sheet_centroid: 30 mm
+    sheet_neutral_axis: 30 mm
+    sheet_moment: 8 kN*m
+    sagging_moment: 60 kN*m
+  expect:
+    warnings:
+    - sagging_exceeded
+    results:
+      neutral_axis_in_sheeting:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      compression_force:
+        value: 525.0
+        unit: kN
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 104.559
+        unit: mm
+        rel_tol: 1.0e-05
+      sagging_resistance:
+        value: 54.8934
+        unit: kN*m
+        rel_tol: 1.0e-05
+      sagging_utilization:
+        value: 1.0930279284709663
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7514-V5
+  title: Hogging block deeper than the ribs
+  kind: hand_calculation
+  source: 'b_r = 200 mm: x = 76.8 mm > h_p = 60 mm.'
+  inputs:
+    width: 1000 mm
+    overall_depth: 120 mm
+    concrete_depth: 60 mm
+    effective_area: 2000 mm**2
+    sheet_yield: 350 MPa
+    concrete_strength: 13.33 MPa
+    sheet_centroid: 30 mm
+    sheet_neutral_axis: 28 mm
+    sheet_moment: 9 kN*m
+    rebar_area: 400 mm**2
+    rebar_strength: 435 MPa
+    rebar_height: 95 mm
+    rib_concrete_width: 200 mm
+  expect:
+    warnings:
+    - compression_above_ribs
+    results:
+      neutral_axis_in_sheeting:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_force:
+        value: 679.83
+        unit: kN
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 60.0576
+        unit: mm
+        rel_tol: 1.0e-05
+      reduced_sheet_moment:
+        value: 0.324161
+        unit: kN*m
+        rel_tol: 1.0e-05
+      sagging_resistance:
+        value: 41.1531
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hogging_resistance:
+        value: 9.8498
+        unit: kN*m
+        rel_tol: 1.0e-05
+      hogging_compression_depth:
+        value: 76.7839018578174
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-7514-B1
+  title: 'Boundary: A_pe·f_yp,d equal to 0.85f_cd·b·h_c'
+  kind: boundary
+  source: Neutral axis at the top of the sheeting; x = h_c.
+  inputs:
+    width: 1000 mm
+    overall_depth: 150 mm
+    concrete_depth: 90 mm
+    effective_area: 4371.428571428572 mm**2
+    sheet_yield: 350 MPa
+    concrete_strength: 20 MPa
+    sheet_centroid: 30 mm
+    sheet_neutral_axis: 30 mm
+    sheet_moment: 8 kN*m
+  expect:
+    no_warnings: true
+    results:
+      neutral_axis_in_sheeting:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      lever_arm:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-05
+      sagging_resistance:
+        value: 114.75
+        unit: kN*m
+        rel_tol: 1.0e-05
+      compression_force:
+        value: 1530.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7514-R1
+  title: 'Reject: concrete depth not less than overall depth'
+  kind: reject
+  source: h_c < h.
+  inputs:
+    width: 1000 mm
+    overall_depth: 150 mm
+    concrete_depth: 150 mm
+    effective_area: 1500 mm**2
+    sheet_yield: 350 MPa
+    concrete_strength: 20 MPa
+    sheet_centroid: 30 mm
+    sheet_neutral_axis: 30 mm
+    sheet_moment: 8 kN*m
+  expect_error: invalid_value
+- id: G-7514-R2
+  title: 'Reject: hogging without the rib width'
+  kind: reject
+  source: b_r needed.
+  inputs:
+    width: 1000 mm
+    overall_depth: 150 mm
+    concrete_depth: 90 mm
+    effective_area: 1500 mm**2
+    sheet_yield: 350 MPa
+    concrete_strength: 20 MPa
+    sheet_centroid: 30 mm
+    sheet_neutral_axis: 30 mm
+    sheet_moment: 8 kN*m
+    rebar_area: 400 mm**2
+    rebar_strength: 435 MPa
+    rebar_height: 95 mm
+  expect_error: missing_input
+- id: G-7514-R3
+  title: 'Reject: construction stage without the concrete weight'
+  kind: reject
+  source: γ_c and h_eq needed.
+  inputs:
+    width: 1000 mm
+    overall_depth: 150 mm
+    concrete_depth: 90 mm
+    effective_area: 1500 mm**2
+    sheet_yield: 350 MPa
+    concrete_strength: 20 MPa
+    sheet_centroid: 30 mm
+    sheet_neutral_axis: 30 mm
+    sheet_moment: 8 kN*m
+    shuttering_span: 3 m
+    sheet_inertia: 1.2e6 mm**4/m
+  expect_error: missing_input

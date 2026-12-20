@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 847,
+    "available": 849,
     "hosted": 82,
     "planned": 0
   },
@@ -25080,14 +25080,14 @@
           "description": "Elastic torsional buckling stress (singly symmetric).",
           "unit": "MPa",
           "symbol": "F_ez",
-          "symbol_latex": "F_{\\mathrm{ez}}"
+          "symbol_latex": "F_{ez}"
         },
         {
           "name": "flexural_stress_y",
           "description": "Elastic flexural buckling stress about the axis of symmetry (singly symmetric).",
           "unit": "MPa",
           "symbol": "F_ey",
-          "symbol_latex": "F_{\\mathrm{ey}}"
+          "symbol_latex": "F_{ey}"
         }
       ],
       "formulas": [
@@ -26100,6 +26100,436 @@
         }
       ],
       "featured_case": "G-2105-V1"
+    },
+    {
+      "id": "mechanical/G-2106",
+      "name": "Double angles back-to-back in compression: flexural and flexural-torsional buckling (AISC 360 E3, E4, E6)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Available compressive strength of two angles back-to-back by AISC 360-16: section properties of the pair from the leg sizes and gap, flexural buckling about the axis normal to the symmetry axis (E3), flexural-torsional buckling about the axis of symmetry with C_w omitted (E4), and the modified slenderness of built-up members with intermittent connectors (E6). Legs must be nonslender.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "back_leg",
+          "description": "Length d of the legs placed back-to-back (along the axis of symmetry).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "outstanding_leg",
+          "description": "Length b of the outstanding legs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Angle thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "gap",
+          "description": "Gap s between the backs of the angles (gusset or filler thickness).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 10.0,
+            "reason": "A common gusset plate thickness; give the actual gap.",
+            "unit": "mm"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress F_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "AISC 360-16 value for steel.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 77200.0,
+            "reason": "AISC 360-16 E4 value for steel.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        },
+        {
+          "name": "length_x",
+          "description": "Effective length L_cx for buckling about the x-axis (normal to symmetry).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_cx",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{cx}"
+        },
+        {
+          "name": "length_y",
+          "description": "Effective length L_cy for buckling about the y-axis (axis of symmetry).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_cy",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{cy}"
+        },
+        {
+          "name": "connector_spacing",
+          "description": "Distance a between connectors. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "connectors",
+          "description": "welded_or_pretensioned: welds or pretensioned bolts. snug_tight_bolts: snug-tight bolts.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "welded_or_pretensioned",
+            "snug_tight_bolts"
+          ],
+          "default": {
+            "value": "welded_or_pretensioned",
+            "reason": "Welded or pretensioned connectors are the usual detail for struts."
+          }
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: design strength. ASD: allowable strength.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "required_strength",
+          "description": "Required compressive strength. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gross_area",
+          "description": "Gross area A_g of the pair.",
+          "unit": "mm**2",
+          "symbol": "A_g",
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "radius_x",
+          "description": "r_x of the pair.",
+          "unit": "mm",
+          "symbol": "r_x",
+          "symbol_latex": "r_{x}"
+        },
+        {
+          "name": "radius_y",
+          "description": "r_y of the pair (about the axis of symmetry).",
+          "unit": "mm",
+          "symbol": "r_y",
+          "symbol_latex": "r_{y}"
+        },
+        {
+          "name": "angle_radius_z",
+          "description": "Least radius of gyration r_i = r_z of one angle.",
+          "unit": "mm",
+          "symbol": "r_z",
+          "symbol_latex": "r_z"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "J of the pair.",
+          "unit": "mm**4",
+          "symbol": "J",
+          "symbol_latex": "J"
+        },
+        {
+          "name": "shear_centre_offset",
+          "description": "y_o, shear centre to centroid.",
+          "unit": "mm",
+          "symbol": "y_o",
+          "symbol_latex": "y_o"
+        },
+        {
+          "name": "polar_radius",
+          "description": "r̄_o.",
+          "unit": "mm",
+          "symbol": "r̄_o",
+          "symbol_latex": "\\bar{r}_o"
+        },
+        {
+          "name": "flexural_constant",
+          "description": "H = 1 − y_o²/r̄_o².",
+          "unit": "1",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "slenderness_x",
+          "description": "L_cx/r_x.",
+          "unit": "1"
+        },
+        {
+          "name": "slenderness_y",
+          "description": "L_cy/r_y, or (L_c/r)_m with connectors.",
+          "unit": "1"
+        },
+        {
+          "name": "flexural_stress_x",
+          "description": "F_ex.",
+          "unit": "MPa",
+          "symbol": "F_ex",
+          "symbol_latex": "F_{ex}"
+        },
+        {
+          "name": "torsional_stress",
+          "description": "F_ez = G·J/(A_g·r̄_o²).",
+          "unit": "MPa",
+          "symbol": "F_ez",
+          "symbol_latex": "F_{ez}"
+        },
+        {
+          "name": "flexural_torsional_stress",
+          "description": "F_e by (E4-3).",
+          "unit": "MPa",
+          "symbol": "F_e",
+          "symbol_latex": "F_e"
+        },
+        {
+          "name": "critical_stress",
+          "description": "Least F_cr of the two modes.",
+          "unit": "MPa",
+          "symbol": "F_cr",
+          "symbol_latex": "F_{cr}"
+        },
+        {
+          "name": "governing_mode",
+          "description": "1 = flexural about x (E3), 2 = flexural-torsional (E4).",
+          "unit": "1"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "P_n = F_cr·A_g.",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "available_strength",
+          "description": "φ_c·P_n or P_n/Ω_c.",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "utilization",
+          "description": "P_r over the available strength.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_g = 2t(d + b − t); I_y = 2(I_y1 + A(x̄ + s/2)²); J = 2(d + b − t)t³/3",
+          "latex": "A_g = 2t(d + b - t); \\ I_y = 2\\left(I_{y1} + A(\\bar{x} + s/2)^2\\right); \\ J = \\tfrac{2}{3}(d + b - t)t^3"
+        },
+        {
+          "text": "y_o = ȳ − t/2; r̄_o² = y_o² + (I_x + I_y)/A_g; H = 1 − y_o²/r̄_o²",
+          "latex": "y_o = \\bar{y} - t/2; \\ \\bar{r}_o^2 = y_o^2 + (I_x + I_y)/A_g; \\ H = 1 - y_o^2/\\bar{r}_o^2"
+        },
+        {
+          "text": "(L_c/r)_m = √((L_cy/r_y)² + (0.50a/r_z)²) if a/r_z > 40 (welded)",
+          "latex": "(L_c/r)_m = \\sqrt{(L_{cy}/r_y)^2 + (0.50a/r_z)^2} \\quad (a/r_z > 40)"
+        },
+        {
+          "text": "F_ex = π²E/(L_cx/r_x)²; F_ey = π²E/(L_c/r)_m²; F_ez = G·J/(A_g·r̄_o²)",
+          "latex": "F_{ex} = \\dfrac{\\pi^2E}{(L_{cx}/r_x)^2}; \\ F_{ey} = \\dfrac{\\pi^2E}{(L_c/r)_m^2}; \\ F_{ez} = \\dfrac{GJ}{A_g\\bar{r}_o^2}"
+        },
+        {
+          "text": "F_e = (F_ey + F_ez)/(2H)·[1 − √(1 − 4F_ey·F_ez·H/(F_ey + F_ez)²)]",
+          "latex": "F_e = \\dfrac{F_{ey} + F_{ez}}{2H}\\left[1 - \\sqrt{1 - \\dfrac{4F_{ey}F_{ez}H}{(F_{ey} + F_{ez})^2}}\\right]"
+        },
+        {
+          "text": "F_cr = 0.658^(F_y/F_e)·F_y (F_y/F_e ≤ 2.25), else 0.877F_e",
+          "latex": "F_{cr} = 0.658^{F_y/F_e}F_y \\ (F_y/F_e \\le 2.25), \\ \\text{else } 0.877F_e"
+        },
+        {
+          "text": "P_n = min F_cr·A_g; φ_c = 0.90, Ω_c = 1.67",
+          "latex": "P_n = \\min F_{cr}A_g; \\quad \\phi_c = 0.90, \\ \\Omega_c = 1.67"
+        }
+      ],
+      "assumptions": [
+        "Angles without root or toe radii; handbook properties with radii differ slightly.",
+        "The back-to-back legs lie along the axis of symmetry; the gap is constant."
+      ],
+      "limitations": [
+        "Only nonslender legs (b/t ≤ 0.45√(E/F_y)); slender elements need E7.",
+        "Single angles (E5), tees and starred angles are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings, sections B4.1, E1, E3, E4, E6",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "Table B4.1a case 3; E1; E3-2, E3-3; E4-3, E4-5 to E4-9 and the user note on tees and double angles; E6.1, E6.2",
+          "note": "P_n = F_cr·A_g; F_cr = 0.658^(F_y/F_e)·F_y if F_y/F_e ≤ 2.25, else 0.877F_e. Singly symmetric members with y the axis of symmetry: F_e = (F_ey + F_ez)/(2H)·[1 − √(1 − 4F_ey·F_ez·H/(F_ey + F_ez)²)]; for double angles the C_w term of F_ez is omitted and x_o = 0: F_ez = G·J/(A_g·r̄_o²), r̄_o² = y_o² + (I_x + I_y)/A_g, H = 1 − y_o²/r̄_o², G = 77200 MPa. Built-up members: (L_c/r)_m replaces L_c/r for the mode that shears the connectors (E6.1), K_i = 0.50 for angles back-to-back; a/r_i ≤ 3/4 of the governing slenderness (E6.2). Angle legs are nonslender if b/t ≤ 0.45√(E/F_y). φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. Checked against the text of AISC 360-16 (June 2019 print with commentary) on 2026-12-20."
+        },
+        {
+          "title": "CalcBasis note: section properties of two sharp-cornered angles",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Each angle is two rectangles without root or toe radii: A = t(d + b − t); centroid, I_x, I_y and I_xy by parallel axes; r_z = √(I_min/A) from the principal axes. The pair: A_g = 2A, I_x = 2I_x1, I_y = 2(I_y1 + A(x̄ + s/2)²). J = 2(d + b − t)t³/3. The shear centre is on the axis of symmetry at the mid-thickness of the outstanding legs, so y_o = ȳ − t/2. Handbook values with radii differ slightly."
+        }
+      ],
+      "related": [
+        "mechanical/G-2101",
+        "mechanical/G-2102",
+        "mechanical/G-2104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-2106.yaml"
+      },
+      "name_zh": "美标双角钢背靠背受压：截面特性、弯曲与弯扭屈曲、组合构件长细比（AISC 360 E3、E4、E6）",
+      "keywords": [
+        "AISC 360 E4",
+        "double angle compression",
+        "back-to-back angles",
+        "flexural-torsional buckling",
+        "built-up member E6",
+        "2L strut",
+        "美标",
+        "双角钢受压",
+        "背靠背双角钢",
+        "弯扭屈曲",
+        "组合构件"
+      ],
+      "group": "steel-columns",
+      "slug": "g-2106-aisc-double-angle-compression",
+      "guidance": "Use this for the available compressive strength of two angles back-to-back by AISC 360-16 E3, E4 and E6, from the leg sizes, thickness, gap and connector spacing.",
+      "updated": "2026-12-20T06:03:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 391,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/391"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-2106-V1"
     },
     {
       "id": "mechanical/G-2108",
@@ -38119,7 +38549,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "r_{z}"
+          "symbol_latex": "r_z"
         },
         {
           "name": "beta_w",
@@ -73913,7 +74343,7 @@
             "hard_min_exclusive": true,
             "unit": "mm**4"
           },
-          "symbol_latex": "I_{p}"
+          "symbol_latex": "I_p"
         }
       ],
       "outputs": [
@@ -73966,7 +74396,7 @@
           "description": "Polar second moment of area used.",
           "unit": "mm**4",
           "symbol": "I_p",
-          "symbol_latex": "I_{p}"
+          "symbol_latex": "I_p"
         }
       ],
       "formulas": [
@@ -92430,7 +92860,7 @@
       "group": "steel-composite",
       "slug": "g-7509-en-composite-creep-shrinkage",
       "guidance": "Use this for the long-term modular ratios of a composite beam by EN 1994-1-1 5.4.2.2, with the resulting section stiffness, primary shrinkage moment and simply supported deflections.",
-      "updated": "2026-12-20T05:41:49+00:00",
+      "updated": "2026-12-20T05:55:57+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -93259,6 +93689,495 @@
       "featured_case": "G-7513-V1"
     },
     {
+      "id": "mechanical/G-7514",
+      "name": "Composite slab with profiled sheeting: construction stage deflection and bending resistance (EN 1994-1-1 9.3, 9.6, 9.7.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks a composite slab with profiled steel sheeting in both stages by EN 1994-1-1. As shuttering: the sheeting deflection under its own weight and wet concrete, with the ponding allowance of 9.3.2(2) and the recommended limit L/180. As a composite slab: the sagging moment resistance with full shear connection (figures 9.5 and 9.6, with (9.5) and (9.6) when the neutral axis is in the sheeting) and the hogging resistance with the sheeting neglected (figure 9.7).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "width",
+          "description": "Slab width b considered (usually 1000 mm).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "overall_depth",
+          "description": "Overall slab depth h.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "concrete_depth",
+          "description": "Concrete depth h_c above the ribs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area A_pe of the sheeting in the width b.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_pe",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{pe}"
+        },
+        {
+          "name": "sheet_yield",
+          "description": "Design yield strength f_yp,d of the sheeting.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yp,d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{yp,d}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Design compressive strength f_cd of the concrete.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_cd",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{cd}}"
+        },
+        {
+          "name": "sheet_centroid",
+          "description": "Height e of the sheet centroid above the slab bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "sheet_neutral_axis",
+          "description": "Height e_p of the plastic neutral axis of the sheet above the slab bottom.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_p"
+        },
+        {
+          "name": "sheet_moment",
+          "description": "Design plastic moment M_pa of the effective sheeting in the width b.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_pa",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{pa}"
+        },
+        {
+          "name": "sagging_moment",
+          "description": "Design sagging moment M_Ed in the width b. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{Ed}"
+        },
+        {
+          "name": "rebar_area",
+          "description": "Area A_s of hogging reinforcement in the width b. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "rebar_strength",
+          "description": "Design yield strength f_sd of the reinforcement.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_sd",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{sd}"
+        },
+        {
+          "name": "rebar_height",
+          "description": "Height d_s of the reinforcement above the slab bottom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_s"
+        },
+        {
+          "name": "rib_concrete_width",
+          "description": "Width b_r of concrete at the bottom of the ribs within the width b.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_r"
+        },
+        {
+          "name": "shuttering_span",
+          "description": "Span L of the sheeting between supports or props. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "sheet_inertia",
+          "description": "Second moment of area I_p of the sheeting per metre width (EN 1993-1-3).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_p",
+          "unit": "mm**4/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4/m"
+          },
+          "symbol_latex": "I_p"
+        },
+        {
+          "name": "sheet_weight",
+          "description": "Self weight of the sheeting.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g_p",
+          "unit": "kN/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m**2"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Sheeting weight neglected unless given.",
+            "unit": "kN/m**2"
+          },
+          "symbol_latex": "g_p"
+        },
+        {
+          "name": "wet_concrete_density",
+          "description": "Weight density of the wet concrete.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_c",
+          "unit": "kN/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m**3"
+          },
+          "symbol_latex": "\\gamma_c"
+        },
+        {
+          "name": "concrete_volume",
+          "description": "Concrete volume per area (mean thickness of the slab concrete).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_eq",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{eq}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity of the sheeting steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1); EN 1993-1-3 uses the same value.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "construction_load",
+          "description": "Load on the sheeting, with the ponding allowance if needed.",
+          "unit": "kN/m**2",
+          "symbol": "w",
+          "symbol_latex": "w"
+        },
+        {
+          "name": "sheet_deflection",
+          "description": "Central deflection of the sheeting under that load.",
+          "unit": "mm",
+          "symbol": "δ_s",
+          "symbol_latex": "\\delta_s"
+        },
+        {
+          "name": "deflection_limit",
+          "description": "δ_s,max = L/180.",
+          "unit": "mm",
+          "symbol": "δ_s,max",
+          "symbol_latex": "\\delta_{s,\\max}"
+        },
+        {
+          "name": "ponding",
+          "description": "1 if δ ≥ h/10 and ponding was added, 0 if not.",
+          "unit": "1"
+        },
+        {
+          "name": "neutral_axis_in_sheeting",
+          "description": "0: figure 9.5 (above the sheeting); 1: figure 9.6.",
+          "unit": "1"
+        },
+        {
+          "name": "compression_force",
+          "description": "Concrete compression N_cf.",
+          "unit": "kN",
+          "symbol": "N_cf",
+          "symbol_latex": "N_{cf}"
+        },
+        {
+          "name": "lever_arm",
+          "description": "Lever arm z.",
+          "unit": "mm",
+          "symbol": "z",
+          "symbol_latex": "z"
+        },
+        {
+          "name": "reduced_sheet_moment",
+          "description": "M_pr by (9.6) (figure 9.6 only).",
+          "unit": "kN*m",
+          "symbol": "M_pr",
+          "symbol_latex": "M_{pr}"
+        },
+        {
+          "name": "sagging_resistance",
+          "description": "Sagging moment resistance M_pl,Rd with full shear connection.",
+          "unit": "kN*m",
+          "symbol": "M_pl,Rd",
+          "symbol_latex": "M_{pl,Rd}"
+        },
+        {
+          "name": "sagging_utilization",
+          "description": "M_Ed/M_pl,Rd.",
+          "unit": "1"
+        },
+        {
+          "name": "hogging_compression_depth",
+          "description": "Depth x of the rib concrete block in hogging.",
+          "unit": "mm",
+          "symbol": "x_h",
+          "symbol_latex": "x_{h}"
+        },
+        {
+          "name": "hogging_resistance",
+          "description": "Hogging moment resistance with the sheeting neglected.",
+          "unit": "kN*m",
+          "symbol": "M_Rd,hog",
+          "symbol_latex": "M_{\\mathrm{Rd},\\mathrm{hog}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "δ = 5wL⁴/(384E·I_p); δ ≥ h/10: w += γ_c·0.7δ; δ ≤ L/180",
+          "latex": "\\delta = \\dfrac{5wL^4}{384EI_p}; \\ \\delta \\ge h/10: \\ w \\mathrel{+}= \\gamma_c\\,0.7\\delta; \\ \\delta \\le L/180"
+        },
+        {
+          "text": "A_pe·f_yp,d ≤ 0.85f_cd·b·h_c: x = A_pe·f_yp,d/(0.85f_cd·b)",
+          "latex": "A_{pe}f_{yp,d} \\le 0.85f_{cd}bh_c: \\ x = \\dfrac{A_{pe}f_{yp,d}}{0.85f_{cd}b}"
+        },
+        {
+          "text": "M_pl,Rd = A_pe·f_yp,d·(h − e − x/2)",
+          "latex": "M_{pl,Rd} = A_{pe}f_{yp,d}(h - e - x/2)"
+        },
+        {
+          "text": "otherwise N_cf = 0.85f_cd·b·h_c",
+          "latex": "\\text{otherwise } N_{cf} = 0.85f_{cd}bh_c"
+        },
+        {
+          "text": "z = h − 0.5h_c − e_p + (e_p − e)·N_cf/(A_pe·f_yp,d) (9.5)",
+          "latex": "z = h - 0.5h_c - e_p + (e_p - e)\\dfrac{N_{cf}}{A_{pe}f_{yp,d}} \\quad (9.5)"
+        },
+        {
+          "text": "M_pr = 1.25M_pa(1 − N_cf/(A_pe·f_yp,d)) ≤ M_pa (9.6); M_pl,Rd = N_cf·z + M_pr",
+          "latex": "M_{pr} = 1.25M_{pa}\\left(1 - \\dfrac{N_{cf}}{A_{pe}f_{yp,d}}\\right) \\le M_{pa}; \\ M_{pl,Rd} = N_{cf}z + M_{pr}"
+        },
+        {
+          "text": "hogging: x = A_s·f_sd/(0.85f_cd·b_r); M_Rd = A_s·f_sd·(d_s − x/2)",
+          "latex": "x = \\dfrac{A_sf_{sd}}{0.85f_{cd}b_r}; \\quad M_{Rd} = A_sf_{sd}(d_s - x/2)"
+        }
+      ],
+      "assumptions": [
+        "Full shear connection in sagging; partial connection is in G-7515.",
+        "In hogging the sheeting is neglected (9.7.2(7)); the rib concrete width is taken as constant.",
+        "The sheeting spans simply between props or supports during casting."
+      ],
+      "limitations": [
+        "The sheeting resistance as shuttering and the construction loads of EN 1991-1-6 are not checked.",
+        "Local buckling of the sheeting is assumed already in A_pe and M_pa (9.7.2(3), (4)).",
+        "Deflection of the composite slab in service (9.8.2) is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1994-1-1:2004, Eurocode 4: Design of composite steel and concrete structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "9.3.2(2), 9.6(2), 9.7.2(1), (5) to (7), figures 9.5 to 9.7, expressions (9.5) and (9.6)",
+          "note": "Construction stage: if the central deflection δ of the sheeting under its own weight and the wet concrete is less than 1/10 of the slab depth, ponding may be ignored; otherwise the nominal concrete thickness is increased over the whole span by 0.7δ. Deflection limit δ_s,max = L/180 recommended (9.6(2) Note). Sagging resistance with full shear connection by plastic theory with f_yp,d (figures 9.5, 9.6); for the neutral axis in the sheeting z = h − 0.5h_c − e_p + (e_p − e)N_cf/(A_pe·f_yp,d) (9.5) and M_pr = 1.25M_pa(1 − N_cf/(A_pe·f_yp,d)) ≤ M_pa (9.6). Hogging resistance neglecting the sheeting from figure 9.7: reinforcement at f_sd, concrete in the ribs at 0.85f_cd. Method cited; text not reproduced. Checked against the text of EN 1994-1-1:2004 (BS EN copy with corrigendum) on 2026-12-20."
+        },
+        {
+          "title": "CalcBasis note: stress blocks, single ponding step and simple-span deflection",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Sagging, neutral axis above the sheeting (A_pe·f_yp,d ≤ 0.85f_cd·b·h_c): x = A_pe·f_yp,d/(0.85f_cd·b), M_Rd = A_pe·f_yp,d·(h − e − x/2). Hogging: x = A_s·f_sd/(0.85f_cd·b_r) measured up from the slab bottom, with b_r the width of rib concrete at the bottom in the width b taken as constant over x ≤ h_p; M_Rd = A_s·f_sd·(d_s − x/2), d_s from the slab bottom to the reinforcement. Sheeting deflection 5wL⁴/(384E·I_p) on a simple span between props; the ponding increase 0.7δ is applied once."
+        }
+      ],
+      "related": [
+        "mechanical/G-7515",
+        "mechanical/G-7516"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-7514.yaml"
+      },
+      "name_zh": "欧标组合楼板：压型钢板施工阶段挠度与组合楼板正负弯矩承载力（EN 1994-1-1 第 9.3、9.6、9.7.2 条）",
+      "keywords": [
+        "EN 1994-1-1 9.7.2",
+        "composite slab bending resistance",
+        "profiled steel sheeting",
+        "ponding",
+        "sheeting deflection L/180",
+        "hogging composite slab",
+        "欧标",
+        "组合楼板",
+        "压型钢板",
+        "施工阶段挠度",
+        "积水效应",
+        "组合楼板受弯承载力"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7514-en-composite-slab-bending",
+      "guidance": "Use this for a composite slab with profiled steel sheeting by EN 1994-1-1: the sheeting deflection as shuttering with ponding, and the sagging and hogging moment resistance of the slab.",
+      "updated": "2026-12-20T06:03:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 391,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/391"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7514-V2"
+    },
+    {
       "id": "mechanical/G-7515",
       "name": "Longitudinal shear of composite slabs: m-k method and partial connection method (EN 1994-1-1 9.7.3)",
       "version": "1.0.0",
@@ -93790,7 +94709,7 @@
       "group": "steel-composite",
       "slug": "g-7515-en-composite-slab-shear",
       "guidance": "Use this for the longitudinal shear resistance of a composite slab with profiled steel sheeting by EN 1994-1-1 9.7.3, by the m-k method or the partial connection method, from test values of m, k or tau_u,Rd.",
-      "updated": "2026-12-20T05:41:49+00:00",
+      "updated": "2026-12-20T05:55:57+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -94073,7 +94992,7 @@
       "group": "steel-composite",
       "slug": "g-7516-en-slab-load-width",
       "guidance": "Use this for the width over which a concentrated point or line load on a composite slab with profiled sheeting is distributed, by EN 1994-1-1 9.4.3, and whether nominal transverse reinforcement is enough.",
-      "updated": "2026-12-20T05:41:49+00:00",
+      "updated": "2026-12-20T05:55:57+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -148092,7 +149011,7 @@
             "hard_max": 1.5,
             "unit": "1"
           },
-          "symbol_latex": "I_{p}"
+          "symbol_latex": "I_p"
         },
         {
           "name": "height_ratio",
