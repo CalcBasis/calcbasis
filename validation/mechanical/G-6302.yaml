@@ -1,0 +1,297 @@
+calculation: mechanical/G-6302
+cases:
+- id: G-6302-V1
+  title: Bolted splice with shear and eccentricity
+  kind: hand_calculation
+  source: I_f = 2·200·16·242² + 200·16³/6; I_w = 10·468³/12; M_f = M·I_f/I; P_f = M_f/(d − t_f); M_w,d = M_w + V·e.
+  inputs:
+    beam_depth: 500 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    moment: 200 kN*m
+    shear: 150 kN
+    bolt_group_eccentricity: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      flange_force_compression:
+        value: 336.551
+        unit: kN
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-05
+      web_axial:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      flange_moment:
+        value: 162.891
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_moment:
+        value: 37.1094
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_share:
+        value: 0.814453
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_inertia:
+        value: 374946133.3333333
+        unit: mm**4
+        rel_tol: 1.0e-09
+      web_inertia:
+        value: 85419360.0
+        unit: mm**4
+        rel_tol: 1.0e-09
+      flange_force_tension:
+        value: 336.5508948356361
+        unit: kN
+        rel_tol: 1.0e-09
+      web_design_moment:
+        value: 46.10936689955216
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-6302-V2
+  title: Axial tension shared by area
+  kind: hand_calculation
+  source: N·A_f/A added to the tension flange, N·A_w/A to the web.
+  inputs:
+    beam_depth: 500 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    moment: 100 kN*m
+    axial_force: 200 kN
+  expect:
+    no_warnings: true
+    results:
+      flange_force_compression:
+        value: 110.514
+        unit: kN
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      web_design_moment:
+        value: 18.5547
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 81.4453
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_moment:
+        value: 18.5547
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_share:
+        value: 0.814453
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_inertia:
+        value: 374946000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      web_inertia:
+        value: 85419400.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      flange_force_tension:
+        value: 226.0371802698036
+        unit: kN
+        rel_tol: 1.0e-09
+      web_axial:
+        value: 84.47653429602889
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6302-V3
+  title: Welded web splice
+  kind: hand_calculation
+  source: 'e = 0: the web splice takes only its share of moment.'
+  inputs:
+    beam_depth: 500 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    moment: 200 kN*m
+    shear: 150 kN
+  expect:
+    no_warnings: true
+    results:
+      flange_force_tension:
+        value: 336.551
+        unit: kN
+        rel_tol: 1.0e-05
+      flange_force_compression:
+        value: 336.551
+        unit: kN
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-05
+      web_axial:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      flange_moment:
+        value: 162.891
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_moment:
+        value: 37.1094
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_share:
+        value: 0.814453
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_inertia:
+        value: 374946000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      web_inertia:
+        value: 85419400.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      web_design_moment:
+        value: 37.10936689955216
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-6302-V4
+  title: Negative moment is taken by magnitude
+  kind: hand_calculation
+  source: Hogging moment gives the same forces.
+  inputs:
+    beam_depth: 500 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    moment: -200 kN*m
+    shear: 150 kN
+    bolt_group_eccentricity: 60 mm
+  expect:
+    no_warnings: true
+    results:
+      flange_force_compression:
+        value: 336.551
+        unit: kN
+        rel_tol: 1.0e-05
+      web_shear:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-05
+      web_axial:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      web_design_moment:
+        value: 46.1094
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_moment:
+        value: 162.891
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_moment:
+        value: 37.1094
+        unit: kN*m
+        rel_tol: 1.0e-05
+      flange_share:
+        value: 0.814453
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_inertia:
+        value: 374946000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      web_inertia:
+        value: 85419400.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      flange_force_tension:
+        value: 336.5508948356361
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6302-B1
+  title: 'Boundary: shear only'
+  kind: boundary
+  source: 'M = 0: the flanges carry nothing.'
+  inputs:
+    beam_depth: 500 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    moment: 0 kN*m
+    shear: 100 kN
+    bolt_group_eccentricity: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      flange_force_compression:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      web_shear:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      web_axial:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      flange_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      web_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      flange_share:
+        value: 0.814453
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_inertia:
+        value: 374946000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      web_inertia:
+        value: 85419400.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      flange_force_tension:
+        value: 0.0
+        unit: kN
+        rel_tol: 1.0e-09
+      web_design_moment:
+        value: 5.0
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-6302-R1
+  title: 'Reject: flanges thicker than the depth allows'
+  kind: reject
+  source: 2t_f ≥ d.
+  inputs:
+    beam_depth: 30 mm
+    flange_width: 100 mm
+    flange_thickness: 16 mm
+    web_thickness: 8 mm
+    moment: 10 kN*m
+  expect_error: invalid_value
+- id: G-6302-R2
+  title: 'Reject: zero web thickness'
+  kind: reject
+  source: t_w must be positive.
+  inputs:
+    beam_depth: 500 mm
+    flange_width: 200 mm
+    flange_thickness: 16 mm
+    web_thickness: 0 mm
+    moment: 10 kN*m
+  expect_error: out_of_scope

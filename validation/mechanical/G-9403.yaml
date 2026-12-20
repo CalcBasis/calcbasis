@@ -1,0 +1,536 @@
+calculation: mechanical/G-9403
+cases:
+- id: G-9403-V1
+  title: 'Steel chimney, δ_s = 0.04: no iteration needed'
+  kind: hand_calculation
+  source: v_crit = b·n/0.18; Sc = 2δ_s·m_e/(ρb²) = 19.2; Re = 4.4·10⁵ → c_lat,0 by log interpolation on Fig. E.2;
+    v_crit/v_m < 0.83 → c_lat = c_lat,0; L_j/b = 6, K_w = 3x(1 − x + x²/3) with x = 6/30; y/b = 0.13·K_w·c_lat/(St²·Sc).
+  inputs:
+    diameter: 1 m
+    height: 30 m
+    natural_frequency: 1.2 Hz
+    equivalent_mass: 300 kg/m
+    mean_wind_velocity: 25 m/s
+    log_decrement: '0.04'
+  expect:
+    no_warnings: true
+    results:
+      amplitude:
+        value: 32.1531
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_force:
+        value: 0.548361
+        unit: kN/m
+        rel_tol: 1.0e-05
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      velocity_ratio:
+        value: 0.266667
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_lateral_coefficient:
+        value: 0.315287
+        unit: '1'
+        rel_tol: 1.0e-05
+      correlation_length_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      correlation_factor:
+        value: 0.488
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_velocity:
+        value: 6.666666666666667
+        unit: m/s
+        rel_tol: 1.0e-09
+      scruton_number:
+        value: 19.2
+        unit: '1'
+        rel_tol: 1.0e-09
+      reynolds_number:
+        value: 444444.44444444444
+        unit: '1'
+        rel_tol: 1.0e-09
+      lateral_coefficient:
+        value: 0.31528692980203743
+        unit: '1'
+        rel_tol: 1.0e-09
+      amplitude_ratio:
+        value: 0.0321531038236903
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9403-V2
+  title: 'Low damping δ_s = 0.012: correlation length iterated'
+  kind: hand_calculation
+  source: y/b > 0.1, so L_j/b = 4.8 + 12y/b (Table E.4) and y/b is solved as a fixed point.
+  inputs:
+    diameter: 1 m
+    height: 30 m
+    natural_frequency: 1.2 Hz
+    equivalent_mass: 300 kg/m
+    mean_wind_velocity: 25 m/s
+    log_decrement: '0.012'
+  expect:
+    no_warnings: true
+    results:
+      critical_velocity:
+        value: 6.66667
+        unit: m/s
+        rel_tol: 1.0e-05
+      amplitude:
+        value: 108.626
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_force:
+        value: 1.85258
+        unit: kN/m
+        rel_tol: 1.0e-05
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      scruton_number:
+        value: 5.76
+        unit: '1'
+        rel_tol: 1.0e-05
+      reynolds_number:
+        value: 444444.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      velocity_ratio:
+        value: 0.266667
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_lateral_coefficient:
+        value: 0.315287
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_coefficient:
+        value: 0.315287
+        unit: '1'
+        rel_tol: 1.0e-05
+      correlation_length_ratio:
+        value: 6.10351
+        unit: '1'
+        rel_tol: 1.0e-05
+      correlation_factor:
+        value: 0.494596
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplitude_ratio:
+        value: 0.10862565338858292
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9403-V3
+  title: 'Small pole at subcritical Re: c_lat,0 = 0.7'
+  kind: hand_calculation
+  source: Re = 10⁵ ≤ 3·10⁵.
+  inputs:
+    diameter: 0.3 m
+    height: 10 m
+    natural_frequency: 3 Hz
+    equivalent_mass: 40 kg/m
+    log_decrement: '0.012'
+    mean_wind_velocity: 25 m/s
+  expect:
+    no_warnings: true
+    results:
+      critical_velocity:
+        value: 5.0
+        unit: m/s
+        rel_tol: 1.0e-05
+      amplitude:
+        value: 48.6314
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_force:
+        value: 0.691161
+        unit: kN/m
+        rel_tol: 1.0e-05
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      scruton_number:
+        value: 8.53333
+        unit: '1'
+        rel_tol: 1.0e-05
+      reynolds_number:
+        value: 100000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      velocity_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_coefficient:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      correlation_length_ratio:
+        value: 6.74526
+        unit: '1'
+        rel_tol: 1.0e-05
+      correlation_factor:
+        value: 0.492513
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_lateral_coefficient:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-09
+      amplitude_ratio:
+        value: 0.16210477319552297
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9403-V4
+  title: v_crit/v_m between 0.83 and 1.25
+  kind: hand_calculation
+  source: c_lat = (3 − 2.4·v_crit/v_m)·c_lat,0 (Table E.3).
+  inputs:
+    diameter: 1 m
+    height: 30 m
+    natural_frequency: 1.2 Hz
+    equivalent_mass: 300 kg/m
+    mean_wind_velocity: 6 m/s
+    log_decrement: '0.04'
+  expect:
+    no_warnings: true
+    results:
+      critical_velocity:
+        value: 6.66667
+        unit: m/s
+        rel_tol: 1.0e-05
+      amplitude:
+        value: 10.7177
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_force:
+        value: 0.182787
+        unit: kN/m
+        rel_tol: 1.0e-05
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      scruton_number:
+        value: 19.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      reynolds_number:
+        value: 444444.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      velocity_ratio:
+        value: 1.11111
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_lateral_coefficient:
+        value: 0.315287
+        unit: '1'
+        rel_tol: 1.0e-05
+      correlation_length_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      correlation_factor:
+        value: 0.488
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_coefficient:
+        value: 0.10509564326734586
+        unit: '1'
+        rel_tol: 1.0e-09
+      amplitude_ratio:
+        value: 0.010717701274563436
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9403-V5
+  title: Number of load cycles over 50 years
+  kind: hand_calculation
+  source: N = 2T·n·ε_0·(v_crit/v_0)²·exp(−(v_crit/v_0)²), T = 50·3.2·10⁷ s, ε_0 = 0.3, v_0 = 0.2·25 = 5 m/s.
+  inputs:
+    diameter: 1 m
+    height: 30 m
+    natural_frequency: 1.2 Hz
+    equivalent_mass: 300 kg/m
+    mean_wind_velocity: 25 m/s
+    log_decrement: '0.04'
+    design_life: '50'
+  expect:
+    no_warnings: true
+    results:
+      critical_velocity:
+        value: 6.66667
+        unit: m/s
+        rel_tol: 1.0e-05
+      amplitude:
+        value: 32.1531
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_force:
+        value: 0.548361
+        unit: kN/m
+        rel_tol: 1.0e-05
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      scruton_number:
+        value: 19.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      reynolds_number:
+        value: 444444.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      velocity_ratio:
+        value: 0.266667
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_lateral_coefficient:
+        value: 0.315287
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_coefficient:
+        value: 0.315287
+        unit: '1'
+        rel_tol: 1.0e-05
+      correlation_length_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      correlation_factor:
+        value: 0.488
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplitude_ratio:
+        value: 0.0321531
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_cycles_formula:
+        value: 346139000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      load_cycles:
+        value: 346139269.95162326
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9403-V6
+  title: 'Large stack at supercritical Re: c_lat,0 = 0.3'
+  kind: hand_calculation
+  source: Re ≈ 1.2·10⁷ ≥ 10⁷.
+  inputs:
+    diameter: 4 m
+    height: 60 m
+    natural_frequency: 2 Hz
+    equivalent_mass: 3000 kg/m
+    log_decrement: '0.03'
+    mean_wind_velocity: 40 m/s
+  expect:
+    no_warnings: true
+    results:
+      critical_velocity:
+        value: 44.4444
+        unit: m/s
+        rel_tol: 1.0e-05
+      amplitude:
+        value: 106.996
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_force:
+        value: 50.6883
+        unit: kN/m
+        rel_tol: 1.0e-05
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      scruton_number:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      reynolds_number:
+        value: 11851900.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      velocity_ratio:
+        value: 1.11111
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_coefficient:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      correlation_length_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      correlation_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_lateral_coefficient:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-09
+      amplitude_ratio:
+        value: 0.026748971193415655
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9403-B1
+  title: 'Boundary: v_crit above 1.25·v_m'
+  kind: boundary
+  source: '(E.1): no check needed; c_lat = 0 by Table E.3.'
+  inputs:
+    diameter: 1 m
+    height: 30 m
+    natural_frequency: 1.2 Hz
+    equivalent_mass: 300 kg/m
+    mean_wind_velocity: 5 m/s
+    log_decrement: '0.04'
+  expect:
+    warnings:
+    - no_check_needed
+    results:
+      critical_velocity:
+        value: 6.66667
+        unit: m/s
+        rel_tol: 1.0e-05
+      inertia_force:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      scruton_number:
+        value: 19.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      reynolds_number:
+        value: 444444.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      velocity_ratio:
+        value: 1.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_lateral_coefficient:
+        value: 0.315287
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_coefficient:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      correlation_length_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      correlation_factor:
+        value: 0.488
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplitude_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      amplitude:
+        value: 0.0
+        unit: mm
+        rel_tol: 1.0e-09
+      check_needed:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9403-B2
+  title: 'Boundary: stubby cylinder ℓ/b = 5'
+  kind: boundary
+  source: E.1.2(1) asks for a check only when ℓ/b > 6.
+  inputs:
+    diameter: 1 m
+    height: 5 m
+    natural_frequency: 1.2 Hz
+    equivalent_mass: 300 kg/m
+    mean_wind_velocity: 25 m/s
+    log_decrement: '0.04'
+  expect:
+    warnings:
+    - short_cylinder
+    results:
+      critical_velocity:
+        value: 6.66667
+        unit: m/s
+        rel_tol: 1.0e-05
+      amplitude:
+        value: 39.5325
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_force:
+        value: 0.674214
+        unit: kN/m
+        rel_tol: 1.0e-05
+      check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      scruton_number:
+        value: 19.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      reynolds_number:
+        value: 444444.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      velocity_ratio:
+        value: 0.266667
+        unit: '1'
+        rel_tol: 1.0e-05
+      basic_lateral_coefficient:
+        value: 0.315287
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_coefficient:
+        value: 0.315287
+        unit: '1'
+        rel_tol: 1.0e-05
+      correlation_length_ratio:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      correlation_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      amplitude_ratio:
+        value: 0.0395325
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9403-R1
+  title: 'Reject: zero diameter'
+  kind: reject
+  source: b must be positive.
+  inputs:
+    diameter: 0 m
+    height: 30 m
+    natural_frequency: 1.2 Hz
+    equivalent_mass: 300 kg/m
+    mean_wind_velocity: 25 m/s
+    log_decrement: '0.04'
+  expect_error: out_of_scope
+- id: G-9403-R2
+  title: 'Reject: bandwidth factor outside 0.1 to 0.3'
+  kind: reject
+  source: E.1.5.2.6 Note 3.
+  inputs:
+    diameter: 1 m
+    height: 30 m
+    natural_frequency: 1.2 Hz
+    equivalent_mass: 300 kg/m
+    mean_wind_velocity: 25 m/s
+    log_decrement: '0.04'
+    design_life: '50'
+    bandwidth_factor: '0.5'
+  expect_error: out_of_scope
