@@ -97,6 +97,14 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "Y_ENA": r"Y_{ENA}",
+    "I_LB": r"I_{LB}",
+    "I_equiv": r"I_{equiv}",
+    "S_eff": r"S_{eff}",
+    "ΣQ_n": r"\Sigma Q_n",
+    "[v_T]": r"[v_T]",
+    "[v_Q]": r"[v_Q]",
+    "F_TH": r"F_{TH}",
     "l_w": r"l_w",
     "L_conn": r"L_{conn}",
     "σ_eq": r"\sigma_{eq}",
@@ -5568,6 +5576,47 @@ STEEL = {
         "formulas_latex": [
             r"\sigma_{eq} = \sqrt{\tfrac{1}{2}\left[(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2\right]} \le \beta_f f \quad (12.4.2)",
             r"\beta_f = 1.2 \text{ (all compressive)},\ 1.0 \text{ (all tensile, } \sigma_1 \le 1.1f),\ 1.1 \text{ otherwise}",
+        ],
+    },
+    "mechanical/G-7508": {
+        "group": "steel-composite",
+        "slug": "g-7508-aisc-composite-inertia",
+        "featured_case": "G-7508-V2",
+        "guidance": (
+            "Use this for the deflection stiffness of a composite beam with steel anchors by the AISC 360 commentary to I3.2: the lower bound moment of inertia I_LB, and for partial composite action the equivalent moment of inertia and effective section modulus."
+        ),
+        "formulas_latex": [
+            r"Y_{ENA} = \dfrac{A_s d_3 + (\Sigma Q_n/F_y)(2d_3 + d_1)}{A_s + \Sigma Q_n/F_y} \quad (\mathrm{C\text{-}I3\text{-}2})",
+            r"I_{LB} = I_s + A_s(Y_{ENA} - d_3)^2 + (\Sigma Q_n/F_y)(2d_3 + d_1 - Y_{ENA})^2 \quad (\mathrm{C\text{-}I3\text{-}1})",
+            r"C_f = \min(A_s F_y,\ 0.85 f'_c A_c)",
+            r"I_{equiv} = I_s + \sqrt{\Sigma Q_n/C_f}\,(I_{tr} - I_s) \quad (\mathrm{C\text{-}I3\text{-}3})",
+            r"S_{eff} = S_s + \sqrt{\Sigma Q_n/C_f}\,(S_{tr} - S_s); \quad \Sigma Q_n/C_f \ge 0.25",
+        ],
+    },
+    "mechanical/G-8001": {
+        "group": "steel-systems",
+        "slug": "g-8001-gb-deflection-limits",
+        "featured_case": "G-8001-V3",
+        "guidance": (
+            "Use this for the allowable deflections of crane girders, platform beams, floor and roof beams, purlins and wall framing by GB 50017 Annex B.1, and to check calculated deflections against them."
+        ),
+        "formulas_latex": [
+            r"[v_T] = l/k_T, \quad [v_Q] = l/k_Q \quad \text{(Table B.1.1; B.1.2: } l/2200)",
+            r"\text{crane girders, } l > 12\text{ m: } 0.9\,[v_T]; \quad \text{cantilevers: } l = 2 \times \text{overhang}",
+        ],
+    },
+    "mechanical/G-8302": {
+        "group": "steel-beams",
+        "slug": "g-8302-fatigue-check-screening",
+        "featured_case": "G-8302-V3",
+        "guidance": (
+            "Use this to decide whether a steel member or connection needs a fatigue check: the cycle count of GB 50017 16.1.1 or AISC 360 Appendix 3.1, and whether the stress range is below the GB cut-off limit or the AISC threshold so that no further evaluation is needed."
+        ),
+        "formulas_latex": [
+            r"\text{GB: } n \ge 5\times10^4; \quad \text{AISC: } n > 20\,000",
+            r"\Delta\sigma = \sigma_{max} - \sigma_{min} \ \text{(welded)}, \quad \sigma_{max} - 0.7\sigma_{min} \ \text{(non-welded)}",
+            r"\Delta\sigma < \gamma_t [\Delta\sigma_L]_{1\times10^8}; \quad \gamma_t = (25/t)^{0.25} \text{ or } (30/d)^{0.25}",
+            r"\text{AISC: } \Delta\sigma < F_{TH}; \quad \sigma_{peak} \le 0.66 F_y",
         ],
     },
 }
