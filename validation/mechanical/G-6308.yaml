@@ -1,0 +1,686 @@
+calculation: mechanical/G-6308
+cases:
+- id: G-6308-V1
+  title: Compression with large eccentricity, one side in tension
+  kind: hand_calculation
+  source: No prying (L_b = 265.5 > L_b* = 68.1); e = 200 > z_C; S = E z²/(1/k_T + 1/k_C)·e/(e − e_k).
+  inputs:
+    concrete_modulus: 33000 MPa
+    compression_width: 60 mm
+    compression_length: 300 mm
+    tension_length: 150 mm
+    plate_thickness: 30 mm
+    bolt_distance: 40 mm
+    anchor_area: 490 mm**2
+    anchor_diameter: 24 mm
+    grout_thickness: 30 mm
+    washer_thickness: 4 mm
+    nut_height: 19 mm
+    tension_lever_arm: 200 mm
+    compression_lever_arm: 140 mm
+    axial_force: -500 kN
+    moment: 100 kN*m
+    moment_resistance: 200 kN*m
+  expect:
+    no_warnings: true
+    results:
+      prying_limit:
+        value: 68.1402
+        unit: mm
+        rel_tol: 1.0e-05
+      prying:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      tension_coefficient:
+        value: 3.24569
+        unit: mm
+        rel_tol: 1.0e-05
+      pattern:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 340.0
+        unit: mm
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotational_stiffness:
+        value: 113768.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      anchor_length:
+        value: 265.5
+        unit: mm
+        rel_tol: 1.0e-09
+      concrete_coefficient:
+        value: 16.535628741174914
+        unit: mm
+        rel_tol: 1.0e-09
+      plate_coefficient:
+        value: 26.89453125
+        unit: mm
+        rel_tol: 1.0e-09
+      anchor_coefficient:
+        value: 3.6911487758945385
+        unit: mm
+        rel_tol: 1.0e-09
+      eccentricity_shift:
+        value: 84.21325693188669
+        unit: mm
+        rel_tol: 1.0e-09
+      initial_stiffness:
+        value: 113768.25311665234
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-6308-V2
+  title: Compression with small eccentricity, both sides in compression
+  kind: hand_calculation
+  source: 'e = 40 ≤ z_C: z = 2z_C, e_k = 0.'
+  inputs:
+    concrete_modulus: 33000 MPa
+    compression_width: 60 mm
+    compression_length: 300 mm
+    tension_length: 150 mm
+    plate_thickness: 30 mm
+    bolt_distance: 40 mm
+    anchor_area: 490 mm**2
+    anchor_diameter: 24 mm
+    grout_thickness: 30 mm
+    washer_thickness: 4 mm
+    nut_height: 19 mm
+    tension_lever_arm: 200 mm
+    compression_lever_arm: 140 mm
+    axial_force: -500 kN
+    moment: 20 kN*m
+  expect:
+    warnings:
+    - initial_stiffness_only
+    results:
+      anchor_length:
+        value: 265.5
+        unit: mm
+        rel_tol: 1.0e-05
+      prying_limit:
+        value: 68.1402
+        unit: mm
+        rel_tol: 1.0e-05
+      prying:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      concrete_coefficient:
+        value: 16.5356
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_coefficient:
+        value: 26.8945
+        unit: mm
+        rel_tol: 1.0e-05
+      anchor_coefficient:
+        value: 3.69115
+        unit: mm
+        rel_tol: 1.0e-05
+      tension_coefficient:
+        value: 3.24569
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 280.0
+        unit: mm
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-05
+      eccentricity_shift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotational_stiffness:
+        value: 136121.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      pattern:
+        value: 3
+        unit: '1'
+        rel_tol: 1.0e-09
+      initial_stiffness:
+        value: 136121.2957973519
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-6308-V3
+  title: Tension with small eccentricity, both sides in tension
+  kind: hand_calculation
+  source: 'e = 100 ≤ z_T: z = 2z_T.'
+  inputs:
+    concrete_modulus: 33000 MPa
+    compression_width: 60 mm
+    compression_length: 300 mm
+    tension_length: 150 mm
+    plate_thickness: 30 mm
+    bolt_distance: 40 mm
+    anchor_area: 490 mm**2
+    anchor_diameter: 24 mm
+    grout_thickness: 30 mm
+    washer_thickness: 4 mm
+    nut_height: 19 mm
+    tension_lever_arm: 200 mm
+    compression_lever_arm: 140 mm
+    axial_force: 100 kN
+    moment: 10 kN*m
+  expect:
+    warnings:
+    - both_sides_tension
+    - initial_stiffness_only
+    results:
+      anchor_length:
+        value: 265.5
+        unit: mm
+        rel_tol: 1.0e-05
+      prying_limit:
+        value: 68.1402
+        unit: mm
+        rel_tol: 1.0e-05
+      prying:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      concrete_coefficient:
+        value: 16.5356
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_coefficient:
+        value: 26.8945
+        unit: mm
+        rel_tol: 1.0e-05
+      anchor_coefficient:
+        value: 3.69115
+        unit: mm
+        rel_tol: 1.0e-05
+      tension_coefficient:
+        value: 3.24569
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      eccentricity_shift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotational_stiffness:
+        value: 54527.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      pattern:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-09
+      initial_stiffness:
+        value: 54527.63610606357
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-6308-V4
+  title: Pure bending
+  kind: hand_calculation
+  source: 'N_Ed = 0: e infinite, factor 1.'
+  inputs:
+    concrete_modulus: 33000 MPa
+    compression_width: 60 mm
+    compression_length: 300 mm
+    tension_length: 150 mm
+    plate_thickness: 30 mm
+    bolt_distance: 40 mm
+    anchor_area: 490 mm**2
+    anchor_diameter: 24 mm
+    grout_thickness: 30 mm
+    washer_thickness: 4 mm
+    nut_height: 19 mm
+    tension_lever_arm: 200 mm
+    compression_lever_arm: 140 mm
+    axial_force: 0 kN
+    moment: 50 kN*m
+  expect:
+    warnings:
+    - initial_stiffness_only
+    results:
+      anchor_length:
+        value: 265.5
+        unit: mm
+        rel_tol: 1.0e-05
+      prying_limit:
+        value: 68.1402
+        unit: mm
+        rel_tol: 1.0e-05
+      prying:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      concrete_coefficient:
+        value: 16.5356
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_coefficient:
+        value: 26.8945
+        unit: mm
+        rel_tol: 1.0e-05
+      anchor_coefficient:
+        value: 3.69115
+        unit: mm
+        rel_tol: 1.0e-05
+      tension_coefficient:
+        value: 3.24569
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 340.0
+        unit: mm
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: 1000000000000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      eccentricity_shift:
+        value: 84.2133
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotational_stiffness:
+        value: 65864.3
+        unit: kN*m
+        rel_tol: 1.0e-05
+      pattern:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+      initial_stiffness:
+        value: 65864.27746462953
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-6308-V5
+  title: Tension with large eccentricity, μ above 1
+  kind: hand_calculation
+  source: 'M/M_Rd = 0.833 > 2/3: μ = 1.25^2.7.'
+  inputs:
+    concrete_modulus: 33000 MPa
+    compression_width: 60 mm
+    compression_length: 300 mm
+    tension_length: 150 mm
+    plate_thickness: 30 mm
+    bolt_distance: 40 mm
+    anchor_area: 490 mm**2
+    anchor_diameter: 24 mm
+    grout_thickness: 30 mm
+    washer_thickness: 4 mm
+    nut_height: 19 mm
+    tension_lever_arm: 200 mm
+    compression_lever_arm: 140 mm
+    axial_force: 300 kN
+    moment: 150 kN*m
+    moment_resistance: 180 kN*m
+  expect:
+    no_warnings: true
+    results:
+      anchor_length:
+        value: 265.5
+        unit: mm
+        rel_tol: 1.0e-05
+      prying_limit:
+        value: 68.1402
+        unit: mm
+        rel_tol: 1.0e-05
+      prying:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      concrete_coefficient:
+        value: 16.5356
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_coefficient:
+        value: 26.8945
+        unit: mm
+        rel_tol: 1.0e-05
+      anchor_coefficient:
+        value: 3.69115
+        unit: mm
+        rel_tol: 1.0e-05
+      tension_coefficient:
+        value: 3.24569
+        unit: mm
+        rel_tol: 1.0e-05
+      pattern:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 340.0
+        unit: mm
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-05
+      eccentricity_shift:
+        value: 84.2133
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 1.8266571246535575
+        unit: '1'
+        rel_tol: 1.0e-09
+      initial_stiffness:
+        value: 56370.06408458533
+        unit: kN*m
+        rel_tol: 1.0e-09
+      rotational_stiffness:
+        value: 30859.68533655512
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-6308-V6
+  title: 'Thin plate: prying forces may develop'
+  kind: hand_calculation
+  source: 'L_b = 301 ≤ L_b*: k15 with 0.85, k16 with 1.6.'
+  inputs:
+    concrete_modulus: 33000 MPa
+    compression_width: 60 mm
+    compression_length: 300 mm
+    tension_length: 200 mm
+    plate_thickness: 15 mm
+    bolt_distance: 50 mm
+    anchor_area: 1120 mm**2
+    anchor_diameter: 30 mm
+    grout_thickness: 30 mm
+    washer_thickness: 4 mm
+    nut_height: 24 mm
+    tension_lever_arm: 200 mm
+    compression_lever_arm: 140 mm
+    axial_force: 0 kN
+    moment: 50 kN*m
+  expect:
+    warnings:
+    - initial_stiffness_only
+    results:
+      anchor_length:
+        value: 301.0
+        unit: mm
+        rel_tol: 1.0e-05
+      prying_limit:
+        value: 1825.19
+        unit: mm
+        rel_tol: 1.0e-05
+      concrete_coefficient:
+        value: 16.5356
+        unit: mm
+        rel_tol: 1.0e-05
+      tension_coefficient:
+        value: 2.59179
+        unit: mm
+        rel_tol: 1.0e-05
+      pattern:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 340.0
+        unit: mm
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: 1000000000000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      eccentricity_shift:
+        value: 93.9296
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rotational_stiffness:
+        value: 54392.8
+        unit: kN*m
+        rel_tol: 1.0e-05
+      prying:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+      plate_coefficient:
+        value: 4.59
+        unit: mm
+        rel_tol: 1.0e-09
+      anchor_coefficient:
+        value: 5.953488372093023
+        unit: mm
+        rel_tol: 1.0e-09
+      initial_stiffness:
+        value: 54392.790460412194
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-6308-B1
+  title: 'Boundary: M_Ed = 2/3 M_j,Rd keeps μ = 1'
+  kind: boundary
+  source: (6.28a).
+  inputs:
+    concrete_modulus: 33000 MPa
+    compression_width: 60 mm
+    compression_length: 300 mm
+    tension_length: 150 mm
+    plate_thickness: 30 mm
+    bolt_distance: 40 mm
+    anchor_area: 490 mm**2
+    anchor_diameter: 24 mm
+    grout_thickness: 30 mm
+    washer_thickness: 4 mm
+    nut_height: 19 mm
+    tension_lever_arm: 200 mm
+    compression_lever_arm: 140 mm
+    axial_force: 0 kN
+    moment: 120 kN*m
+    moment_resistance: 180 kN*m
+  expect:
+    no_warnings: true
+    results:
+      anchor_length:
+        value: 265.5
+        unit: mm
+        rel_tol: 1.0e-05
+      prying_limit:
+        value: 68.1402
+        unit: mm
+        rel_tol: 1.0e-05
+      prying:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      concrete_coefficient:
+        value: 16.5356
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_coefficient:
+        value: 26.8945
+        unit: mm
+        rel_tol: 1.0e-05
+      anchor_coefficient:
+        value: 3.69115
+        unit: mm
+        rel_tol: 1.0e-05
+      tension_coefficient:
+        value: 3.24569
+        unit: mm
+        rel_tol: 1.0e-05
+      pattern:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 340.0
+        unit: mm
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: 1000000000000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      eccentricity_shift:
+        value: 84.2133
+        unit: mm
+        rel_tol: 1.0e-05
+      initial_stiffness:
+        value: 65864.3
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rotational_stiffness:
+        value: 65864.3
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6308-B2
+  title: 'Boundary: tension with e = z_T'
+  kind: boundary
+  source: Both anchor rows in tension up to e = z_T.
+  inputs:
+    concrete_modulus: 33000 MPa
+    compression_width: 60 mm
+    compression_length: 300 mm
+    tension_length: 150 mm
+    plate_thickness: 30 mm
+    bolt_distance: 40 mm
+    anchor_area: 490 mm**2
+    anchor_diameter: 24 mm
+    grout_thickness: 30 mm
+    washer_thickness: 4 mm
+    nut_height: 19 mm
+    tension_lever_arm: 200 mm
+    compression_lever_arm: 140 mm
+    axial_force: 100 kN
+    moment: 20 kN*m
+  expect:
+    warnings:
+    - both_sides_tension
+    - initial_stiffness_only
+    results:
+      anchor_length:
+        value: 265.5
+        unit: mm
+        rel_tol: 1.0e-05
+      prying_limit:
+        value: 68.1402
+        unit: mm
+        rel_tol: 1.0e-05
+      prying:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      concrete_coefficient:
+        value: 16.5356
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_coefficient:
+        value: 26.8945
+        unit: mm
+        rel_tol: 1.0e-05
+      anchor_coefficient:
+        value: 3.69115
+        unit: mm
+        rel_tol: 1.0e-05
+      tension_coefficient:
+        value: 3.24569
+        unit: mm
+        rel_tol: 1.0e-05
+      lever_arm:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      eccentricity:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      eccentricity_shift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      stiffness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      initial_stiffness:
+        value: 54527.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rotational_stiffness:
+        value: 54527.6
+        unit: kN*m
+        rel_tol: 1.0e-05
+      pattern:
+        value: 2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6308-R1
+  title: 'Reject: moment above the resistance'
+  kind: reject
+  source: 6.3.4 needs M_Ed < M_j,Rd.
+  inputs:
+    concrete_modulus: 33000 MPa
+    compression_width: 60 mm
+    compression_length: 300 mm
+    tension_length: 150 mm
+    plate_thickness: 30 mm
+    bolt_distance: 40 mm
+    anchor_area: 490 mm**2
+    anchor_diameter: 24 mm
+    grout_thickness: 30 mm
+    washer_thickness: 4 mm
+    nut_height: 19 mm
+    tension_lever_arm: 200 mm
+    compression_lever_arm: 140 mm
+    axial_force: 0 kN
+    moment: 200 kN*m
+    moment_resistance: 180 kN*m
+  expect_error: invalid_value
+- id: G-6308-R2
+  title: 'Reject: nut height missing'
+  kind: reject
+  source: Needed for L_b.
+  inputs:
+    concrete_modulus: 33000 MPa
+    compression_width: 60 mm
+    compression_length: 300 mm
+    tension_length: 150 mm
+    plate_thickness: 30 mm
+    bolt_distance: 40 mm
+    anchor_area: 490 mm**2
+    anchor_diameter: 24 mm
+    grout_thickness: 30 mm
+    washer_thickness: 4 mm
+    tension_lever_arm: 200 mm
+    compression_lever_arm: 140 mm
+    axial_force: 0 kN
+    moment: 50 kN*m
+  expect_error: missing_input
