@@ -3704,3 +3704,39 @@ def test_batch78_cold_formed_basics():
     assert _run("G-7003", element="web", width="500 mm", thickness="1 mm", web_angle="90 deg")[
         "governing_ratio"
     ] == pytest.approx(1.0)
+
+
+def test_batch79_cold_formed_resistances():
+    # table 6.1: f_bv is continuous at λ̄_w = 1.40 only with support stiffening; without it drops to 0.67/1.96
+    fyb = 350.0
+    sw_140 = 1.40 / (0.346 * (fyb / 210000.0) ** 0.5)
+    shear = dict(basic_yield_strength="350 MPa", check="shear", web_height="100 mm", thickness="1 mm")
+    below = _run("G-7007", web_slant_height=f"{sw_140 * 0.999999:.8f} mm", **shear)["shear_buckling_strength"]
+    plain = _run("G-7007", web_slant_height=f"{sw_140 * 1.000001:.8f} mm", **shear)["shear_buckling_strength"]
+    held = _run("G-7007", web_slant_height=f"{sw_140 * 1.000001:.8f} mm", support_stiffening="yes", **shear)
+    assert below == pytest.approx(0.48 * fyb / 1.40, rel=1e-5)
+    assert plain == pytest.approx(0.67 * fyb / 1.96, rel=1e-5)
+    assert held["shear_buckling_strength"] == pytest.approx(below, rel=1e-5)
+    # (6.5) falls back to W_el·f_yb at λ̄_e = λ̄_e0 and is capped at W_pl·f_yb for stocky elements
+    bend = dict(
+        basic_yield_strength="350 MPa",
+        check="bending",
+        elastic_modulus="1000 mm**3",
+        effective_modulus="1000 mm**3",
+        plastic_modulus="1200 mm**3",
+        element="outstand",
+        plastic_reserve="yes",
+    )
+    assert _run("G-7007", element_slenderness=0.673, **bend)["moment_resistance"] == pytest.approx(0.35)
+    assert _run("G-7007", element_slenderness=0.1, **bend)["moment_resistance"] == pytest.approx(0.42)
+    # web crippling grows with bearing length and drops near a free end
+    web = dict(basic_yield_strength="280 MPa", thickness="1.5 mm", web_height="150 mm", inner_radius="3 mm",
+               loading="single")  # fmt: skip
+    end = _run("G-7008", bearing_length="50 mm", end_distance="0 mm", **web)["web_resistance"]
+    longer = _run("G-7008", bearing_length="80 mm", end_distance="0 mm", **web)["web_resistance"]
+    inner = _run("G-7008", bearing_length="50 mm", end_distance="1000 mm", **web)["web_resistance"]
+    assert end < longer and end < inner
+    # (6.28c) lets each ratio go up to 1 only when the other stays at 0.25
+    r = _run("G-7009", design_moment="1 kN*m", moment_resistance="1 kN*m", design_force="1 kN",
+             web_resistance="4 kN")  # fmt: skip
+    assert r["interaction_value"] == pytest.approx(1.25) and r["utilization"] == pytest.approx(1.0)
