@@ -1,0 +1,298 @@
+calculation: mechanical/G-9005
+cases:
+- id: G-9005-V1
+  title: 'Within the limits: compression chord shares'
+  kind: hand_calculation
+  source: e/d_0 = 0.2; M = 500·0.04 = 20 kN·m; I/L 16667 and 25000 → 8 and 12 kN·m.
+  inputs:
+    chord_depth: 200 mm
+    chord_force_difference: 500 kN
+    chord_inertia_1: 5e7 mm**4
+    chord_length_1: 3000 mm
+    chord_inertia_2: 5e7 mm**4
+    chord_length_2: 2000 mm
+    eccentricity: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      eccentricity_ratio:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      within_limits:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_moment_2:
+        value: 12.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      joint_moment:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-12
+      chord_moment_1:
+        value: 8.0
+        unit: kN*m
+        rel_tol: 1.0e-12
+- id: G-9005-V2
+  title: Negative eccentricity (overlap)
+  kind: hand_calculation
+  source: 'e = −100 = −0.5d_0: M = 50 kN·m.'
+  inputs:
+    chord_depth: 200 mm
+    chord_force_difference: 500 kN
+    chord_inertia_1: 5e7 mm**4
+    chord_length_1: 3000 mm
+    chord_inertia_2: 5e7 mm**4
+    chord_length_2: 2000 mm
+    eccentricity: -100 mm
+  expect:
+    no_warnings: true
+    results:
+      eccentricity_ratio:
+        value: -0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      within_limits:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_moment_1:
+        value: 20.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_moment_2:
+        value: 30.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      joint_moment:
+        value: 50.0
+        unit: kN*m
+        rel_tol: 1.0e-12
+- id: G-9005-V3
+  title: 'Outside the limits: all members share'
+  kind: hand_calculation
+  source: e/d_0 = 0.3 > 0.25; M = 30; Σ I/L = 16667 + 25000 + 2·4000.
+  inputs:
+    chord_depth: 200 mm
+    chord_force_difference: 500 kN
+    chord_inertia_1: 5e7 mm**4
+    chord_length_1: 3000 mm
+    chord_inertia_2: 5e7 mm**4
+    chord_length_2: 2000 mm
+    brace_inertia_1: 1e7 mm**4
+    brace_length_1: 2500 mm
+    brace_inertia_2: 1e7 mm**4
+    brace_length_2: 2500 mm
+    eccentricity: 60 mm
+  expect:
+    warnings:
+    - outside_limits
+    results:
+      eccentricity_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      within_limits:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      joint_moment:
+        value: 30.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_moment_1:
+        value: 10.0671
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_moment_2:
+        value: 15.1007
+        unit: kN*m
+        rel_tol: 1.0e-05
+      brace_moment_2:
+        value: 2.41611
+        unit: kN*m
+        rel_tol: 1.0e-05
+      brace_moment_1:
+        value: 2.416107382550335
+        unit: kN*m
+        rel_tol: 1.0e-12
+- id: G-9005-V4
+  title: 'Short members: secondary moments kept'
+  kind: hand_calculation
+  source: L/h = 5 < 6.
+  inputs:
+    chord_depth: 200 mm
+    chord_force_difference: 500 kN
+    chord_inertia_1: 5e7 mm**4
+    chord_length_1: 3000 mm
+    chord_inertia_2: 5e7 mm**4
+    chord_length_2: 2000 mm
+    eccentricity: 20 mm
+    length_to_depth_ratio: 5
+  expect:
+    warnings:
+    - short_members
+    results:
+      eccentricity_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      within_limits:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      joint_moment:
+        value: 10.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_moment_1:
+        value: 4.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_moment_2:
+        value: 6.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      secondary_moments_neglected:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-9005-V5
+  title: Brace data unused within the limits
+  kind: hand_calculation
+  source: 'Within: braces take nothing.'
+  inputs:
+    chord_depth: 200 mm
+    chord_force_difference: 500 kN
+    chord_inertia_1: 5e7 mm**4
+    chord_length_1: 3000 mm
+    chord_inertia_2: 5e7 mm**4
+    chord_length_2: 2000 mm
+    brace_inertia_1: 1e7 mm**4
+    brace_length_1: 2500 mm
+    brace_inertia_2: 1e7 mm**4
+    brace_length_2: 2500 mm
+    eccentricity: 0 mm
+  expect:
+    warnings:
+    - braces_unused
+    results:
+      eccentricity_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      within_limits:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_moment_1:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      chord_moment_2:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      joint_moment:
+        value: 0.0
+        unit: kN*m
+        rel_tol: 1.0e-12
+- id: G-9005-B1
+  title: 'Boundary: e exactly 0.25d_0'
+  kind: boundary
+  source: 50 mm stays within (5.1a).
+  inputs:
+    chord_depth: 200 mm
+    chord_force_difference: 500 kN
+    chord_inertia_1: 5e7 mm**4
+    chord_length_1: 3000 mm
+    chord_inertia_2: 5e7 mm**4
+    chord_length_2: 2000 mm
+    eccentricity: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      eccentricity_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      joint_moment:
+        value: 25.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_moment_1:
+        value: 10.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_moment_2:
+        value: 15.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      within_limits:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-9005-B2
+  title: 'Boundary: e exactly −0.55d_0'
+  kind: boundary
+  source: −110 mm stays within.
+  inputs:
+    chord_depth: 200 mm
+    chord_force_difference: 500 kN
+    chord_inertia_1: 5e7 mm**4
+    chord_length_1: 3000 mm
+    chord_inertia_2: 5e7 mm**4
+    chord_length_2: 2000 mm
+    eccentricity: -110 mm
+  expect:
+    no_warnings: true
+    results:
+      eccentricity_ratio:
+        value: -0.55
+        unit: '1'
+        rel_tol: 1.0e-05
+      joint_moment:
+        value: 55.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_moment_1:
+        value: 22.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      chord_moment_2:
+        value: 33.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      within_limits:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-9005-R1
+  title: 'Reject: outside the limits without brace data'
+  kind: reject
+  source: Braces needed.
+  inputs:
+    chord_depth: 200 mm
+    chord_force_difference: 500 kN
+    chord_inertia_1: 5e7 mm**4
+    chord_length_1: 3000 mm
+    chord_inertia_2: 5e7 mm**4
+    chord_length_2: 2000 mm
+    eccentricity: 80 mm
+  expect_error: missing_input
+- id: G-9005-R2
+  title: 'Reject: brace inertia without length'
+  kind: reject
+  source: Both needed.
+  inputs:
+    chord_depth: 200 mm
+    chord_force_difference: 500 kN
+    chord_inertia_1: 5e7 mm**4
+    chord_length_1: 3000 mm
+    chord_inertia_2: 5e7 mm**4
+    chord_length_2: 2000 mm
+    eccentricity: 20 mm
+    brace_inertia_1: 1e7 mm**4
+  expect_error: missing_input

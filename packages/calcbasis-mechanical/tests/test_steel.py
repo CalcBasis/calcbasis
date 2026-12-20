@@ -3884,3 +3884,28 @@ def test_batch85_seismic_stiffener_brittle():
     # G-8306: nothing is enforced above −20 °C
     warm = _run("G-8306", working_temperature="-19 degC", gusset_thickness="12 mm", weld_toe_clearance="5 mm")
     assert warm["items_failed"] == 0.0
+
+
+def test_batch86_trusses_and_load_tests():
+    # G-9005: the shares always add up to the joint moment
+    g = dict(
+        chord_depth="200 mm",
+        chord_force_difference="300 kN",
+        chord_inertia_1="4e7 mm**4",
+        chord_length_1="2500 mm",
+        chord_inertia_2="6e7 mm**4",
+        chord_length_2="3500 mm",
+        brace_inertia_1="1e7 mm**4",
+        brace_length_1="2000 mm",
+    )
+    for e in ("30 mm", "70 mm"):
+        r = _run("G-9005", eccentricity=e, **g)
+        parts = sum(r.get(k, 0.0) for k in ("chord_moment_1", "chord_moment_2", "brace_moment_1"))
+        assert abs(parts - r["joint_moment"]) < 1e-9
+    # G-9610: putting the rating back into 1.2D + 1.6L returns the tested strength
+    r = _run("G-9610", max_test_load="9 kPa", in_situ_dead_load="2.4 kPa")
+    assert abs(1.2 * 2.4 + 1.6 * r["live_load_rating"] - r["tested_strength"]) < 1e-12
+    # G-9004: angle effective slenderness is linear with slope 0.7
+    from calcbasis_mechanical.steel.g9004_en_truss_buckling_lengths import effective_slenderness
+
+    assert abs(effective_slenderness("y", 2.0) - effective_slenderness("y", 1.0) - 0.7) < 1e-12

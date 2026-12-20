@@ -97,6 +97,13 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "L_cr,y": r"L_{cr,y}",
+    "L_cr,z": r"L_{cr,z}",
+    "λ_eff,v": r"\lambda_{eff,v}",
+    "λ_eff,y": r"\lambda_{eff,y}",
+    "λ_eff,z": r"\lambda_{eff,z}",
+    "ΔN_0": r"\Delta N_0",
+    "M_e": r"M_e",
     "λ_n,b": r"\lambda_{n,b}",
     "N_E2": r"N_{E2}",
     "V_pb": r"V_{pb}",
@@ -5667,6 +5674,48 @@ STEEL = {
             r"T \le -20^\circ\mathrm{C}: \ \text{weld toes} \ge 2.5t; \ r \ge 60\text{ mm}; \ \text{splice free length} \ge 5t",
             r"T \le -20^\circ\mathrm{C}: \ \text{planed edges},\ \text{drilled holes},\ \text{butt welds grade} \ge 2",
             r"T \le -30^\circ\mathrm{C}: \ \text{solid-web, not hand-welded lattice members}",
+        ],
+    },
+    "mechanical/G-9004": {
+        "group": "steel-systems",
+        "slug": "g-9004-en-truss-buckling-lengths",
+        "featured_case": "G-9004-V1",
+        "guidance": (
+            "Use this for the buckling lengths of chords and web members of steel trusses and lattice girders by EN 1993-1-1 Annex BB.1, including hollow section members and the effective slenderness of angle web members."
+        ),
+        "formulas_latex": [
+            r"\text{chords, webs out of plane: } L_{cr} = L",
+            r"\text{I/H chords: } 0.9L \text{ in plane}, \ 1.0L \text{ out of plane}",
+            r"\text{restrained webs: } 0.9L; \quad \text{hollow chords: } 0.9L",
+            r"\text{hollow braces: } 1.0L \text{ bolted}, \ 0.75L \text{ welded}",
+            r"\lambda_{eff,v} = 0.35 + 0.7\bar{\lambda}_v; \quad \lambda_{eff,y/z} = 0.50 + 0.7\bar{\lambda}_{y/z} \quad (\mathrm{BB.1})",
+        ],
+    },
+    "mechanical/G-9005": {
+        "group": "steel-systems",
+        "slug": "g-9005-en-lattice-joint-eccentricity",
+        "featured_case": "G-9005-V1",
+        "guidance": (
+            "Use this to check the eccentricity of a lattice girder joint against EN 1993-1-8 5.1.5 and share the eccentricity moment between the compression chord members, or between all members at the joint when outside the limits, by I/L."
+        ),
+        "formulas_latex": [
+            r"-0.55d_0 \le e \le 0.25d_0 \ (5.1a), \quad -0.55h_0 \le e \le 0.25h_0 \ (5.1b); \quad L/h \ge 6",
+            r"M_e = \Delta N_0 \, |e| \quad \text{(statics)}",
+            r"\text{within: } M_i = M_e \dfrac{I_i/L_i}{\Sigma(I/L)_{chord}}",
+            r"\text{outside: } M_i = M_e \dfrac{I_i/L_i}{\Sigma(I/L)_{all}}",
+        ],
+    },
+    "mechanical/G-9610": {
+        "group": "steel-sections",
+        "slug": "g-9610-aisc-load-test-rating",
+        "featured_case": "G-9610-V1",
+        "guidance": (
+            "Use this to rate the live load capacity of an existing steel floor or roof from a load test by AISC 360 Appendix 5.4, and to check the 10 percent limit on deformation growth during the one-hour hold."
+        ),
+        "formulas_latex": [
+            r"\text{tested strength} = \text{test load} + D_{in\text{-}situ} = 1.2D + 1.6L",
+            r"L = (\text{tested strength} - 1.2D)/1.6 \quad (L_r, S, R \text{ for roofs})",
+            r"\delta_{end}/\delta_{start} - 1 \le 0.10 \quad \text{(1 h hold at maximum load)}",
         ],
     },
 }

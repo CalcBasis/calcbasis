@@ -306,6 +306,8 @@ from . import (  # noqa: F401
     g9001_plane_truss_forces,
     g9002_parallel_chord_truss,
     g9003_truss_deflection,
+    g9004_en_truss_buckling_lengths,
+    g9005_en_lattice_joint_eccentricity,
     g9006_vierendeel_girder_approximate,
     g9101_portal_frame_forces,
     g9103_portal_method_frame,
@@ -318,4 +320,5 @@ from . import (  # noqa: F401
     g9502_cable_sag_tension,
     g9504_cable_state_change,
     g9601_member_weight_summary,
+    g9610_aisc_load_test_rating,
 )

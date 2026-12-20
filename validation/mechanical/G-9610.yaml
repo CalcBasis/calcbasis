@@ -1,0 +1,193 @@
+calculation: mechanical/G-9610
+cases:
+- id: G-9610-V1
+  title: Floor rating from a load test
+  kind: hand_calculation
+  source: Tested 7 + 3 = 10 kPa; L = (10 − 3.6)/1.6 = 4.0 kPa.
+  inputs:
+    max_test_load: 7 kPa
+    in_situ_dead_load: 3 kPa
+  expect:
+    no_warnings: true
+    results:
+      tested_strength:
+        value: 10.0
+        unit: kPa
+        rel_tol: 1.0e-05
+      live_load_rating:
+        value: 4.0
+        unit: kPa
+        rel_tol: 1.0e-12
+- id: G-9610-V2
+  title: Nominal dead load below in-situ
+  kind: hand_calculation
+  source: (10 − 1.2·2.5)/1.6 = 4.375 kPa.
+  inputs:
+    max_test_load: 7 kPa
+    in_situ_dead_load: 3 kPa
+    nominal_dead_load: 2.5 kPa
+  expect:
+    no_warnings: true
+    results:
+      tested_strength:
+        value: 10.0
+        unit: kPa
+        rel_tol: 1.0e-05
+      live_load_rating:
+        value: 4.375
+        unit: kPa
+        rel_tol: 1.0e-12
+- id: G-9610-V3
+  title: Rating below the required live load
+  kind: hand_calculation
+  source: 4.0/4.8 = 0.833.
+  inputs:
+    max_test_load: 7 kPa
+    in_situ_dead_load: 3 kPa
+    required_live_load: 4.8 kPa
+  expect:
+    warnings:
+    - rating_below_required
+    results:
+      tested_strength:
+        value: 10.0
+        unit: kPa
+        rel_tol: 1.0e-05
+      live_load_rating:
+        value: 4.0
+        unit: kPa
+        rel_tol: 1.0e-05
+      rating_ratio:
+        value: 0.8333333333333334
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-9610-V4
+  title: Hold acceptable
+  kind: hand_calculation
+  source: 21.5/20 − 1 = 7.5 %.
+  inputs:
+    max_test_load: 7 kPa
+    in_situ_dead_load: 3 kPa
+    deformation_start_of_hold: 20 mm
+    deformation_end_of_hold: 21.5 mm
+  expect:
+    no_warnings: true
+    results:
+      tested_strength:
+        value: 10.0
+        unit: kPa
+        rel_tol: 1.0e-05
+      live_load_rating:
+        value: 4.0
+        unit: kPa
+        rel_tol: 1.0e-05
+      hold_acceptable:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      deformation_increase:
+        value: 0.075
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9610-V5
+  title: Too much growth in the hold
+  kind: hand_calculation
+  source: 23/20 − 1 = 15 %.
+  inputs:
+    max_test_load: 7 kPa
+    in_situ_dead_load: 3 kPa
+    deformation_start_of_hold: 20 mm
+    deformation_end_of_hold: 23 mm
+  expect:
+    warnings:
+    - creep_too_large
+    results:
+      tested_strength:
+        value: 10.0
+        unit: kPa
+        rel_tol: 1.0e-05
+      live_load_rating:
+        value: 4.0
+        unit: kPa
+        rel_tol: 1.0e-05
+      deformation_increase:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      hold_acceptable:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-9610-V6
+  title: Heavier roof test
+  kind: hand_calculation
+  source: Tested 12 + 1.5 = 13.5; (13.5 − 1.8)/1.6 = 7.3125.
+  inputs:
+    max_test_load: 12 kPa
+    in_situ_dead_load: 1.5 kPa
+  expect:
+    no_warnings: true
+    results:
+      tested_strength:
+        value: 13.5
+        unit: kPa
+        rel_tol: 1.0e-05
+      live_load_rating:
+        value: 7.3125
+        unit: kPa
+        rel_tol: 1.0e-12
+- id: G-9610-B1
+  title: 'Boundary: growth exactly 10 %'
+  kind: boundary
+  source: 22/20 − 1 = 0.10 is acceptable.
+  inputs:
+    max_test_load: 7 kPa
+    in_situ_dead_load: 3 kPa
+    deformation_start_of_hold: 20 mm
+    deformation_end_of_hold: 22 mm
+  expect:
+    no_warnings: true
+    results:
+      tested_strength:
+        value: 10.0
+        unit: kPa
+        rel_tol: 1.0e-05
+      live_load_rating:
+        value: 4.0
+        unit: kPa
+        rel_tol: 1.0e-05
+      deformation_increase:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      hold_acceptable:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-9610-R1
+  title: 'Reject: test load below the factored dead load'
+  kind: reject
+  source: 0.5 + 3 < 1.2·3.
+  inputs:
+    max_test_load: 0.5 kPa
+    in_situ_dead_load: 3 kPa
+  expect_error: out_of_scope
+- id: G-9610-R2
+  title: 'Reject: deformation decreasing in the hold'
+  kind: reject
+  source: End < start.
+  inputs:
+    max_test_load: 7 kPa
+    in_situ_dead_load: 3 kPa
+    deformation_start_of_hold: 20 mm
+    deformation_end_of_hold: 19 mm
+  expect_error: invalid_value
+- id: G-9610-R3
+  title: 'Reject: only one deformation reading'
+  kind: reject
+  source: Both needed.
+  inputs:
+    max_test_load: 7 kPa
+    in_situ_dead_load: 3 kPa
+    deformation_start_of_hold: 20 mm
+  expect_error: missing_input
