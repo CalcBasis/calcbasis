@@ -3862,3 +3862,25 @@ def test_batch84_serviceability_fatigue():
     r1 = _run("G-8302", code="gb_50017", cycles=1e6, stress_max="60 MPa", stress_min="10 MPa")["stress_range"]
     r2 = _run("G-8302", code="gb_50017", cycles=1e6, stress_max="80 MPa", stress_min="30 MPa")["stress_range"]
     assert abs(r1 - r2) < 1e-12
+
+
+def test_batch85_seismic_stiffener_brittle():
+    # G-1408: Table 17.3.5 joins at N_p/(A·f_y) = 0.15 only approximately for grades I to III
+    from calcbasis_mechanical.steel.g1408_gb_seismic_ductility_limits import column_limit
+
+    assert column_limit("III", 0.15, 1.0) == 120.0
+    assert abs(column_limit("III", 0.150001, 1.0) - 125.0 * 0.849999) < 1e-9
+    # limits never loosen as the ductility grade rises from V to I
+    from calcbasis_mechanical.steel.g1408_gb_seismic_ductility_limits import BEAM_SLENDERNESS, PANEL
+
+    order = ("V", "IV", "III", "II", "I")
+    for table in (BEAM_SLENDERNESS, PANEL):
+        assert all(table[a] >= table[b] for a, b in zip(order, order[1:], strict=False))
+    # G-5303: an end stiffener has less web than an interior one, so a smaller area
+    from calcbasis_mechanical.steel.g5303_gb_bearing_stiffener import section
+
+    inner, end = section(100, 10, 10, 1.0, False), section(100, 10, 10, 1.0, True)
+    assert abs((inner[0] - end[0]) - 150 * 10) < 1e-9
+    # G-8306: nothing is enforced above −20 °C
+    warm = _run("G-8306", working_temperature="-19 degC", gusset_thickness="12 mm", weld_toe_clearance="5 mm")
+    assert warm["items_failed"] == 0.0

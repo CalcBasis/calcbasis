@@ -1,0 +1,322 @@
+calculation: mechanical/G-1408
+cases:
+- id: G-1408-V1
+  title: 'Grade II beam end: f_y and f_vy limits'
+  kind: hand_calculation
+  source: 0.15·10000·345 = 517.5 kN; 0.5·500·10·199 = 497.5 kN; S2.
+  inputs:
+    area: 10000 mm**2
+    yield_strength: 345 MPa
+    design_strength: 305 MPa
+    ductility_grade: II
+    beam_axial_force: 400 kN
+    beam_shear: 300 kN
+    web_depth: 500 mm
+    web_thickness: 10 mm
+    shear_yield_strength: 199 MPa
+  expect:
+    no_warnings: true
+    results:
+      axial_force_limit:
+        value: 517.5
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_force_limit:
+        value: 497.5
+        unit: kN
+        rel_tol: 1.0e-05
+      beam_slenderness_limit:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_slenderness_limit:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      min_section_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      axial_utilisation:
+        value: 0.7729468599033816
+        unit: '1'
+        rel_tol: 1.0e-12
+      shear_utilisation:
+        value: 0.6030150753768844
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1408-V2
+  title: 'Grade IV beam end: f and f_v limits'
+  kind: hand_calculation
+  source: 0.15·10000·305 = 457.5 kN; 0.5·500·10·175 = 437.5 kN.
+  inputs:
+    area: 10000 mm**2
+    yield_strength: 345 MPa
+    design_strength: 305 MPa
+    ductility_grade: IV
+    beam_axial_force: 200 kN
+    beam_shear: 300 kN
+    web_depth: 500 mm
+    web_thickness: 10 mm
+    shear_strength: 175 MPa
+  expect:
+    no_warnings: true
+    results:
+      min_section_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_utilisation:
+        value: 0.437158
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_utilisation:
+        value: 0.685714
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_slenderness_limit:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_slenderness_limit:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      axial_force_limit:
+        value: 457.5
+        unit: kN
+        rel_tol: 1.0e-12
+      shear_force_limit:
+        value: 437.5
+        unit: kN
+        rel_tol: 1.0e-12
+- id: G-1408-V3
+  title: Grade III column, low axial ratio
+  kind: hand_calculation
+  source: 'N_p/(A·f_y) = 0.1: 120ε_k = 99.04.'
+  inputs:
+    area: 10000 mm**2
+    yield_strength: 345 MPa
+    design_strength: 305 MPa
+    ductility_grade: III
+    column_slenderness: 80
+    column_axial_force: 345 kN
+  expect:
+    no_warnings: true
+    results:
+      min_section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_slenderness_limit:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_axial_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_slenderness_utilisation:
+        value: 0.807764
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_slenderness_limit:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_slenderness_limit:
+        value: 99.03885930367895
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1408-V4
+  title: Column with high axial ratio over the limit
+  kind: hand_calculation
+  source: '0.4: 125·0.6·ε_k = 61.90 < 70.'
+  inputs:
+    area: 10000 mm**2
+    yield_strength: 345 MPa
+    design_strength: 305 MPa
+    ductility_grade: II
+    column_slenderness: 70
+    column_axial_force: 1380 kN
+  expect:
+    warnings:
+    - limit_exceeded
+    results:
+      min_section_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_slenderness_limit:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_axial_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_slenderness_utilisation:
+        value: 1.13087
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_slenderness_limit:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_slenderness_limit:
+        value: 61.899287064799346
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1408-V5
+  title: Grade V column
+  kind: hand_calculation
+  source: 'Ratio 0.05 ≤ 0.15: 180.'
+  inputs:
+    area: 10000 mm**2
+    yield_strength: 345 MPa
+    design_strength: 305 MPa
+    ductility_grade: V
+    column_slenderness: 160
+    column_axial_force: 172.5 kN
+  expect:
+    no_warnings: true
+    results:
+      min_section_class:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_slenderness_limit:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_axial_ratio:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_slenderness_utilisation:
+        value: 0.888889
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_slenderness_limit:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_slenderness_limit:
+        value: 180.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1408-V6
+  title: 'Top-storey beam: no force limits'
+  kind: hand_calculation
+  source: Note to Table 17.3.4-1.
+  inputs:
+    ductility_grade: I
+    top_storey: 'yes'
+    beam_axial_force: 900 kN
+  expect:
+    warnings:
+    - force_limits_not_applicable
+    results:
+      beam_slenderness_limit:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_slenderness_limit:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      min_section_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1408-V7
+  title: Grade III beam with slab and panel zone
+  kind: hand_calculation
+  source: 0.35/0.40; 0.5/0.6.
+  inputs:
+    ductility_grade: III
+    beam_flexural_slenderness: 0.35
+    panel_shear_slenderness: 0.5
+  expect:
+    no_warnings: true
+    results:
+      min_section_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_slenderness_limit:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_slenderness_limit:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_slenderness_utilisation:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-12
+      panel_utilisation:
+        value: 0.8333333333333334
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1408-B1
+  title: 'Boundary: axial ratio exactly 0.15'
+  kind: boundary
+  source: Grade IV keeps 150.
+  inputs:
+    area: 10000 mm**2
+    yield_strength: 345 MPa
+    design_strength: 305 MPa
+    ductility_grade: IV
+    column_slenderness: 100
+    column_axial_force: 517.5 kN
+  expect:
+    no_warnings: true
+    results:
+      min_section_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_slenderness_limit:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_axial_ratio:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_slenderness_utilisation:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_slenderness_limit:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_slenderness_limit:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1408-R1
+  title: 'Reject: grade II axial limit without f_y'
+  kind: reject
+  source: f_y is needed.
+  inputs:
+    ductility_grade: II
+    area: 10000 mm**2
+    design_strength: 305 MPa
+    beam_axial_force: 100 kN
+  expect_error: missing_input
+- id: G-1408-R2
+  title: 'Reject: column beyond the squash load'
+  kind: reject
+  source: N_p/(A·f_y) ≥ 1.
+  inputs:
+    area: 10000 mm**2
+    yield_strength: 345 MPa
+    design_strength: 305 MPa
+    ductility_grade: III
+    column_slenderness: 50
+    column_axial_force: 3500 kN
+  expect_error: out_of_scope

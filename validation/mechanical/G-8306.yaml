@@ -1,0 +1,222 @@
+calculation: mechanical/G-8306
+cases:
+- id: G-8306-V1
+  title: Weld toes too close at −25 °C
+  kind: hand_calculation
+  source: 2.5·12 = 30 > 25 mm.
+  inputs:
+    working_temperature: -25 degC
+    gusset_thickness: 12 mm
+    weld_toe_clearance: 25 mm
+  expect:
+    warnings:
+    - cold_region
+    - weld_toes_too_close
+    results:
+      design_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      items_checked:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      items_failed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_weld_toe_clearance:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8306-V2
+  title: All rules met at −25 °C
+  kind: hand_calculation
+  source: 30 ≥ 25, r 80 ≥ 60, 60 ≥ 50, rolled, drilled, grade 2.
+  inputs:
+    working_temperature: -25 degC
+    gusset_thickness: 10 mm
+    weld_toe_clearance: 30 mm
+    transition_radius: 80 mm
+    splice_thickness: 10 mm
+    splice_free_length: 60 mm
+    tension_edge: rolled_or_machine_cut
+    holes: drilled
+    butt_weld_grade: '2'
+  expect:
+    warnings:
+    - cold_region
+    results:
+      design_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_weld_toe_clearance:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-05
+      required_splice_free_length:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-05
+      items_checked:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      items_failed:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8306-V3
+  title: Hand-welded lattice member at −35 °C
+  kind: hand_calculation
+  source: 16.4.2.
+  inputs:
+    working_temperature: -35 degC
+    lattice_hand_welded: 'yes'
+  expect:
+    warnings:
+    - cold_region
+    - lattice_member
+    results:
+      design_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      items_checked:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      items_failed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8306-V4
+  title: Above −20 °C the rules are not triggered
+  kind: hand_calculation
+  source: −10 °C.
+  inputs:
+    working_temperature: -10 degC
+    holes: punched
+  expect:
+    warnings:
+    - rules_not_triggered
+    results:
+      items_checked:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      items_failed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      design_required:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8306-V5
+  title: Several fabrication faults at −20 °C
+  kind: hand_calculation
+  source: Unplaned 12 mm edge, punched, grade 3, fillet.
+  inputs:
+    working_temperature: -20 degC
+    tension_edge: hand_cut_or_sheared_unplaned
+    plate_thickness: 12 mm
+    holes: punched
+    butt_weld_grade: '3'
+    fillet_in_tension_zone: 'yes'
+  expect:
+    warnings:
+    - butt_weld_grade_low
+    - cold_region
+    - edge_not_planed
+    - fillet_in_tension
+    - holes_punched
+    results:
+      design_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      items_checked:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      items_failed:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8306-V6
+  title: Short splice and small radius
+  kind: hand_calculation
+  source: 5·12 = 60 > 50; r 50 < 60.
+  inputs:
+    working_temperature: -22 degC
+    splice_thickness: 12 mm
+    splice_free_length: 50 mm
+    transition_radius: 50 mm
+  expect:
+    warnings:
+    - cold_region
+    - splice_free_length_short
+    - transition_radius_small
+    results:
+      design_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      items_checked:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      items_failed:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_splice_free_length:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8306-B1
+  title: 'Boundary: −20 °C and clearance exactly 2.5t'
+  kind: boundary
+  source: 12·2.5 = 30 = 30 mm passes.
+  inputs:
+    working_temperature: -20 degC
+    gusset_thickness: 12 mm
+    weld_toe_clearance: 30 mm
+  expect:
+    warnings:
+    - cold_region
+    results:
+      design_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_weld_toe_clearance:
+        value: 30.0
+        unit: mm
+        rel_tol: 1.0e-05
+      items_checked:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      items_failed:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8306-R1
+  title: 'Reject: gusset thickness without the clearance'
+  kind: reject
+  source: Both needed.
+  inputs:
+    working_temperature: -25 degC
+    gusset_thickness: 12 mm
+  expect_error: missing_input
+- id: G-8306-R2
+  title: 'Reject: unplaned edge without thickness'
+  kind: reject
+  source: The 10 mm rule needs t.
+  inputs:
+    working_temperature: -25 degC
+    tension_edge: hand_cut_or_sheared_unplaned
+  expect_error: missing_input

@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 830,
+    "available": 833,
     "hosted": 82,
     "planned": 0
   },
@@ -11833,7 +11833,7 @@
           "description": "Design end-bearing strength (planed and fitted end).",
           "unit": "MPa",
           "symbol": "f_ce",
-          "symbol_latex": "f_{\\mathrm{ce}}"
+          "symbol_latex": "f_{ce}"
         },
         {
           "name": "tensile_strength",
@@ -22289,6 +22289,381 @@
         }
       ],
       "featured_case": "G-1406-V1"
+    },
+    {
+      "id": "mechanical/G-1408",
+      "name": "Seismic limits for frame beams, columns and panel zones by ductility grade (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Requirements of GB 50017 17.3.4 to 17.3.6 for performance-based seismic design of steel frames: the lowest width-to-thickness grade, axial force and shear limits of beam-end plastic zones, the λ_n,b limit of I-beams with a slab, column slenderness and the panel-zone λ_n,s, for ductility grades I to V.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ductility_grade",
+          "description": "Structural member ductility grade (Table 17.1.4-2).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "I",
+            "II",
+            "III",
+            "IV",
+            "V"
+          ]
+        },
+        {
+          "name": "top_storey",
+          "description": "Beam in a single-storey building or the top storey (note to Table 17.3.4-1).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "The force limits apply unless the beam is in a single-storey or top storey."
+          }
+        },
+        {
+          "name": "area",
+          "description": "Gross section area A of the beam or column.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "beam_axial_force",
+          "description": "Largest beam axial force N_E2 under the design earthquake combination.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_E2",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{E2}"
+        },
+        {
+          "name": "beam_shear",
+          "description": "Beam shear V_pb by (17.2.4-1).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_pb",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{pb}"
+        },
+        {
+          "name": "web_depth",
+          "description": "Web depth h_w.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness t_w.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Shear design strength f_v.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{v}"
+        },
+        {
+          "name": "shear_yield_strength",
+          "description": "Shear yield strength f_vy.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_vy",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{vy}"
+        },
+        {
+          "name": "beam_flexural_slenderness",
+          "description": "Normalised flexural slenderness λ_n,b of an I-beam with a slab on its top flange, by (6.2.7-3).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_n,b",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda_{n,b}"
+        },
+        {
+          "name": "column_slenderness",
+          "description": "Column slenderness λ.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "column_axial_force",
+          "description": "Column axial force N_p for the slenderness limit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_p"
+        },
+        {
+          "name": "panel_shear_slenderness",
+          "description": "Normalised shear slenderness λ_n,s of the panel zone, by (12.3.3-1) or (12.3.3-2).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_n,s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\lambda_{n,s}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "min_section_class",
+          "description": "Lowest width-to-thickness grade at the beam end, S1 to S5 as 1 to 5.",
+          "unit": "1"
+        },
+        {
+          "name": "axial_force_limit",
+          "description": "Limit on N_E2.",
+          "unit": "kN"
+        },
+        {
+          "name": "axial_utilisation",
+          "description": "N_E2 divided by its limit.",
+          "unit": "1"
+        },
+        {
+          "name": "shear_force_limit",
+          "description": "Limit on V_pb.",
+          "unit": "kN"
+        },
+        {
+          "name": "shear_utilisation",
+          "description": "V_pb divided by its limit.",
+          "unit": "1"
+        },
+        {
+          "name": "beam_slenderness_limit",
+          "description": "Limit on λ_n,b for an I-beam with a slab.",
+          "unit": "1"
+        },
+        {
+          "name": "beam_slenderness_utilisation",
+          "description": "λ_n,b divided by its limit.",
+          "unit": "1"
+        },
+        {
+          "name": "column_axial_ratio",
+          "description": "N_p/(A·f_y).",
+          "unit": "1"
+        },
+        {
+          "name": "column_slenderness_limit",
+          "description": "Column slenderness limit.",
+          "unit": "1"
+        },
+        {
+          "name": "column_slenderness_utilisation",
+          "description": "Column slenderness divided by its limit.",
+          "unit": "1"
+        },
+        {
+          "name": "panel_slenderness_limit",
+          "description": "Limit on λ_n,s.",
+          "unit": "1"
+        },
+        {
+          "name": "panel_utilisation",
+          "description": "λ_n,s divided by its limit.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "beam end: grades V to I need S5 to S1",
+          "latex": "\\text{beam end, grades V to I: } S5 \\text{ to } S1"
+        },
+        {
+          "text": "IV, III: N_E2 ≤ 0.15A·f, V_pb ≤ 0.5h_w·t_w·f_v; II, I: f_y and f_vy",
+          "latex": "\\text{IV, III: } N_{E2} \\le 0.15Af,\\ V_{pb} \\le 0.5h_w t_w f_v; \\quad \\text{II, I: } f_y,\\ f_{vy}"
+        },
+        {
+          "text": "I-beam with slab: λ_n,b ≤ 0.25 (I, II), 0.40 (III), 0.55 (IV), 0.80 (V)",
+          "latex": "\\lambda_{n,b} \\le 0.25\\ (\\text{I, II}),\\ 0.40\\ (\\text{III}),\\ 0.55\\ (\\text{IV}),\\ 0.80\\ (\\text{V})"
+        },
+        {
+          "text": "columns: N_p/(A·f_y) ≤ 0.15: λ ≤ 180 (V), 150 (IV), 120ε_k (I to III)",
+          "latex": "N_p/(Af_y) \\le 0.15: \\ \\lambda \\le 180\\ (\\text{V}),\\ 150\\ (\\text{IV}),\\ 120\\varepsilon_k\\ (\\text{I to III})"
+        },
+        {
+          "text": "N_p/(A·f_y) > 0.15: λ ≤ 125[1 − N_p/(A·f_y)]ε_k",
+          "latex": "N_p/(Af_y) > 0.15: \\ \\lambda \\le 125\\,[1 - N_p/(Af_y)]\\,\\varepsilon_k"
+        },
+        {
+          "text": "panel zone: λ_n,s ≤ 0.4 (I, II), 0.6 (III), 0.8 (IV), 1.2 (V)",
+          "latex": "\\lambda_{n,s} \\le 0.4\\ (\\text{I, II}),\\ 0.6\\ (\\text{III}),\\ 0.8\\ (\\text{IV}),\\ 1.2\\ (\\text{V})"
+        }
+      ],
+      "assumptions": [
+        "The ductility grade comes from Table 17.1.4-2 and the structural analysis.",
+        "ε_k = √(235/f_y)."
+      ],
+      "limitations": [
+        "The λ_n,b limit is only one of three options in 17.3.4 item 2 (stiffeners at most 2h apart with a slab, or lateral bracing of both flanges, also satisfy it).",
+        "The width-to-thickness grade limits themselves are in Table 3.5.1 (mechanical/G-1405).",
+        "Bracing members (17.3.12) and the remaining detailing rules of 17.3 are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准), 17.3.4 to 17.3.6",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "17.3.4, Tables 17.3.4-1 and 17.3.4-2; 17.3.5, Table 17.3.5; 17.3.6, Table 17.3.6",
+          "note": "Frame beams, plastic zone at the beam end (Table 17.3.4-1): lowest width-to-thickness grade S5, S4, S3, S2, S1 for ductility grades V to I; axial force N_E2 ≤ 0.15A·f for grades IV and III and ≤ 0.15A·f_y for II and I; shear V_pb (webs without longitudinal stiffeners) ≤ 0.5h_w·t_w·f_v for IV and III and ≤ 0.5h_w·t_w·f_vy for II and I; no limits for grade V; single-storey and top-storey beams need not meet the force limits. I-section beams with a slab on the top flange (Table 17.3.4-2, one of three options): λ_n,b ≤ 0.25 for I and II, 0.40 for III, 0.55 for IV, 0.80 for V. Frame columns (Table 17.3.5): for N_p/(A·f_y) ≤ 0.15 the slenderness is at most 180 (V), 150 (IV) and 120ε_k (I to III); above 0.15 it is at most 125[1 − N_p/(A·f_y)]ε_k. Panel zones of H and box columns with rigid joints (Table 17.3.6): λ_n,s ≤ 0.4 for I and II, 0.6 for III, 0.8 for IV, 1.2 for V. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-20."
+        }
+      ],
+      "related": [
+        "mechanical/G-1405",
+        "mechanical/G-6107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-1408.yaml"
+      },
+      "name_zh": "国标抗震性能化设计：按延性等级的梁端宽厚比等级、轴力剪力、柱长细比与节点域限值（GB 50017 第 17.3 节）",
+      "keywords": [
+        "GB 50017 17.3 ductility grade width-to-thickness class",
+        "seismic frame beam plastic zone axial force shear limit",
+        "frame column slenderness ductility grade 120εk",
+        "panel zone shear slenderness limit λn,s",
+        "抗震性能化 延性等级 宽厚比等级",
+        "框架梁 塑性耗能区 轴力 剪力限值",
+        "框架柱长细比 延性等级",
+        "节点域 受剪正则化宽厚比 限值"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1408-gb-seismic-ductility-limits",
+      "guidance": "Use this for the GB 50017 17.3.4 to 17.3.6 seismic requirements of a steel frame by ductility grade: the lowest width-to-thickness grade and axial and shear limits at the beam-end plastic zone, the lambda_n,b limit of slab-braced I-beams, column slenderness and the panel-zone lambda_n,s.",
+      "updated": "2026-12-20T03:58:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 385,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/385"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-1408-V1"
     },
     {
       "id": "mechanical/G-1409",
@@ -43255,7 +43630,7 @@
           "description": "λ_n,b; no check needed up to 0.45.",
           "unit": "1",
           "symbol": "λ_n,b",
-          "symbol_latex": "λ_{n,b}"
+          "symbol_latex": "\\lambda_{n,b}"
         },
         {
           "name": "critical_stress",
@@ -68034,7 +68409,7 @@
           "description": "Normalized slenderness of the web in bending.",
           "unit": "1",
           "symbol": "λ_n,b",
-          "symbol_latex": "λ_{n,b}"
+          "symbol_latex": "\\lambda_{n,b}"
         },
         {
           "name": "steel_grade_factor",
@@ -71706,6 +72081,357 @@
         }
       ],
       "featured_case": "G-5302-V1"
+    },
+    {
+      "id": "mechanical/G-5303",
+      "name": "Bearing stiffener of a beam (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Out-of-plane stability of a pair of plate bearing stiffeners with the web strip of 15ε_k·t_w each side (one side at a beam end), effective length h_0, and the end bearing stress of a stiffener planed to bear, per GB 50017 6.3.7.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "reaction",
+          "description": "Support reaction or fixed concentrated load N.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "stiffener_width",
+          "description": "Outstand width b_s of each stiffener plate from the web face.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_s"
+        },
+        {
+          "name": "stiffener_thickness",
+          "description": "Stiffener thickness t_s.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_s"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness t_w.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "web_depth",
+          "description": "Computed web depth h_0, the effective length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{0}"
+        },
+        {
+          "name": "position",
+          "description": "Stiffener at a beam end (web on one side only) or within the span.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "within_span",
+            "beam_end"
+          ]
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "section_class",
+          "description": "Section class of Table 7.2.1 for the stiffener section about the axis in the web plane.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "E = 206×10³ MPa from Table 4.4.8 of GB 50017.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "end_bearing_strength",
+          "description": "End bearing strength f_ce (planed and fitted) from Table 4.4.1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_ce",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{ce}"
+        },
+        {
+          "name": "corner_cut",
+          "description": "Width of the corner snip at the flange-web weld, taken off the bearing width.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Enter the snip of the stiffener corner; with none the full width bears.",
+            "unit": "mm"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "web_strip_length",
+          "description": "Length of web counted with the stiffener (including t_s).",
+          "unit": "mm"
+        },
+        {
+          "name": "area",
+          "description": "Area of the stiffener section.",
+          "unit": "mm^2",
+          "symbol": "A",
+          "symbol_latex": "A"
+        },
+        {
+          "name": "moment_of_inertia",
+          "description": "Moment of inertia about the web mid-plane.",
+          "unit": "mm^4",
+          "symbol": "I_z",
+          "symbol_latex": "I_{z}"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Radius of gyration.",
+          "unit": "mm",
+          "symbol": "i_z",
+          "symbol_latex": "i_z"
+        },
+        {
+          "name": "slenderness",
+          "description": "Slenderness h_0/i_z.",
+          "unit": "1",
+          "symbol": "λ_z",
+          "symbol_latex": "λ_{z}"
+        },
+        {
+          "name": "normalised_slenderness",
+          "description": "Normalised slenderness.",
+          "unit": "1",
+          "symbol": "λ_n",
+          "symbol_latex": "λ_{n}"
+        },
+        {
+          "name": "stability_factor",
+          "description": "Stability factor φ.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "stability_capacity",
+          "description": "φ·A·f.",
+          "unit": "kN"
+        },
+        {
+          "name": "stability_utilisation",
+          "description": "N/(φ·A·f).",
+          "unit": "1"
+        },
+        {
+          "name": "bearing_area",
+          "description": "End bearing area 2(b_s − cut)·t_s.",
+          "unit": "mm^2",
+          "symbol": "A_ce",
+          "symbol_latex": "A_{ce}"
+        },
+        {
+          "name": "bearing_stress",
+          "description": "End bearing stress N/A_ce.",
+          "unit": "MPa",
+          "symbol": "σ_ce",
+          "symbol_latex": "\\sigma_{ce}"
+        },
+        {
+          "name": "bearing_utilisation",
+          "description": "σ_ce/f_ce.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "l_s = t_s + 2·15ε_k·t_w (one side only at a beam end), ε_k = √(235/f_y)",
+          "latex": "l_s = t_s + 2 \\cdot 15\\varepsilon_k t_w \\ (\\text{one side at a beam end}), \\quad \\varepsilon_k = \\sqrt{235/f_y}"
+        },
+        {
+          "text": "A = 2b_s·t_s + (l_s − t_s)·t_w; I_z = t_s(2b_s + t_w)³/12 + (l_s − t_s)·t_w³/12",
+          "latex": "A = 2b_s t_s + (l_s - t_s)t_w; \\quad I_z = \\dfrac{t_s(2b_s + t_w)^3}{12} + \\dfrac{(l_s - t_s)t_w^3}{12}"
+        },
+        {
+          "text": "λ_z = h_0/i_z; N/(φ·A·f) ≤ 1 (7.2.1)",
+          "latex": "\\lambda_z = h_0/i_z; \\quad \\dfrac{N}{\\varphi A f} \\le 1 \\quad (7.2.1)"
+        },
+        {
+          "text": "σ_ce = N/A_ce ≤ f_ce, A_ce = 2(b_s − cut)·t_s",
+          "latex": "\\sigma_{ce} = N/A_{ce} \\le f_{ce}, \\quad A_{ce} = 2(b_s - \\text{cut})\\,t_s"
+        }
+      ],
+      "assumptions": [
+        "A symmetrical pair of flat plate stiffeners, one on each side of the web.",
+        "The printed 15h_wε_k is read as 15t_wε_k; see the source note."
+      ],
+      "limitations": [
+        "Projecting end stiffeners (outstand ≤ 2t), welded ends and the stiffener-to-web welds are not checked.",
+        "Single-sided stiffeners and other stiffener shapes are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准), 6.3.7",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "6.3.7 items 1 to 3",
+          "note": "A bearing stiffener is checked as an axially compressed member, out of the plane of the web, under the support reaction or fixed concentrated load; its section is the stiffener plus the web within 15·ε_k times the web thickness on each side, and its effective length is h_0. When the stiffener end is planed to bear, the end bearing stress under the reaction is checked; the outstand of a projecting end stiffener shall not exceed twice its thickness; welds are designed for the force they carry. The public copy prints the web strip as 15h_wε_k; a strip fifteen web depths wide cannot be meant, and the web thickness t_w is used, as for the effective web of other GB stiffener checks. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-20."
+        },
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures",
+          "license_status": "method_cited",
+          "publisher": "MOHURD",
+          "section": "7.2.1 and appendix D",
+          "note": "Stability check N/(φ·A·f) ≤ 1 with the stability factor φ of section classes a, b, c and d from the closed-form expressions behind the appendix D tables. Method cited; text and tables not reproduced. Formula D.0.5-3 and the coefficients of table D.0.5 checked against a public online copy of the text of GB 50017-2017 on 2026-12-18. The expression for λ_n ≤ 0.215 is not legible in that copy; 1 − α_1·λ_n² is used, which takes α_1 from the table and joins D.0.5-3 without a step at λ_n = 0.215."
+        }
+      ],
+      "related": [
+        "mechanical/G-5306",
+        "mechanical/G-5208",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-5303.yaml"
+      },
+      "name_zh": "国标支承加劲肋稳定与端面承压（GB 50017 第 6.3.7 条）",
+      "keywords": [
+        "GB 50017 bearing stiffener stability",
+        "beam support stiffener end bearing stress",
+        "bearing stiffener effective web 15 tw εk",
+        "concentrated load stiffener axial compression h0",
+        "支承加劲肋 稳定",
+        "支承加劲肋 端面承压",
+        "支座加劲肋 计算",
+        "加劲肋 腹板 15twεk"
+      ],
+      "group": "steel-plates",
+      "slug": "g-5303-gb-bearing-stiffener",
+      "guidance": "Use this to check a pair of plate bearing stiffeners of a beam by GB 50017 6.3.7: out-of-plane stability as a strut of length h_0 with 15 epsilon_k t_w of web each side, and the end bearing stress when the stiffener is planed to bear.",
+      "updated": "2026-12-20T03:58:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 385,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/385"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-5303-V1"
     },
     {
       "id": "mechanical/G-5304",
@@ -90503,7 +91229,7 @@
       "group": "steel-composite",
       "slug": "g-7508-aisc-composite-inertia",
       "guidance": "Use this for the deflection stiffness of a composite beam with steel anchors by the AISC 360 commentary to I3.2: the lower bound moment of inertia I_LB, and for partial composite action the equivalent moment of inertia and effective section modulus.",
-      "updated": "2026-12-20T03:34:57+00:00",
+      "updated": "2026-12-20T03:51:07+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -93016,7 +93742,7 @@
       "group": "steel-systems",
       "slug": "g-8001-gb-deflection-limits",
       "guidance": "Use this for the allowable deflections of crane girders, platform beams, floor and roof beams, purlins and wall framing by GB 50017 Annex B.1, and to check calculated deflections against them.",
-      "updated": "2026-12-20T03:34:57+00:00",
+      "updated": "2026-12-20T03:51:07+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -94922,7 +95648,7 @@
       "group": "steel-beams",
       "slug": "g-8302-fatigue-check-screening",
       "guidance": "Use this to decide whether a steel member or connection needs a fatigue check: the cycle count of GB 50017 16.1.1 or AISC 360 Appendix 3.1, and whether the stress range is below the GB cut-off limit or the AISC threshold so that no further evaluation is needed.",
-      "updated": "2026-12-20T03:34:57+00:00",
+      "updated": "2026-12-20T03:51:07+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -94939,6 +95665,265 @@
         }
       ],
       "featured_case": "G-8302-V3"
+    },
+    {
+      "id": "mechanical/G-8306",
+      "name": "Detailing against brittle fracture at low temperature (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the GB 50017 16.4 rules for steel structures working at or below −20 °C: weld toe distance on gussets, gusset transition radius, splice plate free length, cut edges, holes, fillet welds in tension zones, butt weld grade and, at −30 °C, hand-welded lattice members.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "working_temperature",
+          "description": "Working temperature of the structure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T",
+          "unit": "degC",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "gusset_thickness",
+          "description": "Gusset plate thickness t.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "weld_toe_clearance",
+          "description": "Clear distance between the weld toes of adjacent web member and chord welds on the gusset.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "transition_radius",
+          "description": "Radius of the gusset-to-member transition.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "splice_thickness",
+          "description": "Splice plate thickness t.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "splice_free_length",
+          "description": "Free length of the splice plate.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "tension_edge",
+          "description": "Edge of tension member steel.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rolled_or_machine_cut",
+            "hand_cut_or_sheared_planed",
+            "hand_cut_or_sheared_unplaned"
+          ]
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness of the plate with that edge.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "holes",
+          "description": "Hole making.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "drilled",
+            "punched_and_reamed",
+            "punched"
+          ]
+        },
+        {
+          "name": "fillet_in_tension_zone",
+          "description": "Fillet welds in tension members or the tension zone of flexural members.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Flag it only when such welds are present."
+          }
+        },
+        {
+          "name": "butt_weld_grade",
+          "description": "Butt weld quality grade.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "1",
+            "2",
+            "3"
+          ]
+        },
+        {
+          "name": "lattice_hand_welded",
+          "description": "Hand-welded lattice (built-up) welded members.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Flag it only for hand-welded lattice members."
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "design_required",
+          "description": "1 if the working temperature is at or below −20 °C, else 0.",
+          "unit": "1"
+        },
+        {
+          "name": "required_weld_toe_clearance",
+          "description": "2.5 times the gusset thickness.",
+          "unit": "mm"
+        },
+        {
+          "name": "required_splice_free_length",
+          "description": "5 times the splice plate thickness.",
+          "unit": "mm"
+        },
+        {
+          "name": "items_checked",
+          "description": "Number of rules checked.",
+          "unit": "1"
+        },
+        {
+          "name": "items_failed",
+          "description": "Number of rules not met.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "T ≤ −20 °C: weld toes ≥ 2.5t; r ≥ 60 mm; splice free length ≥ 5t",
+          "latex": "T \\le -20^\\circ\\mathrm{C}: \\ \\text{weld toes} \\ge 2.5t; \\ r \\ge 60\\text{ mm}; \\ \\text{splice free length} \\ge 5t"
+        },
+        {
+          "text": "T ≤ −20 °C: planed edges over 10 mm; drilled holes; butt welds grade ≥ 2",
+          "latex": "T \\le -20^\\circ\\mathrm{C}: \\ \\text{planed edges},\\ \\text{drilled holes},\\ \\text{butt welds grade} \\ge 2"
+        },
+        {
+          "text": "T ≤ −30 °C: solid-web rather than hand-welded lattice members",
+          "latex": "T \\le -30^\\circ\\mathrm{C}: \\ \\text{solid-web, not hand-welded lattice members}"
+        }
+      ],
+      "assumptions": [
+        "The working temperature is the lowest service temperature the designer adopts."
+      ],
+      "limitations": [
+        "Steel quality grades for low temperature are chosen by 4.3.3 (mechanical/G-1109).",
+        "Fracture mechanics checks (16.4.5) are not made.",
+        "The commentary asks for brittle fracture design above −20 °C for thick plates and high-strength steel; that judgement is left to the user."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准), 16.4",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "16.1.4 and commentary; 16.4.1 to 16.4.5; figure 16.4.3",
+          "note": "Members worked or erected at low temperature need design against brittle fracture (16.1.4; the commentary takes low as not above −20 °C, and also asks for it above −20 °C for thick plates and high-strength steel). General rules (16.4.1): limit stress concentration and weld restraint, prefer thin plates, avoid site welding at low temperature, fewer and smaller welds that do not meet. At or below −30 °C welded members should be solid-web rather than hand-welded lattice members (16.4.2). At or below −20 °C (16.4.3): clear distance between weld toes of web members and chords on a gusset at least 2.5t (t the gusset thickness); gusset-to-member transitions rounded to r ≥ 60 mm and ground; free length of splice plates at least 5t (t the splice thickness). At or below −20 °C (16.4.4): bolted joints for main members and no welded temporary erection joints; tension member edges rolled or machine flame cut, and hand-cut or sheared edges over 10 mm thick planed over the full length; holes drilled or punched and reamed; no fillet welds in tension zones; butt welds at least quality grade 2. Fracture mechanics checks for special members (16.4.5) are outside this tool. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-20."
+        }
+      ],
+      "related": [
+        "mechanical/G-1109",
+        "mechanical/G-8302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8306.yaml"
+      },
+      "name_zh": "国标低温地区防脆断构造要求（GB 50017 第 16.4 节）",
+      "keywords": [
+        "GB 50017 brittle fracture low temperature detailing",
+        "cold region steel structure −20 °C weld toe 2.5t",
+        "splice plate free length 5t gusset radius 60 mm",
+        "防脆断设计 构造要求",
+        "低温地区 钢结构 焊接构造",
+        "节点板 焊趾净距 2.5t",
+        "拼接件自由段 5t"
+      ],
+      "group": "steel-sections",
+      "slug": "g-8306-gb-brittle-fracture-detailing",
+      "guidance": "Use this to check the GB 50017 16.4 detailing rules against brittle fracture for steel structures working at or below -20 degrees C, such as weld toe clearance on gussets, transition radius, splice free length, cut edges, holes and weld grades.",
+      "updated": "2026-12-20T03:58:09+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 385,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/385"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8306-V2"
     },
     {
       "id": "mechanical/G-8401",
