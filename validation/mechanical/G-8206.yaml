@@ -1,0 +1,429 @@
+calculation: mechanical/G-8206
+cases:
+- id: G-8206-V1
+  title: Flange strut, curve c
+  kind: hand_calculation
+  source: A = 400·25 + 1000·12/5 = 12400; I_z = 25·400³/12 + 200·12³/12; λ̄ = (6000/i_z)/(π√(210000/355)); χ by
+    curve c; N_f = 800/1.025.
+  inputs:
+    method: flange_strut
+    moment_y: 800 kN*m
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    web_depth: 1000 mm
+    web_thickness: 12 mm
+    flange_centroid_distance: 1025 mm
+    yield_strength: 355 MPa
+    lateral_buckling_length: 6000 mm
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.25732
+        unit: '1'
+        rel_tol: 1.0e-05
+      strut_area:
+        value: 12400.0
+        unit: mm^2
+        rel_tol: 1.0e-12
+      strut_inertia:
+        value: 133362133.33333333
+        unit: mm^4
+        rel_tol: 1.0e-12
+      slenderness:
+        value: 0.7571823507463489
+        unit: '1'
+        rel_tol: 1.0e-09
+      chi:
+        value: 0.6890361028953811
+        unit: '1'
+        rel_tol: 1.0e-09
+      flange_force:
+        value: 780.4878048780488
+        unit: kN
+        rel_tol: 1.0e-09
+      strut_resistance:
+        value: 3033.1369249454674
+        unit: kN
+        rel_tol: 1.0e-09
+      strut_ratio:
+        value: 0.2573203334340342
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8206-V2
+  title: Flange strut with a lateral flange moment
+  kind: hand_calculation
+  source: W_z = 2I_z/400; 20e6/(W_z·355) added.
+  inputs:
+    method: flange_strut
+    moment_y: 800 kN*m
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    web_depth: 1000 mm
+    web_thickness: 12 mm
+    flange_centroid_distance: 1025 mm
+    yield_strength: 355 MPa
+    lateral_buckling_length: 6000 mm
+    flange_lateral_moment: 20 kN*m
+  expect:
+    no_warnings: true
+    results:
+      strut_area:
+        value: 12400.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      strut_inertia:
+        value: 133362000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.757182
+        unit: '1'
+        rel_tol: 1.0e-05
+      chi:
+        value: 0.689036
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 780.488
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_resistance:
+        value: 3033.14
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_ratio:
+        value: 0.25732
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_ratio:
+        value: 0.08448879267430348
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.3418091261083377
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8206-V3
+  title: Flange strut, curve b
+  kind: hand_calculation
+  source: α = 0.34.
+  inputs:
+    method: flange_strut
+    moment_y: 800 kN*m
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    web_depth: 1000 mm
+    web_thickness: 12 mm
+    flange_centroid_distance: 1025 mm
+    yield_strength: 355 MPa
+    lateral_buckling_length: 6000 mm
+    buckling_curve: b
+  expect:
+    no_warnings: true
+    results:
+      strut_area:
+        value: 12400.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      strut_inertia:
+        value: 133362000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.757182
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 780.488
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_resistance:
+        value: 3303.55
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_ratio:
+        value: 0.236257
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.236257
+        unit: '1'
+        rel_tol: 1.0e-05
+      chi:
+        value: 0.7504654140035192
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8206-V4
+  title: Annex A with warping
+  kind: hand_calculation
+  source: k_α = 1/(1 − 800/3000); k_zw = 0.9; k_w = 0.7 − 0.2·5/60; 800/(0.7·2000) + 30/300 + k_w·k_zw·k_α·5/60.
+  inputs:
+    method: annex_a
+    moment_y: 800 kN*m
+    moment_z: 30 kN*m
+    moment_y_resistance: 2000 kN*m
+    moment_z_resistance: 300 kN*m
+    chi_lt: 0.7
+    critical_moment: 3000 kN*m
+    bimoment: 5 kN*m**2
+    bimoment_resistance: 60 kN*m**2
+  expect:
+    no_warnings: true
+    results:
+      term_y:
+        value: 0.571429
+        unit: '1'
+        rel_tol: 1.0e-05
+      term_z:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      term_warping:
+        value: 0.0698864
+        unit: '1'
+        rel_tol: 1.0e-05
+      k_alpha:
+        value: 1.3636363636363635
+        unit: '1'
+        rel_tol: 1.0e-12
+      k_zw:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-12
+      k_w:
+        value: 0.6833333333333332
+        unit: '1'
+        rel_tol: 1.0e-12
+      utilization:
+        value: 0.741314935064935
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8206-V5
+  title: Annex A without warping
+  kind: hand_calculation
+  source: 800/1400 + 0.1 = 0.6714.
+  inputs:
+    method: annex_a
+    moment_y: 800 kN*m
+    moment_z: 30 kN*m
+    moment_y_resistance: 2000 kN*m
+    moment_z_resistance: 300 kN*m
+    chi_lt: 0.7
+    critical_moment: 3000 kN*m
+  expect:
+    no_warnings: true
+    results:
+      k_alpha:
+        value: 1.36364
+        unit: '1'
+        rel_tol: 1.0e-05
+      k_zw:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      term_y:
+        value: 0.571429
+        unit: '1'
+        rel_tol: 1.0e-05
+      term_z:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.6714285714285714
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8206-V6
+  title: Annex A with C_mz = 0.9
+  kind: hand_calculation
+  source: 800/1400 + 0.9·0.1.
+  inputs:
+    method: annex_a
+    moment_y: 800 kN*m
+    moment_z: 30 kN*m
+    moment_y_resistance: 2000 kN*m
+    moment_z_resistance: 300 kN*m
+    chi_lt: 0.7
+    critical_moment: 3000 kN*m
+    cmz: 0.9
+  expect:
+    no_warnings: true
+    results:
+      k_alpha:
+        value: 1.36364
+        unit: '1'
+        rel_tol: 1.0e-05
+      k_zw:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      term_y:
+        value: 0.571429
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.661429
+        unit: '1'
+        rel_tol: 1.0e-05
+      term_z:
+        value: 0.09
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8206-V7
+  title: Annex A over capacity
+  kind: hand_calculation
+  source: 1500/1400 > 1.
+  inputs:
+    method: annex_a
+    moment_y: 1500 kN*m
+    moment_z: 30 kN*m
+    moment_y_resistance: 2000 kN*m
+    moment_z_resistance: 300 kN*m
+    chi_lt: 0.7
+    critical_moment: 3000 kN*m
+  expect:
+    warnings:
+    - not_satisfied
+    results:
+      k_alpha:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      k_zw:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      term_z:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.17143
+        unit: '1'
+        rel_tol: 1.0e-05
+      term_y:
+        value: 1.0714285714285714
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8206-V8
+  title: Unequal flanges outside A.2(2)
+  kind: hand_calculation
+  source: I_z,t/I_z,c = 0.15 < 0.2.
+  inputs:
+    method: annex_a
+    moment_y: 800 kN*m
+    moment_z: 30 kN*m
+    moment_y_resistance: 2000 kN*m
+    moment_z_resistance: 300 kN*m
+    chi_lt: 0.7
+    critical_moment: 3000 kN*m
+    flange_inertia_ratio: 0.15
+  expect:
+    warnings:
+    - unequal_flanges
+    results:
+      k_alpha:
+        value: 1.36364
+        unit: '1'
+        rel_tol: 1.0e-05
+      k_zw:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      term_y:
+        value: 0.571429
+        unit: '1'
+        rel_tol: 1.0e-05
+      term_z:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.6714285714285714
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8206-B1
+  title: 'Boundary: stocky strut on the plateau'
+  kind: boundary
+  source: 'L = 1000: λ̄ < 0.2, χ = 1.'
+  inputs:
+    method: flange_strut
+    moment_y: 800 kN*m
+    flange_width: 400 mm
+    flange_thickness: 25 mm
+    web_depth: 1000 mm
+    web_thickness: 12 mm
+    flange_centroid_distance: 1025 mm
+    yield_strength: 355 MPa
+    lateral_buckling_length: 1000 mm
+  expect:
+    no_warnings: true
+    results:
+      strut_area:
+        value: 12400.0
+        unit: mm^2
+        rel_tol: 1.0e-05
+      strut_inertia:
+        value: 133362000.0
+        unit: mm^4
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 0.126197
+        unit: '1'
+        rel_tol: 1.0e-05
+      flange_force:
+        value: 780.488
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_resistance:
+        value: 4402.0
+        unit: kN
+        rel_tol: 1.0e-05
+      strut_ratio:
+        value: 0.177303
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.177303
+        unit: '1'
+        rel_tol: 1.0e-05
+      chi:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8206-R1
+  title: 'Reject: strut method without geometry'
+  kind: reject
+  source: b, t_f ... missing.
+  inputs:
+    method: flange_strut
+    moment_y: 800 kN*m
+  expect_error: missing_input
+- id: G-8206-R2
+  title: 'Reject: moment above M_cr'
+  kind: reject
+  source: k_α undefined.
+  inputs:
+    method: annex_a
+    moment_y: 3000 kN*m
+    moment_z: 30 kN*m
+    moment_y_resistance: 2000 kN*m
+    moment_z_resistance: 300 kN*m
+    chi_lt: 0.7
+    critical_moment: 3000 kN*m
+  expect_error: invalid_value
+- id: G-8206-R3
+  title: 'Reject: bimoment without B_Rk'
+  kind: reject
+  source: B_Rk needed.
+  inputs:
+    method: annex_a
+    moment_y: 800 kN*m
+    moment_z: 30 kN*m
+    moment_y_resistance: 2000 kN*m
+    moment_z_resistance: 300 kN*m
+    chi_lt: 0.7
+    critical_moment: 3000 kN*m
+    bimoment: 5 kN*m**2
+  expect_error: missing_input
