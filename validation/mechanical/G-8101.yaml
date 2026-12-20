@@ -1,0 +1,144 @@
+calculation: mechanical/G-8101
+cases:
+- id: G-8101-V1
+  title: Beam and girder combined by Dunkerley
+  kind: hand_calculation
+  source: f = (π/2)·√(EIg/(wL⁴)) for each member; 1/f_n² = 1/f_j² + 1/f_g².
+  inputs:
+    beam_span: 9000 mm
+    beam_load: 6 kN/m
+    beam_inertia: 3.0e8 mm**4
+    girder_span: 9000 mm
+    girder_load: 20 kN/m
+    girder_inertia: 1.5e9 mm**4
+  expect:
+    no_warnings: true
+    results:
+      beam_deflection:
+        value: 8.54297
+        unit: mm
+        rel_tol: 1.0e-05
+      girder_deflection:
+        value: 5.69531
+        unit: mm
+        rel_tol: 1.0e-05
+      combined_deflection:
+        value: 14.2383
+        unit: mm
+        rel_tol: 1.0e-05
+      beam_frequency:
+        value: 6.073924116596126
+        unit: Hz
+        rel_tol: 1.0e-09
+      girder_frequency:
+        value: 7.439007411022795
+        unit: Hz
+        rel_tol: 1.0e-09
+      system_frequency:
+        value: 4.70484138994088
+        unit: Hz
+        rel_tol: 1.0e-09
+- id: G-8101-V2
+  title: 0.18√(g/Δ) form
+  kind: cross_check
+  source: 'Same beam: Δ = 5wL⁴/(384EI) and f = 0.18·√(g/Δ) agree with the exact coefficient to 0.5 %.'
+  inputs:
+    beam_span: 9000 mm
+    beam_load: 6 kN/m
+    beam_inertia: 3.0e8 mm**4
+  expect:
+    warnings:
+    - rigid_supports
+    results:
+      system_frequency:
+        value: 6.07392
+        unit: Hz
+        rel_tol: 1.0e-05
+      beam_deflection:
+        value: 8.54297
+        unit: mm
+        rel_tol: 1.0e-05
+      beam_frequency:
+        value: 6.099617474344873
+        unit: Hz
+        rel_tol: 0.005
+- id: G-8101-V3
+  title: Short stiff beam
+  kind: hand_calculation
+  source: 6 m beam, higher frequency.
+  inputs:
+    beam_span: 6000 mm
+    beam_load: 4 kN/m
+    beam_inertia: 1.2e8 mm**4
+    elastic_modulus: 206000 MPa
+  expect:
+    warnings:
+    - rigid_supports
+    results:
+      system_frequency:
+        value: 10.7435
+        unit: Hz
+        rel_tol: 1.0e-05
+      beam_deflection:
+        value: 2.73058
+        unit: mm
+        rel_tol: 1.0e-05
+      beam_frequency:
+        value: 10.743508146930242
+        unit: Hz
+        rel_tol: 1.0e-09
+- id: G-8101-B1
+  title: 'Boundary: identical beam and girder'
+  kind: boundary
+  source: 'Equal frequencies: f_n = f/√2.'
+  inputs:
+    beam_span: 9000 mm
+    beam_load: 6 kN/m
+    beam_inertia: 3.0e8 mm**4
+    girder_span: 9000 mm
+    girder_load: 6 kN/m
+    girder_inertia: 3.0e8 mm**4
+  expect:
+    no_warnings: true
+    results:
+      beam_frequency:
+        value: 6.07392
+        unit: Hz
+        rel_tol: 1.0e-05
+      girder_frequency:
+        value: 6.07392
+        unit: Hz
+        rel_tol: 1.0e-05
+      beam_deflection:
+        value: 8.54297
+        unit: mm
+        rel_tol: 1.0e-05
+      girder_deflection:
+        value: 8.54297
+        unit: mm
+        rel_tol: 1.0e-05
+      combined_deflection:
+        value: 17.0859
+        unit: mm
+        rel_tol: 1.0e-05
+      system_frequency:
+        value: 4.294912931257631
+        unit: Hz
+        rel_tol: 1.0e-09
+- id: G-8101-R1
+  title: 'Reject: zero inertia'
+  kind: reject
+  source: I must be positive.
+  inputs:
+    beam_span: 9000 mm
+    beam_load: 6 kN/m
+    beam_inertia: 0 mm**4
+  expect_error: out_of_scope
+- id: G-8101-R2
+  title: 'Reject: missing beam load'
+  kind: reject
+  source: The vibrating weight is needed.
+  inputs:
+    beam_span: 9000 mm
+    beam_inertia: 3.0e8 mm**4
+  expect_error: missing_input

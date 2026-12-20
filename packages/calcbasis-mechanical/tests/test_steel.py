@@ -4258,3 +4258,17 @@ def test_batch98_tension_field_comparison_and_floor_plate():
     strip = _run("G-9202", short_span="1000 mm", long_span="3000 mm", thickness="8 mm", load="5 kN/m**2",
                  support="two_edges", design_strength="215 MPa")  # fmt: skip
     assert strip["moment_short"] == pytest.approx(0.625)
+
+
+def test_batch99_flange_forces_uniform_force_method_and_floor_frequency():
+    flange = _run("G-6101", moment="300 kN*m", axial_force="100 kN", beam_depth="450 mm", flange_thickness="15 mm")
+    assert flange["tension_flange_force"] - flange["compression_flange_force"] == pytest.approx(100.0)
+    ufm = _run("G-6201", brace_force="500 kN", brace_angle="45 deg", beam_depth="400 mm", column_depth="300 mm",
+               beta="200 mm")  # fmt: skip
+    assert ufm["ideal_alpha"] == pytest.approx(250.0)
+    assert ufm["column_horizontal"] + ufm["beam_horizontal"] == pytest.approx(500 * math.sqrt(0.5))
+    assert ufm["column_vertical"] + ufm["beam_vertical"] == pytest.approx(500 * math.sqrt(0.5))
+    beam = _run("G-8101", beam_span="9000 mm", beam_load="6 kN/m", beam_inertia="3.0e8 mm**4")
+    both = _run("G-8101", beam_span="9000 mm", beam_load="6 kN/m", beam_inertia="3.0e8 mm**4",
+                girder_span="9000 mm", girder_load="6 kN/m", girder_inertia="3.0e8 mm**4")  # fmt: skip
+    assert both["system_frequency"] == pytest.approx(beam["beam_frequency"] / math.sqrt(2))

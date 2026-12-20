@@ -97,6 +97,30 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "P_f,t": r"P_{f,t}",
+    "P_f,c": r"P_{f,c}",
+    "d_m": r"d_m",
+    "M/d_m": r"M/d_m",
+    "H_c": r"H_c",
+    "V_c": r"V_c",
+    "H_b": r"H_b",
+    "V_b": r"V_b",
+    "M_b": r"M_b",
+    "ᾱ": r"\bar\alpha",
+    "θ": r"\theta",
+    "ΣH": r"\Sigma H",
+    "ΣV": r"\Sigma V",
+    "f_n": r"f_n",
+    "f_j": r"f_j",
+    "f_g": r"f_g",
+    "Δ_j": r"\Delta_j",
+    "Δ_g": r"\Delta_g",
+    "Δ_j + Δ_g": r"\Delta_j + \Delta_g",
+    "L_j": r"L_j",
+    "L_g": r"L_g",
+    "w_j": r"w_j",
+    "w_g": r"w_g",
+    "I_j": r"I_j",
     "ρ_el": r"\rho_{el}",
     "ρ_B": r"\rho_B",
     "χ_w": r"\chi_w",
@@ -6517,6 +6541,45 @@ STEEL = {
             r"w = \dfrac{16q}{\pi^6D}\sum_m\sum_n\dfrac{\sin\frac{m\pi}{2}\sin\frac{n\pi}{2}}{mn\left[(m/a)^2 + (n/b)^2\right]^2}",
             r"M_x = -D(w_{,xx} + \nu w_{,yy}), \quad \sigma = \dfrac{6M}{t^2}",
             r"\text{two edges: } w = \dfrac{5qa^4}{384D}, \quad M = \dfrac{qa^2}{8}",
+        ],
+    },
+    "mechanical/G-6101": {
+        "group": "steel-joints",
+        "slug": "g-6101-moment-connection-flange-forces",
+        "featured_case": "G-6101-V2",
+        "guidance": (
+            "Use this to get the design force for the flange welds, flange plates or flange bolts of a moment connection, and the concentrated force a column flange and web must take. Give the flange plate thickness if the flanges connect through plates on their outer faces."
+        ),
+        "formulas_latex": [
+            r"d_m = d - t_f \ \text{or}\ d + t_p",
+            r"P_{f,t} = \dfrac{M}{d_m} + \dfrac{N}{2}, \quad P_{f,c} = \dfrac{M}{d_m} - \dfrac{N}{2}",
+        ],
+    },
+    "mechanical/G-6201": {
+        "group": "steel-joints",
+        "slug": "g-6201-uniform-force-method",
+        "featured_case": "G-6201-V1",
+        "guidance": (
+            "Use this for a gusset plate connected to both the beam and the column at a braced frame joint. Enter where the centroid of the gusset-to-column connection sits; the calculation returns the ideal position of the gusset-to-beam connection and the forces on both interfaces. Give the actual position to get the extra moment."
+        ),
+        "formulas_latex": [
+            r"\bar\alpha - \beta\tan\theta = e_b\tan\theta - e_c",
+            r"r = \sqrt{(\alpha + e_c)^2 + (\beta + e_b)^2}",
+            r"H_c = \dfrac{e_cP}{r},\ V_c = \dfrac{\beta P}{r},\ H_b = \dfrac{\alpha P}{r},\ V_b = \dfrac{e_bP}{r}",
+            r"M_b = V_b(\alpha - \bar\alpha)",
+        ],
+    },
+    "mechanical/G-8101": {
+        "group": "steel-systems",
+        "slug": "g-8101-floor-natural-frequency",
+        "featured_case": "G-8101-V1",
+        "guidance": (
+            "Use this as the first step of a floor vibration check: it gives the natural frequency of a floor beam and, if you add the girder that carries it, of the beam and girder together. Enter the weight that is on the floor while it vibrates (dead load plus a realistic part of the live load), not the design load."
+        ),
+        "formulas_latex": [
+            r"\Delta = \dfrac{5wL^4}{384EI}",
+            r"f = \dfrac{\pi}{2}\sqrt{\dfrac{EIg}{wL^4}} = 0.18\sqrt{\dfrac{g}{\Delta}}",
+            r"\dfrac{1}{f_n^2} = \dfrac{1}{f_j^2} + \dfrac{1}{f_g^2}",
         ],
     },
 }

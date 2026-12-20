@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 869,
+    "available": 872,
     "hosted": 82,
     "planned": 0
   },
@@ -9052,7 +9052,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "d_{m}"
+          "symbol_latex": "d_m"
         },
         {
           "name": "width_across_flats",
@@ -9125,7 +9125,7 @@
           "description": "Mean head or nut diameter used.",
           "unit": "mm",
           "symbol": "d_m",
-          "symbol_latex": "d_{m}"
+          "symbol_latex": "d_m"
         }
       ],
       "formulas": [
@@ -9225,7 +9225,7 @@
             "hard_min_exclusive": false,
             "unit": "mm"
           },
-          "symbol_latex": "L_{j}"
+          "symbol_latex": "L_j"
         },
         {
           "name": "bolt_diameter",
@@ -11478,7 +11478,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "d_{m}"
+          "symbol_latex": "d_m"
         },
         {
           "name": "lead",
@@ -49325,7 +49325,7 @@
             "hard_min_exclusive": false,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{n}"
+          "symbol_latex": "f_n"
         },
         {
           "name": "shear_stress",
@@ -70067,7 +70067,7 @@
       "group": "steel-plates",
       "slug": "g-5107-tension-field-comparison",
       "guidance": "Use this to see how much the three common tension field models disagree for one web panel. All results are nominal, on the common basis of the web's plastic shear h_w·t_w·f_y/√3, so the ratios can be compared directly. For a design check use the code calculation for your code.",
-      "updated": "2026-12-20T09:21:45+00:00",
+      "updated": "2026-12-20T09:39:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -80267,6 +80267,189 @@
       "featured_case": "G-6009-V1"
     },
     {
+      "id": "mechanical/G-6101",
+      "name": "Moment connection flange forces from moment and axial force",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Splits the end moment of a beam into a couple of flange forces and adds half the axial force to each flange: the design forces for flange welds, flange plates, bolts and column stiffeners in a moment connection.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "moment",
+          "description": "Beam end moment at the connection.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "axial_force",
+          "description": "Beam axial force, tension positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "Bending only.",
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "beam_depth",
+          "description": "Overall beam depth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Beam flange thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "flange_plate_thickness",
+          "description": "Thickness of flange plates on the outside of the flanges; leave empty for direct flange connections.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "tension_flange_force",
+          "description": "Force in the tension flange (or flange plate).",
+          "unit": "kN",
+          "symbol": "P_f,t",
+          "symbol_latex": "P_{f,t}"
+        },
+        {
+          "name": "compression_flange_force",
+          "description": "Force in the compression flange (or flange plate).",
+          "unit": "kN",
+          "symbol": "P_f,c",
+          "symbol_latex": "P_{f,c}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "lever_arm",
+          "description": "Distance between flange force centroids.",
+          "unit": "mm",
+          "symbol": "d_m",
+          "symbol_latex": "d_m"
+        },
+        {
+          "name": "couple_force",
+          "description": "M/d_m.",
+          "unit": "kN",
+          "symbol": "M/d_m",
+          "symbol_latex": "M/d_m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "d_m = d − t_f   or   d + t_p (flange plates)",
+          "latex": "d_m = d - t_f \\ \\text{or}\\ d + t_p"
+        },
+        {
+          "text": "P_f,t = M/d_m + N/2,   P_f,c = M/d_m − N/2",
+          "latex": "P_{f,t} = \\dfrac{M}{d_m} + \\dfrac{N}{2}, \\quad P_{f,c} = \\dfrac{M}{d_m} - \\dfrac{N}{2}"
+        }
+      ],
+      "assumptions": [
+        "Flanges carry the moment and axial force; the web carries the shear."
+      ],
+      "limitations": [
+        "Unequal flanges, haunches and moment carried by the web are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Resolution of a beam end moment and axial force into a flange force couple (statics)",
+          "license_status": "own_derivation",
+          "note": "The moment is carried as a couple of flange forces at the centroids of the force-carrying elements, P_f = M/d_m, with d_m = d − t_f for direct-welded or bolted flanges and d_m = d + t_p for flange plates on the outside of the flanges. The axial force is shared equally by the two flanges, ± N/2. The web is taken to carry the shear only. Derived from equilibrium; no code coefficient is involved."
+        }
+      ],
+      "related": [
+        "mechanical/G-6009",
+        "mechanical/G-6006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-6101.yaml"
+      },
+      "name_zh": "刚接节点翼缘力：由梁端弯矩与轴力分解",
+      "keywords": [
+        "flange force",
+        "moment connection flange force",
+        "flange plate force",
+        "M/(d - tf)",
+        "翼缘力",
+        "刚接节点 翼缘拉力",
+        "翼缘板 受力"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6101-moment-connection-flange-forces",
+      "guidance": "Use this to get the design force for the flange welds, flange plates or flange bolts of a moment connection, and the concentrated force a column flange and web must take. Give the flange plate thickness if the flanges connect through plates on their outer faces.",
+      "updated": "2026-12-20T09:43:56+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 399,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/399"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6101-V2"
+    },
+    {
       "id": "mechanical/G-6107",
       "name": "GB 50017 dog-bone (reduced beam section) joint geometry (17.3.8)",
       "version": "1.0.0",
@@ -80570,6 +80753,263 @@
         }
       ],
       "featured_case": "G-6107-V1"
+    },
+    {
+      "id": "mechanical/G-6201",
+      "name": "Bracing gusset interface forces by the uniform force method",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Splits a brace force at a beam-column-gusset joint into the forces on the gusset-to-beam and gusset-to-column interfaces so that neither carries a moment, and reports the moment that appears when the gusset-to-beam connection is not centred at the ideal α.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "brace_force",
+          "description": "Axial force in the brace (tension or compression, magnitude).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "brace_angle",
+          "description": "Angle of the brace measured from the vertical (column) axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta"
+        },
+        {
+          "name": "beam_depth",
+          "description": "Beam depth.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_b"
+        },
+        {
+          "name": "column_depth",
+          "description": "Column depth (for a connection to the column flange).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_c"
+        },
+        {
+          "name": "column_connection",
+          "description": "flange: gusset on the column flange (e_c = d_c/2). web: on the column web (e_c = 0).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "flange",
+            "web"
+          ],
+          "default": {
+            "value": "flange",
+            "reason": "Strong-axis connection."
+          }
+        },
+        {
+          "name": "beta",
+          "description": "Distance from the beam flange to the centroid of the gusset-to-column connection.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "β",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "alpha",
+          "description": "Actual distance from the column face to the centroid of the gusset-to-beam connection; leave empty to use the ideal value.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "column_horizontal",
+          "description": "Horizontal force on the gusset-to-column interface.",
+          "unit": "kN",
+          "symbol": "H_c",
+          "symbol_latex": "H_c"
+        },
+        {
+          "name": "column_vertical",
+          "description": "Vertical (shear) force on the gusset-to-column interface.",
+          "unit": "kN",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "beam_horizontal",
+          "description": "Horizontal (shear) force on the gusset-to-beam interface.",
+          "unit": "kN",
+          "symbol": "H_b",
+          "symbol_latex": "H_b"
+        },
+        {
+          "name": "beam_vertical",
+          "description": "Vertical force on the gusset-to-beam interface, also delivered by the beam to the column.",
+          "unit": "kN",
+          "symbol": "V_b",
+          "symbol_latex": "V_b"
+        },
+        {
+          "name": "beam_interface_moment",
+          "description": "Moment on the gusset-to-beam interface when α ≠ ᾱ.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "ideal_alpha",
+          "description": "α that makes both interfaces free of moment.",
+          "unit": "mm",
+          "symbol": "ᾱ",
+          "symbol_latex": "\\bar\\alpha"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "control_distance",
+          "description": "r.",
+          "unit": "mm",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "check_horizontal",
+          "description": "H_c + H_b − P·sinθ (should be 0).",
+          "unit": "kN",
+          "symbol": "ΣH",
+          "symbol_latex": "\\Sigma H"
+        },
+        {
+          "name": "check_vertical",
+          "description": "V_c + V_b − P·cosθ (should be 0).",
+          "unit": "kN",
+          "symbol": "ΣV",
+          "symbol_latex": "\\Sigma V"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ᾱ − β·tanθ = e_b·tanθ − e_c",
+          "latex": "\\bar\\alpha - \\beta\\tan\\theta = e_b\\tan\\theta - e_c"
+        },
+        {
+          "text": "r = √((α + e_c)² + (β + e_b)²)",
+          "latex": "r = \\sqrt{(\\alpha + e_c)^2 + (\\beta + e_b)^2}"
+        },
+        {
+          "text": "H_c = e_c·P/r,  V_c = β·P/r,  H_b = α·P/r,  V_b = e_b·P/r",
+          "latex": "H_c = \\dfrac{e_cP}{r},\\ V_c = \\dfrac{\\beta P}{r},\\ H_b = \\dfrac{\\alpha P}{r},\\ V_b = \\dfrac{e_bP}{r}"
+        },
+        {
+          "text": "M_b = V_b·(α − ᾱ)",
+          "latex": "M_b = V_b(\\alpha - \\bar\\alpha)"
+        }
+      ],
+      "assumptions": [
+        "Concentric brace through the work point at the beam and column centrelines; one brace at the joint; transfer forces from other members not included."
+      ],
+      "limitations": [
+        "Special cases with a gusset on one member only, chevron joints and the beam-to-column connection design itself are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Uniform force method for a gusset at a beam-column intersection, derived from equilibrium",
+          "license_status": "own_derivation",
+          "note": "Work point at the intersection of the beam and column centrelines; e_b = half the beam depth, e_c = half the column depth (0 for a web connection). The gusset-to-beam force acts at α from the column face and the gusset-to-column force at β from the beam flange. Taking the interface forces free of moment requires the point (α + e_c, β + e_b) to lie on the brace line: α − β·tanθ = e_b·tanθ − e_c. With r = √((α + e_c)² + (β + e_b)²): H_c = e_c·P/r, V_c = β·P/r, H_b = α·P/r, V_b = e_b·P/r, which sum to P·sinθ and P·cosθ. When the actual α differs from the ideal ᾱ, the forces are kept and the gusset-to-beam interface also carries M_b = V_b·(α − ᾱ). This is the uniform force method described by Thornton (AISC Engineering Journal, 1991); the expressions here were derived and checked by equilibrium, not copied from that paper or the AISC Manual."
+        }
+      ],
+      "related": [
+        "mechanical/G-6203",
+        "mechanical/G-6205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-6201.yaml"
+      },
+      "name_zh": "支撑节点板均力法：梁、柱界面力与界面弯矩",
+      "keywords": [
+        "uniform force method",
+        "UFM",
+        "gusset interface forces",
+        "bracing connection",
+        "Thornton",
+        "均力法",
+        "支撑节点板 界面力",
+        "节点板 梁柱界面"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6201-uniform-force-method",
+      "guidance": "Use this for a gusset plate connected to both the beam and the column at a braced frame joint. Enter where the centroid of the gusset-to-column connection sits; the calculation returns the ideal position of the gusset-to-beam connection and the forces on both interfaces. Give the actual position to get the extra moment.",
+      "updated": "2026-12-20T09:43:56+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 399,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/399"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6201-V1"
     },
     {
       "id": "mechanical/G-6203",
@@ -103003,6 +103443,241 @@
       "featured_case": "G-8009-V1"
     },
     {
+      "id": "mechanical/G-8101",
+      "name": "Floor beam and girder natural frequency (deflection method, Dunkerley)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fundamental vertical frequency of a simply supported floor beam from its deflection under the weight that vibrates (dead load plus the expected part of the live load), optionally combined with the girder that supports it by Dunkerley's rule.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "beam_span",
+          "description": "Span of the floor beam (joist).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_j",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_j"
+        },
+        {
+          "name": "beam_load",
+          "description": "Weight per unit length carried by the beam while vibrating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_j",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_j"
+        },
+        {
+          "name": "beam_inertia",
+          "description": "Second moment of area of the beam (composite if it acts compositely).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_j",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_j"
+        },
+        {
+          "name": "girder_span",
+          "description": "Span of the supporting girder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_g"
+        },
+        {
+          "name": "girder_load",
+          "description": "Equivalent uniform weight per unit length on the girder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_g",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "w_g"
+        },
+        {
+          "name": "girder_inertia",
+          "description": "Second moment of area of the girder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_g",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_g"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "Steel, as in AISC 360.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "system_frequency",
+          "description": "Frequency of the beam-girder system (beam alone without a girder).",
+          "unit": "Hz",
+          "symbol": "f_n",
+          "symbol_latex": "f_n"
+        },
+        {
+          "name": "beam_frequency",
+          "description": "Beam frequency on rigid supports.",
+          "unit": "Hz",
+          "symbol": "f_j",
+          "symbol_latex": "f_j"
+        },
+        {
+          "name": "girder_frequency",
+          "description": "Girder frequency.",
+          "unit": "Hz",
+          "symbol": "f_g",
+          "symbol_latex": "f_g"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "beam_deflection",
+          "description": "Beam mid-span deflection under the vibrating weight.",
+          "unit": "mm",
+          "symbol": "Δ_j",
+          "symbol_latex": "\\Delta_j"
+        },
+        {
+          "name": "girder_deflection",
+          "description": "Girder mid-span deflection.",
+          "unit": "mm",
+          "symbol": "Δ_g",
+          "symbol_latex": "\\Delta_g"
+        },
+        {
+          "name": "combined_deflection",
+          "description": "Δ_j + Δ_g.",
+          "unit": "mm",
+          "symbol": "Δ_j + Δ_g",
+          "symbol_latex": "\\Delta_j + \\Delta_g"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Δ = 5wL⁴/(384EI)",
+          "latex": "\\Delta = \\dfrac{5wL^4}{384EI}"
+        },
+        {
+          "text": "f = (π/2)·√(EIg/(wL⁴)) = 0.18·√(g/Δ)",
+          "latex": "f = \\dfrac{\\pi}{2}\\sqrt{\\dfrac{EIg}{wL^4}} = 0.18\\sqrt{\\dfrac{g}{\\Delta}}"
+        },
+        {
+          "text": "1/f_n² = 1/f_j² + 1/f_g²",
+          "latex": "\\dfrac{1}{f_n^2} = \\dfrac{1}{f_j^2} + \\dfrac{1}{f_g^2}"
+        }
+      ],
+      "assumptions": [
+        "Simply supported uniform members, mass uniformly distributed, g = 9.81 m/s²."
+      ],
+      "limitations": [
+        "Gives frequencies only, not acceleration response; continuous beams, cantilevers and column shortening are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Fundamental frequency of a simply supported uniform beam and Dunkerley's combination rule (classical structural dynamics)",
+          "license_status": "public_domain",
+          "note": "f = (π/2)·√(E·I·g/(w·L⁴)) for a simply supported beam carrying a uniform weight w per unit length. With the mid-span deflection Δ = 5wL⁴/(384EI) this is f = (π/2)·√(5/384)·√(g/Δ) = 0.18·√(g/Δ). Dunkerley's lower-bound estimate for two flexible elements in series: 1/f_n² = 1/f_j² + 1/f_g². Using the beam and girder deflections under the weight that vibrates is an own simplification commonly used for floors."
+        }
+      ],
+      "related": [
+        "mechanical/G-8006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8101.yaml"
+      },
+      "name_zh": "楼盖梁与主梁的竖向自振频率（挠度法与 Dunkerley 组合）",
+      "keywords": [
+        "floor natural frequency",
+        "beam natural frequency",
+        "0.18 sqrt(g/delta)",
+        "Dunkerley",
+        "floor vibration frequency",
+        "楼盖 自振频率",
+        "梁 自振频率",
+        "楼盖振动 频率"
+      ],
+      "group": "steel-systems",
+      "slug": "g-8101-floor-natural-frequency",
+      "guidance": "Use this as the first step of a floor vibration check: it gives the natural frequency of a floor beam and, if you add the girder that carries it, of the beam and girder together. Enter the weight that is on the floor while it vibrates (dead load plus a realistic part of the live load), not the design load.",
+      "updated": "2026-12-20T09:43:56+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 399,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/399"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8101-V1"
+    },
+    {
       "id": "mechanical/G-8203",
       "name": "Crane sway (rail-jamming) transverse force at a wheel (GB 50017)",
       "version": "1.0.0",
@@ -110911,7 +111586,7 @@
           "description": "Length of the chosen member.",
           "unit": "m",
           "symbol": "L_j",
-          "symbol_latex": "L_{j}"
+          "symbol_latex": "L_j"
         },
         {
           "name": "min_vertical_reaction",
@@ -114259,7 +114934,7 @@
       "group": "steel-systems",
       "slug": "g-9202-floor-plate",
       "guidance": "Use this to check a flat or chequer plate used as platform or floor decking. Enter the spans between supporting beams and the plain plate thickness; choose whether the plate rests on all four edges or spans one way between two.",
-      "updated": "2026-12-20T09:21:45+00:00",
+      "updated": "2026-12-20T09:39:52+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -151535,7 +152210,7 @@
             "hard_min_exclusive": true,
             "unit": "Hz"
           },
-          "symbol_latex": "f_{n}"
+          "symbol_latex": "f_n"
         },
         {
           "name": "static_force",
@@ -155107,7 +155782,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "d_{m}"
+          "symbol_latex": "d_m"
         },
         {
           "name": "axial_spring_rate",
@@ -155873,7 +156548,7 @@
             "hard_min_exclusive": true,
             "unit": "N/m"
           },
-          "symbol_latex": "w_{g}"
+          "symbol_latex": "w_g"
         }
       ],
       "outputs": [
@@ -156342,7 +157017,7 @@
           "description": "First bending natural frequency.",
           "unit": "Hz",
           "symbol": "f_n",
-          "symbol_latex": "f_{n}"
+          "symbol_latex": "f_n"
         },
         {
           "name": "frequency_ratio",
@@ -156532,7 +157207,7 @@
             "hard_min_exclusive": true,
             "unit": "Hz"
           },
-          "symbol_latex": "f_{n}"
+          "symbol_latex": "f_n"
         }
       ],
       "outputs": [
@@ -208796,7 +209471,7 @@
           "description": "First natural frequency of the span.",
           "unit": "Hz",
           "symbol": "f_n",
-          "symbol_latex": "f_{n}"
+          "symbol_latex": "f_n"
         },
         {
           "name": "frequency_without_axial_force",
@@ -209319,7 +209994,7 @@
             "hard_min_exclusive": true,
             "unit": "Hz"
           },
-          "symbol_latex": "f_{n}"
+          "symbol_latex": "f_n"
         },
         {
           "name": "tube_od",
@@ -209597,7 +210272,7 @@
             "hard_min_exclusive": true,
             "unit": "Hz"
           },
-          "symbol_latex": "f_{n}"
+          "symbol_latex": "f_n"
         },
         {
           "name": "lift_coefficient",
@@ -230307,7 +230982,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "L_{j}"
+          "symbol_latex": "L_j"
         }
       ],
       "outputs": [
