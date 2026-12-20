@@ -1,0 +1,230 @@
+calculation: mechanical/G-9204
+cases:
+- id: G-9204-V1
+  title: Standard stair 180/250 mm, stringers 3 m span
+  kind: hand_calculation
+  source: 'θ = atan(180/250) = 35.75°. 1910.25(b)(6): M_q = 5·4.8·0.9·3²/(8·2) = 12.15 kN·m; M_P = 4.448·3/4 = 3.336
+    kN·m.'
+  inputs:
+    stair_type: standard
+    riser_height: 180 mm
+    tread_depth: 250 mm
+    width: 900 mm
+    headroom: 2200 mm
+    landing_depth: 900 mm
+    stringer_span: 3000 mm
+    live_load: 4.8 kN/m**2
+    stringer_capacity: 20 kN*m
+  expect:
+    no_warnings: true
+    results:
+      stringer_moment:
+        value: 12.15
+        unit: kN*m
+        rel_tol: 1.0e-05
+      angle:
+        value: 35.75388725443675
+        unit: deg
+        rel_tol: 1.0e-09
+      uniform_moment:
+        value: 12.15
+        unit: kN*m
+        rel_tol: 1.0e-09
+      concentrated_moment:
+        value: 3.336166211445375
+        unit: kN*m
+        rel_tol: 1.0e-09
+      stringer_ratio:
+        value: 0.6075
+        unit: '1'
+        rel_tol: 1.0e-09
+      checks_failed:
+        value: 0
+        unit: '1'
+        rel_tol: 0
+- id: G-9204-V2
+  title: Standard stair breaking five limits
+  kind: hand_calculation
+  source: Riser 250 > 9.5 in, tread 230 < 9.5 in, width 500 < 22 in, headroom 1950 < 6 ft 8 in, landing 700 < 30
+    in.
+  inputs:
+    stair_type: standard
+    riser_height: 250 mm
+    tread_depth: 230 mm
+    width: 500 mm
+    headroom: 1950 mm
+    landing_depth: 700 mm
+  expect:
+    warnings:
+    - headroom_too_low
+    - landing_too_short
+    - riser_too_high
+    - too_narrow
+    - tread_too_shallow
+    results:
+      angle:
+        value: 47.3859
+        unit: deg
+        rel_tol: 1.0e-05
+      checks_failed:
+        value: 5
+        unit: '1'
+        rel_tol: 0
+- id: G-9204-V3
+  title: Ship stair at 64°
+  kind: hand_calculation
+  source: '(e): 50°–70°, rise 6.5–12 in, tread ≥ 4 in, width ≥ 18 in.'
+  inputs:
+    stair_type: ship
+    riser_height: 250 mm
+    tread_depth: 120 mm
+    width: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      angle:
+        value: 64.359
+        unit: deg
+        rel_tol: 1.0e-05
+      checks_failed:
+        value: 0
+        unit: '1'
+        rel_tol: 0
+- id: G-9204-V4
+  title: Ship stair with 320 mm rise
+  kind: hand_calculation
+  source: 320 mm > 12 in (304.8 mm).
+  inputs:
+    stair_type: ship
+    riser_height: 320 mm
+    tread_depth: 120 mm
+    width: 500 mm
+  expect:
+    warnings:
+    - riser_too_high
+    results:
+      angle:
+        value: 69.444
+        unit: deg
+        rel_tol: 1.0e-05
+      checks_failed:
+        value: 1
+        unit: '1'
+        rel_tol: 0
+- id: G-9204-V5
+  title: Alternating tread stair at 56°
+  kind: hand_calculation
+  source: '(f): tread 220 mm ≥ 8.5 in but < 9.5 in, so open risers are needed.'
+  inputs:
+    stair_type: alternating_tread
+    riser_height: 230 mm
+    tread_depth: 220 mm
+    width: 180 mm
+    angle: 56 deg
+  expect:
+    warnings:
+    - open_risers_required
+    results:
+      checks_failed:
+        value: 0
+        unit: '1'
+        rel_tol: 0
+      angle:
+        value: 56.0
+        unit: deg
+        rel_tol: 1.0e-09
+- id: G-9204-V6
+  title: Spiral stair
+  kind: hand_calculation
+  source: '(d): width 26 in, riser 9.5 in, tread 7.5 in, headroom 6 ft 6 in.'
+  inputs:
+    stair_type: spiral
+    riser_height: 230 mm
+    tread_depth: 200 mm
+    width: 700 mm
+    headroom: 2000 mm
+  expect:
+    no_warnings: true
+    results:
+      angle:
+        value: 48.9909
+        unit: deg
+        rel_tol: 1.0e-05
+      checks_failed:
+        value: 0
+        unit: '1'
+        rel_tol: 0
+- id: G-9204-V7
+  title: Short stringer where the 1,000 lb load governs
+  kind: hand_calculation
+  source: 'L = 1.5 m, q = 0: M = 4.448·1.5/4 = 1.668 kN·m.'
+  inputs:
+    stair_type: standard
+    riser_height: 180 mm
+    tread_depth: 250 mm
+    width: 900 mm
+    stringer_span: 1500 mm
+  expect:
+    no_warnings: true
+    results:
+      angle:
+        value: 35.7539
+        unit: deg
+        rel_tol: 1.0e-05
+      checks_failed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      uniform_moment:
+        value: 0.0
+        unit: kN*m
+        abs_tol: 1.0e-09
+      concentrated_moment:
+        value: 1.66808
+        unit: kN*m
+        rel_tol: 1.0e-05
+      stringer_moment:
+        value: 1.6680831057226875
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-9204-B1
+  title: 'Boundary: riser and tread exactly 9.5 in'
+  kind: boundary
+  source: θ = 45°; both limits met.
+  inputs:
+    stair_type: standard
+    riser_height: 9.5 in
+    tread_depth: 9.5 in
+    width: 22 in
+  expect:
+    no_warnings: true
+    results:
+      angle:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-09
+      checks_failed:
+        value: 0
+        unit: '1'
+        rel_tol: 0
+- id: G-9204-R1
+  title: 'Reject: capacity without span'
+  kind: reject
+  source: The stringer check needs L.
+  inputs:
+    stair_type: standard
+    riser_height: 180 mm
+    tread_depth: 250 mm
+    width: 900 mm
+    stringer_capacity: 20 kN*m
+  expect_error: missing_input
+- id: G-9204-R2
+  title: 'Reject: zero riser'
+  kind: reject
+  source: r must be positive.
+  inputs:
+    stair_type: standard
+    riser_height: 0 mm
+    tread_depth: 250 mm
+    width: 900 mm
+  expect_error: out_of_scope

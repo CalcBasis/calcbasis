@@ -1,0 +1,228 @@
+calculation: mechanical/G-9205
+cases:
+- id: G-9205-V1
+  title: 6 m ladder, rungs at 300 mm
+  kind: hand_calculation
+  source: '1910.23: 10–14 in, 16 in, 7 in, 42 in all met; H < 24 ft.'
+  inputs:
+    ladder_height: 6 m
+    rung_spacing: 300 mm
+    clear_width: 450 mm
+    clearance_behind: 180 mm
+    rail_extension: 1100 mm
+  expect:
+    no_warnings: true
+    results:
+      rest_platforms:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      checks_failed:
+        value: 0
+        unit: '1'
+        rel_tol: 0
+      fall_protection_required:
+        value: 0
+        unit: '1'
+        rel_tol: 0
+      rungs:
+        value: 20
+        unit: '1'
+        rel_tol: 0
+- id: G-9205-V2
+  title: New 10 m ladder
+  kind: hand_calculation
+  source: '1910.28(b)(9)(i)(B): over 24 ft (7.32 m), installed after 19 Nov 2018.'
+  inputs:
+    ladder_height: 10 m
+    rung_spacing: 300 mm
+    clear_width: 450 mm
+  expect:
+    warnings:
+    - fall_protection_required
+    results:
+      checks_failed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rungs:
+        value: 33.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      fall_protection_required:
+        value: 1
+        unit: '1'
+        rel_tol: 0
+      rest_platforms:
+        value: 0
+        unit: '1'
+        rel_tol: 0
+- id: G-9205-V3
+  title: Existing 50 m caged ladder
+  kind: hand_calculation
+  source: 'Installed before 2018: cage allowed until 18 Nov 2036; ⌈50/45.72⌉ − 1 = 1 rest platform.'
+  inputs:
+    ladder_height: 50 m
+    rung_spacing: 300 mm
+    clear_width: 450 mm
+    installed: before_2018_11_19
+  expect:
+    warnings:
+    - fall_protection_by_2036
+    results:
+      checks_failed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      fall_protection_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rungs:
+        value: 166.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rest_platforms:
+        value: 1
+        unit: '1'
+        rel_tol: 0
+- id: G-9205-V4
+  title: Ladder breaking three limits
+  kind: hand_calculation
+  source: 380 mm > 14 in; 380 mm < 16 in; 150 mm < 7 in.
+  inputs:
+    ladder_height: 4 m
+    rung_spacing: 380 mm
+    clear_width: 380 mm
+    clearance_behind: 150 mm
+  expect:
+    warnings:
+    - rung_spacing_out_of_range
+    - too_close_behind
+    - too_narrow
+    results:
+      fall_protection_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rest_platforms:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rungs:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      checks_failed:
+        value: 3
+        unit: '1'
+        rel_tol: 0
+- id: G-9205-V5
+  title: Obstruction on the climbing side with deflector plates
+  kind: hand_calculation
+  source: 650 mm ≥ 24 in (609.6 mm).
+  inputs:
+    ladder_height: 4 m
+    rung_spacing: 300 mm
+    clear_width: 450 mm
+    climbing_clearance: 650 mm
+    deflector_plate: 'yes'
+    side_clearance: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      fall_protection_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rest_platforms:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rungs:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      checks_failed:
+        value: 0
+        unit: '1'
+        rel_tol: 0
+- id: G-9205-V6
+  title: Same obstruction without deflector plates
+  kind: hand_calculation
+  source: 650 mm < 30 in; side 350 mm < 15 in.
+  inputs:
+    ladder_height: 4 m
+    rung_spacing: 300 mm
+    clear_width: 450 mm
+    climbing_clearance: 650 mm
+    side_clearance: 350 mm
+    rail_extension: 900 mm
+  expect:
+    warnings:
+    - climbing_clearance_too_small
+    - rails_too_short
+    - side_clearance_too_small
+    results:
+      fall_protection_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rest_platforms:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rungs:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      checks_failed:
+        value: 3
+        unit: '1'
+        rel_tol: 0
+- id: G-9205-B1
+  title: 'Boundary: exactly 24 ft and 10 in rungs'
+  kind: boundary
+  source: H = 24 ft is not more than 24 ft.
+  inputs:
+    ladder_height: 24 ft
+    rung_spacing: 10 in
+    clear_width: 16 in
+  expect:
+    no_warnings: true
+    results:
+      rest_platforms:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      rungs:
+        value: 28.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      fall_protection_required:
+        value: 0
+        unit: '1'
+        rel_tol: 0
+      checks_failed:
+        value: 0
+        unit: '1'
+        rel_tol: 0
+- id: G-9205-R1
+  title: 'Reject: zero rung spacing'
+  kind: reject
+  source: s must be positive.
+  inputs:
+    ladder_height: 4 m
+    rung_spacing: 0 mm
+    clear_width: 450 mm
+  expect_error: out_of_scope
+- id: G-9205-R2
+  title: 'Reject: unknown installation date option'
+  kind: reject
+  source: Only the two date options exist.
+  inputs:
+    ladder_height: 4 m
+    rung_spacing: 300 mm
+    clear_width: 450 mm
+    installed: '2020'
+  expect_error: invalid_value

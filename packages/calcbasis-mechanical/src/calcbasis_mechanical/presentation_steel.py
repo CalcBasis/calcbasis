@@ -97,6 +97,26 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "W_p": r"W_p",
+    "W_r": r"W_r",
+    "M_m": r"M_m",
+    "σ_p": r"\sigma_p",
+    "σ_r": r"\sigma_r",
+    "σ_p/f": r"\sigma_p/f",
+    "σ_r/f": r"\sigma_r/f",
+    "h_m": r"h_m",
+    "P_m": r"P_m",
+    "h_m,mid": r"h_{m,mid}",
+    "d_L": r"d_L",
+    "M/M_c": r"M/M_c",
+    "M_q": r"M_q",
+    "M_P": r"M_P",
+    "n_fail": r"n_{fail}",
+    "c_b": r"c_b",
+    "c_s": r"c_s",
+    "c_c": r"c_c",
+    "PFAS": r"\text{PFAS}",
+    "n_rest": r"n_{rest}",
     "P_max": r"P_{max}",
     "P_min": r"P_{min}",
     "μP_max": r"\mu P_{max}",
@@ -6707,6 +6727,46 @@ STEEL = {
             r"T = \alpha(Q + g)g_n, \quad \alpha = 12/10/8\,\%\ (\text{soft}),\ 20\,\%\ (\text{hard})",
             r"T_w = \dfrac{T}{2n_w}",
             r"F_L = 0.10\,n_bP_{max}",
+        ],
+    },
+    "mechanical/G-9203": {
+        "group": "steel-systems",
+        "slug": "g-9203-osha-guardrail",
+        "featured_case": "G-9203-V1",
+        "guidance": (
+            "Use this to check a platform or mezzanine guardrail against the US OSHA general-industry rule: the top rail height, the midrail or the openings, and whether the posts and top rail carry the 200 lb test load at the stress you allow. Lengths may be entered in inches."
+        ),
+        "formulas_latex": [
+            r"39\ \text{in} \le h \le 45\ \text{in}, \quad \text{openings} \le 19\ \text{in}",
+            r"P = 200\ \text{lb} = 890\ \text{N}, \quad M_p = P h, \quad M_r = \dfrac{P s}{4}",
+            r"\sigma = \dfrac{M}{W}, \quad \delta = \dfrac{P h^3}{3 E I_p}",
+        ],
+    },
+    "mechanical/G-9204": {
+        "group": "steel-systems",
+        "slug": "g-9204-osha-stairs",
+        "featured_case": "G-9204-V1",
+        "guidance": (
+            "Use this to check the geometry of standard, spiral, ship or alternating tread stairs against the US OSHA general-industry rule, and to find the moment a stringer must withstand from five times the live load or the 1,000 lb concentrated load."
+        ),
+        "formulas_latex": [
+            r"\text{standard: } 30^\circ \le \theta \le 50^\circ,\ r \le 9.5\ \text{in},\ g \ge 9.5\ \text{in},\ b \ge 22\ \text{in}",
+            r"\text{ship: } 50^\circ\text{–}70^\circ,\ 6.5 \le r \le 12\ \text{in},\ g \ge 4\ \text{in}; \quad \text{spiral: } b \ge 26\ \text{in},\ g \ge 7.5\ \text{in}",
+            r"\text{headroom} \ge 6\ \text{ft}\ 8\ \text{in}, \quad \text{landing} \ge 30\ \text{in}",
+            r"M = \max\left(\dfrac{5 q b L^2}{8 n},\ \dfrac{1000\ \text{lb} \cdot L}{4}\right)",
+        ],
+    },
+    "mechanical/G-9205": {
+        "group": "steel-systems",
+        "slug": "g-9205-osha-fixed-ladder",
+        "featured_case": "G-9205-V1",
+        "guidance": (
+            "Use this to check a fixed ladder against the US OSHA general-industry rule: rung spacing, clear width, clearances and side rail extension, and whether a climb over 24 ft needs a personal fall arrest or ladder safety system instead of a cage."
+        ),
+        "formulas_latex": [
+            r"10\ \text{in} \le s \le 14\ \text{in}, \quad b \ge 16\ \text{in}, \quad c_b \ge 7\ \text{in}, \quad e \ge 42\ \text{in}",
+            r"c_s \ge 15\ \text{in}, \quad c_c \ge 30\ \text{in}\ (24\ \text{in with deflector})",
+            r"H > 24\ \text{ft}: \text{fall arrest}, \quad n_{rest} = \lceil H/150\ \text{ft} \rceil - 1",
         ],
     },
 }
