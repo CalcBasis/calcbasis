@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 824,
+    "available": 827,
     "hosted": 82,
     "planned": 0
   },
@@ -38494,7 +38494,7 @@
       "group": "steel-beams",
       "slug": "g-3011-aisc-unsymmetric-flexure",
       "guidance": "Use this for the flexural strength of an unsymmetrical shape other than a single angle, such as a Z section or an unequal-flange built-up beam, by AISC 360 section F12, with buckling stresses found by analysis.",
-      "updated": "2026-12-20T02:30:23+00:00",
+      "updated": "2026-12-20T02:42:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -74129,7 +74129,7 @@
       "group": "steel-plates",
       "slug": "g-5404-en-hybrid-girder",
       "guidance": "Use this to check a hybrid plate girder, with flanges of a higher steel grade than the web, against EN 1993-1-5 4.3(6): the limit on f_yf/f_yw, the web stress limit and the effective web found with f_yf.",
-      "updated": "2026-12-20T02:30:23+00:00",
+      "updated": "2026-12-20T02:42:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -77592,7 +77592,7 @@
       "group": "steel-joints",
       "slug": "g-6007-aisc-doubler-plate",
       "guidance": "Use this to size a doubler plate for a column web panel zone that is too weak in shear by AISC 360 J10.6, or to check a chosen doubler, its share of the shear and the shear flow its edge welds carry (J10.9).",
-      "updated": "2026-12-20T02:30:23+00:00",
+      "updated": "2026-12-20T02:42:17+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -77977,6 +77977,654 @@
         }
       ],
       "featured_case": "G-6009-V1"
+    },
+    {
+      "id": "mechanical/G-6107",
+      "name": "GB 50017 dog-bone (reduced beam section) joint geometry (17.3.8)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the cut geometry of a dog-bone (reduced beam section) beam-to-column joint against GB 50017-2017 17.3.8 (a, b, c ranges), gives the arc radius, the narrowest flange width, the plastic hinge position at the middle of the cut, the reduced plastic modulus and moment, the 0.80 factor on the beam end moment for the reduced-section check, and the 0.95, 0.90 and 0.90 factors on drift, deflection limit and beam stiffness.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flange_width",
+          "description": "Beam flange width b_f.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{f}"
+        },
+        {
+          "name": "beam_depth",
+          "description": "Beam depth h_b.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_b"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Beam flange thickness t_f.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "cut_start",
+          "description": "Distance a from the column face to the start of the cut.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "cut_length",
+          "description": "Length b of the cut along the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "cut_depth",
+          "description": "Depth c of the cut at each flange edge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic section modulus W_p of the uncut beam (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_p",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_p"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y of the beam, for the reduced plastic moment (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "end_moment",
+          "description": "Beam end moment at the column face M_end (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_end",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{end}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cut_radius",
+          "description": "r = (4c² + b²)/(8c).",
+          "unit": "mm",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "reduced_flange_width",
+          "description": "b_f − 2c.",
+          "unit": "mm"
+        },
+        {
+          "name": "hinge_distance",
+          "description": "a + b/2 from the column face.",
+          "unit": "mm"
+        },
+        {
+          "name": "reduced_section_moment",
+          "description": "0.80·M_end, the moment for the reduced-section check.",
+          "unit": "kN*m"
+        },
+        {
+          "name": "reduced_plastic_modulus",
+          "description": "W_p − 2c·t_f·(h_b − t_f).",
+          "unit": "mm**3",
+          "symbol": "W_p,r",
+          "symbol_latex": "W_{p,r}"
+        },
+        {
+          "name": "reduced_plastic_moment",
+          "description": "W_p,r·f_y.",
+          "unit": "kN*m",
+          "symbol": "M_p,r",
+          "symbol_latex": "M_{p,r}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "modulus_ratio",
+          "description": "W_p,r/W_p.",
+          "unit": "1"
+        },
+        {
+          "name": "cut_start_ratio",
+          "description": "a/b_f (0.5 to 0.75).",
+          "unit": "1"
+        },
+        {
+          "name": "cut_length_ratio",
+          "description": "b/h_b (0.65 to 0.85).",
+          "unit": "1"
+        },
+        {
+          "name": "cut_depth_ratio",
+          "description": "c/b_f (0.15 to 0.25).",
+          "unit": "1"
+        },
+        {
+          "name": "drift_limit_factor",
+          "description": "0.95 on the drift limit of unbraced frames.",
+          "unit": "1"
+        },
+        {
+          "name": "deflection_limit_factor",
+          "description": "0.90 on the beam deflection limit.",
+          "unit": "1"
+        },
+        {
+          "name": "stiffness_factor",
+          "description": "0.90 on the beam linear stiffness.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "a = (0.5 to 0.75)b_f; b = (0.65 to 0.85)h_b; c = (0.15 to 0.25)b_f",
+          "latex": "a = (0.5 \\sim 0.75)b_f; \\quad b = (0.65 \\sim 0.85)h_b; \\quad c = (0.15 \\sim 0.25)b_f"
+        },
+        {
+          "text": "r = (4c² + b²)/(8c)   (figure 17.3.8)",
+          "latex": "r = \\dfrac{4c^2 + b^2}{8c} \\quad \\text{(figure 17.3.8)}"
+        },
+        {
+          "text": "M_RBS = 0.80·M_end; drift × 0.95; deflection × 0.90; stiffness × 0.90",
+          "latex": "M_{RBS} = 0.80\\,M_{end}; \\text{ drift} \\times 0.95; \\text{ deflection} \\times 0.90; \\text{ stiffness} \\times 0.90"
+        },
+        {
+          "text": "W_p,r = W_p − 2c·t_f·(h_b − t_f); hinge at a + b/2",
+          "latex": "W_{p,r} = W_p - 2c\\,t_f\\,(h_b - t_f); \\quad \\text{hinge at } a + b/2"
+        }
+      ],
+      "assumptions": [
+        "Both flanges are cut by the same circular arcs on both edges."
+      ],
+      "limitations": [
+        "The strong column weak beam checks (17.2.5-3, 17.2.5-4) are separate.",
+        "AISC 358 chapter 5 and JGJ 99 were not read; only GB 50017 17.3.8 is followed."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "17.3.8, expressions (17.3.8-1) to (17.3.8-3) and figure 17.3.8",
+          "note": "Dog-bone joints: when the analysis uses the unreduced section, multiply the drift limit of unbraced frames by 0.95 and the beam deflection limit by 0.90; the moment at the reduced section may be taken as 0.80 times the beam end moment; beam linear stiffness 0.90 times the uniform-section value; strong column weak beam by (17.2.5-3) and (17.2.5-4); cut by machine; a = (0.5 to 0.75)b_f, b = (0.65 to 0.85)h_b, c = (0.15 to 0.25)b_f; arc radius r = (4c² + b²)/(8c) (figure 17.3.8). Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-20."
+        },
+        {
+          "title": "Reduced section properties and hinge position of a circular-cut dog-bone",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "section": "Derivation used here",
+          "note": "r = (4c² + b²)/(8c) is the radius of an arc of chord b and sagitta c, so c is read as the cut depth at each flange edge and the narrowest flange width is b_f − 2c. The plastic modulus of the reduced section is W_p − 2c·t_f·(h_b − t_f) (both flanges cut on both edges, web unchanged), and the plastic hinge is placed at the middle of the cut, a + b/2 from the column face. AISC 358 chapter 5 was not read."
+        }
+      ],
+      "related": [
+        "mechanical/G-6001",
+        "mechanical/G-6007"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-6107.yaml"
+      },
+      "name_zh": "国标骨形节点（梁端削弱 RBS）几何与设计规定（GB 50017 第 17.3.8 条）",
+      "keywords": [
+        "GB 50017 17.3.8",
+        "reduced beam section",
+        "RBS",
+        "dog-bone connection",
+        "dogbone",
+        "plastic hinge location",
+        "seismic moment connection",
+        "国标",
+        "骨形节点",
+        "狗骨式节点",
+        "梁端削弱",
+        "塑性铰外移"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6107-gb-reduced-beam-section",
+      "guidance": "Use this to check the cut geometry of a dog-bone (reduced beam section) beam-to-column joint against GB 50017 17.3.8 and get the arc radius, the plastic hinge position, the reduced plastic modulus and the 0.80 moment factor for the reduced-section check.",
+      "updated": "2026-12-20T03:13:56+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 383,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/383"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6107-V1"
+    },
+    {
+      "id": "mechanical/G-6203",
+      "name": "Gusset plate in compression on the Whitmore section (AISC 360 J4.4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Compressive strength of a gusset or other connecting plate by AISC 360 section J4.4: the area is the Whitmore width (the connection width spread at 30° over the connection length, or entered) times the thickness, r = t/√12 and L_c = K·L. P_n = F_y·A_g when L_c/r ≤ 25, otherwise chapter E (E3). φ = 0.90, Ω = 1.67. K and L come from the user, since the code leaves them to judgement.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress F_y of the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural plate steels lie in this range."
+          },
+          "symbol_latex": "F_{y}"
+        },
+        {
+          "name": "thickness",
+          "description": "Gusset thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "whitmore_width",
+          "description": "Whitmore width l_w, if already known (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_w"
+        },
+        {
+          "name": "group_width",
+          "description": "Width w of the bolt group or weld across the force (gauge between outer bolt lines, or the member width for welds).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "connection_length",
+          "description": "Length L_conn of the connection along the force, first to last bolt row or weld length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_conn",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{conn}"
+        },
+        {
+          "name": "available_width",
+          "description": "Width of the gusset on the Whitmore line, to cap l_w (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_g",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{g}"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Buckling length L of the plate, e.g. from the end of the connection to the nearest weld or bolt line along the force.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "effective_length_factor",
+          "description": "Effective length factor K.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "no end restraint assumed; the J4.4 user note says K need not be unity",
+            "unit": "1"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 200000.0,
+            "reason": "AISC 360 value for steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD: φ·R_n, to compare with factored loads. ASD: R_n/Ω, to compare with service loads. No default: it must match the loads.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "required_strength",
+          "description": "Required compressive strength P_r on the same basis (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_r",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_r"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_strength",
+          "description": "φ·P_n (LRFD) or P_n/Ω (ASD).",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "nominal_strength",
+          "description": "P_n = F_cr·l_w·t.",
+          "unit": "kN",
+          "symbol": "P_n",
+          "symbol_latex": "P_n"
+        },
+        {
+          "name": "utilization",
+          "description": "P_r/P_c, when P_r is given.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "whitmore_width_used",
+          "description": "l_w after the cap by the gusset width.",
+          "unit": "mm",
+          "symbol": "l_w",
+          "symbol_latex": "l_w"
+        },
+        {
+          "name": "area",
+          "description": "A_g = l_w·t.",
+          "unit": "mm**2",
+          "symbol": "A_g",
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "r = t/√12.",
+          "unit": "mm",
+          "symbol": "r",
+          "symbol_latex": "r"
+        },
+        {
+          "name": "slenderness",
+          "description": "L_c/r = K·L/r.",
+          "unit": "1",
+          "symbol": "L_c/r",
+          "symbol_latex": "L_c/r"
+        },
+        {
+          "name": "critical_stress",
+          "description": "F_y (J4-6) or F_cr from E3.",
+          "unit": "MPa",
+          "symbol": "F_cr",
+          "symbol_latex": "F_{cr}"
+        },
+        {
+          "name": "rule",
+          "description": "1 = J4-6 (L_c/r ≤ 25), 2 = chapter E.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "l_w = w + 2·L_conn·tan 30°   (Whitmore width)",
+          "latex": "l_w = w + 2L_{conn}\\tan 30^\\circ \\quad \\text{(Whitmore width)}"
+        },
+        {
+          "text": "A_g = l_w·t; r = t/√12; L_c = K·L",
+          "latex": "A_g = l_w t; \\quad r = t/\\sqrt{12}; \\quad L_c = KL"
+        },
+        {
+          "text": "L_c/r ≤ 25: P_n = F_y·A_g   (J4-6)",
+          "latex": "L_c/r \\le 25: \\ P_n = F_y A_g \\quad (\\mathrm{J4\\text{-}6})"
+        },
+        {
+          "text": "L_c/r > 25: F_e = π²E/(L_c/r)²; F_cr = 0.658^(F_y/F_e)·F_y (F_y/F_e ≤ 2.25) or 0.877F_e",
+          "latex": "L_c/r > 25: \\ F_e = \\dfrac{\\pi^2 E}{(L_c/r)^2}; \\ F_{cr} = 0.658^{F_y/F_e} F_y \\ (F_y/F_e \\le 2.25) \\text{ or } 0.877F_e"
+        },
+        {
+          "text": "P_n = F_cr·A_g; P_c = 0.90·P_n (LRFD) or P_n/1.67 (ASD)",
+          "latex": "P_n = F_{cr} A_g; \\quad P_c = 0.90\\,P_n \\text{ (LRFD) or } P_n/1.67 \\text{ (ASD)}"
+        }
+      ],
+      "assumptions": [
+        "The Whitmore section is taken as a rectangular plate strip of width l_w buckling about its weak axis."
+      ],
+      "limitations": [
+        "K and L for corner gussets (Dowswell 2006, AISC Design Guide 29) are left to the user; neither was read.",
+        "Net-section effects at bolt holes, block shear and the gusset edge buckling are separate checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, section J4.4 and commentary J4.1, J4.4",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "J4.4, equation J4-6; commentary J4.1 and J4.4",
+          "note": "Connecting elements in compression: for L_c/r ≤ 25, P_n = F_y·A_g (J4-6), φ = 0.90, Ω = 1.67; for L_c/r > 25 chapter E applies, with L_c = K·L. The user note says K for connecting elements depends on the end restraint and need not be unity. The commentary names the Whitmore section for the stress spread, says L and K of a corner gusset are hard to establish (Dowswell 2006, not read) and that a compact gusset need not be checked for buckling. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 with commentary (printing of July 7, 2016) on 2026-12-20."
+        },
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E3 (flexural buckling of members without slender elements)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Critical stress F_cr from the elastic buckling stress F_e, with the inelastic branch 0.658^(F_y/F_e) and the elastic branch 0.877·F_e; φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read."
+        },
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准), commentary to 12.2.2",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "Commentary 12.2.2 (stress spread angle of the effective width method)",
+          "note": "The effective width spreads the member force at an angle θ from the connection; θ = 27° fitted tests best and θ = 30° (ratio 106.8 %) is adopted because most other countries use 30°. Used here for the Whitmore width l_w = w + 2·L_conn·tan 30°. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-20."
+        }
+      ],
+      "related": [
+        "mechanical/G-2101",
+        "mechanical/G-6205",
+        "mechanical/G-6206"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-6203.yaml"
+      },
+      "name_zh": "美标节点板抗压承载力：Whitmore 有效截面与屈曲（AISC 360 J4.4 节）",
+      "keywords": [
+        "AISC 360 J4.4",
+        "gusset plate compression",
+        "gusset buckling",
+        "Whitmore section",
+        "Whitmore width",
+        "connecting element compression",
+        "bracing connection",
+        "LRFD",
+        "ASD",
+        "美标",
+        "节点板受压",
+        "节点板稳定",
+        "Whitmore 有效宽度"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6203-aisc-gusset-compression",
+      "guidance": "Use this for the compressive strength of a gusset or other connecting plate by AISC 360 J4.4, on the Whitmore section found with a 30 degree spread, with P_n = F_y A_g for L_c/r up to 25 and chapter E above.",
+      "updated": "2026-12-20T03:13:56+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 383,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/383"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6203-V1"
     },
     {
       "id": "mechanical/G-6204",
@@ -80380,6 +81028,199 @@
         }
       ],
       "featured_case": "G-6311-V1"
+    },
+    {
+      "id": "mechanical/G-6313",
+      "name": "GB 50017 cast steel joint stress check (12.4.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks a point of a cast steel joint by GB 50017-2017 12.4.2: the von Mises equivalent of the three principal stresses from a finite element or hand analysis against β_f·f, with β_f = 1.2 when all are compressive, 1.0 when all are tensile (plus σ1 ≤ 1.1f) and 1.1 otherwise. Flags the 12.4.5 limits on wall thickness and thickness change.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "principal_stress_1",
+          "description": "A principal stress σ (tension positive); order does not matter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_1",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_{1}"
+        },
+        {
+          "name": "principal_stress_2",
+          "description": "Second principal stress (tension positive).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_2",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_{2}"
+        },
+        {
+          "name": "principal_stress_3",
+          "description": "Third principal stress (tension positive).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_3",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_{3}"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f of the cast steel (GB 50017 table 4.4.4 for the grade and thickness).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 150.0,
+            "soft_max": 400.0,
+            "unit": "MPa",
+            "reason": "Cast steels of GB 50017 table 4.4.4 lie in this range."
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "wall_thickness",
+          "description": "Wall thickness of the casting, for the 12.4.5 check (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_{c}"
+        },
+        {
+          "name": "thickness_slope",
+          "description": "Slope of the steepest wall thickness change, e.g. 0.2 for 1/5 (optional).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "i_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "i_{t}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilization",
+          "description": "σ_eq/(β_f·f).",
+          "unit": "1"
+        },
+        {
+          "name": "equivalent_stress",
+          "description": "von Mises equivalent stress σ_eq.",
+          "unit": "MPa",
+          "symbol": "σ_eq",
+          "symbol_latex": "\\sigma_{eq}"
+        },
+        {
+          "name": "allowable_stress",
+          "description": "β_f·f.",
+          "unit": "MPa"
+        },
+        {
+          "name": "tension_utilization",
+          "description": "σ1/(1.1f), when all principal stresses are tensile.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "strength_factor",
+          "description": "β_f.",
+          "unit": "1",
+          "symbol": "β_f",
+          "symbol_latex": "\\beta_f"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "σ_eq = √(½[(σ1 − σ2)² + (σ2 − σ3)² + (σ3 − σ1)²]) ≤ β_f·f   (12.4.2)",
+          "latex": "\\sigma_{eq} = \\sqrt{\\tfrac{1}{2}\\left[(\\sigma_1 - \\sigma_2)^2 + (\\sigma_2 - \\sigma_3)^2 + (\\sigma_3 - \\sigma_1)^2\\right]} \\le \\beta_f f \\quad (12.4.2)"
+        },
+        {
+          "text": "β_f = 1.2 (all compressive), 1.0 (all tensile, σ1 ≤ 1.1f), 1.1 otherwise",
+          "latex": "\\beta_f = 1.2 \\text{ (all compressive)},\\ 1.0 \\text{ (all tensile, } \\sigma_1 \\le 1.1f),\\ 1.1 \\text{ otherwise}"
+        }
+      ],
+      "assumptions": [
+        "A principal stress of exactly zero is neither tensile nor compressive, so β_f = 1.1 then."
+      ],
+      "limitations": [
+        "The principal stresses come from the user's analysis; 12.4.3 allows finite element analysis and tests.",
+        "Welded hollow spheres and bolted spheres (JGJ 7) are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "12.4.2, expression (12.4.2) and its commentary; 12.4.5",
+          "note": "√(½[(σ1 − σ2)² + (σ2 − σ3)² + (σ3 − σ1)²]) ≤ β_f·f with σ1, σ2, σ3 the principal stresses under design loads; β_f = 1.2 when all principal stresses are compressive, 1.0 when all are tensile (and then σ1 ≤ 1.1f), 1.1 otherwise. The commentary bases this on the fourth strength theory. 12.4.5: wall thickness preferably not above 150 mm and wall thickness change slope not above 1/5. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-20."
+        }
+      ],
+      "related": [
+        "mechanical/G-6205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-6313.yaml"
+      },
+      "name_zh": "国标铸钢节点主应力折算应力校核（GB 50017 第 12.4 节）",
+      "keywords": [
+        "GB 50017",
+        "cast steel joint",
+        "cast steel node",
+        "principal stress",
+        "von Mises",
+        "fourth strength theory",
+        "国标",
+        "铸钢节点",
+        "主应力",
+        "折算应力",
+        "强度增大系数",
+        "第四强度理论"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6313-gb-cast-steel-joint",
+      "guidance": "Use this to check a point of a cast steel joint by GB 50017 12.4.2: the von Mises equivalent of the three principal stresses against beta_f times f, with beta_f set by the signs of the stresses.",
+      "updated": "2026-12-20T03:13:56+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 383,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/383"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6313-V1"
     },
     {
       "id": "mechanical/G-6314",
@@ -85160,7 +86001,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7008-en-web-crippling",
       "guidance": "Use this to find the web crippling resistance R_w,Rd of a cold-formed section under a local load or support reaction by EN 1993-1-3 6.1.7: a single web such as a channel or Z purlin (6.1.7.2), each web of sheeting, liner trays and hat sections (6.1.7.3), and webs with folded stiffeners (6.1.7.4).",
-      "updated": "2026-12-20T02:30:23+00:00",
+      "updated": "2026-12-20T02:42:17+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -215446,7 +216287,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "l_{w}"
+          "symbol_latex": "l_w"
         },
         {
           "name": "weld_strength",
@@ -215553,7 +216394,7 @@
           "description": "β_f.",
           "unit": "1",
           "symbol": "β_f",
-          "symbol_latex": "\\beta_{f}"
+          "symbol_latex": "\\beta_f"
         }
       ],
       "formulas": [
@@ -217666,7 +218507,7 @@
           "description": "Effective length of the weld l_w.",
           "unit": "mm",
           "symbol": "l_w",
-          "symbol_latex": "l_{w}"
+          "symbol_latex": "l_w"
         }
       ],
       "formulas": [

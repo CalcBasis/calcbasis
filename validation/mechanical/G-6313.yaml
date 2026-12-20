@@ -1,0 +1,222 @@
+calculation: mechanical/G-6313
+cases:
+- id: G-6313-V1
+  title: Mixed principal stresses, β_f = 1.1
+  kind: hand_calculation
+  source: 'σ = 180, 40, −60: σ_eq = √(½(140² + 100² + 240²)) = 208.8 MPa ≤ 1.1·230 = 253.'
+  inputs:
+    principal_stress_1: 180 MPa
+    principal_stress_2: 40 MPa
+    principal_stress_3: -60 MPa
+    design_strength: 230 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.825321
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_stress:
+        value: 208.806130178211
+        unit: MPa
+        rel_tol: 1.0e-09
+      allowable_stress:
+        value: 253.0
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-6313-V2
+  title: All compressive, β_f = 1.2
+  kind: hand_calculation
+  source: σ = −50, −120, −300.
+  inputs:
+    principal_stress_1: -50 MPa
+    principal_stress_2: -120 MPa
+    principal_stress_3: -300 MPa
+    design_strength: 230 MPa
+  expect:
+    no_warnings: true
+    results:
+      equivalent_stress:
+        value: 223.383
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 276.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.8093589820177056
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6313-V3
+  title: All tensile, β_f = 1.0 and σ1 ≤ 1.1f
+  kind: hand_calculation
+  source: σ = 240, 100, 30; σ1/1.1f = 240/253.
+  inputs:
+    principal_stress_1: 30 MPa
+    principal_stress_2: 240 MPa
+    principal_stress_3: 100 MPa
+    design_strength: 230 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.805229
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_stress:
+        value: 185.203
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 230.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_utilization:
+        value: 0.9486166007905138
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6313-V4
+  title: All tensile with σ1 above 1.1f
+  kind: hand_calculation
+  source: σ1 = 260 > 253 while σ_eq is low.
+  inputs:
+    principal_stress_1: 260 MPa
+    principal_stress_2: 250 MPa
+    principal_stress_3: 240 MPa
+    design_strength: 230 MPa
+  expect:
+    warnings:
+    - tension_exceeded
+    results:
+      utilization:
+        value: 0.0753066
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 230.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      tension_utilization:
+        value: 1.02767
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_stress:
+        value: 17.320508075688775
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-6313-V5
+  title: Equivalent stress exceeded
+  kind: hand_calculation
+  source: 'σ = 250, 0, −150: σ_eq = 350 > 253.'
+  inputs:
+    principal_stress_1: 250 MPa
+    principal_stress_2: 0 MPa
+    principal_stress_3: -150 MPa
+    design_strength: 230 MPa
+  expect:
+    warnings:
+    - stress_exceeded
+    results:
+      utilization:
+        value: 1.3834
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 253.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_stress:
+        value: 350.0
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-6313-V6
+  title: 12.4.5 wall thickness and slope flags
+  kind: hand_calculation
+  source: t = 160 mm, slope 1/4.
+  inputs:
+    principal_stress_1: 100 MPa
+    principal_stress_2: 20 MPa
+    principal_stress_3: -20 MPa
+    design_strength: 200 MPa
+    wall_thickness: 160 mm
+    thickness_slope: 0.25
+  expect:
+    warnings:
+    - thickness_change_steep
+    - wall_too_thick
+    results:
+      utilization:
+        value: 0.481046
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_stress:
+        value: 105.83
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 220.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6313-B1
+  title: 'Boundary: uniaxial tension, σ_eq = σ1'
+  kind: boundary
+  source: σ = 200, 0, 0 gives β_f = 1.1.
+  inputs:
+    principal_stress_1: 200 MPa
+    principal_stress_2: 0 MPa
+    principal_stress_3: 0 MPa
+    design_strength: 230 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.790514
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 253.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-6313-R1
+  title: 'Reject: zero design strength'
+  kind: reject
+  source: f must be positive.
+  inputs:
+    principal_stress_1: 100 MPa
+    principal_stress_2: 0 MPa
+    principal_stress_3: 0 MPa
+    design_strength: 0 MPa
+  expect_error: out_of_scope

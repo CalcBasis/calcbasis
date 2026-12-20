@@ -97,6 +97,13 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "l_w": r"l_w",
+    "L_conn": r"L_{conn}",
+    "σ_eq": r"\sigma_{eq}",
+    "β_f": r"\beta_f",
+    "W_p,r": r"W_{p,r}",
+    "M_p,r": r"M_{p,r}",
+    "M_end": r"M_{end}",
     "S_min": r"S_{min}",
     "F_cr": r"F_{cr}",
     "F_n": r"F_n",
@@ -5520,6 +5527,47 @@ STEEL = {
             r"R_{n,dp} = 0.60\,F_{y,dp}\,d_c\,t_{dp}\,n_p; \quad R_c = \phi(R_{n,col} + R_{n,dp}) \text{ or } (R_{n,col} + R_{n,dp})/\Omega",
             r"q_w = \dfrac{R_r\,R_{n,dp}}{(R_{n,col} + R_{n,dp})\,n_p\,d_c}",
             r"C_{v1} = 1 \text{ when } h_{dp}/t_{dp} \le 1.10\sqrt{5.34E/F_{y,dp}} \quad (\mathrm{G2.1(b)})",
+        ],
+    },
+    "mechanical/G-6107": {
+        "group": "steel-joints",
+        "slug": "g-6107-gb-reduced-beam-section",
+        "featured_case": "G-6107-V1",
+        "guidance": (
+            "Use this to check the cut geometry of a dog-bone (reduced beam section) beam-to-column joint against GB 50017 17.3.8 and get the arc radius, the plastic hinge position, the reduced plastic modulus and the 0.80 moment factor for the reduced-section check."
+        ),
+        "formulas_latex": [
+            r"a = (0.5 \sim 0.75)b_f; \quad b = (0.65 \sim 0.85)h_b; \quad c = (0.15 \sim 0.25)b_f",
+            r"r = \dfrac{4c^2 + b^2}{8c} \quad \text{(figure 17.3.8)}",
+            r"M_{RBS} = 0.80\,M_{end}; \text{ drift} \times 0.95; \text{ deflection} \times 0.90; \text{ stiffness} \times 0.90",
+            r"W_{p,r} = W_p - 2c\,t_f\,(h_b - t_f); \quad \text{hinge at } a + b/2",
+        ],
+    },
+    "mechanical/G-6203": {
+        "group": "steel-joints",
+        "slug": "g-6203-aisc-gusset-compression",
+        "featured_case": "G-6203-V1",
+        "guidance": (
+            "Use this for the compressive strength of a gusset or other connecting plate by AISC 360 J4.4, on the Whitmore section found with a 30 degree spread, with P_n = F_y A_g for L_c/r up to 25 and chapter E above."
+        ),
+        "formulas_latex": [
+            r"l_w = w + 2L_{conn}\tan 30^\circ \quad \text{(Whitmore width)}",
+            r"A_g = l_w t; \quad r = t/\sqrt{12}; \quad L_c = KL",
+            r"L_c/r \le 25: \ P_n = F_y A_g \quad (\mathrm{J4\text{-}6})",
+            r"L_c/r > 25: \ F_e = \dfrac{\pi^2 E}{(L_c/r)^2}; \ F_{cr} = 0.658^{F_y/F_e} F_y \ (F_y/F_e \le 2.25) \text{ or } 0.877F_e",
+            r"P_n = F_{cr} A_g; \quad P_c = 0.90\,P_n \text{ (LRFD) or } P_n/1.67 \text{ (ASD)}",
+        ],
+    },
+    "mechanical/G-6313": {
+        "group": "steel-joints",
+        "slug": "g-6313-gb-cast-steel-joint",
+        "featured_case": "G-6313-V1",
+        "guidance": (
+            "Use this to check a point of a cast steel joint by GB 50017 12.4.2: the von Mises equivalent of the three principal stresses against beta_f times f, with beta_f set by the signs of the stresses."
+        ),
+        "formulas_latex": [
+            r"\sigma_{eq} = \sqrt{\tfrac{1}{2}\left[(\sigma_1 - \sigma_2)^2 + (\sigma_2 - \sigma_3)^2 + (\sigma_3 - \sigma_1)^2\right]} \le \beta_f f \quad (12.4.2)",
+            r"\beta_f = 1.2 \text{ (all compressive)},\ 1.0 \text{ (all tensile, } \sigma_1 \le 1.1f),\ 1.1 \text{ otherwise}",
         ],
     },
 }

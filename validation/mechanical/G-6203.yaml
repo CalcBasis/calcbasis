@@ -1,0 +1,343 @@
+calculation: mechanical/G-6203
+cases:
+- id: G-6203-V1
+  title: Short gusset, L_c/r ≤ 25 (J4-6)
+  kind: hand_calculation
+  source: l_w = 100 + 2·150·tan30° = 273.2 mm; r = 12/√12 = 3.464; K·L = 0.65·120 = 78 → 22.5 ≤ 25; P_n = 345·273.2·12
+    = 1131 kN; φP_n = 1018 kN.
+  inputs:
+    yield_strength: 345 MPa
+    thickness: 12 mm
+    group_width: 100 mm
+    connection_length: 150 mm
+    design_basis: LRFD
+    unbraced_length: 120 mm
+    effective_length_factor: 0.65
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 1131.07
+        unit: kN
+        rel_tol: 1.0e-05
+      whitmore_width_used:
+        value: 273.205
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 3278.46
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 3.4641
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 22.5167
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      rule:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 1017.9621309001635
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6203-V2
+  title: Longer gusset, chapter E
+  kind: hand_calculation
+  source: K·L = 1.0·200 → L_c/r = 57.7; F_cr by E3-2.
+  inputs:
+    yield_strength: 345 MPa
+    thickness: 12 mm
+    group_width: 100 mm
+    connection_length: 150 mm
+    design_basis: LRFD
+    unbraced_length: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 797.683
+        unit: kN
+        rel_tol: 1.0e-05
+      whitmore_width_used:
+        value: 273.205
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 3278.46
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 3.4641
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 57.735
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 270.345
+        unit: MPa
+        rel_tol: 1.0e-05
+      rule:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 886.3149991165002
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6203-V3
+  title: Whitmore width entered, ASD
+  kind: hand_calculation
+  source: l_w = 250 mm, K·L = 1.2·150 → 52.0.
+  inputs:
+    yield_strength: 250 MPa
+    thickness: 10 mm
+    whitmore_width: 250 mm
+    unbraced_length: 150 mm
+    effective_length_factor: 1.2
+    design_basis: ASD
+  expect:
+    no_warnings: true
+    results:
+      nominal_strength:
+        value: 508.593
+        unit: kN
+        rel_tol: 1.0e-05
+      whitmore_width_used:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 2500.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 2.88675
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 62.3538
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 203.437
+        unit: MPa
+        rel_tol: 1.0e-05
+      rule:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      available_strength:
+        value: 304.5468890870153
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6203-V4
+  title: Whitmore width capped by the gusset edge
+  kind: hand_calculation
+  source: '273.2 > 240 mm: 240 mm used.'
+  inputs:
+    yield_strength: 345 MPa
+    thickness: 12 mm
+    group_width: 100 mm
+    connection_length: 150 mm
+    design_basis: LRFD
+    unbraced_length: 80 mm
+    available_width: 240 mm
+  expect:
+    warnings:
+    - whitmore_width_limited
+    results:
+      available_strength:
+        value: 894.24
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 993.6
+        unit: kN
+        rel_tol: 1.0e-05
+      whitmore_width_used:
+        value: 240.0
+        unit: mm
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 3.4641
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 23.094
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      rule:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      area:
+        value: 2880
+        unit: mm**2
+        rel_tol: 1.0e-12
+- id: G-6203-V5
+  title: Utilization with a required force
+  kind: hand_calculation
+  source: P_r = 700 kN on V2.
+  inputs:
+    yield_strength: 345 MPa
+    thickness: 12 mm
+    group_width: 100 mm
+    connection_length: 150 mm
+    design_basis: LRFD
+    unbraced_length: 200 mm
+    required_strength: 700 kN
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 797.683
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 886.315
+        unit: kN
+        rel_tol: 1.0e-05
+      whitmore_width_used:
+        value: 273.205
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 3278.46
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 3.4641
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 57.735
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 270.345
+        unit: MPa
+        rel_tol: 1.0e-05
+      rule:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.8775410306190068
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6203-V6
+  title: Elastic branch for a thin plate
+  kind: hand_calculation
+  source: 't = 6 mm, L = 300: L_c/r = 173, F_y/F_e > 2.25.'
+  inputs:
+    yield_strength: 345 MPa
+    thickness: 6 mm
+    group_width: 100 mm
+    connection_length: 150 mm
+    design_basis: LRFD
+    unbraced_length: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 85.1316
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 94.5906
+        unit: kN
+        rel_tol: 1.0e-05
+      whitmore_width_used:
+        value: 273.205
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 1639.23
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 1.73205
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 173.205
+        unit: '1'
+        rel_tol: 1.0e-05
+      rule:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 57.704287065035786
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-6203-B1
+  title: 'Boundary: L_c/r exactly 25'
+  kind: boundary
+  source: L = 25·r = 86.60 mm keeps J4-6.
+  inputs:
+    yield_strength: 345 MPa
+    thickness: 12 mm
+    group_width: 100 mm
+    connection_length: 150 mm
+    design_basis: LRFD
+    unbraced_length: 86.60254037844388 mm
+  expect:
+    no_warnings: true
+    results:
+      available_strength:
+        value: 1017.96
+        unit: kN
+        rel_tol: 1.0e-05
+      nominal_strength:
+        value: 1131.07
+        unit: kN
+        rel_tol: 1.0e-05
+      whitmore_width_used:
+        value: 273.205
+        unit: mm
+        rel_tol: 1.0e-05
+      area:
+        value: 3278.46
+        unit: mm**2
+        rel_tol: 1.0e-05
+      radius_of_gyration:
+        value: 3.4641
+        unit: mm
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rule:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_stress:
+        value: 345.0
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-6203-R1
+  title: 'Reject: no Whitmore width and no connection size'
+  kind: reject
+  source: l_w cannot be found.
+  inputs:
+    yield_strength: 345 MPa
+    thickness: 12 mm
+    unbraced_length: 100 mm
+    design_basis: LRFD
+  expect_error: missing_input
