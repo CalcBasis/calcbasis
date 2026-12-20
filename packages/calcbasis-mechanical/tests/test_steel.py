@@ -4211,3 +4211,16 @@ def test_batch95_en_cable_resistance_modulus_and_vibration():
     long = _run("G-9505", cable_length="160 m", tension="3000 kN", mass_per_length="60 kg/m")
     assert short["length_class"] == 1 and long["length_class"] == 3
     assert long["cable_frequency"] == pytest.approx((3e6 / 60) ** 0.5 / 320)
+
+
+def test_batch96_en_partial_factors_sheeting_spans_and_deflection_definitions():
+    assert _run("G-1110", resistance="tension_fracture")["partial_factor"] == pytest.approx(1.25)
+    assert _run("G-1110", resistance="stainless_member_buckling")["partial_factor"] == pytest.approx(1.10)
+    two = _run("G-7308", span="1 m", number_of_spans="2", load="1 kN/m**2", second_moment="1e6 mm**4/m")
+    assert two["support_moment"] == pytest.approx(0.125)
+    assert two["internal_reaction"] == pytest.approx(1.25)
+    three = _run("G-7308", span="1 m", number_of_spans="3", load="1 kN/m**2", second_moment="1e6 mm**4/m")
+    assert three["support_moment"] == pytest.approx(0.1)
+    assert three["end_reaction"] == pytest.approx(0.4)
+    d = _run("G-8003", span="8 m", initial_deflection="20 mm", variable_deflection="18 mm", precamber="10 mm")
+    assert d["remaining_deflection"] == pytest.approx(28.0)

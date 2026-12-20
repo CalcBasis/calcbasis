@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 861,
+    "available": 864,
     "hosted": 82,
     "planned": 0
   },
@@ -16444,6 +16444,163 @@
         }
       ],
       "featured_case": "G-1109-V1"
+    },
+    {
+      "id": "mechanical/G-1110",
+      "name": "Eurocode partial factors γM (EN 1993, EN 1994)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Looks up the partial factor the steel Eurocodes recommend for a resistance: γM0, γM1 and γM2 of EN 1993-1-1; the joint factors γM2 to γM7 of EN 1993-1-8; the cold-formed, stainless, fatigue and fire factors of EN 1993-1-3, -1-4, -1-9 and -1-2; γR of EN 1993-1-11; and γV, γVs and γMf,s of EN 1994-1-1. Divides a characteristic resistance by it when one is given.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "resistance",
+          "description": "Resistance, with its symbol and clause: cross_section (γM0, EN 1993-1-1 6.1(1) Note 2B); member_buckling (γM1, EN 1993-1-1 6.1(1) Note 2B); tension_fracture (γM2, EN 1993-1-1 6.1(1) Note 2B); bolts_welds_pins_bearing (γM2, EN 1993-1-8 2.2, Table 2.1); slip_ultimate (γM3, EN 1993-1-8 2.2, Table 2.1); slip_serviceability (γM3,ser, EN 1993-1-8 2.2, Table 2.1); injection_bolt_bearing (γM4, EN 1993-1-8 2.2, Table 2.1); hollow_section_joint (γM5, EN 1993-1-8 2.2, Table 2.1); pin_serviceability (γM6,ser, EN 1993-1-8 2.2, Table 2.1); bolt_preload (γM7, EN 1993-1-8 2.2, Table 2.1); cold_formed_cross_section (γM0, EN 1993-1-3 2(3)); cold_formed_member_buckling (γM1, EN 1993-1-3 2(3)); cold_formed_net_section (γM2, EN 1993-1-3 2(3)); cold_formed_fasteners_welds (γM2, EN 1993-1-3 8.3(5), 8.4(5), 8.5.1(4)); cold_formed_serviceability (γM,ser, EN 1993-1-3 2(5)); stainless_cross_section (γM0, EN 1993-1-4 5.1(2), Table 5.1); stainless_member_buckling (γM1, EN 1993-1-4 5.1(2), Table 5.1); stainless_fracture_and_connections (γM2, EN 1993-1-4 5.1(2), Table 5.1); fatigue_damage_tolerant_low_consequence (γMf, EN 1993-1-9 3(7), Table 3.1); fatigue_damage_tolerant_high_consequence (γMf, EN 1993-1-9 3(7), Table 3.1); fatigue_safe_life_low_consequence (γMf, EN 1993-1-9 3(7), Table 3.1); fatigue_safe_life_high_consequence (γMf, EN 1993-1-9 3(7), Table 3.1); fire (γM,fi, EN 1993-1-2 2.3(1)); tension_component (γR, EN 1993-1-11 6.2(2), Table 6.2); tension_component_bending_reduced (γR, EN 1993-1-11 6.2(2), Table 6.2); shear_connection (γV, EN 1994-1-1 2.4.1.2(5)P); composite_slab_longitudinal_shear (γVs, EN 1994-1-1 2.4.1.2(6)P); stud_fatigue (γMf,s, EN 1994-1-1 2.4.1.2(7)P).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cross_section",
+            "member_buckling",
+            "tension_fracture",
+            "bolts_welds_pins_bearing",
+            "slip_ultimate",
+            "slip_serviceability",
+            "injection_bolt_bearing",
+            "hollow_section_joint",
+            "pin_serviceability",
+            "bolt_preload",
+            "cold_formed_cross_section",
+            "cold_formed_member_buckling",
+            "cold_formed_net_section",
+            "cold_formed_fasteners_welds",
+            "cold_formed_serviceability",
+            "stainless_cross_section",
+            "stainless_member_buckling",
+            "stainless_fracture_and_connections",
+            "fatigue_damage_tolerant_low_consequence",
+            "fatigue_damage_tolerant_high_consequence",
+            "fatigue_safe_life_low_consequence",
+            "fatigue_safe_life_high_consequence",
+            "fire",
+            "tension_component",
+            "tension_component_bending_reduced",
+            "shear_connection",
+            "composite_slab_longitudinal_shear",
+            "stud_fatigue"
+          ]
+        },
+        {
+          "name": "characteristic_resistance",
+          "description": "Characteristic resistance R_k, in kN (or a moment entered as the same number). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "R_k"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "partial_factor",
+          "description": "Recommended partial factor.",
+          "unit": "1",
+          "symbol": "γM",
+          "symbol_latex": "\\gamma_M"
+        },
+        {
+          "name": "design_resistance",
+          "description": "R_k/γM (when R_k is given).",
+          "unit": "kN",
+          "symbol": "R_d",
+          "symbol_latex": "R_d"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "reciprocal",
+          "description": "1/γM.",
+          "unit": "1",
+          "symbol": "1/γM",
+          "symbol_latex": "1/\\gamma_M"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "R_d = R_k/γM",
+          "latex": "R_d = \\dfrac{R_k}{\\gamma_M}"
+        }
+      ],
+      "assumptions": [
+        "The values are the recommended ones for buildings; the resistance is chosen by the user."
+      ],
+      "limitations": [
+        "National Annex values are not included. Bridges (EN 1993-2), towers, silos and other application parts, and the concrete and reinforcement factors γc and γs, are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1, -1-2, -1-3, -1-4, -1-8, -1-9, -1-11 and EN 1994-1-1: recommended partial factors",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Clauses named beside each resistance",
+          "note": "The recommended values in the Notes of each part, for buildings. γR of EN 1993-1-11 is 0.90 where the anchorage has measures that reduce bending stresses and 1.00 otherwise; it is applied as 1.5·γR to the breaking strength and as γR to the proof strength. National Annexes may set other values."
+        }
+      ],
+      "related": [
+        "mechanical/G-1111",
+        "mechanical/G-1006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "published": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-1110.yaml"
+      },
+      "name_zh": "欧标分项系数 γM 推荐值（EN 1993 各部分与 EN 1994-1-1）",
+      "keywords": [
+        "partial factor",
+        "gamma M0",
+        "gamma M1",
+        "gamma M2",
+        "Eurocode 3",
+        "recommended value",
+        "National Annex",
+        "分项系数",
+        "抗力分项系数",
+        "欧标 γM0 γM1 γM2"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1110-en-partial-factors",
+      "guidance": "Use this to look up the partial factor the steel Eurocodes recommend for a resistance, and to divide a characteristic resistance by it. Check the National Annex of the country where the structure is built: it may set other values.",
+      "updated": "2026-12-20T08:24:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 396,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/396"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-1110-V2"
     },
     {
       "id": "mechanical/G-1111",
@@ -63684,7 +63841,7 @@
           "description": "Uniform load that causes collapse.",
           "unit": "kN/m",
           "symbol": "w_c",
-          "symbol_latex": "w_{c}"
+          "symbol_latex": "w_c"
         },
         {
           "name": "collapse_point_load",
@@ -91608,6 +91765,360 @@
       "featured_case": "G-7306-V1"
     },
     {
+      "id": "mechanical/G-7308",
+      "name": "Profiled sheeting on equal spans (EN 1993-1-3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Bending moments, support reactions and deflection of profiled steel sheeting or a deck over one to eight equal spans under a uniform load, by elastic continuous-beam analysis, with the checks of EN 1993-1-3: span and support moments against M_c,Rd, reactions against the web crippling resistance R_w,Rd, and the moment-reaction interaction (6.28c) at internal supports.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span between support centres, equal for all spans.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "number_of_spans",
+          "description": "Number of equal spans.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 8,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "load",
+          "description": "Design (ULS) uniform load per unit area, giving load per metre width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_Ed",
+          "unit": "kN/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m**2"
+          },
+          "symbol_latex": "q_{Ed}"
+        },
+        {
+          "name": "service_load",
+          "description": "Serviceability load for the deflection; the design load if not given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_ser",
+          "unit": "kN/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m**2"
+          },
+          "symbol_latex": "q_{ser}"
+        },
+        {
+          "name": "second_moment",
+          "description": "Effective second moment of area per metre width at serviceability.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_eff",
+          "unit": "mm**4/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4/m"
+          },
+          "symbol_latex": "I_{\\mathrm{eff}}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "E = 210 000 N/mm² for steel (EN 1993-1-1 3.2.6).",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "span_moment_resistance",
+          "description": "Design moment resistance in sagging, per metre width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_c,Rd,span",
+          "unit": "kN*m/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m/m"
+          },
+          "symbol_latex": "M_{c,Rd,span}"
+        },
+        {
+          "name": "support_moment_resistance",
+          "description": "Design moment resistance in hogging at internal supports.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_c,Rd,sup",
+          "unit": "kN*m/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m/m"
+          },
+          "symbol_latex": "M_{c,Rd,sup}"
+        },
+        {
+          "name": "end_bearing_resistance",
+          "description": "Web crippling resistance at an end support, per metre width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_w,Rd,end",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "R_{w,Rd,end}"
+        },
+        {
+          "name": "internal_bearing_resistance",
+          "description": "Web crippling resistance at an internal support, per metre width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_w,Rd,int",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m"
+          },
+          "symbol_latex": "R_{w,Rd,int}"
+        },
+        {
+          "name": "deflection_limit",
+          "description": "Deflection limit as a span ratio (200 means L/200).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L/δ_lim",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "L/\\delta_{lim}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "span_moment",
+          "description": "Largest sagging moment per metre width.",
+          "unit": "kN*m/m",
+          "symbol": "M_span",
+          "symbol_latex": "M_{span}"
+        },
+        {
+          "name": "support_moment",
+          "description": "Largest hogging moment, at an internal support.",
+          "unit": "kN*m/m",
+          "symbol": "M_sup",
+          "symbol_latex": "M_{sup}"
+        },
+        {
+          "name": "end_reaction",
+          "description": "Reaction at an end support per metre width.",
+          "unit": "kN/m",
+          "symbol": "R_end",
+          "symbol_latex": "R_{end}"
+        },
+        {
+          "name": "internal_reaction",
+          "description": "Largest reaction at an internal support per metre width.",
+          "unit": "kN/m",
+          "symbol": "R_int",
+          "symbol_latex": "R_{int}"
+        },
+        {
+          "name": "deflection",
+          "description": "Largest deflection under the serviceability load.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "span_over_deflection",
+          "description": "L/δ.",
+          "unit": "1",
+          "symbol": "L/δ",
+          "symbol_latex": "L/\\delta"
+        },
+        {
+          "name": "deflection_utilisation",
+          "description": "Deflection over its limit.",
+          "unit": "1",
+          "symbol": "δ/δ_lim",
+          "symbol_latex": "\\delta/\\delta_{lim}"
+        },
+        {
+          "name": "span_moment_ratio",
+          "description": "M_span/M_c,Rd,span.",
+          "unit": "1",
+          "symbol": "η_span",
+          "symbol_latex": "\\eta_{span}"
+        },
+        {
+          "name": "support_moment_ratio",
+          "description": "M_sup/M_c,Rd,sup (6.28a).",
+          "unit": "1",
+          "symbol": "η_sup",
+          "symbol_latex": "\\eta_{sup}"
+        },
+        {
+          "name": "end_bearing_ratio",
+          "description": "R_end/R_w,Rd,end.",
+          "unit": "1",
+          "symbol": "η_end",
+          "symbol_latex": "\\eta_{end}"
+        },
+        {
+          "name": "internal_bearing_ratio",
+          "description": "R_int/R_w,Rd,int (6.28b).",
+          "unit": "1",
+          "symbol": "η_int",
+          "symbol_latex": "\\eta_{int}"
+        },
+        {
+          "name": "interaction",
+          "description": "M_sup/M_c,Rd + R_int/R_w,Rd (6.28c), limit 1.25.",
+          "unit": "1",
+          "symbol": "η_MF",
+          "symbol_latex": "\\eta_{MF}"
+        },
+        {
+          "name": "utilisation",
+          "description": "Largest strength ratio, with (6.28c) divided by 1.25.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "M_(i−1) + 4·M_i + M_(i+1) = −q·L²/2",
+          "latex": "M_{i-1} + 4M_i + M_{i+1} = -\\dfrac{qL^2}{2}"
+        },
+        {
+          "text": "R_i = Σ (q·L/2 ± ΔM/L)",
+          "latex": "R_i = \\sum\\left(\\dfrac{qL}{2} \\pm \\dfrac{\\Delta M}{L}\\right)"
+        },
+        {
+          "text": "δ = δ(q_ser, E·I_eff) from the elastic curve of each span",
+          "latex": "\\delta = \\delta(q_{ser}, EI_{eff})"
+        },
+        {
+          "text": "M_sup/M_c,Rd + R_int/R_w,Rd ≤ 1.25",
+          "latex": "\\dfrac{M_{sup}}{M_{c,Rd}} + \\dfrac{R_{int}}{R_{w,Rd}} \\le 1.25"
+        }
+      ],
+      "assumptions": [
+        "All spans are equal and fully loaded; elastic analysis with constant stiffness, no moment redistribution.",
+        "The support moment is taken at the support centre line, which is conservative for (6.28c)."
+      ],
+      "limitations": [
+        "Pattern loading, unequal spans, point loads and the plastic redistribution allowed by testing (EN 1993-1-3 Annex A) are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Continuous beam on equal spans under uniform load: three-moment equation (Clapeyron)",
+          "license_status": "public_domain",
+          "note": "M_(i−1) + 4·M_i + M_(i+1) = −w·L²/2 with zero moment at the end supports; span moments, reactions and deflections follow from statics and the elastic curve of each span under its end moments."
+        },
+        {
+          "title": "EN 1993-1-3:2006 Eurocode 3 — Cold-formed members and sheeting",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.1.11 (6.28a) to (6.28c); 7.3",
+          "note": "At an internal support M_Ed/M_c,Rd ≤ 1, F_Ed/R_w,Rd ≤ 1 and M_Ed/M_c,Rd + F_Ed/R_w,Rd ≤ 1.25. Deflections by elastic analysis with the effective section at serviceability (7.3). The resistances per metre width come from calculation (G-7007, G-7008) or from tests."
+        }
+      ],
+      "related": [
+        "mechanical/G-7007",
+        "mechanical/G-7008",
+        "mechanical/G-7009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7308.yaml"
+      },
+      "name_zh": "压型钢板等跨连续板的弯矩、支座反力与挠度（EN 1993-1-3）",
+      "keywords": [
+        "profiled sheeting",
+        "trapezoidal sheeting",
+        "metal deck span",
+        "continuous sheeting",
+        "EN 1993-1-3",
+        "压型钢板",
+        "压型钢板 多跨 挠度",
+        "屋面板 支座反力"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7308-profiled-sheeting-spans",
+      "guidance": "Use this for roof or floor sheeting over one or more equal spans under a uniform load. Enter the design load, the serviceability load and the effective second moment per metre width, and the resistances from the manufacturer or from G-7007 and G-7008; the checks follow EN 1993-1-3 6.1.11.",
+      "updated": "2026-12-20T08:24:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 396,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/396"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7308-V2"
+    },
+    {
       "id": "mechanical/G-7310",
       "name": "Blind rivets, self-tapping screws and fired pins in shear: bearing and net section (EN 1993-1-3 8.3)",
       "version": "1.0.0",
@@ -94656,7 +95167,7 @@
             "reason": "about 145 lb/ft³, a common normal weight concrete; give the actual value if known",
             "unit": "kg/m**3"
           },
-          "symbol_latex": "w_{c}"
+          "symbol_latex": "w_c"
         },
         {
           "name": "deck",
@@ -98889,7 +99400,7 @@
             "reason": "about 145 lb/ft³, a common normal weight concrete; give the actual value if known",
             "unit": "kg/m**3"
           },
-          "symbol_latex": "w_{c}"
+          "symbol_latex": "w_c"
         },
         {
           "name": "design_basis",
@@ -99466,7 +99977,7 @@
             "reason": "about 145 lb/ft³, a common normal weight concrete; give the actual value if known",
             "unit": "kg/m**3"
           },
-          "symbol_latex": "w_{c}"
+          "symbol_latex": "w_c"
         },
         {
           "name": "design_basis",
@@ -100610,6 +101121,398 @@
         }
       ],
       "featured_case": "G-8002-V1"
+    },
+    {
+      "id": "mechanical/G-8003",
+      "name": "Eurocode deflection and sway definitions (EN 1990 A1.4.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Combines the parts of a beam deflection as defined in EN 1990 Annex A1.4.3 (precamber w_c, permanent w_1 and w_2, variable w_3) into w_tot and w_max, and the horizontal displacements u and u_i into drift ratios, then checks them against the span or height ratios agreed for the project or set by the National Annex. The Eurocodes themselves give no limit values.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "span",
+          "description": "Span (or twice the cantilever length if limits are set that way).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "initial_deflection",
+          "description": "Initial deflection under the permanent loads.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_1"
+        },
+        {
+          "name": "long_term_deflection",
+          "description": "Long-term part of the deflection under permanent loads (creep).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Zero for a bare steel member; give it for composite or creeping members.",
+            "unit": "mm"
+          },
+          "symbol_latex": "w_2"
+        },
+        {
+          "name": "variable_deflection",
+          "description": "Additional deflection from the variable actions.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w_3",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "w_3"
+        },
+        {
+          "name": "precamber",
+          "description": "Precamber of the unloaded member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No precamber.",
+            "unit": "mm"
+          },
+          "symbol_latex": "w_c"
+        },
+        {
+          "name": "limit_wmax",
+          "description": "Agreed limit for w_max as a span ratio (250 means L/250).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L/w_max,lim",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "L/w_{max,lim}"
+        },
+        {
+          "name": "limit_w3",
+          "description": "Agreed limit for w_3 as a span ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L/w_3,lim",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "L/w_{3,lim}"
+        },
+        {
+          "name": "limit_finishes",
+          "description": "Agreed limit for w_2 + w_3 as a span ratio, for brittle finishes.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L/w_fin,lim",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "L/w_{fin,lim}"
+        },
+        {
+          "name": "overall_displacement",
+          "description": "Overall horizontal displacement at the top.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "u"
+        },
+        {
+          "name": "building_height",
+          "description": "Building height H.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "limit_overall",
+          "description": "Agreed limit for u as a height ratio (500 means H/500).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H/u_lim",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "H/u_{lim}"
+        },
+        {
+          "name": "storey_displacement",
+          "description": "Horizontal displacement over one storey.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "u_i"
+        },
+        {
+          "name": "storey_height",
+          "description": "Storey height H_i.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_i",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H_i"
+        },
+        {
+          "name": "limit_storey",
+          "description": "Agreed limit for u_i as a height ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_i/u_i,lim",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "H_i/u_{i,lim}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "total_deflection",
+          "description": "w_1 + w_2 + w_3.",
+          "unit": "mm",
+          "symbol": "w_tot",
+          "symbol_latex": "w_{tot}"
+        },
+        {
+          "name": "remaining_deflection",
+          "description": "w_tot − w_c.",
+          "unit": "mm",
+          "symbol": "w_max",
+          "symbol_latex": "w_{max}"
+        },
+        {
+          "name": "deflection_after_finishes",
+          "description": "w_2 + w_3.",
+          "unit": "mm",
+          "symbol": "w_fin",
+          "symbol_latex": "w_{fin}"
+        },
+        {
+          "name": "span_over_wmax",
+          "description": "L/w_max.",
+          "unit": "1",
+          "symbol": "L/w_max",
+          "symbol_latex": "L/w_{max}"
+        },
+        {
+          "name": "span_over_w3",
+          "description": "L/w_3.",
+          "unit": "1",
+          "symbol": "L/w_3",
+          "symbol_latex": "L/w_3"
+        },
+        {
+          "name": "wmax_utilisation",
+          "description": "w_max over its limit.",
+          "unit": "1",
+          "symbol": "η_max",
+          "symbol_latex": "\\eta_{max}"
+        },
+        {
+          "name": "w3_utilisation",
+          "description": "w_3 over its limit.",
+          "unit": "1",
+          "symbol": "η_3",
+          "symbol_latex": "\\eta_3"
+        },
+        {
+          "name": "finishes_utilisation",
+          "description": "w_2 + w_3 over its limit.",
+          "unit": "1",
+          "symbol": "η_fin",
+          "symbol_latex": "\\eta_{fin}"
+        },
+        {
+          "name": "overall_drift_ratio",
+          "description": "u/H.",
+          "unit": "1",
+          "symbol": "u/H",
+          "symbol_latex": "u/H"
+        },
+        {
+          "name": "overall_utilisation",
+          "description": "u over its limit.",
+          "unit": "1",
+          "symbol": "η_u",
+          "symbol_latex": "\\eta_u"
+        },
+        {
+          "name": "storey_drift_ratio",
+          "description": "u_i/H_i.",
+          "unit": "1",
+          "symbol": "u_i/H_i",
+          "symbol_latex": "u_i/H_i"
+        },
+        {
+          "name": "storey_utilisation",
+          "description": "u_i over its limit.",
+          "unit": "1",
+          "symbol": "η_ui",
+          "symbol_latex": "\\eta_{ui}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "w_tot = w_1 + w_2 + w_3",
+          "latex": "w_{tot} = w_1 + w_2 + w_3"
+        },
+        {
+          "text": "w_max = w_tot − w_c",
+          "latex": "w_{max} = w_{tot} - w_c"
+        },
+        {
+          "text": "w_fin = w_2 + w_3",
+          "latex": "w_{fin} = w_2 + w_3"
+        },
+        {
+          "text": "w ≤ L/n,   u ≤ H/n,   u_i ≤ H_i/n",
+          "latex": "w \\le \\dfrac{L}{n}, \\quad u \\le \\dfrac{H}{n}, \\quad u_i \\le \\dfrac{H_i}{n}"
+        }
+      ],
+      "assumptions": [
+        "The deflections come from the combinations the project chooses: characteristic for irreversible effects, frequent for reversible ones, quasi-permanent for appearance (A1.4.3(3) to (6))."
+      ],
+      "limitations": [
+        "Does not compute deflections; use G-8006 or an analysis. No limit values are built in."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1990:2002+A1:2005 Eurocode — Basis of structural design, Annex A1.4.3",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "A1.4.2, A1.4.3, Figures A1.1 and A1.2",
+          "note": "w_c precamber; w_1 initial and w_2 long-term part of the deflection under permanent loads; w_3 additional deflection from the variable actions; w_tot = w_1 + w_2 + w_3; w_max = w_tot − w_c. u is the overall horizontal displacement over the building height H, u_i that over a storey height H_i. The limits are to be agreed with the client or set by the National Annex (A1.4.2(2), EN 1993-1-1 7.2.1 and 7.2.2); EN 1990 and EN 1993-1-1 give no values."
+        },
+        {
+          "title": "Deflection after the finishes are fixed",
+          "license_status": "own_derivation",
+          "note": "A1.4.3(3) asks for the part of the deflection that occurs after the finish or partition is in place. Taken here as w_2 + w_3, which assumes the finish is fixed once the initial deflection w_1 has occurred."
+        }
+      ],
+      "related": [
+        "mechanical/G-8001",
+        "mechanical/G-8002",
+        "mechanical/G-8006"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-8003.yaml"
+      },
+      "name_zh": "欧标挠度与侧移定义 wc、w1、w2、w3 及限值校核（EN 1990 附录 A1.4）",
+      "keywords": [
+        "EN 1990 deflection",
+        "w_max w_3",
+        "precamber",
+        "deflection limit Eurocode",
+        "horizontal displacement",
+        "storey drift",
+        "欧标挠度",
+        "预起拱",
+        "w_max"
+      ],
+      "group": "steel-systems",
+      "slug": "g-8003-en-deflection-definitions",
+      "guidance": "Use this to combine the parts of a deflection as EN 1990 defines them and to check them, and the sway, against the limits agreed for the project or set by the National Annex. The Eurocodes give no limit values, so enter the ratios you have agreed.",
+      "updated": "2026-12-20T08:24:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 396,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/396"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8003-V1"
     },
     {
       "id": "mechanical/G-8006",
@@ -112894,7 +113797,7 @@
       "group": "steel-columns",
       "slug": "g-9501-en-cable-resistance",
       "guidance": "Use this for the design tension resistance of a wire rope, strand bundle or prestressing bar by EN 1993-1-11. For a rope, enter K, d and the rope grade from EN 12385-2 or the maker, and the end termination; for a bar or parallel strands, the metallic area and tensile strength. Give the proof strength unless the rope is one where it never governs.",
-      "updated": "2026-12-20T07:58:51+00:00",
+      "updated": "2026-12-20T08:12:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -113329,7 +114232,7 @@
       "group": "steel-columns",
       "slug": "g-9503-en-cable-effective-modulus",
       "guidance": "Use this to model a sagging stay cable as a straight bar in a linear analysis: it reduces the modulus for the sag under self weight. Enter the cable stress under permanent load; give a second stress to get the secant modulus between two load levels.",
-      "updated": "2026-12-20T07:58:51+00:00",
+      "updated": "2026-12-20T08:12:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -113424,7 +114327,7 @@
             "hard_min_exclusive": true,
             "unit": "kN/m"
           },
-          "symbol_latex": "w_{1}"
+          "symbol_latex": "w_1"
         },
         {
           "name": "final_load",
@@ -113438,7 +114341,7 @@
             "hard_min_exclusive": true,
             "unit": "kN/m"
           },
-          "symbol_latex": "w_{2}"
+          "symbol_latex": "w_2"
         },
         {
           "name": "temperature_change",
@@ -113876,7 +114779,7 @@
       "group": "steel-columns",
       "slug": "g-9505-en-cable-vibration",
       "guidance": "Use this early in the design of a cable-stayed structure to see which stays need provision for dampers and whether a cable frequency sits too close to a deck or pylon frequency. It applies the screening rules of EN 1993-1-11 8.3; it does not predict amplitudes.",
-      "updated": "2026-12-20T07:58:51+00:00",
+      "updated": "2026-12-20T08:12:19+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -158327,7 +159230,7 @@
             "reason": "an empty pipe is the governing case: lines are empty during construction, maintenance and gas service",
             "unit": "N/m"
           },
-          "symbol_latex": "w_{c}"
+          "symbol_latex": "w_c"
         },
         {
           "name": "cover_depth",

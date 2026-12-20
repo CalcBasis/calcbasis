@@ -1,0 +1,248 @@
+calculation: mechanical/G-8003
+cases:
+- id: G-8003-V1
+  title: Beam with precamber checked against L/250 and L/300
+  kind: hand_calculation
+  source: w_tot = 20 + 0 + 18 = 38; w_max = 38 − 10 = 28; L/250 = 32 mm; L/300 = 26.7 mm.
+  inputs:
+    span: 8 m
+    initial_deflection: 20 mm
+    variable_deflection: 18 mm
+    precamber: 10 mm
+    limit_wmax: '250'
+    limit_w3: '300'
+  expect:
+    no_warnings: true
+    results:
+      deflection_after_finishes:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_wmax:
+        value: 285.714
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_over_w3:
+        value: 444.444
+        unit: '1'
+        rel_tol: 1.0e-05
+      total_deflection:
+        value: 38.0
+        unit: mm
+        rel_tol: 1.0e-12
+      remaining_deflection:
+        value: 28.0
+        unit: mm
+        rel_tol: 1.0e-12
+      wmax_utilisation:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-09
+      w3_utilisation:
+        value: 0.6749999999999999
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8003-V2
+  title: 'Composite beam: creep and brittle finishes'
+  kind: hand_calculation
+  source: w_2 + w_3 = 6 + 14 = 20 > L/500 = 18 mm.
+  inputs:
+    span: 9 m
+    initial_deflection: 25 mm
+    long_term_deflection: 6 mm
+    variable_deflection: 14 mm
+    limit_finishes: '500'
+  expect:
+    warnings:
+    - finishes_exceeded
+    results:
+      remaining_deflection:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_wmax:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_over_w3:
+        value: 642.857
+        unit: '1'
+        rel_tol: 1.0e-05
+      deflection_after_finishes:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-12
+      finishes_utilisation:
+        value: 1.1111111111111112
+        unit: '1'
+        rel_tol: 1.0e-09
+      total_deflection:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8003-V3
+  title: Overall and storey sway
+  kind: hand_calculation
+  source: u/H = 40/24000; u_i/H_i = 15/4000 > 1/300.
+  inputs:
+    span: 8 m
+    initial_deflection: 20 mm
+    variable_deflection: 18 mm
+    overall_displacement: 40 mm
+    building_height: 24 m
+    limit_overall: '500'
+    storey_displacement: 15 mm
+    storey_height: 4 m
+    limit_storey: '300'
+  expect:
+    warnings:
+    - storey_exceeded
+    results:
+      total_deflection:
+        value: 38.0
+        unit: mm
+        rel_tol: 1.0e-05
+      remaining_deflection:
+        value: 38.0
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_after_finishes:
+        value: 18.0
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_wmax:
+        value: 210.526
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_over_w3:
+        value: 444.444
+        unit: '1'
+        rel_tol: 1.0e-05
+      storey_drift_ratio:
+        value: 0.00375
+        unit: '1'
+        rel_tol: 1.0e-05
+      overall_drift_ratio:
+        value: 0.0016666666666666668
+        unit: '1'
+        rel_tol: 1.0e-09
+      overall_utilisation:
+        value: 0.8333333333333334
+        unit: '1'
+        rel_tol: 1.0e-09
+      storey_utilisation:
+        value: 1.125
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8003-V4
+  title: No limits given
+  kind: hand_calculation
+  source: Only the definitions are evaluated.
+  inputs:
+    span: 6 m
+    initial_deflection: 10 mm
+    variable_deflection: 12 mm
+  expect:
+    warnings:
+    - no_limits
+    results:
+      total_deflection:
+        value: 22.0
+        unit: mm
+        rel_tol: 1.0e-05
+      remaining_deflection:
+        value: 22.0
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_after_finishes:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_wmax:
+        value: 272.72727272727275
+        unit: '1'
+        rel_tol: 1.0e-09
+      span_over_w3:
+        value: 500.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8003-V5
+  title: Precamber larger than the total deflection
+  kind: hand_calculation
+  source: w_max = 15 − 20 = −5 mm.
+  inputs:
+    span: 10 m
+    initial_deflection: 10 mm
+    variable_deflection: 5 mm
+    precamber: 20 mm
+    limit_w3: '350'
+  expect:
+    warnings:
+    - net_upward
+    results:
+      total_deflection:
+        value: 15.0
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_after_finishes:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_w3:
+        value: 2000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      w3_utilisation:
+        value: 0.175
+        unit: '1'
+        rel_tol: 1.0e-05
+      remaining_deflection:
+        value: -5.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-8003-B1
+  title: 'Boundary: w_max exactly L/250'
+  kind: boundary
+  source: w_max = 24 mm = 6000/250.
+  inputs:
+    span: 6 m
+    initial_deflection: 12 mm
+    variable_deflection: 12 mm
+    limit_wmax: '250'
+  expect:
+    no_warnings: true
+    results:
+      total_deflection:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-05
+      remaining_deflection:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_after_finishes:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-05
+      span_over_wmax:
+        value: 250.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      span_over_w3:
+        value: 500.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      wmax_utilisation:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8003-R1
+  title: 'Reject: storey displacement without storey height'
+  kind: reject
+  source: Both needed.
+  inputs:
+    span: 6 m
+    initial_deflection: 12 mm
+    variable_deflection: 12 mm
+    storey_displacement: 10 mm
+  expect_error: missing_input
