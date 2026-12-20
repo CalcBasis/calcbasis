@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 844,
+    "available": 847,
     "hosted": 82,
     "planned": 0
   },
@@ -35171,7 +35171,7 @@
           "description": "Limiting unbraced length for yielding.",
           "unit": "mm",
           "symbol": "L_p",
-          "symbol_latex": "L_{p}"
+          "symbol_latex": "L_p"
         },
         {
           "name": "limiting_length_lr",
@@ -36008,7 +36008,7 @@
           "description": "L_p.",
           "unit": "mm",
           "symbol": "L_p",
-          "symbol_latex": "L_{p}"
+          "symbol_latex": "L_p"
         },
         {
           "name": "lr",
@@ -36518,7 +36518,7 @@
           "description": "L_p.",
           "unit": "mm",
           "symbol": "L_p",
-          "symbol_latex": "L_{p}"
+          "symbol_latex": "L_p"
         },
         {
           "name": "lr",
@@ -37777,7 +37777,7 @@
           "description": "Limiting length L_p (stem in tension).",
           "unit": "mm",
           "symbol": "L_p",
-          "symbol_latex": "L_{p}"
+          "symbol_latex": "L_p"
         },
         {
           "name": "lr",
@@ -45125,7 +45125,7 @@
           "description": "Limiting unbraced length for yielding.",
           "unit": "mm",
           "symbol": "L_p",
-          "symbol_latex": "L_{p}"
+          "symbol_latex": "L_p"
         },
         {
           "name": "limiting_length_lr",
@@ -74477,7 +74477,7 @@
           "description": "Length of the outer plate, centred on the span.",
           "unit": "mm",
           "symbol": "L_p",
-          "symbol_latex": "L_{p}"
+          "symbol_latex": "L_p"
         },
         {
           "name": "thickness_ratio",
@@ -81484,7 +81484,7 @@
       "group": "steel-joints",
       "slug": "g-6308-en-column-base-stiffness",
       "guidance": "Use this for the rotational stiffness of an exposed steel column base plate under axial force and bending by the component method of EN 1993-1-8 6.3.4, for frame analysis or for the stiffness classification of the base.",
-      "updated": "2026-12-20T05:28:36+00:00",
+      "updated": "2026-12-20T05:40:49+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -84362,7 +84362,7 @@
       "group": "steel-joints",
       "slug": "g-6501-en-joint-stiffness-class",
       "guidance": "Use this to classify a beam-to-column joint or a column base as rigid, semi-rigid or nominally pinned from its initial rotational stiffness, by EN 1993-1-8 5.2.2.",
-      "updated": "2026-12-20T05:28:36+00:00",
+      "updated": "2026-12-20T05:40:49+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -91244,7 +91244,7 @@
           "description": "b_e·h_c1·f_c.",
           "unit": "kN",
           "symbol": "N_cf",
-          "symbol_latex": "N_{\\mathrm{cf}}"
+          "symbol_latex": "N_{cf}"
         },
         {
           "name": "exact_number",
@@ -91528,7 +91528,7 @@
             "reason": "One stud per rib is the usual arrangement.",
             "unit": "1"
           },
-          "symbol_latex": "n_{0}"
+          "symbol_latex": "n_0"
         },
         {
           "name": "region",
@@ -92002,6 +92002,451 @@
         }
       ],
       "featured_case": "G-7508-V2"
+    },
+    {
+      "id": "mechanical/G-7509",
+      "name": "Creep and shrinkage of composite beams: long-term modular ratios, section stiffness and deflection (EN 1994-1-1 5.4.2.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Long-term modular ratios n_L = n_0(1 + ψ_L·φ_t) of EN 1994-1-1 5.4.2.2 for permanent loads (ψ_L = 1.1), shrinkage (0.55) and imposed deformations (1.5), or the simplified ratio 2E_a/E_cm for buildings. Gives the uncracked transformed second moment of area for each, the primary shrinkage force and moment, and simply supported deflections under permanent and variable loads.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "general: n_L by (5.6) with φ_t. simplified_buildings: n = 2E_a/E_cm for short- and long-term loading (5.4.2.2(11), buildings meeting (5.1) or 5.2.2(1), not mainly for storage, not pre-stressed).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "general",
+            "simplified_buildings"
+          ]
+        },
+        {
+          "name": "steel_modulus",
+          "description": "Modulus of elasticity E_a of structural steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E_a",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1), referred to by EN 1994-1-1 3.3(1).",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{a}"
+        },
+        {
+          "name": "concrete_modulus",
+          "description": "Secant modulus E_cm of the concrete (EN 1992-1-1 table 3.1).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "E_cm",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "E_{cm}"
+        },
+        {
+          "name": "creep_coefficient",
+          "description": "Creep coefficient φ(t, t0) from EN 1992-1-1 3.1.4 (general method).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi_t"
+        },
+        {
+          "name": "steel_area",
+          "description": "Area A_a of the steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_a",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{a}"
+        },
+        {
+          "name": "steel_inertia",
+          "description": "Second moment of area I_a of the steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_a",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{a}"
+        },
+        {
+          "name": "steel_depth",
+          "description": "Depth h_a of the steel section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_a"
+        },
+        {
+          "name": "steel_centroid",
+          "description": "Height z_a of the steel centroid above its bottom.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "z_{a}"
+        },
+        {
+          "name": "effective_width",
+          "description": "Effective width b_eff of the concrete flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_eff",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{\\mathrm{eff}}"
+        },
+        {
+          "name": "slab_thickness",
+          "description": "Thickness h_c of the concrete counted in the section (above the ribs for a deck slab).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "rib_height",
+          "description": "Height h_p of the deck ribs between steel and slab (concrete in the ribs neglected).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Solid slab bearing directly on the steel.",
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{p}"
+        },
+        {
+          "name": "shrinkage_strain",
+          "description": "Free shrinkage strain ε_cs of the concrete, as a positive number. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_cs",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.002,
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_{cs}"
+        },
+        {
+          "name": "span",
+          "description": "Simple span L, for deflections. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "permanent_load",
+          "description": "Permanent load on the composite section after the shear connection acts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "g",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No permanent load on the composite section.",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "g"
+        },
+        {
+          "name": "variable_load",
+          "description": "Variable (short-term) load on the composite section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "kN/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No variable load.",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "q"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "short_term_ratio",
+          "description": "n_0 = E_a/E_cm.",
+          "unit": "1",
+          "symbol": "n_0",
+          "symbol_latex": "n_0"
+        },
+        {
+          "name": "permanent_ratio",
+          "description": "n_L for permanent loads (ψ_L = 1.1), or 2n_0.",
+          "unit": "1",
+          "symbol": "n_L,P",
+          "symbol_latex": "n_{L,P}"
+        },
+        {
+          "name": "shrinkage_ratio",
+          "description": "n_L for shrinkage (ψ_L = 0.55), or 2n_0.",
+          "unit": "1",
+          "symbol": "n_L,S",
+          "symbol_latex": "n_{L,S}"
+        },
+        {
+          "name": "imposed_deformation_ratio",
+          "description": "n_L for pre-stressing by imposed deformations (ψ_L = 1.5).",
+          "unit": "1",
+          "symbol": "n_L,I",
+          "symbol_latex": "n_{L,I}"
+        },
+        {
+          "name": "short_term_inertia",
+          "description": "Transformed second moment of area with n_0.",
+          "unit": "mm**4",
+          "symbol": "I_0",
+          "symbol_latex": "I_0"
+        },
+        {
+          "name": "permanent_inertia",
+          "description": "Transformed second moment of area with n_L,P.",
+          "unit": "mm**4",
+          "symbol": "I_L,P",
+          "symbol_latex": "I_{L,P}"
+        },
+        {
+          "name": "shrinkage_inertia",
+          "description": "Transformed second moment of area with n_L,S.",
+          "unit": "mm**4",
+          "symbol": "I_L,S",
+          "symbol_latex": "I_{L,S}"
+        },
+        {
+          "name": "short_term_neutral_axis",
+          "description": "Height of the elastic neutral axis with n_0 above the steel bottom.",
+          "unit": "mm",
+          "symbol": "z̄_0",
+          "symbol_latex": "\\bar{z}_0"
+        },
+        {
+          "name": "permanent_neutral_axis",
+          "description": "Height of the elastic neutral axis with n_L,P.",
+          "unit": "mm",
+          "symbol": "z̄_P",
+          "symbol_latex": "\\bar{z}_P"
+        },
+        {
+          "name": "shrinkage_force",
+          "description": "Primary shrinkage force N_cs = ε_cs·(E_a/n_L,S)·A_c.",
+          "unit": "kN",
+          "symbol": "N_cs",
+          "symbol_latex": "N_{cs}"
+        },
+        {
+          "name": "shrinkage_moment",
+          "description": "Primary shrinkage moment N_cs·(z_c − z̄_S).",
+          "unit": "kN*m",
+          "symbol": "M_cs",
+          "symbol_latex": "M_{cs}"
+        },
+        {
+          "name": "shrinkage_deflection",
+          "description": "Midspan deflection from M_cs on a simple span.",
+          "unit": "mm",
+          "symbol": "δ_cs",
+          "symbol_latex": "\\delta_{cs}"
+        },
+        {
+          "name": "permanent_deflection",
+          "description": "Long-term midspan deflection under g with I_L,P.",
+          "unit": "mm",
+          "symbol": "δ_P",
+          "symbol_latex": "\\delta_P"
+        },
+        {
+          "name": "variable_deflection",
+          "description": "Short-term midspan deflection under q with I_0.",
+          "unit": "mm",
+          "symbol": "δ_Q",
+          "symbol_latex": "\\delta_Q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "n_0 = E_a/E_cm; n_L = n_0(1 + ψ_L·φ_t) (5.6)",
+          "latex": "n_0 = E_a/E_{cm}; \\quad n_L = n_0(1 + \\psi_L\\varphi_t) \\quad (5.6)"
+        },
+        {
+          "text": "ψ_L = 1.1 permanent, 0.55 shrinkage, 1.5 imposed deformation",
+          "latex": "\\psi_L = 1.1 \\ \\text{permanent}, \\ 0.55 \\ \\text{shrinkage}, \\ 1.5 \\ \\text{imposed deformation}"
+        },
+        {
+          "text": "simplified (buildings): n = 2E_a/E_cm",
+          "latex": "\\text{simplified (buildings): } n = 2E_a/E_{cm}"
+        },
+        {
+          "text": "A = A_a + A_c/n; z̄ = (A_a·z_a + A_c·z_c/n)/A",
+          "latex": "A = A_a + A_c/n; \\quad \\bar{z} = (A_a z_a + A_c z_c/n)/A"
+        },
+        {
+          "text": "I = I_a + A_a(z̄ − z_a)² + (I_c + A_c(z_c − z̄)²)/n",
+          "latex": "I = I_a + A_a(\\bar{z} - z_a)^2 + \\left(I_c + A_c(z_c - \\bar{z})^2\\right)/n"
+        },
+        {
+          "text": "N_cs = ε_cs·(E_a/n_L,S)·A_c; M_cs = N_cs·(z_c − z̄_S)",
+          "latex": "N_{cs} = \\varepsilon_{cs}(E_a/n_{L,S})A_c; \\quad M_{cs} = N_{cs}(z_c - \\bar{z}_S)"
+        },
+        {
+          "text": "δ = 5wL⁴/(384E_aI); δ_cs = M_cs·L²/(8E_aI_S)",
+          "latex": "\\delta = \\dfrac{5wL^4}{384E_aI}; \\quad \\delta_{cs} = \\dfrac{M_{cs}L^2}{8E_aI_S}"
+        }
+      ],
+      "assumptions": [
+        "The slab is uncracked over its full counted depth h_c; concrete in deck ribs is neglected.",
+        "For shrinkage the age at loading is generally one day (5.4.2.2(4)); choose φ_t accordingly.",
+        "Deflections are for a simply supported beam with uniform loads and full shear connection."
+      ],
+      "limitations": [
+        "Not for members with both flanges composite (5.4.2.2(2), (10)).",
+        "Cracking (5.4.2.3), partial shear connection and secondary shrinkage effects in continuous beams are not covered.",
+        "Composite columns use 6.7.3.4(2) instead."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1994-1-1:2004, Eurocode 4: Design of composite steel and concrete structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.4.2.2(2), (4), (6), (11)",
+          "note": "n_L = n_0(1 + ψ_L·φ_t) (5.6), n_0 = E_a/E_cm, ψ_L = 1.1 for permanent loads, 0.55 for primary and secondary effects of shrinkage, 1.5 for pre-stressing by imposed deformations; for shrinkage the age at loading is generally one day. Simplification for buildings (11): concrete areas A_c replaced by A_c/n with n for E_c,eff = E_cm/2, for short- and long-term loading. φ_t comes from EN 1992-1-1 and is an input. Method cited; text not reproduced. Checked against the text of EN 1994-1-1:2004 (BS EN copy with corrigendum) on 2026-12-20."
+        },
+        {
+          "title": "CalcBasis note: transformed section, primary shrinkage moment and deflections",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Elastic transformed section with the whole slab depth h_c uncracked and concrete in the ribs neglected: A = A_a + A_c/n, I = I_a + A_a(z̄ − z_a)² + (I_c + A_c(z_c − z̄)²)/n. Primary shrinkage: N_cs = ε_cs·(E_a/n_L,S)·A_c acting at the slab centroid, M_cs = N_cs·(z_c − z̄_S), curvature M_cs/(E_a·I_S). Simply supported deflections 5wL⁴/(384E_aI) and M_cs·L²/(8E_aI_S) are elementary beam theory."
+        }
+      ],
+      "related": [
+        "mechanical/G-7508",
+        "mechanical/G-7502"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7509.yaml"
+      },
+      "name_zh": "欧标组合梁徐变与收缩：长期模量比、换算截面刚度与挠度（EN 1994-1-1 第 5.4.2.2 条）",
+      "keywords": [
+        "EN 1994-1-1 5.4.2.2",
+        "creep modular ratio",
+        "long-term modular ratio",
+        "shrinkage composite beam",
+        "composite beam deflection",
+        "creep multiplier psi L",
+        "欧标",
+        "组合梁徐变",
+        "组合梁收缩",
+        "长期模量比",
+        "组合梁长期挠度"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7509-en-composite-creep-shrinkage",
+      "guidance": "Use this for the long-term modular ratios of a composite beam by EN 1994-1-1 5.4.2.2, with the resulting section stiffness, primary shrinkage moment and simply supported deflections.",
+      "updated": "2026-12-20T05:41:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 390,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/390"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7509-V1"
     },
     {
       "id": "mechanical/G-7511",
@@ -92814,6 +93259,839 @@
       "featured_case": "G-7513-V1"
     },
     {
+      "id": "mechanical/G-7515",
+      "name": "Longitudinal shear of composite slabs: m-k method and partial connection method (EN 1994-1-1 9.7.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Longitudinal shear resistance of a composite slab with profiled steel sheeting by EN 1994-1-1 9.7.3. The m-k method gives the design shear resistance V_l,Rd from the test factors m and k and the shear span. The partial connection method gives the compressive force N_c = τ_u,Rd·b·L_x + μR_Ed and the moment resistance at a section a distance L_x from the support, with the stress blocks of 9.7.2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "m_k: m-k method (9.7.3(4), (5)). partial_connection: partial connection method (9.7.3(7) to (9)), only for slabs with ductile longitudinal shear behaviour.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "m_k",
+            "partial_connection"
+          ]
+        },
+        {
+          "name": "width",
+          "description": "Slab width b considered.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "effective_depth",
+          "description": "Depth d_p from the slab top to the sheet centroid (m-k).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_p"
+        },
+        {
+          "name": "sheet_area",
+          "description": "Nominal cross-section A_p of the sheeting in the width b (m-k).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_p",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_p"
+        },
+        {
+          "name": "m_factor",
+          "description": "Design value of the test factor m (m-k).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "k_factor",
+          "description": "Design value of the test factor k (m-k).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "load_case",
+          "description": "uniform: L_s = L/4. other: enter the shear span L_s (distance to the support for two symmetric point loads, or maximum moment over the larger support shear) (m-k).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "uniform",
+            "other"
+          ],
+          "default": {
+            "value": "uniform",
+            "reason": "A uniform load over the span is the usual floor case."
+          }
+        },
+        {
+          "name": "span_type",
+          "description": "simple span L, or continuous slab designed on the equivalent isostatic span 0.8L (internal) or 0.9L (external) (m-k, uniform load).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "simple",
+            "continuous_internal",
+            "continuous_external"
+          ],
+          "default": {
+            "value": "simple",
+            "reason": "Simply supported span."
+          }
+        },
+        {
+          "name": "span",
+          "description": "Span L (m-k, uniform load).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "shear_span",
+          "description": "Shear span L_s (m-k, other loading).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "gamma_vs",
+          "description": "Partial factor γ_Vs.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_Vs",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value in 9.7.3(4) Note 1 and 9.7.3(8) Note 1.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{Vs}"
+        },
+        {
+          "name": "design_shear",
+          "description": "Design vertical shear V_Ed in the width b (m-k). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{\\mathrm{Ed}}"
+        },
+        {
+          "name": "overall_depth",
+          "description": "Overall slab depth h (partial connection).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "concrete_depth",
+          "description": "Concrete depth h_c above the ribs (partial connection).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "effective_area",
+          "description": "Effective area A_pe of the sheeting in the width b (partial connection).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_pe",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{pe}"
+        },
+        {
+          "name": "sheet_yield",
+          "description": "Design yield strength f_yp,d of the sheeting (partial connection).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_yp,d",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{yp,d}"
+        },
+        {
+          "name": "concrete_strength",
+          "description": "Design compressive strength f_cd of the concrete (partial connection).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_cd",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{cd}}"
+        },
+        {
+          "name": "sheet_centroid",
+          "description": "Height e of the sheet centroid above the slab bottom (partial connection).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "sheet_neutral_axis",
+          "description": "Height e_p of the plastic neutral axis of the sheet above the slab bottom (partial connection).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_p"
+        },
+        {
+          "name": "sheet_moment",
+          "description": "Design plastic moment M_pa of the effective sheeting in the width b (partial connection).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_pa",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{pa}"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design shear strength τ_u,Rd from tests (partial connection).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "τ_u,Rd",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\tau_{u,Rd}"
+        },
+        {
+          "name": "distance_to_support",
+          "description": "Distance L_x of the section from the nearest support (partial connection).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_x"
+        },
+        {
+          "name": "support_reaction",
+          "description": "Support reaction R_Ed that may add μ·R_Ed to N_c, if τ_u,Rd was found allowing for it (partial connection).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No allowance for the support reaction.",
+            "unit": "kN"
+          },
+          "symbol_latex": "R_{Ed}"
+        },
+        {
+          "name": "friction_factor",
+          "description": "Nominal factor μ for the support reaction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "Recommended value in 9.7.3(9) Note.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "design_moment",
+          "description": "Design moment M_Ed at the section (partial connection). Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{Ed}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_span",
+          "description": "Shear span L_s used in (9.7).",
+          "unit": "mm",
+          "symbol": "L_s",
+          "symbol_latex": "L_s"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Design longitudinal shear resistance V_l,Rd (9.7).",
+          "unit": "kN",
+          "symbol": "V_l,Rd",
+          "symbol_latex": "V_{l,Rd}"
+        },
+        {
+          "name": "full_compression",
+          "description": "N_cf for full shear connection.",
+          "unit": "kN",
+          "symbol": "N_cf",
+          "symbol_latex": "N_{cf}"
+        },
+        {
+          "name": "compression_force",
+          "description": "N_c = τ_u,Rd·b·L_x + μR_Ed ≤ N_cf (9.8).",
+          "unit": "kN",
+          "symbol": "N_c",
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "connection_degree",
+          "description": "N_c/N_cf.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "η"
+        },
+        {
+          "name": "compression_depth",
+          "description": "Depth x_pl of the concrete stress block.",
+          "unit": "mm",
+          "symbol": "x_pl",
+          "symbol_latex": "x_{pl}"
+        },
+        {
+          "name": "lever_arm",
+          "description": "Lever arm z.",
+          "unit": "mm",
+          "symbol": "z",
+          "symbol_latex": "z"
+        },
+        {
+          "name": "reduced_sheet_moment",
+          "description": "Reduced plastic moment M_pr of the sheeting (9.6).",
+          "unit": "kN*m",
+          "symbol": "M_pr",
+          "symbol_latex": "M_{pr}"
+        },
+        {
+          "name": "moment_resistance",
+          "description": "Design moment resistance M_Rd at the section.",
+          "unit": "kN*m",
+          "symbol": "M_Rd",
+          "symbol_latex": "M_{Rd}"
+        },
+        {
+          "name": "utilization",
+          "description": "V_Ed/V_l,Rd or M_Ed/M_Rd.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "V_l,Rd = b·d_p/γ_Vs·(m·A_p/(b·L_s) + k) (9.7)",
+          "latex": "V_{l,Rd} = \\dfrac{b d_p}{\\gamma_{Vs}}\\left(\\dfrac{m A_p}{b L_s} + k\\right) \\quad (9.7)"
+        },
+        {
+          "text": "L_s = L/4 (uniform; L → 0.8L or 0.9L if continuous)",
+          "latex": "L_s = L/4 \\ \\text{(uniform; } L \\to 0.8L, 0.9L \\text{ if continuous)}"
+        },
+        {
+          "text": "N_cf = min(A_pe·f_yp,d, 0.85f_cd·b·h_c)",
+          "latex": "N_{cf} = \\min(A_{pe} f_{yp,d},\\ 0.85 f_{cd} b h_c)"
+        },
+        {
+          "text": "N_c = τ_u,Rd·b·L_x + μ·R_Ed ≤ N_cf (9.8)",
+          "latex": "N_c = \\tau_{u,Rd} b L_x + \\mu R_{Ed} \\le N_{cf} \\quad (9.8)"
+        },
+        {
+          "text": "x_pl = N_c/(0.85f_cd·b); z = h − 0.5x_pl − e_p + (e_p − e)·N_c/(A_pe·f_yp,d) (9.9)",
+          "latex": "x_{pl} = \\dfrac{N_c}{0.85 f_{cd} b}; \\ z = h - 0.5x_{pl} - e_p + (e_p - e)\\dfrac{N_c}{A_{pe} f_{yp,d}} \\ (9.9)"
+        },
+        {
+          "text": "M_pr = 1.25M_pa(1 − N_c/(A_pe·f_yp,d)) ≤ M_pa; M_Rd = N_c·z + M_pr",
+          "latex": "M_{pr} = 1.25M_{pa}\\left(1 - \\dfrac{N_c}{A_{pe} f_{yp,d}}\\right) \\le M_{pa}; \\ M_{Rd} = N_c z + M_{pr}"
+        },
+        {
+          "text": "N_c = A_pe·f_yp,d: M_Rd = A_pe·f_yp,d·(h − e − x/2)",
+          "latex": "N_c = A_{pe} f_{yp,d}: \\ M_{Rd} = A_{pe} f_{yp,d}(h - e - x/2)"
+        }
+      ],
+      "assumptions": [
+        "m, k and τ_u,Rd are design values from tests to annex B; this calculation does not derive them.",
+        "Only slabs with mechanical or frictional interlock (types (a) and (b) of 9.1.2.1) without end anchorage."
+      ],
+      "limitations": [
+        "End anchorage (9.7.4), vertical shear (9.7.5) and punching (9.7.6) are separate checks.",
+        "Additional bottom reinforcement (9.7.3(10)) is not included.",
+        "Hogging bending (figure 9.7) is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1994-1-1:2004, Eurocode 4: Design of composite steel and concrete structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "9.7.2(5), (6), figures 9.5 and 9.6, expressions (9.5), (9.6); 9.7.3(1) to (9), expressions (9.7) to (9.9)",
+          "note": "m-k method: V_l,Rd = b·d_p/γ_Vs·(m·A_p/(b·L_s) + k) (9.7), γ_Vs = 1.25 recommended; L_s = L/4 for a uniform load over the span, the distance to the nearest support for two equal symmetric point loads; an equivalent isostatic span 0.8L (internal) or 0.9L (external) may be used for continuous slabs. Partial connection method: N_c = τ_u,Rd·b·L_x ≤ N_cf (9.8), increased by μ·R_Ed with μ = 0.5 recommended; z = h − 0.5x_pl − e_p + (e_p − e)·N_c/(A_pe·f_yp,d) (9.9); M_pr = 1.25M_pa(1 − N_c/(A_pe·f_yp,d)) ≤ M_pa (9.6). m, k and τ_u,Rd come from slab tests (annex B). Method cited; text not reproduced. Checked against the text of EN 1994-1-1:2004 (BS EN copy with corrigendum) on 2026-12-20."
+        },
+        {
+          "title": "CalcBasis note: plastic stress blocks of figures 9.5 and 9.6",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "N_cf = min(A_pe·f_yp,d, 0.85f_cd·b·h_c). When N_c reaches A_pe·f_yp,d the neutral axis is above the sheeting (figure 9.5): x = A_pe·f_yp,d/(0.85f_cd·b), M_Rd = A_pe·f_yp,d·(d_p − x/2), d_p = h − e. Otherwise (figure 9.6) x_pl = N_c/(0.85f_cd·b) and M_Rd = N_c·z + M_pr with (9.9) and (9.6) using N_c."
+        }
+      ],
+      "related": [
+        "mechanical/G-7516",
+        "mechanical/G-7509"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7515.yaml"
+      },
+      "name_zh": "欧标组合楼板纵向剪切：m-k 法与部分连接法（EN 1994-1-1 第 9.7.3 条）",
+      "keywords": [
+        "EN 1994-1-1 9.7.3",
+        "composite slab longitudinal shear",
+        "m-k method",
+        "partial connection method",
+        "shear bond",
+        "profiled steel sheeting",
+        "欧标",
+        "组合楼板",
+        "纵向剪切",
+        "m-k 法",
+        "部分连接法",
+        "压型钢板"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7515-en-composite-slab-shear",
+      "guidance": "Use this for the longitudinal shear resistance of a composite slab with profiled steel sheeting by EN 1994-1-1 9.7.3, by the m-k method or the partial connection method, from test values of m, k or tau_u,Rd.",
+      "updated": "2026-12-20T05:41:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 390,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/390"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7515-V1"
+    },
+    {
+      "id": "mechanical/G-7516",
+      "name": "Effective width of composite slabs under concentrated point and line loads (EN 1994-1-1 9.4.3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Width over which a concentrated point or line load on a composite slab with profiled steel sheeting is distributed, by EN 1994-1-1 9.4.3: b_m just above the ribs (9.1), and, for ribs no deeper than 0.6h, the effective widths for bending and longitudinal shear (9.2, 9.3) and for vertical shear (9.4). Also checks whether nominal transverse reinforcement of 0.2 % is enough without calculation.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load_width",
+          "description": "Width b_p of the loaded area across the span, or the length of a line load perpendicular to the span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_p"
+        },
+        {
+          "name": "concrete_depth",
+          "description": "Concrete thickness h_c above the ribs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_c"
+        },
+        {
+          "name": "finish_thickness",
+          "description": "Thickness h_f of finishes over the slab.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No finishes.",
+            "unit": "mm"
+          },
+          "symbol_latex": "h_f"
+        },
+        {
+          "name": "rib_height",
+          "description": "Height h_p of the sheeting ribs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{p}"
+        },
+        {
+          "name": "span",
+          "description": "Span L of the slab.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "load_distance",
+          "description": "Distance L_p from the centre of the load to the nearest support.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_p"
+        },
+        {
+          "name": "span_type",
+          "description": "simple_or_exterior: simple span or exterior span of a continuous slab (9.2). interior: interior span (9.3).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "simple_or_exterior",
+            "interior"
+          ]
+        },
+        {
+          "name": "slab_width",
+          "description": "Slab width, the upper limit of the widths. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          }
+        },
+        {
+          "name": "point_load",
+          "description": "Characteristic imposed concentrated load, for the nominal reinforcement check. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_k",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "Q_k"
+        },
+        {
+          "name": "distributed_load",
+          "description": "Characteristic imposed distributed load, for the nominal reinforcement check. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_k",
+          "unit": "kN/m**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m**2"
+          },
+          "symbol_latex": "q_k"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "distributed_width",
+          "description": "b_m = b_p + 2(h_c + h_f) just above the ribs (9.1).",
+          "unit": "mm",
+          "symbol": "b_m",
+          "symbol_latex": "b_m"
+        },
+        {
+          "name": "rib_ratio",
+          "description": "h_p/h with h = h_p + h_c.",
+          "unit": "1",
+          "symbol": "h_p/h",
+          "symbol_latex": "h_p/h"
+        },
+        {
+          "name": "bending_width",
+          "description": "Effective width b_em for bending and longitudinal shear (9.2 or 9.3).",
+          "unit": "mm",
+          "symbol": "b_em",
+          "symbol_latex": "b_{em}"
+        },
+        {
+          "name": "shear_width",
+          "description": "Effective width b_ev for vertical shear (9.4).",
+          "unit": "mm",
+          "symbol": "b_ev",
+          "symbol_latex": "b_{ev}"
+        },
+        {
+          "name": "minimum_transverse_area",
+          "description": "Nominal transverse reinforcement, 0.2 % of the concrete above the ribs, per metre.",
+          "unit": "mm**2/m",
+          "symbol": "A_s,min",
+          "symbol_latex": "A_{s,min}"
+        },
+        {
+          "name": "nominal_reinforcement_sufficient",
+          "description": "1 if the imposed loads allow nominal reinforcement without calculation, 0 if not.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "b_m = b_p + 2(h_c + h_f) (9.1)",
+          "latex": "b_m = b_p + 2(h_c + h_f) \\quad (9.1)"
+        },
+        {
+          "text": "b_em = b_m + 2L_p(1 − L_p/L) (9.2, simple or exterior span)",
+          "latex": "b_{em} = b_m + 2L_p(1 - L_p/L) \\quad (9.2)"
+        },
+        {
+          "text": "b_em = b_m + 1.33L_p(1 − L_p/L) (9.3, interior span)",
+          "latex": "b_{em} = b_m + 1.33L_p(1 - L_p/L) \\quad (9.3)"
+        },
+        {
+          "text": "b_ev = b_m + L_p(1 − L_p/L) (9.4); widths ≤ slab width; only if h_p/h ≤ 0.6",
+          "latex": "b_{ev} = b_m + L_p(1 - L_p/L) \\ (9.4); \\ \\le \\text{slab width}; \\ h_p/h \\le 0.6"
+        },
+        {
+          "text": "A_s,min = 0.2 % of h_c; nominal if Q_k ≤ 7.5 kN and q_k ≤ 5.0 kN/m²",
+          "latex": "A_{s,min} = 0.2\\%\\, h_c; \\ \\text{nominal if } Q_k \\le 7.5\\,\\text{kN}, \\ q_k \\le 5.0\\,\\text{kN/m}^2"
+        }
+      ],
+      "assumptions": [
+        "h is taken as h_p + h_c, the overall depth of the slab.",
+        "The minimum transverse area is per metre width, extending over at least b_em with anchorage beyond."
+      ],
+      "limitations": [
+        "Punching shear (9.7.6) and the transverse moments for loads above the nominal limits are not covered.",
+        "A more exact analysis may replace these widths (9.4.3(1))."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1994-1-1:2004, Eurocode 4: Design of composite steel and concrete structures, part 1-1",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "9.4.3(2) to (5), figure 9.4, expressions (9.1) to (9.4)",
+          "note": "b_m = b_p + 2(h_c + h_f) (9.1), measured just above the ribs; for a line load perpendicular to the span b_p is the length of the load. If h_p/h ≤ 0.6: for bending and longitudinal shear b_em = b_m + 2L_p(1 − L_p/L) (simple and exterior spans, 9.2) or b_m + 1.33L_p(1 − L_p/L) (interior spans, 9.3); for vertical shear b_ev = b_m + L_p(1 − L_p/L) (9.4); each ≤ the slab width. Nominal transverse reinforcement of at least 0.2 % of the concrete above the ribs, over at least b_em, may be used without calculation if the characteristic imposed loads do not exceed 7.5 kN (concentrated) and 5.0 kN/m² (distributed). Method cited; text not reproduced. Checked against the text of EN 1994-1-1:2004 (BS EN copy with corrigendum) on 2026-12-20."
+        }
+      ],
+      "related": [
+        "mechanical/G-7515",
+        "mechanical/G-7509"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-7516.yaml"
+      },
+      "name_zh": "欧标组合楼板集中荷载与线荷载的有效分布宽度（EN 1994-1-1 第 9.4.3 条）",
+      "keywords": [
+        "EN 1994-1-1 9.4.3",
+        "composite slab concentrated load",
+        "effective width bem",
+        "load distribution width",
+        "point load on composite slab",
+        "line load",
+        "欧标",
+        "组合楼板",
+        "集中荷载",
+        "有效宽度",
+        "荷载分布宽度"
+      ],
+      "group": "steel-composite",
+      "slug": "g-7516-en-slab-load-width",
+      "guidance": "Use this for the width over which a concentrated point or line load on a composite slab with profiled sheeting is distributed, by EN 1994-1-1 9.4.3, and whether nominal transverse reinforcement is enough.",
+      "updated": "2026-12-20T05:41:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 390,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/390"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7516-V1"
+    },
+    {
       "id": "mechanical/G-7519",
       "name": "Shear strength of composite members: steel section, reinforced concrete or both (AISC 360 I4)",
       "version": "1.0.0",
@@ -93026,7 +94304,7 @@
       "group": "steel-composite",
       "slug": "g-7519-aisc-composite-shear",
       "guidance": "Use this for the available shear strength of a filled or encased composite member, or a composite beam with steel deck, by AISC 360-16 section I4, comparing the permitted options.",
-      "updated": "2026-12-20T05:28:36+00:00",
+      "updated": "2026-12-20T05:40:49+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -95096,7 +96374,7 @@
           "description": "Part caused by the point load.",
           "unit": "mm",
           "symbol": "δ_P",
-          "symbol_latex": "\\delta_{P}"
+          "symbol_latex": "\\delta_P"
         }
       ],
       "formulas": [
@@ -155337,7 +156615,7 @@
           "description": "Number of tracers before rounding.",
           "unit": "1",
           "symbol": "n_0",
-          "symbol_latex": "n_{0}"
+          "symbol_latex": "n_0"
         }
       ],
       "formulas": [
@@ -161561,7 +162839,7 @@
           "description": "Sound pressure level at the receiver.",
           "unit": "dB",
           "symbol": "L_p",
-          "symbol_latex": "L_{p}"
+          "symbol_latex": "L_p"
         },
         {
           "name": "level_at_30_m",
@@ -196643,7 +197921,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "L_{p}"
+          "symbol_latex": "L_p"
         },
         {
           "name": "shell_inside_diameter",

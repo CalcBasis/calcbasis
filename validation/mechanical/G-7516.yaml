@@ -1,0 +1,285 @@
+calculation: mechanical/G-7516
+cases:
+- id: G-7516-V1
+  title: Point load on a simple span
+  kind: hand_calculation
+  source: b_m = 100 + 2(70 + 30) = 300; L_p = 1000.
+  inputs:
+    load_width: 100 mm
+    concrete_depth: 70 mm
+    finish_thickness: 30 mm
+    rib_height: 60 mm
+    span: 3 m
+    load_distance: 1000 mm
+    span_type: simple_or_exterior
+    point_load: 5 kN
+    distributed_load: 4 kN/m**2
+  expect:
+    no_warnings: true
+    results:
+      rib_ratio:
+        value: 0.461538
+        unit: '1'
+        rel_tol: 1.0e-05
+      nominal_reinforcement_sufficient:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      distributed_width:
+        value: 300
+        unit: mm
+        rel_tol: 1.0e-09
+      bending_width:
+        value: 1633.3333333333335
+        unit: mm
+        rel_tol: 1.0e-09
+      shear_width:
+        value: 966.6666666666667
+        unit: mm
+        rel_tol: 1.0e-09
+      minimum_transverse_area:
+        value: 140
+        unit: mm**2/m
+        rel_tol: 1.0e-09
+- id: G-7516-V2
+  title: Interior span
+  kind: hand_calculation
+  source: (9.3) with 1.33.
+  inputs:
+    load_width: 100 mm
+    concrete_depth: 70 mm
+    finish_thickness: 30 mm
+    rib_height: 60 mm
+    span: 3 m
+    load_distance: 1000 mm
+    span_type: interior
+  expect:
+    no_warnings: true
+    results:
+      distributed_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-05
+      rib_ratio:
+        value: 0.461538
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_width:
+        value: 966.667
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_transverse_area:
+        value: 140.0
+        unit: mm**2/m
+        rel_tol: 1.0e-05
+      bending_width:
+        value: 1186.666666666667
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-7516-V3
+  title: Widths limited by the slab width
+  kind: hand_calculation
+  source: Slab width 1200 mm caps b_em.
+  inputs:
+    load_width: 100 mm
+    concrete_depth: 70 mm
+    finish_thickness: 30 mm
+    rib_height: 60 mm
+    span: 3 m
+    load_distance: 1500 mm
+    span_type: simple_or_exterior
+    slab_width: 1200 mm
+  expect:
+    warnings:
+    - capped_at_slab_width
+    results:
+      distributed_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-05
+      rib_ratio:
+        value: 0.461538
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_transverse_area:
+        value: 140.0
+        unit: mm**2/m
+        rel_tol: 1.0e-05
+      bending_width:
+        value: 1200
+        unit: mm
+        rel_tol: 1.0e-09
+      shear_width:
+        value: 1050.0
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-7516-V4
+  title: Load above the nominal reinforcement limit
+  kind: hand_calculation
+  source: Q_k = 10 kN > 7.5 kN.
+  inputs:
+    load_width: 100 mm
+    concrete_depth: 70 mm
+    finish_thickness: 30 mm
+    rib_height: 60 mm
+    span: 3 m
+    load_distance: 500 mm
+    span_type: simple_or_exterior
+    point_load: 10 kN
+  expect:
+    warnings:
+    - design_transverse_reinforcement
+    results:
+      distributed_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-05
+      rib_ratio:
+        value: 0.461538
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_width:
+        value: 1133.33
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_width:
+        value: 716.667
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_transverse_area:
+        value: 140.0
+        unit: mm**2/m
+        rel_tol: 1.0e-05
+      nominal_reinforcement_sufficient:
+        value: 0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7516-V5
+  title: 'Deep ribs: simplified widths not applicable'
+  kind: hand_calculation
+  source: h_p/h = 120/170 > 0.6.
+  inputs:
+    load_width: 100 mm
+    concrete_depth: 70 mm
+    finish_thickness: 30 mm
+    rib_height: 120 mm
+    span: 3 m
+    load_distance: 500 mm
+    span_type: simple_or_exterior
+  expect:
+    warnings:
+    - deep_ribs
+    results:
+      rib_ratio:
+        value: 0.631579
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_transverse_area:
+        value: 140.0
+        unit: mm**2/m
+        rel_tol: 1.0e-05
+      distributed_width:
+        value: 300
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-7516-B1
+  title: 'Boundary: load at the support'
+  kind: boundary
+  source: L_p = 0 gives b_em = b_ev = b_m.
+  inputs:
+    load_width: 100 mm
+    concrete_depth: 70 mm
+    finish_thickness: 30 mm
+    rib_height: 60 mm
+    span: 3 m
+    load_distance: 0 mm
+    span_type: simple_or_exterior
+  expect:
+    no_warnings: true
+    results:
+      distributed_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-05
+      rib_ratio:
+        value: 0.461538
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_transverse_area:
+        value: 140.0
+        unit: mm**2/m
+        rel_tol: 1.0e-05
+      bending_width:
+        value: 300
+        unit: mm
+        rel_tol: 1.0e-09
+      shear_width:
+        value: 300
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-7516-B2
+  title: 'Boundary: loads exactly at the nominal limits'
+  kind: boundary
+  source: 7.5 kN and 5.0 kN/m² still allow nominal steel.
+  inputs:
+    load_width: 100 mm
+    concrete_depth: 70 mm
+    finish_thickness: 30 mm
+    rib_height: 60 mm
+    span: 3 m
+    load_distance: 1500 mm
+    span_type: interior
+    point_load: 7.5 kN
+    distributed_load: 5 kN/m**2
+  expect:
+    no_warnings: true
+    results:
+      distributed_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-05
+      rib_ratio:
+        value: 0.461538
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_width:
+        value: 1297.5
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_width:
+        value: 1050.0
+        unit: mm
+        rel_tol: 1.0e-05
+      minimum_transverse_area:
+        value: 140.0
+        unit: mm**2/m
+        rel_tol: 1.0e-05
+      nominal_reinforcement_sufficient:
+        value: 1
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7516-R1
+  title: 'Reject: L_p beyond midspan'
+  kind: reject
+  source: L_p is to the nearest support.
+  inputs:
+    load_width: 100 mm
+    concrete_depth: 70 mm
+    finish_thickness: 30 mm
+    rib_height: 60 mm
+    span: 3 m
+    load_distance: 2000 mm
+    span_type: simple_or_exterior
+  expect_error: invalid_value
+- id: G-7516-R2
+  title: 'Reject: span missing'
+  kind: reject
+  source: L needed.
+  inputs:
+    load_width: 100 mm
+    concrete_depth: 70 mm
+    finish_thickness: 30 mm
+    rib_height: 60 mm
+    load_distance: 1000 mm
+    span_type: interior
+  expect_error: missing_input
