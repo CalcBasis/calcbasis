@@ -1,0 +1,281 @@
+calculation: mechanical/G-7001
+cases:
+- id: G-7001-V1
+  title: Lipped channel with four 90° corners
+  kind: hand_calculation
+  source: δ = 0.43·4·3·(90/90)/300 = 0.0172; A_g = 600·0.9828 = 589.68; I_g = 2.0e6·(1 − 0.0344) = 1.9312e6.
+  inputs:
+    sharp_area: 600 mm**2
+    flat_width_sum: 300 mm
+    internal_radius: 3 mm
+    bend_angle: 90 deg
+    corners: 4
+    thickness: 2 mm
+    yield_strength: 350 MPa
+    sharp_inertia: 2000000 mm**4
+  expect:
+    no_warnings: true
+    results:
+      midline_radius:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-05
+      corner_offset:
+        value: 1.17157
+        unit: mm
+        rel_tol: 1.0e-05
+      test_radius_limit:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction_delta:
+        value: 0.0172
+        unit: '1'
+        rel_tol: 1.0e-09
+      gross_area:
+        value: 589.68
+        unit: mm**2
+        rel_tol: 1.0e-09
+      second_moment:
+        value: 1931200.0
+        unit: mm**4
+        rel_tol: 1.0e-09
+- id: G-7001-V2
+  title: Corner geometry of figure 5.1
+  kind: hand_calculation
+  source: r_m = 3 + 1 = 4; g_r = 4·(tan 45° − sin 45°) = 1.1716.
+  inputs:
+    sharp_area: 600 mm**2
+    flat_width_sum: 300 mm
+    internal_radius: 3 mm
+    bend_angle: 90 deg
+    corners: 4
+    thickness: 2 mm
+    yield_strength: 350 MPa
+  expect:
+    no_warnings: true
+    results:
+      reduction_delta:
+        value: 0.0172
+        unit: '1'
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 589.68
+        unit: mm**2
+        rel_tol: 1.0e-05
+      test_radius_limit:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-05
+      midline_radius:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-12
+      corner_offset:
+        value: 1.1715728752538102
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-7001-V3
+  title: Warping constant reduced by 4δ
+  kind: hand_calculation
+  source: I_w = 1.0e9·(1 − 4·0.0172) = 9.312e8.
+  inputs:
+    sharp_area: 600 mm**2
+    flat_width_sum: 300 mm
+    internal_radius: 3 mm
+    bend_angle: 90 deg
+    corners: 4
+    thickness: 2 mm
+    yield_strength: 350 MPa
+    sharp_warping: 1000000000 mm**6
+  expect:
+    no_warnings: true
+    results:
+      reduction_delta:
+        value: 0.0172
+        unit: '1'
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 589.68
+        unit: mm**2
+        rel_tol: 1.0e-05
+      midline_radius:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-05
+      corner_offset:
+        value: 1.17157
+        unit: mm
+        rel_tol: 1.0e-05
+      test_radius_limit:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 931200000.0
+        unit: mm**6
+        rel_tol: 1.0e-09
+- id: G-7001-V4
+  title: Corners may be neglected for resistance
+  kind: hand_calculation
+  source: r = 3 ≤ 5t = 10 and ≤ 0.10·40 = 4.
+  inputs:
+    sharp_area: 600 mm**2
+    flat_width_sum: 300 mm
+    internal_radius: 3 mm
+    bend_angle: 90 deg
+    corners: 4
+    thickness: 2 mm
+    yield_strength: 350 MPa
+    smallest_flat_width: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      reduction_delta:
+        value: 0.0172
+        unit: '1'
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 589.68
+        unit: mm**2
+        rel_tol: 1.0e-05
+      midline_radius:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-05
+      corner_offset:
+        value: 1.17157
+        unit: mm
+        rel_tol: 1.0e-05
+      test_radius_limit:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-05
+      may_neglect_for_resistance:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7001-V5
+  title: Corners may not be neglected
+  kind: hand_calculation
+  source: r = 3 > 0.10·20 = 2.
+  inputs:
+    sharp_area: 600 mm**2
+    flat_width_sum: 300 mm
+    internal_radius: 3 mm
+    bend_angle: 90 deg
+    corners: 4
+    thickness: 2 mm
+    yield_strength: 350 MPa
+    smallest_flat_width: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      reduction_delta:
+        value: 0.0172
+        unit: '1'
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 589.68
+        unit: mm**2
+        rel_tol: 1.0e-05
+      midline_radius:
+        value: 4.0
+        unit: mm
+        rel_tol: 1.0e-05
+      corner_offset:
+        value: 1.17157
+        unit: mm
+        rel_tol: 1.0e-05
+      test_radius_limit:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-05
+      may_neglect_for_resistance:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7001-V6
+  title: Large radius needs tests
+  kind: hand_calculation
+  source: 0.04·1·210000/350 = 24 mm < r = 30 mm.
+  inputs:
+    sharp_area: 600 mm**2
+    flat_width_sum: 300 mm
+    internal_radius: 30 mm
+    bend_angle: 90 deg
+    corners: 4
+    thickness: 1 mm
+    yield_strength: 350 MPa
+  expect:
+    warnings:
+    - tests_required
+    results:
+      reduction_delta:
+        value: 0.172
+        unit: '1'
+        rel_tol: 1.0e-05
+      gross_area:
+        value: 496.8
+        unit: mm**2
+        rel_tol: 1.0e-05
+      midline_radius:
+        value: 30.5
+        unit: mm
+        rel_tol: 1.0e-05
+      corner_offset:
+        value: 8.93324
+        unit: mm
+        rel_tol: 1.0e-05
+      test_radius_limit:
+        value: 24.0
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-7001-B1
+  title: 'Boundary: sharp corners, r = 0'
+  kind: boundary
+  source: δ = 0, properties unchanged.
+  inputs:
+    sharp_area: 600 mm**2
+    flat_width_sum: 300 mm
+    internal_radius: 0 mm
+    bend_angle: 90 deg
+    corners: 4
+    thickness: 2 mm
+    yield_strength: 350 MPa
+  expect:
+    no_warnings: true
+    results:
+      midline_radius:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-05
+      corner_offset:
+        value: 0.292893
+        unit: mm
+        rel_tol: 1.0e-05
+      test_radius_limit:
+        value: 48.0
+        unit: mm
+        rel_tol: 1.0e-05
+      reduction_delta:
+        value: 0.0
+        unit: '1'
+        rel_tol: 0.0
+      gross_area:
+        value: 600.0
+        unit: mm**2
+        rel_tol: 1.0e-12
+- id: G-7001-R1
+  title: 'Reject: zero flat width sum'
+  kind: reject
+  source: Σb_p > 0.
+  inputs:
+    sharp_area: 600 mm**2
+    flat_width_sum: 0 mm
+    internal_radius: 3 mm
+    bend_angle: 90 deg
+    corners: 4
+    thickness: 2 mm
+    yield_strength: 350 MPa
+  expect_error: out_of_scope

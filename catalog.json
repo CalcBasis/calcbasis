@@ -132,6 +132,11 @@
       "name_zh": "钢结构板件屈曲与板梁",
       "description": "Elastic buckling of plate panels under compression, bending and shear and their interaction, as the basis for web and flange slenderness limits, effective widths and plate girder design."
     },
+    "steel-cold-formed": {
+      "name": "Cold-formed steel sections",
+      "name_zh": "冷弯型钢",
+      "description": "Thin-walled sections formed cold from sheet and strip: the effect of rounded corners and cold working on section properties and strength, geometric limits, and member design to EN 1993-1-3."
+    },
     "vessel-basics": {
       "name": "Vessel design data, geometry and testing",
       "name_zh": "容器设计基础、几何与试验",
@@ -184,7 +189,7 @@
     }
   },
   "counts": {
-    "available": 809,
+    "available": 812,
     "hosted": 82,
     "planned": 0
   },
@@ -16273,7 +16278,7 @@
       "group": "steel-sections",
       "slug": "g-1111-aisc-resistance-factors",
       "guidance": "Use this to look up the LRFD resistance factor φ and the ASD safety factor Ω that AISC 360 gives for a limit state (tension, compression, flexure, shear, torsion, composite anchors, welds, bolts, slip, connecting elements, bearing, concentrated forces on webs) and to apply them to a nominal strength.",
-      "updated": "2026-12-20T00:27:36+00:00",
+      "updated": "2026-12-20T00:38:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -22556,7 +22561,7 @@
       "group": "steel-sections",
       "slug": "g-1409-round-tube-slenderness",
       "guidance": "Use this to compare the diameter-to-thickness limits of a circular hollow section in AISC 360 (table B4.1), EN 1993-1-1 (table 5.2) and GB 50017 (table 3.5.1, clause 7.3.1) for one D/t and yield strength, with the class or grade each code gives.",
-      "updated": "2026-12-20T00:27:36+00:00",
+      "updated": "2026-12-20T00:38:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -70199,7 +70204,7 @@
       "group": "steel-beams",
       "slug": "g-5210-aisc-beam-bearing-plate",
       "guidance": "Use this to size a steel bearing plate under a beam end on a concrete wall or pier: concrete bearing by AISC 360 J8 (0.85 f'c A_1, raised by the square root of A_2/A_1 up to 2) and the plate thickness from the cantilever B/2 − k under the bearing pressure.",
-      "updated": "2026-12-20T00:27:36+00:00",
+      "updated": "2026-12-20T00:38:22+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -81793,6 +81798,825 @@
         }
       ],
       "featured_case": "G-6506-V1"
+    },
+    {
+      "id": "mechanical/G-7001",
+      "name": "Rounded corner allowance for cold-formed sections (EN 1993-1-3 5.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Corrects the area, second moment of area and warping constant of a cold-formed section computed with sharp corners for its rounded corners, by EN 1993-1-3 clause 5.1: δ = 0.43·Σ r·φ/90° / Σ b_p, A_g ≈ A_g,sh(1 − δ), I_g ≈ I_g,sh(1 − 2δ), I_w ≈ I_w,sh(1 − 4δ). Also gives the corner geometry r_m and g_r of figure 5.1, whether the corners may be neglected for resistance (r ≤ 5t and r ≤ 0.10·b_p) and the radius above which tests are required.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "sharp_area",
+          "description": "Gross area A_g,sh of the idealised section with sharp corners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g,sh",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{g,sh}"
+        },
+        {
+          "name": "flat_width_sum",
+          "description": "Sum Σb_p,i of the notional flat widths of all plane elements of the sharp-cornered section, measured between the intersections of the midlines.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Σb_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "\\Sigma b_p"
+        },
+        {
+          "name": "internal_radius",
+          "description": "Internal radius r of the corners.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "bend_angle",
+          "description": "Angle φ between the two plane elements at each corner, for example 90.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "φ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 180.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "corners",
+          "description": "Number n of curved elements with this radius and angle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "thickness",
+          "description": "Design core thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_yb used for the test limit.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "sharp_inertia",
+          "description": "Second moment of area I_g,sh of the sharp-cornered section. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_g,sh",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{g,sh}"
+        },
+        {
+          "name": "sharp_warping",
+          "description": "Warping constant I_w,sh of the sharp-cornered section. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_w,sh",
+          "unit": "mm**6",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**6"
+          },
+          "symbol_latex": "I_{w,sh}"
+        },
+        {
+          "name": "smallest_flat_width",
+          "description": "Smallest notional flat width b_p, to check whether the corners may be neglected for resistance. Optional.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_p,min",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{p,min}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "210,000 MPa, the value EN 1993-1-1 gives for steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reduction_delta",
+          "description": "δ of expression (5.1d).",
+          "unit": "1",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "gross_area",
+          "description": "A_g ≈ A_g,sh(1 − δ).",
+          "unit": "mm**2",
+          "symbol": "A_g",
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "second_moment",
+          "description": "I_g ≈ I_g,sh(1 − 2δ) (when given).",
+          "unit": "mm**4",
+          "symbol": "I_g",
+          "symbol_latex": "I_g"
+        },
+        {
+          "name": "warping_constant",
+          "description": "I_w ≈ I_w,sh(1 − 4δ) (when given).",
+          "unit": "mm**6",
+          "symbol": "I_w",
+          "symbol_latex": "I_w"
+        },
+        {
+          "name": "may_neglect_for_resistance",
+          "description": "1 when r ≤ 5t and r ≤ 0.10·b_p,min, so corners may be ignored for resistance; 0 otherwise.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "midline_radius",
+          "description": "r_m = r + t/2.",
+          "unit": "mm",
+          "symbol": "r_m",
+          "symbol_latex": "r_m"
+        },
+        {
+          "name": "corner_offset",
+          "description": "g_r = r_m·(tan(φ/2) − sin(φ/2)).",
+          "unit": "mm",
+          "symbol": "g_r",
+          "symbol_latex": "g_r"
+        },
+        {
+          "name": "test_radius_limit",
+          "description": "0.04·t·E/f_y, above which tests are required.",
+          "unit": "mm"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "r_m = r + t/2;   g_r = r_m·(tan(φ/2) − sin(φ/2))",
+          "latex": "r_m = r + t/2; \\quad g_r = r_m\\left(\\tan\\dfrac{\\phi}{2} - \\sin\\dfrac{\\phi}{2}\\right)"
+        },
+        {
+          "text": "δ = 0.43·Σ(r_j·φ_j/90°)/Σb_p,i   (5.1d)",
+          "latex": "\\delta = 0.43\\,\\dfrac{\\sum r_j\\,\\phi_j/90^\\circ}{\\sum b_{p,i}} \\quad (5.1\\mathrm{d})"
+        },
+        {
+          "text": "A_g ≈ A_g,sh(1 − δ);   I_g ≈ I_g,sh(1 − 2δ);   I_w ≈ I_w,sh(1 − 4δ)",
+          "latex": "A_g \\approx A_{g,sh}(1 - \\delta); \\quad I_g \\approx I_{g,sh}(1 - 2\\delta); \\quad I_w \\approx I_{w,sh}(1 - 4\\delta)"
+        },
+        {
+          "text": "neglect for resistance if r ≤ 5t and r ≤ 0.10·b_p;   tests if r > 0.04·t·E/f_y",
+          "latex": "\\text{neglect for resistance if } r \\le 5t \\text{ and } r \\le 0.10\\,b_p; \\quad \\text{tests if } r > 0.04\\,tE/f_y"
+        }
+      ],
+      "assumptions": [
+        "All n corners share the same internal radius and angle; split other sections into runs."
+      ],
+      "limitations": [
+        "Approximate method of 5.1(4); exact properties of the rounded section may be used instead.",
+        "Stiffness properties always include the corner allowance, even when resistance may neglect it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-3, Eurocode 3: Design of steel structures — Part 1-3: Supplementary rules for cold-formed members and sheeting",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.1 with figure 5.1 and expressions (5.1a) to (5.1d) (2006 edition)",
+          "note": "Notional flat widths b_p measured to the midpoints of the corners; r_m = r + t/2 and g_r = r_m·(tan(φ/2) − sin(φ/2)). Approximate properties: A_g ≈ A_g,sh(1 − δ), I_g ≈ I_g,sh(1 − 2δ), I_w ≈ I_w,sh(1 − 4δ) with δ = 0.43·Σ r_j·φ_j/90° / Σ b_p,i. Rounded corners may be neglected for resistance when r ≤ 5t and r ≤ 0.10·b_p, but always count for stiffness; for r > 0.04·t·E/f_y the resistance is to be found by tests. Method cited; text not reproduced. Checked against a public copy of EN 1993-1-3:2006 (PDF pages 20 to 22) on 2026-12-20."
+        }
+      ],
+      "related": [
+        "mechanical/G-7002",
+        "mechanical/G-7003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7001.yaml"
+      },
+      "name_zh": "欧标冷弯型钢圆角影响：截面特性折减 δ（EN 1993-1-3 第 5.1 条）",
+      "keywords": [
+        "EN 1993-1-3",
+        "cold-formed",
+        "rounded corners",
+        "corner radius",
+        "notional flat width",
+        "section properties",
+        "delta reduction",
+        "idealized section",
+        "Eurocode 3",
+        "欧标",
+        "冷弯型钢",
+        "圆角影响",
+        "截面特性",
+        "名义平板宽度"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7001-en-cold-formed-corners",
+      "guidance": "Use this to correct the area, second moment of area and warping constant of a cold-formed section computed with sharp corners for its rounded corners by EN 1993-1-3 clause 5.1, with the corner geometry of figure 5.1 and the conditions for neglecting the corners.",
+      "updated": "2026-12-20T00:57:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 378,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/378"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7001-V1"
+    },
+    {
+      "id": "mechanical/G-7002",
+      "name": "Average yield strength of cold-formed sections (EN 1993-1-3 3.2.2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Increase of the yield strength of a cold-formed steel section by cold working, by expression (3.1) of EN 1993-1-3: f_ya = f_yb + (f_u − f_yb)·k·n·t²/A_g, not above (f_u + f_yb)/2, with k = 7 for roll forming and 5 otherwise and n the number of 90° bends. Also says whether f_ya may be used for the chosen check (tension, fully effective compression, bending with fully effective flanges) or f_yb applies.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "basic_yield_strength",
+          "description": "Basic yield strength f_yb of the flat sheet before forming.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 550.0,
+            "unit": "MPa",
+            "reason": "Steels for cold-formed members in EN 1993-1-3 table 3.1 run from about 220 to 550 MPa."
+          },
+          "symbol_latex": "f_{yb}"
+        },
+        {
+          "name": "ultimate_strength",
+          "description": "Ultimate tensile strength f_u of the sheet.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_u",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{u}"
+        },
+        {
+          "name": "core_thickness",
+          "description": "Design core thickness t, without coatings, before forming.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 0.45,
+            "soft_max": 15.0,
+            "unit": "mm",
+            "reason": "EN 1993-1-3 3.2.4 recommends 0.45 to 15 mm for members and sheeting."
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "gross_area",
+          "description": "Gross cross-sectional area A_g.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "bends",
+          "description": "Number n of 90° bends with internal radius r ≤ 5t; count other angles as fractions of 90°.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 40.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "forming",
+          "description": "roll_forming: k = 7. other: press braking and other methods, k = 5.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "roll_forming",
+            "other"
+          ]
+        },
+        {
+          "name": "use",
+          "description": "Check the strength is for: tension; compression_fully_effective (A_eff = A_g); compression_not_fully_effective (A_eff < A_g, f_yb applies); bending_effective_flanges.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "tension",
+            "compression_fully_effective",
+            "compression_not_fully_effective",
+            "bending_effective_flanges"
+          ],
+          "default": {
+            "value": "tension",
+            "reason": "the case where f_ya always applies"
+          }
+        },
+        {
+          "name": "heat_treated",
+          "description": "yes when the member is heat treated after forming above 580 °C for more than one hour.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "most cold-formed members are not heat treated after forming"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "average_yield_strength",
+          "description": "Average yield strength f_ya by (3.1).",
+          "unit": "MPa",
+          "symbol": "f_ya",
+          "symbol_latex": "f_{ya}"
+        },
+        {
+          "name": "design_yield_strength",
+          "description": "Yield strength to use for the chosen check.",
+          "unit": "MPa",
+          "symbol": "f_y",
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "increase_ratio",
+          "description": "f_ya/f_yb.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "uncapped_value",
+          "description": "f_yb + (f_u − f_yb)·k·n·t²/A_g before the cap.",
+          "unit": "MPa"
+        },
+        {
+          "name": "cap",
+          "description": "(f_u + f_yb)/2.",
+          "unit": "MPa"
+        },
+        {
+          "name": "forming_coefficient",
+          "description": "k.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_ya = f_yb + (f_u − f_yb)·k·n·t²/A_g ≤ (f_u + f_yb)/2   (3.1)",
+          "latex": "f_{ya} = f_{yb} + (f_u - f_{yb})\\dfrac{k\\,n\\,t^2}{A_g} \\le \\dfrac{f_u + f_{yb}}{2} \\quad (3.1)"
+        },
+        {
+          "text": "k = 7 (roll forming), 5 (other methods)",
+          "latex": "k = 7\\ \\text{(roll forming)},\\ 5\\ \\text{(other methods)}"
+        },
+        {
+          "text": "f_y = f_ya for tension and for compression with A_eff = A_g",
+          "latex": "f_y = f_{ya}\\ \\text{for tension and for compression with } A_{eff} = A_g"
+        },
+        {
+          "text": "f_y = f_ya for bending with fully effective flanges",
+          "latex": "f_y = f_{ya}\\ \\text{for bending with fully effective flanges}"
+        },
+        {
+          "text": "f_y = f_yb otherwise, or after heat treatment above 580 °C for more than 1 h",
+          "latex": "f_y = f_{yb}\\ \\text{otherwise, or after heat treatment above } 580^\\circ\\mathrm{C}\\ \\text{for more than 1 h}"
+        }
+      ],
+      "assumptions": [
+        "Bends counted in n have internal radius r ≤ 5t."
+      ],
+      "limitations": [
+        "Does not compute A_eff; decide whether the section is fully effective with the effective width rules.",
+        "Values from full-size tests (3.2.2(2)) take precedence when available.",
+        "For bending, (3.1) may also be applied element by element (3.2.2(6)); that refinement is not done here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-3, Eurocode 3: Design of steel structures — Part 1-3: Supplementary rules for cold-formed members and sheeting",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "3.2.2, expression (3.1) (2006 edition)",
+          "note": "f_ya = f_yb + (f_u − f_yb)·k·n·t²/A_g ≤ (f_u + f_yb)/2, with k = 7 for roll forming and 5 for other methods, n the number of 90° bends with internal radius r ≤ 5t (fractions counted as fractions of n) and t the design core thickness before forming. f_ya may be used for tension members, for compression members whose effective area equals the gross area, and for the moment resistance with fully effective flanges; otherwise f_yb. Not to be used after heat treatment above 580 °C for more than one hour. Method cited; text not reproduced. Checked against a public copy of EN 1993-1-3:2006 (PDF pages 17 and 18) on 2026-12-20."
+        }
+      ],
+      "related": [
+        "mechanical/G-7001",
+        "mechanical/G-7003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7002.yaml"
+      },
+      "name_zh": "欧标冷弯型钢冷作硬化平均屈服强度 fya（EN 1993-1-3 第 3.2.2 条）",
+      "keywords": [
+        "EN 1993-1-3",
+        "cold-formed",
+        "cold formed steel",
+        "average yield strength",
+        "fya",
+        "cold working",
+        "strength enhancement",
+        "roll forming",
+        "Eurocode 3",
+        "欧标",
+        "冷弯型钢",
+        "冷弯薄壁",
+        "冷作硬化",
+        "平均屈服强度",
+        "强度提高"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7002-en-cold-formed-yield",
+      "guidance": "Use this to find the average yield strength f_ya of a cold-formed steel section raised by cold working, by EN 1993-1-3 expression (3.1), and whether f_ya or the basic yield strength f_yb applies to the check at hand.",
+      "updated": "2026-12-20T00:57:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 378,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/378"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7002-V1"
+    },
+    {
+      "id": "mechanical/G-7003",
+      "name": "Width-to-thickness limits of cold-formed elements (EN 1993-1-3 table 5.1)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks a plane element of a cold-formed section against the maximum ratios of EN 1993-1-3 table 5.1 for design by calculation: flanges with no lip (b/t ≤ 50), a single lip (b/t ≤ 60, c/t ≤ 50) or a double lip (b/t ≤ 90, c/t ≤ 60, d/t ≤ 50), internal elements (b/t ≤ 500) and webs (45° ≤ φ ≤ 90°, h/t ≤ 500·sin φ), and the edge stiffener proportions 0.2 ≤ c/b ≤ 0.6 and 0.1 ≤ d/b ≤ 0.3 of clause 5.2(2).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "element",
+          "description": "unstiffened_flange: one free edge. single_lip_flange: flange with an edge fold c. double_lip_flange: flange with folds c and d. internal_element: supported on both edges (including trapezoidal sheeting flanges). web: inclined or vertical web of height h.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "unstiffened_flange",
+            "single_lip_flange",
+            "double_lip_flange",
+            "internal_element",
+            "web"
+          ]
+        },
+        {
+          "name": "width",
+          "description": "Width b of the flange or element, or the web height h, as defined in table 5.1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "thickness",
+          "description": "Design core thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "lip_depth",
+          "description": "Edge fold c (lipped flanges).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "c"
+        },
+        {
+          "name": "second_lip_depth",
+          "description": "Second edge fold d (double lip).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "web_angle",
+          "description": "Web inclination φ to the flange (webs).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 180.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "governing_ratio",
+          "description": "Largest ratio of a dimension to its table 5.1 limit; above 1 is outside.",
+          "unit": "1"
+        },
+        {
+          "name": "width_ratio",
+          "description": "b/t (or h/t).",
+          "unit": "1",
+          "symbol": "b/t",
+          "symbol_latex": "b/t"
+        },
+        {
+          "name": "width_limit",
+          "description": "Table 5.1 limit for b/t (or h/t).",
+          "unit": "1"
+        },
+        {
+          "name": "lip_ratio",
+          "description": "c/t.",
+          "unit": "1",
+          "symbol": "c/t",
+          "symbol_latex": "c/t"
+        },
+        {
+          "name": "lip_limit",
+          "description": "Table 5.1 limit for c/t.",
+          "unit": "1"
+        },
+        {
+          "name": "lip_to_width",
+          "description": "c/b, between 0.2 and 0.6.",
+          "unit": "1",
+          "symbol": "c/b",
+          "symbol_latex": "c/b"
+        },
+        {
+          "name": "second_lip_ratio",
+          "description": "d/t.",
+          "unit": "1",
+          "symbol": "d/t",
+          "symbol_latex": "d/t"
+        },
+        {
+          "name": "second_lip_limit",
+          "description": "Table 5.1 limit for d/t.",
+          "unit": "1"
+        },
+        {
+          "name": "second_lip_to_width",
+          "description": "d/b, between 0.1 and 0.3.",
+          "unit": "1",
+          "symbol": "d/b",
+          "symbol_latex": "d/b"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "no lip: b/t ≤ 50;   single lip: b/t ≤ 60, c/t ≤ 50",
+          "latex": "\\text{no lip: } b/t \\le 50; \\quad \\text{single lip: } b/t \\le 60,\\ c/t \\le 50"
+        },
+        {
+          "text": "double lip: b/t ≤ 90, c/t ≤ 60, d/t ≤ 50",
+          "latex": "\\text{double lip: } b/t \\le 90,\\ c/t \\le 60,\\ d/t \\le 50"
+        },
+        {
+          "text": "internal element: b/t ≤ 500;   web: 45° ≤ φ ≤ 90°,  h/t ≤ 500·sin φ",
+          "latex": "\\text{internal element: } b/t \\le 500; \\quad \\text{web: } 45^\\circ \\le \\phi \\le 90^\\circ,\\ h/t \\le 500\\sin\\phi"
+        },
+        {
+          "text": "0.2 ≤ c/b ≤ 0.6   (5.2a);   0.1 ≤ d/b ≤ 0.3   (5.2b)",
+          "latex": "0.2 \\le c/b \\le 0.6\\ (5.2\\mathrm{a}); \\quad 0.1 \\le d/b \\le 0.3\\ (5.2\\mathrm{b})"
+        }
+      ],
+      "assumptions": [
+        "Dimensions are measured as drawn in table 5.1."
+      ],
+      "limitations": [
+        "Outside these limits the resistance and serviceability are to be verified by testing.",
+        "The lip proportions of 5.2(2) do not apply where effective section properties are determined by testing and calculations."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-3, Eurocode 3: Design of steel structures — Part 1-3: Supplementary rules for cold-formed members and sheeting",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.2, table 5.1 and expressions (5.2a), (5.2b) (2006 edition)",
+          "note": "Maximum ratios for design by calculation: flange with one free edge b/t ≤ 50; with a single edge fold b/t ≤ 60, c/t ≤ 50; with a double edge fold b/t ≤ 90, c/t ≤ 60, d/t ≤ 50; internal element b/t ≤ 500; web 45° ≤ φ ≤ 90° and h/t ≤ 500·sin φ. Edge stiffeners: 0.2 ≤ c/b ≤ 0.6 and 0.1 ≤ d/b ≤ 0.3; with c/b < 0.2 or d/b < 0.1 the lip is ignored. Larger ratios are allowed when verified by testing. Method cited; text not reproduced. Checked against a public copy of EN 1993-1-3:2006 (PDF pages 22 and 23) on 2026-12-20."
+        }
+      ],
+      "related": [
+        "mechanical/G-7001",
+        "mechanical/G-7002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7003.yaml"
+      },
+      "name_zh": "欧标冷弯型钢宽厚比与卷边比例限值（EN 1993-1-3 表 5.1）",
+      "keywords": [
+        "EN 1993-1-3",
+        "cold-formed",
+        "table 5.1",
+        "width to thickness",
+        "maximum b/t",
+        "lip proportions",
+        "edge stiffener",
+        "c/b",
+        "Eurocode 3",
+        "欧标",
+        "冷弯型钢",
+        "宽厚比限值",
+        "卷边",
+        "几何比例"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7003-en-cold-formed-proportions",
+      "guidance": "Use this to check a plane element of a cold-formed section against the maximum width-to-thickness ratios of EN 1993-1-3 table 5.1 and the lip proportions of clause 5.2(2) for design by calculation.",
+      "updated": "2026-12-20T00:57:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-19",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 378,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/378"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7003-V1"
     },
     {
       "id": "mechanical/G-7301",
@@ -94275,7 +95099,7 @@
           "description": "Second moment of area of the exterior columns about the frame centre.",
           "unit": "mm**4",
           "symbol": "I_g",
-          "symbol_latex": "I_{g}"
+          "symbol_latex": "I_g"
         }
       ],
       "formulas": [

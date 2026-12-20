@@ -3662,3 +3662,45 @@ def test_batch77_factors_tube_limits_bearing_plate():
     big = _run("G-5210", reaction="600 kN", support_area="10000000 mm**2", **base)
     assert big["area_factor"] == pytest.approx(2.0)
     assert big["bearing_nominal"] == pytest.approx(1.7 * 30 * 360 * 250 / 1000)
+
+
+def test_batch78_cold_formed_basics():
+    # (3.1) is linear in n·t²/A_g until the cap (f_u + f_yb)/2
+    base = dict(basic_yield_strength="300 MPa", ultimate_strength="400 MPa", forming="other", core_thickness="2 mm")
+    one = _run("G-7002", gross_area="1000 mm**2", bends=1, **base)["average_yield_strength"]
+    two = _run("G-7002", gross_area="1000 mm**2", bends=2, **base)["average_yield_strength"]
+    assert two - 300 == pytest.approx(2 * (one - 300))
+    assert _run("G-7002", gross_area="10 mm**2", bends=8, **base)["average_yield_strength"] == pytest.approx(350.0)
+    # rounded corners: area falls by δ, inertia by 2δ, warping by 4δ
+    r = _run(
+        "G-7001",
+        sharp_area="1000 mm**2",
+        flat_width_sum="400 mm",
+        internal_radius="4 mm",
+        bend_angle="90 deg",
+        corners=6,
+        thickness="2 mm",
+        yield_strength="350 MPa",
+        sharp_inertia="1000 mm**4",
+        sharp_warping="1000 mm**6",
+    )
+    d = r["reduction_delta"]
+    assert 1000 - r["gross_area"] == pytest.approx(1000 * d)
+    assert 1000 - r["second_moment"] == pytest.approx(2000 * d)
+    assert 1000 - r["warping_constant"] == pytest.approx(4000 * d)
+    # g_r vanishes for a straight continuation and grows with the bend angle
+    flat = dict(
+        sharp_area="1000 mm**2",
+        flat_width_sum="400 mm",
+        internal_radius="4 mm",
+        corners=1,
+        thickness="2 mm",
+        yield_strength="350 MPa",
+    )
+    small = _run("G-7001", bend_angle="30 deg", **flat)["corner_offset"]
+    right = _run("G-7001", bend_angle="90 deg", **flat)["corner_offset"]
+    assert 0 < small < right
+    # table 5.1: a vertical web may reach h/t = 500
+    assert _run("G-7003", element="web", width="500 mm", thickness="1 mm", web_angle="90 deg")[
+        "governing_ratio"
+    ] == pytest.approx(1.0)
