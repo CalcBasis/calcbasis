@@ -1,0 +1,285 @@
+calculation: mechanical/G-7002
+cases:
+- id: G-7002-V1
+  title: Roll-formed lipped channel, S350GD
+  kind: hand_calculation
+  source: f_ya = 350 + (420 − 350)·7·4·2²/500 = 365.68 MPa < (420 + 350)/2 = 385.
+  inputs:
+    basic_yield_strength: 350 MPa
+    ultimate_strength: 420 MPa
+    forming: roll_forming
+    core_thickness: 2 mm
+    gross_area: 500 mm**2
+    bends: 4
+  expect:
+    no_warnings: true
+    results:
+      design_yield_strength:
+        value: 365.68
+        unit: MPa
+        rel_tol: 1.0e-05
+      increase_ratio:
+        value: 1.0448
+        unit: '1'
+        rel_tol: 1.0e-05
+      uncapped_value:
+        value: 365.68
+        unit: MPa
+        rel_tol: 1.0e-05
+      cap:
+        value: 385.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      forming_coefficient:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      average_yield_strength:
+        value: 365.68
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7002-V2
+  title: Thick small section reaches the cap
+  kind: hand_calculation
+  source: 350 + 70·7·4·9/300 = 408.8 > 385, so f_ya = 385.
+  inputs:
+    basic_yield_strength: 350 MPa
+    ultimate_strength: 420 MPa
+    forming: roll_forming
+    core_thickness: 3 mm
+    gross_area: 300 mm**2
+    bends: 4
+  expect:
+    warnings:
+    - capped
+    results:
+      design_yield_strength:
+        value: 385.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      increase_ratio:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      cap:
+        value: 385.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      forming_coefficient:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      average_yield_strength:
+        value: 385.0
+        unit: MPa
+        rel_tol: 1.0e-09
+      uncapped_value:
+        value: 408.8
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7002-V3
+  title: Press-braked angle, k = 5
+  kind: hand_calculation
+  source: 'S280GD: 280 + (360 − 280)·5·1·2.5²/450 = 285.56.'
+  inputs:
+    basic_yield_strength: 280 MPa
+    ultimate_strength: 360 MPa
+    forming: other
+    core_thickness: 2.5 mm
+    gross_area: 450 mm**2
+    bends: 1
+  expect:
+    no_warnings: true
+    results:
+      design_yield_strength:
+        value: 285.556
+        unit: MPa
+        rel_tol: 1.0e-05
+      increase_ratio:
+        value: 1.01984
+        unit: '1'
+        rel_tol: 1.0e-05
+      uncapped_value:
+        value: 285.556
+        unit: MPa
+        rel_tol: 1.0e-05
+      cap:
+        value: 320.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      forming_coefficient:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      average_yield_strength:
+        value: 285.55555555555554
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7002-V4
+  title: Compression member not fully effective uses f_yb
+  kind: hand_calculation
+  source: f_ya = 365.68 but A_eff < A_g, so f_y = f_yb = 350.
+  inputs:
+    basic_yield_strength: 350 MPa
+    ultimate_strength: 420 MPa
+    forming: roll_forming
+    core_thickness: 2 mm
+    gross_area: 500 mm**2
+    bends: 4
+    use: compression_not_fully_effective
+  expect:
+    warnings:
+    - not_fully_effective
+    results:
+      average_yield_strength:
+        value: 365.68
+        unit: MPa
+        rel_tol: 1.0e-05
+      increase_ratio:
+        value: 1.0448
+        unit: '1'
+        rel_tol: 1.0e-05
+      uncapped_value:
+        value: 365.68
+        unit: MPa
+        rel_tol: 1.0e-05
+      cap:
+        value: 385.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      forming_coefficient:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_yield_strength:
+        value: 350.0
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-7002-V5
+  title: Heat treated after forming
+  kind: hand_calculation
+  source: 'Annealed above 580 °C for over 1 h: f_y = f_yb.'
+  inputs:
+    basic_yield_strength: 350 MPa
+    ultimate_strength: 420 MPa
+    forming: roll_forming
+    core_thickness: 2 mm
+    gross_area: 500 mm**2
+    bends: 4
+    heat_treated: 'yes'
+  expect:
+    warnings:
+    - heat_treated
+    results:
+      average_yield_strength:
+        value: 365.68
+        unit: MPa
+        rel_tol: 1.0e-05
+      increase_ratio:
+        value: 1.0448
+        unit: '1'
+        rel_tol: 1.0e-05
+      uncapped_value:
+        value: 365.68
+        unit: MPa
+        rel_tol: 1.0e-05
+      cap:
+        value: 385.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      forming_coefficient:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_yield_strength:
+        value: 350.0
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-7002-V6
+  title: 'Fractional bends: two 45° bends count as n = 1'
+  kind: hand_calculation
+  source: 350 + 70·7·1·4/500 = 353.92.
+  inputs:
+    basic_yield_strength: 350 MPa
+    ultimate_strength: 420 MPa
+    forming: roll_forming
+    core_thickness: 2 mm
+    gross_area: 500 mm**2
+    bends: 1
+  expect:
+    no_warnings: true
+    results:
+      design_yield_strength:
+        value: 353.92
+        unit: MPa
+        rel_tol: 1.0e-05
+      increase_ratio:
+        value: 1.0112
+        unit: '1'
+        rel_tol: 1.0e-05
+      uncapped_value:
+        value: 353.92
+        unit: MPa
+        rel_tol: 1.0e-05
+      cap:
+        value: 385.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      forming_coefficient:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      average_yield_strength:
+        value: 353.92
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7002-B1
+  title: 'Boundary: no bends gives f_ya = f_yb'
+  kind: boundary
+  source: n = 0.
+  inputs:
+    basic_yield_strength: 350 MPa
+    ultimate_strength: 420 MPa
+    forming: roll_forming
+    core_thickness: 2 mm
+    gross_area: 500 mm**2
+    bends: 0
+  expect:
+    no_warnings: true
+    results:
+      design_yield_strength:
+        value: 350.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      uncapped_value:
+        value: 350.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      cap:
+        value: 385.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      forming_coefficient:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      average_yield_strength:
+        value: 350.0
+        unit: MPa
+        rel_tol: 1.0e-12
+      increase_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7002-R1
+  title: 'Reject: f_u not above f_yb'
+  kind: reject
+  source: f_u > f_yb is needed.
+  inputs:
+    basic_yield_strength: 350 MPa
+    ultimate_strength: 340 MPa
+    forming: other
+    core_thickness: 2 mm
+    gross_area: 500 mm**2
+    bends: 4
+  expect_error: invalid_value

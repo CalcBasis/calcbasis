@@ -1,0 +1,230 @@
+calculation: mechanical/G-7003
+cases:
+- id: G-7003-V1
+  title: Single-lip flange within limits
+  kind: hand_calculation
+  source: b/t = 60/1.5 = 40 ≤ 60; c/t = 10 ≤ 50; c/b = 0.25.
+  inputs:
+    element: single_lip_flange
+    width: 60 mm
+    thickness: 1.5 mm
+    lip_depth: 15 mm
+  expect:
+    no_warnings: true
+    results:
+      width_ratio:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_limit:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_limit:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_to_width:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_ratio:
+        value: 0.6666666666666666
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7003-V2
+  title: Inclined web of sheeting
+  kind: hand_calculation
+  source: h/t = 200 ≤ 500·sin 60° = 433.0.
+  inputs:
+    element: web
+    width: 200 mm
+    thickness: 1 mm
+    web_angle: 60 deg
+  expect:
+    no_warnings: true
+    results:
+      governing_ratio:
+        value: 0.46188
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_limit:
+        value: 433.0127018922193
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7003-V3
+  title: Short lip to be ignored
+  kind: hand_calculation
+  source: c/b = 8/60 = 0.133 < 0.2.
+  inputs:
+    element: single_lip_flange
+    width: 60 mm
+    thickness: 1.5 mm
+    lip_depth: 8 mm
+  expect:
+    warnings:
+    - lip_ignored
+    results:
+      governing_ratio:
+        value: 0.666667
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_limit:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_ratio:
+        value: 5.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_limit:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_to_width:
+        value: 0.13333333333333333
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7003-V4
+  title: Double-lip flange
+  kind: hand_calculation
+  source: b/t = 100/1.2 = 83.3 ≤ 90; c/t = 25 ≤ 60; d/t = 12.5 ≤ 50.
+  inputs:
+    element: double_lip_flange
+    width: 100 mm
+    thickness: 1.2 mm
+    lip_depth: 30 mm
+    second_lip_depth: 15 mm
+  expect:
+    no_warnings: true
+    results:
+      width_ratio:
+        value: 83.3333
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_limit:
+        value: 90.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_ratio:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_limit:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lip_to_width:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_lip_ratio:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_lip_limit:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      second_lip_to_width:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_ratio:
+        value: 0.925925925925926
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7003-V5
+  title: Unstiffened flange too slender
+  kind: hand_calculation
+  source: b/t = 80/1.5 = 53.3 > 50.
+  inputs:
+    element: unstiffened_flange
+    width: 80 mm
+    thickness: 1.5 mm
+  expect:
+    warnings:
+    - outside_table_5_1
+    results:
+      governing_ratio:
+        value: 1.06667
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_limit:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 53.333333333333336
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7003-V6
+  title: Web too flat
+  kind: hand_calculation
+  source: φ = 30° < 45°.
+  inputs:
+    element: web
+    width: 100 mm
+    thickness: 1 mm
+    web_angle: 30 deg
+  expect:
+    warnings:
+    - outside_table_5_1
+    - web_angle_outside
+    results:
+      governing_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_limit:
+        value: 250.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7003-B1
+  title: 'Boundary: internal element at b/t = 500'
+  kind: boundary
+  source: b/t = 500/1 = 500, ratio 1, no warning.
+  inputs:
+    element: internal_element
+    width: 500 mm
+    thickness: 1 mm
+  expect:
+    no_warnings: true
+    results:
+      width_ratio:
+        value: 500.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_limit:
+        value: 500.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7003-R1
+  title: 'Reject: lipped flange without lip depth'
+  kind: reject
+  source: c is required.
+  inputs:
+    element: single_lip_flange
+    width: 60 mm
+    thickness: 1.5 mm
+  expect_error: invalid_value

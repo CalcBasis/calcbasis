@@ -68,6 +68,13 @@ STEEL_GROUPS = {
         "interaction, as the basis for web and flange slenderness limits, effective widths and plate girder "
         "design.",
     },
+    "steel-cold-formed": {
+        "name": "Cold-formed steel sections",
+        "name_zh": "冷弯型钢",
+        "description": "Thin-walled sections formed cold from sheet and strip: the effect of rounded corners "
+        "and cold working on section properties and strength, geometric limits, and member design to "
+        "EN 1993-1-3.",
+    },
 }
 
 STEEL_SYMBOLS = {
@@ -83,6 +90,19 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "f_yb": r"f_{yb}",
+    "f_ya": r"f_{ya}",
+    "A_g,sh": r"A_{g,sh}",
+    "I_g,sh": r"I_{g,sh}",
+    "I_w,sh": r"I_{w,sh}",
+    "Σb_p": r"\Sigma b_p",
+    "b_p,min": r"b_{p,min}",
+    "r_m": r"r_m",
+    "g_r": r"g_r",
+    "δ": r"\delta",
+    "I_g": r"I_g",
+    "c/b": r"c/b",
+    "d/b": r"d/b",
     "λ_r,c": r"\lambda_{r,c}",
     "λ_r": r"\lambda_r",
     "(D/t)_F8": r"(D/t)_{F8}",
@@ -5177,6 +5197,49 @@ STEEL = {
             r"\text{LRFD: } \phi_c P_p,\ \phi_c = 0.65; \quad \text{ASD: } P_p/\Omega_c,\ \Omega_c = 2.31",
             r"f_p = R/(BN); \quad n = B/2 - k",
             r"\text{LRFD: } t_{min} = n\sqrt{\dfrac{2 f_p}{0.90 F_y}}; \quad \text{ASD: } t_{min} = n\sqrt{\dfrac{2 f_p \cdot 1.67}{F_y}}",
+        ],
+    },
+    "mechanical/G-7001": {
+        "group": "steel-cold-formed",
+        "slug": "g-7001-en-cold-formed-corners",
+        "featured_case": "G-7001-V1",
+        "guidance": (
+            "Use this to correct the area, second moment of area and warping constant of a cold-formed section computed with sharp corners for its rounded corners by EN 1993-1-3 clause 5.1, with the corner geometry of figure 5.1 and the conditions for neglecting the corners."
+        ),
+        "formulas_latex": [
+            r"r_m = r + t/2; \quad g_r = r_m\left(\tan\dfrac{\phi}{2} - \sin\dfrac{\phi}{2}\right)",
+            r"\delta = 0.43\,\dfrac{\sum r_j\,\phi_j/90^\circ}{\sum b_{p,i}} \quad (5.1\mathrm{d})",
+            r"A_g \approx A_{g,sh}(1 - \delta); \quad I_g \approx I_{g,sh}(1 - 2\delta); \quad I_w \approx I_{w,sh}(1 - 4\delta)",
+            r"\text{neglect for resistance if } r \le 5t \text{ and } r \le 0.10\,b_p; \quad \text{tests if } r > 0.04\,tE/f_y",
+        ],
+    },
+    "mechanical/G-7002": {
+        "group": "steel-cold-formed",
+        "slug": "g-7002-en-cold-formed-yield",
+        "featured_case": "G-7002-V1",
+        "guidance": (
+            "Use this to find the average yield strength f_ya of a cold-formed steel section raised by cold working, by EN 1993-1-3 expression (3.1), and whether f_ya or the basic yield strength f_yb applies to the check at hand."
+        ),
+        "formulas_latex": [
+            r"f_{ya} = f_{yb} + (f_u - f_{yb})\dfrac{k\,n\,t^2}{A_g} \le \dfrac{f_u + f_{yb}}{2} \quad (3.1)",
+            r"k = 7\ \text{(roll forming)},\ 5\ \text{(other methods)}",
+            r"f_y = f_{ya}\ \text{for tension and for compression with } A_{eff} = A_g",
+            r"f_y = f_{ya}\ \text{for bending with fully effective flanges}",
+            r"f_y = f_{yb}\ \text{otherwise, or after heat treatment above } 580^\circ\mathrm{C}\ \text{for more than 1 h}",
+        ],
+    },
+    "mechanical/G-7003": {
+        "group": "steel-cold-formed",
+        "slug": "g-7003-en-cold-formed-proportions",
+        "featured_case": "G-7003-V1",
+        "guidance": (
+            "Use this to check a plane element of a cold-formed section against the maximum width-to-thickness ratios of EN 1993-1-3 table 5.1 and the lip proportions of clause 5.2(2) for design by calculation."
+        ),
+        "formulas_latex": [
+            r"\text{no lip: } b/t \le 50; \quad \text{single lip: } b/t \le 60,\ c/t \le 50",
+            r"\text{double lip: } b/t \le 90,\ c/t \le 60,\ d/t \le 50",
+            r"\text{internal element: } b/t \le 500; \quad \text{web: } 45^\circ \le \phi \le 90^\circ,\ h/t \le 500\sin\phi",
+            r"0.2 \le c/b \le 0.6\ (5.2\mathrm{a}); \quad 0.1 \le d/b \le 0.3\ (5.2\mathrm{b})",
         ],
     },
 }
