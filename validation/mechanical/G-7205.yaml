@@ -1,0 +1,197 @@
+calculation: mechanical/G-7205
+cases:
+- id: G-7205-V1
+  title: Q235 channel with four 90° corners, l = A/t
+  kind: hand_calculation
+  source: f' = [1 + (12·1.58 − 10)t/l·1]f.
+  inputs:
+    design_strength: 205 MPa
+    thickness: 2.5 mm
+    forming: other
+    steel_grade: Q235
+    corners: 4
+    area: 1000 mm**2
+  expect:
+    warnings:
+    - full_section_only
+    results:
+      enhancement_factor:
+        value: 1.056
+        unit: '1'
+        rel_tol: 1.0e-05
+      centreline_length:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      angle_sum:
+        value: 6.28319
+        unit: rad
+        rel_tol: 1.0e-05
+      forming_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio_used:
+        value: 1.58
+        unit: '1'
+        rel_tol: 1.0e-05
+      enhanced_strength:
+        value: 216.48000000000002
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7205-V2
+  title: Q345 round-to-square tube, l from (C.0.1-2)
+  kind: hand_calculation
+  source: '100×100×4 tube, r = 3 mm: l'' = 4(100 − 2(r + t)), η = 1.7.'
+  inputs:
+    design_strength: 300 MPa
+    thickness: 4 mm
+    forming: round_to_square_tube
+    steel_grade: Q345
+    corners: 4
+    flat_width: 344 mm
+    inner_radius: 3 mm
+  expect:
+    warnings:
+    - full_section_only
+    results:
+      enhancement_factor:
+        value: 1.14056
+        unit: '1'
+        rel_tol: 1.0e-05
+      angle_sum:
+        value: 6.28319
+        unit: rad
+        rel_tol: 1.0e-05
+      forming_factor:
+        value: 1.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio_used:
+        value: 1.48
+        unit: '1'
+        rel_tol: 1.0e-05
+      centreline_length:
+        value: 375.41592653589794
+        unit: mm
+        rel_tol: 1.0e-09
+      enhanced_strength:
+        value: 342.1676303029362
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7205-V3
+  title: Other steel with γ = 1.35 and two 135° bends
+  kind: hand_calculation
+  source: θ = 3π/4.
+  inputs:
+    design_strength: 215 MPa
+    thickness: 3 mm
+    forming: other
+    steel_grade: other
+    strength_ratio: 1.35
+    corners: 2
+    corner_angle: 135 deg
+    area: 900 mm**2
+  expect:
+    warnings:
+    - full_section_only
+    results:
+      enhancement_factor:
+        value: 1.0465
+        unit: '1'
+        rel_tol: 1.0e-05
+      centreline_length:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-05
+      angle_sum:
+        value: 4.71239
+        unit: rad
+        rel_tol: 1.0e-05
+      forming_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio_used:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      enhanced_strength:
+        value: 224.9975
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7205-B1
+  title: 'Boundary: γ = 10/12 gives no enhancement'
+  kind: boundary
+  source: 12γ − 10 = 0.
+  inputs:
+    design_strength: 205 MPa
+    thickness: 2 mm
+    forming: other
+    steel_grade: other
+    strength_ratio: 1.0
+    corners: 4
+    area: 800 mm**2
+  expect:
+    warnings:
+    - full_section_only
+    results:
+      enhanced_strength:
+        value: 207.05
+        unit: MPa
+        rel_tol: 1.0e-05
+      centreline_length:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-05
+      angle_sum:
+        value: 6.28319
+        unit: rad
+        rel_tol: 1.0e-05
+      forming_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio_used:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      enhancement_factor:
+        value: 1.01
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7205-R1
+  title: 'Reject: neither A nor l'' given'
+  kind: reject
+  source: l needed.
+  inputs:
+    design_strength: 205 MPa
+    thickness: 2 mm
+    forming: other
+    steel_grade: Q235
+    corners: 4
+  expect_error: missing_input
+- id: G-7205-R2
+  title: 'Reject: other steel without γ'
+  kind: reject
+  source: γ needed.
+  inputs:
+    design_strength: 205 MPa
+    thickness: 2 mm
+    forming: other
+    steel_grade: other
+    corners: 4
+    area: 800 mm**2
+  expect_error: missing_input
+- id: G-7205-R3
+  title: 'Reject: flat width without the bend radius'
+  kind: reject
+  source: r needed.
+  inputs:
+    design_strength: 205 MPa
+    thickness: 2 mm
+    forming: other
+    steel_grade: Q235
+    corners: 4
+    flat_width: 300 mm
+  expect_error: missing_input

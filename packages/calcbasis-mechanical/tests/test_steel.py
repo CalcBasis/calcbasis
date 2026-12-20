@@ -4084,3 +4084,38 @@ def test_batch91_double_angle_compression_and_composite_slab_bending():
     heavy = _run("G-7514", effective_area="6000 mm**2", **slab)
     assert light["neutral_axis_in_sheeting"] == 0 and heavy["neutral_axis_in_sheeting"] == 1
     assert heavy["sagging_resistance"] > light["sagging_resistance"]
+
+
+def test_batch92_gb_cold_formed_effective_width_beam_and_cold_work():
+    plate = dict(
+        thickness="1 mm", element_type="stiffened", max_stress="205 MPa", min_stress="205 MPa", control_stress="205 MPa"
+    )
+    alone = _run("G-7201", width="180 mm", **plate)
+    restrained = _run("G-7201", width="180 mm", adjacent_type="stiffened", adjacent_width="76 mm", **plate)
+    # a narrow adjacent wall restrains the wide one, so more of it is effective
+    assert restrained["effective_width"] > alone["effective_width"]
+    assert _run("G-7201", width="30 mm", **plate)["effective_width"] == pytest.approx(30)
+    beam = dict(
+        area="1000 mm**2",
+        depth="160 mm",
+        inertia_y="0.6e6 mm**4",
+        warping_constant="3.0e9 mm**6",
+        torsion_constant="2000 mm**4",
+        modulus_x="3.5e4 mm**3",
+        yield_strength="235 MPa",
+        design_strength="205 MPa",
+        span="6 m",
+        load_case="uniform_load",
+        moment="4 kN*m",
+        effective_modulus="3.3e4 mm**3",
+    )
+    free = _run("G-7202", lateral_bracing="none", **beam)
+    braced = _run("G-7202", lateral_bracing="midspan", **beam)
+    assert braced["stability_factor"] > free["stability_factor"]
+    top = _run("G-7202", lateral_bracing="none", load_offset="-80 mm", **beam)
+    bottom = _run("G-7202", lateral_bracing="none", load_offset="80 mm", **beam)
+    assert top["stability_factor"] < free["stability_factor"] < bottom["stability_factor"]
+    cold = dict(design_strength="205 MPa", thickness="2.5 mm", steel_grade="Q235", corners=4, area="1000 mm**2")
+    welded_tube = _run("G-7205", forming="round_to_square_tube", **cold)
+    open_section = _run("G-7205", forming="other", **cold)
+    assert welded_tube["enhanced_strength"] - 205 == pytest.approx(1.7 * (open_section["enhanced_strength"] - 205))
