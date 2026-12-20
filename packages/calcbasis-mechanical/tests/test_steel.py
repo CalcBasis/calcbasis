@@ -4272,3 +4272,16 @@ def test_batch99_flange_forces_uniform_force_method_and_floor_frequency():
     both = _run("G-8101", beam_span="9000 mm", beam_load="6 kN/m", beam_inertia="3.0e8 mm**4",
                 girder_span="9000 mm", girder_load="6 kN/m", girder_inertia="3.0e8 mm**4")  # fmt: skip
     assert both["system_frequency"] == pytest.approx(beam["beam_frequency"] / math.sqrt(2))
+
+
+def test_batch100_beam_splice_and_vortex_shedding():
+    sec = dict(beam_depth="500 mm", flange_width="200 mm", flange_thickness="16 mm", web_thickness="10 mm")
+    splice = _run("G-6302", **sec, moment="200 kN*m", shear="150 kN", bolt_group_eccentricity="60 mm")
+    assert splice["flange_moment"] + splice["web_moment"] == pytest.approx(200.0)
+    assert splice["web_design_moment"] == pytest.approx(splice["web_moment"] + 9.0)
+    stack = dict(diameter="1 m", height="30 m", natural_frequency="1.2 Hz", equivalent_mass="300 kg/m",
+                 mean_wind_velocity="25 m/s")  # fmt: skip
+    damped = _run("G-9403", **stack, log_decrement="0.04")
+    light = _run("G-9403", **stack, log_decrement="0.012")
+    assert damped["critical_velocity"] == pytest.approx(1.2 / 0.18)
+    assert light["amplitude"] > damped["amplitude"] * 3
