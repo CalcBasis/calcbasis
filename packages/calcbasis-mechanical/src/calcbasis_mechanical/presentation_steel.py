@@ -97,6 +97,13 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "λ_n,b": r"\lambda_{n,b}",
+    "N_E2": r"N_{E2}",
+    "V_pb": r"V_{pb}",
+    "f_vy": r"f_{vy}",
+    "f_ce": r"f_{ce}",
+    "σ_ce": r"\sigma_{ce}",
+    "A_ce": r"A_{ce}",
     "Y_ENA": r"Y_{ENA}",
     "I_LB": r"I_{LB}",
     "I_equiv": r"I_{equiv}",
@@ -5617,6 +5624,49 @@ STEEL = {
             r"\Delta\sigma = \sigma_{max} - \sigma_{min} \ \text{(welded)}, \quad \sigma_{max} - 0.7\sigma_{min} \ \text{(non-welded)}",
             r"\Delta\sigma < \gamma_t [\Delta\sigma_L]_{1\times10^8}; \quad \gamma_t = (25/t)^{0.25} \text{ or } (30/d)^{0.25}",
             r"\text{AISC: } \Delta\sigma < F_{TH}; \quad \sigma_{peak} \le 0.66 F_y",
+        ],
+    },
+    "mechanical/G-1408": {
+        "group": "steel-sections",
+        "slug": "g-1408-gb-seismic-ductility-limits",
+        "featured_case": "G-1408-V1",
+        "guidance": (
+            "Use this for the GB 50017 17.3.4 to 17.3.6 seismic requirements of a steel frame by ductility grade: the lowest width-to-thickness grade and axial and shear limits at the beam-end plastic zone, the lambda_n,b limit of slab-braced I-beams, column slenderness and the panel-zone lambda_n,s."
+        ),
+        "formulas_latex": [
+            r"\text{beam end, grades V to I: } S5 \text{ to } S1",
+            r"\text{IV, III: } N_{E2} \le 0.15Af,\ V_{pb} \le 0.5h_w t_w f_v; \quad \text{II, I: } f_y,\ f_{vy}",
+            r"\lambda_{n,b} \le 0.25\ (\text{I, II}),\ 0.40\ (\text{III}),\ 0.55\ (\text{IV}),\ 0.80\ (\text{V})",
+            r"N_p/(Af_y) \le 0.15: \ \lambda \le 180\ (\text{V}),\ 150\ (\text{IV}),\ 120\varepsilon_k\ (\text{I to III})",
+            r"N_p/(Af_y) > 0.15: \ \lambda \le 125\,[1 - N_p/(Af_y)]\,\varepsilon_k",
+            r"\lambda_{n,s} \le 0.4\ (\text{I, II}),\ 0.6\ (\text{III}),\ 0.8\ (\text{IV}),\ 1.2\ (\text{V})",
+        ],
+    },
+    "mechanical/G-5303": {
+        "group": "steel-plates",
+        "slug": "g-5303-gb-bearing-stiffener",
+        "featured_case": "G-5303-V1",
+        "guidance": (
+            "Use this to check a pair of plate bearing stiffeners of a beam by GB 50017 6.3.7: out-of-plane stability as a strut of length h_0 with 15 epsilon_k t_w of web each side, and the end bearing stress when the stiffener is planed to bear."
+        ),
+        "formulas_latex": [
+            r"l_s = t_s + 2 \cdot 15\varepsilon_k t_w \ (\text{one side at a beam end}), \quad \varepsilon_k = \sqrt{235/f_y}",
+            r"A = 2b_s t_s + (l_s - t_s)t_w; \quad I_z = \dfrac{t_s(2b_s + t_w)^3}{12} + \dfrac{(l_s - t_s)t_w^3}{12}",
+            r"\lambda_z = h_0/i_z; \quad \dfrac{N}{\varphi A f} \le 1 \quad (7.2.1)",
+            r"\sigma_{ce} = N/A_{ce} \le f_{ce}, \quad A_{ce} = 2(b_s - \text{cut})\,t_s",
+        ],
+    },
+    "mechanical/G-8306": {
+        "group": "steel-sections",
+        "slug": "g-8306-gb-brittle-fracture-detailing",
+        "featured_case": "G-8306-V2",
+        "guidance": (
+            "Use this to check the GB 50017 16.4 detailing rules against brittle fracture for steel structures working at or below -20 degrees C, such as weld toe clearance on gussets, transition radius, splice free length, cut edges, holes and weld grades."
+        ),
+        "formulas_latex": [
+            r"T \le -20^\circ\mathrm{C}: \ \text{weld toes} \ge 2.5t; \ r \ge 60\text{ mm}; \ \text{splice free length} \ge 5t",
+            r"T \le -20^\circ\mathrm{C}: \ \text{planed edges},\ \text{drilled holes},\ \text{butt welds grade} \ge 2",
+            r"T \le -30^\circ\mathrm{C}: \ \text{solid-web, not hand-welded lattice members}",
         ],
     },
 }
