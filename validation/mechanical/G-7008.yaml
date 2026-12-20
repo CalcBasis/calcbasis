@@ -755,3 +755,366 @@ cases:
     end_distance: 0 mm
     loading: single
   expect_error: out_of_scope
+- id: G-7008-V13
+  title: Trapezoidal sheeting, internal support (category 2, β_V = 0)
+  kind: hand_calculation
+  source: Equal shears give β_V = 0 ≤ 0.2, so l_a = s_s = 100 mm; α = 0.15; (6.18) with t = 0.75, r = 3, φ = 70°.
+  inputs:
+    webs: two_or_more
+    basic_yield_strength: 350 MPa
+    thickness: 0.75 mm
+    web_height: 100 mm
+    inner_radius: 3 mm
+    web_angle: 70 deg
+    bearing_length: 100 mm
+    end_distance: 500 mm
+    category: category_2
+    profile: sheeting
+    shear_larger: 5 kN
+    shear_smaller: 5 kN
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 18.84
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_bearing_length:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      alpha:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      web_resistance:
+        value: 3.709133463282079
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-V14
+  title: Sheeting end support (category 1)
+  kind: hand_calculation
+  source: l_a = 10 mm, α = 0.075.
+  inputs:
+    webs: two_or_more
+    basic_yield_strength: 350 MPa
+    thickness: 0.75 mm
+    web_height: 100 mm
+    inner_radius: 3 mm
+    web_angle: 70 deg
+    bearing_length: 100 mm
+    end_distance: 500 mm
+    category: category_1
+    profile: sheeting
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 4.48876
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_bearing_length:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      alpha:
+        value: 0.075
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 0.8837241214239464
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-V15
+  title: Liner tray, category 2 with β_V = 0.25 (interpolated l_a)
+  kind: hand_calculation
+  source: '|V1| = 5, |V2| = 3: β_V = 2/8 = 0.25, l_a = 100 + (10 − 100)·0.5 = 55 mm; α = 0.115.'
+  inputs:
+    webs: two_or_more
+    basic_yield_strength: 350 MPa
+    thickness: 0.75 mm
+    web_height: 100 mm
+    inner_radius: 3 mm
+    web_angle: 70 deg
+    bearing_length: 100 mm
+    end_distance: 500 mm
+    category: category_2
+    profile: liner_tray_or_hat
+    shear_larger: 5 kN
+    shear_smaller: 3 kN
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 11.5868
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_bearing_length:
+        value: 55.0
+        unit: mm
+        rel_tol: 1.0e-05
+      alpha:
+        value: 0.115
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 2.281155302922998
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-V16
+  title: Category 2 with β_V ≥ 0.3 gives l_a = 10 mm
+  kind: hand_calculation
+  source: '|V1| = 5, |V2| = 2.5: β_V = 1/3.'
+  inputs:
+    webs: two_or_more
+    basic_yield_strength: 350 MPa
+    thickness: 0.75 mm
+    web_height: 100 mm
+    inner_radius: 3 mm
+    web_angle: 70 deg
+    bearing_length: 100 mm
+    end_distance: 500 mm
+    category: category_2
+    profile: sheeting
+    shear_larger: 5 kN
+    shear_smaller: 2.5 kN
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 8.97751
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_bearing_length:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      alpha:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.333333
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 1.7674482428478928
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-V17
+  title: Stiffened web, factor κ_a,s of (6.22)
+  kind: hand_calculation
+  source: 'e_max/t = 5.33: 1.45 − 0.267 = 1.183; cap 0.95 + 35000·0.5625·2/(150²·40) = 0.9938 governs.'
+  inputs:
+    webs: two_or_more
+    basic_yield_strength: 350 MPa
+    thickness: 0.75 mm
+    web_height: 100 mm
+    inner_radius: 3 mm
+    web_angle: 70 deg
+    bearing_length: 100 mm
+    end_distance: 500 mm
+    category: category_1
+    profile: sheeting
+    fold_eccentricity_max: 4 mm
+    fold_eccentricity_min: 2 mm
+    developed_flange_width: 150 mm
+    slant_height: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      resistance_factor:
+        value: 4.4607
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_bearing_length:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      alpha:
+        value: 0.075
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffened_web_factor:
+        value: 0.99375
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_resistance:
+        value: 0.8782008456650466
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-V18
+  title: Perpendicular webs, γM1 = 1.1, with F_Ed
+  kind: hand_calculation
+  source: φ = 90°, l_a = s_s = 50 mm.
+  inputs:
+    webs: two_or_more
+    basic_yield_strength: 350 MPa
+    thickness: 0.75 mm
+    web_height: 100 mm
+    inner_radius: 3 mm
+    web_angle: 90 deg
+    bearing_length: 50 mm
+    end_distance: 500 mm
+    category: category_2
+    profile: sheeting
+    shear_larger: 4 kN
+    shear_smaller: 4 kN
+    gamma_m1: 1.1
+    design_force: 2 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.675736
+        unit: '1'
+        rel_tol: 1.0e-05
+      resistance_factor:
+        value: 16.5369
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_bearing_length:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-05
+      alpha:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      web_resistance:
+        value: 2.959736732634246
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-B2
+  title: 'Boundary: l_a capped at 200 mm'
+  kind: boundary
+  source: s_s = 300 mm with β_V = 0.
+  inputs:
+    webs: two_or_more
+    basic_yield_strength: 350 MPa
+    thickness: 0.75 mm
+    web_height: 100 mm
+    inner_radius: 3 mm
+    web_angle: 70 deg
+    bearing_length: 300 mm
+    end_distance: 500 mm
+    category: category_2
+    profile: sheeting
+    shear_larger: 5 kN
+    shear_smaller: 5 kN
+  expect:
+    warnings:
+    - bearing_length_capped
+    results:
+      resistance_factor:
+        value: 24.8145
+        unit: '1'
+        rel_tol: 1.0e-05
+      expression:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_bearing_length:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      alpha:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      web_resistance:
+        value: 4.88536190923421
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7008-R3
+  title: 'Reject: free-end distance below 40 mm'
+  kind: reject
+  source: 6.1.7.3(1) needs c ≥ 40 mm.
+  inputs:
+    webs: two_or_more
+    basic_yield_strength: 350 MPa
+    thickness: 0.75 mm
+    web_height: 100 mm
+    inner_radius: 3 mm
+    web_angle: 70 deg
+    bearing_length: 100 mm
+    end_distance: 30 mm
+    category: category_1
+    profile: sheeting
+  expect_error: out_of_scope
+- id: G-7008-R4
+  title: 'Reject: category 2 without shear forces'
+  kind: reject
+  source: β_V cannot be found.
+  inputs:
+    webs: two_or_more
+    basic_yield_strength: 350 MPa
+    thickness: 0.75 mm
+    web_height: 100 mm
+    inner_radius: 3 mm
+    web_angle: 70 deg
+    bearing_length: 100 mm
+    end_distance: 500 mm
+    category: category_2
+    profile: sheeting
+  expect_error: missing_input
+- id: G-7008-R5
+  title: 'Reject: stiffener eccentricity outside 2 < e_max/t < 12'
+  kind: reject
+  source: e_max/t = 1.33.
+  inputs:
+    webs: two_or_more
+    basic_yield_strength: 350 MPa
+    thickness: 0.75 mm
+    web_height: 100 mm
+    inner_radius: 3 mm
+    web_angle: 70 deg
+    bearing_length: 100 mm
+    end_distance: 500 mm
+    category: category_1
+    profile: sheeting
+    fold_eccentricity_max: 1 mm
+    fold_eccentricity_min: 0.5 mm
+    developed_flange_width: 150 mm
+    slant_height: 40 mm
+  expect_error: out_of_scope

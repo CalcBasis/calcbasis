@@ -97,6 +97,18 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "S_min": r"S_{min}",
+    "F_cr": r"F_{cr}",
+    "F_n": r"F_n",
+    "t_dp": r"t_{dp}",
+    "R_n,col": r"R_{n,col}",
+    "R_n,dp": r"R_{n,dp}",
+    "f_yf": r"f_{yf}",
+    "f_yw": r"f_{yw}",
+    "φ_h": r"\phi_h",
+    "l_a": r"l_a",
+    "β_V": r"\beta_V",
+    "κ_a,s": r"\kappa_{a,s}",
     "E_s,ser": r"E_{s,ser}",
     "E_s,1": r"E_{s,1}",
     "E_s,2": r"E_{s,2}",
@@ -5317,7 +5329,7 @@ STEEL = {
         "slug": "g-7008-en-web-crippling",
         "featured_case": "G-7008-V1",
         "guidance": (
-            "Use this to find the web crippling resistance R_w,Rd of a cold-formed section with a single unstiffened web, such as a channel or Z purlin, under a local load or support reaction, by EN 1993-1-3 clause 6.1.7.2."
+            "Use this to find the web crippling resistance R_w,Rd of a cold-formed section under a local load or support reaction by EN 1993-1-3 6.1.7: a single web such as a channel or Z purlin (6.1.7.2), each web of sheeting, liner trays and hat sections (6.1.7.3), and webs with folded stiffeners (6.1.7.4)."
         ),
         "formulas_latex": [
             r"k = f_{yb}/228; \quad k_1 = 1.33 - 0.33k; \quad k_2 = 1.15 - 0.15r/t\ (0.50 \text{ to } 1.0)",
@@ -5337,6 +5349,13 @@ STEEL = {
             r"k_7 = 1 + \dfrac{h_w}{750t}\ (s_s/t < 150), \quad 1.20 \text{ otherwise}",
             r"k_8 = 1/k\ (s_s/t < 66.5), \quad \left(1.10 - \dfrac{h_w}{665t}\right)/k \text{ otherwise}",
             r"k_{10} = \left(0.98 - \dfrac{h_w}{865t}\right)/k; \quad k_{11} = 0.64 + 0.31t/1.9",
+            r"(6.18)\ R_{w,Rd} = \alpha t^2\sqrt{f_{yb}E}\left(1 - 0.1\sqrt{r/t}\right)\left[0.5 + \sqrt{0.02\,l_a/t}\right]",
+            r"\qquad \times \left[2.4 + (\phi/90)^2\right]/\gamma_{M1} \text{ per web}",
+            r"l_a = 10 \text{ mm (category 1)};\ l_a \le 200 \text{ mm}",
+            r"\text{Category 2: } l_a = s_s\ (\beta_V \le 0.2),\ 10 \text{ mm}\ (\beta_V \ge 0.3), \text{ linear between}",
+            r"\beta_V = \dfrac{|V_{Ed,1}| - |V_{Ed,2}|}{|V_{Ed,1}| + |V_{Ed,2}|}",
+            r"\alpha = 0.075,\ 0.057 \text{ (cat. 1)};\ 0.15,\ 0.115 \text{ (cat. 2) for sheeting, liner trays}",
+            r"(6.22)\ \kappa_{a,s} = 1.45 - 0.05\,e_{max}/t \le 0.95 + 35000\,t^2 e_{min}/(b_d^2 s_p)",
         ],
     },
     "mechanical/G-7009": {
@@ -5454,6 +5473,53 @@ STEEL = {
             r"E_{s,i} = \dfrac{E}{1 + 0.002\,\dfrac{E}{\sigma_{i,Ed,ser}}\left(\dfrac{\sigma_{i,Ed,ser}}{f_y}\right)^n} \quad (4.2)",
             r"E_{s,ser} = \dfrac{E_{s,1} + E_{s,2}}{2} \quad (4.1)",
             r"n \text{ from table 4.1 for the grade and rolling direction}",
+        ],
+    },
+    "mechanical/G-3011": {
+        "group": "steel-beams",
+        "slug": "g-3011-aisc-unsymmetric-flexure",
+        "featured_case": "G-3011-V1",
+        "guidance": (
+            "Use this for the flexural strength of an unsymmetrical shape other than a single angle, such as a Z section or an unequal-flange built-up beam, by AISC 360 section F12, with buckling stresses found by analysis."
+        ),
+        "formulas_latex": [
+            r"M_n = F_n S_{min} \quad (\mathrm{F12\text{-}1})",
+            r"\text{Yielding: } F_n = F_y \quad (\mathrm{F12\text{-}2})",
+            r"\text{Lateral-torsional buckling: } F_n = F_{cr} \le F_y \quad (\mathrm{F12\text{-}3})",
+            r"\text{Local buckling: } F_n = F_{cr} \le F_y \quad (\mathrm{F12\text{-}4})",
+            r"\text{Z shapes: } F_{cr,LTB} = 0.5\,F_{cr} \text{ of the matching channel (user note)}",
+            r"M_c = 0.90\,M_n \text{ (LRFD) or } M_n/1.67 \text{ (ASD)}",
+        ],
+    },
+    "mechanical/G-5404": {
+        "group": "steel-plates",
+        "slug": "g-5404-en-hybrid-girder",
+        "featured_case": "G-5404-V1",
+        "guidance": (
+            "Use this to check a hybrid plate girder, with flanges of a higher steel grade than the web, against EN 1993-1-5 4.3(6): the limit on f_yf/f_yw, the web stress limit and the effective web found with f_yf."
+        ),
+        "formulas_latex": [
+            r"f_{yf}/f_{yw} \le \phi_h \ (\phi_h = 2.0 \text{ recommended}) \quad 4.3(6)",
+            r"\sigma_{w,Ed} \le f_{yw} \quad 4.3(6)(\mathrm{a})",
+            r"\varepsilon = \sqrt{235/f_{yf}}; \quad \bar{\lambda}_p = \dfrac{\bar{b}/t_w}{28.4\,\varepsilon\sqrt{k_\sigma}} \quad 4.3(6)(\mathrm{b}),\ 4.4(2)",
+            r"\rho = 1 \text{ for } \bar{\lambda}_p \le 0.5 + \sqrt{0.085 - 0.055\psi}, \text{ else } \dfrac{\bar{\lambda}_p - 0.055(3 + \psi)}{\bar{\lambda}_p^2} \le 1",
+            r"\Delta\sigma \text{ limit} = 1.5 f_{yf} \quad 4.3(8)",
+        ],
+    },
+    "mechanical/G-6007": {
+        "group": "steel-joints",
+        "slug": "g-6007-aisc-doubler-plate",
+        "featured_case": "G-6007-V1",
+        "guidance": (
+            "Use this to size a doubler plate for a column web panel zone that is too weak in shear by AISC 360 J10.6, or to check a chosen doubler, its share of the shear and the shear flow its edge welds carry (J10.9)."
+        ),
+        "formulas_latex": [
+            r"R_{n,col} \text{ from J10-9 to J10-12 (see G-6001)}",
+            r"\Delta R_n = R_r/0.90 - R_{n,col} \text{ (LRFD) or } 1.67 R_r - R_{n,col} \text{ (ASD)}",
+            r"t_{dp,req} = \dfrac{\Delta R_n}{0.60\,F_{y,dp}\,d_c\,n_p}, \quad n_p = 1 \text{ or } 2",
+            r"R_{n,dp} = 0.60\,F_{y,dp}\,d_c\,t_{dp}\,n_p; \quad R_c = \phi(R_{n,col} + R_{n,dp}) \text{ or } (R_{n,col} + R_{n,dp})/\Omega",
+            r"q_w = \dfrac{R_r\,R_{n,dp}}{(R_{n,col} + R_{n,dp})\,n_p\,d_c}",
+            r"C_{v1} = 1 \text{ when } h_{dp}/t_{dp} \le 1.10\sqrt{5.34E/F_{y,dp}} \quad (\mathrm{G2.1(b)})",
         ],
     },
 }
