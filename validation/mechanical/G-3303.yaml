@@ -1,0 +1,165 @@
+calculation: mechanical/G-3303
+cases:
+- id: G-3303-V1
+  title: Built-in cantilever, free tip, normal load
+  kind: hand_calculation
+  source: 'Table 8.1 d) 1): L_E = 0.8L = 2.4 m.'
+  inputs:
+    length: 3 m
+    support: fully_restrained
+    tip: free
+    radius_minor: 40 mm
+  expect:
+    no_warnings: true
+    results:
+      table_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      tip_moment_increase:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      effective_length:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-12
+      slenderness:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-3303-V2
+  title: Cantilever over a support with lateral restraint to the top flange, destabilizing
+  kind: hand_calculation
+  source: 'Table 8.1 a) 1): 7.5L = 22.5 m.'
+  inputs:
+    length: 3 m
+    support: continuous_lateral_top
+    tip: free
+    loading: destabilizing
+  expect:
+    no_warnings: true
+    results:
+      table_factor:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      tip_moment_increase:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      effective_length:
+        value: 22.5
+        unit: m
+        rel_tol: 1.0e-12
+- id: G-3303-V3
+  title: Partial torsional restraint, torsional restraint at the tip
+  kind: hand_calculation
+  source: 'Table 8.1 b) 3): 1.6L = 4.8 m.'
+  inputs:
+    length: 3 m
+    support: continuous_partial_torsional
+    tip: torsional
+  expect:
+    no_warnings: true
+    results:
+      table_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      tip_moment_increase:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      effective_length:
+        value: 4.8
+        unit: m
+        rel_tol: 1.0e-12
+- id: G-3303-V4
+  title: Dominant tip moment, small table factor
+  kind: hand_calculation
+  source: 'c) 4) normal: 0.7L = 2.1 m; increase max(0.3 × 2.1, 0.3 × 3) = 0.9 m; L_E = 3.0 m.'
+  inputs:
+    length: 3 m
+    support: continuous_lateral_torsional
+    tip: lateral_torsional
+    tip_moment: dominant
+  expect:
+    no_warnings: true
+    results:
+      table_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-12
+      tip_moment_increase:
+        value: 0.9
+        unit: m
+        rel_tol: 1.0e-12
+- id: G-3303-V5
+  title: Dominant tip moment, large table factor
+  kind: hand_calculation
+  source: 'b) 1) normal: 2.0L = 6 m; increase max(1.8, 0.9) = 1.8 m; L_E = 7.8 m.'
+  inputs:
+    length: 3 m
+    support: continuous_partial_torsional
+    tip: free
+    tip_moment: dominant
+  expect:
+    no_warnings: true
+    results:
+      table_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      tip_moment_increase:
+        value: 1.8
+        unit: m
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 7.8
+        unit: m
+        rel_tol: 1.0e-12
+- id: G-3303-B1
+  title: 'Boundary: built-in, both restraints at the tip, destabilizing'
+  kind: boundary
+  source: 'd) 4): 0.5L under both loadings.'
+  inputs:
+    length: 3 m
+    support: fully_restrained
+    tip: lateral_torsional
+    loading: destabilizing
+  expect:
+    no_warnings: true
+    results:
+      table_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      tip_moment_increase:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      effective_length:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-12
+- id: G-3303-R1
+  title: 'Reject: unknown support'
+  kind: reject
+  inputs:
+    length: 3 m
+    support: pinned
+    tip: free
+  expect_error: invalid_value
+- id: G-3303-R2
+  title: 'Reject: zero length'
+  kind: reject
+  inputs:
+    length: 0 m
+    support: fully_restrained
+    tip: free
+  expect_error: out_of_scope

@@ -97,6 +97,12 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "L_LT": r"L_{LT}",
+    "ΔL_E": r"\Delta L_E",
+    "L_E/L_LT": r"L_E/L_{LT}",
+    "L_E,1": r"L_{E,1}",
+    "L_E,2": r"L_{E,2}",
+    "M_tip": r"M_{tip}",
     "p_y'": r"p_y'",
     "λ_LT": r"\lambda_{LT}",
     "m_LT": r"m_{LT}",
@@ -6893,6 +6899,31 @@ STEEL = {
             r"\eta_{LT} = 7.0(\lambda_{LT} - \lambda_{L0})/1000\ (\text{rolled}), \quad \lambda_{L0} = 0.4\sqrt{\pi^2 E / p_y}",
             r"m_{LT} = 0.2 + \frac{0.15 M_2 + 0.5 M_3 + 0.15 M_4}{M_{max}} \ge 0.44, \quad m_{LT} M_x \le p_b S_x",
             r"\lambda_w = \sqrt{p_v / q_e}, \quad q_e = \left(0.75 + \frac{1}{(a/d)^2}\right)\left(\frac{1000}{d/t}\right)^2\ (a/d \le 1)",
+        ],
+    },
+    "mechanical/G-3303": {
+        "group": "steel-beams",
+        "slug": "g-3303-hk-cantilever-effective-length",
+        "featured_case": "G-3303-V4",
+        "guidance": (
+            "Use this to get the effective length of a steel cantilever for a lateral-torsional buckling check: choose how the support and the tip are restrained and whether the load sits on a free top flange, and it reads the factor from the Hong Kong steel code table and adds the increase for a dominant tip moment."
+        ),
+        "formulas_latex": [
+            r"L_E = k\,L, \quad k \text{ from table 8.1}",
+            r"\text{dominant tip moment: } L_E + \max(0.3\,k L,\ 0.3 L)",
+        ],
+    },
+    "mechanical/G-3305": {
+        "group": "steel-beams",
+        "slug": "g-3305-hk-beam-effective-length",
+        "featured_case": "G-3305-V3",
+        "guidance": (
+            "Use this to get the effective length of a simply supported beam or beam segment for a lateral-torsional buckling check, from how the compression flange is held at the supports, any intermediate lateral restraints, and whether the load is destabilizing, following the Hong Kong steel code."
+        ),
+        "formulas_latex": [
+            r"L_E = L_{LT},\ 0.8 L_{LT},\ 1.2 L_{LT} + 2D; \quad \times 1.2 \text{ for destabilizing loads}",
+            r"\text{between restraints: } L_E = 1.0 L_{LT}\ (\text{normal}),\ 1.2 L_{LT}\ (\text{destabilizing})",
+            r"\text{end segment: mean of the two values}",
         ],
     },
 }

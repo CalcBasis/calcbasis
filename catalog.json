@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 887,
+    "available": 889,
     "hosted": 82,
     "planned": 0
   },
@@ -45374,6 +45374,417 @@
       "featured_case": "G-3302-V1"
     },
     {
+      "id": "mechanical/G-3303",
+      "name": "Cantilever effective length for lateral-torsional buckling (Hong Kong steel code)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective length L_E of a steel cantilever for lateral-torsional buckling from the support and tip restraint conditions and the loading condition, by table 8.1 of the Hong Kong Code of Practice for the Structural Use of Steel 2011, with the increase for a dominant tip moment.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Cantilever length L.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "support",
+          "description": "Restraint at the support.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "support",
+          "choices": [
+            "continuous_lateral_top",
+            "continuous_partial_torsional",
+            "continuous_lateral_torsional",
+            "fully_restrained"
+          ],
+          "symbol_latex": "\\mathrm{support}"
+        },
+        {
+          "name": "tip",
+          "description": "Restraint at the tip.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "tip",
+          "choices": [
+            "free",
+            "lateral",
+            "torsional",
+            "lateral_torsional"
+          ],
+          "symbol_latex": "\\mathrm{tip}"
+        },
+        {
+          "name": "loading",
+          "description": "Loading condition (8.3.3).",
+          "kind": "choice",
+          "required": false,
+          "symbol": "load",
+          "choices": [
+            "normal",
+            "destabilizing"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "Load not on a free top flange."
+          },
+          "symbol_latex": "\\mathrm{load}"
+        },
+        {
+          "name": "tip_moment",
+          "description": "A dominant moment at the tip.",
+          "kind": "choice",
+          "required": false,
+          "symbol": "M_tip",
+          "choices": [
+            "none",
+            "dominant"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "Loads along the cantilever."
+          },
+          "symbol_latex": "M_{tip}"
+        },
+        {
+          "name": "radius_minor",
+          "description": "Minor-axis radius of gyration, for λ = L_E/r_y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{y}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_length",
+          "description": "L_E including the tip moment increase.",
+          "unit": "m",
+          "symbol": "L_E",
+          "symbol_latex": "L_{E}"
+        },
+        {
+          "name": "slenderness",
+          "description": "L_E/r_y.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "λ"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "table_factor",
+          "description": "Factor of table 8.1.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "tip_moment_increase",
+          "description": "max(0.3k·L, 0.3L) for a dominant tip moment.",
+          "unit": "m",
+          "symbol": "ΔL_E",
+          "symbol_latex": "\\Delta L_E"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "L_E = k·L,   k from table 8.1",
+          "latex": "L_E = k\\,L, \\quad k \\text{ from table 8.1}"
+        },
+        {
+          "text": "dominant tip moment:  L_E + max(0.3·k·L, 0.3·L)",
+          "latex": "\\text{dominant tip moment: } L_E + \\max(0.3\\,k L,\\ 0.3 L)"
+        }
+      ],
+      "assumptions": [
+        "The cantilever has no intermediate lateral restraint."
+      ],
+      "limitations": [
+        "Cantilevers with intermediate restraints (8.3.4.3.2), loads applied far above the top flange and the NCCI SN006 and AISC approaches are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Code of Practice for the Structural Use of Steel 2011, Buildings Department, Hong Kong, 8.3.3 and 8.3.4.3",
+          "license_status": "method_cited",
+          "note": "Table 8.1 effective lengths of cantilevers without intermediate restraint, normal and destabilizing loads, for four support conditions (a) continuous with lateral restraint to the top flange, (b) continuous with partial torsional restraint, (c) continuous with lateral and torsional restraint, (d) restrained laterally, torsionally and against rotation on plan) and four tip conditions (free, lateral restraint to the top flange, torsional restraint, lateral and torsional restraint). 8.3.4.3.1: with a dominant moment at the tip the effective length is increased by the greater of 30 % of its value or 0.3L. 8.3.3: loads are destabilizing when applied to the top flange with the load and flange free to move relative to the shear centre. Read on the PDF published free by the Buildings Department."
+        }
+      ],
+      "related": [
+        "mechanical/G-4609",
+        "mechanical/G-3305"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-3303.yaml"
+      },
+      "name_zh": "悬臂梁侧扭屈曲有效长度（香港钢结构规范表 8.1）",
+      "keywords": [
+        "cantilever effective length lateral torsional buckling",
+        "cantilever beam LE table",
+        "destabilizing load cantilever",
+        "悬臂梁 计算长度 侧扭屈曲",
+        "悬臂梁 有效长度",
+        "悬臂 失稳荷载 有效长度"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3303-hk-cantilever-effective-length",
+      "guidance": "Use this to get the effective length of a steel cantilever for a lateral-torsional buckling check: choose how the support and the tip are restrained and whether the load sits on a free top flange, and it reads the factor from the Hong Kong steel code table and adds the increase for a dominant tip moment.",
+      "updated": "2026-12-21T07:30:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 408,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/408"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3303-V4"
+    },
+    {
+      "id": "mechanical/G-3305",
+      "name": "Beam effective length for lateral-torsional buckling (Hong Kong steel code)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Effective length of a simply supported steel beam or beam segment for lateral-torsional buckling from the restraint of the compression flange at the supports, intermediate lateral restraints and normal or destabilizing loading, by 8.3.4.1 and 8.3.4.2 of the Hong Kong Code of Practice for the Structural Use of Steel 2011.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "segment_length",
+          "description": "Length L_LT of the span or segment between lateral restraints.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_LT",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{LT}"
+        },
+        {
+          "name": "end_condition",
+          "description": "Restraint of the compression flange at the supports.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "end",
+          "choices": [
+            "lateral_restraint",
+            "rotation_restraint",
+            "unrestrained"
+          ],
+          "symbol_latex": "\\mathrm{end}"
+        },
+        {
+          "name": "segment",
+          "description": "Whole span without intermediate restraint, a segment between intermediate restraints, or an end segment from a support to a restraint.",
+          "kind": "choice",
+          "required": false,
+          "symbol": "seg",
+          "choices": [
+            "whole_span",
+            "between_restraints",
+            "end_segment"
+          ],
+          "default": {
+            "value": "whole_span",
+            "reason": "No intermediate restraint."
+          },
+          "symbol_latex": "\\mathrm{seg}"
+        },
+        {
+          "name": "loading",
+          "description": "Loading condition (8.3.3).",
+          "kind": "choice",
+          "required": false,
+          "symbol": "load",
+          "choices": [
+            "normal",
+            "destabilizing"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "Load not on a free top flange."
+          },
+          "symbol_latex": "\\mathrm{load}"
+        },
+        {
+          "name": "depth",
+          "description": "Beam depth D, needed for ends without lateral restraint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "radius_minor",
+          "description": "Minor-axis radius of gyration, for λ = L_E/r_y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_{y}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "effective_length",
+          "description": "L_E.",
+          "unit": "m",
+          "symbol": "L_E",
+          "symbol_latex": "L_{E}"
+        },
+        {
+          "name": "effective_length_factor",
+          "description": "L_E/L_LT.",
+          "unit": "1",
+          "symbol": "L_E/L_LT",
+          "symbol_latex": "L_E/L_{LT}"
+        },
+        {
+          "name": "slenderness",
+          "description": "L_E/r_y.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "λ"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "simple_beam_length",
+          "description": "L_E of 8.3.4.1 with the 1.2 destabilizing factor.",
+          "unit": "m",
+          "symbol": "L_E,1",
+          "symbol_latex": "L_{E,1}"
+        },
+        {
+          "name": "restrained_segment_length",
+          "description": "L_E of 8.3.4.2.",
+          "unit": "m",
+          "symbol": "L_E,2",
+          "symbol_latex": "L_{E,2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "L_E = L_LT,   0.8·L_LT,   1.2·L_LT + 2D  (8.14 to 8.16);  × 1.2 for destabilizing loads",
+          "latex": "L_E = L_{LT},\\ 0.8 L_{LT},\\ 1.2 L_{LT} + 2D; \\quad \\times 1.2 \\text{ for destabilizing loads}"
+        },
+        {
+          "text": "between restraints:  L_E = 1.0·L_LT (normal),  1.2·L_LT (destabilizing)",
+          "latex": "\\text{between restraints: } L_E = 1.0 L_{LT}\\ (\\text{normal}),\\ 1.2 L_{LT}\\ (\\text{destabilizing})"
+        },
+        {
+          "text": "end segment:  mean of the two values",
+          "latex": "\\text{end segment: mean of the two values}"
+        }
+      ],
+      "assumptions": [
+        "Intermediate restraints satisfy 8.3.1."
+      ],
+      "limitations": [
+        "Cantilevers are in G-3303. The warping and lateral restraint factors k and k_w of NCCI SN003 and loads applied far above the top flange are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Code of Practice for the Structural Use of Steel 2011, Buildings Department, Hong Kong, 8.3.4.1 and 8.3.4.2",
+          "license_status": "method_cited",
+          "note": "Simple beams without intermediate restraint: (a) compression flange laterally restrained at the supports, free to rotate on plan, nominal torsional restraint: L_E = L_LT (8.14); (b) compression flange fully restrained against rotation on plan at the supports: L_E = 0.8L_LT (8.15); (c) compression flange not laterally restrained at the supports and both flanges free to rotate on plan: L_E = 1.2L_LT + 2D (8.16); (d) destabilizing loads multiply the effective length by 1.2. 8.3.4.2: between adequate intermediate restraints L_E = 1.0L_LT (normal) or 1.2L_LT (destabilizing); for a segment with one end at a support and the other at an intermediate restraint, the mean of the 8.3.4.1 and 8.3.4.2 values. Read on the PDF published free by the Buildings Department."
+        }
+      ],
+      "related": [
+        "mechanical/G-3303",
+        "mechanical/G-4609"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-3305.yaml"
+      },
+      "name_zh": "简支梁与梁段侧扭屈曲有效长度：端部约束与失稳荷载（香港规范）",
+      "keywords": [
+        "beam effective length lateral torsional buckling end restraint",
+        "destabilizing load effective length 1.2",
+        "1.2L + 2D effective length",
+        "简支梁 侧扭屈曲 计算长度",
+        "梁 端部约束 有效长度",
+        "上翼缘荷载 失稳荷载 计算长度"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3305-hk-beam-effective-length",
+      "guidance": "Use this to get the effective length of a simply supported beam or beam segment for a lateral-torsional buckling check, from how the compression flange is held at the supports, any intermediate lateral restraints, and whether the load is destabilizing, following the Hong Kong steel code.",
+      "updated": "2026-12-21T07:30:42+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 408,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/408"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3305-V3"
+    },
+    {
       "id": "mechanical/G-3307",
       "name": "Members restrained along the tension flange: N_crT, C_m, C_n and taper factor (EN 1993-1-1 BB.3.3)",
       "version": "1.0.0",
@@ -66504,7 +66915,7 @@
       "group": "steel-columns",
       "slug": "g-4609-hk-member-design",
       "guidance": "Use this for member checks to the Hong Kong steel code: it gives the compressive strength of a strut on curves a0 to d, the bending strength of a beam against lateral-torsional buckling from its equivalent slenderness, or the shear buckling strength of a web, with the resistance when the section size is given.",
-      "updated": "2026-12-21T07:09:06+00:00",
+      "updated": "2026-12-21T07:30:15+00:00",
       "changes": [
         {
           "version": "1.0.0",

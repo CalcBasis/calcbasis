@@ -1,0 +1,184 @@
+calculation: mechanical/G-3305
+cases:
+- id: G-3305-V1
+  title: Simple beam, flange held laterally at the supports
+  kind: hand_calculation
+  source: '8.14: L_E = L_LT = 6 m.'
+  inputs:
+    segment_length: 6 m
+    end_condition: lateral_restraint
+    radius_minor: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      effective_length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      simple_beam_length:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-05
+      restrained_segment_length:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-12
+      slenderness:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-3305-V2
+  title: Flange restrained against rotation on plan
+  kind: hand_calculation
+  source: '8.15: 0.8 × 6 = 4.8 m.'
+  inputs:
+    segment_length: 6 m
+    end_condition: rotation_restraint
+  expect:
+    no_warnings: true
+    results:
+      effective_length_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      simple_beam_length:
+        value: 4.8
+        unit: m
+        rel_tol: 1.0e-05
+      restrained_segment_length:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 4.8
+        unit: m
+        rel_tol: 1.0e-12
+- id: G-3305-V3
+  title: Ends without lateral restraint, destabilizing load
+  kind: hand_calculation
+  source: '8.16: 1.2 × 6 + 2 × 0.5 = 8.2 m; × 1.2 = 9.84 m.'
+  inputs:
+    segment_length: 6 m
+    end_condition: unrestrained
+    depth: 500 mm
+    loading: destabilizing
+  expect:
+    no_warnings: true
+    results:
+      effective_length_factor:
+        value: 1.64
+        unit: '1'
+        rel_tol: 1.0e-05
+      simple_beam_length:
+        value: 9.84
+        unit: m
+        rel_tol: 1.0e-05
+      restrained_segment_length:
+        value: 7.2
+        unit: m
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 9.84
+        unit: m
+        rel_tol: 1.0e-12
+- id: G-3305-V4
+  title: Segment between intermediate restraints, destabilizing
+  kind: hand_calculation
+  source: '8.3.4.2: 1.2 × 3 = 3.6 m.'
+  inputs:
+    segment_length: 3 m
+    end_condition: lateral_restraint
+    segment: between_restraints
+    loading: destabilizing
+  expect:
+    no_warnings: true
+    results:
+      effective_length_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      simple_beam_length:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-05
+      restrained_segment_length:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 3.6
+        unit: m
+        rel_tol: 1.0e-12
+- id: G-3305-V5
+  title: End segment, mean of the two rules
+  kind: hand_calculation
+  source: '8.3.4.1 (b): 0.8 × 3 = 2.4 m; 8.3.4.2: 1.0 × 3 = 3 m; mean (2.4 + 3)/2 = 2.7 m.'
+  inputs:
+    segment_length: 3 m
+    end_condition: rotation_restraint
+    segment: end_segment
+  expect:
+    no_warnings: true
+    results:
+      effective_length_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      simple_beam_length:
+        value: 2.4
+        unit: m
+        rel_tol: 1.0e-05
+      restrained_segment_length:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-05
+      effective_length:
+        value: 2.7
+        unit: m
+        rel_tol: 1.0e-12
+- id: G-3305-B1
+  title: 'Boundary: destabilizing load on a beam held at the supports'
+  kind: boundary
+  source: 1.2 × 6 = 7.2 m.
+  inputs:
+    segment_length: 6 m
+    end_condition: lateral_restraint
+    loading: destabilizing
+  expect:
+    no_warnings: true
+    results:
+      effective_length:
+        value: 7.2
+        unit: m
+        rel_tol: 1.0e-05
+      simple_beam_length:
+        value: 7.2
+        unit: m
+        rel_tol: 1.0e-05
+      restrained_segment_length:
+        value: 7.2
+        unit: m
+        rel_tol: 1.0e-05
+      effective_length_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-3305-R1
+  title: 'Reject: unrestrained ends without depth'
+  kind: reject
+  inputs:
+    segment_length: 6 m
+    end_condition: unrestrained
+  expect_error: missing_input
+- id: G-3305-R2
+  title: 'Reject: unknown segment'
+  kind: reject
+  inputs:
+    segment_length: 6 m
+    end_condition: lateral_restraint
+    segment: bay
+  expect_error: invalid_value
