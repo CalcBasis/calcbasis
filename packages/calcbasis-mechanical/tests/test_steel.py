@@ -4630,3 +4630,18 @@ def test_batch123_two_way_stiffened_wall():
     assert stiff["results"]["rigid_stiffeners"]["value"] == 1.0
     assert soft["results"]["rigid_stiffeners"]["value"] == 0.0
     assert t_soft < t_stiff == stiff["intermediates"]["subpanel_shear_buckling_stress"]["value"]
+
+
+def test_batch124_rhs_joint_modes():
+    from calcbasis import run
+
+    base = dict(
+        chord_width="200 mm", chord_height="200 mm", chord_thickness="8 mm", chord_design_strength="305 MPa",
+        chord_shear_strength="175 MPa", chord_yield_strength="345 MPa", brace_thickness="8 mm",
+        brace_design_strength="305 MPa", brace_yield_strength="345 MPa", brace_force_sense="tension",
+        joint="t_y", brace_height="150 mm", brace_angle="90 deg",
+    )  # fmt: skip
+    low = run("mechanical/G-6405", dict(base, brace_width="170 mm"))["results"]["capacity"]["value"]
+    mid = run("mechanical/G-6405", dict(base, brace_width="185 mm"))["results"]["capacity"]["value"]
+    high = run("mechanical/G-6405", dict(base, brace_width="200 mm"))["results"]["capacity"]["value"]
+    assert low < mid < high

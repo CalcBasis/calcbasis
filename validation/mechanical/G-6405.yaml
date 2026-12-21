@@ -1,0 +1,542 @@
+calculation: mechanical/G-6405
+cases:
+- id: G-6405-V1
+  title: T joint, square branch 100 × 100 on a 200 × 200 × 8 chord, β = 0.5
+  kind: hand_calculation
+  source: C = (1 − 0.5)^0.5 = 0.7071; N_ui = 1.8(100/(200 × 0.7071 × 1) + 2) × 8² × 305/0.7071 × 1.0 = 1.8 × 2.7071
+    × 27 606 = 134.5 kN (13.4.2-1).
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: t_y
+    brace_width: 100 mm
+    brace_height: 100 mm
+    brace_angle: 90 deg
+    brace_force: 120 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.89209
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_face_capacity:
+        value: 134.516
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 53.3333
+        unit: mm
+        rel_tol: 1.0e-05
+      capacity:
+        value: 134.51561545508213
+        unit: kN
+        rel_tol: 1.0e-09
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6405-V2
+  title: 'Y joint with β = 1.0, compression branch at 60°: chord side wall'
+  kind: hand_calculation
+  source: 'λ = 1.73 × (200/8 − 2) × (1/sin 60°)^0.5 = 42.76; λ_n = 0.557, class b: φ = 0.848; f_k = 0.8 × 0.848
+    × 305 = 206.9 MPa (13.4.2-8); N_ui = (2 × 150/0.866 + 10 × 8) × 8 × 206.9/0.866 = 815.0 kN (13.4.2-5). Effective
+    width (13.4.2-11): b_ei = 10/25 × 8 × 345/(8 × 345) × 200 = 80 mm, 2.0(150 − 16 + 80) × 8 × 305 = 1044.3 kN.
+    Punching does not apply (β > 1 − 2t/b = 0.92).'
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 8 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: t_y
+    brace_width: 200 mm
+    brace_height: 150 mm
+    brace_angle: 60 deg
+    section_class: b
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 815.028
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_side_wall_capacity:
+        value: 815.028
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-05
+      side_wall_strength:
+        value: 206.912
+        unit: MPa
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.848
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width_capacity:
+        value: 1044.32
+        unit: kN
+        rel_tol: 1.0e-09
+      side_wall_slenderness:
+        value: 42.75713758725873
+        unit: '1'
+        rel_tol: 1.0e-09
+      governing_mode:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6405-V3
+  title: 'X joint with β = 0.925: linear interpolation'
+  kind: hand_calculation
+  source: 'At β = 0.85: C = 0.3873, 1.8(150/(200 × 0.3873) + 2) × 64 × 305/0.3873 = 357.1 kN. At β = 1.0: λ = 39.79,
+    φ = 0.864 (class b), f_k = 0.65 × 1 × 0.864 × 305 = 171.4 MPa (13.4.2-9), (300 + 80) × 8 × 171.4 = 520.9 kN.
+    Interpolated at β = 0.925: 439.0 kN.'
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 8 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: x
+    brace_width: 185 mm
+    brace_height: 150 mm
+    brace_angle: 90 deg
+    section_class: b
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 439.024
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      interpolated_capacity:
+        value: 439.024
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width_capacity:
+        value: 1015.04
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 74.0
+        unit: mm
+        rel_tol: 1.0e-05
+      side_wall_strength:
+        value: 171.357
+        unit: MPa
+        rel_tol: 1.0e-05
+      side_wall_slenderness:
+        value: 39.79
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.864349
+        unit: '1'
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6405-V4
+  title: Gapped K joint, 120 × 120 × 6 branches at 45°, gap 40 mm
+  kind: hand_calculation
+  source: 'β = 480/800 = 0.6. (13.4.2-15) 8/0.7071 × 0.6 × 12.5^0.5 × 64 × 305 = 468.5 kN; α = (192/(192 + 6400))^0.5
+    = 0.1707, A_v = (400 + 34.1) × 8 = 3473 mm², (13.4.2-16) 3473 × 175/0.7071 = 859.5 kN; b_ei = 64 mm, (13.4.2-17)
+    2.0(120 − 12 + 92) × 6 × 305 = 732 kN; b''_ei = 48 mm, (13.4.2-18) 2.0(169.7 + 84) × 8 × 175/0.7071 = 1004.6
+    kN. Gap: V/V_p = 100/607.8 = 0.165, α_v = 0.0136, N = (5900 − 47.3) × 305 = 1785.1 kN.'
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: k_gap
+    brace_width: 120 mm
+    brace_height: 120 mm
+    brace_angle: 45 deg
+    gap: 40 mm
+    other_brace_thickness: 6 mm
+    gap_shear: 100 kN
+    chord_area: 5900 mm**2
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 468.48
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_gap_capacity:
+        value: 1785.06
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_shear_capacity:
+        value: 859.539
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 1004.62
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 3473.06
+        unit: mm**2
+        rel_tol: 1.0e-05
+      gap_shear_factor:
+        value: 0.0136282
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_face_capacity:
+        value: 468.48
+        unit: kN
+        rel_tol: 1.0e-09
+      effective_width_capacity:
+        value: 732.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6405-V5
+  title: T joint with a circular branch, chord in compression
+  kind: hand_calculation
+  source: β = 114/200 = 0.57; ψ_n = 1 − 0.25 × 100/(0.57 × 305) = 0.856; C = 0.6557; 1.8(114/(200 × 0.6557) + 2)
+    × 64 × 305/0.6557 × 0.856 = 131.6 kN, times π/4 = 103.4 kN (item 5).
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: t_y
+    brace_shape: circular
+    brace_width: 114 mm
+    brace_angle: 90 deg
+    chord_compressive_stress: 100 MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 103.383
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.57
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_face_capacity:
+        value: 103.383
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 60.8
+        unit: mm
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 0.8561978717285016
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6405-V6
+  title: 'Tension branch with β = 1.0: f_k = f, no section class needed'
+  kind: hand_calculation
+  source: f_k = f = 305 MPa (13.4.2-7); N_ui = (2 × 150 + 80) × 8 × 305 = 927.2 kN; effective width 1044.3 kN.
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 8 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: tension
+    joint: t_y
+    brace_width: 200 mm
+    brace_height: 150 mm
+    brace_angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_side_wall_capacity:
+        value: 927.2
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width_capacity:
+        value: 1044.32
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-05
+      side_wall_strength:
+        value: 305.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      capacity:
+        value: 927.2
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6405-B1
+  title: 'Boundary: β exactly 0.85, chord face with effective width and punching shear'
+  kind: boundary
+  source: β = 170/200 = 0.85 uses (13.4.2-1) and the limits (13.4.2-11) and (13.4.2-13).
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: t_y
+    brace_width: 170 mm
+    brace_height: 170 mm
+    brace_angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 380.546
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_face_capacity:
+        value: 380.546
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width_capacity:
+        value: 910.12
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 666.4
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 90.6667
+        unit: mm
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6405-B2
+  title: 'Boundary: gap a/b at the lower limit 0.5(1 − β), chord b/t = 40 outside table 13.4.1'
+  kind: boundary
+  source: '200 × 200 × 5 chord: b/t = 40 > 35 gives a warning; a/b = 0.2 = 0.5(1 − 0.6) is inside.'
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 5 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: k_gap
+    brace_width: 120 mm
+    brace_height: 120 mm
+    brace_angle: 45 deg
+    gap: 40 mm
+    other_brace_thickness: 6 mm
+  expect:
+    warnings:
+    - outside_table_13_4_1
+    results:
+      capacity:
+        value: 231.479
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_face_capacity:
+        value: 231.479
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_shear_capacity:
+        value: 521.61
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width_capacity:
+        value: 660.63
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 605.616
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 2107.62
+        unit: mm**2
+        rel_tol: 1.0e-05
+- id: G-6405-R1
+  title: 'Reject: gap a/b above 1.5(1 − β)'
+  kind: reject
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: k_gap
+    brace_width: 120 mm
+    brace_height: 120 mm
+    brace_angle: 45 deg
+    gap: 150 mm
+    other_brace_thickness: 6 mm
+  expect_error: out_of_scope
+- id: G-6405-R2
+  title: 'Reject: compression branch with β = 1.0 and no section class'
+  kind: reject
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: t_y
+    brace_width: 200 mm
+    brace_height: 150 mm
+    brace_angle: 90 deg
+  expect_error: missing_input
+- id: G-6405-R3
+  title: 'Reject: branch wider than the chord'
+  kind: reject
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: t_y
+    brace_width: 220 mm
+    brace_height: 150 mm
+    brace_angle: 90 deg
+  expect_error: invalid_value
