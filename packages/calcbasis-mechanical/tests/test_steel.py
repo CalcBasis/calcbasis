@@ -4645,3 +4645,17 @@ def test_batch124_rhs_joint_modes():
     mid = run("mechanical/G-6405", dict(base, brace_width="185 mm"))["results"]["capacity"]["value"]
     high = run("mechanical/G-6405", dict(base, brace_width="200 mm"))["results"]["capacity"]["value"]
     assert low < mid < high
+
+
+def test_batch125_overlap_rises_with_ratio():
+    from calcbasis import run
+
+    base = dict(
+        chord_width="200 mm", chord_height="200 mm", chord_thickness="8 mm", chord_design_strength="305 MPa",
+        chord_shear_strength="175 MPa", chord_yield_strength="345 MPa", brace_thickness="6 mm",
+        brace_design_strength="305 MPa", brace_yield_strength="345 MPa", brace_force_sense="compression",
+        joint="k_overlap", brace_width="120 mm", brace_height="120 mm", brace_angle="45 deg",
+        other_brace_width="120 mm", other_brace_thickness="6 mm",
+    )  # fmt: skip
+    caps = [run("mechanical/G-6405", dict(base, overlap_ratio=r))["results"]["capacity"]["value"] for r in (30, 45, 50)]
+    assert caps[0] < caps[1] < caps[2]

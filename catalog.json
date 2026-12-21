@@ -89447,21 +89447,22 @@
     {
       "id": "mechanical/G-6405",
       "name": "Rectangular hollow section joints: branch axial capacity, T, Y, X and gapped K joints (GB 50017)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Axial capacity of a rectangular or circular branch welded without stiffeners to a rectangular hollow section chord by GB 50017-2017 13.4.2: chord face plastification for β ≤ 0.85, chord side wall buckling or shear for β = 1.0 with linear interpolation between, the effective width and punching shear limits, and for gapped K and N joints the chord face, chord shear in the gap, effective width and punching shear, with the axial capacity of the chord in the gap. The range of table 13.4.1 is checked.",
+      "summary": "Axial capacity of a rectangular or circular branch welded without stiffeners to a rectangular hollow section chord by GB 50017-2017 13.4.2: chord face plastification for β ≤ 0.85, chord side wall buckling or shear for β = 1.0 with linear interpolation between, the effective width and punching shear limits, and for gapped K and N joints the chord face, chord shear in the gap, effective width and punching shear, with the axial capacity of the chord in the gap; overlapped K and N joints by the overlap ratio; and the axial and moment interaction of T joints (13.4.3). The range of table 13.4.1 is checked.",
       "review_status": "community_verification",
       "inputs": [
         {
           "name": "joint",
-          "description": "Joint type: T or Y (t_y), X (x) or gapped K or N (k_gap).",
+          "description": "Joint type: T or Y (t_y), X (x), gapped K or N (k_gap) or overlapped K or N (k_overlap).",
           "kind": "choice",
           "required": true,
           "choices": [
             "t_y",
             "x",
-            "k_gap"
+            "k_gap",
+            "k_overlap"
           ]
         },
         {
@@ -89773,6 +89774,91 @@
           "symbol_latex": "A"
         },
         {
+          "name": "overlap_ratio",
+          "description": "Overlap ratio η_ov of an overlapped K or N joint, in percent.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_ov",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_{ov}"
+        },
+        {
+          "name": "other_brace_yield_strength",
+          "description": "Yield strength f_yj of the overlapped branch; defaults to f_yi.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_yj",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{yj}"
+        },
+        {
+          "name": "brace_area",
+          "description": "Area A_i of the overlapping branch, for (13.4.2-28).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_i",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_i"
+        },
+        {
+          "name": "other_brace_area",
+          "description": "Area A_j of the overlapped branch, for (13.4.2-28).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_j",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_j"
+        },
+        {
+          "name": "brace_moment",
+          "description": "In-plane bending moment in the branch of a T joint (13.4.3).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "brace_modulus",
+          "description": "Section modulus W_1 of the branch, for (13.4.3-6) when β > 0.85.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_1",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_1"
+        },
+        {
           "name": "brace_force",
           "description": "Design axial force in the branch.",
           "kind": "quantity",
@@ -89816,12 +89902,38 @@
         },
         {
           "name": "governing_mode",
-          "description": "1 chord face, 2 chord side wall, 3 interpolated, 4 chord shear, 5 effective width, 6 punching shear.",
+          "description": "1 chord face, 2 chord side wall, 3 interpolated, 4 chord shear, 5 effective width, 6 punching shear, 7 overlap.",
           "unit": "1"
         },
         {
           "name": "utilization",
           "description": "N_i/N_ui.",
+          "unit": "1"
+        },
+        {
+          "name": "overlapped_capacity",
+          "description": "N_uj allowed in the overlapped branch by (13.4.2-28).",
+          "unit": "kN",
+          "symbol": "N_uj",
+          "symbol_latex": "N_{uj}"
+        },
+        {
+          "name": "moment_capacity",
+          "description": "M_u1 of a T joint (13.4.3-4, -6, -8, -9).",
+          "unit": "kN*m",
+          "symbol": "M_u1",
+          "symbol_latex": "M_{u1}"
+        },
+        {
+          "name": "axial_capacity_with_moment",
+          "description": "N*_u1 of a T joint (13.4.3-3 or 13.4.2).",
+          "unit": "kN",
+          "symbol": "N*_u1",
+          "symbol_latex": "N^*_{u1}"
+        },
+        {
+          "name": "moment_interaction",
+          "description": "(13.4.3-1) or (13.4.3-2).",
           "unit": "1"
         },
         {
@@ -89833,6 +89945,27 @@
         }
       ],
       "intermediates": [
+        {
+          "name": "chord_stress_ratio",
+          "description": "n = σ/f (13.4.3-5).",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "overlap_effective_width",
+          "description": "b_ej (13.4.2-25).",
+          "unit": "mm",
+          "symbol": "b_ej",
+          "symbol_latex": "b_{ej}"
+        },
+        {
+          "name": "overlap_capacity",
+          "description": "(13.4.2-24), (13.4.2-26) or (13.4.2-27).",
+          "unit": "kN",
+          "symbol": "N_ov",
+          "symbol_latex": "N_{ov}"
+        },
         {
           "name": "width_ratio",
           "description": "β.",
@@ -89976,6 +90109,42 @@
         {
           "text": "N = (A − α_v·A_v)f,   α_v = 1 − √(1 − (V/V_p)²),   V_p = A_v·f_v",
           "latex": "N = (A - \\alpha_v A_v) f, \\quad \\alpha_v = 1 - \\sqrt{1 - (V/V_p)^2}, \\quad V_p = A_v f_v"
+        },
+        {
+          "text": "overlap 25–50%: N_ui = 2.0[(h_i − 2t_i)·η_ov/0.5 + (b_ei + b_ej)/2]t_i·f_i",
+          "latex": "\\text{overlap } 25\\text{–}50\\%: \\ N_{ui} = 2.0 \\left[(h_i - 2 t_i) \\frac{\\eta_{ov}}{0.5} + \\frac{b_{ei} + b_{ej}}{2}\\right] t_i f_i"
+        },
+        {
+          "text": "overlap 50–80%: 2.0(h_i − 2t_i + (b_ei + b_ej)/2)t_i·f_i;   80–100%: (b_i + b_ej)/2",
+          "latex": "50\\text{–}80\\%: \\ 2.0 \\left(h_i - 2 t_i + \\frac{b_{ei} + b_{ej}}{2}\\right) t_i f_i, \\quad 80\\text{–}100\\%: \\ \\frac{b_i + b_{ej}}{2}"
+        },
+        {
+          "text": "b_ej = 10/(b_j/t_j)·t_j·f_yj/(t_i·f_yi)·b_i ≤ b_i,   N_uj/(A_j·f_yj) ≤ N_ui/(A_i·f_yi)",
+          "latex": "b_{ej} = \\frac{10}{b_j/t_j} \\frac{t_j f_{yj}}{t_i f_{yi}} b_i \\le b_i, \\quad \\frac{N_{uj}}{A_j f_{yj}} \\le \\frac{N_{ui}}{A_i f_{yi}}"
+        },
+        {
+          "text": "13.4.3: (N/N*_u1)² + (M/M_u1)² ≤ 1 (β ≤ 0.85, n ≤ 0.6),   else N/N*_u1 + M/M_u1 ≤ 1",
+          "latex": "\\text{13.4.3: } \\left(\\frac{N}{N^*_{u1}}\\right)^2 + \\left(\\frac{M}{M_{u1}}\\right)^2 \\le 1 \\ (\\beta \\le 0.85, n \\le 0.6), \\quad \\frac{N}{N^*_{u1}} + \\frac{M}{M_{u1}} \\le 1"
+        },
+        {
+          "text": "N*_u1 = t²f[(h_1/b)/(1 − β)·(2 − n²) + 4/√(1 − β)·(1 − n²)],   n = σ/f",
+          "latex": "N^*_{u1} = t^2 f \\left[\\frac{h_1/b}{1-\\beta}(2 - n^2) + \\frac{4}{\\sqrt{1-\\beta}}(1 - n^2)\\right], \\quad n = \\sigma/f"
+        },
+        {
+          "text": "M_u1 = t²h_1·f(b/(2h_1) + 2/√(1 − β) + (h_1/b)/(1 − β))(1 − n²)",
+          "latex": "M_{u1} = t^2 h_1 f \\left(\\frac{b}{2 h_1} + \\frac{2}{\\sqrt{1-\\beta}} + \\frac{h_1/b}{1-\\beta}\\right)(1 - n^2)"
+        },
+        {
+          "text": "β > 0.85: M_u1 = min([W_1 − (1 − b_e/b)b_1t_1(h_1 − t_1)]f_1,  M_wall)",
+          "latex": "\\beta > 0.85: \\ M_{u1} = \\min\\left(\\left[W_1 - \\left(1 - \\frac{b_e}{b}\\right) b_1 t_1 (h_1 - t_1)\\right] f_1, \\ M_{wall}\\right)"
+        },
+        {
+          "text": "M_wall = 0.595t(h_1 + 5t)²(1 − 0.3n)f  (t ≤ 2.75 mm)",
+          "latex": "M_{wall} = 0.595 t (h_1 + 5t)^2 (1 - 0.3n) f \\ (t \\le 2.75\\,\\text{mm})"
+        },
+        {
+          "text": "M_wall = 0.0025t(t² − 26.8t + 304.6)(h_1 + 5t)²(1 − 0.3n)f  (t ≤ 14 mm)",
+          "latex": "M_{wall} = 0.0025 t (t^2 - 26.8 t + 304.6)(h_1 + 5t)^2 (1 - 0.3n) f \\ (t \\le 14\\,\\text{mm})"
         }
       ],
       "assumptions": [
@@ -89983,10 +90152,12 @@
         "The effective width limit (13.4.2-11) is applied for 0.85 ≤ β ≤ 1.0, as the commentary to 13.4.2 says for all joints with β ≥ 0.85; item 1 3) names it for 0.85 < β < 1.0.",
         "For X joints with θ_i < 90° and h ≥ h_i/cosθ_i the smaller of (13.4.2-5) and (13.4.2-6) is taken.",
         "The section class for φ of the chord side wall is not named in 13.4.2 and is entered by the user.",
-        "For circular branches every N_ui expression uses D_i for b_i and h_i and is multiplied by π/4 (item 5)."
+        "For circular branches every N_ui expression uses D_i for b_i and h_i and is multiplied by π/4 (item 5).",
+        "An overlap of exactly 100% uses (13.4.2-27), the expression for 80% ≤ η_ov < 100%.",
+        "In 13.4.3 the branch axial force N is the design force entered as brace_force (0 when left empty), and the moment check is limited to T joints at 90°."
       ],
       "limitations": [
-        "Overlapped K and N joints (item 3), KT joints (item 4), branch moments (13.4.3), locally reinforced joints (13.4.4) and the welds (13.4.5) are not covered.",
+        "KT joints (item 4), locally reinforced joints (13.4.4) and the welds (13.4.5) are not covered.",
         "Gapped K and N joints with a/b > 1.5(1 − β) are rejected: note 1 of table 13.4.1 checks them as T or Y joints.",
         "The detailing rules of 13.2 are checked by G-6406."
       ],
@@ -89996,8 +90167,8 @@
           "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
           "license_status": "method_cited",
           "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
-          "section": "13.4.1 (table 13.4.1), 13.4.2 items 1, 2 and 5, expressions (13.4.2-1) to (13.4.2-23)",
-          "note": "T, Y and X joints with β ≤ 0.85: N_ui = 1.8(h_i/(b·C·sinθ_i) + 2)·t²f/(C·sinθ_i)·ψ_n, C = (1 − β)^0.5, ψ_n = 1.0 − 0.25σ/(β·f) with the chord in compression (σ the larger chord compressive stress) and 1.0 in tension. β = 1.0: N_ui = (2h_i/sinθ_i + 10t)·t·f_k/sinθ_i·ψ_n; X joints with θ_i < 90° and h ≥ h_i/cosθ_i also N_ui = 2h·t·f_v/sinθ_i; f_k = f for a tension branch, 0.8φf (T, Y) or (0.65 sinθ_i)φf (X) for a compression branch, φ from λ = 1.73(h/t − 2)·(1/sinθ_i)^0.5. 0.85 < β < 1.0: linear in β between the two, and not above N_ui = 2.0(h_i − 2t_i + b_ei)t_i·f_i, b_ei = 10/(b/t)·t·f_y/(t_i·f_yi)·b_i ≤ b_i; for 0.85 ≤ β ≤ 1 − 2t/b also not above 2.0(h_i/sinθ_i + b'_ei)·t·f_v/sinθ_i, b'_ei = 10/(b/t)·b_i ≤ b_i. Gapped K and N joints: the least of 8/sinθ_i·β·(b/(2t))^0.5·t²f·ψ_n, A_v·f_v/sinθ_i, 2.0(h_i − 2t_i + (b_i + b_ei)/2)t_i·f_i and, for β ≤ 1 − 2t/b, 2.0(h_i/sinθ_i + (b_i + b'_ei)/2)·t·f_v/sinθ_i; A_v = (2h + αb)t, α = (3t²/(3t² + 4a²))^0.5 (0 for circular branches); chord in the gap N = (A − α_v·A_v)f, α_v = 1 − (1 − (V/V_p)²)^0.5, V_p = A_v·f_v. Circular branches: D_i for b_i and h_i and the result times π/4. β = b_1/b (T, Y, X), (b_1 + b_2 + h_1 + h_2)/(4b) (K, N), D_1/b or (D_1 + D_2)/b for circular branches. Range of table 13.4.1: b_i/b ≥ 0.25 (T, Y, X), ≥ 0.1 + 0.01b/t and β ≥ 0.35 (gapped K, N); b_i/t_i and h_i/t_i ≤ 37ε_k,i and ≤ 35 in compression, ≤ 35 in tension; 0.5 ≤ h_i/b_i ≤ 2.0; b/t and h/t ≤ 35; 0.5(1 − β) ≤ a/b ≤ 1.5(1 − β) and a ≥ t_1 + t_2; circular branches 0.4 ≤ D_i/b ≤ 0.8, D_i/t_i ≤ 44ε_k,i in compression and ≤ 50 in tension. Method cited; text not reproduced. Formula images checked against a public online copy of GB 50017-2017 on 2026-12-21."
+          "section": "13.4.1 (table 13.4.1), 13.4.2 items 1, 2, 3 and 5, 13.4.3, expressions (13.4.2-1) to (13.4.2-28) and (13.4.3-1) to (13.4.3-9)",
+          "note": "T, Y and X joints with β ≤ 0.85: N_ui = 1.8(h_i/(b·C·sinθ_i) + 2)·t²f/(C·sinθ_i)·ψ_n, C = (1 − β)^0.5, ψ_n = 1.0 − 0.25σ/(β·f) with the chord in compression (σ the larger chord compressive stress) and 1.0 in tension. β = 1.0: N_ui = (2h_i/sinθ_i + 10t)·t·f_k/sinθ_i·ψ_n; X joints with θ_i < 90° and h ≥ h_i/cosθ_i also N_ui = 2h·t·f_v/sinθ_i; f_k = f for a tension branch, 0.8φf (T, Y) or (0.65 sinθ_i)φf (X) for a compression branch, φ from λ = 1.73(h/t − 2)·(1/sinθ_i)^0.5. 0.85 < β < 1.0: linear in β between the two, and not above N_ui = 2.0(h_i − 2t_i + b_ei)t_i·f_i, b_ei = 10/(b/t)·t·f_y/(t_i·f_yi)·b_i ≤ b_i; for 0.85 ≤ β ≤ 1 − 2t/b also not above 2.0(h_i/sinθ_i + b'_ei)·t·f_v/sinθ_i, b'_ei = 10/(b/t)·b_i ≤ b_i. Gapped K and N joints: the least of 8/sinθ_i·β·(b/(2t))^0.5·t²f·ψ_n, A_v·f_v/sinθ_i, 2.0(h_i − 2t_i + (b_i + b_ei)/2)t_i·f_i and, for β ≤ 1 − 2t/b, 2.0(h_i/sinθ_i + (b_i + b'_ei)/2)·t·f_v/sinθ_i; A_v = (2h + αb)t, α = (3t²/(3t² + 4a²))^0.5 (0 for circular branches); chord in the gap N = (A − α_v·A_v)f, α_v = 1 − (1 − (V/V_p)²)^0.5, V_p = A_v·f_v. Circular branches: D_i for b_i and h_i and the result times π/4. Overlapped K and N joints: 25% ≤ η_ov < 50%: N_ui = 2.0[(h_i − 2t_i)·η_ov/0.5 + (b_ei + b_ej)/2]t_i·f_i, b_ej = 10/(b_j/t_j)·t_j·f_yj/(t_i·f_yi)·b_i ≤ b_i; 50% ≤ η_ov < 80%: 2.0(h_i − 2t_i + (b_ei + b_ej)/2)t_i·f_i; 80% ≤ η_ov < 100%: 2.0(h_i − 2t_i + (b_i + b_ej)/2)t_i·f_i; overlapped branch N_uj/(A_j·f_yj) ≤ N_ui/(A_i·f_yi). T joints with a branch moment (13.4.3): β ≤ 0.85 and n ≤ 0.6: (N/N*_u1)² + (M/M_u1)² ≤ 1, otherwise N/N*_u1 + M/M_u1 ≤ 1; β ≤ 0.85: N*_u1 = t²f[(h_1/b)/(1 − β)·(2 − n²) + 4/√(1 − β)·(1 − n²)], M_u1 = t²h_1·f(b/(2h_1) + 2/√(1 − β) + (h_1/b)/(1 − β))(1 − n²), n = σ/f (0 in tension); β > 0.85: N*_u1 by 13.4.2 and M_u1 the lesser of [W_1 − (1 − b_e/b)b_1t_1(h_1 − t_1)]f_1 with b_e = 10/(b/t)·t·f_y/(t_1·f_y1)·b_1 ≤ b_1, and 0.595t(h_1 + 5t)²(1 − 0.3n)f (t ≤ 2.75 mm) or 0.0025t(t² − 26.8t + 304.6)(h_1 + 5t)²(1 − 0.3n)f (2.75 mm < t ≤ 14 mm). Overlapped joints: b_i/b ≥ 0.25, b_i/t_i ≤ 33ε_k,i in compression, b/t and h/t ≤ 40, 25% ≤ η_ov ≤ 100%, t_i/t_j ≤ 1.0, 0.75 ≤ b_i/b_j ≤ 1.0. β = b_1/b (T, Y, X), (b_1 + b_2 + h_1 + h_2)/(4b) (K, N), D_1/b or (D_1 + D_2)/b for circular branches. Range of table 13.4.1: b_i/b ≥ 0.25 (T, Y, X), ≥ 0.1 + 0.01b/t and β ≥ 0.35 (gapped K, N); b_i/t_i and h_i/t_i ≤ 37ε_k,i and ≤ 35 in compression, ≤ 35 in tension; 0.5 ≤ h_i/b_i ≤ 2.0; b/t and h/t ≤ 35; 0.5(1 − β) ≤ a/b ≤ 1.5(1 − β) and a ≥ t_1 + t_2; circular branches 0.4 ≤ D_i/b ≤ 0.8, D_i/t_i ≤ 44ε_k,i in compression and ≤ 50 in tension. Method cited; text not reproduced. Formula images checked against a public online copy of GB 50017-2017 on 2026-12-21."
         }
       ],
       "related": [
@@ -90006,18 +90177,18 @@
         "mechanical/G-2302"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 11,
+        "cases": 19,
         "by_kind": {
-          "boundary": 2,
-          "hand_calculation": 6,
-          "reject": 3
+          "boundary": 3,
+          "hand_calculation": 10,
+          "reject": 6
         },
         "file": "validation/mechanical/G-6405.yaml"
       },
-      "name_zh": "国标矩形管直接焊接节点支管轴力承载力：T、Y、X 形与有间隙 K、N 形（GB 50017 第 13.4.2 条）",
+      "name_zh": "国标矩形管直接焊接节点承载力：T、Y、X 形，有间隙与搭接 K、N 形，T 形节点支管受弯（GB 50017 第 13.4.2、13.4.3 条）",
       "keywords": [
         "rectangular hollow section joint capacity",
         "RHS truss joint chord face plastification",
@@ -90029,9 +90200,24 @@
       ],
       "group": "steel-joints",
       "slug": "g-6405-gb-rectangular-tube-joints",
-      "guidance": "Use this to check a truss joint where a rectangular or circular branch is welded without stiffeners to a rectangular hollow section chord to GB 50017 13.4.2: give the joint type (T, Y, X or gapped K and N), the chord and branch sizes and strengths, the angle and the chord compressive stress, and it returns the branch axial capacity with each failure mode and the axial capacity of the chord in the gap.",
-      "updated": "2026-12-21T16:21:37+00:00",
+      "guidance": "Use this to check a truss joint where a rectangular or circular branch is welded without stiffeners to a rectangular hollow section chord to GB 50017 13.4.2: give the joint type (T, Y, X, or gapped or overlapped K and N), the chord and branch sizes and strengths, the angle and the chord compressive stress, and it returns the branch axial capacity with each failure mode the axial capacity of the chord in the gap, and for T joints the axial and moment interaction.",
+      "updated": "2026-12-21T16:42:40+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-21",
+          "kind": "change",
+          "summary": "Adds overlapped K and N joints by the overlap ratio (13.4.2-24 to -28) and the axial and moment interaction of T joints (13.4.3).",
+          "reason": "Clause 13.4.2 item 3 and clause 13.4.3 complete the unstiffened rectangular hollow section joints of GB 50017.",
+          "effect_on_results": "Results of the existing joint choices are unchanged; a new joint choice k_overlap, inputs for the overlap, the branch areas, moment and section modulus, and new outputs.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 426,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/426"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-21",
