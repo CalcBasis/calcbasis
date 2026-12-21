@@ -18,7 +18,7 @@ GB_50017 = Source(
     publisher="Ministry of Housing and Urban-Rural Development of the PRC",
     license_status="method_cited",
     section="13.3.1, 13.3.2 items 1 to 8, 13.3.4, 13.3.6, expressions (13.3.2-1) to (13.3.2-31) and "
-    "(13.3.4-1) to (13.3.4-10)",
+    "13.3.3, (13.3.3-1) to (13.3.3-13) and (13.3.4-1) to (13.3.4-10)",
     note="X joints: N_cX = 5.45/((1 − 0.81β)sinθ)·ψ_n·t²f, β = D_i/D, ψ_n = 1 − 0.3σ/f_y − 0.3(σ/f_y)² (1 when "
     "the chord is in tension on either side), N_tX = 0.78(D/t)^0.2·N_cX. T and Y joints: N_cT = 11.51/sinθ·(D/t)^0.2"
     "·ψ_n·ψ_d·t²f, ψ_d = 0.069 + 0.93β (β ≤ 0.7) or 2β − 0.68 (β > 0.7); N_tT = 1.4N_cT (β ≤ 0.6) or (2 − β)N_cT. "
@@ -38,7 +38,13 @@ GB_50017 = Source(
     "N_pl = π(D − t)t·f. Gapped KT joints, vertical in compression: N_1sinθ_1 + N_3sinθ_3 ≤ N_cK1·sinθ_1 and "
     "N_2sinθ_2 ≤ N_cK1·sinθ_1; vertical in tension also N_1 ≤ N_cK1; N_cK1 from the K joint expressions with β = "
     "(D_1 + D_2 + D_3)/(3D) in (13.3.2-11); N_1 the compression diagonal, N_2 the tension diagonal, N_3 the "
-    "vertical. Method cited; text not reproduced. "
+    "vertical. Spatial TT joints: N_cTT = ψ_a0·N_cT, ψ_a0 = 1.28 − 0.64a_0/D ≤ 1.1, N_tTT = N_cTT. Spatial KK "
+    "joints: the planar K capacity times μ_KK = 0.9 (branches not all overlapped) or 0.74γ^0.1·exp(0.6ζ_t), ζ_t = "
+    "q_0/D (all overlapped). Spatial KT joints: N_tKT = Q_n·μ_KT·N_tK, N_KT = |n_TK|·N_cKT, Q_n = 1/(1 + "
+    "0.7n_TK²/(1 + 0.6n_TK²)), n_TK = N_T/|N_cK| between −1 and 1, μ_KT = 1.15β_T^0.07·exp(−0.2ζ_0) (gaps), 1.0 "
+    "(K branches overlapped in plane), 0.74γ^0.1·exp(−0.25ζ_0) (all overlapped), ζ_0 = a_0/D or q_0/D; the "
+    "commentary gives N_cKT as the planar K capacity times Q_n and μ_KT. 13.3.1: branch planes at 60° to 120°. "
+    "Method cited; text not reproduced. "
     "Formula images checked against a public online copy of GB 50017-2017 on 2026-12-21.",
 )
 
@@ -219,6 +225,116 @@ def _multi(v, ctx, out, psi_n, psi_d):
     return out
 
 
+SPATIAL = ("tt", "kk", "kt_spatial")
+
+
+def _spatial(v, ctx, out, psi_n, psi_d):
+    """Spatial TT, KK and KT joints, 13.3.3. Branch 1 (brace_*) is the compression branch of the K pair."""
+    joint = v["joint"]
+    d, t, f, fv = v["chord_diameter"], v["chord_thickness"], v["chord_design_strength"], v["chord_shear_strength"]
+    d1 = v["brace_diameter"]
+    s1 = math.sin(math.radians(v["brace_angle"]))
+    root = (d / t) ** 0.2
+    gamma = d / (2.0 * t)
+    plane = v["plane_angle"]
+    if plane is not None and not 60.0 <= plane <= 120.0:
+        raise CalcError(
+            "out_of_scope",
+            f"φ = {plane:.0f}°: 13.3.1 requires the branch planes to meet at 60° to 120°.",
+            hint="Use a spatial joint with φ between 60° and 120°.",
+        )
+    punch = math.pi * (1.0 + s1) / (2.0 * s1**2) * t * d1 * fv / 1e3
+    out["punching_shear_capacity"] = punch
+    if joint == "tt":
+        a0 = v["transverse_gap"]
+        if a0 is None:
+            raise CalcError("missing_input", "A TT joint needs the transverse gap a_0.", hint="Enter transverse_gap.")
+        b1 = d1 / d
+        pd = psi_d(b1)
+        n_ct = 11.51 / s1 * root * psi_n * pd * t**2 * f / 1e3
+        mu = min(1.28 - 0.64 * a0 / d, 1.1)
+        out.update(diameter_factor=pd, spatial_factor=mu)
+        cap = mu * n_ct
+    else:
+        if v["gap"] is None or v["other_brace_angle"] is None:
+            raise CalcError(
+                "missing_input",
+                "A spatial K or KT joint needs the in-plane gap a and the angle of the tension branch.",
+                hint="Enter gap and other_brace_angle.",
+            )
+        b1 = d1 / d
+        pd = psi_d(b1)
+        pa = 1.0 + (2.19 / (1.0 + 7.5 * v["gap"] / d)) * (1.0 - 20.1 / (6.6 + d / t)) * (1.0 - 0.77 * b1)
+        n_ck = 11.51 / s1 * root * psi_n * pd * pa * t**2 * f / 1e3
+        s2 = math.sin(math.radians(v["other_brace_angle"]))
+        n_tk = s1 / s2 * n_ck
+        out.update(diameter_factor=pd, gap_factor=pa)
+        kind = v["spatial_overlap"]
+        if kind == "full_overlap":
+            if v["transverse_overlap"] is None:
+                raise CalcError(
+                    "missing_input",
+                    "A fully overlapped spatial joint needs the out-of-plane overlap q_0.",
+                    hint="Enter transverse_overlap.",
+                )
+            zeta = v["transverse_overlap"] / d
+        if joint == "kk":
+            mu = 0.74 * gamma**0.1 * math.exp(0.6 * zeta) if kind == "full_overlap" else 0.9
+            out["spatial_factor"] = mu
+            cap = mu * n_ck
+            out["tension_capacity"] = mu * n_tk
+        else:
+            if kind == "in_plane_overlap":
+                mu = 1.0
+            elif kind == "full_overlap":
+                mu = 0.74 * gamma**0.1 * math.exp(-0.25 * zeta)
+            else:
+                a0 = v["transverse_gap"]
+                if a0 is None:
+                    raise CalcError(
+                        "missing_input",
+                        "A spatial KT joint with gaps needs the out-of-plane gap a_0.",
+                        hint="Enter transverse_gap.",
+                    )
+                d3 = _diameter(v, "vertical_brace_diameter", d)
+                mu = 1.15 * (d3 / d) ** 0.07 * math.exp(-0.2 * a0 / d)
+            n_k = v["brace_force"]
+            if n_k is None or n_k == 0.0:
+                raise CalcError(
+                    "missing_input",
+                    "A spatial KT joint needs the force N_cK in the K compression branch for n_TK.",
+                    hint="Enter brace_force.",
+                )
+            n_t = v["vertical_brace_force"] or 0.0
+            if v["vertical_force_sense"] == "compression":
+                n_t = -n_t
+            n_tk_ratio = n_t / n_k
+            if not -1.0 <= n_tk_ratio <= 1.0:
+                raise CalcError(
+                    "out_of_scope",
+                    f"n_TK = {n_tk_ratio:.2f}: 13.3.3 gives −1 ≤ n_TK ≤ 1.",
+                    hint="Check the forces in the T branch and the K compression branch.",
+                )
+            q_n = 1.0 / (1.0 + 0.7 * n_tk_ratio**2 / (1.0 + 0.6 * n_tk_ratio**2))
+            out.update(spatial_factor=mu, force_ratio=n_tk_ratio, force_ratio_factor=q_n)
+            cap = q_n * mu * n_ck
+            out["tension_capacity"] = q_n * mu * n_tk
+            out["t_branch_capacity"] = abs(n_tk_ratio) * cap
+    out["chord_plastification_capacity"] = cap
+    out["capacity"] = min(cap, punch)
+    out["governing_mode"] = 1.0 if cap <= punch else 2.0
+    ratios = {}
+    if v["brace_force"] is not None:
+        ratios["branch"] = v["brace_force"] / out["capacity"]
+    if v["other_brace_force"] is not None and "tension_capacity" in out:
+        ratios["tension_branch"] = v["other_brace_force"] / out["tension_capacity"]
+    if ratios:
+        out["utilization"] = max(ratios.values())
+        if out["utilization"] > 1.0:
+            ctx.warn("joint_fails", f"The governing check of the joint is at {out['utilization']:.2f}.")
+    return out
+
+
 def _formula(v, ctx):
     joint = v["joint"]
     d, t, f, fy, fv = (
@@ -270,6 +386,15 @@ def _formula(v, ctx):
 
     if joint in MULTI:
         return _multi(v, ctx, out, psi_n, psi_d)
+    if joint in SPATIAL:
+        if v["brace_force_sense"] != "compression" and joint != "tt":
+            raise CalcError(
+                "out_of_scope",
+                "For spatial K and KT joints enter the K compression branch as brace_*; the tension branch "
+                "capacity is reported as tension_capacity.",
+                hint="Use brace_force_sense compression.",
+            )
+        return _spatial(v, ctx, out, psi_n, psi_d)
     candidates = {}
     if joint == "x":
         n_c = 5.45 / ((1.0 - 0.81 * beta) * s) * psi_n * t**2 * f
@@ -373,15 +498,15 @@ register(
     Calculation(
         id=CALC_ID,
         name="Circular hollow section joints: branch capacity, X, T, Y and K joints with branch moments (GB 50017)",
-        version="1.1.0",
+        version="1.2.0",
         summary=(
             "Capacity of a circular branch welded without stiffeners to a circular hollow section chord by GB "
             "50017-2017 13.3: X, T and Y joints and gapped K joints by chord plastification with the chord stress "
             "factor ψ_n, overlapped K joints by the overlap ratio, the punching shear check of 13.3.2 item 8, the "
             "in-plane and out-of-plane branch moment capacities of T, Y and X joints with the punching limits and "
             "the axial and moment interaction of 13.3.4, and the factor of 13.3.6 for a chord with a wrapped "
-            "reinforcing plate, and DY, DK and KT joints (13.3.2 items 5 to 7) with the section check of "
-            "antisymmetric DK joints. The range of 13.3.1 is checked."
+            "reinforcing plate, DY, DK and KT joints (13.3.2 items 5 to 7) with the section check of "
+            "antisymmetric DK joints, and the spatial TT, KK and KT joints of 13.3.3. The range of 13.3.1 is checked."
         ),
         keywords=(
             "circular hollow section joint capacity",
@@ -395,9 +520,22 @@ register(
             Param(
                 "joint",
                 "Joint type: T or Y (t_y), X (x), gapped K (k_gap), overlapped K (k_overlap), DY (dy), DK with "
-                "symmetric or antisymmetric loads (dk_symmetric, dk_antisymmetric) or gapped KT (kt).",
+                "symmetric or antisymmetric loads (dk_symmetric, dk_antisymmetric), gapped KT (kt), or the spatial TT, KK "
+                "and KT joints of 13.3.3 (tt, kk, kt_spatial).",
                 kind="choice",
-                choices=("t_y", "x", "k_gap", "k_overlap", "dy", "dk_symmetric", "dk_antisymmetric", "kt"),
+                choices=(
+                    "t_y",
+                    "x",
+                    "k_gap",
+                    "k_overlap",
+                    "dy",
+                    "dk_symmetric",
+                    "dk_antisymmetric",
+                    "kt",
+                    "tt",
+                    "kk",
+                    "kt_spatial",
+                ),
             ),
             Param("chord_diameter", "Chord outside diameter D.", unit="mm", symbol="D", **_POS),
             Param("chord_thickness", "Chord wall thickness t.", unit="mm", symbol="t", **_POS),
@@ -523,6 +661,40 @@ register(
                 default_reason="the case of 13.3.2-28 and -29",
             ),
             Param(
+                "transverse_gap",
+                "Out-of-plane gap a_0 between the branches of a spatial joint on the chord surface.",
+                unit="mm",
+                symbol="a_0",
+                required=False,
+                hard_min=0.0,
+            ),
+            Param(
+                "transverse_overlap",
+                "Out-of-plane overlap q_0 of a fully overlapped spatial joint.",
+                unit="mm",
+                symbol="q_0",
+                required=False,
+                hard_min=0.0,
+            ),
+            Param(
+                "spatial_overlap",
+                "Spatial KK and KT joints: branches with gaps, K branches overlapped in plane (KT), or all branches "
+                "overlapped (figures 13.3.3-4 and commentary figure 37).",
+                kind="choice",
+                choices=("gap", "in_plane_overlap", "full_overlap"),
+                default="gap",
+                default_reason="the gapped joint",
+            ),
+            Param(
+                "plane_angle",
+                "Angle φ between the planes of the branches of a spatial joint (60° to 120° by 13.3.1).",
+                unit="deg",
+                symbol="φ",
+                required=False,
+                hard_min=0.0,
+                hard_max=180.0,
+            ),
+            Param(
                 "chord_section_force",
                 "Chord axial force N_a at section a-a of an antisymmetric DK joint.",
                 unit="kN",
@@ -592,6 +764,15 @@ register(
             Output("moment_punching_ratio", "max(M_i/M_siT, M_o/M_soT).", "1"),
             Output("reinforcement_factor", "Factor of 13.3.6 on the capacity.", "1", "k_r"),
             Output(
+                "t_branch_capacity",
+                "N_KT = |n_TK|·N_cKT of the T branch of a spatial KT joint (13.3.3-13).",
+                "kN",
+                "N_KT",
+            ),
+            Output("spatial_factor", "ψ_a0, μ_KK or μ_KT (13.3.3-2, -4, -5, -10).", "1", "μ"),
+            Output("force_ratio", "n_TK = N_T/|N_cK| (13.3.3-9), tension positive.", "1", "n_TK", intermediate=True),
+            Output("force_ratio_factor", "Q_n (13.3.3-8).", "1", "Q_n", intermediate=True),
+            Output(
                 "component_capacity",
                 "max(N_X1·sinθ_1, N_X2·sinθ_2) of a symmetric DK joint (13.3.2-20, -22).",
                 "kN",
@@ -656,6 +837,13 @@ register(
             "√((ΣN_i·sinθ_i/V_pl)² + (N_a/N_pl)²) ≤ 1,   V_pl = 2A·f_v/π,   N_pl = π(D − t)t·f",
             "KT: N_1sinθ_1 + N_3sinθ_3 ≤ N_cK1·sinθ_1,   N_2sinθ_2 ≤ N_cK1·sinθ_1",
             "KT, vertical in tension: also N_1 ≤ N_cK1;   ψ_a with β = (D_1 + D_2 + D_3)/(3D)",
+            "TT: N_cTT = N_tTT = ψ_a0·N_cT,   ψ_a0 = 1.28 − 0.64a_0/D ≤ 1.1",
+            "KK: μ_KK·N_cK, μ_KK·N_tK;   μ_KK = 0.9,   full overlap 0.74γ^0.1·exp(0.6ζ_t),   ζ_t = q_0/D",
+            "spatial KT: N_cKT = Q_n·μ_KT·N_cK,   N_tKT = Q_n·μ_KT·N_tK",
+            "T branch of spatial KT: N_KT = |n_TK|·N_cKT",
+            "Q_n = 1/(1 + 0.7n_TK²/(1 + 0.6n_TK²)),   n_TK = N_T/|N_cK|",
+            "μ_KT = 1.15β_T^0.07·exp(−0.2ζ_0) (gap),   1.0 (in-plane overlap)",
+            "μ_KT = 0.74γ^0.1·exp(−0.25ζ_0) (full overlap),   ζ_0 = a_0/D or q_0/D",
         ),
         assumptions=(
             "The punching shear capacity of 13.3.2 item 8 is taken with the chord plastification capacity, and the "
@@ -679,9 +867,16 @@ register(
             "KT: N_cK1 is (13.3.2-10) with θ_1 and ψ_d of branch 1, and ψ_a with β = (D_1 + D_2 + D_3)/(3D); with the "
             "vertical in tension (13.3.2-28) and (13.3.2-29) are checked as well as (13.3.2-30), with force "
             "magnitudes.",
+            "Spatial joints: the expression (13.3.3-7) for N_cKT is missing from the copy read; N_cKT = Q_n·μ_KT·N_cK "
+            "is taken from the commentary to 13.3.3 (the planar K capacity times Q_n and μ_KT), matching (13.3.3-12) "
+            "for N_tKT.",
+            "Spatial joints: β_T in μ_KT is D_3/D of the T branch (vertical_brace_*); N_T is the T branch force "
+            "(tension positive) and N_cK the force in the K compression branch (brace_force); in a TT joint both "
+            "branches are taken as branch 1.",
         ),
         limitations=(
-            "Spatial joints (13.3.3) and curved chords (13.3.5) are not covered.",
+            "Spatial KK and KT joints are built on the gapped planar K joint; in-plane overlapped K pairs are not "
+            "combined with 13.3.3. Curved chords (13.3.5) are not covered.",
             "Rectangular branches on a circular chord (13.3.7) and the welds (13.3.8, 13.3.9) are not covered; the "
             "detailing rules of 13.2 are checked by G-6406.",
         ),

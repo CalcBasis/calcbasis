@@ -4701,3 +4701,17 @@ def test_batch128_dy_joint_equals_x_joint():
     x = run("mechanical/G-6404", dict(base, joint="x"))["results"]["capacity"]["value"]
     dy = run("mechanical/G-6404", dict(base, joint="dy"))["results"]["capacity"]["value"]
     assert dy == pytest.approx(x)
+
+
+def test_batch129_spatial_kk_is_point_nine_of_planar_k():
+    from calcbasis import run
+
+    base = dict(
+        chord_diameter="219 mm", chord_thickness="8 mm", chord_design_strength="305 MPa",
+        chord_shear_strength="175 MPa", chord_yield_strength="345 MPa", brace_diameter="114 mm",
+        brace_thickness="5 mm", brace_angle="45 deg", brace_force_sense="compression",
+        other_brace_angle="45 deg", gap="30 mm",
+    )  # fmt: skip
+    k = run("mechanical/G-6404", dict(base, joint="k_gap"))["results"]["capacity"]["value"]
+    kk = run("mechanical/G-6404", dict(base, joint="kk"))["results"]["capacity"]["value"]
+    assert kk == pytest.approx(0.9 * k)
