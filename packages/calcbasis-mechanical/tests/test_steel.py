@@ -4715,3 +4715,15 @@ def test_batch129_spatial_kk_is_point_nine_of_planar_k():
     k = run("mechanical/G-6404", dict(base, joint="k_gap"))["results"]["capacity"]["value"]
     kk = run("mechanical/G-6404", dict(base, joint="kk"))["results"]["capacity"]["value"]
     assert kk == pytest.approx(0.9 * k)
+
+
+def test_batch130_rectangular_x_moments_scale_with_axial():
+    from calcbasis import run
+
+    base = dict(
+        joint="x_rect", chord_diameter="219 mm", chord_thickness="8 mm", chord_design_strength="305 MPa",
+        chord_shear_strength="175 MPa", chord_yield_strength="345 MPa", brace_diameter="100 mm",
+        brace_height="150 mm", brace_thickness="5 mm", brace_angle="90 deg", brace_force_sense="compression",
+    )  # fmt: skip
+    res = run("mechanical/G-6404", base)["results"]
+    assert res["in_plane_moment_capacity"]["value"] == pytest.approx(0.15 * res["capacity"]["value"])

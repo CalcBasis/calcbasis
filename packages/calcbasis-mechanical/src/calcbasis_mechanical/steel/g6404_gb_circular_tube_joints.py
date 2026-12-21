@@ -18,7 +18,8 @@ GB_50017 = Source(
     publisher="Ministry of Housing and Urban-Rural Development of the PRC",
     license_status="method_cited",
     section="13.3.1, 13.3.2 items 1 to 8, 13.3.4, 13.3.6, expressions (13.3.2-1) to (13.3.2-31) and "
-    "13.3.3, (13.3.3-1) to (13.3.3-13) and (13.3.4-1) to (13.3.4-10)",
+    "13.3.3, (13.3.3-1) to (13.3.3-13), (13.3.4-1) to (13.3.4-10), 13.3.7, (13.3.7-1) to (13.3.7-3) and "
+    "(13.3.7-6) to (13.3.7-9)",
     note="X joints: N_cX = 5.45/((1 − 0.81β)sinθ)·ψ_n·t²f, β = D_i/D, ψ_n = 1 − 0.3σ/f_y − 0.3(σ/f_y)² (1 when "
     "the chord is in tension on either side), N_tX = 0.78(D/t)^0.2·N_cX. T and Y joints: N_cT = 11.51/sinθ·(D/t)^0.2"
     "·ψ_n·ψ_d·t²f, ψ_d = 0.069 + 0.93β (β ≤ 0.7) or 2β − 0.68 (β > 0.7); N_tT = 1.4N_cT (β ≤ 0.6) or (2 − β)N_cT. "
@@ -44,7 +45,9 @@ GB_50017 = Source(
     "0.7n_TK²/(1 + 0.6n_TK²)), n_TK = N_T/|N_cK| between −1 and 1, μ_KT = 1.15β_T^0.07·exp(−0.2ζ_0) (gaps), 1.0 "
     "(K branches overlapped in plane), 0.74γ^0.1·exp(−0.25ζ_0) (all overlapped), ζ_0 = a_0/D or q_0/D; the "
     "commentary gives N_cKT as the planar K capacity times Q_n and μ_KT. 13.3.1: branch planes at 60° to 120°. "
-    "Method cited; text not reproduced. "
+    "Rectangular branches (13.3.7): T joints N_TR = (4 + 20β_RC²)(1 + 0.25η_RC)ψ_n·t²f, X joints N_XR = 5(1 + "
+    "0.25η_RC)/(1 − 0.81β_RC)·ψ_n·t²f, M_iXR = h_i·N_XR, M_oXR = 0.5b_i·N_XR, β_RC = b_1/D ≥ 0.4, η_RC = h_1/D ≤ 4, "
+    "punching (N_1/A_1 + M_x1/W_x1 + M_y1/W_y1)t_1 ≤ t·f_v. Method cited; text not reproduced. "
     "Formula images checked against a public online copy of GB 50017-2017 on 2026-12-21.",
 )
 
@@ -335,6 +338,72 @@ def _spatial(v, ctx, out, psi_n, psi_d):
     return out
 
 
+RECT = ("t_rect", "x_rect")
+
+
+def _rect(v, ctx, out, psi_n):
+    """Rectangular branch on a circular chord, 13.3.7."""
+    joint = v["joint"]
+    d, t, f, fv = v["chord_diameter"], v["chord_thickness"], v["chord_design_strength"], v["chord_shear_strength"]
+    b1 = v["brace_width"] if v["brace_width"] is not None else v["brace_diameter"]
+    h1 = v["brace_height"]
+    if h1 is None:
+        raise CalcError(
+            "missing_input",
+            "A rectangular branch needs its height h_1.",
+            hint="Enter brace_height.",
+        )
+    beta, eta = b1 / d, h1 / d
+    if beta < 0.4 - 1e-9 or eta > 4.0 + 1e-9:
+        raise CalcError(
+            "out_of_scope",
+            f"β_RC = {beta:.3f}, η_RC = {eta:.3f}: 13.3.7 requires β_RC ≥ 0.4 and η_RC ≤ 4.",
+            hint="Use a branch within the range of 13.3.7.",
+        )
+    out.update(rect_width_ratio=beta, rect_height_ratio=eta)
+    if joint == "t_rect":
+        if v["in_plane_moment"] is not None or v["out_of_plane_moment"] is not None:
+            raise CalcError(
+                "out_of_scope",
+                "The moment expressions (13.3.7-4) and (13.3.7-5) of T joints are not in the copy read.",
+                hint="Leave the branch moments empty for a rectangular branch on a T joint.",
+            )
+        cap = (4.0 + 20.0 * beta**2) * (1.0 + 0.25 * eta) * psi_n * t**2 * f / 1e3
+    else:
+        cap = 5.0 * (1.0 + 0.25 * eta) / (1.0 - 0.81 * beta) * psi_n * t**2 * f / 1e3
+        out["in_plane_moment_capacity"] = h1 * cap / 1e3
+        out["out_of_plane_moment_capacity"] = 0.5 * b1 * cap / 1e3
+    out["capacity"] = cap
+    out["chord_plastification_capacity"] = cap
+    out["governing_mode"] = 1.0
+    ratios = {}
+    n = v["brace_force"] or 0.0
+    mi = v["in_plane_moment"] or 0.0
+    mo = v["out_of_plane_moment"] or 0.0
+    if v["brace_force"] is not None:
+        ratios["axial"] = n / cap
+    if mi:
+        ratios["in_plane"] = mi / out["in_plane_moment_capacity"]
+    if mo:
+        ratios["out_of_plane"] = mo / out["out_of_plane_moment_capacity"]
+    a1, wx, wy = v["brace_area"], v["brace_modulus_in_plane"], v["brace_modulus_out_of_plane"]
+    if a1 is not None and (not mi or wx is not None) and (not mo or wy is not None):
+        stress = n * 1e3 / a1 + (mi * 1e6 / wx if mi else 0.0) + (mo * 1e6 / wy if mo else 0.0)
+        ratio = stress * v["brace_thickness"] / (t * fv)
+        out["rect_punching_ratio"] = ratio
+        ratios["punching"] = ratio
+    else:
+        ctx.warn(
+            "punching_not_checked",
+            "The punching check (13.3.7-9) needs the branch area and, with moments, its section moduli.",
+        )
+    if ratios:
+        out["utilization"] = max(ratios.values())
+        if out["utilization"] > 1.0:
+            ctx.warn("joint_fails", f"The governing check of the joint is at {out['utilization']:.2f}.")
+    return out
+
+
 def _formula(v, ctx):
     joint = v["joint"]
     d, t, f, fy, fv = (
@@ -348,6 +417,16 @@ def _formula(v, ctx):
     theta = v["brace_angle"]
     s = math.sin(math.radians(theta))
     compression = v["brace_force_sense"] == "compression"
+    if joint in RECT:
+        sigma = v["chord_compressive_stress"]
+        psi_r = 1.0 - 0.3 * sigma / fy - 0.3 * (sigma / fy) ** 2
+        if psi_r <= 0.0:
+            raise CalcError(
+                "invalid_value",
+                f"σ/f_y = {sigma / fy:.2f}: ψ_n is not positive.",
+                hint="Check the chord compressive stress σ.",
+            )
+        return _rect(v, ctx, {"chord_stress_factor": psi_r, "chord_slenderness": d / (2.0 * t)}, psi_r)
     for name, ratio in (("D_i/D", di / d), ("t_i/t", ti / t)):
         if not 0.2 <= ratio <= 1.0:
             raise CalcError(
@@ -498,7 +577,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Circular hollow section joints: branch capacity, X, T, Y and K joints with branch moments (GB 50017)",
-        version="1.2.0",
+        version="1.3.0",
         summary=(
             "Capacity of a circular branch welded without stiffeners to a circular hollow section chord by GB "
             "50017-2017 13.3: X, T and Y joints and gapped K joints by chord plastification with the chord stress "
@@ -506,7 +585,8 @@ register(
             "in-plane and out-of-plane branch moment capacities of T, Y and X joints with the punching limits and "
             "the axial and moment interaction of 13.3.4, and the factor of 13.3.6 for a chord with a wrapped "
             "reinforcing plate, DY, DK and KT joints (13.3.2 items 5 to 7) with the section check of "
-            "antisymmetric DK joints, and the spatial TT, KK and KT joints of 13.3.3. The range of 13.3.1 is checked."
+            "antisymmetric DK joints, the spatial TT, KK and KT joints of 13.3.3, and T and X joints with a rectangular "
+            "branch (13.3.7). The range of 13.3.1 is checked."
         ),
         keywords=(
             "circular hollow section joint capacity",
@@ -521,7 +601,8 @@ register(
                 "joint",
                 "Joint type: T or Y (t_y), X (x), gapped K (k_gap), overlapped K (k_overlap), DY (dy), DK with "
                 "symmetric or antisymmetric loads (dk_symmetric, dk_antisymmetric), gapped KT (kt), or the spatial TT, KK "
-                "and KT joints of 13.3.3 (tt, kk, kt_spatial).",
+                "and KT joints of 13.3.3 (tt, kk, kt_spatial), or T and X joints with a rectangular branch (t_rect, "
+                "x_rect, 13.3.7).",
                 kind="choice",
                 choices=(
                     "t_y",
@@ -535,6 +616,8 @@ register(
                     "tt",
                     "kk",
                     "kt_spatial",
+                    "t_rect",
+                    "x_rect",
                 ),
             ),
             Param("chord_diameter", "Chord outside diameter D.", unit="mm", symbol="D", **_POS),
@@ -542,7 +625,13 @@ register(
             Param("chord_design_strength", "Design strength f of the chord.", unit="MPa", symbol="f", **_POS),
             Param("chord_shear_strength", "Shear design strength f_v of the chord.", unit="MPa", symbol="f_v", **_POS),
             Param("chord_yield_strength", "Yield strength f_y of the chord.", unit="MPa", symbol="f_y", **_POS),
-            Param("brace_diameter", "Outside diameter D_i of the branch checked.", unit="mm", symbol="D_i", **_POS),
+            Param(
+                "brace_diameter",
+                "Outside diameter D_i of the branch checked (for a rectangular branch enter its width b_1).",
+                unit="mm",
+                symbol="D_i",
+                **_POS,
+            ),
             Param("brace_thickness", "Wall thickness t_i of the branch checked.", unit="mm", symbol="t_i", **_POS),
             Param(
                 "brace_angle",
@@ -661,6 +750,46 @@ register(
                 default_reason="the case of 13.3.2-28 and -29",
             ),
             Param(
+                "brace_width",
+                "Width b_1 of a rectangular branch, across the chord (13.3.7); defaults to brace_diameter.",
+                unit="mm",
+                symbol="b_1",
+                required=False,
+                **_POS,
+            ),
+            Param(
+                "brace_height",
+                "Height h_1 of a rectangular branch, in the plane of the joint (13.3.7).",
+                unit="mm",
+                symbol="h_1",
+                required=False,
+                **_POS,
+            ),
+            Param(
+                "brace_area",
+                "Cross-section area A_1 of a rectangular branch, for (13.3.7-9).",
+                unit="mm**2",
+                symbol="A_1",
+                required=False,
+                **_POS,
+            ),
+            Param(
+                "brace_modulus_in_plane",
+                "Elastic section modulus W_x1 of a rectangular branch for in-plane bending, for (13.3.7-9).",
+                unit="mm**3",
+                symbol="W_x1",
+                required=False,
+                **_POS,
+            ),
+            Param(
+                "brace_modulus_out_of_plane",
+                "Elastic section modulus W_y1 of a rectangular branch for out-of-plane bending, for (13.3.7-9).",
+                unit="mm**3",
+                symbol="W_y1",
+                required=False,
+                **_POS,
+            ),
+            Param(
                 "transverse_gap",
                 "Out-of-plane gap a_0 between the branches of a spatial joint on the chord surface.",
                 unit="mm",
@@ -769,6 +898,9 @@ register(
                 "kN",
                 "N_KT",
             ),
+            Output("rect_punching_ratio", "(N_1/A_1 + M_x1/W_x1 + M_y1/W_y1)t_1/(t·f_v) (13.3.7-9).", "1"),
+            Output("rect_width_ratio", "β_RC = b_1/D (13.3.7-2).", "1", "β_RC", intermediate=True),
+            Output("rect_height_ratio", "η_RC = h_1/D (13.3.7-3).", "1", "η_RC", intermediate=True),
             Output("spatial_factor", "ψ_a0, μ_KK or μ_KT (13.3.3-2, -4, -5, -10).", "1", "μ"),
             Output("force_ratio", "n_TK = N_T/|N_cK| (13.3.3-9), tension positive.", "1", "n_TK", intermediate=True),
             Output("force_ratio_factor", "Q_n (13.3.3-8).", "1", "Q_n", intermediate=True),
@@ -844,6 +976,10 @@ register(
             "Q_n = 1/(1 + 0.7n_TK²/(1 + 0.6n_TK²)),   n_TK = N_T/|N_cK|",
             "μ_KT = 1.15β_T^0.07·exp(−0.2ζ_0) (gap),   1.0 (in-plane overlap)",
             "μ_KT = 0.74γ^0.1·exp(−0.25ζ_0) (full overlap),   ζ_0 = a_0/D or q_0/D",
+            "rectangular T: N_TR = (4 + 20β_RC²)(1 + 0.25η_RC)ψ_n·t²f",
+            "rectangular X: N_XR = 5(1 + 0.25η_RC)/(1 − 0.81β_RC)·ψ_n·t²f",
+            "M_iXR = h_1·N_XR,   M_oXR = 0.5b_1·N_XR;   β_RC = b_1/D ≥ 0.4,   η_RC = h_1/D ≤ 4",
+            "(N_1/A_1 + M_x1/W_x1 + M_y1/W_y1)·t_1 ≤ t·f_v",
         ),
         assumptions=(
             "The punching shear capacity of 13.3.2 item 8 is taken with the chord plastification capacity, and the "
@@ -873,10 +1009,13 @@ register(
             "Spatial joints: β_T in μ_KT is D_3/D of the T branch (vertical_brace_*); N_T is the T branch force "
             "(tension positive) and N_cK the force in the K compression branch (brace_force); in a TT joint both "
             "branches are taken as branch 1.",
+            "Rectangular branches (13.3.7): the axial and moment capacities and the punching check are compared "
+            "separately, as the clause gives no combined check; ψ_n is (13.3.2-3).",
         ),
         limitations=(
             "Spatial KK and KT joints are built on the gapped planar K joint; in-plane overlapped K pairs are not "
-            "combined with 13.3.3. Curved chords (13.3.5) are not covered.",
+            "combined with 13.3.3. Curved chords (13.3.5) are not covered. The moment capacities of T joints with a "
+            "rectangular branch, (13.3.7-4) and (13.3.7-5), are missing from the copy read and are not given.",
             "Rectangular branches on a circular chord (13.3.7) and the welds (13.3.8, 13.3.9) are not covered; the "
             "detailing rules of 13.2 are checked by G-6406.",
         ),

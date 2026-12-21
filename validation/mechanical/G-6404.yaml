@@ -1872,3 +1872,278 @@ cases:
     brace_force: 100 kN
     vertical_brace_force: 150 kN
   expect_error: out_of_scope
+- id: G-6404-V22
+  title: T joint, 100 × 150 × 5 rectangular branch on a 219 × 8 chord
+  kind: hand_calculation
+  source: 'β_RC = 100/219 = 0.4566, η_RC = 150/219 = 0.6849 (13.3.7-2, -3); N_TR = (4 + 20 × 0.2085)(1 + 0.25 ×
+    0.6849) × 8² × 305 = 186.8 kN (13.3.7-1). Punching: 150e3/2700 × 5/(8 × 175) = 0.198.'
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 100 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    brace_height: 150 mm
+    joint: t_rect
+    brace_force: 150 kN
+    brace_area: 2700 mm**2
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.803051
+        unit: '1'
+        rel_tol: 1.0e-05
+      rect_width_ratio:
+        value: 0.456621
+        unit: '1'
+        rel_tol: 1.0e-05
+      rect_height_ratio:
+        value: 0.684932
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 186.788
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 186.78759889670633
+        unit: kN
+        rel_tol: 1.0e-09
+      rect_punching_ratio:
+        value: 0.1984126984126984
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6404-V23
+  title: X joint with a rectangular branch, axial force and moments
+  kind: hand_calculation
+  source: 'N_XR = 5(1 + 0.1712)/(1 − 0.81 × 0.4566) × 8² × 305 = 181.4 kN (13.3.7-6); M_iXR = 0.150 × 181.4 = 27.21
+    kN·m, M_oXR = 0.5 × 0.100 × 181.4 = 9.07 kN·m (13.3.7-7, -8). Punching (13.3.7-9): (37.04 + 100 + 40) × 5/(8
+    × 175) = 0.632.'
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 100 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    brace_height: 150 mm
+    joint: x_rect
+    brace_force: 100 kN
+    in_plane_moment: 10 kN*m
+    out_of_plane_moment: 3 kN*m
+    brace_area: 2700 mm**2
+    brace_modulus_in_plane: 1.0e5 mm**3
+    brace_modulus_out_of_plane: 7.5e4 mm**3
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.632275
+        unit: '1'
+        rel_tol: 1.0e-05
+      rect_width_ratio:
+        value: 0.456621
+        unit: '1'
+        rel_tol: 1.0e-05
+      rect_height_ratio:
+        value: 0.684932
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 181.409
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 181.4086956521739
+        unit: kN
+        rel_tol: 1.0e-09
+      in_plane_moment_capacity:
+        value: 27.211304347826083
+        unit: kN*m
+        rel_tol: 1.0e-09
+      out_of_plane_moment_capacity:
+        value: 9.070434782608695
+        unit: kN*m
+        rel_tol: 1.0e-09
+      rect_punching_ratio:
+        value: 0.6322751322751323
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6404-V24
+  title: T joint with a rectangular branch, chord compressed at 150 MPa
+  kind: hand_calculation
+  source: ψ_n = 1 − 0.3 × 150/345 − 0.3 × (150/345)² = 0.8128; N_TR = 0.8128 × 186.8 = 151.8 kN.
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 100 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    brace_height: 150 mm
+    joint: t_rect
+    chord_compressive_stress: 150 MPa
+  expect:
+    warnings:
+    - punching_not_checked
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rect_width_ratio:
+        value: 0.456621
+        unit: '1'
+        rel_tol: 1.0e-05
+      rect_height_ratio:
+        value: 0.684932
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 151.831
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 0.812854
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 151.83112953796544
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6404-B8
+  title: 'Boundary: β_RC exactly 0.4'
+  kind: boundary
+  source: b_1 = 0.4 × 219 = 87.6 mm is the lower limit of 13.3.7.
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 100 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    brace_height: 150 mm
+    joint: t_rect
+    brace_width: 87.6 mm
+  expect:
+    warnings:
+    - punching_not_checked
+    results:
+      capacity:
+        value: 164.61
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rect_height_ratio:
+        value: 0.684932
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 164.61
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rect_width_ratio:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6404-R10
+  title: 'Reject: β_RC below 0.4'
+  kind: reject
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 80 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    brace_height: 150 mm
+    joint: t_rect
+  expect_error: out_of_scope
+- id: G-6404-R11
+  title: 'Reject: moments on a T joint with a rectangular branch'
+  kind: reject
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 100 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    brace_height: 150 mm
+    joint: t_rect
+    in_plane_moment: 5 kN*m
+  expect_error: out_of_scope
+- id: G-6404-R12
+  title: 'Reject: rectangular branch without its height'
+  kind: reject
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 100 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    joint: x_rect
+  expect_error: missing_input
