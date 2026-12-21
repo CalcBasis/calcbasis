@@ -1,0 +1,516 @@
+calculation: mechanical/G-8301
+cases:
+- id: G-8301-V1
+  title: 'EN detail 1: rolled plate, 120/−50 MPa, 2×10⁶ cycles'
+  kind: hand_calculation
+  source: 'Category 160. Δσ = 120 + 0.6 × 50 = 150 MPa (7.2.1). Δσ_R = 160 MPa at 2×10⁶; γ_Mf = 1.35: 150/(160/1.35)
+    = 1.266.'
+  inputs:
+    detail: en_plate_rolled_edges
+    max_stress: 120 MPa
+    min_stress: -50 MPa
+    cycles: 2000000.0
+  expect:
+    warnings:
+    - fatigue_check_fails
+    results:
+      detail_category:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_limit:
+        value: 117.889
+        unit: MPa
+        rel_tol: 1.0e-05
+      cut_off_limit:
+        value: 64.7541
+        unit: MPa
+        rel_tol: 1.0e-05
+      gamma_mf:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 150.0
+        unit: MPa
+        rel_tol: 1.0e-12
+      fatigue_strength:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-12
+      utilisation:
+        value: 1.265625
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8301-V2
+  title: 'EN detail 4: dressed gas cut edge, 5×10⁵ cycles, damage tolerant'
+  kind: hand_calculation
+  source: Category 140; Δσ_R = 140 × (2×10⁶/5×10⁵)^(1/3) = 222.2 MPa; γ_Mf = 1.00; 150/222.2 = 0.675.
+  inputs:
+    detail: en_cut_edges_dressed
+    max_stress: 150 MPa
+    min_stress: 0 MPa
+    cycles: 500000.0
+    assessment: damage_tolerant_low
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.674958
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 150.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      detail_category:
+        value: 140.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_limit:
+        value: 103.153
+        unit: MPa
+        rel_tol: 1.0e-05
+      cut_off_limit:
+        value: 56.6598
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_strength:
+        value: 222.23614727554792
+        unit: MPa
+        rel_tol: 1.0e-09
+      gamma_mf:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8301-V3
+  title: EN detail 5 in weathering steel, spectrum, 10⁷ cycles
+  kind: hand_calculation
+  source: 125 lowered to 112; Δσ_D = 0.737 × 112 = 82.52 MPa; Δσ_R = 82.52 × (5×10⁶/10⁷)^(1/5) = 71.84 MPa.
+  inputs:
+    detail: en_gas_cut_drag_lines
+    max_stress: 60 MPa
+    min_stress: 0 MPa
+    cycles: 10000000.0
+    loading: spectrum
+    weathering_steel: 'yes'
+    assessment: damage_tolerant_low
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.835191
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 60.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_limit:
+        value: 82.5223
+        unit: MPa
+        rel_tol: 1.0e-05
+      cut_off_limit:
+        value: 45.3279
+        unit: MPa
+        rel_tol: 1.0e-05
+      gamma_mf:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      detail_category:
+        value: 112.0
+        unit: MPa
+        rel_tol: 1.0e-12
+      fatigue_strength:
+        value: 71.83983959806199
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8301-V4
+  title: 'EN detail 2: constant amplitude beyond 5×10⁶ cycles'
+  kind: hand_calculation
+  source: Above 5×10⁶ the constant amplitude strength is Δσ_D = 0.737 × 160 = 117.9 MPa.
+  inputs:
+    detail: en_rolled_section
+    max_stress: 80 MPa
+    min_stress: 0 MPa
+    cycles: 50000000.0
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.916116
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      detail_category:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_limit:
+        value: 117.889
+        unit: MPa
+        rel_tol: 1.0e-05
+      gamma_mf:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_strength:
+        value: 117.88900795649238
+        unit: MPa
+        rel_tol: 1.0e-09
+      cut_off_limit:
+        value: 64.75410631525175
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8301-V5
+  title: 'EN details 6, 7: rolled product in shear, reversed ±30 MPa, 10⁶ cycles'
+  kind: hand_calculation
+  source: 'Shear range counts fully: 60 MPa. Δτ_R = 100 × 2^(1/5) = 114.9 MPa (m = 5).'
+  inputs:
+    detail: en_rolled_product_shear
+    max_stress: 30 MPa
+    min_stress: -30 MPa
+    cycles: 1000000.0
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.705146
+        unit: '1'
+        rel_tol: 1.0e-05
+      detail_category:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      cut_off_limit:
+        value: 45.7305
+        unit: MPa
+        rel_tol: 1.0e-05
+      gamma_mf:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 60.0
+        unit: MPa
+        rel_tol: 1.0e-12
+      fatigue_strength:
+        value: 114.86983549970351
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8301-V6
+  title: 'AISC 1.5: open hole, 60/−20 MPa, 10⁶ cycles'
+  kind: hand_calculation
+  source: 'Category D, C_f = 2.2: F_SR = 6900 × (2.2/10⁶)^0.333 = 90.13 MPa ≥ 48; 80/90.13 = 0.888.'
+  inputs:
+    detail: aisc_open_hole
+    max_stress: 60 MPa
+    min_stress: -20 MPa
+    cycles: 1000000.0
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.887594
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 80.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_category:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_strength:
+        value: 90.13134323688814
+        unit: MPa
+        rel_tol: 1.0e-09
+      threshold:
+        value: 48.0
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-8301-V7
+  title: 'AISC 1.4: weld access hole R ≥ 10 mm not ground, 2×10⁶ cycles'
+  kind: hand_calculation
+  source: 'Category E′, C_f = 0.39: F_SR = 6900 × (0.39/2×10⁶)^0.333 = 40.2 MPa; 50/40.2 = 1.24.'
+  inputs:
+    detail: aisc_access_hole_r10
+    max_stress: 50 MPa
+    min_stress: 0 MPa
+    cycles: 2000000.0
+  expect:
+    warnings:
+    - fatigue_check_fails
+    results:
+      utilisation:
+        value: 1.2432
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_category:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold:
+        value: 18.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_strength:
+        value: 40.218939635373395
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8301-V8
+  title: 'AISC 1.1: base metal, range below F_TH'
+  kind: hand_calculation
+  source: Category A; at 10⁸ cycles (A-3-1M) gives 6900 × (25/10⁸)^0.333 = 43.6 MPa, so F_SR = F_TH = 165 MPa; Δσ
+    = 100 MPa < F_TH.
+  inputs:
+    detail: aisc_base_metal
+    max_stress: 100 MPa
+    min_stress: 0 MPa
+    cycles: 100000000.0
+  expect:
+    warnings:
+    - below_threshold
+    results:
+      utilisation:
+        value: 0.606061
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_category:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold:
+        value: 165.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_strength:
+        value: 165.0
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-8301-V9
+  title: 'AISC 1.3: cope with R ≥ 25 mm, peak above 0.66F_y'
+  kind: hand_calculation
+  source: Category C, C_f = 4.4; F_SR = 6900 × (4.4/5×10⁵)^0.333 = 143.0 MPa; peak 250 > 0.66 × 345 = 227.7.
+  inputs:
+    detail: aisc_reentrant_corner_r25
+    max_stress: 250 MPa
+    min_stress: 150 MPa
+    cycles: 500000.0
+    yield_strength: 345 MPa
+  expect:
+    warnings:
+    - peak_stress_too_high
+    results:
+      utilisation:
+        value: 0.699259
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_category:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      threshold:
+        value: 69.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_strength:
+        value: 143.00848984420097
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8301-B1
+  title: 'Boundary: EN at exactly 5×10⁶ cycles'
+  kind: boundary
+  source: 'Both branches meet: Δσ_R = 160 × (0.4)^(1/3) = Δσ_D.'
+  inputs:
+    detail: en_plate_rolled_edges
+    max_stress: 50 MPa
+    min_stress: 0 MPa
+    cycles: 5000000.0
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.572572
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 50.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      detail_category:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_limit:
+        value: 117.889
+        unit: MPa
+        rel_tol: 1.0e-05
+      cut_off_limit:
+        value: 64.7541
+        unit: MPa
+        rel_tol: 1.0e-05
+      gamma_mf:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_strength:
+        value: 117.88900795649238
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8301-B2
+  title: 'Boundary: AISC at 20 000 cycles'
+  kind: boundary
+  source: No evaluation is required at or below 20 000 cycles.
+  inputs:
+    detail: aisc_hole_pretensioned_bolt
+    max_stress: 100 MPa
+    min_stress: 0 MPa
+    cycles: 20000
+  expect:
+    warnings:
+    - few_cycles
+    results:
+      utilisation:
+        value: 0.2394
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_strength:
+        value: 417.711
+        unit: MPa
+        rel_tol: 1.0e-05
+      threshold:
+        value: 69.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_category:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8301-B3
+  title: 'Boundary: EN shear at 10⁸ cycles reaches the cut-off'
+  kind: boundary
+  source: Δτ_L = (2/100)^(1/5) × 100 = 45.7.
+  inputs:
+    detail: en_rolled_product_shear
+    max_stress: 20 MPa
+    min_stress: 0 MPa
+    cycles: 100000000.0
+  expect:
+    no_warnings: true
+    results:
+      utilisation:
+        value: 0.590416
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 20.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      detail_category:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      cut_off_limit:
+        value: 45.7305
+        unit: MPa
+        rel_tol: 1.0e-05
+      gamma_mf:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_strength:
+        value: 45.730505192732636
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8301-V10
+  title: EN range above 1.5f_y
+  kind: hand_calculation
+  source: Δσ = 300 + 0.6 × 100 = 360 MPa > 1.5 × 235 = 352.5.
+  inputs:
+    detail: en_plate_rolled_edges
+    max_stress: 300 MPa
+    min_stress: -100 MPa
+    cycles: 10000.0
+    yield_strength: 235 MPa
+  expect:
+    warnings:
+    - range_above_limit
+    results:
+      utilisation:
+        value: 0.519405
+        unit: '1'
+        rel_tol: 1.0e-05
+      fatigue_strength:
+        value: 935.686
+        unit: MPa
+        rel_tol: 1.0e-05
+      detail_category:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fatigue_limit:
+        value: 117.889
+        unit: MPa
+        rel_tol: 1.0e-05
+      cut_off_limit:
+        value: 64.7541
+        unit: MPa
+        rel_tol: 1.0e-05
+      gamma_mf:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress_range:
+        value: 360.0
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-8301-R1
+  title: 'Reject: minimum above maximum'
+  kind: reject
+  inputs:
+    detail: en_rolled_section
+    max_stress: 50 MPa
+    min_stress: 80 MPa
+    cycles: 1000000.0
+  expect_error: invalid_value
+- id: G-8301-R2
+  title: 'Reject: weathering steel with AISC detail 1.1'
+  kind: reject
+  inputs:
+    detail: aisc_base_metal
+    max_stress: 50 MPa
+    min_stress: 0 MPa
+    cycles: 1000000.0
+    weathering_steel: 'yes'
+  expect_error: invalid_value
+- id: G-8301-R3
+  title: 'Reject: zero cycles'
+  kind: reject
+  inputs:
+    detail: en_rolled_section
+    max_stress: 50 MPa
+    min_stress: 0 MPa
+    cycles: 0
+  expect_error: out_of_scope

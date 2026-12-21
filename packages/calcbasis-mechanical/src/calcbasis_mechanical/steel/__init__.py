@@ -334,6 +334,7 @@ from . import (  # noqa: F401
     g8211_gb_crane_girder_fatigue,
     g8212_en_crane_fatigue_factors,
     g8215_stepped_column_bent,
+    g8301_plain_material_fatigue,
     g8302_fatigue_check_screening,
     g8305_en_bolted_joint_fatigue,
     g8306_gb_brittle_fracture_detailing,

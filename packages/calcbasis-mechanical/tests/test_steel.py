@@ -4589,3 +4589,15 @@ def test_batch120_gb50017_chapter17_joint_checks():
         shear_force="100 kN",
     )
     assert k["link_shear_capacity"] == pytest.approx(235.0)
+
+
+def test_batch121_plain_material_fatigue():
+    from calcbasis_mechanical.steel.g8301_plain_material_fatigue import aisc_strength, en_category, en_strength
+
+    assert en_category("en_gas_cut_drag_lines", True) == 112.0
+    assert en_category("en_rolled_product_shear", True) == 100.0
+    assert en_strength(160.0, "direct", 2.0e6, False) == pytest.approx(160.0)
+    assert en_strength(160.0, "direct", 1.0e9, True) == pytest.approx(0.549 * 0.737 * 160.0, rel=2e-3)
+    assert aisc_strength(25.0, 165.0, 1.0e9) == 165.0
+    r = _run("G-8301", detail="aisc_open_hole", max_stress="60 MPa", min_stress="-20 MPa", cycles=1e6)
+    assert r["stress_range"] == pytest.approx(80.0)

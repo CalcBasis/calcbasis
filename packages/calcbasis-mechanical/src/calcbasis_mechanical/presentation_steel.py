@@ -97,6 +97,8 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "γ_Ff": r"\gamma_{Ff}",
+    "Δσ_R": r"\Delta\sigma_R",
     "W_E,A": r"W_{E,A}",
     "W_E,B": r"W_{E,B}",
     "V_G": r"V_G",
@@ -7355,6 +7357,21 @@ STEEL = {
             r"\eta = 0.65 + 0.35 \tanh(4 - 10.5 \lambda_{n,br}), \quad \lambda_{n,br} = \frac{\lambda_{br}}{\pi} \sqrt{f_y/E}",
             r"V = \eta_{red} (1 - \eta\varphi) A_{br} f_y \sin\alpha, \quad \times 0.5 \ \text{(top storey)}",
             r"\eta_{red} = 1.25 - 0.75 \frac{V_{P,F}}{V_{br,k}}, \quad 0.3 \le \eta_{red} \le 1.0",
+        ],
+    },
+    "mechanical/G-8301": {
+        "group": "steel-beams",
+        "slug": "g-8301-plain-material-fatigue",
+        "featured_case": "G-8301-V1",
+        "guidance": (
+            "Use this to check fatigue of plain steel base metal: pick the EN 1993-1-9 Table 8.1 detail (rolled plate or section, seamless tube, cut edge, shear) or the AISC 360 Table A-3.1 section 1 detail (base metal, cope, weld access hole, hole), give the maximum and minimum nominal stress and the number of cycles, and it returns the stress range, the fatigue strength and the utilisation."
+        ),
+        "formulas_latex": [
+            r"\text{EN: } \Delta\sigma_R = \Delta\sigma_C (2 \times 10^6/N)^{1/3} \ (N \le 5 \times 10^6), \quad \Delta\sigma_D = 0.737 \Delta\sigma_C",
+            r"\text{spectrum: } \Delta\sigma_R = \Delta\sigma_D (5 \times 10^6/N)^{1/5}, \quad \Delta\sigma_L = 0.549 \Delta\sigma_D",
+            r"\text{shear: } \Delta\tau_R = \Delta\tau_C (2 \times 10^6/N)^{1/5}, \quad \Delta\tau_L = 0.457 \Delta\tau_C",
+            r"\gamma_{Ff} \Delta\sigma \le \Delta\sigma_R / \gamma_{Mf}, \quad \Delta\sigma = \Delta\sigma_t + 0.6 \Delta\sigma_c",
+            r"\text{AISC: } F_{SR} = 6900 (C_f/n_{SR})^{0.333} \ge F_{TH}, \quad \Delta\sigma \le F_{SR}",
         ],
     },
 }
