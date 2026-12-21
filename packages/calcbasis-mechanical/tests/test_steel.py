@@ -4426,3 +4426,16 @@ def test_batch111_column_base_shear():
     )
     assert r["gb_shear_key_force"] == pytest.approx(70.0)
     assert r["en_shear_resistance"] == pytest.approx(40 + 4 * 0.248 * 800 * 353 / 1250)
+
+
+def test_batch112_hong_kong_anchor_shear():
+    r = _run(
+        "G-6306",
+        shear_force="100 kN",
+        compression_force="300 kN",
+        bolt_count=4,
+        stress_area="353 mm**2",
+        bolt_class="5.6",
+    )
+    assert r["hk_bolt_shear_strength"] == pytest.approx(200.0)
+    assert r["hk_shear_capacity"] == pytest.approx(282.4)

@@ -30,6 +30,18 @@ cases:
         value: 0.265162
         unit: '1'
         rel_tol: 1.0e-05
+      hk_shear_capacity:
+        value: 225.92
+        unit: kN
+        rel_tol: 1.0e-05
+      hk_ratio:
+        value: 0.265581
+        unit: '1'
+        rel_tol: 1.0e-05
+      hk_bolt_shear_strength:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-05
       en_friction_resistance:
         value: 60.0
         unit: kN
@@ -88,6 +100,18 @@ cases:
       en_ratio:
         value: 0.567939
         unit: '1'
+        rel_tol: 1.0e-05
+      hk_shear_capacity:
+        value: 529.5
+        unit: kN
+        rel_tol: 1.0e-05
+      hk_ratio:
+        value: 0.283286
+        unit: '1'
+        rel_tol: 1.0e-05
+      hk_bolt_shear_strength:
+        value: 375.0
+        unit: MPa
         rel_tol: 1.0e-05
       en_friction_resistance:
         value: 40.0
@@ -150,6 +174,18 @@ cases:
         value: 3.75
         unit: '1'
         rel_tol: 1.0e-05
+      hk_shear_capacity:
+        value: 225.92
+        unit: kN
+        rel_tol: 1.0e-05
+      hk_ratio:
+        value: 0.663952
+        unit: '1'
+        rel_tol: 1.0e-05
+      hk_bolt_shear_strength:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-05
       en_friction_resistance:
         value: 40.0
         unit: kN
@@ -211,6 +247,18 @@ cases:
       en_ratio:
         value: 0.241779
         unit: '1'
+        rel_tol: 1.0e-05
+      hk_shear_capacity:
+        value: 98.0
+        unit: kN
+        rel_tol: 1.0e-05
+      hk_ratio:
+        value: 0.204082
+        unit: '1'
+        rel_tol: 1.0e-05
+      hk_bolt_shear_strength:
+        value: 200.0
+        unit: MPa
         rel_tol: 1.0e-05
       en_friction_resistance:
         value: 20.0
@@ -275,6 +323,18 @@ cases:
         value: 0.227959
         unit: '1'
         rel_tol: 1.0e-05
+      hk_shear_capacity:
+        value: 225.92
+        unit: kN
+        rel_tol: 1.0e-05
+      hk_ratio:
+        value: 0.265581
+        unit: '1'
+        rel_tol: 1.0e-05
+      hk_bolt_shear_strength:
+        value: 160.0
+        unit: MPa
+        rel_tol: 1.0e-05
       bolt_shear_f1:
         value: 70.6
         unit: kN
@@ -325,6 +385,18 @@ cases:
       en_ratio:
         value: 0.0601406
         unit: '1'
+        rel_tol: 1.0e-05
+      hk_shear_capacity:
+        value: 225.92
+        unit: kN
+        rel_tol: 1.0e-05
+      hk_ratio:
+        value: 0.0442635
+        unit: '1'
+        rel_tol: 1.0e-05
+      hk_bolt_shear_strength:
+        value: 160.0
+        unit: MPa
         rel_tol: 1.0e-05
       en_bolt_resistance:
         value: 41.5693
@@ -387,6 +459,18 @@ cases:
         value: 0.0
         unit: '1'
         abs_tol: 1.0e-09
+      hk_shear_capacity:
+        value: 529.5
+        unit: kN
+        rel_tol: 1.0e-05
+      hk_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      hk_bolt_shear_strength:
+        value: 375.0
+        unit: MPa
+        rel_tol: 1.0e-05
       en_friction_resistance:
         value: 20.0
         unit: kN
@@ -406,6 +490,148 @@ cases:
       alpha_bc:
         value: 0.248
         unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6306-V6
+  title: 'Large shear: all three codes need a shear key'
+  kind: hand_calculation
+  source: GB 0.4 × 500 = 200 kN; EN 0.2 × 500 + 4 × 56.03 = 324.1 kN; Hong Kong 4 × 375 × 353 = 529.5 kN; V = 600
+    kN.
+  inputs:
+    bolt_count: 4
+    stress_area: 353 mm**2
+    bolt_class: '8.8'
+    shear_force: 600 kN
+    compression_force: 500 kN
+  expect:
+    warnings:
+    - en_shear_key_needed
+    - gb_shear_key_needed
+    - hk_shear_key_needed
+    results:
+      gb_friction_resistance:
+        value: 200.0
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_shear_key_force:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_shear_resistance:
+        value: 324.113
+        unit: kN
+        rel_tol: 1.0e-05
+      en_shear_key_force:
+        value: 275.887
+        unit: kN
+        rel_tol: 1.0e-05
+      en_ratio:
+        value: 1.85121
+        unit: '1'
+        rel_tol: 1.0e-05
+      hk_ratio:
+        value: 1.13314
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_friction_resistance:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-05
+      en_bolt_resistance:
+        value: 56.0282
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_shear_f1:
+        value: 135.552
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_shear_f2:
+        value: 56.0282
+        unit: kN
+        rel_tol: 1.0e-05
+      alpha_bc:
+        value: 0.248
+        unit: '1'
+        rel_tol: 1.0e-05
+      hk_shear_capacity:
+        value: 529.5
+        unit: kN
+        rel_tol: 1.0e-09
+      hk_bolt_shear_strength:
+        value: 375.0
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-6306-V7
+  title: Class 5.6, not listed in table 9.5
+  kind: hand_calculation
+  source: 'Other grades: p_s = 0.4 × 500 = 200 MPa; 4 × 200 × 353 = 282.4 kN.'
+  inputs:
+    bolt_count: 4
+    stress_area: 353 mm**2
+    bolt_class: '5.6'
+    shear_force: 100 kN
+    compression_force: 300 kN
+  expect:
+    no_warnings: true
+    results:
+      gb_friction_resistance:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_shear_key_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      gb_ratio:
+        value: 0.833333
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_shear_resistance:
+        value: 257.68
+        unit: kN
+        rel_tol: 1.0e-05
+      en_shear_key_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      en_ratio:
+        value: 0.388078
+        unit: '1'
+        rel_tol: 1.0e-05
+      hk_ratio:
+        value: 0.354108
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_friction_resistance:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      en_bolt_resistance:
+        value: 49.42
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_shear_f1:
+        value: 84.72
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_shear_f2:
+        value: 49.42
+        unit: kN
+        rel_tol: 1.0e-05
+      alpha_bc:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      hk_bolt_shear_strength:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-12
+      hk_shear_capacity:
+        value: 282.4
+        unit: kN
         rel_tol: 1.0e-09
 - id: G-6306-R1
   title: 'Reject: class 10.9 anchor'

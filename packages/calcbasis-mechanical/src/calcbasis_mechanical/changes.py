@@ -2106,6 +2106,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-6306": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 411},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-21",
+            "kind": "change",
+            "summary": "Adds the Hong Kong Code of Practice 2011 (9.4.2 and table 9.5): no friction, anchor bolts carry the shear at p_s times A_s each.",
+            "reason": "Base plates designed to the Hong Kong code need the anchor bolt shear capacity without friction.",
+            "effect_on_results": "GB 50017 and EN 1993-1-8 results are unchanged; new Hong Kong outputs and a new warning hk_shear_key_needed.",
+            "pr": 412,
+        },
     ],
     "mechanical/G-8404": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 374},
