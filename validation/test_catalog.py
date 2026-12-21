@@ -617,6 +617,7 @@ def test_published_slugs_never_change():
         "mechanical/G-8513": "g-8513-jgj-plate-shear-wall",
         "mechanical/G-8510": "g-8510-gb-performance-coefficients",
         "mechanical/G-8509": "g-8509-gb-capacity-design-forces",
+        "mechanical/G-8301": "g-8301-plain-material-fatigue",
         "mechanical/G-8404": "g-8404-en-protected-steel-heating",
         "mechanical/G-8411": "g-8411-en-protection-thickness",
         "mechanical/G-8416": "g-8416-en-equivalent-fire-time",

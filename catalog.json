@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 905,
+    "available": 906,
     "hosted": 82,
     "planned": 0
   },
@@ -82411,7 +82411,7 @@
       "group": "steel-joints",
       "slug": "g-6008-gb-seismic-panel-zone",
       "guidance": "Use this to check the column panel zone of a seismic steel moment frame joint to GB 50011: give the seismic grade, the column type, the panel dimensions between flange centre lines, the web thickness and the beams' plastic moments, and optionally the design moments, and it returns the yield, thickness and strength ratios. Set code to gb50017 for GB 50017 clause 17.2.10, with the member ductility class.",
-      "updated": "2026-12-21T14:50:40+00:00",
+      "updated": "2026-12-21T15:06:41+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -112024,6 +112024,307 @@
       "featured_case": "G-8215-V2"
     },
     {
+      "id": "mechanical/G-8301",
+      "name": "Fatigue of plain material: rolled products, cut edges, copes and holes (EN 1993-1-9, AISC 360)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Fatigue check of plain steel base metal: rolled plates and sections, seamless hollow sections, cut edges, copes, weld access holes and holes. EN 1993-1-9 Table 8.1 details 1 to 7 give the detail category (one lower for weathering steel) and the S-N curve of 7.1 the fatigue strength at the design cycles; AISC 360 Table A-3.1 section 1 gives the stress category and (A-3-1M) the allowable stress range above the threshold F_TH.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "detail",
+          "description": "Detail: EN 1993-1-9 Table 8.1 details 1 to 7 (en_...) or AISC 360 Table A-3.1 section 1 (aisc_...).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "en_plate_rolled_edges",
+            "en_rolled_section",
+            "en_seamless_hollow_section",
+            "en_cut_edges_dressed",
+            "en_gas_cut_drag_lines",
+            "en_rolled_product_shear",
+            "aisc_base_metal",
+            "aisc_weathering_base_metal",
+            "aisc_reentrant_corner_r25",
+            "aisc_reentrant_corner_r10",
+            "aisc_access_hole_r25",
+            "aisc_access_hole_r10",
+            "aisc_hole_pretensioned_bolt",
+            "aisc_open_hole"
+          ]
+        },
+        {
+          "name": "max_stress",
+          "description": "Maximum nominal stress in the cycle, tension positive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_max",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_{max}"
+        },
+        {
+          "name": "min_stress",
+          "description": "Minimum nominal stress in the cycle, tension positive.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "σ_min",
+          "unit": "MPa",
+          "symbol_latex": "\\sigma_{min}"
+        },
+        {
+          "name": "cycles",
+          "description": "Number of stress cycles in the design life.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "weathering_steel",
+          "description": "Noncoated weathering steel: yes or no.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "ordinary structural steel"
+          }
+        },
+        {
+          "name": "loading",
+          "description": "EN only: constant amplitude, or a stress spectrum (extended curve with m = 5 beyond 5×10⁶).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "constant",
+            "spectrum"
+          ],
+          "default": {
+            "value": "constant",
+            "reason": "a single constant amplitude stress range"
+          }
+        },
+        {
+          "name": "assessment",
+          "description": "EN only: assessment method and consequence of failure for γ_Mf (Table 3.1).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "damage_tolerant_low",
+            "damage_tolerant_high",
+            "safe_life_low",
+            "safe_life_high"
+          ],
+          "default": {
+            "value": "safe_life_high",
+            "reason": "the largest recommended γ_Mf, 1.35"
+          }
+        },
+        {
+          "name": "gamma_ff",
+          "description": "EN only: partial factor γ_Ff on the fatigue loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_Ff",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "the recommended value",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{Ff}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength, for the limits 1.5f_y (EN) and 0.66F_y (AISC).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "utilisation",
+          "description": "Stress range over the fatigue strength (with γ_Ff and γ_Mf for EN).",
+          "unit": "1"
+        },
+        {
+          "name": "stress_range",
+          "description": "Stress range; EN counts the compressive part at 60 % for direct stress.",
+          "unit": "MPa",
+          "symbol": "Δσ",
+          "symbol_latex": "\\Delta\\sigma"
+        },
+        {
+          "name": "fatigue_strength",
+          "description": "Δσ_R or Δτ_R at N (EN); F_SR (AISC).",
+          "unit": "MPa",
+          "symbol": "Δσ_R",
+          "symbol_latex": "\\Delta\\sigma_R"
+        },
+        {
+          "name": "detail_category",
+          "description": "EN detail category Δσ_C or Δτ_C.",
+          "unit": "MPa",
+          "symbol": "Δσ_C",
+          "symbol_latex": "\\Delta\\sigma_C"
+        },
+        {
+          "name": "stress_category",
+          "description": "AISC stress category: 1 A, 2 B, 4 C, 5 D, 7 E′.",
+          "unit": "1"
+        },
+        {
+          "name": "threshold",
+          "description": "AISC threshold F_TH.",
+          "unit": "MPa",
+          "symbol": "F_TH",
+          "symbol_latex": "F_{TH}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "fatigue_limit",
+          "description": "EN constant amplitude fatigue limit Δσ_D.",
+          "unit": "MPa",
+          "symbol": "Δσ_D",
+          "symbol_latex": "\\Delta\\sigma_D"
+        },
+        {
+          "name": "cut_off_limit",
+          "description": "EN cut-off limit Δσ_L or Δτ_L.",
+          "unit": "MPa",
+          "symbol": "Δσ_L",
+          "symbol_latex": "\\Delta\\sigma_L"
+        },
+        {
+          "name": "gamma_mf",
+          "description": "EN γ_Mf.",
+          "unit": "1",
+          "symbol": "γ_Mf",
+          "symbol_latex": "\\gamma_{Mf}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "EN: Δσ_R = Δσ_C·(2×10⁶/N)^(1/3) for N ≤ 5×10⁶,   Δσ_D = 0.737·Δσ_C",
+          "latex": "\\text{EN: } \\Delta\\sigma_R = \\Delta\\sigma_C (2 \\times 10^6/N)^{1/3} \\ (N \\le 5 \\times 10^6), \\quad \\Delta\\sigma_D = 0.737 \\Delta\\sigma_C"
+        },
+        {
+          "text": "spectrum: Δσ_R = Δσ_D·(5×10⁶/N)^(1/5) to 10⁸,   Δσ_L = 0.549·Δσ_D",
+          "latex": "\\text{spectrum: } \\Delta\\sigma_R = \\Delta\\sigma_D (5 \\times 10^6/N)^{1/5}, \\quad \\Delta\\sigma_L = 0.549 \\Delta\\sigma_D"
+        },
+        {
+          "text": "shear: Δτ_R = Δτ_C·(2×10⁶/N)^(1/5) to 10⁸,   Δτ_L = 0.457·Δτ_C",
+          "latex": "\\text{shear: } \\Delta\\tau_R = \\Delta\\tau_C (2 \\times 10^6/N)^{1/5}, \\quad \\Delta\\tau_L = 0.457 \\Delta\\tau_C"
+        },
+        {
+          "text": "EN: γ_Ff·Δσ ≤ Δσ_R/γ_Mf,   Δσ = Δσ_tension + 0.6·Δσ_compression",
+          "latex": "\\gamma_{Ff} \\Delta\\sigma \\le \\Delta\\sigma_R / \\gamma_{Mf}, \\quad \\Delta\\sigma = \\Delta\\sigma_t + 0.6 \\Delta\\sigma_c"
+        },
+        {
+          "text": "AISC: F_SR = 6900·(C_f/n_SR)^0.333 ≥ F_TH,   Δσ ≤ F_SR",
+          "latex": "\\text{AISC: } F_{SR} = 6900 (C_f/n_{SR})^{0.333} \\ge F_{TH}, \\quad \\Delta\\sigma \\le F_{SR}"
+        }
+      ],
+      "assumptions": [
+        "Stresses are nominal stresses from elastic analysis, without stress concentration factors.",
+        "For EN constant amplitude loading above 5×10⁶ cycles the strength is the fatigue limit Δσ_D.",
+        "The AISC stress category is reported as a number: 1 A, 2 B, 4 C, 5 D, 7 E′."
+      ],
+      "limitations": [
+        "Plain material only; bolted joints are in G-8305 and welded details are not covered.",
+        "One stress range at a time; damage summation over a spectrum is not covered.",
+        "AISC 360 Appendix 3 applies up to 150 °C and in mildly corrosive conditions."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-9:2005, Eurocode 3, Design of steel structures, Part 1-9: Fatigue",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Table 3.1, 7.1(2) and (3), 7.2.1, 8(1), Table 8.1 details 1) to 7)",
+          "note": "Table 8.1 plain members: 1) plates and flats with as-rolled edges, 2) rolled sections with as-rolled edges, 3) seamless hollow sections 160; 4) machine gas cut or sheared material with subsequent dressing 140; 5) machine gas cut edges with shallow regular drag lines, or manual gas cut and dressed, 125; 6) and 7) rolled or extruded products in shear 100 with m = 5. For details 1) to 5) of weathering steel use the next lower category. Direct stress: Δσ_R^m·N_R = Δσ_C^m·2×10⁶ with m = 3 up to 5×10⁶, Δσ_D = 0.737Δσ_C the constant amplitude fatigue limit; for spectra m = 5 from 5×10⁶ to 10⁸ and cut-off Δσ_L = 0.549Δσ_D. Shear: m = 5 up to 10⁸, cut-off Δτ_L = 0.457Δτ_C. Compressive part of the range counts 60 % for non-welded details (7.2.1). Δσ ≤ 1.5f_y, Δτ ≤ 1.5f_y/√3 (8(1)). γ_Mf by Table 3.1. Method cited; detail categories reproduced as numbers. Checked against a public copy of EN 1993-1-9:2005 (PDF pages 16, 17 and 22) on 2026-12-21."
+        },
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings, Appendix 3",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "Appendix 3.1, 3.3(a), equation (A-3-1M), Table A-3.1 section 1",
+          "note": "Table A-3.1 section 1, plain material away from any welding: 1.1 base metal (not noncoated weathering steel), as-rolled or cleaned, flame-cut edges with roughness ≤ 25 μm, no reentrant corners: A, C_f = 25, F_TH = 165 MPa; 1.2 the same in noncoated weathering steel: B, 12, 110 MPa; 1.3 reentrant corners at copes, cuts or block-outs and 1.4 weld access holes: R ≥ 25 mm formed by drilling and reaming or thermally cut and ground bright, C, 4.4, 69 MPa; R ≥ 10 mm not ground, E′, 0.39, 18 MPa; 1.5 drilled or reamed holes: with pretensioned bolts C, open holes D, 2.2, 48 MPa. F_SR = 6900·(C_f/n_SR)^0.333 ≥ F_TH (MPa). Fatigue is evaluated when live load cycles exceed 20 000; no further evaluation below F_TH; peak cyclic stress ≤ 0.66F_y; with reversal the range is the numerical sum of tension and compression. Method cited; categories reproduced as numbers. Checked against a public copy of AISC 360-16 on 2026-12-21."
+        }
+      ],
+      "related": [
+        "mechanical/G-8302",
+        "mechanical/G-8305"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 16,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 10,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-8301.yaml"
+      },
+      "name_zh": "非焊接母材疲劳：轧制板材型材、无缝管、切割边、切口与过焊孔、孔边（欧标 EN 1993-1-9、美标 AISC 360）",
+      "keywords": [
+        "plain material fatigue",
+        "rolled section base metal fatigue detail category 160",
+        "flame cut edge fatigue category",
+        "cope access hole fatigue category C E'",
+        "AISC Table A-3.1 section 1 plain material",
+        "EN 1993-1-9 table 8.1 rolled products",
+        "母材 疲劳 轧制钢板 细节类别",
+        "气割边缘 疲劳"
+      ],
+      "group": "steel-beams",
+      "slug": "g-8301-plain-material-fatigue",
+      "guidance": "Use this to check fatigue of plain steel base metal: pick the EN 1993-1-9 Table 8.1 detail (rolled plate or section, seamless tube, cut edge, shear) or the AISC 360 Table A-3.1 section 1 detail (base metal, cope, weld access hole, hole), give the maximum and minimum nominal stress and the number of cycles, and it returns the stress range, the fatigue strength and the utilisation.",
+      "updated": "2026-12-21T15:22:44+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 422,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/422"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8301-V1"
+    },
+    {
       "id": "mechanical/G-8302",
       "name": "Whether a fatigue check is needed (GB 50017, AISC 360)",
       "version": "1.0.0",
@@ -116886,7 +117187,7 @@
       "group": "steel-joints",
       "slug": "g-8502-gb-strong-column",
       "guidance": "Use this to check strong column, weak beam at a steel moment frame joint to GB 50011: give the seismic grade, the plastic moduli, areas and seismic axial forces of the columns above and below, and the plastic moduli of the beams, and it compares the column capacity reduced for axial force with η times the beam capacity and flags the exemptions. Set code to gb50017 for GB 50017 clause 17.2.5, with the column section class and the steels for η_y.",
-      "updated": "2026-12-21T14:50:40+00:00",
+      "updated": "2026-12-21T15:06:41+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -117601,7 +117902,7 @@
       "group": "steel-systems",
       "slug": "g-8506-gb-eccentric-brace-link",
       "guidance": "Use this to check the link beam of a steel eccentrically braced frame to GB 50011: give the I section, the link length, the steel strengths and the link's design shear and axial force, and it returns the seismic shear ratio, the length limit under axial force and the stiffener spacing and size. Set code to gb50017 for the GB 50017 clause 17.2.8 capacity against the shear of the performance combination.",
-      "updated": "2026-12-21T14:50:40+00:00",
+      "updated": "2026-12-21T15:06:41+00:00",
       "changes": [
         {
           "version": "1.1.0",
