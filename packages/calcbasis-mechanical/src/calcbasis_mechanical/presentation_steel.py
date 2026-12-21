@@ -7161,7 +7161,7 @@ STEEL = {
         "slug": "g-6008-gb-seismic-panel-zone",
         "featured_case": "G-6008-V1",
         "guidance": (
-            "Use this to check the column panel zone of a seismic steel moment frame joint to GB 50011: give the seismic grade, the column type, the panel dimensions between flange centre lines, the web thickness and the beams' plastic moments, and optionally the design moments, and it returns the yield, thickness and strength ratios."
+            "Use this to check the column panel zone of a seismic steel moment frame joint to GB 50011: give the seismic grade, the column type, the panel dimensions between flange centre lines, the web thickness and the beams' plastic moments, and optionally the design moments, and it returns the yield, thickness and strength ratios. Set code to gb50017 for GB 50017 clause 17.2.10, with the member ductility class."
         ),
         "formulas_latex": [
             r"\psi (M_{pb1} + M_{pb2}) / V_p \le \tfrac{4}{3} f_{yv}, \quad f_{yv} = 0.58 f_y",
@@ -7169,6 +7169,9 @@ STEEL = {
             r"t_w \ge (h_b + h_c)/90",
             r"(M_{b1} + M_{b2}) / V_p \le \tfrac{4}{3} f_v / \gamma_{RE}, \quad \gamma_{RE} = 0.75",
             r"\psi = 0.7 \ (\text{grades 1, 2}), \quad 0.6 \ (\text{grades 3, 4})",
+            r"\text{GB 50017, I, II: } \alpha_p (M_{pb1} + M_{pb2}) / V_p \le \tfrac{4}{3} f_{yv}",
+            r"\alpha_p = 0.95 \ (\text{edge}), \quad 0.85 \ (\text{interior})",
+            r"\text{GB 50017, III to V: } (M_{b1} + M_{b2}) / V_p \le f_{ps}",
         ],
     },
     "mechanical/G-8502": {
@@ -7176,12 +7179,15 @@ STEEL = {
         "slug": "g-8502-gb-strong-column",
         "featured_case": "G-8502-V1",
         "guidance": (
-            "Use this to check strong column, weak beam at a steel moment frame joint to GB 50011: give the seismic grade, the plastic moduli, areas and seismic axial forces of the columns above and below, and the plastic moduli of the beams, and it compares the column capacity reduced for axial force with η times the beam capacity and flags the exemptions."
+            "Use this to check strong column, weak beam at a steel moment frame joint to GB 50011: give the seismic grade, the plastic moduli, areas and seismic axial forces of the columns above and below, and the plastic moduli of the beams, and it compares the column capacity reduced for axial force with η times the beam capacity and flags the exemptions. Set code to gb50017 for GB 50017 clause 17.2.5, with the column section class and the steels for η_y."
         ),
         "formulas_latex": [
             r"\Sigma W_{pc} (f_{yc} - N/A_c) \ge \eta\, \Sigma W_{pb} f_{yb}",
             r"\Sigma W_{pc} (f_{yc} - N/A_c) \ge \Sigma (\eta W_{pb1} f_{yb} + V_{pb} s)",
             r"\eta = 1.15 \ (\text{grade 1}), \quad 1.10 \ (\text{grade 2}), \quad 1.05 \ (\text{grade 3})",
+            r"\text{GB 50017: } \Sigma W_{Ec} (f_{yc} - N_p/A_c) \ge k\, \eta_y \Sigma W_{Eb} f_{yb}",
+            r"\text{changed ends: } \Sigma W_{Ec} (f_{yc} - N_p/A_c) \ge k\, \eta_y (\Sigma W_{Eb1} f_{yb} + V_{pb} s)",
+            r"k = 1.0 \ (\text{S1, S2}), \quad 1.1 \ (\text{S3, S4})",
         ],
     },
     "mechanical/G-8506": {
@@ -7189,7 +7195,7 @@ STEEL = {
         "slug": "g-8506-gb-eccentric-brace-link",
         "featured_case": "G-8506-V1",
         "guidance": (
-            "Use this to check the link beam of a steel eccentrically braced frame to GB 50011: give the I section, the link length, the steel strengths and the link's design shear and axial force, and it returns the seismic shear ratio, the length limit under axial force and the stiffener spacing and size."
+            "Use this to check the link beam of a steel eccentrically braced frame to GB 50011: give the I section, the link length, the steel strengths and the link's design shear and axial force, and it returns the seismic shear ratio, the length limit under axial force and the stiffener spacing and size. Set code to gb50017 for the GB 50017 clause 17.2.8 capacity against the shear of the performance combination."
         ),
         "formulas_latex": [
             r"N \le 0.15 A f: \ V \le \varphi V_l / \gamma_{RE}, \quad V_l = \min(0.58 A_w f_{ay},\ 2 M_{lp}/a)",
@@ -7199,6 +7205,9 @@ STEEL = {
             r"N > 0.16 A f: \ a \le k \cdot 1.6 M_{lp}/V_l, \quad \rho = N/V",
             r"k = 1 \ (\rho A_w/A < 0.3), \quad 1.15 - 0.5 \rho A_w/A \ (\text{otherwise})",
             r"s \le 30 t_w - h/5 \ (a V_l/M_{lp} \le 1.6), \quad 52 t_w - h/5 \ (2.6 \text{ to } 5)",
+            r"\text{GB 50017: } V_l = \min(A_w f_{yv},\ 2 W_p f_y / a), \quad f_{yv} = 0.58 f_y",
+            r"N_{p,l} > 0.15 A f_y: \ V_{lc} = \min\!\left(A_w f_{yv} \sqrt{1 - n^2},\ 2.4 W_p f_y (1 - n)/a\right)",
+            r"n = N_{p,l}/(A f_y), \quad V \le V_l \text{ or } V_{lc}",
         ],
     },
     "mechanical/G-8505": {

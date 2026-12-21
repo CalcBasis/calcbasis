@@ -1,4 +1,4 @@
-"""mechanical/G-8506 — link beam of an eccentrically braced frame: shear capacity, length and stiffeners, GB 50011."""
+"""mechanical/G-8506 — link beam of an eccentrically braced frame, GB 50011 8.2.7 and GB 50017 17.2.8."""
 
 from __future__ import annotations
 
@@ -33,6 +33,17 @@ GB_50011 = Source(
     "GB/T 50011-2010 (2024 edition) on 2026-12-21.",
 )
 
+GB_50017 = Source(
+    title="GB 50017-2017, Standard for design of steel structures",
+    publisher="Ministry of Housing and Urban-Rural Development of the PRC",
+    license_status="method_cited",
+    section="17.2.8, expressions (17.2.8-1) to (17.2.8-4)",
+    note="Shear capacity of the link for performance-based seismic design, with yield values: N_p,l ≤ 0.15·A·f_y: "
+    "V_l = min(A_w·f_yv, 2·W_p,l·f_y/a); N_p,l > 0.15·A·f_y: V_lc = min(2.4·W_p,l·f_y·[1 − N_p,l/(A·f_y)]/a, "
+    "A_w·f_yv·√(1 − [N_p,l/(A·f_y)]²)); f_yv may be taken as 0.58·f_y. Method cited; text not reproduced. Checked "
+    "against a public online copy of GB 50017-2017 on 2026-12-21.",
+)
+
 
 def stiffener_spacing(length_ratio: float, tw: float, h: float) -> float | None:
     """Largest spacing of intermediate stiffeners by 8.5.3 item 4, or None where none are required."""
@@ -51,7 +62,16 @@ def _formula(v, ctx):
     h, tf, tw, a = v["depth"], v["flange_thickness"], v["web_thickness"], v["length"]
     if 2.0 * tf >= h:
         raise CalcError("invalid_value", "The flanges are thicker than half the depth.", hint="Check h and t_f.")
-    area, f, fay = v["area"], v["design_strength"], v["yield_strength"]
+    area, fay = v["area"], v["yield_strength"]
+    gb17 = v["code"] == "gb50017"
+    if gb17:
+        f = fay
+    elif v["design_strength"] is None:
+        raise CalcError(
+            "missing_input", "GB 50011 needs the design strength f of the link steel.", hint="Enter design_strength."
+        )
+    else:
+        f = v["design_strength"]
     aw = (h - 2.0 * tf) * tw
     mlp = f * v["plastic_modulus"] / 1e6  # kN·m
     vl_web = 0.58 * aw * fay / 1e3  # kN
@@ -70,7 +90,7 @@ def _formula(v, ctx):
         flex = 2.4 * mlp * 1e3 * (1.0 - n_ratio) / a
         capacity = min(web, flex)
         governs = 1.0 if web <= flex else 2.0
-    resistance = v["phi"] * capacity / GAMMA_RE
+    resistance = capacity if gb17 else v["phi"] * capacity / GAMMA_RE
     length_ratio = a * vl_web / (mlp * 1e3)
     out = {
         "shear_ratio": v["shear_force"] / resistance,
@@ -111,13 +131,15 @@ def _formula(v, ctx):
 register(
     Calculation(
         id=CALC_ID,
-        name="Link beam of an eccentrically braced frame: shear capacity, length and stiffeners (GB 50011)",
-        version="1.0.0",
+        name="Link beam of an eccentrically braced frame: shear capacity, length and stiffeners (GB 50011, GB 50017)",
+        version="1.1.0",
         summary=(
             "Checks the link (消能梁段) of a steel eccentrically braced frame by GB 50011: shear capacity as the lesser "
             "of web yield 0.58·A_w·f_ay and 2·M_lp/a, reduced when the axial force exceeds 0.15·A·f, with φ = 0.9 and "
             "γ_RE = 0.75 (8.2.7); the length limit under axial force above 0.16·A·f; and the spacing and size of web "
-            "stiffeners from the length ratio a·V_l/M_lp (8.5.3)."
+            "stiffeners from the length ratio a·V_l/M_lp (8.5.3). Option gb50017 takes the shear capacity of GB 50017 "
+            "clause 17.2.8 instead, with the yield strength throughout and no φ or γ_RE, to compare with the shear of "
+            "the performance combination."
         ),
         keywords=(
             "eccentrically braced frame link",
@@ -128,8 +150,17 @@ register(
             "消能梁段",
             "耗能梁段 受剪承载力",
             "消能梁段 加劲肋",
+            "GB 50017 17.2.8",
         ),
         inputs=(
+            Param(
+                "code",
+                "Standard: GB 50011 clause 8.2.7, or GB 50017 clause 17.2.8 (performance-based seismic design).",
+                kind="choice",
+                choices=("gb50011", "gb50017"),
+                default="gb50011",
+                default_reason="the check of version 1.0.0",
+            ),
             Param("depth", "Overall depth of the link section.", unit="mm", symbol="h", **_POS),
             Param("flange_thickness", "Flange thickness.", unit="mm", symbol="t_f", **_POS),
             Param("web_thickness", "Web thickness.", unit="mm", symbol="t_w", **_POS),
@@ -144,9 +175,22 @@ register(
             Param("area", "Section area of the link.", unit="mm**2", symbol="A", **_POS),
             Param("plastic_modulus", "Plastic section modulus of the link.", unit="mm**3", symbol="W_p", **_POS),
             Param("length", "Net length of the link.", unit="mm", symbol="a", **_POS),
-            Param("design_strength", "Design strength of the link steel.", unit="MPa", symbol="f", **_POS),
+            Param(
+                "design_strength",
+                "Design strength of the link steel; GB 50011 only.",
+                unit="MPa",
+                symbol="f",
+                required=False,
+                **_POS,
+            ),
             Param("yield_strength", "Yield strength of the link steel.", unit="MPa", symbol="f_ay", **_POS),
-            Param("shear_force", "Design shear force in the link.", unit="kN", symbol="V", hard_min=0.0),
+            Param(
+                "shear_force",
+                "Design shear force in the link; for GB 50017 the shear of the performance combination.",
+                unit="kN",
+                symbol="V",
+                hard_min=0.0,
+            ),
             Param(
                 "axial_force",
                 "Design axial force in the link.",
@@ -166,8 +210,8 @@ register(
             ),
         ),  # fmt: skip
         outputs=(
-            Output("shear_ratio", "V over φ·V_l/γ_RE (or φ·V_lc/γ_RE).", "1"),
-            Output("shear_resistance", "φ·V_l/γ_RE or φ·V_lc/γ_RE.", "kN", "V_Rd"),
+            Output("shear_ratio", "V over φ·V_l/γ_RE (or φ·V_lc/γ_RE); for GB 50017 over V_l or V_lc.", "1"),
+            Output("shear_resistance", "φ·V_l/γ_RE or φ·V_lc/γ_RE; V_l or V_lc for GB 50017.", "kN", "V_Rd"),
             Output("link_shear_capacity", "V_l or V_lc.", "kN", "V_l"),
             Output("governing_mode", "1 web shear yield, 2 flexural yield at the link ends.", "1"),
             Output("length_ratio", "a·V_l/M_lp with V_l = 0.58·A_w·f_ay.", "1", "e"),
@@ -175,9 +219,9 @@ register(
             Output("stiffener_spacing", "Largest spacing of intermediate web stiffeners.", "mm", "s_max"),
             Output("end_stiffener_width", "Least width of each end stiffener, b_f/2 − t_w.", "mm"),
             Output("end_stiffener_thickness", "Least end stiffener thickness, max(0.75·t_w, 10 mm).", "mm"),
-            Output("plastic_moment", "M_lp = f·W_p.", "kN*m", "M_lp", intermediate=True),
+            Output("plastic_moment", "M_lp = f·W_p (W_p·f_y for GB 50017).", "kN*m", "M_lp", intermediate=True),
             Output("web_area", "A_w = (h − 2t_f)·t_w.", "mm**2", "A_w", intermediate=True),
-            Output("axial_ratio", "N/(A·f).", "1", intermediate=True),
+            Output("axial_ratio", "N/(A·f), or N_p,l/(A·f_y) for GB 50017.", "1", intermediate=True),
         ),  # fmt: skip
         formulas=(
             "N ≤ 0.15·A·f:  V ≤ φ·V_l/γ_RE,   V_l = min(0.58·A_w·f_ay,  2·M_lp/a)",
@@ -187,18 +231,23 @@ register(
             "N > 0.16·A·f:  a ≤ k·1.6·M_lp/V_l,   ρ = N/V",
             "k = 1 (ρ·A_w/A < 0.3),   1.15 − 0.5·ρ·A_w/A (otherwise)",
             "stiffener spacing ≤ 30·t_w − h/5 (a·V_l/M_lp ≤ 1.6),  52·t_w − h/5 (2.6 to 5)",
+            "GB 50017:  V_l = min(A_w·f_yv,  2·W_p·f_y/a),   f_yv = 0.58·f_y",
+            "N_p,l > 0.15·A·f_y:  V_lc = min(A_w·f_yv·√(1 − n²),  2.4·W_p·f_y·(1 − n)/a)",
+            "n = N_p,l/(A·f_y),   V ≤ V_l or V_lc",
         ),
         assumptions=(
             "Between length ratios 1.6 and 2.6 the stiffener spacing limit is interpolated linearly in a·V_l/M_lp.",
             "The length and stiffener rules use V_l = 0.58·A_w·f_ay, the web shear yield value without axial reduction.",
+            "With option gb50017 the length and stiffener rules of GB 50011 8.5.3 are still applied, with M_lp = "
+            "W_p·f_y, since clause 17.2.8 gives only the shear capacity.",
         ),
         limitations=(
             "Doubly symmetric I sections only.",
             "Force amplification of the braces, beams and columns (8.2.3 item 5) and the width-to-thickness limits of "
             "table 8.5.1 are not covered.",
         ),
-        sources=(GB_50011,),
-        related=("mechanical/G-8502", "mechanical/G-6008"),
+        sources=(GB_50011, GB_50017),
+        related=("mechanical/G-8502", "mechanical/G-6008", "mechanical/G-8509"),
         formula=_formula,
     )
 )

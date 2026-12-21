@@ -341,3 +341,365 @@ cases:
     beam_modulus: 3.0e6 mm**3
     beam_yield: 235 MPa
   expect_error: invalid_value
+- id: G-8502-V6
+  title: 'GB 50017: S1 column, Q345 beams and columns'
+  kind: hand_calculation
+  source: 'Columns 5e6 × (345 − 100) + 5e6 × (345 − 75) = 2575 kN·m; η_y = 1.1 (table 17.2.2-3), S1: k = 1.0; beams
+    1.1 × 6e6 × 345 = 2277 kN·m; ratio 1.131 (17.2.5-1).'
+  inputs:
+    column_yield: 345 MPa
+    lower_column_modulus: 5000000 mm**3
+    lower_axial: 2000 kN
+    lower_area: 20000 mm**2
+    upper_column_modulus: 5000000 mm**3
+    upper_axial: 1500 kN
+    beam_modulus: 6000000 mm**3
+    beam_yield: 345 MPa
+    code: gb50017
+    column_class: S1
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 1.13087
+        unit: '1'
+        rel_tol: 1.0e-05
+      exempt:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      overstrength:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_column_capacity:
+        value: 1225.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      upper_column_capacity:
+        value: 1350.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      column_capacity:
+        value: 2575.0
+        unit: kN*m
+        rel_tol: 1.0e-09
+      beam_demand:
+        value: 2277.0
+        unit: kN*m
+        rel_tol: 1.0e-09
+      strong_column_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8502-V7
+  title: 'GB 50017: S3 column, Q235 beams with reduced ends'
+  kind: hand_calculation
+  source: 'Elastic zone Q345, plastic zone Q235: η_y = 1.2; S3: × 1.1 = 1.32; demand 1.32 × (2070 + 100) = 2864.4
+    kN·m (17.2.5-4); ratio 2575/2864.4 = 0.899.'
+  inputs:
+    column_yield: 345 MPa
+    lower_column_modulus: 5000000 mm**3
+    lower_axial: 2000 kN
+    lower_area: 20000 mm**2
+    upper_column_modulus: 5000000 mm**3
+    upper_axial: 1500 kN
+    beam_modulus: 6000000 mm**3
+    beam_yield: 345 MPa
+    code: gb50017
+    column_class: S3
+    beam_steel: Q235
+    beam_type: reduced_ends
+    hinge_shear_moment: 100 kN*m
+  expect:
+    warnings:
+    - weak_column
+    results:
+      ratio:
+        value: 0.898967
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_capacity:
+        value: 2575.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      strong_column_factor:
+        value: 1.32
+        unit: '1'
+        rel_tol: 1.0e-05
+      exempt:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      lower_column_capacity:
+        value: 1225.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      upper_column_capacity:
+        value: 1350.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_demand:
+        value: 2864.4
+        unit: kN*m
+        rel_tol: 1.0e-09
+      overstrength:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8502-V8
+  title: 'GB 50017: S4 column with axial ratio 0.3 is not exempt'
+  kind: hand_calculation
+  source: Exemption 5 needs class S3 or better; k·η_y = 1.1 × 1.1 = 1.21; demand 1.21 × 2070 = 2504.7 kN·m (17.2.5-2).
+  inputs:
+    column_yield: 345 MPa
+    lower_column_modulus: 5000000 mm**3
+    lower_axial: 2000 kN
+    lower_area: 20000 mm**2
+    upper_column_modulus: 5000000 mm**3
+    upper_axial: 1500 kN
+    beam_modulus: 6000000 mm**3
+    beam_yield: 345 MPa
+    code: gb50017
+    column_class: S4
+    axial_ratio: 0.3
+  expect:
+    warnings:
+    - axial_exemption_needs_s3
+    results:
+      ratio:
+        value: 1.02807
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_capacity:
+        value: 2575.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      strong_column_factor:
+        value: 1.21
+        unit: '1'
+        rel_tol: 1.0e-05
+      exempt:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      overstrength:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_column_capacity:
+        value: 1225.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      upper_column_capacity:
+        value: 1350.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_demand:
+        value: 2504.7
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-8502-V9
+  title: 'GB 50017: tested overstrength 1.25, axial ratio 0.35, S2'
+  kind: hand_calculation
+  source: η_y = f_y,act/f_y = 1.25 entered; demand 1.25 × 2070 = 2587.5 kN·m; ratio 0.995 but the column is exempt
+    (N_p/N_y ≤ 0.4, class S2).
+  inputs:
+    column_yield: 345 MPa
+    lower_column_modulus: 5000000 mm**3
+    lower_axial: 2000 kN
+    lower_area: 20000 mm**2
+    upper_column_modulus: 5000000 mm**3
+    upper_axial: 1500 kN
+    beam_modulus: 6000000 mm**3
+    beam_yield: 345 MPa
+    code: gb50017
+    column_class: S2
+    axial_ratio: 0.35
+    overstrength: 1.25
+  expect:
+    warnings:
+    - axial_exemption
+    results:
+      ratio:
+        value: 0.995169
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_capacity:
+        value: 2575.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      strong_column_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_column_capacity:
+        value: 1225.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      upper_column_capacity:
+        value: 1350.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_demand:
+        value: 2587.5
+        unit: kN*m
+        rel_tol: 1.0e-09
+      exempt:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8502-V10
+  title: 'GB 50017: top-storey column'
+  kind: hand_calculation
+  source: Exemption 1 of 17.2.5 item 2.
+  inputs:
+    column_yield: 345 MPa
+    lower_column_modulus: 5000000 mm**3
+    lower_axial: 2000 kN
+    lower_area: 20000 mm**2
+    upper_column_modulus: 5000000 mm**3
+    upper_axial: 1500 kN
+    beam_modulus: 6000000 mm**3
+    beam_yield: 345 MPa
+    code: gb50017
+    column_class: S1
+    exemption: top_storey
+  expect:
+    warnings:
+    - exempt_joint
+    results:
+      ratio:
+        value: 1.13087
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_capacity:
+        value: 2575.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_demand:
+        value: 2277.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      strong_column_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_column_capacity:
+        value: 1225.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      upper_column_capacity:
+        value: 1350.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      exempt:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8502-B3
+  title: 'Boundary: axial ratio exactly 0.4 with an S3 column, Q235 throughout'
+  kind: boundary
+  source: η_y = 1.15, k = 1.1; exempt at N_p/N_y = 0.4.
+  inputs:
+    column_yield: 345 MPa
+    lower_column_modulus: 5000000 mm**3
+    lower_axial: 2000 kN
+    lower_area: 20000 mm**2
+    upper_column_modulus: 5000000 mm**3
+    upper_axial: 1500 kN
+    beam_modulus: 6000000 mm**3
+    beam_yield: 345 MPa
+    code: gb50017
+    column_class: S3
+    column_steel: Q235
+    beam_steel: Q235
+    axial_ratio: 0.4
+  expect:
+    warnings:
+    - axial_exemption
+    results:
+      ratio:
+        value: 0.983369
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_capacity:
+        value: 2575.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_demand:
+        value: 2618.55
+        unit: kN*m
+        rel_tol: 1.0e-05
+      exempt:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      lower_column_capacity:
+        value: 1225.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      upper_column_capacity:
+        value: 1350.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      strong_column_factor:
+        value: 1.265
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8502-R4
+  title: 'Reject: GB 50017 without the column class'
+  kind: reject
+  inputs:
+    column_yield: 345 MPa
+    lower_column_modulus: 5000000 mm**3
+    lower_axial: 2000 kN
+    lower_area: 20000 mm**2
+    upper_column_modulus: 5000000 mm**3
+    upper_axial: 1500 kN
+    beam_modulus: 6000000 mm**3
+    beam_yield: 345 MPa
+    code: gb50017
+  expect_error: missing_input
+- id: G-8502-R5
+  title: 'Reject: GB 50011 exemption under GB 50017'
+  kind: reject
+  inputs:
+    column_yield: 345 MPa
+    lower_column_modulus: 5000000 mm**3
+    lower_axial: 2000 kN
+    lower_area: 20000 mm**2
+    upper_column_modulus: 5000000 mm**3
+    upper_axial: 1500 kN
+    beam_modulus: 6000000 mm**3
+    beam_yield: 345 MPa
+    code: gb50017
+    column_class: S1
+    exemption: low_double_seismic_axial
+  expect_error: invalid_value
+- id: G-8502-R6
+  title: 'Reject: GB 50011 without the seismic grade'
+  kind: reject
+  inputs:
+    column_yield: 345 MPa
+    lower_column_modulus: 5000000 mm**3
+    lower_axial: 2000 kN
+    lower_area: 20000 mm**2
+    upper_column_modulus: 5000000 mm**3
+    upper_axial: 1500 kN
+    beam_modulus: 6000000 mm**3
+    beam_yield: 345 MPa
+    code: gb50011
+  expect_error: missing_input

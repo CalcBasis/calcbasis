@@ -4546,3 +4546,46 @@ def test_batch119_capacity_design_forces():
         clear_length="4700 mm",
     )
     assert r["hinge_shear"] == pytest.approx(100.0)
+
+
+def test_batch120_gb50017_chapter17_joint_checks():
+    r = _run(
+        "G-8502",
+        code="gb50017",
+        column_class="S3",
+        column_steel="Q345",
+        beam_steel="Q235",
+        column_yield="345 MPa",
+        lower_column_modulus="1e6 mm**3",
+        lower_axial="0 kN",
+        lower_area="10000 mm**2",
+        beam_modulus="1e6 mm**3",
+        beam_yield="235 MPa",
+    )
+    assert r["strong_column_factor"] == pytest.approx(1.1 * 1.2)
+    p = _run(
+        "G-6008",
+        code="gb50017",
+        ductility_class="I",
+        joint_position="edge",
+        column_type="h_section",
+        beam_depth="500 mm",
+        column_depth="400 mm",
+        thickness="10 mm",
+        yield_strength="345 MPa",
+        plastic_moment_1="100 kN*m",
+    )
+    assert p["yield_stress"] == pytest.approx(0.95 * 100e6 / 2e6)
+    k = _run(
+        "G-8506",
+        code="gb50017",
+        depth="400 mm",
+        flange_thickness="20 mm",
+        web_thickness="10 mm",
+        area="10000 mm**2",
+        plastic_modulus="1e6 mm**3",
+        length="2000 mm",
+        yield_strength="235 MPa",
+        shear_force="100 kN",
+    )
+    assert k["link_shear_capacity"] == pytest.approx(235.0)
