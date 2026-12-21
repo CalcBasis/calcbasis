@@ -556,3 +556,376 @@ cases:
     ltb_factor_x: 0.85
     ltb_parameter: 1.0
   expect_error: out_of_scope
+- id: G-8413-P3
+  title: Critical temperature, structural steel, R = 0.50, against table 7.2.1
+  kind: published
+  source: 'Table 7.2.1, structural steel, R = 0.50: T_d = 581 °C. R = 430 000/(4000 × 215) = 0.500.'
+  inputs:
+    check: axial_strength
+    method: critical_temperature
+    steel_temperature: 550 degC
+    design_strength: 215 MPa
+    axial_force: 430 kN
+    net_area: 4000 mm**2
+  expect:
+    no_warnings: true
+    results:
+      critical_temperature:
+        value: 581.511
+        unit: degC
+        rel_tol: 1.0e-05
+      strength_critical_temperature:
+        value: 581.0
+        unit: degC
+        rel_tol: 0.005
+      load_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8413-P4
+  title: Critical temperature, fire-resistant steel, R = 0.70, against table 7.2.1
+  kind: published
+  source: 'Table 7.2.1, fire-resistant steel, R = 0.70: T_d = 557 °C. R = 158.025e6/(1.05 × 1.0e6 × 215) = 0.700.'
+  inputs:
+    check: bending_strength
+    method: critical_temperature
+    steel_type: fire_resistant
+    steel_temperature: 500 degC
+    design_strength: 215 MPa
+    moment_x: 158.025 kN*m
+    net_modulus_x: 1000000 mm**3
+    plastic_factor_x: 1.05
+  expect:
+    no_warnings: true
+    results:
+      critical_temperature:
+        value: 558.0
+        unit: degC
+        rel_tol: 1.0e-05
+      strength_critical_temperature:
+        value: 557.0
+        unit: degC
+        rel_tol: 0.005
+      load_ratio:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8413-P5
+  title: Critical temperature, fire-resistant steel, R = 0.90, against table 7.2.1
+  kind: published
+  source: 'Table 7.2.1, fire-resistant steel, R = 0.90: T_d = 313 °C. The inverse of (5.1.4) gives 318 °C, 1.6 %
+    above the printed value; the largest difference in the table.'
+  inputs:
+    check: frame_beam
+    method: critical_temperature
+    steel_type: fire_resistant
+    steel_temperature: 300 degC
+    design_strength: 215 MPa
+    moment_x: 193.5 kN*m
+    plastic_modulus: 1000000 mm**3
+  expect:
+    no_warnings: true
+    results:
+      critical_temperature:
+        value: 318.0
+        unit: degC
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_critical_temperature:
+        value: 313.0
+        unit: degC
+        rel_tol: 0.02
+- id: G-8413-V9
+  title: Critical temperature of a column (7.2.2)
+  kind: hand_calculation
+  source: R = 400 000/(5500 × 215) = 0.3383, T'_d = 646.9 °C from η_sT(T'_d) = R; R' = 400 000/(0.856 × 6000 × 215)
+    = 0.3622, T''_d = 560 °C read from table 7.2.2 by the user; T_d = 560 °C ≥ T_m = 550 °C.
+  inputs:
+    check: axial_stability
+    method: critical_temperature
+    steel_temperature: 550 degC
+    design_strength: 215 MPa
+    axial_force: 400 kN
+    net_area: 5500 mm**2
+    area: 6000 mm**2
+    stability_factor: 0.856
+    stability_critical_temperature: 560 degC
+  expect:
+    no_warnings: true
+    results:
+      load_ratio:
+        value: 0.3382663847780127
+        unit: '1'
+        rel_tol: 1.0e-09
+      stability_load_ratio:
+        value: 0.36224009273346375
+        unit: '1'
+        rel_tol: 1.0e-09
+      strength_critical_temperature:
+        value: 646.9230308751582
+        unit: degC
+        rel_tol: 1.0e-06
+      critical_temperature:
+        value: 560.0
+        unit: degC
+        rel_tol: 1.0e-12
+- id: G-8413-V10
+  title: Critical temperature of a beam with lateral-torsional buckling (7.2.3)
+  kind: hand_calculation
+  source: R = 150e6/(1.05 × 1.1e6 × 215) = 0.6040, T'_d = 541.1 °C; φ_b = 0.9 > 0.6 → φ'_b = 1.07 − 0.282/0.9 =
+    0.7567; R' = 150e6/(0.7567 × 1.2e6 × 215) = 0.7684; T''_d = 470 °C entered; T_d = 470 °C below T_m = 500 °C,
+    so the check fails.
+  inputs:
+    check: bending_stability
+    method: critical_temperature
+    steel_temperature: 500 degC
+    design_strength: 215 MPa
+    moment_x: 150 kN*m
+    net_modulus_x: 1100000 mm**3
+    plastic_factor_x: 1.05
+    modulus_x: 1200000 mm**3
+    ltb_factor_x: 0.9
+    stability_critical_temperature: 470 degC
+  expect:
+    warnings:
+    - fire_check_fails
+    results:
+      strength_critical_temperature:
+        value: 541.128
+        unit: degC
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.6040471156750227
+        unit: '1'
+        rel_tol: 1.0e-09
+      stability_load_ratio:
+        value: 0.7683638971416861
+        unit: '1'
+        rel_tol: 1.0e-09
+      critical_temperature:
+        value: 470.0
+        unit: degC
+        rel_tol: 1.0e-12
+- id: G-8413-V11
+  title: Critical temperature of a member in tension and biaxial bending (7.2.4)
+  kind: hand_calculation
+  source: R = [200 000/8000 + 50e6/(1.05 × 9e5) + 10e6/(1.2 × 3e5)]/215 = 0.4916; T_d = T'_d = 584.8 °C.
+  inputs:
+    check: combined_strength
+    method: critical_temperature
+    steel_temperature: 500 degC
+    design_strength: 215 MPa
+    axial_force: 200 kN
+    moment_x: 50 kN*m
+    moment_y: 10 kN*m
+    net_area: 8000 mm**2
+    net_modulus_x: 900000 mm**3
+    net_modulus_y: 300000 mm**3
+    plastic_factor_x: 1.05
+    plastic_factor_y: 1.2
+  expect:
+    no_warnings: true
+    results:
+      strength_critical_temperature:
+        value: 584.794
+        unit: degC
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.4915713055247939
+        unit: '1'
+        rel_tol: 1.0e-09
+      critical_temperature:
+        value: 584.7944487675875
+        unit: degC
+        rel_tol: 1.0e-06
+- id: G-8413-V12
+  title: Critical temperature of a beam-column (7.2.5)
+  kind: hand_calculation
+  source: R = [400 000/7500 + 30e6/(1.05 × 8.5e5)]/215 = 0.4044, T'_d = 619.4 °C; N'_Ex = π² × 206 000 × 8000/(1.1
+    × 100²) = 1478.6 kN; R'_x = [400 000/(0.6 × 8000) + 30e6/(1.05 × 9e5 × (1 − 0.8 × 400/1478.6))]/215 = 0.5760;
+    φ'_bx = 1.07 − 0.282/0.85 = 0.7382; R'_y = [400 000/(0.35 × 8000) + 30e6/(0.7382 × 9e5)]/215 = 0.8745; T''_dx
+    = 560 °C and T''_dy = 520 °C entered; T_d = 520 °C.
+  inputs:
+    check: beam_column_stability
+    method: critical_temperature
+    steel_temperature: 500 degC
+    design_strength: 215 MPa
+    axial_force: 400 kN
+    moment_x: 30 kN*m
+    area: 8000 mm**2
+    net_area: 7500 mm**2
+    net_modulus_x: 850000 mm**3
+    modulus_x: 900000 mm**3
+    plastic_factor_x: 1.05
+    slenderness_x: 100
+    slenderness_y: 150
+    stability_factor: 0.6
+    stability_factor_y: 0.35
+    ltb_factor_x: 0.85
+    stability_critical_temperature: 560 degC
+    stability_critical_temperature_y: 520 degC
+  expect:
+    no_warnings: true
+    results:
+      strength_critical_temperature:
+        value: 619.35
+        unit: degC
+        rel_tol: 1.0e-05
+      euler_parameter_y:
+        value: 657.176
+        unit: kN
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.40440362191388185
+        unit: '1'
+        rel_tol: 1.0e-09
+      stability_load_ratio:
+        value: 0.5760331337596878
+        unit: '1'
+        rel_tol: 1.0e-09
+      stability_load_ratio_y:
+        value: 0.8744644897707068
+        unit: '1'
+        rel_tol: 1.0e-09
+      euler_parameter_x:
+        value: 1478.646186635933
+        unit: kN
+        rel_tol: 1.0e-09
+      critical_temperature:
+        value: 520.0
+        unit: degC
+        rel_tol: 1.0e-12
+- id: G-8413-V13
+  title: Critical temperature of a frame column (7.2.7)
+  kind: hand_calculation
+  source: R' = 600 000/(0.7 × 0.8 × 8000 × 215) = 0.6229; T_d = T''_d = 540 °C from table 7.2.2, below T_m = 600
+    °C, so the check fails.
+  inputs:
+    check: frame_column
+    method: critical_temperature
+    steel_temperature: 600 degC
+    design_strength: 215 MPa
+    axial_force: 600 kN
+    area: 8000 mm**2
+    stability_factor: 0.8
+    stability_critical_temperature: 540 degC
+  expect:
+    warnings:
+    - fire_check_fails
+    results:
+      stability_load_ratio:
+        value: 0.6229235880398672
+        unit: '1'
+        rel_tol: 1.0e-09
+      critical_temperature:
+        value: 540.0
+        unit: degC
+        rel_tol: 1.0e-12
+- id: G-8413-V14
+  title: Critical temperature of a frame beam restrained by the slab (7.2.6)
+  kind: hand_calculation
+  source: R = 300e6/(2.5e6 × 215) = 0.5581; T_d = T'_d = 559.0 °C.
+  inputs:
+    check: frame_beam
+    method: critical_temperature
+    steel_temperature: 550 degC
+    design_strength: 215 MPa
+    moment_x: 300 kN*m
+    plastic_modulus: 2500000 mm**3
+  expect:
+    no_warnings: true
+    results:
+      strength_critical_temperature:
+        value: 558.963
+        unit: degC
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.5581395348837209
+        unit: '1'
+        rel_tol: 1.0e-09
+      critical_temperature:
+        value: 558.9628066625963
+        unit: degC
+        rel_tol: 1.0e-06
+- id: G-8413-B3
+  title: 'Boundary: R = 1.0 gives T''_d = 300 °C for structural steel'
+  kind: boundary
+  source: R = 860 000/(4000 × 215) = 1.0; η_sT = 1.0 up to 300 °C, so T'_d = 300 °C; R is outside table 7.2.1.
+  inputs:
+    check: axial_strength
+    method: critical_temperature
+    steel_temperature: 250 degC
+    design_strength: 215 MPa
+    axial_force: 860 kN
+    net_area: 4000 mm**2
+  expect:
+    warnings:
+    - load_ratio_outside_table
+    results:
+      strength_critical_temperature:
+        value: 300.0
+        unit: degC
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_temperature:
+        value: 300.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: G-8413-B4
+  title: 'Boundary: low load ratio beyond table 7.2.1'
+  kind: boundary
+  source: R = 43 000/(4000 × 215) = 0.0500 < 0.30; the inverse of (5.1.2-2) gives T'_d = 900.0 °C.
+  inputs:
+    check: axial_strength
+    method: critical_temperature
+    steel_temperature: 600 degC
+    design_strength: 215 MPa
+    axial_force: 43 kN
+    net_area: 4000 mm**2
+  expect:
+    warnings:
+    - load_ratio_outside_table
+    results:
+      strength_critical_temperature:
+        value: 900.0
+        unit: degC
+        rel_tol: 1.0e-05
+      load_ratio:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_temperature:
+        value: 899.9999999999999
+        unit: degC
+        rel_tol: 1.0e-06
+- id: G-8413-R3
+  title: 'Reject: R above η_sT at 20 °C for fire-resistant steel'
+  kind: reject
+  inputs:
+    check: axial_strength
+    method: critical_temperature
+    steel_type: fire_resistant
+    steel_temperature: 300 degC
+    design_strength: 215 MPa
+    axial_force: 860 kN
+    net_area: 4000 mm**2
+  expect_error: out_of_scope
+- id: G-8413-R4
+  title: 'Reject: column without the stability critical temperature'
+  kind: reject
+  inputs:
+    check: axial_stability
+    method: critical_temperature
+    steel_temperature: 550 degC
+    design_strength: 215 MPa
+    axial_force: 400 kN
+    net_area: 5500 mm**2
+    area: 6000 mm**2
+    stability_factor: 0.856
+  expect_error: missing_input

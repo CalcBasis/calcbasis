@@ -4766,3 +4766,15 @@ def test_batch133_required_resistance_inverts_explicit_temperature():
     ts = run("mechanical/G-8414", dict(mode="approximate_temperature", section_factor="120 1/m", fire_time="90 min",
                                        protection="intumescent", thermal_resistance=f"{r} m**2*K/W"))["results"]  # fmt: skip
     assert ts["steel_temperature"]["value"] == pytest.approx(600.0)
+
+
+@pytest.mark.parametrize("steel", ["structural", "fire_resistant"])
+def test_batch134_strength_critical_temperature_matches_load_bearing(steel):
+    from calcbasis import run
+
+    base = dict(check="combined_strength", steel_type=steel, design_strength="215 MPa", axial_force="300 kN",
+                moment_x="40 kN*m", net_area="6000 mm**2", net_modulus_x="800000 mm**3", plastic_factor_x=1.05)  # fmt: skip
+    td = run("mechanical/G-8413", dict(base, method="critical_temperature", steel_temperature="400 degC"))
+    t = td["results"]["critical_temperature"]["value"]
+    u = run("mechanical/G-8413", dict(base, steel_temperature=f"{t} degC"))["results"]["utilization"]["value"]
+    assert u == pytest.approx(1.0, rel=1e-9)

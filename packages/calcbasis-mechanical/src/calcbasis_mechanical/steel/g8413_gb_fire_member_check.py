@@ -1,5 +1,6 @@
 """mechanical/G-8413 — fire resistance check of steel members by the load-bearing capacity method of
-GB 51249-2017 7.1, with the elevated temperature strength and modulus of 5.1.2 to 5.1.5."""
+GB 51249-2017 7.1 or the critical temperature method of 7.2, with the elevated temperature strength and
+modulus of 5.1.2 to 5.1.5."""
 
 from __future__ import annotations
 
@@ -19,14 +20,15 @@ CHECKS = (
     "frame_column",
 )
 
+METHODS = ("load_bearing", "critical_temperature")
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
 GB_51249 = Source(
     title="GB 51249-2017, Code for fire safety of steel structures in buildings (建筑钢结构防火技术规范)",
     publisher="Ministry of Housing and Urban-Rural Development of the PRC",
     license_status="method_cited",
-    section="5.1.2 to 5.1.5 and 7.1.1 to 7.1.8, expressions (5.1.2-1), (5.1.2-2), (5.1.3-1), (5.1.3-2), (5.1.4), "
-    "(5.1.5) and (7.1.1) to (7.1.8)",
+    section="5.1.2 to 5.1.5, 7.1.1 to 7.1.8 and 7.2.1 to 7.2.7, expressions (5.1.2-1), (5.1.2-2), (5.1.3-1), "
+    "(5.1.3-2), (5.1.4), (5.1.5), (7.1.1) to (7.1.8) and (7.2.1) to (7.2.7), table 7.2.1",
     note="Structural steel: f_T = η_sT·f; η_sT = 1.0 (20 °C ≤ T_s ≤ 300 °C), 1.24×10⁻⁸T_s³ − 2.096×10⁻⁵T_s² + "
     "9.228×10⁻³T_s − 0.2168 (300 °C < T_s < 800 °C), 0.5 − T_s/2000 (800 °C ≤ T_s ≤ 1000 °C); E_sT = χ_sT·E_s, "
     "χ_sT = (7T_s − 4780)/(6T_s − 4760) (20 °C ≤ T_s < 600 °C), (1000 − T_s)/(6T_s − 2800) (600 °C ≤ T_s ≤ "
@@ -38,8 +40,13 @@ GB_51249 = Source(
     "α_b from table 7.1.4; N/A_n ± M_x/(γ_x·W_nx) ± M_y/(γ_y·W_ny) ≤ f_T (7.1.5); N/(φ_xT·A) + "
     "β_mx·M_x/(γ_x·W_x(1 − 0.8N/N'_ExT)) + η·β_ty·M_y/(φ_byT·W_y) ≤ f_T and the mirror expression about y "
     "(7.1.6-1, -3), N'_ExT = π²E_sT·A/(1.1λ_x²) (7.1.6-2, -4), η = 0.7 for closed sections and 1.0 otherwise; "
-    "frame beams restrained by the slab M ≤ f_T·W_p (7.1.7); frame columns N/(φ_T·A) ≤ 0.7f_T (7.1.8). Method "
-    "cited; text not reproduced. Formula images checked against a public online copy of GB 51249-2017 on "
+    "frame beams restrained by the slab M ≤ f_T·W_p (7.1.7); frame columns N/(φ_T·A) ≤ 0.7f_T (7.1.8). Critical temperature method (7.2): T_m ≤ T_d, "
+    "with the load ratios R = N/(A_n·f) (7.2.1, 7.2.2-1), R' = N/(φ·A·f) (7.2.2-2), R = M/(γ·W_n·f) (7.2.3-1), "
+    "R' = M/(φ_b·W·f) (7.2.3-2), R = [N/A_n ± M_x/(γ_x·W_nx) ± M_y/(γ_y·W_ny)]/f (7.2.4, 7.2.5-1), R'_x = "
+    "[N/(φ_x·A) + β_mx·M_x/(γ_x·W_x(1 − 0.8N/N'_Ex)) + η·β_ty·M_y/(φ_by·W_y)]/f (7.2.5-2), N'_Ex = "
+    "π²E_s·A/(1.1λ_x²) (7.2.5-3) and the mirror R'_y (7.2.5-4, -5), R = M/(W_p·f) (7.2.6), R' = N/(0.7φ·A·f) "
+    "(7.2.7); T_d is read from tables 7.2.1, 7.2.2, 7.2.3 and 7.2.5 and is the lowest of the values that apply. "
+    "Method cited; text not reproduced. Formula images checked against a public online copy of GB 51249-2017 on "
     "2026-12-21.",
 )
 
@@ -65,6 +72,24 @@ def reduction_factors(ts: float, steel: str) -> tuple[float, float]:
     return eta, chi
 
 
+def strength_critical_temperature(r: float, steel: str) -> float:
+    """T'_d with η_sT(T'_d) = R, the inverse of (5.1.2-2) or (5.1.4); table 7.2.1 follows it within 5 °C."""
+    if r > reduction_factors(20.0, steel)[0]:
+        raise CalcError(
+            "out_of_scope",
+            f"The load ratio R = {r:.3f} is above η_sT at 20 °C: the member fails its ambient strength check.",
+            hint="Check the member at ambient temperature first (GB 50017).",
+        )
+    lo, hi = 20.0, 1000.0
+    for _ in range(60):
+        mid = 0.5 * (lo + hi)
+        if reduction_factors(mid, steel)[0] >= r:
+            lo = mid
+        else:
+            hi = mid
+    return lo
+
+
 def _need(v, *names):
     missing = [n for n in names if v[n] is None]
     if missing:
@@ -81,6 +106,8 @@ def _phi_b(alpha_b: float, phi_b: float) -> float:
 
 
 def _formula(v, ctx):
+    if v["method"] == "critical_temperature":
+        return _critical(v, ctx)
     ts = v["steel_temperature"]
     eta, chi = reduction_factors(ts, v["steel_type"])
     f_t = eta * v["design_strength"]
@@ -129,6 +156,104 @@ def _formula(v, ctx):
     return out
 
 
+def _strength_ratio(v, n, mx, my):
+    """[N/A_n + M_x/(γ_x·W_nx) + M_y/(γ_y·W_ny)]/f (7.2.1, 7.2.3-1, 7.2.4, 7.2.5-1)."""
+    s = 0.0
+    if n:
+        _need(v, "net_area")
+        s += n / v["net_area"]
+    if mx:
+        _need(v, "net_modulus_x")
+        s += mx / (v["plastic_factor_x"] * v["net_modulus_x"])
+    if my:
+        _need(v, "net_modulus_y")
+        s += my / (v["plastic_factor_y"] * v["net_modulus_y"])
+    return s / v["design_strength"]
+
+
+def _critical(v, ctx):
+    """Critical temperature method, 7.2.1 to 7.2.7."""
+    check, f, steel = v["check"], v["design_strength"], v["steel_type"]
+    n = (v["axial_force"] or 0.0) * 1e3
+    mx = (v["moment_x"] or 0.0) * 1e6
+    my = (v["moment_y"] or 0.0) * 1e6
+    out = {}
+    strength = check in ("axial_strength", "axial_stability", "bending_strength", "bending_stability",
+                         "combined_strength", "beam_column_stability", "frame_beam")  # fmt: skip
+    temps = []
+    if check in ("axial_strength", "axial_stability", "frame_column", "beam_column_stability"):
+        _need(v, "axial_force")
+    if check in ("bending_strength", "bending_stability", "frame_beam"):
+        _need(v, "moment_x")
+    if check == "frame_beam":
+        _need(v, "plastic_modulus")
+        r = mx / (v["plastic_modulus"] * f)
+    elif strength:
+        if check in ("axial_strength", "axial_stability"):
+            _need(v, "net_area")
+            r = _strength_ratio(v, n, 0.0, 0.0)
+        elif check in ("bending_strength", "bending_stability"):
+            _need(v, "net_modulus_x")
+            r = _strength_ratio(v, 0.0, mx, 0.0)
+        else:
+            r = _strength_ratio(v, n, mx, my)
+    if strength:
+        out["load_ratio"] = r
+        if not 0.30 <= r <= 0.90:
+            ctx.warn("load_ratio_outside_table", f"R = {r:.3f} is outside the range 0.30 to 0.90 of table 7.2.1.")
+        t1 = strength_critical_temperature(r, steel)
+        out["strength_critical_temperature"] = t1
+        temps.append(t1)
+    if check in ("axial_stability", "frame_column"):
+        _need(v, "area", "stability_factor", "stability_critical_temperature")
+        r1 = n / (v["stability_factor"] * v["area"] * f)
+        out["stability_load_ratio"] = r1 / 0.7 if check == "frame_column" else r1
+        temps.append(v["stability_critical_temperature"])
+    elif check == "bending_stability":
+        _need(v, "modulus_x", "ltb_factor_x", "stability_critical_temperature")
+        out["stability_load_ratio"] = mx / (_phi_b(1.0, v["ltb_factor_x"]) * v["modulus_x"] * f)
+        temps.append(v["stability_critical_temperature"])
+    elif check == "beam_column_stability":
+        _need(v, "area", "modulus_x", "slenderness_x", "slenderness_y", "stability_factor", "stability_factor_y",
+              "stability_critical_temperature", "stability_critical_temperature_y")  # fmt: skip
+        a = v["area"]
+        eta = 0.7 if v["closed_section"] == "yes" else 1.0
+        ne_x = math.pi**2 * v["elastic_modulus"] * a / (1.1 * v["slenderness_x"] ** 2)
+        ne_y = math.pi**2 * v["elastic_modulus"] * a / (1.1 * v["slenderness_y"] ** 2)
+        out["euler_parameter_x"] = ne_x / 1e3
+        out["euler_parameter_y"] = ne_y / 1e3
+        for ne, axis in ((ne_x, "x"), (ne_y, "y")):
+            if 0.8 * n >= ne:
+                raise CalcError(
+                    "out_of_scope",
+                    f"0.8N ≥ N'_E{axis}: the amplification term of (7.2.5) has no meaning.",
+                    hint="The member buckles at ambient temperature; reduce the load or the slenderness.",
+                )
+        phi_bx = phi_by = 1.0
+        if mx:
+            _need(v, "ltb_factor_x")
+            phi_bx = _phi_b(1.0, v["ltb_factor_x"])
+        if my:
+            _need(v, "modulus_y", "ltb_factor_y")
+            phi_by = _phi_b(1.0, v["ltb_factor_y"])
+        wy = v["modulus_y"] or 1.0
+        rx = (n / (v["stability_factor"] * a) + v["beta_mx"] * mx / (v["plastic_factor_x"] * v["modulus_x"]
+              * (1 - 0.8 * n / ne_x)) + eta * v["beta_ty"] * my / (phi_by * wy)) / f  # fmt: skip
+        ry = (n / (v["stability_factor_y"] * a) + eta * v["beta_tx"] * mx / (phi_bx * v["modulus_x"])
+              + v["beta_my"] * my / (v["plastic_factor_y"] * wy * (1 - 0.8 * n / ne_y))) / f  # fmt: skip
+        out["stability_load_ratio"] = rx
+        out["stability_load_ratio_y"] = ry
+        temps += [v["stability_critical_temperature"], v["stability_critical_temperature_y"]]
+    td = min(temps)
+    out["critical_temperature"] = td
+    if v["steel_temperature"] > td:
+        ctx.warn(
+            "fire_check_fails",
+            f"The steel temperature {v['steel_temperature']:.0f} °C is above the critical temperature {td:.0f} °C.",
+        )
+    return out
+
+
 def _beam_column(v, ctx, out, n, mx, my, e_t):
     """(7.1.6-1) to (7.1.6-4)."""
     _need(v, "axial_force", "area", "modulus_x", "slenderness_x", "slenderness_y", "stability_factor",
@@ -172,13 +297,16 @@ register(
     Calculation(
         id=CALC_ID,
         name="Fire resistance of steel members by the load-bearing capacity method (GB 51249)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Checks a steel member at a given steel temperature by GB 51249-2017 7.1: the strength f_T = η_sT·f "
             "and modulus E_sT = χ_sT·E_s of structural or fire-resistant steel (5.1.2 to 5.1.5), then the axial "
             "strength and stability, bending strength and stability, combined strength, beam-column stability "
             "about both axes, frame beams restrained by the slab, and frame columns. The stability parameters α_c "
-            "and α_b of tables 7.1.2 and 7.1.4 and the ambient stability factors φ and φ_b are entered by the user."
+            "and α_b of tables 7.1.2 and 7.1.4 and the ambient stability factors φ and φ_b are entered by the user. "
+            "The critical temperature method of 7.2 gives the load ratios R and R', the strength critical "
+            "temperature from R by inverting η_sT, and compares the steel temperature with the lowest critical "
+            "temperature; stability critical temperatures from tables 7.2.2, 7.2.3 and 7.2.5 are entered."
         ),
         keywords=(
             "steel member fire resistance check GB 51249",
@@ -187,12 +315,22 @@ register(
             "高温下钢材强度设计值 折减系数",
             "火灾下 压弯构件 稳定 国标",
             "耐火钢 高温 屈服强度折减",
+            "临界温度法 荷载比 钢构件",
+            "critical temperature load ratio steel GB 51249",
         ),
         inputs=(
-            Param("check", "Which expression of 7.1 to check.", kind="choice", choices=CHECKS),
+            Param("check", "Which member check of 7.1 (or the matching clause of 7.2).", kind="choice", choices=CHECKS),
+            Param(
+                "method",
+                "Load-bearing capacity method (7.1) or critical temperature method (7.2).",
+                kind="choice",
+                choices=METHODS,
+                default="load_bearing",
+                default_reason="the method of version 1.0.0",
+            ),
             Param(
                 "steel_temperature",
-                "Steel temperature T_s at the design fire resistance time.",
+                "Steel temperature T_s (T_m in 7.2) at the design fire resistance time.",
                 unit="degC",
                 symbol="T_s",
                 hard_min=20.0,
@@ -372,6 +510,24 @@ register(
                 hard_min=0.0,
             ),  # fmt: skip
             Param(
+                "stability_critical_temperature",
+                "Stability critical temperature T''_d (T''_dx) from table 7.2.2, 7.2.3 or 7.2.5 (method 7.2).",
+                unit="degC",
+                symbol="T''_d",
+                required=False,
+                hard_min=20.0,
+                hard_max=1000.0,
+            ),
+            Param(
+                "stability_critical_temperature_y",
+                "Stability critical temperature T''_dy from table 7.2.5 (method 7.2, beam-columns).",
+                unit="degC",
+                symbol="T''_dy",
+                required=False,
+                hard_min=20.0,
+                hard_max=1000.0,
+            ),
+            Param(
                 "closed_section",
                 "Closed section (η = 0.7) or other (η = 1.0) in (7.1.6).",
                 kind="choice",
@@ -381,7 +537,19 @@ register(
             ),
         ),
         outputs=(
-            Output("utilization", "Stress of the check divided by f_T (0.7f_T for frame columns).", "1"),
+            Output("utilization", "Stress of the check divided by f_T (0.7f_T for frame columns), method 7.1.", "1"),
+            Output(
+                "critical_temperature", "Critical temperature T_d, the lowest that applies (method 7.2).", "degC", "T_d"
+            ),
+            Output("strength_critical_temperature", "T'_d with η_sT(T'_d) = R (table 7.2.1).", "degC", "T'_d"),
+            Output("load_ratio", "Strength load ratio R (7.2.1, 7.2.3-1, 7.2.4, 7.2.5-1, 7.2.6).", "1", "R"),
+            Output(
+                "stability_load_ratio",
+                "Stability load ratio R' (R'_x), (7.2.2-2), (7.2.3-2), (7.2.5-2), (7.2.7).",
+                "1",
+                "R'",
+            ),
+            Output("stability_load_ratio_y", "Stability load ratio R'_y (7.2.5-4).", "1", "R'_y"),
             Output("fire_strength", "f_T = η_sT·f (5.1.2-1).", "MPa", "f_T"),
             Output("fire_modulus", "E_sT = χ_sT·E_s (5.1.3-1).", "MPa", "E_sT"),
             Output("strength_factor", "η_sT (5.1.2-2) or (5.1.4).", "1", "η_sT"),
@@ -391,8 +559,8 @@ register(
             Output("fire_stability_factor_y", "φ_yT = α_cy·φ_y.", "1", "φ_yT"),
             Output("fire_ltb_factor", "φ_bT (φ_bxT in 7.1.6), (7.1.4-2).", "1", "φ_bT"),
             Output("fire_ltb_factor_y", "φ_byT, (7.1.4-2).", "1", "φ_byT"),
-            Output("euler_parameter_x", "N'_ExT = π²E_sT·A/(1.1λ_x²) (7.1.6-2).", "kN", "N'_ExT"),
-            Output("euler_parameter_y", "N'_EyT = π²E_sT·A/(1.1λ_y²) (7.1.6-4).", "kN", "N'_EyT"),
+            Output("euler_parameter_x", "N'_ExT = π²E_sT·A/(1.1λ_x²) (7.1.6-2); with E_s in 7.2.5-3.", "kN", "N'_ExT"),
+            Output("euler_parameter_y", "N'_EyT = π²E_sT·A/(1.1λ_y²) (7.1.6-4); with E_s in 7.2.5-5.", "kN", "N'_EyT"),
             Output("stress_in_plane_x", "Left side of (7.1.6-1).", "MPa", intermediate=True),
             Output("stress_in_plane_y", "Left side of (7.1.6-3).", "MPa", intermediate=True),
         ),
@@ -412,6 +580,12 @@ register(
             "N/(φ_yT·A) + η·β_tx·M_x/(φ_bxT·W_x) + β_my·M_y/(γ_y·W_y(1 − 0.8N/N'_EyT)) ≤ f_T",
             "N'_ExT = π²E_sT·A/(1.1λ_x²),   N'_EyT = π²E_sT·A/(1.1λ_y²)",
             "frame beam: M ≤ f_T·W_p;   frame column: N/(φ_T·A) ≤ 0.7f_T",
+            "7.2: T_m ≤ T_d = min(T'_d, T''_d),   η_sT(T'_d) = R",
+            "R = N/(A_n·f),   R = M/(γ·W_n·f),   R = M/(W_p·f)",
+            "R' = N/(φ·A·f),   R' = M/(φ_b·W·f),   R' = N/(0.7φ·A·f)",
+            "R = [N/A_n + M_x/(γ_x·W_nx) + M_y/(γ_y·W_ny)]/f",
+            "R'_x = [N/(φ_x·A) + β_mx·M_x/(γ_x·W_x(1 − 0.8N/N'_Ex))",
+            "   + η·β_ty·M_y/(φ_by·W_y)]/f,   N'_Ex = π²E_s·A/(1.1λ_x²)",
         ),
         assumptions=(
             "The bending strength check (7.1.3) is missing from the copy read; it is taken as M/(γ·W_n) ≤ f_T, the "
@@ -422,14 +596,27 @@ register(
             "most unfavourable sign.",
             "In (7.1.6) φ_bxT and φ_byT are taken as 1.0 when the matching moment is zero.",
             "The steel temperature is uniform over the section (6.2 applies to light members with F/V above 10).",
+            "Method 7.2: T'_d is found by inverting η_sT of (5.1.2-2) or (5.1.4) at η_sT = R; table 7.2.1 was "
+            "derived the same way (commentary 7.2.1 to 7.2.7) and its printed values are up to 2 °C (structural) "
+            "and 5 °C (fire-resistant, R = 0.90) below the inverse, so a reader of the table may get a slightly lower "
+            "T_d. Outside R = 0.30 to 0.90 the inverse goes beyond the table.",
+            "Method 7.2: the stability critical temperatures of tables 7.2.2, 7.2.3 and 7.2.5 are whole tables and "
+            "are entered by the user; R'_y (7.2.5-4) is the mirror of R'_x with φ_y, φ_bx, β_tx, β_my and γ_y.",
+            "Method 7.2: φ_b above 0.6 is replaced by 1.07 − 0.282/φ_b ≤ 1.0 as GB 50017 does for its φ_b.",
         ),
         limitations=(
-            "The steel temperature is an input: heating of the member (6.2) and the critical temperature method "
-            "(7.2) are not covered.",
+            "The steel temperature is an input; heating of the member (6.2) and the protection thickness (7.2.8) "
+            "are in G-8414.",
             "Steel and concrete composite members (chapter 8) are not covered.",
         ),
         sources=(GB_51249,),
-        related=("mechanical/G-8405", "mechanical/G-8408", "mechanical/G-8412", "mechanical/G-2302"),
+        related=(
+            "mechanical/G-8414",
+            "mechanical/G-8405",
+            "mechanical/G-8408",
+            "mechanical/G-8412",
+            "mechanical/G-2302",
+        ),
         formula=_formula,
     )
 )
