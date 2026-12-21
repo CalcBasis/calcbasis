@@ -1,0 +1,830 @@
+calculation: mechanical/G-6404
+cases:
+- id: G-6404-V1
+  title: T joint, 114 × 5 branch on a 219 × 8 chord, compression, chord in tension
+  kind: hand_calculation
+  source: 'β = 114/219 = 0.5205, ψ_d = 0.069 + 0.93 × 0.5205 = 0.5531 (13.3.2-6), ψ_n = 1; N_cT = 11.51 × (219/8)^0.2
+    × 0.5531 × 8² × 305 = 240.9 kN (13.3.2-5). Punching (13.3.2-31): π × 2/2 × 8 × 114 × 175 = 501.4 kN.'
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    joint: t_y
+    brace_force: 200 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.830219
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 240.9
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 240.90019428509538
+        unit: kN
+        rel_tol: 1.0e-09
+      diameter_factor:
+        value: 0.553109589041096
+        unit: '1'
+        rel_tol: 1.0e-09
+      punching_shear_capacity:
+        value: 501.398187512931
+        unit: kN
+        rel_tol: 1.0e-09
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6404-V2
+  title: T joint in tension, β ≤ 0.6
+  kind: hand_calculation
+  source: N_tT = 1.4 × N_cT = 1.4 × 240.9 = 337.3 kN (13.3.2-8).
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: tension
+    joint: t_y
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 337.26
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 501.398
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 337.2602719991335
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6404-V3
+  title: X joint, compression and tension
+  kind: hand_calculation
+  source: N_cX = 5.45/(1 − 0.81 × 0.5205) × 8² × 305 = 183.9 kN (13.3.2-1); in tension N_tX = 0.78 × (219/8)^0.2
+    × 183.9 = 278.1 kN (13.3.2-4).
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: tension
+    joint: x
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 278.129
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 501.398
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 278.1290644918905
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6404-V4
+  title: Gapped K joint, both branches at 45°, gap 30 mm
+  kind: hand_calculation
+  source: 'ψ_a = 1 + (2.19/(1 + 7.5 × 30/219))(1 − 20.1/(6.6 + 27.375))(1 − 0.77 × 0.5205) = 1.2643 (13.3.2-11);
+    N_cK = 11.51/sin 45° × 27.375^0.2 × 0.5531 × 1.2643 × 8² × 305 = 430.7 kN (13.3.2-10). Punching: π(1 + 0.7071)/(2
+    × 0.5) × 8 × 114 × 175 = 856.0 kN.'
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    joint: k_gap
+    other_brace_angle: 45 deg
+    gap: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 430.735
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 855.94
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 430.73497207114895
+        unit: kN
+        rel_tol: 1.0e-09
+      gap_factor:
+        value: 1.264322847682119
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6404-V5
+  title: Gapped K joint, tension branch at 60°, compression branch at 45°
+  kind: hand_calculation
+  source: 'N_cK uses θ_c = 45°: 430.7 kN; N_tK = sin 45°/sin 60° × 430.7 = 351.7 kN (13.3.2-12).'
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 60 deg
+    brace_force_sense: tension
+    joint: k_gap
+    other_brace_angle: 45 deg
+    gap: 30 mm
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 351.694
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 623.748
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      gap_factor:
+        value: 1.26432
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 351.69363198209265
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6404-V6
+  title: Overlapped K joint, η_ov = 50%
+  kind: hand_calculation
+  source: γ = 219/16 = 13.69, τ = 5/8 = 0.625, ψ_q = 0.5205^0.5 × 13.69 × 0.625^0.3 = 8.577 (13.3.2-15); A_i = 1712
+    mm²; N = (29/(8.577 + 25.2) − 0.074) × 1712 × 305 = 409.7 kN (13.3.2-13).
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    joint: k_overlap
+    other_brace_angle: 45 deg
+    overlap_ratio: 50
+    brace_design_strength: 305 MPa
+  expect:
+    no_warnings: true
+    results:
+      overlap_capacity:
+        value: 409.717
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 409.71695715554
+        unit: kN
+        rel_tol: 1.0e-09
+      overlap_factor:
+        value: 8.576666156067295
+        unit: '1'
+        rel_tol: 1.0e-09
+      governing_mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6404-V7
+  title: T joint with branch moments and a compressed chord
+  kind: hand_calculation
+  source: 'A = 5303 mm², W = 2.689e5 mm³; n_p = 800e3/(5303 × 345) + 20e6/(2.689e5 × 345) = 0.6529, Q_f = 1 − 0.3
+    × 0.6529 − 0.3 × 0.6529² = 0.6763; Q_x = 6.09 × 0.5205 × 13.69^0.42 = 9.513, M_iT = 9.513 × 0.6763 × 114 × 8²
+    × 305 = 14.33 kN·m; Q_y = 3.2 × 13.69^(0.5 × 0.5205²) = 4.561, M_oT = 6.87 kN·m. (13.3.4-10): 100/240.9 + 10/14.33
+    + 5/6.87 = 1.84 > 1. Punching limits: M_siT = M_soT = 114² × 8 × 175 = 18.19 kN·m.'
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    joint: t_y
+    brace_force: 100 kN
+    in_plane_moment: 10 kN*m
+    out_of_plane_moment: 5 kN*m
+    chord_axial_compression: 800 kN
+    chord_moment: 20 kN*m
+  expect:
+    warnings:
+    - interaction_fails
+    results:
+      capacity:
+        value: 240.9
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.41511
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_punching_moment:
+        value: 18.1944
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_punching_ratio:
+        value: 0.54962
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 240.9
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 501.398
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_factor:
+        value: 9.51337
+        unit: '1'
+        rel_tol: 1.0e-05
+      out_of_plane_factor:
+        value: 4.56147
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_moment_factor:
+        value: 0.676832
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_load_ratio:
+        value: 0.652054
+        unit: '1'
+        rel_tol: 1.0e-05
+      in_plane_moment_capacity:
+        value: 14.32845723288802
+        unit: kN*m
+        rel_tol: 1.0e-09
+      out_of_plane_moment_capacity:
+        value: 6.870213179707732
+        unit: kN*m
+        rel_tol: 1.0e-09
+      moment_interaction:
+        value: 1.8408009671997925
+        unit: '1'
+        rel_tol: 1.0e-09
+      in_plane_punching_moment:
+        value: 18.1944
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-6404-V8
+  title: T joint, chord compressive stress 100 MPa
+  kind: hand_calculation
+  source: ψ_n = 1 − 0.3 × 100/345 − 0.3 × (100/345)² = 0.8878 (13.3.2-3); N_cT = 0.8878 × 240.9 = 213.9 kN.
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    joint: t_y
+    chord_compressive_stress: 100 MPa
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 213.881
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 501.398
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 0.8878386893509768
+        unit: '1'
+        rel_tol: 1.0e-09
+      capacity:
+        value: 213.88051275847474
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6404-V9
+  title: T joint with an 8 mm wrapped plate, compression branch
+  kind: hand_calculation
+  source: τ_r = 8/8 = 1, factor 0.23 × 1 × 0.5205^−0.68 + 1 = 1.3585 (13.3.6); 1.3585 × 240.9 = 327.3 kN.
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    joint: t_y
+    reinforcement: wrapped_plate
+    plate_thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 327.272
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 501.398
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_thickness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      reinforcement_factor:
+        value: 1.3585374581265817
+        unit: '1'
+        rel_tol: 1.0e-09
+      capacity:
+        value: 327.2719376062731
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6404-V10
+  title: T joint with a small branch on a 219 × 12 chord
+  kind: hand_calculation
+  source: 'D_i = 60, t_i = 4: β = 0.274, ψ_d = 0.3238, N_cT = 11.51 × 18.25^0.2 × 0.3238 × 144 × 305 = 292.6 kN;
+    punching π × 12 × 60 × 175 = 395.8 kN; chord plastification governs.'
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 12 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 60 mm
+    brace_thickness: 4 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    joint: t_y
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 292.59
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 292.59
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.273973
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 9.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.323795
+        unit: '1'
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 395.8406743523139
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6404-B1
+  title: 'Boundary: β = 0.7 uses (13.3.2-6)'
+  kind: boundary
+  source: 'D = 200, D_i = 140: ψ_d = 0.069 + 0.93 × 0.7 = 0.720; (13.3.2-7) would give 0.72 as well, the two meet
+    here.'
+  inputs:
+    chord_diameter: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 140 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    joint: t_y
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 307.947
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 307.947
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 615.752
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6404-B2
+  title: 'Boundary: overlap η_ov = 25%, the lower limit of 13.2.2'
+  kind: boundary
+  source: ψ_q = 0.5205^0.25 × 13.69 × 0.625^0.55 = 8.978.
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    joint: k_overlap
+    other_brace_angle: 45 deg
+    overlap_ratio: 25
+    brace_design_strength: 305 MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 404.454
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      overlap_capacity:
+        value: 404.454
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      overlap_factor:
+        value: 8.97787027580704
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6404-B3
+  title: 'Boundary: wrapped plate of 3 mm, below the 4 mm of 13.2.4'
+  kind: boundary
+  source: τ_r = 0.375; tension factor 1.13 × 0.375^0.59 = 0.633, with warnings that the plate is thinner than 4
+    mm and that the factor is below 1.
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: tension
+    joint: t_y
+    reinforcement: wrapped_plate
+    plate_thickness: 3 mm
+  expect:
+    warnings:
+    - plate_too_thin
+    - plate_factor_below_one
+    results:
+      capacity:
+        value: 213.659
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 213.659
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 501.398
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_thickness_ratio:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      reinforcement_factor:
+        value: 0.6335149841425582
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6404-R1
+  title: 'Reject: D_i/D below 0.2 (13.3.1)'
+  kind: reject
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 40 mm
+    brace_thickness: 4 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    joint: t_y
+  expect_error: out_of_scope
+- id: G-6404-R2
+  title: 'Reject: overlap of 20%'
+  kind: reject
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    joint: k_overlap
+    other_brace_angle: 45 deg
+    overlap_ratio: 20
+    brace_design_strength: 305 MPa
+  expect_error: out_of_scope
+- id: G-6404-R3
+  title: 'Reject: branch moments on a K joint'
+  kind: reject
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    joint: k_gap
+    other_brace_angle: 45 deg
+    gap: 30 mm
+    in_plane_moment: 5 kN*m
+  expect_error: out_of_scope
+- id: G-6404-R4
+  title: 'Reject: gapped K joint without the gap'
+  kind: reject
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    joint: k_gap
+    other_brace_angle: 45 deg
+  expect_error: missing_input

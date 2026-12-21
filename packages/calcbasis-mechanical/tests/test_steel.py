@@ -4673,3 +4673,18 @@ def test_batch126_face_plate_raises_tension_capacity():
     plain = run("mechanical/G-6405", base)["results"]["capacity"]["value"]
     plate = dict(reinforcement="face_plate", plate_thickness="12 mm", plate_width="180 mm", plate_strength="295 MPa")
     assert run("mechanical/G-6405", dict(base, **plate))["results"]["capacity"]["value"] > 2.0 * plain
+
+
+def test_batch127_circular_joint_tension_and_moments():
+    from calcbasis import run
+
+    base = dict(
+        joint="t_y", chord_diameter="219 mm", chord_thickness="8 mm", chord_design_strength="305 MPa",
+        chord_shear_strength="175 MPa", chord_yield_strength="345 MPa", brace_diameter="114 mm",
+        brace_thickness="5 mm", brace_angle="90 deg", brace_force_sense="compression",
+    )  # fmt: skip
+    comp = run("mechanical/G-6404", base)["results"]["capacity"]["value"]
+    tens = run("mechanical/G-6404", dict(base, brace_force_sense="tension"))["results"]["capacity"]["value"]
+    assert tens == pytest.approx(1.4 * comp)
+    res = run("mechanical/G-6404", dict(base, in_plane_moment="5 kN*m"))["results"]
+    assert res["moment_interaction"]["value"] == pytest.approx(5.0 / res["in_plane_moment_capacity"]["value"])

@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 907,
+    "available": 908,
     "hosted": 82,
     "planned": 0
   },
@@ -70212,7 +70212,7 @@
           "description": "Divisor for a curved girder.",
           "unit": "1",
           "symbol": "k_r",
-          "symbol_latex": "k_{r}"
+          "symbol_latex": "k_r"
         }
       ],
       "formulas": [
@@ -72829,7 +72829,7 @@
             "reason": "the value AISC 360 gives for wide-flange sections",
             "unit": "1"
           },
-          "symbol_latex": "Q_{f}"
+          "symbol_latex": "Q_f"
         },
         {
           "name": "required_strength",
@@ -73375,7 +73375,7 @@
             "reason": "the value AISC 360 gives for wide-flange sections",
             "unit": "1"
           },
-          "symbol_latex": "Q_{f}"
+          "symbol_latex": "Q_f"
         },
         {
           "name": "required_strength",
@@ -89301,7 +89301,7 @@
           "description": "Q_f.",
           "unit": "1",
           "symbol": "Q_f",
-          "symbol_latex": "Q_{f}"
+          "symbol_latex": "Q_f"
         },
         {
           "name": "chord_utilization",
@@ -89443,6 +89443,654 @@
         }
       ],
       "featured_case": "G-6401-V1"
+    },
+    {
+      "id": "mechanical/G-6404",
+      "name": "Circular hollow section joints: branch capacity, X, T, Y and K joints with branch moments (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Capacity of a circular branch welded without stiffeners to a circular hollow section chord by GB 50017-2017 13.3: X, T and Y joints and gapped K joints by chord plastification with the chord stress factor ψ_n, overlapped K joints by the overlap ratio, the punching shear check of 13.3.2 item 8, the in-plane and out-of-plane branch moment capacities of T, Y and X joints with the punching limits and the axial and moment interaction of 13.3.4, and the factor of 13.3.6 for a chord with a wrapped reinforcing plate. The range of 13.3.1 is checked.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "joint",
+          "description": "Joint type: T or Y (t_y), X (x), gapped K (k_gap) or overlapped K (k_overlap).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "t_y",
+            "x",
+            "k_gap",
+            "k_overlap"
+          ]
+        },
+        {
+          "name": "chord_diameter",
+          "description": "Chord outside diameter D.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "chord_thickness",
+          "description": "Chord wall thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "chord_design_strength",
+          "description": "Design strength f of the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "chord_shear_strength",
+          "description": "Shear design strength f_v of the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "chord_yield_strength",
+          "description": "Yield strength f_y of the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "brace_diameter",
+          "description": "Outside diameter D_i of the branch checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_i"
+        },
+        {
+          "name": "brace_thickness",
+          "description": "Wall thickness t_i of the branch checked.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "brace_angle",
+          "description": "Angle θ_i between the branch checked and the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_i",
+          "unit": "deg",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_i"
+        },
+        {
+          "name": "brace_force_sense",
+          "description": "Branch checked in tension or compression.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "tension"
+          ]
+        },
+        {
+          "name": "chord_compressive_stress",
+          "description": "Smaller absolute axial compressive stress in the chord on the two sides of the joint; 0 when the chord is in tension on either side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "ψ_n = 1, as for a chord in tension",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "gap",
+          "description": "Gap a between the two branches on the chord surface (gapped K joints).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "other_brace_angle",
+          "description": "Angle between the other branch of a K joint and the chord.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_j",
+          "unit": "deg",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_j"
+        },
+        {
+          "name": "other_brace_diameter",
+          "description": "Outside diameter of the other branch of a gapped K joint; its compression branch sets β when the branch checked is in tension. Defaults to D_i.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D_j",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_j"
+        },
+        {
+          "name": "overlap_ratio",
+          "description": "Overlap ratio η_ov = q/p of an overlapped K joint, in percent.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_ov",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_{ov}"
+        },
+        {
+          "name": "brace_design_strength",
+          "description": "Design strength f of the branch checked (overlapped K joints).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_i",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_i"
+        },
+        {
+          "name": "brace_force",
+          "description": "Design axial force N in the branch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "in_plane_moment",
+          "description": "In-plane bending moment M_i in the branch at the joint (13.3.4).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_i",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_i"
+        },
+        {
+          "name": "out_of_plane_moment",
+          "description": "Out-of-plane bending moment M_o in the branch at the joint (13.3.4).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_o",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_o"
+        },
+        {
+          "name": "chord_axial_compression",
+          "description": "Smaller absolute chord axial compression N_0p of the two sides; 0 or empty when the chord is in tension on either side (Q_f = 1).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_0p",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{0p}"
+        },
+        {
+          "name": "chord_moment",
+          "description": "Absolute in-plane chord moment M_0p on the side of N_0p.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_0p",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{0p}"
+        },
+        {
+          "name": "reinforcement",
+          "description": "Chord reinforcement: none, or a plate wrapped round half the chord (13.2.4 item 1, 13.3.6).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "wrapped_plate"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "the unstiffened joint of 13.3.2"
+          }
+        },
+        {
+          "name": "plate_thickness",
+          "description": "Thickness t_p of the wrapped plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "capacity",
+          "description": "Branch capacity N_j at the joint, the least of the modes.",
+          "unit": "kN",
+          "symbol": "N_j",
+          "symbol_latex": "N_j"
+        },
+        {
+          "name": "governing_mode",
+          "description": "1 chord plastification, 2 punching shear, 3 overlap.",
+          "unit": "1"
+        },
+        {
+          "name": "utilization",
+          "description": "N/N_j.",
+          "unit": "1"
+        },
+        {
+          "name": "in_plane_moment_capacity",
+          "description": "M_iT (13.3.4-1).",
+          "unit": "kN*m",
+          "symbol": "M_iT",
+          "symbol_latex": "M_{iT}"
+        },
+        {
+          "name": "out_of_plane_moment_capacity",
+          "description": "M_oT (13.3.4-7).",
+          "unit": "kN*m",
+          "symbol": "M_oT",
+          "symbol_latex": "M_{oT}"
+        },
+        {
+          "name": "moment_interaction",
+          "description": "N/N_j + M_i/M_iT + M_o/M_oT (13.3.4-10).",
+          "unit": "1"
+        },
+        {
+          "name": "in_plane_punching_moment",
+          "description": "M_siT (13.3.4-6), for D_i ≤ D − 2t.",
+          "unit": "kN*m",
+          "symbol": "M_siT",
+          "symbol_latex": "M_{siT}"
+        },
+        {
+          "name": "out_of_plane_punching_moment",
+          "description": "M_soT (13.3.4-9), for D_i ≤ D − 2t.",
+          "unit": "kN*m",
+          "symbol": "M_soT",
+          "symbol_latex": "M_{soT}"
+        },
+        {
+          "name": "moment_punching_ratio",
+          "description": "max(M_i/M_siT, M_o/M_soT).",
+          "unit": "1"
+        },
+        {
+          "name": "reinforcement_factor",
+          "description": "Factor of 13.3.6 on the capacity.",
+          "unit": "1",
+          "symbol": "k_r",
+          "symbol_latex": "k_r"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "chord_plastification_capacity",
+          "description": "(13.3.2-1, -4, -5, -8, -9, -10, -12).",
+          "unit": "kN",
+          "symbol": "N_ch",
+          "symbol_latex": "N_{ch}"
+        },
+        {
+          "name": "punching_shear_capacity",
+          "description": "N_si (13.3.2-31).",
+          "unit": "kN",
+          "symbol": "N_si",
+          "symbol_latex": "N_{si}"
+        },
+        {
+          "name": "overlap_capacity",
+          "description": "(13.3.2-13) or (13.3.2-14).",
+          "unit": "kN",
+          "symbol": "N_ov",
+          "symbol_latex": "N_{ov}"
+        },
+        {
+          "name": "width_ratio",
+          "description": "β = D_i/D.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "compression_width_ratio",
+          "description": "β of the compression branch of a gapped K joint.",
+          "unit": "1",
+          "symbol": "β_c",
+          "symbol_latex": "\\beta_c"
+        },
+        {
+          "name": "chord_slenderness",
+          "description": "γ = D/(2t).",
+          "unit": "1",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "τ = t_i/t.",
+          "unit": "1",
+          "symbol": "τ",
+          "symbol_latex": "\\tau"
+        },
+        {
+          "name": "chord_stress_factor",
+          "description": "ψ_n (13.3.2-3).",
+          "unit": "1",
+          "symbol": "ψ_n",
+          "symbol_latex": "\\psi_n"
+        },
+        {
+          "name": "diameter_factor",
+          "description": "ψ_d (13.3.2-6, -7).",
+          "unit": "1",
+          "symbol": "ψ_d",
+          "symbol_latex": "\\psi_d"
+        },
+        {
+          "name": "gap_factor",
+          "description": "ψ_a (13.3.2-11).",
+          "unit": "1",
+          "symbol": "ψ_a",
+          "symbol_latex": "\\psi_a"
+        },
+        {
+          "name": "overlap_factor",
+          "description": "ψ_q (13.3.2-15).",
+          "unit": "1",
+          "symbol": "ψ_q",
+          "symbol_latex": "\\psi_q"
+        },
+        {
+          "name": "in_plane_factor",
+          "description": "Q_x (13.3.4-2).",
+          "unit": "1",
+          "symbol": "Q_x",
+          "symbol_latex": "Q_x"
+        },
+        {
+          "name": "out_of_plane_factor",
+          "description": "Q_y (13.3.4-8).",
+          "unit": "1",
+          "symbol": "Q_y",
+          "symbol_latex": "Q_y"
+        },
+        {
+          "name": "chord_moment_factor",
+          "description": "Q_f (13.3.4-3, -4).",
+          "unit": "1",
+          "symbol": "Q_f",
+          "symbol_latex": "Q_f"
+        },
+        {
+          "name": "chord_load_ratio",
+          "description": "n_p (13.3.4-5).",
+          "unit": "1",
+          "symbol": "n_p",
+          "symbol_latex": "n_p"
+        },
+        {
+          "name": "plate_thickness_ratio",
+          "description": "τ_r = t_p/t.",
+          "unit": "1",
+          "symbol": "τ_r",
+          "symbol_latex": "\\tau_r"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "X: N_cX = 5.45/((1 − 0.81β)sinθ)·ψ_n·t²f,   N_tX = 0.78(D/t)^0.2·N_cX",
+          "latex": "\\text{X: } N_{cX} = \\frac{5.45}{(1 - 0.81\\beta)\\sin\\theta} \\psi_n t^2 f, \\quad N_{tX} = 0.78 \\left(\\frac{D}{t}\\right)^{0.2} N_{cX}"
+        },
+        {
+          "text": "β = D_i/D,   ψ_n = 1 − 0.3σ/f_y − 0.3(σ/f_y)²  (1 with the chord in tension)",
+          "latex": "\\beta = D_i/D, \\quad \\psi_n = 1 - 0.3\\frac{\\sigma}{f_y} - 0.3\\left(\\frac{\\sigma}{f_y}\\right)^2"
+        },
+        {
+          "text": "T, Y: N_cT = 11.51/sinθ·(D/t)^0.2·ψ_n·ψ_d·t²f",
+          "latex": "\\text{T, Y: } N_{cT} = \\frac{11.51}{\\sin\\theta} \\left(\\frac{D}{t}\\right)^{0.2} \\psi_n \\psi_d t^2 f"
+        },
+        {
+          "text": "ψ_d = 0.069 + 0.93β (β ≤ 0.7),   2β − 0.68 (β > 0.7)",
+          "latex": "\\psi_d = 0.069 + 0.93\\beta \\ (\\beta \\le 0.7), \\quad 2\\beta - 0.68 \\ (\\beta > 0.7)"
+        },
+        {
+          "text": "N_tT = 1.4N_cT (β ≤ 0.6),   (2 − β)N_cT (β > 0.6)",
+          "latex": "N_{tT} = 1.4 N_{cT} \\ (\\beta \\le 0.6), \\quad (2 - \\beta) N_{cT} \\ (\\beta > 0.6)"
+        },
+        {
+          "text": "K gap: N_cK = 11.51/sinθ_c·(D/t)^0.2·ψ_n·ψ_d·ψ_a·t²f,   N_tK = sinθ_c/sinθ_t·N_cK",
+          "latex": "\\text{K gap: } N_{cK} = \\frac{11.51}{\\sin\\theta_c} \\left(\\frac{D}{t}\\right)^{0.2} \\psi_n \\psi_d \\psi_a t^2 f, \\quad N_{tK} = \\frac{\\sin\\theta_c}{\\sin\\theta_t} N_{cK}"
+        },
+        {
+          "text": "ψ_a = 1 + (2.19/(1 + 7.5a/D))(1 − 20.1/(6.6 + D/t))(1 − 0.77β)",
+          "latex": "\\psi_a = 1 + \\frac{2.19}{1 + 7.5a/D} \\left(1 - \\frac{20.1}{6.6 + D/t}\\right)(1 - 0.77\\beta)"
+        },
+        {
+          "text": "K overlap: N = (29/(ψ_q + 25.2) − 0.074)·A_i·f_i",
+          "latex": "\\text{K overlap: } N = \\left(\\frac{29}{\\psi_q + 25.2} - 0.074\\right) A_i f_i"
+        },
+        {
+          "text": "ψ_q = β^η_ov·γ·τ^(0.8 − η_ov),   γ = D/(2t),   τ = t_i/t",
+          "latex": "\\psi_q = \\beta^{\\eta_{ov}} \\gamma \\tau^{0.8 - \\eta_{ov}}, \\quad \\gamma = \\frac{D}{2t}, \\quad \\tau = \\frac{t_i}{t}"
+        },
+        {
+          "text": "N_si = π(1 + sinθ_i)/(2sin²θ_i)·t·D_i·f_v",
+          "latex": "N_{si} = \\pi \\frac{1 + \\sin\\theta_i}{2\\sin^2\\theta_i} t D_i f_v"
+        },
+        {
+          "text": "M_iT = Q_x·Q_f·D_i·t²f/sinθ,   Q_x = 6.09βγ^0.42",
+          "latex": "M_{iT} = Q_x Q_f \\frac{D_i t^2 f}{\\sin\\theta}, \\quad Q_x = 6.09 \\beta \\gamma^{0.42}"
+        },
+        {
+          "text": "M_oT = Q_y·Q_f·D_i·t²f/sinθ,   Q_y = 3.2γ^(0.5β²)",
+          "latex": "M_{oT} = Q_y Q_f \\frac{D_i t^2 f}{\\sin\\theta}, \\quad Q_y = 3.2 \\gamma^{0.5\\beta^2}"
+        },
+        {
+          "text": "Q_f = 1 − 0.3n_p − 0.3n_p²,   n_p = N_0p/(A·f_y) + M_0p/(W·f_y)",
+          "latex": "Q_f = 1 - 0.3 n_p - 0.3 n_p^2, \\quad n_p = \\frac{N_{0p}}{A f_y} + \\frac{M_{0p}}{W f_y}"
+        },
+        {
+          "text": "M_siT = (1 + 3sinθ)/(4sin²θ)·D_i²·t·f_v,   M_soT = (3 + sinθ)/(4sin²θ)·D_i²·t·f_v",
+          "latex": "M_{siT} = \\frac{1 + 3\\sin\\theta}{4\\sin^2\\theta} D_i^2 t f_v, \\quad M_{soT} = \\frac{3 + \\sin\\theta}{4\\sin^2\\theta} D_i^2 t f_v"
+        },
+        {
+          "text": "N/N_j + M_i/M_iT + M_o/M_oT ≤ 1.0",
+          "latex": "\\frac{N}{N_j} + \\frac{M_i}{M_{iT}} + \\frac{M_o}{M_{oT}} \\le 1.0"
+        },
+        {
+          "text": "wrapped plate: k_r = 0.23τ_r^1.18·β^−0.68 + 1 (compression),   1.13τ_r^0.59 (tension)",
+          "latex": "k_r = 0.23 \\tau_r^{1.18} \\beta^{-0.68} + 1 \\ (\\text{compression}), \\quad 1.13 \\tau_r^{0.59} \\ (\\text{tension})"
+        }
+      ],
+      "assumptions": [
+        "The punching shear capacity of 13.3.2 item 8 is taken with the chord plastification capacity, and the smaller is N_j.",
+        "In a gapped K joint β, ψ_d and ψ_a are those of the compression branch: D_i when the branch checked is in compression, otherwise the other branch diameter.",
+        "In an overlapped K joint β and τ are those of the branch checked, η_ov is used as a fraction in ψ_q, and A_i is computed from D_i and t_i.",
+        "The chord area A and section modulus W of (13.3.4-5) are computed from D and t.",
+        "Q_f = 1 when N_0p is empty or 0, which 13.3.4 gives for a chord in tension on either side.",
+        "In (13.3.4-10) N_j is the governing capacity of 13.3.2 (with the factor of 13.3.6 when reinforced) and N is 0 when brace_force is empty.",
+        "The factor of 13.3.6 is applied to the chord plastification capacity of T and Y joints only, the joints on which it was calibrated; the punching shear check keeps the chord wall t, and the moment capacities are not factored."
+      ],
+      "limitations": [
+        "Spatial joints (13.3.3), DY, DK and KT joints (13.3.2 items 5 to 7) and curved chords (13.3.5) are not covered.",
+        "Rectangular branches on a circular chord (13.3.7) and the welds (13.3.8, 13.3.9) are not covered; the detailing rules of 13.2 are checked by G-6406."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "13.3.1, 13.3.2 items 1 to 4 and 8, 13.3.4, 13.3.6, expressions (13.3.2-1) to (13.3.2-17), (13.3.2-31) and (13.3.4-1) to (13.3.4-10)",
+          "note": "X joints: N_cX = 5.45/((1 − 0.81β)sinθ)·ψ_n·t²f, β = D_i/D, ψ_n = 1 − 0.3σ/f_y − 0.3(σ/f_y)² (1 when the chord is in tension on either side), N_tX = 0.78(D/t)^0.2·N_cX. T and Y joints: N_cT = 11.51/sinθ·(D/t)^0.2·ψ_n·ψ_d·t²f, ψ_d = 0.069 + 0.93β (β ≤ 0.7) or 2β − 0.68 (β > 0.7); N_tT = 1.4N_cT (β ≤ 0.6) or (2 − β)N_cT. Gapped K joints: N_cK = 11.51/sinθ_c·(D/t)^0.2·ψ_n·ψ_d·ψ_a·t²f, ψ_a = 1 + (2.19/(1 + 7.5a/D))(1 − 20.1/(6.6 + D/t))(1 − 0.77β); N_tK = sinθ_c/sinθ_t·N_cK. Overlapped K joints: N = (29/(ψ_q + 25.2) − 0.074)·A·f (A and f of the branch), ψ_q = β^η_ov·γ·τ^(0.8 − η_ov), γ = D/(2t), τ = t_i/t. Punching shear of T, Y, X and gapped K joints: N_si = π(1 + sinθ_i)/(2sin²θ_i)·t·D_i·f_v. Branch moments (13.3.4): M_iT = Q_x·Q_f·D_i·t²f/sinθ, Q_x = 6.09βγ^0.42; M_oT = Q_y·Q_f·D_i·t²f/sinθ, Q_y = 3.2γ^(0.5β²); Q_f = 1 with the chord in tension on either side, else 1 − 0.3n_p − 0.3n_p², n_p = N_0p/(A·f_y) + M_0p/(W·f_y); for D_i ≤ D − 2t also M_i ≤ M_siT = (1 + 3sinθ)/(4sin²θ)·D_i²·t·f_v and M_o ≤ M_soT = (3 + sinθ)/(4sin²θ)·D_i²·t·f_v; N/N_j + M_i/M_iT + M_o/M_oT ≤ 1. 13.3.1: D_i/D and t_i/t between 0.2 and 1.0, θ ≥ 30°. 13.2.2: 25% ≤ η_ov = q/p ≤ 100%. 13.3.6: with a plate wrapped round half the chord (13.2.4 item 1) the capacity is (0.23τ_r^1.18·β^−0.68 + 1) times the unreinforced value for a compression branch and 1.13τ_r^0.59 times for a tension branch, τ_r = t_p/t; the commentary to 13.2.4 gives the plate for β ≤ 0.7 and 13.2.4 a plate of at least 4 mm. Method cited; text not reproduced. Formula images checked against a public online copy of GB 50017-2017 on 2026-12-21."
+        }
+      ],
+      "related": [
+        "mechanical/G-6405",
+        "mechanical/G-6406",
+        "mechanical/G-6401"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 17,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 10,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-6404.yaml"
+      },
+      "name_zh": "国标圆钢管直接焊接节点承载力：X、T、Y、K 形与支管受弯（GB 50017 第 13.3 节）",
+      "keywords": [
+        "circular hollow section joint capacity",
+        "CHS truss joint chord plastification",
+        "圆钢管节点承载力",
+        "圆管 直接焊接节点 支管承载力",
+        "圆管 K形间隙节点",
+        "圆钢管 相贯节点 受弯承载力"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6404-gb-circular-tube-joints",
+      "guidance": "Use this to check a truss or frame joint where a circular branch is welded without stiffeners to a circular hollow section chord to GB 50017 13.3: give the joint type (X, T or Y, gapped or overlapped K), the chord and branch sizes and strengths, the angles and the chord stress, and it returns the branch axial capacity with the punching shear check, and for T, Y and X joints the in-plane and out-of-plane moment capacities and the combined check.",
+      "updated": "2026-12-21T17:36:40+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 428,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/428"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6404-V7"
     },
     {
       "id": "mechanical/G-6405",
@@ -90316,7 +90964,7 @@
       "group": "steel-joints",
       "slug": "g-6405-gb-rectangular-tube-joints",
       "guidance": "Use this to check a truss joint where a rectangular or circular branch is welded without stiffeners to a rectangular hollow section chord to GB 50017 13.4.2: give the joint type (T, Y, X, or gapped or overlapped K and N), the chord and branch sizes and strengths, the angle the chord compressive stress and any face or side plate reinforcement, and it returns the branch axial capacity with each failure mode the axial capacity of the chord in the gap, and for T joints the axial and moment interaction.",
-      "updated": "2026-12-21T17:18:02+00:00",
+      "updated": "2026-12-21T17:35:21+00:00",
       "changes": [
         {
           "version": "1.2.0",
@@ -102421,7 +103069,7 @@
           "description": "1.0 in sagging regions, 0.9 in hogging regions.",
           "unit": "1",
           "symbol": "k_r",
-          "symbol_latex": "k_{r}"
+          "symbol_latex": "k_r"
         }
       ],
       "formulas": [
@@ -121998,7 +122646,7 @@
           "description": "Axial force in the chosen member; tension positive.",
           "unit": "kN",
           "symbol": "N_j",
-          "symbol_latex": "N_{j}"
+          "symbol_latex": "N_j"
         },
         {
           "name": "max_tension",
@@ -124273,7 +124921,7 @@
           "description": "Moment at each end of an interior column (two or more bays).",
           "unit": "kN*m",
           "symbol": "M_i",
-          "symbol_latex": "M_{i}"
+          "symbol_latex": "M_i"
         },
         {
           "name": "beam_end_moment",
@@ -124303,7 +124951,7 @@
           "description": "Moment of the loads above about the mid-height of the storey.",
           "unit": "kN*m",
           "symbol": "M_o",
-          "symbol_latex": "M_{o}"
+          "symbol_latex": "M_o"
         }
       ],
       "formulas": [
@@ -124523,7 +125171,7 @@
           "description": "Moment at the base of the chosen column.",
           "unit": "kN*m",
           "symbol": "M_i",
-          "symbol_latex": "M_{i}"
+          "symbol_latex": "M_i"
         },
         {
           "name": "max_base_moment",
@@ -131808,7 +132456,7 @@
           "description": "Terrain factor of the category.",
           "unit": "1",
           "symbol": "k_r",
-          "symbol_latex": "k_{r}"
+          "symbol_latex": "k_r"
         },
         {
           "name": "basic_velocity_pressure",
@@ -151539,7 +152187,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{i}"
+          "symbol_latex": "D_i"
         },
         {
           "name": "flow_area",
@@ -166579,7 +167227,7 @@
             "reason": "no moment in this direction",
             "unit": "N*m"
           },
-          "symbol_latex": "M_{i}"
+          "symbol_latex": "M_i"
         },
         {
           "name": "out_plane_moment",
@@ -166593,7 +167241,7 @@
             "reason": "no moment in this direction",
             "unit": "N*m"
           },
-          "symbol_latex": "M_{o}"
+          "symbol_latex": "M_o"
         },
         {
           "name": "torsional_moment",
@@ -166935,7 +167583,7 @@
             "reason": "no moment in this direction",
             "unit": "N*m"
           },
-          "symbol_latex": "M_{i}"
+          "symbol_latex": "M_i"
         },
         {
           "name": "out_plane_moment",
@@ -166949,7 +167597,7 @@
             "reason": "no moment in this direction",
             "unit": "N*m"
           },
-          "symbol_latex": "M_{o}"
+          "symbol_latex": "M_o"
         },
         {
           "name": "torsional_moment",
@@ -187861,7 +188509,7 @@
           "description": "Inside diameter.",
           "unit": "mm",
           "symbol": "D_i",
-          "symbol_latex": "D_{i}"
+          "symbol_latex": "D_i"
         }
       ],
       "formulas": [
@@ -188552,7 +189200,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{i}"
+          "symbol_latex": "D_i"
         },
         {
           "name": "construction",
@@ -191829,7 +192477,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{i}"
+          "symbol_latex": "D_i"
         },
         {
           "name": "effective_thickness",
@@ -197540,7 +198188,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{i}"
+          "symbol_latex": "D_i"
         },
         {
           "name": "thickness",
@@ -198558,7 +199206,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{i}"
+          "symbol_latex": "D_i"
         },
         {
           "name": "diameter_depth_ratio",
@@ -198826,7 +199474,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{i}"
+          "symbol_latex": "D_i"
         },
         {
           "name": "crown_radius",
@@ -199751,7 +200399,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{i}"
+          "symbol_latex": "D_i"
         },
         {
           "name": "shell_thickness",
@@ -203527,7 +204175,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{i}"
+          "symbol_latex": "D_i"
         },
         {
           "name": "tube_outside_diameter",
@@ -203823,7 +204471,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{i}"
+          "symbol_latex": "D_i"
         },
         {
           "name": "shell_thickness",
@@ -204144,7 +204792,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{i}"
+          "symbol_latex": "D_i"
         },
         {
           "name": "yield_strength",
@@ -209059,7 +209707,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{i}"
+          "symbol_latex": "D_i"
         },
         {
           "name": "opening_diameter",
@@ -211428,7 +212076,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{i}"
+          "symbol_latex": "D_i"
         },
         {
           "name": "allowable_bearing_stress",
@@ -219899,7 +220547,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "D_{i}"
+          "symbol_latex": "D_i"
         },
         {
           "name": "tube_outside_diameter",
