@@ -4531,3 +4531,18 @@ def test_batch118_performance_coefficients():
     assert DUCTILITY["C"][7] == 1 and 1 not in DUCTILITY["B"]
     r = _run("G-8510", performance_level=4, system="frame", plastic_zone_steel="Q345", elastic_zone_steel="Q235")
     assert r["overstrength_factor"] == pytest.approx(1.05)
+
+
+def test_batch119_capacity_design_forces():
+    from calcbasis_mechanical.steel.g8509_gb_capacity_design_forces import residual_factor
+
+    assert residual_factor(0.0) == pytest.approx(0.65 + 0.35 * math.tanh(4.0))
+    r = _run(
+        "G-8509",
+        member="frame_beam",
+        yield_strength="235 MPa",
+        modulus_end_a="1e6 mm**3",
+        modulus_end_b="1e6 mm**3",
+        clear_length="4700 mm",
+    )
+    assert r["hinge_shear"] == pytest.approx(100.0)
