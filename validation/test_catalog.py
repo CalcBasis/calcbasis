@@ -628,6 +628,7 @@ def test_published_slugs_never_change():
         "mechanical/G-8408": "g-8408-en-fire-member-resistance",
         "mechanical/G-8412": "g-8412-aisc-fire-simple-method",
         "mechanical/G-8413": "g-8413-gb-fire-member-check",
+        "mechanical/G-8414": "g-8414-gb-fire-protection-thickness",
         "mechanical/G-8405": "g-8405-steel-fire-retention-factors",
         "mechanical/G-8407": "g-8407-en-critical-temperature",
         "mechanical/G-8410": "g-8410-en-fire-load-reduction",

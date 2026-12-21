@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 909,
+    "available": 910,
     "hosted": 82,
     "planned": 0
   },
@@ -119286,7 +119286,7 @@
       "group": "steel-fire",
       "slug": "g-8413-gb-fire-member-check",
       "guidance": "Use this to check a steel member in fire to GB 51249-2017 by the load-bearing capacity method of 7.1: give the steel temperature, structural or fire-resistant steel, the ambient design strength, the design forces in fire and the section data, with α_c or α_b from tables 7.1.2 and 7.1.4 for the stability checks, and it returns f_T and E_sT at that temperature and the utilization of the chosen check.",
-      "updated": "2026-12-21T20:04:39+00:00",
+      "updated": "2026-12-21T20:21:57+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -119303,6 +119303,373 @@
         }
       ],
       "featured_case": "G-8413-V6"
+    },
+    {
+      "id": "mechanical/G-8414",
+      "name": "Steel member heating in fire and fire protection thickness (GB 51249)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Steel temperature in a standard or hydrocarbon fire by GB 51249-2017 6.2: step-by-step heating of unprotected members (6.2.1) and members with intumescent coatings, light insulation or heavy protection (6.2.2), the explicit temperature for light protection (6.2.3), the equivalent thermal resistance and thickness needed to keep a member below its critical temperature (7.2.8), and the equivalent conductivity or resistance of a protection from a standard fire test (5.3.1, 5.3.2).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "mode",
+          "description": "unprotected_heating (6.2.1), protected_heating (6.2.2), approximate_temperature (6.2.3), required_protection (7.2.8) or test_evaluation (5.3.1, 5.3.2).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "unprotected_heating",
+            "protected_heating",
+            "approximate_temperature",
+            "required_protection",
+            "test_evaluation"
+          ]
+        },
+        {
+          "name": "section_factor",
+          "description": "Section factor F/V (unprotected) or F_i/V (protected), surface per unit volume.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_i/V",
+          "unit": "1/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/m"
+          },
+          "symbol_latex": "F_i/V"
+        },
+        {
+          "name": "fire_time",
+          "description": "Fire duration t, or the design fire resistance t_m.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "fire_curve",
+          "description": "Standard (cellulosic) fire (6.1.1-1) or hydrocarbon fire (6.1.1-2), for the step methods.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "standard",
+            "hydrocarbon"
+          ],
+          "default": {
+            "value": "standard",
+            "reason": "the curve of the standard fire test"
+          }
+        },
+        {
+          "name": "emissivity",
+          "description": "Resultant emissivity ε_r of table 6.2.1 (0.7 or 0.5).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε_r",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "columns heated on four sides, box and lattice girders (table 6.2.1)",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varepsilon_r"
+        },
+        {
+          "name": "protection",
+          "description": "Intumescent coating (R_i) or insulation such as sprayed coating or board (λ_i, d_i).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "intumescent",
+            "insulation"
+          ],
+          "default": {
+            "value": "insulation",
+            "reason": "non-intumescent coatings and boards"
+          }
+        },
+        {
+          "name": "thermal_resistance",
+          "description": "Equivalent thermal resistance R_i of an intumescent coating.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_i",
+          "unit": "m**2*K/W",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m**2*K/W"
+          },
+          "symbol_latex": "R_i"
+        },
+        {
+          "name": "conductivity",
+          "description": "Equivalent thermal conductivity λ_i of the protection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ_i",
+          "unit": "W/(m*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "W/(m*K)"
+          },
+          "symbol_latex": "\\lambda_i"
+        },
+        {
+          "name": "thickness",
+          "description": "Protection thickness d_i.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_i"
+        },
+        {
+          "name": "protection_density",
+          "description": "Density ρ_i of the protection (for the heavy check).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ_i",
+          "unit": "kg/m**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m**3"
+          },
+          "symbol_latex": "\\rho_i"
+        },
+        {
+          "name": "protection_specific_heat",
+          "description": "Specific heat c_i of the protection.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_i",
+          "unit": "J/(kg*K)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "J/(kg*K)"
+          },
+          "symbol_latex": "c_i"
+        },
+        {
+          "name": "critical_temperature",
+          "description": "Critical temperature T_d of the member (7.2).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_d",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_d"
+        },
+        {
+          "name": "test_time",
+          "description": "Time t_0 for the test specimen to reach 540 °C (5.3.1, 5.3.2).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_0",
+          "unit": "min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "min"
+          },
+          "symbol_latex": "t_0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "steel_temperature",
+          "description": "Steel temperature T_s at time t.",
+          "unit": "degC",
+          "symbol": "T_s",
+          "symbol_latex": "T_s"
+        },
+        {
+          "name": "peak_temperature",
+          "description": "Highest steel temperature up to t.",
+          "unit": "degC",
+          "symbol": "T_m",
+          "symbol_latex": "T_m"
+        },
+        {
+          "name": "gas_temperature",
+          "description": "Gas temperature T_g at time t (6.1.1).",
+          "unit": "degC",
+          "symbol": "T_g",
+          "symbol_latex": "T_g"
+        },
+        {
+          "name": "required_resistance",
+          "description": "Equivalent thermal resistance R_i (7.2.8-1) or (5.3.2).",
+          "unit": "m**2*K/W",
+          "symbol": "R_i",
+          "symbol_latex": "R_i"
+        },
+        {
+          "name": "required_thickness",
+          "description": "d_i = λ_i·R_i.",
+          "unit": "mm",
+          "symbol": "d_i",
+          "symbol_latex": "d_i"
+        },
+        {
+          "name": "conductivity_from_test",
+          "description": "λ_i = d_i/R_i (5.3.1).",
+          "unit": "W/(m*K)",
+          "symbol": "λ_i",
+          "symbol_latex": "\\lambda_i"
+        },
+        {
+          "name": "heat_transfer_coefficient",
+          "description": "α of (6.2.2-2) to (6.2.2-4).",
+          "unit": "W/(m**2*K)",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "heat_capacity_ratio",
+          "description": "2ρ_i·c_i·d_i·F_i/(ρ_s·c_s·V); above 1 the protection is heavy.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "standard: T_g = T_g0 + 345·lg(8t + 1)",
+          "latex": "\\text{standard: } T_g = T_{g0} + 345 \\lg(8t + 1)"
+        },
+        {
+          "text": "hydrocarbon: T_g = T_g0 + 1080(1 − 0.325e^(−t/6) − 0.675e^(−2.5t))",
+          "latex": "\\text{hydrocarbon: } T_g = T_{g0} + 1080 (1 - 0.325 e^{-t/6} - 0.675 e^{-2.5t})"
+        },
+        {
+          "text": "ΔT_s = α/(ρ_s·c_s)·F/V·(T_g − T_s)·Δt,   ρ_s = 7850 kg/m³,   c_s = 600 J/(kg·K)",
+          "latex": "\\Delta T_s = \\frac{\\alpha}{\\rho_s c_s} \\frac{F}{V} (T_g - T_s) \\Delta t, \\quad \\rho_s = 7850, \\ c_s = 600"
+        },
+        {
+          "text": "unprotected: α = α_c + α_r,   α_c = 25 W/(m²·K)",
+          "latex": "\\text{unprotected: } \\alpha = \\alpha_c + \\alpha_r, \\quad \\alpha_c = 25"
+        },
+        {
+          "text": "α_r = ε_r·σ[(T_g + 273)⁴ − (T_s + 273)⁴]/(T_g − T_s)",
+          "latex": "\\alpha_r = \\varepsilon_r \\sigma \\frac{(T_g + 273)^4 - (T_s + 273)^4}{T_g - T_s}"
+        },
+        {
+          "text": "heavy: α = 1/(1 + ρ_i·c_i·d_i·F_i/(2ρ_s·c_s·V))·λ_i/d_i",
+          "latex": "\\text{heavy: } \\alpha = \\frac{1}{1 + \\frac{\\rho_i c_i d_i F_i}{2 \\rho_s c_s V}} \\frac{\\lambda_i}{d_i}"
+        },
+        {
+          "text": "intumescent: α = 1/R_i;   other light protection: α = λ_i/d_i",
+          "latex": "\\text{intumescent: } \\alpha = \\frac{1}{R_i}; \\quad \\text{light: } \\alpha = \\frac{\\lambda_i}{d_i}"
+        },
+        {
+          "text": "light, standard fire: T_s = (√(0.044 + 5.0×10⁻⁵·α·F_i/V) − 0.2)t + T_s0",
+          "latex": "T_s = \\left(\\sqrt{0.044 + 5.0 \\times 10^{-5} \\alpha \\frac{F_i}{V}} - 0.2\\right) t + T_{s0}"
+        },
+        {
+          "text": "R_i = 5×10⁻⁵/(((T_d − T_s0)/t_m + 0.2)² − 0.044)·F_i/V,   d_i = λ_i·R_i",
+          "latex": "R_i = \\frac{5 \\times 10^{-5}}{\\left(\\frac{T_d - T_{s0}}{t_m} + 0.2\\right)^2 - 0.044} \\frac{F_i}{V}, \\quad d_i = \\lambda_i R_i"
+        },
+        {
+          "text": "test: R_i = 5×10⁻⁵/(((540 − T_s0)/t_0 + 0.2)² − 0.044)·F_i/V,   λ_i = d_i/R_i",
+          "latex": "\\text{test: } R_i = \\frac{5 \\times 10^{-5}}{\\left(\\frac{540 - T_{s0}}{t_0} + 0.2\\right)^2 - 0.044} \\frac{F_i}{V}, \\quad \\lambda_i = \\frac{d_i}{R_i}"
+        }
+      ],
+      "assumptions": [
+        "The step methods use Δt = 5 s with the gas temperature at the start of each step; 6.2.1 asks for no more than 5 s and the commentary to 6.2.2 for no more than 30 s.",
+        "Insulation is treated as light protection unless its density and specific heat are entered and 2ρ_i·c_i·d_i·F_i > ρ_s·c_s·V, when (6.2.2-2) is used.",
+        "The image of (7.2.8-2) is missing from the copy read; the thickness is taken as d_i = λ_i·R_i, which follows from α = 1/R_i = λ_i/d_i in (6.2.2-3) and (6.2.2-4).",
+        "The initial steel temperature T_s0 and the ambient gas temperature T_g0 are 20 °C.",
+        "The commentary tables 10 and 12 to 18 of steel temperatures do not state all their inputs; this step method with ρ_s·c_s of table 5.1.1 runs up to about 10% hotter than table 14 at 30 to 60 min."
+      ],
+      "limitations": [
+        "Uniform section temperature: members with F/V below 10 m⁻¹ need a numerical method (6.2).",
+        "(6.2.3) and (7.2.8) apply to light protection in the standard fire up to 700 °C; other fires should use the equivalent fire time of 6.1.3, which is not computed here.",
+        "The critical temperature T_d is an input (7.2); the strength checks are in G-8413."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 51249-2017, Code for fire safety of steel structures in buildings (建筑钢结构防火技术规范)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "table 5.1.1, 5.3.1, 5.3.2, 6.1.1, 6.2.1 (table 6.2.1), 6.2.2, 6.2.3 and 7.2.8, expressions (5.3.1), (5.3.2), (6.1.1-1), (6.1.1-2), (6.2.1-1) to (6.2.1-3), (6.2.2-1) to (6.2.2-4), (6.2.3) and (7.2.8-1)",
+          "note": "Steel ρ_s = 7850 kg/m³, c_s = 600 J/(kg·°C) (table 5.1.1). Fire curves: standard T_g − T_g0 = 345·lg(8t + 1), hydrocarbon T_g − T_g0 = 1080(1 − 0.325e^(−t/6) − 0.675e^(−2.5t)), t in min, T_g0 = 20 °C. Unprotected members: ΔT_s = α/(ρ_s·c_s)·F/V·(T_g − T_s)·Δt, Δt not above 5 s, α = α_c + α_r, α_c = 25 W/(m²·°C), α_r = ε_r·σ[(T_g + 273)⁴ − (T_s + 273)⁴]/(T_g − T_s), σ = 5.67×10⁻⁸; ε_r by table 6.2.1: 0.7 for columns heated on four sides, box and lattice girders and beams under a slab with b_f/h < 0.5; 0.5 for beams with the top flange in the slab or a slab on a top flange with b_f/h ≥ 0.5. Protected members: ΔT_s = α/(ρ_s·c_s)·F_i/V·(T_g − T_s)·Δt with α = 1/(1 + ρ_i·c_i·d_i·F_i/(2ρ_s·c_s·V))·λ_i/d_i for heavy protection (2ρ_i·c_i·d_i·F_i > ρ_s·c_s·V), α = 1/R_i for intumescent coatings and α = λ_i/d_i for other light protection. Light protection in the standard fire: T_s = (√(0.044 + 5.0×10⁻⁵·α·F_i/V) − 0.2)t + T_s0, t in s, T_s ≤ 700 °C (6.2.3). Design: R_i = 5×10⁻⁵/(((T_d − T_s0)/t_m + 0.2)² − 0.044)·F_i/V (7.2.8-1). From a standard test: λ_i = d_i/R_i and R_i = 5×10⁻⁵/(((T_s − T_s0)/t_0 + 0.2)² − 0.044)·F_i/V with T_s = 540 °C and t_0 the time to reach it (5.3.1, 5.3.2). Method cited; text not reproduced. Formula images checked against a public online copy of GB 51249-2017 on 2026-12-21."
+        }
+      ],
+      "related": [
+        "mechanical/G-8413",
+        "mechanical/G-8403",
+        "mechanical/G-8404",
+        "mechanical/G-8411"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 7,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-8414.yaml"
+      },
+      "name_zh": "国标钢构件火灾升温与防火保护层厚度：无保护与有保护升温、等效热阻（GB 51249 第 6.2、7.2.8 条）",
+      "keywords": [
+        "fire protection thickness GB 51249",
+        "steel temperature standard fire step method",
+        "防火保护层厚度 计算 国标",
+        "防火涂料 等效热阻 等效热传导系数",
+        "无防火保护钢构件 升温",
+        "钢构件 火灾 升温 截面形状系数"
+      ],
+      "group": "steel-fire",
+      "slug": "g-8414-gb-fire-protection-thickness",
+      "guidance": "Use this to find the temperature of a steel member in a standard or hydrocarbon fire to GB 51249-2017 6.2, unprotected or with an intumescent coating, light insulation or heavy boards, or the equivalent thermal resistance and thickness of protection that keeps the member below its critical temperature for the design fire resistance time (7.2.8): give the section factor, the time and the protection data.",
+      "updated": "2026-12-21T20:22:25+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 434,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/434"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8414-V1"
     },
     {
       "id": "mechanical/G-8416",
@@ -129512,7 +129879,7 @@
           "description": "Vertical load at the chosen lifting point.",
           "unit": "kN",
           "symbol": "R_i",
-          "symbol_latex": "R_{i}"
+          "symbol_latex": "R_i"
         },
         {
           "name": "max_point_load",
@@ -137591,7 +137958,7 @@
           "description": "Bore with the minimum wall thickness.",
           "unit": "mm",
           "symbol": "d_i",
-          "symbol_latex": "d_{i}"
+          "symbol_latex": "d_i"
         },
         {
           "name": "pipe_series",
@@ -138870,7 +139237,7 @@
             "hard_min_exclusive": true,
             "unit": "degC"
           },
-          "symbol_latex": "T_{m}"
+          "symbol_latex": "T_m"
         },
         {
           "name": "hot_temperature",
@@ -138916,7 +139283,7 @@
           "description": "Mean temperature used.",
           "unit": "degC",
           "symbol": "T_m",
-          "symbol_latex": "T_{m}"
+          "symbol_latex": "T_m"
         }
       ],
       "formulas": [
@@ -177608,7 +177975,7 @@
           "description": "Average of pipe and surface temperature, at which the conductivity should be taken.",
           "unit": "degC",
           "symbol": "T_m",
-          "symbol_latex": "T_{m}"
+          "symbol_latex": "T_m"
         }
       ],
       "formulas": [
@@ -180028,7 +180395,7 @@
             "hard_max": 700.0,
             "unit": "degC"
           },
-          "symbol_latex": "T_{m}"
+          "symbol_latex": "T_m"
         },
         {
           "name": "insulation_thickness",
@@ -180366,7 +180733,7 @@
             "hard_max": 400.0,
             "unit": "degC"
           },
-          "symbol_latex": "T_{m}"
+          "symbol_latex": "T_m"
         },
         {
           "name": "ambient_temperature",
@@ -180773,7 +181140,7 @@
           "description": "Thermal resistance of the insulation per metre.",
           "unit": "m*K/W",
           "symbol": "R_i",
-          "symbol_latex": "R_{i}"
+          "symbol_latex": "R_i"
         }
       ],
       "formulas": [
@@ -185433,7 +185800,7 @@
             "reason": "a tank without insulation",
             "unit": "1"
           },
-          "symbol_latex": "R_{i}"
+          "symbol_latex": "R_i"
         },
         {
           "name": "wetted_area",
@@ -200505,7 +200872,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "R_{i}"
+          "symbol_latex": "R_i"
         },
         {
           "name": "knuckle_radius",
@@ -200759,7 +201126,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "R_{i}"
+          "symbol_latex": "R_i"
         },
         {
           "name": "head_allowable_stress",
@@ -221779,7 +222146,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "d_{i}"
+          "symbol_latex": "d_i"
         },
         {
           "name": "impingement_plate",
@@ -223106,7 +223473,7 @@
           "description": "Bore of the tube.",
           "unit": "mm",
           "symbol": "d_i",
-          "symbol_latex": "d_{i}"
+          "symbol_latex": "d_i"
         },
         {
           "name": "flow_area",
@@ -223708,7 +224075,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "d_{i}"
+          "symbol_latex": "d_i"
         }
       ],
       "outputs": [
@@ -226377,7 +226744,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "d_{i}"
+          "symbol_latex": "d_i"
         },
         {
           "name": "transverse_pitch",
@@ -228475,7 +228842,7 @@
           "description": "Inside diameter of the tube.",
           "unit": "mm",
           "symbol": "d_i",
-          "symbol_latex": "d_{i}"
+          "symbol_latex": "d_i"
         }
       ],
       "formulas": [
@@ -229981,7 +230348,7 @@
           "description": "Mean of inlet and outlet.",
           "unit": "degC",
           "symbol": "T_m",
-          "symbol_latex": "T_{m}"
+          "symbol_latex": "T_m"
         },
         {
           "name": "film_temperature",
@@ -231077,7 +231444,7 @@
           "description": "Inside diameter of the tubes.",
           "unit": "mm",
           "symbol": "d_i",
-          "symbol_latex": "d_{i}"
+          "symbol_latex": "d_i"
         }
       ],
       "formulas": [
@@ -231403,7 +231770,7 @@
           "description": "Inside diameter of the tubes.",
           "unit": "mm",
           "symbol": "d_i",
-          "symbol_latex": "d_{i}"
+          "symbol_latex": "d_i"
         }
       ],
       "formulas": [
@@ -236183,7 +236550,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "d_{i}"
+          "symbol_latex": "d_i"
         },
         {
           "name": "density",
@@ -240631,7 +240998,7 @@
             "hard_max": 2000.0,
             "unit": "degC"
           },
-          "symbol_latex": "T_{m}"
+          "symbol_latex": "T_m"
         },
         {
           "name": "overall_coefficient",
@@ -241478,7 +241845,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "d_{i}"
+          "symbol_latex": "d_i"
         },
         {
           "name": "coil_diameter",

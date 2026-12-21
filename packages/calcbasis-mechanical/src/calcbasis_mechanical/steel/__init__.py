@@ -352,6 +352,7 @@ from . import (  # noqa: F401
     g8411_en_protection_thickness,
     g8412_aisc_fire_simple_method,
     g8413_gb_fire_member_check,
+    g8414_gb_fire_protection_thickness,
     g8416_en_equivalent_fire_time,
     g8502_gb_strong_column_weak_beam,
     g8505_gb_chevron_brace,
