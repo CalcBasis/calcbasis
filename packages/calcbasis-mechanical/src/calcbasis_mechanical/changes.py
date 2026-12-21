@@ -2367,6 +2367,15 @@ CATALOG_CHANGES = {
             "effect_on_results": 'Results without reinforcement are unchanged; new input reinforcement with the plate thickness, width, strength and length, and new outputs.',
             "pr": 427,
         },
+        {
+            "version": "1.3.0",
+            "date": "2026-12-21",
+            "kind": "change",
+            "summary": 'Adds gapped KT joints of rectangular branches (13.4.2 item 4): the K joint expressions with the three-branch β and the checks (13.4.2-29) and (13.4.2-30).',
+            "reason": 'Clause 13.4.2 item 4 gives the check of gapped KT joints with rectangular branches.',
+            "effect_on_results": 'Results for the other joint types are unchanged; new joint type kt_gap, inputs for the other diagonal angle and force and the vertical size, angle and force, and the output kt_component_ratio.',
+            "pr": 432,
+        },
     ],
     "mechanical/G-7505": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 358},

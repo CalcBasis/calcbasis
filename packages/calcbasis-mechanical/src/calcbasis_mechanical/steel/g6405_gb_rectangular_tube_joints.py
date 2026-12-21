@@ -1,5 +1,5 @@
 """mechanical/G-6405 — axial capacity of a branch at an unstiffened rectangular hollow section joint,
-GB 50017-2017 clause 13.4.2 items 1, 2, 3 and 5 (T, Y and X joints, gapped and overlapped K and N joints) and
+GB 50017-2017 clause 13.4.2 items 1 to 5 (T, Y and X joints, gapped and overlapped K and N joints, gapped KT joints) and
 clause 13.4.3 (T joints with a branch moment) and clause 13.4.4 (joints reinforced with a face plate or side plates)."""
 
 from __future__ import annotations
@@ -30,8 +30,8 @@ GB_50017 = Source(
     title="GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
     publisher="Ministry of Housing and Urban-Rural Development of the PRC",
     license_status="method_cited",
-    section="13.4.1 (table 13.4.1), 13.4.2 items 1, 2, 3 and 5, 13.4.3, 13.4.4, expressions (13.4.2-1) to "
-    "(13.4.2-28), (13.4.3-1) to (13.4.3-9) and (13.4.4-1) to (13.4.4-5)",
+    section="13.4.1 (table 13.4.1), 13.4.2 items 1 to 5, 13.4.3, 13.4.4, expressions (13.4.2-1) to "
+    "(13.4.2-30), (13.4.3-1) to (13.4.3-9) and (13.4.4-1) to (13.4.4-5)",
     note="T, Y and X joints with β ≤ 0.85: N_ui = 1.8(h_i/(b·C·sinθ_i) + 2)·t²f/(C·sinθ_i)·ψ_n, C = (1 − β)^0.5, "
     "ψ_n = 1.0 − 0.25σ/(β·f) with the chord in compression (σ the larger chord compressive stress) and 1.0 in "
     "tension. β = 1.0: N_ui = (2h_i/sinθ_i + 10t)·t·f_k/sinθ_i·ψ_n; X joints with θ_i < 90° and h ≥ h_i/cosθ_i "
@@ -46,7 +46,11 @@ GB_50017 = Source(
     "π/4. Overlapped K and N joints: 25% ≤ η_ov < 50%: N_ui = 2.0[(h_i − 2t_i)·η_ov/0.5 + (b_ei + b_ej)/2]t_i·f_i, "
     "b_ej = 10/(b_j/t_j)·t_j·f_yj/(t_i·f_yi)·b_i ≤ b_i; 50% ≤ η_ov < 80%: 2.0(h_i − 2t_i + (b_ei + b_ej)/2)t_i·f_i; "
     "80% ≤ η_ov < 100%: 2.0(h_i − 2t_i + (b_i + b_ej)/2)t_i·f_i; overlapped branch N_uj/(A_j·f_yj) ≤ "
-    "N_ui/(A_i·f_yi). T joints with a branch moment (13.4.3): β ≤ 0.85 and n ≤ 0.6: (N/N*_u1)² + (M/M_u1)² ≤ 1, "
+    "N_ui/(A_i·f_yi). Gapped KT joints of rectangular branches (item 4): with no force in the vertical, a K joint "
+    "without it; otherwise the K and N expressions with β = (b_1 + b_2 + b_3 + h_1 + h_2 + h_3)/(6b) and the gap "
+    "between the two most loaded branches of opposite sign, and N_u1·sinθ_1 ≥ N_2·sinθ_2 + N_3·sinθ_3 (13.4.2-29), "
+    "N_u1 ≥ N_1 (13.4.2-30); overlapped KT joints by the overlapped K and N expressions for each branch. "
+    "T joints with a branch moment (13.4.3): β ≤ 0.85 and n ≤ 0.6: (N/N*_u1)² + (M/M_u1)² ≤ 1, "
     "otherwise N/N*_u1 + M/M_u1 ≤ 1; β ≤ 0.85: N*_u1 = t²f[(h_1/b)/(1 − β)·(2 − n²) + 4/√(1 − β)·(1 − n²)], "
     "M_u1 = t²h_1·f(b/(2h_1) + 2/√(1 − β) + (h_1/b)/(1 − β))(1 − n²), n = σ/f (0 in tension); β > 0.85: N*_u1 by "
     "13.4.2 and M_u1 the lesser of [W_1 − (1 − b_e/b)b_1t_1(h_1 − t_1)]f_1 with b_e = 10/(b/t)·t·f_y/(t_1·f_y1)·b_1 ≤ "
@@ -67,7 +71,7 @@ GB_50017 = Source(
 
 
 def _warn_range(v, ctx, beta, joint):
-    k_joint = joint == "k_gap"
+    k_joint = joint in ("k_gap", "kt_gap")
     overlap = joint == "k_overlap"
     b, h, t = v["chord_width"], v["chord_height"], v["chord_thickness"]
     bi, ti = v["brace_width"], v["brace_thickness"]
@@ -197,6 +201,23 @@ def _face_plate(v, ctx, out, hi, s, unreinforced):
     return unreinforced
 
 
+def _kt_checks(v, out, s1):
+    """(13.4.2-29) and (13.4.2-30) of a gapped KT joint, with force magnitudes."""
+    if v["brace_force"] is None or v["other_brace_force"] is None:
+        raise CalcError(
+            "missing_input",
+            "A KT joint check needs the forces N_1 and N_2 of the diagonals and N_3 of the vertical.",
+            hint="Enter brace_force, other_brace_force and vertical_brace_force.",
+        )
+    th2 = v["other_brace_angle"] if v["other_brace_angle"] is not None else v["brace_angle"]
+    s2 = math.sin(math.radians(th2))
+    s3 = math.sin(math.radians(v["vertical_brace_angle"]))
+    n1, n2, n3 = v["brace_force"], v["other_brace_force"], v["vertical_brace_force"]
+    cap = out["capacity"]
+    out["kt_component_ratio"] = (n2 * s2 + n3 * s3) / (cap * s1)
+    out["utilization"] = max(n1 / cap, out["kt_component_ratio"])
+
+
 def _formula(v, ctx):
     b, h, t = v["chord_width"], v["chord_height"], v["chord_thickness"]
     f, fv, fy = v["chord_design_strength"], v["chord_shear_strength"], v["chord_yield_strength"]
@@ -209,7 +230,23 @@ def _formula(v, ctx):
     theta = math.radians(v["brace_angle"])
     s = math.sin(theta)
     joint = v["joint"]
-    k_joint = joint == "k_gap"
+    kt = joint == "kt_gap"
+    if kt:
+        if circular:
+            raise CalcError(
+                "out_of_scope",
+                "13.4.2 item 4 covers KT joints with rectangular branches; item 5 does not extend it to circular ones.",
+                hint="Use rectangular branches, or check a circular-branch joint as a K joint.",
+            )
+        if v["vertical_brace_force"] is None or v["vertical_brace_force"] == 0.0:
+            ctx.warn(
+                "vertical_unloaded",
+                "With no force in the vertical the joint is checked as a gapped K joint without it (13.4.2 item 4); "
+                "the gap is the toe distance of the two diagonals.",
+            )
+            kt = False
+            joint = "k_gap"
+    k_joint = joint in ("k_gap", "kt_gap")
     overlap = joint == "k_overlap"
     if bi > b:
         raise CalcError(
@@ -226,10 +263,20 @@ def _formula(v, ctx):
                 hint="Enter gap and other_brace_thickness.",
             )
         b2 = v["other_brace_width"] if v["other_brace_width"] is not None else bi
+        h2 = v["other_brace_height"] if v["other_brace_height"] is not None else hi
         if circular:
             beta = (bi + b2) / b
+        elif kt:
+            b3 = v["vertical_brace_width"] if v["vertical_brace_width"] is not None else bi
+            h3 = v["vertical_brace_height"] if v["vertical_brace_height"] is not None else b3
+            if b3 > b:
+                raise CalcError(
+                    "invalid_value",
+                    "The vertical is wider than the chord.",
+                    hint="Check vertical_brace_width and chord_width.",
+                )
+            beta = (bi + b2 + b3 + hi + h2 + h3) / (6.0 * b)
         else:
-            h2 = v["other_brace_height"] if v["other_brace_height"] is not None else hi
             beta = (bi + hi + b2 + h2) / (4.0 * b)
         a = v["gap"]
         if a / b > 1.5 * (1.0 - beta):
@@ -263,7 +310,7 @@ def _formula(v, ctx):
     else:
         beta = bi / b
     out["width_ratio"] = beta
-    _warn_range(v, ctx, beta, joint)
+    _warn_range(v, ctx, beta, "k_gap" if kt else joint)
     sigma = v["chord_compressive_stress"]
     psi = 1.0 - 0.25 * sigma / (beta * f)
     if psi <= 0.0:
@@ -280,7 +327,7 @@ def _formula(v, ctx):
         if tp is None:
             raise CalcError("missing_input", "A reinforced joint needs the plate thickness t_p.",
                             hint="Enter plate_thickness.")  # fmt: skip
-        if overlap or circular:
+        if overlap or circular or v["joint"] == "kt_gap":
             raise CalcError(
                 "out_of_scope",
                 "13.4.4 covers T, Y, X and gapped K joints of rectangular branches.",
@@ -394,8 +441,11 @@ def _formula(v, ctx):
         out["overlapped_capacity"] = out["capacity"] * v["other_brace_area"] * fyj / (v["brace_area"] * fyi)
     if v["brace_moment"] is not None:
         _moment(v, ctx, out, beta, b_e)
-    if v["brace_force"] is not None:
+    if kt:
+        _kt_checks(v, out, s)
+    elif v["brace_force"] is not None:
         out["utilization"] = v["brace_force"] / out["capacity"]
+    if "utilization" in out:
         if out["utilization"] > 1.0:
             ctx.warn("joint_fails", f"The branch force is at {out['utilization']:.2f} of the joint capacity.")
     return out
@@ -405,14 +455,14 @@ register(
     Calculation(
         id=CALC_ID,
         name="Rectangular hollow section joints: branch axial capacity, T, Y, X and gapped K joints (GB 50017)",
-        version="1.2.0",
+        version="1.3.0",
         summary=(
             "Axial capacity of a rectangular or circular branch welded without stiffeners to a rectangular hollow "
             "section chord by GB 50017-2017 13.4.2: chord face plastification for β ≤ 0.85, chord side wall "
             "buckling or shear for β = 1.0 with linear interpolation between, the effective width and punching "
             "shear limits, and for gapped K and N joints the chord face, chord shear in the gap, effective width "
-            "and punching shear, with the axial capacity of the chord in the gap; overlapped K and N joints by the "
-            "overlap ratio; the axial and moment interaction of T joints (13.4.3); and joints reinforced with a face "
+            "and punching shear, with the axial capacity of the chord in the gap; gapped KT joints by (13.4.2-29) and "
+            "(13.4.2-30); overlapped K and N joints by the overlap ratio; the axial and moment interaction of T joints (13.4.3); and joints reinforced with a face "
             "plate or side plates (13.4.4). The range of table 13.4.1 is "
             "checked."
         ),
@@ -423,14 +473,16 @@ register(
             "矩形管节点承载力",
             "方钢管 直接焊接节点 支管承载力",
             "矩形钢管 K形间隙节点",
+            "方管 KT形节点",
             "方管桁架节点 主管表面塑性",
         ),
         inputs=(
             Param(
                 "joint",
-                "Joint type: T or Y (t_y), X (x), gapped K or N (k_gap) or overlapped K or N (k_overlap).",
+                "Joint type: T or Y (t_y), X (x), gapped K or N (k_gap), overlapped K or N (k_overlap) or gapped KT "
+                "(kt_gap: branch 1 is brace_*, branch 2 other_brace_*, the vertical vertical_brace_*).",
                 kind="choice",
-                choices=("t_y", "x", "k_gap", "k_overlap"),
+                choices=("t_y", "x", "k_gap", "k_overlap", "kt_gap"),
             ),
             Param("chord_width", "Chord width b (the face the branch is welded to).", unit="mm", symbol="b", **_POS),
             Param("chord_height", "Chord height h (in the plane of the joint).", unit="mm", symbol="h", **_POS),
@@ -527,6 +579,57 @@ register(
                 symbol="t_2",
                 required=False,
                 **_POS,
+            ),
+            Param(
+                "other_brace_angle",
+                "Angle θ_2 between the other diagonal of a KT joint and the chord; defaults to θ_i.",
+                unit="deg",
+                symbol="θ_2",
+                required=False,
+                hard_min=30.0,
+                hard_max=90.0,
+            ),
+            Param(
+                "other_brace_force",
+                "Design axial force N_2 in the other diagonal of a KT joint (magnitude).",
+                unit="kN",
+                symbol="N_2",
+                required=False,
+                hard_min=0.0,
+            ),
+            Param(
+                "vertical_brace_width",
+                "Width b_3 of the vertical of a KT joint; defaults to b_i.",
+                unit="mm",
+                symbol="b_3",
+                required=False,
+                **_POS,
+            ),
+            Param(
+                "vertical_brace_height",
+                "Height h_3 of the vertical of a KT joint; defaults to b_3.",
+                unit="mm",
+                symbol="h_3",
+                required=False,
+                **_POS,
+            ),
+            Param(
+                "vertical_brace_angle",
+                "Angle θ_3 between the vertical of a KT joint and the chord.",
+                unit="deg",
+                symbol="θ_3",
+                default=90.0,
+                default_reason="a vertical at right angles to the chord",
+                hard_min=30.0,
+                hard_max=90.0,
+            ),
+            Param(
+                "vertical_brace_force",
+                "Design axial force N_3 in the vertical of a KT joint (magnitude); 0 or empty checks a K joint.",
+                unit="kN",
+                symbol="N_3",
+                required=False,
+                hard_min=0.0,
             ),
             Param(
                 "gap_shear",
@@ -651,7 +754,8 @@ register(
                 "7 overlap.",
                 "1",
             ),
-            Output("utilization", "N_i/N_ui.", "1"),
+            Output("utilization", "N_i/N_ui; for KT joints the larger of N_1/N_u1 and (13.4.2-29).", "1"),
+            Output("kt_component_ratio", "(N_2·sinθ_2 + N_3·sinθ_3)/(N_u1·sinθ_1) (13.4.2-29).", "1"),
             Output("overlapped_capacity", "N_uj allowed in the overlapped branch by (13.4.2-28).", "kN", "N_uj"),
             Output("moment_capacity", "M_u1 of a T joint (13.4.3-4, -6, -8, -9).", "kN*m", "M_u1"),
             Output("axial_capacity_with_moment", "N*_u1 of a T joint (13.4.3-3 or 13.4.2).", "kN", "N*_u1"),
@@ -710,6 +814,8 @@ register(
             "face plate, compression (β_p ≤ 0.8): l_p ≥ 2b/sinθ_i,   t_p ≥ 4t_1 − t",
             "face plate, K gap: 13.4.2 with t_p for t and f_p for f",
             "side plates: t + t_p for t,   A_v = 2h(t + t_p)",
+            "KT gap: K expressions with β = (b_1 + b_2 + b_3 + h_1 + h_2 + h_3)/(6b)",
+            "KT: N_u1·sinθ_1 ≥ N_2·sinθ_2 + N_3·sinθ_3,   N_u1 ≥ N_1",
         ),
         assumptions=(
             "Between β = 0.85 and 1.0 the β ≤ 0.85 expression is evaluated at β = 0.85 and the β = 1.0 expression "
@@ -727,10 +833,16 @@ register(
             "Side plates change the chord side wall expressions only: (13.4.2-5), (13.4.2-6), (13.4.2-10) and A_v.",
             "In 13.4.3 the branch axial force N is the design force entered as brace_force (0 when left empty), and "
             "the moment check is limited to T joints at 90°.",
+            "KT joints: item 4 writes β ≤ (b_1 + b_2 + b_3 + h_1 + h_2 + h_3)/(6b); β is taken equal to that mean, "
+            "the CIDECT form the commentary cites, and used in every K and N expression for branch 1.",
+            "KT joints: branch 1 (brace_*) is the branch N_1 of figure 13.4.2 whose capacity N_u1 is checked, branch 2 "
+            "(other_brace_*) the other diagonal and branch 3 (vertical_brace_*) the vertical; forces are entered as "
+            "magnitudes, and the gap is the one the user takes between the two most loaded branches of opposite sign.",
         ),
         limitations=(
-            "KT joints (item 4) and the welds (13.4.5) are not covered; reinforcement is not applied to overlapped "
-            "joints or circular branches.",
+            "Overlapped KT joints are checked branch by branch with joint k_overlap; the welds (13.4.5) are not "
+            "covered; reinforcement is not applied to overlapped or KT joints or circular branches.",
+            "The range of table 13.4.1 is checked for branch 1 only; the vertical of a KT joint is not checked.",
             "Gapped K and N joints with a/b > 1.5(1 − β) are rejected: note 1 of table 13.4.1 checks them as T or "
             "Y joints.",
             "The detailing rules of 13.2 are checked by G-6406.",

@@ -1304,3 +1304,465 @@ cases:
     reinforcement: side_plates
     plate_thickness: 6 mm
   expect_error: out_of_scope
+- id: G-6405-V15
+  title: Gapped KT joint, vertical in compression (figure 13.4.2(a))
+  kind: hand_calculation
+  source: 'β = (120 + 120 + 100 + 120 + 120 + 100)/(6 × 200) = 0.5667; (13.4.2-15) 8/0.7071 × 0.5667 × (200/16)^0.5
+    × 8² × 305 = 442.5 kN governs (effective width 732.0 kN). (13.4.2-29): (350 × 0.7071 + 40 × 1)/(442.5 × 0.7071)
+    = 0.919; (13.4.2-30): 300/442.5 = 0.678.'
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: kt_gap
+    brace_width: 120 mm
+    brace_height: 120 mm
+    brace_angle: 45 deg
+    gap: 50 mm
+    other_brace_thickness: 6 mm
+    vertical_brace_width: 100 mm
+    brace_force: 300 kN
+    other_brace_force: 350 kN
+    vertical_brace_force: 40 kN
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.918896
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_face_capacity:
+        value: 442.453
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_shear_capacity:
+        value: 846.309
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width_capacity:
+        value: 732.0
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 1004.62
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 3419.6
+        unit: mm**2
+        rel_tol: 1.0e-05
+      capacity:
+        value: 442.4533333333334
+        unit: kN
+        rel_tol: 1.0e-09
+      width_ratio:
+        value: 0.5666666666666667
+        unit: '1'
+        rel_tol: 1.0e-12
+      kt_component_ratio:
+        value: 0.9188958741296794
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6405-V16
+  title: Gapped KT joint, vertical in tension (figure 13.4.2(b)) failing (13.4.2-29)
+  kind: hand_calculation
+  source: N_u1 = 442.5 kN as V15; (350 × 0.7071 + 200 × 1)/(442.5 × 0.7071) = 1.430 > 1.
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: kt_gap
+    brace_width: 120 mm
+    brace_height: 120 mm
+    brace_angle: 45 deg
+    gap: 50 mm
+    other_brace_thickness: 6 mm
+    vertical_brace_width: 100 mm
+    brace_force: 300 kN
+    other_brace_force: 350 kN
+    vertical_brace_force: 200 kN
+  expect:
+    warnings:
+    - joint_fails
+    results:
+      capacity:
+        value: 442.453
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      kt_component_ratio:
+        value: 1.4303
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.566667
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_face_capacity:
+        value: 442.453
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_shear_capacity:
+        value: 846.309
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width_capacity:
+        value: 732.0
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 1004.62
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 3419.6
+        unit: mm**2
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.4303038643803165
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6405-V17
+  title: KT joint with an unloaded vertical, checked as a K joint
+  kind: hand_calculation
+  source: 'N_3 = 0: K joint without the vertical, β = (120 + 120 + 120 + 120)/(4 × 200) = 0.6; (13.4.2-15) = 468.5
+    kN; 300/468.5 = 0.640.'
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: kt_gap
+    brace_width: 120 mm
+    brace_height: 120 mm
+    brace_angle: 45 deg
+    gap: 50 mm
+    other_brace_thickness: 6 mm
+    vertical_brace_width: 100 mm
+    brace_force: 300 kN
+    other_brace_force: 350 kN
+    vertical_brace_force: 0 kN
+  expect:
+    warnings:
+    - vertical_unloaded
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.640369
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_face_capacity:
+        value: 468.48
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_shear_capacity:
+        value: 846.309
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width_capacity:
+        value: 732.0
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 1004.62
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 3419.6
+        unit: mm**2
+        rel_tol: 1.0e-05
+      capacity:
+        value: 468.48
+        unit: kN
+        rel_tol: 1.0e-09
+      width_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6405-V18
+  title: Gapped KT joint, 60° diagonal 2 and a 140 × 100 mm vertical
+  kind: hand_calculation
+  source: β = (120 + 120 + 140 + 120 + 120 + 100)/1200 = 0.6; (13.4.2-15) as for a K joint with β = 0.6; (13.4.2-29)
+    uses sin 60° for N_2.
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: kt_gap
+    brace_width: 120 mm
+    brace_height: 120 mm
+    brace_angle: 45 deg
+    gap: 50 mm
+    other_brace_thickness: 6 mm
+    vertical_brace_width: 140 mm
+    vertical_brace_height: 100 mm
+    other_brace_angle: 60 deg
+    brace_force: 250 kN
+    other_brace_force: 200 kN
+    vertical_brace_force: 80 kN
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.764357
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_face_capacity:
+        value: 468.48
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_shear_capacity:
+        value: 846.309
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width_capacity:
+        value: 732.0
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 1004.62
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 3419.6
+        unit: mm**2
+        rel_tol: 1.0e-05
+      capacity:
+        value: 468.48
+        unit: kN
+        rel_tol: 1.0e-09
+      kt_component_ratio:
+        value: 0.7643571961837548
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6405-B9
+  title: 'Boundary: (13.4.2-30) governs when the diagonal force is the larger check'
+  kind: boundary
+  source: N_1/N_u1 = 420/442.5 = 0.949 exceeds (100 × 0.7071 + 30)/(442.5 × 0.7071).
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: kt_gap
+    brace_width: 120 mm
+    brace_height: 120 mm
+    brace_angle: 45 deg
+    gap: 50 mm
+    other_brace_thickness: 6 mm
+    vertical_brace_width: 100 mm
+    brace_force: 420 kN
+    other_brace_force: 100 kN
+    vertical_brace_force: 30 kN
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 442.453
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      kt_component_ratio:
+        value: 0.321902
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.566667
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_face_capacity:
+        value: 442.453
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_shear_capacity:
+        value: 846.309
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width_capacity:
+        value: 732.0
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 1004.62
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 64.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 3419.6
+        unit: mm**2
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.9492526518804242
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6405-R13
+  title: 'Reject: KT joint with circular branches'
+  kind: reject
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: kt_gap
+    brace_width: 110 mm
+    brace_height: 120 mm
+    brace_angle: 45 deg
+    gap: 50 mm
+    other_brace_thickness: 6 mm
+    vertical_brace_width: 100 mm
+    brace_shape: circular
+    brace_force: 300 kN
+    other_brace_force: 350 kN
+    vertical_brace_force: 40 kN
+  expect_error: out_of_scope
+- id: G-6405-R14
+  title: 'Reject: face plate on a KT joint'
+  kind: reject
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: kt_gap
+    brace_width: 120 mm
+    brace_height: 120 mm
+    brace_angle: 45 deg
+    gap: 50 mm
+    other_brace_thickness: 6 mm
+    vertical_brace_width: 100 mm
+    brace_force: 300 kN
+    other_brace_force: 350 kN
+    vertical_brace_force: 40 kN
+    reinforcement: face_plate
+    plate_thickness: 12 mm
+    plate_strength: 295 MPa
+  expect_error: out_of_scope
+- id: G-6405-R15
+  title: 'Reject: KT joint without the force in the other diagonal'
+  kind: reject
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: kt_gap
+    brace_width: 120 mm
+    brace_height: 120 mm
+    brace_angle: 45 deg
+    gap: 50 mm
+    other_brace_thickness: 6 mm
+    vertical_brace_width: 100 mm
+    brace_force: 300 kN
+    vertical_brace_force: 40 kN
+  expect_error: missing_input

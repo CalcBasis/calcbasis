@@ -355,7 +355,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-6316`](#mechanicalg-6316) | Rigid bolted tube flange to GB 50135 | `open` | available | 1.0.0 | 11 |
 | [`mechanical/G-6401`](#mechanicalg-6401) | Plate-to-HSS connections: round HSS wall strength and rectangular HSS effective width (AISC 360 K1, K2) | `open` | available | 1.0.0 | 13 |
 | [`mechanical/G-6404`](#mechanicalg-6404) | Circular hollow section joints: branch capacity, X, T, Y and K joints with branch moments (GB 50017) | `open` | available | 1.3.0 | 43 |
-| [`mechanical/G-6405`](#mechanicalg-6405) | Rectangular hollow section joints: branch axial capacity, T, Y, X and gapped K joints (GB 50017) | `open` | available | 1.2.0 | 27 |
+| [`mechanical/G-6405`](#mechanicalg-6405) | Rectangular hollow section joints: branch axial capacity, T, Y, X and gapped K joints (GB 50017) | `open` | available | 1.3.0 | 35 |
 | [`mechanical/G-6406`](#mechanicalg-6406) | Geometric rules for directly welded tube joints (GB 50017) | `open` | available | 1.0.0 | 11 |
 | [`mechanical/G-6407`](#mechanicalg-6407) | Stiffness of unstiffened circular tube joints and rigid joint test (GB 50017) | `open` | available | 1.0.0 | 13 |
 | [`mechanical/G-6501`](#mechanicalg-6501) | Classification of joints and column bases by stiffness: rigid, semi-rigid, nominally pinned (EN 1993-1-8 5.2.2) | `open` | available | 1.0.0 | 15 |
@@ -22573,17 +22573,17 @@ Related: `mechanical/G-6405`, `mechanical/G-6406`, `mechanical/G-6401`
 
 **Rectangular hollow section joints: branch axial capacity, T, Y, X and gapped K joints (GB 50017)**
 
-Tier `open` · version 1.2.0 · verified by test cases, open to community checking
+Tier `open` · version 1.3.0 · verified by test cases, open to community checking
 
-Axial capacity of a rectangular or circular branch welded without stiffeners to a rectangular hollow section chord by GB 50017-2017 13.4.2: chord face plastification for β ≤ 0.85, chord side wall buckling or shear for β = 1.0 with linear interpolation between, the effective width and punching shear limits, and for gapped K and N joints the chord face, chord shear in the gap, effective width and punching shear, with the axial capacity of the chord in the gap; overlapped K and N joints by the overlap ratio; the axial and moment interaction of T joints (13.4.3); and joints reinforced with a face plate or side plates (13.4.4). The range of table 13.4.1 is checked.
+Axial capacity of a rectangular or circular branch welded without stiffeners to a rectangular hollow section chord by GB 50017-2017 13.4.2: chord face plastification for β ≤ 0.85, chord side wall buckling or shear for β = 1.0 with linear interpolation between, the effective width and punching shear limits, and for gapped K and N joints the chord face, chord shear in the gap, effective width and punching shear, with the axial capacity of the chord in the gap; gapped KT joints by (13.4.2-29) and (13.4.2-30); overlapped K and N joints by the overlap ratio; the axial and moment interaction of T joints (13.4.3); and joints reinforced with a face plate or side plates (13.4.4). The range of table 13.4.1 is checked.
 
-When to use: Use this to check a truss joint where a rectangular or circular branch is welded without stiffeners to a rectangular hollow section chord to GB 50017 13.4.2: give the joint type (T, Y, X, or gapped or overlapped K and N), the chord and branch sizes and strengths, the angle the chord compressive stress and any face or side plate reinforcement, and it returns the branch axial capacity with each failure mode the axial capacity of the chord in the gap, and for T joints the axial and moment interaction.
+When to use: Use this to check a truss joint where a rectangular or circular branch is welded without stiffeners to a rectangular hollow section chord to GB 50017 13.4.2: give the joint type (T, Y, X, gapped or overlapped K and N, or gapped KT), the chord and branch sizes and strengths, the angle the chord compressive stress and any face or side plate reinforcement, and it returns the branch axial capacity with each failure mode the axial capacity of the chord in the gap, and for T joints the axial and moment interaction.
 
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `joint` | — | yes | one of: `t_y`, `x`, `k_gap`, `k_overlap` | Joint type: T or Y (t_y), X (x), gapped K or N (k_gap) or overlapped K or N (k_overlap). |
+| `joint` | — | yes | one of: `t_y`, `x`, `k_gap`, `k_overlap`, `kt_gap` | Joint type: T or Y (t_y), X (x), gapped K or N (k_gap), overlapped K or N (k_overlap) or gapped KT (kt_gap: branch 1 is brace_*, branch 2 other_brace_*, the vertical vertical_brace_*). |
 | `chord_width` | mm | yes | > 0 | Chord width b (the face the branch is welded to). |
 | `chord_height` | mm | yes | > 0 | Chord height h (in the plane of the joint). |
 | `chord_thickness` | mm | yes | > 0 | Chord wall thickness. |
@@ -22604,6 +22604,12 @@ When to use: Use this to check a truss joint where a rectangular or circular bra
 | `other_brace_width` | mm | no | > 0 | Width b_2 (or diameter D_2) of the other branch of a K or N joint; defaults to b_i. |
 | `other_brace_height` | mm | no | > 0 | Height h_2 of the other branch; defaults to h_i. |
 | `other_brace_thickness` | mm | no | > 0 | Wall thickness t_2 of the other branch of a K or N joint. |
+| `other_brace_angle` | deg | no | ≥ 30, ≤ 90 | Angle θ_2 between the other diagonal of a KT joint and the chord; defaults to θ_i. |
+| `other_brace_force` | kN | no | ≥ 0 | Design axial force N_2 in the other diagonal of a KT joint (magnitude). |
+| `vertical_brace_width` | mm | no | > 0 | Width b_3 of the vertical of a KT joint; defaults to b_i. |
+| `vertical_brace_height` | mm | no | > 0 | Height h_3 of the vertical of a KT joint; defaults to b_3. |
+| `vertical_brace_angle` | deg | no | ≥ 30, ≤ 90; default 90 | Angle θ_3 between the vertical of a KT joint and the chord. |
+| `vertical_brace_force` | kN | no | ≥ 0 | Design axial force N_3 in the vertical of a KT joint (magnitude); 0 or empty checks a K joint. |
 | `gap_shear` | kN | no | ≥ 0 | Chord shear V in the gap of a K or N joint (the vertical component of either branch force). |
 | `chord_area` | mm**2 | no | > 0 | Chord cross-section area A, for the gap axial capacity. |
 | `overlap_ratio` | — | no | ≥ 0, ≤ 100 | Overlap ratio η_ov of an overlapped K or N joint, in percent. |
@@ -22626,7 +22632,8 @@ When to use: Use this to check a truss joint where a rectangular or circular bra
 | --- | --- | --- |
 | `capacity` | kN | Branch axial capacity N_ui at the joint, the least of the modes. |
 | `governing_mode` | — | 1 chord face, 2 chord side wall, 3 interpolated, 4 chord shear, 5 effective width, 6 punching shear, 7 overlap. |
-| `utilization` | — | N_i/N_ui. |
+| `utilization` | — | N_i/N_ui; for KT joints the larger of N_1/N_u1 and (13.4.2-29). |
+| `kt_component_ratio` | — | (N_2·sinθ_2 + N_3·sinθ_3)/(N_u1·sinθ_1) (13.4.2-29). |
 | `overlapped_capacity` | kN | N_uj allowed in the overlapped branch by (13.4.2-28). |
 | `moment_capacity` | kN*m | M_u1 of a T joint (13.4.3-4, -6, -8, -9). |
 | `axial_capacity_with_moment` | kN | N*_u1 of a T joint (13.4.3-3 or 13.4.2). |
@@ -22680,6 +22687,8 @@ When to use: Use this to check a truss joint where a rectangular or circular bra
 - `face plate, compression (β_p ≤ 0.8): l_p ≥ 2b/sinθ_i,   t_p ≥ 4t_1 − t`
 - `face plate, K gap: 13.4.2 with t_p for t and f_p for f`
 - `side plates: t + t_p for t,   A_v = 2h(t + t_p)`
+- `KT gap: K expressions with β = (b_1 + b_2 + b_3 + h_1 + h_2 + h_3)/(6b)`
+- `KT: N_u1·sinθ_1 ≥ N_2·sinθ_2 + N_3·sinθ_3,   N_u1 ≥ N_1`
 
 **Assumptions**
 
@@ -22693,23 +22702,27 @@ When to use: Use this to check a truss joint where a rectangular or circular bra
 - Face plates on T, Y and X joints are taken for β ≤ 0.85, where the chord face governs; for a compression branch the plate is only sized and the unreinforced capacity is reported.
 - Side plates change the chord side wall expressions only: (13.4.2-5), (13.4.2-6), (13.4.2-10) and A_v.
 - In 13.4.3 the branch axial force N is the design force entered as brace_force (0 when left empty), and the moment check is limited to T joints at 90°.
+- KT joints: item 4 writes β ≤ (b_1 + b_2 + b_3 + h_1 + h_2 + h_3)/(6b); β is taken equal to that mean, the CIDECT form the commentary cites, and used in every K and N expression for branch 1.
+- KT joints: branch 1 (brace_*) is the branch N_1 of figure 13.4.2 whose capacity N_u1 is checked, branch 2 (other_brace_*) the other diagonal and branch 3 (vertical_brace_*) the vertical; forces are entered as magnitudes, and the gap is the one the user takes between the two most loaded branches of opposite sign.
 
 **Limitations**
 
-- KT joints (item 4) and the welds (13.4.5) are not covered; reinforcement is not applied to overlapped joints or circular branches.
+- Overlapped KT joints are checked branch by branch with joint k_overlap; the welds (13.4.5) are not covered; reinforcement is not applied to overlapped or KT joints or circular branches.
+- The range of table 13.4.1 is checked for branch 1 only; the vertical of a KT joint is not checked.
 - Gapped K and N joints with a/b > 1.5(1 − β) are rejected: note 1 of table 13.4.1 checks them as T or Y joints.
 - The detailing rules of 13.2 are checked by G-6406.
 
 **Methods and sources**
 
-- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. T, Y and X joints with β ≤ 0.85: N_ui = 1.8(h_i/(b·C·sinθ_i) + 2)·t²f/(C·sinθ_i)·ψ_n, C = (1 − β)^0.5, ψ_n = 1.0 − 0.25σ/(β·f) with the chord in compression (σ the larger chord compressive stress) and 1.0 in tension. β = 1.0: N_ui = (2h_i/sinθ_i + 10t)·t·f_k/sinθ_i·ψ_n; X joints with θ_i < 90° and h ≥ h_i/cosθ_i also N_ui = 2h·t·f_v/sinθ_i; f_k = f for a tension branch, 0.8φf (T, Y) or (0.65 sinθ_i)φf (X) for a compression branch, φ from λ = 1.73(h/t − 2)·(1/sinθ_i)^0.5. 0.85 < β < 1.0: linear in β between the two, and not above N_ui = 2.0(h_i − 2t_i + b_ei)t_i·f_i, b_ei = 10/(b/t)·t·f_y/(t_i·f_yi)·b_i ≤ b_i; for 0.85 ≤ β ≤ 1 − 2t/b also not above 2.0(h_i/sinθ_i + b'_ei)·t·f_v/sinθ_i, b'_ei = 10/(b/t)·b_i ≤ b_i. Gapped K and N joints: the least of 8/sinθ_i·β·(b/(2t))^0.5·t²f·ψ_n, A_v·f_v/sinθ_i, 2.0(h_i − 2t_i + (b_i + b_ei)/2)t_i·f_i and, for β ≤ 1 − 2t/b, 2.0(h_i/sinθ_i + (b_i + b'_ei)/2)·t·f_v/sinθ_i; A_v = (2h + αb)t, α = (3t²/(3t² + 4a²))^0.5 (0 for circular branches); chord in the gap N = (A − α_v·A_v)f, α_v = 1 − (1 − (V/V_p)²)^0.5, V_p = A_v·f_v. Circular branches: D_i for b_i and h_i and the result times π/4. Overlapped K and N joints: 25% ≤ η_ov < 50%: N_ui = 2.0[(h_i − 2t_i)·η_ov/0.5 + (b_ei + b_ej)/2]t_i·f_i, b_ej = 10/(b_j/t_j)·t_j·f_yj/(t_i·f_yi)·b_i ≤ b_i; 50% ≤ η_ov < 80%: 2.0(h_i − 2t_i + (b_ei + b_ej)/2)t_i·f_i; 80% ≤ η_ov < 100%: 2.0(h_i − 2t_i + (b_i + b_ej)/2)t_i·f_i; overlapped branch N_uj/(A_j·f_yj) ≤ N_ui/(A_i·f_yi). T joints with a branch moment (13.4.3): β ≤ 0.85 and n ≤ 0.6: (N/N*_u1)² + (M/M_u1)² ≤ 1, otherwise N/N*_u1 + M/M_u1 ≤ 1; β ≤ 0.85: N*_u1 = t²f[(h_1/b)/(1 − β)·(2 − n²) + 4/√(1 − β)·(1 − n²)], M_u1 = t²h_1·f(b/(2h_1) + 2/√(1 − β) + (h_1/b)/(1 − β))(1 − n²), n = σ/f (0 in tension); β > 0.85: N*_u1 by 13.4.2 and M_u1 the lesser of [W_1 − (1 − b_e/b)b_1t_1(h_1 − t_1)]f_1 with b_e = 10/(b/t)·t·f_y/(t_1·f_y1)·b_1 ≤ b_1, and 0.595t(h_1 + 5t)²(1 − 0.3n)f (t ≤ 2.75 mm) or 0.0025t(t² − 26.8t + 304.6)(h_1 + 5t)²(1 − 0.3n)f (2.75 mm < t ≤ 14 mm). Overlapped joints: b_i/b ≥ 0.25, b_i/t_i ≤ 33ε_k,i in compression, b/t and h/t ≤ 40, 25% ≤ η_ov ≤ 100%, t_i/t_j ≤ 1.0, 0.75 ≤ b_i/b_j ≤ 1.0. Reinforced joints (13.4.4): with a face plate, tension branches of T, Y and X joints N_ui = 1.8(h_i/(b_p·C_p·sinθ_i) + 2)·t_p²·f_p/(C_p·sinθ_i), C_p = (1 − β_p)^0.5, β_p = b_i/b_p; compression branches with β_p ≤ 0.8: plate l_p ≥ 2b/sinθ_i and t_p ≥ 4t_1 − t; gapped K joints by 13.4.2 with t_p for t and f_p for f; with side plates the chord side wall expressions use t + t_p for t and A_v = 2h(t + t_p). β = b_1/b (T, Y, X), (b_1 + b_2 + h_1 + h_2)/(4b) (K, N), D_1/b or (D_1 + D_2)/b for circular branches. Range of table 13.4.1: b_i/b ≥ 0.25 (T, Y, X), ≥ 0.1 + 0.01b/t and β ≥ 0.35 (gapped K, N); b_i/t_i and h_i/t_i ≤ 37ε_k,i and ≤ 35 in compression, ≤ 35 in tension; 0.5 ≤ h_i/b_i ≤ 2.0; b/t and h/t ≤ 35; 0.5(1 − β) ≤ a/b ≤ 1.5(1 − β) and a ≥ t_1 + t_2; circular branches 0.4 ≤ D_i/b ≤ 0.8, D_i/t_i ≤ 44ε_k,i in compression and ≤ 50 in tension. Method cited; text not reproduced. Formula images checked against a public online copy of GB 50017-2017 on 2026-12-21.
+- GB 50017-2017, Standard for design of steel structures (钢结构设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. T, Y and X joints with β ≤ 0.85: N_ui = 1.8(h_i/(b·C·sinθ_i) + 2)·t²f/(C·sinθ_i)·ψ_n, C = (1 − β)^0.5, ψ_n = 1.0 − 0.25σ/(β·f) with the chord in compression (σ the larger chord compressive stress) and 1.0 in tension. β = 1.0: N_ui = (2h_i/sinθ_i + 10t)·t·f_k/sinθ_i·ψ_n; X joints with θ_i < 90° and h ≥ h_i/cosθ_i also N_ui = 2h·t·f_v/sinθ_i; f_k = f for a tension branch, 0.8φf (T, Y) or (0.65 sinθ_i)φf (X) for a compression branch, φ from λ = 1.73(h/t − 2)·(1/sinθ_i)^0.5. 0.85 < β < 1.0: linear in β between the two, and not above N_ui = 2.0(h_i − 2t_i + b_ei)t_i·f_i, b_ei = 10/(b/t)·t·f_y/(t_i·f_yi)·b_i ≤ b_i; for 0.85 ≤ β ≤ 1 − 2t/b also not above 2.0(h_i/sinθ_i + b'_ei)·t·f_v/sinθ_i, b'_ei = 10/(b/t)·b_i ≤ b_i. Gapped K and N joints: the least of 8/sinθ_i·β·(b/(2t))^0.5·t²f·ψ_n, A_v·f_v/sinθ_i, 2.0(h_i − 2t_i + (b_i + b_ei)/2)t_i·f_i and, for β ≤ 1 − 2t/b, 2.0(h_i/sinθ_i + (b_i + b'_ei)/2)·t·f_v/sinθ_i; A_v = (2h + αb)t, α = (3t²/(3t² + 4a²))^0.5 (0 for circular branches); chord in the gap N = (A − α_v·A_v)f, α_v = 1 − (1 − (V/V_p)²)^0.5, V_p = A_v·f_v. Circular branches: D_i for b_i and h_i and the result times π/4. Overlapped K and N joints: 25% ≤ η_ov < 50%: N_ui = 2.0[(h_i − 2t_i)·η_ov/0.5 + (b_ei + b_ej)/2]t_i·f_i, b_ej = 10/(b_j/t_j)·t_j·f_yj/(t_i·f_yi)·b_i ≤ b_i; 50% ≤ η_ov < 80%: 2.0(h_i − 2t_i + (b_ei + b_ej)/2)t_i·f_i; 80% ≤ η_ov < 100%: 2.0(h_i − 2t_i + (b_i + b_ej)/2)t_i·f_i; overlapped branch N_uj/(A_j·f_yj) ≤ N_ui/(A_i·f_yi). Gapped KT joints of rectangular branches (item 4): with no force in the vertical, a K joint without it; otherwise the K and N expressions with β = (b_1 + b_2 + b_3 + h_1 + h_2 + h_3)/(6b) and the gap between the two most loaded branches of opposite sign, and N_u1·sinθ_1 ≥ N_2·sinθ_2 + N_3·sinθ_3 (13.4.2-29), N_u1 ≥ N_1 (13.4.2-30); overlapped KT joints by the overlapped K and N expressions for each branch. T joints with a branch moment (13.4.3): β ≤ 0.85 and n ≤ 0.6: (N/N*_u1)² + (M/M_u1)² ≤ 1, otherwise N/N*_u1 + M/M_u1 ≤ 1; β ≤ 0.85: N*_u1 = t²f[(h_1/b)/(1 − β)·(2 − n²) + 4/√(1 − β)·(1 − n²)], M_u1 = t²h_1·f(b/(2h_1) + 2/√(1 − β) + (h_1/b)/(1 − β))(1 − n²), n = σ/f (0 in tension); β > 0.85: N*_u1 by 13.4.2 and M_u1 the lesser of [W_1 − (1 − b_e/b)b_1t_1(h_1 − t_1)]f_1 with b_e = 10/(b/t)·t·f_y/(t_1·f_y1)·b_1 ≤ b_1, and 0.595t(h_1 + 5t)²(1 − 0.3n)f (t ≤ 2.75 mm) or 0.0025t(t² − 26.8t + 304.6)(h_1 + 5t)²(1 − 0.3n)f (2.75 mm < t ≤ 14 mm). Overlapped joints: b_i/b ≥ 0.25, b_i/t_i ≤ 33ε_k,i in compression, b/t and h/t ≤ 40, 25% ≤ η_ov ≤ 100%, t_i/t_j ≤ 1.0, 0.75 ≤ b_i/b_j ≤ 1.0. Reinforced joints (13.4.4): with a face plate, tension branches of T, Y and X joints N_ui = 1.8(h_i/(b_p·C_p·sinθ_i) + 2)·t_p²·f_p/(C_p·sinθ_i), C_p = (1 − β_p)^0.5, β_p = b_i/b_p; compression branches with β_p ≤ 0.8: plate l_p ≥ 2b/sinθ_i and t_p ≥ 4t_1 − t; gapped K joints by 13.4.2 with t_p for t and f_p for f; with side plates the chord side wall expressions use t + t_p for t and A_v = 2h(t + t_p). β = b_1/b (T, Y, X), (b_1 + b_2 + h_1 + h_2)/(4b) (K, N), D_1/b or (D_1 + D_2)/b for circular branches. Range of table 13.4.1: b_i/b ≥ 0.25 (T, Y, X), ≥ 0.1 + 0.01b/t and β ≥ 0.35 (gapped K, N); b_i/t_i and h_i/t_i ≤ 37ε_k,i and ≤ 35 in compression, ≤ 35 in tension; 0.5 ≤ h_i/b_i ≤ 2.0; b/t and h/t ≤ 35; 0.5(1 − β) ≤ a/b ≤ 1.5(1 − β) and a ≥ t_1 + t_2; circular branches 0.4 ≤ D_i/b ≤ 0.8, D_i/t_i ≤ 44ε_k,i in compression and ≤ 50 in tension. Method cited; text not reproduced. Formula images checked against a public online copy of GB 50017-2017 on 2026-12-21.
 
-**Verification**: 27 cases (4 boundary, 14 hand_calculation, 9 reject), in [`validation/mechanical/G-6405.yaml`](validation/mechanical/G-6405.yaml).
+**Verification**: 35 cases (5 boundary, 18 hand_calculation, 12 reject), in [`validation/mechanical/G-6405.yaml`](validation/mechanical/G-6405.yaml).
 
 Related: `mechanical/G-6406`, `mechanical/G-6401`, `mechanical/G-2302`
 
 **History**
 
+- 2026-12-21 · 1.3.0 · change · Adds gapped KT joints of rectangular branches (13.4.2 item 4): the K joint expressions with the three-branch β and the checks (13.4.2-29) and (13.4.2-30). ([#432](https://github.com/CalcBasis/calcbasis/pull/432))
 - 2026-12-21 · 1.2.0 · change · Adds joints reinforced with a face plate or side plates (13.4.4): the face plate capacity of tension branches, the face plate sizing for compression branches, and the 13.4.2 expressions with the plate thickness and strength. ([#427](https://github.com/CalcBasis/calcbasis/pull/427))
 - 2026-12-21 · 1.1.0 · change · Adds overlapped K and N joints by the overlap ratio (13.4.2-24 to -28) and the axial and moment interaction of T joints (13.4.3). ([#426](https://github.com/CalcBasis/calcbasis/pull/426))
 - 2026-12-21 · 1.0.0 · added · First release. ([#425](https://github.com/CalcBasis/calcbasis/pull/425))
