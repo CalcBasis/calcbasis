@@ -4413,3 +4413,16 @@ def test_batch110_code_comparisons():
     )
     assert col["en_reduction"] == pytest.approx(1.0)
     assert col["en_resistance"] == pytest.approx(5381 * 355 / 1000)
+
+
+def test_batch111_column_base_shear():
+    r = _run(
+        "G-6306",
+        shear_force="150 kN",
+        compression_force="200 kN",
+        bolt_count=4,
+        stress_area="353 mm**2",
+        bolt_class="8.8",
+    )
+    assert r["gb_shear_key_force"] == pytest.approx(70.0)
+    assert r["en_shear_resistance"] == pytest.approx(40 + 4 * 0.248 * 800 * 353 / 1250)

@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 891,
+    "available": 892,
     "hosted": 82,
     "planned": 0
   },
@@ -23876,7 +23876,7 @@
       "group": "steel-sections",
       "slug": "g-1410-i-section-class-comparison",
       "guidance": "Use this to see how one I or H section is classified under the American, European and Chinese steel codes at once: give the plate sizes, whether it is rolled or welded, and whether it acts as a beam or a column, and it measures each plate the way each code does and reports compact or slender, class 1 to 4, and grade S1 to S5.",
-      "updated": "2026-12-21T08:41:36+00:00",
+      "updated": "2026-12-21T09:00:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -68040,7 +68040,7 @@
       "group": "steel-columns",
       "slug": "g-4610-column-code-comparison",
       "guidance": "Use this to compare the buckling resistance of one axially loaded steel column under the American, European and Chinese codes: give the area, radius of gyration, effective length, steel strength, the EN buckling curve and the GB section class, and it returns all three resistances side by side with their ratio to the AISC value.",
-      "updated": "2026-12-21T08:41:36+00:00",
+      "updated": "2026-12-21T09:00:29+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -85419,6 +85419,318 @@
         }
       ],
       "featured_case": "G-6302-V1"
+    },
+    {
+      "id": "mechanical/G-6306",
+      "name": "Column base shear: base plate friction and anchor bolts (GB 50017, EN 1993-1-8)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks how the horizontal shear at an exposed steel column base is carried. GB 50017 12.7.4 relies on friction under the base plate with a coefficient of 0.4 and otherwise a shear key, not the anchor bolts. EN 1993-1-8 6.2.2 adds the friction C_f,d·N_c,Ed (0.20 for sand-cement mortar) to the shear resistance of the anchor bolts, each the smaller of the table 3.4 bolt shear and α_bc·f_ub·A_s/γ_M2, when the holes are not oversized. The result gives each resistance and the force left for a shear key.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "shear_force",
+          "description": "Design horizontal shear at the base.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "compression_force",
+          "description": "Design axial compression in the column for the same load case; enter 0 if the column is in tension.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_c"
+        },
+        {
+          "name": "bolt_count",
+          "description": "Number of anchor bolts in the base plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n"
+        },
+        {
+          "name": "stress_area",
+          "description": "Tensile stress area A_s of one anchor bolt (for example 353 mm² for M24).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_s",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "bolt_class",
+          "description": "Anchor bolt class of EN 1993-1-8 table 3.1; 10.9 is outside expression (6.2).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "4.6",
+            "4.8",
+            "5.6",
+            "5.8",
+            "6.8",
+            "8.8",
+            "10.9"
+          ]
+        },
+        {
+          "name": "holes",
+          "description": "Base plate holes: normal clearance, or oversized (then EN counts no bolt shear).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "normal",
+            "oversized"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "normal clearance holes"
+          }
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "EN friction coefficient C_f,d between base plate and grout.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_f,d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.2,
+            "reason": "value EN 1993-1-8 6.2.2(6) gives for sand-cement mortar; other grouts need tests",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{f,d}"
+        },
+        {
+          "name": "gamma_m2",
+          "description": "EN partial factor γ_M2 for bolts.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M2",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "recommended value in EN 1993-1-8 table 2.1 note; national annexes may differ",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M2}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gb_friction_resistance",
+          "description": "GB friction 0.4·N.",
+          "unit": "kN",
+          "symbol": "0.4N",
+          "symbol_latex": "0.4N"
+        },
+        {
+          "name": "gb_shear_key_force",
+          "description": "Shear left for a key under GB.",
+          "unit": "kN",
+          "symbol": "V_key,GB",
+          "symbol_latex": "V_{key,GB}"
+        },
+        {
+          "name": "gb_ratio",
+          "description": "V over the GB friction.",
+          "unit": "1"
+        },
+        {
+          "name": "en_shear_resistance",
+          "description": "EN F_v,Rd = F_f,Rd + n·F_vb,Rd.",
+          "unit": "kN",
+          "symbol": "F_v,Rd",
+          "symbol_latex": "F_{v,Rd}"
+        },
+        {
+          "name": "en_shear_key_force",
+          "description": "Shear left for a connector under EN.",
+          "unit": "kN",
+          "symbol": "V_key,EN",
+          "symbol_latex": "V_{key,EN}"
+        },
+        {
+          "name": "en_ratio",
+          "description": "V over F_v,Rd.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "en_friction_resistance",
+          "description": "F_f,Rd = C_f,d·N_c,Ed.",
+          "unit": "kN",
+          "symbol": "F_f,Rd",
+          "symbol_latex": "F_{f,Rd}"
+        },
+        {
+          "name": "en_bolt_resistance",
+          "description": "F_vb,Rd per anchor bolt.",
+          "unit": "kN",
+          "symbol": "F_vb,Rd",
+          "symbol_latex": "F_{vb,Rd}"
+        },
+        {
+          "name": "bolt_shear_f1",
+          "description": "F_1,vb,Rd = α_v·f_ub·A_s/γ_M2.",
+          "unit": "kN",
+          "symbol": "F_1,vb,Rd",
+          "symbol_latex": "F_{1,vb,Rd}"
+        },
+        {
+          "name": "bolt_shear_f2",
+          "description": "F_2,vb,Rd = α_bc·f_ub·A_s/γ_M2.",
+          "unit": "kN",
+          "symbol": "F_2,vb,Rd",
+          "symbol_latex": "F_{2,vb,Rd}"
+        },
+        {
+          "name": "alpha_bc",
+          "description": "α_bc = 0.44 − 0.0003·f_yb.",
+          "unit": "1",
+          "symbol": "α_bc",
+          "symbol_latex": "\\alpha_{bc}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "GB:  V ≤ 0.4·N, else a shear key takes V − 0.4·N",
+          "latex": "\\text{GB: } V \\le 0.4N, \\text{ else a shear key takes } V - 0.4N"
+        },
+        {
+          "text": "EN:  F_f,Rd = C_f,d·N_c,Ed",
+          "latex": "\\text{EN: } F_{f,Rd} = C_{f,d}\\, N_{c,Ed}"
+        },
+        {
+          "text": "EN:  F_1,vb,Rd = α_v·f_ub·A_s/γ_M2",
+          "latex": "\\text{EN: } F_{1,vb,Rd} = \\alpha_v f_{ub} A_s/\\gamma_{M2}"
+        },
+        {
+          "text": "EN:  F_2,vb,Rd = α_bc·f_ub·A_s/γ_M2,   α_bc = 0.44 − 0.0003·f_yb",
+          "latex": "\\text{EN: } F_{2,vb,Rd} = \\alpha_{bc} f_{ub} A_s/\\gamma_{M2}, \\quad \\alpha_{bc} = 0.44 - 0.0003 f_{yb}"
+        },
+        {
+          "text": "EN:  F_v,Rd = F_f,Rd + n·min(F_1,vb,Rd, F_2,vb,Rd)",
+          "latex": "\\text{EN: } F_{v,Rd} = F_{f,Rd} + n \\min(F_{1,vb,Rd}, F_{2,vb,Rd})"
+        }
+      ],
+      "assumptions": [
+        "The anchor bolt thread lies in the shear plane, so A_s and the threaded α_v of table 3.4 are used.",
+        "All anchor bolts share the shear equally (EN 6.2.2(8))."
+      ],
+      "limitations": [
+        "The shear key or shear connector itself (its welds and the concrete bearing) is not designed here.",
+        "AISC Design Guide 1 is not covered.",
+        "Bolt bearing on the base plate and the concrete edge failure of the anchors are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "12.7.4",
+          "note": "Anchor bolts should not be used to carry the horizontal reaction at the column base; it is carried by friction between the base plate and the foundation (friction coefficient 0.4) or by a shear key. Method cited; text not reproduced. Checked against a public online copy of the text of GB 50017-2017 on 2026-12-21."
+        },
+        {
+          "title": "EN 1993-1-8:2005, Eurocode 3: Design of steel structures, part 1-8: Design of joints",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.2.2(5) to (8), tables 3.1 and 3.4",
+          "note": "F_f,Rd = C_f,d·N_c,Ed (6.1) with C_f,d = 0.20 for sand-cement mortar, 0 under tension; anchor bolt F_vb,Rd = min(F_1,vb,Rd, F_2,vb,Rd) with F_1 from table 3.4 (α_v·f_ub·A_s/γ_M2, α_v = 0.6 for classes 4.6, 5.6, 8.8 and 0.5 for 4.8, 5.8, 6.8, 10.9 with the thread in the shear plane) and F_2 = α_bc·f_ub·A_s/γ_M2 (6.2), α_bc = 0.44 − 0.0003·f_yb for 235 ≤ f_yb ≤ 640 MPa; bolts count only where the holes are not oversized; F_v,Rd = F_f,Rd + n·F_vb,Rd (6.3). Method cited; text not reproduced. Checked against the text of EN 1993-1-8:2005 with the corrigenda (PDF page 68) on 2026-12-21."
+        }
+      ],
+      "related": [
+        "mechanical/G-6308",
+        "mechanical/G-1110"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-6306.yaml"
+      },
+      "name_zh": "柱脚抗剪：底板摩擦与锚栓受剪（国标、欧标）",
+      "keywords": [
+        "column base",
+        "base plate",
+        "shear transfer",
+        "friction",
+        "anchor bolt shear",
+        "shear key",
+        "EN 1993-1-8",
+        "GB 50017",
+        "柱脚",
+        "柱脚抗剪",
+        "底板摩擦",
+        "锚栓受剪",
+        "抗剪键"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6306-column-base-shear",
+      "guidance": "Use this to check how the horizontal shear at an exposed steel column base gets into the foundation: give the shear, the column compression and the anchor bolts, and it shows what friction carries under GB 50017, what friction plus anchor bolts carry under EN 1993-1-8, and how much is left for a shear key.",
+      "updated": "2026-12-21T09:03:47+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 411,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/411"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6306-V2"
     },
     {
       "id": "mechanical/G-6308",

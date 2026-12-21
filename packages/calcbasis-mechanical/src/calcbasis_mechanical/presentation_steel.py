@@ -97,6 +97,14 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "0.4N": r"0.4N",
+    "V_key,GB": r"V_{key,GB}",
+    "V_key,EN": r"V_{key,EN}",
+    "F_vb,Rd": r"F_{vb,Rd}",
+    "F_1,vb,Rd": r"F_{1,vb,Rd}",
+    "F_2,vb,Rd": r"F_{2,vb,Rd}",
+    "α_bc": r"\alpha_{bc}",
+    "C_f,d": r"C_{f,d}",
     "c_f": r"c_f",
     "c_w": r"c_w",
     "c/t_f": r"c/t_f",
@@ -6985,6 +6993,21 @@ STEEL = {
             r"\text{EN: } N_{b,Rd} = \chi A f_y/\gamma_{M1}",
             r"\text{GB: } \lambda_n = (\lambda/\pi)\sqrt{f_y/E}; \quad \varphi \text{ from class a to d}",
             r"\text{GB: } N_u = \varphi A f",
+        ],
+    },
+    "mechanical/G-6306": {
+        "group": "steel-joints",
+        "slug": "g-6306-column-base-shear",
+        "featured_case": "G-6306-V2",
+        "guidance": (
+            "Use this to check how the horizontal shear at an exposed steel column base gets into the foundation: give the shear, the column compression and the anchor bolts, and it shows what friction carries under GB 50017, what friction plus anchor bolts carry under EN 1993-1-8, and how much is left for a shear key."
+        ),
+        "formulas_latex": [
+            r"\text{GB: } V \le 0.4N, \text{ else a shear key takes } V - 0.4N",
+            r"\text{EN: } F_{f,Rd} = C_{f,d}\, N_{c,Ed}",
+            r"\text{EN: } F_{1,vb,Rd} = \alpha_v f_{ub} A_s/\gamma_{M2}",
+            r"\text{EN: } F_{2,vb,Rd} = \alpha_{bc} f_{ub} A_s/\gamma_{M2}, \quad \alpha_{bc} = 0.44 - 0.0003 f_{yb}",
+            r"\text{EN: } F_{v,Rd} = F_{f,Rd} + n \min(F_{1,vb,Rd}, F_{2,vb,Rd})",
         ],
     },
 }
