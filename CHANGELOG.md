@@ -16,10 +16,12 @@ A calculation's version changes whenever a result or the accepted input range ca
 
 ## 2026-12-21
 
+- `mechanical/G-1410` 1.0.0 · added · First release. ([#410](https://github.com/CalcBasis/calcbasis/pull/410))
 - `mechanical/G-3303` 1.0.0 · added · First release. ([#408](https://github.com/CalcBasis/calcbasis/pull/408))
 - `mechanical/G-3305` 1.0.0 · added · First release. ([#408](https://github.com/CalcBasis/calcbasis/pull/408))
 - `mechanical/G-4609` 1.0.0 · added · First release. ([#407](https://github.com/CalcBasis/calcbasis/pull/407))
 - `mechanical/G-4609` 1.1.0 · change · New check combined: compression with moments to 8.9.1 and 8.9.2 (equations 8.78 to 8.81), with the table 8.9 end-moment factors and a P-delta amplification input. Reason: Member design to the Hong Kong code needs the interaction checks as well as the buckling strengths. Effect on results: Results of the compression, lateral_torsional and shear_buckling checks are unchanged. ([#409](https://github.com/CalcBasis/calcbasis/pull/409))
+- `mechanical/G-4610` 1.0.0 · added · First release. ([#410](https://github.com/CalcBasis/calcbasis/pull/410))
 - `mechanical/G-6316` 1.0.0 · added · First release. ([#406](https://github.com/CalcBasis/calcbasis/pull/406))
 - `mechanical/G-9009` 1.0.0 · added · First release. ([#406](https://github.com/CalcBasis/calcbasis/pull/406))
 

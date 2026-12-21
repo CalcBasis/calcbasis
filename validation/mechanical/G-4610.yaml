@@ -1,0 +1,501 @@
+calculation: mechanical/G-4610
+cases:
+- id: G-4610-V1
+  title: Column A = 5381 mm², r = 33.5 mm, L = 3 m, S355
+  kind: hand_calculation
+  source: L/r = 89.55. AISC F_e = π²E/89.55² = 246.1 MPa, F_cr = 0.658^(355/246.1)·355 = 194.1 MPa, φP_n = 0.9 ×
+    194.1 × 5381 = 940 kN. EN λ̄ = 89.55/π·√(355/210000) = 1.172, curve b χ = 0.494, N_b,Rd = 943 kN. GB λ_n = 1.182,
+    class b φ = 0.492, φAf = 808 kN.
+  inputs:
+    gross_area: 5381 mm**2
+    radius_of_gyration: 33.5 mm
+    effective_length: 3000 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    en_curve: b
+    gb_class: b
+    axial_force: 800 kN
+  expect:
+    no_warnings: true
+    results:
+      en_to_aisc:
+        value: 1.00305
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_to_aisc:
+        value: 0.859833
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_utilization:
+        value: 0.851128
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_utilization:
+        value: 0.848536
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 89.5522
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_reduction:
+        value: 0.546716
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_reduction:
+        value: 0.493547
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_reduction:
+        value: 0.492432
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_elastic_stress:
+        value: 246.073
+        unit: MPa
+        rel_tol: 1.0e-05
+      en_slenderness:
+        value: 1.17201
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_slenderness:
+        value: 1.18333
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_strength:
+        value: 939.9295450931598
+        unit: kN
+        rel_tol: 1.0e-09
+      en_resistance:
+        value: 942.8001731798333
+        unit: kN
+        rel_tol: 1.0e-09
+      gb_resistance:
+        value: 808.1823859292489
+        unit: kN
+        rel_tol: 1.0e-09
+      gb_utilization:
+        value: 0.9898755700795919
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4610-V2
+  title: Same column, EN curve c and GB class c
+  kind: hand_calculation
+  source: Curve c α = 0.49; GB class c above λ_n = 1.05 uses α2 = 1.216, α3 = 0.302.
+  inputs:
+    gross_area: 5381 mm**2
+    radius_of_gyration: 33.5 mm
+    effective_length: 3000 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    en_curve: c
+    gb_class: c
+  expect:
+    no_warnings: true
+    results:
+      aisc_strength:
+        value: 939.93
+        unit: kN
+        rel_tol: 1.0e-05
+      en_resistance:
+        value: 854.541
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_resistance:
+        value: 687.553
+        unit: kN
+        rel_tol: 1.0e-05
+      en_to_aisc:
+        value: 0.909154
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_to_aisc:
+        value: 0.731494
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 89.5522
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_reduction:
+        value: 0.546716
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_elastic_stress:
+        value: 246.073
+        unit: MPa
+        rel_tol: 1.0e-05
+      en_slenderness:
+        value: 1.17201
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_slenderness:
+        value: 1.18333
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_reduction:
+        value: 0.44734396645038704
+        unit: '1'
+        rel_tol: 1.0e-09
+      gb_reduction:
+        value: 0.4189317129948814
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4610-V3
+  title: Stocky column, L = 0.5 m
+  kind: hand_calculation
+  source: 'L/r = 14.9: EN λ̄ = 0.195 ≤ 0.2 so χ = 1; GB λ_n = 0.197 ≤ 0.215 so φ = 1 − 0.65λ_n².'
+  inputs:
+    gross_area: 5381 mm**2
+    radius_of_gyration: 33.5 mm
+    effective_length: 500 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    en_curve: b
+    gb_class: b
+  expect:
+    no_warnings: true
+    results:
+      aisc_strength:
+        value: 1690.63
+        unit: kN
+        rel_tol: 1.0e-05
+      en_resistance:
+        value: 1910.26
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_resistance:
+        value: 1599.71
+        unit: kN
+        rel_tol: 1.0e-05
+      en_to_aisc:
+        value: 1.1299
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_to_aisc:
+        value: 0.94622
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 14.9254
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_reduction:
+        value: 0.983367
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_elastic_stress:
+        value: 8858.63
+        unit: MPa
+        rel_tol: 1.0e-05
+      en_slenderness:
+        value: 0.195335
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_slenderness:
+        value: 0.197222
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      gb_reduction:
+        value: 0.9747172017840056
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4610-V4
+  title: ASD basis
+  kind: hand_calculation
+  source: P_n/Ω_c = 940/0.9/1.67.
+  inputs:
+    gross_area: 5381 mm**2
+    radius_of_gyration: 33.5 mm
+    effective_length: 3000 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    en_curve: b
+    gb_class: b
+    design_basis: ASD
+  expect:
+    warnings:
+    - asd_basis
+    results:
+      en_resistance:
+        value: 942.8
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_resistance:
+        value: 808.182
+        unit: kN
+        rel_tol: 1.0e-05
+      en_to_aisc:
+        value: 1.50759
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_to_aisc:
+        value: 1.29233
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 89.5522
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_reduction:
+        value: 0.546716
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_reduction:
+        value: 0.493547
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_reduction:
+        value: 0.492432
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_elastic_stress:
+        value: 246.073
+        unit: MPa
+        rel_tol: 1.0e-05
+      en_slenderness:
+        value: 1.17201
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_slenderness:
+        value: 1.18333
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_strength:
+        value: 625.368958811151
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4610-V5
+  title: Overloaded column with γ_M1 = 1.1
+  kind: hand_calculation
+  source: N_b,Rd = 943/1.1 = 857 kN; N = 900 kN is above the GB value 808 kN and N_b,Rd.
+  inputs:
+    gross_area: 5381 mm**2
+    radius_of_gyration: 33.5 mm
+    effective_length: 3000 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    en_curve: b
+    gb_class: b
+    gamma_m1: 1.1
+    axial_force: 900 kN
+  expect:
+    warnings:
+    - resistance_exceeded
+    results:
+      aisc_strength:
+        value: 939.93
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_resistance:
+        value: 808.182
+        unit: kN
+        rel_tol: 1.0e-05
+      en_to_aisc:
+        value: 0.911867
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_to_aisc:
+        value: 0.859833
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_utilization:
+        value: 0.957519
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_utilization:
+        value: 1.05006
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_utilization:
+        value: 1.11361
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 89.5522
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_reduction:
+        value: 0.546716
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_reduction:
+        value: 0.493547
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_reduction:
+        value: 0.492432
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_elastic_stress:
+        value: 246.073
+        unit: MPa
+        rel_tol: 1.0e-05
+      en_slenderness:
+        value: 1.17201
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_slenderness:
+        value: 1.18333
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_resistance:
+        value: 857.0910665271211
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4610-B1
+  title: 'Boundary: L/r above 150'
+  kind: boundary
+  source: 'L = 5.5 m: L/r = 164.'
+  inputs:
+    gross_area: 5381 mm**2
+    radius_of_gyration: 33.5 mm
+    effective_length: 5500 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    en_curve: b
+    gb_class: b
+  expect:
+    warnings:
+    - gb_slenderness_limit
+    results:
+      aisc_strength:
+        value: 310.947
+        unit: kN
+        rel_tol: 1.0e-05
+      en_resistance:
+        value: 351.862
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_resistance:
+        value: 300.565
+        unit: kN
+        rel_tol: 1.0e-05
+      en_to_aisc:
+        value: 1.13158
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_to_aisc:
+        value: 0.966614
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_reduction:
+        value: 0.180864
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_reduction:
+        value: 0.184196
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_reduction:
+        value: 0.183137
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_elastic_stress:
+        value: 73.2118
+        unit: MPa
+        rel_tol: 1.0e-05
+      en_slenderness:
+        value: 2.14868
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_slenderness:
+        value: 2.16944
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 164.17910447761193
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4610-B2
+  title: 'Boundary: L/r above 200'
+  kind: boundary
+  source: 'L = 7 m: L/r = 209.'
+  inputs:
+    gross_area: 5381 mm**2
+    radius_of_gyration: 33.5 mm
+    effective_length: 7000 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    en_curve: b
+    gb_class: b
+  expect:
+    warnings:
+    - slenderness_above_200
+    results:
+      aisc_strength:
+        value: 191.962
+        unit: kN
+        rel_tol: 1.0e-05
+      en_resistance:
+        value: 225.908
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_resistance:
+        value: 192.573
+        unit: kN
+        rel_tol: 1.0e-05
+      en_to_aisc:
+        value: 1.17684
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_to_aisc:
+        value: 1.00318
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_reduction:
+        value: 0.111656
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_reduction:
+        value: 0.118261
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_reduction:
+        value: 0.117336
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_elastic_stress:
+        value: 45.1971
+        unit: MPa
+        rel_tol: 1.0e-05
+      en_slenderness:
+        value: 2.73469
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_slenderness:
+        value: 2.76111
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 208.955223880597
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4610-R1
+  title: 'Reject: unknown EN curve'
+  kind: reject
+  inputs:
+    gross_area: 5381 mm**2
+    radius_of_gyration: 33.5 mm
+    effective_length: 3000 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    en_curve: e
+    gb_class: b
+  expect_error: invalid_value
+- id: G-4610-R2
+  title: 'Reject: zero area'
+  kind: reject
+  inputs:
+    gross_area: 0 mm**2
+    radius_of_gyration: 33.5 mm
+    effective_length: 3000 mm
+    yield_strength: 355 MPa
+    design_strength: 305 MPa
+    en_curve: b
+    gb_class: b
+  expect_error: out_of_scope

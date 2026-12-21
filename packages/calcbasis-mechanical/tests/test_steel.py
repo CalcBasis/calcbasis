@@ -4386,3 +4386,30 @@ def test_batch109_hong_kong_combined_check():
     assert braced["lateral_torsional_ratio"] == pytest.approx(800 / 1500 + 120 / 300 + 10 / 110)
     sway = _run("G-4609", frame="sway", beta_x=0, **base)
     assert sway["moment_factor_x"] == pytest.approx(0.6)
+
+
+def test_batch110_code_comparisons():
+    beam = _run(
+        "G-1410",
+        action="bending",
+        fabrication="welded",
+        depth="1200 mm",
+        flange_width="300 mm",
+        flange_thickness="12 mm",
+        web_thickness="8 mm",
+        fillet="6 mm",
+        yield_strength="355 MPa",
+    )
+    assert (beam["aisc_class"], beam["en_class"], beam["gb_grade"]) == (3.0, 4.0, 5.0)
+    col = _run(
+        "G-4610",
+        gross_area="5381 mm**2",
+        radius_of_gyration="33.5 mm",
+        effective_length="500 mm",
+        yield_strength="355 MPa",
+        design_strength="305 MPa",
+        en_curve="b",
+        gb_class="b",
+    )
+    assert col["en_reduction"] == pytest.approx(1.0)
+    assert col["en_resistance"] == pytest.approx(5381 * 355 / 1000)

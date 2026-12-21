@@ -97,6 +97,14 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "c_f": r"c_f",
+    "c_w": r"c_w",
+    "c/t_f": r"c/t_f",
+    "c/t_w": r"c/t_w",
+    "f_y,grade": r"f_{y,grade}",
+    "φ_cP_n": r"\phi_c P_n",
+    "F_cr/F_y": r"F_{cr}/F_y",
+    "λ_n": r"\lambda_n",
     "M̄_x": r"\bar{M}_x",
     "M̄_y": r"\bar{M}_y",
     "P̄_c": r"\bar{P}_c",
@@ -6941,6 +6949,42 @@ STEEL = {
             r"L_E = L_{LT},\ 0.8 L_{LT},\ 1.2 L_{LT} + 2D; \quad \times 1.2 \text{ for destabilizing loads}",
             r"\text{between restraints: } L_E = 1.0 L_{LT}\ (\text{normal}),\ 1.2 L_{LT}\ (\text{destabilizing})",
             r"\text{end segment: mean of the two values}",
+        ],
+    },
+    "mechanical/G-1410": {
+        "group": "steel-sections",
+        "slug": "g-1410-i-section-class-comparison",
+        "featured_case": "G-1410-V2",
+        "guidance": (
+            "Use this to see how one I or H section is classified under the American, European and Chinese steel codes at once: give the plate sizes, whether it is rolled or welded, and whether it acts as a beam or a column, and it measures each plate the way each code does and reports compact or slender, class 1 to 4, and grade S1 to S5."
+        ),
+        "formulas_latex": [
+            r"\text{AISC: } b = b_f/2, \quad h = d - 2t_f - 2r",
+            r"\text{EN: } c_f = (b_f - t_w)/2 - r, \quad c_w = d - 2t_f - 2r, \quad \varepsilon = \sqrt{235/f_y}",
+            r"\text{GB: } b = (b_f - t_w)/2 - r, \quad h_0 = d - 2t_f - 2r",
+            r"\text{AISC compression: } 0.56\sqrt{E/F_y} \text{ or } 0.64\sqrt{k_c E/F_y}; \ \text{web } 1.49\sqrt{E/F_y}",
+            r"\text{AISC bending: } 0.38,\ 1.0\sqrt{E/F_y}; \ \text{web } 3.76,\ 5.70\sqrt{E/F_y}",
+            r"\text{EN compression: } 9\varepsilon, 10\varepsilon, 14\varepsilon; \ \text{web } 33\varepsilon, 38\varepsilon, 42\varepsilon",
+            r"\text{EN bending: } 9\varepsilon, 10\varepsilon, 14\varepsilon; \ \text{web } 72\varepsilon, 83\varepsilon, 124\varepsilon",
+            r"\text{GB beam: } 9, 11, 13, 15\varepsilon_k, 20; \ \text{web } 65, 72, 93, 124\varepsilon_k, 250",
+            r"\text{GB column: } (10 + 0.1\lambda)\varepsilon_k; \ \text{web } (25 + 0.5\lambda)\varepsilon_k",
+        ],
+    },
+    "mechanical/G-4610": {
+        "group": "steel-columns",
+        "slug": "g-4610-column-code-comparison",
+        "featured_case": "G-4610-V1",
+        "guidance": (
+            "Use this to compare the buckling resistance of one axially loaded steel column under the American, European and Chinese codes: give the area, radius of gyration, effective length, steel strength, the EN buckling curve and the GB section class, and it returns all three resistances side by side with their ratio to the AISC value."
+        ),
+        "formulas_latex": [
+            r"\lambda = L_c/r",
+            r"\text{AISC: } F_e = \pi^2 E/\lambda^2; \quad F_{cr} = 0.658^{F_y/F_e} F_y \text{ or } 0.877 F_e",
+            r"\text{AISC: } \phi_c P_n = 0.90\, F_{cr} A",
+            r"\text{EN: } \bar\lambda = (\lambda/\pi)\sqrt{f_y/E}; \quad \chi \text{ from curve a0 to d}",
+            r"\text{EN: } N_{b,Rd} = \chi A f_y/\gamma_{M1}",
+            r"\text{GB: } \lambda_n = (\lambda/\pi)\sqrt{f_y/E}; \quad \varphi \text{ from class a to d}",
+            r"\text{GB: } N_u = \varphi A f",
         ],
     },
 }
