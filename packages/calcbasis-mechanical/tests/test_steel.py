@@ -4522,3 +4522,12 @@ def test_batch117_plate_shear_wall():
     )
     assert r["panel_spacing"] == pytest.approx(1000.0)
     assert r["elastic_shear_buckling_stress"] > 137.0
+
+
+def test_batch118_performance_coefficients():
+    from calcbasis_mechanical.steel.g8510_gb_performance_coefficient import DUCTILITY, MINIMUM
+
+    assert [MINIMUM[k] for k in range(1, 8)] == [1.10, 0.9, 0.70, 0.55, 0.45, 0.35, 0.28]
+    assert DUCTILITY["C"][7] == 1 and 1 not in DUCTILITY["B"]
+    r = _run("G-8510", performance_level=4, system="frame", plastic_zone_steel="Q345", elastic_zone_steel="Q235")
+    assert r["overstrength_factor"] == pytest.approx(1.05)
