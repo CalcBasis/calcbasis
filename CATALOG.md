@@ -331,7 +331,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-6005`](#mechanicalg-6005) | Column without stiffeners at beam flanges (GB 50017) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-6006`](#mechanicalg-6006) | Column transverse stiffeners at concentrated forces (AISC 360 J10.8) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/G-6007`](#mechanicalg-6007) | Column web doubler plate for panel-zone shear (AISC 360 J10.6, J10.9) | `open` | available | 1.0.0 | 9 |
-| [`mechanical/G-6008`](#mechanicalg-6008) | Seismic panel zone of a steel frame joint: yield, thickness and strength (GB 50011) | `open` | available | 1.0.0 | 8 |
+| [`mechanical/G-6008`](#mechanicalg-6008) | Seismic panel zone of a steel frame joint: yield, thickness and strength (GB 50011, GB 50017) | `open` | available | 1.1.0 | 18 |
 | [`mechanical/G-6009`](#mechanicalg-6009) | Column stiffener check at beam flange forces (AISC 360 J10) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/G-6101`](#mechanicalg-6101) | Moment connection flange forces from moment and axial force | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-6107`](#mechanicalg-6107) | GB 50017 dog-bone (reduced beam section) joint geometry (17.3.8) | `open` | available | 1.0.0 | 8 |
@@ -437,9 +437,9 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-8411`](#mechanicalg-8411) | Required fire protection thickness for a fire resistance time and critical temperature (EN 1993-1-2 4.2.5.2) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-8412`](#mechanicalg-8412) | Member strength in fire by the AISC simple method: tension, compression, flexure (AISC 360 appendix 4.2.4d) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-8416`](#mechanicalg-8416) | Equivalent time of standard fire exposure t_e,d (EN 1991-1-2 annex F) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/G-8502`](#mechanicalg-8502) | Strong column, weak beam check at a steel frame joint (GB 50011) | `open` | available | 1.0.0 | 10 |
+| [`mechanical/G-8502`](#mechanicalg-8502) | Strong column, weak beam check at a steel frame joint (GB 50011, GB 50017) | `open` | available | 1.1.0 | 19 |
 | [`mechanical/G-8505`](#mechanicalg-8505) | Central braces under seismic action: buckling check and chevron beam unbalanced force (GB 50011) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/G-8506`](#mechanicalg-8506) | Link beam of an eccentrically braced frame: shear capacity, length and stiffeners (GB 50011) | `open` | available | 1.0.0 | 9 |
+| [`mechanical/G-8506`](#mechanicalg-8506) | Link beam of an eccentrically braced frame: shear capacity, length and stiffeners (GB 50011, GB 50017) | `open` | available | 1.1.0 | 14 |
 | [`mechanical/G-8507`](#mechanicalg-8507) | Buckling restrained brace: capacities, restraint ratio and restraining unit bending (JGJ 99) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-8509`](#mechanicalg-8509) | Seismic capacity-design forces of beams, columns and brace beams (GB 50017 ch. 17) | `open` | available | 1.0.0 | 12 |
 | [`mechanical/G-8510`](#mechanicalg-8510) | Performance-based seismic design of steel structures: performance coefficients (GB 50017 ch. 17) | `open` | available | 1.0.0 | 14 |
@@ -20770,19 +20770,22 @@ Related: `mechanical/G-6001`, `mechanical/G-6006`, `mechanical/G-6009`
 
 ## mechanical/G-6008
 
-**Seismic panel zone of a steel frame joint: yield, thickness and strength (GB 50011)**
+**Seismic panel zone of a steel frame joint: yield, thickness and strength (GB 50011, GB 50017)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
-Checks the column panel zone of a seismic steel moment frame joint by GB 50011 clause 8.2.5: yield under the beams' full plastic moments with the reduction factor ψ, the minimum web thickness (h_b + h_c)/90 and the strength under design moments with γ_RE = 0.75, for I, box and circular tube columns.
+Checks the column panel zone of a seismic steel moment frame joint by GB 50011 clause 8.2.5: yield under the beams' full plastic moments with the reduction factor ψ, the minimum web thickness (h_b + h_c)/90 and the strength under design moments with γ_RE = 0.75, for I, box and circular tube columns. Option gb50017 applies GB 50017 clause 17.2.10 instead: α_p(M_pb1 + M_pb2)/V_p ≤ (4/3)·f_yv for member ductility classes I and II, and (M_b1 + M_b2)/V_p ≤ f_ps for classes III to V.
 
-When to use: Use this to check the column panel zone of a seismic steel moment frame joint to GB 50011: give the seismic grade, the column type, the panel dimensions between flange centre lines, the web thickness and the beams' plastic moments, and optionally the design moments, and it returns the yield, thickness and strength ratios.
+When to use: Use this to check the column panel zone of a seismic steel moment frame joint to GB 50011: give the seismic grade, the column type, the panel dimensions between flange centre lines, the web thickness and the beams' plastic moments, and optionally the design moments, and it returns the yield, thickness and strength ratios. Set code to gb50017 for GB 50017 clause 17.2.10, with the member ductility class.
 
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `seismic_grade` | — | yes | one of: `grade_1`, `grade_2`, `grade_3`, `grade_4` | Seismic grade (抗震等级) of the frame. |
+| `code` | — | no | one of: `gb50011`, `gb50017` | Standard: GB 50011 clause 8.2.5, or GB 50017 clause 17.2.10 (performance-based seismic design). |
+| `seismic_grade` | — | no | one of: `grade_1`, `grade_2`, `grade_3`, `grade_4` | Seismic grade (抗震等级) of the frame; GB 50011 only. |
+| `ductility_class` | — | no | one of: `I`, `II`, `III`, `IV`, `V` | Member ductility class (构件延性等级) I to V; GB 50017 only. |
+| `joint_position` | — | no | one of: `edge`, `interior` | Edge or interior column, for α_p of GB 50017. |
 | `column_type` | — | yes | one of: `h_section`, `box`, `circular_tube` | Section of the column. |
 | `beam_depth` | mm | yes | > 0 | Distance between the mid-thicknesses of the beam flanges. |
 | `column_depth` | mm | yes | > 0 | Distance between the mid-thicknesses of the column flanges, or of the tube wall on a diameter. |
@@ -20793,6 +20796,8 @@ When to use: Use this to check the column panel zone of a seismic steel moment f
 | `moment_1` | kN*m | no | ≥ 0 | Design moment of the beam on one side, from the seismic combination. |
 | `moment_2` | kN*m | no | ≥ 0 | Design moment of the beam on the other side, acting in the same sense on the panel. |
 | `shear_strength` | MPa | no | > 0 | Design shear strength of the panel steel. |
+| `panel_slenderness` | — | no | > 0 | Normalised slenderness λ_n,s of the panel zone by 12.3.3; GB 50017 classes III to V. |
+| `axial_ratio` | — | no | ≥ 0, ≤ 0.99; default 0 | Axial force ratio N/(A·f) of the column, for the f_ps correction above 0.4; GB 50017 classes III to V. |
 
 **Outputs**
 
@@ -20800,9 +20805,11 @@ When to use: Use this to check the column panel zone of a seismic steel moment f
 | --- | --- | --- |
 | `yield_ratio` | — | ψ(M_pb1 + M_pb2)/V_p over (4/3)·f_yv. |
 | `thickness_ratio` | — | (h_b + h_c)/90 over t_w (I and box columns). |
-| `strength_ratio` | — | (M_b1 + M_b2)/V_p over (4/3)·f_v/γ_RE (I and box columns). |
+| `strength_ratio` | — | (M_b1 + M_b2)/V_p over (4/3)·f_v/γ_RE (I and box columns); for GB 50017 over f_ps. |
 | `minimum_thickness` | mm | (h_b + h_c)/90. |
-| `yield_stress` | MPa | ψ(M_pb1 + M_pb2)/V_p. |
+| `yield_stress` | MPa | ψ(M_pb1 + M_pb2)/V_p; α_p(M_pb1 + M_pb2)/V_p for GB 50017. |
+| `panel_strength` | MPa | f_ps by 12.3.3 (GB 50017). |
+| `moment_factor` | — | α_p (GB 50017). |
 | `design_stress` | MPa | (M_b1 + M_b2)/V_p. |
 | `shear_yield_strength` | MPa | f_yv = 0.58·f_y. |
 | `reduction_factor` | — | ψ for the seismic grade. |
@@ -20815,11 +20822,15 @@ When to use: Use this to check the column panel zone of a seismic steel moment f
 - `t_w ≥ (h_b + h_c)/90`
 - `(M_b1 + M_b2)/V_p ≤ (4/3)·f_v/γ_RE,   γ_RE = 0.75`
 - `ψ = 0.7 (grades 1, 2),  0.6 (grades 3, 4)`
+- `GB 50017, classes I, II:  α_p·(M_pb1 + M_pb2)/V_p ≤ (4/3)·f_yv`
+- `α_p = 0.95 (edge column),  0.85 (interior column)`
+- `GB 50017, classes III to V:  (M_b1 + M_b2)/V_p ≤ f_ps`
 
 **Assumptions**
 
 - h_b and h_c in the thickness rule are taken between flange centre lines, as the commentary describes.
 - Moments are entered as magnitudes acting in the same sense on the panel.
+- For GB 50017, f_yv = 0.58·f_y as defined in 17.2.8, and the transverse stiffeners level with the beam flanges are at least as thick as the flanges, as 17.2.10 item 1 requires.
 
 **Limitations**
 
@@ -20830,13 +20841,15 @@ When to use: Use this to check the column panel zone of a seismic steel moment f
 **Methods and sources**
 
 - GB/T 50011-2010 (2024 edition), Standard for seismic design of buildings (建筑抗震设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Yield of the panel zone: ψ(M_pb1 + M_pb2)/V_p ≤ (4/3)·f_yv, f_yv = 0.58·f_y, ψ = 0.7 for grades 1 and 2 and 0.6 for grades 3 and 4; V_p = h_b1·h_c1·t_w (I section), 1.8·h_b1·h_c1·t_w (box), (π/2)·h_b1·h_c1·t_w (circular tube), with h_b1 and h_c1 between flange mid-thicknesses. For I and box columns also t_w ≥ (h_b + h_c)/90 and (M_b1 + M_b2)/V_p ≤ (4/3)·f_v/γ_RE with γ_RE = 0.75. The commentary says the panel dimensions are taken between flange centre lines, so h_b and h_c are taken as h_b1 and h_c1 here. Method cited; text not reproduced. Checked against a public online copy of GB/T 50011-2010 (2024 edition) on 2026-12-21.
+- GB 50017-2017, Standard for design of steel structures (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Frame joints with rigid beam-to-column connections, H and box columns, transverse stiffeners level with the beam flanges at least as thick as the flanges. Member ductility class I or II: α_p(M_pb1 + M_pb2)/V_p ≤ (4/3)·f_yv, with α_p = 0.95 for edge columns and 0.85 for interior columns. Class III, IV or V: (M_b1 + M_b2)/V_p ≤ f_ps, M_b from the design earthquake performance combination (17.2.3-1). V_p and f_ps by 12.3.3. f_yv is taken as 0.58·f_y, the value 17.2.8 gives. Method cited; text not reproduced. Checked against a public online copy of GB 50017-2017 on 2026-12-21.
 
-**Verification**: 8 cases (1 boundary, 5 hand_calculation, 2 reject), in [`validation/mechanical/G-6008.yaml`](validation/mechanical/G-6008.yaml).
+**Verification**: 18 cases (2 boundary, 10 hand_calculation, 6 reject), in [`validation/mechanical/G-6008.yaml`](validation/mechanical/G-6008.yaml).
 
-Related: `mechanical/G-6004`, `mechanical/G-8502`
+Related: `mechanical/G-6004`, `mechanical/G-8502`, `mechanical/G-8510`
 
 **History**
 
+- 2026-12-21 · 1.1.0 · change · Adds option code gb50017: GB 50017 clause 17.2.10, α_p(M_pb1 + M_pb2)/V_p ≤ (4/3)·f_yv for member ductility classes I and II and (M_b1 + M_b2)/V_p ≤ f_ps for classes III to V. ([#421](https://github.com/CalcBasis/calcbasis/pull/421))
 - 2026-12-21 · 1.0.0 · added · First release. ([#414](https://github.com/CalcBasis/calcbasis/pull/414))
 
 ## mechanical/G-6009
@@ -28285,21 +28298,26 @@ When to use: Use this to convert the design fire load of a compartment into an e
 
 ## mechanical/G-8502
 
-**Strong column, weak beam check at a steel frame joint (GB 50011)**
+**Strong column, weak beam check at a steel frame joint (GB 50011, GB 50017)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
-Checks the strong column, weak beam rule of GB 50011 clause 8.2.5 at a steel moment frame joint: the plastic moment capacity of the columns, reduced for axial force, against η times that of the beams, with η = 1.15, 1.10 or 1.05 for seismic grades 1 to 3. Beams with reduced or enlarged flanges add the hinge shear times its offset from the column face. The exemptions of the clause are flagged.
+Checks the strong column, weak beam rule of GB 50011 clause 8.2.5 at a steel moment frame joint: the plastic moment capacity of the columns, reduced for axial force, against η times that of the beams, with η = 1.15, 1.10 or 1.05 for seismic grades 1 to 3. Beams with reduced or enlarged flanges add the hinge shear times its offset from the column face. The exemptions of the clause are flagged. Option gb50017 applies GB 50017 clause 17.2.5 instead: the factor is the steel overstrength η_y, times 1.1 for column sections of class S3 or S4.
 
-When to use: Use this to check strong column, weak beam at a steel moment frame joint to GB 50011: give the seismic grade, the plastic moduli, areas and seismic axial forces of the columns above and below, and the plastic moduli of the beams, and it compares the column capacity reduced for axial force with η times the beam capacity and flags the exemptions.
+When to use: Use this to check strong column, weak beam at a steel moment frame joint to GB 50011: give the seismic grade, the plastic moduli, areas and seismic axial forces of the columns above and below, and the plastic moduli of the beams, and it compares the column capacity reduced for axial force with η times the beam capacity and flags the exemptions. Set code to gb50017 for GB 50017 clause 17.2.5, with the column section class and the steels for η_y.
 
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `seismic_grade` | — | yes | one of: `grade_1`, `grade_2`, `grade_3` | Seismic grade (抗震等级) of the frame. |
+| `code` | — | no | one of: `gb50011`, `gb50017` | Standard: GB 50011 clause 8.2.5, or GB 50017 clause 17.2.5 (performance-based seismic design). |
+| `seismic_grade` | — | no | one of: `grade_1`, `grade_2`, `grade_3` | Seismic grade (抗震等级) of the frame; GB 50011 only. |
+| `column_class` | — | no | one of: `S1`, `S2`, `S3`, `S4` | Width-to-thickness class of the column section, S1 to S4; GB 50017 only. |
+| `column_steel` | — | no | one of: `Q235`, `Q345` | Steel of the column (elastic zone) for η_y; Q345 stands for Q345 and higher. |
+| `beam_steel` | — | no | one of: `Q235`, `Q345` | Steel of the beam (plastic zone) for η_y; Q345 stands for Q345 and Q345GJ. |
+| `overstrength` | — | no | > 0 | Steel overstrength factor η_y, to override table 17.2.2-3, for example f_y,act/f_y from tests. |
 | `column_yield` | MPa | yes | > 0 | Yield strength of the column steel. |
-| `lower_column_modulus` | mm**3 | yes | > 0 | Plastic section modulus of the column below the joint. |
+| `lower_column_modulus` | mm**3 | yes | > 0 | Plastic section modulus of the column below the joint (W_E of table 17.2.2-2 for GB 50017). |
 | `lower_axial` | kN | yes | ≥ 0 | Axial compression of the column below the joint in the seismic combination. |
 | `lower_area` | mm**2 | yes | > 0 | Section area of the column below the joint. |
 | `upper_column_modulus` | mm**3 | no | > 0 | Plastic section modulus of the column above the joint; leave out at a roof joint. |
@@ -28310,7 +28328,7 @@ When to use: Use this to check strong column, weak beam at a steel moment frame 
 | `beam_yield` | MPa | yes | > 0 | Yield strength of the beam steel. |
 | `hinge_shear_moment` | kN*m | no | ≥ 0 | Sum over the beams of the plastic hinge shear times the distance from the hinge to the column face. |
 | `axial_ratio` | — | no | ≥ 0 | Axial compression ratio of the column, to test the exemption at 0.4. |
-| `exemption` | — | no | one of: `none`, `strong_storey`, `low_double_seismic_axial`, `braced_joint` | Other exemption of clause 8.2.5: a storey 25 % stronger in shear than the storey above, N2 ≤ φ·A_c·f, or a joint connected to braces. |
+| `exemption` | — | no | one of: `none`, `strong_storey`, `low_double_seismic_axial`, `braced_joint`, `top_storey`, `weak_columns_20pct`, `ductility_v` | Other exemption. GB 50011 8.2.5: strong_storey, low_double_seismic_axial (N2 ≤ φ·A_c·f) or braced_joint. GB 50017 17.2.5: top_storey (also single-storey frames), strong_storey, weak_columns_20pct, braced_joint or ductility_v. |
 
 **Outputs**
 
@@ -28319,8 +28337,9 @@ When to use: Use this to check strong column, weak beam at a steel moment frame 
 | `ratio` | — | Column capacity over the required beam capacity; at least 1. |
 | `column_capacity` | kN*m | ΣW_pc(f_yc − N/A_c). |
 | `beam_demand` | kN*m | η·ΣW_pb·f_yb, plus ΣV_pb·s for reduced ends. |
-| `strong_column_factor` | — | η for the seismic grade. |
+| `strong_column_factor` | — | η for the seismic grade; for GB 50017 η_y or 1.1·η_y. |
 | `exempt` | — | 1 if the joint is exempt from the check. |
+| `overstrength` | — | η_y (GB 50017). |
 | `lower_column_capacity` | kN*m | Lower column term. |
 | `upper_column_capacity` | kN*m | Upper column term. |
 
@@ -28329,28 +28348,36 @@ When to use: Use this to check strong column, weak beam at a steel moment frame 
 - `ΣW_pc·(f_yc − N/A_c) ≥ η·ΣW_pb·f_yb`
 - `reduced or enlarged ends:  ΣW_pc·(f_yc − N/A_c) ≥ Σ(η·W_pb1·f_yb + V_pb·s)`
 - `η = 1.15 (grade 1),  1.10 (grade 2),  1.05 (grade 3)`
+- `GB 50017:  ΣW_Ec·(f_yc − N_p/A_c) ≥ k·η_y·ΣW_Eb·f_yb`
+- `changed ends:  ΣW_Ec·(f_yc − N_p/A_c) ≥ k·η_y·(ΣW_Eb1·f_yb + V_pb·s)`
+- `k = 1.0 (S1, S2),  1.1 (S3, S4)`
 
 **Assumptions**
 
 - Each column term uses its own axial force from the seismic combination.
 - The beam moduli are summed over the beams on both sides of the joint.
+- For GB 50017, η_y takes the beam as the plastic zone and the column as the elastic zone of table 17.2.2-3, as clause 17.2.2 directs.
 
 **Limitations**
 
 - Seismic grade 4 is not covered; clause 8.2.5 gives η only for grades 1 to 3.
+- For tube beams the 1.1 factor of table 17.2.2-3 is not applied; enter η_y as overstrength instead.
+- For GB 50017 the section moduli W_E and the axial force N_p of the performance combination are inputs.
 - Appendix H.2.7 for multi-storey factory buildings uses other factors and is not covered.
 - The panel zone checks of clause 8.2.5 items 2 and 3 are in G-6008.
 
 **Methods and sources**
 
 - GB/T 50011-2010 (2024 edition), Standard for seismic design of buildings (建筑抗震设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Full plastic capacities at a frame joint: ΣW_pc(f_yc − N/A_c) ≥ η·ΣW_pb·f_yb for beams of constant section, and ΣW_pc(f_yc − N/A_c) ≥ Σ(η·W_pb1·f_yb + V_pb·s) for beams with reduced or enlarged flanges at the ends, where s is the distance from the plastic hinge to the column face. Strong column factor η = 1.15, 1.10 and 1.05 for seismic grades 1, 2 and 3. Exempt: a storey whose shear capacity is 25 % above the storey above; a column with axial compression ratio not above 0.4, or with N2 ≤ φ·A_c·f where N2 is the combined axial force under twice the seismic action; joints connected to braces. Method cited; text not reproduced. Checked against a public online copy of GB/T 50011-2010 (2024 edition) on 2026-12-21.
+- GB 50017-2017, Standard for design of steel structures (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Seismic performance-based design: ΣW_Ec(f_yc − N_p/A_c) ≥ η_y·ΣW_Eb·f_yb for column sections of width-to-thickness class S1 or S2 and ≥ 1.1·η_y·ΣW_Eb·f_yb for S3 or S4; beams with changed flanges at the ends: η_y·(ΣW_Eb1·f_yb + V_pb·s), times 1.1 for S3 or S4. W_E by table 17.2.2-2; N_p is the column axial force of the performance combination (17.2.3-1). η_y by table 17.2.2-3 with the beam as the plastic zone and the column as the elastic zone: plastic Q235 with elastic Q235 1.15, with Q345 or higher 1.2; plastic Q345 or Q345GJ with elastic Q235 1.05, with Q345 or higher 1.1; tubes in the plastic zone × 1.1. Exempt (item 2): single-storey frames and top-storey columns; regular frames whose storey shear capacity is 25 % above the storey above; columns failing the rule that together give at most 20 % of the storey shear capacity; columns connected to braces; axial ratio N_p/N_y not above 0.4 with sections of class S3 or better; columns meeting the capacity of member ductility class V. Method cited; text not reproduced. Checked against a public online copy of GB 50017-2017 on 2026-12-21.
 
-**Verification**: 10 cases (2 boundary, 5 hand_calculation, 3 reject), in [`validation/mechanical/G-8502.yaml`](validation/mechanical/G-8502.yaml).
+**Verification**: 19 cases (3 boundary, 10 hand_calculation, 6 reject), in [`validation/mechanical/G-8502.yaml`](validation/mechanical/G-8502.yaml).
 
-Related: `mechanical/G-6008`, `mechanical/G-8506`
+Related: `mechanical/G-6008`, `mechanical/G-8506`, `mechanical/G-8510`
 
 **History**
 
+- 2026-12-21 · 1.1.0 · change · Adds option code gb50017: GB 50017 clause 17.2.5 with the steel overstrength η_y of table 17.2.2-3, times 1.1 for column sections of class S3 or S4, and its exemptions. ([#421](https://github.com/CalcBasis/calcbasis/pull/421))
 - 2026-12-21 · 1.0.0 · added · First release. ([#414](https://github.com/CalcBasis/calcbasis/pull/414))
 
 ## mechanical/G-8505
@@ -28425,18 +28452,19 @@ Related: `mechanical/G-2302`, `mechanical/G-8506`
 
 ## mechanical/G-8506
 
-**Link beam of an eccentrically braced frame: shear capacity, length and stiffeners (GB 50011)**
+**Link beam of an eccentrically braced frame: shear capacity, length and stiffeners (GB 50011, GB 50017)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
-Checks the link (消能梁段) of a steel eccentrically braced frame by GB 50011: shear capacity as the lesser of web yield 0.58·A_w·f_ay and 2·M_lp/a, reduced when the axial force exceeds 0.15·A·f, with φ = 0.9 and γ_RE = 0.75 (8.2.7); the length limit under axial force above 0.16·A·f; and the spacing and size of web stiffeners from the length ratio a·V_l/M_lp (8.5.3).
+Checks the link (消能梁段) of a steel eccentrically braced frame by GB 50011: shear capacity as the lesser of web yield 0.58·A_w·f_ay and 2·M_lp/a, reduced when the axial force exceeds 0.15·A·f, with φ = 0.9 and γ_RE = 0.75 (8.2.7); the length limit under axial force above 0.16·A·f; and the spacing and size of web stiffeners from the length ratio a·V_l/M_lp (8.5.3). Option gb50017 takes the shear capacity of GB 50017 clause 17.2.8 instead, with the yield strength throughout and no φ or γ_RE, to compare with the shear of the performance combination.
 
-When to use: Use this to check the link beam of a steel eccentrically braced frame to GB 50011: give the I section, the link length, the steel strengths and the link's design shear and axial force, and it returns the seismic shear ratio, the length limit under axial force and the stiffener spacing and size.
+When to use: Use this to check the link beam of a steel eccentrically braced frame to GB 50011: give the I section, the link length, the steel strengths and the link's design shear and axial force, and it returns the seismic shear ratio, the length limit under axial force and the stiffener spacing and size. Set code to gb50017 for the GB 50017 clause 17.2.8 capacity against the shear of the performance combination.
 
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
+| `code` | — | no | one of: `gb50011`, `gb50017` | Standard: GB 50011 clause 8.2.7, or GB 50017 clause 17.2.8 (performance-based seismic design). |
 | `depth` | mm | yes | > 0 | Overall depth of the link section. |
 | `flange_thickness` | mm | yes | > 0 | Flange thickness. |
 | `web_thickness` | mm | yes | > 0 | Web thickness. |
@@ -28444,9 +28472,9 @@ When to use: Use this to check the link beam of a steel eccentrically braced fra
 | `area` | mm**2 | yes | > 0 | Section area of the link. |
 | `plastic_modulus` | mm**3 | yes | > 0 | Plastic section modulus of the link. |
 | `length` | mm | yes | > 0 | Net length of the link. |
-| `design_strength` | MPa | yes | > 0 | Design strength of the link steel. |
+| `design_strength` | MPa | no | > 0 | Design strength of the link steel; GB 50011 only. |
 | `yield_strength` | MPa | yes | > 0 | Yield strength of the link steel. |
-| `shear_force` | kN | yes | ≥ 0 | Design shear force in the link. |
+| `shear_force` | kN | yes | ≥ 0 | Design shear force in the link; for GB 50017 the shear of the performance combination. |
 | `axial_force` | kN | no | ≥ 0; default 0 | Design axial force in the link. |
 | `phi` | — | no | > 0; default 0.9 | Coefficient φ of expressions (8.2.7). |
 
@@ -28454,8 +28482,8 @@ When to use: Use this to check the link beam of a steel eccentrically braced fra
 
 | Name | Unit | Description |
 | --- | --- | --- |
-| `shear_ratio` | — | V over φ·V_l/γ_RE (or φ·V_lc/γ_RE). |
-| `shear_resistance` | kN | φ·V_l/γ_RE or φ·V_lc/γ_RE. |
+| `shear_ratio` | — | V over φ·V_l/γ_RE (or φ·V_lc/γ_RE); for GB 50017 over V_l or V_lc. |
+| `shear_resistance` | kN | φ·V_l/γ_RE or φ·V_lc/γ_RE; V_l or V_lc for GB 50017. |
 | `link_shear_capacity` | kN | V_l or V_lc. |
 | `governing_mode` | — | 1 web shear yield, 2 flexural yield at the link ends. |
 | `length_ratio` | — | a·V_l/M_lp with V_l = 0.58·A_w·f_ay. |
@@ -28463,9 +28491,9 @@ When to use: Use this to check the link beam of a steel eccentrically braced fra
 | `stiffener_spacing` | mm | Largest spacing of intermediate web stiffeners. |
 | `end_stiffener_width` | mm | Least width of each end stiffener, b_f/2 − t_w. |
 | `end_stiffener_thickness` | mm | Least end stiffener thickness, max(0.75·t_w, 10 mm). |
-| `plastic_moment` | kN*m | M_lp = f·W_p. |
+| `plastic_moment` | kN*m | M_lp = f·W_p (W_p·f_y for GB 50017). |
 | `web_area` | mm**2 | A_w = (h − 2t_f)·t_w. |
-| `axial_ratio` | — | N/(A·f). |
+| `axial_ratio` | — | N/(A·f), or N_p,l/(A·f_y) for GB 50017. |
 
 **Formulas**
 
@@ -28476,11 +28504,15 @@ When to use: Use this to check the link beam of a steel eccentrically braced fra
 - `N > 0.16·A·f:  a ≤ k·1.6·M_lp/V_l,   ρ = N/V`
 - `k = 1 (ρ·A_w/A < 0.3),   1.15 − 0.5·ρ·A_w/A (otherwise)`
 - `stiffener spacing ≤ 30·t_w − h/5 (a·V_l/M_lp ≤ 1.6),  52·t_w − h/5 (2.6 to 5)`
+- `GB 50017:  V_l = min(A_w·f_yv,  2·W_p·f_y/a),   f_yv = 0.58·f_y`
+- `N_p,l > 0.15·A·f_y:  V_lc = min(A_w·f_yv·√(1 − n²),  2.4·W_p·f_y·(1 − n)/a)`
+- `n = N_p,l/(A·f_y),   V ≤ V_l or V_lc`
 
 **Assumptions**
 
 - Between length ratios 1.6 and 2.6 the stiffener spacing limit is interpolated linearly in a·V_l/M_lp.
 - The length and stiffener rules use V_l = 0.58·A_w·f_ay, the web shear yield value without axial reduction.
+- With option gb50017 the length and stiffener rules of GB 50011 8.5.3 are still applied, with M_lp = W_p·f_y, since clause 17.2.8 gives only the shear capacity.
 
 **Limitations**
 
@@ -28490,13 +28522,15 @@ When to use: Use this to check the link beam of a steel eccentrically braced fra
 **Methods and sources**
 
 - GB/T 50011-2010 (2024 edition), Standard for seismic design of buildings (建筑抗震设计标准) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. N ≤ 0.15·A·f: V ≤ φ·V_l/γ_RE, V_l = min(0.58·A_w·f_ay, 2·M_lp/a), A_w = (h − 2t_f)·t_w, M_lp = f·W_p. N > 0.15·A·f: V ≤ φ·V_lc/γ_RE, V_lc = min(0.58·A_w·f_ay·√(1 − (N/(A·f))²), 2.4·M_lp·[1 − N/(A·f)]/a). φ may be taken as 0.9 and γ_RE = 0.75. When N > 0.16·A·f the length is limited to a < 1.6·M_lp/V_l for ρ·A_w/A < 0.3 and a ≤ [1.15 − 0.5·ρ·A_w/A]·1.6·M_lp/V_l otherwise, ρ = N/V. Intermediate web stiffeners: spacing ≤ 30·t_w − h/5 for a ≤ 1.6·M_lp/V_l; ≤ 52·t_w − h/5, plus stiffeners 1.5·b_f from each end, for 2.6 < a·V_l/M_lp ≤ 5; linear interpolation between; none above 5. End stiffeners each side at least b_f/2 − t_w wide and max(0.75·t_w, 10 mm) thick. Two readings of the clause: in the length rules V_l is taken as the web shear yield value 0.58·A_w·f_ay, since with the lesser value a·V_l/M_lp could never exceed 2 and the rules above 2.6 would be void; and the interpolation is applied to the spacing limit against a·V_l/M_lp. Method cited; text not reproduced. Checked against a public online copy of GB/T 50011-2010 (2024 edition) on 2026-12-21.
+- GB 50017-2017, Standard for design of steel structures (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Shear capacity of the link for performance-based seismic design, with yield values: N_p,l ≤ 0.15·A·f_y: V_l = min(A_w·f_yv, 2·W_p,l·f_y/a); N_p,l > 0.15·A·f_y: V_lc = min(2.4·W_p,l·f_y·[1 − N_p,l/(A·f_y)]/a, A_w·f_yv·√(1 − [N_p,l/(A·f_y)]²)); f_yv may be taken as 0.58·f_y. Method cited; text not reproduced. Checked against a public online copy of GB 50017-2017 on 2026-12-21.
 
-**Verification**: 9 cases (2 boundary, 5 hand_calculation, 2 reject), in [`validation/mechanical/G-8506.yaml`](validation/mechanical/G-8506.yaml).
+**Verification**: 14 cases (3 boundary, 8 hand_calculation, 3 reject), in [`validation/mechanical/G-8506.yaml`](validation/mechanical/G-8506.yaml).
 
-Related: `mechanical/G-8502`, `mechanical/G-6008`
+Related: `mechanical/G-8502`, `mechanical/G-6008`, `mechanical/G-8509`
 
 **History**
 
+- 2026-12-21 · 1.1.0 · change · Adds option code gb50017: the link shear capacity of GB 50017 clause 17.2.8 with the yield strength and no φ or γ_RE. ([#421](https://github.com/CalcBasis/calcbasis/pull/421))
 - 2026-12-21 · 1.0.0 · added · First release. ([#414](https://github.com/CalcBasis/calcbasis/pull/414))
 
 ## mechanical/G-8507

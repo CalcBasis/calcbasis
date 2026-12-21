@@ -483,3 +483,275 @@ cases:
     shear_force: 600 kN
     axial_force: 3000 kN
   expect_error: out_of_scope
+- id: G-8506-V6
+  title: 'GB 50017: short link without axial force'
+  kind: hand_calculation
+  source: A_w = 368 × 10 = 3680 mm²; V_l = min(3680 × 0.58 × 345, 2 × 1.4e6 × 345/800) = min(736.4, 1207.5) = 736.4
+    kN (17.2.8-1, -2); 600/736.4 = 0.815.
+  inputs:
+    code: gb50017
+    depth: 400 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    flange_width: 200 mm
+    area: 10000 mm**2
+    plastic_modulus: 1400000 mm**3
+    length: 800 mm
+    yield_strength: 345 MPa
+    shear_force: 600 kN
+  expect:
+    no_warnings: true
+    results:
+      shear_ratio:
+        value: 0.81481
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 736.368
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 1.21966
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_spacing:
+        value: 220.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_stiffener_width:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_stiffener_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      web_area:
+        value: 3680.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      link_shear_capacity:
+        value: 736.3679999999999
+        unit: kN
+        rel_tol: 1.0e-09
+      plastic_moment:
+        value: 483.0
+        unit: kN*m
+        rel_tol: 1.0e-09
+- id: G-8506-V7
+  title: 'GB 50017: axial force 800 kN'
+  kind: hand_calculation
+  source: 'n = 800e3/(10000 × 345) = 0.2319 > 0.15: V_lc = min(736.4 × √(1 − n²), 2.4 × 483 × (1 − n)/0.8) = 716.3
+    kN.'
+  inputs:
+    code: gb50017
+    depth: 400 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    flange_width: 200 mm
+    area: 10000 mm**2
+    plastic_modulus: 1400000 mm**3
+    length: 800 mm
+    yield_strength: 345 MPa
+    shear_force: 600 kN
+    axial_force: 800 kN
+  expect:
+    no_warnings: true
+    results:
+      shear_ratio:
+        value: 0.837641
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 716.297
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 1.21966
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_limit:
+        value: 949.425
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_spacing:
+        value: 220.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_stiffener_width:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_stiffener_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 483.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_area:
+        value: 3680.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.231884
+        unit: '1'
+        rel_tol: 1.0e-05
+      link_shear_capacity:
+        value: 716.2971352169433
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8506-V8
+  title: 'GB 50017: long link, 2000 mm'
+  kind: hand_calculation
+  source: '2 × 483/2.0 = 483 kN governs (mode 2); a·V_l/M_lp = 2000 × 736.4/483e3 = 3.05: long link.'
+  inputs:
+    code: gb50017
+    depth: 400 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    flange_width: 200 mm
+    area: 10000 mm**2
+    plastic_modulus: 1400000 mm**3
+    length: 2000 mm
+    yield_strength: 345 MPa
+    shear_force: 400 kN
+  expect:
+    warnings:
+    - end_stiffeners_needed
+    results:
+      shear_ratio:
+        value: 0.828157
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 483.0
+        unit: kN
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 3.04914
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_spacing:
+        value: 440.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_stiffener_width:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_stiffener_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 483.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_area:
+        value: 3680.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      link_shear_capacity:
+        value: 483.0
+        unit: kN
+        rel_tol: 1.0e-09
+      governing_mode:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8506-B3
+  title: 'Boundary: N_p,l = 0.15·A·f_y'
+  kind: boundary
+  source: '517.5 kN: still (17.2.8-1) and (17.2.8-2).'
+  inputs:
+    code: gb50017
+    depth: 400 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    flange_width: 200 mm
+    area: 10000 mm**2
+    plastic_modulus: 1400000 mm**3
+    length: 800 mm
+    yield_strength: 345 MPa
+    shear_force: 600 kN
+    axial_force: 517.5 kN
+  expect:
+    no_warnings: true
+    results:
+      shear_ratio:
+        value: 0.81481
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 736.368
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_ratio:
+        value: 1.21966
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffener_spacing:
+        value: 220.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_stiffener_width:
+        value: 90.0
+        unit: mm
+        rel_tol: 1.0e-05
+      end_stiffener_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plastic_moment:
+        value: 483.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      web_area:
+        value: 3680.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      axial_ratio:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      link_shear_capacity:
+        value: 736.3679999999999
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8506-R3
+  title: 'Reject: GB 50011 without the design strength'
+  kind: reject
+  inputs:
+    code: gb50011
+    depth: 400 mm
+    flange_thickness: 16 mm
+    web_thickness: 10 mm
+    flange_width: 200 mm
+    area: 10000 mm**2
+    plastic_modulus: 1400000 mm**3
+    length: 800 mm
+    yield_strength: 345 MPa
+    shear_force: 600 kN
+  expect_error: missing_input

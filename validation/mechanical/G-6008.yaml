@@ -294,3 +294,288 @@ cases:
     yield_strength: 345 MPa
     plastic_moment_1: 900 kN*m
   expect_error: out_of_scope
+- id: G-6008-V6
+  title: 'GB 50017: ductility class II, interior column'
+  kind: hand_calculation
+  source: V_p = 580 × 380 × 16 = 3 526 400 mm³; 0.85 × 1800e6/V_p = 433.87 MPa against 4/3 × 0.58 × 345 = 266.8
+    MPa (17.2.10-1).
+  inputs:
+    code: gb50017
+    column_type: h_section
+    beam_depth: 580 mm
+    column_depth: 380 mm
+    thickness: 16 mm
+    yield_strength: 345 MPa
+    plastic_moment_1: 900 kN*m
+    plastic_moment_2: 900 kN*m
+    ductility_class: II
+  expect:
+    warnings:
+    - check_fails
+    results:
+      yield_ratio:
+        value: 1.6262
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 3526400.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      yield_stress:
+        value: 433.87023593466427
+        unit: MPa
+        rel_tol: 1.0e-09
+      shear_yield_strength:
+        value: 200.1
+        unit: MPa
+        rel_tol: 1.0e-12
+- id: G-6008-V7
+  title: 'GB 50017: ductility class I, edge column'
+  kind: hand_calculation
+  source: α_p = 0.95; 0.95 × 900e6/V_p = 242.46 MPa; ratio 242.46/266.8 = 0.909.
+  inputs:
+    code: gb50017
+    column_type: h_section
+    beam_depth: 580 mm
+    column_depth: 380 mm
+    thickness: 16 mm
+    yield_strength: 345 MPa
+    plastic_moment_1: 500 kN*m
+    plastic_moment_2: 400 kN*m
+    ductility_class: I
+    joint_position: edge
+  expect:
+    no_warnings: true
+    results:
+      yield_stress:
+        value: 242.457
+        unit: MPa
+        rel_tol: 1.0e-05
+      moment_factor:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_yield_strength:
+        value: 200.1
+        unit: MPa
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 3526400.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 0.9087589825776768
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6008-V8
+  title: 'GB 50017: ductility class IV, λ_n,s = 0.5'
+  kind: hand_calculation
+  source: f_ps = 4/3 × 175 = 233.33 MPa (12.3.3); 700e6/V_p = 198.5 MPa; ratio 0.851 (17.2.10-2).
+  inputs:
+    code: gb50017
+    column_type: h_section
+    beam_depth: 580 mm
+    column_depth: 380 mm
+    thickness: 16 mm
+    yield_strength: 345 MPa
+    plastic_moment_1: 900 kN*m
+    plastic_moment_2: 900 kN*m
+    ductility_class: IV
+    moment_1: 400 kN*m
+    moment_2: 300 kN*m
+    shear_strength: 175 MPa
+    panel_slenderness: 0.5
+  expect:
+    no_warnings: true
+    results:
+      strength_ratio:
+        value: 0.850726
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 3526400.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      panel_strength:
+        value: 233.33333333333334
+        unit: MPa
+        rel_tol: 1.0e-09
+      design_stress:
+        value: 198.502722323049
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-6008-V9
+  title: 'GB 50017: class III, λ_n,s = 0.7, axial ratio 0.5'
+  kind: hand_calculation
+  source: f_ps = (7 − 3.5)/3 × √(1 − 0.25) × 175 = 176.82 MPa; 500e6/V_p = 141.79 MPa.
+  inputs:
+    code: gb50017
+    column_type: h_section
+    beam_depth: 580 mm
+    column_depth: 380 mm
+    thickness: 16 mm
+    yield_strength: 345 MPa
+    plastic_moment_1: 900 kN*m
+    plastic_moment_2: 900 kN*m
+    ductility_class: III
+    moment_1: 300 kN*m
+    moment_2: 200 kN*m
+    shear_strength: 175 MPa
+    panel_slenderness: 0.7
+    axial_ratio: 0.5
+  expect:
+    no_warnings: true
+    results:
+      strength_ratio:
+        value: 0.801905
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_stress:
+        value: 141.788
+        unit: MPa
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 3526400.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      panel_strength:
+        value: 176.8135199393229
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-6008-V10
+  title: 'GB 50017: class V, box column, λ_n,s = 1.0'
+  kind: hand_calculation
+  source: V_p = 1.8 × 3 526 400 = 6 347 520 mm³; f_ps = (1 − 0.75 × 0.2) × 175 = 148.75 MPa; 1000e6/V_p = 157.54
+    MPa.
+  inputs:
+    code: gb50017
+    column_type: box
+    beam_depth: 580 mm
+    column_depth: 380 mm
+    thickness: 16 mm
+    yield_strength: 345 MPa
+    plastic_moment_1: 900 kN*m
+    plastic_moment_2: 900 kN*m
+    ductility_class: V
+    moment_1: 600 kN*m
+    moment_2: 400 kN*m
+    shear_strength: 175 MPa
+    panel_slenderness: 1.0
+  expect:
+    warnings:
+    - check_fails
+    results:
+      strength_ratio:
+        value: 1.0591
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_stress:
+        value: 157.542
+        unit: MPa
+        rel_tol: 1.0e-05
+      panel_strength:
+        value: 148.75
+        unit: MPa
+        rel_tol: 1.0e-09
+      panel_volume:
+        value: 6347520.0
+        unit: mm**3
+        rel_tol: 1.0e-09
+- id: G-6008-B2
+  title: 'Boundary: λ_n,s = 0.6, the end of the 4/3 range'
+  kind: boundary
+  source: f_ps = 4/3 × 175.
+  inputs:
+    code: gb50017
+    column_type: h_section
+    beam_depth: 580 mm
+    column_depth: 380 mm
+    thickness: 16 mm
+    yield_strength: 345 MPa
+    plastic_moment_1: 900 kN*m
+    plastic_moment_2: 900 kN*m
+    ductility_class: III
+    moment_1: 300 kN*m
+    shear_strength: 175 MPa
+    panel_slenderness: 0.6
+  expect:
+    no_warnings: true
+    results:
+      strength_ratio:
+        value: 0.364597
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_stress:
+        value: 85.0726
+        unit: MPa
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 3526400.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      panel_strength:
+        value: 233.33333333333334
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-6008-R3
+  title: 'Reject: circular tube under GB 50017'
+  kind: reject
+  inputs:
+    code: gb50017
+    column_type: circular_tube
+    beam_depth: 580 mm
+    column_depth: 380 mm
+    thickness: 16 mm
+    yield_strength: 345 MPa
+    plastic_moment_1: 900 kN*m
+    plastic_moment_2: 900 kN*m
+    ductility_class: II
+  expect_error: out_of_scope
+- id: G-6008-R4
+  title: 'Reject: class IV without the performance moments'
+  kind: reject
+  inputs:
+    code: gb50017
+    column_type: h_section
+    beam_depth: 580 mm
+    column_depth: 380 mm
+    thickness: 16 mm
+    yield_strength: 345 MPa
+    plastic_moment_1: 900 kN*m
+    plastic_moment_2: 900 kN*m
+    ductility_class: IV
+  expect_error: missing_input
+- id: G-6008-R5
+  title: 'Reject: λ_n,s above 1.2'
+  kind: reject
+  inputs:
+    code: gb50017
+    column_type: h_section
+    beam_depth: 580 mm
+    column_depth: 380 mm
+    thickness: 16 mm
+    yield_strength: 345 MPa
+    plastic_moment_1: 900 kN*m
+    plastic_moment_2: 900 kN*m
+    ductility_class: IV
+    moment_1: 300 kN*m
+    shear_strength: 175 MPa
+    panel_slenderness: 1.3
+  expect_error: out_of_scope
+- id: G-6008-R6
+  title: 'Reject: GB 50017 without the ductility class'
+  kind: reject
+  inputs:
+    code: gb50017
+    column_type: h_section
+    beam_depth: 580 mm
+    column_depth: 380 mm
+    thickness: 16 mm
+    yield_strength: 345 MPa
+    plastic_moment_1: 900 kN*m
+    plastic_moment_2: 900 kN*m
+  expect_error: missing_input
