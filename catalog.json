@@ -89447,15 +89447,15 @@
     {
       "id": "mechanical/G-6404",
       "name": "Circular hollow section joints: branch capacity, X, T, Y and K joints with branch moments (GB 50017)",
-      "version": "1.2.0",
+      "version": "1.3.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Capacity of a circular branch welded without stiffeners to a circular hollow section chord by GB 50017-2017 13.3: X, T and Y joints and gapped K joints by chord plastification with the chord stress factor ψ_n, overlapped K joints by the overlap ratio, the punching shear check of 13.3.2 item 8, the in-plane and out-of-plane branch moment capacities of T, Y and X joints with the punching limits and the axial and moment interaction of 13.3.4, and the factor of 13.3.6 for a chord with a wrapped reinforcing plate, DY, DK and KT joints (13.3.2 items 5 to 7) with the section check of antisymmetric DK joints, and the spatial TT, KK and KT joints of 13.3.3. The range of 13.3.1 is checked.",
+      "summary": "Capacity of a circular branch welded without stiffeners to a circular hollow section chord by GB 50017-2017 13.3: X, T and Y joints and gapped K joints by chord plastification with the chord stress factor ψ_n, overlapped K joints by the overlap ratio, the punching shear check of 13.3.2 item 8, the in-plane and out-of-plane branch moment capacities of T, Y and X joints with the punching limits and the axial and moment interaction of 13.3.4, and the factor of 13.3.6 for a chord with a wrapped reinforcing plate, DY, DK and KT joints (13.3.2 items 5 to 7) with the section check of antisymmetric DK joints, the spatial TT, KK and KT joints of 13.3.3, and T and X joints with a rectangular branch (13.3.7). The range of 13.3.1 is checked.",
       "review_status": "community_verification",
       "inputs": [
         {
           "name": "joint",
-          "description": "Joint type: T or Y (t_y), X (x), gapped K (k_gap), overlapped K (k_overlap), DY (dy), DK with symmetric or antisymmetric loads (dk_symmetric, dk_antisymmetric), gapped KT (kt), or the spatial TT, KK and KT joints of 13.3.3 (tt, kk, kt_spatial).",
+          "description": "Joint type: T or Y (t_y), X (x), gapped K (k_gap), overlapped K (k_overlap), DY (dy), DK with symmetric or antisymmetric loads (dk_symmetric, dk_antisymmetric), gapped KT (kt), or the spatial TT, KK and KT joints of 13.3.3 (tt, kk, kt_spatial), or T and X joints with a rectangular branch (t_rect, x_rect, 13.3.7).",
           "kind": "choice",
           "required": true,
           "choices": [
@@ -89469,7 +89469,9 @@
             "kt",
             "tt",
             "kk",
-            "kt_spatial"
+            "kt_spatial",
+            "t_rect",
+            "x_rect"
           ]
         },
         {
@@ -89544,7 +89546,7 @@
         },
         {
           "name": "brace_diameter",
-          "description": "Outside diameter D_i of the branch checked.",
+          "description": "Outside diameter D_i of the branch checked (for a rectangular branch enter its width b_1).",
           "kind": "quantity",
           "required": true,
           "symbol": "D_i",
@@ -89777,6 +89779,76 @@
           }
         },
         {
+          "name": "brace_width",
+          "description": "Width b_1 of a rectangular branch, across the chord (13.3.7); defaults to brace_diameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "brace_height",
+          "description": "Height h_1 of a rectangular branch, in the plane of the joint (13.3.7).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_1"
+        },
+        {
+          "name": "brace_area",
+          "description": "Cross-section area A_1 of a rectangular branch, for (13.3.7-9).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_1",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_1"
+        },
+        {
+          "name": "brace_modulus_in_plane",
+          "description": "Elastic section modulus W_x1 of a rectangular branch for in-plane bending, for (13.3.7-9).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_x1",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{x1}"
+        },
+        {
+          "name": "brace_modulus_out_of_plane",
+          "description": "Elastic section modulus W_y1 of a rectangular branch for out-of-plane bending, for (13.3.7-9).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_y1",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{y1}"
+        },
+        {
           "name": "transverse_gap",
           "description": "Out-of-plane gap a_0 between the branches of a spatial joint on the chord surface.",
           "kind": "quantity",
@@ -90004,6 +90076,11 @@
           "symbol_latex": "N_{KT}"
         },
         {
+          "name": "rect_punching_ratio",
+          "description": "(N_1/A_1 + M_x1/W_x1 + M_y1/W_y1)t_1/(t·f_v) (13.3.7-9).",
+          "unit": "1"
+        },
+        {
           "name": "spatial_factor",
           "description": "ψ_a0, μ_KK or μ_KT (13.3.3-2, -4, -5, -10).",
           "unit": "1",
@@ -90031,6 +90108,20 @@
         }
       ],
       "intermediates": [
+        {
+          "name": "rect_width_ratio",
+          "description": "β_RC = b_1/D (13.3.7-2).",
+          "unit": "1",
+          "symbol": "β_RC",
+          "symbol_latex": "\\beta_{RC}"
+        },
+        {
+          "name": "rect_height_ratio",
+          "description": "η_RC = h_1/D (13.3.7-3).",
+          "unit": "1",
+          "symbol": "η_RC",
+          "symbol_latex": "\\eta_{RC}"
+        },
         {
           "name": "force_ratio",
           "description": "n_TK = N_T/|N_cK| (13.3.3-9), tension positive.",
@@ -90295,6 +90386,22 @@
         {
           "text": "μ_KT = 0.74γ^0.1·exp(−0.25ζ_0) (full overlap),   ζ_0 = a_0/D or q_0/D",
           "latex": "\\mu_{KT} = 0.74 \\gamma^{0.1} e^{-0.25 \\zeta_0} \\ (\\text{full overlap}), \\quad \\zeta_0 = \\frac{a_0}{D} \\text{ or } \\frac{q_0}{D}"
+        },
+        {
+          "text": "rectangular T: N_TR = (4 + 20β_RC²)(1 + 0.25η_RC)ψ_n·t²f",
+          "latex": "\\text{rect. T: } N_{TR} = (4 + 20 \\beta_{RC}^2)(1 + 0.25 \\eta_{RC}) \\psi_n t^2 f"
+        },
+        {
+          "text": "rectangular X: N_XR = 5(1 + 0.25η_RC)/(1 − 0.81β_RC)·ψ_n·t²f",
+          "latex": "\\text{rect. X: } N_{XR} = \\frac{5 (1 + 0.25 \\eta_{RC})}{1 - 0.81 \\beta_{RC}} \\psi_n t^2 f"
+        },
+        {
+          "text": "M_iXR = h_1·N_XR,   M_oXR = 0.5b_1·N_XR;   β_RC = b_1/D ≥ 0.4,   η_RC = h_1/D ≤ 4",
+          "latex": "M_{iXR} = h_1 N_{XR}, \\ M_{oXR} = 0.5 b_1 N_{XR}; \\quad \\beta_{RC} = \\frac{b_1}{D} \\ge 0.4, \\ \\eta_{RC} = \\frac{h_1}{D} \\le 4"
+        },
+        {
+          "text": "(N_1/A_1 + M_x1/W_x1 + M_y1/W_y1)·t_1 ≤ t·f_v",
+          "latex": "\\left(\\frac{N_1}{A_1} + \\frac{M_{x1}}{W_{x1}} + \\frac{M_{y1}}{W_{y1}}\\right) t_1 \\le t f_v"
         }
       ],
       "assumptions": [
@@ -90309,10 +90416,11 @@
         "DK antisymmetric: ΣN_i·sinθ_i in (13.3.2-25) is taken as N_1·sinθ_1 + N_2·sinθ_2, and N_cK, N_tK as for a gapped K joint with branch 1 in compression.",
         "KT: N_cK1 is (13.3.2-10) with θ_1 and ψ_d of branch 1, and ψ_a with β = (D_1 + D_2 + D_3)/(3D); with the vertical in tension (13.3.2-28) and (13.3.2-29) are checked as well as (13.3.2-30), with force magnitudes.",
         "Spatial joints: the expression (13.3.3-7) for N_cKT is missing from the copy read; N_cKT = Q_n·μ_KT·N_cK is taken from the commentary to 13.3.3 (the planar K capacity times Q_n and μ_KT), matching (13.3.3-12) for N_tKT.",
-        "Spatial joints: β_T in μ_KT is D_3/D of the T branch (vertical_brace_*); N_T is the T branch force (tension positive) and N_cK the force in the K compression branch (brace_force); in a TT joint both branches are taken as branch 1."
+        "Spatial joints: β_T in μ_KT is D_3/D of the T branch (vertical_brace_*); N_T is the T branch force (tension positive) and N_cK the force in the K compression branch (brace_force); in a TT joint both branches are taken as branch 1.",
+        "Rectangular branches (13.3.7): the axial and moment capacities and the punching check are compared separately, as the clause gives no combined check; ψ_n is (13.3.2-3)."
       ],
       "limitations": [
-        "Spatial KK and KT joints are built on the gapped planar K joint; in-plane overlapped K pairs are not combined with 13.3.3. Curved chords (13.3.5) are not covered.",
+        "Spatial KK and KT joints are built on the gapped planar K joint; in-plane overlapped K pairs are not combined with 13.3.3. Curved chords (13.3.5) are not covered. The moment capacities of T joints with a rectangular branch, (13.3.7-4) and (13.3.7-5), are missing from the copy read and are not given.",
         "Rectangular branches on a circular chord (13.3.7) and the welds (13.3.8, 13.3.9) are not covered; the detailing rules of 13.2 are checked by G-6406."
       ],
       "applicability_checks": [],
@@ -90321,8 +90429,8 @@
           "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
           "license_status": "method_cited",
           "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
-          "section": "13.3.1, 13.3.2 items 1 to 8, 13.3.4, 13.3.6, expressions (13.3.2-1) to (13.3.2-31) and 13.3.3, (13.3.3-1) to (13.3.3-13) and (13.3.4-1) to (13.3.4-10)",
-          "note": "X joints: N_cX = 5.45/((1 − 0.81β)sinθ)·ψ_n·t²f, β = D_i/D, ψ_n = 1 − 0.3σ/f_y − 0.3(σ/f_y)² (1 when the chord is in tension on either side), N_tX = 0.78(D/t)^0.2·N_cX. T and Y joints: N_cT = 11.51/sinθ·(D/t)^0.2·ψ_n·ψ_d·t²f, ψ_d = 0.069 + 0.93β (β ≤ 0.7) or 2β − 0.68 (β > 0.7); N_tT = 1.4N_cT (β ≤ 0.6) or (2 − β)N_cT. Gapped K joints: N_cK = 11.51/sinθ_c·(D/t)^0.2·ψ_n·ψ_d·ψ_a·t²f, ψ_a = 1 + (2.19/(1 + 7.5a/D))(1 − 20.1/(6.6 + D/t))(1 − 0.77β); N_tK = sinθ_c/sinθ_t·N_cK. Overlapped K joints: N = (29/(ψ_q + 25.2) − 0.074)·A·f (A and f of the branch), ψ_q = β^η_ov·γ·τ^(0.8 − η_ov), γ = D/(2t), τ = t_i/t. Punching shear of T, Y, X and gapped K joints: N_si = π(1 + sinθ_i)/(2sin²θ_i)·t·D_i·f_v. Branch moments (13.3.4): M_iT = Q_x·Q_f·D_i·t²f/sinθ, Q_x = 6.09βγ^0.42; M_oT = Q_y·Q_f·D_i·t²f/sinθ, Q_y = 3.2γ^(0.5β²); Q_f = 1 with the chord in tension on either side, else 1 − 0.3n_p − 0.3n_p², n_p = N_0p/(A·f_y) + M_0p/(W·f_y); for D_i ≤ D − 2t also M_i ≤ M_siT = (1 + 3sinθ)/(4sin²θ)·D_i²·t·f_v and M_o ≤ M_soT = (3 + sinθ)/(4sin²θ)·D_i²·t·f_v; N/N_j + M_i/M_iT + M_o/M_oT ≤ 1. 13.3.1: D_i/D and t_i/t between 0.2 and 1.0, θ ≥ 30°. 13.2.2: 25% ≤ η_ov = q/p ≤ 100%. 13.3.6: with a plate wrapped round half the chord (13.2.4 item 1) the capacity is (0.23τ_r^1.18·β^−0.68 + 1) times the unreinforced value for a compression branch and 1.13τ_r^0.59 times for a tension branch, τ_r = t_p/t; the commentary to 13.2.4 gives the plate for β ≤ 0.7 and 13.2.4 a plate of at least 4 mm. DY joints (two compression branches): N_cDY = N_cX. DK joints, symmetric loads: N_1sinθ_1 + N_2sinθ_2 ≤ max(N_X1sinθ_1, N_X2sinθ_2) with N_cX or N_tX; antisymmetric loads: N_1 ≤ N_cK, N_2 ≤ N_tK and at section a-a √((ΣN_i·sinθ_i/V_pl)² + (N_a/N_pl)²) ≤ 1.0, V_pl = 2A·f_v/π, N_pl = π(D − t)t·f. Gapped KT joints, vertical in compression: N_1sinθ_1 + N_3sinθ_3 ≤ N_cK1·sinθ_1 and N_2sinθ_2 ≤ N_cK1·sinθ_1; vertical in tension also N_1 ≤ N_cK1; N_cK1 from the K joint expressions with β = (D_1 + D_2 + D_3)/(3D) in (13.3.2-11); N_1 the compression diagonal, N_2 the tension diagonal, N_3 the vertical. Spatial TT joints: N_cTT = ψ_a0·N_cT, ψ_a0 = 1.28 − 0.64a_0/D ≤ 1.1, N_tTT = N_cTT. Spatial KK joints: the planar K capacity times μ_KK = 0.9 (branches not all overlapped) or 0.74γ^0.1·exp(0.6ζ_t), ζ_t = q_0/D (all overlapped). Spatial KT joints: N_tKT = Q_n·μ_KT·N_tK, N_KT = |n_TK|·N_cKT, Q_n = 1/(1 + 0.7n_TK²/(1 + 0.6n_TK²)), n_TK = N_T/|N_cK| between −1 and 1, μ_KT = 1.15β_T^0.07·exp(−0.2ζ_0) (gaps), 1.0 (K branches overlapped in plane), 0.74γ^0.1·exp(−0.25ζ_0) (all overlapped), ζ_0 = a_0/D or q_0/D; the commentary gives N_cKT as the planar K capacity times Q_n and μ_KT. 13.3.1: branch planes at 60° to 120°. Method cited; text not reproduced. Formula images checked against a public online copy of GB 50017-2017 on 2026-12-21."
+          "section": "13.3.1, 13.3.2 items 1 to 8, 13.3.4, 13.3.6, expressions (13.3.2-1) to (13.3.2-31) and 13.3.3, (13.3.3-1) to (13.3.3-13), (13.3.4-1) to (13.3.4-10), 13.3.7, (13.3.7-1) to (13.3.7-3) and (13.3.7-6) to (13.3.7-9)",
+          "note": "X joints: N_cX = 5.45/((1 − 0.81β)sinθ)·ψ_n·t²f, β = D_i/D, ψ_n = 1 − 0.3σ/f_y − 0.3(σ/f_y)² (1 when the chord is in tension on either side), N_tX = 0.78(D/t)^0.2·N_cX. T and Y joints: N_cT = 11.51/sinθ·(D/t)^0.2·ψ_n·ψ_d·t²f, ψ_d = 0.069 + 0.93β (β ≤ 0.7) or 2β − 0.68 (β > 0.7); N_tT = 1.4N_cT (β ≤ 0.6) or (2 − β)N_cT. Gapped K joints: N_cK = 11.51/sinθ_c·(D/t)^0.2·ψ_n·ψ_d·ψ_a·t²f, ψ_a = 1 + (2.19/(1 + 7.5a/D))(1 − 20.1/(6.6 + D/t))(1 − 0.77β); N_tK = sinθ_c/sinθ_t·N_cK. Overlapped K joints: N = (29/(ψ_q + 25.2) − 0.074)·A·f (A and f of the branch), ψ_q = β^η_ov·γ·τ^(0.8 − η_ov), γ = D/(2t), τ = t_i/t. Punching shear of T, Y, X and gapped K joints: N_si = π(1 + sinθ_i)/(2sin²θ_i)·t·D_i·f_v. Branch moments (13.3.4): M_iT = Q_x·Q_f·D_i·t²f/sinθ, Q_x = 6.09βγ^0.42; M_oT = Q_y·Q_f·D_i·t²f/sinθ, Q_y = 3.2γ^(0.5β²); Q_f = 1 with the chord in tension on either side, else 1 − 0.3n_p − 0.3n_p², n_p = N_0p/(A·f_y) + M_0p/(W·f_y); for D_i ≤ D − 2t also M_i ≤ M_siT = (1 + 3sinθ)/(4sin²θ)·D_i²·t·f_v and M_o ≤ M_soT = (3 + sinθ)/(4sin²θ)·D_i²·t·f_v; N/N_j + M_i/M_iT + M_o/M_oT ≤ 1. 13.3.1: D_i/D and t_i/t between 0.2 and 1.0, θ ≥ 30°. 13.2.2: 25% ≤ η_ov = q/p ≤ 100%. 13.3.6: with a plate wrapped round half the chord (13.2.4 item 1) the capacity is (0.23τ_r^1.18·β^−0.68 + 1) times the unreinforced value for a compression branch and 1.13τ_r^0.59 times for a tension branch, τ_r = t_p/t; the commentary to 13.2.4 gives the plate for β ≤ 0.7 and 13.2.4 a plate of at least 4 mm. DY joints (two compression branches): N_cDY = N_cX. DK joints, symmetric loads: N_1sinθ_1 + N_2sinθ_2 ≤ max(N_X1sinθ_1, N_X2sinθ_2) with N_cX or N_tX; antisymmetric loads: N_1 ≤ N_cK, N_2 ≤ N_tK and at section a-a √((ΣN_i·sinθ_i/V_pl)² + (N_a/N_pl)²) ≤ 1.0, V_pl = 2A·f_v/π, N_pl = π(D − t)t·f. Gapped KT joints, vertical in compression: N_1sinθ_1 + N_3sinθ_3 ≤ N_cK1·sinθ_1 and N_2sinθ_2 ≤ N_cK1·sinθ_1; vertical in tension also N_1 ≤ N_cK1; N_cK1 from the K joint expressions with β = (D_1 + D_2 + D_3)/(3D) in (13.3.2-11); N_1 the compression diagonal, N_2 the tension diagonal, N_3 the vertical. Spatial TT joints: N_cTT = ψ_a0·N_cT, ψ_a0 = 1.28 − 0.64a_0/D ≤ 1.1, N_tTT = N_cTT. Spatial KK joints: the planar K capacity times μ_KK = 0.9 (branches not all overlapped) or 0.74γ^0.1·exp(0.6ζ_t), ζ_t = q_0/D (all overlapped). Spatial KT joints: N_tKT = Q_n·μ_KT·N_tK, N_KT = |n_TK|·N_cKT, Q_n = 1/(1 + 0.7n_TK²/(1 + 0.6n_TK²)), n_TK = N_T/|N_cK| between −1 and 1, μ_KT = 1.15β_T^0.07·exp(−0.2ζ_0) (gaps), 1.0 (K branches overlapped in plane), 0.74γ^0.1·exp(−0.25ζ_0) (all overlapped), ζ_0 = a_0/D or q_0/D; the commentary gives N_cKT as the planar K capacity times Q_n and μ_KT. 13.3.1: branch planes at 60° to 120°. Rectangular branches (13.3.7): T joints N_TR = (4 + 20β_RC²)(1 + 0.25η_RC)ψ_n·t²f, X joints N_XR = 5(1 + 0.25η_RC)/(1 − 0.81β_RC)·ψ_n·t²f, M_iXR = h_i·N_XR, M_oXR = 0.5b_i·N_XR, β_RC = b_1/D ≥ 0.4, η_RC = h_1/D ≤ 4, punching (N_1/A_1 + M_x1/W_x1 + M_y1/W_y1)t_1 ≤ t·f_v. Method cited; text not reproduced. Formula images checked against a public online copy of GB 50017-2017 on 2026-12-21."
         }
       ],
       "related": [
@@ -90331,18 +90439,18 @@
         "mechanical/G-6401"
       ],
       "available_versions": [
-        "1.2.0"
+        "1.3.0"
       ],
       "verification": {
-        "cases": 36,
+        "cases": 43,
         "by_kind": {
-          "boundary": 6,
-          "hand_calculation": 21,
-          "reject": 9
+          "boundary": 7,
+          "hand_calculation": 24,
+          "reject": 12
         },
         "file": "validation/mechanical/G-6404.yaml"
       },
-      "name_zh": "国标圆钢管直接焊接节点承载力：平面 X、T、Y、K、DY、DK、KT 形，空间 TT、KK、KT 形与支管受弯（GB 50017 第 13.3 节）",
+      "name_zh": "国标圆钢管直接焊接节点承载力：平面 X、T、Y、K、DY、DK、KT 形，空间 TT、KK、KT 形，矩形支管与支管受弯（GB 50017 第 13.3 节）",
       "keywords": [
         "circular hollow section joint capacity",
         "CHS truss joint chord plastification",
@@ -90353,9 +90461,24 @@
       ],
       "group": "steel-joints",
       "slug": "g-6404-gb-circular-tube-joints",
-      "guidance": "Use this to check a truss or frame joint where a circular branch is welded without stiffeners to a circular hollow section chord to GB 50017 13.3: give the joint type (X, T or Y, gapped or overlapped K, DY, DK or KT, or spatial TT, KK or KT), the chord and branch sizes and strengths, the angles and the chord stress, and it returns the branch axial capacity with the punching shear check, and for T, Y and X joints the in-plane and out-of-plane moment capacities and the combined check.",
-      "updated": "2026-12-21T18:47:56+00:00",
+      "guidance": "Use this to check a truss or frame joint where a circular branch is welded without stiffeners to a circular hollow section chord to GB 50017 13.3: give the joint type (X, T or Y, gapped or overlapped K, DY, DK or KT, spatial TT, KK or KT, or T and X with a rectangular branch), the chord and branch sizes and strengths, the angles and the chord stress, and it returns the branch axial capacity with the punching shear check, and for T, Y and X joints the in-plane and out-of-plane moment capacities and the combined check.",
+      "updated": "2026-12-21T19:11:41+00:00",
       "changes": [
+        {
+          "version": "1.3.0",
+          "date": "2026-12-21",
+          "kind": "change",
+          "summary": "Adds T and X joints with a rectangular branch on a circular chord (13.3.7): axial capacities, the in-plane and out-of-plane moment capacities of X joints, and the punching check.",
+          "reason": "Clause 13.3.7 gives the capacity of rectangular branches welded to circular chords.",
+          "effect_on_results": "Results for circular branches are unchanged; new joint types t_rect and x_rect, inputs for the branch width, height, area and section moduli, and new outputs.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 431,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/431"
+            }
+          ]
+        },
         {
           "version": "1.2.0",
           "date": "2026-12-21",

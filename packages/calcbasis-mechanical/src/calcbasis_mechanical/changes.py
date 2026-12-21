@@ -2337,6 +2337,15 @@ CATALOG_CHANGES = {
             "effect_on_results": 'Results for planar joints are unchanged; new joint types tt, kk and kt_spatial, inputs for the transverse gap or overlap, the overlap type and the angle between branch planes, and new outputs.',
             "pr": 430,
         },
+        {
+            "version": "1.3.0",
+            "date": "2026-12-21",
+            "kind": "change",
+            "summary": 'Adds T and X joints with a rectangular branch on a circular chord (13.3.7): axial capacities, the in-plane and out-of-plane moment capacities of X joints, and the punching check.',
+            "reason": 'Clause 13.3.7 gives the capacity of rectangular branches welded to circular chords.',
+            "effect_on_results": 'Results for circular branches are unchanged; new joint types t_rect and x_rect, inputs for the branch width, height, area and section moduli, and new outputs.',
+            "pr": 431,
+        },
     ],
     "mechanical/G-6405": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 425},

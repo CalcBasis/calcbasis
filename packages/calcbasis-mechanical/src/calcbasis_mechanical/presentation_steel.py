@@ -97,6 +97,11 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "W_y1": r"W_{y1}",
+    "W_x1": r"W_{x1}",
+    "h_1": r"h_1",
+    "η_RC": r"\eta_{RC}",
+    "β_RC": r"\beta_{RC}",
     "q_0": r"q_0",
     "a_0": r"a_0",
     "Q_n": r"Q_n",
@@ -7518,7 +7523,7 @@ STEEL = {
         "slug": "g-6404-gb-circular-tube-joints",
         "featured_case": "G-6404-V7",
         "guidance": (
-            "Use this to check a truss or frame joint where a circular branch is welded without stiffeners to a circular hollow section chord to GB 50017 13.3: give the joint type (X, T or Y, gapped or overlapped K, DY, DK or KT, or spatial TT, KK or KT), the chord and branch sizes and strengths, the angles and the chord stress, and it returns the branch axial capacity with the punching shear check, and for T, Y and X joints the in-plane and out-of-plane moment capacities and the combined check."
+            "Use this to check a truss or frame joint where a circular branch is welded without stiffeners to a circular hollow section chord to GB 50017 13.3: give the joint type (X, T or Y, gapped or overlapped K, DY, DK or KT, spatial TT, KK or KT, or T and X with a rectangular branch), the chord and branch sizes and strengths, the angles and the chord stress, and it returns the branch axial capacity with the punching shear check, and for T, Y and X joints the in-plane and out-of-plane moment capacities and the combined check."
         ),
         "formulas_latex": [
             r"\text{X: } N_{cX} = \frac{5.45}{(1 - 0.81\beta)\sin\theta} \psi_n t^2 f, \quad N_{tX} = 0.78 \left(\frac{D}{t}\right)^{0.2} N_{cX}",
@@ -7550,6 +7555,10 @@ STEEL = {
             r"Q_n = \frac{1}{1 + \frac{0.7 n_{TK}^2}{1 + 0.6 n_{TK}^2}}, \quad n_{TK} = \frac{N_T}{|N_{cK}|}",
             r"\mu_{KT} = 1.15 \beta_T^{0.07} e^{-0.2 \zeta_0} \ (\text{gap}), \quad 1.0 \ (\text{in-plane overlap})",
             r"\mu_{KT} = 0.74 \gamma^{0.1} e^{-0.25 \zeta_0} \ (\text{full overlap}), \quad \zeta_0 = \frac{a_0}{D} \text{ or } \frac{q_0}{D}",
+            r"\text{rect. T: } N_{TR} = (4 + 20 \beta_{RC}^2)(1 + 0.25 \eta_{RC}) \psi_n t^2 f",
+            r"\text{rect. X: } N_{XR} = \frac{5 (1 + 0.25 \eta_{RC})}{1 - 0.81 \beta_{RC}} \psi_n t^2 f",
+            r"M_{iXR} = h_1 N_{XR}, \ M_{oXR} = 0.5 b_1 N_{XR}; \quad \beta_{RC} = \frac{b_1}{D} \ge 0.4, \ \eta_{RC} = \frac{h_1}{D} \le 4",
+            r"\left(\frac{N_1}{A_1} + \frac{M_{x1}}{W_{x1}} + \frac{M_{y1}}{W_{y1}}\right) t_1 \le t f_v",
         ],
     },
 }
