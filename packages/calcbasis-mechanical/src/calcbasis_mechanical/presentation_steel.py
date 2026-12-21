@@ -97,6 +97,16 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "N_a": r"N_a",
+    "N_3": r"N_3",
+    "θ_3": r"\theta_3",
+    "D_3": r"D_3",
+    "N_2": r"N_2",
+    "β_KT": r"\beta_{KT}",
+    "N_pl": r"N_{pl}",
+    "V_pl": r"V_{pl}",
+    "N_tK": r"N_{tK}",
+    "N_Xi·sinθ_i": r"N_{Xi} \sin\theta_i",
     "N_j": r"N_j",
     "N_ch": r"N_{ch}",
     "N_si": r"N_{si}",
@@ -7503,7 +7513,7 @@ STEEL = {
         "slug": "g-6404-gb-circular-tube-joints",
         "featured_case": "G-6404-V7",
         "guidance": (
-            "Use this to check a truss or frame joint where a circular branch is welded without stiffeners to a circular hollow section chord to GB 50017 13.3: give the joint type (X, T or Y, gapped or overlapped K), the chord and branch sizes and strengths, the angles and the chord stress, and it returns the branch axial capacity with the punching shear check, and for T, Y and X joints the in-plane and out-of-plane moment capacities and the combined check."
+            "Use this to check a truss or frame joint where a circular branch is welded without stiffeners to a circular hollow section chord to GB 50017 13.3: give the joint type (X, T or Y, gapped or overlapped K, DY, DK or KT), the chord and branch sizes and strengths, the angles and the chord stress, and it returns the branch axial capacity with the punching shear check, and for T, Y and X joints the in-plane and out-of-plane moment capacities and the combined check."
         ),
         "formulas_latex": [
             r"\text{X: } N_{cX} = \frac{5.45}{(1 - 0.81\beta)\sin\theta} \psi_n t^2 f, \quad N_{tX} = 0.78 \left(\frac{D}{t}\right)^{0.2} N_{cX}",
@@ -7522,6 +7532,12 @@ STEEL = {
             r"M_{siT} = \frac{1 + 3\sin\theta}{4\sin^2\theta} D_i^2 t f_v, \quad M_{soT} = \frac{3 + \sin\theta}{4\sin^2\theta} D_i^2 t f_v",
             r"\frac{N}{N_j} + \frac{M_i}{M_{iT}} + \frac{M_o}{M_{oT}} \le 1.0",
             r"k_r = 0.23 \tau_r^{1.18} \beta^{-0.68} + 1 \ (\text{compression}), \quad 1.13 \tau_r^{0.59} \ (\text{tension})",
+            r"\text{DY: } N_{cDY} = N_{cX}",
+            r"\text{DK sym.: } N_1 \sin\theta_1 + N_2 \sin\theta_2 \le \max(N_{X1} \sin\theta_1, N_{X2} \sin\theta_2)",
+            r"\text{DK antisym.: } N_1 \le N_{cK}, \quad N_2 \le N_{tK}",
+            r"\sqrt{\left(\frac{\sum N_i \sin\theta_i}{V_{pl}}\right)^2 + \left(\frac{N_a}{N_{pl}}\right)^2} \le 1, \quad V_{pl} = \frac{2}{\pi} A f_v, \quad N_{pl} = \pi (D - t) t f",
+            r"\text{KT: } N_1 \sin\theta_1 + N_3 \sin\theta_3 \le N_{cK1} \sin\theta_1, \quad N_2 \sin\theta_2 \le N_{cK1} \sin\theta_1",
+            r"\text{KT, vertical in tension: also } N_1 \le N_{cK1}; \quad \psi_a \text{ with } \beta = \frac{D_1 + D_2 + D_3}{3D}",
         ],
     },
 }

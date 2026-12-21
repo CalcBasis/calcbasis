@@ -4688,3 +4688,16 @@ def test_batch127_circular_joint_tension_and_moments():
     assert tens == pytest.approx(1.4 * comp)
     res = run("mechanical/G-6404", dict(base, in_plane_moment="5 kN*m"))["results"]
     assert res["moment_interaction"]["value"] == pytest.approx(5.0 / res["in_plane_moment_capacity"]["value"])
+
+
+def test_batch128_dy_joint_equals_x_joint():
+    from calcbasis import run
+
+    base = dict(
+        chord_diameter="219 mm", chord_thickness="8 mm", chord_design_strength="305 MPa",
+        chord_shear_strength="175 MPa", chord_yield_strength="345 MPa", brace_diameter="114 mm",
+        brace_thickness="5 mm", brace_angle="45 deg", brace_force_sense="compression",
+    )  # fmt: skip
+    x = run("mechanical/G-6404", dict(base, joint="x"))["results"]["capacity"]["value"]
+    dy = run("mechanical/G-6404", dict(base, joint="dy"))["results"]["capacity"]["value"]
+    assert dy == pytest.approx(x)
