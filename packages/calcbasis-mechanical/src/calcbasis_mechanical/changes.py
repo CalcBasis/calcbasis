@@ -2175,6 +2175,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-8513": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 417},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-21",
+            "kind": "change",
+            "summary": 'Adds panels stiffened both ways (JGJ 99-2015 B.5): the sub-panel slenderness limit, the stiffener rigidity limits, the interpolated shear buckling stress and the orthotropic compression and bending buckling stresses.',
+            "reason": 'Appendix B.5 covers walls with vertical and horizontal stiffeners, which version 1.0.0 left out.',
+            "effect_on_results": 'Results of the existing stiffener choices are unchanged; a new stiffeners choice both, inputs for the horizontal stiffeners and new outputs.',
+            "pr": 424,
+        },
     ],
     "mechanical/G-8510": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 418},

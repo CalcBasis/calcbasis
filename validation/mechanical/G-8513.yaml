@@ -1071,3 +1071,721 @@ cases:
     stiffeners: vertical
     stiffener_inertia: 1e8 mm**4
   expect_error: out_of_scope
+- id: G-8513-V11
+  title: 'Square panel stiffened both ways, rigid stiffeners: sub-panel check only'
+  kind: hand_calculation
+  source: 'a_x = a_y = 1000 mm, (a_x + a_y)/t = 200 ≤ 220 (B.5.1-1). D = 206000 × 10³/10.92 = 1.886×10⁷ N·mm; γ_x
+    = γ_y = 206000 × 5×10⁶/(D × 1000) = 54.6; J/I = 0.01 gives η = 1.000, so 54.6 ≥ 33η_h and ≥ 40η_v (B.5.2). Sub-panel
+    1000 × 1000: k = 11.5, τ_crp = 11.5 × 186 210 × (10/1000)² = 214.1 MPa; σ_crp = 1.23 × 4 × 18.62 = 91.6 MPa.'
+  inputs:
+    width: 3000 mm
+    height: 3000 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    design_strength: 305 MPa
+    shear_strength: 175 MPa
+    shear_stress: 80 MPa
+    stiffeners: both
+    stiffener_count: 2
+    stiffener_torsion: 50000 mm**4
+    horizontal_stiffener_count: 2
+    horizontal_stiffener_torsion: 50000 mm**4
+    stiffener_inertia: 5000000 mm**4
+    horizontal_stiffener_inertia: 5000000 mm**4
+  expect:
+    no_warnings: true
+    results:
+      shear_ratio:
+        value: 0.528263
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 151.44
+        unit: MPa
+        rel_tol: 1.0e-05
+      stiffener_rigidity:
+        value: 54.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stability_factor:
+        value: 0.865371
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 0.964513
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_bending_buckling_stress:
+        value: 91.6029
+        unit: MPa
+        rel_tol: 1.0e-05
+      panel_spacing:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 0.999985
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_rigidity_limit:
+        value: 39.9994
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_rigidity_limit:
+        value: 32.9995
+        unit: '1'
+        rel_tol: 1.0e-05
+      average_rigidity:
+        value: 54.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_torsion_factor:
+        value: 0.999985
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_panel_spacing:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      subpanel_slenderness:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      subpanel_shear_buckling_stress:
+        value: 214.113
+        unit: MPa
+        rel_tol: 1.0e-05
+      subpanel_compression_buckling_stress:
+        value: 91.6029
+        unit: MPa
+        rel_tol: 1.0e-05
+      orthotropic_compression_buckling_stress:
+        value: 235.048
+        unit: MPa
+        rel_tol: 1.0e-05
+      orthotropic_bending_buckling_stress:
+        value: 1410.29
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_buckling_coefficient:
+        value: 11.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_stability_factor:
+        value: 0.227646
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_buckling_coefficient:
+        value: 4.92
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_stability_factor:
+        value: 0.264304
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_buckling_coefficient:
+        value: 27.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_stiffeners:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      elastic_shear_buckling_stress:
+        value: 214.11257166832132
+        unit: MPa
+        rel_tol: 1.0e-09
+      elastic_compression_buckling_stress:
+        value: 91.60294370505574
+        unit: MPa
+        rel_tol: 1.0e-09
+      horizontal_stiffener_rigidity:
+        value: 54.6
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8513-V12
+  title: 'Square panel, flexible stiffeners: interpolated shear (B.5.3) and orthotropic compression (B.5.4)'
+  kind: hand_calculation
+  source: 'I = 5×10⁵ mm⁴: γ_x = γ_y = γ_av = 5.46, η = 0.994. τ_cr0 = 11.5 × 186 210 × (10/3000)² = 23.79 MPa; τ_cr
+    = 23.79 + (214.11 − 23.79) × (5.46/(36.33 × 0.994))^0.7 = 74.5 MPa (B.5.3-1). D_x = D_y = 1.886×10⁷ + 206000
+    × 5×10⁵/1000 = 1.219×10⁸; D_xy = 1.886×10⁷ + ½ × 2 × 79 231 × 5×10⁴/1000 = 2.283×10⁷; h_s/a_s = 1 ≥ (D_y/D_x)^0.25
+    = 1: σ_ycr = 2π²/(3000² × 10) × (1.219×10⁸ + 2.283×10⁷) = 31.7 MPa (B.5.4-2).'
+  inputs:
+    width: 3000 mm
+    height: 3000 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    design_strength: 305 MPa
+    shear_strength: 175 MPa
+    shear_stress: 50 MPa
+    stiffeners: both
+    stiffener_count: 2
+    stiffener_torsion: 50000 mm**4
+    horizontal_stiffener_count: 2
+    horizontal_stiffener_torsion: 50000 mm**4
+    stiffener_inertia: 500000 mm**4
+    horizontal_stiffener_inertia: 500000 mm**4
+  expect:
+    warnings:
+    - stiffener_below_threshold
+    results:
+      shear_ratio:
+        value: 0.773512
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 64.6403
+        unit: MPa
+        rel_tol: 1.0e-05
+      stiffener_rigidity:
+        value: 5.46
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_stiffener_rigidity:
+        value: 5.46
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stability_factor:
+        value: 0.369373
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 1.63502
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_shear_buckling_stress:
+        value: 74.5093
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_bending_buckling_stress:
+        value: 91.6029
+        unit: MPa
+        rel_tol: 1.0e-05
+      panel_spacing:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 0.993992
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_rigidity_limit:
+        value: 39.7597
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_rigidity_limit:
+        value: 32.8017
+        unit: '1'
+        rel_tol: 1.0e-05
+      average_rigidity:
+        value: 5.46
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_torsion_factor:
+        value: 0.993992
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_panel_spacing:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      subpanel_slenderness:
+        value: 200.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      subpanel_shear_buckling_stress:
+        value: 214.113
+        unit: MPa
+        rel_tol: 1.0e-05
+      subpanel_compression_buckling_stress:
+        value: 91.6029
+        unit: MPa
+        rel_tol: 1.0e-05
+      orthotropic_compression_buckling_stress:
+        value: 31.7342
+        unit: MPa
+        rel_tol: 1.0e-05
+      orthotropic_bending_buckling_stress:
+        value: 190.405
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_buckling_coefficient:
+        value: 11.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_stability_factor:
+        value: 0.0879108
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_buckling_coefficient:
+        value: 4.92
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_stability_factor:
+        value: 0.264304
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_buckling_coefficient:
+        value: 27.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_stiffeners:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      elastic_compression_buckling_stress:
+        value: 31.7341724578942
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8513-V13
+  title: 'Wide panel 4500 × 3000, unequal stiffeners: (B.5.4-1) and (B.5.5-1)'
+  kind: hand_calculation
+  source: 'n_v = 3, n_h = 1: a_x = 1125, a_y = 1500 mm, t = 12 mm; (a_x + a_y)/t = 218.75 ≤ 220. D = 206000 × 1728/10.92
+    = 3.260×10⁷; D_y = D + 206000 × 2×10⁶/1125 = 3.988×10⁸; D_x = D + 206000 × 5×10⁵/1500 = 1.013×10⁸; (D_y/D_x)^0.25
+    = 1.409 > h_s/a_s = 0.667, so (B.5.4-1); ⅔ × 1.409 = 0.939 > 0.667, so (B.5.5-1). D_xy = D + ½(79 231 × 5×10⁴/1125
+    + 79 231 × 5×10⁴/1500) = 3.568×10⁷. σ_ycr = π²/(4500² × 12) × (0.444 × 1.013×10⁸ + 2 × 3.568×10⁷ + 2.25 × 3.988×10⁸)
+    = 41.2 MPa; σ_bcr from (B.5.5-1) = 6π²/(4500² × 12) × (2.25 × 3.988×10⁸ + 7.136×10⁷ + 0.444 × 1.013×10⁸) = 247.0
+    MPa, capped at the sub-panel σ_crp = 1.23 × (1125/1500 + 1500/1125)² × 186 210 × (12/1125)² = 113.1 MPa.'
+  inputs:
+    width: 4500 mm
+    height: 3000 mm
+    thickness: 12 mm
+    yield_strength: 345 MPa
+    design_strength: 305 MPa
+    shear_strength: 175 MPa
+    shear_stress: 30 MPa
+    stiffeners: both
+    stiffener_count: 3
+    stiffener_torsion: 50000 mm**4
+    horizontal_stiffener_count: 1
+    horizontal_stiffener_torsion: 50000 mm**4
+    stiffener_inertia: 2000000 mm**4
+    horizontal_stiffener_inertia: 500000 mm**4
+    gravity_stress: 3 MPa
+    bending_stress: 20 MPa
+  expect:
+    warnings:
+    - stiffener_below_threshold
+    results:
+      shear_ratio:
+        value: 0.507014
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 59.1699
+        unit: MPa
+        rel_tol: 1.0e-05
+      stiffener_rigidity:
+        value: 11.2346
+        unit: '1'
+        rel_tol: 1.0e-05
+      gravity_stress:
+        value: 3.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      gravity_ratio:
+        value: 0.292225
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_ratio:
+        value: 0.201762
+        unit: '1'
+        rel_tol: 1.0e-05
+      interaction:
+        value: 0.385439
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_stiffener_rigidity:
+        value: 2.10648
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_stiffeners:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      shear_stability_factor:
+        value: 0.338114
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 1.71149
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_shear_buckling_stress:
+        value: 68.0004
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_compression_buckling_stress:
+        value: 41.1725
+        unit: MPa
+        rel_tol: 1.0e-05
+      panel_spacing:
+        value: 1125.0
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 0.999835
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_rigidity_limit:
+        value: 39.9934
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_rigidity_limit:
+        value: 32.8017
+        unit: '1'
+        rel_tol: 1.0e-05
+      average_rigidity:
+        value: 4.86471
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_torsion_factor:
+        value: 0.993992
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_panel_spacing:
+        value: 1500.0
+        unit: mm
+        rel_tol: 1.0e-05
+      subpanel_slenderness:
+        value: 218.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      subpanel_shear_buckling_stress:
+        value: 197.273
+        unit: MPa
+        rel_tol: 1.0e-05
+      subpanel_compression_buckling_stress:
+        value: 113.09
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_buckling_coefficient:
+        value: 19.625
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_stability_factor:
+        value: 0.112197
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_buckling_coefficient:
+        value: 5.77417
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_stability_factor:
+        value: 0.325005
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_buckling_coefficient:
+        value: 23.8389
+        unit: '1'
+        rel_tol: 1.0e-05
+      orthotropic_compression_buckling_stress:
+        value: 41.1725
+        unit: MPa
+        rel_tol: 0.0001
+      orthotropic_bending_buckling_stress:
+        value: 247.035
+        unit: MPa
+        rel_tol: 0.0001
+      elastic_bending_buckling_stress:
+        value: 113.0900539568589
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8513-B3
+  title: 'Boundary: (a_x + a_y)/t exactly 220 with open stiffeners'
+  kind: boundary
+  source: '3300 × 3300 mm, two stiffeners each way: a_x = a_y = 1100 mm, (1100 + 1100)/10 = 220, at the limit of
+    (B.5.1-1), so no warning.'
+  inputs:
+    width: 3300 mm
+    height: 3300 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    design_strength: 305 MPa
+    shear_strength: 175 MPa
+    shear_stress: 80 MPa
+    stiffeners: both
+    stiffener_count: 2
+    stiffener_torsion: 50000 mm**4
+    horizontal_stiffener_count: 2
+    horizontal_stiffener_torsion: 50000 mm**4
+    stiffener_inertia: 5000000 mm**4
+    horizontal_stiffener_inertia: 5000000 mm**4
+  expect:
+    no_warnings: true
+    results:
+      shear_ratio:
+        value: 0.591321
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 135.29
+        unit: MPa
+        rel_tol: 1.0e-05
+      stiffener_rigidity:
+        value: 49.6364
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_stiffener_rigidity:
+        value: 49.6364
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_stiffeners:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stability_factor:
+        value: 0.773088
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 1.06096
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_shear_buckling_stress:
+        value: 176.953
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_compression_buckling_stress:
+        value: 75.7049
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_bending_buckling_stress:
+        value: 75.7049
+        unit: MPa
+        rel_tol: 1.0e-05
+      panel_spacing:
+        value: 1100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 0.999985
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_rigidity_limit:
+        value: 39.9994
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_rigidity_limit:
+        value: 32.9995
+        unit: '1'
+        rel_tol: 1.0e-05
+      average_rigidity:
+        value: 49.6364
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_torsion_factor:
+        value: 0.999985
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_panel_spacing:
+        value: 1100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      subpanel_shear_buckling_stress:
+        value: 176.953
+        unit: MPa
+        rel_tol: 1.0e-05
+      subpanel_compression_buckling_stress:
+        value: 75.7049
+        unit: MPa
+        rel_tol: 1.0e-05
+      orthotropic_compression_buckling_stress:
+        value: 177.217
+        unit: MPa
+        rel_tol: 1.0e-05
+      orthotropic_bending_buckling_stress:
+        value: 1063.3
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_buckling_coefficient:
+        value: 11.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_stability_factor:
+        value: 0.193752
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_buckling_coefficient:
+        value: 4.92
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_stability_factor:
+        value: 0.218867
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_buckling_coefficient:
+        value: 27.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      subpanel_slenderness:
+        value: 220.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8513-B4
+  title: 'Boundary: (a_x + a_y)/t = 230 with open stiffeners warns, closed would pass'
+  kind: boundary
+  source: 'a_x = a_y = 1150 mm: 230 > 220 for open stiffeners (B.5.1-1).'
+  inputs:
+    width: 3450 mm
+    height: 3450 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    design_strength: 305 MPa
+    shear_strength: 175 MPa
+    shear_stress: 80 MPa
+    stiffeners: both
+    stiffener_count: 2
+    stiffener_torsion: 50000 mm**4
+    horizontal_stiffener_count: 2
+    horizontal_stiffener_torsion: 50000 mm**4
+    stiffener_inertia: 5000000 mm**4
+    horizontal_stiffener_inertia: 5000000 mm**4
+  expect:
+    warnings:
+    - subpanel_slender
+    results:
+      shear_ratio:
+        value: 0.628622
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 127.262
+        unit: MPa
+        rel_tol: 1.0e-05
+      stiffener_rigidity:
+        value: 47.4783
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_stiffener_rigidity:
+        value: 47.4783
+        unit: '1'
+        rel_tol: 1.0e-05
+      rigid_stiffeners:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stability_factor:
+        value: 0.727214
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_slenderness:
+        value: 1.10919
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_shear_buckling_stress:
+        value: 161.9
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_compression_buckling_stress:
+        value: 69.265
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_bending_buckling_stress:
+        value: 69.265
+        unit: MPa
+        rel_tol: 1.0e-05
+      panel_spacing:
+        value: 1150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      torsion_factor:
+        value: 0.999985
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_rigidity_limit:
+        value: 39.9994
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_rigidity_limit:
+        value: 32.9995
+        unit: '1'
+        rel_tol: 1.0e-05
+      average_rigidity:
+        value: 47.4783
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_torsion_factor:
+        value: 0.999985
+        unit: '1'
+        rel_tol: 1.0e-05
+      horizontal_panel_spacing:
+        value: 1150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      subpanel_shear_buckling_stress:
+        value: 161.9
+        unit: MPa
+        rel_tol: 1.0e-05
+      subpanel_compression_buckling_stress:
+        value: 69.265
+        unit: MPa
+        rel_tol: 1.0e-05
+      orthotropic_compression_buckling_stress:
+        value: 155.364
+        unit: MPa
+        rel_tol: 1.0e-05
+      orthotropic_bending_buckling_stress:
+        value: 932.184
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_buckling_coefficient:
+        value: 11.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_stability_factor:
+        value: 0.179387
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_buckling_coefficient:
+        value: 4.92
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_stability_factor:
+        value: 0.20037
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_buckling_coefficient:
+        value: 27.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      subpanel_slenderness:
+        value: 230.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8513-R7
+  title: 'Reject: stiffened both ways without the horizontal stiffener data'
+  kind: reject
+  inputs:
+    width: 3000 mm
+    height: 3000 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    design_strength: 305 MPa
+    shear_strength: 175 MPa
+    shear_stress: 80 MPa
+    stiffeners: both
+    stiffener_count: 2
+    stiffener_inertia: 5000000 mm**4
+    stiffener_torsion: 50000 mm**4
+  expect_error: missing_input
+- id: G-8513-R8
+  title: 'Reject: post-buckling strength on a panel stiffened both ways'
+  kind: reject
+  inputs:
+    width: 3000 mm
+    height: 3000 mm
+    thickness: 10 mm
+    yield_strength: 345 MPa
+    design_strength: 305 MPa
+    shear_strength: 175 MPa
+    shear_stress: 80 MPa
+    stiffeners: both
+    stiffener_count: 2
+    stiffener_torsion: 50000 mm**4
+    horizontal_stiffener_count: 2
+    horizontal_stiffener_torsion: 50000 mm**4
+    stiffener_inertia: 5000000 mm**4
+    horizontal_stiffener_inertia: 5000000 mm**4
+    post_buckling: 'yes'
+  expect_error: invalid_value

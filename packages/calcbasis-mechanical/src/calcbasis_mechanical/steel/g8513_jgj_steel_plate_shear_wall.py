@@ -11,6 +11,7 @@ CALC_ID = "mechanical/G-8513"
 CLAMPING = 1.23
 GRAVITY_LIMIT = 0.3
 STIFFENER_RIGIDITY = 60.0
+SUBPANEL_LIMIT = {"open": 220.0, "closed": 250.0}
 
 _POS = {"hard_min": 0.0, "hard_min_exclusive": True}
 
@@ -18,7 +19,8 @@ JGJ_99 = Source(
     title="JGJ 99-2015, Technical specification for steel structure of tall building (高层民用建筑钢结构技术规程)",
     publisher="Ministry of Housing and Urban-Rural Development of the PRC",
     license_status="method_cited",
-    section="Appendix B.1 to B.4, expressions (B.2.1-1) to (B.2.7), (B.3.2-1) to (B.3.4-3) and (B.4.1-1) to (B.4.3-3)",
+    section="Appendix B.1 to B.5, expressions (B.2.1-1) to (B.2.7), (B.3.2-1) to (B.3.4-3), (B.4.1-1) to (B.4.3-3) "
+    "and (B.5.1-1) to (B.5.5-2)",
     note="Unstiffened wall not carrying gravity load: τ ≤ φ_s·f_v with φ_s = 1/(0.738 + λ_s⁶)^(1/3) ≤ 1, "
     "λ_s = √(f_y/(√3·τ_cr0)), τ_cr0 = k_ss0·π²E/(12(1 − ν²))·(t/a_s)², k_ss0 = 6.5 + 5/(h_s/a_s)² for h_s/a_s ≥ 1 "
     "and 5 + 6.5/(h_s/a_s)² for h_s/a_s ≤ 1. With post-buckling strength: τ ≤ φ_sp·f_v, φ_sp = 1/(0.552 + "
@@ -40,6 +42,12 @@ JGJ_99 = Source(
     "σ_crp with k_pan = (a_s/a_y + a_y/a_s)², K_bpan = 11(a_y/a_s)² + 14 + 2.2(a_s/a_y)², both interpolated with "
     "(γ_x/γ_x0)^0.6, γ_x0 = 0.3(1 + cos(π/(n_h + 1)))(1 + a_s²/a_y²)². The stability of a stiffened panel then "
     "follows B.2.1, B.2.3, B.2.4 and B.2.5 with these critical stresses (B.3.5, B.4.4). "
+    "Both ways (B.5): (a_x + a_y)/t ≤ 220 (open stiffeners) or 250 (closed); with γ_x = E·I_sx/(D·a_y) ≥ 33η_h and "
+    "γ_y = E·I_sy/(D·a_x) ≥ 40η_v only the sub-panels are checked; otherwise τ_cr = τ_cr0 + (τ_crp − τ_cr0)·"
+    "[γ_av/(36.33√(η_v·η_h))]^0.7 ≤ τ_crp, γ_av = √(γ_x·γ_y); σ_ycr = π²/(a_s²t)·(h_s²/a_s²·D_x + 2D_xy + "
+    "D_y·a_s²/h_s²) for h_s/a_s < (D_y/D_x)^0.25, else 2π²/(a_s²t)·(√(D_x·D_y) + D_xy); D_x = D + E·I_sx/a_y, "
+    "D_y = D + E·I_sy/a_x, D_xy = D + ½(G·J_sx/a_x + G·J_sy/a_y) as printed; σ_bcr = 6π²/(a_s²t)·(a_s²/h_s²·D_y + "
+    "2D_xy + D_x·h_s²/a_s²) for h_s/a_s < ⅔(D_y/D_x)^0.25, else 12π²/(a_s²t)·(√(D_x·D_y) + D_xy). "
     "Method cited; text not reproduced. Formula images checked against a public online copy of JGJ 99-2015 on "
     "2026-12-21.",
 )
@@ -129,6 +137,96 @@ def _stiffened(v, ctx, k_s0, k_sig0, tau_cr0, sig_cr0, sig_bcr0):
     return tau_cr, sig_cr, sig_bcr, out
 
 
+def _both_ways(v, ctx, tau_cr0):
+    """Critical stresses of a panel with vertical and horizontal stiffeners (B.5)."""
+    a, h, t, e, nu = v["width"], v["height"], v["thickness"], v["elastic_modulus"], v["poisson_ratio"]
+    n_v, i_y, j_y = v["stiffener_count"], v["stiffener_inertia"], v["stiffener_torsion"]
+    n_h, i_x, j_x = (
+        v["horizontal_stiffener_count"],
+        v["horizontal_stiffener_inertia"],
+        v["horizontal_stiffener_torsion"],
+    )
+    if None in (n_v, i_y, j_y, n_h, i_x, j_x):
+        raise CalcError(
+            "missing_input",
+            "A panel stiffened both ways needs the count, second moment of area and torsion constant of the "
+            "vertical and of the horizontal stiffeners.",
+            hint="Enter stiffener_count, stiffener_inertia, stiffener_torsion and the horizontal_stiffener_ inputs.",
+        )
+    ax = v["stiffener_spacing"] if v["stiffener_spacing"] is not None else a / (n_v + 1)
+    ay = v["horizontal_stiffener_spacing"] if v["horizontal_stiffener_spacing"] is not None else h / (n_h + 1)
+    if ax >= a or ay >= h:
+        raise CalcError(
+            "invalid_value",
+            "The stiffener spacing should be less than the panel width (a_x) and height (a_y).",
+            hint="Check stiffener_spacing and horizontal_stiffener_spacing.",
+        )
+    unit = math.pi**2 * e / (12.0 * (1.0 - nu**2))
+    d = e * t**3 / (12.0 * (1.0 - nu**2))
+    g = e / (2.0 * (1.0 + nu))
+    slender = (ax + ay) / t
+    limit = SUBPANEL_LIMIT[v["stiffener_section"]]
+    if slender > limit:
+        ctx.warn(
+            "subpanel_slender",
+            f"(a_x + a_y)/t = {slender:.0f} exceeds {limit:.0f} for {v['stiffener_section']} stiffeners (B.5.1).",
+        )
+    r = ay / ax
+    k_sp = 6.5 + 5.0 / r**2 if r >= 1.0 else 5.0 + 6.5 / r**2
+    sub = unit * (t / ax) ** 2
+    tau_crp = k_sp * sub
+    sig_crp = CLAMPING * (ax / ay + ay / ax) ** 2 * sub
+    eta_v = 0.42 + 0.58 / (1.0 + 5.42 * (j_y / i_y) ** 2.6) ** 0.77
+    eta_h = 0.42 + 0.58 / (1.0 + 5.42 * (j_x / i_x) ** 2.6) ** 0.77
+    g_x = e * i_x / (d * ay)
+    g_y = e * i_y / (d * ax)
+    g_av = math.sqrt(g_x * g_y)
+    lim_x, lim_y = 33.0 * eta_h, 40.0 * eta_v
+    dx = d + e * i_x / ay
+    dy = d + e * i_y / ax
+    dxy = d + 0.5 * (g * j_x / ax + g * j_y / ay)
+    ratio = h / a
+    q = (dy / dx) ** 0.25
+    if ratio < q:
+        sig_y = math.pi**2 / (a**2 * t) * (ratio**2 * dx + 2.0 * dxy + dy / ratio**2)
+    else:
+        sig_y = 2.0 * math.pi**2 / (a**2 * t) * (math.sqrt(dx * dy) + dxy)
+    if ratio < 2.0 / 3.0 * q:
+        sig_b = 6.0 * math.pi**2 / (a**2 * t) * (dy / ratio**2 + 2.0 * dxy + dx * ratio**2)
+    else:
+        sig_b = 12.0 * math.pi**2 / (a**2 * t) * (math.sqrt(dx * dy) + dxy)
+    rigid = g_x >= lim_x and g_y >= lim_y
+    if rigid:
+        tau_cr, sig_cr = tau_crp, sig_crp
+    else:
+        tau_cr = min(tau_crp, tau_cr0 + (tau_crp - tau_cr0) * (g_av / (36.33 * math.sqrt(eta_v * eta_h))) ** 0.7)
+        sig_cr = min(sig_y, sig_crp)
+        ctx.warn(
+            "stiffener_below_threshold",
+            f"γ_x = {g_x:.1f} (limit 33η_h = {lim_x:.1f}) and γ_y = {g_y:.1f} (limit 40η_v = {lim_y:.1f}) do not "
+            "both meet (B.5.2): the panel is checked with the orthotropic critical stresses of B.5.3 and B.5.4.",
+        )
+    sig_bcr = min(sig_b, sig_crp)
+    out = {
+        "stiffener_rigidity": g_y,
+        "horizontal_stiffener_rigidity": g_x,
+        "average_rigidity": g_av,
+        "vertical_rigidity_limit": lim_y,
+        "horizontal_rigidity_limit": lim_x,
+        "torsion_factor": eta_v,
+        "horizontal_torsion_factor": eta_h,
+        "panel_spacing": ax,
+        "horizontal_panel_spacing": ay,
+        "subpanel_slenderness": slender,
+        "subpanel_shear_buckling_stress": tau_crp,
+        "subpanel_compression_buckling_stress": sig_crp,
+        "orthotropic_compression_buckling_stress": sig_y,
+        "orthotropic_bending_buckling_stress": sig_b,
+        "rigid_stiffeners": 1.0 if rigid else 0.0,
+    }
+    return tau_cr, sig_cr, sig_bcr, out
+
+
 def _formula(v, ctx):
     a, h, t = v["width"], v["height"], v["thickness"]
     fy, f, fv, e, nu = (
@@ -155,10 +253,13 @@ def _formula(v, ctx):
         if v["post_buckling"] == "yes":
             raise CalcError(
                 "invalid_value",
-                "Stiffened panels are checked without post-buckling strength (B.3.1).",
+                "Stiffened panels are checked without post-buckling strength (B.3.1, B.5.1).",
                 hint="Set post_buckling to no for a stiffened panel, or stiffeners to none.",
             )
-        tau_cr, sig_cr, sig_bcr, extra_out = _stiffened(v, ctx, k_s, k_sig, tau_cr, sig_cr, sig_bcr)
+        if v["stiffeners"] == "both":
+            tau_cr, sig_cr, sig_bcr, extra_out = _both_ways(v, ctx, tau_cr)
+        else:
+            tau_cr, sig_cr, sig_bcr, extra_out = _stiffened(v, ctx, k_s, k_sig, tau_cr, sig_cr, sig_bcr)
     lam_s = math.sqrt(fy / (math.sqrt(3.0) * tau_cr))
     phi_s = _stability(lam_s, 0.738, 6.0)
     out = {
@@ -255,14 +356,16 @@ register(
     Calculation(
         id=CALC_ID,
         name="Steel plate shear wall: shear buckling, post-buckling strength and stiffened panels (JGJ 99)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Checks an unstiffened steel plate shear wall panel by JGJ 99-2015 appendix B.2: shear with the "
             "elastic-plastic buckling factor φ_s or, when post-buckling strength is used, φ_sp, with the compression "
             "and tension-field load this adds to the boundary beams and the demand on vertical stiffeners; the "
             "gravity compressive stress limit 0.3·φ_σ·f, the bending stress limit φ_bs·f and their interaction "
             "(B.2.5). Panels with vertical (B.3) or horizontal (B.4) stiffeners use the critical stresses raised by "
-            "the stiffeners, interpolated by the stiffener rigidity against its threshold."
+            "the stiffeners, interpolated by the stiffener rigidity against its threshold; panels stiffened both "
+            "ways (B.5) check the sub-panels when the stiffeners meet the rigidity limits, and otherwise use the "
+            "orthotropic plate critical stresses."
         ),
         keywords=(
             "steel plate shear wall",
@@ -275,6 +378,7 @@ register(
             "钢板剪力墙 拉力场 横梁压力",
             "高层钢结构 钢板墙 抗剪稳定",
             "加劲钢板剪力墙 加劲肋刚度",
+            "双向加劲钢板剪力墙",
         ),
         inputs=(
             Param("width", "Width of the wall panel between the boundary columns.", unit="mm", symbol="a_s", **_POS),
@@ -300,10 +404,10 @@ register(
             ),
             Param(
                 "stiffeners",
-                "Stiffening of the panel: none (B.2), vertical stiffeners only (B.3) or horizontal stiffeners only "
-                "(B.4).",
+                "Stiffening of the panel: none (B.2), vertical stiffeners only (B.3), horizontal stiffeners only "
+                "(B.4) or both ways (B.5; the stiffener_ inputs then describe the vertical stiffeners).",
                 kind="choice",
-                choices=("none", "vertical", "horizontal"),
+                choices=("none", "vertical", "horizontal", "both"),
                 default="none",
                 default_reason="the unstiffened panel of B.2",
             ),
@@ -401,6 +505,38 @@ register(
                 **_POS,
             ),
             Param(
+                "horizontal_stiffener_count",
+                "Number of horizontal stiffeners n_h of a panel stiffened both ways.",
+                symbol="n_h",
+                required=False,
+                whole=True,
+                hard_min=1.0,
+            ),
+            Param(
+                "horizontal_stiffener_inertia",
+                "Second moment of area I_sx of a horizontal stiffener, with 15t of plate each side (B.5.1).",
+                unit="mm**4",
+                symbol="I_sx",
+                required=False,
+                **_POS,
+            ),
+            Param(
+                "horizontal_stiffener_torsion",
+                "Free torsion constant J_sx of a horizontal stiffener.",
+                unit="mm**4",
+                symbol="J_sx",
+                required=False,
+                hard_min=0.0,
+            ),
+            Param(
+                "horizontal_stiffener_spacing",
+                "Spacing a_y of the horizontal stiffeners of a panel stiffened both ways; defaults to h_s/(n_h + 1).",
+                unit="mm",
+                symbol="a_y",
+                required=False,
+                **_POS,
+            ),
+            Param(
                 "elastic_modulus",
                 "Elastic modulus of steel.",
                 unit="MPa",
@@ -460,6 +596,42 @@ register(
             Output("panel_shear_coefficient", "k_τp of a sub-panel.", "1", "k_τp", intermediate=True),
             Output("panel_spacing", "a_x or a_y used.", "mm", "a_x", intermediate=True),
             Output("torsion_factor", "η_v or η_h.", "1", "η", intermediate=True),
+            Output("horizontal_stiffener_rigidity", "γ_x = E·I_sx/(D·a_y) (B.5.2-1).", "1", "γ_x"),
+            Output("vertical_rigidity_limit", "40η_v (B.5.2-2).", "1", "γ_y,lim", intermediate=True),
+            Output("horizontal_rigidity_limit", "33η_h (B.5.2-1).", "1", "γ_x,lim", intermediate=True),
+            Output("rigid_stiffeners", "1 when both rigidity limits of B.5.2 are met, else 0.", "1"),
+            Output("average_rigidity", "γ_av = √(γ_x·γ_y) (B.5.3-2).", "1", "γ_av", intermediate=True),
+            Output("horizontal_torsion_factor", "η_h of the horizontal stiffeners.", "1", "η_h", intermediate=True),
+            Output("horizontal_panel_spacing", "a_y used.", "mm", "a_y", intermediate=True),
+            Output("subpanel_slenderness", "(a_x + a_y)/t (B.5.1).", "1", "(a_x+a_y)/t", intermediate=True),
+            Output(
+                "subpanel_shear_buckling_stress",
+                "τ_crp of a sub-panel a_x by a_y (B.2.1 form).",
+                "MPa",
+                "τ_crp",
+                intermediate=True,
+            ),
+            Output(
+                "subpanel_compression_buckling_stress",
+                "σ_crp of a sub-panel a_x by a_y (B.2.3 form).",
+                "MPa",
+                "σ_crp",
+                intermediate=True,
+            ),
+            Output(
+                "orthotropic_compression_buckling_stress",
+                "σ_ycr of (B.5.4).",
+                "MPa",
+                "σ_ycr",
+                intermediate=True,
+            ),
+            Output(
+                "orthotropic_bending_buckling_stress",
+                "σ_bcr of (B.5.5).",
+                "MPa",
+                "σ_bcr,o",
+                intermediate=True,
+            ),
             Output("shear_buckling_coefficient", "k_ss0.", "1", "k_ss0", intermediate=True),
             Output("compression_stability_factor", "φ_σ.", "1", "φ_σ", intermediate=True),
             Output("compression_buckling_coefficient", "k_σ0.", "1", "k_σ0", intermediate=True),
@@ -487,6 +659,16 @@ register(
             "k_pan = (a_s/a_y + a_y/a_s)²,   K_bpan = 11(a_y/a_s)² + 14 + 2.2(a_s/a_y)²",
             "σ_cr = σ_cr0 + (σ_crp − σ_cr0)(γ_x/γ_x0)^0.6",
             "γ_x0 = 0.3(1 + cos(π/(n_h + 1)))(1 + a_s²/a_y²)²",
+            "B.5: (a_x + a_y)/t ≤ 220 (open) or 250 (closed)",
+            "γ_x = E·I_sx/(D·a_y) ≥ 33η_h,   γ_y = E·I_sy/(D·a_x) ≥ 40η_v",
+            "τ_cr = τ_cr0 + (τ_crp − τ_cr0)[γ_av/(36.33√(η_v·η_h))]^0.7 ≤ τ_crp",
+            "γ_av = √(γ_x·γ_y)",
+            "σ_ycr = π²/(a_s²t)·(h_s²D_x/a_s² + 2D_xy + D_y·a_s²/h_s²)",
+            "σ_ycr = 2π²/(a_s²t)·(√(D_x·D_y) + D_xy)  (h_s/a_s ≥ (D_y/D_x)^0.25)",
+            "D_x = D + E·I_sx/a_y,   D_y = D + E·I_sy/a_x",
+            "D_xy = D + ½(G·J_sx/a_x + G·J_sy/a_y)",
+            "σ_bcr = 6π²/(a_s²t)·(a_s²D_y/h_s² + 2D_xy + D_x·h_s²/a_s²)",
+            "σ_bcr = 12π²/(a_s²t)·(√(D_x·D_y) + D_xy)  (h_s/a_s ≥ ⅔(D_y/D_x)^0.25)",
         ),
         assumptions=(
             "λ_σ and λ_b are √(f_y/σ_cr0) and √(f_y/σ_bcr0), with the elastic buckling stresses in the same plate "
@@ -496,9 +678,16 @@ register(
             '"γ_τth ≥ 6" and "≥ 5" in (B.3.2-6) and (B.4.1-4) are read as lower bounds on the threshold.',
             "For vertical stiffeners the bending buckling stress uses the same interpolation with γ_σth as the "
             "compression buckling stress (B.3.4).",
+            "B.5: the sub-panel critical stresses τ_crp and σ_crp use the B.2.1 and B.2.3 forms with a_x and a_y "
+            "in place of a_s and h_s.",
+            "B.5: when both rigidity limits of B.5.2 are met, τ_cr = τ_crp and σ_cr = σ_crp (sub-panel check only).",
+            "B.5: σ_cr from (B.5.4) and σ_bcr from (B.5.5) are capped at the sub-panel σ_crp, so that local "
+            "buckling between the stiffeners is not missed.",
+            "B.5: D_xy follows the printed (B.5.4-5), G·J_sx/a_x + G·J_sy/a_y, with G = E/(2(1 + ν)) and the plate "
+            "thickness t as t_s.",
         ),
         limitations=(
-            "Panels with both vertical and horizontal stiffeners (B.5) and openings (B.2.6, B.5.7) are not covered.",
+            "Openings (B.2.6, B.5.7) are not covered.",
             "Stiffened panels are checked without post-buckling strength (B.3.1).",
             "The AISC 341 special plate shear wall (tension strip model) is not covered.",
             "The boundary beams and columns themselves are not checked.",

@@ -43,6 +43,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-8510` 1.0.0 · added · First release. ([#418](https://github.com/CalcBasis/calcbasis/pull/418))
 - `mechanical/G-8511` 1.0.0 · added · First release. ([#415](https://github.com/CalcBasis/calcbasis/pull/415))
 - `mechanical/G-8513` 1.0.0 · added · First release. ([#417](https://github.com/CalcBasis/calcbasis/pull/417))
+- `mechanical/G-8513` 1.1.0 · change · Adds panels stiffened both ways (JGJ 99-2015 B.5): the sub-panel slenderness limit, the stiffener rigidity limits, the interpolated shear buckling stress and the orthotropic compression and bending buckling stresses. Reason: Appendix B.5 covers walls with vertical and horizontal stiffeners, which version 1.0.0 left out. Effect on results: Results of the existing stiffener choices are unchanged; a new stiffeners choice both, inputs for the horizontal stiffeners and new outputs. ([#424](https://github.com/CalcBasis/calcbasis/pull/424))
 - `mechanical/G-9009` 1.0.0 · added · First release. ([#406](https://github.com/CalcBasis/calcbasis/pull/406))
 
 ## 2026-12-20
