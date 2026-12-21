@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 892,
+    "available": 893,
     "hosted": 82,
     "planned": 0
   },
@@ -11826,7 +11826,7 @@
           "description": "Design shear strength of the steel.",
           "unit": "MPa",
           "symbol": "f_v",
-          "symbol_latex": "f_{v}"
+          "symbol_latex": "f_v"
         },
         {
           "name": "end_bearing_strength",
@@ -22919,7 +22919,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{v}"
+          "symbol_latex": "f_v"
         },
         {
           "name": "shear_yield_strength",
@@ -43099,7 +43099,7 @@
             "unit": "MPa",
             "reason": "Shear design strengths of the grades in GB 50017 lie in this range."
           },
-          "symbol_latex": "f_{v}"
+          "symbol_latex": "f_v"
         }
       ],
       "outputs": [
@@ -50202,7 +50202,7 @@
             "hard_min_exclusive": false,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{v}"
+          "symbol_latex": "f_v"
         },
         {
           "name": "buckling_stress",
@@ -66196,7 +66196,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{v}"
+          "symbol_latex": "f_v"
         },
         {
           "name": "slenderness",
@@ -71198,7 +71198,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{v}"
+          "symbol_latex": "f_v"
         },
         {
           "name": "beam_type",
@@ -80743,7 +80743,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{v}"
+          "symbol_latex": "f_v"
         },
         {
           "name": "slenderness",
@@ -85746,7 +85746,7 @@
       "group": "steel-joints",
       "slug": "g-6306-column-base-shear",
       "guidance": "Use this to check how the horizontal shear at an exposed steel column base gets into the foundation: give the shear, the column compression and the anchor bolts, and it shows what friction carries under GB 50017, what friction plus anchor bolts carry under EN 1993-1-8, what the anchor bolts alone carry under the Hong Kong steel code, and how much is left for a shear key.",
-      "updated": "2026-12-21T09:26:32+00:00",
+      "updated": "2026-12-21T09:47:28+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -86553,7 +86553,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{t}"
+          "symbol_latex": "f_t"
         },
         {
           "name": "limb_perimeter",
@@ -94146,7 +94146,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{v}"
+          "symbol_latex": "f_v"
         }
       ],
       "outputs": [
@@ -96151,7 +96151,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{v}"
+          "symbol_latex": "f_v"
         },
         {
           "name": "wall",
@@ -101635,7 +101635,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{t}"
+          "symbol_latex": "f_t"
         },
         {
           "name": "concrete_strength",
@@ -107166,6 +107166,263 @@
         }
       ],
       "featured_case": "G-8101-V1"
+    },
+    {
+      "id": "mechanical/G-8111",
+      "name": "Footbridge pedestrian comfort: frequency screening and acceleration limits (EN 1990 A2)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Screens a footbridge for pedestrian-induced vibration by EN 1990 annex A2.4.3: a comfort check is needed when the fundamental frequency is below 5 Hz vertically or 2.5 Hz laterally or in torsion. It flags frequencies in the walking ranges of EN 1991-2 5.7 (1 to 3 Hz vertical, 0.5 to 1.5 Hz lateral, joggers near 3 Hz) and compares deck accelerations from your own dynamic analysis with the recommended limits of 0.7 m/s² vertical and 0.2 or 0.4 m/s² lateral.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "vertical_frequency",
+          "description": "Fundamental vertical frequency of the deck.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_v",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "lateral_frequency",
+          "description": "Fundamental horizontal (lateral) frequency of the deck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_h",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_h"
+        },
+        {
+          "name": "torsional_frequency",
+          "description": "Fundamental torsional frequency of the deck.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_t",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_t"
+        },
+        {
+          "name": "traffic",
+          "description": "Lateral comfort case: normal use or exceptional crowd conditions.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "normal",
+            "crowd"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "normal use, the stricter recommended lateral limit"
+          }
+        },
+        {
+          "name": "vertical_acceleration",
+          "description": "Peak vertical deck acceleration from your own dynamic analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_v",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "a_v"
+        },
+        {
+          "name": "lateral_acceleration",
+          "description": "Peak lateral deck acceleration from your own dynamic analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_h",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "a_h"
+        },
+        {
+          "name": "vertical_limit",
+          "description": "Vertical acceleration limit set by the national annex or the project.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_v,max",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "a_{v,max}"
+        },
+        {
+          "name": "lateral_limit",
+          "description": "Lateral acceleration limit set by the national annex or the project.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_h,max",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "a_{h,max}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "vertical_check_needed",
+          "description": "1 if f_v < 5 Hz.",
+          "unit": "1"
+        },
+        {
+          "name": "lateral_check_needed",
+          "description": "1 if f_h < 2.5 Hz.",
+          "unit": "1"
+        },
+        {
+          "name": "torsional_check_needed",
+          "description": "1 if f_t < 2.5 Hz.",
+          "unit": "1"
+        },
+        {
+          "name": "vertical_ratio",
+          "description": "a_v over the vertical limit.",
+          "unit": "1"
+        },
+        {
+          "name": "lateral_ratio",
+          "description": "a_h over the lateral limit.",
+          "unit": "1"
+        },
+        {
+          "name": "vertical_acceleration_limit",
+          "description": "Vertical limit used.",
+          "unit": "m/s**2",
+          "symbol": "a_v,max",
+          "symbol_latex": "a_{v,max}"
+        },
+        {
+          "name": "lateral_acceleration_limit",
+          "description": "Lateral limit used.",
+          "unit": "m/s**2",
+          "symbol": "a_h,max",
+          "symbol_latex": "a_{h,max}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "check needed if  f_v < 5 Hz;   f_h < 2.5 Hz;   f_t < 2.5 Hz",
+          "latex": "\\text{check if } f_v < 5\\ \\text{Hz}; \\quad f_h,\\ f_t < 2.5\\ \\text{Hz}"
+        },
+        {
+          "text": "a_v ≤ 0.7 m/s²",
+          "latex": "a_v \\le 0.7\\ \\text{m/s}^2"
+        },
+        {
+          "text": "a_h ≤ 0.2 m/s² (normal use),   0.4 m/s² (exceptional crowd)",
+          "latex": "a_h \\le 0.2\\ \\text{m/s}^2\\ (\\text{normal}), \\quad 0.4\\ \\text{m/s}^2\\ (\\text{crowd})"
+        },
+        {
+          "text": "walking:  1 to 3 Hz vertical,  0.5 to 1.5 Hz lateral;  joggers about 3 Hz",
+          "latex": "\\text{walking: } 1\\text{--}3\\ \\text{Hz vertical}, \\ 0.5\\text{--}1.5\\ \\text{Hz lateral}; \\ \\text{joggers} \\approx 3\\ \\text{Hz}"
+        }
+      ],
+      "assumptions": [
+        "The limits are the recommended values; enter national annex or project values where they differ.",
+        "Accelerations come from your own analysis under the pedestrian model agreed for the project."
+      ],
+      "limitations": [
+        "No pedestrian load model or response calculation: EN 1991-2 5.7 leaves the model to the national annex or the project, and the Sétra guide and AISC Design Guide 11 are not covered.",
+        "Festive or choreographic events and wind-induced vibration need special studies."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1990:2002+A1:2005, Eurocode: Basis of structural design, annex A2",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "A2.4.3.1 and A2.4.3.2",
+          "note": "Comfort criteria as maximum deck accelerations, recommended values 0.7 m/s² vertical, 0.2 m/s² horizontal for normal use and 0.4 m/s² for exceptional crowd conditions (national annex or project may change them); a verification is needed when the fundamental frequency is below 5 Hz vertical or 2.5 Hz horizontal (lateral) and torsional. Persistent design situation: a group of about 8 to 15 persons walking normally. Method cited; text not reproduced. Checked against a public copy of BS EN 1990:2002+A1:2005 (printed pages 77 and 78) on 2026-12-21."
+        },
+        {
+          "title": "EN 1991-2:2003, Eurocode 1: Actions on structures, part 2: Traffic loads on bridges",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.7(2) note",
+          "note": "A pedestrian walking normally exerts vertical periodic forces at 1 to 3 Hz and horizontal ones at 0.5 to 1.5 Hz; groups of joggers may cross at 3 Hz. The dynamic load models are left to the national annex or the project. Method cited; text not reproduced. Checked against a public copy of EN 1991-2:2003 (printed page 65) on 2026-12-21."
+        }
+      ],
+      "related": [
+        "mechanical/G-8101",
+        "mechanical/G-9403"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8111.yaml"
+      },
+      "name_zh": "人行天桥舒适度：自振频率筛查与加速度限值（欧标）",
+      "keywords": [
+        "footbridge",
+        "pedestrian bridge",
+        "pedestrian comfort",
+        "footbridge vibration",
+        "deck acceleration",
+        "EN 1990 annex A2",
+        "人行天桥",
+        "人行桥振动",
+        "行人舒适度",
+        "天桥加速度限值"
+      ],
+      "group": "steel-systems",
+      "slug": "g-8111-en-footbridge-comfort",
+      "guidance": "Use this to see whether a footbridge needs a pedestrian comfort check and whether it passes: give the deck's vertical, lateral and torsional frequencies and, if you have them, the deck accelerations from your own dynamic analysis, and it applies the Eurocode frequency thresholds and recommended acceleration limits and flags frequencies in the walking ranges.",
+      "updated": "2026-12-21T09:49:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 413,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/413"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8111-V1"
     },
     {
       "id": "mechanical/G-8201",
@@ -185099,7 +185356,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{t}"
+          "symbol_latex": "f_t"
         }
       ],
       "outputs": [
@@ -217379,7 +217636,7 @@
           "description": "Dominant turbulent buffeting frequency.",
           "unit": "Hz",
           "symbol": "f_t",
-          "symbol_latex": "f_{t}"
+          "symbol_latex": "f_t"
         },
         {
           "name": "frequency_ratio",
@@ -243005,7 +243262,7 @@
           "description": "Factor on the stress range for the thickness: (t/25)^k, not below 1.",
           "unit": "1",
           "symbol": "f_t",
-          "symbol_latex": "f_{t}"
+          "symbol_latex": "f_t"
         }
       ],
       "intermediates": [],

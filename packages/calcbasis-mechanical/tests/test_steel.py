@@ -4439,3 +4439,9 @@ def test_batch112_hong_kong_anchor_shear():
     )
     assert r["hk_bolt_shear_strength"] == pytest.approx(200.0)
     assert r["hk_shear_capacity"] == pytest.approx(282.4)
+
+
+def test_batch113_footbridge_comfort():
+    r = _run("G-8111", vertical_frequency="2.2 Hz", vertical_acceleration="0.9 m/s**2")
+    assert r["vertical_check_needed"] == 1.0
+    assert r["vertical_ratio"] == pytest.approx(0.9 / 0.7)

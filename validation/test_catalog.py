@@ -604,6 +604,7 @@ def test_published_slugs_never_change():
         "mechanical/G-1410": "g-1410-i-section-class-comparison",
         "mechanical/G-4610": "g-4610-column-code-comparison",
         "mechanical/G-6306": "g-6306-column-base-shear",
+        "mechanical/G-8111": "g-8111-en-footbridge-comfort",
         "mechanical/G-8404": "g-8404-en-protected-steel-heating",
         "mechanical/G-8411": "g-8411-en-protection-thickness",
         "mechanical/G-8416": "g-8416-en-equivalent-fire-time",
