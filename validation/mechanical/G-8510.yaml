@@ -1,0 +1,496 @@
+calculation: mechanical/G-8510
+cases:
+- id: G-8510-V1
+  title: Frame beam end, Q345, performance 5, standard category
+  kind: hand_calculation
+  source: 'W_E·f_y = 3.0e6·345 = 1035 kN·m; Ω_0 = (1035 − 200)/1500 = 0.5567 ≥ 0.45 (performance 5): ratio 1.2370.
+    η_y = 1.1 (Q345/Q345), β_e ≥ 1.21. Class III (category C, performance 5). 7 degrees, 40 m: performance 5 to
+    7.'
+  inputs:
+    plastic_zone_steel: Q345
+    elastic_zone_steel: Q345
+    performance_level: 5
+    system: frame
+    section_modulus: 3.0e6 mm**3
+    yield_strength: 345 MPa
+    gravity_moment: 200 kN*m
+    horizontal_moment: 1500 kN*m
+    intensity: '7'
+    height: 40 m
+  expect:
+    no_warnings: true
+    results:
+      actual_coefficient:
+        value: 0.5566666666666666
+        unit: '1'
+        rel_tol: 1.0e-09
+      minimum_coefficient:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-12
+      coefficient_ratio:
+        value: 1.237037037037037
+        unit: '1'
+        rel_tol: 1.0e-09
+      ductility_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      overstrength_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-12
+      non_dissipative_factor:
+        value: 1.21
+        unit: '1'
+        rel_tol: 1.0e-12
+      reference_level_start:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8510-V2
+  title: Braces of a key-category building, shear share capped at 0.714
+  kind: hand_calculation
+  source: 'β_i = 0.8 → 0.714: Ω_0 = (2000 − 300)/((1 + 0.4998)·2500) = 0.45339 ≥ 0.45. β_br = 1.21·1.4998 = 1.8148.
+    Category B, performance 5: class II.'
+  inputs:
+    plastic_zone_steel: Q345
+    elastic_zone_steel: Q345
+    performance_level: 5
+    category: B
+    system: braced
+    brace_resistance: 2000 kN
+    brace_gravity_force: 300 kN
+    brace_horizontal_force: 2500 kN
+    brace_shear_share: 0.8
+  expect:
+    no_warnings: true
+    results:
+      minimum_coefficient:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-05
+      coefficient_ratio:
+        value: 1.00754
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      non_dissipative_factor:
+        value: 1.21
+        unit: '1'
+        rel_tol: 1.0e-05
+      actual_coefficient:
+        value: 0.45339378583811174
+        unit: '1'
+        rel_tol: 1.0e-09
+      brace_system_factor:
+        value: 1.8147579999999999
+        unit: '1'
+        rel_tol: 1.0e-09
+      ductility_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8510-V3
+  title: Eccentric brace link with high axial force, tube
+  kind: hand_calculation
+  source: 'N_p,l = 100 + 0.28·1500 = 520 kN > 0.15·3450 = 517.5: 1.2·517.5·(1 − 520/3450) = 527.41; bending (527.41
+    − 50)/900 = 0.5304; shear (800 − 40)/1800 = 0.4222 governs, below 0.70 (performance 3). η_y = 1.1·1.1 = 1.21.
+    Category D has no class for performance 3.'
+  inputs:
+    plastic_zone_steel: Q345
+    elastic_zone_steel: Q345
+    system: eccentric
+    yield_strength: 345 MPa
+    link_plastic_modulus: 1.5e6 mm**3
+    link_area: 10000 mm**2
+    link_shear_resistance: 900 kN
+    link_gravity_axial: 100 kN
+    gravity_moment: 50 kN*m
+    horizontal_moment: 900 kN*m
+    gravity_shear: 40 kN
+    horizontal_shear: 1800 kN
+    performance_level: 3
+    category: D
+    tube: 'yes'
+    link_shear_resistance_axial: 800 kN
+    link_horizontal_axial: 1500 kN
+  expect:
+    warnings:
+    - level_not_listed
+    - below_minimum
+    results:
+      minimum_coefficient:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      coefficient_ratio:
+        value: 0.603175
+        unit: '1'
+        rel_tol: 1.0e-05
+      non_dissipative_factor:
+        value: 1.331
+        unit: '1'
+        rel_tol: 1.0e-05
+      link_axial_force:
+        value: 520.0
+        unit: kN
+        rel_tol: 1.0e-09
+      bending_coefficient:
+        value: 0.5304444444444444
+        unit: '1'
+        rel_tol: 1.0e-09
+      shear_coefficient:
+        value: 0.4222222222222222
+        unit: '1'
+        rel_tol: 1.0e-09
+      actual_coefficient:
+        value: 0.4222222222222222
+        unit: '1'
+        rel_tol: 1.0e-09
+      overstrength_factor:
+        value: 1.21
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8510-V4
+  title: Eccentric brace link with low axial force
+  kind: hand_calculation
+  source: 'N_p,l = 100 + 0.28·1000 = 380 ≤ 517.5: bending (517.5 − 50)/900 = 0.5194, shear (900 − 40)/1800 = 0.4778
+    governs, above 0.45.'
+  inputs:
+    plastic_zone_steel: Q345
+    elastic_zone_steel: Q345
+    system: eccentric
+    yield_strength: 345 MPa
+    link_plastic_modulus: 1.5e6 mm**3
+    link_area: 10000 mm**2
+    link_shear_resistance: 900 kN
+    link_gravity_axial: 100 kN
+    gravity_moment: 50 kN*m
+    horizontal_moment: 900 kN*m
+    gravity_shear: 40 kN
+    horizontal_shear: 1800 kN
+    performance_level: 5
+    link_horizontal_axial: 1000 kN
+  expect:
+    no_warnings: true
+    results:
+      minimum_coefficient:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-05
+      coefficient_ratio:
+        value: 1.06173
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      non_dissipative_factor:
+        value: 1.21
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 0.477778
+        unit: '1'
+        rel_tol: 1.0e-05
+      link_axial_force:
+        value: 380.0
+        unit: kN
+        rel_tol: 1.0e-09
+      bending_coefficient:
+        value: 0.5194444444444445
+        unit: '1'
+        rel_tol: 1.0e-09
+      actual_coefficient:
+        value: 0.4777777777777778
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8510-V5
+  title: Irregular special-category building, Q235
+  kind: hand_calculation
+  source: 'Performance 2: 0.9·1.2 = 1.08. η_y = 1.15 (Q235/Q235), β_e ≥ 1.265. Category A, performance 2: class
+    IV.'
+  inputs:
+    performance_level: 2
+    category: A
+    irregularity_increase: 0.2
+    system: frame
+    plastic_zone_steel: Q235
+    elastic_zone_steel: Q235
+  expect:
+    no_warnings: true
+    results:
+      minimum_coefficient:
+        value: 1.08
+        unit: '1'
+        rel_tol: 1.0e-09
+      overstrength_factor:
+        value: 1.15
+        unit: '1'
+        rel_tol: 1.0e-12
+      non_dissipative_factor:
+        value: 1.265
+        unit: '1'
+        rel_tol: 1.0e-09
+      ductility_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8510-V6
+  title: Frame beam below the minimum, Q235 beam with Q345 column
+  kind: hand_calculation
+  source: W_E·f_y = 2.0e6·235 = 470 kN·m; (470 − 150 − 0.4·50)/1000 = 0.30 < 0.35 (performance 6). η_y = 1.2.
+  inputs:
+    performance_level: 6
+    system: frame
+    plastic_zone_steel: Q235
+    elastic_zone_steel: Q390
+    section_modulus: 2.0e6 mm**3
+    gravity_moment: 150 kN*m
+    horizontal_moment: 1000 kN*m
+    vertical_moment: 50 kN*m
+  expect:
+    warnings:
+    - below_minimum
+    results:
+      minimum_coefficient:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      coefficient_ratio:
+        value: 0.857143
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      non_dissipative_factor:
+        value: 1.32
+        unit: '1'
+        rel_tol: 1.0e-05
+      actual_coefficient:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-09
+      overstrength_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8510-V7
+  title: 'Reference table: 8 degrees, 80 m, performance 5 chosen'
+  kind: hand_calculation
+  source: 'Table 17.1.4-1, 8 (0.20 g), 50 m < H ≤ 100 m: performance 7. Performance 5 is a higher target.'
+  inputs:
+    plastic_zone_steel: Q345
+    elastic_zone_steel: Q345
+    performance_level: 5
+    system: frame
+    intensity: '8'
+    height: 80 m
+  expect:
+    warnings:
+    - above_reference
+    results:
+      minimum_coefficient:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      non_dissipative_factor:
+        value: 1.21
+        unit: '1'
+        rel_tol: 1.0e-05
+      reference_level_start:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8510-B1
+  title: 'Boundary: brace shear share exactly 0.714'
+  kind: boundary
+  source: β_br = 1.21·(1 + 0.4998) = 1.8148.
+  inputs:
+    plastic_zone_steel: Q345
+    elastic_zone_steel: Q345
+    performance_level: 4
+    system: braced
+    brace_shear_share: 0.714
+  expect:
+    no_warnings: true
+    results:
+      ductility_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      non_dissipative_factor:
+        value: 1.21
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_system_factor:
+        value: 1.8147579999999999
+        unit: '1'
+        rel_tol: 1.0e-09
+      minimum_coefficient:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8510-B2
+  title: 'Boundary: performance 7, standard category, single storey 7 degrees'
+  kind: boundary
+  source: 'Ω_min = 0.28; class I; single storey at 7 (0.10 g): performance 3 to 7.'
+  inputs:
+    plastic_zone_steel: Q345
+    elastic_zone_steel: Q345
+    performance_level: 7
+    system: frame
+    intensity: '7'
+    height: 12 m
+    single_storey: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      overstrength_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      non_dissipative_factor:
+        value: 1.21
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_coefficient:
+        value: 0.28
+        unit: '1'
+        rel_tol: 1.0e-12
+      ductility_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      reference_level_start:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8510-B3
+  title: 'Boundary: link axial force exactly 0.15A·f_y'
+  kind: boundary
+  source: 'N_GE = 517.5 kN, no earthquake axial: N_p,l = 0.15A·f_y, so W_p,l·f_y and V_l are used: (517.5 − 50)/900.'
+  inputs:
+    plastic_zone_steel: Q345
+    elastic_zone_steel: Q345
+    system: eccentric
+    yield_strength: 345 MPa
+    link_plastic_modulus: 1.5e6 mm**3
+    link_area: 10000 mm**2
+    link_shear_resistance: 900 kN
+    link_gravity_axial: 517.5 kN
+    gravity_moment: 50 kN*m
+    horizontal_moment: 900 kN*m
+    gravity_shear: 40 kN
+    horizontal_shear: 1800 kN
+    performance_level: 5
+  expect:
+    no_warnings: true
+    results:
+      minimum_coefficient:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-05
+      actual_coefficient:
+        value: 0.477778
+        unit: '1'
+        rel_tol: 1.0e-05
+      coefficient_ratio:
+        value: 1.06173
+        unit: '1'
+        rel_tol: 1.0e-05
+      ductility_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      non_dissipative_factor:
+        value: 1.21
+        unit: '1'
+        rel_tol: 1.0e-05
+      link_axial_force:
+        value: 517.5
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_coefficient:
+        value: 0.477778
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_coefficient:
+        value: 0.5194444444444445
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8510-R1
+  title: 'Reject: building above 100 m'
+  kind: reject
+  inputs:
+    plastic_zone_steel: Q345
+    elastic_zone_steel: Q345
+    performance_level: 5
+    system: frame
+    height: 120 m
+  expect_error: out_of_scope
+- id: G-8510-R2
+  title: 'Reject: frame without the horizontal moment'
+  kind: reject
+  inputs:
+    plastic_zone_steel: Q345
+    elastic_zone_steel: Q345
+    performance_level: 5
+    system: frame
+    section_modulus: 3.0e6 mm**3
+  expect_error: missing_input
+- id: G-8510-R3
+  title: 'Reject: performance level 8'
+  kind: reject
+  inputs:
+    plastic_zone_steel: Q345
+    elastic_zone_steel: Q345
+    performance_level: 8
+    system: frame
+  expect_error: out_of_scope
+- id: G-8510-R4
+  title: 'Reject: high link axial force without V_lc'
+  kind: reject
+  inputs:
+    plastic_zone_steel: Q345
+    elastic_zone_steel: Q345
+    system: eccentric
+    yield_strength: 345 MPa
+    link_plastic_modulus: 1.5e6 mm**3
+    link_area: 10000 mm**2
+    link_shear_resistance: 900 kN
+    link_gravity_axial: 100 kN
+    gravity_moment: 50 kN*m
+    horizontal_moment: 900 kN*m
+    gravity_shear: 40 kN
+    horizontal_shear: 1800 kN
+    performance_level: 5
+    link_horizontal_axial: 1500 kN
+  expect_error: missing_input

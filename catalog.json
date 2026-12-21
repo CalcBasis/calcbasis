@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 903,
+    "available": 904,
     "hosted": 82,
     "planned": 0
   },
@@ -62515,7 +62515,7 @@
           "description": "Required stiffness of the bracing.",
           "unit": "kN/mm",
           "symbol": "β_br",
-          "symbol_latex": "\\beta_{\\mathrm{br}}"
+          "symbol_latex": "\\beta_{br}"
         },
         {
           "name": "stiffness_utilization",
@@ -62741,7 +62741,7 @@
           "description": "Required stiffness of the bracing.",
           "unit": "kN/mm",
           "symbol": "β_br",
-          "symbol_latex": "\\beta_{\\mathrm{br}}"
+          "symbol_latex": "\\beta_{br}"
         },
         {
           "name": "stiffness_utilization",
@@ -63064,7 +63064,7 @@
           "description": "Required torsional stiffness of the brace, per radian.",
           "unit": "kN*m",
           "symbol": "β_br",
-          "symbol_latex": "\\beta_{\\mathrm{br}}"
+          "symbol_latex": "\\beta_{br}"
         },
         {
           "name": "stiffness_utilization",
@@ -63357,7 +63357,7 @@
           "description": "Required stiffness of the bracing.",
           "unit": "kN/mm",
           "symbol": "β_br",
-          "symbol_latex": "\\beta_{\\mathrm{br}}"
+          "symbol_latex": "\\beta_{br}"
         },
         {
           "name": "stiffness_utilization",
@@ -117788,6 +117788,618 @@
       "featured_case": "G-8507-V1"
     },
     {
+      "id": "mechanical/G-8510",
+      "name": "Performance-based seismic design of steel structures: performance coefficients (GB 50017 ch. 17)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Performance-based seismic design of steel frames and braced frames by GB 50017 chapter 17: the minimum performance coefficient of the plastic energy-dissipating zone for performance 1 to 7 (table 17.2.2-1, raised for irregular structures), the actual coefficient of a frame beam, a brace or an eccentric brace link from its capacity and the fortification-earthquake actions, the overstrength factor η_y with the non-dissipative factors 1.1η_y and 1.1η_y(1 + 0.7β_i), and the lowest ductility class of table 17.1.4-2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "performance_level",
+          "description": "Seismic bearing performance level of the plastic zone, 1 (highest) to 7.",
+          "kind": "quantity",
+          "required": true,
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 7.0,
+            "unit": "1"
+          },
+          "whole_number": true
+        },
+        {
+          "name": "category",
+          "description": "Seismic fortification category: A (special, 甲), B (key, 乙), C (standard, 丙) or D (moderate, 丁).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "A",
+            "B",
+            "C",
+            "D"
+          ],
+          "default": {
+            "value": "C",
+            "reason": "the standard category of most buildings"
+          }
+        },
+        {
+          "name": "irregularity_increase",
+          "description": "Increase of the minimum for an irregular structure, 0.15 to 0.50; 0 for a regular structure.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "a regular structure",
+            "unit": "1"
+          }
+        },
+        {
+          "name": "system",
+          "description": "Structural system: frame, braced (central braces) or eccentric (eccentrically braced frame).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "frame",
+            "braced",
+            "eccentric"
+          ]
+        },
+        {
+          "name": "plastic_zone_steel",
+          "description": "Steel of the plastic zone (beam).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "Q235",
+            "Q345",
+            "Q345GJ"
+          ]
+        },
+        {
+          "name": "elastic_zone_steel",
+          "description": "Steel of the elastic zone (column).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "Q235",
+            "Q345",
+            "Q345GJ",
+            "Q390",
+            "Q420",
+            "Q460"
+          ]
+        },
+        {
+          "name": "tube",
+          "description": "Plastic zone made of tube (η_y × 1.1): yes or no.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "rolled or welded open sections"
+          }
+        },
+        {
+          "name": "intensity",
+          "description": "Fortification intensity, for the reference levels of table 17.1.4-1: 6, 7, 7_015g (7 at 0.15 g) or 8.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "6",
+            "7",
+            "7_015g",
+            "8"
+          ]
+        },
+        {
+          "name": "height",
+          "description": "Height of the building.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "single_storey",
+          "description": "Single-storey building: yes or no.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "multi-storey"
+          }
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the plastic-zone steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 235.0,
+            "reason": "Q235; enter the actual value",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "section_modulus",
+          "description": "W_E of the frame beam end by its width-to-thickness class (table 17.2.2-2).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_E",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_E"
+        },
+        {
+          "name": "gravity_moment",
+          "description": "Moment from the representative gravity load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_GE",
+          "unit": "kN*m",
+          "default": {
+            "value": 0.0,
+            "reason": "none unless entered",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{GE}"
+        },
+        {
+          "name": "horizontal_moment",
+          "description": "Moment from the horizontal fortification earthquake (elastic).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_Ehk2",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{Ehk2}"
+        },
+        {
+          "name": "vertical_moment",
+          "description": "Moment from the vertical fortification earthquake (8, above 50 m).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_Evk2",
+          "unit": "kN*m",
+          "default": {
+            "value": 0.0,
+            "reason": "none unless entered",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{Evk2}"
+        },
+        {
+          "name": "brace_resistance",
+          "description": "Characteristic resistance N'_br of the braces, compression brace with its residual factor η.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N'_br",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N'_{br}"
+        },
+        {
+          "name": "brace_gravity_force",
+          "description": "Brace axial force from the representative gravity load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N'_GE",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "none unless entered",
+            "unit": "kN"
+          },
+          "symbol_latex": "N'_{GE}"
+        },
+        {
+          "name": "brace_horizontal_force",
+          "description": "Brace axial force from the horizontal fortification earthquake.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N'_Ehk2",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N'_{Ehk2}"
+        },
+        {
+          "name": "brace_vertical_force",
+          "description": "Brace axial force from the vertical fortification earthquake.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N'_Evk2",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "none unless entered",
+            "unit": "kN"
+          },
+          "symbol_latex": "N'_{Evk2}"
+        },
+        {
+          "name": "brace_shear_share",
+          "description": "Share β_i of the storey seismic shear taken by the braces (capped at 0.714).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_i"
+        },
+        {
+          "name": "link_plastic_modulus",
+          "description": "Plastic modulus of the link.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_p,l",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{p,l}"
+        },
+        {
+          "name": "link_area",
+          "description": "Section area of the link.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "link_shear_resistance",
+          "description": "Shear resistance V_l of the link.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_l",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_l"
+        },
+        {
+          "name": "link_shear_resistance_axial",
+          "description": "Shear resistance V_lc of the link with axial force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_lc",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{lc}"
+        },
+        {
+          "name": "link_gravity_axial",
+          "description": "Link axial force from the representative gravity load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_GE",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "none unless entered",
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{GE}"
+        },
+        {
+          "name": "link_horizontal_axial",
+          "description": "Link axial force from the horizontal fortification earthquake.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_Ehk2",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "none unless entered",
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{Ehk2}"
+        },
+        {
+          "name": "link_vertical_axial",
+          "description": "Link axial force from the vertical fortification earthquake.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_Evk2",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "none unless entered",
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{Evk2}"
+        },
+        {
+          "name": "gravity_shear",
+          "description": "Link shear from the representative gravity load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_GE",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "none unless entered",
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{GE}"
+        },
+        {
+          "name": "horizontal_shear",
+          "description": "Link shear from the horizontal fortification earthquake.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_Ehk2",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{Ehk2}"
+        },
+        {
+          "name": "vertical_shear",
+          "description": "Link shear from the vertical fortification earthquake.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_Evk2",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "none unless entered",
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{Evk2}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "minimum_coefficient",
+          "description": "Minimum performance coefficient of the plastic zone.",
+          "unit": "1",
+          "symbol": "Ω_min",
+          "symbol_latex": "\\Omega_{min}"
+        },
+        {
+          "name": "actual_coefficient",
+          "description": "Actual performance coefficient Ω_0 of the plastic zone.",
+          "unit": "1",
+          "symbol": "Ω_0",
+          "symbol_latex": "\\Omega_0"
+        },
+        {
+          "name": "coefficient_ratio",
+          "description": "Ω_0/Ω_min.",
+          "unit": "1"
+        },
+        {
+          "name": "ductility_class",
+          "description": "Lowest ductility class, 1 = class I to 5 = class V.",
+          "unit": "1"
+        },
+        {
+          "name": "overstrength_factor",
+          "description": "η_y.",
+          "unit": "1",
+          "symbol": "η_y",
+          "symbol_latex": "\\eta_y"
+        },
+        {
+          "name": "non_dissipative_factor",
+          "description": "1.1η_y, the least β_e outside the plastic zone.",
+          "unit": "1",
+          "symbol": "β_e",
+          "symbol_latex": "\\beta_e"
+        },
+        {
+          "name": "brace_system_factor",
+          "description": "β_br,ei = 1.1η_y(1 + 0.7β_i).",
+          "unit": "1",
+          "symbol": "β_br",
+          "symbol_latex": "\\beta_{br}"
+        },
+        {
+          "name": "reference_level_start",
+          "description": "Table 17.1.4-1: performance n to 7 is suggested; this is n.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "link_axial_force",
+          "description": "N_p,l = N_GE + 0.28N_Ehk2 + 0.4N_Evk2.",
+          "unit": "kN",
+          "symbol": "N_p,l",
+          "symbol_latex": "N_{p,l}"
+        },
+        {
+          "name": "bending_coefficient",
+          "description": "Link coefficient from bending.",
+          "unit": "1"
+        },
+        {
+          "name": "shear_coefficient",
+          "description": "Link coefficient from shear.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Ω_min = 1.10, 0.9, 0.70, 0.55, 0.45, 0.35, 0.28 (levels 1 to 7)",
+          "latex": "\\Omega_{min} = 1.10,\\ 0.9,\\ 0.70,\\ 0.55,\\ 0.45,\\ 0.35,\\ 0.28 \\ (\\text{performance } 1 \\text{ to } 7)"
+        },
+        {
+          "text": "Ω_i ≥ β_e·Ω_i,min,   β_e = 1.0 (plastic zone), ≥ 1.1η_y (others)",
+          "latex": "\\Omega_i \\ge \\beta_e \\Omega_{i,min}, \\quad \\beta_e = 1.0 \\ (\\text{plastic zone}), \\ \\ge 1.1 \\eta_y \\ (\\text{others})"
+        },
+        {
+          "text": "frame: Ω_0 = (W_E·f_y − M_GE − 0.4M_Evk2)/M_Ehk2",
+          "latex": "\\text{frame: } \\Omega_0 = (W_E f_y - M_{GE} - 0.4 M_{Evk2}) / M_{Ehk2}"
+        },
+        {
+          "text": "brace: Ω_0 = (N'_br − N'_GE − 0.4N'_Evk2)/((1 + 0.7β_i)·N'_Ehk2)",
+          "latex": "\\text{brace: } \\Omega_0 = \\frac{N'_{br} - N'_{GE} - 0.4 N'_{Evk2}}{(1 + 0.7 \\beta_i) N'_{Ehk2}}"
+        },
+        {
+          "text": "link: N_p,l = N_GE + 0.28N_Ehk2 + 0.4N_Evk2",
+          "latex": "\\text{link: } N_{p,l} = N_{GE} + 0.28 N_{Ehk2} + 0.4 N_{Evk2}"
+        },
+        {
+          "text": "N_p,l ≤ 0.15A·f_y: lesser of (W_p,l·f_y − M_GE − 0.4M_Evk2)/M_Ehk2",
+          "latex": "N_{p,l} \\le 0.15 A f_y: \\ \\text{lesser of} \\ \\frac{W_{p,l} f_y - M_{GE} - 0.4 M_{Evk2}}{M_{Ehk2}}"
+        },
+        {
+          "text": "and (V_l − V_GE − 0.4V_Evk2)/V_Ehk2",
+          "latex": "\\text{and} \\ \\frac{V_l - V_{GE} - 0.4 V_{Evk2}}{V_{Ehk2}}"
+        },
+        {
+          "text": "N_p,l > 0.15A·f_y: 1.2W_p,l·f_y[1 − N_p,l/(A·f_y)] and V_lc instead",
+          "latex": "N_{p,l} > 0.15 A f_y: \\ 1.2 W_{p,l} f_y [1 - N_{p,l}/(A f_y)] \\ \\text{and} \\ V_{lc}"
+        },
+        {
+          "text": "β_br,ei = 1.1η_y(1 + 0.7β_i),   β_i ≤ 0.714",
+          "latex": "\\beta_{br,ei} = 1.1 \\eta_y (1 + 0.7 \\beta_i), \\quad \\beta_i \\le 0.714"
+        }
+      ],
+      "assumptions": [
+        "The minimum is raised by the irregularity increase (15 % to 50 % for irregular structures).",
+        "Expression (17.2.2-2) is printed with 0.4M_Ehk2 in the numerator and M_Evk2 in the denominator; it is read as (W_E·f_y − M_GE − 0.4M_Evk2)/M_Ehk2, the form of (17.2.2-5) and of the other systems.",
+        "Q345GJ, Q390, Q420 and Q460 use the Q345 rows and columns of table 17.2.2-3.",
+        "Table 17.1.4-1 is a reference only and is applied to the standard category."
+      ],
+      "limitations": [
+        "Only the coefficients are found; W_E, the brace and link resistances and the earthquake actions are inputs.",
+        "The capacity checks of other members (17.2.3 to 17.2.12) and the detailing for each ductility class (17.3) are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "17.1.1, 17.1.4 (tables 17.1.4-1 and 17.1.4-2), 17.2.2 (expressions (17.2.2-1) to (17.2.2-10), tables 17.2.2-1 to 17.2.2-3) and 17.2.3",
+          "note": "Scope 17.1.1: intensity up to 8 (0.20 g), height up to 100 m. Minimum performance coefficient of the plastic zone of regular structures, performance 1 to 7: 1.10, 0.9, 0.70, 0.55, 0.45, 0.35, 0.28; irregular structures 15 % to 50 % higher. Ω_i ≥ β_e·Ω_i,min. Actual coefficient: frame Ω_0 = (W_E·f_y − M_GE − 0.4M_Evk2)/M_Ehk2; braced (N'_br − N'_GE − 0.4N'_Evk2)/((1 + 0.7β_i)·N'_Ehk2); eccentric braced, with N_p,l = N_GE + 0.28N_Ehk2 + 0.4N_Evk2, the lesser of (W_p,l·f_y − M_GE − 0.4M_Evk2)/M_Ehk2 and (V_l − V_GE − 0.4V_Evk2)/V_Ehk2 when N_p,l ≤ 0.15A·f_y, otherwise (1.2W_p,l·f_y[1 − N_p,l/(A·f_y)] − M_GE − 0.4M_Evk2)/M_Ehk2 and (V_lc − V_GE − 0.4V_Evk2)/V_Ehk2. W_E by width-to-thickness class: S1, S2 W_p; S3 γ_x·W; S4 W; S5 effective. η_y: plastic zone Q235 with elastic zone Q235 1.15, Q345 and higher 1.2; plastic zone Q345/Q345GJ with elastic Q235 1.05, Q345 and higher 1.1; tubes ×1.1. β_e = 1.0 for the plastic zone, at least 1.1η_y elsewhere, β_br,ei = 1.1η_y(1 + 0.7β_i) for the brace system, β_i ≤ 0.714. Lowest ductility class by category and lowest performance level (table 17.1.4-2). Method cited; text not reproduced. Formula and table images checked against a public online copy of GB 50017-2017 on 2026-12-21."
+        }
+      ],
+      "related": [
+        "mechanical/G-8506",
+        "mechanical/G-8505",
+        "mechanical/G-1408"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 7,
+          "reject": 4
+        },
+        "file": "validation/mechanical/G-8510.yaml"
+      },
+      "name_zh": "钢结构抗震性能化设计：塑性耗能区性能系数、超强系数与延性等级（GB 50017 第 17 章）",
+      "keywords": [
+        "performance-based seismic design steel",
+        "performance coefficient plastic zone",
+        "steel overstrength factor",
+        "ductility class steel members",
+        "抗震性能化设计 性能系数",
+        "塑性耗能区 性能系数",
+        "钢材超强系数",
+        "结构构件延性等级"
+      ],
+      "group": "steel-systems",
+      "slug": "g-8510-gb-performance-coefficients",
+      "guidance": "Use this for the performance-based seismic design of a steel frame or braced frame to GB 50017 chapter 17: give the performance level, the fortification category, the steels and the system, and optionally the capacity and the fortification-earthquake actions of the beam end, brace or link, and it returns the minimum and actual performance coefficients, the overstrength factor and the lowest ductility class.",
+      "updated": "2026-12-21T13:43:59+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 418,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/418"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8510-V1"
+    },
+    {
       "id": "mechanical/G-8511",
       "name": "Seismic resistance adjustment factor for steel and composite members (GB 55002)",
       "version": "1.0.0",
@@ -118606,7 +119218,7 @@
       "group": "steel-systems",
       "slug": "g-8513-jgj-plate-shear-wall",
       "guidance": "Use this to check an unstiffened steel plate shear wall panel in a tall steel building to JGJ 99 appendix B.2: give the panel width, height and thickness, the strengths and the design shear stress, and optionally post-buckling strength, gravity and bending stresses, or vertical or horizontal stiffeners, and it returns the shear resistance, the forces the tension field puts on the boundary beam and the interaction check.",
-      "updated": "2026-12-21T13:08:30+00:00",
+      "updated": "2026-12-21T13:27:42+00:00",
       "changes": [
         {
           "version": "1.0.0",
