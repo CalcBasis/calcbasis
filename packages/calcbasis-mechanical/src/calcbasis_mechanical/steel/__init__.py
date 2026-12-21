@@ -254,6 +254,7 @@ from . import (  # noqa: F401
     g6207_aisc_shear_lag_factor,
     g6301_compression_splice_forces,
     g6302_beam_splice_forces,
+    g6306_column_base_shear,
     g6308_en_column_base_stiffness,
     g6309_gb_embedded_column_base,
     g6310_gb_socket_base_depth,

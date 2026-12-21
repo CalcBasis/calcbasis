@@ -1,0 +1,439 @@
+calculation: mechanical/G-6306
+cases:
+- id: G-6306-V1
+  title: Four M24 class 4.6 anchors, V = 60 kN, N = 300 kN
+  kind: hand_calculation
+  source: GB 0.4 × 300 = 120 kN ≥ 60. EN F_f = 0.2 × 300 = 60; F_1 = 0.6 × 400 × 353/1.25 = 67.78 kN; α_bc = 0.44
+    − 0.0003 × 240 = 0.368, F_2 = 0.368 × 400 × 353/1.25 = 41.57 kN; F_v,Rd = 60 + 4 × 41.57 = 226.3 kN.
+  inputs:
+    bolt_count: 4
+    stress_area: 353 mm**2
+    bolt_class: '4.6'
+    shear_force: 60 kN
+    compression_force: 300 kN
+  expect:
+    no_warnings: true
+    results:
+      gb_shear_key_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      gb_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_shear_key_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      en_ratio:
+        value: 0.265162
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_friction_resistance:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_shear_f2:
+        value: 41.5693
+        unit: kN
+        rel_tol: 1.0e-05
+      alpha_bc:
+        value: 0.368
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_friction_resistance:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-09
+      bolt_shear_f1:
+        value: 67.776
+        unit: kN
+        rel_tol: 1.0e-09
+      en_bolt_resistance:
+        value: 41.56928
+        unit: kN
+        rel_tol: 1.0e-09
+      en_shear_resistance:
+        value: 226.27712
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6306-V2
+  title: Class 8.8 anchors, V = 150 kN, N = 200 kN
+  kind: hand_calculation
+  source: GB 0.4 × 200 = 80 kN, key takes 70 kN. EN α_bc = 0.44 − 0.192 = 0.248; F_2 = 0.248 × 800 × 353/1.25 =
+    56.03 kN < F_1 = 135.6 kN; F_v,Rd = 40 + 4 × 56.03 = 264.1 kN.
+  inputs:
+    bolt_count: 4
+    stress_area: 353 mm**2
+    bolt_class: '8.8'
+    shear_force: 150 kN
+    compression_force: 200 kN
+  expect:
+    warnings:
+    - gb_shear_key_needed
+    results:
+      gb_friction_resistance:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_ratio:
+        value: 1.875
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_shear_key_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      en_ratio:
+        value: 0.567939
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_friction_resistance:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-05
+      en_bolt_resistance:
+        value: 56.0282
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_shear_f1:
+        value: 135.552
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_shear_f2:
+        value: 56.0282
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_shear_key_force:
+        value: 70.0
+        unit: kN
+        rel_tol: 1.0e-09
+      alpha_bc:
+        value: 0.248
+        unit: '1'
+        rel_tol: 1.0e-09
+      en_shear_resistance:
+        value: 264.11264
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6306-V3
+  title: Oversized holes
+  kind: hand_calculation
+  source: 'EN counts friction only: 0.2 × 200 = 40 kN, connector takes 110 kN.'
+  inputs:
+    bolt_count: 4
+    stress_area: 353 mm**2
+    bolt_class: '4.6'
+    holes: oversized
+    shear_force: 150 kN
+    compression_force: 200 kN
+  expect:
+    warnings:
+    - en_shear_key_needed
+    - gb_shear_key_needed
+    - oversized_holes
+    results:
+      gb_friction_resistance:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_shear_key_force:
+        value: 70.0
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_ratio:
+        value: 1.875
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_ratio:
+        value: 3.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_friction_resistance:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-05
+      en_bolt_resistance:
+        value: 41.5693
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_shear_f1:
+        value: 67.776
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_shear_f2:
+        value: 41.5693
+        unit: kN
+        rel_tol: 1.0e-05
+      alpha_bc:
+        value: 0.368
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_shear_resistance:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-09
+      en_shear_key_force:
+        value: 110.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6306-V4
+  title: Two M20 class 5.8 anchors
+  kind: hand_calculation
+  source: 'α_v = 0.5: F_1 = 0.5 × 500 × 245/1.25 = 49.0 kN; α_bc = 0.44 − 0.12 = 0.32, F_2 = 31.36 kN; F_v,Rd =
+    0.2 × 100 + 2 × 31.36 = 82.72 kN.'
+  inputs:
+    bolt_count: 2
+    stress_area: 245 mm**2
+    bolt_class: '5.8'
+    shear_force: 20 kN
+    compression_force: 100 kN
+  expect:
+    no_warnings: true
+    results:
+      gb_friction_resistance:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_shear_key_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      gb_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_shear_key_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      en_ratio:
+        value: 0.241779
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_friction_resistance:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-05
+      en_bolt_resistance:
+        value: 31.36
+        unit: kN
+        rel_tol: 1.0e-05
+      alpha_bc:
+        value: 0.32
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_shear_f1:
+        value: 49.0
+        unit: kN
+        rel_tol: 1.0e-09
+      bolt_shear_f2:
+        value: 31.36
+        unit: kN
+        rel_tol: 1.0e-09
+      en_shear_resistance:
+        value: 82.72
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6306-V5
+  title: Grout tested at C_f,d = 0.30, γ_M2 = 1.20
+  kind: hand_calculation
+  source: F_f = 0.3 × 300 = 90 kN; F_2 = 0.368 × 400 × 353/1.2 = 43.30 kN.
+  inputs:
+    bolt_count: 4
+    stress_area: 353 mm**2
+    bolt_class: '4.6'
+    shear_force: 60 kN
+    compression_force: 300 kN
+    friction_coefficient: 0.3
+    gamma_m2: 1.2
+  expect:
+    no_warnings: true
+    results:
+      gb_friction_resistance:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_shear_key_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      gb_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_shear_resistance:
+        value: 263.205
+        unit: kN
+        rel_tol: 1.0e-05
+      en_shear_key_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      en_ratio:
+        value: 0.227959
+        unit: '1'
+        rel_tol: 1.0e-05
+      bolt_shear_f1:
+        value: 70.6
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_shear_f2:
+        value: 43.3013
+        unit: kN
+        rel_tol: 1.0e-05
+      alpha_bc:
+        value: 0.368
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_friction_resistance:
+        value: 90.0
+        unit: kN
+        rel_tol: 1.0e-09
+      en_bolt_resistance:
+        value: 43.30133333333333
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6306-B1
+  title: 'Boundary: column in tension (N = 0)'
+  kind: boundary
+  source: No friction; GB sends all 10 kN to a key.
+  inputs:
+    bolt_count: 4
+    stress_area: 353 mm**2
+    bolt_class: '4.6'
+    shear_force: 10 kN
+    compression_force: 0 kN
+  expect:
+    warnings:
+    - gb_shear_key_needed
+    - no_compression
+    results:
+      gb_friction_resistance:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      en_shear_resistance:
+        value: 166.277
+        unit: kN
+        rel_tol: 1.0e-05
+      en_shear_key_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      en_ratio:
+        value: 0.0601406
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_bolt_resistance:
+        value: 41.5693
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_shear_f1:
+        value: 67.776
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_shear_f2:
+        value: 41.5693
+        unit: kN
+        rel_tol: 1.0e-05
+      alpha_bc:
+        value: 0.368
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_shear_key_force:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-09
+      en_friction_resistance:
+        value: 0.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6306-B2
+  title: 'Boundary: f_yb = 640 MPa, the top of the (6.2) range'
+  kind: boundary
+  source: 'Class 8.8: α_bc = 0.248.'
+  inputs:
+    bolt_count: 4
+    stress_area: 353 mm**2
+    bolt_class: '8.8'
+    shear_force: 0 kN
+    compression_force: 100 kN
+  expect:
+    no_warnings: true
+    results:
+      gb_friction_resistance:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-05
+      gb_shear_key_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      gb_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      en_shear_resistance:
+        value: 244.113
+        unit: kN
+        rel_tol: 1.0e-05
+      en_shear_key_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      en_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      en_friction_resistance:
+        value: 20.0
+        unit: kN
+        rel_tol: 1.0e-05
+      en_bolt_resistance:
+        value: 56.0282
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_shear_f1:
+        value: 135.552
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_shear_f2:
+        value: 56.0282
+        unit: kN
+        rel_tol: 1.0e-05
+      alpha_bc:
+        value: 0.248
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6306-R1
+  title: 'Reject: class 10.9 anchor'
+  kind: reject
+  inputs:
+    bolt_count: 4
+    stress_area: 353 mm**2
+    bolt_class: '10.9'
+    shear_force: 10 kN
+    compression_force: 100 kN
+  expect_error: out_of_scope
+- id: G-6306-R2
+  title: 'Reject: zero stress area'
+  kind: reject
+  inputs:
+    bolt_count: 4
+    stress_area: 0 mm**2
+    bolt_class: '4.6'
+    shear_force: 10 kN
+    compression_force: 100 kN
+  expect_error: out_of_scope
+- id: G-6306-R3
+  title: 'Reject: unknown bolt class'
+  kind: reject
+  inputs:
+    bolt_count: 4
+    stress_area: 353 mm**2
+    bolt_class: '12.9'
+    shear_force: 10 kN
+    compression_force: 100 kN
+  expect_error: invalid_value
