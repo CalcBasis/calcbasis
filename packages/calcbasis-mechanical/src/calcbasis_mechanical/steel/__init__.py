@@ -112,6 +112,8 @@ from . import (  # noqa: F401
     g3212_gb_beam_lateral_support,
     g3301_elastic_critical_moment,
     g3302_c1_moment_distribution_factor,
+    g3303_hk_cantilever_effective_length,
+    g3305_hk_beam_effective_length,
     g3307_en_tension_flange_restraint,
     g3309_energy_critical_moment,
     g3310_aisc_max_unbraced_length,

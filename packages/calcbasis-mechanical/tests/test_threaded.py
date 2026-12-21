@@ -186,6 +186,8 @@ def test_pack_registers_open_calculations_with_sources():
         "mechanical/G-3212",
         "mechanical/G-3301",
         "mechanical/G-3302",
+        "mechanical/G-3303",
+        "mechanical/G-3305",
         "mechanical/G-3307",
         "mechanical/G-3309",
         "mechanical/G-3310",

@@ -4365,3 +4365,12 @@ def test_batch107_hong_kong_member_strengths():
     beam = dict(check="lateral_torsional", design_strength="275 MPa", effective_length="4000 mm",
                 radius_of_gyration="50 mm", torsional_index=1e9, buckling_parameter=1)  # fmt: skip
     assert _run("G-4609", fabrication="welded", **beam)["bending_strength"] < _run("G-4609", **beam)["bending_strength"]
+
+
+def test_batch108_hong_kong_effective_lengths():
+    tip = _run("G-3303", length="3 m", support="continuous_lateral_torsional", tip="free")
+    tip_m = _run("G-3303", length="3 m", support="continuous_lateral_torsional", tip="free", tip_moment="dominant")
+    assert tip["effective_length"] == pytest.approx(3.0)
+    assert tip_m["effective_length"] == pytest.approx(3.9)
+    beam = _run("G-3305", segment_length="6 m", end_condition="unrestrained", depth="500 mm")
+    assert beam["effective_length"] == pytest.approx(8.2)
