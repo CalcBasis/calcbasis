@@ -1,0 +1,109 @@
+calculation: mechanical/G-8511
+cases:
+- id: G-8511-V1
+  title: Steel member in strength
+  kind: hand_calculation
+  source: γ_RE = 0.75; R/γ_RE = 900/0.75 = 1200; 1000/1200 = 0.8333.
+  inputs:
+    member_case: steel_strength
+    resistance: 900 kN
+    action_effect: 1000 kN
+  expect:
+    no_warnings: true
+    results:
+      adjustment_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-12
+      seismic_resistance:
+        value: 1200.0
+        unit: kN
+        rel_tol: 1.0e-09
+      ratio:
+        value: 0.8333333333333334
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8511-V2
+  title: Steel brace stability
+  kind: hand_calculation
+  source: γ_RE = 0.80; 800/0.80 = 1000; 1050/1000 = 1.05.
+  inputs:
+    member_case: steel_stability
+    resistance: 800 kN
+    action_effect: 1050 kN
+  expect:
+    warnings:
+    - check_fails
+    results:
+      seismic_resistance:
+        value: 1000.0
+        unit: kN
+        rel_tol: 1.0e-05
+      adjustment_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-12
+      ratio:
+        value: 1.05
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8511-V3
+  title: Composite column, axial ratio 0.15 or more
+  kind: hand_calculation
+  source: 'Table 4.3.1: 0.80.'
+  inputs:
+    member_case: composite_column_high_axial
+  expect:
+    no_warnings: true
+    results:
+      adjustment_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8511-V4
+  title: Composite wall
+  kind: hand_calculation
+  source: 'Table 4.3.1: 0.85.'
+  inputs:
+    member_case: composite_wall
+    resistance: 1700 kN
+  expect:
+    no_warnings: true
+    results:
+      adjustment_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-12
+      seismic_resistance:
+        value: 2000.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8511-B1
+  title: 'Boundary: vertical seismic action governs'
+  kind: boundary
+  source: γ_RE = 1.0.
+  inputs:
+    member_case: vertical_seismic_governs
+    resistance: 500 kN
+    action_effect: 500 kN
+  expect:
+    no_warnings: true
+    results:
+      seismic_resistance:
+        value: 500.0
+        unit: kN
+        rel_tol: 1.0e-05
+      adjustment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8511-R1
+  title: 'Reject: masonry is not included'
+  kind: reject
+  inputs:
+    member_case: masonry_wall
+  expect_error: invalid_value

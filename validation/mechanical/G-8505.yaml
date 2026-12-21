@@ -1,0 +1,235 @@
+calculation: mechanical/G-8505
+cases:
+- id: G-8505-V1
+  title: Chevron brace, Q235, class b
+  kind: hand_calculation
+  source: λ_n = (80/π)·√(235/206000) = 0.8601; φ (class b) = 0.6878; ψ = 1/(1 + 0.35·0.8601) = 0.7686. Resistance
+    0.6878·4000·0.7686·215/0.80 = 568.3 kN; 400/568.3 = 0.7039. Unbalanced vertical (940 − 0.3·0.6878·940)·sin 45°
+    = 527.5 kN; horizontal (940 + 193.9)·cos 45° = 801.8 kN.
+  inputs:
+    slenderness: 80
+    section_class: b
+    area: 4000 mm**2
+    yield_strength: 235 MPa
+    layout: chevron
+    design_strength: 215 MPa
+    axial_force: 400 kN
+  expect:
+    warnings:
+    - unbalanced_force
+    results:
+      brace_resistance:
+        value: 568.271
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_yield:
+        value: 940.0
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_post_buckling:
+        value: 193.947
+        unit: kN
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 0.860083
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.6877551102768032
+        unit: '1'
+        rel_tol: 1.0e-09
+      cyclic_factor:
+        value: 0.7686223162156919
+        unit: '1'
+        rel_tol: 1.0e-09
+      brace_ratio:
+        value: 0.7038898639659801
+        unit: '1'
+        rel_tol: 1.0e-09
+      unbalanced_vertical:
+        value: 527.5391770745296
+        unit: kN
+        rel_tol: 1.0e-09
+      unbalanced_horizontal:
+        value: 801.8215715561797
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8505-V2
+  title: 'Single diagonal: brace check only'
+  kind: hand_calculation
+  source: As V1 without the beam force.
+  inputs:
+    slenderness: 80
+    section_class: b
+    area: 4000 mm**2
+    yield_strength: 235 MPa
+    layout: single_diagonal
+    design_strength: 215 MPa
+    axial_force: 400 kN
+  expect:
+    no_warnings: true
+    results:
+      brace_resistance:
+        value: 568.271
+        unit: kN
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.687755
+        unit: '1'
+        rel_tol: 1.0e-05
+      cyclic_factor:
+        value: 0.768622
+        unit: '1'
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 0.860083
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_ratio:
+        value: 0.7038898639659801
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8505-V3
+  title: V brace, Q345, class c, slender, 50°
+  kind: hand_calculation
+  source: 'λ_n = (120/π)·√(345/206000) = 1.5632 > 1.05: class c uses 1.216 and 0.302; φ = 0.2927. F_v = (3000·345
+    − 0.3·φ·3000·345)·sin 50°.'
+  inputs:
+    layout: v
+    slenderness: 120
+    section_class: c
+    area: 3000 mm**2
+    yield_strength: 345 MPa
+    brace_angle: 50 deg
+  expect:
+    warnings:
+    - unbalanced_force
+    results:
+      unbalanced_horizontal:
+        value: 723.706
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_yield:
+        value: 1035.0
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_post_buckling:
+        value: 90.8865
+        unit: kN
+        rel_tol: 1.0e-05
+      cyclic_factor:
+        value: 0.646366
+        unit: '1'
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 1.56317
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.2927099933925174
+        unit: '1'
+        rel_tol: 1.0e-09
+      unbalanced_vertical:
+        value: 723.2329363922438
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8505-V4
+  title: Brace overloaded
+  kind: hand_calculation
+  source: 700/568.3 = 1.2318.
+  inputs:
+    slenderness: 80
+    section_class: b
+    area: 4000 mm**2
+    yield_strength: 235 MPa
+    layout: single_diagonal
+    design_strength: 215 MPa
+    axial_force: 700 kN
+  expect:
+    warnings:
+    - brace_fails
+    results:
+      brace_resistance:
+        value: 568.271
+        unit: kN
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.687755
+        unit: '1'
+        rel_tol: 1.0e-05
+      cyclic_factor:
+        value: 0.768622
+        unit: '1'
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 0.860083
+        unit: '1'
+        rel_tol: 1.0e-05
+      brace_ratio:
+        value: 1.231807261940465
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8505-B1
+  title: 'Boundary: braces at 90° (vertical)'
+  kind: boundary
+  source: No horizontal component; F_v = 940 − 0.3·φ·940.
+  inputs:
+    slenderness: 80
+    section_class: b
+    area: 4000 mm**2
+    yield_strength: 235 MPa
+    layout: chevron
+    brace_angle: 90 deg
+  expect:
+    warnings:
+    - unbalanced_force
+    results:
+      unbalanced_horizontal:
+        value: 6.94342e-14
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_yield:
+        value: 940.0
+        unit: kN
+        rel_tol: 1.0e-05
+      compression_post_buckling:
+        value: 193.947
+        unit: kN
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.687755
+        unit: '1'
+        rel_tol: 1.0e-05
+      cyclic_factor:
+        value: 0.768622
+        unit: '1'
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 0.860083
+        unit: '1'
+        rel_tol: 1.0e-05
+      unbalanced_vertical:
+        value: 746.0530589019415
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8505-R1
+  title: 'Reject: brace force without design strength'
+  kind: reject
+  inputs:
+    slenderness: 80
+    section_class: b
+    area: 4000 mm**2
+    yield_strength: 235 MPa
+    layout: chevron
+    axial_force: 400 kN
+  expect_error: missing_input
+- id: G-8505-R2
+  title: 'Reject: unknown section class'
+  kind: reject
+  inputs:
+    slenderness: 80
+    section_class: e
+    area: 4000 mm**2
+    yield_strength: 235 MPa
+    layout: chevron
+  expect_error: invalid_value

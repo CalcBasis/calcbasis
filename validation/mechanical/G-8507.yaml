@@ -1,0 +1,309 @@
+calculation: mechanical/G-8507
+cases:
+- id: G-8507-V1
+  title: Q235 core, concrete-filled tube restraint
+  kind: hand_calculation
+  source: N_ysc = 1.25·235·6000 = 1762.5 kN, N_ymax = 1.5·1762.5 = 2643.75 kN, 1.2·N_ymax = 3172.5 kN. E_r·I_r =
+    30000·2.0e8 + 206000·5.0e7 = 1.63e13 N·mm²; N_cm = π²(0.02·206000·1.8e6 + 1.63e13)/6000² = 4471 kN; ζ = 4471/1762.5
+    = 2.54. a = max(12, 7.33) = 12 mm; M = 2·N_ysc·N_cm·a/(N_cm − 2N_ysc).
+  inputs:
+    core_steel: Q235
+    core_area: 6000 mm**2
+    yield_strength: 235 MPa
+    design_strength: 215 MPa
+    axial_force: 1000 kN
+    connection_capacity: 3500 kN
+    restraint_type: filled_tube
+    total_length: 6000 mm
+    core_inertia: 1.8e6 mm**4
+    tube_inertia: 5.0e7 mm**4
+    concrete_inertia: 2.0e8 mm**4
+    section_size: 220 mm
+    restraint_moment_capacity: 200 kN*m
+  expect:
+    no_warnings: true
+    results:
+      connection_demand:
+        value: 3172.5
+        unit: kN
+        rel_tol: 1.0e-05
+      initial_deflection:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffness_reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_hardening_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_capacity:
+        value: 1762.5
+        unit: kN
+        rel_tol: 1.0e-09
+      ultimate_capacity:
+        value: 2643.75
+        unit: kN
+        rel_tol: 1.0e-09
+      connection_ratio:
+        value: 0.9064285714285713
+        unit: '1'
+        rel_tol: 1.0e-09
+      strength_ratio:
+        value: 0.7751937984496124
+        unit: '1'
+        rel_tol: 1.0e-09
+      buckling_load:
+        value: 4470.77068677764
+        unit: kN
+        rel_tol: 1.0e-09
+      restraint_ratio:
+        value: 2.5366074818596536
+        unit: '1'
+        rel_tol: 1.0e-09
+      restraint_moment:
+        value: 199.95713833659627
+        unit: kN*m
+        rel_tol: 1.0e-09
+      moment_ratio:
+        value: 0.9997856916829814
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8507-V2
+  title: Low yield point core
+  kind: hand_calculation
+  source: 'η_y = 1.10, w = 2.0: N_ysc = 1.10·100·8000 = 880 kN, N_ymax = 1760 kN.'
+  inputs:
+    core_steel: low_yield
+    core_area: 8000 mm**2
+    yield_strength: 100 MPa
+  expect:
+    no_warnings: true
+    results:
+      overstrength_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_hardening_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_capacity:
+        value: 880.0
+        unit: kN
+        rel_tol: 1.0e-09
+      ultimate_capacity:
+        value: 1760.0
+        unit: kN
+        rel_tol: 1.0e-09
+      connection_demand:
+        value: 2112.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8507-V3
+  title: Reinforced concrete restraint
+  kind: hand_calculation
+  source: α_E = 206000/30000; B_s = (0.22 + 3.75·α_E·0.008)·30000·1.2e9; K·E_r·I_r = B_s. N_cm = π²(0.02·206000·1.8e6
+    + B_s)/6000².
+  inputs:
+    core_steel: Q235
+    core_area: 6000 mm**2
+    yield_strength: 235 MPa
+    restraint_type: reinforced_concrete
+    total_length: 6000 mm
+    core_inertia: 1.8e6 mm**4
+    concrete_inertia: 1.2e9 mm**4
+    rebar_inertia: 5.0e6 mm**4
+    rebar_ratio: 0.008
+  expect:
+    no_warnings: true
+    results:
+      yield_capacity:
+        value: 1762.5
+        unit: kN
+        rel_tol: 1.0e-05
+      ultimate_capacity:
+        value: 2643.75
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_demand:
+        value: 3172.5
+        unit: kN
+        rel_tol: 1.0e-05
+      restraint_moment:
+        value: 261.098
+        unit: kN*m
+        rel_tol: 1.0e-05
+      initial_deflection:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_hardening_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_load:
+        value: 4206.4846133706915
+        unit: kN
+        rel_tol: 1.0e-09
+      stiffness_reduction:
+        value: 0.4141506886308399
+        unit: '1'
+        rel_tol: 1.0e-09
+      restraint_ratio:
+        value: 2.386657936664222
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8507-V4
+  title: All-steel restraint too weak
+  kind: hand_calculation
+  source: N_cm = π²(0.02·206000·1.8e6 + 206000·1.0e7)/6000² = 566.8 kN < 1.95·1762.5 and < 2·N_ysc.
+  inputs:
+    core_steel: Q235
+    core_area: 6000 mm**2
+    yield_strength: 235 MPa
+    restraint_type: all_steel
+    total_length: 6000 mm
+    core_inertia: 1.8e6 mm**4
+    tube_inertia: 1.0e7 mm**4
+  expect:
+    warnings:
+    - bending_unbounded
+    - restraint_too_weak
+    results:
+      yield_capacity:
+        value: 1762.5
+        unit: kN
+        rel_tol: 1.0e-05
+      ultimate_capacity:
+        value: 2643.75
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_demand:
+        value: 3172.5
+        unit: kN
+        rel_tol: 1.0e-05
+      restraint_ratio:
+        value: 0.321585
+        unit: '1'
+        rel_tol: 1.0e-05
+      stiffness_reduction:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_hardening_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_load:
+        value: 566.7938347911821
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8507-V5
+  title: Brace overloaded and weak connection
+  kind: hand_calculation
+  source: 1400/(6000·215) = 1.0853; 3172.5/3000 = 1.0575.
+  inputs:
+    core_steel: Q235
+    core_area: 6000 mm**2
+    yield_strength: 235 MPa
+    design_strength: 215 MPa
+    axial_force: 1400 kN
+    connection_capacity: 3000 kN
+  expect:
+    warnings:
+    - connection_weak
+    - strength_exceeded
+    results:
+      yield_capacity:
+        value: 1762.5
+        unit: kN
+        rel_tol: 1.0e-05
+      ultimate_capacity:
+        value: 2643.75
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_demand:
+        value: 3172.5
+        unit: kN
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_hardening_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_ratio:
+        value: 1.0852713178294573
+        unit: '1'
+        rel_tol: 1.0e-09
+      connection_ratio:
+        value: 1.0574999999999999
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8507-B1
+  title: 'Boundary: low yield point at 160 MPa'
+  kind: boundary
+  source: 'f_y = 160 is allowed: N_ysc = 1.10·160·5000 = 880 kN.'
+  inputs:
+    core_steel: low_yield
+    core_area: 5000 mm**2
+    yield_strength: 160 MPa
+  expect:
+    no_warnings: true
+    results:
+      ultimate_capacity:
+        value: 1760.0
+        unit: kN
+        rel_tol: 1.0e-05
+      connection_demand:
+        value: 2112.0
+        unit: kN
+        rel_tol: 1.0e-05
+      overstrength_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-05
+      strain_hardening_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_capacity:
+        value: 880.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-8507-R1
+  title: 'Reject: low yield point above 160 MPa'
+  kind: reject
+  inputs:
+    core_steel: low_yield
+    core_area: 5000 mm**2
+    yield_strength: 225 MPa
+  expect_error: invalid_value
+- id: G-8507-R2
+  title: 'Reject: filled tube without tube inertia'
+  kind: reject
+  inputs:
+    core_steel: Q235
+    core_area: 6000 mm**2
+    yield_strength: 235 MPa
+    restraint_type: filled_tube
+    total_length: 6000 mm
+    core_inertia: 1.8e6 mm**4
+  expect_error: missing_input
