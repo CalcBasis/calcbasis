@@ -929,3 +929,378 @@ cases:
     section_class: b
     brace_moment: 20 kN*m
   expect_error: missing_input
+- id: G-6405-V11
+  title: T joint, tension branch, 12 mm face plate 180 mm wide
+  kind: hand_calculation
+  source: β_p = 100/180 = 0.556, C_p = 0.6667 (13.4.4-2, -3); N_ui = 1.8(100/(180 × 0.6667) + 2) × 12² × 295/0.6667
+    = 1.8 × 2.8333 × 63 720 = 325.0 kN (13.4.4-1), against 134.5 kN unreinforced.
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: tension
+    joint: t_y
+    brace_width: 100 mm
+    brace_height: 100 mm
+    brace_angle: 90 deg
+    reinforcement: face_plate
+    plate_thickness: 12 mm
+    plate_width: 180 mm
+    plate_strength: 295 MPa
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_face_capacity:
+        value: 324.972
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 53.3333
+        unit: mm
+        rel_tol: 1.0e-05
+      capacity:
+        value: 324.97200000000004
+        unit: kN
+        rel_tol: 1.0e-09
+      plate_width_ratio:
+        value: 0.5555555555555556
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6405-V12
+  title: Gapped K joint with a 12 mm face plate
+  kind: hand_calculation
+  source: 't_p = 12 mm and f_p = 295 MPa for t and f: (13.4.2-15) 8/0.7071 × 0.6 × (200/24)^0.5 × 144 × 295 = 832.4
+    kN; b_ei = 10/(200/12) × 12/6 × 120 = 144 → 120 mm, (13.4.2-17) 2.0(108 + 120) × 6 × 305 = 834.5 kN; chord shear
+    with the chord wall 859.5 kN.'
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: tension
+    joint: k_gap
+    brace_width: 120 mm
+    brace_height: 120 mm
+    brace_angle: 45 deg
+    gap: 40 mm
+    other_brace_thickness: 6 mm
+    reinforcement: face_plate
+    plate_thickness: 12 mm
+    plate_strength: 295 MPa
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 832.435
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_shear_capacity:
+        value: 859.539
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 1578.21
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 120.0
+        unit: mm
+        rel_tol: 1.0e-05
+      shear_area:
+        value: 3473.06
+        unit: mm**2
+        rel_tol: 1.0e-05
+      chord_face_capacity:
+        value: 832.4345941874353
+        unit: kN
+        rel_tol: 1.0e-09
+      effective_width_capacity:
+        value: 834.48
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6405-V13
+  title: T joint with β = 1.0 and 6 mm side plates
+  kind: hand_calculation
+  source: 't + t_p = 14 mm: λ = 1.73 × (200/14 − 2) = 21.25 (13.4.2-10), φ = 0.951 (class b), f_k = 0.8 × 0.951
+    × 305 = 232.0 MPa, (13.4.2-5) (300 + 140) × 14 × 232.0 = 1429.0 kN; the effective width 1044.3 kN now governs.'
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 8 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: t_y
+    brace_width: 200 mm
+    brace_height: 150 mm
+    brace_angle: 90 deg
+    section_class: b
+    reinforcement: side_plates
+    plate_thickness: 6 mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 1044.32
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_side_wall_capacity:
+        value: 1428.96
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width_capacity:
+        value: 1044.32
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-05
+      side_wall_strength:
+        value: 231.975
+        unit: MPa
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.950717
+        unit: '1'
+        rel_tol: 1.0e-05
+      side_wall_slenderness:
+        value: 21.254285714285714
+        unit: '1'
+        rel_tol: 1.0e-09
+      governing_mode:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6405-V14
+  title: 'T joint, compression branch: face plate sized by (13.4.4-4, -5)'
+  kind: hand_calculation
+  source: β_p = 0.556 ≤ 0.8; l_p ≥ 2 × 200/1 = 400 mm (450 given); t_p ≥ 4 × 6 − 8 = 16 mm, 12 mm is too thin. The
+    capacity reported is the unreinforced 134.5 kN.
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: compression
+    joint: t_y
+    brace_width: 100 mm
+    brace_height: 100 mm
+    brace_angle: 90 deg
+    plate_length: 450 mm
+    reinforcement: face_plate
+    plate_thickness: 12 mm
+    plate_width: 180 mm
+    plate_strength: 295 MPa
+  expect:
+    warnings:
+    - plate_not_credited
+    - plate_too_thin
+    results:
+      capacity:
+        value: 134.516
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_width_ratio:
+        value: 0.555556
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_face_capacity:
+        value: 134.516
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 53.3333
+        unit: mm
+        rel_tol: 1.0e-05
+      required_plate_length:
+        value: 400.0
+        unit: mm
+        rel_tol: 1.0e-12
+      required_plate_thickness:
+        value: 16.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-6405-B4
+  title: 'Boundary: side plates on a joint with β = 0.5 have no effect'
+  kind: boundary
+  source: The chord face governs for β ≤ 0.85; the capacity stays 134.5 kN.
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: tension
+    joint: t_y
+    brace_width: 100 mm
+    brace_height: 100 mm
+    brace_angle: 90 deg
+    reinforcement: side_plates
+    plate_thickness: 6 mm
+  expect:
+    warnings:
+    - side_plates_unused
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_face_capacity:
+        value: 134.516
+        unit: kN
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 53.3333
+        unit: mm
+        rel_tol: 1.0e-05
+      capacity:
+        value: 134.51561545508213
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6405-R7
+  title: 'Reject: face plate on a T joint with β = 1.0'
+  kind: reject
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: tension
+    joint: t_y
+    brace_width: 200 mm
+    brace_height: 150 mm
+    brace_angle: 90 deg
+    reinforcement: face_plate
+    plate_thickness: 12 mm
+    plate_width: 180 mm
+    plate_strength: 295 MPa
+  expect_error: out_of_scope
+- id: G-6405-R8
+  title: 'Reject: face plate narrower than the branch'
+  kind: reject
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: tension
+    joint: t_y
+    brace_width: 100 mm
+    brace_height: 100 mm
+    brace_angle: 90 deg
+    reinforcement: face_plate
+    plate_thickness: 12 mm
+    plate_width: 90 mm
+    plate_strength: 295 MPa
+  expect_error: invalid_value
+- id: G-6405-R9
+  title: 'Reject: reinforcement on an overlapped joint'
+  kind: reject
+  inputs:
+    chord_width: 200 mm
+    chord_height: 200 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_thickness: 6 mm
+    brace_design_strength: 305 MPa
+    brace_yield_strength: 345 MPa
+    brace_force_sense: tension
+    joint: k_overlap
+    brace_width: 120 mm
+    brace_height: 120 mm
+    brace_angle: 45 deg
+    overlap_ratio: 60
+    other_brace_width: 120 mm
+    other_brace_thickness: 6 mm
+    reinforcement: side_plates
+    plate_thickness: 6 mm
+  expect_error: out_of_scope

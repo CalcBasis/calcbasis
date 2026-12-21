@@ -1,6 +1,6 @@
 """mechanical/G-6405 — axial capacity of a branch at an unstiffened rectangular hollow section joint,
 GB 50017-2017 clause 13.4.2 items 1, 2, 3 and 5 (T, Y and X joints, gapped and overlapped K and N joints) and
-clause 13.4.3 (T joints with a branch moment)."""
+clause 13.4.3 (T joints with a branch moment) and clause 13.4.4 (joints reinforced with a face plate or side plates)."""
 
 from __future__ import annotations
 
@@ -30,8 +30,8 @@ GB_50017 = Source(
     title="GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
     publisher="Ministry of Housing and Urban-Rural Development of the PRC",
     license_status="method_cited",
-    section="13.4.1 (table 13.4.1), 13.4.2 items 1, 2, 3 and 5, 13.4.3, expressions (13.4.2-1) to (13.4.2-28) and "
-    "(13.4.3-1) to (13.4.3-9)",
+    section="13.4.1 (table 13.4.1), 13.4.2 items 1, 2, 3 and 5, 13.4.3, 13.4.4, expressions (13.4.2-1) to "
+    "(13.4.2-28), (13.4.3-1) to (13.4.3-9) and (13.4.4-1) to (13.4.4-5)",
     note="T, Y and X joints with β ≤ 0.85: N_ui = 1.8(h_i/(b·C·sinθ_i) + 2)·t²f/(C·sinθ_i)·ψ_n, C = (1 − β)^0.5, "
     "ψ_n = 1.0 − 0.25σ/(β·f) with the chord in compression (σ the larger chord compressive stress) and 1.0 in "
     "tension. β = 1.0: N_ui = (2h_i/sinθ_i + 10t)·t·f_k/sinθ_i·ψ_n; X joints with θ_i < 90° and h ≥ h_i/cosθ_i "
@@ -52,7 +52,11 @@ GB_50017 = Source(
     "13.4.2 and M_u1 the lesser of [W_1 − (1 − b_e/b)b_1t_1(h_1 − t_1)]f_1 with b_e = 10/(b/t)·t·f_y/(t_1·f_y1)·b_1 ≤ "
     "b_1, and 0.595t(h_1 + 5t)²(1 − 0.3n)f (t ≤ 2.75 mm) or 0.0025t(t² − 26.8t + 304.6)(h_1 + 5t)²(1 − 0.3n)f "
     "(2.75 mm < t ≤ 14 mm). Overlapped joints: b_i/b ≥ 0.25, b_i/t_i ≤ 33ε_k,i in compression, b/t and h/t ≤ 40, "
-    "25% ≤ η_ov ≤ 100%, t_i/t_j ≤ 1.0, 0.75 ≤ b_i/b_j ≤ 1.0. "
+    "25% ≤ η_ov ≤ 100%, t_i/t_j ≤ 1.0, 0.75 ≤ b_i/b_j ≤ 1.0. Reinforced joints (13.4.4): with a face plate, "
+    "tension branches of T, Y and X joints N_ui = 1.8(h_i/(b_p·C_p·sinθ_i) + 2)·t_p²·f_p/(C_p·sinθ_i), C_p = "
+    "(1 − β_p)^0.5, β_p = b_i/b_p; compression branches with β_p ≤ 0.8: plate l_p ≥ 2b/sinθ_i and t_p ≥ 4t_1 − t; "
+    "gapped K joints by 13.4.2 with t_p for t and f_p for f; with side plates the chord side wall expressions use "
+    "t + t_p for t and A_v = 2h(t + t_p). "
     "β = b_1/b (T, Y, X), (b_1 + b_2 + h_1 + h_2)/(4b) (K, N), D_1/b or (D_1 + D_2)/b for circular "
     "branches. Range of table 13.4.1: b_i/b ≥ 0.25 (T, Y, X), ≥ 0.1 + 0.01b/t and β ≥ 0.35 (gapped K, N); "
     "b_i/t_i and h_i/t_i ≤ 37ε_k,i and ≤ 35 in compression, ≤ 35 in tension; 0.5 ≤ h_i/b_i ≤ 2.0; b/t and h/t "
@@ -156,6 +160,43 @@ def _moment(v, ctx, out, beta, b_e):
         )
 
 
+def _face_plate(v, ctx, out, hi, s, unreinforced):
+    """T, Y or X joint with a plate on the chord face, 13.4.4 item 1."""
+    bi, b, t = v["brace_width"], v["chord_width"], v["chord_thickness"]
+    tp, fp, bp = v["plate_thickness"], v["plate_strength"], v["plate_width"]
+    if bp is None:
+        raise CalcError("missing_input", "A face plate needs its width b_p.", hint="Enter plate_width.")
+    if bp <= bi:
+        raise CalcError("invalid_value", "The face plate should be wider than the branch.", hint="Check plate_width.")
+    beta_p = bi / bp
+    out["plate_width_ratio"] = beta_p
+    if v["brace_force_sense"] == "tension":
+        cp = math.sqrt(1.0 - beta_p)
+        return 1.8 * (hi / (bp * cp * s) + 2.0) * tp**2 * fp / (cp * s)
+    if beta_p > 0.8:
+        raise CalcError(
+            "out_of_scope",
+            f"β_p = {beta_p:.3f} exceeds 0.8, the limit of (13.4.4-4) and (13.4.4-5) for compression branches.",
+            hint="Use a wider face plate.",
+        )
+    need_l = 2.0 * b / s
+    need_t = 4.0 * v["brace_thickness"] - t
+    out["required_plate_length"] = need_l
+    out["required_plate_thickness"] = need_t
+    if tp < need_t:
+        ctx.warn("plate_too_thin", f"t_p = {tp:.1f} mm is less than 4t_1 − t = {need_t:.1f} mm (13.4.4-5).")
+    if v["plate_length"] is None:
+        ctx.warn("plate_length", f"The face plate should be at least 2b/sinθ_i = {need_l:.0f} mm long (13.4.4-4).")
+    elif v["plate_length"] < need_l:
+        ctx.warn("plate_too_short", f"l_p = {v['plate_length']:.0f} mm is less than 2b/sinθ_i = {need_l:.0f} mm.")
+    ctx.warn(
+        "plate_not_credited",
+        "For a compression branch 13.4.4 sizes the face plate but gives no capacity; the capacity shown is that of "
+        "the unreinforced chord face.",
+    )
+    return unreinforced
+
+
 def _formula(v, ctx):
     b, h, t = v["chord_width"], v["chord_height"], v["chord_thickness"]
     f, fv, fy = v["chord_design_strength"], v["chord_shear_strength"], v["chord_yield_strength"]
@@ -232,9 +273,36 @@ def _formula(v, ctx):
             hint="Check the chord compressive stress σ.",
         )
     out["chord_stress_factor"] = psi
-    b_e = min(bi, 10.0 / (b / t) * t * fy / (ti * fyi) * bi)
-    b_ep = min(bi, 10.0 / (b / t) * bi)
-    punch_applies = beta <= 1.0 - 2.0 * t / b
+    reinf = v["reinforcement"]
+    tf, ff, tw = t, f, t
+    if reinf != "none":
+        tp = v["plate_thickness"]
+        if tp is None:
+            raise CalcError("missing_input", "A reinforced joint needs the plate thickness t_p.",
+                            hint="Enter plate_thickness.")  # fmt: skip
+        if overlap or circular:
+            raise CalcError(
+                "out_of_scope",
+                "13.4.4 covers T, Y, X and gapped K joints of rectangular branches.",
+                hint="Set reinforcement to none for overlapped joints or circular branches.",
+            )
+        if reinf == "side_plates":
+            tw = t + tp
+        else:
+            if v["plate_strength"] is None:
+                raise CalcError("missing_input", "A face plate needs its design strength f_p.",
+                                hint="Enter plate_strength.")  # fmt: skip
+            if k_joint:
+                tf, ff = tp, v["plate_strength"]
+            elif beta > BETA_LOW:
+                raise CalcError(
+                    "out_of_scope",
+                    f"β = {beta:.3f}: a face plate strengthens the chord face mode of joints with β ≤ 0.85.",
+                    hint="Use side plates for joints governed by the chord side wall.",
+                )
+    b_e = min(bi, 10.0 / (b / tf) * tf * fy / (ti * fyi) * bi)
+    b_ep = min(bi, 10.0 / (b / tf) * bi)
+    punch_applies = beta <= 1.0 - 2.0 * tf / b
     candidates = {}
     if overlap:
         bj, tj = v["other_brace_width"], v["other_brace_thickness"]
@@ -250,13 +318,13 @@ def _formula(v, ctx):
         candidates["overlap"] = n_ov
     elif k_joint:
         alpha = 0.0 if circular else math.sqrt(3.0 * t**2 / (3.0 * t**2 + 4.0 * v["gap"] ** 2))
-        av = (2.0 * h + alpha * b) * t
+        av = 2.0 * h * tw if reinf == "side_plates" else (2.0 * h + alpha * b) * t
         out["shear_area"] = av
-        candidates["chord_face"] = 8.0 / s * beta * math.sqrt(b / (2.0 * t)) * t**2 * f * psi
+        candidates["chord_face"] = 8.0 / s * beta * math.sqrt(b / (2.0 * tf)) * tf**2 * ff * psi
         candidates["chord_shear"] = av * fv / s
         candidates["effective_width"] = 2.0 * (hi - 2.0 * ti + (bi + b_e) / 2.0) * ti * fi
         if punch_applies:
-            candidates["punching_shear"] = 2.0 * (hi / s + (bi + b_ep) / 2.0) * t * fv / s
+            candidates["punching_shear"] = 2.0 * (hi / s + (bi + b_ep) / 2.0) * tf * fv / s
         if v["gap_shear"] is not None:
             vp = av * fv
             ratio = v["gap_shear"] * 1e3 / vp
@@ -284,19 +352,26 @@ def _formula(v, ctx):
                         "A compression branch with β above 0.85 needs the section class for φ of (13.4.2-8, -9).",
                         hint="Enter section_class (a, b, c or d) for the chord side wall.",
                     )
-                lam = 1.73 * (h / t - 2.0) * math.sqrt(1.0 / s)
+                lam = 1.73 * (h / tw - 2.0) * math.sqrt(1.0 / s)
                 phi = stability_factor(lam / math.pi * math.sqrt(fy / v["elastic_modulus"]), v["section_class"])
                 out["side_wall_slenderness"] = lam
                 out["stability_factor"] = phi
                 fk = 0.8 * phi * f if joint == "t_y" else 0.65 * s * phi * f
             out["side_wall_strength"] = fk
-            n = (2.0 * hi / s + 10.0 * t) * t * fk / s * psi
+            n = (2.0 * hi / s + 10.0 * tw) * tw * fk / s * psi
             if joint == "x" and v["brace_angle"] < 90.0 and h >= hi / math.cos(theta):
-                n = min(n, 2.0 * h * t * fv / s)
+                n = min(n, 2.0 * h * tw * fv / s)
             return n
 
-        if beta <= BETA_LOW:
+        if reinf == "face_plate":
+            candidates["chord_face"] = _face_plate(v, ctx, out, hi, s, face(beta))
+        elif beta <= BETA_LOW:
             candidates["chord_face"] = face(beta)
+            if reinf == "side_plates":
+                ctx.warn(
+                    "side_plates_unused",
+                    f"β = {beta:.3f} ≤ 0.85: the chord face governs and side plates do not change the capacity.",
+                )
         else:
             n_low, n_high = face(BETA_LOW), wall()
             if beta >= 1.0:
@@ -306,7 +381,7 @@ def _formula(v, ctx):
         if beta >= BETA_LOW:
             candidates["effective_width"] = 2.0 * (hi - 2.0 * ti + b_e) * ti * fi
             if punch_applies:
-                candidates["punching_shear"] = 2.0 * (hi / s + b_ep) * t * fv / s
+                candidates["punching_shear"] = 2.0 * (hi / s + b_ep) * tf * fv / s
     factor = math.pi / 4.0 if circular else 1.0
     caps = {k: val * factor / 1e3 for k, val in candidates.items()}
     mode = min(caps, key=caps.get)
@@ -330,14 +405,15 @@ register(
     Calculation(
         id=CALC_ID,
         name="Rectangular hollow section joints: branch axial capacity, T, Y, X and gapped K joints (GB 50017)",
-        version="1.1.0",
+        version="1.2.0",
         summary=(
             "Axial capacity of a rectangular or circular branch welded without stiffeners to a rectangular hollow "
             "section chord by GB 50017-2017 13.4.2: chord face plastification for β ≤ 0.85, chord side wall "
             "buckling or shear for β = 1.0 with linear interpolation between, the effective width and punching "
             "shear limits, and for gapped K and N joints the chord face, chord shear in the gap, effective width "
             "and punching shear, with the axial capacity of the chord in the gap; overlapped K and N joints by the "
-            "overlap ratio; and the axial and moment interaction of T joints (13.4.3). The range of table 13.4.1 is "
+            "overlap ratio; the axial and moment interaction of T joints (13.4.3); and joints reinforced with a face "
+            "plate or side plates (13.4.4). The range of table 13.4.1 is "
             "checked."
         ),
         keywords=(
@@ -517,6 +593,39 @@ register(
                 **_POS,
             ),
             Param(
+                "reinforcement",
+                "Local reinforcement of the chord (13.4.4): none, a plate on the chord face, or plates on the side walls.",
+                kind="choice",
+                choices=("none", "face_plate", "side_plates"),
+                default="none",
+                default_reason="the unstiffened joint of 13.4.2",
+            ),
+            Param(
+                "plate_thickness",
+                "Thickness t_p of the reinforcing plate.",
+                unit="mm",
+                symbol="t_p",
+                required=False,
+                **_POS,
+            ),
+            Param("plate_width", "Width b_p of the face plate.", unit="mm", symbol="b_p", required=False, **_POS),
+            Param(
+                "plate_strength",
+                "Design strength f_p of the face plate.",
+                unit="MPa",
+                symbol="f_p",
+                required=False,
+                **_POS,
+            ),
+            Param(
+                "plate_length",
+                "Length l_p of the face plate along the chord.",
+                unit="mm",
+                symbol="l_p",
+                required=False,
+                **_POS,
+            ),
+            Param(
                 "brace_force",
                 "Design axial force in the branch.",
                 unit="kN",
@@ -547,6 +656,9 @@ register(
             Output("moment_capacity", "M_u1 of a T joint (13.4.3-4, -6, -8, -9).", "kN*m", "M_u1"),
             Output("axial_capacity_with_moment", "N*_u1 of a T joint (13.4.3-3 or 13.4.2).", "kN", "N*_u1"),
             Output("moment_interaction", "(13.4.3-1) or (13.4.3-2).", "1"),
+            Output("required_plate_length", "l_p ≥ 2b/sinθ_i (13.4.4-4).", "mm", "l_p,req"),
+            Output("required_plate_thickness", "t_p ≥ 4t_1 − t (13.4.4-5).", "mm", "t_p,req"),
+            Output("plate_width_ratio", "β_p = b_i/b_p (13.4.4-3).", "1", "β_p", intermediate=True),
             Output("chord_stress_ratio", "n = σ/f (13.4.3-5).", "1", "n", intermediate=True),
             Output("overlap_effective_width", "b_ej (13.4.2-25).", "mm", "b_ej", intermediate=True),
             Output("overlap_capacity", "(13.4.2-24), (13.4.2-26) or (13.4.2-27).", "kN", "N_ov", intermediate=True),
@@ -593,6 +705,11 @@ register(
             "β > 0.85: M_u1 = min([W_1 − (1 − b_e/b)b_1t_1(h_1 − t_1)]f_1,  M_wall)",
             "M_wall = 0.595t(h_1 + 5t)²(1 − 0.3n)f  (t ≤ 2.75 mm)",
             "M_wall = 0.0025t(t² − 26.8t + 304.6)(h_1 + 5t)²(1 − 0.3n)f  (t ≤ 14 mm)",
+            "face plate, tension: N_ui = 1.8(h_i/(b_p·C_p·sinθ_i) + 2)·t_p²f_p/(C_p·sinθ_i)",
+            "C_p = (1 − β_p)^0.5,   β_p = b_i/b_p",
+            "face plate, compression (β_p ≤ 0.8): l_p ≥ 2b/sinθ_i,   t_p ≥ 4t_1 − t",
+            "face plate, K gap: 13.4.2 with t_p for t and f_p for f",
+            "side plates: t + t_p for t,   A_v = 2h(t + t_p)",
         ),
         assumptions=(
             "Between β = 0.85 and 1.0 the β ≤ 0.85 expression is evaluated at β = 0.85 and the β = 1.0 expression "
@@ -603,11 +720,17 @@ register(
             "The section class for φ of the chord side wall is not named in 13.4.2 and is entered by the user.",
             "For circular branches every N_ui expression uses D_i for b_i and h_i and is multiplied by π/4 (item 5).",
             "An overlap of exactly 100% uses (13.4.2-27), the expression for 80% ≤ η_ov < 100%.",
+            "Face plate on a gapped K joint: t_p and f_p replace t and f in the chord face, effective width and "
+            "punching shear expressions; the chord shear in the gap keeps the chord wall t.",
+            "Face plates on T, Y and X joints are taken for β ≤ 0.85, where the chord face governs; for a "
+            "compression branch the plate is only sized and the unreinforced capacity is reported.",
+            "Side plates change the chord side wall expressions only: (13.4.2-5), (13.4.2-6), (13.4.2-10) and A_v.",
             "In 13.4.3 the branch axial force N is the design force entered as brace_force (0 when left empty), and "
             "the moment check is limited to T joints at 90°.",
         ),
         limitations=(
-            "KT joints (item 4), locally reinforced joints (13.4.4) and the welds (13.4.5) are not covered.",
+            "KT joints (item 4) and the welds (13.4.5) are not covered; reinforcement is not applied to overlapped "
+            "joints or circular branches.",
             "Gapped K and N joints with a/b > 1.5(1 − β) are rejected: note 1 of table 13.4.1 checks them as T or "
             "Y joints.",
             "The detailing rules of 13.2 are checked by G-6406.",
