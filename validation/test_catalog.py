@@ -563,6 +563,7 @@ def test_published_slugs_never_change():
         "mechanical/G-7514": "g-7514-en-composite-slab-bending",
         "mechanical/G-7201": "g-7201-gb-effective-width",
         "mechanical/G-7202": "g-7202-gb-cold-formed-beam",
+        "mechanical/G-7203": "g-7203-gb-cold-formed-columns",
         "mechanical/G-7205": "g-7205-gb-cold-work-strength",
         "mechanical/G-7302": "g-7302-gb-purlin-wind-suction",
         "mechanical/G-7306": "g-7306-gb-wall-girt",
