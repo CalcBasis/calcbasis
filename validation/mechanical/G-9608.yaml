@@ -1,0 +1,370 @@
+calculation: mechanical/G-9608
+cases:
+- id: G-9608-V1
+  title: 'China: 2.6 m high piece on a 1.2 m deck, 40 m member'
+  kind: hand_calculation
+  source: 'Article 3: H = 1.2 + 2.6 = 3.8 m ≤ 4 m; 2.5 ≤ 2.55 m; 17.5 ≤ 18.1 m; 45 t ≤ 49 t (6 axles); n = ⌈40/13⌉
+    = 4.'
+  inputs:
+    region: china
+    piece_height: 2.6 m
+    piece_width: 2.5 m
+    deck_height: 1.2 m
+    vehicle_length: 17.5 m
+    gross_mass: 45000 kg
+    member_length: 40 m
+    max_piece_length: 13 m
+  expect:
+    no_warnings: true
+    results:
+      height_limit_used:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      width_limit_used:
+        value: 2550.0
+        unit: mm
+        rel_tol: 1.0e-05
+      length_limit_used:
+        value: 18100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      gross_mass_limit:
+        value: 49000.0
+        unit: kg
+        rel_tol: 1.0e-05
+      loaded_height:
+        value: 3800.0
+        unit: mm
+        rel_tol: 1.0e-09
+      height_margin:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-09
+      width_margin:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-09
+      length_margin:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-09
+      segments:
+        value: 4
+        unit: '1'
+        rel_tol: 0
+      permit_required:
+        value: 0
+        unit: '1'
+        rel_tol: 0
+- id: G-9608-V2
+  title: 'China: 3.0 m high piece'
+  kind: hand_calculation
+  source: 'H = 4.2 m > 4 m: oversize.'
+  inputs:
+    region: china
+    piece_height: 3.0 m
+    piece_width: 2.5 m
+    deck_height: 1.2 m
+  expect:
+    warnings:
+    - over_height
+    results:
+      loaded_height:
+        value: 4200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      width_margin:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-05
+      height_limit_used:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      width_limit_used:
+        value: 2550.0
+        unit: mm
+        rel_tol: 1.0e-05
+      length_limit_used:
+        value: 18100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      height_margin:
+        value: -200.0
+        unit: mm
+        rel_tol: 1.0e-09
+      permit_required:
+        value: 1
+        unit: '1'
+        rel_tol: 0
+- id: G-9608-V3
+  title: EU articulated vehicle
+  kind: hand_calculation
+  source: '96/53/EC: H = 0.9 + 0.2 + 2.8 = 3.9 ≤ 4.00 m; L 16.4 ≤ 16.50 m.'
+  inputs:
+    region: eu
+    piece_height: 2.8 m
+    piece_width: 2.55 m
+    deck_height: 0.9 m
+    blocking_height: 0.2 m
+    vehicle_length: 16.4 m
+  expect:
+    no_warnings: true
+    results:
+      height_margin:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      permit_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      height_limit_used:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      width_limit_used:
+        value: 2550.0
+        unit: mm
+        rel_tol: 1.0e-05
+      length_limit_used:
+        value: 16500.0
+        unit: mm
+        rel_tol: 1.0e-05
+      loaded_height:
+        value: 3900.0
+        unit: mm
+        rel_tol: 1.0e-09
+      length_margin:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-09
+      width_margin:
+        value: 0.0
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-9608-V4
+  title: EU road train
+  kind: hand_calculation
+  source: 18.75 m limit; 18.0 m leaves 0.75 m.
+  inputs:
+    region: eu
+    piece_height: 2.0 m
+    piece_width: 2.4 m
+    deck_height: 1.2 m
+    vehicle_length: 18 m
+    eu_vehicle: road_train
+  expect:
+    no_warnings: true
+    results:
+      loaded_height:
+        value: 3200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      height_margin:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-05
+      width_margin:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      permit_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      height_limit_used:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      width_limit_used:
+        value: 2550.0
+        unit: mm
+        rel_tol: 1.0e-05
+      length_limit_used:
+        value: 18750.0
+        unit: mm
+        rel_tol: 1.0e-05
+      length_margin:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-9608-V5
+  title: 'US: 2.7 m wide piece'
+  kind: hand_calculation
+  source: '23 CFR 658.15: 102 in = 2590.8 mm; no federal height or length limit.'
+  inputs:
+    region: us_federal
+    piece_height: 2.5 m
+    piece_width: 2.7 m
+    deck_height: 1.0 m
+    vehicle_length: 20 m
+  expect:
+    warnings:
+    - no_height_limit
+    - no_length_limit
+    - over_width
+    results:
+      loaded_height:
+        value: 3500.0
+        unit: mm
+        rel_tol: 1.0e-05
+      permit_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      width_limit_used:
+        value: 2590.8
+        unit: mm
+        rel_tol: 1.0e-05
+      width_margin:
+        value: -109.20000000000027
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-9608-V6
+  title: US with a 13 ft 6 in state height limit
+  kind: hand_calculation
+  source: H = 1.0 + 2.9 = 3.9 m; 4114.8 − 3900 = 214.8 mm.
+  inputs:
+    region: us_federal
+    piece_height: 2.9 m
+    piece_width: 2.5 m
+    deck_height: 1.0 m
+    height_limit: 162 in
+  expect:
+    no_warnings: true
+    results:
+      loaded_height:
+        value: 3900.0
+        unit: mm
+        rel_tol: 1.0e-05
+      width_margin:
+        value: 90.8
+        unit: mm
+        rel_tol: 1.0e-05
+      permit_required:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      height_limit_used:
+        value: 4114.8
+        unit: mm
+        rel_tol: 1.0e-05
+      width_limit_used:
+        value: 2590.8
+        unit: mm
+        rel_tol: 1.0e-05
+      height_margin:
+        value: 214.80000000000018
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-9608-V7
+  title: 'China: overloaded three-axle truck'
+  kind: hand_calculation
+  source: 26 t > 25 t.
+  inputs:
+    region: china
+    piece_height: 2.6 m
+    piece_width: 2.5 m
+    deck_height: 1.2 m
+    gross_mass: 26000 kg
+    axles: 3_axle_truck
+  expect:
+    warnings:
+    - over_mass
+    results:
+      loaded_height:
+        value: 3800.0
+        unit: mm
+        rel_tol: 1.0e-05
+      height_margin:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-05
+      width_margin:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-05
+      permit_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      height_limit_used:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      width_limit_used:
+        value: 2550.0
+        unit: mm
+        rel_tol: 1.0e-05
+      length_limit_used:
+        value: 18100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      gross_mass_limit:
+        value: 25000.0
+        unit: kg
+        rel_tol: 1.0e-09
+- id: G-9608-B1
+  title: 'Boundary: exactly 4.0 m high'
+  kind: boundary
+  source: Over 4 m is oversize; 4 m is not.
+  inputs:
+    region: china
+    piece_height: 2.8 m
+    piece_width: 2.5 m
+    deck_height: 1.2 m
+  expect:
+    no_warnings: true
+    results:
+      loaded_height:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      width_margin:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-05
+      height_limit_used:
+        value: 4000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      width_limit_used:
+        value: 2550.0
+        unit: mm
+        rel_tol: 1.0e-05
+      length_limit_used:
+        value: 18100.0
+        unit: mm
+        rel_tol: 1.0e-05
+      height_margin:
+        value: 0.0
+        unit: mm
+        rel_tol: 1.0e-09
+      permit_required:
+        value: 0
+        unit: '1'
+        rel_tol: 0
+- id: G-9608-R1
+  title: 'Reject: mass check with the EU rule'
+  kind: reject
+  source: Only the China mass rule is implemented.
+  inputs:
+    region: eu
+    piece_height: 2 m
+    piece_width: 2.4 m
+    deck_height: 1 m
+    gross_mass: 40000 kg
+  expect_error: invalid_value
+- id: G-9608-R2
+  title: 'Reject: member length without piece length'
+  kind: reject
+  source: Segmenting needs L_max.
+  inputs:
+    region: china
+    piece_height: 2.6 m
+    piece_width: 2.5 m
+    deck_height: 1.2 m
+    member_length: 40 m
+  expect_error: missing_input

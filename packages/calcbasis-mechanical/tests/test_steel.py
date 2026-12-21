@@ -4328,3 +4328,14 @@ def test_batch104_ibc_deflection_and_platform_load():
     assert simple["live_limit"] == pytest.approx(cant["live_limit"]) == pytest.approx(6000 / 360)
     plat = _run("G-9207", area_use="working_platform", area="12 m**2", equipment_area="2 m**2")
     assert plat["total_live_load"] == pytest.approx(20.0)
+
+
+def test_batch105_transport_and_ibc_guard():
+    base = dict(top_rail_height="42 in", post_spacing="3 m", post_section_modulus="12000 mm**3",
+                rail_section_modulus="8000 mm**3", design_strength="235 MPa", midrail_height="21 in")  # fmt: skip
+    osha = _run("G-9203", **base)
+    ibc = _run("G-9203", code="ibc", **base)
+    assert ibc["post_moment"] > osha["post_moment"]
+    assert ibc["rail_moment"] == pytest.approx(50 * 4.4482216152605 / 304.8 * 3000**2 / 8e6)
+    eu = _run("G-9608", region="eu", piece_height="3 m", piece_width="2.5 m", deck_height="1 m")
+    assert eu["height_margin"] == pytest.approx(0.0)

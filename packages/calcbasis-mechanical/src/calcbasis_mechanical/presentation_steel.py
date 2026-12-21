@@ -97,6 +97,12 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "h_p": r"h_p",
+    "h_d": r"h_d",
+    "H_lim": r"H_{lim}",
+    "B_lim": r"B_{lim}",
+    "Δb": r"\Delta b",
+    "m_lim": r"m_{lim}",
     "Δ_L": r"\Delta_L",
     "Δ_S/W": r"\Delta_{S/W}",
     "Δ_D": r"\Delta_D",
@@ -6752,11 +6758,12 @@ STEEL = {
         "slug": "g-9203-osha-guardrail",
         "featured_case": "G-9203-V1",
         "guidance": (
-            "Use this to check a platform or mezzanine guardrail against the US OSHA general-industry rule: the top rail height, the midrail or the openings, and whether the posts and top rail carry the 200 lb test load at the stress you allow. Lengths may be entered in inches."
+            "Use this to check a platform or mezzanine guardrail against the US OSHA general-industry rule: the top rail height, the midrail or the openings, and whether the posts and top rail carry the 200 lb test load at the stress you allow. Choose the IBC option for guards in buildings, which adds the 50 plf line load. Lengths may be entered in inches."
         ),
         "formulas_latex": [
             r"39\ \text{in} \le h \le 45\ \text{in}, \quad \text{openings} \le 19\ \text{in}",
-            r"P = 200\ \text{lb} = 890\ \text{N}, \quad M_p = P h, \quad M_r = \dfrac{P s}{4}",
+            r"P = 200\ \text{lb} = 890\ \text{N}, \quad M_p = \max(P h,\ w s h), \quad M_r = \max\left(\dfrac{P s}{4},\ \dfrac{w s^2}{8}\right)",
+            r"\text{IBC: } w = 50\ \text{plf}\ (20\ \text{plf restricted}), \quad M_m = \dfrac{P_m s}{4}",
             r"\sigma = \dfrac{M}{W}, \quad \delta = \dfrac{P h^3}{3 E I_p}",
         ],
     },
@@ -6811,6 +6818,19 @@ STEEL = {
             r"q = 2.0\ \text{kN/m}^2\ (\text{platform}), \quad 3.5\ \text{kN/m}^2\ (\text{stair, corridor})",
             r"Q = q(A - A_e) + \mu G_e, \quad w = q b",
             r"\psi_c \ge 0.7, \quad \psi_f \ge 0.7, \quad \psi_q \ge 0.6",
+        ],
+    },
+    "mechanical/G-9608": {
+        "group": "steel-systems",
+        "slug": "g-9608-transport-envelope",
+        "featured_case": "G-9608-V1",
+        "guidance": (
+            "Use this when planning how to ship fabricated steel by road: it adds the deck height to the piece height and checks height, width, overall length and (in China) gross mass against the limits that apply without an oversize permit, and tells how many pieces a long member must be split into."
+        ),
+        "formulas_latex": [
+            r"H = h_d + h_b + h_p \le 4.0\ \text{m}, \quad b \le 2.55\ \text{m}\ (\text{China, EU}),\ 102\ \text{in}\ (\text{US})",
+            r"L_v \le 18.1\ \text{m (China)},\ 16.50 / 18.75\ \text{m (EU)}",
+            r"n = \lceil L_m / L_{max} \rceil",
         ],
     },
 }

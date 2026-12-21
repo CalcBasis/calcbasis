@@ -2049,6 +2049,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-9203": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 403},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-20",
+            "kind": "change",
+            "summary": "IBC 1607.7 guard loads added as an option: 50 plf (20 plf in restricted industrial areas, none for one- and two-family dwellings) or 200 lb, and 50 lb on intermediate rails.",
+            "reason": "US guards in buildings are designed to the IBC loads as well as the OSHA workplace rule.",
+            "effect_on_results": "Results with the default code osha are unchanged. With code ibc the post and rail moments take the larger of the line and concentrated load effects, and the midrail takes 50 lb.",
+            "pr": 405,
+        },
     ],
     "mechanical/G-9204": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 403},
@@ -2061,6 +2070,9 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-9207": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 404},
+    ],
+    "mechanical/G-9608": [
+        {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 405},
     ],
     "mechanical/G-8404": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 374},

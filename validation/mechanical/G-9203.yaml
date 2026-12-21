@@ -521,3 +521,183 @@ cases:
     design_strength: 235 MPa
     midrail_height: 21 in
   expect_error: out_of_scope
+- id: G-9203-V8
+  title: IBC guard, general occupancy
+  kind: hand_calculation
+  source: 'IBC 1607.7.1: w = 50 plf = 0.7297 kN/m; post M = w·s·h = 0.7297 × 1.8 × 1.0668 = 1.401 kN·m > P·h = 0.949;
+    rail w·s²/8 = 0.296 < P·s/4 = 0.400; component 50 lb at mid-span.'
+  inputs:
+    top_rail_height: 42 in
+    post_spacing: 1800 mm
+    post_section_modulus: 12000 mm**3
+    rail_section_modulus: 8000 mm**3
+    design_strength: 235 MPa
+    midrail_height: 21 in
+    code: ibc
+  expect:
+    no_warnings: true
+    results:
+      post_stress:
+        value: 116.766
+        unit: MPa
+        rel_tol: 1.0e-05
+      post_ratio:
+        value: 0.496876
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_stress:
+        value: 50.0425
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_ratio:
+        value: 0.212947
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_load:
+        value: 889.644
+        unit: N
+        rel_tol: 1.0e-05
+      midrail_load:
+        value: 222.411
+        unit: N
+        rel_tol: 1.0e-05
+      ideal_midrail_height:
+        value: 533.4
+        unit: mm
+        rel_tol: 1.0e-05
+      post_moment:
+        value: 1.4011898088070571
+        unit: kN*m
+        rel_tol: 1.0e-09
+      rail_moment:
+        value: 0.40033994537344497
+        unit: kN*m
+        rel_tol: 1.0e-09
+      midrail_moment:
+        value: 0.10008498634336124
+        unit: kN*m
+        rel_tol: 1.0e-09
+      line_load:
+        value: 0.7296951468603181
+        unit: kN/m
+        rel_tol: 1.0e-09
+- id: G-9203-V9
+  title: IBC guard in a restricted industrial area
+  kind: hand_calculation
+  source: 'Exception 2: 20 plf; w·s·h = 0.560 kN·m < P·h = 0.949 kN·m, so the 200 lb load governs.'
+  inputs:
+    top_rail_height: 42 in
+    post_spacing: 1800 mm
+    post_section_modulus: 12000 mm**3
+    rail_section_modulus: 8000 mm**3
+    design_strength: 235 MPa
+    midrail_height: 21 in
+    code: ibc
+    ibc_occupancy: industrial_restricted
+  expect:
+    no_warnings: true
+    results:
+      post_stress:
+        value: 79.0894
+        unit: MPa
+        rel_tol: 1.0e-05
+      post_ratio:
+        value: 0.336551
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_moment:
+        value: 0.40034
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rail_stress:
+        value: 50.0425
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_ratio:
+        value: 0.212947
+        unit: '1'
+        rel_tol: 1.0e-05
+      midrail_moment:
+        value: 0.100085
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_load:
+        value: 889.644
+        unit: N
+        rel_tol: 1.0e-05
+      midrail_load:
+        value: 222.411
+        unit: N
+        rel_tol: 1.0e-05
+      ideal_midrail_height:
+        value: 533.4
+        unit: mm
+        rel_tol: 1.0e-05
+      post_moment:
+        value: 0.9490725638319801
+        unit: kN*m
+        rel_tol: 1.0e-09
+      line_load:
+        value: 0.29187805874412726
+        unit: kN/m
+        rel_tol: 1.0e-09
+- id: G-9203-B3
+  title: 'Boundary: IBC one- and two-family dwelling'
+  kind: boundary
+  source: 'Exception 1: concentrated load only.'
+  inputs:
+    top_rail_height: 42 in
+    post_spacing: 1800 mm
+    post_section_modulus: 12000 mm**3
+    rail_section_modulus: 8000 mm**3
+    design_strength: 235 MPa
+    midrail_height: 21 in
+    code: ibc
+    ibc_occupancy: one_two_family
+  expect:
+    no_warnings: true
+    results:
+      post_moment:
+        value: 0.949073
+        unit: kN*m
+        rel_tol: 1.0e-05
+      post_stress:
+        value: 79.0894
+        unit: MPa
+        rel_tol: 1.0e-05
+      post_ratio:
+        value: 0.336551
+        unit: '1'
+        rel_tol: 1.0e-05
+      rail_moment:
+        value: 0.40034
+        unit: kN*m
+        rel_tol: 1.0e-05
+      rail_stress:
+        value: 50.0425
+        unit: MPa
+        rel_tol: 1.0e-05
+      rail_ratio:
+        value: 0.212947
+        unit: '1'
+        rel_tol: 1.0e-05
+      midrail_moment:
+        value: 0.100085
+        unit: kN*m
+        rel_tol: 1.0e-05
+      top_load:
+        value: 889.644
+        unit: N
+        rel_tol: 1.0e-05
+      midrail_load:
+        value: 222.411
+        unit: N
+        rel_tol: 1.0e-05
+      ideal_midrail_height:
+        value: 533.4
+        unit: mm
+        rel_tol: 1.0e-05
+      line_load:
+        value: 0.0
+        unit: kN/m
+        rel_tol: 1.0e-09
