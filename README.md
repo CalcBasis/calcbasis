@@ -1,153 +1,231 @@
-# CalcBasis
+<div align="center">
 
-**Auditable engineering calculations for AI agents.**
+<a href="https://calcbasis.com">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="site/public/brand/calcbasis-wordmark-on-ink.svg">
+    <img src="site/public/brand/calcbasis-wordmark.svg" alt="CalcBasis" width="320">
+  </picture>
+</a>
+
+### Engineering calculations an AI agent can show its work for.
+
+An open-core calculation engine and [MCP](https://modelcontextprotocol.io) server for mechanical and structural
+engineering. Every result carries units, a validity check, the formulas, the cited method and a reproducible hash.
 
 [![MCP Checkup](https://mcpcheckup.com/badge/calcbasis/mcp.svg)](https://mcpcheckup.com/check/calcbasis/mcp)
 [![Glama](https://glama.ai/mcp/servers/CalcBasis/calcbasis/badge)](https://glama.ai/mcp/servers/CalcBasis/calcbasis)
+[![License: AGPL v3](https://img.shields.io/badge/license-AGPL--3.0-blue.svg)](LICENSE)
+[![Public beta](https://img.shields.io/badge/hosted%20MCP-free%20public%20beta-2ea44f.svg)](docs/quickstart.md)
 
-CalcBasis is an open-core calculation engine and MCP server for mechanical engineering. It does not
-just hand an agent a formula. Every calculation
+**[Website](https://calcbasis.com)** ·
+**[Connect your agent](docs/quickstart.md)** ·
+**[Browse calculations](https://calcbasis.com/calculations/)** ·
+**[Catalog](CATALOG.md)** ·
+**[Worked examples](docs/examples.md)** ·
+**[Changelog](CHANGELOG.md)** ·
+**[Errata](ERRATA.md)**
 
-- **enforces units** – a dimensioned input without a unit is refused, never guessed;
-- **checks applicability** – inputs outside the method's range are refused or flagged, not silently computed;
-- **cites its method** – each result lists the sources of the method;
-- **is verified** – each calculation ships with reproducible verification cases that run in CI;
-- **is reproducible** – results carry the calculation version and a `result_hash`.
+</div>
 
-> Results are for reference only and must be reviewed by a qualified engineer.
-> CalcBasis provides no engineering certification or sign-off.
+---
 
-Status: early development. Calculations are implemented and verified against reproducible cases. Checking is
-done in the open: if a result looks wrong, report it with the `report_issue` tool or a GitHub issue.
-
-## What is in this repository
-
-| Path | What |
-| --- | --- |
-| `packages/calcbasis` | Core engine: units, input validation, applicability checks, provenance, versions, `result_hash`, verification runner. Plain Python, no cloud dependencies. |
-| `packages/calcbasis-mechanical` | Mechanical domain pack: threaded fasteners and welds. |
-| `validation/` | Verification cases (YAML) for every calculation. |
-| `workers/engine` | Cloudflare Python Worker that hosts the engine. |
-| `workers/gateway` | Cloudflare TypeScript Worker: MCP server (Streamable HTTP) that calls the engine through a Service Binding. |
-| `docs/` | Design notes, deployment guide, spike records. |
-
-## Calculations available now
-
-| ID | Calculation |
-| --- | --- |
-| `mechanical/B-01` | ISO metric thread geometry and tensile stress area |
-| `mechanical/B-02-short` | Torque–preload, nut-factor form `T = K·F·d` |
-| `mechanical/B-02-long` | Torque–preload with separate thread and bearing friction |
-| `mechanical/B-03` | Preload scatter of a torque-controlled joint (friction range, tool accuracy) |
-| `mechanical/B-05` | Bolt stress under working load and yield safety factor |
-| `mechanical/B-07` | Thread stripping strength and engagement length |
-| `mechanical/B-10` | Nominal bolt strength from the property class (8.8, 10.9, ...) |
-| `mechanical/B-11` | Standard metric hexagon bolt, nut, washer and clearance hole dimensions (M3 to M36) |
-| `mechanical/B-12` | Bolt in shear and bearing on the hole wall |
-| `mechanical/B-15` | Unified inch (UNC, UNF) thread geometry and tensile stress area |
-| `mechanical/B-16` | Bolt stress during tightening and permissible assembly preload |
-| `mechanical/B-17` | Surface pressure under the bolt head or nut |
-| `mechanical/B-18` | Bolt under combined tension and shear |
-| `mechanical/B-19` | Bolt design resistances in shear and tension (EN 1993-1-8) |
-| `mechanical/B-20` | Preload from the turn angle of the nut (elastic) |
-| `mechanical/B-21` | Hole spacing, edge distances and bearing resistance (EN 1993-1-8) |
-| `mechanical/B-22` | Bolt tensile and shear strength, combined check (AISC 360, LRFD/ASD) |
-| `mechanical/B-23` | Bearing and tearout strength at bolt holes (AISC 360) |
-| `mechanical/B-24` | Slip resistance of slip-critical connections (AISC 360) |
-| `mechanical/B-25` | Net section and block tearing at bolt holes (EN 1993) |
-| `mechanical/B-26` | Tensile yielding, rupture and block shear (AISC 360) |
-| `mechanical/B-27` | Thread stripping with nut dilation and thread bending (Alexander model) |
-| `mechanical/B-28` | Ordinary and bearing-type high-strength bolts (GB 50017) |
-| `mechanical/B-29` | Friction-type high-strength bolts (GB 50017) |
-| `mechanical/B-50` | Preload from bolt elongation |
-| `mechanical/B-51` | Friction coefficients and nut factor from a torque/clamp-force test |
-| `mechanical/B-52` | Maximum and minimum preload from a torque specification (NASA-STD-5020) |
-| `mechanical/B-53` | Bolt margins of safety: tension, yield, separation, shear, interaction (NASA-STD-5020) |
-| `mechanical/B-54` | Power screw: torque to raise and lower, efficiency, self-locking |
-| `mechanical/B-55` | GB 50017 design strengths of steel, welds and bolts, bolt pretension, slip coefficients (data) |
-| `mechanical/B-56` | Minimum strength, proof stress and proof load by property class (ISO 898-1 data) |
-| `mechanical/B-57` | ISO metric thread tolerances and limits of size (ISO 965-1 formulas) |
-| `mechanical/B-58` | Embedding guide values of a bolted joint (VDI 2230 data) |
-| `mechanical/B-59` | Load introduction factor n by joint type SV 1 to SV 6 (VDI 2230 data) |
-| `mechanical/B-100` | ISO 262 fine pitch metric threads: pitch, diameters, stress area |
-| `mechanical/B-101` | ISO 4762 socket head cap screw dimensions |
-| `mechanical/B-102` | ISO 898-2 nut proof loads, coarse thread |
-| `mechanical/B-103` | ISO 3506-1 stainless steel bolt property classes |
-| `mechanical/B-104` | Inch bolt grades (SAE J429, A307, F3125, A193 B7): proof, yield, tensile |
-| `mechanical/B-200` | Tightening factor αA by tightening method (VDI 2230 data) |
-| `mechanical/B-201` | Friction coefficient classes A to E (VDI 2230 data) |
-| `mechanical/B-202` | Assembly preload and tightening torque of standard hexagon bolts (VDI 2230 table values) |
-| `mechanical/B-401` | Punching shear resistance under a bolt head or nut (EN 1993-1-8) |
-| `mechanical/B-402` | Long joint reduction factor β_Lf (EN 1993-1-8) |
-| `mechanical/B-403` | Bolt spacing and edge distance limits (EN 1993-1-8 table 3.3) |
-| `mechanical/B-404` | Net area with staggered holes, s²/4p rule (EN 1993-1-1) |
-| `mechanical/B-500` | AISC 360 bolt spacing and edge distances (inch) |
-| `mechanical/B-600` | Long joint reduction and bolt number increase (GB 50017 11.4.4, 11.4.5) |
-| `mechanical/B-601` | Bolt spacing, edge distances and hole sizes (GB 50017 tables 11.5.1, 11.5.2) |
-| `mechanical/B-700` | Bolt group properties: centroid, Σx², Σy², Σxy, Σr² and moduli |
-| `mechanical/B-701` | Bolt group in eccentric shear, elastic vector method |
-| `mechanical/B-702` | Bolt group in tension and bending (rigid plate, no compression zone) |
-| `mechanical/B-703` | Bracket bolt group: overturning about the heel and shear |
-| `mechanical/B-704` | Clevis pin: shear, bending and bearing |
-| `mechanical/B-705` | Lug strength: net section, shear-out and bearing |
-| `mechanical/B-706` | Flange coupling bolts: torque by friction or by bolt shear |
-| `mechanical/W-01` | Fillet weld throat thickness and effective area |
-| `mechanical/W-02` | Weld group properties (welds treated as lines) |
-| `mechanical/W-03` | Combined stress in a fillet weld group |
-| `mechanical/W-04` | Fillet weld resistance check, directional method (EN 1993-1-8) |
-| `mechanical/W-05` | Butt weld stress |
-| `mechanical/W-06` | Required fillet weld size for a weld group |
-| `mechanical/W-07` | Carbon equivalents (CE, CET, Pcm) and preheat temperature |
-| `mechanical/W-10` | Fillet weld resistance, simplified method (EN 1993-1-8) |
-| `mechanical/W-100` | Weld group properties of common shapes (box, C, L, H, parallel lines, circle) |
-| `mechanical/W-101` | Groove weld cross-section from the joint preparation (V, X, bevel, K, U, J) |
-| `mechanical/W-11` | Fillet weld strength per unit length (AISC 360 / AWS D1.1) |
-| `mechanical/W-12` | Fillet weld size and length rules (EN 1993-1-8) |
-| `mechanical/W-13` | Partial-penetration groove weld: effective throat and strength (AISC 360) |
-| `mechanical/W-14` | Heat input and cooling time t8/5 |
-| `mechanical/W-15` | Weld metal cross-section, volume and mass |
-| `mechanical/W-16` | Fillet weld check (GB 50017) |
-| `mechanical/W-17` | Circular fillet weld on a round bar or tube |
-| `mechanical/W-18` | Shear flow in a built-up beam and load on its welds |
-| `mechanical/W-19` | Fillet weld in a skewed T-joint: throat from leg and dihedral angle |
-| `mechanical/W-20` | Plug and slot welds: shear strength (AISC 360) |
-| `mechanical/W-200` | Full-strength double fillet weld of a T-joint |
-| `mechanical/W-21` | Intermittent fillet weld: segment pitch |
-| `mechanical/W-22` | Welding time and cost from weld metal mass |
-| `mechanical/W-23` | Fatigue class (FAT) of common welded details, nominal stress method (IIW data) |
-| `mechanical/W-24` | Butt weld check (GB 50017) |
-| `mechanical/W-25` | Flare groove weld: effective throat and strength (AISC 360) |
-| `mechanical/W-26` | Circular-arc weld line: length, centroid, section properties |
-| `mechanical/W-27` | Fillet weld resistance to EN 1993-1-8:2024, with the filler metal alternative for S460 and above |
-| `mechanical/W-400` | AISC 360 fillet weld group with longitudinal and transverse welds |
-| `mechanical/W-604` | BS 7608 S-N curves of the weld classes |
-| `mechanical/W-605` | DNV-RP-C203 S-N curves (air, cathodic protection, free corrosion) |
-| `mechanical/W-606` | GB 50017 fatigue parameters of the detail categories and allowable stress range |
-| `mechanical/W-700` | Deposition rate and bead size from wire feed and travel speed |
-| `mechanical/W-800` | Transverse shrinkage of a butt weld (empirical) |
-
-Inputs, outputs, limits, sources and verification cases of every calculation are in the
-[capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs). The catalog also lists the
-closed-source calculations that the hosted service adds (joint stiffness and load factor, joint separation and
-slip, embedding and thermal preload change, the complete bolted joint check, bolt fatigue, bolt groups, weld
-fatigue including variable-amplitude load spectra, hot-spot stress and the Eurocode detail category method,
-prying action, bolt and weld groups by the instantaneous-centre method, eccentric bolted joints, gasketed
-flange bolt loads, bolt circles and bolt groups with a compression zone, notch stress and crack growth fatigue
-methods, post-weld improvement, the AISC fatigue stress range) and any that are planned.
-
-To try it from an AI assistant, see the [quick start](docs/quickstart.md). Two step-by-step sessions (a
-preloaded bolt in a tapped housing, a bracket welded on three sides) are in the
-[worked examples](docs/examples.md).
-
-## Try it locally
-
-Requires [uv](https://docs.astral.sh/uv/).
+```text
+https://mcp.calcbasis.com/mcp        free public beta · no sign-in · Streamable HTTP
+```
 
 ```bash
-uv sync
-uv run pytest                                                                  # unit tests + verification cases
-uv run python -m calcbasis.validation validation --pack calcbasis_mechanical   # verification report
+claude mcp add --transport http calcbasis https://mcp.calcbasis.com/mcp
 ```
+
+> [!IMPORTANT]
+> Results are for reference only and must be reviewed by a qualified engineer. CalcBasis provides no
+> engineering certification or sign-off. Formulas, sources and verification cases are public so that anyone
+> can check them.
+
+## Contents
+
+- [Why CalcBasis](#why-calcbasis)
+- [At a glance](#at-a-glance)
+- [What it covers](#what-it-covers)
+- [What a result looks like](#what-a-result-looks-like)
+- [Connect an AI agent](#connect-an-ai-agent)
+- [Run it locally](#run-it-locally)
+- [How it is built](#how-it-is-built)
+- [How results are kept honest](#how-results-are-kept-honest)
+- [Repository layout](#repository-layout)
+- [Contributing](#contributing)
+- [Open core and license](#open-core-and-license)
+
+## Why CalcBasis
+
+Language models are good at choosing *which* engineering check to do and poor at doing the arithmetic
+reliably: they mix units, use a formula outside the range it was derived for, drop a factor, or quote a code
+clause from memory. CalcBasis gives the agent a checked method to call instead of a formula to guess.
+
+Every calculation
+
+| | Rule | What it means in practice |
+| --- | --- | --- |
+| 📏 | **Units are enforced** | A dimensioned input without a unit is refused with a hint, never guessed. Any compatible unit is accepted and converted. |
+| 🚧 | **Applicability is checked** | Each method declares where it holds. Inputs outside a hard limit are refused; inputs outside a soft limit return a warning next to the number. |
+| 📚 | **The method is cited** | Each result lists its sources: the standard and clause, or the publication. Standards are cited, never copied. |
+| ✅ | **It is verified** | Each calculation ships with reproducible verification cases (published examples, hand calculations, cross-checks, boundary and reject cases) that run in CI. |
+| 🔁 | **It is reproducible** | Results carry the calculation version, every default that was used and why, the intermediate values and a `result_hash`. |
+| 📝 | **Changes are public** | A calculation cannot change without a new version. Every change and every confirmed error is logged with the reason and the effect on results. |
+
+## At a glance
+
+Numbers from the catalog on 2026-12-21. New groups are added as they pass their verification cases, so the
+[catalog](CATALOG.md) is always the current count.
+
+| | |
+| --- | --- |
+| **Calculations** | **986** in total: 904 open source, 82 closed source in the hosted service |
+| **Verification cases** | **6,328**: 371 from published literature, 2,926 hand calculations, 156 cross-checks, 1,235 boundary and 1,640 reject cases |
+| **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
+| **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
+| **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
+
+## What it covers
+
+Five areas of mechanical, process-equipment and structural engineering. Each group links to its pages on
+[calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
+limits, sources and a worked case.
+
+<details open>
+<summary><b>🔩 Threaded fasteners and welds</b> · 90 open, 35 hosted</summary>
+
+<br>
+
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Threads and bolted joints](https://calcbasis.com/calculations/mechanical/bolted-joints/) | 56 | 17 |
+| [Welded joints](https://calcbasis.com/calculations/mechanical/welds/) | 34 | 18 |
+
+Thread geometry (ISO metric, ISO fine, UNC/UNF) and tolerances, torque–preload (nut factor and the
+three-term form), preload scatter, turn-of-nut and elongation methods, property classes and nut proof loads,
+thread stripping, bolt shear, bearing and tension to EN 1993-1-8, AISC 360 and GB 50017, slip-critical joints,
+bolt groups (elastic and instantaneous centre), clevis pins and lugs. Fillet, butt, plug, slot, flare and
+partial-penetration welds, weld groups, carbon equivalent and preheat, heat input and t8/5, weld metal volume
+and cost, S-N data (IIW, BS 7608, DNV-RP-C203, GB 50017).
+
+Hosted: VDI 2230 joint stiffness and the complete preloaded-joint check, separation and slip, embedding and
+thermal preload change, bolt fatigue, prying action and T-stubs, eccentric joints, gasketed flange bolt loads
+and flange stresses (ASME VIII-1 Appendix 2), base plates, weld fatigue by nominal, hot-spot, notch-stress and
+detail-category methods, variable-amplitude damage, crack growth and the failure assessment diagram.
+
+</details>
+
+<details>
+<summary><b>🛢️ Piping</b> · 209 open, 11 hosted</summary>
+
+<br>
+
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Pipe data and fluid properties](https://calcbasis.com/calculations/mechanical/pipe-data/) | 24 | – |
+| [Liquid flow and pressure drop](https://calcbasis.com/calculations/mechanical/liquid-flow/) | 44 | 1 |
+| [Gas and steam flow](https://calcbasis.com/calculations/mechanical/gas-steam-flow/) | 27 | 1 |
+| [Pressure design and testing](https://calcbasis.com/calculations/mechanical/pressure-design/) | 35 | 2 |
+| [Surge and water hammer](https://calcbasis.com/calculations/mechanical/surge/) | 7 | 2 |
+| [Thermal expansion, flexibility and pipe stress](https://calcbasis.com/calculations/mechanical/pipe-stress/) | 21 | 1 |
+| [Pipe supports and spans](https://calcbasis.com/calculations/mechanical/pipe-supports/) | 17 | 3 |
+| [Pipe insulation and heat loss](https://calcbasis.com/calculations/mechanical/insulation/) | 15 | – |
+| [Pressure relief](https://calcbasis.com/calculations/mechanical/pressure-relief/) | 19 | 1 |
+
+Pipe dimensions and properties, friction factors (Colebrook, Churchill, Swamee–Jain), Darcy–Weisbach pressure
+drop with fittings (K, 2-K, 3-K methods), compressible flow and choking, orifices and nozzles, wall thickness
+to ASME B31.3 and B31.1, branch reinforcement, hydrostatic and pneumatic test pressures, Joukowsky and Allievi
+surge, B31.3 sustained and displacement stress, support spans, heat loss and insulation thickness, API 520
+relief valve sizing and fire-case relief loads.
+
+Hosted: pipe network analysis for looped systems, water hammer by the method of characteristics, surge tanks,
+beam-element flexibility analysis, Beggs–Brill two-phase flow, two-phase relief (omega method), RSTRENG
+corroded pipe, branch reinforcement by pressure area, buried pipeline upheaval buckling and HDD pulling force.
+
+</details>
+
+<details>
+<summary><b>⚗️ Pressure vessels and heat exchangers</b> · 210 open, 36 hosted</summary>
+
+<br>
+
+| Group | Open | Hosted |
+| --- | ---: | ---: |
+| [Vessel design data, geometry and testing](https://calcbasis.com/calculations/mechanical/vessel-basics/) | 40 | 2 |
+| [Pressure vessel shells and heads](https://calcbasis.com/calculations/mechanical/vessel-shells/) | 33 | 8 |
+| [Flat heads, covers and plates](https://calcbasis.com/calculations/mechanical/vessel-flat-covers/) | 6 | 1 |
+| [External pressure and stiffening rings](https://calcbasis.com/calculations/mechanical/vessel-external-pressure/) | 12 | 2 |
+| [Openings and nozzles](https://calcbasis.com/calculations/mechanical/vessel-openings/) | 6 | 2 |
+| [Vessel flanges](https://calcbasis.com/calculations/mechanical/vessel-flanges/) | – | 5 |
+| [Vessel supports, wind and seismic loads](https://calcbasis.com/calculations/mechanical/vessel-supports/) | 23 | 4 |
+| [Stress analysis of vessels](https://calcbasis.com/calculations/mechanical/vessel-stress/) | 11 | 1 |
+| [Heat exchanger thermal basics](https://calcbasis.com/calculations/mechanical/exchanger-thermal/) | 57 | – |
+| [Heat exchanger mechanical design](https://calcbasis.com/calculations/mechanical/exchanger-mechanical/) | 22 | 11 |
+
+Shells, formed heads and cones under internal and external pressure by ASME VIII-1 and GB/T 150, flat covers,
+nozzle necks, saddle and skirt supports, natural period, wind and seismic loads on columns, equivalent
+stresses for design by analysis, LMTD and effectiveness–NTU, film coefficients and overall heat transfer,
+tube counts, tube vibration and shell–tube forces.
+
+Hosted: the checks of GB/T 150 and GB/T 151 that rest on their full data tables, such as allowable stresses,
+external pressure charts, tubesheets (U-tube, floating head, fixed), floating head covers, vessel flanges,
+non-circular vessels, high-pressure closures and neighbouring openings; plus anchor bolts on a base ring,
+vortex-induced vibration of stacks, seismic sloshing and lifting lugs.
+
+</details>
+
+<details>
+<summary><b>🏗️ Structural steel</b> · 388 open</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Steel materials and section properties](https://calcbasis.com/calculations/mechanical/steel-sections/) | 35 |
+| [Steel members in tension and compression](https://calcbasis.com/calculations/mechanical/steel-columns/) | 53 |
+| [Steel beams: bending and lateral-torsional buckling](https://calcbasis.com/calculations/mechanical/steel-beams/) | 87 |
+| [Steel members under combined forces](https://calcbasis.com/calculations/mechanical/steel-combined/) | 21 |
+| [Steel frames: second-order effects, imperfections and bracing](https://calcbasis.com/calculations/mechanical/steel-stability/) | 23 |
+| [Steel plate buckling and plate girders](https://calcbasis.com/calculations/mechanical/steel-plates/) | 39 |
+| [Steel joints and connection details](https://calcbasis.com/calculations/mechanical/steel-joints/) | 38 |
+| [Steel trusses, frames and lifting](https://calcbasis.com/calculations/mechanical/steel-systems/) | 41 |
+| [Steel-concrete composite beams](https://calcbasis.com/calculations/mechanical/steel-composite/) | 19 |
+| [Cold-formed steel sections](https://calcbasis.com/calculations/mechanical/steel-cold-formed/) | 17 |
+| [Stainless steel members](https://calcbasis.com/calculations/mechanical/steel-stainless/) | 3 |
+| [Steel in fire](https://calcbasis.com/calculations/mechanical/steel-fire/) | 12 |
+
+Section classification, columns, beams and beam-columns side by side in AISC 360, EN 1993-1-1 and GB 50017;
+direct analysis and second-order amplifiers, bracing stiffness, plate buckling and plate girders (EN 1993-1-5),
+panel zones and gusset plates, composite beams (EN 1994), cold-formed members (EN 1993-1-3, GB 50018),
+crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (EN 1993-1-2).
+
+</details>
+
+<details>
+<summary><b>🌬️ Loads</b> · 7 open, more being checked</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Design basis, dead and live loads](https://calcbasis.com/calculations/mechanical/load-basis/) | 2 |
+| [Wind loads to ASCE 7](https://calcbasis.com/calculations/mechanical/wind-asce/) | 2 |
+| [Wind actions to EN 1991-1-4](https://calcbasis.com/calculations/mechanical/wind-eurocode/) | 1 |
+| [Wind loads to GB 50009](https://calcbasis.com/calculations/mechanical/wind-gb/) | 2 |
+
+Return periods and probability of exceedance, wind exposure and velocity pressure in the American, European
+and Chinese codes. Snow, seismic and imposed loads follow.
+
+</details>
+
+The full list, with every input, output, limit, source and verification case, is in the
+[capability catalog](CATALOG.md) ([`catalog.json`](catalog.json) for programs). Closed-source calculations are
+listed there too, with a summary of their methods, and their pages on calcbasis.com show the formulas, sources and a worked case. When run, they return the same audit trail as the open ones.
+
+## What a result looks like
+
+Ask for the preload of an M12 bolt tightened to 80 N·m with friction 0.12 under the thread and the head:
 
 ```python
 import calcbasis_mechanical  # registers the mechanical calculations
@@ -165,45 +243,101 @@ result = api.run_calculation(
     },
     output_units={"preload": "kN"},
 )
-print(result["results"]["preload"])  # value, unit, description
-print(result["warnings"], result["sources"], result["result_hash"])
 ```
 
-Leave the unit off (`"nominal_diameter": 12`) and the engine answers with
-`{"status": "error", "error": {"code": "missing_unit", "hint": ...}}` instead of a number.
+The answer (shortened) is not just a number:
 
-## MCP tools
+```jsonc
+{
+  "status": "ok",
+  "calculation": { "id": "mechanical/B-02-long", "version": "1.0.0", "tier": "open",
+                   "review_status": "community_verification" },
+  "results": {
+    "preload":               { "value": 40.48, "unit": "kN",  "symbol": "F" },
+    "equivalent_nut_factor": { "value": 0.165, "unit": "1",   "symbol": "K" },
+    "thread_torque":         { "value": 41.74, "unit": "N*m", "symbol": "M_th",
+                               "description": "... pass it to mechanical/B-05 for the as-tightened equivalent stress." }
+  },
+  "intermediates": { "torque_pitch": "11.28 N*m", "torque_thread_friction": "30.47 N*m",
+                     "torque_bearing_friction": "38.26 N*m" },
+  "defaults_used": [{ "param": "pitch", "value": 1.75, "unit": "mm",
+                      "reason": "ISO 261 coarse pitch for M12; used because no pitch was given. ..." }],
+  "formulas": ["T = F · [ P / (2π) + μ_th · d2 / (2 · cos 30°) + μ_b · D_km / 2 ]", "..."],
+  "assumptions": ["ISO metric thread, 60° flank angle (half angle 30°).",
+                  "Friction varies from joint to joint, so the preload actually reached by torque control scatters widely ..."],
+  "warnings": [],
+  "sources": [{ "title": "N. Motosh, Development of Design Charts for Bolts Preloaded up to the Plastic Range, ...",
+                "license_status": "method_cited" }, "..."],
+  "result_hash": "sha256:32c1b367…"
+}
+```
+
+Leave a unit off and the engine refuses instead of guessing:
+
+```jsonc
+// api.run_calculation("mechanical/B-01", {"nominal_diameter": 12})
+{
+  "status": "error",
+  "error": {
+    "code": "missing_unit",
+    "message": "Input \"nominal_diameter\" has no unit. Every dimensioned input must carry a unit.",
+    "hint": "Write it as {\"value\": 12, \"unit\": \"mm\"} or \"12 mm\" (any compatible unit is accepted)."
+  }
+}
+```
+
+Longer sessions, where an agent chains several calculations (a preloaded bolt in a tapped housing, a bracket
+welded on three sides), are in the [worked examples](docs/examples.md).
+
+## Connect an AI agent
+
+The hosted endpoint is a **free public beta** without sign-in:
+
+```text
+https://mcp.calcbasis.com/mcp
+```
+
+| Client | How |
+| --- | --- |
+| **Claude Code** | `claude mcp add --transport http calcbasis https://mcp.calcbasis.com/mcp` |
+| **Claude** (claude.ai, desktop) | Settings → Connectors → add a custom connector with the endpoint above |
+| **Any other MCP client** | Add a remote server of type Streamable HTTP with the endpoint above |
+
+Then try a prompt such as *"Using CalcBasis, what tightening torque gives 38 kN preload in an M12 bolt with
+thread and head friction 0.12?"* More prompts, and what to watch for in the answers, are in the
+[quick start](docs/quickstart.md).
+
+### MCP tools
 
 | Tool | Purpose |
 | --- | --- |
-| `search_calculations` | Find calculations by keyword |
+| `search_calculations` | Find calculations by keyword, in English or Chinese |
 | `describe_calculation` | Inputs, units, ranges, defaults, assumptions, limits and sources of one calculation |
 | `run_calculation` | Run a calculation and get the structured, auditable result |
 | `convert_units` | Unit conversion with a dimension check |
 | `report_issue` | Report a wrong result, formula, source or limit to the maintainers as a public issue |
-| `ping` | Health check |
+| `ping` | Health check; states the catalog served and the limits in force |
 
-Found something wrong? Ask your agent to report it with `report_issue`, or open an issue by hand. Reports name
-the calculation, its version and the `result_hash`; the inputs are attached only if you agree. See
-[docs/reporting-problems.md](docs/reporting-problems.md).
+**Limits of the beta.** Callers are told apart by network address: 100 calculations and 1,000 tool calls per
+address per UTC day, plus per-minute limits. Inputs and results are not stored; calls are counted per tool and
+calculation, without addresses. Details: [docs/operations.md](docs/operations.md).
 
-The hosted endpoint is a free public beta without sign-in: `https://mcp.calcbasis.com/mcp`
-([how to connect](docs/quickstart.md), limits per network address apply). See
-[docs/deploy.md](docs/deploy.md) to run your own on Cloudflare.
+## Run it locally
 
-### Run it locally (stdio)
-
-The same tools are available as a local MCP server that talks over stdio. Nothing leaves your machine:
-no network access, no account, no metering. Locally, `report_issue` only returns a link to a pre-filled issue.
-
-From a checkout of this repository:
+Requires Python 3.11+ and [uv](https://docs.astral.sh/uv/).
 
 ```bash
+git clone https://github.com/CalcBasis/calcbasis.git
+cd calcbasis
 uv sync
-uv run calcbasis-mcp --help
+uv run pytest                                                                  # unit tests + all verification cases
+uv run python -m calcbasis.validation validation --pack calcbasis_mechanical   # verification report
 ```
 
-Then point your MCP client at the command. For example, in a client that uses the `mcpServers` format:
+### Local MCP server (stdio)
+
+The same six tools are available as a local MCP server over stdio. Nothing leaves your machine: no network
+access, no account, no metering. Locally, `report_issue` only returns a link to a pre-filled issue.
 
 ```json
 {
@@ -216,21 +350,103 @@ Then point your MCP client at the command. For example, in a client that uses th
 }
 ```
 
-The packages are not on PyPI in a usable version yet. Once they are, the checkout will not be needed:
-`pip install "calcbasis[mcp]" calcbasis-mechanical` provides the `calcbasis-mcp` command.
+The local server runs the 904 open calculations. The closed-source ones are only in the hosted service.
+
+The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
+`pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
+checkout.
+
+### Host your own
+
+The hosted service is two Cloudflare Workers; [docs/deploy.md](docs/deploy.md) shows how to run your own
+copy.
+
+## How it is built
+
+```mermaid
+flowchart LR
+    A["AI agent<br/>(Claude, any MCP client)"] -- "MCP · Streamable HTTP" --> G["Gateway Worker<br/>TypeScript<br/>limits · usage counts · report_issue"]
+    G -- "Service Binding" --> E["Engine Worker<br/>Python"]
+    E --> C["calcbasis<br/>core engine"]
+    C --> M["calcbasis-mechanical<br/>open pack · AGPL"]
+    C --> P["closed pack<br/>hosted only"]
+    L["Local MCP client"] -- "stdio" --> S["calcbasis-mcp"] --> C
+```
+
+- **`calcbasis`** (core) does everything common to all calculations: units (with dimension checks), input
+  validation, defaults with reasons, applicability checks, provenance, versions, the `result_hash`, search,
+  the catalog and the verification runner. Plain Python, no cloud dependencies.
+- **`calcbasis-mechanical`** (open pack) holds the calculations, organised by subject: `threaded`, `welds`,
+  `piping`, `vessels`, `steel`, `loads`.
+- **Closed pack.** A private package registers the closed-source calculations into the same engine, under the
+  same rules. Their code is not published, but every result still returns its formulas, sources, intermediate
+  values and warnings, and they are listed in the public catalog.
+- **Workers.** The gateway speaks MCP (revision 2026-07-28, and the 2025 revisions for older clients), applies
+  the beta limits and files reports; the engine runs the Python packages in a Cloudflare Python Worker.
+- **Website.** [calcbasis.com](https://calcbasis.com) is a static Astro site generated from `catalog.json`:
+  one page per calculation, with formulas, limits, sources and a worked case.
+
+## How results are kept honest
+
+- **Verification is mandatory.** A calculation needs at least three cases, including a boundary case and a
+  reject case, and a case from published literature before release. Expected values must come from outside
+  the implementation: a publication, a hand calculation or another implementation. See
+  [validation/README.md](validation/README.md).
+- **No coefficients from memory.** Code coefficients and tables are checked against a readable source before
+  they are merged, and items that were once written from memory are being re-checked against the text.
+- **Versioned changes, enforced by CI.** `catalog.lock.json` stores a fingerprint of every calculation's
+  definition. If the fingerprint changes and the version does not, CI fails. Every version has an entry in
+  [CHANGELOG.md](CHANGELOG.md) with what changed, why, and the effect on results.
+- **Public errata.** Confirmed errors are listed in [ERRATA.md](ERRATA.md) with the affected versions and the
+  size and direction of the error. A result computed with an affected version can be identified by its
+  version and `result_hash`.
+- **Reports from agents.** An agent that finds a suspicious result can file it with `report_issue`. Reports name
+  the calculation, its version and the `result_hash`; the inputs are attached only if the user agrees. Several
+  of the errata above were found this way. See [docs/reporting-problems.md](docs/reporting-problems.md).
+- **Review status is explicit.** Each result says whether the calculation has had a formal engineering review.
+  Today all are `community_verification`: verified by their cases and by reports, not signed off.
+
+## Repository layout
+
+| Path | What |
+| --- | --- |
+| [`packages/calcbasis`](packages/calcbasis) | Core engine: units, validation, applicability checks, provenance, versions, `result_hash`, search, catalog, MCP server (stdio), verification runner |
+| [`packages/calcbasis-mechanical`](packages/calcbasis-mechanical) | Open domain pack: `threaded`, `welds`, `piping`, `vessels`, `steel`, `loads`, plus the change history (`changes.py`) and Chinese names |
+| [`validation/`](validation) | Verification cases (YAML), one file per calculation |
+| [`workers/gateway`](workers/gateway) | Cloudflare TypeScript Worker: the MCP server, limits, usage counts, `report_issue` |
+| [`workers/engine`](workers/engine) | Cloudflare Python Worker that hosts the engine |
+| [`site/`](site) | The calcbasis.com website (Astro) |
+| [`docs/`](docs) | [Quick start](docs/quickstart.md), [worked examples](docs/examples.md), [deployment](docs/deploy.md), [operations](docs/operations.md), [reporting problems](docs/reporting-problems.md), [catalog schema](docs/catalog-schema.md) |
+| [`CATALOG.md`](CATALOG.md) · [`catalog.json`](catalog.json) | The capability catalog, generated from the code |
+| [`CHANGELOG.md`](CHANGELOG.md) · [`ERRATA.md`](ERRATA.md) | Every change to every calculation; every confirmed error |
+| [`server.json`](server.json) | Entry for the MCP Registry |
 
 ## Contributing
 
-Corrections are very welcome, especially reports of calculation errors. Every change to a
-calculation must come with verification cases. See [CONTRIBUTING.md](CONTRIBUTING.md).
+Corrections are very welcome, especially reports of calculation errors. The value of CalcBasis is that its
+results can be trusted, so the rules are strict on purpose:
 
-Every change to a calculation is public: [CHANGELOG.md](CHANGELOG.md) records the version, the date, what
-changed, why, and the issue or pull request behind it, and each calculation carries the same history in
-the catalog. A calculation cannot change without a new version; CI enforces it. Confirmed errors are also
-listed in [ERRATA.md](ERRATA.md).
+1. **Report an error** with the *Calculation error* issue template, or ask your agent to use `report_issue`.
+   Give the calculation id and version, the inputs with units, what you got, what you expected and where the
+   expected value comes from.
+2. **Change or add a calculation** with verification cases, cited sources, a reason for every default, a
+   declared applicability range, and a changelog entry. Standards are cited and restated in our own words;
+   their text and tables are never copied.
 
-## License
+Read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a pull request. Contributors sign the
+[CLA](CLA.md) (a draft, not yet reviewed by a lawyer).
 
-The code in this repository is licensed under the [GNU Affero General Public License v3.0](LICENSE)
-or later. Self-hosting the open core is free. A commercial license for organisations that cannot
-use AGPL software is planned.
+## Open core and license
+
+| | |
+| --- | --- |
+| **Open core** | The engine and the open pack are licensed under the [GNU Affero General Public License v3.0](LICENSE) or later. |
+| **Self-hosting** | Free, forever. |
+| **Hosted service** | Free during the public beta. Later: a generous monthly free allowance per account, usage-based billing beyond it. |
+| **Closed calculations** | About 8 % of the catalog (advanced and table-driven checks) is offered only through the hosted service; each result still returns its formulas, sources and intermediate values. |
+| **Commercial license** | Planned, for organisations that cannot use AGPL software. |
+
+<div align="center">
+<br>
+<sub>CalcBasis · <a href="https://calcbasis.com">calcbasis.com</a> · AGPL-3.0</sub>
+</div>
