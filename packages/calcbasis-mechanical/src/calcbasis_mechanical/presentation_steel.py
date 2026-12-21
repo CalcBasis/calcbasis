@@ -97,6 +97,13 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "p_y'": r"p_y'",
+    "λ_LT": r"\lambda_{LT}",
+    "m_LT": r"m_{LT}",
+    "β_w": r"\beta_w",
+    "λ_w": r"\lambda_w",
+    "F_c": r"F_c",
+    "F_v": r"F_v",
     "φAf": r"\varphi A f",
     "λ/ε_k": r"\lambda/\varepsilon_k",
     "N_t^b": r"N_t^b",
@@ -6870,6 +6877,22 @@ STEEL = {
             r"\lambda \le [\lambda] = 150\ (\text{chord}),\ 180\ (\text{diagonal, horizontal})",
             r"\lambda_n = \frac{\lambda}{\pi}\sqrt{f_y / E}, \quad \varphi \text{ from appendix B}",
             r"N / (\varphi A f) \le 1",
+        ],
+    },
+    "mechanical/G-4609": {
+        "group": "steel-columns",
+        "slug": "g-4609-hk-member-design",
+        "featured_case": "G-4609-V1",
+        "guidance": (
+            "Use this for member checks to the Hong Kong steel code: it gives the compressive strength of a strut on curves a0 to d, the bending strength of a beam against lateral-torsional buckling from its equivalent slenderness, or the shear buckling strength of a web, with the resistance when the section size is given."
+        ),
+        "formulas_latex": [
+            r"p_c = \frac{p_E p_y}{\phi + \sqrt{\phi^2 - p_E p_y}}, \quad \phi = \frac{p_y + (\eta + 1) p_E}{2}, \quad p_E = \frac{\pi^2 E}{\lambda^2}",
+            r"\eta = \alpha (\lambda - \lambda_0)/1000, \quad \lambda_0 = 0.2\sqrt{\pi^2 E / p_y}, \quad \alpha = 1.8,\ 2.0,\ 3.5,\ 5.5,\ 8.0",
+            r"\lambda_{LT} = u\,v\,\lambda\sqrt{\beta_w}, \quad v = \frac{1}{(1 + 0.05(\lambda/x)^2)^{0.25}}",
+            r"\eta_{LT} = 7.0(\lambda_{LT} - \lambda_{L0})/1000\ (\text{rolled}), \quad \lambda_{L0} = 0.4\sqrt{\pi^2 E / p_y}",
+            r"m_{LT} = 0.2 + \frac{0.15 M_2 + 0.5 M_3 + 0.15 M_4}{M_{max}} \ge 0.44, \quad m_{LT} M_x \le p_b S_x",
+            r"\lambda_w = \sqrt{p_v / q_e}, \quad q_e = \left(0.75 + \frac{1}{(a/d)^2}\right)\left(\frac{1000}{d/t}\right)^2\ (a/d \le 1)",
         ],
     },
 }

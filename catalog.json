@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 886,
+    "available": 887,
     "hosted": 82,
     "planned": 0
   },
@@ -4620,7 +4620,7 @@
             "hard_min_exclusive": false,
             "unit": "N"
           },
-          "symbol_latex": "F_{v}"
+          "symbol_latex": "F_v"
         },
         {
           "name": "tension_capacity",
@@ -14298,7 +14298,7 @@
           "description": "V / n.",
           "unit": "N",
           "symbol": "F_v",
-          "symbol_latex": "F_{v}"
+          "symbol_latex": "F_v"
         },
         {
           "name": "overturning_moment",
@@ -39046,7 +39046,7 @@
             "reason": "equal-leg angle",
             "unit": "mm"
           },
-          "symbol_latex": "\\beta_{w}"
+          "symbol_latex": "\\beta_w"
         },
         {
           "name": "elastic_modulus",
@@ -65949,6 +65949,580 @@
       "featured_case": "G-4506-V1"
     },
     {
+      "id": "mechanical/G-4609",
+      "name": "Member buckling strengths to the Hong Kong steel code 2011",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Compressive strength pc on strut curves a0 to d, bending strength pb for lateral-torsional buckling with the equivalent slenderness λLT and mLT, and web shear buckling strength qw, by the Perry formulae of appendices 8.1, 8.3 and 8.4 of the Hong Kong Code of Practice for the Structural Use of Steel 2011.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "check",
+          "description": "Strength to compute.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "check",
+          "choices": [
+            "compression",
+            "lateral_torsional",
+            "shear_buckling"
+          ],
+          "symbol_latex": "\\mathrm{check}"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength py (pyw for the web).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "p_{y}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 205000.0,
+            "reason": "Value of the code.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "fabrication",
+          "description": "Rolled or welded section.",
+          "kind": "choice",
+          "required": false,
+          "symbol": "fab",
+          "choices": [
+            "rolled",
+            "welded"
+          ],
+          "default": {
+            "value": "rolled",
+            "reason": "Hot-rolled section."
+          },
+          "symbol_latex": "\\mathrm{fab}"
+        },
+        {
+          "name": "buckling_curve",
+          "description": "Strut curve from table 8.7 (compression).",
+          "kind": "choice",
+          "required": false,
+          "symbol": "curve",
+          "choices": [
+            "a0",
+            "a",
+            "b",
+            "c",
+            "d"
+          ],
+          "default": {
+            "value": "b",
+            "reason": "Curve b, common for rolled sections about the minor axis."
+          },
+          "symbol_latex": "\\mathrm{curve}"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective length L_E (compression or lateral-torsional buckling).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_E",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{E}"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Radius of gyration r (r_y for lateral-torsional buckling).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "area",
+          "description": "Gross area Ag, for Pc.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_g",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_g"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design axial compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_c"
+        },
+        {
+          "name": "depth",
+          "description": "Section depth D, for x = D/T.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness T, for x = D/T.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "T"
+        },
+        {
+          "name": "torsional_index",
+          "description": "Torsional index x from appendix 8.2 (else D/T).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "buckling_parameter",
+          "description": "Buckling parameter u (else 0.9 rolled, 1.0 welded).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "u",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "u"
+        },
+        {
+          "name": "beta_w",
+          "description": "βw: 1.0 for class 1 and 2, Zx/Sx for class 3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_w",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Class 1 or 2 section.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_w"
+        },
+        {
+          "name": "section_modulus",
+          "description": "Sx (class 1, 2) or Zx (class 3), for Mb.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "S_x"
+        },
+        {
+          "name": "moment_max",
+          "description": "Largest moment Mx in the segment.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_max",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{max}"
+        },
+        {
+          "name": "moment_quarter_1",
+          "description": "M2 at the first quarter point (table 8.4b).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_2",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_2"
+        },
+        {
+          "name": "moment_mid",
+          "description": "M3 at mid-length.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_3",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{3}"
+        },
+        {
+          "name": "moment_quarter_3",
+          "description": "M4 at the third quarter point.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_4",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{4}"
+        },
+        {
+          "name": "web_depth",
+          "description": "Web depth d (shear buckling).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness t.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "stiffener_spacing",
+          "description": "Transverse stiffener spacing a; empty for an unstiffened web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "shear_force",
+          "description": "Design shear force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F_v",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F_v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "compressive_strength",
+          "description": "pc (A8.31).",
+          "unit": "MPa",
+          "symbol": "p_c",
+          "symbol_latex": "p_c"
+        },
+        {
+          "name": "bending_strength",
+          "description": "pb (A8.2).",
+          "unit": "MPa",
+          "symbol": "p_b",
+          "symbol_latex": "p_b"
+        },
+        {
+          "name": "shear_buckling_strength",
+          "description": "qw (A8.21) to (A8.25).",
+          "unit": "MPa",
+          "symbol": "q_w",
+          "symbol_latex": "q_{w}"
+        },
+        {
+          "name": "compression_resistance",
+          "description": "Pc = Ag·pc.",
+          "unit": "kN",
+          "symbol": "P_c",
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "moment_resistance",
+          "description": "Mb = pb·Sx.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "Vw = d·t·qw.",
+          "unit": "kN",
+          "symbol": "V_w",
+          "symbol_latex": "V_w"
+        },
+        {
+          "name": "utilization",
+          "description": "Design action over resistance (mLT·Mx/Mb for bending).",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "design_strength_used",
+          "description": "py used (welded sections in compression: py − 20).",
+          "unit": "MPa",
+          "symbol": "p_y'",
+          "symbol_latex": "p_y'"
+        },
+        {
+          "name": "slenderness",
+          "description": "λ = L_E/r.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "limit_slenderness",
+          "description": "λ0 or λL0.",
+          "unit": "1",
+          "symbol": "λ_0",
+          "symbol_latex": "λ_{0}"
+        },
+        {
+          "name": "perry_factor",
+          "description": "η or ηLT.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "euler_strength",
+          "description": "pE.",
+          "unit": "MPa",
+          "symbol": "p_E",
+          "symbol_latex": "p_{E}"
+        },
+        {
+          "name": "torsional_index",
+          "description": "x.",
+          "unit": "1",
+          "symbol": "x",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "slenderness_factor",
+          "description": "v (8.27).",
+          "unit": "1",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "equivalent_slenderness",
+          "description": "λLT (8.25).",
+          "unit": "1",
+          "symbol": "λ_LT",
+          "symbol_latex": "\\lambda_{LT}"
+        },
+        {
+          "name": "moment_factor",
+          "description": "mLT, table 8.4b or 1.0.",
+          "unit": "1",
+          "symbol": "m_LT",
+          "symbol_latex": "m_{LT}"
+        },
+        {
+          "name": "shear_strength",
+          "description": "pv = 0.6py.",
+          "unit": "MPa",
+          "symbol": "p_v",
+          "symbol_latex": "p_{v}"
+        },
+        {
+          "name": "elastic_shear_buckling",
+          "description": "qe (A8.28), (A8.29).",
+          "unit": "MPa",
+          "symbol": "q_e",
+          "symbol_latex": "q_{e}"
+        },
+        {
+          "name": "web_slenderness",
+          "description": "λw (A8.27).",
+          "unit": "1",
+          "symbol": "λ_w",
+          "symbol_latex": "\\lambda_w"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "p_c = p_E·p_y/(φ + √(φ² − p_E·p_y)),   φ = (p_y + (η + 1)p_E)/2,   p_E = π²E/λ²",
+          "latex": "p_c = \\frac{p_E p_y}{\\phi + \\sqrt{\\phi^2 - p_E p_y}}, \\quad \\phi = \\frac{p_y + (\\eta + 1) p_E}{2}, \\quad p_E = \\frac{\\pi^2 E}{\\lambda^2}"
+        },
+        {
+          "text": "η = α(λ − λ_0)/1000,   λ_0 = 0.2√(π²E/p_y),   α = 1.8, 2.0, 3.5, 5.5, 8.0",
+          "latex": "\\eta = \\alpha (\\lambda - \\lambda_0)/1000, \\quad \\lambda_0 = 0.2\\sqrt{\\pi^2 E / p_y}, \\quad \\alpha = 1.8,\\ 2.0,\\ 3.5,\\ 5.5,\\ 8.0"
+        },
+        {
+          "text": "λ_LT = u·v·λ·√β_w,   v = 1/(1 + 0.05(λ/x)²)^0.25",
+          "latex": "\\lambda_{LT} = u\\,v\\,\\lambda\\sqrt{\\beta_w}, \\quad v = \\frac{1}{(1 + 0.05(\\lambda/x)^2)^{0.25}}"
+        },
+        {
+          "text": "η_LT = 7.0(λ_LT − λ_L0)/1000 (rolled),   λ_L0 = 0.4√(π²E/p_y)",
+          "latex": "\\eta_{LT} = 7.0(\\lambda_{LT} - \\lambda_{L0})/1000\\ (\\text{rolled}), \\quad \\lambda_{L0} = 0.4\\sqrt{\\pi^2 E / p_y}"
+        },
+        {
+          "text": "m_LT = 0.2 + (0.15M_2 + 0.5M_3 + 0.15M_4)/M_max ≥ 0.44,   m_LT·M_x ≤ p_b·S_x",
+          "latex": "m_{LT} = 0.2 + \\frac{0.15 M_2 + 0.5 M_3 + 0.15 M_4}{M_{max}} \\ge 0.44, \\quad m_{LT} M_x \\le p_b S_x"
+        },
+        {
+          "text": "λ_w = √(p_v/q_e),   q_e = (0.75 + 1/(a/d)²)(1000t/d)² for a/d ≤ 1",
+          "latex": "\\lambda_w = \\sqrt{p_v / q_e}, \\quad q_e = \\left(0.75 + \\frac{1}{(a/d)^2}\\right)\\left(\\frac{1000}{d/t}\\right)^2\\ (a/d \\le 1)"
+        }
+      ],
+      "assumptions": [
+        "Sections are I, H or channel sections with equal flanges for lateral-torsional buckling.",
+        "Without moments at the quarter points mLT is taken as 1.0, the conservative value of 8.3.5.2."
+      ],
+      "limitations": [
+        "Class 4 sections (effective area and modulus), the choice of strut curve from table 8.7, effective lengths, combined axial force and moment (8.8, 8.9) and torsional buckling (8.10) are not covered; tension field action in plate girders is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Code of Practice for the Structural Use of Steel 2011, Buildings Department, Hong Kong",
+          "license_status": "method_cited",
+          "note": "8.7.5 Pc = Ag·pc; 8.7.6 strut curves a0 to d, py reduced by 20 N/mm² for welded I, H or box sections; appendix 8.4 (A8.30) to (A8.35): (pE − pc)(py − pc) = η·pE·pc, pE = π²E/λ², φ = (py + (η + 1)pE)/2, η = α(λ − λ0)/1000 ≥ 0, λ0 = 0.2√(π²E/py), α = 1.8, 2.0, 3.5, 5.5, 8.0. 8.3.5.2 mLT·Mx ≤ Mb, Mb = pb·Sx (class 1 and 2) or pb·Zx (class 3); 8.3.5.3 λLT = u·v·λ·√βw, v = 1/(1 + 0.05(λ/x)²)^0.25, u = 0.9 rolled or 1.0 welded and x = D/T conservatively; table 8.4b mLT = 0.2 + (0.15M2 + 0.5M3 + 0.15M4)/Mmax ≥ 0.44; appendix 8.1 (A8.1) to (A8.11): ηLT = αLT(λLT − λL0)/1000 for rolled sections, piecewise (A8.6) to (A8.9) for welded sections, λL0 = 0.4√(π²E/py), αLT = 7.0. Appendix 8.3 (A8.21) to (A8.29): shear buckling strength qw of webs, pv = 0.6pyw, λw = √(pv/qe). E = 205000 N/mm² (3.1.6). Read on the PDF published free by the Buildings Department; formula pages 170 to 173 checked as images."
+        }
+      ],
+      "related": [
+        "mechanical/G-2302",
+        "mechanical/G-3104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 16,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 6,
+          "published": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-4609.yaml"
+      },
+      "name_zh": "香港钢结构规范构件屈曲强度：pc、pb 与腹板剪切屈曲 qw",
+      "keywords": [
+        "Hong Kong steel code",
+        "CoP steel 2011 compressive strength pc",
+        "Hong Kong lateral torsional buckling pb",
+        "香港钢结构规范",
+        "香港 钢结构作业守则 构件设计",
+        "香港 屈曲强度 pc pb"
+      ],
+      "group": "steel-columns",
+      "slug": "g-4609-hk-member-design",
+      "guidance": "Use this for member checks to the Hong Kong steel code: it gives the compressive strength of a strut on curves a0 to d, the bending strength of a beam against lateral-torsional buckling from its equivalent slenderness, or the shear buckling strength of a web, with the resistance when the section size is given.",
+      "updated": "2026-12-21T07:09:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 407,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/407"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-4609-V1"
+    },
+    {
       "id": "mechanical/G-5001",
       "name": "Elastic buckling stress of a rectangular plate",
       "version": "1.0.0",
@@ -66384,7 +66958,7 @@
           "description": "Shear slenderness √((f_y/√3)/τ_cr), when the yield strength is given.",
           "unit": "1",
           "symbol": "λ_w",
-          "symbol_latex": "λ_{w}"
+          "symbol_latex": "\\lambda_w"
         }
       ],
       "intermediates": [
@@ -68342,7 +68916,7 @@
           "description": "Modified slenderness of the web.",
           "unit": "1",
           "symbol": "λ_w",
-          "symbol_latex": "λ_{w}"
+          "symbol_latex": "\\lambda_w"
         },
         {
           "name": "utilization",
@@ -74459,7 +75033,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "λ_{w}"
+          "symbol_latex": "\\lambda_w"
         },
         {
           "name": "gamma_m1",
@@ -85660,7 +86234,7 @@
       "group": "steel-joints",
       "slug": "g-6316-gb-tube-flange",
       "guidance": "Use this to size a bolted flange joint in a steel pole, tower leg or tubular member: it finds the largest bolt tension from the moment and axial tension, the flange plate thickness with or without ribs, and the stresses in the rib welds, following the rigid flange rules of the Chinese high-rise structures code.",
-      "updated": "2026-12-21T06:47:48+00:00",
+      "updated": "2026-12-21T07:08:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -114816,7 +115390,7 @@
       "group": "steel-systems",
       "slug": "g-9009-gb-tower-angle-slenderness",
       "guidance": "Use this for single-angle members of a steel lattice tower or mast: pick the member and bracing layout and it gives the slenderness the Chinese high-rise structures code assigns to it, checks the allowable slenderness, and works out the stability factor and the axial capacity.",
-      "updated": "2026-12-21T06:47:48+00:00",
+      "updated": "2026-12-21T07:08:32+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -161118,7 +161692,7 @@
           "description": "Concurrent vertical force, acting up or down.",
           "unit": "kN",
           "symbol": "F_v",
-          "symbol_latex": "F_{v}"
+          "symbol_latex": "F_v"
         }
       ],
       "intermediates": [
@@ -233007,7 +233581,7 @@
             "unit": "1",
             "reason": "EN 1993-1-8 gives correlation factors between 0.8 and 1.0."
           },
-          "symbol_latex": "\\beta_{w}"
+          "symbol_latex": "\\beta_w"
         },
         {
           "name": "partial_factor",
@@ -234383,7 +234957,7 @@
             "unit": "1",
             "reason": "EN 1993-1-8 gives correlation factors between 0.8 and 1.0."
           },
-          "symbol_latex": "\\beta_{w}"
+          "symbol_latex": "\\beta_w"
         },
         {
           "name": "partial_factor",
@@ -239155,7 +239729,7 @@
           "description": "Correlation factor β_w of the steel grade, 2024 edition.",
           "unit": "1",
           "symbol": "β_w",
-          "symbol_latex": "\\beta_{w}"
+          "symbol_latex": "\\beta_w"
         },
         {
           "name": "normal_stress_limit",
