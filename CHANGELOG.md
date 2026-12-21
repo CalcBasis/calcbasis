@@ -14,6 +14,11 @@ Every change to a calculation is recorded here and in the `changes` list of its 
 
 A calculation's version changes whenever a result or the accepted input range can change. CI compares a fingerprint of each calculation's inputs, outputs, formulas and code with `catalog.lock.json` and fails if it changed without a new version and an entry here.
 
+## 2026-12-21
+
+- `mechanical/G-6316` 1.0.0 · added · First release. ([#406](https://github.com/CalcBasis/calcbasis/pull/406))
+- `mechanical/G-9009` 1.0.0 · added · First release. ([#406](https://github.com/CalcBasis/calcbasis/pull/406))
+
 ## 2026-12-20
 
 - `mechanical/G-1009` 1.0.0 · added · First release. ([#394](https://github.com/CalcBasis/calcbasis/pull/394))

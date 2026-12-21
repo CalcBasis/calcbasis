@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 884,
+    "available": 886,
     "hosted": 82,
     "planned": 0
   },
@@ -11861,7 +11861,7 @@
           "description": "Design tensile strength of butt welds of quality grade 1 or 2.",
           "unit": "MPa",
           "symbol": "f_t^w",
-          "symbol_latex": "f_{\\mathrm{t^w}}"
+          "symbol_latex": "f_t^w"
         },
         {
           "name": "butt_weld_tension_strength_grade_3",
@@ -11873,7 +11873,7 @@
           "description": "Design shear strength of butt welds.",
           "unit": "MPa",
           "symbol": "f_v^w",
-          "symbol_latex": "f_{\\mathrm{v^w}}"
+          "symbol_latex": "f_v^w"
         },
         {
           "name": "bolt_tension_strength",
@@ -85187,6 +85187,498 @@
       "featured_case": "G-6315-V1"
     },
     {
+      "id": "mechanical/G-6316",
+      "name": "Rigid bolted tube flange to GB 50135",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Rigid bolted flange of a steel tube or pole to GB 50135-2019 5.9.2: the largest bolt tension under moment and axial tension, the flange plate thickness from the table 5.9.2 plate coefficients (ribbed) or as a cantilever (no ribs), and the stresses in the rib welds.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "moment",
+          "description": "Design bending moment at the flange.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        },
+        {
+          "name": "axial_tension",
+          "description": "Design axial tension (0 when in compression).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Moment only.",
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "bolt_count",
+          "description": "Number of bolts n_0, equally spaced.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 3,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_0"
+        },
+        {
+          "name": "bolt_circle_diameter",
+          "description": "Bolt circle diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D_b"
+        },
+        {
+          "name": "bolt_tension_capacity",
+          "description": "Design tension capacity of one bolt.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_t^b",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_t^b"
+        },
+        {
+          "name": "flange_type",
+          "description": "Flange with ribs between the bolts, or without.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "type",
+          "choices": [
+            "ribbed",
+            "unribbed"
+          ],
+          "symbol_latex": "\\mathrm{type}"
+        },
+        {
+          "name": "fixed_edge_length",
+          "description": "a: rib length (ribbed) or plate projection from the tube wall (no ribs).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "inner_width",
+          "description": "b1: width of the plate panel at the tube wall.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "outer_width",
+          "description": "b2: width of the plate panel at the free edge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_2"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design tensile strength f of the flange plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange plate thickness provided.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "rib_thickness",
+          "description": "Rib thickness, for the weld checks.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_r"
+        },
+        {
+          "name": "rib_height",
+          "description": "Rib height h.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "rib_width",
+          "description": "Rib width B on the flange plate.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "rib_cope_height",
+          "description": "Cope height S1 at the foot of the rib.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No cope.",
+            "unit": "mm"
+          },
+          "symbol_latex": "S_1"
+        },
+        {
+          "name": "rib_cope_width",
+          "description": "Cope width S2 at the foot of the rib.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "S_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "No cope.",
+            "unit": "mm"
+          },
+          "symbol_latex": "S_2"
+        },
+        {
+          "name": "bolt_offset",
+          "description": "e: bolt centre to the outer tube wall.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "weld_tension_strength",
+          "description": "Butt weld tensile design strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_t^w",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_t^w"
+        },
+        {
+          "name": "weld_shear_strength",
+          "description": "Butt weld shear design strength.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_v^w",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_v^w"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "bolt_tension",
+          "description": "Largest bolt tension (5.9.2-1).",
+          "unit": "kN",
+          "symbol": "N_max",
+          "symbol_latex": "N_{max}"
+        },
+        {
+          "name": "bolt_utilization",
+          "description": "N_max/N_t^b.",
+          "unit": "1",
+          "symbol": "N_max/N_t^b",
+          "symbol_latex": "N_{max}/N_t^b"
+        },
+        {
+          "name": "required_thickness",
+          "description": "√(5M_max/f) (5.9.2-2).",
+          "unit": "mm",
+          "symbol": "t_req",
+          "symbol_latex": "t_{\\mathrm{req}}"
+        },
+        {
+          "name": "rib_force",
+          "description": "α·N_max on one rib.",
+          "unit": "kN",
+          "symbol": "F",
+          "symbol_latex": "F"
+        },
+        {
+          "name": "rib_shear_stress",
+          "description": "Vertical rib weld shear (5.9.2-5).",
+          "unit": "MPa",
+          "symbol": "τ_f",
+          "symbol_latex": "\\tau_{f}"
+        },
+        {
+          "name": "rib_bending_stress",
+          "description": "Vertical rib weld bending (5.9.2-6).",
+          "unit": "MPa",
+          "symbol": "σ_f",
+          "symbol_latex": "\\sigma_{f}"
+        },
+        {
+          "name": "rib_combined_stress",
+          "description": "√(σ_f² + 3τ_f²) (5.9.2-7).",
+          "unit": "MPa",
+          "symbol": "σ_eq",
+          "symbol_latex": "\\sigma_{eq}"
+        },
+        {
+          "name": "rib_horizontal_stress",
+          "description": "Horizontal rib weld (5.9.2-8).",
+          "unit": "MPa",
+          "symbol": "σ_f,h",
+          "symbol_latex": "\\sigma_{f,h}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "sum_y_squared",
+          "description": "Σy_i² = n_0·D_b²/8.",
+          "unit": "mm**2",
+          "symbol": "Σy²",
+          "symbol_latex": "\\Sigma y^2"
+        },
+        {
+          "name": "mean_width",
+          "description": "b = (b1 + b2)/2.",
+          "unit": "mm",
+          "symbol": "b",
+          "symbol_latex": "b"
+        },
+        {
+          "name": "plate_pressure",
+          "description": "q = N_max/(b·a).",
+          "unit": "MPa",
+          "symbol": "q",
+          "symbol_latex": "q"
+        },
+        {
+          "name": "aspect_ratio",
+          "description": "a/b.",
+          "unit": "1",
+          "symbol": "a/b",
+          "symbol_latex": "a/b"
+        },
+        {
+          "name": "bending_coefficient",
+          "description": "m_b from table 5.9.2.",
+          "unit": "1",
+          "symbol": "m_b",
+          "symbol_latex": "m_b"
+        },
+        {
+          "name": "rib_ratio",
+          "description": "α from table 5.9.2.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "plate_moment",
+          "description": "M_max per unit width.",
+          "unit": "N*mm/mm",
+          "symbol": "M_max",
+          "symbol_latex": "M_{max}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N_max = M·y_n/Σy_i² + N/n_0,   Σy_i² = n_0·D_b²/8",
+          "latex": "N_{max} = \\frac{M y_n}{\\Sigma y_i^2} + \\frac{N}{n_0}, \\quad \\Sigma y_i^2 = \\frac{n_0 D_b^2}{8}"
+        },
+        {
+          "text": "q = N_max/(b·a),   b = (b_1 + b_2)/2",
+          "latex": "q = \\frac{N_{max}}{b\\,a}, \\quad b = \\frac{b_1 + b_2}{2}"
+        },
+        {
+          "text": "M_max = m_b·q·b² (ribs),   q·a²/2 (no ribs)",
+          "latex": "M_{max} = m_b\\,q\\,b^2\\ (\\text{ribs}), \\quad \\frac{q a^2}{2}\\ (\\text{no ribs})"
+        },
+        {
+          "text": "t ≥ √(5·M_max/f)",
+          "latex": "t \\ge \\sqrt{5 M_{max} / f}"
+        },
+        {
+          "text": "τ_f = αN/(t(h − S_1 − 2t)),   σ_f = 6αNe/(t(h − S_1 − 2t)²)",
+          "latex": "\\tau_f = \\frac{\\alpha N}{t (h - S_1 - 2t)}, \\quad \\sigma_f = \\frac{6 \\alpha N e}{t (h - S_1 - 2t)^2}"
+        },
+        {
+          "text": "√(σ_f² + 3τ_f²) ≤ 1.1f_t^w,   σ_f,h = αN/(t(B − S_2 − 2t))",
+          "latex": "\\sqrt{\\sigma_f^2 + 3\\tau_f^2} \\le 1.1 f_t^w, \\quad \\sigma_{f,h} = \\frac{\\alpha N}{t (B - S_2 - 2t)}"
+        }
+      ],
+      "assumptions": [
+        "The flange stays closed under the design loads (rigid flange); compression is carried by contact.",
+        "Bolts are equally spaced on one circle, with a bolt on the bending plane.",
+        "Table 5.9.2 is interpolated linearly in a/b."
+      ],
+      "limitations": [
+        "Semi-rigid flanges with ordinary high-strength bolts (5.9.3), bolt shear (checked as for high-strength bolts) and the welds of the plate to the tube are not covered. DL/T 5254 and GB 50017 11.7 are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50135-2019 Standard for design of high-rising structures, clause 5.9.2 (rigid flanges)",
+          "license_status": "method_cited",
+          "note": "(5.9.2-1) N_max = M·y_n/Σy_i² + N/n_0 ≤ N_t^b for friction-type high-strength bolts, compression not counted (commentary). (5.9.2-2) t ≥ √(5M_max/f), plate allowed to yield locally. (5.9.2-3) M_max = m_b·q·b², (5.9.2-4) q = N_tmax/(b·a), a = fixed (rib) edge length, b = simply supported edge at the tube, the mean width (b1 + b2)/2 of the sector; plates without ribs are taken as cantilevers. Table 5.9.2 gives m_b and α for a/b = 0.35 to 2.00 and above 2.00 (0.0833, 1.00). Rib welds, F = α·N_tmax: τ_f = αN/(t(h − S1 − 2t)) ≤ f_v^w (5.9.2-5), σ_f = 6αNe/(t(h − S1 − 2t)²) ≤ f_t^w (5.9.2-6), √(σ_f² + 3τ_f²) ≤ 1.1f_t^w (5.9.2-7), horizontal weld σ_f = αN/(t(B − S2 − 2t)) ≤ f_t^w (5.9.2-8), e from the bolt centre to the tube wall. Read from the formula and table images of the code on yuanlin8.com."
+        },
+        {
+          "title": "Bolt circle sums and the cantilever plate without ribs",
+          "license_status": "own_derivation",
+          "note": "For n_0 ≥ 3 bolts equally spaced on a circle of diameter D_b, Σy_i² = n_0·D_b²/8 about any diameter; y_n = D_b/2 puts a bolt on the bending plane. Without ribs the bolt load is spread over a × b and the plate taken as a cantilever of length a from the tube wall, M_max = q·a²/2; the code gives only the words 'cantilever plate'."
+        }
+      ],
+      "related": [
+        "mechanical/G-9009",
+        "mechanical/G-6301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-6316.yaml"
+      },
+      "name_zh": "钢管刚性法兰：螺栓最大拉力、法兰板厚度与加劲肋焊缝（GB 50135）",
+      "keywords": [
+        "tube flange bolt tension",
+        "pole flange plate thickness",
+        "ribbed flange",
+        "钢管 法兰 螺栓拉力",
+        "刚性法兰 法兰板厚度",
+        "法兰 加劲肋 焊缝"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6316-gb-tube-flange",
+      "guidance": "Use this to size a bolted flange joint in a steel pole, tower leg or tubular member: it finds the largest bolt tension from the moment and axial tension, the flange plate thickness with or without ribs, and the stresses in the rib welds, following the rigid flange rules of the Chinese high-rise structures code.",
+      "updated": "2026-12-21T06:47:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 406,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/406"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6316-V2"
+    },
+    {
       "id": "mechanical/G-6401",
       "name": "Plate-to-HSS connections: round HSS wall strength and rectangular HSS effective width (AISC 360 K1, K2)",
       "version": "1.0.0",
@@ -114022,6 +114514,327 @@
       "featured_case": "G-9006-V1"
     },
     {
+      "id": "mechanical/G-9009",
+      "name": "Lattice tower single-angle member slenderness to GB 50135",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Slenderness of single-angle chords, diagonals, horizontals and diaphragms of steel lattice towers and masts by the bracing layout of GB 50135-2019 tables 5.5.3-1 to 5.5.3-3, the table 5.5.4 limits, and the class b stability factor and N/(φ·A·f) check of 5.5.2.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "case",
+          "description": "Member and bracing layout from tables 5.5.3-1 to 5.5.3-3.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "case",
+          "choices": [
+            "chord_staggered",
+            "chord_aligned",
+            "diagonal_single",
+            "diagonal_cross_unconnected",
+            "diagonal_cross_broken",
+            "diagonal_cross_bolted",
+            "diagonal_aux_a_connected",
+            "diagonal_aux_a_free",
+            "diagonal_aux_both_compression",
+            "diagonal_aux2_unconnected",
+            "diagonal_aux2_both_compression",
+            "horizontal_single_diagonal_with_a",
+            "horizontal_single_diagonal_without_a",
+            "horizontal_cross_with_a",
+            "horizontal_cross_without_a",
+            "horizontal_diamond_with_a",
+            "horizontal_diamond_without_a",
+            "horizontal_corner_with_a",
+            "horizontal_corner_without_a",
+            "diaphragm",
+            "diaphragm_cross_gusset"
+          ],
+          "symbol_latex": "\\mathrm{case}"
+        },
+        {
+          "name": "length",
+          "description": "Length named in the table for the case: l (panel or full diagonal), l1 or l2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "radius_parallel_leg",
+          "description": "Radius of gyration about the axis parallel to a leg.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "i_x",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i_{x}"
+        },
+        {
+          "name": "radius_minimum",
+          "description": "Minimum radius of gyration (minor principal axis).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "i_y0",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "i_{y0}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "GB 50017 value for steel.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "section_class",
+          "description": "Section class of appendix B (angles are class b).",
+          "kind": "choice",
+          "required": false,
+          "symbol": "class",
+          "choices": [
+            "a",
+            "b"
+          ],
+          "default": {
+            "value": "b",
+            "reason": "Table B.0.1 puts angles in class b."
+          },
+          "symbol_latex": "\\mathrm{class}"
+        },
+        {
+          "name": "area",
+          "description": "Gross area, for the capacity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength f.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design axial compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "slenderness",
+          "description": "λ from the table for the case.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "allowable_slenderness",
+          "description": "Table 5.5.4 limit in compression.",
+          "unit": "1",
+          "symbol": "[λ]",
+          "symbol_latex": "[\\lambda]"
+        },
+        {
+          "name": "stability_factor",
+          "description": "Appendix B stability factor.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "capacity",
+          "description": "φ·A·f.",
+          "unit": "kN",
+          "symbol": "φAf",
+          "symbol_latex": "\\varphi A f"
+        },
+        {
+          "name": "utilization",
+          "description": "N/(φ·A·f).",
+          "unit": "1",
+          "symbol": "N/(φAf)",
+          "symbol_latex": "N/(\\varphi A f)"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "length_factor",
+          "description": "Factor on the length in the table.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        },
+        {
+          "name": "radius_used",
+          "description": "Radius used, i_x or i_y0.",
+          "unit": "mm",
+          "symbol": "i",
+          "symbol_latex": "i"
+        },
+        {
+          "name": "normalised_slenderness",
+          "description": "λ/π·√(f_y/E).",
+          "unit": "1",
+          "symbol": "λ_n",
+          "symbol_latex": "λ_{n}"
+        },
+        {
+          "name": "slenderness_over_epsilon",
+          "description": "λ·√(f_y/235), the table entry.",
+          "unit": "1",
+          "symbol": "λ/ε_k",
+          "symbol_latex": "\\lambda/\\varepsilon_k"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ = k·l/i,  i = i_x or i_y0 by table 5.5.3-1 to 5.5.3-3",
+          "latex": "\\lambda = k\\,l / i, \\quad i = i_x \\text{ or } i_{y0}"
+        },
+        {
+          "text": "λ ≤ [λ]:  150 chord,  180 diagonal and horizontal",
+          "latex": "\\lambda \\le [\\lambda] = 150\\ (\\text{chord}),\\ 180\\ (\\text{diagonal, horizontal})"
+        },
+        {
+          "text": "λ_n = (λ/π)·√(f_y/E),  φ from appendix B",
+          "latex": "\\lambda_n = \\frac{\\lambda}{\\pi}\\sqrt{f_y / E}, \\quad \\varphi \\text{ from appendix B}"
+        },
+        {
+          "text": "N/(φ·A·f) ≤ 1",
+          "latex": "N / (\\varphi A f) \\le 1"
+        }
+      ],
+      "assumptions": [
+        "Web members are connected directly to the legs of the chord angle, as in commentary 5.5.3.",
+        "The length entered is the one the table names for the chosen case."
+      ],
+      "limitations": [
+        "5.5.3 item 2 also asks for the torsional and flexural-torsional equivalent slenderness of GB 50017 for single angles; that check is not included. Auxiliary members (limit 200), tension members, battened or laced members (table 5.5.5) and guyed masts are not covered. ASCE 10 and EN 1993-3-1 annex G are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50135-2019 Standard for design of high-rising structures, clauses 5.5.2 to 5.5.4 and appendix B",
+          "license_status": "method_cited",
+          "note": "5.5.2: N/(φA) ≤ f with φ from appendix B. Table 5.5.3-1 (chords): diagonals of the two tower faces with staggered nodes λ = 1.2l/i_x, nodes not staggered λ = l/i_y0, l = panel length, i_x about the axis parallel to a leg, i_y0 the minimum radius. Table 5.5.3-2 (diagonals): single λ = l/i_y0; double, continuous and not connected l/i_y0, one broken and connected at the middle 0.7l/i_y0, continuous and bolted at the middle l1/i_y0; with auxiliary members and point B tied to the adjacent face: A tied l1/i_y0, A not tied 1.1l/i_x, both diagonals in compression 1.25l/i_x; second auxiliary layout: continuous and not connected 1.1l1/i_x, both in compression 0.8l/i_x. Table 5.5.3-3 (horizontals with or without the tie a, four plan layouts) and diaphragms l2/i_y0, or 1.4l2/i_x where one crossing member is broken and joined by a gusset. Table 5.5.4: compression chords 150, diagonals and horizontals 180, auxiliary members 200. Appendix B: angles are class b; tables B.0.2 and B.0.3 follow GB 50017. Read from the table images of the code on yuanlin8.com."
+        }
+      ],
+      "related": [
+        "mechanical/G-2302",
+        "mechanical/G-2305",
+        "mechanical/G-9004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 14,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 8,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-9009.yaml"
+      },
+      "name_zh": "塔架单角钢杆件长细比与稳定（GB 50135）",
+      "keywords": [
+        "lattice tower angle slenderness",
+        "transmission tower diagonal slenderness",
+        "GB 50135 single angle",
+        "塔架 角钢 长细比",
+        "铁塔 斜杆 长细比",
+        "高耸结构 弦杆 稳定"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9009-gb-tower-angle-slenderness",
+      "guidance": "Use this for single-angle members of a steel lattice tower or mast: pick the member and bracing layout and it gives the slenderness the Chinese high-rise structures code assigns to it, checks the allowable slenderness, and works out the stability factor and the axial capacity.",
+      "updated": "2026-12-21T06:47:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 406,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/406"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9009-V8"
+    },
+    {
       "id": "mechanical/G-9101",
       "name": "Rectangular portal frame moments and reactions",
       "version": "1.0.0",
@@ -116488,7 +117301,7 @@
       "group": "steel-systems",
       "slug": "g-9203-osha-guardrail",
       "guidance": "Use this to check a platform or mezzanine guardrail against the US OSHA general-industry rule: the top rail height, the midrail or the openings, and whether the posts and top rail carry the 200 lb test load at the stress you allow. Choose the IBC option for guards in buildings, which adds the 50 plf line load. Lengths may be entered in inches.",
-      "updated": "2026-12-20T23:58:54+00:00",
+      "updated": "2026-12-21T06:38:38+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -120801,7 +121614,7 @@
       "group": "steel-systems",
       "slug": "g-9608-transport-envelope",
       "guidance": "Use this when planning how to ship fabricated steel by road: it adds the deck height to the piece height and checks height, width, overall length and (in China) gross mass against the limits that apply without an oversize permit, and tells how many pieces a long member must be split into.",
-      "updated": "2026-12-20T23:58:54+00:00",
+      "updated": "2026-12-21T06:38:38+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -237560,7 +238373,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{\\mathrm{t^w}}"
+          "symbol_latex": "f_t^w"
         },
         {
           "name": "compressive_strength",
@@ -237588,7 +238401,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{\\mathrm{v^w}}"
+          "symbol_latex": "f_v^w"
         }
       ],
       "outputs": [

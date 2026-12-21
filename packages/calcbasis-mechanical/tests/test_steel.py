@@ -4339,3 +4339,18 @@ def test_batch105_transport_and_ibc_guard():
     assert ibc["rail_moment"] == pytest.approx(50 * 4.4482216152605 / 304.8 * 3000**2 / 8e6)
     eu = _run("G-9608", region="eu", piece_height="3 m", piece_width="2.5 m", deck_height="1 m")
     assert eu["height_margin"] == pytest.approx(0.0)
+
+
+def test_batch106_tower_angle_and_tube_flange():
+    angle = dict(radius_parallel_leg="30.8 mm", radius_minimum="19.8 mm", yield_strength="235 MPa", length="2000 mm")
+    staggered = _run("G-9009", case="chord_staggered", **angle)
+    aligned = _run("G-9009", case="chord_aligned", **angle)
+    assert staggered["slenderness"] == pytest.approx(1.2 * 2000 / 30.8)
+    assert aligned["slenderness"] > staggered["slenderness"]
+    assert aligned["stability_factor"] < staggered["stability_factor"]
+    flange = dict(moment="200 kN*m", bolt_count=16, bolt_circle_diameter="700 mm", fixed_edge_length="120 mm",
+                  inner_width="130 mm", outer_width="170 mm", design_strength="215 MPa")  # fmt: skip
+    ribbed = _run("G-6316", flange_type="ribbed", **flange)
+    plain = _run("G-6316", flange_type="unribbed", **flange)
+    assert ribbed["bolt_tension"] == pytest.approx(200e3 * 350 / 980000)
+    assert plain["required_thickness"] > ribbed["required_thickness"]

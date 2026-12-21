@@ -97,6 +97,15 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "φAf": r"\varphi A f",
+    "λ/ε_k": r"\lambda/\varepsilon_k",
+    "N_t^b": r"N_t^b",
+    "f_t^w": r"f_t^w",
+    "f_v^w": r"f_v^w",
+    "N_max/N_t^b": r"N_{max}/N_t^b",
+    "σ_f,h": r"\sigma_{f,h}",
+    "Σy²": r"\Sigma y^2",
+    "i_y0": r"i_{y0}",
     "h_p": r"h_p",
     "h_d": r"h_d",
     "H_lim": r"H_{lim}",
@@ -6831,6 +6840,36 @@ STEEL = {
             r"H = h_d + h_b + h_p \le 4.0\ \text{m}, \quad b \le 2.55\ \text{m}\ (\text{China, EU}),\ 102\ \text{in}\ (\text{US})",
             r"L_v \le 18.1\ \text{m (China)},\ 16.50 / 18.75\ \text{m (EU)}",
             r"n = \lceil L_m / L_{max} \rceil",
+        ],
+    },
+    "mechanical/G-6316": {
+        "group": "steel-joints",
+        "slug": "g-6316-gb-tube-flange",
+        "featured_case": "G-6316-V2",
+        "guidance": (
+            "Use this to size a bolted flange joint in a steel pole, tower leg or tubular member: it finds the largest bolt tension from the moment and axial tension, the flange plate thickness with or without ribs, and the stresses in the rib welds, following the rigid flange rules of the Chinese high-rise structures code."
+        ),
+        "formulas_latex": [
+            r"N_{max} = \frac{M y_n}{\Sigma y_i^2} + \frac{N}{n_0}, \quad \Sigma y_i^2 = \frac{n_0 D_b^2}{8}",
+            r"q = \frac{N_{max}}{b\,a}, \quad b = \frac{b_1 + b_2}{2}",
+            r"M_{max} = m_b\,q\,b^2\ (\text{ribs}), \quad \frac{q a^2}{2}\ (\text{no ribs})",
+            r"t \ge \sqrt{5 M_{max} / f}",
+            r"\tau_f = \frac{\alpha N}{t (h - S_1 - 2t)}, \quad \sigma_f = \frac{6 \alpha N e}{t (h - S_1 - 2t)^2}",
+            r"\sqrt{\sigma_f^2 + 3\tau_f^2} \le 1.1 f_t^w, \quad \sigma_{f,h} = \frac{\alpha N}{t (B - S_2 - 2t)}",
+        ],
+    },
+    "mechanical/G-9009": {
+        "group": "steel-systems",
+        "slug": "g-9009-gb-tower-angle-slenderness",
+        "featured_case": "G-9009-V8",
+        "guidance": (
+            "Use this for single-angle members of a steel lattice tower or mast: pick the member and bracing layout and it gives the slenderness the Chinese high-rise structures code assigns to it, checks the allowable slenderness, and works out the stability factor and the axial capacity."
+        ),
+        "formulas_latex": [
+            r"\lambda = k\,l / i, \quad i = i_x \text{ or } i_{y0}",
+            r"\lambda \le [\lambda] = 150\ (\text{chord}),\ 180\ (\text{diagonal, horizontal})",
+            r"\lambda_n = \frac{\lambda}{\pi}\sqrt{f_y / E}, \quad \varphi \text{ from appendix B}",
+            r"N / (\varphi A f) \le 1",
         ],
     },
 }
