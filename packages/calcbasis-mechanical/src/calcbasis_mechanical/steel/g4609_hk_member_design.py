@@ -24,7 +24,7 @@ HK = Source(
     "welded and x = D/T conservatively; table 8.4b mLT = 0.2 + (0.15M2 + 0.5M3 + 0.15M4)/Mmax ≥ 0.44; appendix "
     "8.1 (A8.1) to (A8.11): ηLT = αLT(λLT − λL0)/1000 for rolled sections, piecewise (A8.6) to (A8.9) for welded "
     "sections, λL0 = 0.4√(π²E/py), αLT = 7.0. Appendix 8.3 (A8.21) to (A8.29): shear buckling strength qw of webs, "
-    "pv = 0.6pyw, λw = √(pv/qe). E = 205000 N/mm² (3.1.6). Read on the PDF published free by the Buildings "
+    "pv = 0.6pyw, λw = √(pv/qe). 8.9.1 (8.78) and 8.9.2 (8.79) to (8.81) for compression with moments, Mcx = pyZx, Mcy = pyZy; table 8.9 end-moment m from 1.00 at β = 1 to 0.60 at β = 0 and 0.40 at β = −1 (linear in each half, read from the table and its 0.6 + 0.4β, 0.6 + 0.2β pattern; pages 154 to 156 checked as images). E = 205000 N/mm² (3.1.6). Read on the PDF published free by the Buildings "
     "Department; formula pages 170 to 173 checked as images.",
 )
 
@@ -127,9 +127,38 @@ def _shear(v, ctx, out):
         out["utilization"] = v["shear_force"] / out["shear_resistance"]
 
 
+def end_moment_factor(beta: float) -> float:
+    """Table 8.9, segment with end moments only: m = 0.6 + 0.4β (β ≥ 0), 0.6 + 0.2β (β < 0)."""
+    return 0.6 + (0.4 if beta >= 0 else 0.2) * beta
+
+
+def _combined(v, ctx, out):
+    _need(v, ("axial_force", "area", "modulus_x", "modulus_y", "resistance_sway", "resistance_nonsway",
+              "resistance_y", "buckling_moment_resistance"), "combined")  # fmt: skip
+    py = v["design_strength"]
+    fc = v["axial_force"]
+    mcx = py * v["modulus_x"] / 1e6
+    mcy = py * v["modulus_y"] / 1e6
+    mx1 = v["moment_x"] if v["moment_x"] is not None else 0.0
+    my1 = v["moment_y"] if v["moment_y"] is not None else 0.0
+    amp = v["amplification"]
+    mx, my = amp * mx1, amp * my1
+    m_x, m_y = end_moment_factor(v["beta_x"]), end_moment_factor(v["beta_y"])
+    m_lt = v["m_lt"]
+    section = fc * 1000.0 / (v["area"] * py) + mx / mcx + my / mcy
+    eq79 = fc / v["resistance_sway"] + m_x * mx1 / mcx + m_y * my1 / mcy if v["frame"] == "sway" else None
+    eq80 = fc / v["resistance_nonsway"] + m_x * mx / mcx + m_y * my / mcy
+    eq81 = fc / v["resistance_y"] + m_lt * mx / v["buckling_moment_resistance"] + m_y * my1 / mcy
+    checks = [section, eq80, eq81] + ([eq79] if eq79 is not None else [])
+    out.update(moment_capacity_x=mcx, moment_capacity_y=mcy, moment_factor_x=m_x, moment_factor_y=m_y,
+               section_ratio=section, sway_ratio=eq79, nonsway_ratio=eq80, lateral_torsional_ratio=eq81,
+               utilization=max(checks))  # fmt: skip
+
+
 def _formula(v, ctx):
     out = {k: None for k in OUTPUT_NAMES}
-    {"compression": _compression, "lateral_torsional": _ltb, "shear_buckling": _shear}[v["check"]](v, ctx, out)
+    checks = {"compression": _compression, "lateral_torsional": _ltb, "shear_buckling": _shear, "combined": _combined}
+    checks[v["check"]](v, ctx, out)
     if out["utilization"] is not None and out["utilization"] > 1.0:
         ctx.warn("resistance_exceeded", f"Utilization {out['utilization']:.3f} is above 1.")
     return out
@@ -143,6 +172,14 @@ OUTPUTS = (
     Output("moment_resistance", "Mb = pb·Sx.", "kN*m", "M_b"),
     Output("shear_resistance", "Vw = d·t·qw.", "kN", "V_w"),
     Output("utilization", "Design action over resistance (mLT·Mx/Mb for bending).", "", "U"),
+    Output("section_ratio", "Fc/(Ag·py) + Mx/Mcx + My/Mcy (8.78).", "", "r_s"),
+    Output("sway_ratio", "Fc/Pc + mx·M̄x/Mcx + my·M̄y/Mcy (8.79), sway frames.", "", "r_79"),
+    Output("nonsway_ratio", "Fc/P̄c + mx·Mx/Mcx + my·My/Mcy (8.80).", "", "r_80"),
+    Output("lateral_torsional_ratio", "Fc/Pcy + mLT·MLT/Mb + my·M̄y/Mcy (8.81).", "", "r_81"),
+    Output("moment_capacity_x", "Mcx = py·Zx.", "kN*m", "M_cx", intermediate=True),
+    Output("moment_capacity_y", "Mcy = py·Zy.", "kN*m", "M_cy", intermediate=True),
+    Output("moment_factor_x", "mx from table 8.9.", "", "m_x", intermediate=True),
+    Output("moment_factor_y", "my from table 8.9.", "", "m_y", intermediate=True),
     Output("design_strength_used", "py used (welded sections in compression: py − 20).", "MPa", "p_y'",
            intermediate=True),
     Output("slenderness", "λ = L_E/r.", "", "λ", intermediate=True),
@@ -169,11 +206,12 @@ register(
     Calculation(
         id=CALC_ID,
         name="Member buckling strengths to the Hong Kong steel code 2011",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Compressive strength pc on strut curves a0 to d, bending strength pb for lateral-torsional buckling with "
-            "the equivalent slenderness λLT and mLT, and web shear buckling strength qw, by the Perry formulae of "
-            "appendices 8.1, 8.3 and 8.4 of the Hong Kong Code of Practice for the Structural Use of Steel 2011."
+            "the equivalent slenderness λLT and mLT, web shear buckling strength qw, and the interaction checks for "
+            "compression with moments (8.78 to 8.81), by the Hong Kong Code of Practice for the Structural Use of Steel "
+            "2011."
         ),
         keywords=(
             "Hong Kong steel code",
@@ -188,7 +226,7 @@ register(
                 "check",
                 "Strength to compute.",
                 kind="choice",
-                choices=("compression", "lateral_torsional", "shear_buckling"),
+                choices=("compression", "lateral_torsional", "shear_buckling", "combined"),
                 symbol="check",
             ),
             Param("design_strength", "Design strength py (pyw for the web).", unit="MPa", symbol="p_y", **_POS),
@@ -250,6 +288,64 @@ register(
             _opt("web_thickness", "Web thickness t.", "mm", "t"),
             _opt("stiffener_spacing", "Transverse stiffener spacing a; empty for an unstiffened web.", "mm", "a"),
             _opt("shear_force", "Design shear force.", "kN", "F_v", hard_min=0.0),
+            Param(
+                "frame",
+                "Sway or non-sway frame (6.3), for the combined check.",
+                kind="choice",
+                choices=("sway", "non_sway"),
+                symbol="frame",
+                required=False,
+                default="non_sway",
+                default_reason="Braced frame: equations 8.80 and 8.81 suffice.",
+            ),
+            _opt("modulus_x", "Elastic modulus Zx (combined).", "mm**3", "Z_x"),
+            _opt("modulus_y", "Elastic modulus Zy (combined).", "mm**3", "Z_y"),
+            _opt("moment_x", "Largest first-order moment M̄x (combined).", "kN*m", "M̄_x", hard_min=0.0),
+            _opt("moment_y", "Largest first-order moment M̄y (combined).", "kN*m", "M̄_y", hard_min=0.0),
+            Param(
+                "amplification",
+                "P-Δ-δ amplification on the moments, from (8.82) or (8.83); 1 after a second-order analysis.",
+                symbol="δ",
+                required=False,
+                default=1.0,
+                default_reason="Moments from a second-order analysis.",
+                hard_min=1.0,
+            ),
+            _opt("resistance_sway", "Pc, smaller sway-mode compression resistance (8.79).", "kN", "P_c"),
+            _opt("resistance_nonsway", "P̄c, non-sway compression resistance (8.80).", "kN", "P̄_c"),
+            _opt("resistance_y", "Pcy, compression resistance about the y-axis (8.81).", "kN", "P_cy"),
+            _opt("buckling_moment_resistance", "Mb from 8.3.5.2 (8.81).", "kN*m", "M_b"),
+            Param(
+                "beta_x",
+                "End moment ratio β for mx (table 8.9).",
+                symbol="β_x",
+                required=False,
+                default=1.0,
+                default_reason="Uniform moment, m = 1.",
+                hard_min=-1.0,
+                hard_max=1.0,
+            ),
+            Param(
+                "beta_y",
+                "End moment ratio β for my (table 8.9).",
+                symbol="β_y",
+                required=False,
+                default=1.0,
+                default_reason="Uniform moment, m = 1.",
+                hard_min=-1.0,
+                hard_max=1.0,
+            ),
+            Param(
+                "m_lt",
+                "mLT for the combined check (table 8.4).",
+                symbol="m_LT",
+                required=False,
+                default=1.0,
+                default_reason="Conservative value of 8.3.5.2.",
+                hard_min=0.0,
+                hard_min_exclusive=True,
+                hard_max=1.0,
+            ),
         ),  # fmt: skip
         outputs=OUTPUTS,
         formulas=(
@@ -259,6 +355,11 @@ register(
             "η_LT = 7.0(λ_LT − λ_L0)/1000 (rolled),   λ_L0 = 0.4√(π²E/p_y)",
             "m_LT = 0.2 + (0.15M_2 + 0.5M_3 + 0.15M_4)/M_max ≥ 0.44,   m_LT·M_x ≤ p_b·S_x",
             "λ_w = √(p_v/q_e),   q_e = (0.75 + 1/(a/d)²)(1000t/d)² for a/d ≤ 1",
+            "F_c/(A_g·p_y) + M_x/M_cx + M_y/M_cy ≤ 1",
+            "F_c/P̄_c + m_x·M_x/M_cx + m_y·M_y/M_cy ≤ 1",
+            "F_c/P_cy + m_LT·M_LT/M_b + m_y·M̄_y/M_cy ≤ 1",
+            "sway:  F_c/P_c + m_x·M̄_x/M_cx + m_y·M̄_y/M_cy ≤ 1",
+            "m = 0.6 + 0.4β (β ≥ 0),   0.6 + 0.2β (β < 0)",
         ),
         assumptions=(
             "Sections are I, H or channel sections with equal flanges for lateral-torsional buckling.",
@@ -266,7 +367,7 @@ register(
         ),
         limitations=(
             "Class 4 sections (effective area and modulus), the choice of strut curve from table 8.7, effective "
-            "lengths, combined axial force and moment (8.8, 8.9) and torsional buckling (8.10) are not covered; "
+            "lengths, tension with moment (8.8), the amplification factors themselves (8.82, 8.83), the general-case m of table 8.9 and torsional buckling (8.10) are not covered; "
             "tension field action in plate girders is not covered.",
         ),
         sources=(HK,),
