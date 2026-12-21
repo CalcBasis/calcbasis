@@ -4659,3 +4659,17 @@ def test_batch125_overlap_rises_with_ratio():
     )  # fmt: skip
     caps = [run("mechanical/G-6405", dict(base, overlap_ratio=r))["results"]["capacity"]["value"] for r in (30, 45, 50)]
     assert caps[0] < caps[1] < caps[2]
+
+
+def test_batch126_face_plate_raises_tension_capacity():
+    from calcbasis import run
+
+    base = dict(
+        chord_width="200 mm", chord_height="200 mm", chord_thickness="8 mm", chord_design_strength="305 MPa",
+        chord_shear_strength="175 MPa", chord_yield_strength="345 MPa", brace_thickness="6 mm",
+        brace_design_strength="305 MPa", brace_yield_strength="345 MPa", brace_force_sense="tension",
+        joint="t_y", brace_width="100 mm", brace_height="100 mm", brace_angle="90 deg",
+    )  # fmt: skip
+    plain = run("mechanical/G-6405", base)["results"]["capacity"]["value"]
+    plate = dict(reinforcement="face_plate", plate_thickness="12 mm", plate_width="180 mm", plate_strength="295 MPa")
+    assert run("mechanical/G-6405", dict(base, **plate))["results"]["capacity"]["value"] > 2.0 * plain

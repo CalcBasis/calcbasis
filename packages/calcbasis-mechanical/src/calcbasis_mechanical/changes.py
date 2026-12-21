@@ -2328,6 +2328,15 @@ CATALOG_CHANGES = {
             "effect_on_results": 'Results of the existing joint choices are unchanged; a new joint choice k_overlap, inputs for the overlap, the branch areas, moment and section modulus, and new outputs.',
             "pr": 426,
         },
+        {
+            "version": "1.2.0",
+            "date": "2026-12-21",
+            "kind": "change",
+            "summary": 'Adds joints reinforced with a face plate or side plates (13.4.4): the face plate capacity of tension branches, the face plate sizing for compression branches, and the 13.4.2 expressions with the plate thickness and strength.',
+            "reason": 'Clause 13.4.4 gives the capacity of locally reinforced rectangular hollow section joints.',
+            "effect_on_results": 'Results without reinforcement are unchanged; new input reinforcement with the plate thickness, width, strength and length, and new outputs.',
+            "pr": 427,
+        },
     ],
     "mechanical/G-7505": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 358},

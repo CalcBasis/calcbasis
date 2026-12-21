@@ -97,6 +97,10 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "t_p,req": r"t_{p,req}",
+    "l_p,req": r"l_{p,req}",
+    "β_p": r"\beta_p",
+    "l_p": r"l_p",
     "W_1": r"W_1",
     "M": r"M",
     "A_j": r"A_j",
@@ -7441,7 +7445,7 @@ STEEL = {
         "slug": "g-6405-gb-rectangular-tube-joints",
         "featured_case": "G-6405-V4",
         "guidance": (
-            "Use this to check a truss joint where a rectangular or circular branch is welded without stiffeners to a rectangular hollow section chord to GB 50017 13.4.2: give the joint type (T, Y, X, or gapped or overlapped K and N), the chord and branch sizes and strengths, the angle and the chord compressive stress, and it returns the branch axial capacity with each failure mode the axial capacity of the chord in the gap, and for T joints the axial and moment interaction."
+            "Use this to check a truss joint where a rectangular or circular branch is welded without stiffeners to a rectangular hollow section chord to GB 50017 13.4.2: give the joint type (T, Y, X, or gapped or overlapped K and N), the chord and branch sizes and strengths, the angle the chord compressive stress and any face or side plate reinforcement, and it returns the branch axial capacity with each failure mode the axial capacity of the chord in the gap, and for T joints the axial and moment interaction."
         ),
         "formulas_latex": [
             r"\beta \le 0.85: \ N_{ui} = 1.8 \left(\frac{h_i}{b C \sin\theta_i} + 2\right) \frac{t^2 f}{C \sin\theta_i} \psi_n, \quad C = (1-\beta)^{0.5}",
@@ -7464,6 +7468,11 @@ STEEL = {
             r"\beta > 0.85: \ M_{u1} = \min\left(\left[W_1 - \left(1 - \frac{b_e}{b}\right) b_1 t_1 (h_1 - t_1)\right] f_1, \ M_{wall}\right)",
             r"M_{wall} = 0.595 t (h_1 + 5t)^2 (1 - 0.3n) f \ (t \le 2.75\,\text{mm})",
             r"M_{wall} = 0.0025 t (t^2 - 26.8 t + 304.6)(h_1 + 5t)^2 (1 - 0.3n) f \ (t \le 14\,\text{mm})",
+            r"\text{face plate, tension: } N_{ui} = 1.8 \left(\frac{h_i}{b_p C_p \sin\theta_i} + 2\right) \frac{t_p^2 f_p}{C_p \sin\theta_i}",
+            r"C_p = (1 - \beta_p)^{0.5}, \quad \beta_p = b_i/b_p",
+            r"\text{face plate, compression } (\beta_p \le 0.8): \ l_p \ge \frac{2b}{\sin\theta_i}, \quad t_p \ge 4 t_1 - t",
+            r"\text{face plate, K gap: } t \to t_p, \ f \to f_p",
+            r"\text{side plates: } t \to t + t_p, \quad A_v = 2h(t + t_p)",
         ],
     },
 }
