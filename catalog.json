@@ -85422,11 +85422,11 @@
     },
     {
       "id": "mechanical/G-6306",
-      "name": "Column base shear: base plate friction and anchor bolts (GB 50017, EN 1993-1-8)",
-      "version": "1.0.0",
+      "name": "Column base shear: base plate friction and anchor bolts (GB 50017, EN 1993-1-8, Hong Kong code)",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Checks how the horizontal shear at an exposed steel column base is carried. GB 50017 12.7.4 relies on friction under the base plate with a coefficient of 0.4 and otherwise a shear key, not the anchor bolts. EN 1993-1-8 6.2.2 adds the friction C_f,d·N_c,Ed (0.20 for sand-cement mortar) to the shear resistance of the anchor bolts, each the smaller of the table 3.4 bolt shear and α_bc·f_ub·A_s/γ_M2, when the holes are not oversized. The result gives each resistance and the force left for a shear key.",
+      "summary": "Checks how the horizontal shear at an exposed steel column base is carried. GB 50017 12.7.4 relies on friction under the base plate with a coefficient of 0.4 and otherwise a shear key, not the anchor bolts. EN 1993-1-8 6.2.2 adds the friction C_f,d·N_c,Ed (0.20 for sand-cement mortar) to the shear resistance of the anchor bolts, each the smaller of the table 3.4 bolt shear and α_bc·f_ub·A_s/γ_M2, when the holes are not oversized. The Hong Kong Code of Practice 2011 (9.4.2) counts no friction and has the anchor bolts carry the shear, each p_s·A_s from table 9.5. The result gives each resistance and the force left for a shear key.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -85592,9 +85592,28 @@
           "name": "en_ratio",
           "description": "V over F_v,Rd.",
           "unit": "1"
+        },
+        {
+          "name": "hk_shear_capacity",
+          "description": "Hong Kong n·p_s·A_s, no friction.",
+          "unit": "kN",
+          "symbol": "nP_s",
+          "symbol_latex": "nP_s"
+        },
+        {
+          "name": "hk_ratio",
+          "description": "V over the Hong Kong bolt capacity.",
+          "unit": "1"
         }
       ],
       "intermediates": [
+        {
+          "name": "hk_bolt_shear_strength",
+          "description": "Hong Kong p_s of the bolt grade.",
+          "unit": "MPa",
+          "symbol": "p_s",
+          "symbol_latex": "p_s"
+        },
         {
           "name": "en_friction_resistance",
           "description": "F_f,Rd = C_f,d·N_c,Ed.",
@@ -85651,6 +85670,10 @@
         {
           "text": "EN:  F_v,Rd = F_f,Rd + n·min(F_1,vb,Rd, F_2,vb,Rd)",
           "latex": "\\text{EN: } F_{v,Rd} = F_{f,Rd} + n \\min(F_{1,vb,Rd}, F_{2,vb,Rd})"
+        },
+        {
+          "text": "HK:  V ≤ n·p_s·A_s  (no friction)",
+          "latex": "\\text{HK: } V \\le n\\, p_s A_s \\ (\\text{no friction})"
         }
       ],
       "assumptions": [
@@ -85660,6 +85683,7 @@
       "limitations": [
         "The shear key or shear connector itself (its welds and the concrete bearing) is not designed here.",
         "AISC Design Guide 1 is not covered.",
+        "Hong Kong reductions for long joints, long grip and packing (9.3.6.1.4 to 9.3.6.1.6), and the tension and shear interaction (9.40) of anchor bolts that also carry uplift, are not applied.",
         "Bolt bearing on the base plate and the concrete edge failure of the anchors are not checked."
       ],
       "applicability_checks": [],
@@ -85677,6 +85701,13 @@
           "publisher": "CEN",
           "section": "6.2.2(5) to (8), tables 3.1 and 3.4",
           "note": "F_f,Rd = C_f,d·N_c,Ed (6.1) with C_f,d = 0.20 for sand-cement mortar, 0 under tension; anchor bolt F_vb,Rd = min(F_1,vb,Rd, F_2,vb,Rd) with F_1 from table 3.4 (α_v·f_ub·A_s/γ_M2, α_v = 0.6 for classes 4.6, 5.6, 8.8 and 0.5 for 4.8, 5.8, 6.8, 10.9 with the thread in the shear plane) and F_2 = α_bc·f_ub·A_s/γ_M2 (6.2), α_bc = 0.44 − 0.0003·f_yb for 235 ≤ f_yb ≤ 640 MPa; bolts count only where the holes are not oversized; F_v,Rd = F_f,Rd + n·F_vb,Rd (6.3). Method cited; text not reproduced. Checked against the text of EN 1993-1-8:2005 with the corrigenda (PDF page 68) on 2026-12-21."
+        },
+        {
+          "title": "Code of Practice for the Structural Use of Steel 2011, Buildings Department, Hong Kong",
+          "license_status": "method_cited",
+          "publisher": "Buildings Department, HKSAR Government",
+          "section": "9.3.6.1.1 (expression 9.15), table 9.5 and 9.4.2",
+          "note": "9.4.2: where no shear key or other restraint is provided the anchor bolts resist the shear, and friction between base plate and concrete or grout should not normally be counted. Bolt shear capacity P_s = p_s·A_s with A_s the tensile area when the thread is in the shear plane; table 9.5 p_s = 160, 240, 375 and 400 MPa for ISO 4.6, 6.8, 8.8 and 10.9, and 0.4·U_b for other grades. Method cited; text not reproduced. Checked against the Buildings Department PDF (printed pages 186, 187, 194 and 195) on 2026-12-21."
         }
       ],
       "related": [
@@ -85684,18 +85715,18 @@
         "mechanical/G-1110"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 10,
+        "cases": 12,
         "by_kind": {
           "boundary": 2,
-          "hand_calculation": 5,
+          "hand_calculation": 7,
           "reject": 3
         },
         "file": "validation/mechanical/G-6306.yaml"
       },
-      "name_zh": "柱脚抗剪：底板摩擦与锚栓受剪（国标、欧标）",
+      "name_zh": "柱脚抗剪：底板摩擦与锚栓受剪（国标、欧标、香港规范）",
       "keywords": [
         "column base",
         "base plate",
@@ -85705,6 +85736,7 @@
         "shear key",
         "EN 1993-1-8",
         "GB 50017",
+        "Hong Kong steel code",
         "柱脚",
         "柱脚抗剪",
         "底板摩擦",
@@ -85713,9 +85745,24 @@
       ],
       "group": "steel-joints",
       "slug": "g-6306-column-base-shear",
-      "guidance": "Use this to check how the horizontal shear at an exposed steel column base gets into the foundation: give the shear, the column compression and the anchor bolts, and it shows what friction carries under GB 50017, what friction plus anchor bolts carry under EN 1993-1-8, and how much is left for a shear key.",
-      "updated": "2026-12-21T09:03:47+00:00",
+      "guidance": "Use this to check how the horizontal shear at an exposed steel column base gets into the foundation: give the shear, the column compression and the anchor bolts, and it shows what friction carries under GB 50017, what friction plus anchor bolts carry under EN 1993-1-8, what the anchor bolts alone carry under the Hong Kong steel code, and how much is left for a shear key.",
+      "updated": "2026-12-21T09:26:32+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-21",
+          "kind": "change",
+          "summary": "Adds the Hong Kong Code of Practice 2011 (9.4.2 and table 9.5): no friction, anchor bolts carry the shear at p_s times A_s each.",
+          "reason": "Base plates designed to the Hong Kong code need the anchor bolt shear capacity without friction.",
+          "effect_on_results": "GB 50017 and EN 1993-1-8 results are unchanged; new Hong Kong outputs and a new warning hk_shear_key_needed.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 412,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/412"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-21",

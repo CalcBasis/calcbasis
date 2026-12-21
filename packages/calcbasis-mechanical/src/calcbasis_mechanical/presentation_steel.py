@@ -97,6 +97,8 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "nP_s": r"nP_s",
+    "p_s": r"p_s",
     "0.4N": r"0.4N",
     "V_key,GB": r"V_{key,GB}",
     "V_key,EN": r"V_{key,EN}",
@@ -7000,7 +7002,7 @@ STEEL = {
         "slug": "g-6306-column-base-shear",
         "featured_case": "G-6306-V2",
         "guidance": (
-            "Use this to check how the horizontal shear at an exposed steel column base gets into the foundation: give the shear, the column compression and the anchor bolts, and it shows what friction carries under GB 50017, what friction plus anchor bolts carry under EN 1993-1-8, and how much is left for a shear key."
+            "Use this to check how the horizontal shear at an exposed steel column base gets into the foundation: give the shear, the column compression and the anchor bolts, and it shows what friction carries under GB 50017, what friction plus anchor bolts carry under EN 1993-1-8, what the anchor bolts alone carry under the Hong Kong steel code, and how much is left for a shear key."
         ),
         "formulas_latex": [
             r"\text{GB: } V \le 0.4N, \text{ else a shear key takes } V - 0.4N",
@@ -7008,6 +7010,7 @@ STEEL = {
             r"\text{EN: } F_{1,vb,Rd} = \alpha_v f_{ub} A_s/\gamma_{M2}",
             r"\text{EN: } F_{2,vb,Rd} = \alpha_{bc} f_{ub} A_s/\gamma_{M2}, \quad \alpha_{bc} = 0.44 - 0.0003 f_{yb}",
             r"\text{EN: } F_{v,Rd} = F_{f,Rd} + n \min(F_{1,vb,Rd}, F_{2,vb,Rd})",
+            r"\text{HK: } V \le n\, p_s A_s \ (\text{no friction})",
         ],
     },
 }
