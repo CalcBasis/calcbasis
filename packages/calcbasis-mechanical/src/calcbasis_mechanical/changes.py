@@ -2319,6 +2319,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-6405": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 425},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-21",
+            "kind": "change",
+            "summary": 'Adds overlapped K and N joints by the overlap ratio (13.4.2-24 to -28) and the axial and moment interaction of T joints (13.4.3).',
+            "reason": 'Clause 13.4.2 item 3 and clause 13.4.3 complete the unstiffened rectangular hollow section joints of GB 50017.',
+            "effect_on_results": 'Results of the existing joint choices are unchanged; a new joint choice k_overlap, inputs for the overlap, the branch areas, moment and section modulus, and new outputs.',
+            "pr": 426,
+        },
     ],
     "mechanical/G-7505": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 358},

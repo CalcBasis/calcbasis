@@ -97,6 +97,16 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "W_1": r"W_1",
+    "M": r"M",
+    "A_j": r"A_j",
+    "A_i": r"A_i",
+    "f_yj": r"f_{yj}",
+    "N_ov": r"N_{ov}",
+    "b_ej": r"b_{ej}",
+    "N*_u1": r"N^*_{u1}",
+    "M_u1": r"M_{u1}",
+    "N_uj": r"N_{uj}",
     "N_ui": r"N_{ui}",
     "N_face": r"N_{face}",
     "N_wall": r"N_{wall}",
@@ -7431,7 +7441,7 @@ STEEL = {
         "slug": "g-6405-gb-rectangular-tube-joints",
         "featured_case": "G-6405-V4",
         "guidance": (
-            "Use this to check a truss joint where a rectangular or circular branch is welded without stiffeners to a rectangular hollow section chord to GB 50017 13.4.2: give the joint type (T, Y, X or gapped K and N), the chord and branch sizes and strengths, the angle and the chord compressive stress, and it returns the branch axial capacity with each failure mode and the axial capacity of the chord in the gap."
+            "Use this to check a truss joint where a rectangular or circular branch is welded without stiffeners to a rectangular hollow section chord to GB 50017 13.4.2: give the joint type (T, Y, X, or gapped or overlapped K and N), the chord and branch sizes and strengths, the angle and the chord compressive stress, and it returns the branch axial capacity with each failure mode the axial capacity of the chord in the gap, and for T joints the axial and moment interaction."
         ),
         "formulas_latex": [
             r"\beta \le 0.85: \ N_{ui} = 1.8 \left(\frac{h_i}{b C \sin\theta_i} + 2\right) \frac{t^2 f}{C \sin\theta_i} \psi_n, \quad C = (1-\beta)^{0.5}",
@@ -7445,6 +7455,15 @@ STEEL = {
             r"\text{K gap: } N_{ui} = 2.0 \left(\frac{h_i}{\sin\theta_i} + \frac{b_i + b'_{ei}}{2}\right) \frac{t f_v}{\sin\theta_i} \ (\beta \le 1 - 2t/b)",
             r"A_v = (2h + \alpha b) t, \quad \alpha = \sqrt{\frac{3 t^2}{3 t^2 + 4 a^2}}",
             r"N = (A - \alpha_v A_v) f, \quad \alpha_v = 1 - \sqrt{1 - (V/V_p)^2}, \quad V_p = A_v f_v",
+            r"\text{overlap } 25\text{–}50\%: \ N_{ui} = 2.0 \left[(h_i - 2 t_i) \frac{\eta_{ov}}{0.5} + \frac{b_{ei} + b_{ej}}{2}\right] t_i f_i",
+            r"50\text{–}80\%: \ 2.0 \left(h_i - 2 t_i + \frac{b_{ei} + b_{ej}}{2}\right) t_i f_i, \quad 80\text{–}100\%: \ \frac{b_i + b_{ej}}{2}",
+            r"b_{ej} = \frac{10}{b_j/t_j} \frac{t_j f_{yj}}{t_i f_{yi}} b_i \le b_i, \quad \frac{N_{uj}}{A_j f_{yj}} \le \frac{N_{ui}}{A_i f_{yi}}",
+            r"\text{13.4.3: } \left(\frac{N}{N^*_{u1}}\right)^2 + \left(\frac{M}{M_{u1}}\right)^2 \le 1 \ (\beta \le 0.85, n \le 0.6), \quad \frac{N}{N^*_{u1}} + \frac{M}{M_{u1}} \le 1",
+            r"N^*_{u1} = t^2 f \left[\frac{h_1/b}{1-\beta}(2 - n^2) + \frac{4}{\sqrt{1-\beta}}(1 - n^2)\right], \quad n = \sigma/f",
+            r"M_{u1} = t^2 h_1 f \left(\frac{b}{2 h_1} + \frac{2}{\sqrt{1-\beta}} + \frac{h_1/b}{1-\beta}\right)(1 - n^2)",
+            r"\beta > 0.85: \ M_{u1} = \min\left(\left[W_1 - \left(1 - \frac{b_e}{b}\right) b_1 t_1 (h_1 - t_1)\right] f_1, \ M_{wall}\right)",
+            r"M_{wall} = 0.595 t (h_1 + 5t)^2 (1 - 0.3n) f \ (t \le 2.75\,\text{mm})",
+            r"M_{wall} = 0.0025 t (t^2 - 26.8 t + 304.6)(h_1 + 5t)^2 (1 - 0.3n) f \ (t \le 14\,\text{mm})",
         ],
     },
 }
