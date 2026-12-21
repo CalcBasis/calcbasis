@@ -1,0 +1,505 @@
+calculation: mechanical/G-6316
+cases:
+- id: G-6316-V1
+  title: Ribbed flange, 16 bolts on 700 mm
+  kind: hand_calculation
+  source: Σy² = 16 × 350²/2 = 980000 mm²; N_max = 200e3 × 350/980000 + 100/16 = 77.68 kN; b = 150, a/b = 0.80, m_b
+    = 0.0884; q = 77.68e3/(120 × 150) = 4.316 MPa; M = 0.0884 × 4.316 × 150² = 8584 N·mm/mm; t = √(5 × 8584/215)
+    = 14.13 mm.
+  inputs:
+    moment: 200 kN*m
+    axial_tension: 100 kN
+    bolt_count: 16
+    bolt_circle_diameter: 700 mm
+    flange_type: ribbed
+    fixed_edge_length: 120 mm
+    inner_width: 130 mm
+    outer_width: 170 mm
+    design_strength: 215 MPa
+    bolt_tension_capacity: 225 kN
+  expect:
+    no_warnings: true
+    results:
+      bolt_utilization:
+        value: 0.345238
+        unit: '1'
+        rel_tol: 1.0e-05
+      sum_y_squared:
+        value: 980000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mean_width:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_pressure:
+        value: 4.31548
+        unit: MPa
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_coefficient:
+        value: 0.0884
+        unit: '1'
+        rel_tol: 1.0e-05
+      rib_ratio:
+        value: 0.82
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_moment:
+        value: 8583.48
+        unit: N*mm/mm
+        rel_tol: 1.0e-05
+      bolt_tension:
+        value: 77.67857142857143
+        unit: kN
+        rel_tol: 1.0e-09
+      required_thickness:
+        value: 14.128547830098304
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-6316-V2
+  title: Rib welds
+  kind: hand_calculation
+  source: α = 0.82, F = 0.82 × 77.68 = 63.70 kN; l_v = 250 − 20 − 20 = 210, l_h = 120 − 20 − 20 = 80; τ = F/(10
+    × 210), σ = 6Fe/(10 × 210²), σ_h = F/(10 × 80).
+  inputs:
+    moment: 200 kN*m
+    axial_tension: 100 kN
+    bolt_count: 16
+    bolt_circle_diameter: 700 mm
+    flange_type: ribbed
+    fixed_edge_length: 120 mm
+    inner_width: 130 mm
+    outer_width: 170 mm
+    design_strength: 215 MPa
+    rib_thickness: 10 mm
+    rib_height: 250 mm
+    rib_width: 120 mm
+    rib_cope_height: 20 mm
+    rib_cope_width: 20 mm
+    bolt_offset: 60 mm
+    weld_tension_strength: 185 MPa
+    weld_shear_strength: 125 MPa
+  expect:
+    no_warnings: true
+    results:
+      bolt_tension:
+        value: 77.6786
+        unit: kN
+        rel_tol: 1.0e-05
+      required_thickness:
+        value: 14.1285
+        unit: mm
+        rel_tol: 1.0e-05
+      rib_force:
+        value: 63.6964
+        unit: kN
+        rel_tol: 1.0e-05
+      rib_combined_stress:
+        value: 73.917
+        unit: MPa
+        rel_tol: 1.0e-05
+      sum_y_squared:
+        value: 980000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mean_width:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_pressure:
+        value: 4.31548
+        unit: MPa
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_coefficient:
+        value: 0.0884
+        unit: '1'
+        rel_tol: 1.0e-05
+      rib_ratio:
+        value: 0.82
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_moment:
+        value: 8583.48
+        unit: N*mm/mm
+        rel_tol: 1.0e-05
+      rib_shear_stress:
+        value: 30.331632653061224
+        unit: MPa
+        rel_tol: 1.0e-09
+      rib_bending_stress:
+        value: 51.99708454810495
+        unit: MPa
+        rel_tol: 1.0e-09
+      rib_horizontal_stress:
+        value: 79.62053571428572
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-6316-V3
+  title: Ribbed flange, a/b between table rows
+  kind: hand_calculation
+  source: 'b = 155, a/b = 120/155 = 0.7742: m_b = 0.0892 + (0.0884 − 0.0892)(0.0242/0.05).'
+  inputs:
+    moment: 200 kN*m
+    axial_tension: 100 kN
+    bolt_count: 16
+    bolt_circle_diameter: 700 mm
+    flange_type: ribbed
+    fixed_edge_length: 120 mm
+    inner_width: 135 mm
+    outer_width: 175 mm
+    design_strength: 215 MPa
+  expect:
+    no_warnings: true
+    results:
+      bolt_tension:
+        value: 77.6786
+        unit: kN
+        rel_tol: 1.0e-05
+      required_thickness:
+        value: 14.3956
+        unit: mm
+        rel_tol: 1.0e-05
+      sum_y_squared:
+        value: 980000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mean_width:
+        value: 155.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_pressure:
+        value: 4.17627
+        unit: MPa
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 0.774194
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_moment:
+        value: 8911.03
+        unit: N*mm/mm
+        rel_tol: 1.0e-05
+      bending_coefficient:
+        value: 0.08881290322580646
+        unit: '1'
+        rel_tol: 1.0e-09
+      rib_ratio:
+        value: 0.8148387096774194
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6316-V4
+  title: Flange without ribs as a cantilever
+  kind: hand_calculation
+  source: b = 137.4, q = N_max/(100 × 137.4); M = q·a²/2; t = √(5M/215).
+  inputs:
+    moment: 200 kN*m
+    axial_tension: 100 kN
+    bolt_count: 16
+    bolt_circle_diameter: 700 mm
+    flange_type: unribbed
+    fixed_edge_length: 100 mm
+    inner_width: 137.4 mm
+    outer_width: 137.4 mm
+    design_strength: 215 MPa
+  expect:
+    no_warnings: true
+    results:
+      bolt_tension:
+        value: 77.6786
+        unit: kN
+        rel_tol: 1.0e-05
+      sum_y_squared:
+        value: 980000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mean_width:
+        value: 137.4
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_pressure:
+        value: 5.65346
+        unit: MPa
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 0.727802
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_moment:
+        value: 28267.3
+        unit: N*mm/mm
+        rel_tol: 1.0e-05
+      required_thickness:
+        value: 25.639409750547745
+        unit: mm
+        rel_tol: 1.0e-09
+- id: G-6316-V5
+  title: Moment only
+  kind: hand_calculation
+  source: N_max = 200e3 × 350/980000 = 71.43 kN.
+  inputs:
+    moment: 200 kN*m
+    axial_tension: 0 kN
+    bolt_count: 16
+    bolt_circle_diameter: 700 mm
+    flange_type: ribbed
+    fixed_edge_length: 120 mm
+    inner_width: 130 mm
+    outer_width: 170 mm
+    design_strength: 215 MPa
+  expect:
+    no_warnings: true
+    results:
+      required_thickness:
+        value: 13.5482
+        unit: mm
+        rel_tol: 1.0e-05
+      sum_y_squared:
+        value: 980000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mean_width:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_pressure:
+        value: 3.96825
+        unit: MPa
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_coefficient:
+        value: 0.0884
+        unit: '1'
+        rel_tol: 1.0e-05
+      rib_ratio:
+        value: 0.82
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_moment:
+        value: 7892.86
+        unit: N*mm/mm
+        rel_tol: 1.0e-05
+      bolt_tension:
+        value: 71.42857142857143
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6316-B1
+  title: 'Boundary: a/b above 2.00'
+  kind: boundary
+  source: 'a = 320, b = 150, a/b = 2.13: m_b = 0.0833, α = 1.00.'
+  inputs:
+    moment: 200 kN*m
+    axial_tension: 100 kN
+    bolt_count: 16
+    bolt_circle_diameter: 700 mm
+    flange_type: ribbed
+    fixed_edge_length: 320 mm
+    inner_width: 130 mm
+    outer_width: 170 mm
+    design_strength: 215 MPa
+  expect:
+    no_warnings: true
+    results:
+      bolt_tension:
+        value: 77.6786
+        unit: kN
+        rel_tol: 1.0e-05
+      required_thickness:
+        value: 8.39865
+        unit: mm
+        rel_tol: 1.0e-05
+      sum_y_squared:
+        value: 980000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mean_width:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_pressure:
+        value: 1.6183
+        unit: MPa
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 2.13333
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_moment:
+        value: 3033.11
+        unit: N*mm/mm
+        rel_tol: 1.0e-05
+      bending_coefficient:
+        value: 0.0833
+        unit: '1'
+        rel_tol: 1.0e-12
+      rib_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6316-B2
+  title: 'Boundary: a/b = 0.35'
+  kind: boundary
+  source: 'a = 52.5, b = 150: first table row.'
+  inputs:
+    moment: 200 kN*m
+    axial_tension: 100 kN
+    bolt_count: 16
+    bolt_circle_diameter: 700 mm
+    flange_type: ribbed
+    fixed_edge_length: 52.5 mm
+    inner_width: 130 mm
+    outer_width: 170 mm
+    design_strength: 215 MPa
+  expect:
+    no_warnings: true
+    results:
+      bolt_tension:
+        value: 77.6786
+        unit: kN
+        rel_tol: 1.0e-05
+      required_thickness:
+        value: 20.1288
+        unit: mm
+        rel_tol: 1.0e-05
+      sum_y_squared:
+        value: 980000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mean_width:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_pressure:
+        value: 9.86395
+        unit: MPa
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      rib_ratio:
+        value: 0.67
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_moment:
+        value: 17422.2
+        unit: N*mm/mm
+        rel_tol: 1.0e-05
+      bending_coefficient:
+        value: 0.0785
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6316-B3
+  title: 'Boundary: thin flange and bolt overload'
+  kind: boundary
+  source: t = 12 mm < 14.13; N_t^b = 70 kN < 77.68.
+  inputs:
+    moment: 200 kN*m
+    axial_tension: 100 kN
+    bolt_count: 16
+    bolt_circle_diameter: 700 mm
+    flange_type: ribbed
+    fixed_edge_length: 120 mm
+    inner_width: 130 mm
+    outer_width: 170 mm
+    design_strength: 215 MPa
+    flange_thickness: 12 mm
+    bolt_tension_capacity: 70 kN
+  expect:
+    warnings:
+    - bolt_tension_exceeded
+    - flange_too_thin
+    results:
+      bolt_tension:
+        value: 77.6786
+        unit: kN
+        rel_tol: 1.0e-05
+      bolt_utilization:
+        value: 1.10969
+        unit: '1'
+        rel_tol: 1.0e-05
+      required_thickness:
+        value: 14.1285
+        unit: mm
+        rel_tol: 1.0e-05
+      sum_y_squared:
+        value: 980000.0
+        unit: mm**2
+        rel_tol: 1.0e-05
+      mean_width:
+        value: 150.0
+        unit: mm
+        rel_tol: 1.0e-05
+      plate_pressure:
+        value: 4.31548
+        unit: MPa
+        rel_tol: 1.0e-05
+      aspect_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_coefficient:
+        value: 0.0884
+        unit: '1'
+        rel_tol: 1.0e-05
+      rib_ratio:
+        value: 0.82
+        unit: '1'
+        rel_tol: 1.0e-05
+      plate_moment:
+        value: 8583.48
+        unit: N*mm/mm
+        rel_tol: 1.0e-05
+- id: G-6316-R1
+  title: 'Reject: a/b below 0.35'
+  kind: reject
+  inputs:
+    moment: 200 kN*m
+    axial_tension: 100 kN
+    bolt_count: 16
+    bolt_circle_diameter: 700 mm
+    flange_type: ribbed
+    fixed_edge_length: 40 mm
+    inner_width: 130 mm
+    outer_width: 170 mm
+    design_strength: 215 MPa
+  expect_error: out_of_scope
+- id: G-6316-R2
+  title: 'Reject: rib thickness without rib height'
+  kind: reject
+  inputs:
+    moment: 200 kN*m
+    axial_tension: 100 kN
+    bolt_count: 16
+    bolt_circle_diameter: 700 mm
+    flange_type: ribbed
+    fixed_edge_length: 120 mm
+    inner_width: 130 mm
+    outer_width: 170 mm
+    design_strength: 215 MPa
+    rib_thickness: 10 mm
+  expect_error: missing_input
+- id: G-6316-R3
+  title: 'Reject: two bolts'
+  kind: reject
+  inputs:
+    moment: 200 kN*m
+    axial_tension: 100 kN
+    bolt_count: 2
+    bolt_circle_diameter: 700 mm
+    flange_type: ribbed
+    fixed_edge_length: 120 mm
+    inner_width: 130 mm
+    outer_width: 170 mm
+    design_strength: 215 MPa
+  expect_error: out_of_scope

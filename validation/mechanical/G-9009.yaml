@@ -1,0 +1,508 @@
+calculation: mechanical/G-9009
+cases:
+- id: G-9009-V1
+  title: Chord, diagonals of the two faces staggered
+  kind: hand_calculation
+  source: 'Table 5.5.3-1: λ = 1.2l/i_x = 1.2 × 2000/30.8 = 77.92; class b φ by GB 50017 appendix D.'
+  inputs:
+    radius_parallel_leg: 30.8 mm
+    radius_minimum: 19.8 mm
+    yield_strength: 235 MPa
+    case: chord_staggered
+    length: 2000 mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_factor:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_used:
+        value: 30.8
+        unit: mm
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 0.837743
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_over_epsilon:
+        value: 77.9221
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 77.92207792207792
+        unit: '1'
+        rel_tol: 1.0e-09
+      stability_factor:
+        value: 0.7012763324784107
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9009-V2
+  title: Chord, diagonal nodes not staggered
+  kind: hand_calculation
+  source: λ = l/i_y0 = 2000/19.8 = 101.0.
+  inputs:
+    radius_parallel_leg: 30.8 mm
+    radius_minimum: 19.8 mm
+    yield_strength: 235 MPa
+    case: chord_aligned
+    length: 2000 mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_used:
+        value: 19.8
+        unit: mm
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 1.08596
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_over_epsilon:
+        value: 101.01
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 101.01010101010101
+        unit: '1'
+        rel_tol: 1.0e-09
+      stability_factor:
+        value: 0.5484549737240616
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9009-V3
+  title: Cross diagonals, one broken and connected at the middle
+  kind: hand_calculation
+  source: 'Table 5.5.3-2: λ = 0.7l/i_y0 = 0.7 × 3000/19.8 = 106.1.'
+  inputs:
+    radius_parallel_leg: 30.8 mm
+    radius_minimum: 19.8 mm
+    yield_strength: 235 MPa
+    case: diagonal_cross_broken
+    length: 3000 mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 180.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.516657
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_used:
+        value: 19.8
+        unit: mm
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 1.14026
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_over_epsilon:
+        value: 106.061
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 106.06060606060606
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9009-V4
+  title: Diagonals with auxiliary members, both in compression
+  kind: hand_calculation
+  source: λ = 1.25l/i_x = 1.25 × 2400/30.8 = 97.40.
+  inputs:
+    radius_parallel_leg: 30.8 mm
+    radius_minimum: 19.8 mm
+    yield_strength: 235 MPa
+    case: diagonal_aux_both_compression
+    length: 2400 mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 180.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.571878
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_factor:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_used:
+        value: 30.8
+        unit: mm
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 1.04718
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_over_epsilon:
+        value: 97.4026
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 97.4025974025974
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9009-V5
+  title: Horizontal of a diamond plan bracing without the tie a
+  kind: hand_calculation
+  source: 'Table 5.5.3-3, third layout: λ = 2l1/i_x = 2 × 1500/30.8 = 97.40.'
+  inputs:
+    radius_parallel_leg: 30.8 mm
+    radius_minimum: 19.8 mm
+    yield_strength: 235 MPa
+    case: horizontal_diamond_without_a
+    length: 1500 mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 180.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.571878
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_used:
+        value: 30.8
+        unit: mm
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 1.04718
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_over_epsilon:
+        value: 97.4026
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 97.4025974025974
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9009-V6
+  title: Horizontal with corner braces and the tie a
+  kind: hand_calculation
+  source: 'Fourth layout: λ = l1/(2i_y0) = 3000/(2 × 19.8) = 75.76.'
+  inputs:
+    radius_parallel_leg: 30.8 mm
+    radius_minimum: 19.8 mm
+    yield_strength: 235 MPa
+    case: horizontal_corner_with_a
+    length: 3000 mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 180.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.715155
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_used:
+        value: 19.8
+        unit: mm
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 0.814473
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_over_epsilon:
+        value: 75.7576
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 75.75757575757575
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9009-V7
+  title: Diaphragm, one crossing member broken and joined by a gusset
+  kind: hand_calculation
+  source: λ = 1.4l2/i_x = 1.4 × 2000/30.8 = 90.91.
+  inputs:
+    radius_parallel_leg: 30.8 mm
+    radius_minimum: 19.8 mm
+    yield_strength: 235 MPa
+    case: diaphragm_cross_gusset
+    length: 2000 mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_slenderness:
+        value: 180.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.615021
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_used:
+        value: 30.8
+        unit: mm
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 0.977367
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_over_epsilon:
+        value: 90.9091
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 90.9090909090909
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9009-V8
+  title: Chord capacity, L100×8 Q235
+  kind: hand_calculation
+  source: λ = 1500/19.8 = 75.76; φ·A·f = φ × 1564 × 215; N = 200 kN.
+  inputs:
+    radius_parallel_leg: 30.8 mm
+    radius_minimum: 19.8 mm
+    yield_strength: 235 MPa
+    case: chord_aligned
+    length: 1500 mm
+    area: 1564 mm**2
+    design_strength: 215 MPa
+    axial_force: 200 kN
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 75.7576
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.715155
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_used:
+        value: 19.8
+        unit: mm
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 0.814473
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_over_epsilon:
+        value: 75.7576
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 240.47803513661435
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.8316767886363552
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9009-B1
+  title: 'Boundary: chord just above the 150 limit'
+  kind: boundary
+  source: λ = 2980/19.8 = 150.5 > 150.
+  inputs:
+    radius_parallel_leg: 30.8 mm
+    radius_minimum: 19.8 mm
+    yield_strength: 235 MPa
+    case: chord_aligned
+    length: 2980 mm
+  expect:
+    warnings:
+    - slenderness_limit_exceeded
+    results:
+      slenderness:
+        value: 150.505
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.306064
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_used:
+        value: 19.8
+        unit: mm
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 1.61809
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_over_epsilon:
+        value: 150.505
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-9009-B2
+  title: 'Boundary: Q345 diagonal, λ/ε_k'
+  kind: boundary
+  source: λ = 3000/19.8 = 151.5 ≤ 180; λ√(345/235) = 183.6.
+  inputs:
+    radius_parallel_leg: 30.8 mm
+    radius_minimum: 19.8 mm
+    yield_strength: 345 MPa
+    case: diagonal_single
+    length: 3000 mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 151.515
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_slenderness:
+        value: 180.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_used:
+        value: 19.8
+        unit: mm
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 1.9737
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_over_epsilon:
+        value: 183.58266956678074
+        unit: '1'
+        rel_tol: 1.0e-09
+      stability_factor:
+        value: 0.21705766941298632
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-9009-B3
+  title: 'Boundary: capacity exceeded'
+  kind: boundary
+  source: N = 400 kN above φAf.
+  inputs:
+    radius_parallel_leg: 30.8 mm
+    radius_minimum: 19.8 mm
+    yield_strength: 235 MPa
+    case: chord_aligned
+    length: 1500 mm
+    area: 1564 mm**2
+    design_strength: 215 MPa
+    axial_force: 400 kN
+  expect:
+    warnings:
+    - capacity_exceeded
+    results:
+      slenderness:
+        value: 75.7576
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_factor:
+        value: 0.715155
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 240.478
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.66335
+        unit: '1'
+        rel_tol: 1.0e-05
+      length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      radius_used:
+        value: 19.8
+        unit: mm
+        rel_tol: 1.0e-05
+      normalised_slenderness:
+        value: 0.814473
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_over_epsilon:
+        value: 75.7576
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-9009-R1
+  title: 'Reject: minimum radius larger than the leg-axis radius'
+  kind: reject
+  inputs:
+    radius_parallel_leg: 30.8 mm
+    radius_minimum: 31 mm
+    yield_strength: 235 MPa
+    case: chord_aligned
+    length: 1500 mm
+  expect_error: invalid_value
+- id: G-9009-R2
+  title: 'Reject: area without design strength'
+  kind: reject
+  inputs:
+    radius_parallel_leg: 30.8 mm
+    radius_minimum: 19.8 mm
+    yield_strength: 235 MPa
+    case: chord_aligned
+    length: 1500 mm
+    area: 1564 mm**2
+  expect_error: missing_input
+- id: G-9009-R3
+  title: 'Reject: unknown case'
+  kind: reject
+  inputs:
+    radius_parallel_leg: 30.8 mm
+    radius_minimum: 19.8 mm
+    yield_strength: 235 MPa
+    case: leg
+    length: 1500 mm
+  expect_error: invalid_value
