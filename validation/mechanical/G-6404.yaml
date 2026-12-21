@@ -1314,3 +1314,561 @@ cases:
     brace_force_sense: compression
     joint: dk_symmetric
   expect_error: missing_input
+- id: G-6404-V17
+  title: Spatial TT joint, branches at 90°, transverse gap 120 mm
+  kind: hand_calculation
+  source: ψ_a0 = 1.28 − 0.64 × 120/219 = 0.9293 ≤ 1.1 (13.3.3-2); N_cT = 240.9 kN, N_cTT = 0.9293 × 240.9 = 223.9
+    kN (13.3.3-1).
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    joint: tt
+    transverse_gap: 120 mm
+    plane_angle: 90 deg
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 223.872
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 501.398
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      spatial_factor:
+        value: 0.9293150684931507
+        unit: '1'
+        rel_tol: 1.0e-09
+      capacity:
+        value: 223.87218055206674
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6404-V18
+  title: Spatial KK joint with gaps
+  kind: hand_calculation
+  source: μ_KK = 0.9 (13.3.3-4); N_cKK = 0.9 × 430.7 = 387.7 kN; the tension branch at 45° the same.
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    other_brace_angle: 45 deg
+    gap: 30 mm
+    joint: kk
+    brace_force: 200 kN
+    other_brace_force: 150 kN
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      spatial_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_capacity:
+        value: 387.661
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 387.661
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 855.94
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      gap_factor:
+        value: 1.26432
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 387.66147486403406
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.5159140460633772
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6404-V19
+  title: Spatial KK joint, all branches overlapped, q_0 = 20 mm
+  kind: hand_calculation
+  source: μ_KK = 0.74 × 13.69^0.1 × exp(0.6 × 20/219) = 1.0155 (13.3.3-5, -6); 1.0155 × 430.7 = 437.4 kN.
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    other_brace_angle: 45 deg
+    gap: 30 mm
+    joint: kk
+    spatial_overlap: full_overlap
+    transverse_overlap: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_capacity:
+        value: 437.392
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 437.392
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 855.94
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      gap_factor:
+        value: 1.26432
+        unit: '1'
+        rel_tol: 1.0e-05
+      spatial_factor:
+        value: 1.0154559551490827
+        unit: '1'
+        rel_tol: 1.0e-09
+      capacity:
+        value: 437.392392480622
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6404-V20
+  title: Spatial KT joint with gaps, T branch 89 mm in tension
+  kind: hand_calculation
+  source: n_TK = 60/200 = 0.3 (13.3.3-9); Q_n = 1/(1 + 0.7 × 0.09/(1 + 0.6 × 0.09)) = 0.9436 (13.3.3-8); μ_KT =
+    1.15 × (89/219)^0.07 × exp(−0.2 × 30/219) = 1.0506 (13.3.3-10); N_cKT = 0.9436 × 1.0506 × 430.7 = 427.0 kN;
+    N_KT = 0.3 × 427.0 = 128.1 kN (13.3.3-13).
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    other_brace_angle: 45 deg
+    gap: 30 mm
+    joint: kt_spatial
+    transverse_gap: 30 mm
+    vertical_brace_diameter: 89 mm
+    brace_force: 200 kN
+    vertical_brace_force: 60 kN
+    vertical_force_sense: tension
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.468389
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_capacity:
+        value: 426.995
+        unit: kN
+        rel_tol: 1.0e-05
+      force_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_ratio_factor:
+        value: 0.943599
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 426.995
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 855.94
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      gap_factor:
+        value: 1.26432
+        unit: '1'
+        rel_tol: 1.0e-05
+      spatial_factor:
+        value: 1.0505714002811308
+        unit: '1'
+        rel_tol: 1.0e-09
+      capacity:
+        value: 426.99535028452834
+        unit: kN
+        rel_tol: 1.0e-09
+      t_branch_capacity:
+        value: 128.09860508535846
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6404-V21
+  title: Spatial KT joint, all overlapped, T branch in compression
+  kind: hand_calculation
+  source: n_TK = −0.3, Q_n = 0.9436; μ_KT = 0.74 × 13.69^0.1 × exp(−0.25 × 20/219) = 0.9396; N_cKT = 0.9436 × 0.9396
+    × 430.7 = 381.9 kN.
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    other_brace_angle: 45 deg
+    gap: 30 mm
+    joint: kt_spatial
+    spatial_overlap: full_overlap
+    transverse_overlap: 20 mm
+    brace_force: 200 kN
+    vertical_brace_force: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.523701
+        unit: '1'
+        rel_tol: 1.0e-05
+      t_branch_capacity:
+        value: 114.569
+        unit: kN
+        rel_tol: 1.0e-05
+      tension_capacity:
+        value: 381.897
+        unit: kN
+        rel_tol: 1.0e-05
+      force_ratio:
+        value: -0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_ratio_factor:
+        value: 0.943599
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 381.897
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 855.94
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      gap_factor:
+        value: 1.26432
+        unit: '1'
+        rel_tol: 1.0e-05
+      spatial_factor:
+        value: 0.9396123877143321
+        unit: '1'
+        rel_tol: 1.0e-09
+      capacity:
+        value: 381.8970519437329
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6404-B6
+  title: 'Boundary: TT joint with a small transverse gap, ψ_a0 capped at 1.1'
+  kind: boundary
+  source: 1.28 − 0.64 × 20/219 = 1.2216 > 1.1, so ψ_a0 = 1.1.
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    joint: tt
+    transverse_gap: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 264.99
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 264.99
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 501.398
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      spatial_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-6404-B7
+  title: 'Boundary: spatial KT joint with n_TK = −1'
+  kind: boundary
+  source: 'N_T = −200 kN: Q_n = 1/(1 + 0.7/1.6) = 0.6957, the lower end of 13.3.3-8.'
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    other_brace_angle: 45 deg
+    gap: 30 mm
+    joint: kt_spatial
+    spatial_overlap: in_plane_overlap
+    brace_force: 200 kN
+    vertical_brace_force: 200 kN
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 299.642
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.667464
+        unit: '1'
+        rel_tol: 1.0e-05
+      t_branch_capacity:
+        value: 299.642
+        unit: kN
+        rel_tol: 1.0e-05
+      spatial_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_capacity:
+        value: 299.642
+        unit: kN
+        rel_tol: 1.0e-05
+      force_ratio:
+        value: -1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 299.642
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 855.94
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      gap_factor:
+        value: 1.26432
+        unit: '1'
+        rel_tol: 1.0e-05
+      force_ratio_factor:
+        value: 0.6956521739130435
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6404-R7
+  title: 'Reject: branch planes at 50°'
+  kind: reject
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 90 deg
+    brace_force_sense: compression
+    joint: tt
+    transverse_gap: 40 mm
+    plane_angle: 50 deg
+  expect_error: out_of_scope
+- id: G-6404-R8
+  title: 'Reject: spatial KT joint without the K branch force'
+  kind: reject
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    other_brace_angle: 45 deg
+    gap: 30 mm
+    joint: kt_spatial
+    transverse_gap: 30 mm
+  expect_error: missing_input
+- id: G-6404-R9
+  title: 'Reject: spatial KT joint with |n_TK| above 1'
+  kind: reject
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    other_brace_angle: 45 deg
+    gap: 30 mm
+    joint: kt_spatial
+    transverse_gap: 30 mm
+    brace_force: 100 kN
+    vertical_brace_force: 150 kN
+  expect_error: out_of_scope

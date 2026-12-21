@@ -2328,6 +2328,15 @@ CATALOG_CHANGES = {
             "effect_on_results": 'Results for T, Y, X and K joints are unchanged; new joint types, inputs for the second branch force, the vertical and the chord force at section a-a, and new outputs.',
             "pr": 429,
         },
+        {
+            "version": "1.2.0",
+            "date": "2026-12-21",
+            "kind": "change",
+            "summary": 'Adds the spatial TT, KK and KT joints of 13.3.3: TT by ψ_a0 on the T joint capacity, KK and KT by μ_KK, μ_KT and Q_n on the gapped planar K joint capacity, and the T branch capacity of KT joints.',
+            "reason": 'Clause 13.3.3 gives the capacity of spatial circular joints.',
+            "effect_on_results": 'Results for planar joints are unchanged; new joint types tt, kk and kt_spatial, inputs for the transverse gap or overlap, the overlap type and the angle between branch planes, and new outputs.',
+            "pr": 430,
+        },
     ],
     "mechanical/G-6405": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 425},

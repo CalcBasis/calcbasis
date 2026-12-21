@@ -97,6 +97,11 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "q_0": r"q_0",
+    "a_0": r"a_0",
+    "Q_n": r"Q_n",
+    "n_TK": r"n_{TK}",
+    "N_KT": r"N_{KT}",
     "N_a": r"N_a",
     "N_3": r"N_3",
     "θ_3": r"\theta_3",
@@ -7513,7 +7518,7 @@ STEEL = {
         "slug": "g-6404-gb-circular-tube-joints",
         "featured_case": "G-6404-V7",
         "guidance": (
-            "Use this to check a truss or frame joint where a circular branch is welded without stiffeners to a circular hollow section chord to GB 50017 13.3: give the joint type (X, T or Y, gapped or overlapped K, DY, DK or KT), the chord and branch sizes and strengths, the angles and the chord stress, and it returns the branch axial capacity with the punching shear check, and for T, Y and X joints the in-plane and out-of-plane moment capacities and the combined check."
+            "Use this to check a truss or frame joint where a circular branch is welded without stiffeners to a circular hollow section chord to GB 50017 13.3: give the joint type (X, T or Y, gapped or overlapped K, DY, DK or KT, or spatial TT, KK or KT), the chord and branch sizes and strengths, the angles and the chord stress, and it returns the branch axial capacity with the punching shear check, and for T, Y and X joints the in-plane and out-of-plane moment capacities and the combined check."
         ),
         "formulas_latex": [
             r"\text{X: } N_{cX} = \frac{5.45}{(1 - 0.81\beta)\sin\theta} \psi_n t^2 f, \quad N_{tX} = 0.78 \left(\frac{D}{t}\right)^{0.2} N_{cX}",
@@ -7538,6 +7543,13 @@ STEEL = {
             r"\sqrt{\left(\frac{\sum N_i \sin\theta_i}{V_{pl}}\right)^2 + \left(\frac{N_a}{N_{pl}}\right)^2} \le 1, \quad V_{pl} = \frac{2}{\pi} A f_v, \quad N_{pl} = \pi (D - t) t f",
             r"\text{KT: } N_1 \sin\theta_1 + N_3 \sin\theta_3 \le N_{cK1} \sin\theta_1, \quad N_2 \sin\theta_2 \le N_{cK1} \sin\theta_1",
             r"\text{KT, vertical in tension: also } N_1 \le N_{cK1}; \quad \psi_a \text{ with } \beta = \frac{D_1 + D_2 + D_3}{3D}",
+            r"\text{TT: } N_{cTT} = N_{tTT} = \psi_{a0} N_{cT}, \quad \psi_{a0} = 1.28 - 0.64 \frac{a_0}{D} \le 1.1",
+            r"\text{KK: } \mu_{KK} N_{cK}, \ \mu_{KK} N_{tK}; \quad \mu_{KK} = 0.9, \ \text{full overlap } 0.74 \gamma^{0.1} e^{0.6 \zeta_t}, \ \zeta_t = \frac{q_0}{D}",
+            r"\text{spatial KT: } N_{cKT} = Q_n \mu_{KT} N_{cK}, \quad N_{tKT} = Q_n \mu_{KT} N_{tK}",
+            r"\text{T branch of spatial KT: } N_{KT} = |n_{TK}| N_{cKT}",
+            r"Q_n = \frac{1}{1 + \frac{0.7 n_{TK}^2}{1 + 0.6 n_{TK}^2}}, \quad n_{TK} = \frac{N_T}{|N_{cK}|}",
+            r"\mu_{KT} = 1.15 \beta_T^{0.07} e^{-0.2 \zeta_0} \ (\text{gap}), \quad 1.0 \ (\text{in-plane overlap})",
+            r"\mu_{KT} = 0.74 \gamma^{0.1} e^{-0.25 \zeta_0} \ (\text{full overlap}), \quad \zeta_0 = \frac{a_0}{D} \text{ or } \frac{q_0}{D}",
         ],
     },
 }
