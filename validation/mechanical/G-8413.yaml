@@ -1,0 +1,558 @@
+calculation: mechanical/G-8413
+cases:
+- id: G-8413-P1
+  title: Structural steel at 500 °C against the commentary table 6
+  kind: published
+  source: 'Commentary to 5.1.2 and 5.1.3, table 6, column 500 °C: χ_sT = 0.727, η_sT = 0.707 (three decimals).'
+  inputs:
+    check: axial_strength
+    steel_temperature: 500 degC
+    design_strength: 215 MPa
+    axial_force: 500 kN
+    net_area: 4000 mm**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.822109
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_strength:
+        value: 152.048
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_modulus:
+        value: 149818.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 0.707
+        unit: '1'
+        rel_tol: 0.001
+      modulus_factor:
+        value: 0.727
+        unit: '1'
+        rel_tol: 0.001
+- id: G-8413-P2
+  title: Fire-resistant steel at 600 °C against the commentary table 6
+  kind: published
+  source: 'Table 6, fire-resistant steel at 600 °C: χ_sT = 0.770, η_sT = 0.634.'
+  inputs:
+    check: axial_strength
+    steel_temperature: 600 degC
+    steel_type: fire_resistant
+    design_strength: 215 MPa
+    axial_force: 500 kN
+    net_area: 4000 mm**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.917082
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_strength:
+        value: 136.302
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_modulus:
+        value: 158587.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 0.634
+        unit: '1'
+        rel_tol: 0.001
+      modulus_factor:
+        value: 0.77
+        unit: '1'
+        rel_tol: 0.001
+- id: G-8413-V1
+  title: Tension member at 500 °C (7.1.1)
+  kind: hand_calculation
+  source: η_sT = 1.24e-8 × 500³ − 2.096e-5 × 500² + 9.228e-3 × 500 − 0.2168 = 0.7072; f_T = 152.0 MPa; N/A_n = 500
+    000/4000 = 125.0 MPa; ratio 0.822.
+  inputs:
+    check: axial_strength
+    steel_temperature: 500 degC
+    design_strength: 215 MPa
+    axial_force: 500 kN
+    net_area: 4000 mm**2
+  expect:
+    no_warnings: true
+    results:
+      fire_modulus:
+        value: 149818.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 0.7072
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.727273
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_stress:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.8221088077449232
+        unit: '1'
+        rel_tol: 1.0e-09
+      fire_strength:
+        value: 152.0479999999999
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8413-V2
+  title: Column at 500 °C, λ√(f_y/235) = 50 (7.1.2)
+  kind: hand_calculation
+  source: α_c = 1.002 (table 7.1.2, structural steel, 500 °C, 50); φ_T = 1.002 × 0.856 = 0.8577; N/(φ_T·A) = 400
+    000/(0.8577 × 6000) = 77.7 MPa against f_T = 152.0 MPa.
+  inputs:
+    check: axial_stability
+    steel_temperature: 500 degC
+    design_strength: 215 MPa
+    axial_force: 400 kN
+    area: 6000 mm**2
+    stability_factor: 0.856
+    buckling_parameter: 1.002
+  expect:
+    no_warnings: true
+    results:
+      fire_strength:
+        value: 152.048
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_modulus:
+        value: 149818.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 0.7072
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.727273
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_stress:
+        value: 77.7262
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_stability_factor:
+        value: 0.857712
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.5111949358261193
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8413-V3
+  title: Beam at 500 °C, lateral-torsional buckling (7.1.4)
+  kind: hand_calculation
+  source: α_b = 1.027 (table 7.1.4, 500 °C); α_b·φ_b = 1.027 × 0.9 = 0.9243 > 0.6, φ_bT = 1.07 − 0.282/0.9243 =
+    0.7649; M/(φ_bT·W) = 150e6/(0.7649 × 1.2e6) = 163.4 MPa, above f_T.
+  inputs:
+    check: bending_stability
+    steel_temperature: 500 degC
+    design_strength: 215 MPa
+    moment_x: 150 kN*m
+    modulus_x: 1200000 mm**3
+    ltb_factor_x: 0.9
+    ltb_parameter: 1.027
+  expect:
+    warnings:
+    - fire_check_fails
+    results:
+      utilization:
+        value: 1.07479
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_strength:
+        value: 152.048
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_modulus:
+        value: 149818.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 0.7072
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.727273
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_stress:
+        value: 163.419
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_ltb_factor:
+        value: 0.7649042518662772
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8413-V4
+  title: Beam with α_b·φ_b ≤ 0.6 (7.1.4-2 first branch)
+  kind: hand_calculation
+  source: 'α_b = 0.949 (200 °C), φ_b = 0.55: α_b·φ_b = 0.52195 = φ_bT; η_sT = 1.0 at 200 °C.'
+  inputs:
+    check: bending_stability
+    steel_temperature: 200 degC
+    design_strength: 215 MPa
+    moment_x: 50 kN*m
+    modulus_x: 1200000 mm**3
+    ltb_factor_x: 0.55
+    ltb_parameter: 0.949
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.371297
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_strength:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_modulus:
+        value: 195584.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.949438
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_stress:
+        value: 79.8288
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_ltb_factor:
+        value: 0.52195
+        unit: '1'
+        rel_tol: 1.0e-12
+      strength_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8413-V5
+  title: Beam-column strength at 600 °C (7.1.5)
+  kind: hand_calculation
+  source: η_sT = 0.4528, f_T = 97.35 MPa; 200e3/7000 + 60e6/(1.05 × 8e5) + 10e6/(1.2 × 2e5) = 141.7 MPa.
+  inputs:
+    check: combined_strength
+    steel_temperature: 600 degC
+    design_strength: 215 MPa
+    axial_force: 200 kN
+    moment_x: 60 kN*m
+    moment_y: 10 kN*m
+    net_area: 7000 mm**2
+    net_modulus_x: 800000 mm**3
+    net_modulus_y: 200000 mm**3
+    plastic_factor_x: 1.05
+    plastic_factor_y: 1.2
+  expect:
+    warnings:
+    - fire_check_fails
+    results:
+      utilization:
+        value: 1.4552
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_strength:
+        value: 97.352
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_modulus:
+        value: 103000.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 0.4528
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_stress:
+        value: 141.66666666666666
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8413-V6
+  title: Beam-column stability at 550 °C (7.1.6)
+  kind: hand_calculation
+  source: χ_sT = 0.6370, E_sT = 131219 MPa; N'_ExT = π² × E_sT × 8000/(1.1 × 100²) = 942 kN, N'_EyT = 419 kN; φ_x
+    = 0.6 and φ_y = 0.35 given; α_c = 1.046 and 1.063 (table 7.1.2, 550 °C, λ√(f_y/235) = 100 and 150 with f_y =
+    235 MPa); φ_bxT = 1.07 − 0.282/(1.094 × 0.85) = 0.7667; (7.1.6-1) 66.3 MPa, (7.1.6-3) 93.9 MPa.
+  inputs:
+    check: beam_column_stability
+    steel_temperature: 550 degC
+    design_strength: 215 MPa
+    axial_force: 150 kN
+    moment_x: 30 kN*m
+    area: 8000 mm**2
+    modulus_x: 900000 mm**3
+    slenderness_x: 100
+    slenderness_y: 150
+    stability_factor: 0.6
+    stability_factor_y: 0.35
+    buckling_parameter: 1.046
+    buckling_parameter_y: 1.063
+    ltb_factor_x: 0.85
+    ltb_parameter: 1.094
+    plastic_factor_x: 1.05
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.751152
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_strength:
+        value: 124.969
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_modulus:
+        value: 131219.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 0.58125
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.636986
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_stress:
+        value: 93.8705
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_stability_factor:
+        value: 0.6276
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_stability_factor_y:
+        value: 0.37205
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_ltb_factor:
+        value: 0.766742
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_parameter_y:
+        value: 418.612
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_parameter_x:
+        value: 941.8773654598751
+        unit: kN
+        rel_tol: 1.0e-09
+      stress_in_plane_x:
+        value: 66.25689747230848
+        unit: MPa
+        rel_tol: 1.0e-09
+      stress_in_plane_y:
+        value: 93.87046469111212
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-8413-V7
+  title: Frame beam restrained by the slab at 600 °C (7.1.7)
+  kind: hand_calculation
+  source: 'M/W_p = 150e6/1.5e6 = 100 MPa against f_T = 97.35 MPa: ratio 1.027.'
+  inputs:
+    check: frame_beam
+    steel_temperature: 600 degC
+    design_strength: 215 MPa
+    moment_x: 150 kN*m
+    plastic_modulus: 1500000 mm**3
+  expect:
+    warnings:
+    - fire_check_fails
+    results:
+      fire_strength:
+        value: 97.352
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_modulus:
+        value: 103000.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 0.4528
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_stress:
+        value: 100.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.0272002629632653
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8413-V8
+  title: Frame column at 450 °C (7.1.8)
+  kind: hand_calculation
+  source: η_sT = 0.8213; α_c = 0.977 (table 7.1.2, 450 °C, λ√(f_y/235) = 100), φ = 0.85 given; φ_T = 0.977 × 0.85;
+    N/(φ_T·A) = 300e3/(0.83045 × 9000) = 40.1 MPa against 0.7f_T = 123.6 MPa.
+  inputs:
+    check: frame_column
+    steel_temperature: 450 degC
+    design_strength: 215 MPa
+    axial_force: 300 kN
+    area: 9000 mm**2
+    stability_factor: 0.85
+    buckling_parameter: 0.977
+  expect:
+    no_warnings: true
+    results:
+      fire_strength:
+        value: 176.59
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_modulus:
+        value: 163000.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 0.82135
+        unit: '1'
+        rel_tol: 1.0e-05
+      modulus_factor:
+        value: 0.791262
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_stress:
+        value: 57.3413
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_stability_factor:
+        value: 0.83045
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.32471361185101927
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8413-B1
+  title: 'Boundary: the cubic and linear branches of η_sT meet at 800 °C'
+  kind: boundary
+  source: At 800 °C both 1.24e-8 × 800³ − 2.096e-5 × 800² + 9.228e-3 × 800 − 0.2168 and 0.5 − 800/2000 give 0.100;
+    χ_sT = 200/2000 = 0.100.
+  inputs:
+    check: bending_strength
+    steel_temperature: 800 degC
+    design_strength: 215 MPa
+    moment_x: 5 kN*m
+    net_modulus_x: 1000000 mm**3
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.232558
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_strength:
+        value: 21.5
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_modulus:
+        value: 20600.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_stress:
+        value: 5.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-09
+      modulus_factor:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8413-B2
+  title: 'Boundary: η_sT = 1.0 up to 300 °C'
+  kind: boundary
+  source: At 300 °C f_T = f = 215 MPa; χ_sT = (2100 − 4780)/(1800 − 4760) = 0.9054.
+  inputs:
+    check: bending_strength
+    steel_temperature: 300 degC
+    design_strength: 215 MPa
+    moment_x: 100 kN*m
+    net_modulus_x: 600000 mm**3
+    plastic_factor_x: 1.05
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.73828
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_modulus:
+        value: 186514.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      strength_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      fire_stress:
+        value: 158.73
+        unit: MPa
+        rel_tol: 1.0e-05
+      fire_strength:
+        value: 215.0
+        unit: MPa
+        rel_tol: 1.0e-12
+      modulus_factor:
+        value: 0.9054054054054054
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8413-R1
+  title: 'Reject: stability check without α_c'
+  kind: reject
+  inputs:
+    check: axial_stability
+    steel_temperature: 500 degC
+    design_strength: 215 MPa
+    axial_force: 400 kN
+    area: 6000 mm**2
+    stability_factor: 0.856
+  expect_error: missing_input
+- id: G-8413-R2
+  title: 'Reject: 0.8N above N''_EyT at 750 °C'
+  kind: reject
+  inputs:
+    check: beam_column_stability
+    steel_temperature: 750 degC
+    design_strength: 215 MPa
+    axial_force: 2000 kN
+    moment_x: 10 kN*m
+    area: 8000 mm**2
+    modulus_x: 900000 mm**3
+    slenderness_x: 60
+    slenderness_y: 150
+    stability_factor: 0.807
+    stability_factor_y: 0.3
+    buckling_parameter: 1.0
+    buckling_parameter_y: 1.0
+    ltb_factor_x: 0.85
+    ltb_parameter: 1.0
+  expect_error: out_of_scope

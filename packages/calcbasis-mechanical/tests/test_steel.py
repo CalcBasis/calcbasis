@@ -4743,3 +4743,16 @@ def test_batch131_kt_checks_scale_with_forces():
     two = run("mechanical/G-6405", dict(base, other_brace_force="200 kN", vertical_brace_force="40 kN"))["results"]
     assert one["capacity"]["value"] == pytest.approx(two["capacity"]["value"])
     assert two["kt_component_ratio"]["value"] == pytest.approx(2 * one["kt_component_ratio"]["value"])
+
+
+def test_batch132_fire_strength_scales_with_eta():
+    from calcbasis import run
+
+    base = dict(check="axial_strength", steel_temperature="550 degC", design_strength="215 MPa",
+                axial_force="300 kN", net_area="5000 mm**2")  # fmt: skip
+    res = run("mechanical/G-8413", base)["results"]
+    eta = res["strength_factor"]["value"]
+    assert res["fire_strength"]["value"] == pytest.approx(eta * 215.0)
+    assert res["utilization"]["value"] == pytest.approx(60.0 / (eta * 215.0))
+    cold = run("mechanical/G-8413", dict(base, steel_temperature="250 degC"))["results"]
+    assert cold["strength_factor"]["value"] == 1.0

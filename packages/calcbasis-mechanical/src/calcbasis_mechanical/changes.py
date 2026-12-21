@@ -2230,6 +2230,9 @@ CATALOG_CHANGES = {
     "mechanical/G-8412": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 372},
     ],
+    "mechanical/G-8413": [
+        {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 433},
+    ],
     "mechanical/G-8405": [
         {"version": "1.0.0", "date": "2026-12-19", "kind": "added", "summary": "First release.", "pr": 371},
     ],
