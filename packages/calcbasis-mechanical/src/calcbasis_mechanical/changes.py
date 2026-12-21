@@ -2128,7 +2128,7 @@ CATALOG_CHANGES = {
             "summary": 'Adds option code gb50017: GB 50017 clause 17.2.10, α_p(M_pb1 + M_pb2)/V_p ≤ (4/3)·f_yv for member ductility classes I and II and (M_b1 + M_b2)/V_p ≤ f_ps for classes III to V.',
             "reason": 'Frames designed by the performance-based method of GB 50017 chapter 17 check the panel zone by clause 17.2.10.',
             "effect_on_results": 'GB 50011 results are unchanged. seismic_grade is now optional and needed only for GB 50011; new inputs code, ductility_class, joint_position, panel_slenderness and axial_ratio, and new outputs panel_strength and moment_factor.',
-            "pr": 420,
+            "pr": 421,
         },
     ],
     "mechanical/G-8502": [
@@ -2140,7 +2140,7 @@ CATALOG_CHANGES = {
             "summary": 'Adds option code gb50017: GB 50017 clause 17.2.5 with the steel overstrength η_y of table 17.2.2-3, times 1.1 for column sections of class S3 or S4, and its exemptions.',
             "reason": 'Frames designed by the performance-based method of GB 50017 chapter 17 check strong column, weak beam with η_y instead of the GB 50011 factor η.',
             "effect_on_results": 'GB 50011 results are unchanged. seismic_grade is now optional and needed only for GB 50011; new inputs code, column_class, column_steel, beam_steel and overstrength, new exemptions and a new warning axial_exemption_needs_s3.',
-            "pr": 420,
+            "pr": 421,
         },
     ],
     "mechanical/G-8506": [
@@ -2152,7 +2152,7 @@ CATALOG_CHANGES = {
             "summary": 'Adds option code gb50017: the link shear capacity of GB 50017 clause 17.2.8 with the yield strength and no φ or γ_RE.',
             "reason": 'Frames designed by the performance-based method of GB 50017 chapter 17 take the link capacity from clause 17.2.8.',
             "effect_on_results": 'GB 50011 results are unchanged. design_strength is now optional and needed only for GB 50011; new input code.',
-            "pr": 420,
+            "pr": 421,
         },
     ],
     "mechanical/G-8505": [

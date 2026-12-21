@@ -20849,7 +20849,7 @@ Related: `mechanical/G-6004`, `mechanical/G-8502`, `mechanical/G-8510`
 
 **History**
 
-- 2026-12-21 · 1.1.0 · change · Adds option code gb50017: GB 50017 clause 17.2.10, α_p(M_pb1 + M_pb2)/V_p ≤ (4/3)·f_yv for member ductility classes I and II and (M_b1 + M_b2)/V_p ≤ f_ps for classes III to V. ([#420](https://github.com/CalcBasis/calcbasis/pull/420))
+- 2026-12-21 · 1.1.0 · change · Adds option code gb50017: GB 50017 clause 17.2.10, α_p(M_pb1 + M_pb2)/V_p ≤ (4/3)·f_yv for member ductility classes I and II and (M_b1 + M_b2)/V_p ≤ f_ps for classes III to V. ([#421](https://github.com/CalcBasis/calcbasis/pull/421))
 - 2026-12-21 · 1.0.0 · added · First release. ([#414](https://github.com/CalcBasis/calcbasis/pull/414))
 
 ## mechanical/G-6009
@@ -28377,7 +28377,7 @@ Related: `mechanical/G-6008`, `mechanical/G-8506`, `mechanical/G-8510`
 
 **History**
 
-- 2026-12-21 · 1.1.0 · change · Adds option code gb50017: GB 50017 clause 17.2.5 with the steel overstrength η_y of table 17.2.2-3, times 1.1 for column sections of class S3 or S4, and its exemptions. ([#420](https://github.com/CalcBasis/calcbasis/pull/420))
+- 2026-12-21 · 1.1.0 · change · Adds option code gb50017: GB 50017 clause 17.2.5 with the steel overstrength η_y of table 17.2.2-3, times 1.1 for column sections of class S3 or S4, and its exemptions. ([#421](https://github.com/CalcBasis/calcbasis/pull/421))
 - 2026-12-21 · 1.0.0 · added · First release. ([#414](https://github.com/CalcBasis/calcbasis/pull/414))
 
 ## mechanical/G-8505
@@ -28530,7 +28530,7 @@ Related: `mechanical/G-8502`, `mechanical/G-6008`, `mechanical/G-8509`
 
 **History**
 
-- 2026-12-21 · 1.1.0 · change · Adds option code gb50017: the link shear capacity of GB 50017 clause 17.2.8 with the yield strength and no φ or γ_RE. ([#420](https://github.com/CalcBasis/calcbasis/pull/420))
+- 2026-12-21 · 1.1.0 · change · Adds option code gb50017: the link shear capacity of GB 50017 clause 17.2.8 with the yield strength and no φ or γ_RE. ([#421](https://github.com/CalcBasis/calcbasis/pull/421))
 - 2026-12-21 · 1.0.0 · added · First release. ([#414](https://github.com/CalcBasis/calcbasis/pull/414))
 
 ## mechanical/G-8507
