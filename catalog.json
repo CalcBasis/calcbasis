@@ -20043,7 +20043,7 @@
           "description": "Monosymmetry parameter, positive when the top flange is the larger one.",
           "unit": "mm",
           "symbol": "β_x",
-          "symbol_latex": "\\beta_{x}"
+          "symbol_latex": "\\beta_x"
         },
         {
           "name": "shear_centre_y0",
@@ -45555,7 +45555,7 @@
       "group": "steel-beams",
       "slug": "g-3303-hk-cantilever-effective-length",
       "guidance": "Use this to get the effective length of a steel cantilever for a lateral-torsional buckling check: choose how the support and the tip are restrained and whether the load sits on a free top flange, and it reads the factor from the Hong Kong steel code table and adds the increase for a dominant tip moment.",
-      "updated": "2026-12-21T07:30:42+00:00",
+      "updated": "2026-12-21T07:52:31+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -45766,7 +45766,7 @@
       "group": "steel-beams",
       "slug": "g-3305-hk-beam-effective-length",
       "guidance": "Use this to get the effective length of a simply supported beam or beam segment for a lateral-torsional buckling check, from how the compression flange is held at the supports, any intermediate lateral restraints, and whether the load is destabilizing, following the Hong Kong steel code.",
-      "updated": "2026-12-21T07:30:42+00:00",
+      "updated": "2026-12-21T07:52:31+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -53841,7 +53841,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{\\mathrm{cx}}"
+          "symbol_latex": "M_{cx}"
         },
         {
           "name": "required_moment_y",
@@ -53869,7 +53869,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{\\mathrm{cy}}"
+          "symbol_latex": "M_{cy}"
         }
       ],
       "outputs": [
@@ -54050,7 +54050,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "P_{\\mathrm{cy}}"
+          "symbol_latex": "P_{cy}"
         },
         {
           "name": "available_moment_in_plane",
@@ -54078,7 +54078,7 @@
             "hard_min_exclusive": true,
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{\\mathrm{cx}}"
+          "symbol_latex": "M_{cx}"
         },
         {
           "name": "cb",
@@ -54589,7 +54589,7 @@
           "description": "M_cx, available flexural strength at the holes.",
           "unit": "kN*m",
           "symbol": "M_cx",
-          "symbol_latex": "M_{\\mathrm{cx}}"
+          "symbol_latex": "M_{cx}"
         }
       ],
       "intermediates": [
@@ -58668,14 +58668,14 @@
           "description": "Factor for bending about x.",
           "unit": "1",
           "symbol": "β_x",
-          "symbol_latex": "\\beta_{x}"
+          "symbol_latex": "\\beta_x"
         },
         {
           "name": "beta_y",
           "description": "Factor for bending about y.",
           "unit": "1",
           "symbol": "β_y",
-          "symbol_latex": "\\beta_{y}"
+          "symbol_latex": "\\beta_y"
         },
         {
           "name": "euler_force",
@@ -66362,10 +66362,10 @@
     {
       "id": "mechanical/G-4609",
       "name": "Member buckling strengths to the Hong Kong steel code 2011",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Compressive strength pc on strut curves a0 to d, bending strength pb for lateral-torsional buckling with the equivalent slenderness λLT and mLT, and web shear buckling strength qw, by the Perry formulae of appendices 8.1, 8.3 and 8.4 of the Hong Kong Code of Practice for the Structural Use of Steel 2011.",
+      "summary": "Compressive strength pc on strut curves a0 to d, bending strength pb for lateral-torsional buckling with the equivalent slenderness λLT and mLT, web shear buckling strength qw, and the interaction checks for compression with moments (8.78 to 8.81), by the Hong Kong Code of Practice for the Structural Use of Steel 2011.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -66377,7 +66377,8 @@
           "choices": [
             "compression",
             "lateral_torsional",
-            "shear_buckling"
+            "shear_buckling",
+            "combined"
           ],
           "symbol_latex": "\\mathrm{check}"
         },
@@ -66706,6 +66707,213 @@
             "unit": "kN"
           },
           "symbol_latex": "F_v"
+        },
+        {
+          "name": "frame",
+          "description": "Sway or non-sway frame (6.3), for the combined check.",
+          "kind": "choice",
+          "required": false,
+          "symbol": "frame",
+          "choices": [
+            "sway",
+            "non_sway"
+          ],
+          "default": {
+            "value": "non_sway",
+            "reason": "Braced frame: equations 8.80 and 8.81 suffice."
+          },
+          "symbol_latex": "\\mathrm{frame}"
+        },
+        {
+          "name": "modulus_x",
+          "description": "Elastic modulus Zx (combined).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z_x",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "Z_x"
+        },
+        {
+          "name": "modulus_y",
+          "description": "Elastic modulus Zy (combined).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z_y",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "Z_{y}"
+        },
+        {
+          "name": "moment_x",
+          "description": "Largest first-order moment M̄x (combined).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M̄_x",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "\\bar{M}_x"
+        },
+        {
+          "name": "moment_y",
+          "description": "Largest first-order moment M̄y (combined).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M̄_y",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "\\bar{M}_y"
+        },
+        {
+          "name": "amplification",
+          "description": "P-Δ-δ amplification on the moments, from (8.82) or (8.83); 1 after a second-order analysis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Moments from a second-order analysis.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\delta"
+        },
+        {
+          "name": "resistance_sway",
+          "description": "Pc, smaller sway-mode compression resistance (8.79).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_c"
+        },
+        {
+          "name": "resistance_nonsway",
+          "description": "P̄c, non-sway compression resistance (8.80).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P̄_c",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "\\bar{P}_c"
+        },
+        {
+          "name": "resistance_y",
+          "description": "Pcy, compression resistance about the y-axis (8.81).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P_cy",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "P_{cy}"
+        },
+        {
+          "name": "buckling_moment_resistance",
+          "description": "Mb from 8.3.5.2 (8.81).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_b",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "beta_x",
+          "description": "End moment ratio β for mx (table 8.9).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_x",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Uniform moment, m = 1.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_x"
+        },
+        {
+          "name": "beta_y",
+          "description": "End moment ratio β for my (table 8.9).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_y",
+          "unit": "1",
+          "range": {
+            "hard_min": -1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Uniform moment, m = 1.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_y"
+        },
+        {
+          "name": "m_lt",
+          "description": "mLT for the combined check (table 8.4).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_LT",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Conservative value of 8.3.5.2.",
+            "unit": "1"
+          },
+          "symbol_latex": "m_{LT}"
         }
       ],
       "outputs": [
@@ -66757,9 +66965,65 @@
           "unit": "1",
           "symbol": "U",
           "symbol_latex": "U"
+        },
+        {
+          "name": "section_ratio",
+          "description": "Fc/(Ag·py) + Mx/Mcx + My/Mcy (8.78).",
+          "unit": "1",
+          "symbol": "r_s",
+          "symbol_latex": "r_s"
+        },
+        {
+          "name": "sway_ratio",
+          "description": "Fc/Pc + mx·M̄x/Mcx + my·M̄y/Mcy (8.79), sway frames.",
+          "unit": "1",
+          "symbol": "r_79",
+          "symbol_latex": "r_{79}"
+        },
+        {
+          "name": "nonsway_ratio",
+          "description": "Fc/P̄c + mx·Mx/Mcx + my·My/Mcy (8.80).",
+          "unit": "1",
+          "symbol": "r_80",
+          "symbol_latex": "r_{80}"
+        },
+        {
+          "name": "lateral_torsional_ratio",
+          "description": "Fc/Pcy + mLT·MLT/Mb + my·M̄y/Mcy (8.81).",
+          "unit": "1",
+          "symbol": "r_81",
+          "symbol_latex": "r_{81}"
         }
       ],
       "intermediates": [
+        {
+          "name": "moment_capacity_x",
+          "description": "Mcx = py·Zx.",
+          "unit": "kN*m",
+          "symbol": "M_cx",
+          "symbol_latex": "M_{cx}"
+        },
+        {
+          "name": "moment_capacity_y",
+          "description": "Mcy = py·Zy.",
+          "unit": "kN*m",
+          "symbol": "M_cy",
+          "symbol_latex": "M_{cy}"
+        },
+        {
+          "name": "moment_factor_x",
+          "description": "mx from table 8.9.",
+          "unit": "1",
+          "symbol": "m_x",
+          "symbol_latex": "m_x"
+        },
+        {
+          "name": "moment_factor_y",
+          "description": "my from table 8.9.",
+          "unit": "1",
+          "symbol": "m_y",
+          "symbol_latex": "m_{y}"
+        },
         {
           "name": "design_strength_used",
           "description": "py used (welded sections in compression: py − 20).",
@@ -66869,6 +67133,26 @@
         {
           "text": "λ_w = √(p_v/q_e),   q_e = (0.75 + 1/(a/d)²)(1000t/d)² for a/d ≤ 1",
           "latex": "\\lambda_w = \\sqrt{p_v / q_e}, \\quad q_e = \\left(0.75 + \\frac{1}{(a/d)^2}\\right)\\left(\\frac{1000}{d/t}\\right)^2\\ (a/d \\le 1)"
+        },
+        {
+          "text": "F_c/(A_g·p_y) + M_x/M_cx + M_y/M_cy ≤ 1",
+          "latex": "\\frac{F_c}{A_g p_y} + \\frac{M_x}{M_{cx}} + \\frac{M_y}{M_{cy}} \\le 1"
+        },
+        {
+          "text": "F_c/P̄_c + m_x·M_x/M_cx + m_y·M_y/M_cy ≤ 1",
+          "latex": "\\frac{F_c}{\\bar{P}_c} + \\frac{m_x M_x}{M_{cx}} + \\frac{m_y M_y}{M_{cy}} \\le 1"
+        },
+        {
+          "text": "F_c/P_cy + m_LT·M_LT/M_b + m_y·M̄_y/M_cy ≤ 1",
+          "latex": "\\frac{F_c}{P_{cy}} + \\frac{m_{LT} M_{LT}}{M_b} + \\frac{m_y \\bar{M}_y}{M_{cy}} \\le 1"
+        },
+        {
+          "text": "sway:  F_c/P_c + m_x·M̄_x/M_cx + m_y·M̄_y/M_cy ≤ 1",
+          "latex": "\\text{sway: } \\frac{F_c}{P_c} + \\frac{m_x \\bar{M}_x}{M_{cx}} + \\frac{m_y \\bar{M}_y}{M_{cy}} \\le 1"
+        },
+        {
+          "text": "m = 0.6 + 0.4β (β ≥ 0),   0.6 + 0.2β (β < 0)",
+          "latex": "m = 0.6 + 0.4\\beta\\ (\\beta \\ge 0), \\quad 0.6 + 0.2\\beta\\ (\\beta < 0)"
         }
       ],
       "assumptions": [
@@ -66876,14 +67160,14 @@
         "Without moments at the quarter points mLT is taken as 1.0, the conservative value of 8.3.5.2."
       ],
       "limitations": [
-        "Class 4 sections (effective area and modulus), the choice of strut curve from table 8.7, effective lengths, combined axial force and moment (8.8, 8.9) and torsional buckling (8.10) are not covered; tension field action in plate girders is not covered."
+        "Class 4 sections (effective area and modulus), the choice of strut curve from table 8.7, effective lengths, tension with moment (8.8), the amplification factors themselves (8.82, 8.83), the general-case m of table 8.9 and torsional buckling (8.10) are not covered; tension field action in plate girders is not covered."
       ],
       "applicability_checks": [],
       "sources": [
         {
           "title": "Code of Practice for the Structural Use of Steel 2011, Buildings Department, Hong Kong",
           "license_status": "method_cited",
-          "note": "8.7.5 Pc = Ag·pc; 8.7.6 strut curves a0 to d, py reduced by 20 N/mm² for welded I, H or box sections; appendix 8.4 (A8.30) to (A8.35): (pE − pc)(py − pc) = η·pE·pc, pE = π²E/λ², φ = (py + (η + 1)pE)/2, η = α(λ − λ0)/1000 ≥ 0, λ0 = 0.2√(π²E/py), α = 1.8, 2.0, 3.5, 5.5, 8.0. 8.3.5.2 mLT·Mx ≤ Mb, Mb = pb·Sx (class 1 and 2) or pb·Zx (class 3); 8.3.5.3 λLT = u·v·λ·√βw, v = 1/(1 + 0.05(λ/x)²)^0.25, u = 0.9 rolled or 1.0 welded and x = D/T conservatively; table 8.4b mLT = 0.2 + (0.15M2 + 0.5M3 + 0.15M4)/Mmax ≥ 0.44; appendix 8.1 (A8.1) to (A8.11): ηLT = αLT(λLT − λL0)/1000 for rolled sections, piecewise (A8.6) to (A8.9) for welded sections, λL0 = 0.4√(π²E/py), αLT = 7.0. Appendix 8.3 (A8.21) to (A8.29): shear buckling strength qw of webs, pv = 0.6pyw, λw = √(pv/qe). E = 205000 N/mm² (3.1.6). Read on the PDF published free by the Buildings Department; formula pages 170 to 173 checked as images."
+          "note": "8.7.5 Pc = Ag·pc; 8.7.6 strut curves a0 to d, py reduced by 20 N/mm² for welded I, H or box sections; appendix 8.4 (A8.30) to (A8.35): (pE − pc)(py − pc) = η·pE·pc, pE = π²E/λ², φ = (py + (η + 1)pE)/2, η = α(λ − λ0)/1000 ≥ 0, λ0 = 0.2√(π²E/py), α = 1.8, 2.0, 3.5, 5.5, 8.0. 8.3.5.2 mLT·Mx ≤ Mb, Mb = pb·Sx (class 1 and 2) or pb·Zx (class 3); 8.3.5.3 λLT = u·v·λ·√βw, v = 1/(1 + 0.05(λ/x)²)^0.25, u = 0.9 rolled or 1.0 welded and x = D/T conservatively; table 8.4b mLT = 0.2 + (0.15M2 + 0.5M3 + 0.15M4)/Mmax ≥ 0.44; appendix 8.1 (A8.1) to (A8.11): ηLT = αLT(λLT − λL0)/1000 for rolled sections, piecewise (A8.6) to (A8.9) for welded sections, λL0 = 0.4√(π²E/py), αLT = 7.0. Appendix 8.3 (A8.21) to (A8.29): shear buckling strength qw of webs, pv = 0.6pyw, λw = √(pv/qe). 8.9.1 (8.78) and 8.9.2 (8.79) to (8.81) for compression with moments, Mcx = pyZx, Mcy = pyZy; table 8.9 end-moment m from 1.00 at β = 1 to 0.60 at β = 0 and 0.40 at β = −1 (linear in each half, read from the table and its 0.6 + 0.4β, 0.6 + 0.2β pattern; pages 154 to 156 checked as images). E = 205000 N/mm² (3.1.6). Read on the PDF published free by the Buildings Department; formula pages 170 to 173 checked as images."
         }
       ],
       "related": [
@@ -66891,15 +67175,15 @@
         "mechanical/G-3104"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 16,
+        "cases": 21,
         "by_kind": {
-          "boundary": 3,
-          "hand_calculation": 6,
+          "boundary": 5,
+          "hand_calculation": 8,
           "published": 4,
-          "reject": 3
+          "reject": 4
         },
         "file": "validation/mechanical/G-4609.yaml"
       },
@@ -66915,8 +67199,23 @@
       "group": "steel-columns",
       "slug": "g-4609-hk-member-design",
       "guidance": "Use this for member checks to the Hong Kong steel code: it gives the compressive strength of a strut on curves a0 to d, the bending strength of a beam against lateral-torsional buckling from its equivalent slenderness, or the shear buckling strength of a web, with the resistance when the section size is given.",
-      "updated": "2026-12-21T07:30:15+00:00",
+      "updated": "2026-12-21T08:07:49+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-21",
+          "kind": "change",
+          "summary": "New check combined: compression with moments to 8.9.1 and 8.9.2 (equations 8.78 to 8.81), with the table 8.9 end-moment factors and a P-delta amplification input.",
+          "reason": "Member design to the Hong Kong code needs the interaction checks as well as the buckling strengths.",
+          "effect_on_results": "Results of the compression, lateral_torsional and shear_buckling checks are unchanged.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 409,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/409"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-21",

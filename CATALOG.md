@@ -281,7 +281,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-4504`](#mechanicalg-4504) | Moment redistribution of continuous and frame beams (GB 50017) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/G-4505`](#mechanicalg-4505) | Plastic hinge strength and slenderness limit (GB 50017) | `open` | available | 1.0.0 | 11 |
 | [`mechanical/G-4506`](#mechanicalg-4506) | Stable lengths of segments with plastic hinges (EN 1993-1-1 6.3.5.3, annex BB.3.1) | `open` | available | 1.0.0 | 11 |
-| [`mechanical/G-4609`](#mechanicalg-4609) | Member buckling strengths to the Hong Kong steel code 2011 | `open` | available | 1.0.0 | 16 |
+| [`mechanical/G-4609`](#mechanicalg-4609) | Member buckling strengths to the Hong Kong steel code 2011 | `open` | available | 1.1.0 | 21 |
 | [`mechanical/G-5001`](#mechanicalg-5001) | Elastic buckling stress of a rectangular plate | `open` | available | 1.0.0 | 10 |
 | [`mechanical/G-5002`](#mechanicalg-5002) | Elastic shear buckling stress of a plate panel | `open` | available | 1.0.0 | 9 |
 | [`mechanical/G-5003`](#mechanicalg-5003) | Plate buckling under combined compression, bending and shear | `open` | available | 1.0.0 | 8 |
@@ -17247,9 +17247,9 @@ Related: `mechanical/G-4503`, `mechanical/G-4406`, `mechanical/G-3107`, `mechani
 
 **Member buckling strengths to the Hong Kong steel code 2011**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
-Compressive strength pc on strut curves a0 to d, bending strength pb for lateral-torsional buckling with the equivalent slenderness λLT and mLT, and web shear buckling strength qw, by the Perry formulae of appendices 8.1, 8.3 and 8.4 of the Hong Kong Code of Practice for the Structural Use of Steel 2011.
+Compressive strength pc on strut curves a0 to d, bending strength pb for lateral-torsional buckling with the equivalent slenderness λLT and mLT, web shear buckling strength qw, and the interaction checks for compression with moments (8.78 to 8.81), by the Hong Kong Code of Practice for the Structural Use of Steel 2011.
 
 When to use: Use this for member checks to the Hong Kong steel code: it gives the compressive strength of a strut on curves a0 to d, the bending strength of a beam against lateral-torsional buckling from its equivalent slenderness, or the shear buckling strength of a web, with the resistance when the section size is given.
 
@@ -17257,7 +17257,7 @@ When to use: Use this for member checks to the Hong Kong steel code: it gives th
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `check` | — | yes | one of: `compression`, `lateral_torsional`, `shear_buckling` | Strength to compute. |
+| `check` | — | yes | one of: `compression`, `lateral_torsional`, `shear_buckling`, `combined` | Strength to compute. |
 | `design_strength` | MPa | yes | > 0 | Design strength py (pyw for the web). |
 | `elastic_modulus` | MPa | no | > 0; default 205000 | Elastic modulus. |
 | `fabrication` | — | no | one of: `rolled`, `welded` | Rolled or welded section. |
@@ -17280,6 +17280,19 @@ When to use: Use this for member checks to the Hong Kong steel code: it gives th
 | `web_thickness` | mm | no | > 0 | Web thickness t. |
 | `stiffener_spacing` | mm | no | > 0 | Transverse stiffener spacing a; empty for an unstiffened web. |
 | `shear_force` | kN | no | ≥ 0 | Design shear force. |
+| `frame` | — | no | one of: `sway`, `non_sway` | Sway or non-sway frame (6.3), for the combined check. |
+| `modulus_x` | mm**3 | no | > 0 | Elastic modulus Zx (combined). |
+| `modulus_y` | mm**3 | no | > 0 | Elastic modulus Zy (combined). |
+| `moment_x` | kN*m | no | ≥ 0 | Largest first-order moment M̄x (combined). |
+| `moment_y` | kN*m | no | ≥ 0 | Largest first-order moment M̄y (combined). |
+| `amplification` | — | no | ≥ 1; default 1 | P-Δ-δ amplification on the moments, from (8.82) or (8.83); 1 after a second-order analysis. |
+| `resistance_sway` | kN | no | > 0 | Pc, smaller sway-mode compression resistance (8.79). |
+| `resistance_nonsway` | kN | no | > 0 | P̄c, non-sway compression resistance (8.80). |
+| `resistance_y` | kN | no | > 0 | Pcy, compression resistance about the y-axis (8.81). |
+| `buckling_moment_resistance` | kN*m | no | > 0 | Mb from 8.3.5.2 (8.81). |
+| `beta_x` | — | no | ≥ -1, ≤ 1; default 1 | End moment ratio β for mx (table 8.9). |
+| `beta_y` | — | no | ≥ -1, ≤ 1; default 1 | End moment ratio β for my (table 8.9). |
+| `m_lt` | — | no | > 0, ≤ 1; default 1 | mLT for the combined check (table 8.4). |
 
 **Outputs**
 
@@ -17292,6 +17305,14 @@ When to use: Use this for member checks to the Hong Kong steel code: it gives th
 | `moment_resistance` | kN*m | Mb = pb·Sx. |
 | `shear_resistance` | kN | Vw = d·t·qw. |
 | `utilization` | — | Design action over resistance (mLT·Mx/Mb for bending). |
+| `section_ratio` | — | Fc/(Ag·py) + Mx/Mcx + My/Mcy (8.78). |
+| `sway_ratio` | — | Fc/Pc + mx·M̄x/Mcx + my·M̄y/Mcy (8.79), sway frames. |
+| `nonsway_ratio` | — | Fc/P̄c + mx·Mx/Mcx + my·My/Mcy (8.80). |
+| `lateral_torsional_ratio` | — | Fc/Pcy + mLT·MLT/Mb + my·M̄y/Mcy (8.81). |
+| `moment_capacity_x` | kN*m | Mcx = py·Zx. |
+| `moment_capacity_y` | kN*m | Mcy = py·Zy. |
+| `moment_factor_x` | — | mx from table 8.9. |
+| `moment_factor_y` | — | my from table 8.9. |
 | `design_strength_used` | MPa | py used (welded sections in compression: py − 20). |
 | `slenderness` | — | λ = L_E/r. |
 | `limit_slenderness` | — | λ0 or λL0. |
@@ -17313,6 +17334,11 @@ When to use: Use this for member checks to the Hong Kong steel code: it gives th
 - `η_LT = 7.0(λ_LT − λ_L0)/1000 (rolled),   λ_L0 = 0.4√(π²E/p_y)`
 - `m_LT = 0.2 + (0.15M_2 + 0.5M_3 + 0.15M_4)/M_max ≥ 0.44,   m_LT·M_x ≤ p_b·S_x`
 - `λ_w = √(p_v/q_e),   q_e = (0.75 + 1/(a/d)²)(1000t/d)² for a/d ≤ 1`
+- `F_c/(A_g·p_y) + M_x/M_cx + M_y/M_cy ≤ 1`
+- `F_c/P̄_c + m_x·M_x/M_cx + m_y·M_y/M_cy ≤ 1`
+- `F_c/P_cy + m_LT·M_LT/M_b + m_y·M̄_y/M_cy ≤ 1`
+- `sway:  F_c/P_c + m_x·M̄_x/M_cx + m_y·M̄_y/M_cy ≤ 1`
+- `m = 0.6 + 0.4β (β ≥ 0),   0.6 + 0.2β (β < 0)`
 
 **Assumptions**
 
@@ -17321,18 +17347,19 @@ When to use: Use this for member checks to the Hong Kong steel code: it gives th
 
 **Limitations**
 
-- Class 4 sections (effective area and modulus), the choice of strut curve from table 8.7, effective lengths, combined axial force and moment (8.8, 8.9) and torsional buckling (8.10) are not covered; tension field action in plate girders is not covered.
+- Class 4 sections (effective area and modulus), the choice of strut curve from table 8.7, effective lengths, tension with moment (8.8), the amplification factors themselves (8.82, 8.83), the general-case m of table 8.9 and torsional buckling (8.10) are not covered; tension field action in plate girders is not covered.
 
 **Methods and sources**
 
-- Code of Practice for the Structural Use of Steel 2011, Buildings Department, Hong Kong. Status: method_cited. 8.7.5 Pc = Ag·pc; 8.7.6 strut curves a0 to d, py reduced by 20 N/mm² for welded I, H or box sections; appendix 8.4 (A8.30) to (A8.35): (pE − pc)(py − pc) = η·pE·pc, pE = π²E/λ², φ = (py + (η + 1)pE)/2, η = α(λ − λ0)/1000 ≥ 0, λ0 = 0.2√(π²E/py), α = 1.8, 2.0, 3.5, 5.5, 8.0. 8.3.5.2 mLT·Mx ≤ Mb, Mb = pb·Sx (class 1 and 2) or pb·Zx (class 3); 8.3.5.3 λLT = u·v·λ·√βw, v = 1/(1 + 0.05(λ/x)²)^0.25, u = 0.9 rolled or 1.0 welded and x = D/T conservatively; table 8.4b mLT = 0.2 + (0.15M2 + 0.5M3 + 0.15M4)/Mmax ≥ 0.44; appendix 8.1 (A8.1) to (A8.11): ηLT = αLT(λLT − λL0)/1000 for rolled sections, piecewise (A8.6) to (A8.9) for welded sections, λL0 = 0.4√(π²E/py), αLT = 7.0. Appendix 8.3 (A8.21) to (A8.29): shear buckling strength qw of webs, pv = 0.6pyw, λw = √(pv/qe). E = 205000 N/mm² (3.1.6). Read on the PDF published free by the Buildings Department; formula pages 170 to 173 checked as images.
+- Code of Practice for the Structural Use of Steel 2011, Buildings Department, Hong Kong. Status: method_cited. 8.7.5 Pc = Ag·pc; 8.7.6 strut curves a0 to d, py reduced by 20 N/mm² for welded I, H or box sections; appendix 8.4 (A8.30) to (A8.35): (pE − pc)(py − pc) = η·pE·pc, pE = π²E/λ², φ = (py + (η + 1)pE)/2, η = α(λ − λ0)/1000 ≥ 0, λ0 = 0.2√(π²E/py), α = 1.8, 2.0, 3.5, 5.5, 8.0. 8.3.5.2 mLT·Mx ≤ Mb, Mb = pb·Sx (class 1 and 2) or pb·Zx (class 3); 8.3.5.3 λLT = u·v·λ·√βw, v = 1/(1 + 0.05(λ/x)²)^0.25, u = 0.9 rolled or 1.0 welded and x = D/T conservatively; table 8.4b mLT = 0.2 + (0.15M2 + 0.5M3 + 0.15M4)/Mmax ≥ 0.44; appendix 8.1 (A8.1) to (A8.11): ηLT = αLT(λLT − λL0)/1000 for rolled sections, piecewise (A8.6) to (A8.9) for welded sections, λL0 = 0.4√(π²E/py), αLT = 7.0. Appendix 8.3 (A8.21) to (A8.29): shear buckling strength qw of webs, pv = 0.6pyw, λw = √(pv/qe). 8.9.1 (8.78) and 8.9.2 (8.79) to (8.81) for compression with moments, Mcx = pyZx, Mcy = pyZy; table 8.9 end-moment m from 1.00 at β = 1 to 0.60 at β = 0 and 0.40 at β = −1 (linear in each half, read from the table and its 0.6 + 0.4β, 0.6 + 0.2β pattern; pages 154 to 156 checked as images). E = 205000 N/mm² (3.1.6). Read on the PDF published free by the Buildings Department; formula pages 170 to 173 checked as images.
 
-**Verification**: 16 cases (3 boundary, 6 hand_calculation, 4 published, 3 reject), in [`validation/mechanical/G-4609.yaml`](validation/mechanical/G-4609.yaml).
+**Verification**: 21 cases (5 boundary, 8 hand_calculation, 4 published, 4 reject), in [`validation/mechanical/G-4609.yaml`](validation/mechanical/G-4609.yaml).
 
 Related: `mechanical/G-2302`, `mechanical/G-3104`
 
 **History**
 
+- 2026-12-21 · 1.1.0 · change · New check combined: compression with moments to 8.9.1 and 8.9.2 (equations 8.78 to 8.81), with the table 8.9 end-moment factors and a P-delta amplification input. ([#409](https://github.com/CalcBasis/calcbasis/pull/409))
 - 2026-12-21 · 1.0.0 · added · First release. ([#407](https://github.com/CalcBasis/calcbasis/pull/407))
 
 ## mechanical/G-5001

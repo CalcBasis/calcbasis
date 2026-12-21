@@ -583,3 +583,241 @@ cases:
     effective_length: 3000 mm
     buckling_curve: e
   expect_error: invalid_value
+- id: G-4609-V7
+  title: Combined, non-sway frame
+  kind: hand_calculation
+  source: Mcx = 275 × 1.2e6 = 330 kN·m, Mcy = 110 kN·m. (8.78) 800e3/(11400 × 275) + 120/330 + 10/110 = 0.7097;
+    (8.80) 800/1800 + 120/330 + 10/110 = 0.8990; (8.81) 800/1500 + 120/300 + 10/110 = 1.0242.
+  inputs:
+    check: combined
+    design_strength: 275 MPa
+    axial_force: 800 kN
+    area: 11400 mm**2
+    modulus_x: 1.2e6 mm**3
+    modulus_y: 0.4e6 mm**3
+    moment_x: 120 kN*m
+    moment_y: 10 kN*m
+    resistance_sway: 1500 kN
+    resistance_nonsway: 1800 kN
+    resistance_y: 1500 kN
+    buckling_moment_resistance: 300 kN*m
+  expect:
+    warnings:
+    - resistance_exceeded
+    results:
+      utilization:
+        value: 1.02424
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_capacity_x:
+        value: 330.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_capacity_y:
+        value: 110.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_factor_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_ratio:
+        value: 0.7097288676236045
+        unit: '1'
+        rel_tol: 1.0e-09
+      nonsway_ratio:
+        value: 0.898989898989899
+        unit: '1'
+        rel_tol: 1.0e-09
+      lateral_torsional_ratio:
+        value: 1.0242424242424242
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4609-V8
+  title: Combined, sway frame with amplification and end moments
+  kind: hand_calculation
+  source: 'δ = 1.1: Mx = 132, My = 11; βx = 0: mx = 0.60; βy = −0.5: my = 0.50; mLT = 0.6. (8.79) 800/1500 + 0.6
+    × 120/330 + 0.5 × 10/110 = 0.7969; (8.80) 800/1800 + 0.6 × 132/330 + 0.5 × 11/110 = 0.7344; (8.81) 800/1500
+    + 0.6 × 132/300 + 0.5 × 10/110 = 0.8422.'
+  inputs:
+    check: combined
+    design_strength: 275 MPa
+    axial_force: 800 kN
+    area: 11400 mm**2
+    modulus_x: 1.2e6 mm**3
+    modulus_y: 0.4e6 mm**3
+    moment_x: 120 kN*m
+    moment_y: 10 kN*m
+    resistance_sway: 1500 kN
+    resistance_nonsway: 1800 kN
+    resistance_y: 1500 kN
+    buckling_moment_resistance: 300 kN*m
+    frame: sway
+    amplification: 1.1
+    beta_x: 0
+    beta_y: -0.5
+    m_lt: 0.6
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.842788
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_ratio:
+        value: 0.755183
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_capacity_x:
+        value: 330.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_capacity_y:
+        value: 110.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_factor_x:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_ratio:
+        value: 0.7969696969696969
+        unit: '1'
+        rel_tol: 1.0e-09
+      nonsway_ratio:
+        value: 0.7344444444444445
+        unit: '1'
+        rel_tol: 1.0e-09
+      lateral_torsional_ratio:
+        value: 0.8427878787878788
+        unit: '1'
+        rel_tol: 1.0e-09
+      moment_factor_y:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-4609-B4
+  title: 'Boundary: β = −1 gives m = 0.40'
+  kind: boundary
+  source: Table 8.9 last row.
+  inputs:
+    check: combined
+    design_strength: 275 MPa
+    axial_force: 200 kN
+    area: 11400 mm**2
+    modulus_x: 1.2e6 mm**3
+    modulus_y: 0.4e6 mm**3
+    moment_x: 120 kN*m
+    moment_y: 10 kN*m
+    resistance_sway: 1500 kN
+    resistance_nonsway: 1800 kN
+    resistance_y: 1500 kN
+    buckling_moment_resistance: 300 kN*m
+    beta_x: -1
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.624242
+        unit: '1'
+        rel_tol: 1.0e-05
+      section_ratio:
+        value: 0.518341
+        unit: '1'
+        rel_tol: 1.0e-05
+      nonsway_ratio:
+        value: 0.347475
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_torsional_ratio:
+        value: 0.624242
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_capacity_x:
+        value: 330.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_capacity_y:
+        value: 110.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_factor_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor_x:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-4609-B5
+  title: 'Boundary: axial force only'
+  kind: boundary
+  source: 'No moments: (8.81) = 800/1500.'
+  inputs:
+    check: combined
+    design_strength: 275 MPa
+    axial_force: 800 kN
+    area: 11400 mm**2
+    modulus_x: 1.2e6 mm**3
+    modulus_y: 0.4e6 mm**3
+    moment_x: 0 kN*m
+    moment_y: 0 kN*m
+    resistance_sway: 1500 kN
+    resistance_nonsway: 1800 kN
+    resistance_y: 1500 kN
+    buckling_moment_resistance: 300 kN*m
+  expect:
+    no_warnings: true
+    results:
+      section_ratio:
+        value: 0.255183
+        unit: '1'
+        rel_tol: 1.0e-05
+      nonsway_ratio:
+        value: 0.444444
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_capacity_x:
+        value: 330.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_capacity_y:
+        value: 110.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      moment_factor_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor_y:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_torsional_ratio:
+        value: 0.5333333333333333
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.5333333333333333
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4609-R4
+  title: 'Reject: combined check without Mb'
+  kind: reject
+  inputs:
+    check: combined
+    design_strength: 275 MPa
+    axial_force: 800 kN
+    area: 11400 mm**2
+    modulus_x: 1.2e6 mm**3
+    modulus_y: 0.4e6 mm**3
+    moment_x: 120 kN*m
+    moment_y: 10 kN*m
+    resistance_sway: 1500 kN
+    resistance_nonsway: 1800 kN
+    resistance_y: 1500 kN
+  expect_error: missing_input

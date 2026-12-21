@@ -2082,6 +2082,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-4609": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 407},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-21",
+            "kind": "change",
+            "summary": "New check combined: compression with moments to 8.9.1 and 8.9.2 (equations 8.78 to 8.81), with the table 8.9 end-moment factors and a P-delta amplification input.",
+            "reason": "Member design to the Hong Kong code needs the interaction checks as well as the buckling strengths.",
+            "effect_on_results": "Results of the compression, lateral_torsional and shear_buckling checks are unchanged.",
+            "pr": 409,
+        },
     ],
     "mechanical/G-3303": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 408},

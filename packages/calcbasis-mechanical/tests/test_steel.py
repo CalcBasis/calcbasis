@@ -4374,3 +4374,15 @@ def test_batch108_hong_kong_effective_lengths():
     assert tip_m["effective_length"] == pytest.approx(3.9)
     beam = _run("G-3305", segment_length="6 m", end_condition="unrestrained", depth="500 mm")
     assert beam["effective_length"] == pytest.approx(8.2)
+
+
+def test_batch109_hong_kong_combined_check():
+    base = dict(check="combined", design_strength="275 MPa", axial_force="800 kN", area="11400 mm**2",
+                modulus_x="1.2e6 mm**3", modulus_y="0.4e6 mm**3", moment_x="120 kN*m", moment_y="10 kN*m",
+                resistance_sway="1500 kN", resistance_nonsway="1800 kN", resistance_y="1500 kN",
+                buckling_moment_resistance="300 kN*m")  # fmt: skip
+    braced = _run("G-4609", **base)
+    assert "sway_ratio" not in braced
+    assert braced["lateral_torsional_ratio"] == pytest.approx(800 / 1500 + 120 / 300 + 10 / 110)
+    sway = _run("G-4609", frame="sway", beta_x=0, **base)
+    assert sway["moment_factor_x"] == pytest.approx(0.6)
