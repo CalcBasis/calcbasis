@@ -4445,3 +4445,32 @@ def test_batch113_footbridge_comfort():
     r = _run("G-8111", vertical_frequency="2.2 Hz", vertical_acceleration="0.9 m/s**2")
     assert r["vertical_check_needed"] == 1.0
     assert r["vertical_ratio"] == pytest.approx(0.9 / 0.7)
+
+
+def test_batch114_gb_seismic_joint_and_link():
+    from calcbasis_mechanical.steel.g8506_gb_eccentric_brace_link import stiffener_spacing
+
+    r = _run(
+        "G-8502",
+        seismic_grade="grade_2",
+        column_yield="345 MPa",
+        lower_column_modulus="5.0e6 mm**3",
+        lower_axial="2000 kN",
+        lower_area="20000 mm**2",
+        beam_modulus="6.0e6 mm**3",
+        beam_yield="345 MPa",
+    )
+    assert r["ratio"] == pytest.approx(1225.0 / 2277.0)
+    r = _run(
+        "G-6008",
+        seismic_grade="grade_3",
+        column_type="box",
+        beam_depth="480 mm",
+        column_depth="400 mm",
+        thickness="16 mm",
+        yield_strength="345 MPa",
+        plastic_moment_1="700 kN*m",
+    )
+    assert r["minimum_thickness"] == pytest.approx(880 / 90)
+    assert stiffener_spacing(2.1, 10.0, 500.0) == pytest.approx(200.0 + 0.5 * 220.0)
+    assert stiffener_spacing(5.1, 10.0, 500.0) is None

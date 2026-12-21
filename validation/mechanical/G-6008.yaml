@@ -1,0 +1,296 @@
+calculation: mechanical/G-6008
+cases:
+- id: G-6008-V1
+  title: I column, grade 2, all three checks
+  kind: hand_calculation
+  source: 'V_p = 580·480·20 = 5 568 000 mm³. 0.7·1800e6/V_p = 226.29 MPa over 4/3·0.58·345 = 266.8: 0.8482. (580
+    + 480)/90 = 11.78 mm, 11.78/20 = 0.5889. 1100e6/V_p = 197.56 over 4/3·175/0.75 = 311.11: 0.6350.'
+  inputs:
+    seismic_grade: grade_2
+    column_type: h_section
+    beam_depth: 580 mm
+    column_depth: 480 mm
+    thickness: 20 mm
+    yield_strength: 345 MPa
+    plastic_moment_1: 900 kN*m
+    plastic_moment_2: 900 kN*m
+    moment_1: 600 kN*m
+    moment_2: 500 kN*m
+    shear_strength: 175 MPa
+  expect:
+    no_warnings: true
+    results:
+      yield_stress:
+        value: 226.293
+        unit: MPa
+        rel_tol: 1.0e-05
+      design_stress:
+        value: 197.557
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_yield_strength:
+        value: 200.1
+        unit: MPa
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 5568000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 0.8481750504058317
+        unit: '1'
+        rel_tol: 1.0e-09
+      thickness_ratio:
+        value: 0.5888888888888889
+        unit: '1'
+        rel_tol: 1.0e-09
+      minimum_thickness:
+        value: 11.777777777777779
+        unit: mm
+        rel_tol: 1.0e-09
+      strength_ratio:
+        value: 0.6350061576354681
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6008-V2
+  title: Box column, grade 3
+  kind: hand_calculation
+  source: 'V_p = 1.8·480·400·16 = 5 529 600. 0.6·1400e6/V_p = 151.91 over 266.8: 0.5694. 880/90/16 = 0.6111.'
+  inputs:
+    seismic_grade: grade_3
+    column_type: box
+    beam_depth: 480 mm
+    column_depth: 400 mm
+    thickness: 16 mm
+    yield_strength: 345 MPa
+    plastic_moment_1: 700 kN*m
+    plastic_moment_2: 700 kN*m
+  expect:
+    no_warnings: true
+    results:
+      minimum_thickness:
+        value: 9.77778
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_stress:
+        value: 151.91
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_yield_strength:
+        value: 200.1
+        unit: MPa
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 5529600.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 0.5693767699483593
+        unit: '1'
+        rel_tol: 1.0e-09
+      thickness_ratio:
+        value: 0.6111111111111112
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6008-V3
+  title: Circular tube column, grade 1, beam on one side
+  kind: hand_calculation
+  source: 'V_p = (π/2)·480·500·16 = 6 031 858. 0.7·800e6/V_p = 92.84 over 4/3·0.58·235 = 181.73: 0.5109. No thickness
+    rule for tubes.'
+  inputs:
+    seismic_grade: grade_1
+    column_type: circular_tube
+    beam_depth: 480 mm
+    column_depth: 500 mm
+    thickness: 16 mm
+    yield_strength: 235 MPa
+    plastic_moment_1: 800 kN*m
+  expect:
+    no_warnings: true
+    results:
+      yield_stress:
+        value: 92.8404
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_yield_strength:
+        value: 136.3
+        unit: MPa
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 0.5108605106581382
+        unit: '1'
+        rel_tol: 1.0e-09
+      panel_volume:
+        value: 6031857.894892402
+        unit: mm**3
+        rel_tol: 1.0e-09
+- id: G-6008-V4
+  title: 'Thin web: below (h_b + h_c)/90'
+  kind: hand_calculation
+  source: '1360/90 = 15.11 mm > 12 mm: 1.2593. Yield 0.6·1000e6/(780·580·12) = 110.52 over 181.73: 0.6082.'
+  inputs:
+    seismic_grade: grade_3
+    column_type: h_section
+    beam_depth: 780 mm
+    column_depth: 580 mm
+    thickness: 12 mm
+    yield_strength: 235 MPa
+    plastic_moment_1: 500 kN*m
+    plastic_moment_2: 500 kN*m
+  expect:
+    warnings:
+    - panel_too_thin
+    results:
+      minimum_thickness:
+        value: 15.1111
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_stress:
+        value: 110.522
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_yield_strength:
+        value: 136.3
+        unit: MPa
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 5428800.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 1.2592592592592593
+        unit: '1'
+        rel_tol: 1.0e-09
+      yield_ratio:
+        value: 0.6081529470605294
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6008-V5
+  title: Overstressed panel, grade 2
+  kind: hand_calculation
+  source: 'V_p = 580·480·14 = 3 897 600. 0.7·1800e6/V_p = 323.27 over 266.8: 1.2117.'
+  inputs:
+    seismic_grade: grade_2
+    column_type: h_section
+    beam_depth: 580 mm
+    column_depth: 480 mm
+    thickness: 14 mm
+    yield_strength: 345 MPa
+    plastic_moment_1: 900 kN*m
+    plastic_moment_2: 900 kN*m
+  expect:
+    warnings:
+    - check_fails
+    results:
+      thickness_ratio:
+        value: 0.84127
+        unit: '1'
+        rel_tol: 1.0e-05
+      minimum_thickness:
+        value: 11.7778
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_stress:
+        value: 323.276
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_yield_strength:
+        value: 200.1
+        unit: MPa
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 3897600.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      yield_ratio:
+        value: 1.2116786434369025
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6008-B1
+  title: 'Boundary: t_w exactly (h_b + h_c)/90'
+  kind: boundary
+  source: '(540 + 360)/90 = 10 mm = t_w: ratio 1, no warning. Yield 0.6·200e6/1 944 000 = 61.73 over 181.73: 0.3397.'
+  inputs:
+    seismic_grade: grade_4
+    column_type: h_section
+    beam_depth: 540 mm
+    column_depth: 360 mm
+    thickness: 10 mm
+    yield_strength: 235 MPa
+    plastic_moment_1: 200 kN*m
+  expect:
+    no_warnings: true
+    results:
+      minimum_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-05
+      yield_stress:
+        value: 61.7284
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_yield_strength:
+        value: 136.3
+        unit: MPa
+        rel_tol: 1.0e-05
+      reduction_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-05
+      panel_volume:
+        value: 1944000.0
+        unit: mm**3
+        rel_tol: 1.0e-05
+      thickness_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      yield_ratio:
+        value: 0.33966468302491787
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6008-R1
+  title: 'Reject: design moments without f_v'
+  kind: reject
+  inputs:
+    seismic_grade: grade_2
+    column_type: h_section
+    beam_depth: 580 mm
+    column_depth: 480 mm
+    thickness: 20 mm
+    yield_strength: 345 MPa
+    plastic_moment_1: 900 kN*m
+    moment_1: 600 kN*m
+  expect_error: missing_input
+- id: G-6008-R2
+  title: 'Reject: zero web thickness'
+  kind: reject
+  inputs:
+    seismic_grade: grade_2
+    column_type: h_section
+    beam_depth: 580 mm
+    column_depth: 480 mm
+    thickness: 0 mm
+    yield_strength: 345 MPa
+    plastic_moment_1: 900 kN*m
+  expect_error: out_of_scope

@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 893,
+    "available": 896,
     "hosted": 82,
     "planned": 0
   },
@@ -22122,7 +22122,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "ψ"
+          "symbol_latex": "\\psi"
         },
         {
           "name": "thickness",
@@ -35358,7 +35358,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "N_{u}"
+          "symbol_latex": "N_u"
         },
         {
           "name": "force_lower",
@@ -35372,7 +35372,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "N_{l}"
+          "symbol_latex": "N_l"
         },
         {
           "name": "height_middle",
@@ -35474,7 +35474,7 @@
           "description": "Reduction factor of Table 8.3.3.",
           "unit": "1",
           "symbol": "ψ",
-          "symbol_latex": "ψ"
+          "symbol_latex": "\\psi"
         },
         {
           "name": "stiffness_ratio_1",
@@ -42095,7 +42095,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "ψ"
+          "symbol_latex": "\\psi"
         },
         {
           "name": "limit_slenderness",
@@ -45713,7 +45713,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "ψ"
+          "symbol_latex": "\\psi"
         }
       ],
       "outputs": [
@@ -57082,7 +57082,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "ψ"
+          "symbol_latex": "\\psi"
         },
         {
           "name": "end_moment",
@@ -66554,7 +66554,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "ψ"
+          "symbol_latex": "\\psi"
         },
         {
           "name": "cm",
@@ -68160,7 +68160,7 @@
             "reason": "Uniform compression unless a gradient is given.",
             "unit": "1"
           },
-          "symbol_latex": "ψ"
+          "symbol_latex": "\\psi"
         },
         {
           "name": "length",
@@ -68911,7 +68911,7 @@
             "reason": "uniform compression, the most severe case",
             "unit": "1"
           },
-          "symbol_latex": "ψ"
+          "symbol_latex": "\\psi"
         }
       ],
       "outputs": [
@@ -69156,7 +69156,7 @@
             "reason": "uniform compression, the usual case for a flange outstand",
             "unit": "1"
           },
-          "symbol_latex": "ψ"
+          "symbol_latex": "\\psi"
         },
         {
           "name": "largest_compression",
@@ -74135,7 +74135,7 @@
             "reason": "the value for beams other than heavy-duty crane girders",
             "unit": "1"
           },
-          "symbol_latex": "ψ"
+          "symbol_latex": "\\psi"
         },
         {
           "name": "bearing_length",
@@ -78388,7 +78388,7 @@
             "reason": "pure bending of a doubly symmetric girder",
             "unit": "1"
           },
-          "symbol_latex": "ψ"
+          "symbol_latex": "\\psi"
         }
       ],
       "outputs": [
@@ -80673,7 +80673,7 @@
           "required": true,
           "symbol": "M_b1",
           "unit": "kN*m",
-          "symbol_latex": "M_{\\mathrm{b1}}"
+          "symbol_latex": "M_{b1}"
         },
         {
           "name": "moment_2",
@@ -80687,7 +80687,7 @@
             "reason": "A joint with a beam on one side only.",
             "unit": "kN*m"
           },
-          "symbol_latex": "M_{\\mathrm{b2}}"
+          "symbol_latex": "M_{b2}"
         },
         {
           "name": "beam_depth",
@@ -80701,7 +80701,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{\\mathrm{b1}}"
+          "symbol_latex": "h_{b1}"
         },
         {
           "name": "panel_width",
@@ -80830,7 +80830,7 @@
           "description": "Volume of the panel zone.",
           "unit": "mm**3",
           "symbol": "V_p",
-          "symbol_latex": "V_{p}"
+          "symbol_latex": "V_p"
         },
         {
           "name": "strength_factor",
@@ -81059,7 +81059,7 @@
             "hard_min_exclusive": true,
             "unit": "MPa"
           },
-          "symbol_latex": "f_{\\mathrm{yc}}"
+          "symbol_latex": "f_{yc}"
         },
         {
           "name": "web_thickness",
@@ -82007,6 +82007,315 @@
         }
       ],
       "featured_case": "G-6007-V1"
+    },
+    {
+      "id": "mechanical/G-6008",
+      "name": "Seismic panel zone of a steel frame joint: yield, thickness and strength (GB 50011)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the column panel zone of a seismic steel moment frame joint by GB 50011 clause 8.2.5: yield under the beams' full plastic moments with the reduction factor ψ, the minimum web thickness (h_b + h_c)/90 and the strength under design moments with γ_RE = 0.75, for I, box and circular tube columns.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "seismic_grade",
+          "description": "Seismic grade (抗震等级) of the frame.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "grade_1",
+            "grade_2",
+            "grade_3",
+            "grade_4"
+          ]
+        },
+        {
+          "name": "column_type",
+          "description": "Section of the column.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "h_section",
+            "box",
+            "circular_tube"
+          ]
+        },
+        {
+          "name": "beam_depth",
+          "description": "Distance between the mid-thicknesses of the beam flanges.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_b1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{b1}"
+        },
+        {
+          "name": "column_depth",
+          "description": "Distance between the mid-thicknesses of the column flanges, or of the tube wall on a diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_c1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{c1}"
+        },
+        {
+          "name": "thickness",
+          "description": "Web thickness of the column in the panel zone.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the panel steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "plastic_moment_1",
+          "description": "Full plastic moment of the beam on one side of the panel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "M_pb1",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{pb1}"
+        },
+        {
+          "name": "plastic_moment_2",
+          "description": "Full plastic moment of the beam on the other side.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_pb2",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "a joint with a beam on one side only",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{pb2}"
+        },
+        {
+          "name": "moment_1",
+          "description": "Design moment of the beam on one side, from the seismic combination.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_b1",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{b1}"
+        },
+        {
+          "name": "moment_2",
+          "description": "Design moment of the beam on the other side, acting in the same sense on the panel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_b2",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{b2}"
+        },
+        {
+          "name": "shear_strength",
+          "description": "Design shear strength of the panel steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "yield_ratio",
+          "description": "ψ(M_pb1 + M_pb2)/V_p over (4/3)·f_yv.",
+          "unit": "1"
+        },
+        {
+          "name": "thickness_ratio",
+          "description": "(h_b + h_c)/90 over t_w (I and box columns).",
+          "unit": "1"
+        },
+        {
+          "name": "strength_ratio",
+          "description": "(M_b1 + M_b2)/V_p over (4/3)·f_v/γ_RE (I and box columns).",
+          "unit": "1"
+        },
+        {
+          "name": "minimum_thickness",
+          "description": "(h_b + h_c)/90.",
+          "unit": "mm",
+          "symbol": "t_w,min",
+          "symbol_latex": "t_{w,min}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "yield_stress",
+          "description": "ψ(M_pb1 + M_pb2)/V_p.",
+          "unit": "MPa"
+        },
+        {
+          "name": "design_stress",
+          "description": "(M_b1 + M_b2)/V_p.",
+          "unit": "MPa"
+        },
+        {
+          "name": "shear_yield_strength",
+          "description": "f_yv = 0.58·f_y.",
+          "unit": "MPa",
+          "symbol": "f_yv",
+          "symbol_latex": "f_{yv}"
+        },
+        {
+          "name": "reduction_factor",
+          "description": "ψ for the seismic grade.",
+          "unit": "1",
+          "symbol": "ψ",
+          "symbol_latex": "\\psi"
+        },
+        {
+          "name": "panel_volume",
+          "description": "V_p.",
+          "unit": "mm**3",
+          "symbol": "V_p",
+          "symbol_latex": "V_p"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ψ·(M_pb1 + M_pb2)/V_p ≤ (4/3)·f_yv,   f_yv = 0.58·f_y",
+          "latex": "\\psi (M_{pb1} + M_{pb2}) / V_p \\le \\tfrac{4}{3} f_{yv}, \\quad f_{yv} = 0.58 f_y"
+        },
+        {
+          "text": "V_p = h_b1·h_c1·t_w (I),  1.8·h_b1·h_c1·t_w (box),  (π/2)·h_b1·h_c1·t_w (tube)",
+          "latex": "V_p = h_{b1} h_{c1} t_w \\ (\\text{I}), \\quad 1.8\\, h_{b1} h_{c1} t_w \\ (\\text{box}), \\quad \\tfrac{\\pi}{2} h_{b1} h_{c1} t_w \\ (\\text{tube})"
+        },
+        {
+          "text": "t_w ≥ (h_b + h_c)/90",
+          "latex": "t_w \\ge (h_b + h_c)/90"
+        },
+        {
+          "text": "(M_b1 + M_b2)/V_p ≤ (4/3)·f_v/γ_RE,   γ_RE = 0.75",
+          "latex": "(M_{b1} + M_{b2}) / V_p \\le \\tfrac{4}{3} f_v / \\gamma_{RE}, \\quad \\gamma_{RE} = 0.75"
+        },
+        {
+          "text": "ψ = 0.7 (grades 1, 2),  0.6 (grades 3, 4)",
+          "latex": "\\psi = 0.7 \\ (\\text{grades 1, 2}), \\quad 0.6 \\ (\\text{grades 3, 4})"
+        }
+      ],
+      "assumptions": [
+        "h_b and h_c in the thickness rule are taken between flange centre lines, as the commentary describes.",
+        "Moments are entered as magnitudes acting in the same sense on the panel."
+      ],
+      "limitations": [
+        "The thickness and design strength checks apply to I and box columns only, as in item 3 of the clause.",
+        "Beams of unequal depth on the two sides are not covered.",
+        "The non-seismic panel zone check of GB 50017 is in G-6004."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50011-2010 (2024 edition), Standard for seismic design of buildings (建筑抗震设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.2.5 items 2 and 3, expressions (8.2.5-3) to (8.2.5-8), with the commentary",
+          "note": "Yield of the panel zone: ψ(M_pb1 + M_pb2)/V_p ≤ (4/3)·f_yv, f_yv = 0.58·f_y, ψ = 0.7 for grades 1 and 2 and 0.6 for grades 3 and 4; V_p = h_b1·h_c1·t_w (I section), 1.8·h_b1·h_c1·t_w (box), (π/2)·h_b1·h_c1·t_w (circular tube), with h_b1 and h_c1 between flange mid-thicknesses. For I and box columns also t_w ≥ (h_b + h_c)/90 and (M_b1 + M_b2)/V_p ≤ (4/3)·f_v/γ_RE with γ_RE = 0.75. The commentary says the panel dimensions are taken between flange centre lines, so h_b and h_c are taken as h_b1 and h_c1 here. Method cited; text not reproduced. Checked against a public online copy of GB/T 50011-2010 (2024 edition) on 2026-12-21."
+        }
+      ],
+      "related": [
+        "mechanical/G-6004",
+        "mechanical/G-8502"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-6008.yaml"
+      },
+      "name_zh": "抗震节点域：屈服承载力、腹板厚度与抗震承载力（国标抗震规范）",
+      "keywords": [
+        "seismic panel zone",
+        "panel zone thickness h/90",
+        "GB 50011 panel zone",
+        "节点域 抗震",
+        "节点域 屈服承载力",
+        "节点域 稳定 90",
+        "节点域 腹板厚度"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6008-gb-seismic-panel-zone",
+      "guidance": "Use this to check the column panel zone of a seismic steel moment frame joint to GB 50011: give the seismic grade, the column type, the panel dimensions between flange centre lines, the web thickness and the beams' plastic moments, and optionally the design moments, and it returns the yield, thickness and strength ratios.",
+      "updated": "2026-12-21T10:43:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 414,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/414"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6008-V1"
     },
     {
       "id": "mechanical/G-6009",
@@ -91719,7 +92028,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "ψ"
+          "symbol_latex": "\\psi"
         },
         {
           "name": "plastic_reserve",
@@ -93631,7 +93940,7 @@
           "description": "ψ = σ_min/σ_max.",
           "unit": "1",
           "symbol": "ψ",
-          "symbol_latex": "ψ"
+          "symbol_latex": "\\psi"
         },
         {
           "name": "alpha",
@@ -107406,7 +107715,7 @@
       "group": "steel-systems",
       "slug": "g-8111-en-footbridge-comfort",
       "guidance": "Use this to see whether a footbridge needs a pedestrian comfort check and whether it passes: give the deck's vertical, lateral and torsional frequencies and, if you have them, the deck accelerations from your own dynamic analysis, and it applies the Eurocode frequency thresholds and recommended acceleration limits and flags frequencies in the walking ranges.",
-      "updated": "2026-12-21T09:49:36+00:00",
+      "updated": "2026-12-21T10:14:07+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -115274,6 +115583,704 @@
       "featured_case": "G-8416-V1"
     },
     {
+      "id": "mechanical/G-8502",
+      "name": "Strong column, weak beam check at a steel frame joint (GB 50011)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the strong column, weak beam rule of GB 50011 clause 8.2.5 at a steel moment frame joint: the plastic moment capacity of the columns, reduced for axial force, against η times that of the beams, with η = 1.15, 1.10 or 1.05 for seismic grades 1 to 3. Beams with reduced or enlarged flanges add the hinge shear times its offset from the column face. The exemptions of the clause are flagged.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "seismic_grade",
+          "description": "Seismic grade (抗震等级) of the frame.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "grade_1",
+            "grade_2",
+            "grade_3"
+          ]
+        },
+        {
+          "name": "column_yield",
+          "description": "Yield strength of the column steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yc",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{yc}"
+        },
+        {
+          "name": "lower_column_modulus",
+          "description": "Plastic section modulus of the column below the joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_pc,l",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{pc,l}"
+        },
+        {
+          "name": "lower_axial",
+          "description": "Axial compression of the column below the joint in the seismic combination.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_l",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_l"
+        },
+        {
+          "name": "lower_area",
+          "description": "Section area of the column below the joint.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A_c,l",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{c,l}"
+        },
+        {
+          "name": "upper_column_modulus",
+          "description": "Plastic section modulus of the column above the joint; leave out at a roof joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_pc,u",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_{pc,u}"
+        },
+        {
+          "name": "upper_axial",
+          "description": "Axial compression of the column above the joint in the seismic combination.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_u",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "zero when there is no column above",
+            "unit": "kN"
+          },
+          "symbol_latex": "N_u"
+        },
+        {
+          "name": "upper_area",
+          "description": "Section area of the column above the joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_c,u",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{c,u}"
+        },
+        {
+          "name": "beam_type",
+          "description": "Beams of constant section, or beams with reduced or enlarged flanges at the ends.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "constant",
+            "reduced_ends"
+          ],
+          "default": {
+            "value": "constant",
+            "reason": "expression (8.2.5-1) for beams of constant section"
+          }
+        },
+        {
+          "name": "beam_modulus",
+          "description": "Sum of the plastic section moduli of the beams framing into the joint; at the plastic hinge section for beams with reduced or enlarged ends.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ΣW_pb",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "\\Sigma W_{pb}"
+        },
+        {
+          "name": "beam_yield",
+          "description": "Yield strength of the beam steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{yb}"
+        },
+        {
+          "name": "hinge_shear_moment",
+          "description": "Sum over the beams of the plastic hinge shear times the distance from the hinge to the column face.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ΣV_pb·s",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "\\Sigma V_{pb} s"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "Axial compression ratio of the column, to test the exemption at 0.4.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "exemption",
+          "description": "Other exemption of clause 8.2.5: a storey 25 % stronger in shear than the storey above, N2 ≤ φ·A_c·f, or a joint connected to braces.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "none",
+            "strong_storey",
+            "low_double_seismic_axial",
+            "braced_joint"
+          ],
+          "default": {
+            "value": "none",
+            "reason": "the check applies"
+          }
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ratio",
+          "description": "Column capacity over the required beam capacity; at least 1.",
+          "unit": "1"
+        },
+        {
+          "name": "column_capacity",
+          "description": "ΣW_pc(f_yc − N/A_c).",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_c"
+        },
+        {
+          "name": "beam_demand",
+          "description": "η·ΣW_pb·f_yb, plus ΣV_pb·s for reduced ends.",
+          "unit": "kN*m",
+          "symbol": "M_b",
+          "symbol_latex": "M_b"
+        },
+        {
+          "name": "strong_column_factor",
+          "description": "η for the seismic grade.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "exempt",
+          "description": "1 if the joint is exempt from the check.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "lower_column_capacity",
+          "description": "Lower column term.",
+          "unit": "kN*m"
+        },
+        {
+          "name": "upper_column_capacity",
+          "description": "Upper column term.",
+          "unit": "kN*m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ΣW_pc·(f_yc − N/A_c) ≥ η·ΣW_pb·f_yb",
+          "latex": "\\Sigma W_{pc} (f_{yc} - N/A_c) \\ge \\eta\\, \\Sigma W_{pb} f_{yb}"
+        },
+        {
+          "text": "reduced or enlarged ends:  ΣW_pc·(f_yc − N/A_c) ≥ Σ(η·W_pb1·f_yb + V_pb·s)",
+          "latex": "\\Sigma W_{pc} (f_{yc} - N/A_c) \\ge \\Sigma (\\eta W_{pb1} f_{yb} + V_{pb} s)"
+        },
+        {
+          "text": "η = 1.15 (grade 1),  1.10 (grade 2),  1.05 (grade 3)",
+          "latex": "\\eta = 1.15 \\ (\\text{grade 1}), \\quad 1.10 \\ (\\text{grade 2}), \\quad 1.05 \\ (\\text{grade 3})"
+        }
+      ],
+      "assumptions": [
+        "Each column term uses its own axial force from the seismic combination.",
+        "The beam moduli are summed over the beams on both sides of the joint."
+      ],
+      "limitations": [
+        "Seismic grade 4 is not covered; clause 8.2.5 gives η only for grades 1 to 3.",
+        "Appendix H.2.7 for multi-storey factory buildings uses other factors and is not covered.",
+        "The panel zone checks of clause 8.2.5 items 2 and 3 are in G-6008."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50011-2010 (2024 edition), Standard for seismic design of buildings (建筑抗震设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.2.5 item 1, expressions (8.2.5-1) and (8.2.5-2)",
+          "note": "Full plastic capacities at a frame joint: ΣW_pc(f_yc − N/A_c) ≥ η·ΣW_pb·f_yb for beams of constant section, and ΣW_pc(f_yc − N/A_c) ≥ Σ(η·W_pb1·f_yb + V_pb·s) for beams with reduced or enlarged flanges at the ends, where s is the distance from the plastic hinge to the column face. Strong column factor η = 1.15, 1.10 and 1.05 for seismic grades 1, 2 and 3. Exempt: a storey whose shear capacity is 25 % above the storey above; a column with axial compression ratio not above 0.4, or with N2 ≤ φ·A_c·f where N2 is the combined axial force under twice the seismic action; joints connected to braces. Method cited; text not reproduced. Checked against a public online copy of GB/T 50011-2010 (2024 edition) on 2026-12-21."
+        }
+      ],
+      "related": [
+        "mechanical/G-6008",
+        "mechanical/G-8506"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-8502.yaml"
+      },
+      "name_zh": "强柱弱梁验算：节点处柱与梁全塑性承载力（国标抗震规范）",
+      "keywords": [
+        "strong column weak beam",
+        "column beam moment ratio",
+        "GB 50011 steel frame",
+        "seismic steel moment frame joint",
+        "强柱弱梁",
+        "强柱系数",
+        "钢框架 抗震 节点",
+        "柱梁全塑性承载力"
+      ],
+      "group": "steel-joints",
+      "slug": "g-8502-gb-strong-column",
+      "guidance": "Use this to check strong column, weak beam at a steel moment frame joint to GB 50011: give the seismic grade, the plastic moduli, areas and seismic axial forces of the columns above and below, and the plastic moduli of the beams, and it compares the column capacity reduced for axial force with η times the beam capacity and flags the exemptions.",
+      "updated": "2026-12-21T10:43:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 414,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/414"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8502-V1"
+    },
+    {
+      "id": "mechanical/G-8506",
+      "name": "Link beam of an eccentrically braced frame: shear capacity, length and stiffeners (GB 50011)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the link (消能梁段) of a steel eccentrically braced frame by GB 50011: shear capacity as the lesser of web yield 0.58·A_w·f_ay and 2·M_lp/a, reduced when the axial force exceeds 0.15·A·f, with φ = 0.9 and γ_RE = 0.75 (8.2.7); the length limit under axial force above 0.16·A·f; and the spacing and size of web stiffeners from the length ratio a·V_l/M_lp (8.5.3).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "depth",
+          "description": "Overall depth of the link section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width, for the end stiffener width.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "area",
+          "description": "Section area of the link.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic section modulus of the link.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_p",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_p"
+        },
+        {
+          "name": "length",
+          "description": "Net length of the link.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "design_strength",
+          "description": "Design strength of the link steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the link steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_ay",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{ay}"
+        },
+        {
+          "name": "shear_force",
+          "description": "Design shear force in the link.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design axial force in the link.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no axial force",
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "phi",
+          "description": "Coefficient φ of expressions (8.2.7).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "the value the clause says may be taken",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "shear_ratio",
+          "description": "V over φ·V_l/γ_RE (or φ·V_lc/γ_RE).",
+          "unit": "1"
+        },
+        {
+          "name": "shear_resistance",
+          "description": "φ·V_l/γ_RE or φ·V_lc/γ_RE.",
+          "unit": "kN",
+          "symbol": "V_Rd",
+          "symbol_latex": "V_{Rd}"
+        },
+        {
+          "name": "link_shear_capacity",
+          "description": "V_l or V_lc.",
+          "unit": "kN",
+          "symbol": "V_l",
+          "symbol_latex": "V_l"
+        },
+        {
+          "name": "governing_mode",
+          "description": "1 web shear yield, 2 flexural yield at the link ends.",
+          "unit": "1"
+        },
+        {
+          "name": "length_ratio",
+          "description": "a·V_l/M_lp with V_l = 0.58·A_w·f_ay.",
+          "unit": "1",
+          "symbol": "e",
+          "symbol_latex": "e"
+        },
+        {
+          "name": "length_limit",
+          "description": "Length limit when N > 0.16·A·f.",
+          "unit": "mm",
+          "symbol": "a_max",
+          "symbol_latex": "a_{max}"
+        },
+        {
+          "name": "stiffener_spacing",
+          "description": "Largest spacing of intermediate web stiffeners.",
+          "unit": "mm",
+          "symbol": "s_max",
+          "symbol_latex": "s_{\\max}"
+        },
+        {
+          "name": "end_stiffener_width",
+          "description": "Least width of each end stiffener, b_f/2 − t_w.",
+          "unit": "mm"
+        },
+        {
+          "name": "end_stiffener_thickness",
+          "description": "Least end stiffener thickness, max(0.75·t_w, 10 mm).",
+          "unit": "mm"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "plastic_moment",
+          "description": "M_lp = f·W_p.",
+          "unit": "kN*m",
+          "symbol": "M_lp",
+          "symbol_latex": "M_{lp}"
+        },
+        {
+          "name": "web_area",
+          "description": "A_w = (h − 2t_f)·t_w.",
+          "unit": "mm**2",
+          "symbol": "A_w",
+          "symbol_latex": "A_w"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "N/(A·f).",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "N ≤ 0.15·A·f:  V ≤ φ·V_l/γ_RE,   V_l = min(0.58·A_w·f_ay,  2·M_lp/a)",
+          "latex": "N \\le 0.15 A f: \\ V \\le \\varphi V_l / \\gamma_{RE}, \\quad V_l = \\min(0.58 A_w f_{ay},\\ 2 M_{lp}/a)"
+        },
+        {
+          "text": "N > 0.15·A·f:  V ≤ φ·V_lc/γ_RE",
+          "latex": "N > 0.15 A f: \\ V \\le \\varphi V_{lc} / \\gamma_{RE}"
+        },
+        {
+          "text": "V_lc = min(0.58·A_w·f_ay·√(1 − (N/(A·f))²),  2.4·M_lp·[1 − N/(A·f)]/a)",
+          "latex": "V_{lc} = \\min\\!\\left(0.58 A_w f_{ay} \\sqrt{1 - (N/Af)^2},\\ 2.4 M_{lp} [1 - N/(Af)]/a\\right)"
+        },
+        {
+          "text": "A_w = (h − 2t_f)·t_w,   M_lp = f·W_p,   φ = 0.9,   γ_RE = 0.75",
+          "latex": "A_w = (h - 2 t_f) t_w, \\quad M_{lp} = f W_p, \\quad \\varphi = 0.9, \\quad \\gamma_{RE} = 0.75"
+        },
+        {
+          "text": "N > 0.16·A·f:  a ≤ k·1.6·M_lp/V_l,   ρ = N/V",
+          "latex": "N > 0.16 A f: \\ a \\le k \\cdot 1.6 M_{lp}/V_l, \\quad \\rho = N/V"
+        },
+        {
+          "text": "k = 1 (ρ·A_w/A < 0.3),   1.15 − 0.5·ρ·A_w/A (otherwise)",
+          "latex": "k = 1 \\ (\\rho A_w/A < 0.3), \\quad 1.15 - 0.5 \\rho A_w/A \\ (\\text{otherwise})"
+        },
+        {
+          "text": "stiffener spacing ≤ 30·t_w − h/5 (a·V_l/M_lp ≤ 1.6),  52·t_w − h/5 (2.6 to 5)",
+          "latex": "s \\le 30 t_w - h/5 \\ (a V_l/M_{lp} \\le 1.6), \\quad 52 t_w - h/5 \\ (2.6 \\text{ to } 5)"
+        }
+      ],
+      "assumptions": [
+        "Between length ratios 1.6 and 2.6 the stiffener spacing limit is interpolated linearly in a·V_l/M_lp.",
+        "The length and stiffener rules use V_l = 0.58·A_w·f_ay, the web shear yield value without axial reduction."
+      ],
+      "limitations": [
+        "Doubly symmetric I sections only.",
+        "Force amplification of the braces, beams and columns (8.2.3 item 5) and the width-to-thickness limits of table 8.5.1 are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB/T 50011-2010 (2024 edition), Standard for seismic design of buildings (建筑抗震设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.2.7 item 1, expressions (8.2.7-1) and (8.2.7-2); 8.5.3 items 1, 3 and 4",
+          "note": "N ≤ 0.15·A·f: V ≤ φ·V_l/γ_RE, V_l = min(0.58·A_w·f_ay, 2·M_lp/a), A_w = (h − 2t_f)·t_w, M_lp = f·W_p. N > 0.15·A·f: V ≤ φ·V_lc/γ_RE, V_lc = min(0.58·A_w·f_ay·√(1 − (N/(A·f))²), 2.4·M_lp·[1 − N/(A·f)]/a). φ may be taken as 0.9 and γ_RE = 0.75. When N > 0.16·A·f the length is limited to a < 1.6·M_lp/V_l for ρ·A_w/A < 0.3 and a ≤ [1.15 − 0.5·ρ·A_w/A]·1.6·M_lp/V_l otherwise, ρ = N/V. Intermediate web stiffeners: spacing ≤ 30·t_w − h/5 for a ≤ 1.6·M_lp/V_l; ≤ 52·t_w − h/5, plus stiffeners 1.5·b_f from each end, for 2.6 < a·V_l/M_lp ≤ 5; linear interpolation between; none above 5. End stiffeners each side at least b_f/2 − t_w wide and max(0.75·t_w, 10 mm) thick. Two readings of the clause: in the length rules V_l is taken as the web shear yield value 0.58·A_w·f_ay, since with the lesser value a·V_l/M_lp could never exceed 2 and the rules above 2.6 would be void; and the interpolation is applied to the spacing limit against a·V_l/M_lp. Method cited; text not reproduced. Checked against a public online copy of GB/T 50011-2010 (2024 edition) on 2026-12-21."
+        }
+      ],
+      "related": [
+        "mechanical/G-8502",
+        "mechanical/G-6008"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8506.yaml"
+      },
+      "name_zh": "偏心支撑消能梁段：受剪承载力、长度与加劲肋（国标抗震规范）",
+      "keywords": [
+        "eccentrically braced frame link",
+        "EBF link shear",
+        "link beam length",
+        "link stiffener spacing",
+        "偏心支撑",
+        "消能梁段",
+        "耗能梁段 受剪承载力",
+        "消能梁段 加劲肋"
+      ],
+      "group": "steel-systems",
+      "slug": "g-8506-gb-eccentric-brace-link",
+      "guidance": "Use this to check the link beam of a steel eccentrically braced frame to GB 50011: give the I section, the link length, the steel strengths and the link's design shear and axial force, and it returns the seismic shear ratio, the length limit under axial force and the stiffener spacing and size.",
+      "updated": "2026-12-21T10:43:19+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 414,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/414"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8506-V1"
+    },
+    {
       "id": "mechanical/G-8605",
       "name": "Surface area of steel members and paint quantity",
       "version": "1.0.0",
@@ -117111,7 +118118,7 @@
           "description": "Shear in that post.",
           "unit": "kN",
           "symbol": "V_p",
-          "symbol_latex": "V_{p}"
+          "symbol_latex": "V_p"
         }
       ],
       "intermediates": [
@@ -180601,7 +181608,7 @@
             "hard_min_exclusive": false,
             "unit": "m**3"
           },
-          "symbol_latex": "V_{l}"
+          "symbol_latex": "V_l"
         }
       ],
       "outputs": [
@@ -180884,7 +181891,7 @@
             "hard_min_exclusive": false,
             "unit": "m**3"
           },
-          "symbol_latex": "V_{l}"
+          "symbol_latex": "V_l"
         }
       ],
       "outputs": [
@@ -181054,7 +182061,7 @@
             "hard_min_exclusive": false,
             "unit": "m**3"
           },
-          "symbol_latex": "V_{l}"
+          "symbol_latex": "V_l"
         }
       ],
       "outputs": [
