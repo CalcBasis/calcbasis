@@ -354,6 +354,7 @@ from . import (  # noqa: F401
     g8506_gb_eccentric_brace_link,
     g8507_gb_buckling_restrained_brace,
     g8511_gb_seismic_adjustment_factor,
+    g8513_jgj_steel_plate_shear_wall,
     g8605_surface_area_paint,
     g9001_plane_truss_forces,
     g9002_parallel_chord_truss,

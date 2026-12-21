@@ -4494,3 +4494,20 @@ def test_batch116_jgj99_splice_and_comfort():
     assert acceleration_limit(3.0, "mall_corridor") == pytest.approx(0.185)
     r = _run("G-8010", occupancy="residential", height="160 m", along_wind_acceleration="0.1 m/s**2")
     assert r["along_ratio"] == pytest.approx(0.5)
+
+
+def test_batch117_plate_shear_wall():
+    base = dict(
+        width="2000 mm",
+        height="2000 mm",
+        thickness="16 mm",
+        yield_strength="345 MPa",
+        design_strength="305 MPa",
+        shear_strength="175 MPa",
+    )
+    r = _run("G-8513", shear_stress="50 MPa", **base)
+    assert r["shear_buckling_coefficient"] == pytest.approx(11.5)
+    assert "beam_compression" not in r
+    r = _run("G-8513", shear_stress="50 MPa", post_buckling="yes", **base)
+    assert r["post_buckling_factor"] > r["shear_stability_factor"]
+    assert r["beam_compression"] > 0.0
