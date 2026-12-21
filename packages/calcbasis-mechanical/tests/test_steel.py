@@ -4354,3 +4354,14 @@ def test_batch106_tower_angle_and_tube_flange():
     plain = _run("G-6316", flange_type="unribbed", **flange)
     assert ribbed["bolt_tension"] == pytest.approx(200e3 * 350 / 980000)
     assert plain["required_thickness"] > ribbed["required_thickness"]
+
+
+def test_batch107_hong_kong_member_strengths():
+    col = dict(check="compression", design_strength="275 MPa", effective_length="2500 mm", radius_of_gyration="50 mm")
+    b = _run("G-4609", **col)
+    c = _run("G-4609", buckling_curve="c", **col)
+    assert b["compressive_strength"] == pytest.approx(237.0, abs=0.6)
+    assert c["compressive_strength"] < b["compressive_strength"]
+    beam = dict(check="lateral_torsional", design_strength="275 MPa", effective_length="4000 mm",
+                radius_of_gyration="50 mm", torsional_index=1e9, buckling_parameter=1)  # fmt: skip
+    assert _run("G-4609", fabrication="welded", **beam)["bending_strength"] < _run("G-4609", **beam)["bending_strength"]

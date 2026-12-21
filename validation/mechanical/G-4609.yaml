@@ -1,0 +1,585 @@
+calculation: mechanical/G-4609
+cases:
+- id: G-4609-P1
+  title: 'Table 8.8(b): curve b, λ = 50, py = 275'
+  kind: published
+  source: Table 8.8(b) of the code lists pc = 237 N/mm².
+  inputs:
+    check: compression
+    radius_of_gyration: 50 mm
+    design_strength: 275 MPa
+    effective_length: 2500 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength_used:
+        value: 275.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_slenderness:
+        value: 17.155
+        unit: '1'
+        rel_tol: 1.0e-05
+      perry_factor:
+        value: 0.114958
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_strength:
+        value: 809.308
+        unit: MPa
+        rel_tol: 1.0e-05
+      compressive_strength:
+        value: 237.0
+        unit: MPa
+        rel_tol: 0.003
+- id: G-4609-P2
+  title: 'Table 8.8(b): curve b, λ = 80, py = 355'
+  kind: published
+  source: 'Table 8.8(b): pc = 211 N/mm².'
+  inputs:
+    check: compression
+    radius_of_gyration: 50 mm
+    design_strength: 355 MPa
+    effective_length: 4000 mm
+  expect:
+    no_warnings: true
+    results:
+      design_strength_used:
+        value: 355.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_slenderness:
+        value: 15.0988
+        unit: '1'
+        rel_tol: 1.0e-05
+      perry_factor:
+        value: 0.227154
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_strength:
+        value: 316.136
+        unit: MPa
+        rel_tol: 1.0e-05
+      compressive_strength:
+        value: 211.0
+        unit: MPa
+        rel_tol: 0.003
+- id: G-4609-P3
+  title: 'Table 8.3a: rolled, λLT = 50, py = 275'
+  kind: published
+  source: u = v = 1 so that λLT = λ = 50; table 8.3a lists pb = 238 N/mm².
+  inputs:
+    check: lateral_torsional
+    radius_of_gyration: 50 mm
+    torsional_index: 1000000000.0
+    buckling_parameter: 1
+    design_strength: 275 MPa
+    effective_length: 2500 mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_slenderness:
+        value: 34.31
+        unit: '1'
+        rel_tol: 1.0e-05
+      perry_factor:
+        value: 0.10983
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_strength:
+        value: 809.308
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_index:
+        value: 1000000000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 238.0
+        unit: MPa
+        rel_tol: 0.003
+- id: G-4609-P4
+  title: 'Table 8.3a: rolled, λLT = 80, py = 355'
+  kind: published
+  source: 'Table 8.3a: pb = 190 N/mm².'
+  inputs:
+    check: lateral_torsional
+    radius_of_gyration: 50 mm
+    torsional_index: 1000000000.0
+    buckling_parameter: 1
+    design_strength: 355 MPa
+    effective_length: 4000 mm
+  expect:
+    no_warnings: true
+    results:
+      slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_slenderness:
+        value: 30.1976
+        unit: '1'
+        rel_tol: 1.0e-05
+      perry_factor:
+        value: 0.348617
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_strength:
+        value: 316.136
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_index:
+        value: 1000000000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_strength:
+        value: 190.0
+        unit: MPa
+        rel_tol: 0.003
+- id: G-4609-V1
+  title: Strut curve c column with capacity
+  kind: hand_calculation
+  source: λ = 3500/50 = 70; λ0 = 0.2√(π²E/275) = 17.16; η = 5.5(70 − 17.16)/1000 = 0.2906; Perry root; Pc = 8000·pc.
+  inputs:
+    check: compression
+    radius_of_gyration: 50 mm
+    design_strength: 275 MPa
+    effective_length: 3500 mm
+    buckling_curve: c
+    area: 8000 mm**2
+    axial_force: 1200 kN
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.827933
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_strength_used:
+        value: 275.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_slenderness:
+        value: 17.155
+        unit: '1'
+        rel_tol: 1.0e-05
+      perry_factor:
+        value: 0.290648
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_strength:
+        value: 412.912
+        unit: MPa
+        rel_tol: 1.0e-05
+      compressive_strength:
+        value: 181.17404681006047
+        unit: MPa
+        rel_tol: 1.0e-09
+      compression_resistance:
+        value: 1449.3923744804838
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4609-V2
+  title: 'Welded section in compression: py − 20'
+  kind: hand_calculation
+  source: py = 355 − 20 = 335; curve b, λ = 60.
+  inputs:
+    check: compression
+    radius_of_gyration: 50 mm
+    design_strength: 355 MPa
+    effective_length: 3000 mm
+    fabrication: welded
+  expect:
+    no_warnings: true
+    results:
+      design_strength_used:
+        value: 335.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_slenderness:
+        value: 15.543
+        unit: '1'
+        rel_tol: 1.0e-05
+      perry_factor:
+        value: 0.1556
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_strength:
+        value: 562.019
+        unit: MPa
+        rel_tol: 1.0e-05
+      compressive_strength:
+        value: 259.815892683803
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-4609-V3
+  title: Lateral-torsional buckling of a rolled beam, x = D/T and mLT
+  kind: hand_calculation
+  source: λ = 6000/40 = 150; x = 400/16 = 25; v = 1/(1 + 0.05·6²)^0.25 = 0.7518; λLT = 0.9 × 0.7518 × 150 = 101.5;
+    mLT = 0.2 + (0.15·75 + 0.5·100 + 0.15·75)/100 = 0.925.
+  inputs:
+    check: lateral_torsional
+    design_strength: 275 MPa
+    effective_length: 6000 mm
+    radius_of_gyration: 40 mm
+    depth: 400 mm
+    flange_thickness: 16 mm
+    section_modulus: 1.2e6 mm**3
+    moment_max: 100 kN*m
+    moment_quarter_1: 75 kN*m
+    moment_mid: 100 kN*m
+    moment_quarter_3: 75 kN*m
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 117.653
+        unit: MPa
+        rel_tol: 1.0e-05
+      moment_resistance:
+        value: 141.183
+        unit: kN*m
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.655177
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_slenderness:
+        value: 34.31
+        unit: '1'
+        rel_tol: 1.0e-05
+      perry_factor:
+        value: 0.490367
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_strength:
+        value: 185.766
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_index:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 0.773055
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 104.36244871868264
+        unit: '1'
+        rel_tol: 1.0e-09
+      moment_factor:
+        value: 0.925
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4609-V4
+  title: Welded beam, λLT between 2λL0 and 3λL0
+  kind: hand_calculation
+  source: 'py = 275: λL0 = 0.4√(π²E/275) = 34.31; λLT = 80 lies in (68.6, 102.9]: ηLT = 2 × 7 × 34.31/1000.'
+  inputs:
+    check: lateral_torsional
+    radius_of_gyration: 50 mm
+    torsional_index: 1000000000.0
+    buckling_parameter: 1
+    design_strength: 275 MPa
+    effective_length: 4000 mm
+    fabrication: welded
+  expect:
+    no_warnings: true
+    results:
+      bending_strength:
+        value: 145.506
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_slenderness:
+        value: 34.31
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_strength:
+        value: 316.136
+        unit: MPa
+        rel_tol: 1.0e-05
+      torsional_index:
+        value: 1000000000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      moment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      perry_factor:
+        value: 0.48033970090768535
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-4609-V5
+  title: Shear buckling of a welded stiffened web
+  kind: hand_calculation
+  source: 'a/d = 1.5 > 1: qe = (1 + 0.75/2.25)(1000/125)² = 85.33; pv = 165; λw = √(165/85.33) = 1.391 ≥ 1.25: qw
+    = 0.9 × 165/1.391.'
+  inputs:
+    check: shear_buckling
+    design_strength: 275 MPa
+    web_depth: 1000 mm
+    web_thickness: 8 mm
+    stiffener_spacing: 1500 mm
+    fabrication: welded
+  expect:
+    no_warnings: true
+    results:
+      shear_resistance:
+        value: 854.346
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 165.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 1.39054
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_shear_buckling:
+        value: 85.33333333333333
+        unit: MPa
+        rel_tol: 1.0e-09
+      shear_buckling_strength:
+        value: 106.79325821417754
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-4609-V6
+  title: Shear buckling of a rolled web, closely stiffened
+  kind: hand_calculation
+  source: 'd = 500, t = 8, a = 400: a/d = 0.8: qe = (0.75 + 1/0.64)(1000/62.5)² = 592; λw = √(165/592) = 0.528 ≤
+    0.9: qw = pv.'
+  inputs:
+    check: shear_buckling
+    design_strength: 275 MPa
+    web_depth: 500 mm
+    web_thickness: 8 mm
+    stiffener_spacing: 400 mm
+  expect:
+    no_warnings: true
+    results:
+      shear_strength:
+        value: 165.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      elastic_shear_buckling:
+        value: 592.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 0.527936
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_buckling_strength:
+        value: 165.0
+        unit: MPa
+        rel_tol: 1.0e-09
+      shear_resistance:
+        value: 660.0
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-4609-B1
+  title: 'Boundary: stocky strut, λ below λ0'
+  kind: boundary
+  source: 'λ = 15 < λ0 = 17.16: η = 0 and pc close to py.'
+  inputs:
+    check: compression
+    radius_of_gyration: 50 mm
+    design_strength: 275 MPa
+    effective_length: 750 mm
+  expect:
+    no_warnings: true
+    results:
+      compressive_strength:
+        value: 275.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      design_strength_used:
+        value: 275.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_slenderness:
+        value: 17.155
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_strength:
+        value: 8992.31
+        unit: MPa
+        rel_tol: 1.0e-05
+      perry_factor:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-4609-B2
+  title: 'Boundary: unstiffened web'
+  kind: boundary
+  source: 'No stiffeners: qe = (1000/125)² = 64.'
+  inputs:
+    check: shear_buckling
+    design_strength: 275 MPa
+    web_depth: 1000 mm
+    web_thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      shear_buckling_strength:
+        value: 92.4857
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_resistance:
+        value: 739.885
+        unit: kN
+        rel_tol: 1.0e-05
+      shear_strength:
+        value: 165.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 1.60565
+        unit: '1'
+        rel_tol: 1.0e-05
+      elastic_shear_buckling:
+        value: 64.0
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-4609-B3
+  title: 'Boundary: column overloaded'
+  kind: boundary
+  source: Fc = 2000 kN above Pc.
+  inputs:
+    check: compression
+    radius_of_gyration: 50 mm
+    design_strength: 275 MPa
+    effective_length: 3500 mm
+    buckling_curve: c
+    area: 8000 mm**2
+    axial_force: 2000 kN
+  expect:
+    warnings:
+    - resistance_exceeded
+    results:
+      compressive_strength:
+        value: 181.174
+        unit: MPa
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 1449.39
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.37989
+        unit: '1'
+        rel_tol: 1.0e-05
+      design_strength_used:
+        value: 275.0
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 70.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      limit_slenderness:
+        value: 17.155
+        unit: '1'
+        rel_tol: 1.0e-05
+      perry_factor:
+        value: 0.290648
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_strength:
+        value: 412.912
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: G-4609-R1
+  title: 'Reject: compression without the effective length'
+  kind: reject
+  inputs:
+    check: compression
+    design_strength: 275 MPa
+    radius_of_gyration: 50 mm
+  expect_error: missing_input
+- id: G-4609-R2
+  title: 'Reject: lateral-torsional buckling without x or D/T'
+  kind: reject
+  inputs:
+    check: lateral_torsional
+    design_strength: 275 MPa
+    effective_length: 4000 mm
+    radius_of_gyration: 50 mm
+  expect_error: missing_input
+- id: G-4609-R3
+  title: 'Reject: unknown strut curve'
+  kind: reject
+  inputs:
+    check: compression
+    radius_of_gyration: 50 mm
+    design_strength: 275 MPa
+    effective_length: 3000 mm
+    buckling_curve: e
+  expect_error: invalid_value

@@ -191,6 +191,7 @@ from . import (  # noqa: F401
     g4504_gb_moment_redistribution,
     g4505_gb_plastic_hinge_strength,
     g4506_en_plastic_stable_length,
+    g4609_hk_member_design,
     g5001_plate_buckling_stress,
     g5002_plate_shear_buckling,
     g5003_plate_buckling_interaction,
