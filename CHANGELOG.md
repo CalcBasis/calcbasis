@@ -41,6 +41,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-8111` 1.0.0 · added · First release. ([#413](https://github.com/CalcBasis/calcbasis/pull/413))
 - `mechanical/G-8301` 1.0.0 · added · First release. ([#422](https://github.com/CalcBasis/calcbasis/pull/422))
 - `mechanical/G-8413` 1.0.0 · added · First release. ([#433](https://github.com/CalcBasis/calcbasis/pull/433))
+- `mechanical/G-8414` 1.0.0 · added · First release. ([#434](https://github.com/CalcBasis/calcbasis/pull/434))
 - `mechanical/G-8502` 1.0.0 · added · First release. ([#414](https://github.com/CalcBasis/calcbasis/pull/414))
 - `mechanical/G-8502` 1.1.0 · change · Adds option code gb50017: GB 50017 clause 17.2.5 with the steel overstrength η_y of table 17.2.2-3, times 1.1 for column sections of class S3 or S4, and its exemptions. Reason: Frames designed by the performance-based method of GB 50017 chapter 17 check strong column, weak beam with η_y instead of the GB 50011 factor η. Effect on results: GB 50011 results are unchanged. seismic_grade is now optional and needed only for GB 50011; new inputs code, column_class, column_steel, beam_steel and overstrength, new exemptions and a new warning axial_exemption_needs_s3. ([#421](https://github.com/CalcBasis/calcbasis/pull/421))
 - `mechanical/G-8505` 1.0.0 · added · First release. ([#415](https://github.com/CalcBasis/calcbasis/pull/415))

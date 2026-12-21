@@ -4756,3 +4756,13 @@ def test_batch132_fire_strength_scales_with_eta():
     assert res["utilization"]["value"] == pytest.approx(60.0 / (eta * 215.0))
     cold = run("mechanical/G-8413", dict(base, steel_temperature="250 degC"))["results"]
     assert cold["strength_factor"]["value"] == 1.0
+
+
+def test_batch133_required_resistance_inverts_explicit_temperature():
+    from calcbasis import run
+
+    r = run("mechanical/G-8414", dict(mode="required_protection", section_factor="120 1/m", fire_time="90 min",
+                                      critical_temperature="600 degC"))["results"]["required_resistance"]["value"]  # fmt: skip
+    ts = run("mechanical/G-8414", dict(mode="approximate_temperature", section_factor="120 1/m", fire_time="90 min",
+                                       protection="intumescent", thermal_resistance=f"{r} m**2*K/W"))["results"]  # fmt: skip
+    assert ts["steel_temperature"]["value"] == pytest.approx(600.0)
