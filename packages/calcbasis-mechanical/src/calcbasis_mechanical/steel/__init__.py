@@ -266,6 +266,7 @@ from . import (  # noqa: F401
     g6315_aisc_connecting_element_flexure,
     g6316_gb_tube_flange,
     g6401_aisc_plate_to_hss,
+    g6404_gb_circular_tube_joints,
     g6405_gb_rectangular_tube_joints,
     g6406_gb_tube_joint_geometry,
     g6407_gb_tube_joint_stiffness,
