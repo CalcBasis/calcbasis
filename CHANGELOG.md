@@ -16,6 +16,8 @@ A calculation's version changes whenever a result or the accepted input range ca
 
 ## 2026-12-21
 
+- `mechanical/G-1102` 1.0.0 · added · First release.
+- `mechanical/G-1103` 1.0.0 · added · First release.
 - `mechanical/G-1410` 1.0.0 · added · First release. ([#410](https://github.com/CalcBasis/calcbasis/pull/410))
 - `mechanical/G-3303` 1.0.0 · added · First release. ([#408](https://github.com/CalcBasis/calcbasis/pull/408))
 - `mechanical/G-3305` 1.0.0 · added · First release. ([#408](https://github.com/CalcBasis/calcbasis/pull/408))
@@ -37,6 +39,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-6405` 1.2.0 · change · Adds joints reinforced with a face plate or side plates (13.4.4): the face plate capacity of tension branches, the face plate sizing for compression branches, and the 13.4.2 expressions with the plate thickness and strength. Reason: Clause 13.4.4 gives the capacity of locally reinforced rectangular hollow section joints. Effect on results: Results without reinforcement are unchanged; new input reinforcement with the plate thickness, width, strength and length, and new outputs. ([#427](https://github.com/CalcBasis/calcbasis/pull/427))
 - `mechanical/G-6405` 1.3.0 · change · Adds gapped KT joints of rectangular branches (13.4.2 item 4): the K joint expressions with the three-branch β and the checks (13.4.2-29) and (13.4.2-30). Reason: Clause 13.4.2 item 4 gives the check of gapped KT joints with rectangular branches. Effect on results: Results for the other joint types are unchanged; new joint type kt_gap, inputs for the other diagonal angle and force and the vertical size, angle and force, and the output kt_component_ratio. ([#432](https://github.com/CalcBasis/calcbasis/pull/432))
 - `mechanical/G-7203` 1.0.0 · added · First release. ([#436](https://github.com/CalcBasis/calcbasis/pull/436))
+- `mechanical/G-7401` 1.0.0 · added · First release.
 - `mechanical/G-8010` 1.0.0 · added · First release. ([#416](https://github.com/CalcBasis/calcbasis/pull/416))
 - `mechanical/G-8110` 1.0.0 · added · First release. ([#416](https://github.com/CalcBasis/calcbasis/pull/416))
 - `mechanical/G-8111` 1.0.0 · added · First release. ([#413](https://github.com/CalcBasis/calcbasis/pull/413))
@@ -44,6 +47,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-8413` 1.0.0 · added · First release. ([#433](https://github.com/CalcBasis/calcbasis/pull/433))
 - `mechanical/G-8413` 1.1.0 · change · Adds the critical temperature method of GB 51249 7.2: the load ratios R and R' of 7.2.1 to 7.2.7, the strength critical temperature from R and the check of the steel temperature against the lowest critical temperature. Reason: Section 7.2 gives the critical temperature method as the second way to check members in fire. Effect on results: Results of the load-bearing capacity method are unchanged; new input method (default load_bearing), inputs for the stability critical temperatures and outputs critical_temperature, strength_critical_temperature, load_ratio, stability_load_ratio and stability_load_ratio_y. ([#435](https://github.com/CalcBasis/calcbasis/pull/435))
 - `mechanical/G-8414` 1.0.0 · added · First release. ([#434](https://github.com/CalcBasis/calcbasis/pull/434))
+- `mechanical/G-8417` 1.0.0 · added · First release.
 - `mechanical/G-8502` 1.0.0 · added · First release. ([#414](https://github.com/CalcBasis/calcbasis/pull/414))
 - `mechanical/G-8502` 1.1.0 · change · Adds option code gb50017: GB 50017 clause 17.2.5 with the steel overstrength η_y of table 17.2.2-3, times 1.1 for column sections of class S3 or S4, and its exemptions. Reason: Frames designed by the performance-based method of GB 50017 chapter 17 check strong column, weak beam with η_y instead of the GB 50011 factor η. Effect on results: GB 50011 results are unchanged. seismic_grade is now optional and needed only for GB 50011; new inputs code, column_class, column_steel, beam_steel and overstrength, new exemptions and a new warning axial_exemption_needs_s3. ([#421](https://github.com/CalcBasis/calcbasis/pull/421))
 - `mechanical/G-8505` 1.0.0 · added · First release. ([#415](https://github.com/CalcBasis/calcbasis/pull/415))

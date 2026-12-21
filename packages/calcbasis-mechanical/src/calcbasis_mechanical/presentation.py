@@ -2355,6 +2355,34 @@ PIPING = {
             "Use this for the anchor bolts of a skirt or stack base when the overturning moment lifts one side: it finds the neutral axis from equilibrium, with the bolts in tension and the concrete in compression, and gives the largest bolt stress and force and the largest concrete bearing stress. It is less conservative than the simplified bolt-circle formula. Compare the results with your allowable stresses yourself. It is part of the hosted service."
         ),
     },
+    "mechanical/G-1102": {
+        "group": "steel-sections",
+        "slug": "g-1102-en-steel-strength",
+        "guidance": (
+            "Use this to get f_y and f_u of a hot-rolled European steel grade (EN 10025, S235 to S460) for the thickness of the flange or plate, before a Eurocode 3 resistance check. It also gives ε for the section classification. For hollow sections use mechanical/G-1103. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1103": {
+        "group": "steel-sections",
+        "slug": "g-1103-en-hollow-section-strength",
+        "guidance": (
+            "Use this to get f_y and f_u of a hot-finished (EN 10210) or cold-formed (EN 10219) hollow section grade for its wall thickness, before a Eurocode 3 check of an RHS, SHS or CHS member. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7401": {
+        "group": "steel-stainless",
+        "slug": "g-7401-en-stainless-material",
+        "guidance": (
+            "Use this for a stainless steel member to Eurocode 3: it gives f_y, f_u, E and G of the EN 10088 grade for the product form and thickness, the nonlinear stress-strain curve of annex C, and the secant modulus to use for deflections at the service stresses. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-8417": {
+        "group": "steel-fire",
+        "slug": "g-8417-gb-high-temperature-steel",
+        "guidance": (
+            "Use this for steel that works for a long time at a raised temperature, such as flues, furnace supports or members near hot processes: it gives the design strength and elastic modulus at the steel temperature to GB 50017, the free thermal expansion and the 150 °C limit for high-strength bolts. Check the members with these values afterwards. For fire use the GB 51249 calculations. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

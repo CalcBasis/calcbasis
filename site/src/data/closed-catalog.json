@@ -100,6 +100,46 @@
       "name_zh": "钢结构拉弯与压弯构件",
       "description": "Axial force with bending and combined stress checks: the interaction equations of AISC 360, the beam-column strength and stability checks of GB 50017 and the yield criterion of EN 1993-1-1."
     },
+    "steel-stability": {
+      "name": "Steel frames: second-order effects, imperfections and bracing",
+      "name_zh": "钢结构二阶效应、初始缺陷与稳定支撑",
+      "description": "Amplifiers for second-order effects, the stiffness reductions and notional loads of the direct analysis method, sway and bow imperfections, and the strength and stiffness that stability bracing needs, to AISC 360 and EN 1993-1-1."
+    },
+    "steel-systems": {
+      "name": "Steel trusses, frames and lifting",
+      "name_zh": "钢结构桁架、框架与吊装",
+      "description": "Whole-structure calculations by structural mechanics: member forces and deflections of trusses, approximate frame analysis, and the forces in slings and lifting points when steelwork is lifted."
+    },
+    "steel-joints": {
+      "name": "Steel joints and connection details",
+      "name_zh": "钢结构节点与连接构造",
+      "description": "Beam-to-column joints, panel zones, gusset plates and other joint details of steel structures: the checks on the connected parts rather than on the bolts and welds themselves."
+    },
+    "steel-fire": {
+      "name": "Steel in fire",
+      "name_zh": "钢结构抗火",
+      "description": "Fire design of steel members: how strength and stiffness fall with temperature, the load level in the fire situation, critical temperatures and member resistance at elevated temperature."
+    },
+    "steel-composite": {
+      "name": "Steel-concrete composite beams",
+      "name_zh": "钢-混凝土组合梁",
+      "description": "Steel beams acting together with a concrete slab: the effective slab width, the shear connectors that tie the two together, and the strength and stiffness of the composite section."
+    },
+    "steel-plates": {
+      "name": "Steel plate buckling and plate girders",
+      "name_zh": "钢结构板件屈曲与板梁",
+      "description": "Elastic buckling of plate panels under compression, bending and shear and their interaction, as the basis for web and flange slenderness limits, effective widths and plate girder design."
+    },
+    "steel-cold-formed": {
+      "name": "Cold-formed steel sections",
+      "name_zh": "冷弯型钢",
+      "description": "Thin-walled sections formed cold from sheet and strip: the effect of rounded corners and cold working on section properties and strength, geometric limits, and member design to EN 1993-1-3."
+    },
+    "steel-stainless": {
+      "name": "Stainless steel members",
+      "name_zh": "不锈钢结构",
+      "description": "Where stainless steel design differs from carbon steel: the non-linear stress-strain curve and its secant modulus for deflections, section classification and effective widths, and member buckling curves to EN 1993-1-4."
+    },
     "vessel-basics": {
       "name": "Vessel design data, geometry and testing",
       "name_zh": "容器设计基础、几何与试验",
@@ -2362,7 +2402,7 @@
             "unit": "degC",
             "reason": "Outside −200 to 600 °C material stiffness and creep change the preload far more than thermal expansion does."
           },
-          "symbol_latex": "T_{b}"
+          "symbol_latex": "T_b"
         },
         {
           "name": "member_temperature",
@@ -3072,7 +3112,7 @@
             "unit": "degC",
             "reason": "Outside −200 to 600 °C material stiffness and creep change the preload far more than thermal expansion does."
           },
-          "symbol_latex": "T_{b}"
+          "symbol_latex": "T_b"
         },
         {
           "name": "member_temperature",
@@ -9485,6 +9525,1313 @@
       ]
     },
     {
+      "id": "mechanical/G-1102",
+      "name": "Nominal yield and tensile strength of hot-rolled structural steel (EN 1993-1-1 table 3.1)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Nominal f_y and f_u of a hot-rolled steel grade of EN 10025-2 to -6 (S235 to S460) for the element thickness up to 80 mm, from EN 1993-1-1 table 3.1, with f_u/f_y and the material factor ε.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "grade",
+          "description": "Steel grade and its product standard, for example S355 (EN 10025-2). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "S235 (EN 10025-2)",
+            "S275 (EN 10025-2)",
+            "S355 (EN 10025-2)",
+            "S450 (EN 10025-2)",
+            "S275N/NL (EN 10025-3)",
+            "S355N/NL (EN 10025-3)",
+            "S420N/NL (EN 10025-3)",
+            "S460N/NL (EN 10025-3)",
+            "S275M/ML (EN 10025-4)",
+            "S355M/ML (EN 10025-4)",
+            "S420M/ML (EN 10025-4)",
+            "S460M/ML (EN 10025-4)",
+            "S235W (EN 10025-5)",
+            "S355W (EN 10025-5)",
+            "S460Q/QL/QL1 (EN 10025-6)"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Nominal thickness t of the element (flange, web or wall) whose strength is wanted.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 400.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "yield_strength",
+          "description": "Nominal yield strength.",
+          "unit": "MPa",
+          "symbol": "f_y",
+          "symbol_latex": "f_{y}"
+        },
+        {
+          "name": "ultimate_strength",
+          "description": "Nominal ultimate tensile strength.",
+          "unit": "MPa",
+          "symbol": "f_u",
+          "symbol_latex": "f_{u}"
+        },
+        {
+          "name": "strength_ratio",
+          "description": "Ratio f_u/f_y, against the recommended 1.10.",
+          "unit": "1",
+          "symbol": "f_u/f_y",
+          "symbol_latex": "f_u / f_y"
+        },
+        {
+          "name": "epsilon",
+          "description": "Material factor for the width-to-thickness limits.",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "thickness_band",
+          "description": "Column pair of the table used: 1 for t ≤ 40 mm, 2 above.",
+          "unit": "1",
+          "symbol": "band",
+          "symbol_latex": "\\mathrm{band}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_y, f_u from EN 1993-1-1 table 3.1 (hot rolled), columns t ≤ 40 mm or 40 to 80 mm",
+          "latex": "f_y,\\ f_u = \\text{table 3.1 (hot rolled) for the grade and } t"
+        },
+        {
+          "text": "f_u/f_y ≥ 1.10 (recommended, 3.2.2)",
+          "latex": "\\frac{f_u}{f_y} \\ge 1.10 \\text{ (recommended, 3.2.2)}"
+        },
+        {
+          "text": "ε = √(235/f_y), f_y in N/mm²",
+          "latex": "\\varepsilon = \\sqrt{\\frac{235}{f_y}},\\ f_y \\text{ in N/mm}^2"
+        }
+      ],
+      "assumptions": [
+        "The simplified values of table 3.1 are used (3.2.1 b); a National Annex may require the values of the product standard instead.",
+        "A thickness of exactly 40 mm takes the first column pair."
+      ],
+      "limitations": [
+        "Thicknesses above 80 mm, and the EN 10219-1 grades above 40 mm, have no value in the table and are rejected: take R_eH and R_m from the product standard.",
+        "Nominal (characteristic) values only; partial factors γ_M are not applied.",
+        "Toughness and through-thickness quality (3.2.3, 3.2.4) are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005 Eurocode 3: Design of steel structures. Part 1-1: General rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "year": 2005,
+          "section": "3.2.1, 3.2.2 and table 3.1 (with corrigendum AC:2009); ε of table 5.2",
+          "note": "Read from a public copy of BS EN 1993-1-1:2005 incorporating the corrigenda: every value of both sheets of table 3.1 from the page images, the choice in 3.2.1 between the product standard and the table, the recommended f_u/f_y ≥ 1.10 of 3.2.2, and ε = √(235/f_y) of table 5.2."
+        }
+      ],
+      "related": [
+        "mechanical/G-1103",
+        "mechanical/G-1107",
+        "mechanical/G-2002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "S355 yield strength",
+        "S235 fy fu",
+        "Eurocode steel grade strength",
+        "EN 1993-1-1 table 3.1",
+        "EN 10025 yield strength thickness",
+        "nominal yield strength thickness",
+        "欧标钢材屈服强度",
+        "S355 屈服强度",
+        "欧标钢材强度 板厚"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1102-en-steel-strength",
+      "guidance": "Use this to get f_y and f_u of a hot-rolled European steel grade (EN 10025, S235 to S460) for the thickness of the flange or plate, before a Eurocode 3 resistance check. It also gives ε for the section classification. For hollow sections use mechanical/G-1103. It is part of the hosted service.",
+      "updated": "2026-12-21T23:08:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "0c52bce49a841ef1",
+      "featured_case": "G-1102-V1",
+      "featured_cases": [
+        {
+          "id": "G-1102-V1",
+          "title": "S355 flange 20 mm thick",
+          "kind": "published",
+          "source": "EN 1993-1-1:2005+AC:2009 table 3.1, EN 10025-2 S 355, t ≤ 40 mm: f_y = 355, f_u = 490 N/mm² (490 as corrected by AC2), read from the standard. f_u/f_y = 1.3803; ε = √(235/355) = 0.8136.",
+          "inputs": {
+            "grade": "S355 (EN 10025-2)",
+            "thickness": {
+              "value": 20,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "yield_strength": {
+                "value": 355,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              },
+              "ultimate_strength": {
+                "value": 490,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              },
+              "strength_ratio": {
+                "value": 1.38028169,
+                "unit": "1",
+                "rel_tol": 1e-09
+              },
+              "epsilon": {
+                "value": 0.813616513,
+                "unit": "1",
+                "rel_tol": 1e-08
+              }
+            }
+          }
+        },
+        {
+          "id": "G-1102-V3",
+          "title": "S235 web 10 mm",
+          "kind": "hand_calculation",
+          "source": "Table 3.1 S 235, t ≤ 40 mm, 235 and 360 N/mm²; ε = 1 exactly; f_u/f_y = 360/235 = 1.531915.",
+          "inputs": {
+            "grade": "S235 (EN 10025-2)",
+            "thickness": {
+              "value": 10,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "yield_strength": {
+                "value": 235,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              },
+              "epsilon": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-12
+              },
+              "strength_ratio": {
+                "value": 1.531914894,
+                "unit": "1",
+                "rel_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-1103",
+      "name": "Nominal yield and tensile strength of structural hollow sections (EN 1993-1-1 table 3.1)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Nominal f_y and f_u of a hot-finished (EN 10210-1) or cold-formed (EN 10219-1) hollow section grade for the wall thickness, from the second sheet of EN 1993-1-1 table 3.1, with f_u/f_y and ε.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "grade",
+          "description": "Hollow section grade and its product standard, for example S355H (EN 10210-1) or S355NH/NLH (EN 10219-1). No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "S235H (EN 10210-1)",
+            "S275H (EN 10210-1)",
+            "S355H (EN 10210-1)",
+            "S275NH/NLH (EN 10210-1)",
+            "S355NH/NLH (EN 10210-1)",
+            "S420NH/NLH (EN 10210-1)",
+            "S460NH/NLH (EN 10210-1)",
+            "S235H (EN 10219-1)",
+            "S275H (EN 10219-1)",
+            "S355H (EN 10219-1)",
+            "S275NH/NLH (EN 10219-1)",
+            "S355NH/NLH (EN 10219-1)",
+            "S460NH/NLH (EN 10219-1)",
+            "S275MH/MLH (EN 10219-1)",
+            "S355MH/MLH (EN 10219-1)",
+            "S420MH/MLH (EN 10219-1)",
+            "S460MH/MLH (EN 10219-1)"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Nominal thickness t of the element (flange, web or wall) whose strength is wanted.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 400.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "yield_strength",
+          "description": "Nominal yield strength.",
+          "unit": "MPa",
+          "symbol": "f_y",
+          "symbol_latex": "f_{y}"
+        },
+        {
+          "name": "ultimate_strength",
+          "description": "Nominal ultimate tensile strength.",
+          "unit": "MPa",
+          "symbol": "f_u",
+          "symbol_latex": "f_{u}"
+        },
+        {
+          "name": "strength_ratio",
+          "description": "Ratio f_u/f_y, against the recommended 1.10.",
+          "unit": "1",
+          "symbol": "f_u/f_y",
+          "symbol_latex": "f_u / f_y"
+        },
+        {
+          "name": "epsilon",
+          "description": "Material factor for the width-to-thickness limits.",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "thickness_band",
+          "description": "Column pair of the table used: 1 for t ≤ 40 mm, 2 above.",
+          "unit": "1",
+          "symbol": "band",
+          "symbol_latex": "\\mathrm{band}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_y, f_u from EN 1993-1-1 table 3.1 (hollow sections), columns t ≤ 40 mm or 40 to 80 mm",
+          "latex": "f_y,\\ f_u = \\text{table 3.1 (hollow sections) for the grade and } t"
+        },
+        {
+          "text": "f_u/f_y ≥ 1.10 (recommended, 3.2.2)",
+          "latex": "\\frac{f_u}{f_y} \\ge 1.10 \\text{ (recommended, 3.2.2)}"
+        },
+        {
+          "text": "ε = √(235/f_y), f_y in N/mm²",
+          "latex": "\\varepsilon = \\sqrt{\\frac{235}{f_y}},\\ f_y \\text{ in N/mm}^2"
+        }
+      ],
+      "assumptions": [
+        "The simplified values of table 3.1 are used (3.2.1 b); a National Annex may require the values of the product standard instead.",
+        "A thickness of exactly 40 mm takes the first column pair."
+      ],
+      "limitations": [
+        "Thicknesses above 80 mm, and the EN 10219-1 grades above 40 mm, have no value in the table and are rejected: take R_eH and R_m from the product standard.",
+        "Nominal (characteristic) values only; partial factors γ_M are not applied.",
+        "Toughness and through-thickness quality (3.2.3, 3.2.4) are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-1:2005 Eurocode 3: Design of steel structures. Part 1-1: General rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "year": 2005,
+          "section": "3.2.1, 3.2.2 and table 3.1 (with corrigendum AC:2009); ε of table 5.2",
+          "note": "Read from a public copy of BS EN 1993-1-1:2005 incorporating the corrigenda: every value of both sheets of table 3.1 from the page images, the choice in 3.2.1 between the product standard and the table, the recommended f_u/f_y ≥ 1.10 of 3.2.2, and ε = √(235/f_y) of table 5.2."
+        }
+      ],
+      "related": [
+        "mechanical/G-1102",
+        "mechanical/G-1202",
+        "mechanical/G-1203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 3,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "hollow section yield strength",
+        "S355H fy",
+        "EN 10210 strength",
+        "EN 10219 strength",
+        "cold formed hollow section steel strength",
+        "RHS SHS CHS steel grade",
+        "欧标空心型钢强度",
+        "冷成型钢管 屈服强度",
+        "热成型钢管 屈服强度"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1103-en-hollow-section-strength",
+      "guidance": "Use this to get f_y and f_u of a hot-finished (EN 10210) or cold-formed (EN 10219) hollow section grade for its wall thickness, before a Eurocode 3 check of an RHS, SHS or CHS member. It is part of the hosted service.",
+      "updated": "2026-12-21T23:08:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "5d4ebf051ae0ec84",
+      "featured_case": "G-1103-V1",
+      "featured_cases": [
+        {
+          "id": "G-1103-V1",
+          "title": "S355H hot-finished RHS, 12.5 mm wall",
+          "kind": "published",
+          "source": "EN 1993-1-1:2005 table 3.1 (continued), EN 10210-1 S 355 H, t ≤ 40 mm: f_y = 355, f_u = 510 N/mm², read from the standard. ε = √(235/355) = 0.8136.",
+          "inputs": {
+            "grade": "S355H (EN 10210-1)",
+            "thickness": {
+              "value": 12.5,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "yield_strength": {
+                "value": 355,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              },
+              "ultimate_strength": {
+                "value": 510,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              },
+              "epsilon": {
+                "value": 0.813616513,
+                "unit": "1",
+                "rel_tol": 1e-08
+              }
+            }
+          }
+        },
+        {
+          "id": "G-1103-V4",
+          "title": "S235H cold-formed, 5 mm",
+          "kind": "hand_calculation",
+          "source": "EN 10219-1 S 235 H, t ≤ 40 mm, 235 and 360 N/mm²; ε = 1.",
+          "inputs": {
+            "grade": "S235H (EN 10219-1)",
+            "thickness": {
+              "value": 5,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "yield_strength": {
+                "value": 235,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              },
+              "epsilon": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7401",
+      "name": "Stainless steel strengths and stress-strain curve (EN 1993-1-4)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Nominal f_y and f_u of a structural stainless steel grade of EN 10088 for the product form and thickness (EN 1993-1-4 table 2.1), its E and G, the coefficient n of table 4.1, the two-stage Ramberg-Osgood stress-strain curve of annex C, and the secant modulus for deflections (4.2).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "grade",
+          "description": "Stainless steel number of EN 10088, for example 1.4301. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "1.4003",
+            "1.4016",
+            "1.4512",
+            "1.4306",
+            "1.4307",
+            "1.4541",
+            "1.4301",
+            "1.4401",
+            "1.4404",
+            "1.4539",
+            "1.4571",
+            "1.4432",
+            "1.4435",
+            "1.4311",
+            "1.4406",
+            "1.4439",
+            "1.4529",
+            "1.4547",
+            "1.4318",
+            "1.4362",
+            "1.4462"
+          ]
+        },
+        {
+          "name": "product_form",
+          "description": "Product form, the column group of table 2.1: cold_rolled_strip, hot_rolled_strip, hot_rolled_plate or bars_rods_sections. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "cold_rolled_strip",
+            "hot_rolled_strip",
+            "hot_rolled_plate",
+            "bars_rods_sections"
+          ]
+        },
+        {
+          "name": "thickness",
+          "description": "Nominal thickness t of the product.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 400.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "direction",
+          "description": "Direction of the stress relative to rolling, for n of table 4.1.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "longitudinal",
+            "transverse"
+          ],
+          "default": {
+            "value": "longitudinal",
+            "reason": "4.2(5): the longitudinal value is used when the rolling direction is not known."
+          }
+        },
+        {
+          "name": "coefficient_n",
+          "description": "Optional. Coefficient n from measured properties, ln 20 / ln(f_y/R_p0.01); replaces table 4.1 and is needed for grades it does not list.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 50.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "elongation",
+          "description": "Optional. Elongation after fracture A from EN 10088, as a fraction; caps ε_u.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "stress",
+          "description": "Optional. Stress σ at which the strain on the curve of annex C is wanted, up to f_u.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "tension_flange_stress",
+          "description": "Optional. Serviceability stress σ_1 in the tension flange, for the secant modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_1",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_1"
+        },
+        {
+          "name": "compression_flange_stress",
+          "description": "Optional. Serviceability stress σ_2 in the compression flange (as a positive value).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_2",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_2"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "yield_strength",
+          "description": "Nominal yield strength (0.2 % proof stress).",
+          "unit": "MPa",
+          "symbol": "f_y",
+          "symbol_latex": "f_{y}"
+        },
+        {
+          "name": "ultimate_strength",
+          "description": "Nominal ultimate tensile strength.",
+          "unit": "MPa",
+          "symbol": "f_u",
+          "symbol_latex": "f_{u}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "unit": "MPa",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus E/(2(1 + ν)), ν = 0.3.",
+          "unit": "MPa",
+          "symbol": "G",
+          "symbol_latex": "G"
+        },
+        {
+          "name": "coefficient_n",
+          "description": "Coefficient n used.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "tangent_modulus_at_yield",
+          "description": "Tangent modulus of the curve at f_y.",
+          "unit": "MPa",
+          "symbol": "E_y",
+          "symbol_latex": "E_y"
+        },
+        {
+          "name": "ultimate_strain",
+          "description": "Ultimate strain at f_u.",
+          "unit": "1",
+          "symbol": "ε_u",
+          "symbol_latex": "\\varepsilon_u"
+        },
+        {
+          "name": "strain_at_stress",
+          "description": "Total strain at the stress σ by (C.1).",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "\\varepsilon"
+        },
+        {
+          "name": "secant_modulus_tension",
+          "description": "Secant modulus at σ_1.",
+          "unit": "MPa",
+          "symbol": "E_s,1",
+          "symbol_latex": "E_{s,1}"
+        },
+        {
+          "name": "secant_modulus_compression",
+          "description": "Secant modulus at σ_2.",
+          "unit": "MPa",
+          "symbol": "E_s,2",
+          "symbol_latex": "E_{s,2}"
+        },
+        {
+          "name": "secant_modulus_service",
+          "description": "Secant modulus for deflections.",
+          "unit": "MPa",
+          "symbol": "E_s,ser",
+          "symbol_latex": "E_{s,ser}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "exponent_m",
+          "description": "Exponent of the second stage of the curve.",
+          "unit": "1",
+          "symbol": "m",
+          "symbol_latex": "m"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "f_y, f_u = EN 1993-1-4 table 2.1 for the grade, product form and t",
+          "latex": "f_y,\\ f_u = \\text{EN 1993-1-4 table 2.1 for the grade, product form and } t"
+        },
+        {
+          "text": "E = 200000 MPa; 195000 MPa for 1.4539, 1.4529, 1.4547; 220000 MPa for ferritic grades",
+          "latex": "E = 200\\,000;\\ 195\\,000\\ (1.4539,\\ 1.4529,\\ 1.4547);\\ 220\\,000 \\text{ (ferritic) MPa}"
+        },
+        {
+          "text": "G = E/(2·(1 + ν)) = E/2.6",
+          "latex": "G = \\frac{E}{2(1 + \\nu)} = \\frac{E}{2.6}"
+        },
+        {
+          "text": "n from table 4.1, or measured: n = ln 20 / ln(f_y/R_p0.01)",
+          "latex": "n \\text{ from table 4.1, or } n = \\frac{\\ln 20}{\\ln\\left(f_y / R_{p0.01}\\right)}"
+        },
+        {
+          "text": "ε = σ/E + 0.002·(σ/f_y)^n for σ ≤ f_y",
+          "latex": "\\varepsilon = \\frac{\\sigma}{E} + 0.002 \\left(\\frac{\\sigma}{f_y}\\right)^n \\quad (\\sigma \\le f_y)"
+        },
+        {
+          "text": "ε = 0.002 + f_y/E + (σ − f_y)/E_y + ε_u·((σ − f_y)/(f_u − f_y))^m, f_y < σ ≤ f_u",
+          "latex": "\\varepsilon = 0.002 + \\frac{f_y}{E} + \\frac{\\sigma - f_y}{E_y} + \\varepsilon_u \\left(\\frac{\\sigma - f_y}{f_u - f_y}\\right)^m \\quad (f_y < \\sigma \\le f_u)"
+        },
+        {
+          "text": "E_y = E/(1 + 0.002·n·E/f_y); ε_u = 1 − f_y/f_u ≤ A; m = 1 + 3.5·f_y/f_u",
+          "latex": "E_y = \\frac{E}{1 + 0.002\\, n\\, E / f_y}; \\quad \\varepsilon_u = 1 - \\frac{f_y}{f_u} \\le A; \\quad m = 1 + 3.5 \\frac{f_y}{f_u}"
+        },
+        {
+          "text": "E_s,i = E/(1 + 0.002·(E/σ_i)·(σ_i/f_y)^n); E_s,ser = (E_s,1 + E_s,2)/2",
+          "latex": "E_{s,i} = \\frac{E}{1 + 0.002 \\dfrac{E}{\\sigma_i} \\left(\\dfrac{\\sigma_i}{f_y}\\right)^n}; \\quad E_{s,ser} = \\frac{E_{s,1} + E_{s,2}}{2}"
+        }
+      ],
+      "assumptions": [
+        "Merged cells of table 2.1 apply to every grade they span; the footnoted thickness limits (25 mm for ferritic plate, 100 mm for ferritic bars, 160 mm for 1.4362 bars) replace the column heading.",
+        "With only one flange stress given, E_s,ser is the secant modulus at that stress."
+      ],
+      "limitations": [
+        "EN 1993-1-4:2006 as first published; amendment A1:2015 revised table 2.1 and is not reflected.",
+        "Annealed material; cold-worked strength classes are not covered.",
+        "Stresses above f_y are not accepted for the secant modulus, and the curve stops at f_u."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-4:2006 Eurocode 3: Design of steel structures. Part 1-4: Supplementary rules for stainless steels",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "year": 2006,
+          "section": "2.1.2, 2.1.3, table 2.1; 4.2 (4.1), (4.2), table 4.1; annex C (C.1)",
+          "note": "Read from a public copy of the 2006 text without amendment A1:2015: every cell of table 2.1 and table 4.1 from the page images, the moduli of 2.1.3, the secant modulus of 4.2 and the stress-strain curve of annex C. A1 changed table 2.1; check which edition your project uses."
+        }
+      ],
+      "related": [
+        "mechanical/G-1102",
+        "mechanical/G-1107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 12,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 3,
+          "reject": 4
+        }
+      },
+      "keywords": [
+        "stainless steel yield strength",
+        "EN 1993-1-4 table 2.1",
+        "Ramberg-Osgood stainless",
+        "stainless steel stress strain curve",
+        "secant modulus stainless deflection",
+        "1.4301 yield strength",
+        "1.4404 1.4462 duplex strength",
+        "不锈钢 屈服强度",
+        "不锈钢 应力应变曲线",
+        "不锈钢 割线模量",
+        "Ramberg-Osgood 模型"
+      ],
+      "group": "steel-stainless",
+      "slug": "g-7401-en-stainless-material",
+      "guidance": "Use this for a stainless steel member to Eurocode 3: it gives f_y, f_u, E and G of the EN 10088 grade for the product form and thickness, the nonlinear stress-strain curve of annex C, and the secant modulus to use for deflections at the service stresses. It is part of the hosted service.",
+      "updated": "2026-12-21T23:08:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "ae0b4269ed4264ac",
+      "featured_case": "G-7401-V1",
+      "featured_cases": [
+        {
+          "id": "G-7401-V1",
+          "title": "1.4301 hot rolled plate 10 mm, curve at 300 MPa and secant moduli",
+          "kind": "published",
+          "source": "EN 1993-1-4:2006 table 2.1, 1.4301 hot rolled plate (t ≤ 75 mm): f_y = 210, f_u = 520 N/mm², read from the standard; E = 200000 (2.1.3); n = 6 longitudinal (table 4.1). Hand check: E_y = 200000/(1 + 0.002·6·200000/210) = 16091.95; ε_u = 1 − 210/520 = 0.59615; m = 1 + 3.5·210/520 = 2.41346; ε(300) = 0.002 + 0.00105 + 90/16091.95 + 0.59615·(90/310)^2.41346 = 0.038776. E_s,1 at 150 MPa = 147692.9, E_s,2 at 120 MPa = 179203.2, mean 163448.1.",
+          "inputs": {
+            "grade": "1.4301",
+            "product_form": "hot_rolled_plate",
+            "thickness": {
+              "value": 10,
+              "unit": "mm"
+            },
+            "stress": {
+              "value": 300,
+              "unit": "MPa"
+            },
+            "tension_flange_stress": {
+              "value": 150,
+              "unit": "MPa"
+            },
+            "compression_flange_stress": {
+              "value": 120,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "yield_strength": {
+                "value": 210,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              },
+              "ultimate_strength": {
+                "value": 520,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              },
+              "elastic_modulus": {
+                "value": 200000,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              },
+              "coefficient_n": {
+                "value": 6,
+                "unit": "1",
+                "rel_tol": 1e-12
+              },
+              "tangent_modulus_at_yield": {
+                "value": 16091.954023,
+                "unit": "MPa",
+                "rel_tol": 1e-08
+              },
+              "ultimate_strain": {
+                "value": 0.596153846,
+                "unit": "1",
+                "rel_tol": 1e-08
+              },
+              "strain_at_stress": {
+                "value": 0.0387758214,
+                "unit": "1",
+                "rel_tol": 1e-08
+              },
+              "secant_modulus_tension": {
+                "value": 147692.945034,
+                "unit": "MPa",
+                "rel_tol": 1e-08
+              },
+              "secant_modulus_compression": {
+                "value": 179203.212941,
+                "unit": "MPa",
+                "rel_tol": 1e-08
+              },
+              "secant_modulus_service": {
+                "value": 163448.078987,
+                "unit": "MPa",
+                "rel_tol": 1e-08
+              }
+            }
+          }
+        },
+        {
+          "id": "G-7401-V2",
+          "title": "Duplex 1.4462 plate 20 mm at 400 MPa",
+          "kind": "hand_calculation",
+          "source": "Table 2.1 1.4462 hot rolled plate: 460 and 640 N/mm²; n = 5. ε(400) = 400/200000 + 0.002·(400/460)^5 = 0.0029944; E_s at 400 MPa = 200000/(1 + 0.002·500·(400/460)^5) = 133584.8.",
+          "inputs": {
+            "grade": "1.4462",
+            "product_form": "hot_rolled_plate",
+            "thickness": {
+              "value": 20,
+              "unit": "mm"
+            },
+            "stress": {
+              "value": 400,
+              "unit": "MPa"
+            },
+            "tension_flange_stress": {
+              "value": 400,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "yield_strength": {
+                "value": 460,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              },
+              "ultimate_strength": {
+                "value": 640,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              },
+              "strain_at_stress": {
+                "value": 0.00299435347,
+                "unit": "1",
+                "rel_tol": 1e-08
+              },
+              "secant_modulus_service": {
+                "value": 133584.763432,
+                "unit": "MPa",
+                "rel_tol": 1e-08
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-8417",
+      "name": "Steel strength and stiffness in a lasting high-temperature environment, 100 to 600 °C (GB 50017)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Reduction of the design strength and of the elastic modulus of structural steel that works for a long time at a raised temperature, such as flues, furnace and hot-process structures, from the table in the commentary to GB 50017-2017 clause 18.3.2, with the free thermal expansion and the 150 °C limit for high-strength bolts. It is not for fire.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "steel_temperature",
+          "description": "Temperature T_s of the steel in service, from a heat transfer analysis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "T_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 600.0,
+            "unit": "degC",
+            "reason": "Table 24 ends at 600 °C; for fire use the GB 51249 calculations."
+          },
+          "symbol_latex": "T_s"
+        },
+        {
+          "name": "design_strength",
+          "description": "Optional. Design strength f of the steel at ambient temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2000.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus E at ambient temperature.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 300000.0,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "GB 50017-2017 table 4.4.8.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "reference_temperature",
+          "description": "Temperature T_0 at which the member length is fixed, for the thermal expansion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_0",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "A usual erection temperature; give the actual one.",
+            "unit": "degC"
+          },
+          "symbol_latex": "T_0"
+        },
+        {
+          "name": "member_length",
+          "description": "Optional. Length L of the member, for its free expansion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1000000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "bolt_temperature",
+          "description": "Optional. Temperature of the high-strength bolts after any insulation, checked against 150 °C.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_b",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T_b"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "strength_factor",
+          "description": "Ratio of the design strength at T_s to that at ambient temperature.",
+          "unit": "1",
+          "symbol": "η_T",
+          "symbol_latex": "\\eta_T"
+        },
+        {
+          "name": "modulus_factor",
+          "description": "Ratio of the elastic modulus at T_s to that at ambient temperature.",
+          "unit": "1",
+          "symbol": "χ_T",
+          "symbol_latex": "\\chi_T"
+        },
+        {
+          "name": "design_strength_at_temperature",
+          "description": "Design strength at T_s.",
+          "unit": "MPa",
+          "symbol": "f_T",
+          "symbol_latex": "f_T"
+        },
+        {
+          "name": "elastic_modulus_at_temperature",
+          "description": "Elastic modulus at T_s.",
+          "unit": "MPa",
+          "symbol": "E_T",
+          "symbol_latex": "E_T"
+        },
+        {
+          "name": "thermal_strain",
+          "description": "Free thermal strain from T_0 to T_s.",
+          "unit": "1",
+          "symbol": "ε_T",
+          "symbol_latex": "\\varepsilon_T"
+        },
+        {
+          "name": "free_expansion",
+          "description": "Free change of length of the member from T_0 to T_s.",
+          "unit": "mm",
+          "symbol": "ΔL",
+          "symbol_latex": "\\Delta L"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "lower_table_temperature",
+          "description": "Lower of the two table rows used.",
+          "unit": "degC",
+          "symbol": "T_1",
+          "symbol_latex": "T_{1}"
+        },
+        {
+          "name": "upper_table_temperature",
+          "description": "Upper of the two table rows used.",
+          "unit": "degC",
+          "symbol": "T_2",
+          "symbol_latex": "T_{2}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "η_T = χ_T = 1 for T_s ≤ 100 °C",
+          "latex": "\\eta_T = \\chi_T = 1 \\quad (T_s \\le 100\\,^\\circ\\mathrm{C})"
+        },
+        {
+          "text": "η_T, χ_T = GB 50017 commentary table 24 at T_s, linear between rows (to 600 °C)",
+          "latex": "\\eta_T,\\ \\chi_T = \\text{table 24 at } T_s \\text{ (linear between rows)}"
+        },
+        {
+          "text": "f_T = η_T·f; E_T = χ_T·E",
+          "latex": "f_T = \\eta_T f; \\quad E_T = \\chi_T E"
+        },
+        {
+          "text": "ε_T = α_s·(T_s − T_0), α_s = 12×10⁻⁶ /°C; ΔL = ε_T·L",
+          "latex": "\\varepsilon_T = \\alpha_s (T_s - T_0),\\ \\alpha_s = 12 \\times 10^{-6}\\,/^\\circ\\mathrm{C}; \\quad \\Delta L = \\varepsilon_T L"
+        },
+        {
+          "text": "T_b ≤ 150 °C for high-strength bolts",
+          "latex": "T_b \\le 150\\,^\\circ\\mathrm{C} \\text{ for high-strength bolts}"
+        }
+      ],
+      "assumptions": [
+        "Between the temperatures listed in table 24 the factors are interpolated linearly (our reading; the standard gives no rule).",
+        "The temperature is a lasting service temperature of the steel, found by a heat transfer analysis; the factors allow for long exposure and differ from the fire values of GB 51249.",
+        "The expansion coefficient is that of table 4.4.8 and is taken as constant over the range."
+      ],
+      "limitations": [
+        "Only the material factors, the free expansion and the bolt temperature limit: the members and their connections still have to be checked with f_T and E_T, including the stresses from restrained expansion.",
+        "Members or connections that rely on prestress (such as slip-resistant bolted joints) need a separate assessment of creep and relaxation above 100 °C; this is not covered.",
+        "Not for fire: use the GB 51249 calculations for that.",
+        "Insulation itself (heat shields, refractory linings, water jackets) is not designed here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017 钢结构设计标准 (Standard for design of steel structures), clause 18.3 and its commentary",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of China",
+          "year": 2017,
+          "section": "18.3.1, 18.3.2, commentary 18.3.2 and table 24; table 4.4.8",
+          "note": "Read from a public copy of the standard with its commentary: all 30 rows of table 24 (η_T and χ_T from 100 to 600 °C), the rule that at 100 °C and below the ambient strength and modulus apply, and the linear expansion coefficient 12×10⁻⁶ per °C of table 4.4.8. The commentary text as copied gives the coefficient as 1.2×10⁻⁶, a tenth of table 4.4.8; the table value is used. Clause 18.3.3 has been replaced by GB 55006-2021 clause 6.3.4."
+        },
+        {
+          "title": "GB 55006-2021 钢结构通用规范 (General code for steel structures), clause 6.3.4 and its commentary",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of China",
+          "year": 2021,
+          "section": "6.3.4",
+          "note": "Read from a public copy: above 100 °C the temperature action has to be checked; after insulation, high-strength bolts should not exceed 150 °C."
+        }
+      ],
+      "related": [
+        "mechanical/G-8405",
+        "mechanical/G-1107",
+        "mechanical/G-8413"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 13,
+        "by_kind": {
+          "boundary": 4,
+          "hand_calculation": 3,
+          "published": 3,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "high temperature environment steel",
+        "steel strength reduction temperature",
+        "elevated temperature design strength",
+        "hot process steel structure",
+        "GB 50017 18.3",
+        "高温环境",
+        "高温工作环境",
+        "钢材强度设计值折减",
+        "高温弹性模量",
+        "隔热",
+        "烟道钢结构"
+      ],
+      "group": "steel-fire",
+      "slug": "g-8417-gb-high-temperature-steel",
+      "guidance": "Use this for steel that works for a long time at a raised temperature, such as flues, furnace supports or members near hot processes: it gives the design strength and elastic modulus at the steel temperature to GB 50017, the free thermal expansion and the 150 °C limit for high-strength bolts. Check the members with these values afterwards. For fire use the GB 51249 calculations. It is part of the hosted service.",
+      "updated": "2026-12-21T23:08:49+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "aaeb187edf8c873e",
+      "featured_case": "G-8417-V1",
+      "featured_cases": [
+        {
+          "id": "G-8417-V1",
+          "title": "Flue girder at 300 °C, Q235 design strength 215 MPa, 10 m long",
+          "kind": "published",
+          "source": "GB 50017-2017 commentary to clause 18.3.2, table 24, row 300 °C: η_T = 0.778, χ_T = 0.916, read from the standard. f_T = 0.778 × 215 = 167.27 MPa; E_T = 0.916 × 206000 = 188696 MPa; ε_T = 12e-6 × (300 − 20) = 0.00336; ΔL = 0.00336 × 10000 = 33.6 mm.",
+          "inputs": {
+            "steel_temperature": {
+              "value": 300,
+              "unit": "degC"
+            },
+            "design_strength": {
+              "value": 215,
+              "unit": "MPa"
+            },
+            "member_length": {
+              "value": 10000,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "strength_factor": {
+                "value": 0.778,
+                "unit": "1",
+                "rel_tol": 1e-12
+              },
+              "modulus_factor": {
+                "value": 0.916,
+                "unit": "1",
+                "rel_tol": 1e-12
+              },
+              "design_strength_at_temperature": {
+                "value": 167.27,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              },
+              "elastic_modulus_at_temperature": {
+                "value": 188696,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              },
+              "thermal_strain": {
+                "value": 0.00336,
+                "unit": "1",
+                "rel_tol": 1e-12
+              },
+              "free_expansion": {
+                "value": 33.6,
+                "unit": "mm",
+                "rel_tol": 1e-12
+              }
+            }
+          }
+        },
+        {
+          "id": "G-8417-V3",
+          "title": "450 °C, between the rows for 440 and 460 °C",
+          "kind": "hand_calculation",
+          "source": "Linear between 440 °C (0.584, 0.763) and 460 °C (0.551, 0.722): η_T = 0.584 − 0.5 × 0.033 = 0.5675; χ_T = 0.763 − 0.5 × 0.041 = 0.7425. f_T = 0.5675 × 215 = 122.0125 MPa; E_T = 0.7425 × 206000 = 152955 MPa.",
+          "inputs": {
+            "steel_temperature": {
+              "value": 450,
+              "unit": "degC"
+            },
+            "design_strength": {
+              "value": 215,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "strength_factor": {
+                "value": 0.5675,
+                "unit": "1",
+                "rel_tol": 1e-12
+              },
+              "modulus_factor": {
+                "value": 0.7425,
+                "unit": "1",
+                "rel_tol": 1e-12
+              },
+              "design_strength_at_temperature": {
+                "value": 122.0125,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              },
+              "elastic_modulus_at_temperature": {
+                "value": 152955,
+                "unit": "MPa",
+                "rel_tol": 1e-12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
       "id": "mechanical/P-216",
       "name": "Branch reinforcement by the pressure area method",
       "version": "1.0.0",
@@ -10760,7 +12107,7 @@
             "hard_min_exclusive": false,
             "unit": "mm"
           },
-          "symbol_latex": "ε"
+          "symbol_latex": "\\varepsilon"
         },
         {
           "name": "angle",
@@ -28497,7 +29844,7 @@
       "group": "vessel-supports",
       "slug": "v-6602-upending-lug-loads",
       "guidance": "Use this when a column or vertical vessel is turned from horizontal to vertical with a main crane on the top lugs or trunnions and a tail crane on a tail lug: it gives the load on each at any angle, split along and across the vessel axis, and the largest values over the whole lift. The lugs, their welds and the shell still have to be checked for these loads. It is part of the hosted service.",
-      "updated": "2026-12-19T03:33:01+00:00",
+      "updated": "2026-12-19T03:36:20+00:00",
       "changes": [
         {
           "version": "1.0.0",
