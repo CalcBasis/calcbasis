@@ -1,0 +1,179 @@
+calculation: mechanical/G-8010
+cases:
+- id: G-8010-V1
+  title: Office tower, 200 m
+  kind: hand_calculation
+  source: 'Limit 0.28: 0.15/0.28 = 0.5357, 0.25/0.28 = 0.8929.'
+  inputs:
+    occupancy: office_hotel
+    height: 200 m
+    along_wind_acceleration: 0.15 m/s**2
+    across_wind_acceleration: 0.25 m/s**2
+  expect:
+    no_warnings: true
+    results:
+      along_ratio:
+        value: 0.5357142857142857
+        unit: '1'
+        rel_tol: 1.0e-09
+      across_ratio:
+        value: 0.8928571428571428
+        unit: '1'
+        rel_tol: 1.0e-09
+      acceleration_limit:
+        value: 0.28
+        unit: m/s**2
+        rel_tol: 1.0e-12
+      check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8010-V2
+  title: Residential tower above the limit
+  kind: hand_calculation
+  source: 0.24/0.20 = 1.2.
+  inputs:
+    occupancy: residential
+    height: 180 m
+    across_wind_acceleration: 0.24 m/s**2
+  expect:
+    warnings:
+    - comfort_exceeded
+    results:
+      acceleration_limit:
+        value: 0.2
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      across_ratio:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8010-V3
+  title: Cylindrical tower below the critical speed
+  kind: hand_calculation
+  source: v_cr = 5·40/4.0 = 50 m/s; v_n = 40·√(2.0·0.55) = 41.95 m/s; 0.8390.
+  inputs:
+    occupancy: residential
+    height: 160 m
+    diameter: 40 m
+    period: 4.0 s
+    height_factor: 2.0
+    basic_pressure: 0.55
+  expect:
+    no_warnings: true
+    results:
+      acceleration_limit:
+        value: 0.2
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_speed:
+        value: 50.0
+        unit: m/s
+        rel_tol: 1.0e-09
+      top_speed:
+        value: 41.95235392680607
+        unit: m/s
+        rel_tol: 1.0e-09
+      speed_ratio:
+        value: 0.8390470785361214
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8010-V4
+  title: Cylindrical tower above the critical speed
+  kind: hand_calculation
+  source: 'v_cr = 5·30/5.0 = 30 m/s < 41.95 m/s: 1.3984.'
+  inputs:
+    occupancy: office_hotel
+    height: 155 m
+    diameter: 30 m
+    period: 5.0 s
+    height_factor: 2.0
+    basic_pressure: 0.55
+  expect:
+    warnings:
+    - vortex_resonance
+    results:
+      acceleration_limit:
+        value: 0.28
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      top_speed:
+        value: 41.9524
+        unit: m/s
+        rel_tol: 1.0e-05
+      critical_speed:
+        value: 30.0
+        unit: m/s
+        rel_tol: 1.0e-05
+      speed_ratio:
+        value: 1.3984117975602024
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8010-B1
+  title: 'Boundary: exactly 150 m'
+  kind: boundary
+  source: The check is required from 150 m.
+  inputs:
+    occupancy: office_hotel
+    height: 150 m
+  expect:
+    no_warnings: true
+    results:
+      acceleration_limit:
+        value: 0.28
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      check_required:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8010-B2
+  title: 'Boundary: 120 m, check not required'
+  kind: boundary
+  source: Below 150 m.
+  inputs:
+    occupancy: residential
+    height: 120 m
+    along_wind_acceleration: 0.1 m/s**2
+  expect:
+    warnings:
+    - below_150_m
+    results:
+      acceleration_limit:
+        value: 0.2
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      check_required:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      along_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8010-R1
+  title: 'Reject: unknown occupancy'
+  kind: reject
+  inputs:
+    occupancy: school
+    height: 200 m
+  expect_error: invalid_value
+- id: G-8010-R2
+  title: 'Reject: zero height'
+  kind: reject
+  inputs:
+    occupancy: residential
+    height: 0 m
+  expect_error: out_of_scope

@@ -1,0 +1,149 @@
+calculation: mechanical/G-8110
+cases:
+- id: G-8110-V1
+  title: Office floor at 2.5 Hz
+  kind: hand_calculation
+  source: Limit 0.07 − 0.02·0.25 = 0.065; 0.05/0.065 = 0.7692.
+  inputs:
+    occupancy: residence_office
+    frequency: 2.5 Hz
+    acceleration: 0.05 m/s**2
+  expect:
+    warnings:
+    - low_frequency
+    results:
+      acceleration_limit:
+        value: 0.065
+        unit: m/s**2
+        rel_tol: 1.0e-09
+      ratio:
+        value: 0.7692307692307693
+        unit: '1'
+        rel_tol: 1.0e-09
+      frequency_ok:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8110-V2
+  title: Mall floor at 5 Hz
+  kind: hand_calculation
+  source: Limit 0.15; 0.10/0.15 = 0.6667.
+  inputs:
+    occupancy: mall_corridor
+    frequency: 5 Hz
+    acceleration: 0.10 m/s**2
+  expect:
+    no_warnings: true
+    results:
+      frequency_ok:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      acceleration_limit:
+        value: 0.15
+        unit: m/s**2
+        rel_tol: 1.0e-12
+      ratio:
+        value: 0.6666666666666667
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8110-V3
+  title: Residential floor at 1.8 Hz above the limit
+  kind: hand_calculation
+  source: Limit 0.07; 0.09/0.07 = 1.2857.
+  inputs:
+    occupancy: residence_office
+    frequency: 1.8 Hz
+    acceleration: 0.09 m/s**2
+  expect:
+    warnings:
+    - comfort_exceeded
+    - low_frequency
+    results:
+      acceleration_limit:
+        value: 0.07
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      frequency_ok:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      ratio:
+        value: 1.2857142857142856
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8110-V4
+  title: Indoor corridor at 3.5 Hz
+  kind: hand_calculation
+  source: Limit 0.22 − 0.07·0.75 = 0.1675; 0.12/0.1675 = 0.7164.
+  inputs:
+    occupancy: mall_corridor
+    frequency: 3.5 Hz
+    acceleration: 0.12 m/s**2
+  expect:
+    no_warnings: true
+    results:
+      frequency_ok:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      acceleration_limit:
+        value: 0.1675
+        unit: m/s**2
+        rel_tol: 1.0e-09
+      ratio:
+        value: 0.7164179104477612
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8110-B1
+  title: 'Boundary: exactly 3 Hz'
+  kind: boundary
+  source: f_n = 3 Hz is acceptable; limit 0.06 for offices.
+  inputs:
+    occupancy: residence_office
+    frequency: 3 Hz
+  expect:
+    no_warnings: true
+    results:
+      frequency_ok:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      acceleration_limit:
+        value: 0.06
+        unit: m/s**2
+        rel_tol: 1.0e-09
+- id: G-8110-B2
+  title: 'Boundary: 2.8 Hz without an acceleration'
+  kind: boundary
+  source: 'Below 3 Hz: the acceleration is needed.'
+  inputs:
+    occupancy: residence_office
+    frequency: 2.8 Hz
+  expect:
+    warnings:
+    - acceleration_needed
+    - low_frequency
+    results:
+      frequency_ok:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      acceleration_limit:
+        value: 0.062000000000000006
+        unit: m/s**2
+        rel_tol: 1.0e-09
+- id: G-8110-R1
+  title: 'Reject: zero frequency'
+  kind: reject
+  inputs:
+    occupancy: residence_office
+    frequency: 0 Hz
+  expect_error: out_of_scope
+- id: G-8110-R2
+  title: 'Reject: unknown occupancy'
+  kind: reject
+  inputs:
+    occupancy: gym
+    frequency: 5 Hz
+  expect_error: invalid_value
