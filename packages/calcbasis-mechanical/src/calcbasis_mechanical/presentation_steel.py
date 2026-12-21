@@ -97,6 +97,11 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "η_j": r"\eta_j",
+    "V_j": r"V_j",
+    "N_ubr^j": r"N_{ubr}^j",
+    "V_u^j": r"V_u^j",
+    "M_u^j": r"M_u^j",
     "γ_Ff": r"\gamma_{Ff}",
     "Δσ_R": r"\Delta\sigma_R",
     "W_E,A": r"W_{E,A}",
@@ -7348,7 +7353,7 @@ STEEL = {
         "slug": "g-8509-gb-capacity-design-forces",
         "featured_case": "G-8509-V1",
         "guidance": (
-            "Use this for the capacity-design forces of GB 50017 chapter 17: give the member type, the yield strength and either the end section moduli and clear length of a beam or column, or the brace areas, angles, slenderness and section class of a brace system, and it returns the plastic-hinge shear, the axial force in the brace beam or the unbalanced force on a chevron beam."
+            "Use this for the capacity-design forces of GB 50017 chapter 17: give the member type, the yield strength and either the end section moduli and clear length of a beam or column, or the brace areas, angles, slenderness and section class of a brace system, and it returns the plastic-hinge shear, the axial force in the brace beam or the unbalanced force on a chevron beam. It also gives the required ultimate capacity of connections (η_j of table 17.2.9) and of X or chevron brace joints."
         ),
         "formulas_latex": [
             r"V_{pb} = V_{Gb} + \frac{W_{Eb,A} f_y + W_{Eb,B} f_y}{l_n}",
@@ -7357,6 +7362,10 @@ STEEL = {
             r"\eta = 0.65 + 0.35 \tanh(4 - 10.5 \lambda_{n,br}), \quad \lambda_{n,br} = \frac{\lambda_{br}}{\pi} \sqrt{f_y/E}",
             r"V = \eta_{red} (1 - \eta\varphi) A_{br} f_y \sin\alpha, \quad \times 0.5 \ \text{(top storey)}",
             r"\eta_{red} = 1.25 - 0.75 \frac{V_{P,F}}{V_{br,k}}, \quad 0.3 \le \eta_{red} \le 1.0",
+            r"M_u^j \ge \eta_j W_E f_y, \quad V_u^j \ge 1.2 \cdot 2 W_E f_y / l_n + V_{Gb}",
+            r"N_{ubr}^j \ge \eta_j A_{br} f_y, \quad M_{ub,sp}^j \ge \eta_j W_{Ec} f_y, \quad M_{u,base}^j \ge \eta_j M_{pc}",
+            r"\text{X joint: } V = \max(\eta\varphi F_1 + F_2 + V_G,\ F_1 + \eta\varphi F_2 - V_G), \quad F_i = A_{bri} f_y \sin\alpha_i",
+            r"\text{chevron joint: } V = A_{br} f_y \sin\alpha + V_G, \quad \text{joint} \ge \eta_j V",
         ],
     },
     "mechanical/G-8301": {

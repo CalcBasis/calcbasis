@@ -2181,6 +2181,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-8509": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 419},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-21",
+            "kind": "change",
+            "summary": 'Adds the required ultimate capacities of connections with the connection factor of table 17.2.9 (17.2.9-1 to -5) and the unbalanced shear at X and chevron brace joints (17.2.11-1 to -3).',
+            "reason": 'The capacity design of GB 50017 chapter 17 also sets the capacity that connections and brace joints must reach.',
+            "effect_on_results": 'Results of the existing member choices are unchanged; six new member choices, inputs connection_steel, connection_type, access_hole_factor and column_plastic_moment, and new outputs.',
+            "pr": 423,
+        },
     ],
     "mechanical/G-8301": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 422},

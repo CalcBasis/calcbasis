@@ -4601,3 +4601,13 @@ def test_batch121_plain_material_fatigue():
     assert aisc_strength(25.0, 165.0, 1.0e9) == 165.0
     r = _run("G-8301", detail="aisc_open_hole", max_stress="60 MPa", min_stress="-20 MPa", cycles=1e6)
     assert r["stress_range"] == pytest.approx(80.0)
+
+
+def test_batch122_connection_factor():
+    from calcbasis_mechanical.steel.g8509_gb_capacity_design_forces import connection_factor
+
+    assert connection_factor("Q235", "beam_column", True) == 1.45
+    assert connection_factor("Q345GJ", "brace_or_splice", False) == 1.15
+    assert connection_factor("Q345", "column_base", True) == 1.2
+    r = _run("G-8509", member="brace_connection", yield_strength="235 MPa", brace_area="1000 mm**2")
+    assert r["required_axial"] == pytest.approx(1.20 * 235.0)

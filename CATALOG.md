@@ -442,7 +442,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-8505`](#mechanicalg-8505) | Central braces under seismic action: buckling check and chevron beam unbalanced force (GB 50011) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-8506`](#mechanicalg-8506) | Link beam of an eccentrically braced frame: shear capacity, length and stiffeners (GB 50011, GB 50017) | `open` | available | 1.1.0 | 14 |
 | [`mechanical/G-8507`](#mechanicalg-8507) | Buckling restrained brace: capacities, restraint ratio and restraining unit bending (JGJ 99) | `open` | available | 1.0.0 | 8 |
-| [`mechanical/G-8509`](#mechanicalg-8509) | Seismic capacity-design forces of beams, columns and brace beams (GB 50017 ch. 17) | `open` | available | 1.0.0 | 12 |
+| [`mechanical/G-8509`](#mechanicalg-8509) | Seismic capacity-design forces of beams, columns, braces and connections (GB 50017 ch. 17) | `open` | available | 1.1.0 | 24 |
 | [`mechanical/G-8510`](#mechanicalg-8510) | Performance-based seismic design of steel structures: performance coefficients (GB 50017 ch. 17) | `open` | available | 1.0.0 | 14 |
 | [`mechanical/G-8511`](#mechanicalg-8511) | Seismic resistance adjustment factor for steel and composite members (GB 55002) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/G-8513`](#mechanicalg-8513) | Steel plate shear wall: shear buckling, post-buckling strength and stiffened panels (JGJ 99) | `open` | available | 1.0.0 | 18 |
@@ -28689,19 +28689,19 @@ Related: `mechanical/G-8505`, `mechanical/G-8506`
 
 ## mechanical/G-8509
 
-**Seismic capacity-design forces of beams, columns and brace beams (GB 50017 ch. 17)**
+**Seismic capacity-design forces of beams, columns, braces and connections (GB 50017 ch. 17)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
-Capacity-design forces of the performance-based seismic design of GB 50017 chapter 17: the shear at the plastic hinges of a frame beam (17.2.4-1) or column (17.2.5-5), the axial force in the beam of a brace system from the tension brace and the residual capacity of the compression brace (17.2.4-2 to -4), and the vertical unbalanced force on the beam of a chevron or V brace (17.2.4-5, -6).
+Capacity-design forces of the performance-based seismic design of GB 50017 chapter 17: the shear at the plastic hinges of a frame beam (17.2.4-1) or column (17.2.5-5), the axial force in the beam of a brace system from the tension brace and the residual capacity of the compression brace (17.2.4-2 to -4), and the vertical unbalanced force on the beam of a chevron or V brace (17.2.4-5, -6). Version 1.1 adds the required ultimate capacities of connections with the connection factor η_j of table 17.2.9 (17.2.9-1 to -5) and of brace joints (17.2.11-1 to -3).
 
-When to use: Use this for the capacity-design forces of GB 50017 chapter 17: give the member type, the yield strength and either the end section moduli and clear length of a beam or column, or the brace areas, angles, slenderness and section class of a brace system, and it returns the plastic-hinge shear, the axial force in the brace beam or the unbalanced force on a chevron beam.
+When to use: Use this for the capacity-design forces of GB 50017 chapter 17: give the member type, the yield strength and either the end section moduli and clear length of a beam or column, or the brace areas, angles, slenderness and section class of a brace system, and it returns the plastic-hinge shear, the axial force in the brace beam or the unbalanced force on a chevron beam. It also gives the required ultimate capacity of connections (η_j of table 17.2.9) and of X or chevron brace joints.
 
 **Inputs**
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `member` | — | yes | one of: `frame_beam`, `column`, `brace_beam`, `chevron_beam` | What to find: frame_beam (17.2.4-1), column (17.2.5-5), brace_beam (17.2.4-2) or chevron_beam (17.2.4-5 and, if the brace areas are given, 17.2.4-2). |
+| `member` | — | yes | one of: `frame_beam`, `column`, `brace_beam`, `chevron_beam`, `beam_connection`, `brace_connection`, `beam_splice`, `column_base`, `x_brace_joint`, `chevron_joint` | What to find: frame_beam (17.2.4-1), column (17.2.5-5), brace_beam (17.2.4-2), chevron_beam (17.2.4-5 and, if the brace areas are given, 17.2.4-2); connections beam_connection (17.2.9-1, -2), brace_connection (17.2.9-3), beam_splice (17.2.9-4), column_base (17.2.9-5); brace joints x_brace_joint (17.2.11-1, -2) or chevron_joint (17.2.11-3). |
 | `yield_strength` | MPa | yes | > 0 | Yield strength of the steel. |
 | `modulus_end_a` | mm**3 | no | > 0 | W_E at end A of the beam or column (table 17.2.2-2). |
 | `modulus_end_b` | mm**3 | no | > 0 | W_E at end B of the beam or column. |
@@ -28719,6 +28719,10 @@ When to use: Use this for the capacity-design forces of GB 50017 chapter 17: giv
 | `frame_mechanism_strength` | kN | no | ≥ 0 | V_P,F, lateral strength of the frame forming its own sway mechanism. |
 | `brace_lateral_strength` | kN | no | > 0 | V_br,k, lateral strength provided by the chevron braces when they buckle. |
 | `top_storey` | — | no | one of: `no`, `yes` | Beam of the top storey or of a roof room (50 % of the unbalanced force): yes or no. |
+| `connection_steel` | — | no | one of: `Q235`, `Q345`, `Q345GJ` | Base metal of the connection for η_j; stronger steels as Q345 or Q345GJ. |
+| `connection_type` | — | no | one of: `welded`, `bolted` | Connection made by welding or by bolting, for η_j; flange-welded web-bolted joints take each part's value. |
+| `access_hole_factor` | — | no | ≥ 0.9, ≤ 1; default 1 | Factor on η_j of a beam-column connection with improved weld access holes, 0.9 to 1.0. |
+| `column_plastic_moment` | kN*m | no | > 0 | M_pc, plastic moment of the column allowing for axial force, for a column base. |
 
 **Outputs**
 
@@ -28727,6 +28731,11 @@ When to use: Use this for the capacity-design forces of GB 50017 chapter 17: giv
 | `hinge_shear` | kN | V_pb or V_pc at the plastic hinges. |
 | `beam_axial_force` | kN | N in the beam of the brace system. |
 | `unbalanced_force` | kN | Vertical unbalanced force V on the chevron or V brace beam. |
+| `required_moment` | kN*m | Required ultimate moment capacity of the connection. |
+| `required_shear` | kN | Required ultimate shear capacity of the connection or brace joint. |
+| `required_axial` | kN | Required ultimate axial capacity of the brace connection. |
+| `joint_unbalanced_shear` | kN | Vertical unbalanced shear V at the brace joint. |
+| `connection_factor` | — | η_j of table 17.2.9. |
 | `end_moment_sum` | kN*m | (W_E,A + W_E,B)·f_y. |
 | `reduction_factor` | — | η_red. |
 | `residual_factor` | — | η of the compression brace. |
@@ -28741,12 +28750,19 @@ When to use: Use this for the capacity-design forces of GB 50017 chapter 17: giv
 - `η = 0.65 + 0.35·tanh(4 − 10.5λ_n,br),   λ_n,br = (λ_br/π)·√(f_y/E)`
 - `V = η_red·(1 − η·φ)·A_br·f_y·sin α,   × 0.5 for the top storey`
 - `η_red = 1.25 − 0.75·V_P,F/V_br,k,   0.3 ≤ η_red ≤ 1.0`
+- `M_u^j ≥ η_j·W_E·f_y,   V_u^j ≥ 1.2·2·W_E·f_y/l_n + V_Gb`
+- `N_ubr^j ≥ η_j·A_br·f_y,   M_ub,sp^j ≥ η_j·W_Ec·f_y,   M_u,base^j ≥ η_j·M_pc`
+- `X brace joint: V = max(η·φ·F_1 + F_2 + V_G,  F_1 + η·φ·F_2 − V_G),   F_i = A_bri·f_y·sin α_i`
+- `chevron joint: V = A_br·f_y·sin α + V_G,   joint ≥ η_j·V`
 
 **Assumptions**
 
 - φ of the compression brace is found from the same least slenderness λ_br as η.
 - Without V_P,F and V_br,k, η_red is taken as its upper limit 1.0.
 - A_br1 is the brace in tension and A_br2 the brace in compression at the beam.
+- For an X brace joint the larger of (17.2.11-1) and (17.2.11-2) is taken, and A_br1, α_1 and A_br2, α_2 are entered as the upper and lower brace inputs.
+- Brace joints use the η_j of brace connections in table 17.2.9.
+- For a beam-column connection W_E is entered as modulus_end_a and l_n as clear_length; for a beam splice W_Ec is entered as modulus_end_a.
 
 **Limitations**
 
@@ -28757,13 +28773,15 @@ When to use: Use this for the capacity-design forces of GB 50017 chapter 17: giv
 
 - GB 50017-2017, Standard for design of steel structures (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Beam shear at the plastic hinges of a frame: V_pb = V_Gb + (W_Eb,A·f_y + W_Eb,B·f_y)/l_n; column shear V_pc = V_Gc + (W_Ec,A·f_y + W_Ec,B·f_y)/h_n; W_E by table 17.2.2-2. Beam of a brace system as a beam-column with N = A_br1·f_y·cos α_1 − η·φ·A_br2·f_y·cos α_2; residual factor of the compression brace η = 0.65 + 0.35·tanh(4 − 10.5λ_n,br), λ_n,br = (λ_br/π)·√(f_y/E). Chevron and V braces: vertical unbalanced force V = η_red·(1 − η·φ)·A_br·f_y·sin α, η_red = 1.25 − 0.75·V_P,F/V_br,k within 0.3 to 1.0; 50 % for the top storey and roof rooms. Method cited; text not reproduced. Formula images checked against a public online copy of GB 50017-2017 on 2026-12-21.
 - GB 50017-2017, Standard for design of steel structures (MOHURD). Status: method_cited. Stability factor φ of section classes a to d from the normalised slenderness, as in G-2302.
+- GB 50017-2017, Standard for design of steel structures (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Ultimate capacity of connections: rigid beam-column M_u^j ≥ η_j·W_E·f_y and V_u^j ≥ 1.2·[2(W_E·f_y)/l_n] + V_Gb; brace connections and splices N_ubr^j ≥ η_j·A_br·f_y; beam splices M_ub,sp^j ≥ η_j·W_Ec·f_y; column base M_u,base^j ≥ η_j·M_pc. Table 17.2.9 η_j, beam-column welded/bolted, brace or splice welded/bolted: Q235 1.40/1.45, 1.25/1.30; Q345 1.30/1.35, 1.20/1.25; Q345GJ 1.25/1.30, 1.15/1.20; column bases (embedded, encased, exposed) 1.2; steels stronger than Q345 or Q345GJ as those; with improved weld access holes the beam-column factor may be multiplied by a factor not below 0.9. Brace joints: X braces and paired single diagonals V = η·φ·A_br1·f_y·sin α_1 + A_br2·f_y·sin α_2 + V_G (17.2.11-1) and V = A_br1·f_y·sin α_1 + η·φ·A_br2·f_y·sin α_2 − V_G (17.2.11-2); chevron and V braces V = A_br·f_y·sin α + V_G (17.2.11-3); the joint's ultimate capacity should be at least η_j·V. Method cited; text not reproduced. Formula and table images checked against a public online copy of GB 50017-2017 on 2026-12-21.
 
-**Verification**: 12 cases (3 boundary, 6 hand_calculation, 3 reject), in [`validation/mechanical/G-8509.yaml`](validation/mechanical/G-8509.yaml).
+**Verification**: 24 cases (4 boundary, 14 hand_calculation, 6 reject), in [`validation/mechanical/G-8509.yaml`](validation/mechanical/G-8509.yaml).
 
 Related: `mechanical/G-8510`, `mechanical/G-8505`, `mechanical/G-2302`
 
 **History**
 
+- 2026-12-21 · 1.1.0 · change · Adds the required ultimate capacities of connections with the connection factor of table 17.2.9 (17.2.9-1 to -5) and the unbalanced shear at X and chevron brace joints (17.2.11-1 to -3). ([#423](https://github.com/CalcBasis/calcbasis/pull/423))
 - 2026-12-21 · 1.0.0 · added · First release. ([#419](https://github.com/CalcBasis/calcbasis/pull/419))
 
 ## mechanical/G-8510
