@@ -1011,6 +1011,54 @@ _PLANNED = (
         keywords=('tailing lug load', 'upending loads', 'erection of vertical vessel', 'lifting lug load versus angle', 'tail crane load', 'trunnion load during upending', '尾部吊耳', '翻身载荷', '溜尾吊耳', '塔器吊装', '吊耳受力', '主吊与溜尾'),
         related=('mechanical/V-6603', 'mechanical/V-6604'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-1102',
+        name='Nominal yield and tensile strength of hot-rolled structural steel (EN 1993-1-1 table 3.1)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Nominal f_y and f_u of a hot-rolled steel grade of EN 10025-2 to -6 (S235 to S460) for the element thickness up to 80 mm, from EN 1993-1-1 table 3.1, with f_u/f_y and the material factor ε.'
+        ),
+        methods=('EN 1993-1-1:2005 table 3.1, hot-rolled steels of EN 10025-2 to -6',),
+        keywords=('S355 yield strength', 'S235 fy fu', 'Eurocode steel grade strength', 'EN 1993-1-1 table 3.1', 'EN 10025 yield strength thickness', 'nominal yield strength thickness', '欧标钢材屈服强度', 'S355 屈服强度', '欧标钢材强度 板厚'),
+        related=('mechanical/G-1103', 'mechanical/G-1107', 'mechanical/G-2002'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1103',
+        name='Nominal yield and tensile strength of structural hollow sections (EN 1993-1-1 table 3.1)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Nominal f_y and f_u of a hot-finished (EN 10210-1) or cold-formed (EN 10219-1) hollow section grade for the wall thickness, from the second sheet of EN 1993-1-1 table 3.1, with f_u/f_y and ε.'
+        ),
+        methods=('EN 1993-1-1:2005 table 3.1 (continued), hollow sections of EN 10210-1 and EN 10219-1',),
+        keywords=('hollow section yield strength', 'S355H fy', 'EN 10210 strength', 'EN 10219 strength', 'cold formed hollow section steel strength', 'RHS SHS CHS steel grade', '欧标空心型钢强度', '冷成型钢管 屈服强度', '热成型钢管 屈服强度'),
+        related=('mechanical/G-1102', 'mechanical/G-1202', 'mechanical/G-1203'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7401',
+        name='Stainless steel strengths and stress-strain curve (EN 1993-1-4)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Nominal f_y and f_u of a structural stainless steel grade of EN 10088 for the product form and thickness (EN 1993-1-4 table 2.1), its E and G, the coefficient n of table 4.1, the two-stage Ramberg-Osgood stress-strain curve of annex C, and the secant modulus for deflections (4.2).'
+        ),
+        methods=('EN 1993-1-4:2006 table 2.1, table 4.1, 4.2 and annex C',),
+        keywords=('stainless steel yield strength', 'EN 1993-1-4 table 2.1', 'Ramberg-Osgood stainless', 'stainless steel stress strain curve', 'secant modulus stainless deflection', '1.4301 yield strength', '1.4404 1.4462 duplex strength', '不锈钢 屈服强度', '不锈钢 应力应变曲线', '不锈钢 割线模量', 'Ramberg-Osgood 模型'),
+        related=('mechanical/G-1102', 'mechanical/G-1107'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8417',
+        name='Steel strength and stiffness in a lasting high-temperature environment, 100 to 600 °C (GB 50017)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Reduction of the design strength and of the elastic modulus of structural steel that works for a long time at a raised temperature, such as flues, furnace and hot-process structures, from the table in the commentary to GB 50017-2017 clause 18.3.2, with the free thermal expansion and the 150 °C limit for high-strength bolts. It is not for fire.'
+        ),
+        methods=('GB 50017-2017 18.3 and commentary table 24; GB 55006-2021 6.3.4',),
+        keywords=('high temperature environment steel', 'steel strength reduction temperature', 'elevated temperature design strength', 'hot process steel structure', 'GB 50017 18.3', '高温环境', '高温工作环境', '钢材强度设计值折减', '高温弹性模量', '隔热', '烟道钢结构'),
+        related=('mechanical/G-8405', 'mechanical/G-1107', 'mechanical/G-8413'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
