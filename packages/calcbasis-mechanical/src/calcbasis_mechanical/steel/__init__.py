@@ -353,6 +353,7 @@ from . import (  # noqa: F401
     g8505_gb_chevron_brace,
     g8506_gb_eccentric_brace_link,
     g8507_gb_buckling_restrained_brace,
+    g8509_gb_capacity_design_forces,
     g8510_gb_performance_coefficient,
     g8511_gb_seismic_adjustment_factor,
     g8513_jgj_steel_plate_shear_wall,
