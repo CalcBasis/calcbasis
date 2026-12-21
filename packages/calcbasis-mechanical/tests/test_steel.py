@@ -4727,3 +4727,19 @@ def test_batch130_rectangular_x_moments_scale_with_axial():
     )  # fmt: skip
     res = run("mechanical/G-6404", base)["results"]
     assert res["in_plane_moment_capacity"]["value"] == pytest.approx(0.15 * res["capacity"]["value"])
+
+
+def test_batch131_kt_checks_scale_with_forces():
+    from calcbasis import run
+
+    base = dict(
+        joint="kt_gap", chord_width="200 mm", chord_height="200 mm", chord_thickness="8 mm",
+        chord_design_strength="305 MPa", chord_shear_strength="175 MPa", chord_yield_strength="345 MPa",
+        brace_width="120 mm", brace_height="120 mm", brace_thickness="6 mm", brace_design_strength="305 MPa",
+        brace_yield_strength="345 MPa", brace_angle="45 deg", brace_force_sense="compression", gap="50 mm",
+        other_brace_thickness="6 mm", brace_force="100 kN", other_brace_force="100 kN", vertical_brace_force="20 kN",
+    )  # fmt: skip
+    one = run("mechanical/G-6405", base)["results"]
+    two = run("mechanical/G-6405", dict(base, other_brace_force="200 kN", vertical_brace_force="40 kN"))["results"]
+    assert one["capacity"]["value"] == pytest.approx(two["capacity"]["value"])
+    assert two["kt_component_ratio"]["value"] == pytest.approx(2 * one["kt_component_ratio"]["value"])

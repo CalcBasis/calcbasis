@@ -97,6 +97,9 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "θ_2": r"\theta_2",
+    "h_3": r"h_3",
+    "b_3": r"b_3",
     "W_y1": r"W_{y1}",
     "W_x1": r"W_{x1}",
     "h_1": r"h_1",
@@ -7488,7 +7491,7 @@ STEEL = {
         "slug": "g-6405-gb-rectangular-tube-joints",
         "featured_case": "G-6405-V4",
         "guidance": (
-            "Use this to check a truss joint where a rectangular or circular branch is welded without stiffeners to a rectangular hollow section chord to GB 50017 13.4.2: give the joint type (T, Y, X, or gapped or overlapped K and N), the chord and branch sizes and strengths, the angle the chord compressive stress and any face or side plate reinforcement, and it returns the branch axial capacity with each failure mode the axial capacity of the chord in the gap, and for T joints the axial and moment interaction."
+            "Use this to check a truss joint where a rectangular or circular branch is welded without stiffeners to a rectangular hollow section chord to GB 50017 13.4.2: give the joint type (T, Y, X, gapped or overlapped K and N, or gapped KT), the chord and branch sizes and strengths, the angle the chord compressive stress and any face or side plate reinforcement, and it returns the branch axial capacity with each failure mode the axial capacity of the chord in the gap, and for T joints the axial and moment interaction."
         ),
         "formulas_latex": [
             r"\beta \le 0.85: \ N_{ui} = 1.8 \left(\frac{h_i}{b C \sin\theta_i} + 2\right) \frac{t^2 f}{C \sin\theta_i} \psi_n, \quad C = (1-\beta)^{0.5}",
@@ -7516,6 +7519,8 @@ STEEL = {
             r"\text{face plate, compression } (\beta_p \le 0.8): \ l_p \ge \frac{2b}{\sin\theta_i}, \quad t_p \ge 4 t_1 - t",
             r"\text{face plate, K gap: } t \to t_p, \ f \to f_p",
             r"\text{side plates: } t \to t + t_p, \quad A_v = 2h(t + t_p)",
+            r"\text{KT gap: K expressions with } \beta = \frac{b_1 + b_2 + b_3 + h_1 + h_2 + h_3}{6 b}",
+            r"\text{KT: } N_{u1} \sin\theta_1 \ge N_2 \sin\theta_2 + N_3 \sin\theta_3, \quad N_{u1} \ge N_1",
         ],
     },
     "mechanical/G-6404": {
