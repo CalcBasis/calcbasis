@@ -595,6 +595,7 @@ def test_published_slugs_never_change():
         "mechanical/G-9205": "g-9205-osha-fixed-ladder",
         "mechanical/G-8004": "g-8004-ibc-deflection-limits",
         "mechanical/G-9207": "g-9207-gb-platform-live-load",
+        "mechanical/G-9608": "g-9608-transport-envelope",
         "mechanical/G-8404": "g-8404-en-protected-steel-heating",
         "mechanical/G-8411": "g-8411-en-protection-thickness",
         "mechanical/G-8416": "g-8416-en-equivalent-fire-time",

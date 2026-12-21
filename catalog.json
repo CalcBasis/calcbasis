@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 883,
+    "available": 884,
     "hosted": 82,
     "planned": 0
   },
@@ -36845,7 +36845,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{p}"
+          "symbol_latex": "h_p"
         }
       ],
       "outputs": [
@@ -96661,7 +96661,7 @@
           "description": "Height of the composite plastic neutral axis above the beam soffit.",
           "unit": "mm",
           "symbol": "h_p",
-          "symbol_latex": "h_{p}"
+          "symbol_latex": "h_p"
         },
         {
           "name": "steel_compression_area",
@@ -97658,7 +97658,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{d}"
+          "symbol_latex": "h_d"
         },
         {
           "name": "studs_per_rib",
@@ -98321,7 +98321,7 @@
             "reason": "Solid slab bearing directly on the steel.",
             "unit": "mm"
           },
-          "symbol_latex": "h_{p}"
+          "symbol_latex": "h_p"
         },
         {
           "name": "shrinkage_strain",
@@ -100516,7 +100516,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{p}"
+          "symbol_latex": "h_p"
         },
         {
           "name": "span",
@@ -103477,7 +103477,7 @@
       "group": "steel-systems",
       "slug": "g-8004-ibc-deflection-limits",
       "guidance": "Use this to check computed deflections against the US building code limits of IBC Table 1604.3, such as l/360 under live load for floors and roofs with plaster ceilings. It applies the cantilever rule and takes the dead load as zero for steel members.",
-      "updated": "2026-12-20T23:20:03+00:00",
+      "updated": "2026-12-20T23:43:50+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -116123,13 +116123,46 @@
     },
     {
       "id": "mechanical/G-9203",
-      "name": "Guardrail to OSHA 1910.29: height, openings and post and rail bending",
-      "version": "1.0.0",
+      "name": "Guardrail to OSHA 1910.29 or IBC 1607.7: height, openings and post and rail bending",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Checks a guardrail against the OSHA general-industry rule: top rail height 42 in ± 3 in, midrail or openings no wider than 19 in, then the bending of a post and of the top rail under the 200 lb test load (and the midrail under 150 lb).",
+      "summary": "Checks a guardrail against the OSHA general-industry rule (top rail height 42 in ± 3 in, midrail or openings no wider than 19 in, 200 lb on the top rail, 150 lb on the midrail) or takes the IBC 1607.7 loads (50 plf or 200 lb, 50 lb on components), then the bending of a post and of the rails.",
       "review_status": "community_verification",
       "inputs": [
+        {
+          "name": "code",
+          "description": "Rule for the loads (and, for OSHA, the geometry).",
+          "kind": "choice",
+          "required": false,
+          "symbol": "code",
+          "choices": [
+            "osha",
+            "ibc"
+          ],
+          "default": {
+            "value": "osha",
+            "reason": "OSHA general industry, as in version 1.0.0."
+          },
+          "symbol_latex": "\\mathrm{code}"
+        },
+        {
+          "name": "ibc_occupancy",
+          "description": "IBC case: general, I-3/F/H/S areas not open to the public with fewer than 50 occupants (20 plf), or one- and two-family dwellings (no line load).",
+          "kind": "choice",
+          "required": false,
+          "symbol": "occ",
+          "choices": [
+            "general",
+            "industrial_restricted",
+            "one_two_family"
+          ],
+          "default": {
+            "value": "general",
+            "reason": "50 plf."
+          },
+          "symbol_latex": "\\mathrm{occ}"
+        },
         {
           "name": "top_rail_height",
           "description": "Height of the top edge of the top rail above the walking surface.",
@@ -116298,7 +116331,7 @@
       "outputs": [
         {
           "name": "post_moment",
-          "description": "Post base moment under 200 lb at the top.",
+          "description": "Post base moment under 200 lb at the top (or the IBC line load).",
           "unit": "kN*m",
           "symbol": "M_p",
           "symbol_latex": "M_p"
@@ -116319,7 +116352,7 @@
         },
         {
           "name": "rail_moment",
-          "description": "Top rail moment under 200 lb at mid-span.",
+          "description": "Top rail moment under 200 lb at mid-span (or the IBC line load).",
           "unit": "kN*m",
           "symbol": "M_r",
           "symbol_latex": "M_r"
@@ -116340,7 +116373,7 @@
         },
         {
           "name": "midrail_moment",
-          "description": "Midrail moment under 150 lb at mid-span.",
+          "description": "Midrail moment under 150 lb (IBC 50 lb) at mid-span.",
           "unit": "kN*m",
           "symbol": "M_m",
           "symbol_latex": "M_m"
@@ -116363,10 +116396,17 @@
         },
         {
           "name": "midrail_load",
-          "description": "OSHA midrail load, 150 lb.",
+          "description": "Midrail load: OSHA 150 lb, IBC 50 lb.",
           "unit": "N",
           "symbol": "P_m",
           "symbol_latex": "P_m"
+        },
+        {
+          "name": "line_load",
+          "description": "IBC line load on the top rail.",
+          "unit": "kN/m",
+          "symbol": "w",
+          "symbol_latex": "w"
         },
         {
           "name": "ideal_midrail_height",
@@ -116382,8 +116422,12 @@
           "latex": "39\\ \\text{in} \\le h \\le 45\\ \\text{in}, \\quad \\text{openings} \\le 19\\ \\text{in}"
         },
         {
-          "text": "P = 200 lb = 890 N,   M_p = P·h,   M_r = P·s/4,   M_m = 150 lb·s/4",
-          "latex": "P = 200\\ \\text{lb} = 890\\ \\text{N}, \\quad M_p = P h, \\quad M_r = \\dfrac{P s}{4}"
+          "text": "P = 200 lb = 890 N,   M_p = max(P·h, w·s·h),   M_r = max(P·s/4, w·s²/8)",
+          "latex": "P = 200\\ \\text{lb} = 890\\ \\text{N}, \\quad M_p = \\max(P h,\\ w s h), \\quad M_r = \\max\\left(\\dfrac{P s}{4},\\ \\dfrac{w s^2}{8}\\right)"
+        },
+        {
+          "text": "IBC: w = 50 plf (20 plf restricted industrial),   M_m = P_m·s/4",
+          "latex": "\\text{IBC: } w = 50\\ \\text{plf}\\ (20\\ \\text{plf restricted}), \\quad M_m = \\dfrac{P_m s}{4}"
         },
         {
           "text": "σ = M/W,   δ = P·h³/(3EI_p)",
@@ -116394,7 +116438,7 @@
         "The post is fixed at its base; the load is outward at the top rail; the rail spans simply between posts."
       ],
       "limitations": [
-        "OSHA general industry (Part 1910) only; ASCE 7 4.5, IBC and GB 4053.3 loads are not covered. The base plate, anchors and welds of the post are not checked."
+        "OSHA general industry (Part 1910) or IBC 1607.7 loads; the IBC guard height and opening rules (1015) and GB 4053.3 are not covered. The base plate, anchors and welds of the post are not checked."
       ],
       "applicability_checks": [],
       "sources": [
@@ -116404,9 +116448,14 @@
           "note": "(b)(1) top edge 42 in (107 cm) ± 3 in above the walking-working surface; (b)(2) midrails, screens or mesh unless a wall or parapet at least 21 in high; (b)(2)(i) midrail midway between the top edge and the surface; (b)(2)(iii)/(iv) balusters no more than 19 in apart, openings not more than 19 in wide; (b)(3) top edge withstands at least 200 lb (890 N) downward or outward within 2 in of the top edge; (b)(4) under that load the top edge must not deflect below 39 in; (b)(5) midrails and screens withstand 150 lb (667 N) in any downward or outward direction; (b)(9) rails at least 0.25 in in diameter or thickness. US federal regulation, public domain."
         },
         {
+          "title": "International Building Code 1607.7.1, loads on handrails and guards, as adopted in 780 CMR (Massachusetts State Building Code) 1607.7",
+          "license_status": "public_domain",
+          "note": "1607.7.1: handrails and guards resist 50 plf (0.73 kN/m) applied in any direction at the top; exception 1: one- and two-family dwellings only the single concentrated load; exception 2: Group I-3, F, H and S areas not accessible to the public with an occupant load under 50, 20 plf (0.29 kN/m). 1607.7.1.1: a single concentrated load of 200 lb (0.89 kN) in any direction at any point along the top, not concurrent with the line load. 1607.7.1.2: intermediate rails, balusters and panel fillers resist 50 lb (0.22 kN) on 1 ft². Read on the published 780 CMR text; adopted codes are free to read."
+        },
+        {
           "title": "Post as a cantilever and rail as a simple span (elementary statics)",
           "license_status": "own_derivation",
-          "note": "The OSHA load is applied outward at the top of one post (post base moment P·h) and at mid-span of the top rail between posts, taken as simply supported (M = P·s/4, conservative for a continuous rail). The rule gives a load to withstand, not a stress limit: the strength the user enters decides the margin."
+          "note": "The concentrated load is applied outward at the top of one post (post base moment P·h) and at mid-span of the top rail between posts, taken as simply supported (M = P·s/4, conservative for a continuous rail). Under the IBC line load w a post carries its tributary length s (M = w·s·h) and the rail w·s²/8; the larger of the concentrated and line load effects governs. The IBC component load is applied as a point load at mid-span of the intermediate rail. The rule gives a load to withstand, not a stress limit: the strength the user enters decides the margin."
         }
       ],
       "related": [
@@ -116414,13 +116463,13 @@
         "mechanical/G-9205"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 11,
+        "cases": 14,
         "by_kind": {
-          "boundary": 2,
-          "hand_calculation": 7,
+          "boundary": 3,
+          "hand_calculation": 9,
           "reject": 2
         },
         "file": "validation/mechanical/G-9203.yaml"
@@ -116431,15 +116480,31 @@
         "OSHA 1910.29",
         "handrail post",
         "railing post 200 lb",
+        "IBC guard load 50 plf",
         "platform railing",
         "防护栏杆",
         "栏杆立柱"
       ],
       "group": "steel-systems",
       "slug": "g-9203-osha-guardrail",
-      "guidance": "Use this to check a platform or mezzanine guardrail against the US OSHA general-industry rule: the top rail height, the midrail or the openings, and whether the posts and top rail carry the 200 lb test load at the stress you allow. Lengths may be entered in inches.",
-      "updated": "2026-12-20T23:16:00+00:00",
+      "guidance": "Use this to check a platform or mezzanine guardrail against the US OSHA general-industry rule: the top rail height, the midrail or the openings, and whether the posts and top rail carry the 200 lb test load at the stress you allow. Choose the IBC option for guards in buildings, which adds the 50 plf line load. Lengths may be entered in inches.",
+      "updated": "2026-12-20T23:58:54+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-20",
+          "kind": "change",
+          "summary": "IBC 1607.7 guard loads added as an option: 50 plf (20 plf in restricted industrial areas, none for one- and two-family dwellings) or 200 lb, and 50 lb on intermediate rails.",
+          "reason": "US guards in buildings are designed to the IBC loads as well as the OSHA workplace rule.",
+          "effect_on_results": "Results with the default code osha are unchanged. With code ibc the post and rail moments take the larger of the line and concentrated load effects, and the midrail takes 50 lb.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 405,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/405"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-20",
@@ -117316,7 +117381,7 @@
       "group": "steel-systems",
       "slug": "g-9207-gb-platform-live-load",
       "guidance": "Use this for the live load on a steel working platform in an industrial building to GB 50009: the 2.0 kN/m² operating load outside the equipment footprint, 3.5 kN/m² for workshop stairs and visitor corridors, equipment weight with a dynamic factor, and the beam line load and combination values.",
-      "updated": "2026-12-20T23:20:03+00:00",
+      "updated": "2026-12-20T23:43:50+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -120370,6 +120435,389 @@
         }
       ],
       "featured_case": "G-9601-V1"
+    },
+    {
+      "id": "mechanical/G-9608",
+      "name": "Road transport size of steel pieces: legal limits and segmenting",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Loaded height, width and length of a fabricated steel piece on a trailer against the limits without a permit in China (4 m, 2.55 m, 18.1 m and gross mass by axles), the EU (4.00 m, 2.55 m, 16.50 m or 18.75 m) or the US federal width rule (102 in), and the number of segments a long member needs.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "region",
+          "description": "Rule to check against.",
+          "kind": "choice",
+          "required": true,
+          "symbol": "rule",
+          "choices": [
+            "china",
+            "eu",
+            "us_federal"
+          ],
+          "symbol_latex": "\\mathrm{rule}"
+        },
+        {
+          "name": "piece_height",
+          "description": "Height of the piece as loaded.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_p"
+        },
+        {
+          "name": "piece_width",
+          "description": "Overall width of the load (or vehicle, if wider).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "deck_height",
+          "description": "Trailer deck height above the road.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_d"
+        },
+        {
+          "name": "blocking_height",
+          "description": "Dunnage or blocking under the piece.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Piece on the deck.",
+            "unit": "mm"
+          },
+          "symbol_latex": "h_b"
+        },
+        {
+          "name": "vehicle_length",
+          "description": "Overall length of vehicle and load, overhangs included.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_v",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_v"
+        },
+        {
+          "name": "eu_vehicle",
+          "description": "EU vehicle kind, for its length limit.",
+          "kind": "choice",
+          "required": false,
+          "symbol": "veh",
+          "choices": [
+            "articulated_vehicle",
+            "road_train",
+            "rigid_motor_vehicle"
+          ],
+          "default": {
+            "value": "articulated_vehicle",
+            "reason": "Tractor and semi-trailer."
+          },
+          "symbol_latex": "\\mathrm{veh}"
+        },
+        {
+          "name": "gross_mass",
+          "description": "Gross mass of vehicle and load (China rule).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "kg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "axles",
+          "description": "Vehicle and axle count (China rule).",
+          "kind": "choice",
+          "required": false,
+          "symbol": "axles",
+          "choices": [
+            "2_axle_truck",
+            "3_axle_truck",
+            "3_axle_combination",
+            "4_axle_truck",
+            "4_axle_combination",
+            "5_axle_combination",
+            "6_axle_combination"
+          ],
+          "default": {
+            "value": "6_axle_combination",
+            "reason": "Six-axle tractor and semi-trailer."
+          },
+          "symbol_latex": "\\mathrm{axles}"
+        },
+        {
+          "name": "member_length",
+          "description": "Length of the whole member to be split.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_m",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_m"
+        },
+        {
+          "name": "max_piece_length",
+          "description": "Longest piece the vehicle can carry within the limits.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_max",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{max}"
+        },
+        {
+          "name": "height_limit",
+          "description": "Override the height limit (for example a state or route limit).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "H_lim",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "H_{lim}"
+        },
+        {
+          "name": "width_limit",
+          "description": "Override the width limit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B_lim",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B_{lim}"
+        },
+        {
+          "name": "length_limit",
+          "description": "Override the length limit.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_lim",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_{lim}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "loaded_height",
+          "description": "h_d + h_b + h_p.",
+          "unit": "mm",
+          "symbol": "H",
+          "symbol_latex": "H"
+        },
+        {
+          "name": "height_margin",
+          "description": "Height limit − H.",
+          "unit": "mm",
+          "symbol": "ΔH",
+          "symbol_latex": "\\Delta H"
+        },
+        {
+          "name": "width_margin",
+          "description": "Width limit − b.",
+          "unit": "mm",
+          "symbol": "Δb",
+          "symbol_latex": "\\Delta b"
+        },
+        {
+          "name": "length_margin",
+          "description": "Length limit − L_v.",
+          "unit": "mm",
+          "symbol": "ΔL",
+          "symbol_latex": "\\Delta L"
+        },
+        {
+          "name": "permit_required",
+          "description": "1 when any limit is exceeded.",
+          "unit": "1",
+          "symbol": "permit",
+          "symbol_latex": "\\mathrm{permit}"
+        },
+        {
+          "name": "segments",
+          "description": "Pieces the member must be split into.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "height_limit_used",
+          "description": "Height limit.",
+          "unit": "mm",
+          "symbol": "H_lim",
+          "symbol_latex": "H_{lim}"
+        },
+        {
+          "name": "width_limit_used",
+          "description": "Width limit.",
+          "unit": "mm",
+          "symbol": "B_lim",
+          "symbol_latex": "B_{lim}"
+        },
+        {
+          "name": "length_limit_used",
+          "description": "Length limit.",
+          "unit": "mm",
+          "symbol": "L_lim",
+          "symbol_latex": "L_{lim}"
+        },
+        {
+          "name": "gross_mass_limit",
+          "description": "Gross mass limit (China).",
+          "unit": "kg",
+          "symbol": "m_lim",
+          "symbol_latex": "m_{lim}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "H = h_d + h_b + h_p ≤ 4.0 m (China, EU),   b ≤ 2.55 m (China, EU), 102 in (US)",
+          "latex": "H = h_d + h_b + h_p \\le 4.0\\ \\text{m}, \\quad b \\le 2.55\\ \\text{m}\\ (\\text{China, EU}),\\ 102\\ \\text{in}\\ (\\text{US})"
+        },
+        {
+          "text": "L_v ≤ 18.1 m (China), 16.50 m articulated / 18.75 m road train (EU)",
+          "latex": "L_v \\le 18.1\\ \\text{m (China)},\\ 16.50 / 18.75\\ \\text{m (EU)}"
+        },
+        {
+          "text": "n = ⌈L_m / L_max⌉",
+          "latex": "n = \\lceil L_m / L_{max} \\rceil"
+        }
+      ],
+      "assumptions": [
+        "The piece is centred on the trailer; overhangs are included in the vehicle length given."
+      ],
+      "limitations": [
+        "Route clearances, bridge loads, axle loads, escort rules, permit conditions and US state limits are not covered; enter state or route limits as overrides."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "超限运输车辆行驶公路管理规定 (Regulations on oversize and overweight vehicles on highways), Ministry of Transport Order 2016 No. 62 as amended by Order 2021 No. 12, Article 3",
+          "license_status": "public_domain",
+          "note": "A vehicle is oversize or overweight when: total height of vehicle and load from the ground over 4 m; total width over 2.55 m; total length over 18.1 m; gross mass of a two-axle truck over 18,000 kg, three-axle truck 25,000 kg, three-axle combination 27,000 kg, four-axle truck 31,000 kg, four-axle combination 36,000 kg, five-axle combination 43,000 kg, six or more axles 49,000 kg (46,000 kg when the tractor has a single drive axle; single tyres and axle groups reduce the limit, not covered here). Read on the gov.cn text."
+        },
+        {
+          "title": "Council Directive 96/53/EC (consolidated 2019), Annex I, maximum authorised dimensions",
+          "license_status": "public_domain",
+          "note": "1.1 maximum length: motor vehicle 12.00 m, articulated vehicle 16.50 m, road train 18.75 m; 1.2 maximum width 2.55 m (2.60 m for conditioned superstructures); 1.3 maximum height (any vehicle) 4.00 m, a limit Member States may set differently for national traffic. Read on EUR-Lex."
+        },
+        {
+          "title": "23 CFR 658.15, Width (US federal size and weight limits on the National Network)",
+          "license_status": "public_domain",
+          "note": "States may not set a width limit of more or less than 102 inches on the National Network (Hawaii 108 in), and may issue permits for wider loads. Part 658 sets no federal height limit; heights and overall lengths for loads come from each state, so they are user inputs here."
+        },
+        {
+          "title": "Load envelope and segmenting (geometry)",
+          "license_status": "own_derivation",
+          "note": "Loaded height = deck height + piece height (+ blocking); the piece width and the vehicle length with the piece (front and rear overhang included) are compared with the limits. Number of segments n = ⌈L_m / L_max⌉ for a member of length L_m when the longest piece that fits is L_max."
+        }
+      ],
+      "related": [
+        "mechanical/G-9306",
+        "mechanical/G-9307"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 7,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-9608.yaml"
+      },
+      "name_zh": "钢构件公路运输尺寸：超限限值（中国、欧盟、美国）与分段",
+      "keywords": [
+        "transport size limit",
+        "oversize load",
+        "shipping piece length",
+        "超限运输",
+        "运输尺寸",
+        "构件分段 运输"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9608-transport-envelope",
+      "guidance": "Use this when planning how to ship fabricated steel by road: it adds the deck height to the piece height and checks height, width, overall length and (in China) gross mass against the limits that apply without an oversize permit, and tells how many pieces a long member must be split into.",
+      "updated": "2026-12-20T23:58:54+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-20",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 405,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/405"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-9608-V1"
     },
     {
       "id": "mechanical/G-9610",

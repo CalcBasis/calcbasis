@@ -367,5 +367,6 @@ from . import (  # noqa: F401
     g9504_cable_state_change,
     g9505_en_cable_vibration,
     g9601_member_weight_summary,
+    g9608_transport_envelope,
     g9610_aisc_load_test_rating,
 )

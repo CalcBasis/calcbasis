@@ -80,6 +80,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-9201` 1.0.0 · added · First release. ([#397](https://github.com/CalcBasis/calcbasis/pull/397))
 - `mechanical/G-9202` 1.0.0 · added · First release. ([#398](https://github.com/CalcBasis/calcbasis/pull/398))
 - `mechanical/G-9203` 1.0.0 · added · First release. ([#403](https://github.com/CalcBasis/calcbasis/pull/403))
+- `mechanical/G-9203` 1.1.0 · change · IBC 1607.7 guard loads added as an option: 50 plf (20 plf in restricted industrial areas, none for one- and two-family dwellings) or 200 lb, and 50 lb on intermediate rails. Reason: US guards in buildings are designed to the IBC loads as well as the OSHA workplace rule. Effect on results: Results with the default code osha are unchanged. With code ibc the post and rail moments take the larger of the line and concentrated load effects, and the midrail takes 50 lb. ([#405](https://github.com/CalcBasis/calcbasis/pull/405))
 - `mechanical/G-9204` 1.0.0 · added · First release. ([#403](https://github.com/CalcBasis/calcbasis/pull/403))
 - `mechanical/G-9205` 1.0.0 · added · First release. ([#403](https://github.com/CalcBasis/calcbasis/pull/403))
 - `mechanical/G-9207` 1.0.0 · added · First release. ([#404](https://github.com/CalcBasis/calcbasis/pull/404))
@@ -88,6 +89,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-9501` 1.0.0 · added · First release. ([#395](https://github.com/CalcBasis/calcbasis/pull/395))
 - `mechanical/G-9503` 1.0.0 · added · First release. ([#395](https://github.com/CalcBasis/calcbasis/pull/395))
 - `mechanical/G-9505` 1.0.0 · added · First release. ([#395](https://github.com/CalcBasis/calcbasis/pull/395))
+- `mechanical/G-9608` 1.0.0 · added · First release. ([#405](https://github.com/CalcBasis/calcbasis/pull/405))
 - `mechanical/G-9610` 1.0.0 · added · First release. ([#386](https://github.com/CalcBasis/calcbasis/pull/386))
 
 ## 2026-12-19
