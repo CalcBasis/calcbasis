@@ -22,10 +22,13 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-4609` 1.0.0 · added · First release. ([#407](https://github.com/CalcBasis/calcbasis/pull/407))
 - `mechanical/G-4609` 1.1.0 · change · New check combined: compression with moments to 8.9.1 and 8.9.2 (equations 8.78 to 8.81), with the table 8.9 end-moment factors and a P-delta amplification input. Reason: Member design to the Hong Kong code needs the interaction checks as well as the buckling strengths. Effect on results: Results of the compression, lateral_torsional and shear_buckling checks are unchanged. ([#409](https://github.com/CalcBasis/calcbasis/pull/409))
 - `mechanical/G-4610` 1.0.0 · added · First release. ([#410](https://github.com/CalcBasis/calcbasis/pull/410))
+- `mechanical/G-6008` 1.0.0 · added · First release. ([#414](https://github.com/CalcBasis/calcbasis/pull/414))
 - `mechanical/G-6306` 1.0.0 · added · First release. ([#411](https://github.com/CalcBasis/calcbasis/pull/411))
 - `mechanical/G-6306` 1.1.0 · change · Adds the Hong Kong Code of Practice 2011 (9.4.2 and table 9.5): no friction, anchor bolts carry the shear at p_s times A_s each. Reason: Base plates designed to the Hong Kong code need the anchor bolt shear capacity without friction. Effect on results: GB 50017 and EN 1993-1-8 results are unchanged; new Hong Kong outputs and a new warning hk_shear_key_needed. ([#412](https://github.com/CalcBasis/calcbasis/pull/412))
 - `mechanical/G-6316` 1.0.0 · added · First release. ([#406](https://github.com/CalcBasis/calcbasis/pull/406))
 - `mechanical/G-8111` 1.0.0 · added · First release. ([#413](https://github.com/CalcBasis/calcbasis/pull/413))
+- `mechanical/G-8502` 1.0.0 · added · First release. ([#414](https://github.com/CalcBasis/calcbasis/pull/414))
+- `mechanical/G-8506` 1.0.0 · added · First release. ([#414](https://github.com/CalcBasis/calcbasis/pull/414))
 - `mechanical/G-9009` 1.0.0 · added · First release. ([#406](https://github.com/CalcBasis/calcbasis/pull/406))
 
 ## 2026-12-20
