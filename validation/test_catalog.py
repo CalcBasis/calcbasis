@@ -656,6 +656,7 @@ def test_published_slugs_never_change():
         "mechanical/G-4503": "g-4503-aisc-plastic-hinge-requirements",
         "mechanical/G-6207": "g-6207-aisc-shear-lag-factor",
         "mechanical/G-6401": "g-6401-aisc-plate-to-hss",
+        "mechanical/G-6405": "g-6405-gb-rectangular-tube-joints",
         "mechanical/G-7505": "g-7505-aisc-stud-anchor-strength",
         "mechanical/G-7606": "g-7606-aisc-composite-load-transfer",
         "mechanical/G-7601": "g-7601-aisc-filled-composite-column",

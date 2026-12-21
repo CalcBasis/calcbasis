@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 906,
+    "available": 907,
     "hosted": 82,
     "planned": 0
   },
@@ -35684,7 +35684,7 @@
             "hard_min_exclusive": true,
             "unit": "kN"
           },
-          "symbol_latex": "N_{i}"
+          "symbol_latex": "N_i"
         },
         {
           "name": "inertia",
@@ -35712,7 +35712,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{i}"
+          "symbol_latex": "h_i"
         },
         {
           "name": "elastic_modulus",
@@ -60481,7 +60481,7 @@
           "description": "Notional lateral load at the level, 0.002·α·Y_i.",
           "unit": "kN",
           "symbol": "N_i",
-          "symbol_latex": "N_{i}"
+          "symbol_latex": "N_i"
         }
       ],
       "intermediates": [
@@ -60725,7 +60725,7 @@
           "description": "N_i at the level, when Y_i is given.",
           "unit": "kN",
           "symbol": "N_i",
-          "symbol_latex": "N_{i}"
+          "symbol_latex": "N_i"
         }
       ],
       "intermediates": [
@@ -61669,7 +61669,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{i}"
+          "symbol_latex": "h_i"
         },
         {
           "name": "critical_load_ratio",
@@ -61844,7 +61844,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "h_{i}"
+          "symbol_latex": "h_i"
         },
         {
           "name": "second_order_coefficient",
@@ -89443,6 +89443,610 @@
         }
       ],
       "featured_case": "G-6401-V1"
+    },
+    {
+      "id": "mechanical/G-6405",
+      "name": "Rectangular hollow section joints: branch axial capacity, T, Y, X and gapped K joints (GB 50017)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Axial capacity of a rectangular or circular branch welded without stiffeners to a rectangular hollow section chord by GB 50017-2017 13.4.2: chord face plastification for β ≤ 0.85, chord side wall buckling or shear for β = 1.0 with linear interpolation between, the effective width and punching shear limits, and for gapped K and N joints the chord face, chord shear in the gap, effective width and punching shear, with the axial capacity of the chord in the gap. The range of table 13.4.1 is checked.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "joint",
+          "description": "Joint type: T or Y (t_y), X (x) or gapped K or N (k_gap).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "t_y",
+            "x",
+            "k_gap"
+          ]
+        },
+        {
+          "name": "chord_width",
+          "description": "Chord width b (the face the branch is welded to).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "chord_height",
+          "description": "Chord height h (in the plane of the joint).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "chord_thickness",
+          "description": "Chord wall thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "chord_design_strength",
+          "description": "Design strength f of the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "chord_shear_strength",
+          "description": "Shear design strength f_v of the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_v",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_v"
+        },
+        {
+          "name": "chord_yield_strength",
+          "description": "Yield strength f_y of the chord.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "brace_shape",
+          "description": "Branch section: rectangular or circular (D_i for b_i and h_i, result times π/4).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "rectangular",
+            "circular"
+          ],
+          "default": {
+            "value": "rectangular",
+            "reason": "the main case of 13.4.2"
+          }
+        },
+        {
+          "name": "brace_width",
+          "description": "Branch width b_i across the chord face, or outside diameter D_i of a circular branch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_i"
+        },
+        {
+          "name": "brace_height",
+          "description": "Branch height h_i along the chord (rectangular branches).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_i"
+        },
+        {
+          "name": "brace_thickness",
+          "description": "Branch wall thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_i"
+        },
+        {
+          "name": "brace_design_strength",
+          "description": "Design strength f_i of the branch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_i",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_i"
+        },
+        {
+          "name": "brace_yield_strength",
+          "description": "Yield strength f_yi of the branch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yi",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{yi}"
+        },
+        {
+          "name": "brace_angle",
+          "description": "Angle θ_i between branch and chord axes.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_i",
+          "unit": "deg",
+          "range": {
+            "hard_min": 30.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\theta_i"
+        },
+        {
+          "name": "brace_force_sense",
+          "description": "Branch in tension or compression (sets f_k and the limits of table 13.4.1).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "tension"
+          ]
+        },
+        {
+          "name": "chord_compressive_stress",
+          "description": "Larger absolute axial compressive stress in the chord on either side of the joint; 0 when the chord is in tension.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "ψ_n = 1.0, as for a chord in tension",
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma"
+        },
+        {
+          "name": "section_class",
+          "description": "Section class for φ of the chord side wall (β above 0.85, compression branch); the clause does not name one.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "name": "gap",
+          "description": "Gap a between the two branches on the chord face (K and N joints).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "other_brace_width",
+          "description": "Width b_2 (or diameter D_2) of the other branch of a K or N joint; defaults to b_i.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_2"
+        },
+        {
+          "name": "other_brace_height",
+          "description": "Height h_2 of the other branch; defaults to h_i.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_2"
+        },
+        {
+          "name": "other_brace_thickness",
+          "description": "Wall thickness t_2 of the other branch of a K or N joint.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "gap_shear",
+          "description": "Chord shear V in the gap of a K or N joint (the vertical component of either branch force).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "chord_area",
+          "description": "Chord cross-section area A, for the gap axial capacity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "brace_force",
+          "description": "Design axial force in the branch.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N_i",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_i"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Elastic modulus of steel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 206000.0,
+            "reason": "the value of GB 50017 table 4.4.8",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "capacity",
+          "description": "Branch axial capacity N_ui at the joint, the least of the modes.",
+          "unit": "kN",
+          "symbol": "N_ui",
+          "symbol_latex": "N_{ui}"
+        },
+        {
+          "name": "governing_mode",
+          "description": "1 chord face, 2 chord side wall, 3 interpolated, 4 chord shear, 5 effective width, 6 punching shear.",
+          "unit": "1"
+        },
+        {
+          "name": "utilization",
+          "description": "N_i/N_ui.",
+          "unit": "1"
+        },
+        {
+          "name": "chord_gap_capacity",
+          "description": "Axial capacity of the chord in the gap, (A − α_v·A_v)f.",
+          "unit": "kN",
+          "symbol": "N_gap",
+          "symbol_latex": "N_{gap}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "width_ratio",
+          "description": "β.",
+          "unit": "1",
+          "symbol": "β",
+          "symbol_latex": "\\beta"
+        },
+        {
+          "name": "chord_stress_factor",
+          "description": "ψ_n.",
+          "unit": "1",
+          "symbol": "ψ_n",
+          "symbol_latex": "\\psi_n"
+        },
+        {
+          "name": "chord_face_capacity",
+          "description": "(13.4.2-1) or (13.4.2-15).",
+          "unit": "kN",
+          "symbol": "N_face",
+          "symbol_latex": "N_{face}"
+        },
+        {
+          "name": "chord_side_wall_capacity",
+          "description": "(13.4.2-5), with (13.4.2-6) for X joints.",
+          "unit": "kN",
+          "symbol": "N_wall",
+          "symbol_latex": "N_{wall}"
+        },
+        {
+          "name": "interpolated_capacity",
+          "description": "Linear in β between β = 0.85 and 1.0.",
+          "unit": "kN",
+          "symbol": "N_int",
+          "symbol_latex": "N_{int}"
+        },
+        {
+          "name": "chord_shear_capacity",
+          "description": "A_v·f_v/sinθ_i (13.4.2-16).",
+          "unit": "kN",
+          "symbol": "N_shear",
+          "symbol_latex": "N_{shear}"
+        },
+        {
+          "name": "effective_width_capacity",
+          "description": "(13.4.2-11) or (13.4.2-17).",
+          "unit": "kN",
+          "symbol": "N_eff",
+          "symbol_latex": "N_{eff}"
+        },
+        {
+          "name": "punching_shear_capacity",
+          "description": "(13.4.2-13) or (13.4.2-18).",
+          "unit": "kN",
+          "symbol": "N_pun",
+          "symbol_latex": "N_{pun}"
+        },
+        {
+          "name": "effective_width",
+          "description": "b_ei (13.4.2-12).",
+          "unit": "mm",
+          "symbol": "b_ei",
+          "symbol_latex": "b_{ei}"
+        },
+        {
+          "name": "side_wall_strength",
+          "description": "f_k (13.4.2-7 to -9).",
+          "unit": "MPa",
+          "symbol": "f_k",
+          "symbol_latex": "f_k"
+        },
+        {
+          "name": "side_wall_slenderness",
+          "description": "λ (13.4.2-10).",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "stability_factor",
+          "description": "φ of the chord side wall.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "shear_area",
+          "description": "A_v = (2h + αb)t (13.4.2-19).",
+          "unit": "mm**2",
+          "symbol": "A_v",
+          "symbol_latex": "A_v"
+        },
+        {
+          "name": "gap_shear_factor",
+          "description": "α_v (13.4.2-22).",
+          "unit": "1",
+          "symbol": "α_v",
+          "symbol_latex": "\\alpha_v"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "β ≤ 0.85: N_ui = 1.8(h_i/(b·C·sinθ_i) + 2)·t²f/(C·sinθ_i)·ψ_n,   C = (1 − β)^0.5",
+          "latex": "\\beta \\le 0.85: \\ N_{ui} = 1.8 \\left(\\frac{h_i}{b C \\sin\\theta_i} + 2\\right) \\frac{t^2 f}{C \\sin\\theta_i} \\psi_n, \\quad C = (1-\\beta)^{0.5}"
+        },
+        {
+          "text": "ψ_n = 1.0 − 0.25σ/(β·f) (chord compressed),   1.0 (chord in tension)",
+          "latex": "\\psi_n = 1.0 - \\frac{0.25 \\sigma}{\\beta f} \\ (\\text{chord compressed}), \\quad 1.0 \\ (\\text{tension})"
+        },
+        {
+          "text": "β = 1.0: N_ui = (2h_i/sinθ_i + 10t)·t·f_k/sinθ_i·ψ_n;   X: also 2h·t·f_v/sinθ_i",
+          "latex": "\\beta = 1.0: \\ N_{ui} = \\left(\\frac{2 h_i}{\\sin\\theta_i} + 10 t\\right) \\frac{t f_k}{\\sin\\theta_i} \\psi_n, \\quad \\text{X: } \\frac{2 h t f_v}{\\sin\\theta_i}"
+        },
+        {
+          "text": "f_k = f (tension),   0.8φf (T, Y),   (0.65 sinθ_i)φf (X);   λ = 1.73(h/t − 2)√(1/sinθ_i)",
+          "latex": "f_k = f, \\ 0.8 \\varphi f \\ (\\text{T, Y}), \\ 0.65 \\sin\\theta_i \\varphi f \\ (\\text{X}), \\quad \\lambda = 1.73 \\left(\\frac{h}{t} - 2\\right) \\sqrt{\\frac{1}{\\sin\\theta_i}}"
+        },
+        {
+          "text": "N_ui = 2.0(h_i − 2t_i + b_ei)t_i·f_i,   b_ei = 10/(b/t)·t·f_y/(t_i·f_yi)·b_i ≤ b_i",
+          "latex": "N_{ui} = 2.0 (h_i - 2 t_i + b_{ei}) t_i f_i, \\quad b_{ei} = \\frac{10}{b/t} \\frac{t f_y}{t_i f_{yi}} b_i \\le b_i"
+        },
+        {
+          "text": "N_ui = 2.0(h_i/sinθ_i + b'_ei)·t·f_v/sinθ_i,   b'_ei = 10/(b/t)·b_i ≤ b_i",
+          "latex": "N_{ui} = 2.0 \\left(\\frac{h_i}{\\sin\\theta_i} + b'_{ei}\\right) \\frac{t f_v}{\\sin\\theta_i}, \\quad b'_{ei} = \\frac{10}{b/t} b_i \\le b_i"
+        },
+        {
+          "text": "K gap: N_ui = 8/sinθ_i·β·(b/(2t))^0.5·t²f·ψ_n,   A_v·f_v/sinθ_i",
+          "latex": "\\text{K gap: } N_{ui} = \\frac{8}{\\sin\\theta_i} \\beta \\left(\\frac{b}{2t}\\right)^{0.5} t^2 f \\psi_n, \\quad \\frac{A_v f_v}{\\sin\\theta_i}"
+        },
+        {
+          "text": "K gap: N_ui = 2.0(h_i − 2t_i + (b_i + b_ei)/2)t_i·f_i",
+          "latex": "\\text{K gap: } N_{ui} = 2.0 \\left(h_i - 2 t_i + \\frac{b_i + b_{ei}}{2}\\right) t_i f_i"
+        },
+        {
+          "text": "K gap: N_ui = 2.0(h_i/sinθ_i + (b_i + b'_ei)/2)·t·f_v/sinθ_i   (β ≤ 1 − 2t/b)",
+          "latex": "\\text{K gap: } N_{ui} = 2.0 \\left(\\frac{h_i}{\\sin\\theta_i} + \\frac{b_i + b'_{ei}}{2}\\right) \\frac{t f_v}{\\sin\\theta_i} \\ (\\beta \\le 1 - 2t/b)"
+        },
+        {
+          "text": "A_v = (2h + αb)t,   α = √(3t²/(3t² + 4a²))",
+          "latex": "A_v = (2h + \\alpha b) t, \\quad \\alpha = \\sqrt{\\frac{3 t^2}{3 t^2 + 4 a^2}}"
+        },
+        {
+          "text": "N = (A − α_v·A_v)f,   α_v = 1 − √(1 − (V/V_p)²),   V_p = A_v·f_v",
+          "latex": "N = (A - \\alpha_v A_v) f, \\quad \\alpha_v = 1 - \\sqrt{1 - (V/V_p)^2}, \\quad V_p = A_v f_v"
+        }
+      ],
+      "assumptions": [
+        "Between β = 0.85 and 1.0 the β ≤ 0.85 expression is evaluated at β = 0.85 and the β = 1.0 expression as given, and the capacity is interpolated linearly in β.",
+        "The effective width limit (13.4.2-11) is applied for 0.85 ≤ β ≤ 1.0, as the commentary to 13.4.2 says for all joints with β ≥ 0.85; item 1 3) names it for 0.85 < β < 1.0.",
+        "For X joints with θ_i < 90° and h ≥ h_i/cosθ_i the smaller of (13.4.2-5) and (13.4.2-6) is taken.",
+        "The section class for φ of the chord side wall is not named in 13.4.2 and is entered by the user.",
+        "For circular branches every N_ui expression uses D_i for b_i and h_i and is multiplied by π/4 (item 5)."
+      ],
+      "limitations": [
+        "Overlapped K and N joints (item 3), KT joints (item 4), branch moments (13.4.3), locally reinforced joints (13.4.4) and the welds (13.4.5) are not covered.",
+        "Gapped K and N joints with a/b > 1.5(1 − β) are rejected: note 1 of table 13.4.1 checks them as T or Y joints.",
+        "The detailing rules of 13.2 are checked by G-6406."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "13.4.1 (table 13.4.1), 13.4.2 items 1, 2 and 5, expressions (13.4.2-1) to (13.4.2-23)",
+          "note": "T, Y and X joints with β ≤ 0.85: N_ui = 1.8(h_i/(b·C·sinθ_i) + 2)·t²f/(C·sinθ_i)·ψ_n, C = (1 − β)^0.5, ψ_n = 1.0 − 0.25σ/(β·f) with the chord in compression (σ the larger chord compressive stress) and 1.0 in tension. β = 1.0: N_ui = (2h_i/sinθ_i + 10t)·t·f_k/sinθ_i·ψ_n; X joints with θ_i < 90° and h ≥ h_i/cosθ_i also N_ui = 2h·t·f_v/sinθ_i; f_k = f for a tension branch, 0.8φf (T, Y) or (0.65 sinθ_i)φf (X) for a compression branch, φ from λ = 1.73(h/t − 2)·(1/sinθ_i)^0.5. 0.85 < β < 1.0: linear in β between the two, and not above N_ui = 2.0(h_i − 2t_i + b_ei)t_i·f_i, b_ei = 10/(b/t)·t·f_y/(t_i·f_yi)·b_i ≤ b_i; for 0.85 ≤ β ≤ 1 − 2t/b also not above 2.0(h_i/sinθ_i + b'_ei)·t·f_v/sinθ_i, b'_ei = 10/(b/t)·b_i ≤ b_i. Gapped K and N joints: the least of 8/sinθ_i·β·(b/(2t))^0.5·t²f·ψ_n, A_v·f_v/sinθ_i, 2.0(h_i − 2t_i + (b_i + b_ei)/2)t_i·f_i and, for β ≤ 1 − 2t/b, 2.0(h_i/sinθ_i + (b_i + b'_ei)/2)·t·f_v/sinθ_i; A_v = (2h + αb)t, α = (3t²/(3t² + 4a²))^0.5 (0 for circular branches); chord in the gap N = (A − α_v·A_v)f, α_v = 1 − (1 − (V/V_p)²)^0.5, V_p = A_v·f_v. Circular branches: D_i for b_i and h_i and the result times π/4. β = b_1/b (T, Y, X), (b_1 + b_2 + h_1 + h_2)/(4b) (K, N), D_1/b or (D_1 + D_2)/b for circular branches. Range of table 13.4.1: b_i/b ≥ 0.25 (T, Y, X), ≥ 0.1 + 0.01b/t and β ≥ 0.35 (gapped K, N); b_i/t_i and h_i/t_i ≤ 37ε_k,i and ≤ 35 in compression, ≤ 35 in tension; 0.5 ≤ h_i/b_i ≤ 2.0; b/t and h/t ≤ 35; 0.5(1 − β) ≤ a/b ≤ 1.5(1 − β) and a ≥ t_1 + t_2; circular branches 0.4 ≤ D_i/b ≤ 0.8, D_i/t_i ≤ 44ε_k,i in compression and ≤ 50 in tension. Method cited; text not reproduced. Formula images checked against a public online copy of GB 50017-2017 on 2026-12-21."
+        }
+      ],
+      "related": [
+        "mechanical/G-6406",
+        "mechanical/G-6401",
+        "mechanical/G-2302"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 6,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-6405.yaml"
+      },
+      "name_zh": "国标矩形管直接焊接节点支管轴力承载力：T、Y、X 形与有间隙 K、N 形（GB 50017 第 13.4.2 条）",
+      "keywords": [
+        "rectangular hollow section joint capacity",
+        "RHS truss joint chord face plastification",
+        "square tube K joint gap",
+        "矩形管节点承载力",
+        "方钢管 直接焊接节点 支管承载力",
+        "矩形钢管 K形间隙节点",
+        "方管桁架节点 主管表面塑性"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6405-gb-rectangular-tube-joints",
+      "guidance": "Use this to check a truss joint where a rectangular or circular branch is welded without stiffeners to a rectangular hollow section chord to GB 50017 13.4.2: give the joint type (T, Y, X or gapped K and N), the chord and branch sizes and strengths, the angle and the chord compressive stress, and it returns the branch axial capacity with each failure mode and the axial capacity of the chord in the gap.",
+      "updated": "2026-12-21T16:21:37+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 425,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/425"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6405-V4"
     },
     {
       "id": "mechanical/G-6406",
@@ -120591,7 +121195,7 @@
       "group": "steel-systems",
       "slug": "g-8513-jgj-plate-shear-wall",
       "guidance": "Use this to check an unstiffened steel plate shear wall panel in a tall steel building to JGJ 99 appendix B.2: give the panel width, height and thickness, the strengths and the design shear stress, and optionally post-buckling strength, gravity and bending stresses, or vertical, horizontal or two-way stiffeners, and it returns the shear resistance, the forces the tension field puts on the boundary beam and the interaction check.",
-      "updated": "2026-12-21T16:03:14+00:00",
+      "updated": "2026-12-21T16:21:07+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -132275,7 +132879,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{i}"
+          "symbol_latex": "t_i"
         },
         {
           "name": "insulation_density",
@@ -164455,7 +165059,7 @@
           "description": "Head needed to change the velocity at the given rate.",
           "unit": "m",
           "symbol": "h_i",
-          "symbol_latex": "h_{i}"
+          "symbol_latex": "h_i"
         }
       ],
       "intermediates": [
@@ -178165,7 +178769,7 @@
           "description": "Inside film coefficient.",
           "unit": "W/(m**2*K)",
           "symbol": "h_i",
-          "symbol_latex": "h_{i}"
+          "symbol_latex": "h_i"
         },
         {
           "name": "nusselt_number",
@@ -185720,7 +186324,7 @@
           "description": "Inside depth of the head from the tangent line to the apex.",
           "unit": "mm",
           "symbol": "h_i",
-          "symbol_latex": "h_{i}"
+          "symbol_latex": "h_i"
         }
       ],
       "intermediates": [
@@ -202917,7 +203521,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{i}"
+          "symbol_latex": "t_i"
         },
         {
           "name": "jacket_outside_diameter",
@@ -207200,7 +207804,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{i}"
+          "symbol_latex": "t_i"
         },
         {
           "name": "inner_weld_leg",
@@ -207636,7 +208240,7 @@
             "hard_min_exclusive": true,
             "unit": "mm"
           },
-          "symbol_latex": "t_{i}"
+          "symbol_latex": "t_i"
         },
         {
           "name": "inner_weld_leg",
@@ -220799,7 +221403,7 @@
             "hard_min_exclusive": true,
             "unit": "W/(m**2*K)"
           },
-          "symbol_latex": "h_{i}"
+          "symbol_latex": "h_i"
         },
         {
           "name": "outside_fouling_resistance",
@@ -225509,7 +226113,7 @@
             "unit": "W/(m**2*K)",
             "reason": "gases in natural convection give about 5, condensing steam up to about 20 000 W/(m²·K); check the unit."
           },
-          "symbol_latex": "h_{i}"
+          "symbol_latex": "h_i"
         },
         {
           "name": "tube_outside_diameter",
@@ -226347,7 +226951,7 @@
             "unit": "W/(m**2*K)",
             "reason": "gases in natural convection give about 5, condensing steam up to about 20 000 W/(m²·K); check the unit."
           },
-          "symbol_latex": "h_{i}"
+          "symbol_latex": "h_i"
         },
         {
           "name": "tube_outside_diameter",
@@ -228485,7 +229089,7 @@
           "description": "Film coefficient on the inside surface.",
           "unit": "W/(m**2*K)",
           "symbol": "h_i",
-          "symbol_latex": "h_{i}"
+          "symbol_latex": "h_i"
         },
         {
           "name": "coefficient_outside_basis",
@@ -235649,7 +236253,7 @@
             "hard_min_exclusive": true,
             "unit": "W/(m**2*K)"
           },
-          "symbol_latex": "h_{i}"
+          "symbol_latex": "h_i"
         },
         {
           "name": "air_coefficient",
@@ -238826,7 +239430,7 @@
           "description": "Film coefficient inside the coil.",
           "unit": "W/(m**2*K)",
           "symbol": "h_i",
-          "symbol_latex": "h_{i}"
+          "symbol_latex": "h_i"
         },
         {
           "name": "impeller_reynolds_number",
