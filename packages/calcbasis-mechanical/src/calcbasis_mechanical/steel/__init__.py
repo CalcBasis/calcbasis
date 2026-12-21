@@ -285,6 +285,7 @@ from . import (  # noqa: F401
     g7011_en_cold_formed_beam_column,
     g7201_gb_cold_formed_effective_width,
     g7202_gb_cold_formed_beam,
+    g7203_gb_cold_formed_beam_column,
     g7205_gb_cold_work_strength,
     g7301_purlin_biaxial_bending,
     g7302_gb_purlin_wind_suction,

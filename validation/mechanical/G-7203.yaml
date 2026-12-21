@@ -1,0 +1,650 @@
+calculation: mechanical/G-7203
+cases:
+- id: G-7203-V1
+  title: Strength of a beam-column (5.5.1)
+  kind: hand_calculation
+  source: σ = 80 000/1500 + 5e6/5e4 + 0.5e6/1.2e4 = 195.00 MPa ≤ 205 MPa.
+  inputs:
+    check: strength
+    axial_force: 80 kN
+    moment_x: 5 kN*m
+    moment_y: 0.5 kN*m
+    design_strength: 205 MPa
+    net_effective_area: 1500 mm**2
+    net_effective_modulus_x: 50000 mm**3
+    net_effective_modulus_y: 12000 mm**3
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: 195.0
+        unit: MPa
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.9512195121951219
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7203-V2
+  title: In-plane stability with unequal end moments (5.5.2-1, 5.5.3)
+  kind: hand_calculation
+  source: β_m = 0.6 + 0.4 × 0.5 = 0.8; N'_E = π² × 206 000 × 2000/(1.165 × 80²) = 545.37 kN; σ = 100 000/(0.7 ×
+    1800) + 0.8 × 4e6/((1 − 0.7 × 100/545.37) × 6e4) = 140.55 MPa.
+  inputs:
+    check: in_plane
+    axial_force: 100 kN
+    moment_x: 4 kN*m
+    design_strength: 205 MPa
+    area: 2000 mm**2
+    effective_area: 1800 mm**2
+    effective_modulus_x: 60000 mm**3
+    stability_factor_x: 0.7
+    slenderness_x: 80
+    end_moment_ratio_x: 0.5
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.685619
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress:
+        value: 140.55194811521278
+        unit: MPa
+        rel_tol: 1.0e-09
+      beta_mx:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-12
+      euler_parameter_x:
+        value: 545.3697710902381
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-7203-V3
+  title: In-plane stability in double curvature (β_m = 0.4)
+  kind: hand_calculation
+  source: 'M_2/M_1 = −0.5: β_m = 0.6 − 0.2 = 0.4; σ = 109.96 MPa.'
+  inputs:
+    check: in_plane
+    axial_force: 100 kN
+    moment_x: 4 kN*m
+    design_strength: 205 MPa
+    area: 2000 mm**2
+    effective_area: 1800 mm**2
+    effective_modulus_x: 60000 mm**3
+    stability_factor_x: 0.7
+    slenderness_x: 80
+    end_moment_ratio_x: -0.5
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.536383
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_parameter_x:
+        value: 545.37
+        unit: kN
+        rel_tol: 1.0e-05
+      stress:
+        value: 109.95851374014607
+        unit: MPa
+        rel_tol: 1.0e-09
+      beta_mx:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-7203-V4
+  title: Out-of-plane stability of an open section (5.5.2-2)
+  kind: hand_calculation
+  source: 'η = 1.0: σ = 100 000/(0.6 × 1800) + 6e6/(0.8 × 6e4) = 217.59 MPa, above f.'
+  inputs:
+    check: out_of_plane
+    axial_force: 100 kN
+    moment_x: 6 kN*m
+    design_strength: 205 MPa
+    effective_area: 1800 mm**2
+    effective_modulus_x: 60000 mm**3
+    stability_factor_y: 0.6
+    ltb_factor_x: 0.8
+  expect:
+    warnings:
+    - check_fails
+    results:
+      utilization:
+        value: 1.06143
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress:
+        value: 217.5925925925926
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7203-V5
+  title: Out-of-plane stability of a closed section (η = 0.7, φ_bx = 1.0)
+  kind: hand_calculation
+  source: σ = 100 000/(0.6 × 1800) + 0.7 × 4e6/(1.0 × 6e4) = 139.26 MPa.
+  inputs:
+    check: out_of_plane
+    axial_force: 100 kN
+    moment_x: 4 kN*m
+    design_strength: 205 MPa
+    effective_area: 1800 mm**2
+    effective_modulus_x: 60000 mm**3
+    stability_factor_y: 0.6
+    ltb_factor_x: 1.0
+    closed_section: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.679313
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress:
+        value: 139.25925925925927
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7203-V6
+  title: Biaxial bending of a square tube (5.5.6)
+  kind: hand_calculation
+  source: N'_E = π² × 206 000 × 1500/(1.165 × 60²) = 727.16 kN; (5.5.6-1) 191.06 MPa, (5.5.6-2) 169.88 MPa, η =
+    0.7, φ_b = 1.0.
+  inputs:
+    check: biaxial
+    axial_force: 100 kN
+    moment_x: 3 kN*m
+    moment_y: 1 kN*m
+    design_strength: 205 MPa
+    area: 1500 mm**2
+    effective_area: 1400 mm**2
+    effective_modulus_x: 40000 mm**3
+    effective_modulus_y: 40000 mm**3
+    stability_factor_x: 0.8
+    stability_factor_y: 0.8
+    slenderness_x: 60
+    slenderness_y: 60
+    ltb_factor_x: 1.0
+    ltb_factor_y: 1.0
+    closed_section: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.931985
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress:
+        value: 191.057
+        unit: MPa
+        rel_tol: 1.0e-05
+      beta_mx:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_my:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_parameter_x:
+        value: 727.16
+        unit: kN
+        rel_tol: 1.0e-05
+      euler_parameter_y:
+        value: 727.16
+        unit: kN
+        rel_tol: 1.0e-05
+      stress_x:
+        value: 191.05699624027875
+        unit: MPa
+        rel_tol: 1.0e-09
+      stress_y:
+        value: 169.87614160390243
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7203-V7
+  title: Bending about the axis of symmetry with a bimoment (5.5.5-1)
+  kind: hand_calculation
+  source: σ = 60 000/(0.7 × 1800) + 3e6/((1 − 0.7 × 60/545.37) × 6e4) + 2e6/1e5 = 121.79 MPa.
+  inputs:
+    check: in_plane
+    axial_force: 60 kN
+    moment_x: 3 kN*m
+    design_strength: 205 MPa
+    area: 2000 mm**2
+    effective_area: 1800 mm**2
+    effective_modulus_x: 60000 mm**3
+    stability_factor_x: 0.7
+    slenderness_x: 80
+    bimoment: 0.002 kN*m**2
+    sectorial_modulus: 100000 mm**4
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.594102
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta_mx:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_parameter_x:
+        value: 545.37
+        unit: kN
+        rel_tol: 1.0e-05
+      stress:
+        value: 121.79093103479516
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7203-V8
+  title: Flexural-torsional slenderness under axial load only
+  kind: cross_check
+  source: 'With M = 0, e_x = 0 and a² = i_0², so (5.5.4-1) is (5.2.4-1): λ_x = 3000/60.1 = 49.917, s² = 1555.56
+    mm², i_0² = 6662.45 mm², λ_ω = 108.575 by (5.2.4-1).'
+  inputs:
+    check: flexural_torsional
+    axial_force: 60 kN
+    design_strength: 205 MPa
+    area: 798 mm**2
+    effective_area: 700 mm**2
+    slenderness_x: 49.91680532445923
+    warping_constant: 3.9e9 mm**6
+    torsion_constant: 1663 mm**4
+    member_length: 3000 mm
+    shear_centre_offset: 51 mm
+    radius_x: 60.1 mm
+    radius_y: 21.2 mm
+    stability_factor_omega: 0.6
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.696864
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress:
+        value: 142.857
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_torsional:
+        value: 142.857
+        unit: MPa
+        rel_tol: 1.0e-05
+      beta_my:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_eccentricity:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      a_squared:
+        value: 6662.45
+        unit: mm**2
+        rel_tol: 1.0e-05
+      torsional_length:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      alpha:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexural_torsional_slenderness:
+        value: 108.57494358449009
+        unit: '1'
+        rel_tol: 1.0e-09
+      s_squared:
+        value: 1555.5571468309367
+        unit: mm**2
+        rel_tol: 1.0e-09
+- id: G-7203-V9
+  title: Channel in compression and bending in the symmetry plane, e_x away from the shear centre
+  kind: hand_calculation
+  source: e_x = 1.0 × 2e6/60 000 = 33.333 mm; a² = 51² + 60.1² + 21.2² + 2 × 33.333 × (2e7/(2 × 3.596e5) − 51) =
+    5116.36 mm²; λ_ω = 91.684; with φ_ω = 0.55, N/(φ_ω·A_e) = 155.84 MPa.
+  inputs:
+    check: flexural_torsional
+    axial_force: 60 kN
+    moment_y: 2 kN*m
+    design_strength: 205 MPa
+    area: 798 mm**2
+    effective_area: 700 mm**2
+    slenderness_x: 49.91680532445923
+    warping_constant: 3.9e9 mm**6
+    torsion_constant: 1663 mm**4
+    inertia_y: 359600 mm**4
+    member_length: 3000 mm
+    shear_centre_offset: 51 mm
+    radius_x: 60.1 mm
+    radius_y: 21.2 mm
+    section_integral: 2e7 mm**5
+    stability_factor_omega: 0.55
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.760215
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress:
+        value: 155.844
+        unit: MPa
+        rel_tol: 1.0e-05
+      beta_my:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_eccentricity:
+        value: 33.3333
+        unit: mm
+        rel_tol: 1.0e-05
+      s_squared:
+        value: 1555.56
+        unit: mm**2
+        rel_tol: 1.0e-05
+      torsional_length:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      alpha:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      a_squared:
+        value: 5116.361753800518
+        unit: mm**2
+        rel_tol: 1.0e-09
+      flexural_torsional_slenderness:
+        value: 91.68423184464854
+        unit: '1'
+        rel_tol: 1.0e-09
+      stress_torsional:
+        value: 155.8441558441558
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7203-V10
+  title: 'Eccentricity on the shear centre side: waiver and (5.5.4-4)'
+  kind: hand_calculation
+  source: e_x = −33.333 mm; e_x + e_0/2 = -7.83 ≤ 0, so the out-of-plane check may be waived; a² = 8208.54 mm²,
+    λ_ω = 123.916; N'_Ey = π² × 206 000 × 798/(1.165 × 100²) = 139.27 kN; |60 000/700 − 2e6/((1 − 60/139.27) × 20000)|
+    = 89.98 MPa.
+  inputs:
+    check: flexural_torsional
+    axial_force: 60 kN
+    moment_y: 2 kN*m
+    design_strength: 205 MPa
+    area: 798 mm**2
+    effective_area: 700 mm**2
+    slenderness_x: 49.91680532445923
+    slenderness_y: 100
+    warping_constant: 3.9e9 mm**6
+    torsion_constant: 1663 mm**4
+    inertia_y: 359600 mm**4
+    member_length: 3000 mm
+    shear_centre_offset: 51 mm
+    radius_x: 60.1 mm
+    radius_y: 21.2 mm
+    section_integral: 2e7 mm**5
+    eccentricity_side: shear_centre
+    small_effective_modulus_y: 20000 mm**3
+    stability_factor_omega: 0.55
+  expect:
+    warnings:
+    - out_of_plane_check_waived
+    results:
+      utilization:
+        value: 0.760215
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress:
+        value: 155.844
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_torsional:
+        value: 155.844
+        unit: MPa
+        rel_tol: 1.0e-05
+      beta_my:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_parameter_y:
+        value: 139.266
+        unit: kN
+        rel_tol: 1.0e-05
+      equivalent_eccentricity:
+        value: -33.3333
+        unit: mm
+        rel_tol: 1.0e-05
+      s_squared:
+        value: 1555.56
+        unit: mm**2
+        rel_tol: 1.0e-05
+      torsional_length:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      alpha:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      a_squared:
+        value: 8208.538246199481
+        unit: mm**2
+        rel_tol: 1.0e-09
+      flexural_torsional_slenderness:
+        value: 123.9157541704828
+        unit: '1'
+        rel_tol: 1.0e-09
+      stress_tension_side:
+        value: 89.98056964396734
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7203-V11
+  title: λ_ω only, φ_ω still to be read from table A.1.1
+  kind: hand_calculation
+  source: Without φ_ω the calculation returns λ_ω = 108.575 and asks for φ_ω.
+  inputs:
+    check: flexural_torsional
+    axial_force: 60 kN
+    design_strength: 205 MPa
+    area: 798 mm**2
+    slenderness_x: 49.91680532445923
+    warping_constant: 3.9e9 mm**6
+    torsion_constant: 1663 mm**4
+    member_length: 3000 mm
+    shear_centre_offset: 51 mm
+    radius_x: 60.1 mm
+    radius_y: 21.2 mm
+  expect:
+    warnings:
+    - phi_needed
+    results:
+      beta_my:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_eccentricity:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      a_squared:
+        value: 6662.45
+        unit: mm**2
+        rel_tol: 1.0e-05
+      s_squared:
+        value: 1555.56
+        unit: mm**2
+        rel_tol: 1.0e-05
+      torsional_length:
+        value: 3000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      alpha:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexural_torsional_slenderness:
+        value: 108.57494358449009
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-7203-V12
+  title: Pinned ends with warping restrained (table 5.2.4 item 3)
+  kind: hand_calculation
+  source: α = 0.72, β = 0.50, l_ω = 1500 mm; λ_ω = 64.667.
+  inputs:
+    check: flexural_torsional
+    axial_force: 60 kN
+    design_strength: 205 MPa
+    area: 798 mm**2
+    effective_area: 700 mm**2
+    slenderness_x: 49.91680532445923
+    warping_constant: 3.9e9 mm**6
+    torsion_constant: 1663 mm**4
+    member_length: 3000 mm
+    shear_centre_offset: 51 mm
+    radius_x: 60.1 mm
+    radius_y: 21.2 mm
+    end_condition: pinned_restrained_warping
+    stability_factor_omega: 0.6
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.696864
+        unit: '1'
+        rel_tol: 1.0e-05
+      stress:
+        value: 142.857
+        unit: MPa
+        rel_tol: 1.0e-05
+      stress_torsional:
+        value: 142.857
+        unit: MPa
+        rel_tol: 1.0e-05
+      beta_my:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      equivalent_eccentricity:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      a_squared:
+        value: 6662.45
+        unit: mm**2
+        rel_tol: 1.0e-05
+      s_squared:
+        value: 5614.7
+        unit: mm**2
+        rel_tol: 1.0e-05
+      alpha:
+        value: 0.72
+        unit: '1'
+        rel_tol: 1.0e-05
+      beta:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      flexural_torsional_slenderness:
+        value: 64.66724114673643
+        unit: '1'
+        rel_tol: 1.0e-09
+      torsional_length:
+        value: 1500.0
+        unit: mm
+        rel_tol: 1.0e-12
+- id: G-7203-B1
+  title: 'Boundary: M_2/M_1 = 1 gives β_m = 1.0'
+  kind: boundary
+  source: 'Equal end moments in single curvature: β_m = 1.0; σ = 155.85 MPa.'
+  inputs:
+    check: in_plane
+    axial_force: 100 kN
+    moment_x: 4 kN*m
+    design_strength: 205 MPa
+    area: 2000 mm**2
+    effective_area: 1800 mm**2
+    effective_modulus_x: 60000 mm**3
+    stability_factor_x: 0.7
+    slenderness_x: 80
+    end_moment_ratio_x: 1.0
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.760237
+        unit: '1'
+        rel_tol: 1.0e-05
+      euler_parameter_x:
+        value: 545.37
+        unit: kN
+        rel_tol: 1.0e-05
+      beta_mx:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      stress:
+        value: 155.84866530274613
+        unit: MPa
+        rel_tol: 1.0e-09
+- id: G-7203-R1
+  title: 'Reject: in-plane check without the slenderness'
+  kind: reject
+  inputs:
+    check: in_plane
+    axial_force: 100 kN
+    moment_x: 4 kN*m
+    design_strength: 205 MPa
+    area: 2000 mm**2
+    effective_area: 1800 mm**2
+    effective_modulus_x: 60000 mm**3
+    stability_factor_x: 0.7
+  expect_error: missing_input
+- id: G-7203-R2
+  title: 'Reject: φN above N''_E'
+  kind: reject
+  inputs:
+    check: in_plane
+    axial_force: 900 kN
+    moment_x: 4 kN*m
+    design_strength: 205 MPa
+    area: 2000 mm**2
+    effective_area: 1800 mm**2
+    effective_modulus_x: 60000 mm**3
+    stability_factor_x: 0.7
+    slenderness_x: 80
+  expect_error: out_of_scope
+- id: G-7203-R3
+  title: 'Reject: battens with free warping at pinned ends (no α, β in table 5.2.4)'
+  kind: reject
+  inputs:
+    check: flexural_torsional
+    axial_force: 60 kN
+    design_strength: 205 MPa
+    area: 798 mm**2
+    slenderness_x: 49.91680532445923
+    warping_constant: 3.9e9 mm**6
+    torsion_constant: 1663 mm**4
+    member_length: 600 mm
+    shear_centre_offset: 51 mm
+    radius_x: 60.1 mm
+    radius_y: 21.2 mm
+    battens: 'yes'
+  expect_error: out_of_scope

@@ -1966,6 +1966,9 @@ CATALOG_CHANGES = {
     "mechanical/G-7202": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 392},
     ],
+    "mechanical/G-7203": [
+        {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 436},
+    ],
     "mechanical/G-7205": [
         {"version": "1.0.0", "date": "2026-12-20", "kind": "added", "summary": "First release.", "pr": 392},
     ],

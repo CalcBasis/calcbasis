@@ -4778,3 +4778,17 @@ def test_batch134_strength_critical_temperature_matches_load_bearing(steel):
     t = td["results"]["critical_temperature"]["value"]
     u = run("mechanical/G-8413", dict(base, steel_temperature=f"{t} degC"))["results"]["utilization"]["value"]
     assert u == pytest.approx(1.0, rel=1e-9)
+
+
+def test_batch135_flexural_torsional_reduces_to_axial_formula():
+    from calcbasis import run
+
+    base = dict(check="flexural_torsional", axial_force="60 kN", design_strength="205 MPa", area="798 mm**2",
+                slenderness_x=50.0, warping_constant="3.9e9 mm**6", torsion_constant="1663 mm**4",
+                member_length="3000 mm", shear_centre_offset="51 mm", radius_x="60.1 mm", radius_y="21.2 mm",
+                inertia_y="359600 mm**4", section_integral="2e7 mm**5")  # fmt: skip
+    r0 = run("mechanical/G-7203", base)["results"]["flexural_torsional_slenderness"]["value"]
+    r1 = run("mechanical/G-7203", dict(base, moment_y="1e-9 kN*m"))["results"]["flexural_torsional_slenderness"][
+        "value"
+    ]
+    assert r1 == pytest.approx(r0, rel=1e-6)
