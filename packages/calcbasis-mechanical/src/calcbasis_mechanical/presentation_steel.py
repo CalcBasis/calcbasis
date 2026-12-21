@@ -97,6 +97,11 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "R'_y": r"R'_y",
+    "R'": r"R'",
+    "T''_dy": r"T''_{dy}",
+    "T''_d": r"T''_d",
+    "T'_d": r"T'_d",
     "F_i/V": r"F_i/V",
     "R_i": r"R_i",
     "λ_i": r"\lambda_i",
@@ -7603,7 +7608,7 @@ STEEL = {
         "slug": "g-8413-gb-fire-member-check",
         "featured_case": "G-8413-V6",
         "guidance": (
-            "Use this to check a steel member in fire to GB 51249-2017 by the load-bearing capacity method of 7.1: give the steel temperature, structural or fire-resistant steel, the ambient design strength, the design forces in fire and the section data, with α_c or α_b from tables 7.1.2 and 7.1.4 for the stability checks, and it returns f_T and E_sT at that temperature and the utilization of the chosen check."
+            "Use this to check a steel member in fire to GB 51249-2017 by the load-bearing capacity method of 7.1 or the critical temperature method of 7.2: give the steel temperature, structural or fire-resistant steel, the ambient design strength, the design forces in fire and the section data, with α_c or α_b from tables 7.1.2 and 7.1.4 for the stability checks, and it returns f_T and E_sT at that temperature and the utilization of the chosen check; with method critical_temperature it returns the load ratios R and R', the strength critical temperature T'_d and the critical temperature T_d (enter T''_d from tables 7.2.2, 7.2.3 or 7.2.5 for the stability checks)."
         ),
         "formulas_latex": [
             r"f_T = \eta_{sT} f, \quad E_{sT} = \chi_{sT} E_s",
@@ -7621,6 +7626,12 @@ STEEL = {
             r"\frac{N}{\varphi_{yT} A} + \eta \frac{\beta_{tx} M_x}{\varphi_{bxT} W_x} + \frac{\beta_{my} M_y}{\gamma_y W_y (1 - 0.8 N/N'_{EyT})} \le f_T",
             r"N'_{ExT} = \frac{\pi^2 E_{sT} A}{1.1 \lambda_x^2}, \quad N'_{EyT} = \frac{\pi^2 E_{sT} A}{1.1 \lambda_y^2}",
             r"\text{frame beam: } M \le f_T W_p; \quad \text{frame column: } \frac{N}{\varphi_T A} \le 0.7 f_T",
+            r"\text{7.2: } T_m \le T_d = \min(T'_d, T''_d), \quad \eta_{sT}(T'_d) = R",
+            r"R = \frac{N}{A_n f}, \quad R = \frac{M}{\gamma W_n f}, \quad R = \frac{M}{W_p f}",
+            r"R' = \frac{N}{\varphi A f}, \quad R' = \frac{M}{\varphi_b W f}, \quad R' = \frac{N}{0.7 \varphi A f}",
+            r"R = \frac{1}{f}\left[\frac{N}{A_n} + \frac{M_x}{\gamma_x W_{nx}} + \frac{M_y}{\gamma_y W_{ny}}\right]",
+            r"R'_x = \frac{1}{f}\left[\frac{N}{\varphi_x A} + \frac{\beta_{mx} M_x}{\gamma_x W_x (1 - 0.8 N/N'_{Ex})}\right.",
+            r"\left. + \eta \frac{\beta_{ty} M_y}{\varphi_{by} W_y}\right], \quad N'_{Ex} = \frac{\pi^2 E_s A}{1.1 \lambda_x^2}",
         ],
     },
     "mechanical/G-8414": {

@@ -2232,6 +2232,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-8413": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 433},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-21",
+            "kind": "change",
+            "summary": "Adds the critical temperature method of GB 51249 7.2: the load ratios R and R' of 7.2.1 to 7.2.7, the strength critical temperature from R and the check of the steel temperature against the lowest critical temperature.",
+            "reason": 'Section 7.2 gives the critical temperature method as the second way to check members in fire.',
+            "effect_on_results": 'Results of the load-bearing capacity method are unchanged; new input method (default load_bearing), inputs for the stability critical temperatures and outputs critical_temperature, strength_critical_temperature, load_ratio, stability_load_ratio and stability_load_ratio_y.',
+            "pr": 435,
+        },
     ],
     "mechanical/G-8414": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 434},

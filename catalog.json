@@ -118593,15 +118593,15 @@
     {
       "id": "mechanical/G-8413",
       "name": "Fire resistance of steel members by the load-bearing capacity method (GB 51249)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Checks a steel member at a given steel temperature by GB 51249-2017 7.1: the strength f_T = η_sT·f and modulus E_sT = χ_sT·E_s of structural or fire-resistant steel (5.1.2 to 5.1.5), then the axial strength and stability, bending strength and stability, combined strength, beam-column stability about both axes, frame beams restrained by the slab, and frame columns. The stability parameters α_c and α_b of tables 7.1.2 and 7.1.4 and the ambient stability factors φ and φ_b are entered by the user.",
+      "summary": "Checks a steel member at a given steel temperature by GB 51249-2017 7.1: the strength f_T = η_sT·f and modulus E_sT = χ_sT·E_s of structural or fire-resistant steel (5.1.2 to 5.1.5), then the axial strength and stability, bending strength and stability, combined strength, beam-column stability about both axes, frame beams restrained by the slab, and frame columns. The stability parameters α_c and α_b of tables 7.1.2 and 7.1.4 and the ambient stability factors φ and φ_b are entered by the user. The critical temperature method of 7.2 gives the load ratios R and R', the strength critical temperature from R by inverting η_sT, and compares the steel temperature with the lowest critical temperature; stability critical temperatures from tables 7.2.2, 7.2.3 and 7.2.5 are entered.",
       "review_status": "community_verification",
       "inputs": [
         {
           "name": "check",
-          "description": "Which expression of 7.1 to check.",
+          "description": "Which member check of 7.1 (or the matching clause of 7.2).",
           "kind": "choice",
           "required": true,
           "choices": [
@@ -118616,8 +118616,22 @@
           ]
         },
         {
+          "name": "method",
+          "description": "Load-bearing capacity method (7.1) or critical temperature method (7.2).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "load_bearing",
+            "critical_temperature"
+          ],
+          "default": {
+            "value": "load_bearing",
+            "reason": "the method of version 1.0.0"
+          }
+        },
+        {
           "name": "steel_temperature",
-          "description": "Steel temperature T_s at the design fire resistance time.",
+          "description": "Steel temperature T_s (T_m in 7.2) at the design fire resistance time.",
           "kind": "quantity",
           "required": true,
           "symbol": "T_s",
@@ -119062,6 +119076,36 @@
           "symbol_latex": "\\beta_{ty}"
         },
         {
+          "name": "stability_critical_temperature",
+          "description": "Stability critical temperature T''_d (T''_dx) from table 7.2.2, 7.2.3 or 7.2.5 (method 7.2).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T''_d",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T''_d"
+        },
+        {
+          "name": "stability_critical_temperature_y",
+          "description": "Stability critical temperature T''_dy from table 7.2.5 (method 7.2, beam-columns).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T''_dy",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1000.0,
+            "unit": "degC"
+          },
+          "symbol_latex": "T''_{dy}"
+        },
+        {
           "name": "closed_section",
           "description": "Closed section (η = 0.7) or other (η = 1.0) in (7.1.6).",
           "kind": "choice",
@@ -119079,8 +119123,43 @@
       "outputs": [
         {
           "name": "utilization",
-          "description": "Stress of the check divided by f_T (0.7f_T for frame columns).",
+          "description": "Stress of the check divided by f_T (0.7f_T for frame columns), method 7.1.",
           "unit": "1"
+        },
+        {
+          "name": "critical_temperature",
+          "description": "Critical temperature T_d, the lowest that applies (method 7.2).",
+          "unit": "degC",
+          "symbol": "T_d",
+          "symbol_latex": "T_d"
+        },
+        {
+          "name": "strength_critical_temperature",
+          "description": "T'_d with η_sT(T'_d) = R (table 7.2.1).",
+          "unit": "degC",
+          "symbol": "T'_d",
+          "symbol_latex": "T'_d"
+        },
+        {
+          "name": "load_ratio",
+          "description": "Strength load ratio R (7.2.1, 7.2.3-1, 7.2.4, 7.2.5-1, 7.2.6).",
+          "unit": "1",
+          "symbol": "R",
+          "symbol_latex": "R"
+        },
+        {
+          "name": "stability_load_ratio",
+          "description": "Stability load ratio R' (R'_x), (7.2.2-2), (7.2.3-2), (7.2.5-2), (7.2.7).",
+          "unit": "1",
+          "symbol": "R'",
+          "symbol_latex": "R'"
+        },
+        {
+          "name": "stability_load_ratio_y",
+          "description": "Stability load ratio R'_y (7.2.5-4).",
+          "unit": "1",
+          "symbol": "R'_y",
+          "symbol_latex": "R'_y"
         },
         {
           "name": "fire_strength",
@@ -119147,14 +119226,14 @@
         },
         {
           "name": "euler_parameter_x",
-          "description": "N'_ExT = π²E_sT·A/(1.1λ_x²) (7.1.6-2).",
+          "description": "N'_ExT = π²E_sT·A/(1.1λ_x²) (7.1.6-2); with E_s in 7.2.5-3.",
           "unit": "kN",
           "symbol": "N'_ExT",
           "symbol_latex": "N'_{ExT}"
         },
         {
           "name": "euler_parameter_y",
-          "description": "N'_EyT = π²E_sT·A/(1.1λ_y²) (7.1.6-4).",
+          "description": "N'_EyT = π²E_sT·A/(1.1λ_y²) (7.1.6-4); with E_s in 7.2.5-5.",
           "unit": "kN",
           "symbol": "N'_EyT",
           "symbol_latex": "N'_{EyT}"
@@ -119232,6 +119311,30 @@
         {
           "text": "frame beam: M ≤ f_T·W_p;   frame column: N/(φ_T·A) ≤ 0.7f_T",
           "latex": "\\text{frame beam: } M \\le f_T W_p; \\quad \\text{frame column: } \\frac{N}{\\varphi_T A} \\le 0.7 f_T"
+        },
+        {
+          "text": "7.2: T_m ≤ T_d = min(T'_d, T''_d),   η_sT(T'_d) = R",
+          "latex": "\\text{7.2: } T_m \\le T_d = \\min(T'_d, T''_d), \\quad \\eta_{sT}(T'_d) = R"
+        },
+        {
+          "text": "R = N/(A_n·f),   R = M/(γ·W_n·f),   R = M/(W_p·f)",
+          "latex": "R = \\frac{N}{A_n f}, \\quad R = \\frac{M}{\\gamma W_n f}, \\quad R = \\frac{M}{W_p f}"
+        },
+        {
+          "text": "R' = N/(φ·A·f),   R' = M/(φ_b·W·f),   R' = N/(0.7φ·A·f)",
+          "latex": "R' = \\frac{N}{\\varphi A f}, \\quad R' = \\frac{M}{\\varphi_b W f}, \\quad R' = \\frac{N}{0.7 \\varphi A f}"
+        },
+        {
+          "text": "R = [N/A_n + M_x/(γ_x·W_nx) + M_y/(γ_y·W_ny)]/f",
+          "latex": "R = \\frac{1}{f}\\left[\\frac{N}{A_n} + \\frac{M_x}{\\gamma_x W_{nx}} + \\frac{M_y}{\\gamma_y W_{ny}}\\right]"
+        },
+        {
+          "text": "R'_x = [N/(φ_x·A) + β_mx·M_x/(γ_x·W_x(1 − 0.8N/N'_Ex))",
+          "latex": "R'_x = \\frac{1}{f}\\left[\\frac{N}{\\varphi_x A} + \\frac{\\beta_{mx} M_x}{\\gamma_x W_x (1 - 0.8 N/N'_{Ex})}\\right."
+        },
+        {
+          "text": "   + η·β_ty·M_y/(φ_by·W_y)]/f,   N'_Ex = π²E_s·A/(1.1λ_x²)",
+          "latex": "\\left. + \\eta \\frac{\\beta_{ty} M_y}{\\varphi_{by} W_y}\\right], \\quad N'_{Ex} = \\frac{\\pi^2 E_s A}{1.1 \\lambda_x^2}"
         }
       ],
       "assumptions": [
@@ -119239,10 +119342,13 @@
         "α_c (table 7.1.2) and α_b (table 7.1.4) are entered by the user from the tables; the ambient stability factors φ and φ_b come from GB 50017 and are also entered.",
         "Forces and moments are entered as magnitudes and their stresses added, the ± of (7.1.5) taken as the most unfavourable sign.",
         "In (7.1.6) φ_bxT and φ_byT are taken as 1.0 when the matching moment is zero.",
-        "The steel temperature is uniform over the section (6.2 applies to light members with F/V above 10)."
+        "The steel temperature is uniform over the section (6.2 applies to light members with F/V above 10).",
+        "Method 7.2: T'_d is found by inverting η_sT of (5.1.2-2) or (5.1.4) at η_sT = R; table 7.2.1 was derived the same way (commentary 7.2.1 to 7.2.7) and its printed values are up to 2 °C (structural) and 5 °C (fire-resistant, R = 0.90) below the inverse, so a reader of the table may get a slightly lower T_d. Outside R = 0.30 to 0.90 the inverse goes beyond the table.",
+        "Method 7.2: the stability critical temperatures of tables 7.2.2, 7.2.3 and 7.2.5 are whole tables and are entered by the user; R'_y (7.2.5-4) is the mirror of R'_x with φ_y, φ_bx, β_tx, β_my and γ_y.",
+        "Method 7.2: φ_b above 0.6 is replaced by 1.07 − 0.282/φ_b ≤ 1.0 as GB 50017 does for its φ_b."
       ],
       "limitations": [
-        "The steel temperature is an input: heating of the member (6.2) and the critical temperature method (7.2) are not covered.",
+        "The steel temperature is an input; heating of the member (6.2) and the protection thickness (7.2.8) are in G-8414.",
         "Steel and concrete composite members (chapter 8) are not covered."
       ],
       "applicability_checks": [],
@@ -119251,43 +119357,61 @@
           "title": "GB 51249-2017, Code for fire safety of steel structures in buildings (建筑钢结构防火技术规范)",
           "license_status": "method_cited",
           "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
-          "section": "5.1.2 to 5.1.5 and 7.1.1 to 7.1.8, expressions (5.1.2-1), (5.1.2-2), (5.1.3-1), (5.1.3-2), (5.1.4), (5.1.5) and (7.1.1) to (7.1.8)",
-          "note": "Structural steel: f_T = η_sT·f; η_sT = 1.0 (20 °C ≤ T_s ≤ 300 °C), 1.24×10⁻⁸T_s³ − 2.096×10⁻⁵T_s² + 9.228×10⁻³T_s − 0.2168 (300 °C < T_s < 800 °C), 0.5 − T_s/2000 (800 °C ≤ T_s ≤ 1000 °C); E_sT = χ_sT·E_s, χ_sT = (7T_s − 4780)/(6T_s − 4760) (20 °C ≤ T_s < 600 °C), (1000 − T_s)/(6T_s − 2800) (600 °C ≤ T_s ≤ 1000 °C). Fire-resistant steel: η_sT = 6(T_s − 768)/(5(T_s − 918)) (20 °C ≤ T_s < 700 °C), (1000 − T_s)/(8(T_s − 600)) (700 °C ≤ T_s ≤ 1000 °C); χ_sT = 1 − (T_s − 20)/2520 (20 °C ≤ T_s < 650 °C), 0.75 − 7(T_s − 650)/2500 (650 °C ≤ T_s < 900 °C), 0.5 − 0.0005T_s (900 °C ≤ T_s ≤ 1000 °C). Members in fire: N/A_n ≤ f_T (7.1.1); N/(φ_T·A) ≤ f_T, φ_T = α_c·φ (7.1.2), α_c from table 7.1.2 by λ√(f_y/235) and temperature; M/(φ_bT·W) ≤ f_T, φ_bT = α_b·φ_b (α_b·φ_b ≤ 0.6) or 1.07 − 0.282/(α_b·φ_b) ≤ 1.0 (7.1.4), α_b from table 7.1.4; N/A_n ± M_x/(γ_x·W_nx) ± M_y/(γ_y·W_ny) ≤ f_T (7.1.5); N/(φ_xT·A) + β_mx·M_x/(γ_x·W_x(1 − 0.8N/N'_ExT)) + η·β_ty·M_y/(φ_byT·W_y) ≤ f_T and the mirror expression about y (7.1.6-1, -3), N'_ExT = π²E_sT·A/(1.1λ_x²) (7.1.6-2, -4), η = 0.7 for closed sections and 1.0 otherwise; frame beams restrained by the slab M ≤ f_T·W_p (7.1.7); frame columns N/(φ_T·A) ≤ 0.7f_T (7.1.8). Method cited; text not reproduced. Formula images checked against a public online copy of GB 51249-2017 on 2026-12-21."
+          "section": "5.1.2 to 5.1.5, 7.1.1 to 7.1.8 and 7.2.1 to 7.2.7, expressions (5.1.2-1), (5.1.2-2), (5.1.3-1), (5.1.3-2), (5.1.4), (5.1.5), (7.1.1) to (7.1.8) and (7.2.1) to (7.2.7), table 7.2.1",
+          "note": "Structural steel: f_T = η_sT·f; η_sT = 1.0 (20 °C ≤ T_s ≤ 300 °C), 1.24×10⁻⁸T_s³ − 2.096×10⁻⁵T_s² + 9.228×10⁻³T_s − 0.2168 (300 °C < T_s < 800 °C), 0.5 − T_s/2000 (800 °C ≤ T_s ≤ 1000 °C); E_sT = χ_sT·E_s, χ_sT = (7T_s − 4780)/(6T_s − 4760) (20 °C ≤ T_s < 600 °C), (1000 − T_s)/(6T_s − 2800) (600 °C ≤ T_s ≤ 1000 °C). Fire-resistant steel: η_sT = 6(T_s − 768)/(5(T_s − 918)) (20 °C ≤ T_s < 700 °C), (1000 − T_s)/(8(T_s − 600)) (700 °C ≤ T_s ≤ 1000 °C); χ_sT = 1 − (T_s − 20)/2520 (20 °C ≤ T_s < 650 °C), 0.75 − 7(T_s − 650)/2500 (650 °C ≤ T_s < 900 °C), 0.5 − 0.0005T_s (900 °C ≤ T_s ≤ 1000 °C). Members in fire: N/A_n ≤ f_T (7.1.1); N/(φ_T·A) ≤ f_T, φ_T = α_c·φ (7.1.2), α_c from table 7.1.2 by λ√(f_y/235) and temperature; M/(φ_bT·W) ≤ f_T, φ_bT = α_b·φ_b (α_b·φ_b ≤ 0.6) or 1.07 − 0.282/(α_b·φ_b) ≤ 1.0 (7.1.4), α_b from table 7.1.4; N/A_n ± M_x/(γ_x·W_nx) ± M_y/(γ_y·W_ny) ≤ f_T (7.1.5); N/(φ_xT·A) + β_mx·M_x/(γ_x·W_x(1 − 0.8N/N'_ExT)) + η·β_ty·M_y/(φ_byT·W_y) ≤ f_T and the mirror expression about y (7.1.6-1, -3), N'_ExT = π²E_sT·A/(1.1λ_x²) (7.1.6-2, -4), η = 0.7 for closed sections and 1.0 otherwise; frame beams restrained by the slab M ≤ f_T·W_p (7.1.7); frame columns N/(φ_T·A) ≤ 0.7f_T (7.1.8). Critical temperature method (7.2): T_m ≤ T_d, with the load ratios R = N/(A_n·f) (7.2.1, 7.2.2-1), R' = N/(φ·A·f) (7.2.2-2), R = M/(γ·W_n·f) (7.2.3-1), R' = M/(φ_b·W·f) (7.2.3-2), R = [N/A_n ± M_x/(γ_x·W_nx) ± M_y/(γ_y·W_ny)]/f (7.2.4, 7.2.5-1), R'_x = [N/(φ_x·A) + β_mx·M_x/(γ_x·W_x(1 − 0.8N/N'_Ex)) + η·β_ty·M_y/(φ_by·W_y)]/f (7.2.5-2), N'_Ex = π²E_s·A/(1.1λ_x²) (7.2.5-3) and the mirror R'_y (7.2.5-4, -5), R = M/(W_p·f) (7.2.6), R' = N/(0.7φ·A·f) (7.2.7); T_d is read from tables 7.2.1, 7.2.2, 7.2.3 and 7.2.5 and is the lowest of the values that apply. Method cited; text not reproduced. Formula images checked against a public online copy of GB 51249-2017 on 2026-12-21."
         }
       ],
       "related": [
+        "mechanical/G-8414",
         "mechanical/G-8405",
         "mechanical/G-8408",
         "mechanical/G-8412",
         "mechanical/G-2302"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 14,
+        "cases": 27,
         "by_kind": {
-          "boundary": 2,
-          "hand_calculation": 8,
-          "published": 2,
-          "reject": 2
+          "boundary": 4,
+          "hand_calculation": 14,
+          "published": 5,
+          "reject": 4
         },
         "file": "validation/mechanical/G-8413.yaml"
       },
-      "name_zh": "国标钢构件耐火验算：承载力法与高温下钢材强度、弹性模量（GB 51249 第 5.1、7.1 节）",
+      "name_zh": "国标钢构件耐火验算：承载力法、临界温度法与高温下钢材强度、弹性模量（GB 51249 第 5.1、7.1、7.2 节）",
       "keywords": [
         "steel member fire resistance check GB 51249",
         "load-bearing capacity method fire steel",
         "钢构件耐火验算 承载力法",
         "高温下钢材强度设计值 折减系数",
         "火灾下 压弯构件 稳定 国标",
-        "耐火钢 高温 屈服强度折减"
+        "耐火钢 高温 屈服强度折减",
+        "临界温度法 荷载比 钢构件",
+        "critical temperature load ratio steel GB 51249"
       ],
       "group": "steel-fire",
       "slug": "g-8413-gb-fire-member-check",
-      "guidance": "Use this to check a steel member in fire to GB 51249-2017 by the load-bearing capacity method of 7.1: give the steel temperature, structural or fire-resistant steel, the ambient design strength, the design forces in fire and the section data, with α_c or α_b from tables 7.1.2 and 7.1.4 for the stability checks, and it returns f_T and E_sT at that temperature and the utilization of the chosen check.",
-      "updated": "2026-12-21T20:21:57+00:00",
+      "guidance": "Use this to check a steel member in fire to GB 51249-2017 by the load-bearing capacity method of 7.1 or the critical temperature method of 7.2: give the steel temperature, structural or fire-resistant steel, the ambient design strength, the design forces in fire and the section data, with α_c or α_b from tables 7.1.2 and 7.1.4 for the stability checks, and it returns f_T and E_sT at that temperature and the utilization of the chosen check; with method critical_temperature it returns the load ratios R and R', the strength critical temperature T'_d and the critical temperature T_d (enter T''_d from tables 7.2.2, 7.2.3 or 7.2.5 for the stability checks).",
+      "updated": "2026-12-21T20:42:48+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-21",
+          "kind": "change",
+          "summary": "Adds the critical temperature method of GB 51249 7.2: the load ratios R and R' of 7.2.1 to 7.2.7, the strength critical temperature from R and the check of the steel temperature against the lowest critical temperature.",
+          "reason": "Section 7.2 gives the critical temperature method as the second way to check members in fire.",
+          "effect_on_results": "Results of the load-bearing capacity method are unchanged; new input method (default load_bearing), inputs for the stability critical temperatures and outputs critical_temperature, strength_critical_temperature, load_ratio, stability_load_ratio and stability_load_ratio_y.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 435,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/435"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-21",
@@ -119653,7 +119777,7 @@
       "group": "steel-fire",
       "slug": "g-8414-gb-fire-protection-thickness",
       "guidance": "Use this to find the temperature of a steel member in a standard or hydrocarbon fire to GB 51249-2017 6.2, unprotected or with an intumescent coating, light insulation or heavy boards, or the equivalent thermal resistance and thickness of protection that keeps the member below its critical temperature for the design fire resistance time (7.2.8): give the section factor, the time and the protection data.",
-      "updated": "2026-12-21T20:22:25+00:00",
+      "updated": "2026-12-21T20:42:11+00:00",
       "changes": [
         {
           "version": "1.0.0",
