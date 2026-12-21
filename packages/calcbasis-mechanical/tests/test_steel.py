@@ -4474,3 +4474,13 @@ def test_batch114_gb_seismic_joint_and_link():
     assert r["minimum_thickness"] == pytest.approx(880 / 90)
     assert stiffener_spacing(2.1, 10.0, 500.0) == pytest.approx(200.0 + 0.5 * 220.0)
     assert stiffener_spacing(5.1, 10.0, 500.0) is None
+
+
+def test_batch115_seismic_braces():
+    r = _run("G-8505", layout="v", slenderness=60, section_class="b", area="2000 mm**2", yield_strength="235 MPa")
+    assert r["unbalanced_vertical"] > 0.0
+    r = _run("G-8507", core_steel="Q195", core_area="1000 mm**2", yield_strength="195 MPa")
+    assert r["yield_capacity"] == pytest.approx(1.15 * 195.0)
+    assert r["ultimate_capacity"] == pytest.approx(1.5 * 1.15 * 195.0)
+    r = _run("G-8511", member_case="composite_column_low_axial")
+    assert r["adjustment_factor"] == 0.75

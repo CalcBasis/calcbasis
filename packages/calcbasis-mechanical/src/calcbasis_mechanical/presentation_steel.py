@@ -97,6 +97,26 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "λ": r"\lambda",
+    "A_br": r"A_{br}",
+    "F_h": r"F_h",
+    "A_1": r"A_1",
+    "N_ysc": r"N_{ysc}",
+    "N_ymax": r"N_{ymax}",
+    "N_c,req": r"N_{c,req}",
+    "ζ": r"\zeta",
+    "N_cm": r"N_{cm}",
+    "I_1": r"I_1",
+    "I_2": r"I_2",
+    "I_c": r"I_c",
+    "E_c": r"E_c",
+    "ρ_s": r"\rho_s",
+    "K": r"K",
+    "w": r"w",
+    "γ_RE": r"\gamma_{RE}",
+    "R_E": r"R_E",
+    "R": r"R",
+    "S": r"S",
     "f_yc": r"f_{yc}",
     "W_pc,l": r"W_{pc,l}",
     "N_l": r"N_l",
@@ -7098,6 +7118,49 @@ STEEL = {
             r"N > 0.16 A f: \ a \le k \cdot 1.6 M_{lp}/V_l, \quad \rho = N/V",
             r"k = 1 \ (\rho A_w/A < 0.3), \quad 1.15 - 0.5 \rho A_w/A \ (\text{otherwise})",
             r"s \le 30 t_w - h/5 \ (a V_l/M_{lp} \le 1.6), \quad 52 t_w - h/5 \ (2.6 \text{ to } 5)",
+        ],
+    },
+    "mechanical/G-8505": {
+        "group": "steel-systems",
+        "slug": "g-8505-gb-chevron-brace",
+        "featured_case": "G-8505-V1",
+        "guidance": (
+            "Use this for a central brace of a seismic steel frame to GB 50011: give the brace layout, slenderness, section class, area and steel, and optionally the brace force, and it checks the brace with the cyclic reduction factor and gives the unbalanced force on the beam of a chevron or V brace after the compression brace buckles."
+        ),
+        "formulas_latex": [
+            r"N / (\varphi A_{br}) \le \psi f / \gamma_{RE}, \quad \gamma_{RE} = 0.80",
+            r"\psi = 1/(1 + 0.35 \lambda_n), \quad \lambda_n = (\lambda/\pi) \sqrt{f_{ay}/E}",
+            r"F_v = (A_{br} f_{ay} - 0.3 \varphi A_{br} f_{ay}) \sin\theta",
+            r"F_h = (A_{br} f_{ay} + 0.3 \varphi A_{br} f_{ay}) \cos\theta",
+        ],
+    },
+    "mechanical/G-8507": {
+        "group": "steel-systems",
+        "slug": "g-8507-buckling-restrained-brace",
+        "featured_case": "G-8507-V1",
+        "guidance": (
+            "Use this to design a buckling restrained brace to JGJ 99 appendix E: give the core steel and area, and optionally the brace force, the connection capacity and the restraining unit, and it returns the yield and ultimate capacities, the connection demand, the restraint ratio and the bending moment in the restraining unit."
+        ),
+        "formulas_latex": [
+            r"N \le A_1 f, \quad N_{ysc} = \eta_y f_y A_1, \quad N_{ymax} = w N_{ysc}, \quad N_c \ge 1.2 N_{ymax}",
+            r"\zeta = N_{cm}/N_{ysc} \ge 1.95, \quad N_{cm} = \pi^2 (\alpha E_1 I_1 + K E_r I_r)/L_t^2",
+            r"E_r I_r = E_c I_c + E_2 I_2 \ (\text{tube}), \quad E_c I_c + E_s I_s \ (\text{RC}), \quad E_2 I_2 \ (\text{steel})",
+            r"K = 1 \ (\text{tube, steel}), \quad K = B_s/(E_r I_r), \ B_s = (0.22 + 3.75 \alpha_E \rho_s) E_c I_c",
+            r"M = \frac{N_{cmax} N_{cm} a}{N_{cm} - N_{cmax}} \le M_u, \quad N_{cmax} = 2 N_{ysc}, \ a = \max(L_t/500,\ b/30)",
+        ],
+    },
+    "mechanical/G-8511": {
+        "group": "steel-systems",
+        "slug": "g-8511-seismic-adjustment-factor",
+        "featured_case": "G-8511-V1",
+        "guidance": (
+            "Use this to get the seismic adjustment factor γ_RE of GB 55002 for a steel or composite member and, if you give the design resistance and the seismic combination effect, to check S against R/γ_RE."
+        ),
+        "formulas_latex": [
+            r"S \le R / \gamma_{RE}",
+            r"\gamma_{RE} = 0.75 \ (\text{steel, strength}), \quad 0.80 \ (\text{columns, braces, stability})",
+            r"\text{composite: } 0.75 \ (\text{beam}; n < 0.15), \quad 0.80 \ (n \ge 0.15), \quad 0.85 \ (\text{wall; shear})",
+            r"\gamma_{RE} = 1.0 \ \text{when vertical seismic action governs}",
         ],
     },
 }
