@@ -1,0 +1,244 @@
+calculation: mechanical/G-8111
+cases:
+- id: G-8111-V1
+  title: 'Lively deck: 1.8 Hz vertical, 0.9 Hz lateral'
+  kind: hand_calculation
+  source: '1.8 < 5 and 0.9 < 2.5: checks needed; torsion 3.2 ≥ 2.5 not. 0.5/0.7 = 0.714, 0.15/0.2 = 0.75. Both frequencies
+    lie in the EN 1991-2 walking ranges.'
+  inputs:
+    vertical_frequency: 1.8 Hz
+    lateral_frequency: 0.9 Hz
+    torsional_frequency: 3.2 Hz
+    vertical_acceleration: 0.5 m/s**2
+    lateral_acceleration: 0.15 m/s**2
+  expect:
+    warnings:
+    - lateral_walking_range
+    - vertical_walking_range
+    results:
+      vertical_check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_acceleration_limit:
+        value: 0.7
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      lateral_acceleration_limit:
+        value: 0.2
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      vertical_ratio:
+        value: 0.7142857142857143
+        unit: '1'
+        rel_tol: 1.0e-09
+      lateral_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-09
+      torsional_check_needed:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8111-V2
+  title: Stiff deck above both thresholds
+  kind: hand_calculation
+  source: '6.0 ≥ 5 Hz and 3.0 ≥ 2.5 Hz: no comfort check.'
+  inputs:
+    vertical_frequency: 6 Hz
+    lateral_frequency: 3 Hz
+  expect:
+    no_warnings: true
+    results:
+      vertical_acceleration_limit:
+        value: 0.7
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      lateral_acceleration_limit:
+        value: 0.2
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      vertical_check_needed:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      lateral_check_needed:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8111-V3
+  title: Check needed but no acceleration given
+  kind: hand_calculation
+  source: '4.0 Hz < 5 Hz and 2.0 Hz < 2.5 Hz, outside the walking ranges: an acceleration must be computed.'
+  inputs:
+    vertical_frequency: 4 Hz
+    lateral_frequency: 2 Hz
+  expect:
+    warnings:
+    - acceleration_needed
+    results:
+      vertical_acceleration_limit:
+        value: 0.7
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      lateral_acceleration_limit:
+        value: 0.2
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      vertical_check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      lateral_check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8111-V4
+  title: 'Crowd: lateral limit 0.4 m/s²'
+  kind: hand_calculation
+  source: 0.35/0.4 = 0.875.
+  inputs:
+    vertical_frequency: 5.5 Hz
+    lateral_frequency: 1.2 Hz
+    traffic: crowd
+    lateral_acceleration: 0.35 m/s**2
+  expect:
+    warnings:
+    - lateral_walking_range
+    results:
+      vertical_check_needed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      lateral_check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_acceleration_limit:
+        value: 0.7
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      lateral_acceleration_limit:
+        value: 0.4
+        unit: m/s**2
+        rel_tol: 1.0e-12
+      lateral_ratio:
+        value: 0.875
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8111-V5
+  title: Vertical acceleration above 0.7 m/s²
+  kind: hand_calculation
+  source: 0.9/0.7 = 1.286.
+  inputs:
+    vertical_frequency: 2.2 Hz
+    vertical_acceleration: 0.9 m/s**2
+  expect:
+    warnings:
+    - comfort_exceeded
+    - vertical_walking_range
+    results:
+      vertical_check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      vertical_acceleration_limit:
+        value: 0.7
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      lateral_acceleration_limit:
+        value: 0.2
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      vertical_ratio:
+        value: 1.2857142857142858
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-8111-V6
+  title: Project limit 1.0 m/s²
+  kind: hand_calculation
+  source: 0.9/1.0 = 0.9.
+  inputs:
+    vertical_frequency: 4.2 Hz
+    vertical_acceleration: 0.9 m/s**2
+    vertical_limit: 1.0 m/s**2
+  expect:
+    no_warnings: true
+    results:
+      vertical_check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      lateral_acceleration_limit:
+        value: 0.2
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      vertical_ratio:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-09
+      vertical_acceleration_limit:
+        value: 1.0
+        unit: m/s**2
+        rel_tol: 1.0e-12
+- id: G-8111-B1
+  title: 'Boundary: 3.2 Hz, near the jogging pace'
+  kind: boundary
+  source: Above the walking range, within 0.5 Hz above 3 Hz.
+  inputs:
+    vertical_frequency: 3.2 Hz
+  expect:
+    warnings:
+    - acceleration_needed
+    - jogging_range
+    results:
+      vertical_acceleration_limit:
+        value: 0.7
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      lateral_acceleration_limit:
+        value: 0.2
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      vertical_check_needed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8111-B2
+  title: 'Boundary: exactly 5 Hz'
+  kind: boundary
+  source: The check applies below 5 Hz only.
+  inputs:
+    vertical_frequency: 5 Hz
+  expect:
+    no_warnings: true
+    results:
+      vertical_acceleration_limit:
+        value: 0.7
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      lateral_acceleration_limit:
+        value: 0.2
+        unit: m/s**2
+        rel_tol: 1.0e-05
+      vertical_check_needed:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-8111-R1
+  title: 'Reject: zero frequency'
+  kind: reject
+  inputs:
+    vertical_frequency: 0 Hz
+  expect_error: out_of_scope
+- id: G-8111-R2
+  title: 'Reject: unknown traffic case'
+  kind: reject
+  inputs:
+    vertical_frequency: 2 Hz
+    traffic: festival
+  expect_error: invalid_value

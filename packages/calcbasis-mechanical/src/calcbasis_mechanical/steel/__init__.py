@@ -318,6 +318,7 @@ from . import (  # noqa: F401
     g8006_beam_deflection_check,
     g8009_gb_temperature_block_length,
     g8101_floor_natural_frequency,
+    g8111_en_footbridge_comfort,
     g8201_gb_crane_vertical_loads,
     g8202_gb_crane_horizontal_loads,
     g8203_gb_crane_sway_force,

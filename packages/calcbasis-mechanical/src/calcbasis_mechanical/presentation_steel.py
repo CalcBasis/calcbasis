@@ -97,6 +97,13 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "f_v": r"f_v",
+    "f_h": r"f_h",
+    "f_t": r"f_t",
+    "a_v": r"a_v",
+    "a_h": r"a_h",
+    "a_v,max": r"a_{v,max}",
+    "a_h,max": r"a_{h,max}",
     "nP_s": r"nP_s",
     "p_s": r"p_s",
     "0.4N": r"0.4N",
@@ -7011,6 +7018,20 @@ STEEL = {
             r"\text{EN: } F_{2,vb,Rd} = \alpha_{bc} f_{ub} A_s/\gamma_{M2}, \quad \alpha_{bc} = 0.44 - 0.0003 f_{yb}",
             r"\text{EN: } F_{v,Rd} = F_{f,Rd} + n \min(F_{1,vb,Rd}, F_{2,vb,Rd})",
             r"\text{HK: } V \le n\, p_s A_s \ (\text{no friction})",
+        ],
+    },
+    "mechanical/G-8111": {
+        "group": "steel-systems",
+        "slug": "g-8111-en-footbridge-comfort",
+        "featured_case": "G-8111-V1",
+        "guidance": (
+            "Use this to see whether a footbridge needs a pedestrian comfort check and whether it passes: give the deck's vertical, lateral and torsional frequencies and, if you have them, the deck accelerations from your own dynamic analysis, and it applies the Eurocode frequency thresholds and recommended acceleration limits and flags frequencies in the walking ranges."
+        ),
+        "formulas_latex": [
+            r"\text{check if } f_v < 5\ \text{Hz}; \quad f_h,\ f_t < 2.5\ \text{Hz}",
+            r"a_v \le 0.7\ \text{m/s}^2",
+            r"a_h \le 0.2\ \text{m/s}^2\ (\text{normal}), \quad 0.4\ \text{m/s}^2\ (\text{crowd})",
+            r"\text{walking: } 1\text{--}3\ \text{Hz vertical}, \ 0.5\text{--}1.5\ \text{Hz lateral}; \ \text{joggers} \approx 3\ \text{Hz}",
         ],
     },
 }
