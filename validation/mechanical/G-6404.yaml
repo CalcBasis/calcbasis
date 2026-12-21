@@ -828,3 +828,489 @@ cases:
     joint: k_gap
     other_brace_angle: 45 deg
   expect_error: missing_input
+- id: G-6404-V11
+  title: DY joint, two compression branches at 45°
+  kind: hand_calculation
+  source: N_cDY = N_cX (13.3.2-18) = 5.45/((1 − 0.81 × 0.5205) × 0.7071) × 8² × 305 = 260.1 kN; N = 100 kN gives
+    0.384.
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    joint: dy
+    brace_force: 100 kN
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 260.133
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 855.94
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 260.1332965472159
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.3844183014143649
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6404-V12
+  title: DK joint, symmetric compression, branches 114 at 45° and 89 at 60°
+  kind: hand_calculation
+  source: N_cX1·sinθ_1 = 260.1 × 0.7071 = 183.9 kN; N_cX2 = 5.45/((1 − 0.81 × 0.4064) × 0.8660) × 64 × 305 = 183.1
+    kN, × 0.8660 = 158.6 kN; the larger is 183.9 kN (13.3.2-20). 80 × 0.7071 + 60 × 0.8660 = 108.5 kN, ratio 0.590.
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    joint: dk_symmetric
+    other_brace_angle: 60 deg
+    other_brace_diameter: 89 mm
+    brace_force: 80 kN
+    other_brace_force: 60 kN
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 260.133
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 260.133
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 855.94
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      component_capacity:
+        value: 183.94201800094743
+        unit: kN
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.5900232470072776
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6404-V13
+  title: DK joint, symmetric tension
+  kind: hand_calculation
+  source: N_tX = 0.78(D/t)^0.2·N_cX; component capacity 0.78 × 27.375^0.2 × 183.9 = 278.1 kN.
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: tension
+    joint: dk_symmetric
+    other_brace_angle: 45 deg
+    brace_force: 150 kN
+    other_brace_force: 150 kN
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 393.334
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.762711
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 393.334
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 855.94
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      component_capacity:
+        value: 278.1290644918905
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6404-V14
+  title: DK joint, antisymmetric loads, with the section a-a check
+  kind: hand_calculation
+  source: N_cK = 430.7 kN (13.3.2-10, a = 30 mm), N_tK = 430.7 kN (equal angles). V_pl = 2/π × 5303 × 175 = 590.8
+    kN, N_pl = π × 211 × 8 × 305 = 1617 kN; √((2 × 200 × 0.7071/590.8)² + (500/1617)²) = 0.570 (13.3.2-25).
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    joint: dk_antisymmetric
+    other_brace_angle: 45 deg
+    gap: 30 mm
+    brace_force: 200 kN
+    other_brace_force: 200 kN
+    chord_section_force: 500 kN
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.569878
+        unit: '1'
+        rel_tol: 1.0e-05
+      tension_capacity:
+        value: 430.735
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_plastic_axial:
+        value: 1617.42
+        unit: kN
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 430.735
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 855.94
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      gap_factor:
+        value: 1.26432
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 430.73497207114895
+        unit: kN
+        rel_tol: 1.0e-09
+      chord_plastic_shear:
+        value: 590.8
+        unit: kN
+        rel_tol: 1.0e-09
+      section_interaction:
+        value: 0.5698783629620898
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6404-V15
+  title: KT joint, vertical 89 mm in compression
+  kind: hand_calculation
+  source: 'β for ψ_a = (114 + 114 + 89)/(3 × 219) = 0.4825, ψ_a = 1.2772; N_cK1 = 435.1 kN. (13.3.2-28): (200 ×
+    0.7071 + 50)/(435.1 × 0.7071) = 0.622; (13.3.2-29): 180/435.1 = 0.414.'
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    joint: kt
+    other_brace_angle: 45 deg
+    gap: 30 mm
+    vertical_brace_diameter: 89 mm
+    brace_force: 200 kN
+    other_brace_force: 180 kN
+    vertical_brace_force: 50 kN
+  expect:
+    no_warnings: true
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 435.138
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 855.94
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      gap_factor:
+        value: 1.27725
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 435.13845481030444
+        unit: kN
+        rel_tol: 1.0e-09
+      mean_width_ratio:
+        value: 0.4824961948249619
+        unit: '1'
+        rel_tol: 1.0e-09
+      utilization:
+        value: 0.6221253836015692
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6404-V16
+  title: 'KT joint, vertical in tension: N_1 ≤ N_cK1 as well'
+  kind: hand_calculation
+  source: With the vertical in tension (13.3.2-30) adds N_1/N_cK1 = 400/435.1 = 0.919; (13.3.2-28) with force magnitudes
+    gives (400 × 0.7071 + 10)/(435.1 × 0.7071) = 0.952, which governs.
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    joint: kt
+    other_brace_angle: 45 deg
+    gap: 30 mm
+    vertical_brace_diameter: 89 mm
+    brace_force: 400 kN
+    other_brace_force: 300 kN
+    vertical_brace_force: 10 kN
+    vertical_force_sense: tension
+  expect:
+    no_warnings: true
+    results:
+      capacity:
+        value: 435.138
+        unit: kN
+        rel_tol: 1.0e-05
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_width_ratio:
+        value: 0.482496
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 435.138
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 855.94
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      gap_factor:
+        value: 1.27725
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.9517479575650772
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-6404-B5
+  title: 'Boundary: KT joint with an unloaded vertical'
+  kind: boundary
+  source: N_3 = 0 gives a warning that the joint may be checked as a K joint (13.3.2 item 7).
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    joint: kt
+    other_brace_angle: 45 deg
+    gap: 30 mm
+    vertical_brace_diameter: 89 mm
+    brace_force: 200 kN
+    other_brace_force: 180 kN
+    vertical_force_sense: tension
+  expect:
+    warnings:
+    - vertical_unloaded
+    results:
+      governing_mode:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.459624
+        unit: '1'
+        rel_tol: 1.0e-05
+      mean_width_ratio:
+        value: 0.482496
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_plastification_capacity:
+        value: 435.138
+        unit: kN
+        rel_tol: 1.0e-05
+      punching_shear_capacity:
+        value: 855.94
+        unit: kN
+        rel_tol: 1.0e-05
+      width_ratio:
+        value: 0.520548
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_slenderness:
+        value: 13.6875
+        unit: '1'
+        rel_tol: 1.0e-05
+      chord_stress_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      diameter_factor:
+        value: 0.55311
+        unit: '1'
+        rel_tol: 1.0e-05
+      gap_factor:
+        value: 1.27725
+        unit: '1'
+        rel_tol: 1.0e-05
+      capacity:
+        value: 435.13845481030444
+        unit: kN
+        rel_tol: 1.0e-09
+- id: G-6404-R5
+  title: 'Reject: DY joint with tension branches'
+  kind: reject
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: tension
+    joint: dy
+  expect_error: out_of_scope
+- id: G-6404-R6
+  title: 'Reject: DK joint without the second branch angle'
+  kind: reject
+  inputs:
+    chord_diameter: 219 mm
+    chord_thickness: 8 mm
+    chord_design_strength: 305 MPa
+    chord_shear_strength: 175 MPa
+    chord_yield_strength: 345 MPa
+    brace_diameter: 114 mm
+    brace_thickness: 5 mm
+    brace_angle: 45 deg
+    brace_force_sense: compression
+    joint: dk_symmetric
+  expect_error: missing_input

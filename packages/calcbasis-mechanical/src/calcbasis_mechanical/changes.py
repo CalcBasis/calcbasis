@@ -2319,6 +2319,15 @@ CATALOG_CHANGES = {
     ],
     "mechanical/G-6404": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 428},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-21",
+            "kind": "change",
+            "summary": 'Adds DY, DK and KT joints (13.3.2 items 5 to 7): DY as an X joint, DK with symmetric loads by the vertical components, DK with antisymmetric loads with the section a-a check, and gapped KT joints.',
+            "reason": 'Clause 13.3.2 items 5 to 7 give the capacity of these multi-branch circular joints.',
+            "effect_on_results": 'Results for T, Y, X and K joints are unchanged; new joint types, inputs for the second branch force, the vertical and the chord force at section a-a, and new outputs.',
+            "pr": 429,
+        },
     ],
     "mechanical/G-6405": [
         {"version": "1.0.0", "date": "2026-12-21", "kind": "added", "summary": "First release.", "pr": 425},
