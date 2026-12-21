@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 889,
+    "available": 891,
     "hosted": 82,
     "planned": 0
   },
@@ -23443,6 +23443,458 @@
       "featured_case": "G-1409-V1"
     },
     {
+      "id": "mechanical/G-1410",
+      "name": "Classification of an I or H section: AISC 360, EN 1993-1-1 and GB 50017 compared",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Classifies the flanges and web of one doubly symmetric I or H section, rolled or welded, under major-axis bending or axial compression in three codes side by side. Each code measures the plates its own way (AISC b_f/2 and the web less fillets, EN and GB the flat widths), and the result gives each width ratio, the governing limits and the class: AISC compact, noncompact or slender (table B4.1), EN class 1 to 4 (table 5.2), GB grade S1 to S5 for beams (table 3.5.1) or the clause 7.3.1 limits for columns.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "action",
+          "description": "What the section carries: major-axis bending (beam) or axial compression (column).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "bending",
+            "compression"
+          ]
+        },
+        {
+          "name": "fabrication",
+          "description": "Rolled section or welded plate girder.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rolled",
+            "welded"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Overall depth of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "flange_width",
+          "description": "Flange width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_f"
+        },
+        {
+          "name": "flange_thickness",
+          "description": "Flange thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_f",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_f"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "fillet",
+          "description": "Root radius r of a rolled section, or the leg of the flange-to-web fillet weld of a welded one. It is taken off the flat widths that EN 1993-1-1 and GB 50017 use (and off the AISC web of a rolled section).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength used for AISC and EN (F_y, f_y).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels in the three codes have yield strengths of about 235 to 690 MPa."
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "grade_yield_strength",
+          "description": "Yield value in the steel grade name for GB 50017 ε_k, for example 355 for Q355 at any thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y,grade",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{y,grade}"
+        },
+        {
+          "name": "member_slenderness",
+          "description": "Larger slenderness λ of the member, needed for the GB 50017 limits of a compression member.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "λ"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity for the AISC limits.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi, the value AISC 360 states for steel",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "aisc_class",
+          "description": "AISC section: compression 1 nonslender, 2 slender; bending 1 compact, 2 noncompact, 3 slender.",
+          "unit": "1"
+        },
+        {
+          "name": "en_class",
+          "description": "EN 1993-1-1 section class 1 to 4.",
+          "unit": "1"
+        },
+        {
+          "name": "gb_grade",
+          "description": "GB 50017 grade of a beam: 1 to 5 for S1 to S5, 6 above S5.",
+          "unit": "1"
+        },
+        {
+          "name": "gb_compression_ok",
+          "description": "GB 50017 compression member: 1 if both plates meet clause 7.3.1.",
+          "unit": "1"
+        },
+        {
+          "name": "aisc_flange_ratio",
+          "description": "AISC flange b/t with b = b_f/2.",
+          "unit": "1",
+          "symbol": "b/t",
+          "symbol_latex": "b/t"
+        },
+        {
+          "name": "aisc_web_ratio",
+          "description": "AISC web h/t_w.",
+          "unit": "1",
+          "symbol": "h/t_w",
+          "symbol_latex": "h/t_w"
+        },
+        {
+          "name": "en_flange_ratio",
+          "description": "EN flange c/t on the flat outstand.",
+          "unit": "1",
+          "symbol": "c/t_f",
+          "symbol_latex": "c/t_f"
+        },
+        {
+          "name": "en_web_ratio",
+          "description": "EN web c/t on the flat height.",
+          "unit": "1",
+          "symbol": "c/t_w",
+          "symbol_latex": "c/t_w"
+        },
+        {
+          "name": "gb_flange_ratio",
+          "description": "GB flange b/t.",
+          "unit": "1",
+          "symbol": "b/t",
+          "symbol_latex": "b/t"
+        },
+        {
+          "name": "gb_web_ratio",
+          "description": "GB web h_0/t_w.",
+          "unit": "1",
+          "symbol": "h_0/t_w",
+          "symbol_latex": "h_0/t_w"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "aisc_flange_class",
+          "description": "AISC flange, same scale as the section.",
+          "unit": "1"
+        },
+        {
+          "name": "aisc_web_class",
+          "description": "AISC web, same scale as the section.",
+          "unit": "1"
+        },
+        {
+          "name": "en_flange_class",
+          "description": "EN flange class.",
+          "unit": "1"
+        },
+        {
+          "name": "en_web_class",
+          "description": "EN web class.",
+          "unit": "1"
+        },
+        {
+          "name": "gb_flange_grade",
+          "description": "GB flange grade of a beam.",
+          "unit": "1"
+        },
+        {
+          "name": "gb_web_grade",
+          "description": "GB web grade of a beam.",
+          "unit": "1"
+        },
+        {
+          "name": "aisc_flange_limit",
+          "description": "AISC flange λ_r.",
+          "unit": "1"
+        },
+        {
+          "name": "aisc_web_limit",
+          "description": "AISC web λ_r.",
+          "unit": "1"
+        },
+        {
+          "name": "aisc_flange_compact",
+          "description": "AISC flange λ_p (bending).",
+          "unit": "1"
+        },
+        {
+          "name": "aisc_web_compact",
+          "description": "AISC web λ_p (bending).",
+          "unit": "1"
+        },
+        {
+          "name": "kc",
+          "description": "AISC factor k_c of a built-up flange.",
+          "unit": "1",
+          "symbol": "k_c",
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "en_flange_limit",
+          "description": "EN class 3 limit of the flange, 14ε.",
+          "unit": "1"
+        },
+        {
+          "name": "en_web_limit",
+          "description": "EN class 3 limit of the web, 124ε or 42ε.",
+          "unit": "1"
+        },
+        {
+          "name": "gb_flange_limit",
+          "description": "GB flange limit: S4 for a beam, clause 7.3.1 for a column.",
+          "unit": "1"
+        },
+        {
+          "name": "gb_web_limit",
+          "description": "GB web limit: S4 for a beam, clause 7.3.1 for a column.",
+          "unit": "1"
+        },
+        {
+          "name": "epsilon",
+          "description": "ε = √(235/f_y).",
+          "unit": "1",
+          "symbol": "ε",
+          "symbol_latex": "ε"
+        },
+        {
+          "name": "epsilon_k",
+          "description": "ε_k = √(235/f_y,grade).",
+          "unit": "1",
+          "symbol": "ε_k",
+          "symbol_latex": "ε_{k}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "AISC:  b = b_f/2;   h = d − 2t_f − 2r (rolled), d − 2t_f (welded)",
+          "latex": "\\text{AISC: } b = b_f/2, \\quad h = d - 2t_f - 2r"
+        },
+        {
+          "text": "EN:  c_f = (b_f − t_w)/2 − r;   c_w = d − 2t_f − 2r;   ε = √(235/f_y)",
+          "latex": "\\text{EN: } c_f = (b_f - t_w)/2 - r, \\quad c_w = d - 2t_f - 2r, \\quad \\varepsilon = \\sqrt{235/f_y}"
+        },
+        {
+          "text": "GB:  b = (b_f − t_w)/2 − r (rolled), (b_f − t_w)/2 (welded);   h_0 as AISC h",
+          "latex": "\\text{GB: } b = (b_f - t_w)/2 - r, \\quad h_0 = d - 2t_f - 2r"
+        },
+        {
+          "text": "AISC compression:  0.56√(E/F_y) or 0.64√(k_c·E/F_y);   web 1.49√(E/F_y)",
+          "latex": "\\text{AISC compression: } 0.56\\sqrt{E/F_y} \\text{ or } 0.64\\sqrt{k_c E/F_y}; \\ \\text{web } 1.49\\sqrt{E/F_y}"
+        },
+        {
+          "text": "AISC bending:  flange 0.38 and 1.0√(E/F_y), or 0.95√(k_c·E/F_L);   web 3.76 and 5.70√(E/F_y)",
+          "latex": "\\text{AISC bending: } 0.38,\\ 1.0\\sqrt{E/F_y}; \\ \\text{web } 3.76,\\ 5.70\\sqrt{E/F_y}"
+        },
+        {
+          "text": "EN compression:  flange 9ε, 10ε, 14ε;   web 33ε, 38ε, 42ε",
+          "latex": "\\text{EN compression: } 9\\varepsilon, 10\\varepsilon, 14\\varepsilon; \\ \\text{web } 33\\varepsilon, 38\\varepsilon, 42\\varepsilon"
+        },
+        {
+          "text": "EN bending:  flange 9ε, 10ε, 14ε;   web 72ε, 83ε, 124ε",
+          "latex": "\\text{EN bending: } 9\\varepsilon, 10\\varepsilon, 14\\varepsilon; \\ \\text{web } 72\\varepsilon, 83\\varepsilon, 124\\varepsilon"
+        },
+        {
+          "text": "GB beam:  flange 9, 11, 13, 15 ε_k, 20;   web 65, 72, 93, 124 ε_k, 250",
+          "latex": "\\text{GB beam: } 9, 11, 13, 15\\varepsilon_k, 20; \\ \\text{web } 65, 72, 93, 124\\varepsilon_k, 250"
+        },
+        {
+          "text": "GB column:  flange (10 + 0.1λ)ε_k;   web (25 + 0.5λ)ε_k;   30 ≤ λ ≤ 100",
+          "latex": "\\text{GB column: } (10 + 0.1\\lambda)\\varepsilon_k; \\ \\text{web } (25 + 0.5\\lambda)\\varepsilon_k"
+        }
+      ],
+      "assumptions": [
+        "Doubly symmetric section; bending about the major axis puts one flange in uniform compression and the web in pure bending (α = 1, ψ = −1).",
+        "For a welded section the weld leg is taken off the EN flat widths as the sketches of table 5.2 show c to the weld toe; AISC and GB measure the welded plates to the web face and between the flanges.",
+        "AISC built-up flanges use F_L = 0.7·F_y, which holds for a doubly symmetric section."
+      ],
+      "limitations": [
+        "Classification only; the resistance of slender or class 4 sections needs the rules each code points to.",
+        "Beam-columns (web partly in compression) are not covered: use G-1404 for EN and G-1405 for GB.",
+        "GB compression limits do not include the increase of clause 7.3.2 for members below their capacity.",
+        "Seismic width-to-thickness limits are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, section B4.1, table B4.1a and table B4.1b",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "section": "B4.1 (1a)(a), (1b)(a) and (1b)(b); table B4.1a cases 1, 2 and 5; table B4.1b cases 10, 11 and 15",
+          "note": "Flange width b = b_f/2 for I-shaped members; web h = clear distance between flanges less the fillet at each flange (rolled) or the clear distance between flanges (welded). Compression: λ_r = 0.56√(E/F_y) rolled flange, 0.64√(k_c·E/F_y) built-up flange, 1.49√(E/F_y) web. Flexure: flange 0.38 and 1.0√(E/F_y) rolled, 0.95√(k_c·E/F_L) built-up with F_L = 0.7·F_y, web 3.76 and 5.70√(E/F_y). Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-21."
+        },
+        {
+          "title": "EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings, table 5.2 sheets 1 and 2",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.5.2 and table 5.2 (2005 edition)",
+          "note": "Internal part in bending c/t ≤ 72ε, 83ε, 124ε; in compression 33ε, 38ε, 42ε; outstand flange in compression 9ε, 10ε, 14ε; ε = √(235/f_y). The flat widths c of rolled and welded sections are read from the sketches of the table. Method cited; text not reproduced. Checked against a public copy of EN 1993-1-1:2005 (PDF pages 42 and 43) on 2026-12-21."
+        },
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures (钢结构设计标准)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "Table 3.5.1 and its notes 1 and 2, commentary to 3.5.1, clause 7.3.1",
+          "note": "Beam (受弯构件) of I-section: flange b/t ≤ 9, 11, 13, 15 ε_k (S1 to S4) and 20 (S5); web h_0/t_w ≤ 65, 72, 93, 124 ε_k and 250. Axial compression members: web h_0/t_w ≤ (25 + 0.5λ)ε_k, flange b/t ≤ (10 + 0.1λ)ε_k, with 30 ≤ λ ≤ 100. ε_k = √(235/f_y) with f_y the yield value in the steel grade name (note 1); the commentary defines the ratios on the flat part of the plate, and note 2 takes the web height of a rolled section without the fillets. Method cited; text not reproduced. Checked against a public online copy of the text and table images of GB 50017-2017 on 2026-12-21."
+        }
+      ],
+      "related": [
+        "mechanical/G-1401",
+        "mechanical/G-1402",
+        "mechanical/G-1403",
+        "mechanical/G-1405",
+        "mechanical/G-1406",
+        "mechanical/G-1409"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-1410.yaml"
+      },
+      "name_zh": "工字形截面板件分类：美标、欧标、国标并排比较",
+      "keywords": [
+        "section classification",
+        "I-section",
+        "H-section",
+        "compact section",
+        "class 4",
+        "width-to-thickness",
+        "code comparison",
+        "AISC 360",
+        "EN 1993-1-1",
+        "GB 50017",
+        "工字钢",
+        "H型钢",
+        "宽厚比等级",
+        "三国规范对比"
+      ],
+      "group": "steel-sections",
+      "slug": "g-1410-i-section-class-comparison",
+      "guidance": "Use this to see how one I or H section is classified under the American, European and Chinese steel codes at once: give the plate sizes, whether it is rolled or welded, and whether it acts as a beam or a column, and it measures each plate the way each code does and reports compact or slender, class 1 to 4, and grade S1 to S5.",
+      "updated": "2026-12-21T08:41:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 410,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/410"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-1410-V2"
+    },
+    {
       "id": "mechanical/G-2001",
       "name": "Suggested slenderness limit of tension members (AISC 360 D1)",
       "version": "1.0.0",
@@ -29330,7 +29782,7 @@
           "description": "λ_n = (λ/π)·√(f_y/E).",
           "unit": "1",
           "symbol": "λ_n",
-          "symbol_latex": "λ_{n}"
+          "symbol_latex": "\\lambda_n"
         },
         {
           "name": "slenderness_over_epsilon",
@@ -67199,7 +67651,7 @@
       "group": "steel-columns",
       "slug": "g-4609-hk-member-design",
       "guidance": "Use this for member checks to the Hong Kong steel code: it gives the compressive strength of a strut on curves a0 to d, the bending strength of a beam against lateral-torsional buckling from its equivalent slenderness, or the shear buckling strength of a web, with the resistance when the section size is given.",
-      "updated": "2026-12-21T08:07:49+00:00",
+      "updated": "2026-12-21T08:26:24+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -67231,6 +67683,380 @@
         }
       ],
       "featured_case": "G-4609-V1"
+    },
+    {
+      "id": "mechanical/G-4610",
+      "name": "Axial compression member resistance compared across AISC 360, EN 1993-1-1 and GB 50017",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Puts the flexural buckling resistance of one axially loaded steel column under three codes side by side: AISC 360 E3 (φ_c·F_cr·A_g, or F_cr·A_g/Ω_c), EN 1993-1-1 6.3.1 (χ·A·f_y/γ_M1 on the chosen buckling curve) and GB 50017 7.2.1 (φ·A·f on the chosen section class). The same area, effective length and radius of gyration go into all three, each code keeps its own modulus of elasticity, and the result gives each resistance, its reduction factor and its ratio to the AISC value.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gross_area",
+          "description": "Gross area of the section.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "radius_of_gyration",
+          "description": "Radius of gyration about the buckling axis (run the weaker axis, or the larger L/r).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "effective_length",
+          "description": "Effective (buckling) length about the same axis.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_c"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength used by all three codes (F_y, f_y).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 200.0,
+            "soft_max": 700.0,
+            "unit": "MPa",
+            "reason": "Structural steels in the three codes have yield strengths of about 235 to 690 MPa."
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "design_strength",
+          "description": "GB 50017 design strength f of the steel for its thickness (table 4.4.1), for example 305 MPa for Q355 up to 16 mm. No default: it depends on the grade and thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f"
+        },
+        {
+          "name": "en_curve",
+          "description": "EN 1993-1-1 buckling curve for the section and axis (table 6.2; G-2203 picks it).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "a0",
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "name": "gb_class",
+          "description": "GB 50017 section class for the axis (tables 7.2.1-1 and 7.2.1-2; G-2303 picks it).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "a",
+            "b",
+            "c",
+            "d"
+          ]
+        },
+        {
+          "name": "gamma_m1",
+          "description": "EN partial factor γ_M1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "recommended value in EN 1993-1-1 6.1 note 2B; national annexes may differ",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M1}"
+        },
+        {
+          "name": "design_basis",
+          "description": "AISC design basis: LRFD (φ_c = 0.90) or ASD (Ω_c = 1.67).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ],
+          "default": {
+            "value": "LRFD",
+            "reason": "LRFD compares with the factored-load resistances of EN and GB"
+          }
+        },
+        {
+          "name": "axial_force",
+          "description": "Design axial force, to get the utilization under each code.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "aisc_strength",
+          "description": "AISC available strength φ_c·P_n (or P_n/Ω_c).",
+          "unit": "kN",
+          "symbol": "φ_cP_n",
+          "symbol_latex": "\\phi_c P_n"
+        },
+        {
+          "name": "en_resistance",
+          "description": "EN buckling resistance N_b,Rd.",
+          "unit": "kN",
+          "symbol": "N_b,Rd",
+          "symbol_latex": "N_{b,Rd}"
+        },
+        {
+          "name": "gb_resistance",
+          "description": "GB stability resistance φ·A·f.",
+          "unit": "kN",
+          "symbol": "φAf",
+          "symbol_latex": "\\varphi A f"
+        },
+        {
+          "name": "en_to_aisc",
+          "description": "EN resistance over AISC strength.",
+          "unit": "1"
+        },
+        {
+          "name": "gb_to_aisc",
+          "description": "GB resistance over AISC strength.",
+          "unit": "1"
+        },
+        {
+          "name": "aisc_utilization",
+          "description": "N over the AISC strength.",
+          "unit": "1"
+        },
+        {
+          "name": "en_utilization",
+          "description": "N over the EN resistance.",
+          "unit": "1"
+        },
+        {
+          "name": "gb_utilization",
+          "description": "N over the GB resistance.",
+          "unit": "1"
+        },
+        {
+          "name": "slenderness",
+          "description": "L_c/r.",
+          "unit": "1",
+          "symbol": "L_c/r",
+          "symbol_latex": "L_c/r"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "aisc_reduction",
+          "description": "F_cr/F_y.",
+          "unit": "1",
+          "symbol": "F_cr/F_y",
+          "symbol_latex": "F_{cr}/F_y"
+        },
+        {
+          "name": "en_reduction",
+          "description": "χ.",
+          "unit": "1",
+          "symbol": "χ",
+          "symbol_latex": "χ"
+        },
+        {
+          "name": "gb_reduction",
+          "description": "φ.",
+          "unit": "1",
+          "symbol": "φ",
+          "symbol_latex": "\\varphi"
+        },
+        {
+          "name": "aisc_elastic_stress",
+          "description": "F_e = π²E/(L_c/r)².",
+          "unit": "MPa",
+          "symbol": "F_e",
+          "symbol_latex": "F_e"
+        },
+        {
+          "name": "en_slenderness",
+          "description": "λ̄ with E = 210,000 MPa.",
+          "unit": "1",
+          "symbol": "λ̄",
+          "symbol_latex": "\\bar{\\lambda}"
+        },
+        {
+          "name": "gb_slenderness",
+          "description": "λ_n with E = 206,000 MPa.",
+          "unit": "1",
+          "symbol": "λ_n",
+          "symbol_latex": "\\lambda_n"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ = L_c/r",
+          "latex": "\\lambda = L_c/r"
+        },
+        {
+          "text": "AISC:  F_e = π²E/λ²;   F_cr = 0.658^(F_y/F_e)·F_y or 0.877·F_e",
+          "latex": "\\text{AISC: } F_e = \\pi^2 E/\\lambda^2; \\quad F_{cr} = 0.658^{F_y/F_e} F_y \\text{ or } 0.877 F_e"
+        },
+        {
+          "text": "AISC:  φ_c·P_n = 0.90·F_cr·A",
+          "latex": "\\text{AISC: } \\phi_c P_n = 0.90\\, F_{cr} A"
+        },
+        {
+          "text": "EN:  λ̄ = (λ/π)·√(f_y/E);   χ from curve a0 to d",
+          "latex": "\\text{EN: } \\bar\\lambda = (\\lambda/\\pi)\\sqrt{f_y/E}; \\quad \\chi \\text{ from curve a0 to d}"
+        },
+        {
+          "text": "EN:  N_b,Rd = χ·A·f_y/γ_M1",
+          "latex": "\\text{EN: } N_{b,Rd} = \\chi A f_y/\\gamma_{M1}"
+        },
+        {
+          "text": "GB:  λ_n = (λ/π)·√(f_y/E);   φ from class a to d",
+          "latex": "\\text{GB: } \\lambda_n = (\\lambda/\\pi)\\sqrt{f_y/E}; \\quad \\varphi \\text{ from class a to d}"
+        },
+        {
+          "text": "GB:  N_u = φ·A·f",
+          "latex": "\\text{GB: } N_u = \\varphi A f"
+        }
+      ],
+      "assumptions": [
+        "Flexural buckling about one axis with the same effective length in all three codes; each code's own rules for effective length are not applied.",
+        "E = 29,000 ksi (AISC), 210,000 MPa (EN) and 206,000 MPa (GB), as each code states.",
+        "The section has no slender (AISC), class 4 (EN) or over-limit (GB) plates; check them with G-1410."
+      ],
+      "limitations": [
+        "Torsional and flexural-torsional buckling, slender plates and combined axial force and bending are not covered.",
+        "The codes ask for different load factors, so equal resistances do not mean equal safety."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360, Specification for Structural Steel Buildings, chapter E, section E3 (flexural buckling of members without slender elements)",
+          "license_status": "method_cited",
+          "publisher": "AISC",
+          "note": "Critical stress F_cr from the elastic buckling stress F_e, with the inelastic branch 0.658^(F_y/F_e) and the elastic branch 0.877·F_e; φ_c = 0.90, Ω_c = 1.67. Method cited; text not reproduced. Checked against the text of ANSI/AISC 360-16 (printing of July 7, 2016) on 2026-12-18; the 2022 edition was not read."
+        },
+        {
+          "title": "EN 1993-1-1, Eurocode 3: Design of steel structures — General rules and rules for buildings",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.3.1 (2005 edition)",
+          "note": "Reduction factor χ for flexural buckling from the non-dimensional slenderness and the imperfection factor of the buckling curve (a0 0.13, a 0.21, b 0.34, c 0.49, d 0.76). Method cited; text not reproduced. Checked against the text of EN 1993-1-1:2005 (BS EN copy with the corrigenda) on 2026-12-18; clause numbers differ in the 2022 edition."
+        },
+        {
+          "title": "GB 50017-2017, Standard for design of steel structures",
+          "license_status": "method_cited",
+          "publisher": "MOHURD",
+          "section": "7.2.1 and appendix D",
+          "note": "Stability check N/(φ·A·f) ≤ 1 with the stability factor φ of section classes a, b, c and d from the closed-form expressions behind the appendix D tables. Method cited; text and tables not reproduced. Formula D.0.5-3 and the coefficients of table D.0.5 checked against a public online copy of the text of GB 50017-2017 on 2026-12-18. The expression for λ_n ≤ 0.215 is not legible in that copy; 1 − α_1·λ_n² is used, which takes α_1 from the table and joins D.0.5-3 without a step at λ_n = 0.215."
+        },
+        {
+          "title": "Side-by-side use of AISC 360 section E3, EN 1993-1-1 clause 6.3.1 and GB 50017 clause 7.2.1",
+          "license_status": "own_derivation",
+          "publisher": "CalcBasis",
+          "note": "Runs the three column checks already in the catalogue (G-2101, G-2202, G-2302) on the same member, each with the modulus of elasticity its own code states (29,000 ksi, 210,000 MPa, 206,000 MPa), and lines the results up. The comparison itself is not taken from any code."
+        }
+      ],
+      "related": [
+        "mechanical/G-2101",
+        "mechanical/G-2202",
+        "mechanical/G-2302",
+        "mechanical/G-2203",
+        "mechanical/G-2303",
+        "mechanical/G-1410"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-4610.yaml"
+      },
+      "name_zh": "轴压柱稳定承载力：美标、欧标、国标并排比较",
+      "keywords": [
+        "compression member",
+        "code comparison",
+        "AISC 360",
+        "GB 50017",
+        "柱稳定承载力",
+        "轴压稳定",
+        "三国规范对比",
+        "规范对照"
+      ],
+      "group": "steel-columns",
+      "slug": "g-4610-column-code-comparison",
+      "guidance": "Use this to compare the buckling resistance of one axially loaded steel column under the American, European and Chinese codes: give the area, radius of gyration, effective length, steel strength, the EN buckling curve and the GB section class, and it returns all three resistances side by side with their ratio to the AISC value.",
+      "updated": "2026-12-21T08:41:36+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 410,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/410"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-4610-V1"
     },
     {
       "id": "mechanical/G-5001",
@@ -75147,7 +75973,7 @@
           "description": "Normalised slenderness.",
           "unit": "1",
           "symbol": "λ_n",
-          "symbol_latex": "λ_{n}"
+          "symbol_latex": "\\lambda_n"
         },
         {
           "name": "stability_factor",
@@ -116028,7 +116854,7 @@
           "description": "λ/π·√(f_y/E).",
           "unit": "1",
           "symbol": "λ_n",
-          "symbol_latex": "λ_{n}"
+          "symbol_latex": "\\lambda_n"
         },
         {
           "name": "slenderness_over_epsilon",

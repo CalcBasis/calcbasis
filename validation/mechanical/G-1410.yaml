@@ -1,0 +1,836 @@
+calculation: mechanical/G-1410
+cases:
+- id: G-1410-V1
+  title: Rolled I-beam 300 × 150, S355, bending
+  kind: hand_calculation
+  source: 'AISC b/t = 75/10.7 = 7.009 < 0.38√(E/F_y) = 9.02; h = 300 − 21.4 − 30 = 248.6, h/t_w = 35.01 < 3.76√(E/F_y):
+    compact. EN c_f = (150 − 7.1)/2 − 15 = 56.45, c/t = 5.276 < 9ε = 7.32; web 35.01 < 72ε = 58.6: class 1. GB 5.276
+    < 9ε_k, 35.01 < 65ε_k = 52.9: S1.'
+  inputs:
+    action: bending
+    fabrication: rolled
+    depth: 300 mm
+    flange_width: 150 mm
+    flange_thickness: 10.7 mm
+    web_thickness: 7.1 mm
+    fillet: 15 mm
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      en_web_ratio:
+        value: 35.0141
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_flange_ratio:
+        value: 5.2757
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_web_ratio:
+        value: 35.0141
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_flange_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_web_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_limit:
+        value: 23.7325
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_limit:
+        value: 135.276
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_compact:
+        value: 9.01837
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_compact:
+        value: 89.2344
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_limit:
+        value: 11.3906
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_limit:
+        value: 100.888
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_flange_limit:
+        value: 12.2042
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_web_limit:
+        value: 100.888
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon_k:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_ratio:
+        value: 7.009345794392524
+        unit: '1'
+        rel_tol: 1.0e-09
+      en_flange_ratio:
+        value: 5.27570093457944
+        unit: '1'
+        rel_tol: 1.0e-09
+      aisc_web_ratio:
+        value: 35.014084507042256
+        unit: '1'
+        rel_tol: 1.0e-09
+      aisc_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      en_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      gb_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1410-V2
+  title: Welded girder 1200 × 300, S355, bending
+  kind: hand_calculation
+  source: 'AISC: h/t_w = 1176/8 = 147, k_c = 4/√147 = 0.330 → 0.35; flange 12.5 between λ_p = 9.02 and λ_r = 0.95√(0.35E/(0.7F_y))
+    = 15.94 (noncompact); web 147 > 5.70√(E/F_y) = 135.3: slender. EN: c_f = 146 − 6 = 140, c/t = 11.67 > 14ε =
+    11.39; web (1176 − 12)/8 = 145.5 > 124ε = 100.9: class 4. GB: b/t = 146/12 = 12.17 ≤ 15ε_k = 12.20 (S4); web
+    147 between 124ε_k and 250: S5.'
+  inputs:
+    action: bending
+    fabrication: welded
+    depth: 1200 mm
+    flange_width: 300 mm
+    flange_thickness: 12 mm
+    web_thickness: 8 mm
+    fillet: 6 mm
+    yield_strength: 355 MPa
+  expect:
+    warnings:
+    - aisc_slender
+    - en_class_4
+    results:
+      aisc_flange_ratio:
+        value: 12.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_ratio:
+        value: 147.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_ratio:
+        value: 11.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_ratio:
+        value: 145.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_flange_ratio:
+        value: 12.1667
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_web_ratio:
+        value: 147.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_web_grade:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_limit:
+        value: 135.276
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_compact:
+        value: 9.01837
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_compact:
+        value: 89.2344
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_limit:
+        value: 11.3906
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_limit:
+        value: 100.888
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_flange_limit:
+        value: 12.2042
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_web_limit:
+        value: 100.888
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon_k:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_limit:
+        value: 15.942371300282037
+        unit: '1'
+        rel_tol: 1.0e-09
+      aisc_flange_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      aisc_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      en_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      gb_flange_grade:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      gb_grade:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      kc:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1410-V3
+  title: Rolled H-column 200 × 200, S355, λ = 60
+  kind: hand_calculation
+  source: 'AISC flange 100/15 = 6.67 < 0.56√(E/F_y) = 13.3; web 134/9 = 14.9 < 1.49√(E/F_y) = 35.4. EN c_f = 95.5
+    − 18 = 77.5, c/t = 5.17 < 9ε; web 14.9 < 33ε = 26.8: class 1. GB 7.3.1: flange (10 + 6)ε_k = 13.02, web (25
+    + 30)ε_k = 44.75: both met.'
+  inputs:
+    action: compression
+    fabrication: rolled
+    depth: 200 mm
+    flange_width: 200 mm
+    flange_thickness: 15 mm
+    web_thickness: 9 mm
+    fillet: 18 mm
+    yield_strength: 355 MPa
+    member_slenderness: 60
+  expect:
+    no_warnings: true
+    results:
+      aisc_flange_ratio:
+        value: 6.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_ratio:
+        value: 14.8889
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_ratio:
+        value: 5.16667
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_ratio:
+        value: 14.8889
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_flange_ratio:
+        value: 5.16667
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_web_ratio:
+        value: 14.8889
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_limit:
+        value: 11.3906
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_limit:
+        value: 34.1719
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon_k:
+        value: 0.813617
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_limit:
+        value: 13.290225175976854
+        unit: '1'
+        rel_tol: 1.0e-09
+      aisc_web_limit:
+        value: 35.36149198608127
+        unit: '1'
+        rel_tol: 1.0e-09
+      gb_flange_limit:
+        value: 13.017864215469233
+        unit: '1'
+        rel_tol: 1.0e-09
+      gb_web_limit:
+        value: 44.74890824067549
+        unit: '1'
+        rel_tol: 1.0e-09
+      aisc_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      en_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      gb_compression_ok:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1410-V4
+  title: Welded column 600 × 300 with a thin web, f_y 345 MPa, λ = 40
+  kind: hand_calculation
+  source: 'AISC: h/t_w = 568/6 = 94.7 > 1.49√(E/F_y) = 35.9: slender. EN ε = 0.8253: c_f = 147 − 5 = 142, c/t =
+    8.875 (class 3, ≤ 14ε = 11.55); web (568 − 10)/6 = 93 > 42ε = 34.7: class 4. GB: web 94.7 > (25 + 20)ε_k = 37.1.'
+  inputs:
+    action: compression
+    fabrication: welded
+    depth: 600 mm
+    flange_width: 300 mm
+    flange_thickness: 16 mm
+    web_thickness: 6 mm
+    fillet: 5 mm
+    yield_strength: 345 MPa
+    member_slenderness: 40
+  expect:
+    warnings:
+    - aisc_slender
+    - en_class_4
+    - gb_limit_exceeded
+    results:
+      aisc_flange_ratio:
+        value: 9.375
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_ratio:
+        value: 94.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_ratio:
+        value: 8.875
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_ratio:
+        value: 93.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_flange_ratio:
+        value: 9.1875
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_web_ratio:
+        value: 94.6667
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_limit:
+        value: 9.87892
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_limit:
+        value: 35.8703
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.411113
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_limit:
+        value: 11.5545
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_limit:
+        value: 34.6636
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_flange_limit:
+        value: 11.5545
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_web_limit:
+        value: 37.1396
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 0.825324
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon_k:
+        value: 0.825324
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      en_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      aisc_class:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      gb_compression_ok:
+        value: 0.0
+        unit: '1'
+        rel_tol: 1.0e-12
+- id: G-1410-V5
+  title: GB grade value differs from the thickness yield
+  kind: hand_calculation
+  source: 'f_y = 335 MPa for AISC and EN, grade value 355 for GB: ε_k = √(235/355) = 0.8136, so the GB S1 flange
+    limit is 9ε_k = 7.32 while EN 9ε = 9√(235/335) = 7.54.'
+  inputs:
+    action: bending
+    fabrication: rolled
+    depth: 300 mm
+    flange_width: 150 mm
+    flange_thickness: 10.7 mm
+    web_thickness: 7.1 mm
+    fillet: 15 mm
+    yield_strength: 335 MPa
+    grade_yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      aisc_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_ratio:
+        value: 7.00935
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_ratio:
+        value: 35.0141
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_ratio:
+        value: 5.2757
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_ratio:
+        value: 35.0141
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_flange_ratio:
+        value: 5.2757
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_web_ratio:
+        value: 35.0141
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_flange_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_web_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_limit:
+        value: 24.4307
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_limit:
+        value: 139.255
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_compact:
+        value: 9.28367
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_compact:
+        value: 91.8595
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_limit:
+        value: 11.7257
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_limit:
+        value: 103.856
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_flange_limit:
+        value: 12.2042
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_web_limit:
+        value: 100.888
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon_k:
+        value: 0.8136165134668271
+        unit: '1'
+        rel_tol: 1.0e-09
+      epsilon:
+        value: 0.8375515132297433
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1410-B1
+  title: 'Boundary: GB slenderness below 30 is taken as 30'
+  kind: boundary
+  source: 'λ = 10 → 30: flange (10 + 3)ε_k, web (25 + 15)ε_k; with f_y = 235 MPa these are 13 and 40.'
+  inputs:
+    action: compression
+    fabrication: rolled
+    depth: 200 mm
+    flange_width: 200 mm
+    flange_thickness: 15 mm
+    web_thickness: 9 mm
+    fillet: 18 mm
+    yield_strength: 235 MPa
+    member_slenderness: 10
+  expect:
+    no_warnings: true
+    results:
+      aisc_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_compression_ok:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_ratio:
+        value: 6.66667
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_ratio:
+        value: 14.8889
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_ratio:
+        value: 5.16667
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_ratio:
+        value: 14.8889
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_flange_ratio:
+        value: 5.16667
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_web_ratio:
+        value: 14.8889
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_limit:
+        value: 16.3348
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_limit:
+        value: 43.4621
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_limit:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_limit:
+        value: 42.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon_k:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_flange_limit:
+        value: 13.0
+        unit: '1'
+        rel_tol: 1.0e-09
+      gb_web_limit:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1410-B2
+  title: 'Boundary: web above the GB S5 limit'
+  kind: boundary
+  source: 'h_0/t_w = 1500/5 = 300 > 250: grade 6 (above S5).'
+  inputs:
+    action: bending
+    fabrication: welded
+    depth: 1524 mm
+    flange_width: 200 mm
+    flange_thickness: 12 mm
+    web_thickness: 5 mm
+    yield_strength: 235 MPa
+  expect:
+    warnings:
+    - aisc_slender
+    - en_class_4
+    - gb_above_s5
+    results:
+      aisc_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_grade:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_ratio:
+        value: 8.33333
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_ratio:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_ratio:
+        value: 8.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_ratio:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_flange_ratio:
+        value: 8.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_class:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_class:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_class:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_flange_grade:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_limit:
+        value: 19.5945
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_limit:
+        value: 166.264
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_flange_compact:
+        value: 11.0843
+        unit: '1'
+        rel_tol: 1.0e-05
+      aisc_web_compact:
+        value: 109.676
+        unit: '1'
+        rel_tol: 1.0e-05
+      kc:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_flange_limit:
+        value: 14.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      en_web_limit:
+        value: 124.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_flange_limit:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_web_limit:
+        value: 124.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      epsilon_k:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      gb_web_grade:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-12
+      gb_web_ratio:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-09
+- id: G-1410-R1
+  title: 'Reject: rolled section without a root radius'
+  kind: reject
+  inputs:
+    action: bending
+    fabrication: rolled
+    depth: 300 mm
+    flange_width: 150 mm
+    flange_thickness: 10.7 mm
+    web_thickness: 7.1 mm
+    yield_strength: 355 MPa
+  expect_error: missing_input
+- id: G-1410-R2
+  title: 'Reject: compression without member slenderness'
+  kind: reject
+  inputs:
+    action: compression
+    fabrication: rolled
+    depth: 200 mm
+    flange_width: 200 mm
+    flange_thickness: 15 mm
+    web_thickness: 9 mm
+    fillet: 18 mm
+    yield_strength: 355 MPa
+  expect_error: missing_input
+- id: G-1410-R3
+  title: 'Reject: fillet larger than the flange outstand'
+  kind: reject
+  inputs:
+    action: bending
+    fabrication: rolled
+    depth: 300 mm
+    flange_width: 150 mm
+    flange_thickness: 10.7 mm
+    web_thickness: 7.1 mm
+    fillet: 80 mm
+    yield_strength: 355 MPa
+  expect_error: invalid_value
