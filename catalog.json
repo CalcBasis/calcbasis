@@ -42845,7 +42845,7 @@
             "reason": "I and box sections of grade S1 to S3 bent about the x axis (table 8.1.1)",
             "unit": "1"
           },
-          "symbol_latex": "\\gamma_{x}"
+          "symbol_latex": "\\gamma_x"
         },
         {
           "name": "moment_y",
@@ -57554,7 +57554,7 @@
             "reason": "I and box sections of grade S1 to S3 bent about the x axis (table 8.1.1)",
             "unit": "1"
           },
-          "symbol_latex": "\\gamma_{x}"
+          "symbol_latex": "\\gamma_x"
         },
         {
           "name": "moment_y",
@@ -57878,7 +57878,7 @@
             "reason": "I and box sections of grade S1 to S3 bent about the x axis (table 8.1.1)",
             "unit": "1"
           },
-          "symbol_latex": "\\gamma_{x}"
+          "symbol_latex": "\\gamma_x"
         },
         {
           "name": "elastic_modulus",
@@ -58727,7 +58727,7 @@
             "hard_max": 1.2,
             "unit": "1"
           },
-          "symbol_latex": "\\gamma_{x}"
+          "symbol_latex": "\\gamma_x"
         },
         {
           "name": "gamma_y",
@@ -59408,7 +59408,7 @@
             "hard_max": 1.2,
             "unit": "1"
           },
-          "symbol_latex": "\\gamma_{x}"
+          "symbol_latex": "\\gamma_x"
         },
         {
           "name": "stability_factor_x",
@@ -64169,7 +64169,7 @@
             "hard_max": 1.2,
             "unit": "1"
           },
-          "symbol_latex": "\\gamma_{x}"
+          "symbol_latex": "\\gamma_x"
         },
         {
           "name": "design_strength",
@@ -66145,7 +66145,7 @@
             "hard_max": 1.2,
             "unit": "1"
           },
-          "symbol_latex": "\\gamma_{x}"
+          "symbol_latex": "\\gamma_x"
         },
         {
           "name": "shear_force",
@@ -71561,7 +71561,7 @@
             "hard_max": 1.2,
             "unit": "1"
           },
-          "symbol_latex": "\\gamma_{x}"
+          "symbol_latex": "\\gamma_x"
         },
         {
           "name": "design_strength",
@@ -118942,7 +118942,7 @@
       "group": "steel-systems",
       "slug": "g-8509-gb-capacity-design-forces",
       "guidance": "Use this for the capacity-design forces of GB 50017 chapter 17: give the member type, the yield strength and either the end section moduli and clear length of a beam or column, or the brace areas, angles, slenderness and section class of a brace system, and it returns the plastic-hinge shear, the axial force in the brace beam or the unbalanced force on a chevron beam. It also gives the required ultimate capacity of connections (η_j of table 17.2.9) and of X or chevron brace joints.",
-      "updated": "2026-12-21T15:44:03+00:00",
+      "updated": "2026-12-21T16:02:33+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -119747,10 +119747,10 @@
     {
       "id": "mechanical/G-8513",
       "name": "Steel plate shear wall: shear buckling, post-buckling strength and stiffened panels (JGJ 99)",
-      "version": "1.0.0",
+      "version": "1.1.0",
       "tier": "open",
       "availability": "available",
-      "summary": "Checks an unstiffened steel plate shear wall panel by JGJ 99-2015 appendix B.2: shear with the elastic-plastic buckling factor φ_s or, when post-buckling strength is used, φ_sp, with the compression and tension-field load this adds to the boundary beams and the demand on vertical stiffeners; the gravity compressive stress limit 0.3·φ_σ·f, the bending stress limit φ_bs·f and their interaction (B.2.5). Panels with vertical (B.3) or horizontal (B.4) stiffeners use the critical stresses raised by the stiffeners, interpolated by the stiffener rigidity against its threshold.",
+      "summary": "Checks an unstiffened steel plate shear wall panel by JGJ 99-2015 appendix B.2: shear with the elastic-plastic buckling factor φ_s or, when post-buckling strength is used, φ_sp, with the compression and tension-field load this adds to the boundary beams and the demand on vertical stiffeners; the gravity compressive stress limit 0.3·φ_σ·f, the bending stress limit φ_bs·f and their interaction (B.2.5). Panels with vertical (B.3) or horizontal (B.4) stiffeners use the critical stresses raised by the stiffeners, interpolated by the stiffener rigidity against its threshold; panels stiffened both ways (B.5) check the sub-panels when the stiffeners meet the rigidity limits, and otherwise use the orthotropic plate critical stresses.",
       "review_status": "community_verification",
       "inputs": [
         {
@@ -119867,13 +119867,14 @@
         },
         {
           "name": "stiffeners",
-          "description": "Stiffening of the panel: none (B.2), vertical stiffeners only (B.3) or horizontal stiffeners only (B.4).",
+          "description": "Stiffening of the panel: none (B.2), vertical stiffeners only (B.3), horizontal stiffeners only (B.4) or both ways (B.5; the stiffener_ inputs then describe the vertical stiffeners).",
           "kind": "choice",
           "required": false,
           "choices": [
             "none",
             "vertical",
-            "horizontal"
+            "horizontal",
+            "both"
           ],
           "default": {
             "value": "none",
@@ -120047,6 +120048,63 @@
           "symbol_latex": "I_{sy}"
         },
         {
+          "name": "horizontal_stiffener_count",
+          "description": "Number of horizontal stiffeners n_h of a panel stiffened both ways.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_h",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_h"
+        },
+        {
+          "name": "horizontal_stiffener_inertia",
+          "description": "Second moment of area I_sx of a horizontal stiffener, with 15t of plate each side (B.5.1).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_sx",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{sx}"
+        },
+        {
+          "name": "horizontal_stiffener_torsion",
+          "description": "Free torsion constant J_sx of a horizontal stiffener.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "J_sx",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "J_{sx}"
+        },
+        {
+          "name": "horizontal_stiffener_spacing",
+          "description": "Spacing a_y of the horizontal stiffeners of a panel stiffened both ways; defaults to h_s/(n_h + 1).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "a_y"
+        },
+        {
           "name": "elastic_modulus",
           "description": "Elastic modulus of steel.",
           "kind": "quantity",
@@ -120167,6 +120225,18 @@
           "name": "interaction",
           "description": "(τ/φ_s·f_v)² + (σ_b/φ_bs·f)² + σ_G/(φ_σ·f).",
           "unit": "1"
+        },
+        {
+          "name": "horizontal_stiffener_rigidity",
+          "description": "γ_x = E·I_sx/(D·a_y) (B.5.2-1).",
+          "unit": "1",
+          "symbol": "γ_x",
+          "symbol_latex": "\\gamma_x"
+        },
+        {
+          "name": "rigid_stiffeners",
+          "description": "1 when both rigidity limits of B.5.2 are met, else 0.",
+          "unit": "1"
         }
       ],
       "intermediates": [
@@ -120232,6 +120302,76 @@
           "unit": "1",
           "symbol": "η",
           "symbol_latex": "\\eta"
+        },
+        {
+          "name": "vertical_rigidity_limit",
+          "description": "40η_v (B.5.2-2).",
+          "unit": "1",
+          "symbol": "γ_y,lim",
+          "symbol_latex": "\\gamma_{y,lim}"
+        },
+        {
+          "name": "horizontal_rigidity_limit",
+          "description": "33η_h (B.5.2-1).",
+          "unit": "1",
+          "symbol": "γ_x,lim",
+          "symbol_latex": "\\gamma_{x,lim}"
+        },
+        {
+          "name": "average_rigidity",
+          "description": "γ_av = √(γ_x·γ_y) (B.5.3-2).",
+          "unit": "1",
+          "symbol": "γ_av",
+          "symbol_latex": "\\gamma_{av}"
+        },
+        {
+          "name": "horizontal_torsion_factor",
+          "description": "η_h of the horizontal stiffeners.",
+          "unit": "1",
+          "symbol": "η_h",
+          "symbol_latex": "\\eta_h"
+        },
+        {
+          "name": "horizontal_panel_spacing",
+          "description": "a_y used.",
+          "unit": "mm",
+          "symbol": "a_y",
+          "symbol_latex": "a_y"
+        },
+        {
+          "name": "subpanel_slenderness",
+          "description": "(a_x + a_y)/t (B.5.1).",
+          "unit": "1",
+          "symbol": "(a_x+a_y)/t",
+          "symbol_latex": "(a_x + a_y)/t"
+        },
+        {
+          "name": "subpanel_shear_buckling_stress",
+          "description": "τ_crp of a sub-panel a_x by a_y (B.2.1 form).",
+          "unit": "MPa",
+          "symbol": "τ_crp",
+          "symbol_latex": "\\tau_{crp}"
+        },
+        {
+          "name": "subpanel_compression_buckling_stress",
+          "description": "σ_crp of a sub-panel a_x by a_y (B.2.3 form).",
+          "unit": "MPa",
+          "symbol": "σ_crp",
+          "symbol_latex": "\\sigma_{crp}"
+        },
+        {
+          "name": "orthotropic_compression_buckling_stress",
+          "description": "σ_ycr of (B.5.4).",
+          "unit": "MPa",
+          "symbol": "σ_ycr",
+          "symbol_latex": "\\sigma_{ycr}"
+        },
+        {
+          "name": "orthotropic_bending_buckling_stress",
+          "description": "σ_bcr of (B.5.5).",
+          "unit": "MPa",
+          "symbol": "σ_bcr,o",
+          "symbol_latex": "\\sigma_{bcr,o}"
         },
         {
           "name": "shear_buckling_coefficient",
@@ -120349,6 +120489,46 @@
         {
           "text": "γ_x0 = 0.3(1 + cos(π/(n_h + 1)))(1 + a_s²/a_y²)²",
           "latex": "\\gamma_{x0} = 0.3 \\left(1 + \\cos\\frac{\\pi}{n_h + 1}\\right) \\left(1 + \\frac{a_s^2}{a_y^2}\\right)^2"
+        },
+        {
+          "text": "B.5: (a_x + a_y)/t ≤ 220 (open) or 250 (closed)",
+          "latex": "\\text{B.5: } \\frac{a_x + a_y}{t} \\le 220 \\ (\\text{open}), \\ 250 \\ (\\text{closed})"
+        },
+        {
+          "text": "γ_x = E·I_sx/(D·a_y) ≥ 33η_h,   γ_y = E·I_sy/(D·a_x) ≥ 40η_v",
+          "latex": "\\gamma_x = \\frac{E I_{sx}}{D a_y} \\ge 33 \\eta_h, \\quad \\gamma_y = \\frac{E I_{sy}}{D a_x} \\ge 40 \\eta_v"
+        },
+        {
+          "text": "τ_cr = τ_cr0 + (τ_crp − τ_cr0)[γ_av/(36.33√(η_v·η_h))]^0.7 ≤ τ_crp",
+          "latex": "\\tau_{cr} = \\tau_{cr0} + (\\tau_{crp} - \\tau_{cr0}) \\left(\\frac{\\gamma_{av}}{36.33 \\sqrt{\\eta_v \\eta_h}}\\right)^{0.7} \\le \\tau_{crp}"
+        },
+        {
+          "text": "γ_av = √(γ_x·γ_y)",
+          "latex": "\\gamma_{av} = \\sqrt{\\gamma_x \\gamma_y}"
+        },
+        {
+          "text": "σ_ycr = π²/(a_s²t)·(h_s²D_x/a_s² + 2D_xy + D_y·a_s²/h_s²)",
+          "latex": "\\sigma_{ycr} = \\frac{\\pi^2}{a_s^2 t} \\left(\\frac{h_s^2}{a_s^2} D_x + 2 D_{xy} + D_y \\frac{a_s^2}{h_s^2}\\right)"
+        },
+        {
+          "text": "σ_ycr = 2π²/(a_s²t)·(√(D_x·D_y) + D_xy)  (h_s/a_s ≥ (D_y/D_x)^0.25)",
+          "latex": "\\sigma_{ycr} = \\frac{2\\pi^2}{a_s^2 t} \\left(\\sqrt{D_x D_y} + D_{xy}\\right) \\quad \\left(\\frac{h_s}{a_s} \\ge \\left(\\frac{D_y}{D_x}\\right)^{0.25}\\right)"
+        },
+        {
+          "text": "D_x = D + E·I_sx/a_y,   D_y = D + E·I_sy/a_x",
+          "latex": "D_x = D + \\frac{E I_{sx}}{a_y}, \\quad D_y = D + \\frac{E I_{sy}}{a_x}"
+        },
+        {
+          "text": "D_xy = D + ½(G·J_sx/a_x + G·J_sy/a_y)",
+          "latex": "D_{xy} = D + \\frac{1}{2}\\left(\\frac{G J_{sx}}{a_x} + \\frac{G J_{sy}}{a_y}\\right)"
+        },
+        {
+          "text": "σ_bcr = 6π²/(a_s²t)·(a_s²D_y/h_s² + 2D_xy + D_x·h_s²/a_s²)",
+          "latex": "\\sigma_{bcr} = \\frac{6\\pi^2}{a_s^2 t} \\left(\\frac{a_s^2}{h_s^2} D_y + 2 D_{xy} + D_x \\frac{h_s^2}{a_s^2}\\right)"
+        },
+        {
+          "text": "σ_bcr = 12π²/(a_s²t)·(√(D_x·D_y) + D_xy)  (h_s/a_s ≥ ⅔(D_y/D_x)^0.25)",
+          "latex": "\\sigma_{bcr} = \\frac{12\\pi^2}{a_s^2 t} \\left(\\sqrt{D_x D_y} + D_{xy}\\right) \\quad \\left(\\frac{h_s}{a_s} \\ge \\frac{2}{3}\\left(\\frac{D_y}{D_x}\\right)^{0.25}\\right)"
         }
       ],
       "assumptions": [
@@ -120356,10 +120536,14 @@
         "The interaction (B.2.5) is reported when a gravity or bending stress is entered.",
         "The stiffener force (φ_sp − φ_s)·a_x·t·f_v is read as the axial strength each vertical stiffener needs.",
         "\"γ_τth ≥ 6\" and \"≥ 5\" in (B.3.2-6) and (B.4.1-4) are read as lower bounds on the threshold.",
-        "For vertical stiffeners the bending buckling stress uses the same interpolation with γ_σth as the compression buckling stress (B.3.4)."
+        "For vertical stiffeners the bending buckling stress uses the same interpolation with γ_σth as the compression buckling stress (B.3.4).",
+        "B.5: the sub-panel critical stresses τ_crp and σ_crp use the B.2.1 and B.2.3 forms with a_x and a_y in place of a_s and h_s.",
+        "B.5: when both rigidity limits of B.5.2 are met, τ_cr = τ_crp and σ_cr = σ_crp (sub-panel check only).",
+        "B.5: σ_cr from (B.5.4) and σ_bcr from (B.5.5) are capped at the sub-panel σ_crp, so that local buckling between the stiffeners is not missed.",
+        "B.5: D_xy follows the printed (B.5.4-5), G·J_sx/a_x + G·J_sy/a_y, with G = E/(2(1 + ν)) and the plate thickness t as t_s."
       ],
       "limitations": [
-        "Panels with both vertical and horizontal stiffeners (B.5) and openings (B.2.6, B.5.7) are not covered.",
+        "Openings (B.2.6, B.5.7) are not covered.",
         "Stiffened panels are checked without post-buckling strength (B.3.1).",
         "The AISC 341 special plate shear wall (tension strip model) is not covered.",
         "The boundary beams and columns themselves are not checked."
@@ -120370,8 +120554,8 @@
           "title": "JGJ 99-2015, Technical specification for steel structure of tall building (高层民用建筑钢结构技术规程)",
           "license_status": "method_cited",
           "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
-          "section": "Appendix B.1 to B.4, expressions (B.2.1-1) to (B.2.7), (B.3.2-1) to (B.3.4-3) and (B.4.1-1) to (B.4.3-3)",
-          "note": "Unstiffened wall not carrying gravity load: τ ≤ φ_s·f_v with φ_s = 1/(0.738 + λ_s⁶)^(1/3) ≤ 1, λ_s = √(f_y/(√3·τ_cr0)), τ_cr0 = k_ss0·π²E/(12(1 − ν²))·(t/a_s)², k_ss0 = 6.5 + 5/(h_s/a_s)² for h_s/a_s ≥ 1 and 5 + 6.5/(h_s/a_s)² for h_s/a_s ≤ 1. With post-buckling strength: τ ≤ φ_sp·f_v, φ_sp = 1/(0.552 + λ_s^3.6)^(1/3) ≤ 1, the shear under the characteristic combination still within φ_s·f_v, beam compression N = (φ_sp − φ_s)·a_s·t·f_v and uniform tension-field load q_s = (φ_sp − φ_s)·t·f_v; vertical stiffeners (φ_sp − φ_s)·a_x·t·f_v and γ = E·I_sy/(D·a_x) ≥ 60, D = Et³/(12(1 − ν²)). Gravity stress σ_G ≤ 0.3·φ_σ·f, φ_σ = 1/(1 + λ_σ^2.4)^0.833, λ_σ = √(f_y/σ_cr0), σ_cr0 = k_σ0·π²E/(12(1 − ν²))·(t/a_s)², k_σ0 = χ·(a_s/h_s + h_s/a_s)², χ = 1.23. Bending σ_b ≤ φ_bs·f, φ_bs = 1/(0.738 + λ_b⁶)^(1/3) ≤ 1, λ_b = √(f_y/σ_bcr0), σ_bcr0 = k_b0·π²E/(12(1 − ν²))·(t/a_s)², k_b0 = 11h_s²/a_s² + 14 + 2.2a_s²/h_s². Interaction (τ/(φ_s·f_v))² + (σ_b/(φ_bs·f))² + σ_G/(φ_σ·f) ≤ 1 (B.2.5). σ_G = ΣN_i/(ΣA_i + A_s) (B.2.7). Vertical stiffeners (B.3): γ = E·I_sy/(D·a_x), a_x = a_s/(n_v + 1) (clear width for closed stiffeners); k_τp = χ[5.34 + 4/(h_s/a_x)²] (h_s/a_x ≥ 1) or χ[4 + 5.34/(h_s/a_x)²], χ 1.23 closed and 1.0 open; τ_cr = k_τp·π²E/(12(1 − ν²))·(t/a_x)² for γ ≥ γ_τth, otherwise k_ss = k_ss0·a_x²/a_s² + (k_τp − k_ss0·a_x²/a_s²)·(γ/γ_τth)^0.6 with (t/a_x)²; γ_τth = 6η_v(7β² − 5) ≥ 6 for 0.8 ≤ β = h_s/a_x ≤ 5, η_v = 0.42 + 0.58/[1 + 5.42(J_sy/I_sy)^2.6]^0.77; σ_crp with k_pan = 4χ, σ_cr = σ_cr0 + (σ_crp − σ_cr0)·γ/γ_σth, γ_σth = 1.5(1 + 1/n_v)[k_pan(n_v + 1)² − k_σ0]·h_s²/a_s²; σ_bcrp with k_bpan = 4 + 2β_σ + 2β_σ³, interpolated the same way. Horizontal stiffeners (B.4): γ_x = E·I_sx/(D·a_y), a_y = h_s/(n_h + 1); k_τp as above with a_y/a_s and (t/a_s)²; γ_τth,h = 6η_h(7β_h² − 4) ≥ 5 for 0.8 ≤ β_h = a_s/a_y ≤ 5; k_ss = k_ss0 + (k_τp − k_ss0)(γ/γ_τth,h)^0.6; σ_crp with k_pan = (a_s/a_y + a_y/a_s)², K_bpan = 11(a_y/a_s)² + 14 + 2.2(a_s/a_y)², both interpolated with (γ_x/γ_x0)^0.6, γ_x0 = 0.3(1 + cos(π/(n_h + 1)))(1 + a_s²/a_y²)². The stability of a stiffened panel then follows B.2.1, B.2.3, B.2.4 and B.2.5 with these critical stresses (B.3.5, B.4.4). Method cited; text not reproduced. Formula images checked against a public online copy of JGJ 99-2015 on 2026-12-21."
+          "section": "Appendix B.1 to B.5, expressions (B.2.1-1) to (B.2.7), (B.3.2-1) to (B.3.4-3), (B.4.1-1) to (B.4.3-3) and (B.5.1-1) to (B.5.5-2)",
+          "note": "Unstiffened wall not carrying gravity load: τ ≤ φ_s·f_v with φ_s = 1/(0.738 + λ_s⁶)^(1/3) ≤ 1, λ_s = √(f_y/(√3·τ_cr0)), τ_cr0 = k_ss0·π²E/(12(1 − ν²))·(t/a_s)², k_ss0 = 6.5 + 5/(h_s/a_s)² for h_s/a_s ≥ 1 and 5 + 6.5/(h_s/a_s)² for h_s/a_s ≤ 1. With post-buckling strength: τ ≤ φ_sp·f_v, φ_sp = 1/(0.552 + λ_s^3.6)^(1/3) ≤ 1, the shear under the characteristic combination still within φ_s·f_v, beam compression N = (φ_sp − φ_s)·a_s·t·f_v and uniform tension-field load q_s = (φ_sp − φ_s)·t·f_v; vertical stiffeners (φ_sp − φ_s)·a_x·t·f_v and γ = E·I_sy/(D·a_x) ≥ 60, D = Et³/(12(1 − ν²)). Gravity stress σ_G ≤ 0.3·φ_σ·f, φ_σ = 1/(1 + λ_σ^2.4)^0.833, λ_σ = √(f_y/σ_cr0), σ_cr0 = k_σ0·π²E/(12(1 − ν²))·(t/a_s)², k_σ0 = χ·(a_s/h_s + h_s/a_s)², χ = 1.23. Bending σ_b ≤ φ_bs·f, φ_bs = 1/(0.738 + λ_b⁶)^(1/3) ≤ 1, λ_b = √(f_y/σ_bcr0), σ_bcr0 = k_b0·π²E/(12(1 − ν²))·(t/a_s)², k_b0 = 11h_s²/a_s² + 14 + 2.2a_s²/h_s². Interaction (τ/(φ_s·f_v))² + (σ_b/(φ_bs·f))² + σ_G/(φ_σ·f) ≤ 1 (B.2.5). σ_G = ΣN_i/(ΣA_i + A_s) (B.2.7). Vertical stiffeners (B.3): γ = E·I_sy/(D·a_x), a_x = a_s/(n_v + 1) (clear width for closed stiffeners); k_τp = χ[5.34 + 4/(h_s/a_x)²] (h_s/a_x ≥ 1) or χ[4 + 5.34/(h_s/a_x)²], χ 1.23 closed and 1.0 open; τ_cr = k_τp·π²E/(12(1 − ν²))·(t/a_x)² for γ ≥ γ_τth, otherwise k_ss = k_ss0·a_x²/a_s² + (k_τp − k_ss0·a_x²/a_s²)·(γ/γ_τth)^0.6 with (t/a_x)²; γ_τth = 6η_v(7β² − 5) ≥ 6 for 0.8 ≤ β = h_s/a_x ≤ 5, η_v = 0.42 + 0.58/[1 + 5.42(J_sy/I_sy)^2.6]^0.77; σ_crp with k_pan = 4χ, σ_cr = σ_cr0 + (σ_crp − σ_cr0)·γ/γ_σth, γ_σth = 1.5(1 + 1/n_v)[k_pan(n_v + 1)² − k_σ0]·h_s²/a_s²; σ_bcrp with k_bpan = 4 + 2β_σ + 2β_σ³, interpolated the same way. Horizontal stiffeners (B.4): γ_x = E·I_sx/(D·a_y), a_y = h_s/(n_h + 1); k_τp as above with a_y/a_s and (t/a_s)²; γ_τth,h = 6η_h(7β_h² − 4) ≥ 5 for 0.8 ≤ β_h = a_s/a_y ≤ 5; k_ss = k_ss0 + (k_τp − k_ss0)(γ/γ_τth,h)^0.6; σ_crp with k_pan = (a_s/a_y + a_y/a_s)², K_bpan = 11(a_y/a_s)² + 14 + 2.2(a_s/a_y)², both interpolated with (γ_x/γ_x0)^0.6, γ_x0 = 0.3(1 + cos(π/(n_h + 1)))(1 + a_s²/a_y²)². The stability of a stiffened panel then follows B.2.1, B.2.3, B.2.4 and B.2.5 with these critical stresses (B.3.5, B.4.4). Both ways (B.5): (a_x + a_y)/t ≤ 220 (open stiffeners) or 250 (closed); with γ_x = E·I_sx/(D·a_y) ≥ 33η_h and γ_y = E·I_sy/(D·a_x) ≥ 40η_v only the sub-panels are checked; otherwise τ_cr = τ_cr0 + (τ_crp − τ_cr0)·[γ_av/(36.33√(η_v·η_h))]^0.7 ≤ τ_crp, γ_av = √(γ_x·γ_y); σ_ycr = π²/(a_s²t)·(h_s²/a_s²·D_x + 2D_xy + D_y·a_s²/h_s²) for h_s/a_s < (D_y/D_x)^0.25, else 2π²/(a_s²t)·(√(D_x·D_y) + D_xy); D_x = D + E·I_sx/a_y, D_y = D + E·I_sy/a_x, D_xy = D + ½(G·J_sx/a_x + G·J_sy/a_y) as printed; σ_bcr = 6π²/(a_s²t)·(a_s²/h_s²·D_y + 2D_xy + D_x·h_s²/a_s²) for h_s/a_s < ⅔(D_y/D_x)^0.25, else 12π²/(a_s²t)·(√(D_x·D_y) + D_xy). Method cited; text not reproduced. Formula images checked against a public online copy of JGJ 99-2015 on 2026-12-21."
         }
       ],
       "related": [
@@ -120379,18 +120563,18 @@
         "mechanical/G-8507"
       ],
       "available_versions": [
-        "1.0.0"
+        "1.1.0"
       ],
       "verification": {
-        "cases": 18,
+        "cases": 25,
         "by_kind": {
-          "boundary": 2,
-          "hand_calculation": 10,
-          "reject": 6
+          "boundary": 4,
+          "hand_calculation": 13,
+          "reject": 8
         },
         "file": "validation/mechanical/G-8513.yaml"
       },
-      "name_zh": "钢板剪力墙：非加劲板屈曲后强度、竖向或水平加劲板的抗剪与受压稳定（高钢规程附录 B）",
+      "name_zh": "钢板剪力墙：非加劲板屈曲后强度、竖向、水平或双向加劲板的抗剪与受压稳定（高钢规程附录 B）",
       "keywords": [
         "steel plate shear wall",
         "unstiffened steel plate shear wall buckling",
@@ -120401,13 +120585,29 @@
         "非加劲钢板剪力墙 屈曲后强度",
         "钢板剪力墙 拉力场 横梁压力",
         "高层钢结构 钢板墙 抗剪稳定",
-        "加劲钢板剪力墙 加劲肋刚度"
+        "加劲钢板剪力墙 加劲肋刚度",
+        "双向加劲钢板剪力墙"
       ],
       "group": "steel-systems",
       "slug": "g-8513-jgj-plate-shear-wall",
-      "guidance": "Use this to check an unstiffened steel plate shear wall panel in a tall steel building to JGJ 99 appendix B.2: give the panel width, height and thickness, the strengths and the design shear stress, and optionally post-buckling strength, gravity and bending stresses, or vertical or horizontal stiffeners, and it returns the shear resistance, the forces the tension field puts on the boundary beam and the interaction check.",
-      "updated": "2026-12-21T13:27:42+00:00",
+      "guidance": "Use this to check an unstiffened steel plate shear wall panel in a tall steel building to JGJ 99 appendix B.2: give the panel width, height and thickness, the strengths and the design shear stress, and optionally post-buckling strength, gravity and bending stresses, or vertical, horizontal or two-way stiffeners, and it returns the shear resistance, the forces the tension field puts on the boundary beam and the interaction check.",
+      "updated": "2026-12-21T16:03:14+00:00",
       "changes": [
+        {
+          "version": "1.1.0",
+          "date": "2026-12-21",
+          "kind": "change",
+          "summary": "Adds panels stiffened both ways (JGJ 99-2015 B.5): the sub-panel slenderness limit, the stiffener rigidity limits, the interpolated shear buckling stress and the orthotropic compression and bending buckling stresses.",
+          "reason": "Appendix B.5 covers walls with vertical and horizontal stiffeners, which version 1.0.0 left out.",
+          "effect_on_results": "Results of the existing stiffener choices are unchanged; a new stiffeners choice both, inputs for the horizontal stiffeners and new outputs.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 424,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/424"
+            }
+          ]
+        },
         {
           "version": "1.0.0",
           "date": "2026-12-21",

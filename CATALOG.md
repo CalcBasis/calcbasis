@@ -445,7 +445,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/G-8509`](#mechanicalg-8509) | Seismic capacity-design forces of beams, columns, braces and connections (GB 50017 ch. 17) | `open` | available | 1.1.0 | 24 |
 | [`mechanical/G-8510`](#mechanicalg-8510) | Performance-based seismic design of steel structures: performance coefficients (GB 50017 ch. 17) | `open` | available | 1.0.0 | 14 |
 | [`mechanical/G-8511`](#mechanicalg-8511) | Seismic resistance adjustment factor for steel and composite members (GB 55002) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/G-8513`](#mechanicalg-8513) | Steel plate shear wall: shear buckling, post-buckling strength and stiffened panels (JGJ 99) | `open` | available | 1.0.0 | 18 |
+| [`mechanical/G-8513`](#mechanicalg-8513) | Steel plate shear wall: shear buckling, post-buckling strength and stiffened panels (JGJ 99) | `open` | available | 1.1.0 | 25 |
 | [`mechanical/G-8605`](#mechanicalg-8605) | Surface area of steel members and paint quantity | `open` | available | 1.0.0 | 7 |
 | [`mechanical/G-9001`](#mechanicalg-9001) | Member forces of a statically determinate plane truss | `open` | available | 1.0.0 | 8 |
 | [`mechanical/G-9002`](#mechanicalg-9002) | Parallel-chord truss forces: Pratt, Howe and Warren | `open` | available | 1.0.0 | 9 |
@@ -28939,11 +28939,11 @@ Related: `mechanical/G-8505`, `mechanical/G-6008`, `mechanical/G-8506`
 
 **Steel plate shear wall: shear buckling, post-buckling strength and stiffened panels (JGJ 99)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
-Checks an unstiffened steel plate shear wall panel by JGJ 99-2015 appendix B.2: shear with the elastic-plastic buckling factor φ_s or, when post-buckling strength is used, φ_sp, with the compression and tension-field load this adds to the boundary beams and the demand on vertical stiffeners; the gravity compressive stress limit 0.3·φ_σ·f, the bending stress limit φ_bs·f and their interaction (B.2.5). Panels with vertical (B.3) or horizontal (B.4) stiffeners use the critical stresses raised by the stiffeners, interpolated by the stiffener rigidity against its threshold.
+Checks an unstiffened steel plate shear wall panel by JGJ 99-2015 appendix B.2: shear with the elastic-plastic buckling factor φ_s or, when post-buckling strength is used, φ_sp, with the compression and tension-field load this adds to the boundary beams and the demand on vertical stiffeners; the gravity compressive stress limit 0.3·φ_σ·f, the bending stress limit φ_bs·f and their interaction (B.2.5). Panels with vertical (B.3) or horizontal (B.4) stiffeners use the critical stresses raised by the stiffeners, interpolated by the stiffener rigidity against its threshold; panels stiffened both ways (B.5) check the sub-panels when the stiffeners meet the rigidity limits, and otherwise use the orthotropic plate critical stresses.
 
-When to use: Use this to check an unstiffened steel plate shear wall panel in a tall steel building to JGJ 99 appendix B.2: give the panel width, height and thickness, the strengths and the design shear stress, and optionally post-buckling strength, gravity and bending stresses, or vertical or horizontal stiffeners, and it returns the shear resistance, the forces the tension field puts on the boundary beam and the interaction check.
+When to use: Use this to check an unstiffened steel plate shear wall panel in a tall steel building to JGJ 99 appendix B.2: give the panel width, height and thickness, the strengths and the design shear stress, and optionally post-buckling strength, gravity and bending stresses, or vertical, horizontal or two-way stiffeners, and it returns the shear resistance, the forces the tension field puts on the boundary beam and the interaction check.
 
 **Inputs**
 
@@ -28957,7 +28957,7 @@ When to use: Use this to check an unstiffened steel plate shear wall panel in a 
 | `shear_strength` | MPa | yes | > 0 | Shear design strength of the plate. |
 | `shear_stress` | MPa | yes | ≥ 0 | Design shear stress in the plate, V/(a_s·t). |
 | `post_buckling` | — | no | one of: `no`, `yes` | Use the post-buckling shear strength (B.2.2): yes or no (B.2.1). |
-| `stiffeners` | — | no | one of: `none`, `vertical`, `horizontal` | Stiffening of the panel: none (B.2), vertical stiffeners only (B.3) or horizontal stiffeners only (B.4). |
+| `stiffeners` | — | no | one of: `none`, `vertical`, `horizontal`, `both` | Stiffening of the panel: none (B.2), vertical stiffeners only (B.3), horizontal stiffeners only (B.4) or both ways (B.5; the stiffener_ inputs then describe the vertical stiffeners). |
 | `stiffener_count` | — | no | ≥ 1, whole number | Number of stiffeners n_v or n_h. |
 | `stiffener_torsion` | mm**4 | no | ≥ 0 | Free torsion constant J_sy or J_sx of a stiffener. |
 | `stiffener_section` | — | no | one of: `open`, `closed` | Stiffener section, for the clamping factor χ: open (1.0) or closed (1.23). |
@@ -28969,6 +28969,10 @@ When to use: Use this to check an unstiffened steel plate shear wall panel in a 
 | `bending_stress` | MPa | no | ≥ 0; default 0 | Bending stress in the plate from in-plane moment. |
 | `stiffener_spacing` | mm | no | > 0 | Stiffener spacing: a_x of vertical stiffeners (with post-buckling strength, or the clear width for closed stiffeners), or a_y of horizontal stiffeners. Stiffened panels default to equal spacing. |
 | `stiffener_inertia` | mm**4 | no | > 0 | Second moment of area I_sy or I_sx of a stiffener. |
+| `horizontal_stiffener_count` | — | no | ≥ 1, whole number | Number of horizontal stiffeners n_h of a panel stiffened both ways. |
+| `horizontal_stiffener_inertia` | mm**4 | no | > 0 | Second moment of area I_sx of a horizontal stiffener, with 15t of plate each side (B.5.1). |
+| `horizontal_stiffener_torsion` | mm**4 | no | ≥ 0 | Free torsion constant J_sx of a horizontal stiffener. |
+| `horizontal_stiffener_spacing` | mm | no | > 0 | Spacing a_y of the horizontal stiffeners of a panel stiffened both ways; defaults to h_s/(n_h + 1). |
 | `elastic_modulus` | MPa | no | > 0; default 206000 | Elastic modulus of steel. |
 | `poisson_ratio` | — | no | ≥ 0, ≤ 0.49; default 0.3 | Poisson's ratio. |
 
@@ -28989,6 +28993,8 @@ When to use: Use this to check an unstiffened steel plate shear wall panel in a 
 | `gravity_ratio` | — | σ_G/(0.3·φ_σ·f). |
 | `bending_ratio` | — | σ_b/(φ_bs·f). |
 | `interaction` | — | (τ/φ_s·f_v)² + (σ_b/φ_bs·f)² + σ_G/(φ_σ·f). |
+| `horizontal_stiffener_rigidity` | — | γ_x = E·I_sx/(D·a_y) (B.5.2-1). |
+| `rigid_stiffeners` | — | 1 when both rigidity limits of B.5.2 are met, else 0. |
 | `shear_stability_factor` | — | φ_s. |
 | `post_buckling_factor` | — | φ_sp. |
 | `shear_slenderness` | — | λ_s. |
@@ -28998,6 +29004,16 @@ When to use: Use this to check an unstiffened steel plate shear wall panel in a 
 | `panel_shear_coefficient` | — | k_τp of a sub-panel. |
 | `panel_spacing` | mm | a_x or a_y used. |
 | `torsion_factor` | — | η_v or η_h. |
+| `vertical_rigidity_limit` | — | 40η_v (B.5.2-2). |
+| `horizontal_rigidity_limit` | — | 33η_h (B.5.2-1). |
+| `average_rigidity` | — | γ_av = √(γ_x·γ_y) (B.5.3-2). |
+| `horizontal_torsion_factor` | — | η_h of the horizontal stiffeners. |
+| `horizontal_panel_spacing` | mm | a_y used. |
+| `subpanel_slenderness` | — | (a_x + a_y)/t (B.5.1). |
+| `subpanel_shear_buckling_stress` | MPa | τ_crp of a sub-panel a_x by a_y (B.2.1 form). |
+| `subpanel_compression_buckling_stress` | MPa | σ_crp of a sub-panel a_x by a_y (B.2.3 form). |
+| `orthotropic_compression_buckling_stress` | MPa | σ_ycr of (B.5.4). |
+| `orthotropic_bending_buckling_stress` | MPa | σ_bcr of (B.5.5). |
 | `shear_buckling_coefficient` | — | k_ss0. |
 | `compression_stability_factor` | — | φ_σ. |
 | `compression_buckling_coefficient` | — | k_σ0. |
@@ -29026,6 +29042,16 @@ When to use: Use this to check an unstiffened steel plate shear wall panel in a 
 - `k_pan = (a_s/a_y + a_y/a_s)²,   K_bpan = 11(a_y/a_s)² + 14 + 2.2(a_s/a_y)²`
 - `σ_cr = σ_cr0 + (σ_crp − σ_cr0)(γ_x/γ_x0)^0.6`
 - `γ_x0 = 0.3(1 + cos(π/(n_h + 1)))(1 + a_s²/a_y²)²`
+- `B.5: (a_x + a_y)/t ≤ 220 (open) or 250 (closed)`
+- `γ_x = E·I_sx/(D·a_y) ≥ 33η_h,   γ_y = E·I_sy/(D·a_x) ≥ 40η_v`
+- `τ_cr = τ_cr0 + (τ_crp − τ_cr0)[γ_av/(36.33√(η_v·η_h))]^0.7 ≤ τ_crp`
+- `γ_av = √(γ_x·γ_y)`
+- `σ_ycr = π²/(a_s²t)·(h_s²D_x/a_s² + 2D_xy + D_y·a_s²/h_s²)`
+- `σ_ycr = 2π²/(a_s²t)·(√(D_x·D_y) + D_xy)  (h_s/a_s ≥ (D_y/D_x)^0.25)`
+- `D_x = D + E·I_sx/a_y,   D_y = D + E·I_sy/a_x`
+- `D_xy = D + ½(G·J_sx/a_x + G·J_sy/a_y)`
+- `σ_bcr = 6π²/(a_s²t)·(a_s²D_y/h_s² + 2D_xy + D_x·h_s²/a_s²)`
+- `σ_bcr = 12π²/(a_s²t)·(√(D_x·D_y) + D_xy)  (h_s/a_s ≥ ⅔(D_y/D_x)^0.25)`
 
 **Assumptions**
 
@@ -29034,24 +29060,29 @@ When to use: Use this to check an unstiffened steel plate shear wall panel in a 
 - The stiffener force (φ_sp − φ_s)·a_x·t·f_v is read as the axial strength each vertical stiffener needs.
 - "γ_τth ≥ 6" and "≥ 5" in (B.3.2-6) and (B.4.1-4) are read as lower bounds on the threshold.
 - For vertical stiffeners the bending buckling stress uses the same interpolation with γ_σth as the compression buckling stress (B.3.4).
+- B.5: the sub-panel critical stresses τ_crp and σ_crp use the B.2.1 and B.2.3 forms with a_x and a_y in place of a_s and h_s.
+- B.5: when both rigidity limits of B.5.2 are met, τ_cr = τ_crp and σ_cr = σ_crp (sub-panel check only).
+- B.5: σ_cr from (B.5.4) and σ_bcr from (B.5.5) are capped at the sub-panel σ_crp, so that local buckling between the stiffeners is not missed.
+- B.5: D_xy follows the printed (B.5.4-5), G·J_sx/a_x + G·J_sy/a_y, with G = E/(2(1 + ν)) and the plate thickness t as t_s.
 
 **Limitations**
 
-- Panels with both vertical and horizontal stiffeners (B.5) and openings (B.2.6, B.5.7) are not covered.
+- Openings (B.2.6, B.5.7) are not covered.
 - Stiffened panels are checked without post-buckling strength (B.3.1).
 - The AISC 341 special plate shear wall (tension strip model) is not covered.
 - The boundary beams and columns themselves are not checked.
 
 **Methods and sources**
 
-- JGJ 99-2015, Technical specification for steel structure of tall building (高层民用建筑钢结构技术规程) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Unstiffened wall not carrying gravity load: τ ≤ φ_s·f_v with φ_s = 1/(0.738 + λ_s⁶)^(1/3) ≤ 1, λ_s = √(f_y/(√3·τ_cr0)), τ_cr0 = k_ss0·π²E/(12(1 − ν²))·(t/a_s)², k_ss0 = 6.5 + 5/(h_s/a_s)² for h_s/a_s ≥ 1 and 5 + 6.5/(h_s/a_s)² for h_s/a_s ≤ 1. With post-buckling strength: τ ≤ φ_sp·f_v, φ_sp = 1/(0.552 + λ_s^3.6)^(1/3) ≤ 1, the shear under the characteristic combination still within φ_s·f_v, beam compression N = (φ_sp − φ_s)·a_s·t·f_v and uniform tension-field load q_s = (φ_sp − φ_s)·t·f_v; vertical stiffeners (φ_sp − φ_s)·a_x·t·f_v and γ = E·I_sy/(D·a_x) ≥ 60, D = Et³/(12(1 − ν²)). Gravity stress σ_G ≤ 0.3·φ_σ·f, φ_σ = 1/(1 + λ_σ^2.4)^0.833, λ_σ = √(f_y/σ_cr0), σ_cr0 = k_σ0·π²E/(12(1 − ν²))·(t/a_s)², k_σ0 = χ·(a_s/h_s + h_s/a_s)², χ = 1.23. Bending σ_b ≤ φ_bs·f, φ_bs = 1/(0.738 + λ_b⁶)^(1/3) ≤ 1, λ_b = √(f_y/σ_bcr0), σ_bcr0 = k_b0·π²E/(12(1 − ν²))·(t/a_s)², k_b0 = 11h_s²/a_s² + 14 + 2.2a_s²/h_s². Interaction (τ/(φ_s·f_v))² + (σ_b/(φ_bs·f))² + σ_G/(φ_σ·f) ≤ 1 (B.2.5). σ_G = ΣN_i/(ΣA_i + A_s) (B.2.7). Vertical stiffeners (B.3): γ = E·I_sy/(D·a_x), a_x = a_s/(n_v + 1) (clear width for closed stiffeners); k_τp = χ[5.34 + 4/(h_s/a_x)²] (h_s/a_x ≥ 1) or χ[4 + 5.34/(h_s/a_x)²], χ 1.23 closed and 1.0 open; τ_cr = k_τp·π²E/(12(1 − ν²))·(t/a_x)² for γ ≥ γ_τth, otherwise k_ss = k_ss0·a_x²/a_s² + (k_τp − k_ss0·a_x²/a_s²)·(γ/γ_τth)^0.6 with (t/a_x)²; γ_τth = 6η_v(7β² − 5) ≥ 6 for 0.8 ≤ β = h_s/a_x ≤ 5, η_v = 0.42 + 0.58/[1 + 5.42(J_sy/I_sy)^2.6]^0.77; σ_crp with k_pan = 4χ, σ_cr = σ_cr0 + (σ_crp − σ_cr0)·γ/γ_σth, γ_σth = 1.5(1 + 1/n_v)[k_pan(n_v + 1)² − k_σ0]·h_s²/a_s²; σ_bcrp with k_bpan = 4 + 2β_σ + 2β_σ³, interpolated the same way. Horizontal stiffeners (B.4): γ_x = E·I_sx/(D·a_y), a_y = h_s/(n_h + 1); k_τp as above with a_y/a_s and (t/a_s)²; γ_τth,h = 6η_h(7β_h² − 4) ≥ 5 for 0.8 ≤ β_h = a_s/a_y ≤ 5; k_ss = k_ss0 + (k_τp − k_ss0)(γ/γ_τth,h)^0.6; σ_crp with k_pan = (a_s/a_y + a_y/a_s)², K_bpan = 11(a_y/a_s)² + 14 + 2.2(a_s/a_y)², both interpolated with (γ_x/γ_x0)^0.6, γ_x0 = 0.3(1 + cos(π/(n_h + 1)))(1 + a_s²/a_y²)². The stability of a stiffened panel then follows B.2.1, B.2.3, B.2.4 and B.2.5 with these critical stresses (B.3.5, B.4.4). Method cited; text not reproduced. Formula images checked against a public online copy of JGJ 99-2015 on 2026-12-21.
+- JGJ 99-2015, Technical specification for steel structure of tall building (高层民用建筑钢结构技术规程) (Ministry of Housing and Urban-Rural Development of the PRC). Status: method_cited. Unstiffened wall not carrying gravity load: τ ≤ φ_s·f_v with φ_s = 1/(0.738 + λ_s⁶)^(1/3) ≤ 1, λ_s = √(f_y/(√3·τ_cr0)), τ_cr0 = k_ss0·π²E/(12(1 − ν²))·(t/a_s)², k_ss0 = 6.5 + 5/(h_s/a_s)² for h_s/a_s ≥ 1 and 5 + 6.5/(h_s/a_s)² for h_s/a_s ≤ 1. With post-buckling strength: τ ≤ φ_sp·f_v, φ_sp = 1/(0.552 + λ_s^3.6)^(1/3) ≤ 1, the shear under the characteristic combination still within φ_s·f_v, beam compression N = (φ_sp − φ_s)·a_s·t·f_v and uniform tension-field load q_s = (φ_sp − φ_s)·t·f_v; vertical stiffeners (φ_sp − φ_s)·a_x·t·f_v and γ = E·I_sy/(D·a_x) ≥ 60, D = Et³/(12(1 − ν²)). Gravity stress σ_G ≤ 0.3·φ_σ·f, φ_σ = 1/(1 + λ_σ^2.4)^0.833, λ_σ = √(f_y/σ_cr0), σ_cr0 = k_σ0·π²E/(12(1 − ν²))·(t/a_s)², k_σ0 = χ·(a_s/h_s + h_s/a_s)², χ = 1.23. Bending σ_b ≤ φ_bs·f, φ_bs = 1/(0.738 + λ_b⁶)^(1/3) ≤ 1, λ_b = √(f_y/σ_bcr0), σ_bcr0 = k_b0·π²E/(12(1 − ν²))·(t/a_s)², k_b0 = 11h_s²/a_s² + 14 + 2.2a_s²/h_s². Interaction (τ/(φ_s·f_v))² + (σ_b/(φ_bs·f))² + σ_G/(φ_σ·f) ≤ 1 (B.2.5). σ_G = ΣN_i/(ΣA_i + A_s) (B.2.7). Vertical stiffeners (B.3): γ = E·I_sy/(D·a_x), a_x = a_s/(n_v + 1) (clear width for closed stiffeners); k_τp = χ[5.34 + 4/(h_s/a_x)²] (h_s/a_x ≥ 1) or χ[4 + 5.34/(h_s/a_x)²], χ 1.23 closed and 1.0 open; τ_cr = k_τp·π²E/(12(1 − ν²))·(t/a_x)² for γ ≥ γ_τth, otherwise k_ss = k_ss0·a_x²/a_s² + (k_τp − k_ss0·a_x²/a_s²)·(γ/γ_τth)^0.6 with (t/a_x)²; γ_τth = 6η_v(7β² − 5) ≥ 6 for 0.8 ≤ β = h_s/a_x ≤ 5, η_v = 0.42 + 0.58/[1 + 5.42(J_sy/I_sy)^2.6]^0.77; σ_crp with k_pan = 4χ, σ_cr = σ_cr0 + (σ_crp − σ_cr0)·γ/γ_σth, γ_σth = 1.5(1 + 1/n_v)[k_pan(n_v + 1)² − k_σ0]·h_s²/a_s²; σ_bcrp with k_bpan = 4 + 2β_σ + 2β_σ³, interpolated the same way. Horizontal stiffeners (B.4): γ_x = E·I_sx/(D·a_y), a_y = h_s/(n_h + 1); k_τp as above with a_y/a_s and (t/a_s)²; γ_τth,h = 6η_h(7β_h² − 4) ≥ 5 for 0.8 ≤ β_h = a_s/a_y ≤ 5; k_ss = k_ss0 + (k_τp − k_ss0)(γ/γ_τth,h)^0.6; σ_crp with k_pan = (a_s/a_y + a_y/a_s)², K_bpan = 11(a_y/a_s)² + 14 + 2.2(a_s/a_y)², both interpolated with (γ_x/γ_x0)^0.6, γ_x0 = 0.3(1 + cos(π/(n_h + 1)))(1 + a_s²/a_y²)². The stability of a stiffened panel then follows B.2.1, B.2.3, B.2.4 and B.2.5 with these critical stresses (B.3.5, B.4.4). Both ways (B.5): (a_x + a_y)/t ≤ 220 (open stiffeners) or 250 (closed); with γ_x = E·I_sx/(D·a_y) ≥ 33η_h and γ_y = E·I_sy/(D·a_x) ≥ 40η_v only the sub-panels are checked; otherwise τ_cr = τ_cr0 + (τ_crp − τ_cr0)·[γ_av/(36.33√(η_v·η_h))]^0.7 ≤ τ_crp, γ_av = √(γ_x·γ_y); σ_ycr = π²/(a_s²t)·(h_s²/a_s²·D_x + 2D_xy + D_y·a_s²/h_s²) for h_s/a_s < (D_y/D_x)^0.25, else 2π²/(a_s²t)·(√(D_x·D_y) + D_xy); D_x = D + E·I_sx/a_y, D_y = D + E·I_sy/a_x, D_xy = D + ½(G·J_sx/a_x + G·J_sy/a_y) as printed; σ_bcr = 6π²/(a_s²t)·(a_s²/h_s²·D_y + 2D_xy + D_x·h_s²/a_s²) for h_s/a_s < ⅔(D_y/D_x)^0.25, else 12π²/(a_s²t)·(√(D_x·D_y) + D_xy). Method cited; text not reproduced. Formula images checked against a public online copy of JGJ 99-2015 on 2026-12-21.
 
-**Verification**: 18 cases (2 boundary, 10 hand_calculation, 6 reject), in [`validation/mechanical/G-8513.yaml`](validation/mechanical/G-8513.yaml).
+**Verification**: 25 cases (4 boundary, 13 hand_calculation, 8 reject), in [`validation/mechanical/G-8513.yaml`](validation/mechanical/G-8513.yaml).
 
 Related: `mechanical/G-5101`, `mechanical/G-8507`
 
 **History**
 
+- 2026-12-21 · 1.1.0 · change · Adds panels stiffened both ways (JGJ 99-2015 B.5): the sub-panel slenderness limit, the stiffener rigidity limits, the interpolated shear buckling stress and the orthotropic compression and bending buckling stresses. ([#424](https://github.com/CalcBasis/calcbasis/pull/424))
 - 2026-12-21 · 1.0.0 · added · First release. ([#417](https://github.com/CalcBasis/calcbasis/pull/417))
 
 ## mechanical/G-8605

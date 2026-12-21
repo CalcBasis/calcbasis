@@ -4611,3 +4611,22 @@ def test_batch122_connection_factor():
     assert connection_factor("Q345", "column_base", True) == 1.2
     r = _run("G-8509", member="brace_connection", yield_strength="235 MPa", brace_area="1000 mm**2")
     assert r["required_axial"] == pytest.approx(1.20 * 235.0)
+
+
+def test_batch123_two_way_stiffened_wall():
+    from calcbasis import run
+
+    base = dict(
+        width="3000 mm", height="3000 mm", thickness="10 mm", yield_strength="345 MPa", design_strength="305 MPa",
+        shear_strength="175 MPa", shear_stress="50 MPa", stiffeners="both", stiffener_count=2,
+        stiffener_torsion="50000 mm**4", horizontal_stiffener_count=2, horizontal_stiffener_torsion="50000 mm**4",
+    )  # fmt: skip
+    stiff = run(
+        "mechanical/G-8513", dict(base, stiffener_inertia="5e6 mm**4", horizontal_stiffener_inertia="5e6 mm**4")
+    )
+    soft = run("mechanical/G-8513", dict(base, stiffener_inertia="5e5 mm**4", horizontal_stiffener_inertia="5e5 mm**4"))
+    t_stiff = stiff["intermediates"]["elastic_shear_buckling_stress"]["value"]
+    t_soft = soft["intermediates"]["elastic_shear_buckling_stress"]["value"]
+    assert stiff["results"]["rigid_stiffeners"]["value"] == 1.0
+    assert soft["results"]["rigid_stiffeners"]["value"] == 0.0
+    assert t_soft < t_stiff == stiff["intermediates"]["subpanel_shear_buckling_stress"]["value"]
