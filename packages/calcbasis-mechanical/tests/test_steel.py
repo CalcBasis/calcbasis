@@ -4484,3 +4484,13 @@ def test_batch115_seismic_braces():
     assert r["ultimate_capacity"] == pytest.approx(1.5 * 1.15 * 195.0)
     r = _run("G-8511", member_case="composite_column_low_axial")
     assert r["adjustment_factor"] == 0.75
+
+
+def test_batch116_jgj99_splice_and_comfort():
+    from calcbasis_mechanical.steel.g6303_jgj_beam_splice import reduced_plastic_moment
+    from calcbasis_mechanical.steel.g8110_jgj_floor_vibration_limits import acceleration_limit
+
+    assert reduced_plastic_moment(100.0, 0.2) == pytest.approx(1.15 * 0.8 * 100.0)
+    assert acceleration_limit(3.0, "mall_corridor") == pytest.approx(0.185)
+    r = _run("G-8010", occupancy="residential", height="160 m", along_wind_acceleration="0.1 m/s**2")
+    assert r["along_ratio"] == pytest.approx(0.5)

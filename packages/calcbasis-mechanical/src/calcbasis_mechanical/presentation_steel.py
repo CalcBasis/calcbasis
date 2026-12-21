@@ -97,6 +97,23 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "W_b": r"W_b",
+    "l_n": r"l_n",
+    "V_Gb": r"V_{Gb}",
+    "M_u,sp": r"M_{u,sp}",
+    "V_u,sp": r"V_{u,sp}",
+    "M_u,req": r"M_{u,req}",
+    "V_u,req": r"V_{u,req}",
+    "M_j": r"M_j",
+    "M_pc": r"M_{pc}",
+    "H": r"H",
+    "a_D": r"a_D",
+    "a_L": r"a_L",
+    "T_1": r"T_1",
+    "μ_z": r"\mu_z",
+    "w_0": r"w_0",
+    "v_n": r"v_n",
+    "v_cr": r"v_{cr}",
     "λ": r"\lambda",
     "A_br": r"A_{br}",
     "F_h": r"F_h",
@@ -7161,6 +7178,45 @@ STEEL = {
             r"\gamma_{RE} = 0.75 \ (\text{steel, strength}), \quad 0.80 \ (\text{columns, braces, stability})",
             r"\text{composite: } 0.75 \ (\text{beam}; n < 0.15), \quad 0.80 \ (n \ge 0.15), \quad 0.85 \ (\text{wall; shear})",
             r"\gamma_{RE} = 1.0 \ \text{when vertical seismic action governs}",
+        ],
+    },
+    "mechanical/G-6303": {
+        "group": "steel-joints",
+        "slug": "g-6303-jgj-beam-splice",
+        "featured_case": "G-6303-V1",
+        "guidance": (
+            "Use this for the design forces of a rigid beam splice in a tall steel building to JGJ 99: give the steel grade, the beam's plastic modulus and yield strength, and optionally the axial force, clear span, gravity shear, splice capacities and inertias, and it returns the required ultimate moment and shear and the elastic flange and web moments."
+        ),
+        "formulas_latex": [
+            r"M_{u,sp} \ge \alpha M_{pc}, \quad V_{u,sp} \ge \alpha (2 M_{pc}/l_n) + V_{Gb}",
+            r"M_{pc} = M_p \ (N/N_y \le 0.13), \quad 1.15 (1 - N/N_y) M_p \ (N/N_y > 0.13)",
+            r"M_f \ge (1 - \psi I_w/I_0) M_j, \quad M_w \ge \psi I_w/I_0\, M_j, \quad \psi = 0.4",
+            r"M_j = M_p = W_b f_y, \ \text{or} \ge 0.5\, W_b f_y \ \text{where the moment is small}",
+        ],
+    },
+    "mechanical/G-8010": {
+        "group": "steel-systems",
+        "slug": "g-8010-jgj-wind-comfort",
+        "featured_case": "G-8010-V1",
+        "guidance": (
+            "Use this to check the wind comfort of a tall steel building to JGJ 99: give the use, the height and the top accelerations under the 10-year wind, and for a cylindrical building its diameter, period, exposure factor and basic wind pressure, and it compares them with the limits and the critical vortex speed."
+        ),
+        "formulas_latex": [
+            r"a \le a_{lim} = 0.20\ \text{m/s}^2 \ (\text{residence}), \quad 0.28\ \text{m/s}^2 \ (\text{office, hotel})",
+            r"v_n < v_{cr}, \quad v_{cr} = 5 D / T_1, \quad v_n = 40 \sqrt{\mu_z w_0}",
+        ],
+    },
+    "mechanical/G-8110": {
+        "group": "steel-systems",
+        "slug": "g-8110-jgj-floor-vibration-limits",
+        "featured_case": "G-8110-V1",
+        "guidance": (
+            "Use this to check the vertical vibration comfort of a floor to JGJ 99: give the activity, the floor frequency and, if you have it, the peak vertical acceleration, and it returns the acceleration limit at that frequency and the ratio."
+        ),
+        "formulas_latex": [
+            r"f_n \ge 3\ \text{Hz}",
+            r"a_p \le a_{lim}: \ 0.07 \ (\le 2\ \text{Hz}) \text{ to } 0.05\ \text{m/s}^2 \ (\ge 4\ \text{Hz}), \ \text{residence, office}",
+            r"a_{lim}: \ 0.22 \ (\le 2\ \text{Hz}) \text{ to } 0.15\ \text{m/s}^2 \ (\ge 4\ \text{Hz}), \ \text{mall, corridor}",
         ],
     },
 }

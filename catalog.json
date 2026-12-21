@@ -194,7 +194,7 @@
     }
   },
   "counts": {
-    "available": 899,
+    "available": 902,
     "hosted": 82,
     "planned": 0
   },
@@ -85730,6 +85730,364 @@
       "featured_case": "G-6302-V1"
     },
     {
+      "id": "mechanical/G-6303",
+      "name": "Beam splice design forces: full-strength ultimate check and flange/web moment split (JGJ 99)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Design forces for a rigid beam splice in a tall steel building by JGJ 99-2015: the required ultimate moment α·M_pc and shear α(2M_pc/l_n) + V_Gb with the connection factor of table 8.1.3 and the axial reduction of 8.1.5, and, for splices fully bolted with high-strength bolts, the elastic split of the splice moment between flanges and web with ψ = 0.4.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "steel",
+          "description": "Beam steel grade row of table 8.1.3.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "Q235",
+            "Q345",
+            "Q345GJ"
+          ]
+        },
+        {
+          "name": "failure_mode",
+          "description": "Governing failure of the splice: base metal or splice plate, or high-strength bolts.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "plate",
+            "bolt"
+          ],
+          "default": {
+            "value": "bolt",
+            "reason": "the larger factor of the row"
+          }
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic section modulus of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_b",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_b"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength of the beam steel.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_y"
+        },
+        {
+          "name": "axial_force",
+          "description": "Axial force in the beam at the splice.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "N",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no axial force",
+            "unit": "kN"
+          },
+          "symbol_latex": "N"
+        },
+        {
+          "name": "area",
+          "description": "Section area of the beam, for N_y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "clear_span",
+          "description": "Clear span of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l_n",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_n"
+        },
+        {
+          "name": "gravity_shear",
+          "description": "Simple-beam end shear under the representative gravity load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_Gb",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "enter the value; zero gives only the seismic part",
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{Gb}"
+        },
+        {
+          "name": "splice_moment_capacity",
+          "description": "Ultimate moment capacity of the splice.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_u,sp",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{u,sp}"
+        },
+        {
+          "name": "splice_shear_capacity",
+          "description": "Ultimate shear capacity of the splice.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_u,sp",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN"
+          },
+          "symbol_latex": "V_{u,sp}"
+        },
+        {
+          "name": "web_inertia",
+          "description": "Second moment of area of the beam web.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_w",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_w"
+        },
+        {
+          "name": "beam_inertia",
+          "description": "Second moment of area of the beam.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "I_0",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_0"
+        },
+        {
+          "name": "splice_moment",
+          "description": "Design moment at the splice where it is smaller than W_b·f_y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "required_ultimate_moment",
+          "description": "α·M_pc.",
+          "unit": "kN*m",
+          "symbol": "M_u,req",
+          "symbol_latex": "M_{u,req}"
+        },
+        {
+          "name": "required_ultimate_shear",
+          "description": "α(2M_pc/l_n) + V_Gb.",
+          "unit": "kN",
+          "symbol": "V_u,req",
+          "symbol_latex": "V_{u,req}"
+        },
+        {
+          "name": "moment_ratio",
+          "description": "α·M_pc over M_u,sp.",
+          "unit": "1"
+        },
+        {
+          "name": "shear_ratio",
+          "description": "Required shear over V_u,sp.",
+          "unit": "1"
+        },
+        {
+          "name": "flange_moment",
+          "description": "M_f = (1 − ψ·I_w/I_0)·M_j.",
+          "unit": "kN*m",
+          "symbol": "M_f",
+          "symbol_latex": "M_f"
+        },
+        {
+          "name": "web_moment",
+          "description": "M_w = ψ·I_w/I_0·M_j.",
+          "unit": "kN*m",
+          "symbol": "M_w",
+          "symbol_latex": "M_w"
+        },
+        {
+          "name": "splice_design_moment",
+          "description": "M_j.",
+          "unit": "kN*m",
+          "symbol": "M_j",
+          "symbol_latex": "M_j"
+        },
+        {
+          "name": "connection_factor",
+          "description": "α from table 8.1.3.",
+          "unit": "1",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "plastic_moment",
+          "description": "M_p = W_b·f_y.",
+          "unit": "kN*m",
+          "symbol": "M_p",
+          "symbol_latex": "M_p"
+        },
+        {
+          "name": "reduced_plastic_moment",
+          "description": "M_pc.",
+          "unit": "kN*m",
+          "symbol": "M_pc",
+          "symbol_latex": "M_{pc}"
+        },
+        {
+          "name": "axial_ratio",
+          "description": "N/N_y.",
+          "unit": "1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M_u,sp ≥ α·M_pc,   V_u,sp ≥ α·(2·M_pc/l_n) + V_Gb",
+          "latex": "M_{u,sp} \\ge \\alpha M_{pc}, \\quad V_{u,sp} \\ge \\alpha (2 M_{pc}/l_n) + V_{Gb}"
+        },
+        {
+          "text": "M_pc = M_p (N/N_y ≤ 0.13),   1.15·(1 − N/N_y)·M_p (N/N_y > 0.13)",
+          "latex": "M_{pc} = M_p \\ (N/N_y \\le 0.13), \\quad 1.15 (1 - N/N_y) M_p \\ (N/N_y > 0.13)"
+        },
+        {
+          "text": "M_f ≥ (1 − ψ·I_w/I_0)·M_j,   M_w ≥ ψ·I_w/I_0·M_j,   ψ = 0.4",
+          "latex": "M_f \\ge (1 - \\psi I_w/I_0) M_j, \\quad M_w \\ge \\psi I_w/I_0\\, M_j, \\quad \\psi = 0.4"
+        },
+        {
+          "text": "M_j = M_p = W_b·f_y,  or ≥ 0.5·W_b·f_y where the moment at the splice is small",
+          "latex": "M_j = M_p = W_b f_y, \\ \\text{or} \\ge 0.5\\, W_b f_y \\ \\text{where the moment is small}"
+        }
+      ],
+      "assumptions": [
+        "The beam is an H section bent about its strong axis, so (8.1.5-1) and (8.1.5-2) apply.",
+        "Steels stronger than Q345 or Q345GJ use the Q345 or Q345GJ row, as note 1 and 2 of table 8.1.3 say."
+      ],
+      "limitations": [
+        "The splice's own capacities (bolts, welds, plates) are inputs, not calculated.",
+        "The non-seismic splice designed for internal forces (8.5.3) and GB 50017 12.1 are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 99-2015, Technical specification for steel structure of tall buildings (高层民用建筑钢结构技术规程)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "8.1.3 (table 8.1.3), 8.1.5 (8.1.5-1, -2), 8.2.1 symbols, 8.5.2 (8.5.2-1 to -5), 8.5.3",
+          "note": "Connection factor α for brace connections and member splices: Q235 1.25 (base metal or plate failure) and 1.30 (high-strength bolt failure), Q345 1.20 and 1.25, Q345GJ 1.10 and 1.15; steels stronger than Q345 or Q345GJ use those rows. Ultimate capacity of a beam splice M_u ≥ α·M_p and V_u ≥ α(2M_p/l_n) + V_Gb, with V_Gb the simple-beam end shear under the representative gravity load and l_n the clear span. In seismic design M_p is replaced by M_pc for axial force (8.5.3): for H sections about the strong axis M_pc = M_p for N/N_y ≤ 0.13, else 1.15(1 − N/N_y)·M_p. For splices fully bolted with high-strength bolts, elastic moments M_f ≥ (1 − ψ·I_w/I_0)·M_j and M_w ≥ ψ·I_w/I_0·M_j with ψ = 0.4 and M_j = W_b·f_y, or where the moment at the splice is small not less than 0.5·W_b·f_y. Method cited; text not reproduced. Checked against a public online copy of JGJ 99-2015 on 2026-12-21."
+        }
+      ],
+      "related": [
+        "mechanical/G-6302",
+        "mechanical/G-8502"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 3
+        },
+        "file": "validation/mechanical/G-6303.yaml"
+      },
+      "name_zh": "梁拼接设计力：极限承载力要求与翼缘、腹板弯矩分配（高钢规程）",
+      "keywords": [
+        "beam splice design force",
+        "beam splice flange web moment",
+        "full strength splice connection factor",
+        "梁拼接",
+        "梁拼接 极限承载力",
+        "拼接 连接系数",
+        "梁拼接 翼缘 腹板 弯矩分配",
+        "等强拼接"
+      ],
+      "group": "steel-joints",
+      "slug": "g-6303-jgj-beam-splice",
+      "guidance": "Use this for the design forces of a rigid beam splice in a tall steel building to JGJ 99: give the steel grade, the beam's plastic modulus and yield strength, and optionally the axial force, clear span, gravity shear, splice capacities and inertias, and it returns the required ultimate moment and shear and the elastic flange and web moments.",
+      "updated": "2026-12-21T12:11:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 416,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/416"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-6303-V1"
+    },
+    {
       "id": "mechanical/G-6306",
       "name": "Column base shear: base plate friction and anchor bolts (GB 50017, EN 1993-1-8, Hong Kong code)",
       "version": "1.1.0",
@@ -107242,6 +107600,258 @@
       "featured_case": "G-8009-V1"
     },
     {
+      "id": "mechanical/G-8010",
+      "name": "Wind comfort of tall steel buildings: top acceleration limits and cylinder vortex check (JGJ 99)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the wind-induced comfort of a tall steel building by JGJ 99-2015: top along-wind and across-wind accelerations under the 10-year wind against 0.20 m/s² for residences or 0.28 m/s² for offices and hotels (required from 150 m), and, for cylindrical buildings, the top wind speed 40·√(μ_z·w_0) against the critical vortex speed 5·D/T_1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "occupancy",
+          "description": "Use of the building: residence or apartment, or office or hotel.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "residential",
+            "office_hotel"
+          ]
+        },
+        {
+          "name": "height",
+          "description": "Height of the building.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "along_wind_acceleration",
+          "description": "Largest along-wind acceleration at the top under the 10-year wind, from GB 50009 or a wind tunnel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_D",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "a_D"
+        },
+        {
+          "name": "across_wind_acceleration",
+          "description": "Largest across-wind acceleration at the top under the 10-year wind.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_L",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "a_L"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of a cylindrical building, for the vortex check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "D",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "period",
+          "description": "Fundamental period of the building.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_1",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "placeholder; enter the period when checking a cylindrical building",
+            "unit": "s"
+          },
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "height_factor",
+          "description": "Exposure factor μ_z at the top, from GB 50009.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "placeholder; enter the value when checking a cylindrical building",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_z"
+        },
+        {
+          "name": "basic_pressure",
+          "description": "Basic wind pressure w_0 from GB 50009, in kN/m².",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "w_0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.5,
+            "reason": "placeholder; enter the value when checking a cylindrical building",
+            "unit": "1"
+          },
+          "symbol_latex": "w_0"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "along_ratio",
+          "description": "a_D over the limit.",
+          "unit": "1"
+        },
+        {
+          "name": "across_ratio",
+          "description": "a_L over the limit.",
+          "unit": "1"
+        },
+        {
+          "name": "acceleration_limit",
+          "description": "a_lim of table 3.5.5.",
+          "unit": "m/s**2",
+          "symbol": "a_lim",
+          "symbol_latex": "a_{lim}"
+        },
+        {
+          "name": "check_required",
+          "description": "1 if the building is 150 m or taller.",
+          "unit": "1"
+        },
+        {
+          "name": "speed_ratio",
+          "description": "v_n/v_cr, below 1.",
+          "unit": "1"
+        },
+        {
+          "name": "top_speed",
+          "description": "v_n = 40·√(μ_z·w_0).",
+          "unit": "m/s",
+          "symbol": "v_n",
+          "symbol_latex": "v_n"
+        },
+        {
+          "name": "critical_speed",
+          "description": "v_cr = 5·D/T_1.",
+          "unit": "m/s",
+          "symbol": "v_cr",
+          "symbol_latex": "v_{cr}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "a ≤ a_lim = 0.20 m/s² (residence, apartment),  0.28 m/s² (office, hotel)",
+          "latex": "a \\le a_{lim} = 0.20\\ \\text{m/s}^2 \\ (\\text{residence}), \\quad 0.28\\ \\text{m/s}^2 \\ (\\text{office, hotel})"
+        },
+        {
+          "text": "v_n < v_cr,   v_cr = 5·D/T_1,   v_n = 40·√(μ_z·w_0)",
+          "latex": "v_n < v_{cr}, \\quad v_{cr} = 5 D / T_1, \\quad v_n = 40 \\sqrt{\\mu_z w_0}"
+        }
+      ],
+      "assumptions": [
+        "Accelerations are computed by the user under the 10-year wind with damping 0.01 to 0.015.",
+        "w_0 is entered in kN/m², as in the expression of the clause."
+      ],
+      "limitations": [
+        "No acceleration is calculated: GB 50009 appendix J or a wind tunnel test gives it.",
+        "The vortex check covers only cylindrical buildings."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 99-2015, Technical specification for steel structure of tall buildings (高层民用建筑钢结构技术规程)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "3.5.5 (table 3.5.5) and 3.5.6 (3.5.6-1 to -3), with the commentary",
+          "note": "Buildings 150 m or taller: the largest along-wind and across-wind accelerations at the top under the 10-year wind of GB 50009 shall not exceed 0.20 m/s² (residences, apartments) or 0.28 m/s² (offices, hotels); damping ratio 0.01 to 0.015 for steel (commentary: 0.015 below 100 m, 0.01 above). Cylindrical buildings: v_n < v_cr with v_cr = 5·D/T_1 and v_n = 40·√(μ_z·w_0), otherwise across-wind vortex shedding tests or more stiffness. Method cited; text not reproduced. Checked against a public online copy of JGJ 99-2015 on 2026-12-21."
+        }
+      ],
+      "related": [
+        "mechanical/G-8110",
+        "mechanical/G-9403"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8010.yaml"
+      },
+      "name_zh": "高层钢结构风振舒适度：顶点加速度限值与圆筒形建筑临界风速（高钢规程）",
+      "keywords": [
+        "tall building wind comfort",
+        "top acceleration limit",
+        "across-wind vortex cylindrical building",
+        "风振舒适度",
+        "顶点加速度限值",
+        "高层钢结构 舒适度",
+        "圆筒形建筑 临界风速"
+      ],
+      "group": "steel-systems",
+      "slug": "g-8010-jgj-wind-comfort",
+      "guidance": "Use this to check the wind comfort of a tall steel building to JGJ 99: give the use, the height and the top accelerations under the 10-year wind, and for a cylindrical building its diameter, period, exposure factor and basic wind pressure, and it compares them with the limits and the critical vortex speed.",
+      "updated": "2026-12-21T12:11:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 416,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/416"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8010-V1"
+    },
+    {
       "id": "mechanical/G-8101",
       "name": "Floor beam and girder natural frequency (deflection method, Dunkerley)",
       "version": "1.0.0",
@@ -107475,6 +108085,152 @@
         }
       ],
       "featured_case": "G-8101-V1"
+    },
+    {
+      "id": "mechanical/G-8110",
+      "name": "Floor vibration comfort: frequency and peak acceleration limits (JGJ 99)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the vertical vibration comfort of a steel or composite floor by JGJ 99-2015 clause 3.5.7: the vertical frequency should be at least 3 Hz, and the peak vertical acceleration must not exceed 0.07 to 0.05 m/s² for residences and offices or 0.22 to 0.15 m/s² for malls and indoor corridors, interpolated between 2 and 4 Hz.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "occupancy",
+          "description": "Activity on the floor: residence or office, or shopping mall or indoor corridor.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "residence_office",
+            "mall_corridor"
+          ]
+        },
+        {
+          "name": "frequency",
+          "description": "Vertical natural frequency of the floor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_n",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "f_n"
+        },
+        {
+          "name": "acceleration",
+          "description": "Peak vertical acceleration of the floor from your own calculation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_p",
+          "unit": "m/s**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m/s**2"
+          },
+          "symbol_latex": "a_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ratio",
+          "description": "a_p over the limit.",
+          "unit": "1"
+        },
+        {
+          "name": "acceleration_limit",
+          "description": "Peak acceleration limit at this frequency.",
+          "unit": "m/s**2",
+          "symbol": "a_lim",
+          "symbol_latex": "a_{lim}"
+        },
+        {
+          "name": "frequency_ok",
+          "description": "1 if f_n ≥ 3 Hz.",
+          "unit": "1"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "f_n ≥ 3 Hz",
+          "latex": "f_n \\ge 3\\ \\text{Hz}"
+        },
+        {
+          "text": "a_p ≤ a_lim:  0.07 (≤ 2 Hz) to 0.05 m/s² (≥ 4 Hz) residence, office",
+          "latex": "a_p \\le a_{lim}: \\ 0.07 \\ (\\le 2\\ \\text{Hz}) \\text{ to } 0.05\\ \\text{m/s}^2 \\ (\\ge 4\\ \\text{Hz}), \\ \\text{residence, office}"
+        },
+        {
+          "text": "a_lim:  0.22 (≤ 2 Hz) to 0.15 m/s² (≥ 4 Hz) mall, indoor corridor;  linear between",
+          "latex": "a_{lim}: \\ 0.22 \\ (\\le 2\\ \\text{Hz}) \\text{ to } 0.15\\ \\text{m/s}^2 \\ (\\ge 4\\ \\text{Hz}), \\ \\text{mall, corridor}"
+        }
+      ],
+      "assumptions": [
+        "The peak acceleration is computed by the user, for example by JGJ 3."
+      ],
+      "limitations": [
+        "JGJ/T 441 and the floor vibration rules of GB 50017 were not consulted and are not covered.",
+        "No response calculation; see G-8101 for the natural frequency of a floor."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "JGJ 99-2015, Technical specification for steel structure of tall buildings (高层民用建筑钢结构技术规程)",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of the PRC",
+          "section": "3.5.7 and table 3.5.7, with the commentary",
+          "note": "The vertical frequency of a floor should not be below 3 Hz, and its peak vertical acceleration shall not exceed 0.07 m/s² (f ≤ 2 Hz) and 0.05 m/s² (f ≥ 4 Hz) for residences and offices, 0.22 and 0.15 m/s² for shopping malls and indoor corridors, with linear interpolation between 2 and 4 Hz. The acceleration may be computed by JGJ 3. The commentary says residential, office and commercial floors below 3 Hz need the acceleration check. Method cited; text not reproduced. Checked against a public online copy of JGJ 99-2015 on 2026-12-21."
+        }
+      ],
+      "related": [
+        "mechanical/G-8101",
+        "mechanical/G-8010",
+        "mechanical/G-8111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-8110.yaml"
+      },
+      "name_zh": "楼盖竖向振动舒适度：自振频率与峰值加速度限值（高钢规程）",
+      "keywords": [
+        "floor vibration acceleration limit China",
+        "floor peak acceleration limit",
+        "楼盖舒适度",
+        "楼盖竖向振动 加速度限值",
+        "楼盖 自振频率 3Hz",
+        "连廊 振动"
+      ],
+      "group": "steel-systems",
+      "slug": "g-8110-jgj-floor-vibration-limits",
+      "guidance": "Use this to check the vertical vibration comfort of a floor to JGJ 99: give the activity, the floor frequency and, if you have it, the peak vertical acceleration, and it returns the acceleration limit at that frequency and the ratio.",
+      "updated": "2026-12-21T12:11:38+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 416,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/416"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8110-V1"
     },
     {
       "id": "mechanical/G-8111",
@@ -116202,7 +116958,7 @@
       "group": "steel-systems",
       "slug": "g-8505-gb-chevron-brace",
       "guidance": "Use this for a central brace of a seismic steel frame to GB 50011: give the brace layout, slenderness, section class, area and steel, and optionally the brace force, and it checks the brace with the cyclic reduction factor and gives the unbalanced force on the beam of a chevron or V brace after the compression brace buckles.",
-      "updated": "2026-12-21T11:27:46+00:00",
+      "updated": "2026-12-21T12:11:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -117013,7 +117769,7 @@
       "group": "steel-systems",
       "slug": "g-8507-buckling-restrained-brace",
       "guidance": "Use this to design a buckling restrained brace to JGJ 99 appendix E: give the core steel and area, and optionally the brace force, the connection capacity and the restraining unit, and it returns the yield and ultimate capacities, the connection demand, the restraint ratio and the bending moment in the restraining unit.",
-      "updated": "2026-12-21T11:27:46+00:00",
+      "updated": "2026-12-21T12:11:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -117170,7 +117926,7 @@
       "group": "steel-systems",
       "slug": "g-8511-seismic-adjustment-factor",
       "guidance": "Use this to get the seismic adjustment factor γ_RE of GB 55002 for a steel or composite member and, if you give the design resistance and the seismic combination effect, to check S against R/γ_RE.",
-      "updated": "2026-12-21T11:27:46+00:00",
+      "updated": "2026-12-21T12:11:08+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -127729,7 +128485,7 @@
             "unit": "kPa",
             "reason": "tabulated basic wind pressures in China are about 0.2 to 1.9 kN/m²"
           },
-          "symbol_latex": "w_{0}"
+          "symbol_latex": "w_0"
         },
         {
           "name": "shape_coefficient",
@@ -192802,7 +193558,7 @@
           "description": "Radial growth of the junction.",
           "unit": "mm",
           "symbol": "w_0",
-          "symbol_latex": "w_{0}"
+          "symbol_latex": "w_0"
         }
       ],
       "intermediates": [
@@ -225505,7 +226261,7 @@
           "description": "Velocity in the nozzles.",
           "unit": "m/s",
           "symbol": "v_n",
-          "symbol_latex": "v_{n}"
+          "symbol_latex": "v_n"
         }
       ],
       "formulas": [
