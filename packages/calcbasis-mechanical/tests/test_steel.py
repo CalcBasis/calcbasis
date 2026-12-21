@@ -4511,3 +4511,14 @@ def test_batch117_plate_shear_wall():
     r = _run("G-8513", shear_stress="50 MPa", post_buckling="yes", **base)
     assert r["post_buckling_factor"] > r["shear_stability_factor"]
     assert r["beam_compression"] > 0.0
+    r = _run(
+        "G-8513",
+        shear_stress="50 MPa",
+        stiffeners="vertical",
+        stiffener_count=1,
+        stiffener_inertia="1e8 mm**4",
+        stiffener_torsion="1e5 mm**4",
+        **base,
+    )
+    assert r["panel_spacing"] == pytest.approx(1000.0)
+    assert r["elastic_shear_buckling_stress"] > 137.0

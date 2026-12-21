@@ -97,6 +97,14 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "k_τp": r"k_{\tau p}",
+    "σ_bcr": r"\sigma_{bcr}",
+    "σ_cr": r"\sigma_{cr}",
+    "γ_σth": r"\gamma_{\sigma th}",
+    "γ_τth": r"\gamma_{\tau th}",
+    "β_σ": r"\beta_\sigma",
+    "J_s": r"J_s",
+    "n": r"n",
     "a_s": r"a_s",
     "h_s": r"h_s",
     "τ_k": r"\tau_k",
@@ -7244,7 +7252,7 @@ STEEL = {
         "slug": "g-8513-jgj-plate-shear-wall",
         "featured_case": "G-8513-V1",
         "guidance": (
-            "Use this to check an unstiffened steel plate shear wall panel in a tall steel building to JGJ 99 appendix B.2: give the panel width, height and thickness, the strengths and the design shear stress, and optionally use post-buckling strength, the gravity and bending stresses and the vertical stiffeners, and it returns the shear resistance, the forces the tension field puts on the boundary beam and the interaction check."
+            "Use this to check an unstiffened steel plate shear wall panel in a tall steel building to JGJ 99 appendix B.2: give the panel width, height and thickness, the strengths and the design shear stress, and optionally post-buckling strength, gravity and bending stresses, or vertical or horizontal stiffeners, and it returns the shear resistance, the forces the tension field puts on the boundary beam and the interaction check."
         ),
         "formulas_latex": [
             r"\tau_{cr0} = k_{ss0} \frac{\pi^2 E}{12(1-\nu^2)} \left(\frac{t}{a_s}\right)^2, \quad \lambda_s = \sqrt{f_y/(\sqrt{3}\,\tau_{cr0})}",
@@ -7256,6 +7264,17 @@ STEEL = {
             r"\sigma_G \le 0.3 \varphi_\sigma f, \quad \varphi_\sigma = \frac{1}{(1 + \lambda_\sigma^{2.4})^{0.833}}, \quad k_{\sigma 0} = 1.23 \left(\frac{a_s}{h_s} + \frac{h_s}{a_s}\right)^2",
             r"\sigma_b \le \varphi_{bs} f, \quad k_{b0} = 11 \frac{h_s^2}{a_s^2} + 14 + 2.2 \frac{a_s^2}{h_s^2}",
             r"\left(\frac{\tau}{\varphi_s f_v}\right)^2 + \left(\frac{\sigma_b}{\varphi_{bs} f}\right)^2 + \frac{\sigma_G}{\varphi_\sigma f} \le 1",
+            r"\text{B.3: } \gamma = \frac{E I_{sy}}{D a_x}, \quad k_{\tau p} = \chi \left[5.34 + \frac{4}{(h_s/a_x)^2}\right] \ \text{or} \ \chi \left[4 + \frac{5.34}{(h_s/a_x)^2}\right]",
+            r"\tau_{cr} = k_{\tau p} \frac{\pi^2 E}{12(1-\nu^2)} \frac{t^2}{a_x^2} \quad (\gamma \ge \gamma_{\tau th})",
+            r"\gamma < \gamma_{\tau th}: \ k_{ss} = k_{ss0} \frac{a_x^2}{a_s^2} + \left(k_{\tau p} - k_{ss0} \frac{a_x^2}{a_s^2}\right) \left(\frac{\gamma}{\gamma_{\tau th}}\right)^{0.6}",
+            r"\gamma_{\tau th} = 6 \eta_v (7\beta^2 - 5) \ge 6, \quad \eta_v = 0.42 + \frac{0.58}{[1 + 5.42 (J_{sy}/I_{sy})^{2.6}]^{0.77}}",
+            r"\sigma_{cr} = \sigma_{cr0} + (\sigma_{crp} - \sigma_{cr0}) \frac{\gamma}{\gamma_{\sigma th}}, \quad k_{pan} = 4\chi, \quad k_{bpan} = 4 + 2\beta_\sigma + 2\beta_\sigma^3",
+            r"\gamma_{\sigma th} = 1.5 \left(1 + \frac{1}{n_v}\right) [k_{pan} (n_v + 1)^2 - k_{\sigma 0}] \frac{h_s^2}{a_s^2}",
+            r"\text{B.4: } \gamma_x = \frac{E I_{sx}}{D a_y}, \quad k_{ss} = k_{ss0} + (k_{\tau p} - k_{ss0}) \left(\frac{\gamma_x}{\gamma_{\tau th,h}}\right)^{0.6}",
+            r"\gamma_{\tau th,h} = 6 \eta_h (7\beta_h^2 - 4) \ge 5, \quad \beta_h = a_s/a_y",
+            r"k_{pan} = \left(\frac{a_s}{a_y} + \frac{a_y}{a_s}\right)^2, \quad K_{bpan} = 11 \left(\frac{a_y}{a_s}\right)^2 + 14 + 2.2 \left(\frac{a_s}{a_y}\right)^2",
+            r"\sigma_{cr} = \sigma_{cr0} + (\sigma_{crp} - \sigma_{cr0}) \left(\frac{\gamma_x}{\gamma_{x0}}\right)^{0.6}",
+            r"\gamma_{x0} = 0.3 \left(1 + \cos\frac{\pi}{n_h + 1}\right) \left(1 + \frac{a_s^2}{a_y^2}\right)^2",
         ],
     },
 }
