@@ -1,0 +1,113 @@
+calculation: mechanical/F-7206
+cases:
+- id: F-7206-V1
+  title: 12 kW, 0.4 kW/K and 60 L/min at 30 °C
+  kind: hand_calculation
+  source: 'Warming 200 L step by step until nothing changes: 60.000000 °C. The flow carries 1682.6000 W/K, so the oil leaves
+    the cooler 7.131820 K colder.'
+  inputs:
+    heat: 12 kW
+    cooler_rating: 0.4 kW/K
+    loop_flow: 60 L/min
+    medium_temperature: 30 degC
+    oil_volume: 200 L
+    maximum_temperature: 65 degC
+  expect:
+    no_warnings: true
+    results:
+      oil_temperature:
+        value: 60.0
+        unit: degC
+        rel_tol: 1.0e-06
+      cooler_drop:
+        value: 7.1318198
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      return_temperature:
+        value: 52.8681802
+        unit: degC
+        rel_tol: 1.0e-06
+      rating_needed:
+        value: 0.342857143
+        unit: kW/K
+        rel_tol: 1.0e-06
+      smallest_flow:
+        value: 12.2259768
+        unit: L/min
+        rel_tol: 1.0e-06
+      tank_changes:
+        value: 18.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      cooler_effectiveness:
+        value: 0.237727327
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-7206-V2
+  title: Allowed 55 °C
+  kind: hand_calculation
+  source: 60 °C are too hot; 12 kW over 25 K need 0.48 kW/K. Flagged.
+  inputs:
+    heat: 12 kW
+    cooler_rating: 0.4 kW/K
+    loop_flow: 60 L/min
+    medium_temperature: 30 degC
+    maximum_temperature: 55 degC
+  expect:
+    warnings:
+    - oil_too_hot
+    results:
+      oil_temperature:
+        value: 60.0
+        unit: degC
+        rel_tol: 1.0e-06
+      rating_needed:
+        value: 0.48
+        unit: kW/K
+        rel_tol: 1.0e-06
+- id: F-7206-B1
+  title: Cooler that uses all of the flow
+  kind: boundary
+  source: With a rating equal to what the flow carries the oil leaves as cold as the water.
+  inputs:
+    heat: 18 kW
+    cooler_rating: 1.8 kW/K
+    loop_flow: 60 L/min
+    medium_temperature: 30 degC
+    density: 900 kg/m**3
+    specific_heat: 2000 J/(kg*K)
+  expect:
+    results:
+      oil_temperature:
+        value: 40.0
+        unit: degC
+        rel_tol: 1.0e-06
+      return_temperature:
+        value: 30.0
+        unit: degC
+        rel_tol: 1.0e-06
+      cooler_effectiveness:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-7206-R1
+  title: Impossible rating
+  kind: reject
+  source: 60 L/min carry about 1.7 kW per kelvin, not 3.
+  inputs:
+    heat: 12 kW
+    cooler_rating: 3 kW/K
+    loop_flow: 60 L/min
+    medium_temperature: 30 degC
+  expect_error: out_of_scope
+- id: F-7206-R2
+  title: Oil colder than the air
+  kind: reject
+  source: Air of 30 °C cannot cool oil to 25 °C.
+  inputs:
+    heat: 12 kW
+    cooler_rating: 0.4 kW/K
+    loop_flow: 60 L/min
+    medium_temperature: 30 degC
+    maximum_temperature: 25 degC
+  expect_error: out_of_scope

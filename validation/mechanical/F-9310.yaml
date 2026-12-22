@@ -1,0 +1,99 @@
+calculation: mechanical/F-9310
+cases:
+- id: F-9310-V1
+  title: 75 kW, 70 % used for 3000 h, gas boiler
+  kind: hand_calculation
+  source: '52.5 kW, 157,500 kWh a year; over 0.9 that is 175,000 kWh of gas at 0.08: 14,000 a year, so 21,000 come back
+    in 1.5 years. 52.5 kW warm 52.5/(4.18 x 40) L/s by 40 K.'
+  inputs:
+    electric_power: 75 kW
+    recoverable_share: 0.7
+    useful_hours: 3000 h
+    boiler_efficiency: 0.9
+    fuel_price: 0.08
+    investment: 21000
+    water_temperature_rise: 40 K
+  expect:
+    no_warnings: true
+    results:
+      heat_power:
+        value: 52.5
+        unit: kW
+        rel_tol: 1.0e-06
+      yearly_heat:
+        value: 157500.0
+        unit: kWh
+        rel_tol: 1.0e-06
+      fuel_saved:
+        value: 175000.0
+        unit: kWh
+        rel_tol: 1.0e-06
+      yearly_saving:
+        value: 14000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      payback_time:
+        value: 1.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      water_flow:
+        value: 18.8397129
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9310-V2
+  title: Instead of electric heating
+  kind: hand_calculation
+  source: 22 x 0.5 = 11 kW over 1000 h.
+  inputs:
+    electric_power: 22 kW
+    recoverable_share: 0.5
+    useful_hours: 1000 h
+    fuel_price: 0.25
+  expect:
+    no_warnings: true
+    results:
+      fuel_saved:
+        value: 11000.0
+        unit: kWh
+        rel_tol: 1.0e-06
+      yearly_saving:
+        value: 2750.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9310-B1
+  title: All of the power
+  kind: boundary
+  source: A share of one gives the electric power back as heat.
+  inputs:
+    electric_power: 22 kW
+    recoverable_share: 1
+    useful_hours: 1 h
+  expect:
+    results:
+      heat_power:
+        value: 22.0
+        unit: kW
+        rel_tol: 1.0e-06
+      yearly_heat:
+        value: 22.0
+        unit: kWh
+        rel_tol: 1.0e-06
+- id: F-9310-R1
+  title: Payback without a price
+  kind: reject
+  source: The price of the fuel is missing.
+  inputs:
+    electric_power: 22 kW
+    recoverable_share: 0.5
+    useful_hours: 1000 h
+    investment: 5000
+  expect_error: missing_input
+- id: F-9310-R2
+  title: More heat than power
+  kind: reject
+  source: A share above one is not possible.
+  inputs:
+    electric_power: 22 kW
+    recoverable_share: 1.5
+    useful_hours: 1000 h
+  expect_error: out_of_scope

@@ -1,0 +1,120 @@
+calculation: mechanical/F-4408
+cases:
+- id: F-4408-V1
+  title: Cylinder 80/56 at 160 bar with 8 kN
+  kind: hand_calculation
+  source: 'Halving the interval until the forces balance: 97.515494 bar. Out 0.1772111 m/s, in 0.2179497 m/s. Equal speeds
+    at -0.050265 kN.'
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 56 mm
+    supply_pressure: 160 bar
+    tank_pressure: 3 bar
+    load_force: 8 kN
+    rated_flow: 40 L/min
+    rated_pressure_drop: 35 bar
+  expect:
+    no_warnings: true
+    results:
+      control_pressure:
+        value: 9751549.43
+        unit: Pa
+        rel_tol: 1.0e-06
+      extending_speed:
+        value: 0.177211145
+        unit: m/s
+        rel_tol: 1.0e-06
+      retracting_speed:
+        value: 0.217949747
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 1.22988735
+        unit: '1'
+        rel_tol: 1.0e-06
+      equal_speed_load:
+        value: -50.2654825
+        unit: N
+        rel_tol: 1.0e-06
+      largest_push:
+        value: 39408.1382
+        unit: N
+        rel_tol: 1.0e-06
+      largest_pull:
+        value: 39508.6692
+        unit: N
+        rel_tol: 1.0e-06
+      supply_flow_extending:
+        value: 26.1883549
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-4408-V2
+  title: Area ratio of one half, pulling 20 kN
+  kind: hand_calculation
+  source: With half the area and no load the control pressure would be 80 bar; 20 kN over 50.265 cm² take 39.789 bar away.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 56.5685424949 mm
+    supply_pressure: 160 bar
+    load_force: -20 kN
+    rated_flow: 40 L/min
+    rated_pressure_drop: 35 bar
+  expect:
+    no_warnings: true
+    results:
+      area_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      control_pressure:
+        value: 40.2112642
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4408-B1
+  title: No load at an area ratio of one half
+  kind: boundary
+  source: Both directions have the same speed.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 56.5685424949 mm
+    supply_pressure: 160 bar
+    rated_flow: 40 L/min
+    rated_pressure_drop: 35 bar
+  expect:
+    results:
+      speed_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      control_pressure:
+        value: 80.0
+        unit: bar
+        rel_tol: 1.0e-06
+      extending_speed:
+        value: 0.200516381
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-4408-R1
+  title: Load too heavy
+  kind: reject
+  source: 50 kN are more than 160 bar on the rod area.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 56 mm
+    supply_pressure: 160 bar
+    load_force: 50 kN
+    rated_flow: 40 L/min
+    rated_pressure_drop: 35 bar
+  expect_error: out_of_scope
+- id: F-4408-R2
+  title: Return above the supply
+  kind: reject
+  source: Pressures swapped.
+  inputs:
+    bore_diameter: 80 mm
+    rod_diameter: 56 mm
+    supply_pressure: 3 bar
+    tank_pressure: 160 bar
+    rated_flow: 40 L/min
+    rated_pressure_drop: 35 bar
+  expect_error: out_of_scope

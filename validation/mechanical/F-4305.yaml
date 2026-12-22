@@ -1,0 +1,118 @@
+calculation: mechanical/F-4305
+cases:
+- id: F-4305-V1
+  title: Spool of 60 g in 20 ms with 60 L/min
+  kind: hand_calculation
+  source: 'Spring 20 + 24 = 44 N, friction 8 N, flow force 15 N: 67 N. 3 mm in 20 ms need 15 m/s², 0.9000 N. The oil between
+    the edges, 40 mm long, gains its speed in 20 ms: 1.74000 N.'
+  inputs:
+    preload_force: 20 N
+    spring_rate: 8 N/mm
+    stroke: 3 mm
+    friction_force: 8 N
+    flow_force: 15 N
+    switching_time: 20 ms
+    spool_mass: 0.06 kg
+    flow: 60 L/min
+    damping_length: 40 mm
+    solenoid_force: 90 N
+  expect:
+    no_warnings: true
+    results:
+      steady_force:
+        value: 67.0
+        unit: N
+        rel_tol: 1.0e-06
+      inertia_force:
+        value: 0.9
+        unit: N
+        rel_tol: 1.0e-06
+      transient_force:
+        value: 1.74
+        unit: N
+        rel_tol: 1.0e-06
+      needed_force:
+        value: 69.64
+        unit: N
+        rel_tol: 1.0e-06
+      solenoid_safety:
+        value: 1.29236071
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_reserve:
+        value: 20.36
+        unit: N
+        rel_tol: 1.0e-06
+      return_safety:
+        value: 2.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4305-V2
+  title: Slow spool, weak solenoid and spring
+  kind: hand_calculation
+  source: 5 + 24 + 8 = 37 N against 30 N; 5 N of preload against 8 N of friction; both flagged.
+  inputs:
+    preload_force: 5 N
+    spring_rate: 8 N/mm
+    stroke: 3 mm
+    friction_force: 8 N
+    solenoid_force: 30 N
+  expect:
+    warnings:
+    - spool_stays
+    - solenoid_too_weak
+    results:
+      needed_force:
+        value: 37.0
+        unit: N
+        rel_tol: 1.0e-06
+      solenoid_safety:
+        value: 0.810810811
+        unit: '1'
+        rel_tol: 1.0e-06
+      return_safety:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4305-B1
+  title: No friction and no spring rate
+  kind: boundary
+  source: Only the preload is left.
+  inputs:
+    preload_force: 20 N
+    spring_rate: 0 N/mm
+    stroke: 3 mm
+    friction_force: 0 N
+  expect:
+    results:
+      needed_force:
+        value: 20.0
+        unit: N
+        rel_tol: 1.0e-06
+      spring_force:
+        value: 20.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-4305-R1
+  title: Flow without a length
+  kind: reject
+  source: The transient force needs both.
+  inputs:
+    preload_force: 20 N
+    spring_rate: 8 N/mm
+    stroke: 3 mm
+    friction_force: 8 N
+    switching_time: 20 ms
+    flow: 60 L/min
+  expect_error: missing_input
+- id: F-4305-R2
+  title: Only a time
+  kind: reject
+  source: A time alone gives no force.
+  inputs:
+    preload_force: 20 N
+    spring_rate: 8 N/mm
+    stroke: 3 mm
+    friction_force: 8 N
+    switching_time: 20 ms
+  expect_error: missing_input

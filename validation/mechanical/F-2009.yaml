@@ -1,0 +1,131 @@
+calculation: mechanical/F-2009
+cases:
+- id: F-2009-V1
+  title: Pump of 50 cm³ at 150 bar, 1000 rpm and 60 mm²/s
+  kind: hand_calculation
+  source: 'Loss torques in the tests 6.477236 and 12.698533 N·m; the line through them starts at 4.921912 N·m. 60 % of that
+    grows 1.25 times: 5.660199. At 150 bar 10.326171 N·m are lost beside 119.36621 N·m.'
+  inputs:
+    machine: pump
+    displacement: 50 cm**3/rev
+    low_pressure: 50 bar
+    low_efficiency: 0.86
+    high_pressure: 250 bar
+    high_efficiency: 0.94
+    tested_speed: 1500 rpm
+    tested_viscosity: 32 mm**2/s
+    shear_share: 0.6
+    pressure: 150 bar
+    speed: 1000 rpm
+    viscosity: 60 mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      hydromechanical_efficiency:
+        value: 0.920379507
+        unit: '1'
+        rel_tol: 1.0e-06
+      loss_torque:
+        value: 10.3261712
+        unit: N*m
+        rel_tol: 1.0e-06
+      idle_torque:
+        value: 5.66019868
+        unit: N*m
+        rel_tol: 1.0e-06
+      shaft_torque:
+        value: 129.692378
+        unit: N*m
+        rel_tol: 1.0e-06
+      loss_power:
+        value: 1081.35412
+        unit: W
+        rel_tol: 1.0e-06
+- id: F-2009-V2
+  title: Motor of 100 cm³ at 200 bar and a fifth of the speed
+  kind: hand_calculation
+  source: Loss torques 11.140846 and 22.281692 N·m, 7.427231 N·m without pressure; at 200 bar and 300 rpm 16.255025 of 318.30989
+    N·m.
+  inputs:
+    machine: motor
+    displacement: 100 cm**3/rev
+    low_pressure: 70 bar
+    low_efficiency: 0.9
+    high_pressure: 280 bar
+    high_efficiency: 0.95
+    tested_speed: 1500 rpm
+    tested_viscosity: 32 mm**2/s
+    shear_share: 0.3
+    pressure: 200 bar
+    speed: 300 rpm
+    viscosity: 32 mm**2/s
+  expect:
+    no_warnings: true
+    results:
+      hydromechanical_efficiency:
+        value: 0.948933333
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_torque:
+        value: 302.054861
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: F-2009-B1
+  title: The second test itself
+  kind: boundary
+  source: 'Same pressure, speed and oil: the efficiency of the test comes back.'
+  inputs:
+    machine: pump
+    displacement: 50 cm**3/rev
+    low_pressure: 50 bar
+    low_efficiency: 0.86
+    high_pressure: 250 bar
+    high_efficiency: 0.94
+    tested_speed: 1500 rpm
+    tested_viscosity: 32 mm**2/s
+    shear_share: 0.6
+    pressure: 250 bar
+    speed: 1500 rpm
+    viscosity: 32 mm**2/s
+  expect:
+    results:
+      hydromechanical_efficiency:
+        value: 0.94
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2009-R1
+  title: Tests that do not fit
+  kind: reject
+  source: More loss at 50 bar than at 250 bar cannot come from friction.
+  inputs:
+    machine: pump
+    displacement: 50 cm**3/rev
+    low_pressure: 50 bar
+    low_efficiency: 0.5
+    high_pressure: 250 bar
+    high_efficiency: 0.94
+    tested_speed: 1500 rpm
+    tested_viscosity: 32 mm**2/s
+    shear_share: 0.6
+    pressure: 150 bar
+    speed: 1000 rpm
+    viscosity: 60 mm**2/s
+  expect_error: out_of_scope
+- id: F-2009-R2
+  title: Pressures swapped
+  kind: reject
+  source: The first test must have the lower pressure.
+  inputs:
+    machine: pump
+    displacement: 50 cm**3/rev
+    low_pressure: 300 bar
+    low_efficiency: 0.86
+    high_pressure: 250 bar
+    high_efficiency: 0.94
+    tested_speed: 1500 rpm
+    tested_viscosity: 32 mm**2/s
+    shear_share: 0.6
+    pressure: 150 bar
+    speed: 1000 rpm
+    viscosity: 60 mm**2/s
+  expect_error: out_of_scope
