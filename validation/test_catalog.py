@@ -1181,6 +1181,8 @@ def test_published_slugs_never_change():
         "mechanical/G-3510": "g-3510-i-section-warping-torsion",
         "mechanical/G-8215": "g-8215-stepped-column-bent",
         "mechanical/G-9405": "g-9405-equipment-support-legs",
+        "mechanical/G-1003": "g-1003-eurocode-uls-combinations",
+        "mechanical/G-1004": "g-1004-eurocode-sls-combinations",
         "mechanical/G-8602": "g-8602-corrosion-allowance",
         "mechanical/G-9408": "g-9408-gb-solar-mounting",
         "mechanical/G-9404": "g-9404-gb-pipe-rack-loads",

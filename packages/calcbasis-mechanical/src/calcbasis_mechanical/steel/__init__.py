@@ -1,6 +1,8 @@
 """Structural steel: materials, sections, members, stability and joints (IDs G-1xxx to G-9xxx)."""
 
 from . import (  # noqa: F401
+    g1003_en_uls_combinations,
+    g1004_en_sls_combinations,
     g1006_aisc_lrfd_asd_conversion,
     g1009_aisc_ponding_check,
     g1107_steel_constants,
