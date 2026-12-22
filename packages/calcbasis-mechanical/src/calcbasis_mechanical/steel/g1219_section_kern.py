@@ -111,7 +111,7 @@ register(
             "core of section",
             "middle third rule",
             "radius of gyration ratio",
-            "截面核心",
+            "截面核心 偏心受压",
             "回转半径 估算",
         ),
         inputs=(

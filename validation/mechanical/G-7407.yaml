@@ -1,0 +1,636 @@
+calculation: mechanical/G-7407
+cases:
+- id: G-7407-V1
+  title: Tube of a T6 alloy, slenderness 60 and 120
+  kind: published
+  source: 'GB 50429-2007 table B-1, f_0.2 = 240 MPa: φ = 0.583 at 60 and 0.181 at 120.'
+  inputs:
+    section: tube
+    hardening: weak
+    welding: none
+    proof_strength: 240 MPa
+    design_strength: 200 MPa
+    axial_force: 50 kN
+    moment_x: 0 kN*m
+    moment_y: 0 kN*m
+    area: 2000 mm**2
+    inertia_x: 5e6 mm**4
+    inertia_y: 5e6 mm**4
+    modulus_x: 70000 mm**3
+    modulus_y: 70000 mm**3
+    effective_length_x: 3 m
+    effective_length_y: 6 m
+    internal_ratio: '25'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.689022
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.125
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization_x:
+        value: 0.214385
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization_y:
+        value: 0.689022
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 72.5666
+        unit: kN
+        rel_tol: 1.0e-05
+      column_factor_x:
+        value: 0.583
+        unit: '1'
+        abs_tol: 0.0006
+      column_factor_y:
+        value: 0.181
+        unit: '1'
+        abs_tol: 0.0006
+      slenderness_x:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7407-V2
+  title: The same tube in a strongly hardening alloy
+  kind: published
+  source: 'GB 50429-2007 table B-2, f_0.2 = 240 MPa: φ = 0.507 at 60 and 0.169 at 120.'
+  inputs:
+    section: tube
+    hardening: strong
+    welding: none
+    proof_strength: 240 MPa
+    design_strength: 200 MPa
+    axial_force: 45 kN
+    moment_x: 0 kN*m
+    moment_y: 0 kN*m
+    area: 2000 mm**2
+    inertia_x: 5e6 mm**4
+    inertia_y: 5e6 mm**4
+    modulus_x: 70000 mm**3
+    modulus_y: 70000 mm**3
+    effective_length_x: 3 m
+    effective_length_y: 6 m
+    internal_ratio: '25'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.664055
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.1125
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization_x:
+        value: 0.221986
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization_y:
+        value: 0.664055
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 67.7655
+        unit: kN
+        rel_tol: 1.0e-05
+      column_factor_x:
+        value: 0.507
+        unit: '1'
+        abs_tol: 0.0006
+      column_factor_y:
+        value: 0.169
+        unit: '1'
+        abs_tol: 0.0006
+      slenderness_x:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7407-V3
+  title: I-section with bending about both axes
+  kind: cross_check
+  source: 'Independent evaluation: φ and φ_b as roots of (1 − φ)·(1 − φ·λ²) = η·φ, M_cr = β_1·√(P_y·(G·I_t + π²·E·I_ω/l²))
+    with the load height term.'
+  inputs:
+    section: i_section
+    hardening: weak
+    welding: none
+    proof_strength: 240 MPa
+    design_strength: 200 MPa
+    axial_force: 60 kN
+    moment_x: 12 kN*m
+    moment_y: 1 kN*m
+    area: 4000 mm**2
+    inertia_x: 2.8e7 mm**4
+    inertia_y: 6e6 mm**4
+    modulus_x: 280000 mm**3
+    modulus_y: 80000 mm**3
+    effective_length_x: 4 m
+    effective_length_y: 2 m
+    internal_ratio: '20'
+    outstand_ratio: '5.5'
+    warping_constant: 5.4e10 mm**6
+    torsion_constant: 130000 mm**4
+    lateral_length: 4 m
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.560219
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.34881
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization_x:
+        value: 0.388593
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization_y:
+        value: 0.560219
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 551.732
+        unit: kN
+        rel_tol: 1.0e-05
+      column_factor_x:
+        value: 0.736815
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_factor_y:
+        value: 0.689665
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 47.8091
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 51.6398
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_factor:
+        value: 0.551325
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 38.9031
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_slenderness:
+        value: 1.19978
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7407-V4
+  title: I-section with a slender web and a load on the top flange
+  kind: cross_check
+  source: 'Independent evaluation: φ and φ_b as roots of (1 − φ)·(1 − φ·λ²) = η·φ, M_cr = β_1·√(P_y·(G·I_t + π²·E·I_ω/l²))
+    with the load height term; load 100 mm above the shear centre, β_1 = 1.132, β_2 = 0.459, η_e = 0.9.'
+  inputs:
+    section: i_section
+    hardening: weak
+    welding: none
+    proof_strength: 240 MPa
+    design_strength: 200 MPa
+    axial_force: 60 kN
+    moment_x: 12 kN*m
+    moment_y: 1 kN*m
+    area: 4000 mm**2
+    inertia_x: 2.8e7 mm**4
+    inertia_y: 6e6 mm**4
+    modulus_x: 280000 mm**3
+    modulus_y: 80000 mm**3
+    effective_length_x: 4 m
+    effective_length_y: 2 m
+    internal_ratio: '40'
+    outstand_ratio: '5.5'
+    warping_constant: 5.4e10 mm**6
+    torsion_constant: 130000 mm**4
+    lateral_length: 4 m
+    effective_area: 3600 mm**2
+    moment_factor: '1.132'
+    load_height_factor: '0.459'
+    load_height: -100 mm
+    equivalent_moment_y: '0.65'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.608224
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.357143
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization_x:
+        value: 0.399903
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization_y:
+        value: 0.608224
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 496.559
+        unit: kN
+        rel_tol: 1.0e-05
+      column_factor_x:
+        value: 0.663134
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_factor_y:
+        value: 0.620699
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 47.8091
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 51.6398
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_factor:
+        value: 0.479843
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 32.5884
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_slenderness:
+        value: 1.31088
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7407-V5
+  title: I-section with lengthwise welds
+  kind: cross_check
+  source: 'Independent evaluation: φ and φ_b as roots of (1 − φ)·(1 − φ·λ²) = η·φ, M_cr = β_1·√(P_y·(G·I_t + π²·E·I_ω/l²))
+    with the load height term; weld factor with A_1/A = 0.875.'
+  inputs:
+    section: i_section
+    hardening: weak
+    welding: longitudinal
+    proof_strength: 240 MPa
+    design_strength: 200 MPa
+    axial_force: 60 kN
+    moment_x: 12 kN*m
+    moment_y: 1 kN*m
+    area: 4000 mm**2
+    inertia_x: 2.8e7 mm**4
+    inertia_y: 6e6 mm**4
+    modulus_x: 280000 mm**3
+    modulus_y: 80000 mm**3
+    effective_length_x: 4 m
+    effective_length_y: 2 m
+    internal_ratio: '16'
+    outstand_ratio: '4.5'
+    warping_constant: 5.4e10 mm**6
+    torsion_constant: 130000 mm**4
+    lateral_length: 4 m
+    haz_factor: '0.5'
+    haz_area: 1000 mm**2
+    net_area: 3500 mm**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.579541
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.359524
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization_x:
+        value: 0.406745
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization_y:
+        value: 0.579541
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 468.491
+        unit: kN
+        rel_tol: 1.0e-05
+      column_factor_x:
+        value: 0.625309
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_factor_y:
+        value: 0.585614
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 47.8091
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 51.6398
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_factor:
+        value: 0.551325
+        unit: '1'
+        rel_tol: 1.0e-05
+      critical_moment:
+        value: 38.9031
+        unit: kN*m
+        rel_tol: 1.0e-05
+      beam_slenderness:
+        value: 1.19978
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7407-V6
+  title: Welded box of a strongly hardening alloy
+  kind: cross_check
+  source: 'Independent evaluation: φ and φ_b as roots of (1 − φ)·(1 − φ·λ²) = η·φ, M_cr = β_1·√(P_y·(G·I_t + π²·E·I_ω/l²))
+    with the load height term.'
+  inputs:
+    section: box
+    hardening: strong
+    welding: longitudinal
+    proof_strength: 150 MPa
+    design_strength: 125 MPa
+    axial_force: 40 kN
+    moment_x: 2 kN*m
+    moment_y: 1.5 kN*m
+    area: 2000 mm**2
+    inertia_x: 5e6 mm**4
+    inertia_y: 5e6 mm**4
+    modulus_x: 70000 mm**3
+    modulus_y: 70000 mm**3
+    effective_length_x: 3 m
+    effective_length_y: 3 m
+    internal_ratio: '18'
+    haz_factor: '0.8'
+    net_area: 1900 mm**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.684642
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.568421
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization_x:
+        value: 0.684642
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization_y:
+        value: 0.660252
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 130.259
+        unit: kN
+        rel_tol: 1.0e-05
+      column_factor_x:
+        value: 0.521035
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_factor_y:
+        value: 0.521035
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7407-V7
+  title: Tube with a cross weld
+  kind: hand_calculation
+  source: 'η_haz = ρ_haz = 0.5: half the resistance of V1.'
+  inputs:
+    section: tube
+    hardening: weak
+    welding: transverse
+    proof_strength: 240 MPa
+    design_strength: 200 MPa
+    axial_force: 30 kN
+    moment_x: 0 kN*m
+    moment_y: 0 kN*m
+    area: 2000 mm**2
+    inertia_x: 5e6 mm**4
+    inertia_y: 5e6 mm**4
+    modulus_x: 70000 mm**3
+    modulus_y: 70000 mm**3
+    effective_length_x: 3 m
+    effective_length_y: 6 m
+    internal_ratio: '25'
+    haz_factor: '0.5'
+    net_area: 1000 mm**2
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.826827
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization_x:
+        value: 0.257261
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization_y:
+        value: 0.826827
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 36.2833
+        unit: kN
+        rel_tol: 1.0e-05
+      column_factor_x:
+        value: 0.291532
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_factor_y:
+        value: 0.0907082
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 60.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7407-V8
+  title: Short member in bending only
+  kind: boundary
+  source: 'No axial force: U = M_x/(W·f) = 7/14.'
+  inputs:
+    section: tube
+    hardening: weak
+    welding: none
+    proof_strength: 240 MPa
+    design_strength: 200 MPa
+    axial_force: 0 kN
+    moment_x: 7 kN*m
+    moment_y: 0 kN*m
+    area: 2000 mm**2
+    inertia_x: 5e6 mm**4
+    inertia_y: 5e6 mm**4
+    modulus_x: 70000 mm**3
+    modulus_y: 70000 mm**3
+    effective_length_x: 0.35 m
+    effective_length_y: 0.5 m
+    internal_ratio: '25'
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      strength_utilization:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization_x:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      stability_utilization_y:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-05
+      compression_resistance:
+        value: 397.008
+        unit: kN
+        rel_tol: 1.0e-05
+      column_factor_x:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      column_factor_y:
+        value: 0.99252
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_x:
+        value: 7.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      slenderness_y:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      beam_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7407-V9
+  title: Slender plate without an effective area
+  kind: reject
+  source: The effective area is needed.
+  inputs:
+    section: i_section
+    hardening: weak
+    welding: none
+    proof_strength: 240 MPa
+    design_strength: 200 MPa
+    axial_force: 60 kN
+    moment_x: 12 kN*m
+    moment_y: 1 kN*m
+    area: 4000 mm**2
+    inertia_x: 2.8e7 mm**4
+    inertia_y: 6e6 mm**4
+    modulus_x: 280000 mm**3
+    modulus_y: 80000 mm**3
+    effective_length_x: 4 m
+    effective_length_y: 2 m
+    internal_ratio: '40'
+    outstand_ratio: '5.5'
+    warping_constant: 5.4e10 mm**6
+    torsion_constant: 130000 mm**4
+    lateral_length: 4 m
+  expect_error: missing_input
+- id: G-7407-V10
+  title: Tube too thin
+  kind: reject
+  source: D/t = 60 > 50.
+  inputs:
+    section: tube
+    hardening: weak
+    welding: none
+    proof_strength: 240 MPa
+    design_strength: 200 MPa
+    axial_force: 50 kN
+    moment_x: 0 kN*m
+    moment_y: 0 kN*m
+    area: 2000 mm**2
+    inertia_x: 5e6 mm**4
+    inertia_y: 5e6 mm**4
+    modulus_x: 70000 mm**3
+    modulus_y: 70000 mm**3
+    effective_length_x: 3 m
+    effective_length_y: 6 m
+    internal_ratio: '60'
+  expect_error: out_of_scope
+- id: G-7407-V11
+  title: Axial force above the elastic limit
+  kind: reject
+  source: No equilibrium.
+  inputs:
+    section: tube
+    hardening: weak
+    welding: none
+    proof_strength: 240 MPa
+    design_strength: 200 MPa
+    axial_force: 400 kN
+    moment_x: 0 kN*m
+    moment_y: 0 kN*m
+    area: 2000 mm**2
+    inertia_x: 5e6 mm**4
+    inertia_y: 5e6 mm**4
+    modulus_x: 70000 mm**3
+    modulus_y: 70000 mm**3
+    effective_length_x: 3 m
+    effective_length_y: 6 m
+    internal_ratio: '25'
+  expect_error: out_of_scope
