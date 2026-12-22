@@ -358,3 +358,45 @@ def test_gb_car_park_two_way_meets_one_way_at_3_m():
     assert gb_value("car", "two_way", 3.0) == gb_value("car", "one_way", None)
     assert gb_value("fire_truck", "two_way", 3.0) == pytest.approx(35.0)
     assert gb_value("fire_truck", "two_way", 6.0) == pytest.approx(20.0)
+
+
+def _fixed_end_moment(load, length, steps=20000):
+    h = length / steps
+    return (
+        sum(load((i + 0.5) * h) * ((i + 0.5) * h) * (length - (i + 0.5) * h) ** 2 for i in range(steps)) * h / length**2
+    )
+
+
+def test_tributary_equivalent_loads_match_fixed_end_moments():
+    from calcbasis_mechanical.loads.l1107_tributary_load_transfer import trapezoid_factor
+
+    length = 6.0
+    for alpha in (0.2, 1 / 3, 0.5):
+        a = alpha * length
+
+        def trapezoid(x, a=a):
+            return min(1.0, x / a, (length - x) / a)
+
+        assert _fixed_end_moment(trapezoid, length) == pytest.approx(trapezoid_factor(alpha) * length**2 / 12, rel=1e-6)
+    assert trapezoid_factor(0.5) == pytest.approx(5 / 8)
+
+
+def test_three_moment_matches_four_span_coefficients():
+    from calcbasis_mechanical.loads.l1218_pattern_live_load import support_moments
+
+    m = support_moments([1.0] * 4, [1.0] * 4)
+    assert m[1:4] == pytest.approx([-3 / 28, -2 / 28, -3 / 28])
+
+
+def test_gb_active_coefficient_reduces_to_rankine_and_coulomb():
+    from calcbasis_mechanical.loads.l1301_gb_active_earth_pressure import active_coefficient
+
+    r = math.radians
+    for phi in (20, 30, 40):
+        rankine = (1 - math.sin(r(phi))) / (1 + math.sin(r(phi)))
+        assert active_coefficient(r(90), 0.0, r(phi), 0.0, 1.0, 0.0) == pytest.approx(rankine)
+    p, d, b = r(34), r(20), r(15)
+    coulomb = math.cos(p) ** 2 / (
+        math.cos(d) * (1 + math.sqrt(math.sin(p + d) * math.sin(p - b) / (math.cos(d) * math.cos(b)))) ** 2
+    )
+    assert active_coefficient(r(90), b, p, d, 1.0, 0.0) == pytest.approx(coulomb)

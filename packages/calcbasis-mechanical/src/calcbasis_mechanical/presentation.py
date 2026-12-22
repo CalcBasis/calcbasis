@@ -2518,6 +2518,34 @@ PIPING = {
             "Use this when you want to know whether a small rigid-jointed plane frame needs second-order analysis and what the second-order moments are: give up to six nodes with supports and loads and up to six members, and it gives α_cr, the first- and second-order largest moments and sway, the amplification and the EN 1993-1-1 5.2 checks. It is part of the hosted service."
         ),
     },
+    "mechanical/G-3611": {
+        "group": "steel-beams",
+        "slug": "g-3611-horizontally-curved-beam",
+        "guidance": (
+            "Use this for a beam curved in plan, such as a curved balcony edge beam, walkway or box girder, under a vertical uniform or point load: it gives the deflection, bending moment and torque along the arc for fixed, torsionally restrained, pinned or free ends, which a straight-beam formula misses. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-3308": {
+        "group": "steel-beams",
+        "slug": "g-3308-tapered-beam-mcr",
+        "guidance": (
+            "Use this for the elastic critical moment of a welded I-beam or rafter whose web depth tapers along the span, for example a portal-frame rafter haunch-to-apex segment: it solves the buckling problem with the section properties varying along the length, for any mix of end moments, uniform and point loads at their heights. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-3508": {
+        "group": "steel-beams",
+        "slug": "g-3508-eccentric-load-stresses",
+        "guidance": (
+            "Use this when a load on a simply supported I-beam sits off the web, such as a crane rail, a cladding rail or a bracket on one flange: it adds the warping and St Venant torsion stresses to the bending stresses along the span and checks the worst point with the EN 1993-1-1 elastic yield criterion. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7108": {
+        "group": "steel-cold-formed",
+        "slug": "g-7108-finite-strip-buckling",
+        "guidance": (
+            "Use this when you need the elastic local, distortional and global buckling stresses of a cold-formed lipped channel, Z or thin hollow section for the direct strength or effective width method: it draws the finite strip signature curve and reads off the minima and the value at your member length. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

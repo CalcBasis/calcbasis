@@ -97,6 +97,8 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "z_s": r"z_s",
+    "z_c": r"z_c",
     "h_c,eff": r"h_{c,eff}",
     "δ_s,max": r"\delta_{s,max}",
     "g_d": r"g_d",
@@ -7714,6 +7716,22 @@ STEEL = {
             r"w_{Ed} = \gamma_G w_G + \gamma_Q w_Q",
             r"M_{Ed} = \frac{w_{Ed} L^2}{8}, \quad V_{Ed} = \frac{w_{Ed} L}{2}",
             r"\delta = \frac{5 w_G L^4}{384 E I_a}, \quad \delta_s \le \frac{L_s}{180}",
+        ],
+    },
+    "mechanical/G-3306": {
+        "group": "steel-beams",
+        "slug": "g-3306-monosymmetric-critical-moment",
+        "featured_case": "G-3306-V2",
+        "guidance": (
+            "Use this for a plate girder or crane beam with unequal flanges, or a tee, where the doubly symmetric M_cr formula does not apply: enter the plate sizes and the loads, and it works out the shear centre, warping constant and monosymmetry constant β_y and solves the buckling problem for your moment diagram, with each load at the top flange, shear centre, centroid or bottom flange. Fork supports at both ends."
+        ),
+        "formulas_latex": [
+            r"U = \tfrac12\int(EI_zu''^2 + GI_t\varphi'^2 + EI_w\varphi''^2)dx",
+            r"W = \tfrac12\int qz_q\varphi^2dx + \tfrac12Pz_P\varphi(a)^2",
+            r"\delta^2\Pi = U + \int Mu''\varphi\,dx + \tfrac12\int M\beta_y\varphi'^2dx - W",
+            r"\beta_y = \dfrac{1}{I_y}\int z(y^2 + z^2)\,dA - 2z_s",
+            r"z_s = \dfrac{h_s I_{z2}}{I_{z1} + I_{z2}}, \quad I_w = \dfrac{I_{z1}I_{z2}h_s^2}{I_{z1} + I_{z2}}",
+            r"M_{cr,0} = \dfrac{\pi^2EI_z}{L^2}\left[\dfrac{\beta_y}{2} + \sqrt{\dfrac{\beta_y^2}{4} + \dfrac{I_w + GI_tL^2/(\pi^2E)}{I_z}}\right]",
         ],
     },
 }

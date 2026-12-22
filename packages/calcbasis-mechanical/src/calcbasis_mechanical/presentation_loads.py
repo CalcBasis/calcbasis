@@ -97,6 +97,15 @@ LOAD_SYMBOLS = {
     "0.3 Q_k": r"0.3\, Q_k",
     "q_k + q_p": r"q_k + q_p",
     "α q_k": r"\alpha q_k",
+    "q l_x l_y": r"q\, l_x l_y",
+    "M_{span,max}": r"M_{span,max}",
+    "M_{sup,max}": r"M_{sup,max}",
+    "M_{span,all}": r"M_{span,all}",
+    "M_{sup,all}": r"M_{sup,all}",
+    "G_k/N_{w,k}": r"G_k/N_{w,k}",
+    "ΔG": r"\Delta G",
+    "h_w/3": r"h_w/3",
+    "ψ_a": r"\psi_a",
 }
 
 LOADS = {
@@ -152,6 +161,18 @@ LOADS = {
             r"x_R = x_{10} + (x_{100} - x_{10}) \left( \frac{\ln R}{\ln 10} - 1 \right)",
             r"c_{prob} = \left( \frac{1 - K \ln(-\ln(1 - p))}{1 - K \ln(-\ln 0.98)} \right)^{n}",
             r"p = \frac{1}{R}",
+        ],
+    },
+    "mechanical/L-1107": {
+        "group": "load-basis",
+        "slug": "l-1107-tributary-load-transfer",
+        "featured_case": "L-1107-V1",
+        "guidance": (
+            "Use this to pass a slab area load to its edge beams: triangles on the short beams, trapezoids on the long beams, with the uniform loads that give the same fixed-end moments."
+        ),
+        "formulas_latex": [
+            r"p = q l_x/2, \quad W_y = p(2l_y - l_x)/2, \quad W_x = p\,l_x/2",
+            r"q_{e,x} = \tfrac{5}{8}p, \quad q_{e,y} = (1 - 2\alpha^2 + \alpha^3)p, \ \alpha = l_x/(2l_y)",
         ],
     },
     "mechanical/L-1202": {
@@ -212,6 +233,42 @@ LOADS = {
         "formulas_latex": [
             r"Q_{k,dyn} = \varphi Q_k, \quad \varphi = 1.40\ \text{(pneumatic)},\ 2.00\ \text{(solid)}",
             r"H = 0.30\, Q_k",
+        ],
+    },
+    "mechanical/L-1218": {
+        "group": "load-basis",
+        "slug": "l-1218-pattern-live-load",
+        "featured_case": "L-1218-V1",
+        "guidance": (
+            "Use this to find which spans of a continuous beam to load with imposed load for the largest span and support moments, compared with loading every span."
+        ),
+        "formulas_latex": [
+            r"M_{i-1}L_i + 2M_i(L_i + L_{i+1}) + M_{i+1}L_{i+1} = -\dfrac{w_iL_i^3 + w_{i+1}L_{i+1}^3}{4}",
+            r"w_j = \gamma_G g + \gamma_Q q\,p_j, \ p_j \in \{0, 1\}",
+        ],
+    },
+    "mechanical/L-1301": {
+        "group": "load-basis",
+        "slug": "l-1301-gb-active-earth-pressure",
+        "featured_case": "L-1301-V1",
+        "guidance": (
+            "Use this for the active earth pressure on a retaining wall by GB 50007, with a sloping wall back or backfill, wall friction, cohesion and surcharge."
+        ),
+        "formulas_latex": [
+            r"k_a = \dfrac{\sin(\alpha+\beta)}{\sin^2\alpha\,\sin^2(\alpha+\beta-\varphi-\delta)}\{k_q[\ldots] + 2\eta\sin\alpha\cos\varphi\cos(\alpha+\beta-\varphi-\delta) - 2\sqrt{\ldots}\}",
+            r"k_q = 1 + \dfrac{2q}{\gamma h}\dfrac{\sin\alpha\cos\beta}{\sin(\alpha+\beta)}, \ \eta = \dfrac{2c}{\gamma h}; \quad E_a = \tfrac12\psi_a\gamma h^2 k_a",
+        ],
+    },
+    "mechanical/L-1303": {
+        "group": "load-basis",
+        "slug": "l-1303-hydrostatic-uplift",
+        "featured_case": "L-1303-V1",
+        "guidance": (
+            "Use this for the water pressure and buoyancy on a basement or tank below the water table and the uplift check with the ballast still needed."
+        ),
+        "formulas_latex": [
+            r"p_w = \gamma_w h_w, \quad N_{w,k} = p_w A, \quad F_w = \gamma_w h_w^2/2",
+            r"G_k/N_{w,k} \ge k_w = 1.05; \quad \Delta G = \max(0,\ k_w N_{w,k} - G_k)",
         ],
     },
     "mechanical/L-2006": {

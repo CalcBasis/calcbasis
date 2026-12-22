@@ -1,0 +1,217 @@
+calculation: mechanical/L-1218
+cases:
+- id: L-1218-V1
+  title: Three equal spans, live load only
+  kind: published
+  source: >-
+    Classic coefficients: span 1 max 0.101 wL² with spans 1 and 3 loaded (exact 0.10125 x 10 x 36 = 36.45); support
+    B 0.1167 wL² with spans 1, 2 (exact 7/60 x 360 = 42); all loaded 0.08 and 0.10.
+  inputs:
+    spans: &id005
+    - &id001
+      length:
+        value: 6
+        unit: m
+    - *id001
+    - *id001
+    dead_load:
+      value: 0
+      unit: kN/m
+    imposed_load:
+      value: 10
+      unit: kN/m
+    target_span: 1
+    target_support: 1
+  expect:
+    warnings:
+    - span_pattern
+    - support_pattern
+    results:
+      span_moment:
+        value: 36.45
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 42.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment_all_loaded:
+        value: 28.8
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment_all_loaded:
+        value: 36.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-1218-V2
+  title: Two equal spans, dead load only
+  kind: published
+  source: 'Two-span beam under w: support moment wL²/8 = 10 x 36/8 = 45; span max 9wL²/128 = 25.3125.'
+  inputs:
+    spans:
+    - &id002
+      length:
+        value: 6
+        unit: m
+    - *id002
+    dead_load:
+      value: 10
+      unit: kN/m
+    imposed_load:
+      value: 0
+      unit: kN/m
+    target_support: 1
+  expect:
+    no_warnings: true
+    results:
+      support_moment:
+        value: 45.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      max_span_moment:
+        value: 25.3125
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-1218-V3
+  title: Two equal spans, dead plus pattern live
+  kind: hand_calculation
+  source: >-
+    g = 5, q = 10, L = 6. Support: both loaded, 15 x 36/8 = 67.5. Span 1 with only span 1 loaded: M_B = −(15 + 5)
+    x 216/(4 x 24) = −45; x0 = 3 − 45/90 = 2.5; M = −45 x 2.5/6 + 15 x 2.5 x 3.5/2 = −18.75 + 65.625 = 46.875.
+  inputs:
+    spans:
+    - &id003
+      length:
+        value: 6
+        unit: m
+    - *id003
+    dead_load:
+      value: 5
+      unit: kN/m
+    imposed_load:
+      value: 10
+      unit: kN/m
+    target_span: 1
+    target_support: 1
+  expect:
+    warnings:
+    - span_pattern
+    - support_pattern
+    results:
+      span_moment:
+        value: 46.875
+        unit: kN*m
+        rel_tol: 1.0e-06
+      support_moment:
+        value: 67.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-1218-V4
+  title: Single span with factors
+  kind: hand_calculation
+  source: 'One span: (1.3 x 4 + 1.5 x 6) x 25/8 = 14.2 x 3.125 = 44.375.'
+  inputs:
+    spans:
+    - length:
+        value: 5
+        unit: m
+    dead_load:
+      value: 4
+      unit: kN/m
+    imposed_load:
+      value: 6
+      unit: kN/m
+    gamma_g: 1.3
+    gamma_q: 1.5
+  expect:
+    results:
+      max_span_moment:
+        value: 44.375
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-1218-V5
+  title: Unequal spans 4 m and 8 m, all loaded
+  kind: hand_calculation
+  source: 'Three-moment: 2 M_B (4 + 8) = −10 (64 + 512)/4 → M_B = −60; support 60 kN·m.'
+  inputs:
+    spans:
+    - length:
+        value: 4
+        unit: m
+    - length:
+        value: 8
+        unit: m
+    dead_load:
+      value: 10
+      unit: kN/m
+    imposed_load:
+      value: 0
+      unit: kN/m
+    target_support: 1
+  expect:
+    results:
+      support_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-1218-B1
+  title: 'Single span: pattern equals full load'
+  kind: boundary
+  source: 'One span: max moment (g + q)L²/8 = 15 x 36/8 = 67.5 with or without patterns.'
+  inputs:
+    spans:
+    - length:
+        value: 6
+        unit: m
+    dead_load:
+      value: 5
+      unit: kN/m
+    imposed_load:
+      value: 10
+      unit: kN/m
+    target_span: 1
+  expect:
+    warnings:
+    - span_pattern
+    results:
+      span_moment:
+        value: 67.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+      span_moment_all_loaded:
+        value: 67.5
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-1218-R1
+  title: Support beyond the beam
+  kind: reject
+  source: Two spans have one interior support.
+  inputs:
+    spans:
+    - &id004
+      length:
+        value: 6
+        unit: m
+    - *id004
+    dead_load:
+      value: 5
+      unit: kN/m
+    imposed_load:
+      value: 10
+      unit: kN/m
+    target_support: 2
+  expect_error: invalid_value
+- id: L-1218-R2
+  title: Span beyond the beam
+  kind: reject
+  source: Target span 4 of 3.
+  inputs:
+    spans: *id005
+    dead_load:
+      value: 5
+      unit: kN/m
+    imposed_load:
+      value: 10
+      unit: kN/m
+    target_span: 4
+  expect_error: invalid_value

@@ -1287,6 +1287,54 @@ _PLANNED = (
         keywords=('second order frame analysis', 'alpha cr elastic critical load factor', 'P-delta frame stiffness matrix', 'frame buckling load factor', '二阶弹性分析 框架', '临界荷载系数 αcr'),
         related=('mechanical/G-4301', 'mechanical/G-4302'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-3611',
+        name='Horizontally curved beam under vertical load (bending and torsion)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Deflection, bending moment and torque in a single-span beam curved in plan (circular arc) under a uniform vertical load and/or a point load, with each end fixed, torsionally restrained (free to rotate in bending), pinned or free: largest values, midspan values, end reactions and end moments.'
+        ),
+        methods=('Curved-element stiffness method (flexibility of the true arc), bending and St Venant torsion',),
+        keywords=('horizontally curved beam', 'curved girder torsion', 'beam curved in plan', '平面曲梁 弯扭', '水平曲梁'),
+        related=('mechanical/G-3505', 'mechanical/G-1216'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-3308',
+        name='Elastic critical moment of a web-tapered I-beam (energy method)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Elastic critical moment of a doubly symmetric welded I-beam whose depth varies linearly along the span (equal flanges), with fork supports, under end moments, a uniform load and a point load at chosen heights: Rayleigh-Ritz energy solution with section properties varying along the span; reports the load factor, M_cr at the largest moment and the prismatic M_cr of the shallow and deep ends.'
+        ),
+        methods=('Rayleigh-Ritz energy method with section properties varying along the span',),
+        keywords=('tapered beam critical moment', 'web tapered Mcr', 'lateral torsional buckling tapered member', '变截面梁 临界弯矩', '楔形梁 侧扭屈曲'),
+        related=('mechanical/G-3309', 'mechanical/G-3307'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-3508',
+        name='I-beam with an eccentric load: combined bending and torsion stresses',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Simply supported doubly symmetric I-beam carrying a point load and/or a uniform load applied off the shear centre: bending stresses plus warping and St Venant torsion stresses (exact Vlasov solution, ends fork or warping-fixed) at the flange tip, flange-web junction and web mid-depth along the span, checked with the EN 1993-1-1 6.2.1(5) elastic yield criterion.'
+        ),
+        methods=('Statics for bending plus exact Vlasov solution for torsion, checked with the EN 1993-1-1 (6.1) yield criterion',),
+        keywords=('eccentric load beam torsion', 'bending and torsion combined stress', 'warping stress I beam', '偏心荷载 弯扭组合应力', '工字钢 偏心 扭转'),
+        related=('mechanical/G-3505', 'mechanical/G-3309'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7108',
+        name='Finite strip method: local, distortional and global elastic buckling (signature curve)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Elastic buckling of a thin-walled lipped or plain channel, lipped Z or rectangular hollow section under uniform compression or major-axis bending by the semi-analytical finite strip method: the signature curve of buckling stress against half-wavelength gives the local and distortional critical stresses and half-wavelengths, and the global critical stress at the member length, for use in the direct strength or effective width methods.'
+        ),
+        methods=('Semi-analytical finite strip method (signature curve)',),
+        keywords=('finite strip method', 'signature curve buckling', 'distortional buckling stress', 'cold formed local buckling stress', '有限条法 屈曲', '畸变屈曲 临界应力'),
+        related=('mechanical/G-7004', 'mechanical/G-1216'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

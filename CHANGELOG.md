@@ -220,7 +220,11 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/F-9512` 1.0.0 · added · First release. ([#477](https://github.com/CalcBasis/calcbasis/pull/477))
 - `mechanical/F-9513` 1.0.0 · added · First release. ([#481](https://github.com/CalcBasis/calcbasis/pull/481))
 - `mechanical/G-1216` 1.0.0 · added · First release.
+- `mechanical/G-3306` 1.0.0 · added · First release. ([#480](https://github.com/CalcBasis/calcbasis/pull/480))
+- `mechanical/G-3308` 1.0.0 · added · First release.
 - `mechanical/G-3505` 1.0.0 · added · First release.
+- `mechanical/G-3508` 1.0.0 · added · First release.
+- `mechanical/G-3611` 1.0.0 · added · First release.
 - `mechanical/G-4106` 1.0.0 · added · First release.
 - `mechanical/G-4109` 1.0.0 · added · First release.
 - `mechanical/G-4314` 1.0.0 · added · First release.
@@ -232,6 +236,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-7004` 1.0.0 · added · First release.
 - `mechanical/G-7005` 1.0.0 · added · First release.
 - `mechanical/G-7006` 1.0.0 · added · First release.
+- `mechanical/G-7108` 1.0.0 · added · First release.
 - `mechanical/G-7303` 1.0.0 · added · First release.
 - `mechanical/G-7307` 1.0.0 · added · First release.
 - `mechanical/G-7307` 1.1.0 · change · Adds stiffeners = three_or_more: the effective area of the whole flange A_eff = ρ·b_e·t by (5.23b) and (5.23c), with ρ from EN 1993-1-5 (E.1). The stiffener geometry inputs become optional because this case does not use them. Reason: 5.5.3.4.2(4) covers flanges with three or more equal stiffeners. Effect on results: None for one or two stiffeners.
@@ -242,6 +247,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-8409` 1.0.0 · added · First release.
 - `mechanical/L-1003` 1.0.0 · added · First release. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
 - `mechanical/L-1006` 1.0.0 · verification · Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
+- `mechanical/L-1107` 1.0.0 · added · First release. ([#483](https://github.com/CalcBasis/calcbasis/pull/483))
 - `mechanical/L-1202` 1.0.0 · added · First release. ([#476](https://github.com/CalcBasis/calcbasis/pull/476))
 - `mechanical/L-1206` 1.0.0 · added · First release. ([#476](https://github.com/CalcBasis/calcbasis/pull/476))
 - `mechanical/L-1207` 1.0.0 · added · First release. ([#472](https://github.com/CalcBasis/calcbasis/pull/472))
@@ -254,6 +260,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/L-1215` 1.0.0 · added · First release. ([#476](https://github.com/CalcBasis/calcbasis/pull/476))
 - `mechanical/L-1216` 1.0.0 · added · First release. ([#472](https://github.com/CalcBasis/calcbasis/pull/472))
 - `mechanical/L-1217` 1.0.0 · added · First release. ([#472](https://github.com/CalcBasis/calcbasis/pull/472))
+- `mechanical/L-1218` 1.0.0 · added · First release. ([#483](https://github.com/CalcBasis/calcbasis/pull/483))
+- `mechanical/L-1301` 1.0.0 · added · First release. ([#483](https://github.com/CalcBasis/calcbasis/pull/483))
+- `mechanical/L-1303` 1.0.0 · added · First release. ([#483](https://github.com/CalcBasis/calcbasis/pull/483))
 - `mechanical/L-2006` 1.1.0 · change · Heights above the gradient height z_g are refused in ASCE 7-22 as well as in 7-16. Reason: The first release kept K_z constant at 2.41 above z_g in ASCE 7-22, up to 3280 ft. That rule was written from memory; the public sources read on the 7-22 profile give the expression only up to z_g, and the constants α, z_g and 2.41 / 2.01 were confirmed against them. Effect on results: No change at or below z_g. ASCE 7-22 Exposure C above 2460 ft and Exposure D above 1935 ft now return out_of_scope instead of 2.41. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
 - `mechanical/L-2007` 1.0.0 · verification · Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
 - `mechanical/L-3001` 1.0.0 · added · First release. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
