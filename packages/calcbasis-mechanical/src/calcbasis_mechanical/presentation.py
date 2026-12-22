@@ -2688,6 +2688,27 @@ PIPING = {
             "Use this to plan the corrosion protection of steel in a building to the Chinese specification JGJ/T 251: from the type of air and its humidity it gives the corrosion class, the corrosion rate of bare steel and the least thickness of paint or sprayed metal for the planned coating life. Carry the rate and the protection efficiency into G-8602 for steel that cannot be painted again. It is part of the hosted service."
         ),
     },
+    "mechanical/G-1104": {
+        "group": "steel-sections",
+        "slug": "g-1104-gb-steel-design-strength",
+        "guidance": (
+            "Use this first in any check to the Chinese steel code: it gives the design strength of the plate or section by grade and thickness, with the shear and end bearing strength, the yield and tensile strength and the grade factor for width limits. Enter the thicker plate for members under axial force. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1105": {
+        "group": "steel-sections",
+        "slug": "g-1105-gb-tube-casting-strength",
+        "guidance": (
+            "Use this for seamless structural tubes and for steel castings, such as cast joints, in a design to the Chinese steel code. It gives the design strength by grade and wall thickness, because tubes and castings have their own tables. Plates and rolled sections are in G-1104. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-9605": {
+        "group": "steel-cold-formed",
+        "slug": "g-9605-cold-bend-radius",
+        "guidance": (
+            "Use this when a plate or strip is bent cold on a press brake or rolled into a sheet pile. It gives the least inside radius by grade and thickness from the Hong Kong steel code, and the strain that the bend puts into the outer fibre. For products other than sheet piles, compare with the steel standard. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

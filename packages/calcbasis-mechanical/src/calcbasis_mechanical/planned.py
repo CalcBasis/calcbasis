@@ -1575,6 +1575,42 @@ _PLANNED = (
         keywords=('atmospheric corrosion class steel', 'coating thickness for steel structure', 'zinc aluminium thermal spray thickness', 'JGJ/T 251 corrosion protection', '钢结构防腐 涂层厚度', '大气腐蚀性等级', '金属热喷涂 最小厚度', '建筑钢结构防腐蚀技术规程 JGJ/T 251'),
         related=('mechanical/G-8602',),
     ),
+    PlannedCalculation(
+        id='mechanical/G-1104',
+        name='Design strength of structural steel by grade and thickness (GB 50017)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Design strength in tension, compression, bending, shear and end bearing of Chinese structural steel Q235, Q345, Q390, Q420, Q460 and Q345GJ by plate thickness, with the yield and tensile strength and the grade factor, from GB 50017-2017 tables 4.4.1 and 4.4.2.'
+        ),
+        methods=('GB 50017-2017 tables 4.4.1 and 4.4.2',),
+        keywords=('Q235 design strength', 'Q345 design strength thickness', 'Q355 Q390 Q420 Q460 strength', 'Chinese steel strength table', 'GB 50017 table 4.4.1', '钢材强度设计值', 'Q345 强度设计值 厚度', 'Q355 抗拉抗压抗弯强度设计值', 'Q345GJ 强度', '钢号修正系数'),
+        related=('mechanical/G-1105', 'mechanical/G-1109', 'mechanical/G-1102'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1105',
+        name='Design strength of seamless structural tubes and steel castings (GB 50017)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Design strength in tension, compression, bending, shear and end bearing of Chinese seamless structural tubes Q235 to Q460 by wall thickness, and of steel castings such as ZG270-500 and ZG340-550H, from GB 50017-2017 tables 4.4.3 and 4.4.4.'
+        ),
+        methods=('GB 50017-2017 tables 4.4.3 and 4.4.4',),
+        keywords=('seamless structural tube design strength', 'steel casting design strength', 'ZG270-500 strength', 'ZG340-550H', 'GB 50017 table 4.4.3', '结构用无缝钢管 强度设计值', '铸钢件 强度设计值', '铸钢节点 强度'),
+        related=('mechanical/G-1104', 'mechanical/G-1109'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9605',
+        name='Least inside bend radius of cold-formed steel (Hong Kong steel code)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Least inside radius for cold bending structural steel S275JRC, S355J0C and the MC and NC grades by thickness, from the sheet pile rules of the Hong Kong steel code 2011, with the strain in the outer fibre of the bend.'
+        ),
+        methods=('Hong Kong steel code 2011 tables 11.6 and 11.7',),
+        keywords=('minimum bend radius steel plate', 'cold bending inside radius S355', 'press brake bend radius structural steel', 'S355MC minimum bend radius', 'cold-formed sheet pile radius', '折弯最小内半径', '钢板冷弯 最小弯曲半径', 'S355 折弯半径'),
+        related=('mechanical/G-7203',),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
