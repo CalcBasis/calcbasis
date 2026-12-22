@@ -1155,6 +1155,30 @@ _PLANNED = (
         keywords=('column-like plate buckling', 'stiffened plate rho c', 'EN 1993-1-5 4.5', 'longitudinal stiffener interpolation', '欧标 加劲板 柱型屈曲', '板型 柱型 插值 ρc'),
         related=('mechanical/G-5004', 'mechanical/G-5009', 'mechanical/G-5001'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-7004',
+        name='Distortional buckling of a flange with an edge stiffener (EN 1993-1-3 5.5.3.2)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Reduction factor χ_d and reduced thickness t_red of a single edge fold (lip) of a cold-formed C or Z flange by EN 1993-1-3 5.5.3.2: initial effective widths b_e2 and c_eff, spring stiffness K by (5.10b) or given, σ_cr,s by (5.15), χ_d by (5.12) and the optional iteration with λ̄_p,red = λ̄_p·√χ_d.'
+        ),
+        methods=('EN 1993-1-3:2006 incl. AC:2009 5.5.3.1, 5.5.3.2 (5.10b), (5.12) to (5.17)',),
+        keywords=('distortional buckling edge stiffener', 'lipped channel chi d', 'EN 1993-1-3 5.5.3.2', 'reduced thickness t red', '冷弯 卷边 畸变屈曲', '边缘加劲 弹簧刚度 χd'),
+        related=('mechanical/G-7003', 'mechanical/G-7007', 'mechanical/G-5004', 'mechanical/G-5005'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7005',
+        name='Distortional buckling of an element with an intermediate stiffener (EN 1993-1-3 5.5.3.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Reduction factor χ_d and reduced thickness t_red of one intermediate stiffener (groove or bend) in a compressed plane element by EN 1993-1-3 5.5.3.3: effective widths b_1,e2 and b_2,e1, A_s (5.18), K from (5.11) with no rotational restraint or given, σ_cr,s (5.19), χ_d (5.12) and the optional iteration (5.20).'
+        ),
+        methods=('EN 1993-1-3:2006 incl. AC:2009 5.5.3.1 (5.11), 5.5.3.3 (5.18) to (5.21)',),
+        keywords=('intermediate stiffener distortional buckling', 'groove stiffener chi d', 'EN 1993-1-3 5.5.3.3', 'stiffened flange sheeting', '冷弯 中间加劲肋 畸变屈曲', '中间加劲 折减厚度'),
+        related=('mechanical/G-7004', 'mechanical/G-7007', 'mechanical/G-5004'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

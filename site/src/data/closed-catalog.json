@@ -11998,7 +11998,7 @@
       "group": "steel-plates",
       "slug": "g-5007-en-stiffened-plate-buckling",
       "guidance": "Use this for a compressed Eurocode 3 plate panel, unstiffened or with longitudinal stiffeners, where column-like buckling may govern: it gives the plate type ρ, the column type χ_c and the interpolated ρ_c of EN 1993-1-5 4.5.4, with σ_cr,p from Annex A if needed. It is part of the hosted service.",
-      "updated": "2026-12-22T03:40:20+00:00",
+      "updated": "2026-12-22T03:59:41+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -13262,6 +13262,1154 @@
                 "value": 1.0,
                 "unit": "1",
                 "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7004",
+      "name": "Distortional buckling of a flange with an edge stiffener (EN 1993-1-3 5.5.3.2)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Reduction factor χ_d and reduced thickness t_red of a single edge fold (lip) of a cold-formed C or Z flange by EN 1993-1-3 5.5.3.2: initial effective widths b_e2 and c_eff, spring stiffness K by (5.10b) or given, σ_cr,s by (5.15), χ_d by (5.12) and the optional iteration with λ̄_p,red = λ̄_p·√χ_d.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Basic yield strength f_yb.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{yb}}"
+        },
+        {
+          "name": "thickness",
+          "description": "Design core thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "flange_width",
+          "description": "Notional flat width b_p of the flange (figure 5.1).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_p",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{p}"
+        },
+        {
+          "name": "lip_width",
+          "description": "Notional flat width b_p,c of the lip (single edge fold).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_p,c",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{p,c}"
+        },
+        {
+          "name": "spring_method",
+          "description": "K by (5.10b) for lipped C and Z sections (c_z_section) or given.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "c_z_section",
+            "given"
+          ],
+          "default": {
+            "value": "c_z_section",
+            "reason": "lipped C or Z section"
+          }
+        },
+        {
+          "name": "web_depth",
+          "description": "Web depth h_w for (5.10b).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_{w}"
+        },
+        {
+          "name": "other_flange",
+          "description": "Flange 2 for k_f: tension (k_f = 0), symmetric (k_f = 1, b_2 = b_1) or compression (A_s2/A_s1).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "tension",
+            "symmetric",
+            "compression"
+          ],
+          "default": {
+            "value": "symmetric",
+            "reason": "symmetric section in compression"
+          }
+        },
+        {
+          "name": "other_flange_distance",
+          "description": "b_2 of flange 2, for other_flange compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{2}"
+        },
+        {
+          "name": "other_stiffener_area",
+          "description": "A_s2 of flange 2, for other_flange compression.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A_s2",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A_{\\mathrm{s2}}"
+        },
+        {
+          "name": "spring_stiffness",
+          "description": "Spring stiffness K per unit length, for spring_method given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "N/mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm**2"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "iterate",
+          "description": "Refine χ_d by the iteration of 5.5.3.2(10) (yes or no).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "optional step 3 of 5.5.3.2(3)"
+          }
+        },
+        {
+          "name": "design_stress",
+          "description": "σ_com,Ed at the stiffener centreline for (5.17).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_com,Ed",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{\\mathrm{com},\\mathrm{Ed}}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "ν.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "gamma_m0",
+          "description": "Partial factor γ_M0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "soft_max": 1.25,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "value recommended in EN 1993-1-3 2(3)",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "chi_d",
+          "description": "Distortional reduction factor χ_d (5.12).",
+          "unit": "1",
+          "symbol": "χ_d",
+          "symbol_latex": "χ_{d}"
+        },
+        {
+          "name": "reduced_area",
+          "description": "A_s,red (5.17).",
+          "unit": "mm**2",
+          "symbol": "A_s,red",
+          "symbol_latex": "A_{s,\\mathrm{red}}"
+        },
+        {
+          "name": "reduced_thickness",
+          "description": "t_red = t·A_s,red/A_s (12).",
+          "unit": "mm",
+          "symbol": "t_red",
+          "symbol_latex": "t_{\\mathrm{red}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stiffener_area",
+          "description": "A_s = t(b_e2 + c_eff) (5.14a).",
+          "unit": "mm**2",
+          "symbol": "A_s",
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "stiffener_inertia",
+          "description": "I_s about axis a-a of the effective stiffener.",
+          "unit": "mm**4",
+          "symbol": "I_s",
+          "symbol_latex": "I_s"
+        },
+        {
+          "name": "spring_stiffness",
+          "description": "K (5.10b) or given.",
+          "unit": "N/mm**2",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "critical_stress",
+          "description": "σ_cr,s (5.15).",
+          "unit": "MPa",
+          "symbol": "σ_cr,s",
+          "symbol_latex": "\\sigma_{\\mathrm{cr},s}"
+        },
+        {
+          "name": "distortional_slenderness",
+          "description": "λ̄_d (5.12d).",
+          "unit": "1",
+          "symbol": "λ̄_d",
+          "symbol_latex": "\\mathrm{λ̄}_{d}"
+        },
+        {
+          "name": "lip_effective_width",
+          "description": "c_eff (5.13a).",
+          "unit": "mm",
+          "symbol": "c_eff",
+          "symbol_latex": "c_{\\mathrm{eff}}"
+        },
+        {
+          "name": "flange_effective_width",
+          "description": "b_e2 next to the stiffener.",
+          "unit": "mm",
+          "symbol": "b_e2",
+          "symbol_latex": "b_{\\mathrm{e2}}"
+        },
+        {
+          "name": "flange_effective_width_web",
+          "description": "b_e1 next to the web.",
+          "unit": "mm",
+          "symbol": "b_e1",
+          "symbol_latex": "b_{\\mathrm{e1}}"
+        },
+        {
+          "name": "centroid_distance",
+          "description": "b_1 from the web to the stiffener centroid.",
+          "unit": "mm",
+          "symbol": "b_1",
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "lip_buckling_factor",
+          "description": "k_σ of the lip (5.13b), (5.13c).",
+          "unit": "1",
+          "symbol": "k_σ",
+          "symbol_latex": "k_{\\sigma}"
+        },
+        {
+          "name": "flange_reduction",
+          "description": "ρ of the flange.",
+          "unit": "1",
+          "symbol": "ρ_f",
+          "symbol_latex": "\\rho_{f}"
+        },
+        {
+          "name": "lip_reduction",
+          "description": "ρ of the lip.",
+          "unit": "1",
+          "symbol": "ρ_c",
+          "symbol_latex": "\\rho_c"
+        },
+        {
+          "name": "first_chi_d",
+          "description": "χ_d of step 2, before iteration.",
+          "unit": "1",
+          "symbol": "χ_d,1",
+          "symbol_latex": "χ_{d,1}"
+        },
+        {
+          "name": "first_critical_stress",
+          "description": "σ_cr,s of step 2.",
+          "unit": "MPa",
+          "symbol": "σ_cr,s,1",
+          "symbol_latex": "\\sigma_{\\mathrm{cr},s,1}"
+        },
+        {
+          "name": "iterations",
+          "description": "Number of iterations of step 3.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "b_e1 = b_e2 = 0.5ρ·b_p (k_σ = 4); c_eff = ρ·b_p,c",
+          "latex": "b_{e1} = b_{e2} = 0.5\\rho\\, b_p \\ (k_\\sigma = 4), \\quad c_{eff} = \\rho\\, b_{p,c}"
+        },
+        {
+          "text": "k_σ = 0.5 (b_p,c/b_p ≤ 0.35)",
+          "latex": "k_\\sigma = 0.5 \\quad (b_{p,c}/b_p \\le 0.35)"
+        },
+        {
+          "text": "k_σ = 0.5 + 0.83·∛((b_p,c/b_p − 0.35)²) (≤ 0.6)",
+          "latex": "k_\\sigma = 0.5 + 0.83\\sqrt[3]{(b_{p,c}/b_p - 0.35)^2} \\quad (\\le 0.6)"
+        },
+        {
+          "text": "A_s = t(b_e2 + c_eff)",
+          "latex": "A_s = t\\,(b_{e2} + c_{eff})"
+        },
+        {
+          "text": "K = Et³/[4(1 − ν²)]",
+          "latex": "K = \\frac{E t^3}{4(1 - \\nu^2)}"
+        },
+        {
+          "text": "    /(b_1²h_w + b_1³ + 0.5b_1b_2h_w·k_f)",
+          "latex": "\\quad \\cdot \\frac{1}{b_1^2 h_w + b_1^3 + 0.5 b_1 b_2 h_w k_f}"
+        },
+        {
+          "text": "σ_cr,s = 2√(K·E·I_s)/A_s; λ̄_d = √(f_yb/σ_cr,s)",
+          "latex": "\\sigma_{cr,s} = \\frac{2\\sqrt{K E I_s}}{A_s}, \\quad \\bar{\\lambda}_d = \\sqrt{f_{yb}/\\sigma_{cr,s}}"
+        },
+        {
+          "text": "χ_d = 1 | 1.47 − 0.723λ̄_d | 0.66/λ̄_d",
+          "latex": "\\chi_d = 1 \\ (\\bar{\\lambda}_d \\le 0.65), \\ 1.47 - 0.723\\bar{\\lambda}_d \\ (< 1.38), \\ 0.66/\\bar{\\lambda}_d"
+        },
+        {
+          "text": "iteration: λ̄_p,red = λ̄_p·√χ_d",
+          "latex": "\\text{iteration: } \\bar{\\lambda}_{p,red} = \\bar{\\lambda}_p \\sqrt{\\chi_d}"
+        },
+        {
+          "text": "A_s,red = χ_d·A_s·(f_yb/γ_M0)/σ_com,Ed ≤ A_s",
+          "latex": "A_{s,red} = \\chi_d A_s \\frac{f_{yb}/\\gamma_{M0}}{\\sigma_{com,Ed}} \\le A_s"
+        },
+        {
+          "text": "t_red = t·A_s,red/A_s",
+          "latex": "t_{red} = t\\, A_{s,red}/A_s"
+        }
+      ],
+      "assumptions": [
+        "The flange is uniformly compressed (ψ = 1, k_σ = 4, b_e1 = b_e2 = 0.5b_eff) and the lip is at 90° to the flange; ρ of the flange by EN 1993-1-5 (4.2) and of the lip by (4.3), as 5.5.2 refers.",
+        "b_1 and I_s are worked out from the flat effective parts b_e2 and c_eff by statics (own derivation); corners are not rounded (5.1 may need them).",
+        "In the iteration both b_e2 and c_eff are recomputed with λ̄_p·√χ_d, and K and I_s are updated; it stops when χ_d changes by less than 1e-5.",
+        "σ_com,Ed defaults to f_yb/γ_M0, giving A_s,red = χ_d·A_s."
+      ],
+      "limitations": [
+        "Double edge folds (5.13d), (5.13e), (5.14b) and the general δ of (5.10a) with C_θ are not covered; give K for other cases.",
+        "Local buckling of the web and the overall member buckling (6.2) are separate checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-3:2006 incl. AC:2009, Eurocode 3: Design of steel structures, Part 1-3: Supplementary rules for cold-formed members and sheeting",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.5.2; 5.5.3.1 (5.9), (5.10b), (5.12a) to (5.12d); 5.5.3.2 (1) to (12), (5.13a) to (5.13c), (5.14a), (5.15) to (5.17), figures 5.6 to 5.8; 2(3) for γ_M0",
+          "note": "Read from the page images of a public copy on 2026-12-22 (PDF pages 27 to 33). K = u/δ (5.9); for lipped C and Z sections K_1 = Et³/[4(1 − ν²)]·1/(b_1²h_w + b_1³ + 0.5b_1b_2h_w·k_f) (5.10b), k_f = 0 with flange 2 in tension, A_s2/A_s1 with flange 2 also in compression, 1 for a symmetric section in compression. Step 1: b_e1, b_e2 by 5.5.2 with b_p doubly supported (EN 1993-1-5 table 4.1); c_eff = ρ·b_p,c (5.13a) with k_σ = 0.5 for b_p,c/b_p ≤ 0.35 (5.13b) and 0.5 + 0.83·∛((b_p,c/b_p − 0.35)²) up to 0.6 (5.13c); A_s = t(b_e2 + c_eff) (5.14a). Step 2: σ_cr,s = 2√(K·E·I_s)/A_s (5.15); χ_d = 1 for λ̄_d ≤ 0.65, 1.47 − 0.723λ̄_d below 1.38, 0.66/λ̄_d above (5.12), λ̄_d = √(f_yb/σ_cr,s). Step 3 (optional): ρ again with λ̄_p,red = λ̄_p·√χ_d (5.16) until χ_d,n ≈ χ_d,(n−1) with χ_d,n ≤ χ_d,(n−1). A_s,red = χ_d·A_s·(f_yb/γ_M0)/σ_com,Ed ≤ A_s (5.17), t_red = t·A_s,red/A_s (12). Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7003",
+        "mechanical/G-7007",
+        "mechanical/G-5004",
+        "mechanical/G-5005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "distortional buckling edge stiffener",
+        "lipped channel chi d",
+        "EN 1993-1-3 5.5.3.2",
+        "reduced thickness t red",
+        "冷弯 卷边 畸变屈曲",
+        "边缘加劲 弹簧刚度 χd"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7004-en-edge-stiffener-distortional",
+      "guidance": "Use this for distortional buckling of the lipped flange of a cold-formed C or Z section to Eurocode 3 Part 1-3: from the flat widths of flange and lip it gives the effective widths, the spring stiffness K, σ_cr,s, χ_d and the reduced thickness t_red of 5.5.3.2, with the optional iteration. It is part of the hosted service.",
+      "updated": "2026-12-22T04:19:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "7a523191ebba7bc3",
+      "featured_case": "G-7004-V1",
+      "featured_cases": [
+        {
+          "id": "G-7004-V1",
+          "title": "Lipped C 200×70×20×1.5, symmetric compression, step 2 only",
+          "kind": "hand_calculation",
+          "source": "b_p,c/b_p = 0.286 ≤ 0.35 so k_σ = 0.5 (5.13b); b_e2 = 27.248, c_eff = 18.956 mm; A_s = 69.306 mm², b_1 = 61.966, I_s = 2365.4 mm⁴; K (5.10b, k_f = 1) = 0.14010 N/mm²; σ_cr,s = 240.73 MPa; χ_d = 0.5982; t_red = 0.8973 mm.",
+          "inputs": {
+            "yield_strength": "350 MPa",
+            "thickness": "1.5 mm",
+            "flange_width": "70 mm",
+            "lip_width": "20 mm",
+            "web_depth": "200 mm",
+            "iterate": "no"
+          },
+          "expect": {
+            "warnings": [
+              "distortional_reduction"
+            ],
+            "results": {
+              "chi_d": {
+                "value": 0.598227,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "reduced_area": {
+                "value": 41.4604,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "reduced_thickness": {
+                "value": 0.89734,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "stiffener_area": {
+                "value": 69.3055,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "stiffener_inertia": {
+                "value": 2365.42,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              },
+              "spring_stiffness": {
+                "value": 0.140095,
+                "unit": "N/mm**2",
+                "rel_tol": 1e-05
+              },
+              "critical_stress": {
+                "value": 240.734,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "distortional_slenderness": {
+                "value": 1.20577,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "lip_effective_width": {
+                "value": 18.9559,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "flange_effective_width": {
+                "value": 27.2477,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "flange_effective_width_web": {
+                "value": 27.2477,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "centroid_distance": {
+                "value": 61.9656,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "lip_buckling_factor": {
+                "value": 0.5,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "flange_reduction": {
+                "value": 0.778507,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "lip_reduction": {
+                "value": 0.947797,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "first_chi_d": {
+                "value": 0.598227,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "first_critical_stress": {
+                "value": 240.734,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "iterations": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-7005",
+      "name": "Distortional buckling of an element with an intermediate stiffener (EN 1993-1-3 5.5.3.3)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Reduction factor χ_d and reduced thickness t_red of one intermediate stiffener (groove or bend) in a compressed plane element by EN 1993-1-3 5.5.3.3: effective widths b_1,e2 and b_2,e1, A_s (5.18), K from (5.11) with no rotational restraint or given, σ_cr,s (5.19), χ_d (5.12) and the optional iteration (5.20).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "yield_strength",
+          "description": "Basic yield strength f_yb.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_yb",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{\\mathrm{yb}}"
+        },
+        {
+          "name": "thickness",
+          "description": "Design core thickness t.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "flat_width_1",
+          "description": "Notional flat width b_p,1 on side 1 of the stiffener.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_p,1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{p,1}"
+        },
+        {
+          "name": "flat_width_2",
+          "description": "Notional flat width b_p,2 on side 2 of the stiffener.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_p,2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{p,2}"
+        },
+        {
+          "name": "stiffener_width",
+          "description": "Developed width b_s of the stiffener (figure 5.9).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{s}"
+        },
+        {
+          "name": "stiffener_offset",
+          "description": "Distance e_s from the plate midline to the centroid of the stiffener width b_s.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "e_s",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "e_s"
+        },
+        {
+          "name": "stiffener_own_inertia",
+          "description": "Second moment of area I_s0 of the stiffener width b_s about its own centroid, parallel to the plate.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "I_s0",
+          "unit": "mm**4",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm**4"
+          },
+          "symbol_latex": "I_{\\mathrm{s0}}"
+        },
+        {
+          "name": "spring_method",
+          "description": "K from (5.11) with C_θ = 0 (no_rotation) or given.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no_rotation",
+            "given"
+          ],
+          "default": {
+            "value": "no_rotation",
+            "reason": "conservative alternative of 5.5.3.1(6)"
+          }
+        },
+        {
+          "name": "stiffener_position_1",
+          "description": "b_1 from support 1 to the stiffener centre (figure 5.9).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "stiffener_position_2",
+          "description": "b_2 from support 2 to the stiffener centre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_{2}"
+        },
+        {
+          "name": "spring_stiffness",
+          "description": "Spring stiffness K per unit length, for spring_method given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "K",
+          "unit": "N/mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "N/mm**2"
+          },
+          "symbol_latex": "K"
+        },
+        {
+          "name": "iterate",
+          "description": "Refine χ_d by the iteration of 5.5.3.3(9) (yes or no).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "yes",
+            "no"
+          ],
+          "default": {
+            "value": "yes",
+            "reason": "optional step 3 of 5.5.3.3(3)"
+          }
+        },
+        {
+          "name": "design_stress",
+          "description": "σ_com,Ed at the stiffener centreline for (5.21).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "σ_com,Ed",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "\\sigma_{\\mathrm{com},\\mathrm{Ed}}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "E.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "ν.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "gamma_m0",
+          "description": "Partial factor γ_M0.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M0",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "soft_max": 1.25,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "value recommended in EN 1993-1-3 2(3)",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M0}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "chi_d",
+          "description": "Distortional reduction factor χ_d (5.12).",
+          "unit": "1",
+          "symbol": "χ_d",
+          "symbol_latex": "χ_{d}"
+        },
+        {
+          "name": "reduced_area",
+          "description": "A_s,red (5.21).",
+          "unit": "mm**2",
+          "symbol": "A_s,red",
+          "symbol_latex": "A_{s,\\mathrm{red}}"
+        },
+        {
+          "name": "reduced_thickness",
+          "description": "t_red = t·A_s,red/A_s (11).",
+          "unit": "mm",
+          "symbol": "t_red",
+          "symbol_latex": "t_{\\mathrm{red}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "stiffener_area",
+          "description": "A_s (5.18).",
+          "unit": "mm**2",
+          "symbol": "A_s",
+          "symbol_latex": "A_s"
+        },
+        {
+          "name": "stiffener_inertia",
+          "description": "I_s about axis a-a of the effective stiffener.",
+          "unit": "mm**4",
+          "symbol": "I_s",
+          "symbol_latex": "I_s"
+        },
+        {
+          "name": "spring_stiffness",
+          "description": "K (5.11) or given.",
+          "unit": "N/mm**2",
+          "symbol": "K",
+          "symbol_latex": "K"
+        },
+        {
+          "name": "critical_stress",
+          "description": "σ_cr,s (5.19).",
+          "unit": "MPa",
+          "symbol": "σ_cr,s",
+          "symbol_latex": "\\sigma_{\\mathrm{cr},s}"
+        },
+        {
+          "name": "distortional_slenderness",
+          "description": "λ̄_d (5.12d).",
+          "unit": "1",
+          "symbol": "λ̄_d",
+          "symbol_latex": "\\mathrm{λ̄}_{d}"
+        },
+        {
+          "name": "effective_width_1",
+          "description": "b_1,e2 next to the stiffener.",
+          "unit": "mm",
+          "symbol": "b_1,e2",
+          "symbol_latex": "b_{1,\\mathrm{e2}}"
+        },
+        {
+          "name": "effective_width_2",
+          "description": "b_2,e1 next to the stiffener.",
+          "unit": "mm",
+          "symbol": "b_2,e1",
+          "symbol_latex": "b_{2,\\mathrm{e1}}"
+        },
+        {
+          "name": "reduction_1",
+          "description": "ρ of b_p,1.",
+          "unit": "1",
+          "symbol": "ρ_1",
+          "symbol_latex": "\\rho_{1}"
+        },
+        {
+          "name": "reduction_2",
+          "description": "ρ of b_p,2.",
+          "unit": "1",
+          "symbol": "ρ_2",
+          "symbol_latex": "\\rho_{2}"
+        },
+        {
+          "name": "first_chi_d",
+          "description": "χ_d of step 2, before iteration.",
+          "unit": "1",
+          "symbol": "χ_d,1",
+          "symbol_latex": "χ_{d,1}"
+        },
+        {
+          "name": "first_critical_stress",
+          "description": "σ_cr,s of step 2.",
+          "unit": "MPa",
+          "symbol": "σ_cr,s,1",
+          "symbol_latex": "\\sigma_{\\mathrm{cr},s,1}"
+        },
+        {
+          "name": "iterations",
+          "description": "Number of iterations of step 3.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "b_1,e2 = 0.5ρ_1·b_p,1; b_2,e1 = 0.5ρ_2·b_p,2 (k_σ = 4)",
+          "latex": "b_{1,e2} = 0.5\\rho_1 b_{p,1}, \\quad b_{2,e1} = 0.5\\rho_2 b_{p,2} \\ (k_\\sigma = 4)"
+        },
+        {
+          "text": "A_s = t(b_1,e2 + b_2,e1 + b_s)",
+          "latex": "A_s = t\\,(b_{1,e2} + b_{2,e1} + b_s)"
+        },
+        {
+          "text": "K = 3(b_1 + b_2)Et³/[12(1 − ν²)b_1²b_2²]",
+          "latex": "K = \\frac{3(b_1 + b_2) E t^3}{12(1 - \\nu^2) b_1^2 b_2^2}"
+        },
+        {
+          "text": "I_s = I_s0 + t·b_s·e_s² + Σb_e·t³/12 − A_s·y_c²",
+          "latex": "I_s = I_{s0} + t b_s e_s^2 + \\textstyle\\sum b_e t^3/12 - A_s y_c^2"
+        },
+        {
+          "text": "σ_cr,s = 2√(K·E·I_s)/A_s; λ̄_d = √(f_yb/σ_cr,s)",
+          "latex": "\\sigma_{cr,s} = \\frac{2\\sqrt{K E I_s}}{A_s}, \\quad \\bar{\\lambda}_d = \\sqrt{f_{yb}/\\sigma_{cr,s}}"
+        },
+        {
+          "text": "χ_d = 1 | 1.47 − 0.723λ̄_d | 0.66/λ̄_d",
+          "latex": "\\chi_d = 1 \\ (\\bar{\\lambda}_d \\le 0.65), \\ 1.47 - 0.723\\bar{\\lambda}_d \\ (< 1.38), \\ 0.66/\\bar{\\lambda}_d"
+        },
+        {
+          "text": "iteration: λ̄_p,red = λ̄_p·√χ_d",
+          "latex": "\\text{iteration: } \\bar{\\lambda}_{p,red} = \\bar{\\lambda}_p \\sqrt{\\chi_d}"
+        },
+        {
+          "text": "A_s,red = χ_d·A_s·(f_yb/γ_M0)/σ_com,Ed ≤ A_s",
+          "latex": "A_{s,red} = \\chi_d A_s \\frac{f_{yb}/\\gamma_{M0}}{\\sigma_{com,Ed}} \\le A_s"
+        },
+        {
+          "text": "t_red = t·A_s,red/A_s",
+          "latex": "t_{red} = t\\, A_{s,red}/A_s"
+        }
+      ],
+      "assumptions": [
+        "The element is uniformly compressed (ψ = 1, k_σ = 4); ρ of each flat part by EN 1993-1-5 (4.2) as 5.5.2 refers.",
+        "K = u/δ with δ of (5.11), the conservative case C_θ,1 = C_θ,2 = 0; give K when rotational restraint is counted.",
+        "I_s is assembled from the user's stiffener geometry (b_s, e_s, I_s0) and the flat effective parts at the plate midline by the parallel axis rule, y_c = t·b_s·e_s/A_s (own derivation).",
+        "σ_com,Ed defaults to f_yb/γ_M0, giving A_s,red = χ_d·A_s; the iteration stops when χ_d changes by less than 1e-5."
+      ],
+      "limitations": [
+        "One stiffener only; two equal stiffeners and the trapezoidal sheeting rules of 5.5.3.4 are not covered.",
+        "Local buckling of the stiffener itself and overall member buckling are separate checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-3:2006 incl. AC:2009, Eurocode 3: Design of steel structures, Part 1-3: Supplementary rules for cold-formed members and sheeting",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.5.2; 5.5.3.1 (5.9), (5.11), (5.12a) to (5.12d); 5.5.3.3 (1) to (11), (5.18) to (5.21), figure 5.9; 2(3) for γ_M0",
+          "note": "Read from the page images of a public copy on 2026-12-22 (PDF pages 27, 29, 33, 34). K = u/δ (5.9); for an intermediate stiffener C_θ,1 and C_θ,2 may conservatively be taken as zero and δ = u·b_1²b_2²/[3(b_1 + b_2)]·12(1 − ν²)/(Et³) (5.11). b_1,e2 and b_2,e1 by 5.5.2 with b_p,1 and b_p,2 doubly supported (EN 1993-1-5 table 4.1); A_s = t(b_1,e2 + b_2,e1 + b_s) (5.18); σ_cr,s = 2√(K·E·I_s)/A_s (5.19), I_s about axis a-a of the effective stiffener; χ_d by 5.5.3.1(7) (5.12); optional iteration with λ̄_p,red = λ̄_p·√χ_d (5.20); A_s,red = χ_d·A_s·(f_yb/γ_M0)/σ_com,Ed ≤ A_s (5.21), t_red = t·A_s,red/A_s (11). Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7004",
+        "mechanical/G-7007",
+        "mechanical/G-5004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        }
+      },
+      "keywords": [
+        "intermediate stiffener distortional buckling",
+        "groove stiffener chi d",
+        "EN 1993-1-3 5.5.3.3",
+        "stiffened flange sheeting",
+        "冷弯 中间加劲肋 畸变屈曲",
+        "中间加劲 折减厚度"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7005-en-intermediate-stiffener-distortional",
+      "guidance": "Use this for a compressed cold-formed plate element with one intermediate stiffener (groove or bend) to Eurocode 3 Part 1-3 5.5.3.3: from the flat widths and the stiffener geometry it gives A_s, I_s, K, σ_cr,s, χ_d and the reduced thickness t_red. It is part of the hosted service.",
+      "updated": "2026-12-22T04:19:48+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "f669b4019e1d9b3d",
+      "featured_case": "G-7005-V1",
+      "featured_cases": [
+        {
+          "id": "G-7005-V1",
+          "title": "V-groove in a 0.75 mm flange, C_θ = 0, step 2 only",
+          "kind": "hand_calculation",
+          "source": "b_1,e2 = b_2,e1 = 14.103 mm; A_s = t(b_1,e2 + b_2,e1 + 20) = 36.154 mm²; I_s = 173.20 mm⁴; K = 3(b_1 + b_2)Et³/[12(1 − ν²)b_1²b_2²] = 0.38942 N/mm²; σ_cr,s = 208.19 MPa; χ_d = 0.5326.",
+          "inputs": {
+            "yield_strength": "350 MPa",
+            "thickness": "0.75 mm",
+            "flat_width_1": "40 mm",
+            "flat_width_2": "40 mm",
+            "stiffener_width": "20 mm",
+            "stiffener_offset": "3.535534 mm",
+            "stiffener_own_inertia": "62.500000 mm**4",
+            "stiffener_position_1": "50 mm",
+            "stiffener_position_2": "50 mm",
+            "iterate": "no"
+          },
+          "expect": {
+            "warnings": [
+              "distortional_reduction"
+            ],
+            "results": {
+              "chi_d": {
+                "value": 0.532572,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "reduced_area": {
+                "value": 19.2545,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "reduced_thickness": {
+                "value": 0.399429,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "stiffener_area": {
+                "value": 36.1538,
+                "unit": "mm**2",
+                "rel_tol": 1e-05
+              },
+              "stiffener_inertia": {
+                "value": 173.199,
+                "unit": "mm**4",
+                "rel_tol": 1e-05
+              },
+              "spring_stiffness": {
+                "value": 0.389423,
+                "unit": "N/mm**2",
+                "rel_tol": 1e-05
+              },
+              "critical_stress": {
+                "value": 208.194,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "distortional_slenderness": {
+                "value": 1.29658,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "effective_width_1": {
+                "value": 14.1026,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "effective_width_2": {
+                "value": 14.1026,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "reduction_1": {
+                "value": 0.705128,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "reduction_2": {
+                "value": 0.705128,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "first_chi_d": {
+                "value": 0.532572,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "first_critical_stress": {
+                "value": 208.194,
+                "unit": "MPa",
+                "rel_tol": 1e-05
+              },
+              "iterations": {
+                "value": 0.0,
+                "unit": "1",
+                "abs_tol": 1e-09
               }
             }
           }

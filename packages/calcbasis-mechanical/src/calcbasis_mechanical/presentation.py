@@ -2439,6 +2439,20 @@ PIPING = {
             "Use this for a compressed Eurocode 3 plate panel, unstiffened or with longitudinal stiffeners, where column-like buckling may govern: it gives the plate type ρ, the column type χ_c and the interpolated ρ_c of EN 1993-1-5 4.5.4, with σ_cr,p from Annex A if needed. It is part of the hosted service."
         ),
     },
+    "mechanical/G-7004": {
+        "group": "steel-cold-formed",
+        "slug": "g-7004-en-edge-stiffener-distortional",
+        "guidance": (
+            "Use this for distortional buckling of the lipped flange of a cold-formed C or Z section to Eurocode 3 Part 1-3: from the flat widths of flange and lip it gives the effective widths, the spring stiffness K, σ_cr,s, χ_d and the reduced thickness t_red of 5.5.3.2, with the optional iteration. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7005": {
+        "group": "steel-cold-formed",
+        "slug": "g-7005-en-intermediate-stiffener-distortional",
+        "guidance": (
+            "Use this for a compressed cold-formed plate element with one intermediate stiffener (groove or bend) to Eurocode 3 Part 1-3 5.5.3.3: from the flat widths and the stiffener geometry it gives A_s, I_s, K, σ_cr,s, χ_d and the reduced thickness t_red. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
