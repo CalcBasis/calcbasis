@@ -14218,7 +14218,7 @@ Tier `open` · version 1.0.0 · verified by test cases, open to community checki
 
 Pressure and power a pump still needs when nothing moves: with valves that let the oil back to the tank in their middle position, or with closed valves and a pump that only covers the leakage, with the energy and its cost over a year.
 
-When to use: Use this to compare a circuit that lets the pump run free with one that holds its pressure, and to see what the idle hours cost. Also check that enough pressure is left to shift pilot-operated valves. Unloading a pump with an accumulator is in mechanical/F-6101.
+When to use: Use this to compare a circuit that lets the pump run free with one that holds its pressure, and to see what the idle hours cost. Also check that enough pressure is left to shift pilot-operated valves. Unloading a pump with an accumulator is in mechanical/F-6112.
 
 **Inputs**
 
@@ -20932,7 +20932,7 @@ Tier `open` · version 1.0.0 · verified by test cases, open to community checki
 
 Time from the electric signal to the first movement of a pneumatic cylinder: switching of the valve, the wave through the tube, and the time in which one chamber fills and the other empties until the piston breaks loose.
 
-When to use: Use this when a machine waits for its cylinders: it shows whether the valve, the tube or the emptying of the other chamber takes the time. A larger exhaust or a quick exhaust valve on the cylinder helps most. The travel time itself is in mechanical/F-9105.
+When to use: Use this when a machine waits for its cylinders: it shows whether the valve, the tube or the emptying of the other chamber takes the time. A larger exhaust or a quick exhaust valve on the cylinder helps most. The travel time itself is in mechanical/F-9215.
 
 **Inputs**
 
@@ -20983,7 +20983,7 @@ When to use: Use this when a machine waits for its cylinders: it shows whether t
 **Limitations**
 
 - When the chamber fills fast the air gets warmer and the pressure rises up to 1.4 times faster.
-- The volume of the tube is counted as part of the chamber; long thin tubes are slower. The way after the start is in mechanical/F-9105 and mechanical/F-9104.
+- The volume of the tube is counted as part of the chamber; long thin tubes are slower. The way after the start is in mechanical/F-9215 and its end in mechanical/F-9104.
 
 **Methods and sources**
 
@@ -20993,7 +20993,7 @@ When to use: Use this when a machine waits for its cylinders: it shows whether t
 
 **Verification**: 5 cases (1 boundary, 3 hand_calculation, 1 reject), in [`validation/mechanical/F-9213.yaml`](validation/mechanical/F-9213.yaml).
 
-Related: `mechanical/F-9210`, `mechanical/F-9408`, `mechanical/F-9105`, `mechanical/F-9102`
+Related: `mechanical/F-9210`, `mechanical/F-9408`, `mechanical/F-9215`, `mechanical/F-9102`
 
 **History**
 

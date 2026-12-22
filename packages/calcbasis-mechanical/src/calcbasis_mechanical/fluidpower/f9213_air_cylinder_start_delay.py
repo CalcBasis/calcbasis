@@ -244,7 +244,7 @@ register(
             ("When the chamber fills fast the air gets warmer and the pressure rises up to 1.4 times faster."),
             (
                 "The volume of the tube is counted as part of the chamber; long thin tubes are slower. The way "
-                "after the start is in mechanical/F-9105 and mechanical/F-9104."
+                "after the start is in mechanical/F-9215 and its end in mechanical/F-9104."
             ),
         ),
         sources=(
@@ -255,7 +255,7 @@ register(
         related=(
             "mechanical/F-9210",
             "mechanical/F-9408",
-            "mechanical/F-9105",
+            "mechanical/F-9215",
             "mechanical/F-9102",
         ),
         formula=_formula,

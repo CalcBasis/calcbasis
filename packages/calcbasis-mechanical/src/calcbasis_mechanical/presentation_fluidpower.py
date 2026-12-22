@@ -2747,7 +2747,7 @@ FLUID_POWER = {
         "guidance": (
             "Use this to compare a circuit that lets the pump run free with one that holds its pressure, and to "
             "see what the idle hours cost. Also check that enough pressure is left to shift pilot-operated "
-            "valves. Unloading a pump with an accumulator is in mechanical/F-6101."
+            "valves. Unloading a pump with an accumulator is in mechanical/F-6112."
         ),
         "formulas_latex": [
             r"\text{open centre:} \ p_0 = z\, \Delta p_N \left( \frac{Q}{Q_N} \right)^2 + p_T, \quad Q_0 = Q",
@@ -4539,7 +4539,7 @@ FLUID_POWER = {
         "guidance": (
             "Use this when a machine waits for its cylinders: it shows whether the valve, the tube or the "
             "emptying of the other chamber takes the time. A larger exhaust or a quick exhaust valve on the "
-            "cylinder helps most. The travel time itself is in mechanical/F-9105."
+            "cylinder helps most. The travel time itself is in mechanical/F-9215."
         ),
         "formulas_latex": [
             r"\frac{dp_A}{dt} = \frac{C_1 p_1}{V_1}\, \psi \! \left( \frac{p_A}{p_1} \right) \sqrt{\frac{T}{T_0}}",
