@@ -205,11 +205,12 @@ for (const f of readdirSync(notesDir).filter((n) => n.endsWith('.mdx'))) {
 }
 
 // Cloudflare refuses a deploy with more than 2000 static rules in _redirects; the dry run does not notice it.
-// Every calculation page has its short id either as a rule or as a redirect page (short-id-pages.mjs).
+// Every calculation page has a redirect page at its short id (short-id-pages.mjs), and a rule must not lead elsewhere.
 {
   const rules = read('dist/_redirects').split('\n').filter(Boolean);
   if (rules.length > 2000) problems.push(`_redirects: ${rules.length} rules, Cloudflare allows 2000`);
-  const short = new Map([...rules.map((r) => r.split(' ')), ...generated.short_id_pages].map(([from, to]) => [from, to]));
+  const short = new Map(generated.short_id_pages);
+  for (const [from, to] of rules.map((r) => r.split(' '))) if (short.get(from) !== to) problems.push(`_redirects: ${from} leads to ${to}`);
   for (const c of [...open, ...closed]) {
     const [domain, id] = c.id.toLowerCase().split('/');
     if (c.slug !== id && short.get(`/calculations/${domain}/${id}/`) !== `/calculations/${domain}/${c.slug}/`) problems.push(`${c.id}: the short address does not lead to its page`);
