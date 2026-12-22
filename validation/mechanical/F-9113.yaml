@@ -1,0 +1,130 @@
+calculation: mechanical/F-9113
+cases:
+- id: F-9113-V1
+  title: Bore 63 at 6 bar with a 1 mm throttle
+  kind: hand_calculation
+  source: '1870.3472 N of air, 10 % friction and 800 N of load leave 883.3125 N: 8.368068 bar on 1055.5751 mm² of oil. A
+    hole of 1 mm lets it go at 19.580328 mm/s, without the load at 27.029944; for 50 mm/s it needs 1.597994 mm.'
+  inputs:
+    bore_diameter: 63 mm
+    supply_pressure: 6 bar
+    load_force: 800 N
+    oil_bore: 40 mm
+    oil_rod: 16 mm
+    throttle_diameter: 1 mm
+    speed: 50 mm/s
+  expect:
+    no_warnings: true
+    results:
+      air_force:
+        value: 1870.34719
+        unit: N
+        rel_tol: 1.0e-06
+      braking_force:
+        value: 883.312468
+        unit: N
+        rel_tol: 1.0e-06
+      oil_pressure:
+        value: 8.36806819
+        unit: bar
+        rel_tol: 1.0e-06
+      speed_reached:
+        value: 19.5803278
+        unit: mm/s
+        rel_tol: 1.0e-06
+      speed_without_load:
+        value: 27.0299441
+        unit: mm/s
+        rel_tol: 1.0e-06
+      speed_change:
+        value: 0.380464332
+        unit: '1'
+        rel_tol: 1.0e-06
+      oil_flow:
+        value: 1.24011043
+        unit: L/min
+        rel_tol: 1.0e-06
+      needed_throttle_diameter:
+        value: 1.59799355
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_without_load:
+        value: 15.946875
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-9113-V2
+  title: Return stroke against a back pressure
+  kind: hand_calculation
+  source: 'The air pushes on the rod side, 0.5 bar on the full piston: 1525.9894 N, 1057.8042 N of them for the brake.'
+  inputs:
+    bore_diameter: 63 mm
+    supply_pressure: 6 bar
+    load_force: 300 N
+    oil_bore: 40 mm
+    oil_rod: 16 mm
+    air_rod_diameter: 20 mm
+    exhaust_pressure: 0.5 bar
+    speed: 50 mm/s
+  expect:
+    no_warnings: true
+    results:
+      air_force:
+        value: 1525.98936
+        unit: N
+        rel_tol: 1.0e-06
+      braking_force:
+        value: 1057.8042
+        unit: N
+        rel_tol: 1.0e-06
+      speed_reached:
+        value: 50.0
+        unit: mm/s
+        rel_tol: 1.0e-06
+      needed_throttle_area:
+        value: 1.83271302
+        unit: mm**2
+        rel_tol: 1.0e-06
+- id: F-9113-B1
+  title: No load
+  kind: boundary
+  source: Without a load nothing changes when the load goes away.
+  inputs:
+    bore_diameter: 63 mm
+    supply_pressure: 6 bar
+    load_force: 0 N
+    oil_bore: 40 mm
+    oil_rod: 16 mm
+    throttle_diameter: 1 mm
+  expect:
+    results:
+      speed_change:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      speed_reached:
+        value: 27.0299441
+        unit: mm/s
+        rel_tol: 1.0e-06
+- id: F-9113-R1
+  title: Load too heavy
+  kind: reject
+  source: The air pushes with 1870 N, less friction.
+  inputs:
+    bore_diameter: 63 mm
+    supply_pressure: 6 bar
+    load_force: 1800 N
+    oil_bore: 40 mm
+    oil_rod: 16 mm
+    throttle_diameter: 1 mm
+  expect_error: out_of_scope
+- id: F-9113-R2
+  title: Neither throttle nor speed
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    bore_diameter: 63 mm
+    supply_pressure: 6 bar
+    load_force: 800 N
+    oil_bore: 40 mm
+    oil_rod: 16 mm
+  expect_error: missing_input

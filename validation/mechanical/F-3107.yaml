@@ -1,0 +1,141 @@
+calculation: mechanical/F-3107
+cases:
+- id: F-3107-V1
+  title: Twelve M12 bolts at 250 bar
+  kind: hand_calculation
+  source: '196.34954 kN on the head, 16.362462 kN for each bolt and 51.362462 kN with the preload: 609.2819 MPa. The strip
+    of 392.6991 x 35 mm is bent with 12.5 mm of arm to 96.09314 MPa.'
+  inputs:
+    pressure: 250 bar
+    seal_diameter: 100 mm
+    barrel_diameter: 125 mm
+    bolt_circle: 150 mm
+    flange_thickness: 35 mm
+    bolt_count: 12
+    bolt_stress_area: 84.3 mm**2
+    preload: 35 kN
+    allowable_stress: 200 MPa
+    bolt_yield: 900 MPa
+  expect:
+    no_warnings: true
+    results:
+      pressure_force:
+        value: 196.349541
+        unit: kN
+        rel_tol: 1.0e-06
+      working_load:
+        value: 16.3624617
+        unit: kN
+        rel_tol: 1.0e-06
+      largest_bolt_force:
+        value: 51.3624617
+        unit: kN
+        rel_tol: 1.0e-06
+      bolt_stress:
+        value: 609.281871
+        unit: MPa
+        rel_tol: 1.0e-06
+      flange_stress:
+        value: 96.0931358
+        unit: MPa
+        rel_tol: 1.0e-06
+      bolt_spacing:
+        value: 38.8228568
+        unit: mm
+        rel_tol: 1.0e-06
+      clamping_ratio:
+        value: 2.13904244
+        unit: '1'
+        rel_tol: 1.0e-06
+      needed_thickness:
+        value: 24.2604711
+        unit: mm
+        rel_tol: 1.0e-06
+      bolt_safety:
+        value: 1.47714882
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3107-V2
+  title: Thin flange and loose bolts
+  kind: hand_calculation
+  source: With 10 kN of preload each bolt carries 26.362462 kN; 15 mm of flange are bent to 268.5258 MPa.
+  inputs:
+    pressure: 250 bar
+    seal_diameter: 100 mm
+    barrel_diameter: 125 mm
+    bolt_circle: 150 mm
+    flange_thickness: 15 mm
+    bolt_count: 12
+    bolt_stress_area: 84.3 mm**2
+    preload: 10 kN
+    allowable_stress: 200 MPa
+    bolt_yield: 300 MPa
+  expect:
+    warnings:
+    - bolts_yield
+    - flange_too_thin
+    - joint_opens
+    results:
+      flange_stress:
+        value: 268.52583
+        unit: MPa
+        rel_tol: 1.0e-06
+      clamping_ratio:
+        value: 0.611154981
+        unit: '1'
+        rel_tol: 1.0e-06
+      bolt_safety:
+        value: 0.959318604
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3107-B1
+  title: Preload equal to the pressure share
+  kind: boundary
+  source: 'The head is just about to lift off: the ratio is 1, without a warning.'
+  inputs:
+    pressure: 250 bar
+    seal_diameter: 100 mm
+    barrel_diameter: 125 mm
+    bolt_circle: 150 mm
+    flange_thickness: 35 mm
+    bolt_count: 12
+    bolt_stress_area: 84.3 mm**2
+    preload: 16.3624617374468 kN
+  expect:
+    results:
+      clamping_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_bolt_force:
+        value: 32.7249235
+        unit: kN
+        rel_tol: 1.0e-06
+- id: F-3107-R1
+  title: Bolt circle inside the barrel
+  kind: reject
+  source: The bolts would sit in the wall.
+  inputs:
+    pressure: 250 bar
+    seal_diameter: 100 mm
+    barrel_diameter: 125 mm
+    bolt_circle: 120 mm
+    flange_thickness: 35 mm
+    bolt_count: 12
+    bolt_stress_area: 84.3 mm**2
+    preload: 35 kN
+  expect_error: out_of_scope
+- id: F-3107-R2
+  title: Seal larger than the barrel
+  kind: reject
+  source: Diameters swapped.
+  inputs:
+    pressure: 250 bar
+    seal_diameter: 130 mm
+    barrel_diameter: 125 mm
+    bolt_circle: 150 mm
+    flange_thickness: 35 mm
+    bolt_count: 12
+    bolt_stress_area: 84.3 mm**2
+    preload: 35 kN
+  expect_error: out_of_scope

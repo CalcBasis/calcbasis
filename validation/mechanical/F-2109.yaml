@@ -1,0 +1,128 @@
+calculation: mechanical/F-2109
+cases:
+- id: F-2109-V1
+  title: 200 bar on gears of 44 mm
+  kind: hand_calculation
+  source: The pressure on 20,000 pieces of the edge, down to the contact at the pitch point, adds up to 13.17324 kN and
+    a moment of 30.7500 N·m on each gear. The teeth press with 1.72229 kN. Together 11.53916 kN on the driving and 14.77597
+    kN on the driven gear.
+  inputs:
+    pressure_difference: 200 bar
+    tip_diameter: 44 mm
+    centre_distance: 38 mm
+    gear_width: 25 mm
+    suction_angle: 40 deg
+    delivery_angle: 60 deg
+    bearing_diameter: 20 mm
+    bearing_length: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      pressure_force:
+        value: 13.1732369
+        unit: kN
+        rel_tol: 1.0e-05
+      tooth_force:
+        value: 1.72228771
+        unit: kN
+        rel_tol: 1.0e-05
+      force_on_driver:
+        value: 11.5391556
+        unit: kN
+        rel_tol: 1.0e-05
+      force_on_driven:
+        value: 14.7759681
+        unit: kN
+        rel_tol: 1.0e-05
+      shaft_torque:
+        value: 61.5
+        unit: N*m
+        rel_tol: 1.0e-05
+      bearing_pressure:
+        value: 18.4699601
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: F-2109-V2
+  title: Full pressure almost up to the inlet
+  kind: hand_calculation
+  source: 'The same sum with the full pressure over 250 degrees: 11.76019 kN on the driven gear.'
+  inputs:
+    pressure_difference: 200 bar
+    tip_diameter: 44 mm
+    centre_distance: 38 mm
+    gear_width: 25 mm
+    suction_angle: 30 deg
+    delivery_angle: 250 deg
+  expect:
+    no_warnings: true
+    results:
+      pressure_force:
+        value: 11.2698928
+        unit: kN
+        rel_tol: 1.0e-05
+      force_on_driven:
+        value: 11.760191
+        unit: kN
+        rel_tol: 1.0e-05
+      force_figure:
+        value: 0.534554136
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: F-2109-B1
+  title: Even rise over the whole casing
+  kind: boundary
+  source: 'With both angles zero the rise along the full circle leaves only the step at the teeth: 20 MPa x 25 mm x 19 mm
+    = 9.5 kN.'
+  inputs:
+    pressure_difference: 200 bar
+    tip_diameter: 44 mm
+    centre_distance: 38 mm
+    gear_width: 25 mm
+    suction_angle: 0 deg
+    delivery_angle: 0 deg
+  expect:
+    results:
+      pressure_force:
+        value: 9.5
+        unit: kN
+        rel_tol: 1.0e-06
+      shaft_torque:
+        value: 61.5
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: F-2109-R3
+  title: No pressure
+  kind: reject
+  source: Without a pressure difference there is no load to work out.
+  inputs:
+    pressure_difference: 0 bar
+    tip_diameter: 44 mm
+    centre_distance: 38 mm
+    gear_width: 25 mm
+    suction_angle: 40 deg
+    delivery_angle: 60 deg
+  expect_error: out_of_scope
+- id: F-2109-R1
+  title: Gears that do not mesh
+  kind: reject
+  source: Centre distance larger than the tip diameter.
+  inputs:
+    pressure_difference: 200 bar
+    tip_diameter: 44 mm
+    centre_distance: 45 mm
+    gear_width: 25 mm
+    suction_angle: 40 deg
+    delivery_angle: 60 deg
+  expect_error: out_of_scope
+- id: F-2109-R2
+  title: No casing left between the angles
+  kind: reject
+  source: 200 + 180 degrees are more than the whole circle.
+  inputs:
+    pressure_difference: 200 bar
+    tip_diameter: 44 mm
+    centre_distance: 38 mm
+    gear_width: 25 mm
+    suction_angle: 180 deg
+    delivery_angle: 200 deg
+  expect_error: out_of_scope
