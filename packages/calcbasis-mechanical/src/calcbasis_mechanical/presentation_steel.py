@@ -97,6 +97,7 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "F_EXX": r"F_{EXX}",
     "p_0": r"p_0",
     "w_a": r"w_a",
     "B_max": r"B_{max}",
@@ -8484,6 +8485,52 @@ STEEL = {
             r"T = \frac{s}{r}",
             r"s_r = r\, T_r",
             r"W_z = m A",
+        ],
+    },
+    "mechanical/G-6304": {
+        "group": "steel-joints",
+        "slug": "g-6304-seated-beam-connection",
+        "featured_case": "G-6304-V1",
+        "guidance": (
+            "Use this for a beam end that rests on a welded angle or on a bracket with a vertical stiffener. Enter the reaction, the beam and the seat. It first finds how much bearing the beam web needs, then puts the reaction there and checks the seat and its weld. The column or girder behind the seat needs its own check. For the beam end alone use mechanical/G-5209."
+        ),
+        "formulas_latex": [
+            r"l_b = \max\left(k,\ \frac{R}{\phi F_{yb} t_w} - 2.5 k,\ l_{b,crippling}\right)",
+            r"e = c + \frac{l_b}{2} \text{ (angle)}, \quad e = W - \frac{l_b}{2} \text{ (stiffened)}",
+            r"U_m = \frac{R (e - k_a)}{\phi F_y L t^2 / 4}",
+            r"f_s = \frac{R}{W t_s} \left(1 + \frac{6 |e - W/2|}{W}\right)",
+            r"q = \sqrt{\left(\frac{R}{L_w}\right)^2 + \left(\frac{R e y}{I_w}\right)^2}",
+        ],
+    },
+    "mechanical/G-6307": {
+        "group": "steel-joints",
+        "slug": "g-6307-base-plate-shear-lug",
+        "featured_case": "G-6307-V1",
+        "guidance": (
+            "Use this for a plate welded under a base plate to carry the shear that friction and anchor bolts do not take; mechanical/G-6306 gives that part. Enter the lug, the grout and the bearing stress that your concrete code allows. It returns how far the concrete, the plate and the welds are used, and the depth and thickness needed. Near a concrete edge, breakout may govern and must be checked apart."
+        ),
+        "formulas_latex": [
+            r"V_l = V - V_f",
+            r"p = \frac{V_l}{b (h_l - g)}",
+            r"M = V_l \left(g + \frac{h_l - g}{2}\right)",
+            r"t_r = \sqrt{\frac{4 M}{\phi F_y b}}",
+            r"q = \sqrt{\left(\frac{M}{(t + w) b}\right)^2 + \left(\frac{V_l}{2 b}\right)^2}",
+        ],
+    },
+    "mechanical/G-4313": {
+        "group": "steel-stability",
+        "slug": "g-4313-portal-frame-sway-stability",
+        "featured_case": "G-4313-V1",
+        "guidance": (
+            "Use this for a quick check of a single-span portal frame, flat or pitched. Enter the span, heights, the two second moments of area and the vertical load. It returns the critical load factor, the buckling length of the columns and, with a horizontal force, the sway. The rafter counts as free of axial force; for a long low pitched roof or a frame with several spans use mechanical/G-4314."
+        ),
+        "formulas_latex": [
+            r"s = \sqrt{(L/2)^2 + f^2}, \quad \rho = \frac{3 I_r h}{I_c s}",
+            r"\varphi \tan \varphi = \rho \text{ (pinned)}, \quad \tan \varphi = -\frac{\varphi}{\rho} \text{ (fixed)}",
+            r"\alpha_{cr} = \frac{2 \varphi^2 E I_c}{h^2 V}",
+            r"\delta = \frac{H h^3}{6 E I_c} \left(1 + \frac{3}{\rho}\right) \text{ (pinned)}",
+            r"\delta = \frac{H h^3}{24 E I_c} \cdot \frac{\rho + 4}{\rho + 1} \text{ (fixed)}",
+            r"\alpha_s = \frac{H h}{V \delta}",
         ],
     },
 }

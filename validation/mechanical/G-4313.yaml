@@ -1,0 +1,307 @@
+calculation: mechanical/G-4313
+cases:
+- id: G-4313-V1
+  title: Rectangular frame on pins
+  kind: hand_calculation
+  source: ρ = 3·6/10 = 1.8. δ = 20 000·6000³/(6·E·I)·(1 + 3/1.8).
+  inputs:
+    base: pinned
+    span: 20 m
+    column_height: 6 m
+    rafter_rise: 0 m
+    column_inertia: 200e6 mm^4
+    rafter_inertia: 200e6 mm^4
+    vertical_load: 400 kN
+    horizontal_force: 20 kN
+  expect:
+    warnings:
+    - second_order
+    results:
+      critical_load_factor:
+        value: 6.3684
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_factor:
+        value: 1.18628
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_length_factor:
+        value: 3.00672
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway:
+        value: 45.7143
+        unit: mm
+        rel_tol: 1.0e-05
+      sway_ratio:
+        value: 131.25
+        unit: '1'
+        rel_tol: 1.0e-05
+      eaves_moment:
+        value: 60.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      simple_critical_factor:
+        value: 6.5625
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_stiffness:
+        value: 437.5
+        unit: N/mm
+        rel_tol: 1.0e-05
+      rafter_stiffness_ratio:
+        value: 1.8
+        unit: '1'
+        rel_tol: 1.0e-05
+      rafter_length:
+        value: 10000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      buckling_angle:
+        value: 1.04486
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4313-V2
+  title: Pitched frame on pins
+  kind: cross_check
+  source: 'Separate plane frame program with geometric stiffness, 8 elements per member: sway and critical factor
+    agree within 0.2 %.'
+  inputs:
+    base: pinned
+    span: 24 m
+    column_height: 7 m
+    rafter_rise: 2.5 m
+    column_inertia: 336e6 mm^4
+    rafter_inertia: 215e6 mm^4
+    vertical_load: 500 kN
+    horizontal_force: 30 kN
+  expect:
+    warnings:
+    - second_order
+    results:
+      critical_load_factor:
+        value: 4.55501
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_factor:
+        value: 1.28129
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_length_factor:
+        value: 3.53278
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway:
+        value: 90.8199
+        unit: mm
+        rel_tol: 1.0e-05
+      sway_ratio:
+        value: 77.0756
+        unit: '1'
+        rel_tol: 1.0e-05
+      eaves_moment:
+        value: 105.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      simple_critical_factor:
+        value: 4.62454
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_stiffness:
+        value: 330.324
+        unit: N/mm
+        rel_tol: 1.0e-05
+      rafter_stiffness_ratio:
+        value: 1.09625
+        unit: '1'
+        rel_tol: 1.0e-05
+      rafter_length:
+        value: 12257.7
+        unit: mm
+        rel_tol: 1.0e-05
+      buckling_angle:
+        value: 0.88927
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4313-V3
+  title: Pitched frame with fixed bases
+  kind: cross_check
+  source: 'Separate plane frame program with geometric stiffness, 8 elements per member: sway and critical factor
+    agree within 0.2 %.'
+  inputs:
+    base: fixed
+    span: 30 m
+    column_height: 8 m
+    rafter_rise: 3 m
+    column_inertia: 482e6 mm^4
+    rafter_inertia: 337e6 mm^4
+    vertical_load: 900 kN
+    horizontal_force: 40 kN
+  expect:
+    no_warnings: true
+    results:
+      critical_load_factor:
+        value: 14.9157
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_factor:
+        value: 1.07186
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_length_factor:
+        value: 1.52498
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway:
+        value: 20.4916
+        unit: mm
+        rel_tol: 1.0e-05
+      sway_ratio:
+        value: 390.405
+        unit: '1'
+        rel_tol: 1.0e-05
+      eaves_moment:
+        value: 41.8493
+        unit: kN*m
+        rel_tol: 1.0e-05
+      simple_critical_factor:
+        value: 17.3513
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_stiffness:
+        value: 1952.02
+        unit: N/mm
+        rel_tol: 1.0e-05
+      rafter_stiffness_ratio:
+        value: 1.09695
+        unit: '1'
+        rel_tol: 1.0e-05
+      rafter_length:
+        value: 15297.1
+        unit: mm
+        rel_tol: 1.0e-05
+      buckling_angle:
+        value: 2.06009
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4313-V4
+  title: Rafter much stiffer than fixed columns
+  kind: boundary
+  source: With a rigid rafter the column of a fixed frame has a buckling length equal to its height and δ = H·h³/(24·E·I).
+  inputs:
+    base: fixed
+    span: 10 m
+    column_height: 5 m
+    rafter_rise: 0 m
+    column_inertia: 100e6 mm^4
+    rafter_inertia: 1000000000.0e6 mm^4
+    vertical_load: 1000 kN
+    horizontal_force: 50 kN
+  expect:
+    no_warnings: true
+    results:
+      critical_load_factor:
+        value: 16.5809
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_factor:
+        value: 1.06418
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_length_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway:
+        value: 12.4008
+        unit: mm
+        rel_tol: 1.0e-05
+      sway_ratio:
+        value: 403.2
+        unit: '1'
+        rel_tol: 1.0e-05
+      eaves_moment:
+        value: 62.5
+        unit: kN*m
+        rel_tol: 1.0e-05
+      simple_critical_factor:
+        value: 20.16
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_stiffness:
+        value: 4032.0
+        unit: N/mm
+        rel_tol: 1.0e-05
+      rafter_stiffness_ratio:
+        value: 30000000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rafter_length:
+        value: 5000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      buckling_angle:
+        value: 3.14159
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4313-V5
+  title: Rafter much stiffer than pinned columns
+  kind: hand_calculation
+  source: 'Buckling length of twice the height: α_cr = 2·π²·E·I/(4·h²·V).'
+  inputs:
+    base: pinned
+    span: 10 m
+    column_height: 5 m
+    rafter_rise: 0 m
+    column_inertia: 100e6 mm^4
+    rafter_inertia: 1000000000.0e6 mm^4
+    vertical_load: 1000 kN
+  expect:
+    warnings:
+    - second_order
+    results:
+      critical_load_factor:
+        value: 4.14523
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_factor:
+        value: 1.31794
+        unit: '1'
+        rel_tol: 1.0e-05
+      buckling_length_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      simple_critical_factor:
+        value: 5.04
+        unit: '1'
+        rel_tol: 1.0e-05
+      sway_stiffness:
+        value: 1008.0
+        unit: N/mm
+        rel_tol: 1.0e-05
+      rafter_stiffness_ratio:
+        value: 30000000.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      rafter_length:
+        value: 5000.0
+        unit: mm
+        rel_tol: 1.0e-05
+      buckling_angle:
+        value: 1.5708
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-4313-V6
+  title: Frame that buckles under the load
+  kind: reject
+  source: α_cr is below 1.
+  inputs:
+    base: pinned
+    span: 20 m
+    column_height: 6 m
+    rafter_rise: 0 m
+    column_inertia: 20e6 mm^4
+    rafter_inertia: 20e6 mm^4
+    vertical_load: 2000 kN
+  expect_error: out_of_scope
