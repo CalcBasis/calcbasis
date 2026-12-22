@@ -2473,7 +2473,7 @@ PIPING = {
         "group": "steel-cold-formed",
         "slug": "g-7307-en-sheeting-flange-stiffeners",
         "guidance": (
-            "Use this for the compression flange of a trapezoidal profiled sheet with one or two intermediate stiffeners to Eurocode 3 Part 1-3 5.5.3.4.2: from the flat widths and the stiffener geometry it gives σ_cr,s, χ_d and the reduced thickness t_red, with k_w = 1 or the restraint of the webs. It is part of the hosted service."
+            "Use this for the compression flange of a trapezoidal profiled sheet with intermediate stiffeners to Eurocode 3 Part 1-3 5.5.3.4.2: for one or two stiffeners it gives σ_cr,s, χ_d and the reduced thickness t_red, with k_w = 1 or the restraint of the webs; for three or more equal stiffeners, the effective area of the whole flange. It is part of the hosted service."
         ),
     },
     "mechanical/G-7303": {

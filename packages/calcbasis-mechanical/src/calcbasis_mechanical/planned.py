@@ -1209,9 +1209,9 @@ _PLANNED = (
         tier="cloud",
         availability="hosted",
         summary=(
-            'Distortional buckling of the compression flange of a trapezoidal profiled sheet with one central or two symmetric intermediate stiffeners by EN 1993-1-3 5.5.3.4.2: A_s and I_s by figure 5.11, σ_cr,s by (5.22) or (5.23a) with the web restraint k_w of (5.24) to (5.28) or 1.0, χ_d, A_s,red (5.29) and t_red.'
+            'Distortional buckling of the compression flange of a trapezoidal profiled sheet with one central or two symmetric intermediate stiffeners by EN 1993-1-3 5.5.3.4.2: A_s and I_s by figure 5.11, σ_cr,s by (5.22) or (5.23a) with the web restraint k_w of (5.24) to (5.28) or 1.0, χ_d, A_s,red (5.29) and t_red. For three or more equal stiffeners, the effective area of the whole flange by (5.23b), (5.23c) and EN 1993-1-5 Annex E.'
         ),
-        methods=('EN 1993-1-3:2006 incl. AC:2009 5.5.3.4.2, (5.22) to (5.29), figure 5.11',),
+        methods=('EN 1993-1-3:2006 incl. AC:2009 5.5.3.4.2, (5.22) to (5.29), figure 5.11', 'EN 1993-1-5:2006 Annex E.1, (E.1)'),
         keywords=('trapezoidal sheeting flange stiffener', 'profiled sheet distortional buckling', 'EN 1993-1-3 5.5.3.4', 'k_w rotational restraint sheeting', '压型钢板 中间加劲 畸变屈曲', '梯形压型板 受压翼缘 有效截面'),
         related=('mechanical/G-7005', 'mechanical/G-7308', 'mechanical/G-7004'),
     ),

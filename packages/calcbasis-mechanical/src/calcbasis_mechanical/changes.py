@@ -1661,6 +1661,19 @@ CATALOG_CHANGES = {
     ],
     'mechanical/G-7307': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
+        {
+            "version": "1.1.0",
+            "date": "2026-12-22",
+            "kind": "change",
+            "summary": (
+                "Adds stiffeners = three_or_more: the effective area of the whole flange A_eff = ρ·b_e·t by (5.23b) "
+                "and (5.23c), with ρ from EN 1993-1-5 (E.1). The stiffener geometry inputs become optional because "
+                "this case does not use them."
+            ),
+            "reason": "5.5.3.4.2(4) covers flanges with three or more equal stiffeners.",
+            "effect_on_results": "None for one or two stiffeners.",
+            "pr": 470,
+        },
     ],
     'mechanical/G-7303': [
         {"version": "1.0.0", "date": "2026-12-22", "kind": "added", "summary": "First release."},
