@@ -1,0 +1,115 @@
+calculation: mechanical/F-1105
+cases:
+- id: F-1105-P1
+  title: VG 32 at 12,000 psi
+  kind: published
+  source: 'Industrial Monitor Direct, viscosity at 12,000 psi (rounded there to 828 bar), doubling every 350 bar. Printed:
+    32 becomes 164 mm²/s.'
+  inputs:
+    kinematic_viscosity: 32 mm**2/s
+    pressure: 12000 psi
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      viscosity_at_pressure:
+        value: 164.0
+        unit: mm**2/s
+        rel_tol: 0.006
+- id: F-1105-P2
+  title: VG 7 at 12,000 psi
+  kind: published
+  source: 'Industrial Monitor Direct, viscosity at 12,000 psi (rounded there to 828 bar), doubling every 350 bar. Printed:
+    7 becomes 36 mm²/s, a factor of about 5.15.'
+  inputs:
+    kinematic_viscosity: 7 mm**2/s
+    pressure: 12000 psi
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      viscosity_at_pressure:
+        value: 36.0
+        unit: mm**2/s
+        rel_tol: 0.006
+      viscosity_factor:
+        value: 5.15
+        unit: '1'
+        rel_tol: 0.002
+- id: F-1105-V1
+  title: 46 mm²/s at 300 bar
+  kind: hand_calculation
+  source: 46 x 2^(300/350) = 46 x 1.81144733 = 83.326577 mm²/s.
+  inputs:
+    kinematic_viscosity: 46 mm**2/s
+    pressure: 300 bar
+  expect:
+    no_warnings: true
+    results:
+      viscosity_at_pressure:
+        value: 83.3265771
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      viscosity_factor:
+        value: 1.81144733
+        unit: '1'
+        rel_tol: 1.0e-06
+      doubling_pressure:
+        value: 350.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-1105-V2
+  title: With the coefficient of the oil
+  kind: hand_calculation
+  source: 'α = 0.0022 per bar over 400 bar, multiplied up in small steps: 2.41090.'
+  inputs:
+    kinematic_viscosity: 46 mm**2/s
+    pressure: 400 bar
+    pressure_coefficient: 0.0022 1/bar
+  expect:
+    no_warnings: true
+    results:
+      viscosity_factor:
+        value: 2.41089504
+        unit: '1'
+        rel_tol: 1.0e-05
+      doubling_pressure:
+        value: 315.0669
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-1105-B1
+  title: No pressure
+  kind: boundary
+  source: At atmospheric pressure nothing changes.
+  inputs:
+    kinematic_viscosity: 46 mm**2/s
+    pressure: 0 bar
+  expect:
+    results:
+      viscosity_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      viscosity_at_pressure:
+        value: 46.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: F-1105-R1
+  title: Two ways at once
+  kind: reject
+  source: Ratio and coefficient describe the same property.
+  inputs:
+    kinematic_viscosity: 46 mm**2/s
+    pressure: 300 bar
+    pressure_coefficient: 0.0022 1/bar
+    reference_viscosity_ratio: 2.2
+  expect_error: invalid_value
+- id: F-1105-R2
+  title: Ratio below one
+  kind: reject
+  source: Mineral oil does not get thinner under pressure.
+  inputs:
+    kinematic_viscosity: 46 mm**2/s
+    pressure: 300 bar
+    reference_viscosity_ratio: 0.9
+  expect_error: out_of_scope

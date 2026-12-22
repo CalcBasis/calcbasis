@@ -65,12 +65,12 @@
     "fluid-power-basics": {
       "name": "Fluid power basics",
       "name_zh": "流体动力基础",
-      "description": "Power, viscosity, density and compressibility of hydraulic oil and the gas laws: the relations that pumps, cylinders, valves and accumulators share."
+      "description": "Power, viscosity, also under pressure, density and compressibility of hydraulic oil and the gas laws: the relations that pumps, cylinders, valves and accumulators share."
     },
     "hydraulic-pumps-motors": {
       "name": "Hydraulic pumps and motors",
       "name_zh": "液压泵与液压马达",
-      "description": "Size, flow, torque, power and efficiency of positive-displacement pumps and hydraulic motors, the two together as a hydrostatic drive and its range, flow ripple, motors in series and in parallel, high-low double pumps, hand pumps, winches, braking and vehicle drives."
+      "description": "Size, flow, torque, power and efficiency of positive-displacement pumps and hydraulic motors, power limiters, the two together as a hydrostatic drive and its range, flow ripple, motors in series and in parallel, high-low double pumps, hand pumps, winches, braking and vehicle drives."
     },
     "hydraulic-cylinders": {
       "name": "Hydraulic cylinders",
@@ -80,12 +80,12 @@
     "hydraulic-valves-leakage": {
       "name": "Hydraulic valves, orifices and leakage",
       "name_zh": "液压阀、孔口与缝隙泄漏",
-      "description": "Flow and pressure drop of orifices, narrow bores and valves, speed control by throttling, openings of spools and poppets, flow forces, relief and servo valves, leakage through flat, annular and radial clearances, and the pressures that hold a load."
+      "description": "Flow and pressure drop of orifices, narrow bores and valves, speed control by throttling, openings of spools and poppets, flow forces, relief and servo valves, leakage and friction in narrow gaps, and the pressures that hold a load."
     },
     "hydraulic-accumulators": {
       "name": "Hydraulic accumulators",
       "name_zh": "蓄能器",
-      "description": "Usable oil volume, size and precharge pressure of gas-charged accumulators, accumulators against shocks and thermal expansion, the switching cycle of the pump, and the hydropneumatic spring."
+      "description": "Usable oil volume, size and precharge pressure of gas-charged accumulators, accumulators against shocks, pulsation and thermal expansion, for emergencies, the switching cycle of the pump, and the hydropneumatic spring."
     },
     "hydraulic-heat-balance": {
       "name": "Heating and cooling of hydraulic systems",
@@ -100,17 +100,17 @@
     "hydraulic-lines": {
       "name": "Hydraulic lines and hoses",
       "name_zh": "液压管路与软管",
-      "description": "Bore and pressure drop of hydraulic pipes and hoses, the pressure that reaches the pump inlet, and the length of a hose assembly."
+      "description": "Bore and pressure drop of hydraulic pipes and hoses, the pressure that reaches the pump inlet, and the length and swelling of a hose."
     },
     "hydraulic-system-sizing": {
       "name": "Loads, pump flow and reservoir of hydraulic systems",
       "name_zh": "液压系统负载、流量与油箱",
-      "description": "The force or torque a load asks for, the pressure the pump must reach, the flow and power of a work cycle, and the size of the reservoir."
+      "description": "The force or torque a load asks for, the pressure the pump must reach, the flow and power of a work cycle, the efficiency of the whole circuit, and the size of the reservoir."
     },
     "hydraulic-dynamics": {
       "name": "Pressure build-up and dynamics of hydraulic drives",
       "name_zh": "液压系统建压、冲击与固有频率",
-      "description": "What the springiness of the oil does: the time to build up, to hold and to let out a pressure, the peaks when a load or the flow in a line is stopped, the natural frequency of lines, cylinder and motor drives, and the gain of a position loop."
+      "description": "What the springiness of the oil does: the time to build up, to hold and to let out a pressure, the peaks when a load or the flow in a line is stopped, the natural frequency of lines, cylinder and motor drives, the speed lost under load, and the gain of a position loop."
     },
     "pneumatics": {
       "name": "Pneumatics",
@@ -120,12 +120,12 @@
     "compressed-air": {
       "name": "Compressed air supply and flow",
       "name_zh": "压缩空气供给与流量",
-      "description": "Free and reference air flows, flow and size of pneumatic valves, parts in series and in parallel, blow nozzles, leaks, leak tests, size, power and yearly cost of the compressor, receiver size, filling and emptying of tanks, dew point and condensate."
+      "description": "Free and reference air flows, flow and size of pneumatic valves, parts in series and in parallel, blow nozzles, leaks, leak tests, size, power and yearly cost of the compressor, receiver size, time and temperature of filling and emptying tanks, dew point and condensate."
     },
     "vacuum-handling": {
       "name": "Vacuum handling",
       "name_zh": "真空搬运",
-      "description": "Vacuum levels, holding force, number and size of suction cups, also under a load off centre, and the time to evacuate a vacuum gripper."
+      "description": "Vacuum levels, holding force, number and size of suction cups, also under a load off centre, the suction rate and the time to evacuate a vacuum gripper."
     },
     "load-basis": {
       "name": "Design basis, dead and live loads",
@@ -304,7 +304,7 @@
     }
   },
   "counts": {
-    "available": 1112,
+    "available": 1125,
     "hosted": 101,
     "planned": 0
   },
@@ -10115,7 +10115,7 @@
             "hard_min_exclusive": false,
             "unit": "mm"
           },
-          "symbol_latex": "l_{e}"
+          "symbol_latex": "l_e"
         },
         {
           "name": "elastic_modulus",
@@ -16104,6 +16104,216 @@
       "featured_case": "F-1103-V1"
     },
     {
+      "id": "mechanical/F-1105",
+      "name": "Viscosity of hydraulic oil under pressure",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How much thicker mineral oil becomes under pressure: viscosity at a working pressure from the value at atmospheric pressure, with the rule that it doubles about every 350 bar or with the pressure coefficient of your oil.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "kinematic_viscosity",
+          "description": "Kinematic viscosity at the working temperature and atmospheric pressure, see mechanical/F-1103.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν_0",
+          "unit": "mm**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2/s"
+          },
+          "symbol_latex": "\\nu_0"
+        },
+        {
+          "name": "pressure",
+          "description": "Working pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "reference_pressure",
+          "description": "Pressure at which the viscosity has grown to the reference ratio.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_2",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "default": {
+            "value": 350.0,
+            "reason": "mineral oil doubles about every 350 bar",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "reference_viscosity_ratio",
+          "description": "Viscosity at the reference pressure over that at atmospheric pressure, if it is not 2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_2",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "r_2"
+        },
+        {
+          "name": "pressure_coefficient",
+          "description": "Pressure coefficient of the oil from its data sheet, in place of the other two.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_p",
+          "unit": "1/bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1/bar"
+          },
+          "symbol_latex": "\\alpha_p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "viscosity_at_pressure",
+          "description": "Kinematic viscosity at the pressure.",
+          "unit": "mm**2/s",
+          "symbol": "ν",
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "viscosity_factor",
+          "description": "Viscosity at the pressure over that at atmospheric pressure.",
+          "unit": "1",
+          "symbol": "f_ν",
+          "symbol_latex": "f_\\nu"
+        },
+        {
+          "name": "doubling_pressure",
+          "description": "Pressure rise that doubles the viscosity.",
+          "unit": "bar",
+          "symbol": "p_d",
+          "symbol_latex": "p_d"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "pressure_coefficient_used",
+          "description": "Pressure coefficient used.",
+          "unit": "1/bar",
+          "symbol": "α",
+          "symbol_latex": "\\alpha"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "α = ln(r_2)/p_2, with r_2 = 2 for mineral oil, or α = α_p",
+          "latex": "\\alpha = \\frac{\\ln r_2}{p_2} \\quad \\text{or} \\quad \\alpha = \\alpha_p"
+        },
+        {
+          "text": "f_ν = e^(α·p)",
+          "latex": "f_\\nu = e^{\\alpha\\, p}"
+        },
+        {
+          "text": "ν = ν_0·f_ν",
+          "latex": "\\nu = \\nu_0\\, f_\\nu"
+        },
+        {
+          "text": "p_d = ln 2/α",
+          "latex": "p_d = \\frac{\\ln 2}{\\alpha}"
+        }
+      ],
+      "assumptions": [
+        "The temperature stays the same.",
+        "The small change of density is left out, so the factor holds for the dynamic viscosity too."
+      ],
+      "limitations": [
+        "The rule of 350 bar is for mineral oils. Water-based fluids change far less.",
+        "The effect is weaker when the oil is hot and stronger for thick oils; use the coefficient of your oil where it matters."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Hydraulic oil viscosity at extreme pressure: 12,000 psi calculations",
+          "license_status": "method_cited",
+          "publisher": "Industrial Monitor Direct",
+          "url": "https://industrialmonitordirect.com/blogs/knowledgebase/hydraulic-oil-viscosity-at-extreme-pressure-12000-psi-calculations",
+          "note": "Read for the rule that the viscosity of mineral oil doubles about every 350 bar and for its table at 12 000 psi: 7, 15, 32 and 46 mm²/s become 36, 77, 164 and 236 mm²/s."
+        },
+        {
+          "title": "CalcBasis derivation: exponential law of viscosity and pressure",
+          "license_status": "own_derivation",
+          "note": "Doubling every p_2 bar is the same as e^(α·p) with α = ln 2/p_2."
+        }
+      ],
+      "related": [
+        "mechanical/F-1103",
+        "mechanical/F-1405",
+        "mechanical/F-1406",
+        "mechanical/F-1202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/F-1105.yaml"
+      },
+      "name_zh": "粘压特性：高压下油液变稠的程度",
+      "keywords": [
+        "viscosity under pressure",
+        "pressure viscosity coefficient",
+        "Barus equation",
+        "oil thickens with pressure",
+        "high pressure viscosity",
+        "粘压特性",
+        "粘压系数",
+        "压力对粘度的影响",
+        "高压下变稠",
+        "Barus",
+        "oil gets thicker under pressure",
+        "压力高油变稠",
+        "粘度随压力变化"
+      ],
+      "group": "fluid-power-basics",
+      "slug": "f-1105-viscosity-under-pressure",
+      "guidance": "Use this above about 200 bar, where the thicker oil raises pressure drops and lowers leakage. Take the viscosity at the working temperature first, from mechanical/F-1103: warming by a few degrees changes the oil as much as 50 bar do.",
+      "updated": "2026-12-22T10:30:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "F-1105-V1"
+    },
+    {
       "id": "mechanical/F-1201",
       "name": "Density and volume of hydraulic oil at another temperature and pressure",
       "version": "1.0.0",
@@ -16510,7 +16720,7 @@
           "description": "Isentropic tangent modulus, for pressure waves and natural frequencies.",
           "unit": "MPa",
           "symbol": "K_S",
-          "symbol_latex": "K_{S}"
+          "symbol_latex": "K_S"
         },
         {
           "name": "volume_reduction",
@@ -17566,7 +17776,7 @@
             "reason": "usual in filter catalogues",
             "unit": "mm**2/s"
           },
-          "symbol_latex": "\\nu_{0}"
+          "symbol_latex": "\\nu_0"
         },
         {
           "name": "density",
@@ -19212,6 +19422,276 @@
         }
       ],
       "featured_case": "F-1408-V1"
+    },
+    {
+      "id": "mechanical/F-1410",
+      "name": "Viscous friction and power loss of an oil gap, with the best clearance",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Drag of the oil film between a sliding piston, a turning shaft or a turning disc and its housing: force or torque, power loss, and the clearance at which friction and leakage loss together are smallest.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "gap_shape",
+          "description": "sliding_piston: a piston moves along its bore. rotating_shaft: a shaft or spool turns in its bore. rotating_disc: a flat ring turns in front of a flat face.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "sliding_piston",
+            "rotating_shaft",
+            "rotating_disc"
+          ]
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of piston or shaft, or outer diameter of the disc.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "gap",
+          "description": "Gap on one side, half of the clearance on the diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "um",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "um"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "dynamic_viscosity",
+          "description": "Dynamic viscosity of the oil at its working temperature: kinematic viscosity × density (40 mm²/s at 870 kg/m³ is 34.8 mPa·s).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ",
+          "unit": "mPa*s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mPa*s"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "length",
+          "description": "Length of the gap, for piston and shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "inner_diameter",
+          "description": "Inner diameter of the disc face; 0 for a full disc.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_i",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_i"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the piston.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v"
+        },
+        {
+          "name": "rotational_speed",
+          "description": "Speed of shaft or disc.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "pressure_difference",
+          "description": "Pressure difference along the gap, to get the leakage loss and the best gap of piston or shaft.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "\\Delta p"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "friction_force",
+          "description": "Friction force at the surface.",
+          "unit": "N",
+          "symbol": "F_f",
+          "symbol_latex": "F_f"
+        },
+        {
+          "name": "friction_torque",
+          "description": "Friction torque.",
+          "unit": "N*m",
+          "symbol": "T_f",
+          "symbol_latex": "T_f"
+        },
+        {
+          "name": "power_loss",
+          "description": "Power lost by friction.",
+          "unit": "W",
+          "symbol": "P_f",
+          "symbol_latex": "P_f"
+        },
+        {
+          "name": "leakage_loss",
+          "description": "Power lost by leakage through the centred gap.",
+          "unit": "W",
+          "symbol": "P_L",
+          "symbol_latex": "P_{L}"
+        },
+        {
+          "name": "best_gap",
+          "description": "Gap with the smallest sum of both losses.",
+          "unit": "um",
+          "symbol": "h_b",
+          "symbol_latex": "h_b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "largest_shear_rate",
+          "description": "Largest shear rate in the film.",
+          "unit": "1/s",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "piston: F_f = μ·π·d·l·v/h, P_f = F_f·v",
+          "latex": "F_f = \\frac{\\mu\\, \\pi\\, d\\, l\\, v}{h}, \\quad P_f = F_f\\, v \\quad \\text{(piston)}"
+        },
+        {
+          "text": "shaft: v = π·d·n, F_f = μ·π·d·l·v/h, T_f = F_f·d/2",
+          "latex": "v = \\pi\\, d\\, n, \\quad F_f = \\frac{\\mu\\, \\pi\\, d\\, l\\, v}{h}, \\quad T_f = \\frac{F_f\\, d}{2} \\quad \\text{(shaft)}"
+        },
+        {
+          "text": "disc: T_f = μ·π·2·π·n·(d⁴ − d_i⁴)/(32·h), P_f = 2·π·n·T_f",
+          "latex": "T_f = \\frac{\\pi\\, \\mu \\cdot 2 \\pi\\, n\\, (d^4 - d_i^4)}{32\\, h}, \\quad P_f = 2 \\pi\\, n\\, T_f \\quad \\text{(disc)}"
+        },
+        {
+          "text": "P_L = π·d·h³·Δp²/(12·μ·l)",
+          "latex": "P_L = \\frac{\\pi\\, d\\, h^3\\, \\Delta p^2}{12\\, \\mu\\, l}"
+        },
+        {
+          "text": "h_b = √(2·μ·l·v/Δp)",
+          "latex": "h_b = \\sqrt{\\frac{2\\, \\mu\\, l\\, v}{\\Delta p}}"
+        }
+      ],
+      "assumptions": [
+        "Even, thin film without metal contact; piston or shaft runs in the middle of its bore.",
+        "The oil keeps its viscosity: take the value at the temperature of the film, not of the tank."
+      ],
+      "limitations": [
+        "The film heats up by its own friction, which lowers viscosity and friction; repeat with the new viscosity.",
+        "An off-centre piston leaks up to 2.5 times as much; its best gap is smaller."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NPTEL course 112105046, Module 2, Lecture 5: laminar flow between plates and in pipes",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Hagen-Poiseuille flow, flow between fixed plates and with one moving plate",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105046/m2L5.pdf",
+          "note": "Read for the relations; the notes carry no numerical example of a leakage gap."
+        }
+      ],
+      "related": [
+        "mechanical/F-1406",
+        "mechanical/F-1405",
+        "mechanical/F-1408",
+        "mechanical/F-1105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 2
+        },
+        "file": "validation/mechanical/F-1410.yaml"
+      },
+      "name_zh": "油膜缝隙的粘性摩擦力、功率损失与最佳间隙",
+      "keywords": [
+        "viscous friction",
+        "oil film drag",
+        "Petroff",
+        "shear loss",
+        "optimum clearance",
+        "piston friction",
+        "churning gap loss",
+        "粘性摩擦",
+        "油膜摩擦力",
+        "剪切功率损失",
+        "最佳间隙",
+        "缝隙摩擦",
+        "best clearance friction and leakage",
+        "间隙多大时损失最小"
+      ],
+      "group": "hydraulic-valves-leakage",
+      "slug": "f-1410-oil-film-friction",
+      "guidance": "Use this to see how much heat a fast spool, piston or valve plate makes, and to choose a clearance. A wider gap rubs less but leaks more: near the best gap both losses change little, so round up for dirt and heat. The leakage of an off-centre piston is in mechanical/F-1406.",
+      "updated": "2026-12-22T10:30:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "F-1410-V1"
     },
     {
       "id": "mechanical/F-1412",
@@ -20962,6 +21442,280 @@
       "featured_case": "F-2007-V1"
     },
     {
+      "id": "mechanical/F-2008",
+      "name": "Volumetric efficiency of a pump or motor at another pressure, viscosity or speed",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Carries the volumetric efficiency of a hydraulic pump or motor from a tested point, such as the one on the data sheet, to another pressure, oil viscosity, speed and displacement setting.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "machine",
+          "description": "pump or motor: a pump loses flow, a motor takes more flow.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "pump",
+            "motor"
+          ]
+        },
+        {
+          "name": "tested_efficiency",
+          "description": "Volumetric efficiency at the tested point. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "η_1",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_1"
+        },
+        {
+          "name": "tested_pressure",
+          "description": "Pressure difference of the test.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp_1",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "\\Delta p_1"
+        },
+        {
+          "name": "tested_viscosity",
+          "description": "Kinematic viscosity of the oil in the test.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν_1",
+          "unit": "mm**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2/s"
+          },
+          "symbol_latex": "\\nu_1"
+        },
+        {
+          "name": "tested_speed",
+          "description": "Speed of the test.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_1",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n_{1}"
+        },
+        {
+          "name": "pressure_difference",
+          "description": "Pressure difference at the new point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Δp",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "viscosity",
+          "description": "Kinematic viscosity at the new point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "ν",
+          "unit": "mm**2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2/s"
+          },
+          "symbol_latex": "\\nu"
+        },
+        {
+          "name": "speed",
+          "description": "Speed at the new point.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "displacement_setting",
+          "description": "Displacement at the new point over that of the test.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ε",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "same displacement as in the test",
+            "unit": "1"
+          },
+          "symbol_latex": "ε"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "volumetric_efficiency",
+          "description": "Volumetric efficiency at the new point.",
+          "unit": "1",
+          "symbol": "η_v",
+          "symbol_latex": "\\eta_v"
+        },
+        {
+          "name": "leakage_share",
+          "description": "Leakage over the geometric flow at the new point.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        },
+        {
+          "name": "leakage_flow_scale",
+          "description": "Leakage flow at the new point over that of the test.",
+          "unit": "1",
+          "symbol": "k_Q",
+          "symbol_latex": "k_Q"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "tested_leakage_share",
+          "description": "Leakage over the geometric flow in the test.",
+          "unit": "1",
+          "symbol": "λ_1",
+          "symbol_latex": "\\lambda_1"
+        },
+        {
+          "name": "leakage_scale",
+          "description": "Leakage share at the new point over that of the test.",
+          "unit": "1",
+          "symbol": "k_λ",
+          "symbol_latex": "k_\\lambda"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "pump: λ_1 = 1 − η_1; motor: λ_1 = 1/η_1 − 1",
+          "latex": "\\lambda_1 = 1 - \\eta_1 \\ \\text{(pump)}, \\quad \\lambda_1 = \\frac{1}{\\eta_1} - 1 \\ \\text{(motor)}"
+        },
+        {
+          "text": "k_λ = (Δp/Δp_1)·(ν_1/ν)·(n_1/n)/ε",
+          "latex": "k_\\lambda = \\frac{\\Delta p}{\\Delta p_1} \\cdot \\frac{\\nu_1}{\\nu} \\cdot \\frac{n_1}{n} \\cdot \\frac{1}{\\varepsilon}"
+        },
+        {
+          "text": "λ = k_λ·λ_1",
+          "latex": "\\lambda = k_\\lambda\\, \\lambda_1"
+        },
+        {
+          "text": "pump: η_v = 1 − λ; motor: η_v = 1/(1 + λ)",
+          "latex": "\\eta_v = 1 - \\lambda \\ \\text{(pump)}, \\quad \\eta_v = \\frac{1}{1 + \\lambda} \\ \\text{(motor)}"
+        },
+        {
+          "text": "k_Q = (Δp/Δp_1)·(ν_1/ν)",
+          "latex": "k_Q = \\frac{\\Delta p}{\\Delta p_1} \\cdot \\frac{\\nu_1}{\\nu}"
+        }
+      ],
+      "assumptions": [
+        "All leakage runs through narrow gaps in laminar flow, and the gaps stay the same.",
+        "The density of the oil is the same at both points."
+      ],
+      "limitations": [
+        "At high pressure the oil is compressed and the gaps widen: the real efficiency falls a little faster.",
+        "At high speed a poor filling of the pump adds a loss that is not covered. Use the diagram of the maker where there is one."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation: laminar leakage of a pump or motor carried over to another working point",
+          "license_status": "own_derivation",
+          "note": "Leakage through narrow gaps grows with the pressure and falls with the viscosity; the speed does not change it, but changes the flow it is compared with. This is the idea of the slip coefficient of W. E. Wilson."
+        },
+        {
+          "title": "NPTEL course 112105046, Module 2, Lecture 5: laminar flow between plates and in pipes",
+          "license_status": "method_cited",
+          "publisher": "NPTEL (Indian Institutes of Technology)",
+          "section": "Hagen-Poiseuille flow, flow between fixed plates and with one moving plate",
+          "url": "https://archive.nptel.ac.in/content/storage2/courses/112105046/m2L5.pdf",
+          "note": "Read for the relations; the notes carry no numerical example of a leakage gap."
+        }
+      ],
+      "related": [
+        "mechanical/F-2002",
+        "mechanical/F-2203",
+        "mechanical/F-1105",
+        "mechanical/F-2001"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-2008.yaml"
+      },
+      "name_zh": "泵和马达在其他压力、粘度、转速下的容积效率",
+      "keywords": [
+        "Wilson model",
+        "slip coefficient",
+        "pump efficiency at low speed",
+        "efficiency hot oil",
+        "leakage model pump",
+        "part displacement efficiency",
+        "容积效率随压力变化",
+        "泵低速容积效率",
+        "Wilson 模型",
+        "油温升高泵效率下降",
+        "泄漏系数",
+        "pump loses flow when hot",
+        "油热了泵流量不足",
+        "低速时泵效率"
+      ],
+      "group": "hydraulic-pumps-motors",
+      "slug": "f-2008-volumetric-efficiency-change",
+      "guidance": "Use this when the data sheet shows one efficiency and your pump works at another pressure, with hotter oil or slower. It explains why a worn pump first fails when the oil is hot and the engine idles. To work out the efficiency from a measurement use mechanical/F-2002.",
+      "updated": "2026-12-22T10:30:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "F-2008-V1"
+    },
+    {
       "id": "mechanical/F-2011",
       "name": "Piston pump flow ripple by number of pistons, odd or even",
       "version": "1.0.0",
@@ -21192,6 +21946,319 @@
       "featured_case": "F-2011-V1"
     },
     {
+      "id": "mechanical/F-2013",
+      "name": "Variable pump with power limiter: flow at a pressure and start of the control",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Flow a variable pump still gives at a load pressure when a power limiter and a pressure cut-off act, the pressure at which the limiter starts, the power of the drive and the loss from the load-sensing margin.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "displacement",
+          "description": "Largest displacement of the pump. Write it per revolution: 28 cm3/rev, 28 cc/rev or 1.71 in3/rev; a plain volume means the same.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "V_g",
+          "unit": "cm**3/rev",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3/rev"
+          },
+          "symbol_latex": "V_g"
+        },
+        {
+          "name": "speed",
+          "description": "Speed of the pump.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "rpm"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "power_limit",
+          "description": "Largest shaft power the limiter lets the pump take.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "P_max",
+          "unit": "kW",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kW"
+          },
+          "symbol_latex": "P_{max}"
+        },
+        {
+          "name": "cut_off_pressure",
+          "description": "Pressure at which the pump swings back.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_c",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_c"
+        },
+        {
+          "name": "load_pressure",
+          "description": "Pressure of the load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_L",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "symbol_latex": "p_L"
+        },
+        {
+          "name": "load_sensing_margin",
+          "description": "Pressure the pump holds above the load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_LS",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "pump without load sensing",
+            "unit": "bar"
+          },
+          "symbol_latex": "\\Delta p_{LS}"
+        },
+        {
+          "name": "flow_demand",
+          "description": "Flow the valves ask for.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_D",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q_{D}"
+        },
+        {
+          "name": "volumetric_efficiency",
+          "description": "Volumetric efficiency of the pump. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "leakage left out; take the value of the catalogue",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_v"
+        },
+        {
+          "name": "pump_efficiency",
+          "description": "Overall efficiency of the pump. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "loss left out; take the value of the catalogue",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "available_flow",
+          "description": "Flow the pump can give at this pressure.",
+          "unit": "L/min",
+          "symbol": "Q_a",
+          "symbol_latex": "Q_{a}"
+        },
+        {
+          "name": "limiter_start_pressure",
+          "description": "Pump pressure at which the limiter starts to take flow away.",
+          "unit": "bar",
+          "symbol": "p_s",
+          "symbol_latex": "p_s"
+        },
+        {
+          "name": "delivered_flow",
+          "description": "Flow delivered: what is asked for, if the pump can give it.",
+          "unit": "L/min",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "shaft_power",
+          "description": "Shaft power at that flow.",
+          "unit": "kW",
+          "symbol": "P",
+          "symbol_latex": "P"
+        },
+        {
+          "name": "margin_loss",
+          "description": "Power lost in the load-sensing margin.",
+          "unit": "kW",
+          "symbol": "P_LS",
+          "symbol_latex": "P_{LS}"
+        },
+        {
+          "name": "flow_at_cut_off",
+          "description": "Flow just below the cut-off pressure.",
+          "unit": "L/min",
+          "symbol": "Q_c",
+          "symbol_latex": "Q_{c}"
+        },
+        {
+          "name": "full_flow",
+          "description": "Flow at full displacement.",
+          "unit": "L/min",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{max}"
+        },
+        {
+          "name": "corner_power",
+          "description": "Drive power needed without a limiter.",
+          "unit": "kW",
+          "symbol": "P_c",
+          "symbol_latex": "P_c"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_max = V_g·n·η_v",
+          "latex": "Q_{max} = V_g\\, n\\, \\eta_v"
+        },
+        {
+          "text": "p = p_L + Δp_LS",
+          "latex": "p = p_L + \\Delta p_{LS}"
+        },
+        {
+          "text": "Q_a = min(Q_max, P_max·η_t/p) for p < p_c",
+          "latex": "Q_a = \\min\\left( Q_{max},\\, \\frac{P_{max}\\, \\eta_t}{p} \\right) \\quad (p < p_c)"
+        },
+        {
+          "text": "p_s = min(P_max·η_t/Q_max, p_c), Q_c = min(Q_max, P_max·η_t/p_c)",
+          "latex": "p_s = \\min\\left( \\frac{P_{max}\\, \\eta_t}{Q_{max}},\\, p_c \\right), \\quad Q_c = \\min\\left( Q_{max},\\, \\frac{P_{max}\\, \\eta_t}{p_c} \\right)"
+        },
+        {
+          "text": "P = p·Q/η_t, P_LS = Δp_LS·Q, P_c = p_c·Q_max/η_t",
+          "latex": "P = \\frac{p\\, Q}{\\eta_t}, \\quad P_{LS} = \\Delta p_{LS}\\, Q, \\quad P_c = \\frac{p_c\\, Q_{max}}{\\eta_t}"
+        }
+      ],
+      "assumptions": [
+        "The limiter follows the ideal curve p·Q = constant.",
+        "The efficiency is the same over the whole range."
+      ],
+      "limitations": [
+        "Spring-type limiters follow the curve by two or three straight lines and stay a few per cent below it.",
+        "The efficiency falls at small displacements, so the real flow at high pressure is a little lower."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation: envelope of flow and pressure of a variable pump",
+          "license_status": "own_derivation",
+          "note": "Shaft power is pressure times flow over the overall efficiency."
+        },
+        {
+          "title": "Pump controls optimize HPU performance",
+          "license_status": "method_cited",
+          "publisher": "Power & Motion",
+          "url": "https://www.powermotiontech.com/hydraulics/hydraulic-pumps-motors/article/21884547/pump-controls-optimize-hpu-performance",
+          "note": "Read for what the controls do: full stroke until the set pressure, less flow at higher pressure under a power limiter, constant pressure difference with load sensing. The page has no numbers."
+        }
+      ],
+      "related": [
+        "mechanical/F-2001",
+        "mechanical/F-2003",
+        "mechanical/F-2016",
+        "mechanical/F-2305"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-2013.yaml"
+      },
+      "name_zh": "变量泵的恒功率控制、压力切断与负载敏感",
+      "keywords": [
+        "constant power control",
+        "horsepower limiter",
+        "torque limiter pump",
+        "pressure compensator",
+        "load sensing margin",
+        "corner horsepower",
+        "pump envelope",
+        "恒功率控制",
+        "恒功率变量泵",
+        "恒压变量泵",
+        "负载敏感压差",
+        "功率限制",
+        "压力切断",
+        "engine stalls pump torque limit",
+        "恒功率起调点",
+        "负载敏感泵损失"
+      ],
+      "group": "hydraulic-pumps-motors",
+      "slug": "f-2013-pump-power-limiter",
+      "guidance": "Use this to choose the power setting of a variable pump on a small engine. The corner power shows what the drive would need without the limiter. If several consumers share the pump, work out each one: load sensing sets the pressure for the heaviest load, and the others throttle the rest.",
+      "updated": "2026-12-22T10:30:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "F-2013-V1"
+    },
+    {
       "id": "mechanical/F-2016",
       "name": "High-low double pump: flows, motor power and saving against one pump",
       "version": "1.0.0",
@@ -21359,7 +22426,7 @@
           "description": "Shaft power during the approach.",
           "unit": "kW",
           "symbol": "P_f",
-          "symbol_latex": "P_{f}"
+          "symbol_latex": "P_f"
         },
         {
           "name": "press_power",
@@ -22449,6 +23516,287 @@
       "featured_case": "F-2105-V1"
     },
     {
+      "id": "mechanical/F-2106",
+      "name": "Radial piston pump or motor displacement",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Displacement per revolution of radial piston pumps and motors with an eccentric or with a cam ring of several lobes, or the stroke a wanted displacement needs, with flow and torque per bar.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "piston_count",
+          "description": "Pistons in one row.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "z"
+        },
+        {
+          "name": "piston_diameter",
+          "description": "Diameter of a piston.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Eccentricity of the shaft or ring; the stroke is twice as long.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "e"
+        },
+        {
+          "name": "stroke",
+          "description": "Stroke of a piston, for example the height of a cam lobe.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "wanted_displacement",
+          "description": "Displacement wanted, to get the stroke. Write it per revolution: 28 cm3/rev, 28 cc/rev or 1.71 in3/rev; a plain volume means the same.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_w",
+          "unit": "cm**3/rev",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3/rev"
+          },
+          "symbol_latex": "V_w"
+        },
+        {
+          "name": "row_count",
+          "description": "Rows of pistons.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "j",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "one row",
+            "unit": "1"
+          },
+          "symbol_latex": "j"
+        },
+        {
+          "name": "strokes_per_turn",
+          "description": "Working strokes of a piston in one turn: 1 for an eccentric, the number of lobes for a cam ring.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "eccentric",
+            "unit": "1"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "speed",
+          "description": "Shaft speed of the pump, to get the flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "rpm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 10000.0,
+            "unit": "rpm",
+            "reason": "positive-displacement machines rarely turn faster than this; check the unit of the speed"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "volumetric_efficiency",
+          "description": "Volumetric efficiency of the pump. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "theoretical flow without leakage",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_v"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "displacement",
+          "description": "Geometric displacement per revolution.",
+          "unit": "cm**3/rev",
+          "symbol": "V_g",
+          "symbol_latex": "V_g"
+        },
+        {
+          "name": "piston_stroke",
+          "description": "Stroke of a piston.",
+          "unit": "mm",
+          "symbol": "h_K",
+          "symbol_latex": "h_K"
+        },
+        {
+          "name": "eccentricity_needed",
+          "description": "Eccentricity that gives this stroke.",
+          "unit": "mm",
+          "symbol": "e_K",
+          "symbol_latex": "e_K"
+        },
+        {
+          "name": "torque_per_bar",
+          "description": "Torque of a motor per bar, without losses.",
+          "unit": "N*m/bar",
+          "symbol": "T_b",
+          "symbol_latex": "T_b"
+        },
+        {
+          "name": "flow",
+          "description": "Flow of a pump at the speed, with the volumetric efficiency.",
+          "unit": "L/min",
+          "symbol": "Q",
+          "symbol_latex": "Q"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "h_K = 2·e or h",
+          "latex": "h_K = 2\\, e \\quad \\text{or} \\quad h_K = h"
+        },
+        {
+          "text": "V_g = x·j·z·π/4·d²·h_K",
+          "latex": "V_g = x\\, j\\, z\\, \\frac{\\pi}{4}\\, d^2\\, h_K"
+        },
+        {
+          "text": "h_K = 4·V_w/(π·d²·x·j·z), e_K = h_K/2",
+          "latex": "h_K = \\frac{4\\, V_w}{\\pi\\, d^2\\, x\\, j\\, z}, \\quad e_K = \\frac{h_K}{2}"
+        },
+        {
+          "text": "T_b = V_g/(2·π)",
+          "latex": "T_b = \\frac{V_g}{2 \\pi}"
+        },
+        {
+          "text": "Q = V_g·n·η_v",
+          "latex": "Q = V_g\\, n\\, \\eta_v"
+        }
+      ],
+      "assumptions": [
+        "All pistons are equal and make the full stroke."
+      ],
+      "limitations": [
+        "Contact stress between roller and cam ring limits the pressure of cam motors; it is not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation: swept volume of radial pistons",
+          "license_status": "own_derivation",
+          "note": "Each piston sweeps its area times its stroke on every stroke; with an eccentric the stroke is twice the eccentricity."
+        }
+      ],
+      "related": [
+        "mechanical/F-2104",
+        "mechanical/F-2105",
+        "mechanical/F-2001",
+        "mechanical/F-2202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/F-2106.yaml"
+      },
+      "name_zh": "径向柱塞泵和内曲线马达的几何排量",
+      "keywords": [
+        "radial piston pump",
+        "radial piston motor",
+        "cam lobe motor",
+        "multi stroke motor",
+        "eccentric pump displacement",
+        "low speed high torque motor",
+        "径向柱塞泵",
+        "径向柱塞马达",
+        "内曲线马达",
+        "多作用马达",
+        "偏心距",
+        "wheel motor displacement from parts",
+        "低速大扭矩马达排量",
+        "偏心距求排量"
+      ],
+      "group": "hydraulic-pumps-motors",
+      "slug": "f-2106-radial-piston-displacement",
+      "guidance": "Use this to check a displacement from measured parts. For a cam motor count the lobes of the ring and enter them as strokes per turn, with the lobe height as the stroke. Many low-speed motors can switch half of their pistons off: enter the pistons that work.",
+      "updated": "2026-12-22T10:30:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "F-2106-V1"
+    },
+    {
       "id": "mechanical/F-2201",
       "name": "Hydraulic motor speed from flow and displacement",
       "version": "1.0.0",
@@ -23422,7 +24770,7 @@
             "reason": "friction left out",
             "unit": "N*m"
           },
-          "symbol_latex": "T_{f}"
+          "symbol_latex": "T_f"
         },
         {
           "name": "driving_torque",
@@ -27661,7 +29009,7 @@
           "description": "Area of the first stage over that of the last.",
           "unit": "1",
           "symbol": "r_A",
-          "symbol_latex": "r_{A}"
+          "symbol_latex": "r_A"
         }
       ],
       "intermediates": [],
@@ -31716,7 +33064,7 @@
           "description": "Spring force at full flow.",
           "unit": "N",
           "symbol": "F_f",
-          "symbol_latex": "F_{f}"
+          "symbol_latex": "F_f"
         }
       ],
       "formulas": [
@@ -32719,7 +34067,7 @@
           "description": "Extra load for a drop of the speed by 1 m/s.",
           "unit": "kN/(m/s)",
           "symbol": "k_v",
-          "symbol_latex": "k_{v}"
+          "symbol_latex": "k_v"
         }
       ],
       "intermediates": [
@@ -33990,6 +35338,322 @@
       "featured_case": "F-4404-V1"
     },
     {
+      "id": "mechanical/F-4405",
+      "name": "Single-rod cylinder on a servo or proportional valve: pressures, jump and speeds",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Chamber pressures and speeds of a single-rod cylinder in both directions on a valve that throttles inlet and outlet, and the pressure jump when the direction changes, for a symmetric spool or one that is matched to the cylinder.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bore_diameter",
+          "description": "Bore of the cylinder, which is the piston diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "rod_diameter",
+          "description": "Diameter of the piston rod.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "supply_pressure",
+          "description": "Pressure in front of the valve.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_S",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "symbol_latex": "p_{S}"
+        },
+        {
+          "name": "load_force",
+          "description": "Load on the rod: positive when it pushes the rod in, negative when it pulls it out.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_L",
+          "unit": "kN",
+          "symbol_latex": "F_L"
+        },
+        {
+          "name": "tank_pressure",
+          "description": "Pressure behind the valve.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_T",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "return line without loss",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{T}"
+        },
+        {
+          "name": "rod_side_opening",
+          "description": "Opening of the edge at the rod side over that at the piston side. 1 for a symmetric spool; a matched spool has the area ratio of the cylinder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r_v",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "symmetric spool",
+            "unit": "1"
+          },
+          "symbol_latex": "r_v"
+        },
+        {
+          "name": "rated_flow",
+          "description": "Flow of the piston-side edge at the rated drop and at the opening you look at.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_N",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q_{N}"
+        },
+        {
+          "name": "rated_edge_drop",
+          "description": "Pressure drop per edge that belongs to the rated flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Δp_N",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "default": {
+            "value": 35.0,
+            "reason": "servo valves are rated at 70 bar over both edges",
+            "unit": "bar"
+          },
+          "symbol_latex": "\\Delta p_N"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "piston_pressure_extending",
+          "description": "Piston-side pressure while extending.",
+          "unit": "bar",
+          "symbol": "p_1a",
+          "symbol_latex": "p_{1a}"
+        },
+        {
+          "name": "rod_pressure_extending",
+          "description": "Rod-side pressure while extending.",
+          "unit": "bar",
+          "symbol": "p_2a",
+          "symbol_latex": "p_{2a}"
+        },
+        {
+          "name": "piston_pressure_retracting",
+          "description": "Piston-side pressure while retracting.",
+          "unit": "bar",
+          "symbol": "p_1e",
+          "symbol_latex": "p_{1e}"
+        },
+        {
+          "name": "rod_pressure_retracting",
+          "description": "Rod-side pressure while retracting.",
+          "unit": "bar",
+          "symbol": "p_2e",
+          "symbol_latex": "p_{2e}"
+        },
+        {
+          "name": "piston_pressure_jump",
+          "description": "Jump of the piston-side pressure at the reversal.",
+          "unit": "bar",
+          "symbol": "Δp_1",
+          "symbol_latex": "\\Delta p_1"
+        },
+        {
+          "name": "rod_pressure_jump",
+          "description": "Jump of the rod-side pressure at the reversal.",
+          "unit": "bar",
+          "symbol": "Δp_2",
+          "symbol_latex": "\\Delta p_2"
+        },
+        {
+          "name": "speed_ratio",
+          "description": "Retracting over extending speed at the same opening.",
+          "unit": "1",
+          "symbol": "r_s",
+          "symbol_latex": "r_s"
+        },
+        {
+          "name": "extending_speed",
+          "description": "Extending speed.",
+          "unit": "m/s",
+          "symbol": "v_a",
+          "symbol_latex": "v_a"
+        },
+        {
+          "name": "retracting_speed",
+          "description": "Retracting speed.",
+          "unit": "m/s",
+          "symbol": "v_e",
+          "symbol_latex": "v_e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "area_ratio",
+          "description": "Ring area over piston area.",
+          "unit": "1",
+          "symbol": "r_A",
+          "symbol_latex": "r_A"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "r_A = 1 − d²/D², k = (r_A/r_v)², A_1 = π·D²/4",
+          "latex": "r_A = 1 - \\frac{d^2}{D^2}, \\quad k = \\left( \\frac{r_A}{r_v} \\right)^2, \\quad A_1 = \\frac{\\pi D^2}{4}"
+        },
+        {
+          "text": "extending: p_1a = [F_L/A_1 + r_A·(p_T + k·p_S)]/(1 + r_A·k), p_2a = p_T + k·(p_S − p_1a)",
+          "latex": "p_{1a} = \\frac{F_L/A_1 + r_A\\, (p_T + k\\, p_S)}{1 + r_A\\, k}, \\quad p_{2a} = p_T + k\\, (p_S - p_{1a})"
+        },
+        {
+          "text": "retracting: p_1e = [F_L/A_1 + r_A·(p_S + k·p_T)]/(1 + r_A·k), p_2e = p_S − k·(p_1e − p_T)",
+          "latex": "p_{1e} = \\frac{F_L/A_1 + r_A\\, (p_S + k\\, p_T)}{1 + r_A\\, k}, \\quad p_{2e} = p_S - k\\, (p_{1e} - p_T)"
+        },
+        {
+          "text": "Δp_1 = p_1e − p_1a, Δp_2 = p_2e − p_2a",
+          "latex": "\\Delta p_1 = p_{1e} - p_{1a}, \\quad \\Delta p_2 = p_{2e} - p_{2a}"
+        },
+        {
+          "text": "v_a = Q_N·√[(p_S − p_1a)/Δp_N]/A_1, v_e = Q_N·√[(p_1e − p_T)/Δp_N]/A_1",
+          "latex": "v_a = \\frac{Q_N}{A_1} \\sqrt{\\frac{p_S - p_{1a}}{\\Delta p_N}}, \\quad v_e = \\frac{Q_N}{A_1} \\sqrt{\\frac{p_{1e} - p_T}{\\Delta p_N}}"
+        },
+        {
+          "text": "r_s = v_e/v_a",
+          "latex": "r_s = \\frac{v_e}{v_a}"
+        }
+      ],
+      "assumptions": [
+        "Zero-lapped valve; both edges open together and follow the orifice law.",
+        "Steady motion without friction and without leakage."
+      ],
+      "limitations": [
+        "At the reversal the real pressures need a moment to jump; oil volume and stiffness set how long, see mechanical/F-8102.",
+        "Valves with overlap show a dead band in addition."
+      ],
+      "applicability_checks": [
+        {
+          "id": "rod_smaller_than_bore",
+          "severity": "hard",
+          "description": "The rod diameter must be smaller than the bore.",
+          "hint": "Check that the bore and the rod diameter were not swapped."
+        }
+      ],
+      "sources": [
+        {
+          "title": "CalcBasis derivation: two throttling edges in series with a single-rod cylinder",
+          "license_status": "own_derivation",
+          "note": "Flow of each edge with the root of its pressure drop, flows in the ratio of the areas, and the balance of forces at the piston."
+        },
+        {
+          "title": "CalcBasis derivation from Pascal's law, continuity and conservation of energy",
+          "license_status": "own_derivation",
+          "note": "No empirical coefficient is involved."
+        }
+      ],
+      "related": [
+        "mechanical/F-4402",
+        "mechanical/F-4403",
+        "mechanical/F-4203",
+        "mechanical/F-8306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/F-4405.yaml"
+      },
+      "name_zh": "单出杆（非对称）缸配伺服阀的两腔压力、换向压力跃变与速度",
+      "keywords": [
+        "asymmetric cylinder",
+        "single rod cylinder servo valve",
+        "pressure jump",
+        "symmetric spool",
+        "asymmetric spool",
+        "meter in meter out both edges",
+        "非对称缸",
+        "对称阀控非对称缸",
+        "压力跃变",
+        "换向压力突变",
+        "非对称阀芯",
+        "阀控缸",
+        "asymmetric cylinder symmetric valve",
+        "非对称缸换向冲击",
+        "阀控非对称缸"
+      ],
+      "group": "hydraulic-valves-leakage",
+      "slug": "f-4405-single-rod-cylinder-valve",
+      "guidance": "Use this when a single-rod cylinder on a servo valve jerks as it reverses, or when a pulling load makes it cavitate. A spool whose openings have the area ratio of the cylinder takes the jump away. Size the valve with mechanical/F-4402 and check the natural frequency with mechanical/F-8301.",
+      "updated": "2026-12-22T10:30:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "F-4405-V1"
+    },
+    {
       "id": "mechanical/F-5002",
       "name": "Hydraulic line bore from flow and velocity",
       "version": "1.0.0",
@@ -34668,6 +36332,252 @@
         }
       ],
       "featured_case": "F-5106-V1"
+    },
+    {
+      "id": "mechanical/F-5109",
+      "name": "Hydraulic hose volumetric expansion and effective bulk modulus",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Oil a hose takes up when the pressure rises, from the volumetric expansion on its data sheet, with the bulk modulus that hose and oil have together and the length of stiff pipe that would be as springy.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "bore",
+          "description": "Inside diameter of the hose.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "length",
+          "description": "Length of the hose.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "expansion_per_length",
+          "description": "Volumetric expansion from the data sheet of the hose, per length.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_V",
+          "unit": "mL/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mL/m"
+          },
+          "symbol_latex": "c_V"
+        },
+        {
+          "name": "expansion_pressure",
+          "description": "Pressure at which that expansion was measured.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_V",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_V"
+        },
+        {
+          "name": "pressure",
+          "description": "Rise of the pressure in your system.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "symbol_latex": "p"
+        },
+        {
+          "name": "bulk_modulus",
+          "description": "Bulk modulus of the oil with the air in it, see mechanical/F-1204.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "K",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_min": 100.0,
+            "soft_max": 5000.0,
+            "unit": "MPa",
+            "reason": "mineral oil without air lies at about 1500 to 2400 MPa; check the unit"
+          },
+          "symbol_latex": "K"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "extra_oil",
+          "description": "Oil that has to flow in for the pressure rise.",
+          "unit": "mL",
+          "symbol": "ΔV",
+          "symbol_latex": "\\Delta V"
+        },
+        {
+          "name": "hose_growth",
+          "description": "Part of it that the hose takes up by swelling.",
+          "unit": "mL",
+          "symbol": "ΔV_S",
+          "symbol_latex": "\\Delta V_S"
+        },
+        {
+          "name": "effective_modulus",
+          "description": "Bulk modulus of oil and hose together.",
+          "unit": "MPa",
+          "symbol": "K_e",
+          "symbol_latex": "K_e"
+        },
+        {
+          "name": "softness_factor",
+          "description": "How many times softer than the oil alone.",
+          "unit": "1",
+          "symbol": "f_K",
+          "symbol_latex": "f_K"
+        },
+        {
+          "name": "steel_pipe_length",
+          "description": "Length of a stiff pipe of the same bore that takes up as much oil.",
+          "unit": "m",
+          "symbol": "l_e",
+          "symbol_latex": "l_e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "hose_modulus",
+          "description": "Bulk modulus of the hose wall alone.",
+          "unit": "MPa",
+          "symbol": "K_S",
+          "symbol_latex": "K_S"
+        },
+        {
+          "name": "hose_volume",
+          "description": "Volume of the hose without pressure.",
+          "unit": "mL",
+          "symbol": "V",
+          "symbol_latex": "V"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "V = π·d²·l/4",
+          "latex": "V = \\frac{\\pi}{4}\\, d^2\\, l"
+        },
+        {
+          "text": "K_S = p_V·V/(c_V·l)",
+          "latex": "K_S = \\frac{p_V\\, V}{c_V\\, l}"
+        },
+        {
+          "text": "1/K_e = 1/K + 1/K_S",
+          "latex": "\\frac{1}{K_e} = \\frac{1}{K} + \\frac{1}{K_S}"
+        },
+        {
+          "text": "ΔV = V·p/K_e, ΔV_S = V·p/K_S",
+          "latex": "\\Delta V = \\frac{V\\, p}{K_e}, \\quad \\Delta V_S = \\frac{V\\, p}{K_S}"
+        },
+        {
+          "text": "f_K = K/K_e, l_e = l·f_K",
+          "latex": "f_K = \\frac{K}{K_e}, \\quad l_e = l\\, f_K"
+        }
+      ],
+      "assumptions": [
+        "The hose swells in proportion to the pressure."
+      ],
+      "limitations": [
+        "Hoses swell most at the first few bar and more when hot; real hoses scatter widely.",
+        "Fast pressure changes find a stiffer hose than the slow test."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation: springiness of hose and oil added",
+          "license_status": "own_derivation",
+          "note": "The volume taken up by the hose and the compression of the oil in it add up."
+        },
+        {
+          "title": "ISO 6801:1983, Rubber or plastics hoses: determination of volumetric expansion (public preview)",
+          "license_status": "method_cited",
+          "publisher": "ISO, preview by ANSI",
+          "url": "https://webstore.ansi.org/preview-pages/ISO/preview_ISO+6801-1983.pdf",
+          "note": "Named as the test that gives the expansion per length; the full text was not read."
+        }
+      ],
+      "related": [
+        "mechanical/F-1205",
+        "mechanical/F-1204",
+        "mechanical/F-8102",
+        "mechanical/F-5106"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-5109.yaml"
+      },
+      "name_zh": "液压软管的体积膨胀与等效体积弹性模量",
+      "keywords": [
+        "hose volumetric expansion",
+        "hose compliance",
+        "hose swelling",
+        "effective bulk modulus hose",
+        "hose softness",
+        "软管体积膨胀",
+        "软管膨胀量",
+        "软管弹性模量",
+        "软管胀大",
+        "等效体积弹性模量",
+        "spongy hose",
+        "hydraulic hose takes up oil",
+        "软管受压胀大",
+        "软管吃油"
+      ],
+      "group": "hydraulic-lines",
+      "slug": "f-5109-hose-volumetric-expansion",
+      "guidance": "Use this when a drive with long hoses feels soft or a pressure builds up too slowly. The data sheet gives the expansion in mL per metre at a stated pressure. Put the effective modulus into mechanical/F-8102 or mechanical/F-8301, or enter the length of stiff pipe there.",
+      "updated": "2026-12-22T10:30:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "F-5109-V1"
     },
     {
       "id": "mechanical/F-6001",
@@ -35888,6 +37798,322 @@
       "featured_case": "F-6102-V1"
     },
     {
+      "id": "mechanical/F-6103",
+      "name": "Accumulator for emergency supply: slow charge, fast discharge, energy",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Size or usable oil of an accumulator that a small pump fills slowly and that is emptied fast, as for an emergency function, with the energy it gives, the mean power and how cold the gas gets.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "precharge_pressure",
+          "description": "Gauge pressure of the nitrogen without oil, at the working temperature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_0",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "symbol_latex": "p_{0}"
+        },
+        {
+          "name": "minimum_pressure",
+          "description": "Lowest working gauge pressure, when the oil has been given out.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "maximum_pressure",
+          "description": "Highest working gauge pressure, when the accumulator is charged.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "usable_volume",
+          "description": "Oil needed, to get the size.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_n",
+          "unit": "L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L"
+          },
+          "symbol_latex": "V_{n}"
+        },
+        {
+          "name": "accumulator_volume",
+          "description": "Gas volume of a given accumulator, to get the oil.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_g",
+          "unit": "L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L"
+          },
+          "symbol_latex": "V_g"
+        },
+        {
+          "name": "discharge_exponent",
+          "description": "Exponent of the gas while it empties: 1.4 for a discharge in seconds.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "soft_max": 1.7,
+            "unit": "1",
+            "reason": "worked examples at high pressure go up to 1.6"
+          },
+          "default": {
+            "value": 1.4,
+            "reason": "fast discharge of nitrogen as an ideal gas",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "gas_temperature",
+          "description": "Temperature of the gas when the accumulator has been full for a while.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_2",
+          "unit": "degC",
+          "range": {
+            "hard_min": -60.0,
+            "hard_min_exclusive": false,
+            "hard_max": 150.0,
+            "unit": "degC"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "room temperature",
+            "unit": "degC"
+          },
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "discharge_time",
+          "description": "Time in which the oil is used, to get flow and power.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Atmospheric pressure, added to the gauge pressures.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_atm",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "default": {
+            "value": 1.01325,
+            "reason": "standard atmosphere at sea level",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{atm}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "accumulator_size",
+          "description": "Gas volume of the accumulator.",
+          "unit": "L",
+          "symbol": "V_0",
+          "symbol_latex": "V_{0}"
+        },
+        {
+          "name": "oil_delivered",
+          "description": "Oil given out between the two pressures.",
+          "unit": "L",
+          "symbol": "ΔV",
+          "symbol_latex": "\\Delta V"
+        },
+        {
+          "name": "energy",
+          "description": "Energy the oil carries out.",
+          "unit": "kJ",
+          "symbol": "E",
+          "symbol_latex": "E"
+        },
+        {
+          "name": "mean_flow",
+          "description": "Mean flow over the discharge time.",
+          "unit": "L/min",
+          "symbol": "Q_m",
+          "symbol_latex": "Q_m"
+        },
+        {
+          "name": "mean_power",
+          "description": "Mean power over the discharge time.",
+          "unit": "kW",
+          "symbol": "P_m",
+          "symbol_latex": "P_m"
+        },
+        {
+          "name": "end_temperature",
+          "description": "Temperature of the gas at the end of the discharge.",
+          "unit": "degC",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "slow_oil",
+          "description": "Oil that would come out in a slow discharge.",
+          "unit": "L",
+          "symbol": "ΔV_T",
+          "symbol_latex": "\\Delta V_T"
+        },
+        {
+          "name": "fast_share",
+          "description": "Oil of the fast over that of the slow discharge.",
+          "unit": "1",
+          "symbol": "x_f",
+          "symbol_latex": "x_f"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "x = (p_0 + p_atm)/(p_2 + p_atm)·{[(p_2 + p_atm)/(p_1 + p_atm)]^(1/n) − 1}",
+          "latex": "x = \\frac{p_0 + p_{atm}}{p_2 + p_{atm}} \\left[ \\left( \\frac{p_2 + p_{atm}}{p_1 + p_{atm}} \\right)^{1/n} - 1 \\right]"
+        },
+        {
+          "text": "V_0 = V_n/x, ΔV = x·V_0",
+          "latex": "V_0 = \\frac{V_n}{x}, \\quad \\Delta V = x\\, V_0"
+        },
+        {
+          "text": "V_2 = V_0·(p_0 + p_atm)/(p_2 + p_atm)",
+          "latex": "V_2 = V_0\\, \\frac{p_0 + p_{atm}}{p_2 + p_{atm}}"
+        },
+        {
+          "text": "E = (p_2 + p_atm)·V_2·{1 − [(p_1 + p_atm)/(p_2 + p_atm)]^((n − 1)/n)}/(n − 1) − p_atm·ΔV",
+          "latex": "E = \\frac{(p_2 + p_{atm})\\, V_2}{n - 1} \\left[ 1 - \\left( \\frac{p_1 + p_{atm}}{p_2 + p_{atm}} \\right)^{(n-1)/n} \\right] - p_{atm}\\, \\Delta V"
+        },
+        {
+          "text": "T_1 = T_2·[(p_1 + p_atm)/(p_2 + p_atm)]^((n − 1)/n)",
+          "latex": "T_1 = T_2 \\left( \\frac{p_1 + p_{atm}}{p_2 + p_{atm}} \\right)^{(n-1)/n}"
+        },
+        {
+          "text": "ΔV_T = V_0·[(p_0 + p_atm)/(p_1 + p_atm) − (p_0 + p_atm)/(p_2 + p_atm)], x_f = ΔV/ΔV_T",
+          "latex": "\\Delta V_T = V_0 \\left( \\frac{p_0 + p_{atm}}{p_1 + p_{atm}} - \\frac{p_0 + p_{atm}}{p_2 + p_{atm}} \\right), \\quad x_f = \\frac{\\Delta V}{\\Delta V_T}"
+        },
+        {
+          "text": "Q_m = ΔV/t, P_m = E/t",
+          "latex": "Q_m = \\frac{\\Delta V}{t}, \\quad P_m = \\frac{E}{t}"
+        }
+      ],
+      "assumptions": [
+        "The accumulator is charged slowly, or has stood full until the gas is back at room temperature.",
+        "Nitrogen as an ideal gas."
+      ],
+      "limitations": [
+        "Above about 200 bar nitrogen is less springy than an ideal gas: add some volume or ask the maker.",
+        "The oil left in the accumulator below the minimum pressure is not counted."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation: isothermal charging, polytropic discharge",
+          "license_status": "own_derivation",
+          "note": "The gas is at room temperature when the accumulator is full; the fast discharge starts from there."
+        }
+      ],
+      "related": [
+        "mechanical/F-6102",
+        "mechanical/F-6101",
+        "mechanical/F-6112",
+        "mechanical/F-6004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/F-6103.yaml"
+      },
+      "name_zh": "应急用蓄能器（慢充快放）的容积、油量与能量",
+      "keywords": [
+        "emergency accumulator",
+        "isothermal charge adiabatic discharge",
+        "accumulator energy",
+        "stored energy accumulator",
+        "emergency power supply hydraulic",
+        "fast discharge",
+        "应急能源",
+        "应急蓄能器",
+        "慢充快放",
+        "蓄能器储存能量",
+        "等温充液绝热放液",
+        "emergency accumulator energy",
+        "停电应急蓄能器",
+        "蓄能器存多少能量"
+      ],
+      "group": "hydraulic-accumulators",
+      "slug": "f-6103-emergency-accumulator",
+      "guidance": "Use this for emergency lowering, blow-out preventers, fast clamps and starters. The oil from a fast discharge is much less than a slow test of the same accumulator shows. If the gas gets very cold, check the temperature limit of the bladder. For equal speed both ways use mechanical/F-6102.",
+      "updated": "2026-12-22T10:30:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "F-6103-V1"
+    },
+    {
       "id": "mechanical/F-6107",
       "name": "Accumulator size for thermal expansion of oil in a closed line",
       "version": "1.0.0",
@@ -36203,6 +38429,316 @@
         }
       ],
       "featured_case": "F-6107-V1"
+    },
+    {
+      "id": "mechanical/F-6108",
+      "name": "Pulsation damper size for a reciprocating piston pump",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Gas volume of the damper that keeps the pressure pulsation of a crank-driven piston pump within a limit, or the pulsation left with a given damper, for one to six cylinders, single- or double-acting.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "stroke_volume",
+          "description": "Volume one piston displaces on one stroke: area × stroke.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q",
+          "unit": "cm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "piston_count",
+          "description": "Cylinders of the pump.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "z"
+        },
+        {
+          "name": "pump_action",
+          "description": "single_acting: each piston delivers on one of its two strokes. double_acting: on both.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "single_acting",
+            "double_acting"
+          ]
+        },
+        {
+          "name": "mean_pressure",
+          "description": "Mean gauge pressure in the line.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_m",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 700.0,
+            "unit": "bar",
+            "reason": "common hydraulic systems work below about 700 bar; check the unit of the pressure"
+          },
+          "symbol_latex": "p_{m}"
+        },
+        {
+          "name": "residual_pulsation",
+          "description": "Pulsation allowed, up and down, as a share of the mean absolute pressure: 0.025 for ±2.5 %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 0.4,
+            "unit": "1"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "gas_volume",
+          "description": "Gas volume of a given damper, to get its pulsation.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_g",
+          "unit": "L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L"
+          },
+          "symbol_latex": "V_g"
+        },
+        {
+          "name": "precharge_ratio",
+          "description": "Precharge over the mean pressure, both absolute.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.1,
+            "hard_min_exclusive": false,
+            "hard_max": 0.95,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.7,
+            "reason": "within the 0.6 to 0.9 of the maker",
+            "unit": "1"
+          },
+          "symbol_latex": "\\Phi"
+        },
+        {
+          "name": "polytropic_exponent",
+          "description": "Exponent of the gas.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 3.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.4,
+            "reason": "pulsations are fast; nitrogen as an ideal gas",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        },
+        {
+          "name": "amplitude_factor",
+          "description": "Fluctuating volume over the stroke volume, if you know it better than the table.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "m"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Atmospheric pressure, added to the gauge pressures.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_atm",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "default": {
+            "value": 1.01325,
+            "reason": "standard atmosphere at sea level",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{atm}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "damper_volume",
+          "description": "Gas volume of the damper.",
+          "unit": "L",
+          "symbol": "V_0",
+          "symbol_latex": "V_{0}"
+        },
+        {
+          "name": "pulsation",
+          "description": "Pulsation left, up and down.",
+          "unit": "1",
+          "symbol": "x_r",
+          "symbol_latex": "x_r"
+        },
+        {
+          "name": "precharge_pressure",
+          "description": "Gauge pressure to charge at the working temperature.",
+          "unit": "bar",
+          "symbol": "p_0",
+          "symbol_latex": "p_{0}"
+        },
+        {
+          "name": "lowest_pressure",
+          "description": "Lowest gauge pressure.",
+          "unit": "bar",
+          "symbol": "p_1",
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "highest_pressure",
+          "description": "Highest gauge pressure.",
+          "unit": "bar",
+          "symbol": "p_2",
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "fluctuating_volume",
+          "description": "Oil that swings in and out of the damper.",
+          "unit": "cm**3",
+          "symbol": "ΔV",
+          "symbol_latex": "\\Delta V"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "factor_used",
+          "description": "Amplitude factor used.",
+          "unit": "1",
+          "symbol": "m_u",
+          "symbol_latex": "m_u"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ΔV = m_u·q",
+          "latex": "\\Delta V = m_u\\, q"
+        },
+        {
+          "text": "V_0 = ΔV/{[Φ/(1 − x)]^(1/n) − [Φ/(1 + x)]^(1/n)}",
+          "latex": "V_0 = \\frac{\\Delta V}{\\left( \\frac{\\Phi}{1 - x} \\right)^{1/n} - \\left( \\frac{\\Phi}{1 + x} \\right)^{1/n}}"
+        },
+        {
+          "text": "p_0 = Φ·(p_m + p_atm) − p_atm",
+          "latex": "p_0 = \\Phi\\, (p_m + p_{atm}) - p_{atm}"
+        },
+        {
+          "text": "p_1 = (1 − x)·(p_m + p_atm) − p_atm, p_2 = (1 + x)·(p_m + p_atm) − p_atm",
+          "latex": "p_1 = (1 - x)(p_m + p_{atm}) - p_{atm}, \\quad p_2 = (1 + x)(p_m + p_{atm}) - p_{atm}"
+        }
+      ],
+      "assumptions": [
+        "Crank drive, all cylinders equal and evenly spaced.",
+        "The damper sits right at the pump and takes up the whole swing of the flow."
+      ],
+      "limitations": [
+        "At high pressure nitrogen is stiffer than an ideal gas: around 200 bar the exponent can reach about 2, and the damper grows with it.",
+        "Resonance of the line is not covered: check it with mechanical/F-1413.",
+        "For axial piston pumps with 7 or 9 pistons the geometric ripple is much smaller, see mechanical/F-2011."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Hydraulic dampers, brochure 3.701 (pulsation dampers, sizing)",
+          "license_status": "method_cited",
+          "publisher": "HYDAC Technology GmbH",
+          "url": "https://hydac.com/shop/media/catalog/crossbase/PRD_DOC_BPR/PRD_DOC_BPR_3701-00001__SEN__AIN__V18.pdf",
+          "note": "Read for the fluctuating volume m·q, the amplitude factors m of single- and double-acting piston pumps, the precharge of 0.6 to 0.9 × the working pressure and the size of 0.54 L in the example of a suction line at 4 bar."
+        }
+      ],
+      "related": [
+        "mechanical/F-2011",
+        "mechanical/F-6004",
+        "mechanical/F-1413",
+        "mechanical/F-6102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "published": 1,
+          "reject": 2
+        },
+        "file": "validation/mechanical/F-6108.yaml"
+      },
+      "name_zh": "往复泵脉动阻尼器（蓄能器）的容积与剩余脉动",
+      "keywords": [
+        "pulsation damper",
+        "pulsation dampener size",
+        "residual pulsation",
+        "reciprocating pump accumulator",
+        "plunger pump damper",
+        "amplitude factor",
+        "脉动阻尼器",
+        "脉动缓冲器",
+        "往复泵脉动",
+        "剩余脉动",
+        "稳压器容积",
+        "柱塞泵脉动蓄能器",
+        "pulsation bottle size",
+        "稳压包",
+        "空气包容积"
+      ],
+      "group": "hydraulic-accumulators",
+      "slug": "f-6108-pulsation-damper",
+      "guidance": "Use this for plunger, metering and high-pressure water pumps. Fit the damper right at the pump with a short, wide connection. A suction line needs one too, and there the pulsation must stay small enough to keep the pump filled. More cylinders make a much smaller damper: three are better than four.",
+      "updated": "2026-12-22T10:30:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "F-6108-V1"
     },
     {
       "id": "mechanical/F-6109",
@@ -37471,7 +40007,7 @@
             "reason": "no oil over the relief valve",
             "unit": "1"
           },
-          "symbol_latex": "x_{r}"
+          "symbol_latex": "x_r"
         },
         {
           "name": "line_loss_share",
@@ -38855,7 +41391,7 @@
             "reason": "friction left out",
             "unit": "N*m"
           },
-          "symbol_latex": "T_{f}"
+          "symbol_latex": "T_f"
         },
         {
           "name": "gear_ratio",
@@ -39697,6 +42233,293 @@
         }
       ],
       "featured_case": "F-8004-V1"
+    },
+    {
+      "id": "mechanical/F-8008",
+      "name": "Overall efficiency of a hydraulic circuit and where the power goes",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Efficiency of a hydraulic circuit from the drive motor to the load, split into the losses of pump, valves and lines, relief flow and cylinder or motor, with the heat that ends up in the oil.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pump_pressure",
+          "description": "Pressure at the pump.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_P",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{P}"
+        },
+        {
+          "name": "pump_flow",
+          "description": "Flow of the pump.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_P",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q_{P}"
+        },
+        {
+          "name": "load_pressure",
+          "description": "Pressure difference the cylinder or motor needs for the load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_L",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_L"
+        },
+        {
+          "name": "load_flow",
+          "description": "Flow that reaches the cylinder or motor.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_L",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q_{L}"
+        },
+        {
+          "name": "pump_efficiency",
+          "description": "Overall efficiency of the pump. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_P",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.85,
+            "reason": "usual for a piston or good gear pump",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_P"
+        },
+        {
+          "name": "actuator_efficiency",
+          "description": "Overall efficiency of the cylinder or motor. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.9,
+            "reason": "usual for a cylinder or piston motor",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_A"
+        },
+        {
+          "name": "motor_efficiency",
+          "description": "Efficiency of the electric motor; 1 to stop at the pump shaft. Between 0 and 1, or in percent with the unit %.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "η_E",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "counted from the pump shaft",
+            "unit": "1"
+          },
+          "symbol_latex": "\\eta_E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "overall_efficiency",
+          "description": "Useful power over the power put in.",
+          "unit": "1",
+          "symbol": "η",
+          "symbol_latex": "\\eta"
+        },
+        {
+          "name": "circuit_efficiency",
+          "description": "Share of the hydraulic power that reaches the cylinder or motor.",
+          "unit": "1",
+          "symbol": "η_C",
+          "symbol_latex": "\\eta_C"
+        },
+        {
+          "name": "useful_power",
+          "description": "Power at the load.",
+          "unit": "kW",
+          "symbol": "P_L",
+          "symbol_latex": "P_{L}"
+        },
+        {
+          "name": "input_power",
+          "description": "Power put in.",
+          "unit": "kW",
+          "symbol": "P_1",
+          "symbol_latex": "P_1"
+        },
+        {
+          "name": "pump_loss",
+          "description": "Loss of the pump.",
+          "unit": "kW",
+          "symbol": "P_VP",
+          "symbol_latex": "P_{VP}"
+        },
+        {
+          "name": "pressure_loss_power",
+          "description": "Loss in valves and lines on the way to the load.",
+          "unit": "kW",
+          "symbol": "P_Vp",
+          "symbol_latex": "P_{Vp}"
+        },
+        {
+          "name": "flow_loss_power",
+          "description": "Loss of the flow that goes back to the tank.",
+          "unit": "kW",
+          "symbol": "P_VQ",
+          "symbol_latex": "P_{VQ}"
+        },
+        {
+          "name": "actuator_loss",
+          "description": "Loss of the cylinder or motor.",
+          "unit": "kW",
+          "symbol": "P_VA",
+          "symbol_latex": "P_{VA}"
+        },
+        {
+          "name": "heat_into_oil",
+          "description": "All losses behind the pump shaft.",
+          "unit": "kW",
+          "symbol": "P_H",
+          "symbol_latex": "P_{H}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "η_C = p_L·Q_L/(p_P·Q_P), η = η_E·η_P·η_C·η_A",
+          "latex": "\\eta_C = \\frac{p_L\\, Q_L}{p_P\\, Q_P}, \\quad \\eta = \\eta_E\\, \\eta_P\\, \\eta_C\\, \\eta_A"
+        },
+        {
+          "text": "P_1 = p_P·Q_P/(η_P·η_E), P_L = η·P_1",
+          "latex": "P_1 = \\frac{p_P\\, Q_P}{\\eta_P\\, \\eta_E}, \\quad P_L = \\eta\\, P_1"
+        },
+        {
+          "text": "P_VP = p_P·Q_P·(1/η_P − 1)",
+          "latex": "P_{VP} = p_P\\, Q_P \\left( \\frac{1}{\\eta_P} - 1 \\right)"
+        },
+        {
+          "text": "P_Vp = (p_P − p_L)·Q_L",
+          "latex": "P_{Vp} = (p_P - p_L)\\, Q_L"
+        },
+        {
+          "text": "P_VQ = p_P·(Q_P − Q_L)",
+          "latex": "P_{VQ} = p_P\\, (Q_P - Q_L)"
+        },
+        {
+          "text": "P_VA = p_L·Q_L·(1 − η_A)",
+          "latex": "P_{VA} = p_L\\, Q_L\\, (1 - \\eta_A)"
+        },
+        {
+          "text": "P_H = P_VP + P_Vp + P_VQ + P_VA",
+          "latex": "P_H = P_{VP} + P_{Vp} + P_{VQ} + P_{VA}"
+        }
+      ],
+      "assumptions": [
+        "Steady state at one working point.",
+        "The unused flow returns over the relief valve at full pump pressure."
+      ],
+      "limitations": [
+        "Work out each phase of a cycle by itself and weight the powers with the times, see mechanical/F-8003.",
+        "A part of the pump and motor loss leaves through their housings and does not heat the tank."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation: power balance along a hydraulic circuit",
+          "license_status": "own_derivation",
+          "note": "Pressure lost on the way and flow led back to the tank multiply with the efficiencies of the machines."
+        }
+      ],
+      "related": [
+        "mechanical/F-7101",
+        "mechanical/F-8003",
+        "mechanical/F-2002",
+        "mechanical/F-2013"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-8008.yaml"
+      },
+      "name_zh": "液压回路的总效率与各项功率损失",
+      "keywords": [
+        "circuit efficiency",
+        "hydraulic system efficiency",
+        "throttling loss",
+        "relief valve loss",
+        "power balance hydraulic",
+        "power losses of valves and pump",
+        "回路效率",
+        "液压系统总效率",
+        "节流损失",
+        "溢流损失",
+        "功率分配",
+        "液压系统效率低 损失在哪里",
+        "节流和溢流损失"
+      ],
+      "group": "hydraulic-system-sizing",
+      "slug": "f-8008-circuit-efficiency",
+      "guidance": "Use this to compare circuits before buying: the two circuit losses show whether a load-sensing or a speed-controlled pump would pay. The heat into the oil is the starting point for the cooler in mechanical/F-7105.",
+      "updated": "2026-12-22T10:30:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "F-8008-V1"
     },
     {
       "id": "mechanical/F-8101",
@@ -40651,7 +43474,7 @@
           "description": "Speed of the second cylinder over that of the first.",
           "unit": "1",
           "symbol": "r_v",
-          "symbol_latex": "r_{v}"
+          "symbol_latex": "r_v"
         },
         {
           "name": "matching_bore_2",
@@ -40801,6 +43624,279 @@
         }
       ],
       "featured_case": "F-8106-V1"
+    },
+    {
+      "id": "mechanical/F-8107",
+      "name": "Speed droop of a pump-controlled hydraulic drive under load",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How much slower a cylinder or motor runs under load when its speed is set by the pump, because leakage grows with the pressure: speed with and without load, speed stiffness and the pressure at which it stalls.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "pump_flow",
+          "description": "Geometric flow of the pump at its setting: displacement × speed.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_P",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q_{P}"
+        },
+        {
+          "name": "leakage_flow",
+          "description": "Leakage of pump, valves and cylinder or motor together at the pressure below.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q_L1",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q_{L1}"
+        },
+        {
+          "name": "leakage_pressure",
+          "description": "Pressure at which that leakage was measured.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_L1",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{L1}"
+        },
+        {
+          "name": "piston_area",
+          "description": "Area of the cylinder that the oil acts on.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "cm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "load_force",
+          "description": "Load of the cylinder.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "motor_displacement",
+          "description": "Displacement of the motor. Write it per revolution: 28 cm3/rev, 28 cc/rev or 1.71 in3/rev; a plain volume means the same.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V_M",
+          "unit": "cm**3/rev",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "cm**3/rev"
+          },
+          "symbol_latex": "V_{M}"
+        },
+        {
+          "name": "load_torque",
+          "description": "Load torque at the motor.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T",
+          "unit": "N*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N*m"
+          },
+          "symbol_latex": "T"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "speed_with_load",
+          "description": "Speed of the cylinder under load.",
+          "unit": "m/s",
+          "symbol": "v",
+          "symbol_latex": "v"
+        },
+        {
+          "name": "speed_without_load",
+          "description": "Speed of the cylinder without load.",
+          "unit": "m/s",
+          "symbol": "v_0",
+          "symbol_latex": "v_0"
+        },
+        {
+          "name": "shaft_speed_with_load",
+          "description": "Speed of the motor under load.",
+          "unit": "rpm",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "shaft_speed_without_load",
+          "description": "Speed of the motor without load.",
+          "unit": "rpm",
+          "symbol": "n_0",
+          "symbol_latex": "n_0"
+        },
+        {
+          "name": "speed_loss_share",
+          "description": "Speed lost by the load, over the speed without load.",
+          "unit": "1",
+          "symbol": "x_v",
+          "symbol_latex": "x_v"
+        },
+        {
+          "name": "speed_stiffness",
+          "description": "Load that takes one metre per second off the speed.",
+          "unit": "kN/(m/s)",
+          "symbol": "k_v",
+          "symbol_latex": "k_v"
+        },
+        {
+          "name": "shaft_stiffness",
+          "description": "Torque that takes one turn per minute off the speed.",
+          "unit": "N*m/rpm",
+          "symbol": "k_n",
+          "symbol_latex": "k_n"
+        },
+        {
+          "name": "stall_pressure",
+          "description": "Pressure at which the whole flow leaks away.",
+          "unit": "bar",
+          "symbol": "p_st",
+          "symbol_latex": "p_{st}"
+        },
+        {
+          "name": "load_pressure",
+          "description": "Pressure the load needs.",
+          "unit": "bar",
+          "symbol": "p",
+          "symbol_latex": "p"
+        },
+        {
+          "name": "leakage",
+          "description": "Leakage under load.",
+          "unit": "L/min",
+          "symbol": "Q_L",
+          "symbol_latex": "Q_{L}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "C = Q_L1/p_L1",
+          "latex": "C = \\frac{Q_{L1}}{p_{L1}}"
+        },
+        {
+          "text": "p = F/A, or p = 2·π·T/V_M",
+          "latex": "p = \\frac{F}{A} \\quad \\text{or} \\quad p = \\frac{2 \\pi\\, T}{V_M}"
+        },
+        {
+          "text": "Q_L = C·p, x_v = Q_L/Q_P, p_st = Q_P/C",
+          "latex": "Q_L = C\\, p, \\quad x_v = \\frac{Q_L}{Q_P}, \\quad p_{st} = \\frac{Q_P}{C}"
+        },
+        {
+          "text": "v = (Q_P − Q_L)/A, v_0 = Q_P/A",
+          "latex": "v = \\frac{Q_P - Q_L}{A}, \\quad v_0 = \\frac{Q_P}{A}"
+        },
+        {
+          "text": "n = (Q_P − Q_L)/V_M, n_0 = Q_P/V_M",
+          "latex": "n = \\frac{Q_P - Q_L}{V_M}, \\quad n_0 = \\frac{Q_P}{V_M}"
+        },
+        {
+          "text": "k_v = A²/C, k_n = V_M²/(2·π·C)",
+          "latex": "k_v = \\frac{A^2}{C}, \\quad k_n = \\frac{V_M^2}{2 \\pi\\, C}"
+        }
+      ],
+      "assumptions": [
+        "Leakage in narrow gaps, in proportion to the pressure.",
+        "The drive motor of the pump keeps its speed; friction is counted in the load."
+      ],
+      "limitations": [
+        "At very low speed the friction changes and the drive may creep in jerks; that is not covered.",
+        "The relief valve must be set above the load pressure."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation: pump flow less laminar leakage",
+          "license_status": "own_derivation",
+          "note": "The leakage grows with the load pressure, so the speed falls in a straight line with the load."
+        }
+      ],
+      "related": [
+        "mechanical/F-2301",
+        "mechanical/F-2305",
+        "mechanical/F-2008",
+        "mechanical/F-4203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 2
+        },
+        "file": "validation/mechanical/F-8107.yaml"
+      },
+      "name_zh": "容积调速回路的负载速度降与速度刚度",
+      "keywords": [
+        "speed droop",
+        "speed stiffness",
+        "volumetric speed control",
+        "closed loop drive slowdown",
+        "leakage coefficient",
+        "load dependent speed",
+        "速度刚度",
+        "容积调速速度降",
+        "负载变化速度下降",
+        "低速爬行",
+        "泄漏引起的速度降",
+        "drive slows down under load",
+        "带载速度下降",
+        "负载大了变慢"
+      ],
+      "group": "hydraulic-dynamics",
+      "slug": "f-8107-speed-droop",
+      "guidance": "Use this for closed-loop drives and presses whose speed must hold when the load comes on. Add up the leakage of all parts at one pressure. If the loss is too large, take a larger area or displacement: the stiffness grows with its square, while a larger pump flow only lowers the share.",
+      "updated": "2026-12-22T10:30:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "F-8107-V1"
     },
     {
       "id": "mechanical/F-8201",
@@ -42026,7 +45122,7 @@
             "reason": "value of the source for all valve and load faults together",
             "unit": "1"
           },
-          "symbol_latex": "x_{v}"
+          "symbol_latex": "x_v"
         }
       ],
       "outputs": [
@@ -42976,6 +46072,245 @@
       "featured_case": "F-9004-V1"
     },
     {
+      "id": "mechanical/F-9006",
+      "name": "Temperature of an air tank after fast filling or emptying",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "How hot the air in a tank gets when it is filled fast and how cold when it is emptied fast, and the pressure it settles at once the temperature has evened out again.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "start_pressure",
+          "description": "Pressure in the tank before. Gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_1",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 16.0,
+            "unit": "bar",
+            "reason": "most compressed air networks work below about 10 bar; check the unit"
+          },
+          "symbol_latex": "p_1"
+        },
+        {
+          "name": "end_pressure",
+          "description": "Pressure at the moment the valve closes. Above the start pressure the tank is filled, below it is emptied. Gauge pressure.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "p_2",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "soft_max": 16.0,
+            "unit": "bar",
+            "reason": "most compressed air networks work below about 10 bar; check the unit"
+          },
+          "symbol_latex": "p_2"
+        },
+        {
+          "name": "room_temperature",
+          "description": "Temperature of the tank and its air before, and long after.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_1",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "soft_min": -40.0,
+            "soft_max": 80.0,
+            "unit": "degC",
+            "reason": "usual limits of compressed air systems; check the unit"
+          },
+          "default": {
+            "value": 20.0,
+            "reason": "usual room",
+            "unit": "degC"
+          },
+          "symbol_latex": "T_1"
+        },
+        {
+          "name": "supply_temperature",
+          "description": "Temperature of the air that flows in, if it is not that of the room.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_s",
+          "unit": "degC",
+          "range": {
+            "hard_min": -273.15,
+            "hard_min_exclusive": true,
+            "soft_min": -40.0,
+            "soft_max": 80.0,
+            "unit": "degC",
+            "reason": "usual limits of compressed air systems; check the unit"
+          },
+          "symbol_latex": "T_s"
+        },
+        {
+          "name": "tank_volume",
+          "description": "Volume of the tank, to get the mass of air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "atmospheric_pressure",
+          "description": "Atmospheric pressure, added to the gauge pressures.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "p_atm",
+          "unit": "bar",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "bar"
+          },
+          "default": {
+            "value": 1.01325,
+            "reason": "standard atmosphere at sea level",
+            "unit": "bar"
+          },
+          "symbol_latex": "p_{atm}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "end_temperature",
+          "description": "Temperature of the air when the valve closes.",
+          "unit": "degC",
+          "symbol": "T_2",
+          "symbol_latex": "T_{2}"
+        },
+        {
+          "name": "settled_pressure",
+          "description": "Pressure once the air is back at room temperature.",
+          "unit": "bar",
+          "symbol": "p_3",
+          "symbol_latex": "p_{3}"
+        },
+        {
+          "name": "pressure_change",
+          "description": "Change of the pressure while the temperature evens out.",
+          "unit": "bar",
+          "symbol": "Δp",
+          "symbol_latex": "\\Delta p"
+        },
+        {
+          "name": "mass_ratio",
+          "description": "Mass of air after over before.",
+          "unit": "1",
+          "symbol": "r_m",
+          "symbol_latex": "r_m"
+        },
+        {
+          "name": "air_moved",
+          "description": "Mass of air that flowed in or out.",
+          "unit": "g",
+          "symbol": "Δm",
+          "symbol_latex": "\\Delta m"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "P_i = p_i + p_atm",
+          "latex": "P_i = p_i + p_{atm}"
+        },
+        {
+          "text": "fill: r_m = 1 + (P_2/P_1 − 1)·T_1/(1.4·T_s), T_2 = T_1·(P_2/P_1)/r_m",
+          "latex": "r_m = 1 + \\left( \\frac{P_2}{P_1} - 1 \\right) \\frac{T_1}{1.4\\, T_s}, \\quad T_2 = \\frac{T_1\\, P_2}{P_1\\, r_m} \\quad \\text{(fill)}"
+        },
+        {
+          "text": "empty: T_2 = T_1·(P_2/P_1)^(0.4/1.4), r_m = (P_2/P_1)^(1/1.4)",
+          "latex": "T_2 = T_1 \\left( \\frac{P_2}{P_1} \\right)^{0.4/1.4}, \\quad r_m = \\left( \\frac{P_2}{P_1} \\right)^{1/1.4} \\quad \\text{(empty)}"
+        },
+        {
+          "text": "P_3 = P_2·T_1/T_2, Δp = P_3 − P_2",
+          "latex": "P_3 = \\frac{P_2\\, T_1}{T_2}, \\quad \\Delta p = P_3 - P_2"
+        },
+        {
+          "text": "Δm = |r_m − 1|·P_1·V·M/(R·T_1)",
+          "latex": "\\Delta m = \\left| r_m - 1 \\right| \\frac{P_1\\, V\\, M}{R\\, T_1}"
+        }
+      ],
+      "assumptions": [
+        "No heat passes to the wall while the air flows: the limit of very fast filling and emptying.",
+        "Dry air as an ideal gas, evenly mixed in the tank."
+      ],
+      "limitations": [
+        "Real tanks give off heat at once, so temperatures and the pressure change stay below these values.",
+        "Water vapour that condenses or freezes gives off heat too; it is left out."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "CalcBasis derivation: energy balance of a tank without heat exchange",
+          "license_status": "own_derivation",
+          "note": "Air flowing in brings its enthalpy with it; the air that stays in an emptying tank expands along the isentrope."
+        }
+      ],
+      "related": [
+        "mechanical/F-9210",
+        "mechanical/F-9303",
+        "mechanical/F-9001",
+        "mechanical/F-9308"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-9006.yaml"
+      },
+      "name_zh": "快速充气、排空后的空气温度与压力回落",
+      "keywords": [
+        "tank filling temperature",
+        "air gets hot when filling",
+        "blowdown temperature",
+        "pressure settles after filling",
+        "adiabatic filling",
+        "充气温升",
+        "放气降温",
+        "快速充气温度",
+        "充气后压力回落",
+        "绝热充气",
+        "tank pressure falls after filling",
+        "充气发热",
+        "放气结冰"
+      ],
+      "group": "compressed-air",
+      "slug": "f-9006-tank-filling-temperature",
+      "guidance": "Use this to see why the pressure of a freshly filled tank falls without a leak, before a leak test with mechanical/F-9308. To end at a certain pressure when cold, fill a little higher. The filling time is in mechanical/F-9210.",
+      "updated": "2026-12-22T10:30:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "F-9006-V1"
+    },
+    {
       "id": "mechanical/F-9101",
       "name": "Pneumatic cylinder force and load ratio",
       "version": "1.0.0",
@@ -43078,7 +46413,7 @@
           "description": "Load over pushing force.",
           "unit": "1",
           "symbol": "η_1",
-          "symbol_latex": "η_{1}"
+          "symbol_latex": "\\eta_1"
         },
         {
           "name": "pull_load_ratio",
@@ -45965,7 +49300,7 @@
           "description": "Speed of the air at the mouth.",
           "unit": "m/s",
           "symbol": "v_e",
-          "symbol_latex": "v_{e}"
+          "symbol_latex": "v_e"
         }
       ],
       "intermediates": [
@@ -47884,7 +51219,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "x_{v}"
+          "symbol_latex": "x_v"
         },
         {
           "name": "absolute_pressure",
@@ -47936,7 +51271,7 @@
           "description": "Vacuum as a share of the ambient pressure.",
           "unit": "1",
           "symbol": "x_v",
-          "symbol_latex": "x_{v}"
+          "symbol_latex": "x_v"
         },
         {
           "name": "absolute",
@@ -48827,6 +52162,257 @@
         }
       ],
       "featured_case": "F-9504-V1"
+    },
+    {
+      "id": "mechanical/F-9505",
+      "name": "Vacuum ejector or pump size: suction rate for tight and leaky parts",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Suction rate a vacuum generator needs for a number of suction cups: the maker's rate per cup for smooth, tight parts, more for porous parts by their leakage, and more for a short suction time.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "cup_count",
+          "description": "Number of suction cups that share the load evenly.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "z"
+        },
+        {
+          "name": "cup_diameter",
+          "description": "Diameter of a cup.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 450.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "leakage_per_cup",
+          "description": "Leakage through the part under one cup, measured as free air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Q_L1",
+          "unit": "L/min",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/min"
+          },
+          "symbol_latex": "Q_{L1}"
+        },
+        {
+          "name": "leakage_conductance",
+          "description": "Conductance of the leak under one cup, in place of a measured flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_L",
+          "unit": "L/(s*bar)",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L/(s*bar)"
+          },
+          "symbol_latex": "C_L"
+        },
+        {
+          "name": "leakage_factor",
+          "description": "Suction rate over the leakage.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "k_L",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "upper end of the 2 to 3 of SMC",
+            "unit": "1"
+          },
+          "symbol_latex": "k_L"
+        },
+        {
+          "name": "system_volume",
+          "description": "Volume of cups and tubing, to include the suction time.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "V",
+          "unit": "L",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "L"
+          },
+          "symbol_latex": "V"
+        },
+        {
+          "name": "suction_time",
+          "description": "Time to reach 95 % of the vacuum.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "T_2",
+          "unit": "s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "s"
+          },
+          "symbol_latex": "T_{2}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "suction_rate",
+          "description": "Largest suction flow the generator should have.",
+          "unit": "L/min",
+          "symbol": "Q_max",
+          "symbol_latex": "Q_{max}"
+        },
+        {
+          "name": "tight_suction_rate",
+          "description": "Rate for smooth, tight parts.",
+          "unit": "L/min",
+          "symbol": "Q_S",
+          "symbol_latex": "Q_{S}"
+        },
+        {
+          "name": "leakage",
+          "description": "Leakage of all cups.",
+          "unit": "L/min",
+          "symbol": "Q_L",
+          "symbol_latex": "Q_{L}"
+        },
+        {
+          "name": "leakage_suction_rate",
+          "description": "Rate that the leakage asks for.",
+          "unit": "L/min",
+          "symbol": "Q_1",
+          "symbol_latex": "Q_1"
+        },
+        {
+          "name": "mean_flow_for_time",
+          "description": "Mean flow for the suction time, leakage included.",
+          "unit": "L/min",
+          "symbol": "Q_t",
+          "symbol_latex": "Q_{t}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Q_S = z·Q_Z(d)",
+          "latex": "Q_S = z\\, Q_Z(d)"
+        },
+        {
+          "text": "Q_L = z·(Q_L1 + 55.5·C_L)",
+          "latex": "Q_L = z\\, (Q_{L1} + 55.5\\, C_L)"
+        },
+        {
+          "text": "Q_1 = k_L·Q_L",
+          "latex": "Q_1 = k_L\\, Q_L"
+        },
+        {
+          "text": "Q_t = 3·V/T_2 + Q_L",
+          "latex": "Q_t = \\frac{3\\, V}{T_2} + Q_L"
+        },
+        {
+          "text": "Q_max = max(Q_S, Q_1, 2·Q_t)",
+          "latex": "Q_{max} = \\max(Q_S,\\, Q_1,\\, 2\\, Q_t)"
+        }
+      ],
+      "assumptions": [
+        "The rate per cup Q_Z is 8.3, 16.6, 33.3 or 66.6 L/min for cups up to 60, 120, 215 or 450 mm.",
+        "The mean suction flow of an ejector is about half of its largest one."
+      ],
+      "limitations": [
+        "The suction rate says nothing about the vacuum reached: take the generator's curve and read its vacuum at the leakage.",
+        "Leakage through real parts varies widely: make a suction trial with the original part."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Vacuum knowledge, system design example: vacuum generator selection",
+          "license_status": "method_cited",
+          "publisher": "J. Schmalz GmbH",
+          "url": "https://www.schmalz.com/en/vacuum-knowledge/the-vacuum-system-and-its-components/system-design-calculation-example/vacuum-generator-selection",
+          "note": "Read for the suction rate per cup on smooth, tight parts (8.3 L/min up to 60 mm, 16.6 up to 120 mm, 33.3 up to 215 mm, 66.6 up to 450 mm) and for the example with six cups, 99.6 L/min."
+        },
+        {
+          "title": "Vacuum equipment, model selection",
+          "license_status": "method_cited",
+          "publisher": "SMC Corporation",
+          "url": "https://www.smcworld.com/assets/products/pickup/en-jp/vacuum_device/select/6-4-p0033-vacuum_en.pdf",
+          "note": "Read for the leakage 55.5 × the conductance in dm³/(s·bar), the largest suction flow of 2 to 3 × the leakage, the mean flow V·60/T_1 + Q_L and T_2 = 3·T_1."
+        }
+      ],
+      "related": [
+        "mechanical/F-9503",
+        "mechanical/F-9504",
+        "mechanical/F-9502",
+        "mechanical/F-9507"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/F-9505.yaml"
+      },
+      "name_zh": "真空发生器（真空泵）所需的吸入流量",
+      "keywords": [
+        "vacuum generator selection",
+        "ejector size",
+        "vacuum pump suction rate",
+        "porous workpiece leakage",
+        "suction capacity",
+        "真空发生器选型",
+        "吸入流量",
+        "漏气工件",
+        "真空泵抽速",
+        "透气工件吸盘",
+        "抽气量",
+        "ejector for porous parts",
+        "纸板漏气吸不住",
+        "真空发生器选多大"
+      ],
+      "group": "vacuum-handling",
+      "slug": "f-9505-vacuum-suction-rate",
+      "guidance": "Use this to pick an ejector or pump from a catalogue. For cardboard, wood or fabric measure the leakage first: put one cup with a known ejector on the part and read the vacuum. The holding force of the cups comes from mechanical/F-9502, the evacuation time from mechanical/F-9504.",
+      "updated": "2026-12-22T10:30:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "featured_case": "F-9505-V1"
     },
     {
       "id": "mechanical/F-9507",
@@ -61827,7 +65413,7 @@
           "description": "λ_1 = π·√(E/f_y).",
           "unit": "1",
           "symbol": "λ_1",
-          "symbol_latex": "λ_{1}"
+          "symbol_latex": "\\lambda_1"
         },
         {
           "name": "phi",
@@ -66555,7 +70141,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "λ_{1}"
+          "symbol_latex": "\\lambda_1"
         },
         {
           "name": "gross_area",
@@ -66823,7 +70409,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "λ_{1}"
+          "symbol_latex": "\\lambda_1"
         },
         {
           "name": "member_slenderness",
@@ -68195,7 +71781,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "η_{1}"
+          "symbol_latex": "\\eta_1"
         },
         {
           "name": "eta_bottom",
@@ -69237,7 +72823,7 @@
           "description": "η_1 = (H_u/H_l)·√(N_u/N_l·I_l/I_u).",
           "unit": "1",
           "symbol": "η_1",
-          "symbol_latex": "η_{1}"
+          "symbol_latex": "\\eta_1"
         },
         {
           "name": "stiffness_ratio_2",
@@ -75983,7 +79569,7 @@
           "description": "λ1 = π√(E/f_y).",
           "unit": "1",
           "symbol": "λ_1",
-          "symbol_latex": "λ_{1}"
+          "symbol_latex": "\\lambda_1"
         },
         {
           "name": "curve_alpha",
@@ -81340,7 +84926,7 @@
           "description": "Web plate shear buckling coefficient.",
           "unit": "1",
           "symbol": "k_v",
-          "symbol_latex": "k_{v}"
+          "symbol_latex": "k_v"
         },
         {
           "name": "web_area",
@@ -81627,7 +85213,7 @@
           "description": "Web plate shear buckling coefficient, 5 + 5/(a/h)².",
           "unit": "1",
           "symbol": "k_v",
-          "symbol_latex": "k_{v}"
+          "symbol_latex": "k_v"
         },
         {
           "name": "buckling_strength",
@@ -84741,7 +88327,7 @@
           "description": "Lateral force in each flange, T/h_o.",
           "unit": "kN",
           "symbol": "F_f",
-          "symbol_latex": "F_{f}"
+          "symbol_latex": "F_f"
         },
         {
           "name": "flange_moment",
@@ -99795,7 +103381,7 @@
           "description": "Amplification factor for deflection (composite beams).",
           "unit": "1",
           "symbol": "k_v",
-          "symbol_latex": "k_{v}"
+          "symbol_latex": "k_v"
         },
         {
           "name": "largest_redistribution",
@@ -105008,7 +108594,7 @@
           "description": "Design moment divided by M_pl,Rd.",
           "unit": "1",
           "symbol": "η_1",
-          "symbol_latex": "η_{1}"
+          "symbol_latex": "\\eta_1"
         },
         {
           "name": "eta_3",
@@ -107927,7 +111513,7 @@
             "hard_min_exclusive": false,
             "unit": "1"
           },
-          "symbol_latex": "η_{1}"
+          "symbol_latex": "\\eta_1"
         }
       ],
       "outputs": [
@@ -116275,7 +119861,7 @@
           "description": "α_p (GB 50017).",
           "unit": "1",
           "symbol": "α_p",
-          "symbol_latex": "\\alpha_{p}"
+          "symbol_latex": "\\alpha_p"
         },
         {
           "name": "design_stress",
@@ -118686,7 +122272,7 @@
           "description": "λ_1 = 2.77·m_1/t.",
           "unit": "1",
           "symbol": "λ_1",
-          "symbol_latex": "λ_{1}"
+          "symbol_latex": "\\lambda_1"
         },
         {
           "name": "zone_slenderness_2",
@@ -136670,7 +140256,7 @@
           "description": "Equivalent span.",
           "unit": "mm",
           "symbol": "l_e",
-          "symbol_latex": "l_{e}"
+          "symbol_latex": "l_e"
         }
       ],
       "formulas": [
@@ -139864,7 +143450,7 @@
           "description": "0.7·f_t·b_f + 0.8·A_e·f_r.",
           "unit": "N/mm",
           "symbol": "v_a",
-          "symbol_latex": "v_{a}"
+          "symbol_latex": "v_a"
         },
         {
           "name": "concrete_ceiling",
@@ -173723,7 +177309,7 @@
           "description": "Slope adjustment factor of the straight tail.",
           "unit": "1",
           "symbol": "η_1",
-          "symbol_latex": "η_{1}"
+          "symbol_latex": "\\eta_1"
         },
         {
           "name": "damping_factor",
@@ -177371,7 +180957,7 @@
           "description": "Variation of the fit: sum of the two tolerances.",
           "unit": "mm",
           "symbol": "T_f",
-          "symbol_latex": "T_{f}"
+          "symbol_latex": "T_f"
         },
         {
           "name": "hole_max_size",
@@ -185062,7 +188648,7 @@
           "description": "First root of the characteristic equation.",
           "unit": "1",
           "symbol": "λ_1",
-          "symbol_latex": "λ_{1}"
+          "symbol_latex": "\\lambda_1"
         }
       ],
       "formulas": [
@@ -186487,7 +190073,7 @@
           "description": "Length of straight flank.",
           "unit": "mm",
           "symbol": "l_e",
-          "symbol_latex": "l_{e}"
+          "symbol_latex": "l_e"
         }
       ],
       "formulas": [
@@ -197718,7 +201304,7 @@
           "description": "Mean radius of the pipe.",
           "unit": "mm",
           "symbol": "r_2",
-          "symbol_latex": "r_{2}"
+          "symbol_latex": "r_2"
         }
       ],
       "formulas": [
@@ -224548,7 +228134,7 @@
           "description": "Mean radius of the matching pipe.",
           "unit": "mm",
           "symbol": "r_2",
-          "symbol_latex": "r_{2}"
+          "symbol_latex": "r_2"
         }
       ],
       "formulas": [
@@ -225229,7 +228815,7 @@
             "hard_max": 1.0,
             "unit": "1"
           },
-          "symbol_latex": "k_{L}"
+          "symbol_latex": "k_L"
         },
         {
           "name": "combined_limit_factor",
@@ -229525,7 +233111,7 @@
           "description": "Friction force on the support, against the movement.",
           "unit": "kN",
           "symbol": "F_f",
-          "symbol_latex": "F_{f}"
+          "symbol_latex": "F_f"
         },
         {
           "name": "axial_friction_force",
@@ -232520,7 +236106,7 @@
           "description": "Mean of surface and air temperature.",
           "unit": "degC",
           "symbol": "T_f",
-          "symbol_latex": "T_{f}"
+          "symbol_latex": "T_f"
         }
       ],
       "formulas": [
@@ -234067,7 +237653,7 @@
             "hard_min_exclusive": false,
             "unit": "1/m**3"
           },
-          "symbol_latex": "c_{V}"
+          "symbol_latex": "c_V"
         },
         {
           "name": "cladding_price",
@@ -234937,7 +238523,7 @@
             "hard_max": 700.0,
             "unit": "degC"
           },
-          "symbol_latex": "T_{f}"
+          "symbol_latex": "T_f"
         },
         {
           "name": "ambient_temperature",
@@ -238444,7 +242030,7 @@
             "hard_min_exclusive": true,
             "unit": "degC"
           },
-          "symbol_latex": "T_{f}"
+          "symbol_latex": "T_f"
         },
         {
           "name": "compressibility_factor",
@@ -240482,7 +244068,7 @@
           "description": "Gas velocity at the exit.",
           "unit": "m/s",
           "symbol": "v_e",
-          "symbol_latex": "v_{e}"
+          "symbol_latex": "v_e"
         },
         {
           "name": "exit_pressure",
@@ -240764,7 +244350,7 @@
             "hard_min_exclusive": false,
             "unit": "kPa"
           },
-          "symbol_latex": "p_{d}"
+          "symbol_latex": "p_d"
         },
         {
           "name": "latent_heat",
@@ -285337,7 +288923,7 @@
           "description": "Mean of bulk and wall (with the wall temperature).",
           "unit": "degC",
           "symbol": "T_f",
-          "symbol_latex": "T_{f}"
+          "symbol_latex": "T_f"
         },
         {
           "name": "caloric_temperature",
@@ -285521,7 +289107,7 @@
             "hard_min_exclusive": false,
             "unit": "degC"
           },
-          "symbol_latex": "T_{f}"
+          "symbol_latex": "T_f"
         },
         {
           "name": "density",
@@ -297874,7 +301460,7 @@
           "required": false,
           "symbol": "T_f",
           "unit": "degC",
-          "symbol_latex": "T_{f}"
+          "symbol_latex": "T_f"
         },
         {
           "name": "sheath_temperature_limit",

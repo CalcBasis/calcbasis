@@ -1,0 +1,94 @@
+calculation: mechanical/F-5109
+cases:
+- id: F-5109-V1
+  title: 3 m of 12.7 mm hose, 9 mL/m at 200 bar
+  kind: hand_calculation
+  source: 'Volume 380.030609 mL. At 150 bar the hose grows by 27 x 0.75 = 20.25 mL and the oil gives 4.071757 mL: K_e =
+    V·p/ΔV = 234.376951 MPa.'
+  inputs:
+    bore: 12.7 mm
+    length: 3 m
+    expansion_per_length: 9 mL/m
+    expansion_pressure: 200 bar
+    pressure: 150 bar
+    bulk_modulus: 1400 MPa
+  expect:
+    no_warnings: true
+    results:
+      hose_growth:
+        value: 20.25
+        unit: mL
+        rel_tol: 1.0e-06
+      extra_oil:
+        value: 24.3217565
+        unit: mL
+        rel_tol: 1.0e-06
+      effective_modulus:
+        value: 234.376951
+        unit: MPa
+        rel_tol: 1.0e-06
+      softness_factor:
+        value: 5.97328361
+        unit: '1'
+        rel_tol: 1.0e-06
+      steel_pipe_length:
+        value: 17.9198508
+        unit: m
+        rel_tol: 1.0e-06
+- id: F-5109-V2
+  title: Half-inch hose with 2.5 mL per foot at 3000 psi
+  kind: hand_calculation
+  source: 38.61111 mL per foot; the wall alone has 3000 psi x 38.6111/2.5 = 46333.332 psi.
+  inputs:
+    bore: 0.5 in
+    length: 1 ft
+    expansion_per_length: 8.202099738 mL/m
+    expansion_pressure: 3000 psi
+    pressure: 3000 psi
+    bulk_modulus: 200000 psi
+  expect:
+    no_warnings: true
+    results:
+      hose_volume:
+        value: 38.6111099
+        unit: mL
+        rel_tol: 1.0e-06
+      hose_modulus:
+        value: 319457078.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      extra_oil:
+        value: 3.07916665
+        unit: mL
+        rel_tol: 1.0e-06
+- id: F-5109-B1
+  title: Pressure above the test
+  kind: boundary
+  source: 250 bar with a value for 200 bar; the straight line is stretched, flagged.
+  inputs:
+    bore: 12.7 mm
+    length: 3 m
+    expansion_per_length: 9 mL/m
+    expansion_pressure: 200 bar
+    pressure: 250 bar
+    bulk_modulus: 1400 MPa
+  expect:
+    warnings:
+    - beyond_test
+    results:
+      hose_growth:
+        value: 33.75
+        unit: mL
+        rel_tol: 1.0e-06
+- id: F-5109-R1
+  title: No length
+  kind: reject
+  source: A hose needs a length.
+  inputs:
+    bore: 12.7 mm
+    length: 0 m
+    expansion_per_length: 9 mL/m
+    expansion_pressure: 200 bar
+    pressure: 150 bar
+    bulk_modulus: 1400 MPa
+  expect_error: out_of_scope

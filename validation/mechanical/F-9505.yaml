@@ -1,0 +1,106 @@
+calculation: mechanical/F-9505
+cases:
+- id: F-9505-P1
+  title: Six cups of 100 mm on tight parts
+  kind: published
+  source: 'Schmalz system design example: 6 x 16.6 L/min = 99.6 L/min.'
+  inputs:
+    cup_count: 6
+    cup_diameter: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      suction_rate:
+        value: 99.6
+        unit: L/min
+        rel_tol: 1.0e-06
+      tight_suction_rate:
+        value: 99.6
+        unit: L/min
+        rel_tol: 1.0e-06
+      leakage:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-09
+- id: F-9505-P2
+  title: Leak of 5 L/min
+  kind: published
+  source: 'SMC model selection: a leakage of 5 L/min (ANR) and the rule 2 to 3 x the leakage; 3 x 5 = 15 L/min.'
+  inputs:
+    cup_count: 1
+    cup_diameter: 50 mm
+    leakage_per_cup: 5 L/min
+  expect:
+    no_warnings: true
+    results:
+      leakage:
+        value: 5.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      leakage_suction_rate:
+        value: 15.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      suction_rate:
+        value: 15.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9505-V1
+  title: Four cups with a leak and half a second
+  kind: hand_calculation
+  source: Leakage 4 x 55.5 x 0.05 = 11.1 L/min; T1 = 0.5/3 s, mean 0.2 x 60/T1 + 11.1 = 83.1000 L/min, twice that for the
+    largest flow.
+  inputs:
+    cup_count: 4
+    cup_diameter: 60 mm
+    leakage_conductance: 0.05 L/(s*bar)
+    system_volume: 0.2 L
+    suction_time: 0.5 s
+  expect:
+    no_warnings: true
+    results:
+      leakage:
+        value: 11.1
+        unit: L/min
+        rel_tol: 1.0e-06
+      mean_flow_for_time:
+        value: 83.1
+        unit: L/min
+        rel_tol: 1.0e-06
+      suction_rate:
+        value: 166.2
+        unit: L/min
+        rel_tol: 1.0e-06
+      tight_suction_rate:
+        value: 33.2
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9505-B1
+  title: Porous board
+  kind: boundary
+  source: '30 L/min under each of 4 cups: more than the rate for tight parts, flagged.'
+  inputs:
+    cup_count: 4
+    cup_diameter: 120 mm
+    leakage_per_cup: 30 L/min
+    leakage_factor: 2
+  expect:
+    warnings:
+    - leaky_part
+    results:
+      suction_rate:
+        value: 240.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      tight_suction_rate:
+        value: 66.4
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9505-R1
+  title: Cup too large
+  kind: reject
+  source: The table of the maker ends at 450 mm.
+  inputs:
+    cup_count: 1
+    cup_diameter: 600 mm
+  expect_error: out_of_scope

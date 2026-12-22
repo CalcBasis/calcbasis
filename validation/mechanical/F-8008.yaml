@@ -1,0 +1,115 @@
+calculation: mechanical/F-8008
+cases:
+- id: F-8008-V1
+  title: Throttled cylinder, a third of the flow over the relief valve
+  kind: hand_calculation
+  source: Pump 16 kW, shaft 18.823529 kW. Valves (160-100) bar x 40 L/min = 4 kW, relief valve 160 bar x 20 L/min = 5.333333
+    kW, cylinder 0.666667 kW, left 6.000000 kW. The losses and the useful power add up to the shaft power.
+  inputs:
+    pump_pressure: 160 bar
+    pump_flow: 60 L/min
+    load_pressure: 100 bar
+    load_flow: 40 L/min
+  expect:
+    no_warnings: true
+    results:
+      useful_power:
+        value: 6.0
+        unit: kW
+        rel_tol: 1.0e-06
+      input_power:
+        value: 18.8235294
+        unit: kW
+        rel_tol: 1.0e-06
+      pump_loss:
+        value: 2.82352941
+        unit: kW
+        rel_tol: 1.0e-06
+      pressure_loss_power:
+        value: 4.0
+        unit: kW
+        rel_tol: 1.0e-06
+      flow_loss_power:
+        value: 5.33333333
+        unit: kW
+        rel_tol: 1.0e-06
+      actuator_loss:
+        value: 0.666666667
+        unit: kW
+        rel_tol: 1.0e-06
+      heat_into_oil:
+        value: 12.8235294
+        unit: kW
+        rel_tol: 1.0e-06
+      overall_efficiency:
+        value: 0.31875
+        unit: '1'
+        rel_tol: 1.0e-06
+      circuit_efficiency:
+        value: 0.416666667
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8008-V2
+  title: Load sensing, with the electric motor
+  kind: hand_calculation
+  source: 200 bar x 50 L/min over 0.9 and 0.93 = 19.912386 kW; useful 180 bar x 50 L/min x 0.92 = 13.800000 kW.
+  inputs:
+    pump_pressure: 200 bar
+    pump_flow: 50 L/min
+    load_pressure: 180 bar
+    load_flow: 50 L/min
+    pump_efficiency: 0.9
+    actuator_efficiency: 0.92
+    motor_efficiency: 0.93
+  expect:
+    no_warnings: true
+    results:
+      input_power:
+        value: 19.9123855
+        unit: kW
+        rel_tol: 1.0e-06
+      useful_power:
+        value: 13.8
+        unit: kW
+        rel_tol: 1.0e-06
+      overall_efficiency:
+        value: 0.693036
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_loss_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+- id: F-8008-B1
+  title: Idling over the relief valve
+  kind: boundary
+  source: 'Nothing reaches the load: all of the shaft power heats the oil.'
+  inputs:
+    pump_pressure: 160 bar
+    pump_flow: 60 L/min
+    load_pressure: 0 bar
+    load_flow: 0 L/min
+  expect:
+    results:
+      overall_efficiency:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      heat_into_oil:
+        value: 18.8235294
+        unit: kW
+        rel_tol: 1.0e-06
+      useful_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+- id: F-8008-R1
+  title: Load above the pump
+  kind: reject
+  source: The load cannot have more pressure than the pump.
+  inputs:
+    pump_pressure: 160 bar
+    pump_flow: 60 L/min
+    load_pressure: 180 bar
+    load_flow: 40 L/min
+  expect_error: out_of_scope

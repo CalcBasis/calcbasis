@@ -622,3 +622,67 @@ def test_centred_load_gives_every_cup_the_same_share():
     grid = {"cups_x": 3, "cups_y": 2, "spacing_x": "400 mm", "spacing_y": "500 mm", "vacuum": "0.6 bar"}
     got = _run("F-9507", mass="40 kg", acceleration="5 m/s**2", offset_x="0 mm", **grid)
     assert got["highest_cup_force"] == pytest.approx(got["lowest_cup_force"]) == pytest.approx(got["total_force"] / 6)
+
+
+def test_viscosity_doubles_with_every_step_of_the_doubling_pressure():
+    got = [
+        _run("F-1105", kinematic_viscosity="46 mm**2/s", pressure=f"{p} bar")["viscosity_at_pressure"]
+        for p in (0, 350, 700)
+    ]
+    assert got == pytest.approx([46.0, 92.0, 184.0])
+
+
+def test_best_gap_has_three_times_as_much_friction_as_leakage_loss():
+    piston = {
+        "gap_shape": "sliding_piston",
+        "diameter": "50 mm",
+        "length": "60 mm",
+        "speed": "0.5 m/s",
+        "dynamic_viscosity": "35 mPa*s",
+        "pressure_difference": "200 bar",
+    }
+    best = _run("F-1410", gap="15 um", **piston)["best_gap"]
+    at_best = _run("F-1410", gap=f"{best} um", **piston)
+    assert at_best["best_gap"] == pytest.approx(best)
+    assert at_best["power_loss"] == pytest.approx(3.0 * at_best["leakage_loss"])
+
+
+def test_power_limiter_meets_the_full_flow_at_its_start():
+    pump = {
+        "displacement": "100 cm**3/rev",
+        "speed": "1500 rpm",
+        "power_limit": "30 kW",
+        "cut_off_pressure": "280 bar",
+        "pump_efficiency": 0.88,
+    }
+    start = _run("F-2013", load_pressure="200 bar", **pump)["limiter_start_pressure"]
+    got = _run("F-2013", load_pressure=f"{start} bar", **pump)
+    assert got["available_flow"] == pytest.approx(got["full_flow"])
+    assert got["shaft_power"] == pytest.approx(30.0)
+
+
+def test_matched_spool_takes_the_pressure_jump_away():
+    cylinder = {"bore_diameter": "100 mm", "rod_diameter": "70 mm", "supply_pressure": "210 bar", "load_force": "0 kN"}
+    matched = _run("F-4405", rod_side_opening=0.51, **cylinder)
+    symmetric = _run("F-4405", **cylinder)
+    assert matched["piston_pressure_jump"] == pytest.approx(0.0, abs=1e-9)
+    assert symmetric["piston_pressure_jump"] > 50.0
+
+
+def test_damper_size_and_pulsation_lead_back_to_each_other():
+    pump = {"stroke_volume": "385 cm**3", "piston_count": 3, "pump_action": "single_acting", "mean_pressure": "200 bar"}
+    size = _run("F-6108", residual_pulsation=0.005, **pump)["damper_volume"]
+    assert _run("F-6108", gas_volume=f"{size} L", **pump)["pulsation"] == pytest.approx(0.005)
+
+
+def test_circuit_losses_add_up():
+    got = _run("F-8008", pump_pressure="160 bar", pump_flow="60 L/min", load_pressure="100 bar", load_flow="40 L/min")
+    losses = sum(got[k] for k in ("pump_loss", "pressure_loss_power", "flow_loss_power", "actuator_loss"))
+    assert got["useful_power"] + losses == pytest.approx(got["input_power"])
+    assert got["heat_into_oil"] == pytest.approx(losses)
+
+
+def test_filled_tank_gets_hotter_and_loses_pressure_when_it_cools():
+    got = _run("F-9006", start_pressure="0 bar", end_pressure="6 bar")
+    assert 20.0 < got["end_temperature"] < 20.0 + 0.4 * 293.15  # never above 1.4 x the supply temperature
+    assert got["settled_pressure"] < 6.0
