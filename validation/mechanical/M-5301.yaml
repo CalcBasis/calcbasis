@@ -1,0 +1,123 @@
+calculation: mechanical/M-5301
+cases:
+- id: M-5301-X1
+  title: Bent wire, held arms
+  kind: cross_check
+  source: 'Unit load method with the section integrated numerically: R_φ = 30.3360041 N·mm per degree; curved bar
+    factor q = 1.09816698.'
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 25
+      unit: mm
+    active_coils: 6
+    moment:
+      value: 2
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      angular_rate:
+        value: 30.3360041
+        unit: N*mm/deg
+        rel_tol: 1.0e-06
+      twist_angle:
+        value: 65.9282612
+        unit: deg
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 754.512323
+        unit: MPa
+        rel_tol: 1.0e-06
+      correction_factor:
+        value: 1.09816698
+        unit: '1'
+        rel_tol: 1.0e-06
+      corrected_stress:
+        value: 828.580522
+        unit: MPa
+        rel_tol: 1.0e-06
+      energy:
+        value: 1.15066523
+        unit: J
+        rel_tol: 1.0e-06
+- id: M-5301-X2
+  title: Arms of 40 and 60 mm
+  kind: cross_check
+  source: 'The arms bend too, with the moment growing along them: R_φ = 28.3319300 N·mm per degree.'
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 25
+      unit: mm
+    active_coils: 6
+    angle:
+      value: 90
+      unit: deg
+    first_arm:
+      value: 40
+      unit: mm
+    second_arm:
+      value: 60
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      angular_rate:
+        value: 28.33193
+        unit: N*mm/deg
+        rel_tol: 1.0e-06
+      spring_moment:
+        value: 2.5498737
+        unit: N*m
+        rel_tol: 1.0e-06
+      coil_angle_share:
+        value: 93.393744
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5301-B1
+  title: Exactly at the allowable stress
+  kind: boundary
+  source: M = π·d³·σ_zul/32 for 1100 MPa.
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 25
+      unit: mm
+    active_coils: 6
+    moment:
+      value: 2.91579068161
+      unit: N*m
+    allowable_stress:
+      value: 1100
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 1100.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-5301-R1
+  title: No load
+  kind: reject
+  source: Moment or angle is needed.
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 25
+      unit: mm
+    active_coils: 6
+  expect_error: missing_input

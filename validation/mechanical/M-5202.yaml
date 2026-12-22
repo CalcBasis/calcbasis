@@ -1,0 +1,139 @@
+calculation: mechanical/M-5202
+cases:
+- id: M-5202-X1
+  title: Full loop, curved bar integrated
+  kind: cross_check
+  source: 'Curved round bar with r = 12 mm and d = 3 mm, integrals over the section done numerically: q = 1.10266100,
+    σ_A = 513.329891 MPa. Bend with r_t = 6 mm: k = 1.40375.'
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 24
+      unit: mm
+    force:
+      value: 100
+      unit: N
+    transition_radius:
+      value: 6
+      unit: mm
+    allowable_bending_stress:
+      value: 1000
+      unit: MPa
+    allowable_shear_stress:
+      value: 700
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      hook_bending_factor:
+        value: 1.102661
+        unit: '1'
+        rel_tol: 1.0e-06
+      hook_stress:
+        value: 513.329891
+        unit: MPa
+        rel_tol: 1.0e-06
+      transition_factor:
+        value: 1.40375
+        unit: '1'
+        rel_tol: 1.0e-06
+      transition_stress:
+        value: 317.744002
+        unit: MPa
+        rel_tol: 1.0e-06
+      body_stress:
+        value: 226.353697
+        unit: MPa
+        rel_tol: 1.0e-06
+      hook_utilization:
+        value: 51.3329891
+        unit: percent
+        rel_tol: 1.0e-06
+      transition_utilization:
+        value: 45.3920003
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5202-X2
+  title: Smaller loop
+  kind: cross_check
+  source: 'A loop with r_h = 8 mm lowers the lever: q = 1.16216283, σ_b = 350.746471 MPa.'
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 24
+      unit: mm
+    force:
+      value: 100
+      unit: N
+    hook_radius:
+      value: 8
+      unit: mm
+    transition_radius:
+      value: 3
+      unit: mm
+  expect:
+    warnings:
+    - sharp_transition
+    results:
+      hook_bending_factor:
+        value: 1.16216283
+        unit: '1'
+        rel_tol: 1.0e-06
+      bending_part:
+        value: 350.746471
+        unit: MPa
+        rel_tol: 1.0e-06
+      tension_part:
+        value: 14.1471061
+        unit: MPa
+        rel_tol: 1.0e-06
+      transition_factor:
+        value: 2.0575
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5202-B1
+  title: Bend of 1.5 times the wire
+  kind: boundary
+  source: 'r_t = 4.5 mm is the least bend of IS 7907 (Part 1): k_B = 11/8 + 0.615/3 = 1.58.'
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 24
+      unit: mm
+    force:
+      value: 100
+      unit: N
+    transition_radius:
+      value: 4.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      transition_factor:
+        value: 1.58
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5202-R1
+  title: Impossible bend
+  kind: reject
+  source: A centre line radius of 1.5 mm leaves no inner radius for 3 mm wire.
+  inputs:
+    wire_diameter:
+      value: 3
+      unit: mm
+    coil_diameter:
+      value: 24
+      unit: mm
+    force:
+      value: 100
+      unit: N
+    transition_radius:
+      value: 1.5
+      unit: mm
+  expect_error: invalid_value
