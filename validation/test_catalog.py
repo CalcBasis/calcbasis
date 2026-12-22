@@ -828,6 +828,7 @@ def test_published_slugs_never_change():
         "mechanical/G-7607": "g-7607-gb-encased-steel-member",
         "mechanical/G-6106": "g-6106-gb-rigid-beam-column",
         "mechanical/G-9401": "g-9401-gb-steel-stack",
+        "mechanical/G-9506": "g-9506-gb-suspension-cable",
         "mechanical/V-6602": "v-6602-upending-lug-loads",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",

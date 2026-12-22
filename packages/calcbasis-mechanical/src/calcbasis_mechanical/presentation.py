@@ -2659,6 +2659,13 @@ PIPING = {
             "Use this for a self-supporting cylindrical steel stack to the Chinese chimney code GB 50051-2013. Give the stack, its weight, the along-wind moment and the wind data: it finds the period and the critical wind speed, adds the resonance load when the code asks for it, and checks strength, shell buckling and overall stability at the base, with the wall temperature. It is part of the hosted service."
         ),
     },
+    "mechanical/G-9506": {
+        "group": "steel-systems",
+        "slug": "g-9506-gb-suspension-cable",
+        "guidance": (
+            "Use this for a shallow single cable or tie rod of a roof to the Chinese specification JGJ 257-2012. Give the initial load and tension, then the design and service loads, with an extra load on one half if needed, support movement and temperature: it finds the new tension, checks strength and deflection, and gives the node design force and the natural frequencies. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

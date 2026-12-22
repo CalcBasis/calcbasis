@@ -1527,6 +1527,18 @@ _PLANNED = (
         keywords=('steel stack design', 'self-supporting steel chimney', 'vortex shedding resonance', 'critical wind speed chimney', 'shell buckling stack GB 50051', '自立式钢烟囱', '横风向风振', '涡激共振 临界风速', '烟囱设计规范 GB 50051'),
         related=('mechanical/G-2302',),
     ),
+    PlannedCalculation(
+        id='mechanical/G-9506',
+        name='Single suspension cable of a roof (JGJ 257)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Check of a shallow single cable or tie rod between two supports by the Chinese specification JGJ 257-2012: tension under uniform and half-span loads with support movement and temperature, resistance of the cable, deflection limit, node design force and the first natural frequencies.'
+        ),
+        methods=('JGJ 257-2012 clauses 3.2.13, 5.6.1, 5.6.2, 6.1.3, appendix B and E.0.1',),
+        keywords=('suspension cable roof', 'single cable half span load', 'cable tension resistance JGJ 257', 'natural frequency of a suspended cable', '索结构技术规程 JGJ 257', '单索', '悬索屋盖', '拉索抗拉力设计值', '索的自振频率'),
+        related=('mechanical/G-9502', 'mechanical/G-9504'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
