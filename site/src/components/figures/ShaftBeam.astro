@@ -1,0 +1,27 @@
+---
+/** Stepped shaft on two bearings under transverse loads, with its bent centre line below.
+ *  Slots: F (load), RA, RB (bearing loads), y (largest deflection), tA, tB (slopes in the bearings), xA, xB, xi (positions from the left end). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="A stepped shaft on two bearings with a load between them, and below it the bent centre line with its deflection and the slopes in the bearings.">
+  <Defs />
+  <g fill="#eef2f3" stroke="#14232b" stroke-width="1.5"><rect x="36" y="82" width="76" height="24" /><rect x="112" y="74" width="66" height="40" /><rect x="178" y="66" width="86" height="56" /><rect x="264" y="76" width="68" height="36" /><rect x="332" y="82" width="72" height="24" /></g>
+  <line x1="22" y1="94" x2="418" y2="94" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 2 4" />
+  <g stroke="#14232b" stroke-width="1.5" fill="#ffffff"><path d="M76 106 L62 130 L90 130 Z" /><path d="M368 106 L354 130 L382 130 Z" /></g>
+  <line x1="206" y1="24" x2="206" y2="62" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#b93a0a" stroke-width="2"><line x1="76" y1="168" x2="76" y2="136" marker-end="url(#af)" /><line x1="368" y1="168" x2="368" y2="136" marker-end="url(#af)" /></g>
+  <line x1="36" y1="214" x2="404" y2="214" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 2 4" />
+  <path d="M36 194 L76 214 C130 242 176 252 214 252 C262 252 318 238 368 214 L404 197" fill="none" stroke="#1f6f8b" stroke-width="2.5" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <line x1="214" y1="216" x2="214" y2="250" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="76" y1="214" x2="138" y2="245" stroke-dasharray="4 3" /><path d="M124 214 A48 48 0 0 1 119 235" />
+    <line x1="368" y1="214" x2="306" y2="244" stroke-dasharray="4 3" /><path d="M320 214 A48 48 0 0 0 325 235" />
+    <line x1="36" y1="106" x2="36" y2="290" stroke-dasharray="2 4" />
+    {l.xi && <g><line x1="206" y1="254" x2="206" y2="290" stroke-dasharray="2 4" /><line x1="36" y1="282" x2="206" y2="282" marker-end="url(#ah)" /></g>}
+  </g>
+  <g fill="#14232b"><circle cx="76" cy="214" r="3" /><circle cx="368" cy="214" r="3" /></g>
+  <g class="sym"><Sym s={l.F} x={214} y={36} /><Sym s={l.RA} x={86} y={166} /><Sym s={l.RB} x={378} y={166} /><Sym s={l.y} x={222} y={236} /><Sym s={l.tA} x={132} y={229} /><Sym s={l.tB} x={312} y={229} anchor="end" /><Sym s={l.xi} x={121} y={276} anchor="middle" /></g>
+</svg>

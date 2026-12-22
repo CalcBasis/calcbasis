@@ -1,0 +1,233 @@
+calculation: mechanical/M-2110
+cases:
+- id: M-2110-V1
+  title: 'Two rotors: same result as mechanical/M-2109'
+  kind: hand_calculation
+  source: ω² = 5000·0.5/0.04 = 62500, ω = 250 rad/s, the system of M-2109-V1. φ_2/φ_1 = −0.25.
+  inputs:
+    rotors:
+    - inertia:
+        value: 0.1
+        unit: kg*m**2
+      stiffness:
+        value: 5000
+        unit: N*m/rad
+    - inertia:
+        value: 0.4
+        unit: kg*m**2
+  expect:
+    no_warnings: true
+    results:
+      first_natural_frequency:
+        value: 39.7887358
+        unit: Hz
+        rel_tol: 1.0e-06
+      first_resonance_speed:
+        value: 2387.32415
+        unit: rpm
+        rel_tol: 1.0e-06
+      last_amplitude_ratio:
+        value: -0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_inertia:
+        value: 0.5
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      most_loaded_shaft:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2110-V2
+  title: Six equal rotors, as in an in-line engine
+  kind: hand_calculation
+  source: 'A free chain of n equal rotors has ω_m = 2·√(k/J)·sin(m·π/(2n)). With J = 0.1 kg·m², k = 1000 N·m/rad
+    and n = 6: ω = 51.763809, 100.000000 and 141.421356 rad/s. The mode is antisymmetric, so φ_6/φ_1 = −1 and the
+    middle shaft carries the largest torque. With 3 firings per revolution the resonance speeds are a third.'
+  inputs:
+    rotors:
+    - inertia:
+        value: 0.1
+        unit: kg*m**2
+      stiffness:
+        value: 1000
+        unit: N*m/rad
+    - inertia:
+        value: 0.1
+        unit: kg*m**2
+      stiffness:
+        value: 1000
+        unit: N*m/rad
+    - inertia:
+        value: 0.1
+        unit: kg*m**2
+      stiffness:
+        value: 1000
+        unit: N*m/rad
+    - inertia:
+        value: 0.1
+        unit: kg*m**2
+      stiffness:
+        value: 1000
+        unit: N*m/rad
+    - inertia:
+        value: 0.1
+        unit: kg*m**2
+      stiffness:
+        value: 1000
+        unit: N*m/rad
+    - inertia:
+        value: 0.1
+        unit: kg*m**2
+    excitation_order: 3.0
+  expect:
+    no_warnings: true
+    results:
+      first_natural_frequency:
+        value: 8.23846608
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_natural_frequency:
+        value: 15.9154943
+        unit: Hz
+        rel_tol: 1.0e-06
+      third_natural_frequency:
+        value: 22.5079079
+        unit: Hz
+        rel_tol: 1.0e-06
+      first_resonance_speed:
+        value: 164.769322
+        unit: rpm
+        rel_tol: 1.0e-06
+      second_resonance_speed:
+        value: 318.309886
+        unit: rpm
+        rel_tol: 1.0e-06
+      third_resonance_speed:
+        value: 450.158158
+        unit: rpm
+        rel_tol: 1.0e-06
+      last_amplitude_ratio:
+        value: -1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      most_loaded_shaft:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2110-X1
+  title: Geared line with five rotors against a matrix solution
+  kind: cross_check
+  source: 'Rows 3 to 5 turn at 0.4 of the reference speed. Eigenvalues of the 5 x 5 matrix: ω = 77.31103, 273.80218
+    and 414.40356 rad/s. Operating speed at 90 % of the second resonance.'
+  inputs:
+    rotors:
+    - inertia:
+        value: 0.05
+        unit: kg*m**2
+      stiffness:
+        value: 20000
+        unit: N*m/rad
+    - inertia:
+        value: 0.08
+        unit: kg*m**2
+      stiffness:
+        value: 15000
+        unit: N*m/rad
+    - inertia:
+        value: 1.2
+        unit: kg*m**2
+      stiffness:
+        value: 9000
+        unit: N*m/rad
+      speed_ratio: 0.4
+    - inertia:
+        value: 0.6
+        unit: kg*m**2
+      stiffness:
+        value: 30000
+        unit: N*m/rad
+      speed_ratio: 0.4
+    - inertia:
+        value: 2.5
+        unit: kg*m**2
+      speed_ratio: 0.4
+    operating_speed:
+      value: 2353.15640684
+      unit: rpm
+  expect:
+    warnings:
+    - near_resonance
+    results:
+      first_natural_frequency:
+        value: 12.3044324
+        unit: Hz
+        rel_tol: 1.0e-06
+      second_natural_frequency:
+        value: 43.5769705
+        unit: Hz
+        rel_tol: 1.0e-06
+      third_natural_frequency:
+        value: 65.9543745
+        unit: Hz
+        rel_tol: 1.0e-06
+      last_amplitude_ratio:
+        value: -0.274959705
+        unit: '1'
+        rel_tol: 1.0e-06
+      most_loaded_shaft:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_inertia:
+        value: 0.818
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      speed_ratio:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2110-B1
+  title: Operating speed 21 % above the resonance
+  kind: boundary
+  source: 'The system of V1 at 1.21 times its resonance speed lies just outside the 20 % band: no warning.'
+  inputs:
+    rotors:
+    - inertia:
+        value: 0.1
+        unit: kg*m**2
+      stiffness:
+        value: 5000
+        unit: N*m/rad
+    - inertia:
+        value: 0.4
+        unit: kg*m**2
+    operating_speed:
+      value: 2888.66221712
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      speed_ratio:
+        value: 1.21
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2110-R1
+  title: Missing stiffness inside the chain
+  kind: reject
+  source: Row 2 of 3 has no shaft to the next rotor.
+  inputs:
+    rotors:
+    - inertia:
+        value: 0.1
+        unit: kg*m**2
+      stiffness:
+        value: 5000
+        unit: N*m/rad
+    - inertia:
+        value: 0.4
+        unit: kg*m**2
+    - inertia:
+        value: 0.2
+        unit: kg*m**2
+  expect_error: missing_input

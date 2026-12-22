@@ -1,0 +1,167 @@
+calculation: mechanical/M-2405
+cases:
+- id: M-2405-V1
+  title: Steel hub on a shaft at room temperature
+  kind: hand_calculation
+  source: '(50 + 60) µm over 60 mm = 0.00183333; divided by 1.2e-5 1/K: 152.77778 K, so the hub needs 172.7778 °C
+    and its bore grows by 110 µm.'
+  inputs:
+    joint_diameter:
+      value: 60
+      unit: mm
+    max_interference:
+      value: 50
+      unit: um
+    joining_clearance:
+      value: 60
+      unit: um
+    hub_expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    shaft_expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+  expect:
+    no_warnings: true
+    results:
+      hub_temperature:
+        value: 172.777778
+        unit: degC
+        rel_tol: 1.0e-06
+      hub_heating:
+        value: 152.777778
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      bore_growth:
+        value: 110.0
+        unit: um
+        rel_tol: 1.0e-06
+- id: M-2405-V2
+  title: Cooled shaft and a limit for the hub
+  kind: hand_calculation
+  source: '200 µm over 100 mm = 0.002. The shaft at −70 °C shrinks by 1.1e-5 x 90 = 0.00099: t_h = 20 + 0.00101/1.2e-5
+    = 104.1667 °C. With the hub at its limit of 120 °C it gives 0.0012, so the shaft has to supply 0.0008: t_s =
+    20 − 0.0008/1.1e-5 = -52.7273 °C.'
+  inputs:
+    joint_diameter:
+      value: 100
+      unit: mm
+    max_interference:
+      value: 120
+      unit: um
+    joining_clearance:
+      value: 80
+      unit: um
+    hub_expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    shaft_expansion_coefficient:
+      value: 1.1e-05
+      unit: 1/K
+    shaft_temperature:
+      value: -70
+      unit: degC
+    max_hub_temperature:
+      value: 120
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      hub_temperature:
+        value: 104.166667
+        unit: degC
+        rel_tol: 1.0e-06
+      shaft_temperature_at_limit:
+        value: -52.7272727
+        unit: degC
+        rel_tol: 1.0e-06
+- id: M-2405-V3
+  title: Hub would get too hot
+  kind: hand_calculation
+  source: The joint of V2 without cooling needs 20 + 0.002/1.2e-5 = 186.6667 °C, above 120 °C.
+  inputs:
+    joint_diameter:
+      value: 100
+      unit: mm
+    max_interference:
+      value: 120
+      unit: um
+    joining_clearance:
+      value: 80
+      unit: um
+    hub_expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    shaft_expansion_coefficient:
+      value: 1.1e-05
+      unit: 1/K
+    max_hub_temperature:
+      value: 120
+      unit: degC
+  expect:
+    warnings:
+    - hub_too_hot
+    results:
+      hub_temperature:
+        value: 186.666667
+        unit: degC
+        rel_tol: 1.0e-06
+      shaft_temperature_at_limit:
+        value: -52.7272727
+        unit: degC
+        rel_tol: 1.0e-06
+- id: M-2405-B1
+  title: No interference and no clearance
+  kind: boundary
+  source: With U = S = 0 the parts slide together at room temperature.
+  inputs:
+    joint_diameter:
+      value: 60
+      unit: mm
+    max_interference:
+      value: 0
+      unit: um
+    joining_clearance:
+      value: 0
+      unit: um
+    hub_expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    shaft_expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+  expect:
+    no_warnings: true
+    results:
+      hub_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      hub_heating:
+        value: 0.0
+        unit: delta_degC
+        abs_tol: 1.0e-09
+- id: M-2405-R1
+  title: Limit below room temperature
+  kind: reject
+  source: A hub limit of 10 °C is below 20 °C.
+  inputs:
+    joint_diameter:
+      value: 60
+      unit: mm
+    max_interference:
+      value: 50
+      unit: um
+    joining_clearance:
+      value: 60
+      unit: um
+    hub_expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    shaft_expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    max_hub_temperature:
+      value: 10
+      unit: degC
+  expect_error: invalid_value
