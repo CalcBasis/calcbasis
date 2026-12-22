@@ -100792,7 +100792,7 @@ Related: `mechanical/S-1103`, `mechanical/S-1102`, `mechanical/S-3106`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#507](https://github.com/CalcBasis/calcbasis/pull/507))
 
 ## mechanical/S-1102
 
@@ -100862,7 +100862,7 @@ Related: `mechanical/S-1106`, `mechanical/S-2002`, `mechanical/S-1103`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#507](https://github.com/CalcBasis/calcbasis/pull/507))
 
 ## mechanical/S-1103
 
@@ -100985,7 +100985,7 @@ Related: `mechanical/S-1105`, `mechanical/S-2002`, `mechanical/S-1103`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#507](https://github.com/CalcBasis/calcbasis/pull/507))
 
 ## mechanical/S-1105
 
@@ -101251,7 +101251,7 @@ Related: `mechanical/S-1201`, `mechanical/S-2002`, `mechanical/S-1005`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#507](https://github.com/CalcBasis/calcbasis/pull/507))
 
 ## mechanical/S-1206
 
@@ -101471,7 +101471,7 @@ Related: `mechanical/S-2001`, `mechanical/S-1102`, `mechanical/S-2201`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#507](https://github.com/CalcBasis/calcbasis/pull/507))
 
 ## mechanical/S-2101
 
@@ -103251,7 +103251,7 @@ Related: `mechanical/S-4107`, `mechanical/S-4108`, `mechanical/S-4102`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#507](https://github.com/CalcBasis/calcbasis/pull/507))
 
 ## mechanical/S-4106
 
@@ -103913,7 +103913,7 @@ Related: `mechanical/S-5001`, `mechanical/S-5005`, `mechanical/S-3001`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#507](https://github.com/CalcBasis/calcbasis/pull/507))
 
 ## mechanical/S-5010
 
@@ -104263,7 +104263,7 @@ Related: `mechanical/S-5001`, `mechanical/S-5013`, `mechanical/M-2104`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#507](https://github.com/CalcBasis/calcbasis/pull/507))
 
 ## mechanical/S-5101
 
