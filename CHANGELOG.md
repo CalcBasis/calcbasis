@@ -144,6 +144,7 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/F-9503` 1.0.0 · added · First release. ([#458](https://github.com/CalcBasis/calcbasis/pull/458))
 - `mechanical/F-9504` 1.0.0 · added · First release. ([#458](https://github.com/CalcBasis/calcbasis/pull/458))
 - `mechanical/F-9507` 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
+- `mechanical/G-1216` 1.0.0 · added · First release.
 - `mechanical/G-4106` 1.0.0 · added · First release.
 - `mechanical/G-4109` 1.0.0 · added · First release.
 - `mechanical/G-5006` 1.0.0 · added · First release.
@@ -156,8 +157,11 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-7006` 1.0.0 · added · First release.
 - `mechanical/G-7303` 1.0.0 · added · First release.
 - `mechanical/G-7307` 1.0.0 · added · First release.
+- `mechanical/G-7307` 1.1.0 · change · Adds stiffeners = three_or_more: the effective area of the whole flange A_eff = ρ·b_e·t by (5.23b) and (5.23c), with ρ from EN 1993-1-5 (E.1). The stiffener geometry inputs become optional because this case does not use them. Reason: 5.5.3.4.2(4) covers flanges with three or more equal stiffeners. Effect on results: None for one or two stiffeners.
 - `mechanical/G-7309` 1.0.0 · added · First release.
+- `mechanical/G-7510` 1.0.0 · added · First release. ([#470](https://github.com/CalcBasis/calcbasis/pull/470))
 - `mechanical/G-7604` 1.0.0 · added · First release.
+- `mechanical/G-8204` 1.0.0 · added · First release.
 - `mechanical/G-8409` 1.0.0 · added · First release.
 - `mechanical/L-1003` 1.0.0 · added · First release. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
 - `mechanical/L-1006` 1.0.0 · verification · Source note: the constants and expressions that were written from memory were checked against public copies of the code; they agree. No change to results. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
