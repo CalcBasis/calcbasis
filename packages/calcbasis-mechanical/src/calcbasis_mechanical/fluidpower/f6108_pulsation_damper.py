@@ -174,8 +174,9 @@ register(
         ),
         limitations=(
             (
-                "At high pressure nitrogen is stiffer than an ideal gas: around 200 bar the exponent can reach "
-                "about 2, and the damper grows with it."
+                "At high pressure nitrogen is stiffer than an ideal gas and the damper must be larger. For three "
+                "cylinders at 200 bar and ±0.5 % the brochure gives 3.2 L, the defaults here 2.4 L: take the exponent "
+                "from the maker."
             ),
             ("Resonance of the line is not covered: check it with mechanical/F-1413."),
             ("For axial piston pumps with 7 or 9 pistons the geometric ripple is much smaller, see mechanical/F-2011."),

@@ -5332,7 +5332,7 @@ Related: `mechanical/F-1103`, `mechanical/F-1405`, `mechanical/F-1406`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#473](https://github.com/CalcBasis/calcbasis/pull/473))
 
 ## mechanical/F-1201
 
@@ -6186,7 +6186,7 @@ Related: `mechanical/F-1406`, `mechanical/F-1405`, `mechanical/F-1408`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#473](https://github.com/CalcBasis/calcbasis/pull/473))
 
 ## mechanical/F-1412
 
@@ -6685,7 +6685,7 @@ Related: `mechanical/F-2002`, `mechanical/F-2203`, `mechanical/F-1105`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#473](https://github.com/CalcBasis/calcbasis/pull/473))
 
 ## mechanical/F-2011
 
@@ -6817,7 +6817,7 @@ Related: `mechanical/F-2001`, `mechanical/F-2003`, `mechanical/F-2016`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#473](https://github.com/CalcBasis/calcbasis/pull/473))
 
 ## mechanical/F-2016
 
@@ -7195,7 +7195,7 @@ Related: `mechanical/F-2104`, `mechanical/F-2105`, `mechanical/F-2001`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#473](https://github.com/CalcBasis/calcbasis/pull/473))
 
 ## mechanical/F-2201
 
@@ -10012,7 +10012,7 @@ Related: `mechanical/F-4402`, `mechanical/F-4403`, `mechanical/F-4203`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#473](https://github.com/CalcBasis/calcbasis/pull/473))
 
 ## mechanical/F-5002
 
@@ -10253,7 +10253,7 @@ Related: `mechanical/F-1205`, `mechanical/F-1204`, `mechanical/F-8102`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#473](https://github.com/CalcBasis/calcbasis/pull/473))
 
 ## mechanical/F-6001
 
@@ -10626,7 +10626,7 @@ Related: `mechanical/F-6102`, `mechanical/F-6101`, `mechanical/F-6112`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#473](https://github.com/CalcBasis/calcbasis/pull/473))
 
 ## mechanical/F-6107
 
@@ -10743,7 +10743,7 @@ When to use: Use this for plunger, metering and high-pressure water pumps. Fit t
 
 **Limitations**
 
-- At high pressure nitrogen is stiffer than an ideal gas: around 200 bar the exponent can reach about 2, and the damper grows with it.
+- At high pressure nitrogen is stiffer than an ideal gas and the damper must be larger. For three cylinders at 200 bar and ±0.5 % the brochure gives 3.2 L, the defaults here 2.4 L: take the exponent from the maker.
 - Resonance of the line is not covered: check it with mechanical/F-1413.
 - For axial piston pumps with 7 or 9 pistons the geometric ripple is much smaller, see mechanical/F-2011.
 
@@ -10751,13 +10751,13 @@ When to use: Use this for plunger, metering and high-pressure water pumps. Fit t
 
 - Hydraulic dampers, brochure 3.701 (pulsation dampers, sizing) (HYDAC Technology GmbH). Status: method_cited. Read for the fluctuating volume m·q, the amplitude factors m of single- and double-acting piston pumps, the precharge of 0.6 to 0.9 × the working pressure and the size of 0.54 L in the example of a suction line at 4 bar. <https://hydac.com/shop/media/catalog/crossbase/PRD_DOC_BPR/PRD_DOC_BPR_3701-00001__SEN__AIN__V18.pdf>
 
-**Verification**: 6 cases (1 boundary, 2 hand_calculation, 1 published, 2 reject), in [`validation/mechanical/F-6108.yaml`](validation/mechanical/F-6108.yaml).
+**Verification**: 6 cases (1 boundary, 1 cross_check, 2 hand_calculation, 2 reject), in [`validation/mechanical/F-6108.yaml`](validation/mechanical/F-6108.yaml).
 
 Related: `mechanical/F-2011`, `mechanical/F-6004`, `mechanical/F-1413`, `mechanical/F-6102`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#473](https://github.com/CalcBasis/calcbasis/pull/473))
 
 ## mechanical/F-6109
 
@@ -11616,7 +11616,7 @@ Related: `mechanical/F-7101`, `mechanical/F-8003`, `mechanical/F-2002`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#473](https://github.com/CalcBasis/calcbasis/pull/473))
 
 ## mechanical/F-8101
 
@@ -11947,7 +11947,7 @@ Related: `mechanical/F-2301`, `mechanical/F-2305`, `mechanical/F-2008`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#473](https://github.com/CalcBasis/calcbasis/pull/473))
 
 ## mechanical/F-8201
 
@@ -12520,7 +12520,7 @@ Related: `mechanical/F-9210`, `mechanical/F-9303`, `mechanical/F-9001`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#473](https://github.com/CalcBasis/calcbasis/pull/473))
 
 ## mechanical/F-9101
 
@@ -13943,7 +13943,7 @@ Related: `mechanical/F-9503`, `mechanical/F-9504`, `mechanical/F-9502`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#473](https://github.com/CalcBasis/calcbasis/pull/473))
 
 ## mechanical/F-9507
 
