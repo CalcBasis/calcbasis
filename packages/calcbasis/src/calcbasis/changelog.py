@@ -123,6 +123,16 @@ ENGINE_CHANGES: list[dict[str, Any]] = [
         "reason": "A test of the hosted service: 1.5 shear planes or 2.5 bolts were accepted by several "
         "calculations, and the unit of a ratio was sometimes empty and sometimes 1.",
     },
+    {
+        "date": "2026-12-22",
+        "summary": "Units: a shaft speed given in 1/min, 1/s or Hz to an input in rpm now counts revolutions, as "
+        "makers write it; r/min and rev/min are accepted too. A displacement can be written per revolution (cm3/rev, "
+        "cc/rev, in3/rev) and means the volume itself. gpm, lpm and cfm are read as US gallons, litres and cubic feet "
+        "per minute.",
+        "reason": "Before, 1480 1/min was read as 236 rpm (divided by 2π) without a warning. That affected "
+        "mechanical/P-339, P-340, P-345 and V-9603 when the speed was given in 1/min, 1/s or Hz; speeds in rpm were "
+        "always right. The other spellings were refused or misread.",
+    },
 ]
 
 

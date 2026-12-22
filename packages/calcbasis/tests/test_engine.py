@@ -279,6 +279,35 @@ def test_offset_temperatures_and_hydrogen_alias_convert():
     assert units.convert(5.0, "ml/100g", "cm**3/kg") == pytest.approx(50.0)
 
 
+@pytest.mark.parametrize(
+    "text", ["28 cm3/rev", "28 cc/rev", "28 cm**3/rev", "28 cm³/r", "28 mL/revolution", "28 cm**3/turn", "28 cm**3"]
+)
+def test_displacement_per_revolution_is_the_volume(text):
+    assert units.to_canonical(text, "cm**3/rev", param="d")[0] == pytest.approx(28.0)
+
+
+def test_hydraulic_unit_spellings():
+    assert units.convert(1.0, "in3/rev", "cm**3/rev") == pytest.approx(16.387064)
+    assert units.convert(1.0, "gpm", "L/min") == pytest.approx(3.785411784)
+    assert units.convert(1.0, "lpm", "L/min") == pytest.approx(1.0)
+    assert units.convert(1.0, "cfm", "L/min") == pytest.approx(28.316846592)
+    # Only a volume per revolution is read that way; an angular speed keeps its meaning.
+    assert units.dimensionality("N*m/rad") == units.dimensionality("N*m")
+
+
+@pytest.mark.parametrize(
+    "text", ["1500 rpm", "1500 r/min", "1500 1/min", "1500 min^-1", "1500 min-1", "25 1/s", "25 Hz"]
+)
+def test_shaft_speed_counts_revolutions(text):
+    assert units.to_canonical(text, "rpm", param="n")[0] == pytest.approx(1500.0)
+
+
+def test_angular_speed_and_cycle_rates_keep_their_meaning():
+    assert units.to_canonical("157.07963 rad/s", "rpm", param="n")[0] == pytest.approx(1500.0)
+    assert units.to_canonical("30 rpm", "1/min", param="n")[0] == pytest.approx(30.0)
+    assert units.to_canonical("0.5 1/s", "1/min", param="n")[0] == pytest.approx(30.0)
+
+
 def test_ping_fingerprint_changes_when_the_catalog_changes(reg):
     before = api.ping(reg)
     assert before["calculations"] == 1 and len(before["catalog_fingerprint"]) == 16

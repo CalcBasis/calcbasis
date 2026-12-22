@@ -7,7 +7,7 @@ import { calculations, groups, DOMAINS, domains, groupsOf, inGroup, groupUrl, is
 
 const open = calculations.filter(isOpen);
 // Search filter chips: one per ID prefix (B-, W-, P-, …) present in the catalog.
-const AREA_NAMES: Record<string, string> = { B: 'Bolted joints', W: 'Welds', P: 'Piping', G: 'Structural steel', L: 'Loads', V: 'Pressure vessels' };
+const AREA_NAMES: Record<string, string> = { B: 'Bolted joints', W: 'Welds', P: 'Piping', G: 'Structural steel', L: 'Loads', V: 'Pressure vessels', F: 'Hydraulics and pneumatics' };
 const areas = [...new Set(calculations.map((c) => c.id.split('/')[1][0]))];
 const cases = open.reduce((a, c) => a + (c.verification?.cases ?? 0), 0);
 const description = 'Every calculation CalcBasis offers, with its formulas, limits, sources and verification cases. Open-source and cloud-only calculations are both listed.';

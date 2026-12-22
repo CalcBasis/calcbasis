@@ -1,0 +1,124 @@
+calculation: mechanical/F-3005
+cases:
+- id: F-3005-V1
+  title: Rapid advance of a 100/70 mm cylinder
+  kind: hand_calculation
+  source: v_d = 0.001/0.00384845 = 0.259845 m/s; F_d = 100e5 x 0.00384845 = 38.4845 kN; normal 0.127324 m/s and 78.5398
+    kN; piston side flow 60/0.49 = 122.449 L/min, loop flow 62.449 L/min; gain 1/0.49 = 2.040816.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    flow: 60 L/min
+    working_pressure: 100 bar
+  expect:
+    no_warnings: true
+    results:
+      regenerative_speed:
+        value: 0.259844805
+        unit: m/s
+        rel_tol: 1.0e-06
+      regenerative_force:
+        value: 38.48451
+        unit: kN
+        rel_tol: 1.0e-06
+      normal_speed:
+        value: 0.127323954
+        unit: m/s
+        rel_tol: 1.0e-06
+      normal_force:
+        value: 78.5398163
+        unit: kN
+        rel_tol: 1.0e-06
+      retract_speed:
+        value: 0.249654813
+        unit: m/s
+        rel_tol: 1.0e-06
+      cap_end_flow:
+        value: 122.44898
+        unit: L/min
+        rel_tol: 1.0e-06
+      rod_end_flow:
+        value: 62.4489796
+        unit: L/min
+        rel_tol: 1.0e-06
+      speed_gain:
+        value: 2.04081633
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3005-P1
+  title: NPTEL Example 1.1
+  kind: published
+  source: 'NPTEL Lecture 25, Example 1.1: piston 130 cm², rod 65 cm², 0.0016 m³/s, 105 bar. Printed: 0.246 m/s and
+    68 250 N, the same extending and retracting. The diameters are those of the areas.'
+  inputs:
+    bore_diameter:
+      value: 128.655
+      unit: mm
+    rod_diameter:
+      value: 90.9728
+      unit: mm
+    flow: 0.0016 m**3/s
+    working_pressure: 105 bar
+  expect:
+    results:
+      regenerative_speed:
+        value: 0.246
+        unit: m/s
+        rel_tol: 0.001
+      retract_speed:
+        value: 0.246
+        unit: m/s
+        rel_tol: 0.001
+      regenerative_force:
+        value: 68.25
+        unit: kN
+        rel_tol: 1.0e-05
+- id: F-3005-V2
+  title: Loop loss of 8 bar, efficiency 0.9
+  kind: hand_calculation
+  source: F_d = (100e5 x 0.00384845 − 8e5 x 0.00400553) x 0.9 = 31.7521 kN; rod side at 108 bar.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    flow: 60 L/min
+    working_pressure: 100 bar
+    loop_pressure_loss: 8 bar
+    cylinder_efficiency: 0.9
+  expect:
+    results:
+      regenerative_force:
+        value: 31.7520769
+        unit: kN
+        rel_tol: 1.0e-06
+      rod_end_pressure:
+        value: 108.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-3005-B1
+  title: Above 700 bar
+  kind: boundary
+  source: At 720 bar the force is 720e5 x 0.00384845 = 277.088 kN and the pressure is flagged.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    flow: 60 L/min
+    working_pressure: 720 bar
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      regenerative_force:
+        value: 277.088472
+        unit: kN
+        rel_tol: 1.0e-06
+- id: F-3005-R1
+  title: Loop loss uses up the force
+  kind: reject
+  source: 10 bar x 38.48 cm² is less than 12 bar x 40.06 cm².
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    flow: 60 L/min
+    working_pressure: 10 bar
+    loop_pressure_loss: 12 bar
+  expect_error: out_of_scope

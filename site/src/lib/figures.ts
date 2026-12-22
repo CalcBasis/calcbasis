@@ -12,12 +12,47 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
   | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'flat-cover' | 'exchanger-temps'
-  | 'wind-profile';
+  | 'wind-profile' | 'cylinder-section';
 export interface FigureSpec { figure: FigureName; title: string; labels: Record<string, string>; caption: string; cone?: boolean }
 
 const SN = 'The resistance curve of a welded detail on logarithmic axes. ';
 const joint = 'Section through the joint. Symbols match the input and output tables.';
 export const FIGURES: Record<string, FigureSpec> = {
+  'mechanical/F-3001': {
+    figure: 'cylinder-section', title: 'Section through a single-rod cylinder',
+    labels: { D: 'D', d: 'd', cap: 'A_1', rod: 'A_2' },
+    caption: 'Pressure on the left acts on the whole piston area A_1. On the right the rod takes up part of the piston, and only the ring A_2 is left.',
+  },
+  'mechanical/F-3002': {
+    figure: 'cylinder-section', title: 'Pressures and force on a hydraulic cylinder',
+    labels: { D: 'D', d: 'd', cap: 'p', rod: 'p_b', F: 'F_1' },
+    caption: 'Drawn while pushing: the working pressure acts on the piston side, the back pressure on the ring around the rod works against it. When pulling, the two pressures change sides.',
+  },
+  'mechanical/F-3003': {
+    figure: 'cylinder-section', title: 'Flow and speed of a hydraulic cylinder',
+    labels: { D: 'D', d: 'd', qin: 'Q', v: 'v_1' },
+    caption: 'The flow fills the space the piston leaves behind. The same flow on the rod side fills a smaller area, so the cylinder retracts faster than it extends.',
+  },
+  'mechanical/F-3004': {
+    figure: 'cylinder-section', title: 'Flow into and out of a cylinder that extends',
+    labels: { D: 'D', d: 'd', qin: 'Q', qout: 'Q_r1' },
+    caption: 'While the cylinder extends, less oil leaves the rod side than enters the piston side. When it retracts it is the other way round, and the return line carries more than the pump delivers.',
+  },
+  'mechanical/F-3005': {
+    figure: 'cylinder-section', title: 'Rod side connected back to the piston side',
+    labels: { D: 'D', d: 'd', cap: 'p', rod: 'p_a', qin: 'Q', loop: 'Q_a', F: 'F_d' },
+    caption: 'The oil leaving the rod side joins the pump flow and enters the piston side. Only the volume of the rod has to be filled by the pump, so the rod area sets the speed and the force.',
+  },
+  'mechanical/F-9101': {
+    figure: 'cylinder-section', title: 'Pressure and force on a pneumatic cylinder',
+    labels: { D: 'D', d: 'd', cap: 'p', F: 'F_1' },
+    caption: 'Drawn while pushing: the air acts on the whole piston. When pulling, it acts on the ring around the rod only, so the force is smaller.',
+  },
+  'mechanical/F-9103': {
+    figure: 'cylinder-section', title: 'Volumes a pneumatic cylinder fills',
+    labels: { D: 'D', d: 'd', cap: 'p' },
+    caption: 'On each stroke one side of the cylinder is filled with air at the supply pressure and the other side is vented. The rod side holds less, because the rod takes up room.',
+  },
   'mechanical/G-1201': {
     figure: 'i-section', title: 'Welded I section',
     labels: { h: 'h', b: 'b', tf: 't_f', tw: 't_w' },

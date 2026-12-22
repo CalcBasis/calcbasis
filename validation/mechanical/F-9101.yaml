@@ -1,0 +1,107 @@
+calculation: mechanical/F-9101
+cases:
+- id: F-9101-V1
+  title: 50/20 mm cylinder at 5 bar, 400 N
+  kind: hand_calculation
+  source: F_1 = 0.5e6 x 0.00196350 = 981.7477 N, F_2 = 0.5e6 x 0.00164934 = 824.6681 N; load ratios 0.407437 and 0.485044;
+    half of the push force is 490.8739 N.
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    supply_pressure: 5 bar
+    load: 400 N
+  expect:
+    no_warnings: true
+    results:
+      push_force:
+        value: 981.747704
+        unit: N
+        rel_tol: 1.0e-06
+      pull_force:
+        value: 824.668072
+        unit: N
+        rel_tol: 1.0e-06
+      push_load_ratio:
+        value: 0.407436654
+        unit: '1'
+        rel_tol: 1.0e-06
+      pull_load_ratio:
+        value: 0.485043636
+        unit: '1'
+        rel_tol: 1.0e-06
+      usable_push_force:
+        value: 490.873852
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-9101-P1
+  title: SMC table, 32 mm bore at 0.5 MPa
+  kind: published
+  source: 'SMC technical data, theoretical output: 32 mm bore (12 mm rod) at 0.5 MPa gives 402 N out and 346 N in.'
+  inputs:
+    bore_diameter: 32 mm
+    rod_diameter: 12 mm
+    supply_pressure: 0.5 MPa
+  expect:
+    results:
+      push_force:
+        value: 402.0
+        unit: N
+        rel_tol: 0.001
+      pull_force:
+        value: 346.0
+        unit: N
+        rel_tol: 0.002
+- id: F-9101-P2
+  title: SMC selection example, 1000 N clamping
+  kind: published
+  source: 'SMC technical data, bore selection: 1000 N holding force at load ratio 0.7 and 0.5 MPa, pushing: 63 mm
+    bore. F_1 = 1558.6 N, usable 1091 N, above 1000 N; pulling the same load would be above 0.7.'
+  inputs:
+    bore_diameter: 63 mm
+    rod_diameter: 20 mm
+    supply_pressure: 0.5 MPa
+    load: 1000 N
+    work: static
+  expect:
+    warnings:
+    - pull_load_ratio_high
+    results:
+      push_force:
+        value: 1558.62266
+        unit: N
+        rel_tol: 1.0e-06
+      usable_push_force:
+        value: 1091.03586
+        unit: N
+        rel_tol: 1.0e-06
+      load_ratio_limit:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9101-B1
+  title: Load above the advised ratio
+  kind: boundary
+  source: '600 N on the 50 mm bore: ratios 0.6112 and 0.7276, both above 0.5.'
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    supply_pressure: 5 bar
+    load: 600 N
+  expect:
+    warnings:
+    - push_load_ratio_high
+    - pull_load_ratio_high
+    results:
+      push_load_ratio:
+        value: 0.611154981
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9101-R1
+  title: No pressure
+  kind: reject
+  source: Without pressure there is no force.
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    supply_pressure: 0 bar
+  expect_error: out_of_scope

@@ -88,7 +88,7 @@ Numbers from the catalog on 2026-12-21. New groups are added as they pass their 
 
 ## What it covers
 
-Five areas of mechanical, process-equipment and structural engineering. Each group links to its pages on
+Six areas of mechanical, process-equipment, fluid power and structural engineering. Each group links to its pages on
 [calcbasis.com](https://calcbasis.com/calculations/), where every calculation shows its inputs, formulas,
 limits, sources and a worked case.
 
@@ -216,6 +216,24 @@ crane runway beams (EN 1993-6), stainless steel (EN 1993-1-4) and fire design (E
 
 Return periods and probability of exceedance, wind exposure and velocity pressure in the American, European
 and Chinese codes. Snow, seismic and imposed loads follow.
+
+</details>
+
+<details>
+<summary><b>💧 Hydraulics and pneumatics</b> · 13 open, more being added</summary>
+
+<br>
+
+| Group | Open |
+| --- | ---: |
+| [Fluid power basics](https://calcbasis.com/calculations/mechanical/fluid-power-basics/) | 1 |
+| [Hydraulic pumps and motors](https://calcbasis.com/calculations/mechanical/hydraulic-pumps-motors/) | 5 |
+| [Hydraulic cylinders](https://calcbasis.com/calculations/mechanical/hydraulic-cylinders/) | 5 |
+| [Pneumatics](https://calcbasis.com/calculations/mechanical/pneumatics/) | 2 |
+
+Hydraulic power, flow, torque and efficiency of pumps and motors, force, speed and return flow of cylinders, the
+regenerative circuit, and the force and air consumption of pneumatic cylinders. Valves, accumulators, hoses and
+complete circuits follow.
 
 </details>
 

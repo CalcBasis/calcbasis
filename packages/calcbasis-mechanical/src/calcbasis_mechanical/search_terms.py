@@ -8,6 +8,20 @@ the calculation's definition. Ids may be closed-tier ones (the hosted pack regis
 """
 
 SYNONYMS: tuple[tuple[str, ...], ...] = (
+    # Hydraulics and pneumatics
+    ("hydraulic cylinder", "hydraulic ram", "液压缸", "油缸"),
+    ("pneumatic cylinder", "air cylinder", "气缸"),
+    ("hydraulic pump", "gear pump", "液压泵", "齿轮泵", "油泵", "柱塞泵"),
+    ("hydraulic motor", "orbital motor", "液压马达", "油马达"),
+    ("hydraulic", "hydraulics", "fluid power", "液压"),
+    ("pneumatic", "pneumatics", "气动"),
+    ("displacement", "cc/rev", "排量"),
+    ("cylinder thrust", "push force", "推力", "推多少吨", "能推", "推多少"),
+    ("bore", "bore diameter", "缸径"),
+    ("regenerative circuit", "regeneration", "differential circuit", "差动连接", "差动回路", "差动油缸", "差动"),
+    ("extension speed", "extend", "伸出", "伸出速度"),
+    ("retraction speed", "retract", "缩回", "缩回速度"),
+    ("air consumption", "free air", "耗气量", "用气量", "用多少气"),
     # Bolts and threads
     ("torque", "tightening torque", "assembly torque", "扭矩", "拧紧力矩", "拧紧扭矩", "力矩"),
     ("tightening", "tighten", "tightened", "拧紧", "装配"),
@@ -196,6 +210,11 @@ SYNONYMS: tuple[tuple[str, ...], ...] = (
 
 # Chinese (and a few English) search terms that a calculation's own keywords do not have yet.
 EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
+    "mechanical/F-2001": ("pump flow rate", "pump gpm", "齿轮泵流量", "泵排量 转速 流量"),
+    "mechanical/F-3002": ("how much force", "bore and pressure", "cylinder tons", "能推多少吨"),
+    "mechanical/F-3003": ("how fast", "how fast will a cylinder extend", "gpm to speed"),
+    "mechanical/F-9101": ("what bore air cylinder", "air cylinder push force", "气缸能推多重"),
+    "mechanical/F-9103": ("how much air does a cylinder use", "气缸用多少气", "空压机够不够"),
     # The question a person asks, for the calculation that answers it.
     "mechanical/B-02-short": ("preload from torque", "torque for a preload", "拧多大扭矩", "扭矩求预紧力"),
     "mechanical/B-02-long": ("preload from torque", "torque for a preload", "拧多大扭矩", "扭矩求预紧力"),

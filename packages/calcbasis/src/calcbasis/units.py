@@ -32,6 +32,9 @@ _ALIASES = {
     "m3": "m**3",
     "cm2": "cm**2",
     "in2": "in**2",
+    "cm3": "cm**3",
+    "in3": "in**3",
+    "ft3": "ft**3",
     "lbf.ft": "lbf*ft",
     "lbf.in": "lbf*in",
     "ft.lbf": "ft*lbf",
@@ -47,6 +50,15 @@ _ALIASES = {
     "mL/100g": "ml/hg",
     "ml/100 g": "ml/hg",
     "mL/100 g": "ml/hg",
+    "r/min": "rpm",
+    "rev/min": "rpm",
+    "min-1": "1/min",
+    "gpm": "gal/min",
+    "GPM": "gal/min",
+    "lpm": "L/min",
+    "LPM": "L/min",
+    "cfm": "ft**3/min",  # pint reads cfm as a length (centi-femtometre)
+    "CFM": "ft**3/min",
     "-": DIMENSIONLESS,
     "": DIMENSIONLESS,
     "1": DIMENSIONLESS,
@@ -55,6 +67,20 @@ _ALIASES = {
 
 _NUMBER_THEN_UNIT = re.compile(r"^\s*([-+]?(?:\d+\.?\d*|\.\d+)(?:[eE][-+]?\d+)?)\s*(.*?)\s*$")
 _MAX_UNIT_LENGTH = 40
+
+# A shaft speed is often written 1/min or 1/s, meaning revolutions. Pint counts a revolution as 2*pi, so it would
+# read 1480 1/min as 236 rpm. The other way round, a rate of cycles given in rpm means cycles.
+_COUNT_UNITS = {
+    "rpm": {"1/min": "rpm", "min^-1": "rpm", "min**-1": "rpm", "min-1": "rpm", "/min": "rpm",
+            "1/s": "turn/s", "s^-1": "turn/s", "s**-1": "turn/s", "s-1": "turn/s", "Hz": "turn/s"},
+    "1/min": {"rpm": "1/min", "r/min": "1/min", "rev/min": "1/min"},
+}  # fmt: skip
+
+# Displacement of pumps and motors: "28 cm3/rev", "28 cc/rev", "1.71 in3/rev". A volume per revolution is that
+# volume. Pint would count a revolution as 2*pi (or not know "rev"), and the result would be wrong by 6.28.
+_PER_REVOLUTION = re.compile(r"^(?P<volume>.+?)\s*/\s*(?:revolutions?|rev|turn|r|U)$")
+_VOLUME_ALIASES = {"cc": "cm**3", "ccm": "cm**3", "cm3": "cm**3", "cm³": "cm**3", "in3": "in**3", "in³": "in**3",
+                   "cu in": "in**3", "cu.in.": "in**3", "ft3": "ft**3", "l": "L", "ml": "mL"}  # fmt: skip
 
 
 def get_ureg():
@@ -89,6 +115,15 @@ def _unit(unit: str, *, param: str | None = None):
     text = _ALIASES.get(text, text)
     if text == DIMENSIONLESS:
         return get_ureg().Unit("dimensionless")
+    per_revolution = _PER_REVOLUTION.match(text)
+    if per_revolution:
+        volume = per_revolution["volume"].strip()
+        try:
+            base = get_ureg().Unit(_VOLUME_ALIASES.get(volume, volume))
+        except Exception:
+            base = None
+        if base is not None and base.dimensionality == get_ureg().Unit("m**3").dimensionality:
+            return base
     try:
         return get_ureg().Unit(text)
     except Exception:
@@ -173,7 +208,7 @@ def to_canonical(raw: Any, canonical_unit: str, *, param: str) -> tuple[float, d
                 details={"param": param, "expected_unit": canonical_unit},
             )
         return number, {"value": number, "unit": DIMENSIONLESS}
-    given = _unit(unit_text, param=param)
+    given = _unit(_COUNT_UNITS.get(canonical_unit, {}).get(unit_text.strip(), unit_text), param=param)
     if given.dimensionality != target.dimensionality:
         raise CalcError(
             errors.WRONG_DIMENSION,

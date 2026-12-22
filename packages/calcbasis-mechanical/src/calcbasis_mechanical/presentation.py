@@ -12,6 +12,7 @@ LaTeX here must render in KaTeX (CI runs scripts/check_katex.mjs over catalog.js
 
 from __future__ import annotations
 
+from .presentation_fluidpower import FLUID_POWER, FLUID_POWER_GROUPS, FLUID_POWER_SYMBOLS
 from .presentation_loads import LOAD_GROUPS, LOAD_SYMBOLS, LOADS
 from .presentation_steel import STEEL, STEEL_GROUPS, STEEL_SYMBOLS
 from .presentation_vessels import VESSEL_GROUPS, VESSEL_SYMBOLS, VESSELS
@@ -5674,6 +5675,9 @@ PIPING = {
 CALCULATIONS.update(PIPING)
 CALCULATIONS.update(STEEL)
 CALCULATIONS.update(LOADS)
+CALCULATIONS.update(FLUID_POWER)
+GROUPS.update(FLUID_POWER_GROUPS)
+SYMBOLS.update(FLUID_POWER_SYMBOLS)
 GROUPS.update(LOAD_GROUPS)
 SYMBOLS.update(LOAD_SYMBOLS)
 GROUPS.update(STEEL_GROUPS)

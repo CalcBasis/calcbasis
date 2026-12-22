@@ -1,0 +1,89 @@
+calculation: mechanical/F-2001
+cases:
+- id: F-2001-V1
+  title: 28 cm³/rev at 1450 rpm, 94 %
+  kind: hand_calculation
+  source: Q_th = 28e-3 x 1450 = 40.6 L/min; Q = 0.94 x 40.6 = 38.164 L/min.
+  inputs:
+    displacement: 28 cm3/rev
+    speed: 1450 rpm
+    volumetric_efficiency: 0.94
+  expect:
+    no_warnings: true
+    results:
+      actual_flow:
+        value: 38.164
+        unit: L/min
+        rel_tol: 1.0e-06
+      theoretical_flow:
+        value: 40.6
+        unit: L/min
+        rel_tol: 1.0e-06
+      leakage_flow:
+        value: 2.436
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-2001-P1
+  title: NPTEL Example 1.16, theoretical flow
+  kind: published
+  source: 'NPTEL Lecture 9, Example 1.16: 120 cm³/rev at 1440 rpm gives a theoretical flow of 0.00288 m³/s; with the
+    measured 0.0015 m³/s the volumetric efficiency is 52 %.'
+  inputs:
+    displacement: 120 cm3/rev
+    speed: 1440 rpm
+    volumetric_efficiency: 52.0833333333 %
+  expect:
+    results:
+      theoretical_flow:
+        value: 0.00288
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      actual_flow:
+        value: 0.0015
+        unit: m**3/s
+        rel_tol: 1.0e-06
+- id: F-2001-V2
+  title: 'US units: 2 in³/rev at 1800 rpm, 90 %'
+  kind: hand_calculation
+  source: Q_th = 2 x 1800/231 = 15.5844 gpm; x 0.9 = 14.0260 gpm.
+  inputs:
+    displacement: 2 in3/rev
+    speed: 1800 rpm
+    volumetric_efficiency: 0.9
+  expect:
+    results:
+      theoretical_flow:
+        value: 15.5844156
+        unit: gpm
+        rel_tol: 1.0e-06
+      actual_flow:
+        value: 14.025974
+        unit: gpm
+        rel_tol: 1.0e-06
+- id: F-2001-B1
+  title: Ideal pump
+  kind: boundary
+  source: 'With η_v = 1 there is no leakage: Q = 10e-3 x 1000 = 10 L/min.'
+  inputs:
+    displacement: 10 cm3/rev
+    speed: 1000 rpm
+    volumetric_efficiency: 1
+  expect:
+    results:
+      actual_flow:
+        value: 10.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      leakage_flow:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-09
+- id: F-2001-R1
+  title: Efficiency given as 94 without %
+  kind: reject
+  source: An efficiency above 1 is not possible.
+  inputs:
+    displacement: 28 cm3/rev
+    speed: 1450 rpm
+    volumetric_efficiency: 94
+  expect_error: out_of_scope
