@@ -35,9 +35,9 @@ const fig = FIGURES[calc.id];
 const changes = calc.changes ?? [];
 const aboutThis = (await notes()).filter((n) => n.data.calcs.includes(calc.id));
 if (fig) {
-  // A figure may only carry symbols that this calculation defines.
-  const known = new Set([...(calc.inputs ?? []), ...(calc.outputs ?? [])].map((p) => plainSymbol(p.symbol_latex)).filter(Boolean));
-  for (const s of Object.values(fig.labels)) if (!known.has(s)) throw new Error(`${calc.id}: figure label "${s}" is not a symbol of this calculation (${[...known].join(', ')})`);
+  // A figure may only carry symbols that this calculation defines. A column J_i of a table may show as J_1, J_2, ...
+  const known = new Set([...(calc.inputs ?? []), ...(calc.outputs ?? [])].flatMap((p) => [p, ...(p.row_fields ?? [])]).map((p) => plainSymbol(p.symbol_latex)).filter(Boolean));
+  for (const s of Object.values(fig.labels)) if (!known.has(s) && !known.has(s.replace(/_\d$/, '_i'))) throw new Error(`${calc.id}: figure label "${s}" is not a symbol of this calculation (${[...known].join(', ')})`);
 }
 const cap = (s: string) => s.charAt(0).toUpperCase() + s.slice(1);
 const rowsText = (x: any) => (x.value as Record<string, unknown>[]).map((r) => Object.entries(r).map(([k, val]) => `${k} ${typeof val === 'number' ? num(val) : val}${x.units?.[k] && x.units[k] !== '1' ? ' ' + unit(x.units[k]) : ''}`).join(', '));

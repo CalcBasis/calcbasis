@@ -1,0 +1,115 @@
+calculation: mechanical/L-8201
+cases:
+- id: L-8201-V1
+  title: Rooftop tank
+  kind: hand_calculation
+  source: F = 1.4 x 1.0 x 2.0 x 2.0 x 0.16 x 50 = 44.8 kN (flexible, at the top).
+  inputs:
+    weight:
+      value: 50
+      unit: kN
+    alpha_max: 0.16
+    function_factor: 1.4
+    category_factor: 1.0
+    state: flexible
+    elevation:
+      value: 30
+      unit: m
+    building_height:
+      value: 30
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      lateral_force:
+        value: 44.8
+        unit: kN
+        rel_tol: 1.0e-06
+      position_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8201-V2
+  title: Cabinet at mid-height
+  kind: hand_calculation
+  source: ζ2 = 1 + 12/48 = 1.25; F = 1.0 x 1.2 x 1.0 x 1.25 x 0.08 x 10 = 1.2 kN.
+  inputs:
+    weight:
+      value: 10
+      unit: kN
+    alpha_max: 0.08
+    function_factor: 1.0
+    category_factor: 1.2
+    state: rigid
+    elevation:
+      value: 12
+      unit: m
+    building_height:
+      value: 48
+      unit: m
+  expect:
+    results:
+      lateral_force:
+        value: 1.2
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_coefficient:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8201-V3
+  title: Position factor given
+  kind: hand_calculation
+  source: 'ζ2 = 2.4 from time history: F = 0.6 x 1.0 x 1.0 x 2.4 x 0.24 x 5 = 1.728 kN.'
+  inputs:
+    weight:
+      value: 5
+      unit: kN
+    alpha_max: 0.24
+    function_factor: 0.6
+    category_factor: 1.0
+    state: rigid
+    position_factor: 2.4
+  expect:
+    results:
+      lateral_force:
+        value: 1.728
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8201-B1
+  title: At the base
+  kind: boundary
+  source: 'z = 0: ζ2 = 1.0; F = 1 x 1 x 1 x 1 x 0.08 x 20 = 1.6 kN.'
+  inputs:
+    weight:
+      value: 20
+      unit: kN
+    alpha_max: 0.08
+    function_factor: 1.0
+    category_factor: 1.0
+    state: rigid
+    elevation:
+      value: 0
+      unit: m
+    building_height:
+      value: 20
+      unit: m
+  expect:
+    results:
+      lateral_force:
+        value: 1.6
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8201-R1
+  title: No position
+  kind: reject
+  source: ζ2 or the elevation and height are needed.
+  inputs:
+    weight:
+      value: 20
+      unit: kN
+    alpha_max: 0.08
+    function_factor: 1.0
+    category_factor: 1.0
+    state: rigid
+  expect_error: missing_input

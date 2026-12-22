@@ -1,0 +1,167 @@
+calculation: mechanical/M-3108
+cases:
+- id: M-3108-P1
+  title: Reliability factor for 95 %
+  kind: published
+  source: 'ISO 281:1990/Amd 2, table 1: a_1 = 0.62 for 95 % (two decimals).'
+  inputs:
+    basic_life:
+      value: 10000
+      unit: h
+    reliability:
+      value: 95
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      reliability_factor:
+        value: 0.62
+        unit: '1'
+        rel_tol: 0.012
+      life_at_reliability:
+        value: 6200.0
+        unit: h
+        rel_tol: 0.012
+- id: M-3108-P2
+  title: Reliability factor for 98 %
+  kind: published
+  source: 'ISO 281:1990/Amd 2, table 1: a_1 = 0.33 for 98 % (two decimals).'
+  inputs:
+    basic_life:
+      value: 10000
+      unit: h
+    reliability:
+      value: 98
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      reliability_factor:
+        value: 0.33
+        unit: '1'
+        rel_tol: 0.012
+      life_at_reliability:
+        value: 3300.0
+        unit: h
+        rel_tol: 0.012
+- id: M-3108-V1
+  title: Fifty bearings running half their L10 life
+  kind: hand_calculation
+  source: 'ln(S/100) = −ln(100/90) x 0.5^1.5 = -0.03725057: S = 96.343470 %. Failures to expect 50 x 0.03656530
+    = 1.828265; no failure at all in 15.52795 % of the cases. Median life 20000 x (ln 2/ln(100/90))^(2/3) = 70220.143
+    h.'
+  inputs:
+    basic_life:
+      value: 20000
+      unit: h
+    service_time:
+      value: 10000
+      unit: h
+    number_of_bearings: 50
+  expect:
+    no_warnings: true
+    results:
+      reliability_at_time:
+        value: 96.34347
+        unit: percent
+        rel_tol: 1.0e-06
+      expected_failures:
+        value: 1.82826502
+        unit: '1'
+        rel_tol: 1.0e-06
+      no_failure_probability:
+        value: 15.5279528
+        unit: percent
+        rel_tol: 1.0e-06
+      median_life:
+        value: 70220.1433
+        unit: h
+        rel_tol: 1.0e-06
+- id: M-3108-X1
+  title: Mean life as the area under the survival curve, slope 1.2
+  kind: cross_check
+  source: The mean life is ∫S dt. Trapezoids over exp[−ln(100/90)·(t/L_10)^1.2] give 6.135723 x L_10.
+  inputs:
+    basic_life:
+      value: 1000
+      unit: h
+    reliability:
+      value: 50
+      unit: percent
+    weibull_slope: 1.2
+  expect:
+    no_warnings: true
+    results:
+      mean_life:
+        value: 6135.72255
+        unit: h
+        rel_tol: 1.0e-05
+      life_at_reliability:
+        value: 4806.06505
+        unit: h
+        rel_tol: 1.0e-06
+      median_life:
+        value: 4806.06505
+        unit: h
+        rel_tol: 1.0e-06
+- id: M-3108-B1
+  title: The L10 life itself
+  kind: boundary
+  source: At 90 % the factor is 1, and after L_10 exactly 90 % are still running.
+  inputs:
+    basic_life:
+      value: 5000
+      unit: h
+    reliability:
+      value: 90
+      unit: percent
+    service_time:
+      value: 5000
+      unit: h
+  expect:
+    no_warnings: true
+    results:
+      reliability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_at_reliability:
+        value: 5000.0
+        unit: h
+        rel_tol: 1.0e-06
+      reliability_at_time:
+        value: 90.0
+        unit: percent
+        rel_tol: 1.0e-06
+      expected_failures:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3108-V2
+  title: Reliability of 99.9 %
+  kind: hand_calculation
+  source: a_1 = (ln(100/99.9)/ln(100/90))^(2/3) = 0.0448428.
+  inputs:
+    basic_life:
+      value: 10000
+      unit: h
+    reliability:
+      value: 99.9
+      unit: percent
+  expect:
+    warnings:
+    - extrapolated
+    results:
+      reliability_factor:
+        value: 0.0448428184
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3108-R1
+  title: Neither reliability nor service time
+  kind: reject
+  source: There is nothing to calculate.
+  inputs:
+    basic_life:
+      value: 5000
+      unit: h
+  expect_error: missing_input

@@ -1,0 +1,86 @@
+calculation: mechanical/L-8107
+cases:
+- id: L-8107-V1
+  title: Beam moment, horizontal earthquake only
+  kind: hand_calculation
+  source: S = 1.3 x 120 + 1.4 x 80 = 268 kN·m (γEv = 0, ψw = 0).
+  inputs:
+    gravity_effect_value: 120
+    horizontal_effect: 80
+  expect:
+    no_warnings: true
+    results:
+      design_effect:
+        value: 268.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      horizontal_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8107-V2
+  title: Long-span truss, vertical dominant
+  kind: hand_calculation
+  source: S = 1.3 x 500 + 0.5 x 40 + 1.4 x 90 = 796.
+  inputs:
+    gravity_effect_value: 500
+    horizontal_effect: 40
+    vertical_effect: 90
+    combination_case: vertical_dominant
+  expect:
+    results:
+      design_effect:
+        value: 796.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      vertical_factor:
+        value: 1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8107-V3
+  title: Tall building where wind governs, gravity favourable
+  kind: hand_calculation
+  source: S = 1.0 x (−300) + 1.4 x 900 + 0.5 x 50 + 0.2 x 1.5 x 400 = 1105.
+  inputs:
+    gravity_effect_value: -300
+    horizontal_effect: 900
+    vertical_effect: 50
+    wind_effect: 400
+    combination_case: horizontal_dominant
+    gravity_effect: favourable
+    building_type: wind_controlled
+  expect:
+    results:
+      design_effect:
+        value: 1105.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_combination_factor:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8107-B1
+  title: Vertical case without the vertical effect
+  kind: boundary
+  source: 'γEv = 1.4 but no S_Evk given: taken as 0, S = 1.3 x 100 = 130.'
+  inputs:
+    gravity_effect_value: 100
+    horizontal_effect: 50
+    combination_case: vertical_only
+  expect:
+    warnings:
+    - no_vertical_effect
+    results:
+      design_effect:
+        value: 130.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8107-R1
+  title: Unknown combination case
+  kind: reject
+  source: Cases are horizontal_only, vertical_only, horizontal_dominant, vertical_dominant.
+  inputs:
+    gravity_effect_value: 100
+    horizontal_effect: 50
+    combination_case: both
+  expect_error: invalid_value

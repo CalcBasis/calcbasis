@@ -1,0 +1,247 @@
+calculation: mechanical/M-2401
+cases:
+- id: M-2401-V1
+  title: Steel gear on a solid steel shaft
+  kind: hand_calculation
+  source: 'With the same steel and a solid shaft the terms with ν cancel and p = U·E(1 − Q²)/(2d). Q = 0.5: p =
+    0.05 x 206000 x 0.75/120 = 64.375000 MPa for 50 µm and 38.625000 MPa for 30 µm. Slip force 0.12 x 38.6250 x
+    π x 60 x 80 = 69894.153 N, torque 2096.8246 N·m. At the bore σ_t = p x 1.25/0.75 = 107.2917 MPa and σ = p·√3.0625/0.75
+    = 150.2083 MPa; in the shaft σ = p.'
+  inputs:
+    joint_diameter:
+      value: 60
+      unit: mm
+    hub_diameter:
+      value: 120
+      unit: mm
+    joint_length:
+      value: 80
+      unit: mm
+    min_interference:
+      value: 30
+      unit: um
+    max_interference:
+      value: 50
+      unit: um
+    friction_coefficient: 0.12
+    torque:
+      value: 1000
+      unit: N*m
+    hub_yield_strength:
+      value: 350
+      unit: MPa
+    shaft_yield_strength:
+      value: 400
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      min_pressure:
+        value: 38.625
+        unit: MPa
+        rel_tol: 1.0e-06
+      max_pressure:
+        value: 64.375
+        unit: MPa
+        rel_tol: 1.0e-06
+      torque_capacity:
+        value: 2096.8246
+        unit: N*m
+        rel_tol: 1.0e-06
+      axial_capacity:
+        value: 69.8941534
+        unit: kN
+        rel_tol: 1.0e-06
+      slip_safety:
+        value: 2.0968246
+        unit: '1'
+        rel_tol: 1.0e-06
+      hub_hoop_stress:
+        value: 107.291667
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_equivalent_stress:
+        value: 150.208333
+        unit: MPa
+        rel_tol: 1.0e-06
+      shaft_equivalent_stress:
+        value: 64.375
+        unit: MPa
+        rel_tol: 1.0e-06
+      hub_yield_safety:
+        value: 2.33009709
+        unit: '1'
+        rel_tol: 1.0e-06
+      shaft_yield_safety:
+        value: 6.21359223
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2401-X1
+  title: Cast iron hub on a hollow shaft against a finite element model
+  kind: cross_check
+  source: 'Hub E = 110000 MPa, ν = 0.25. 2000 radial finite elements for each ring: 1 MPa opens the joint by 1.886236
+    µm on the diameter. Of 60 µm interference 8 µm are lost: p = 52/1.886236 = 27.56813 MPa; hoop stress at the
+    inside of the shaft -64.159 MPa. Load 20000 N tangential and 20000 N axial: S_R = 41571.8/28284.3.'
+  inputs:
+    joint_diameter:
+      value: 80
+      unit: mm
+    hub_diameter:
+      value: 150
+      unit: mm
+    joint_length:
+      value: 60
+      unit: mm
+    shaft_bore:
+      value: 30
+      unit: mm
+    min_interference:
+      value: 60
+      unit: um
+    interference_loss:
+      value: 8
+      unit: um
+    hub_modulus:
+      value: 110000
+      unit: MPa
+    hub_poisson_ratio: 0.25
+    friction_coefficient: 0.1
+    torque:
+      value: 800
+      unit: N*m
+    axial_load:
+      value: 20
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      min_pressure:
+        value: 27.5681284
+        unit: MPa
+        rel_tol: 1.0e-05
+      max_pressure:
+        value: 27.5681284
+        unit: MPa
+        rel_tol: 1.0e-05
+      shaft_equivalent_stress:
+        value: 64.1585495
+        unit: MPa
+        rel_tol: 0.001
+      slip_safety:
+        value: 1.46978361
+        unit: '1'
+        rel_tol: 1.0e-05
+      hub_equivalent_stress:
+        value: 67.6243861
+        unit: MPa
+        rel_tol: 1.0e-05
+- id: M-2401-B1
+  title: Hub at exactly its yield strength
+  kind: boundary
+  source: 'The fit of V1 with a hub of 150.2083 MPa yield strength: safety 1, still elastic.'
+  inputs:
+    joint_diameter:
+      value: 60
+      unit: mm
+    hub_diameter:
+      value: 120
+      unit: mm
+    joint_length:
+      value: 80
+      unit: mm
+    min_interference:
+      value: 50
+      unit: um
+    hub_yield_strength:
+      value: 150.208333484
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      hub_yield_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      max_pressure:
+        value: 64.375
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2401-V2
+  title: Too much torque and too weak a hub
+  kind: hand_calculation
+  source: The fit of V1 holds 2096.82 N·m; 3000 N·m make it slip. A hub of 100 MPa yields at 150.21 MPa.
+  inputs:
+    joint_diameter:
+      value: 60
+      unit: mm
+    hub_diameter:
+      value: 120
+      unit: mm
+    joint_length:
+      value: 80
+      unit: mm
+    min_interference:
+      value: 30
+      unit: um
+    max_interference:
+      value: 50
+      unit: um
+    friction_coefficient: 0.12
+    torque:
+      value: 3000
+      unit: N*m
+    hub_yield_strength:
+      value: 100
+      unit: MPa
+  expect:
+    warnings:
+    - joint_slips
+    - hub_yields
+    results:
+      slip_safety:
+        value: 0.698941534
+        unit: '1'
+        rel_tol: 1.0e-06
+      hub_yield_safety:
+        value: 0.665742025
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2401-R1
+  title: Interference smaller than the loss
+  kind: reject
+  source: Nothing is left of 5 µm after a loss of 8 µm.
+  inputs:
+    joint_diameter:
+      value: 60
+      unit: mm
+    hub_diameter:
+      value: 120
+      unit: mm
+    joint_length:
+      value: 80
+      unit: mm
+    min_interference:
+      value: 5
+      unit: um
+    interference_loss:
+      value: 8
+      unit: um
+  expect_error: out_of_scope
+- id: M-2401-R2
+  title: Hub smaller than the shaft
+  kind: reject
+  source: The hub must be larger than the joint.
+  inputs:
+    joint_diameter:
+      value: 60
+      unit: mm
+    hub_diameter:
+      value: 60
+      unit: mm
+    joint_length:
+      value: 80
+      unit: mm
+    min_interference:
+      value: 30
+      unit: um
+  expect_error: out_of_scope

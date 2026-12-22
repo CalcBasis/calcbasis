@@ -1,0 +1,83 @@
+calculation: mechanical/L-8114
+cases:
+- id: L-8114-V1
+  title: Concrete frame 30 m at intensity 8
+  kind: hand_calculation
+  source: 100 + 20 x (30 − 15)/3 = 200 mm.
+  inputs:
+    height:
+      value: 30
+      unit: m
+    intensity: '8'
+    structural_system: frame
+  expect:
+    no_warnings: true
+    results:
+      joint_width:
+        value: 200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-8114-V2
+  title: Frame-shear wall 39 m at intensity 7
+  kind: hand_calculation
+  source: 'Frame: 100 + 20 x 24/4 = 220 mm; frame-wall 70 %: 154 mm.'
+  inputs:
+    height:
+      value: 39
+      unit: m
+    intensity: '7'
+    structural_system: frame_wall
+  expect:
+    results:
+      joint_width:
+        value: 154.0
+        unit: mm
+        rel_tol: 1.0e-06
+      frame_joint_width:
+        value: 220.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-8114-V3
+  title: Steel frame 25 m at intensity 9
+  kind: hand_calculation
+  source: 'Frame: 100 + 20 x 10/2 = 200 mm; steel x1.5 = 300 mm.'
+  inputs:
+    height:
+      value: 25
+      unit: m
+    intensity: '9'
+    structural_system: frame
+    material: steel
+  expect:
+    results:
+      joint_width:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-8114-B1
+  title: Shear wall held at 100 mm
+  kind: boundary
+  source: 'Wall 20 m at 6: frame 100 + 20 x 5/5 = 120, 50 % = 60, not below 100 mm.'
+  inputs:
+    height:
+      value: 20
+      unit: m
+    intensity: '6'
+    structural_system: wall
+  expect:
+    results:
+      joint_width:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-8114-R1
+  title: Unknown intensity
+  kind: reject
+  source: Intensities 6 to 9.
+  inputs:
+    height:
+      value: 20
+      unit: m
+    intensity: '10'
+    structural_system: wall
+  expect_error: invalid_value

@@ -120,7 +120,9 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-7004` 1.0.0 · added · First release.
 - `mechanical/G-7005` 1.0.0 · added · First release.
 - `mechanical/G-7006` 1.0.0 · added · First release.
+- `mechanical/G-7303` 1.0.0 · added · First release.
 - `mechanical/G-7307` 1.0.0 · added · First release.
+- `mechanical/G-7309` 1.0.0 · added · First release.
 - `mechanical/G-7604` 1.0.0 · added · First release.
 - `mechanical/G-8409` 1.0.0 · added · First release.
 - `mechanical/L-1003` 1.0.0 · added · First release. ([#445](https://github.com/CalcBasis/calcbasis/pull/445))
@@ -149,6 +151,13 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/L-8006` 1.0.0 · added · First release. ([#452](https://github.com/CalcBasis/calcbasis/pull/452))
 - `mechanical/L-8101` 1.0.0 · added · First release. ([#452](https://github.com/CalcBasis/calcbasis/pull/452))
 - `mechanical/L-8103` 1.0.0 · added · First release. ([#452](https://github.com/CalcBasis/calcbasis/pull/452))
+- `mechanical/L-8105` 1.0.0 · added · First release. ([#464](https://github.com/CalcBasis/calcbasis/pull/464))
+- `mechanical/L-8106` 1.0.0 · added · First release. ([#464](https://github.com/CalcBasis/calcbasis/pull/464))
+- `mechanical/L-8107` 1.0.0 · added · First release. ([#464](https://github.com/CalcBasis/calcbasis/pull/464))
+- `mechanical/L-8108` 1.0.0 · added · First release. ([#464](https://github.com/CalcBasis/calcbasis/pull/464))
+- `mechanical/L-8109` 1.0.0 · added · First release. ([#464](https://github.com/CalcBasis/calcbasis/pull/464))
+- `mechanical/L-8114` 1.0.0 · added · First release. ([#464](https://github.com/CalcBasis/calcbasis/pull/464))
+- `mechanical/L-8201` 1.0.0 · added · First release. ([#464](https://github.com/CalcBasis/calcbasis/pull/464))
 - `mechanical/M-1003` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
 - `mechanical/M-1010` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
 - `mechanical/M-1011` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
@@ -159,17 +168,27 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/M-2005` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
 - `mechanical/M-2006` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
 - `mechanical/M-2007` 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
+- `mechanical/M-2101` 1.0.0 · added · First release. ([#463](https://github.com/CalcBasis/calcbasis/pull/463))
 - `mechanical/M-2103` 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
 - `mechanical/M-2104` 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
 - `mechanical/M-2105` 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
 - `mechanical/M-2106` 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
 - `mechanical/M-2107` 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
 - `mechanical/M-2109` 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
+- `mechanical/M-2110` 1.0.0 · added · First release. ([#463](https://github.com/CalcBasis/calcbasis/pull/463))
+- `mechanical/M-2111` 1.0.0 · added · First release. ([#463](https://github.com/CalcBasis/calcbasis/pull/463))
+- `mechanical/M-2116` 1.0.0 · added · First release. ([#463](https://github.com/CalcBasis/calcbasis/pull/463))
 - `mechanical/M-2205` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
+- `mechanical/M-2401` 1.0.0 · added · First release. ([#463](https://github.com/CalcBasis/calcbasis/pull/463))
+- `mechanical/M-2404` 1.0.0 · added · First release. ([#463](https://github.com/CalcBasis/calcbasis/pull/463))
+- `mechanical/M-2405` 1.0.0 · added · First release. ([#463](https://github.com/CalcBasis/calcbasis/pull/463))
 - `mechanical/M-3005` 1.0.0 · added · First release. ([#455](https://github.com/CalcBasis/calcbasis/pull/455))
+- `mechanical/M-3007` 1.0.0 · added · First release. ([#463](https://github.com/CalcBasis/calcbasis/pull/463))
 - `mechanical/M-3101` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
 - `mechanical/M-3106` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
 - `mechanical/M-3107` 1.0.0 · added · First release. ([#451](https://github.com/CalcBasis/calcbasis/pull/451))
+- `mechanical/M-3108` 1.0.0 · added · First release. ([#463](https://github.com/CalcBasis/calcbasis/pull/463))
+- `mechanical/M-3109` 1.0.0 · added · First release. ([#463](https://github.com/CalcBasis/calcbasis/pull/463))
 - `mechanical/V-1118` 2.0.0 · correction · Thickness tolerances follow table 1 of EN 10029:2010 (nine ranges, 3 mm to 400 mm). The input plate_width and the output thickness_difference are removed, because the 2010 edition has no table of the thickness difference within a plate. Reason: Version 1.0.0 reproduced the withdrawn 1991 edition from a supplier's table that named no edition. Reported in issue 460. Effect on results: Most plus tolerances are smaller and the class A and D minus tolerances differ: for example 20 mm class B +1.3 mm instead of +1.6 mm, class D ±0.8 mm instead of ±0.95 mm, 10 mm class C +1.4 mm instead of +1.7 mm. Plates from 250 mm to 400 mm are now accepted. Erratum E-0016. ([#462](https://github.com/CalcBasis/calcbasis/pull/462))
 - `mechanical/V-1309` 1.1.0 · change · For torispherical heads, a crown radius below half the inside diameter or a knuckle radius of half the diameter or more is refused (invalid_value). Reason: Found while checking issue 457: such heads cannot be built but were calculated. Effect on results: No change for any possible geometry; impossible inputs are refused. ([#462](https://github.com/CalcBasis/calcbasis/pull/462))
 - `mechanical/V-2108` 1.1.0 · change · For torispherical heads, a crown radius below half the inside diameter or a knuckle radius of half the diameter or more is refused (invalid_value). Reason: Found while checking issue 457: such heads cannot be built but were calculated. Effect on results: No change for any possible geometry; impossible inputs are refused. ([#462](https://github.com/CalcBasis/calcbasis/pull/462))

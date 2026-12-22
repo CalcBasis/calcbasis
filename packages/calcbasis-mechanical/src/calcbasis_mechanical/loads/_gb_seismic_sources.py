@@ -27,3 +27,23 @@ GB_50011_515 = Source(
     "above 6 s need special study. Read from the formula images of a public full-text copy "
     "(yuanlin8.com building code library).",
 )
+
+
+def gb50011(section: str, note: str) -> Source:
+    return Source(
+        title="GB/T 50011-2010 (2024 edition), Standard for seismic design of buildings",
+        publisher="Ministry of Housing and Urban-Rural Development of the PRC",
+        license_status="method_cited",
+        section=section,
+        note=note + " Read from a public full-text copy (yuanlin8.com building code library).",
+    )
+
+
+def gb55002(section: str, note: str) -> Source:
+    return Source(
+        title="GB 55002-2021, General code for seismic precaution of buildings and municipal engineering",
+        publisher="Ministry of Housing and Urban-Rural Development of the PRC",
+        license_status="method_cited",
+        section=section,
+        note=note + " Read from a public full-text copy with commentary (yuanlin8.com building code library).",
+    )

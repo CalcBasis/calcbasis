@@ -1,0 +1,200 @@
+calculation: mechanical/L-8106
+cases:
+- id: L-8106-V1
+  title: Ten-storey building at intensity 9
+  kind: hand_calculation
+  source: >-
+    αmax = 0.32: α_vmax = 0.65 x 0.32 = 0.208; G_eq = 0.75 x 80000 = 60000 kN; F_Evk = 12480.0 kN. ΣGH = 1760000;
+    storey 5: F_v5 = 8000 x 20/1760000 x F_Evk = 1134.5455 kN; N from storey 5 up = 10210.9091 kN, x1.5 = 15316.3636
+    kN.
+  inputs:
+    method: tall_building
+    intensity: '9'
+    storeys:
+    - gravity:
+        value: 8000
+        unit: kN
+      height:
+        value: 4
+        unit: m
+    - gravity:
+        value: 8000
+        unit: kN
+      height:
+        value: 8
+        unit: m
+    - gravity:
+        value: 8000
+        unit: kN
+      height:
+        value: 12
+        unit: m
+    - gravity:
+        value: 8000
+        unit: kN
+      height:
+        value: 16
+        unit: m
+    - gravity:
+        value: 8000
+        unit: kN
+      height:
+        value: 20
+        unit: m
+    - gravity:
+        value: 8000
+        unit: kN
+      height:
+        value: 24
+        unit: m
+    - gravity:
+        value: 8000
+        unit: kN
+      height:
+        value: 28
+        unit: m
+    - gravity:
+        value: 8000
+        unit: kN
+      height:
+        value: 32
+        unit: m
+    - gravity:
+        value: 8000
+        unit: kN
+      height:
+        value: 36
+        unit: m
+    - gravity:
+        value: 8000
+        unit: kN
+      height:
+        value: 40
+        unit: m
+    alpha_max: 0.32
+    storey: 5
+  expect:
+    warnings:
+    - storey_forces
+    results:
+      vertical_action:
+        value: 12480.0
+        unit: kN
+        rel_tol: 1.0e-06
+      storey_vertical_force:
+        value: 1134.54545
+        unit: kN
+        rel_tol: 1.0e-06
+      storey_axial_force:
+        value: 10210.9091
+        unit: kN
+        rel_tol: 1.0e-06
+      design_storey_axial_force:
+        value: 15316.3636
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8106-V2
+  title: Concrete roof truss, 8 (0.30g), site II
+  kind: published
+  source: 'Table 5.3.2: concrete roof truss, intensity 8 at 0.30g, site II: 0.19; G_E = 500 kN gives 95 kN.'
+  inputs:
+    method: roof_truss
+    intensity: '8'
+    design_acceleration: 0.30g
+    roof_structure: concrete_truss
+    site_class: II
+    gravity_load:
+      value: 500
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      vertical_action:
+        value: 95.0
+        unit: kN
+        rel_tol: 1.0e-06
+      vertical_coefficient:
+        value: 0.19
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8106-V3
+  title: Steel space grid, 9, site IV
+  kind: published
+  source: 'Table 5.3.2: steel truss or space grid, intensity 9, site III–IV: 0.20; G_E = 1200 kN gives 240 kN.'
+  inputs:
+    method: roof_truss
+    intensity: '9'
+    roof_structure: steel_truss_space_grid
+    site_class: IV
+    gravity_load:
+      value: 1200
+      unit: kN
+  expect:
+    results:
+      vertical_action:
+        value: 240.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8106-V4
+  title: Long cantilever at 8 (0.30g)
+  kind: published
+  source: '5.3.3: 15 % of G_E at 0.30g: 0.15 x 60 = 9 kN.'
+  inputs:
+    method: long_span_cantilever
+    intensity: '8'
+    design_acceleration: 0.30g
+    gravity_load:
+      value: 60
+      unit: kN
+  expect:
+    results:
+      vertical_action:
+        value: 9.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-8106-B1
+  title: Steel truss at 8 on site I
+  kind: boundary
+  source: 'Table 5.3.2: not calculated at 8 (0.20g) on site I; the action is 0.'
+  inputs:
+    method: roof_truss
+    intensity: '8'
+    roof_structure: steel_truss_space_grid
+    site_class: I
+    gravity_load:
+      value: 800
+      unit: kN
+  expect:
+    warnings:
+    - not_required
+    results:
+      vertical_action:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: L-8106-R1
+  title: Cantilever at intensity 7
+  kind: reject
+  source: 5.3.3 gives values at 8 and 9 only.
+  inputs:
+    method: long_span_cantilever
+    intensity: '7'
+    gravity_load:
+      value: 60
+      unit: kN
+  expect_error: out_of_scope
+- id: L-8106-R2
+  title: Tall building without αmax
+  kind: reject
+  source: The tall-building method needs αmax.
+  inputs:
+    method: tall_building
+    intensity: '9'
+    storeys:
+    - gravity:
+        value: 1000
+        unit: kN
+      height:
+        value: 4
+        unit: m
+  expect_error: missing_input

@@ -1,0 +1,23 @@
+---
+/** Shaft with a fixed bearing on the left and a floating bearing on the right in a housing.
+ *  Slots: L (bearing span), dL (growth of the shaft against the housing), s (axial play), ts, th (shaft and housing temperature). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="A shaft held by a fixed bearing on the left and a floating bearing on the right; when it grows, the floating bearing moves into its axial play.">
+  <Defs />
+  <path d="M52 30 H396 V74 H352 V62 H116 V74 H52 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <path d="M52 182 H396 V138 H352 V150 H116 V138 H52 Z" fill="url(#hatch)" stroke="#14232b" stroke-width="1.5" />
+  <rect x="36" y="94" width="372" height="24" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <g fill="#ffffff" stroke="#14232b" stroke-width="1.5"><rect x="72" y="74" width="28" height="20" /><rect x="72" y="118" width="28" height="20" /><rect x="318" y="62" width="28" height="32" /><rect x="318" y="118" width="28" height="32" /><circle cx="86" cy="84" r="6" /><circle cx="86" cy="128" r="6" /><circle cx="332" cy="78" r="8" /><circle cx="332" cy="134" r="8" /></g>
+  <g fill="#14232b"><rect x="64" y="74" width="8" height="12" /><rect x="100" y="74" width="8" height="12" /><rect x="64" y="126" width="8" height="12" /><rect x="100" y="126" width="8" height="12" /></g>
+  <line x1="24" y1="106" x2="420" y2="106" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 2 4" />
+  <line x1="250" y1="106" x2="300" y2="106" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    <line x1="86" y1="140" x2="86" y2="222" /><line x1="332" y1="152" x2="332" y2="222" /><line x1="86" y1="214" x2="332" y2="214" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.L} x={209} y={207} anchor="middle" /><Sym s={l.dL} x={275} y={86} anchor="middle" /><Sym s={l.ts} x={180} y={86} anchor="middle" /><Sym s={l.th} x={209} y={19} anchor="middle" /></g>
+  <g class="note"><text x="86" y="238" text-anchor="middle">fixed</text><text x="332" y="238" text-anchor="middle">floating</text></g>
+</svg>
