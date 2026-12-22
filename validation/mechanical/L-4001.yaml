@@ -1,0 +1,114 @@
+calculation: mechanical/L-4001
+cases:
+- id: L-4001-V1
+  title: 28.3 m/s at sea level
+  kind: hand_calculation
+  source: >-
+    ρ = 0.00125 t/m³ at z = 0 (E.2.4-3); w_0 = 0.5 x 1.25 x 28.3² = 500.56 Pa = 0.50056 kN/m² (the familiar v_0²/1600).
+  inputs:
+    basic_wind_speed:
+      value: 28.3
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      basic_wind_pressure:
+        value: 0.50055625
+        unit: kPa
+        rel_tol: 1.0e-06
+      air_density:
+        value: 1.25
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      design_basic_wind_pressure:
+        value: 0.50055625
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: L-4001-V2
+  title: Site at 2000 m altitude
+  kind: hand_calculation
+  source: ρ = 1.25 x e^(−0.2) = 1.02341 kg/m³; w_0 = 0.5 x 1.02341 x 30² = 0.46054 kN/m².
+  inputs:
+    basic_wind_speed:
+      value: 30
+      unit: m/s
+    site_altitude:
+      value: 2000
+      unit: m
+  expect:
+    results:
+      air_density:
+        value: 1.02341344
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      basic_wind_pressure:
+        value: 0.460536049
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: L-4001-V3
+  title: Density from temperature and pressure
+  kind: hand_calculation
+  source: >-
+    t = 20 °C, p = 101325 Pa, p_vap = 1500 Pa: ρ = 1.276/(1 + 0.0732) x (101325 − 567)/100000 = 1.19798 kg/m³; w_0
+    = 0.5 x 1.19798 x 25² = 0.37437 kN/m².
+  inputs:
+    basic_wind_speed:
+      value: 25
+      unit: m/s
+    air_temperature:
+      value: 20
+      unit: degC
+    air_pressure:
+      value: 101325
+      unit: Pa
+    vapour_pressure:
+      value: 1500
+      unit: Pa
+  expect:
+    results:
+      air_density:
+        value: 1.19797995
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      basic_wind_pressure:
+        value: 0.374368734
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: L-4001-B1
+  title: Below the 0.3 kN/m² minimum
+  kind: boundary
+  source: w_0 = 0.5 x 1.25 x 20² = 0.25 kN/m², below 0.3; the design value is 0.3 kN/m².
+  inputs:
+    basic_wind_speed:
+      value: 20
+      unit: m/s
+  expect:
+    warnings:
+    - below_minimum_basic_wind_pressure
+    results:
+      basic_wind_pressure:
+        value: 0.25
+        unit: kPa
+        rel_tol: 1.0e-06
+      design_basic_wind_pressure:
+        value: 0.3
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: L-4001-R1
+  title: Density and temperature both given
+  kind: reject
+  source: Only one route to the air density may be used.
+  inputs:
+    basic_wind_speed:
+      value: 25
+      unit: m/s
+    air_density:
+      value: 1.2
+      unit: kg/m**3
+    air_temperature:
+      value: 20
+      unit: degC
+    air_pressure:
+      value: 101325
+      unit: Pa
+  expect_error: conflicting_inputs

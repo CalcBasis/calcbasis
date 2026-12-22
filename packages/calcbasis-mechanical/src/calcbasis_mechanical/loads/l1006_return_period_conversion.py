@@ -14,9 +14,9 @@ GB_50009 = Source(
     license_status="method_cited",
     section="Appendix E, E.3.4",
     note="Wind or snow pressure for a return period R from the tabulated 10-year and 100-year values, "
-    "x_R = x_10 + (x_100 − x_10)(ln R/ln 10 − 1). The form of the expression was checked against a public "
-    "copy of the 2012 edition whose formula text is partly garbled by OCR; the method is cited, the city "
-    "table is not reproduced.",
+    "x_R = x_10 + (x_100 − x_10)(ln R/ln 10 − 1). Checked against the expression (E.3.4) of a public "
+    "full-text copy of the 2012 edition with its formula images (yuanlin8.com building code library); the "
+    "method is cited, the city table is not reproduced.",
 )
 EN_1991_1_4 = Source(
     title="EN 1991-1-4:2005, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
@@ -24,9 +24,9 @@ EN_1991_1_4 = Source(
     license_status="method_cited",
     section="4.2(2)P Note 4, expression (4.2)",
     note="Probability factor c_prob on the basic wind velocity for an annual probability of exceedance p "
-    "other than 0.02. The recommended values K = 0.2 and n = 0.5 were read from a public copy of the "
-    "2005 edition; the expression itself is written from memory and reproduces the commonly quoted "
-    "c_prob ≈ 1.04 for a 100-year return period. The National Annex may set other K and n.",
+    "other than 0.02. The expression and the recommended values K = 0.2 and n = 0.5 were read from a "
+    "public copy of the 2005 edition with amendment A1:2010; the expression is restated, not copied. The "
+    "National Annex may set other K and n.",
 )
 
 

@@ -21,10 +21,10 @@ GB_50009 = Source(
     section="8.2.1, Table 8.2.1 and its commentary",
     note="Power-law profiles behind Table 8.2.1: μ_z = 1.284 (z/10)^0.24, 1.000 (z/10)^0.30, "
     "0.544 (z/10)^0.44 and 0.262 (z/10)^0.60 for roughness A to D, constant below the cut-off heights 5, 10, "
-    "15 and 30 m and above the gradient heights 300, 350, 450 and 550 m. The four expressions are written "
-    "from memory of the commentary; they were checked against the tabulated values of a public copy of the "
-    "2012 edition at 5, 10, 15, 20, 30, 50, 100, 300 and 550 m, which they reproduce to the two decimals "
-    "of the table. The table is not reproduced.",
+    "15 and 30 m and above the gradient heights 300, 350, 450 and 550 m. The expressions, cut-off heights "
+    "and gradient heights were read from the commentary to 8.2.1 in a public full-text copy of the 2012 "
+    "edition (yuanlin8.com building code library); they reproduce the values of Table 8.2.1 to its two "
+    "decimals. The table is not reproduced.",
 )
 
 HEIGHT = Param(

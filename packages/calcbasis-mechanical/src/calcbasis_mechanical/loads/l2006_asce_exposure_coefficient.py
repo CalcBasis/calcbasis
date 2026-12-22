@@ -7,10 +7,10 @@ from calcbasis import CalcError, Calculation, Output, Param, Source, register
 CALC_ID = "mechanical/L-2006"
 FT = 0.3048
 
-# edition -> (coefficient, {exposure: (alpha, gradient height z_g in ft)}, height in ft up to which the profile is defined)
+# edition -> (coefficient, {exposure: (alpha, gradient height z_g in ft)})
 PROFILES = {
-    "asce_7_22": (2.41, {"B": (7.5, 3280.0), "C": (9.8, 2460.0), "D": (11.5, 1935.0)}, 3280.0),
-    "asce_7_16": (2.01, {"B": (7.0, 1200.0), "C": (9.5, 900.0), "D": (11.5, 700.0)}, None),
+    "asce_7_22": (2.41, {"B": (7.5, 3280.0), "C": (9.8, 2460.0), "D": (11.5, 1935.0)}),
+    "asce_7_16": (2.01, {"B": (7.0, 1200.0), "C": (9.5, 900.0), "D": (11.5, 700.0)}),
 }
 MIN_HEIGHT_FT = 15.0
 
@@ -20,24 +20,26 @@ ASCE_7 = Source(
     license_status="method_cited",
     section="26.10.1, Table 26.10-1 and its footnote; Table 26.11-1 (editions 7-16 and 7-22)",
     note="Power-law expression behind the tabulated K_z: K_z = 2.01 (z/z_g)^(2/α) in ASCE 7-16 and "
-    "2.41 (z/z_g)^(2/α) in ASCE 7-22, with z taken as 15 ft below 15 ft. The constants α and z_g of both "
-    "editions and the constant value above z_g in 7-22 are written from memory, not read from the "
-    "standard; they reproduce the tabulated values at 15 ft (0.57, 0.85, 1.03 for Exposures B, C, D) seen in "
-    "a public ICC seminar handout on ASCE 7-22. Method cited; the table is not reproduced.",
+    "2.41 (z/z_g)^(2/α) in ASCE 7-22, with z taken as 15 ft below 15 ft and defined up to z_g. The standard "
+    "itself was not read. The constants were checked against public secondary sources: the 7-22 change "
+    "summary of ProSE Engineering (α 7.0 to 7.5, 9.5 to 9.8, 11.5 unchanged; z_g 1200 to 3280, 900 to 2460, "
+    "700 to 1935 ft; coefficient 2.01 to 2.41), OSTI report 1630401 (ASCE 7-16 Exposure B α = 7.0, "
+    "z_g = 1200 ft and the 2.01 expression) and an ICC seminar handout on ASCE 7-22 (tabulated 0.57, 0.85, "
+    "1.03 at 15 ft for Exposures B, C, D, and the 0.70 minimum of Chapter 28). Method cited; the table is "
+    "not reproduced.",
 )
 
 
 def exposure_coefficient(edition: str, exposure: str, height_m: float) -> tuple[float, float, float, float]:
     """K_z with the height used (ft), α and z_g (ft)."""
-    coefficient, constants, top = PROFILES[edition]
+    coefficient, constants = PROFILES[edition]
     alpha, zg = constants[exposure]
     z = height_m / FT
-    limit = top if top is not None else zg
-    if z > limit * (1.0 + 1e-9):
+    if z > zg * (1.0 + 1e-9):
         raise CalcError(
             "out_of_scope",
             f"{CALC_ID} does not apply to these inputs: a height of {z:.0f} ft is above the "
-            f"{limit:.0f} ft up to which {edition.replace('_', ' ').upper().replace('ASCE 7 ', 'ASCE 7-')} "
+            f"gradient height of {zg:.0f} ft up to which {edition.replace('_', ' ').upper().replace('ASCE 7 ', 'ASCE 7-')} "
             f"defines the profile for Exposure {exposure}. No result is returned.",
             hint="Check the height and its unit.",
         )
@@ -53,12 +55,6 @@ def _formula(v, ctx):
             "below_minimum_height",
             f"The height ({z:.1f} ft) is below 15 ft (4.6 m); K_z is constant below that height and was taken "
             "at 15 ft.",
-        )
-    if z > zg * (1.0 + 1e-9):
-        ctx.warn(
-            "above_gradient_height",
-            f"The height is above the gradient height z_g = {zg:.0f} ft of Exposure {v['exposure']}; K_z keeps "
-            "its value at z_g.",
         )
     if v["exposure"] == "B" and z < 30.0 * (1.0 - 1e-9):
         ctx.warn(
@@ -78,7 +74,7 @@ register(
     Calculation(
         id=CALC_ID,
         name="Velocity pressure exposure coefficient K_z (ASCE 7)",
-        version="1.0.0",
+        version="1.1.0",
         summary=(
             "Velocity pressure exposure coefficient K_z (K_h at the mean roof height) of ASCE 7 for "
             "Exposure B, C or D at a height above ground, from the power-law expression behind "

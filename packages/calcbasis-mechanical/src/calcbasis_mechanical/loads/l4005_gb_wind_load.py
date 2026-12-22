@@ -15,11 +15,11 @@ GB_50009 = Source(
     publisher="Ministry of Housing and Urban-Rural Development of the PRC",
     license_status="method_cited",
     section="8.1.1, expression (8.1.1-1); 8.1.2; 8.4.1",
-    note="w_k = β_z μ_s μ_z w_0 for the main load-bearing structure; the expression was read from a public "
-    "copy of the 2012 edition. The lower limit of 0.3 kN/m² on the basic wind pressure (8.1.2) and the "
-    "conditions under which along-wind vibration has to be considered (8.4.1: buildings over 30 m high "
-    "with a height-to-width ratio above 1.5, and structures with a fundamental period above 0.25 s) are "
-    "written from memory.",
+    note="w_k = β_z μ_s μ_z w_0 for the main load-bearing structure (8.1.1-1), the lower limit of "
+    "0.3 kN/m² on the basic wind pressure (8.1.2) and the conditions under which along-wind vibration has "
+    "to be considered (8.4.1: buildings over 30 m high with a height-to-width ratio above 1.5, and "
+    "structures with a fundamental period above 0.25 s) were read from a public full-text copy of the "
+    "2012 edition (yuanlin8.com building code library). GB 55001-2021 4.6.2 keeps the 0.30 kN/m² minimum.",
 )
 
 

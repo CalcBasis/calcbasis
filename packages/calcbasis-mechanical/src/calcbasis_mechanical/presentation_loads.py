@@ -40,9 +40,31 @@ LOAD_SYMBOLS = {
     "μ_z": r"\mu_z",
     "μ_s": r"\mu_s",
     "β_z": r"\beta_z",
+    "ζ_1": r"\zeta_1",
+    "φ_1(z)": r"\varphi_1(z)",
+    "B(H)/B(0)": r"B(H)/B(0)",
+    "β_gz,50009": r"\beta_{gz,50009}",
 }
 
 LOADS = {
+    "mechanical/L-1003": {
+        "group": "load-basis",
+        "slug": "l-1003-gb-importance-life-factors",
+        "featured_case": "L-1003-V3",
+        "guidance": (
+            "Use this at the start of a design to Chinese codes for the two factors that depend on how "
+            "important the structure is and how long it must last: γ0 multiplies the design load effect, γL "
+            "multiplies the floor and roof live load. Choose the safety class and give the design working "
+            "life; lives between 5, 50 and 100 years are interpolated. Wind and snow are not adjusted with "
+            "γL: use the returned return period with mechanical/L-1006. The values are the least the code "
+            "allows; a client may ask for more."
+        ),
+        "formulas_latex": [
+            r"\gamma_0 = 1.1,\ 1.0,\ 0.9 \quad \text{(safety class I, II, III; persistent, transient)}",
+            r"\gamma_0 = 1.0 \quad \text{(accidental, seismic)}",
+            r"\gamma_L = 0.9,\ 1.0,\ 1.1 \quad (T_L = 5,\ 50,\ 100\ \text{years, linear between})",
+        ],
+    },
     "mechanical/L-1005": {
         "group": "load-basis",
         "slug": "l-1005-return-period-exceedance-probability",
@@ -113,6 +135,54 @@ LOADS = {
             r"K_e = e^{-0.0000362\, z_e}, \quad z_e\ \text{in ft}",
         ],
     },
+    "mechanical/L-3001": {
+        "group": "wind-eurocode",
+        "slug": "l-3001-en-basic-wind-velocity",
+        "featured_case": "L-3001-V2",
+        "guidance": (
+            "Use this to turn the fundamental basic wind velocity read from the National Annex map into the "
+            "basic wind velocity v_b of EN 1991-1-4. The directional and season factors default to the "
+            "recommended 1.0; give national values when the Annex has them. For a return period other than "
+            "50 years give it, or the annual probability, and the probability factor is applied. The result "
+            "goes into mechanical/L-3004 and mechanical/L-3005."
+        ),
+        "formulas_latex": [
+            r"v_b = c_{dir}\, c_{season}\, v_{b,0}\, c_{prob}",
+            r"c_{prob} = \left( \frac{1 - K \ln(-\ln(1 - p))}{1 - K \ln(-\ln 0.98)} \right)^{n}",
+            r"q_b = \frac{\rho\, v_b^2}{2}",
+        ],
+    },
+    "mechanical/L-3002": {
+        "group": "wind-eurocode",
+        "slug": "l-3002-en-roughness-factor",
+        "featured_case": "L-3002-V2",
+        "guidance": (
+            "Use this for the roughness factor c_r(z) of a terrain category at a height, with the terrain "
+            "factor, roughness length and minimum height of Table 4.1. Choose the category from the upwind "
+            "ground cover: 0 for sea, II for open country, III for suburbs and forest, IV for towns. Below "
+            "z_min the factor stays at its z_min value. For the wind velocity itself use mechanical/L-3004."
+        ),
+        "formulas_latex": [
+            r"k_r = 0.19 \left( \frac{z_0}{0.05} \right)^{0.07}",
+            r"c_r = k_r \ln\frac{z}{z_0}, \quad z \ge z_{min}",
+        ],
+    },
+    "mechanical/L-3004": {
+        "group": "wind-eurocode",
+        "slug": "l-3004-en-mean-wind-turbulence",
+        "featured_case": "L-3004-V1",
+        "guidance": (
+            "Use this when the mean wind velocity or the turbulence intensity at a height is wanted on its "
+            "own: for the structural factor, for vortex shedding, or to check a wind profile. Give v_b, the "
+            "terrain category and the height; on hills give the orography factor. For the peak velocity "
+            "pressure that wind pressures are built on use mechanical/L-3005."
+        ),
+        "formulas_latex": [
+            r"v_m = c_r(z)\, c_o\, v_b",
+            r"I_v = \frac{k_I}{c_o \ln(z/z_0)}, \quad z \ge z_{min}",
+            r"\sigma_v = I_v\, v_m",
+        ],
+    },
     "mechanical/L-3005": {
         "group": "wind-eurocode",
         "slug": "l-3005-en-peak-velocity-pressure",
@@ -132,6 +202,24 @@ LOADS = {
             r"I_v = \frac{k_I}{c_o \ln(z/z_0)}",
             r"q_p = (1 + 7 I_v)\, \frac{\rho\, v_m^2}{2}",
             r"c_e = \frac{q_p}{q_b}, \quad q_b = \frac{\rho\, v_b^2}{2}",
+        ],
+    },
+    "mechanical/L-4001": {
+        "group": "wind-gb",
+        "slug": "l-4001-gb-basic-wind-pressure",
+        "featured_case": "L-4001-V2",
+        "guidance": (
+            "Use this to get the basic wind pressure w_0 from a basic wind speed, for example from a wind "
+            "study or a site not in the city table. Give the 50-year, 10-minute wind speed at 10 m; the air "
+            "density defaults to sea level, so give the site altitude on high ground, or temperature and "
+            "pressure, or the density itself. The design value is raised to 0.3 kN/m² when lower. The city "
+            "table of basic wind pressures is not included."
+        ),
+        "formulas_latex": [
+            r"w_0 = \frac{\rho\, v_0^2}{2}",
+            r"\rho = \frac{0.001276}{1 + 0.00366\, t} \cdot \frac{p - 0.378\, p_{vap}}{100000} \quad (\text{t/m}^3)",
+            r"\rho = 0.00125\, e^{-0.0001 z} \quad (\text{t/m}^3)",
+            r"w_{0,d} = \max(w_0,\ 0.3\ \text{kN/m}^2)",
         ],
     },
     "mechanical/L-4003": {
@@ -166,6 +254,58 @@ LOADS = {
         ),
         "formulas_latex": [
             r"w_k = \beta_z\, \mu_s\, \mu_z\, w_0",
+        ],
+    },
+    "mechanical/L-4006": {
+        "group": "wind-gb",
+        "slug": "l-4006-gb-cladding-wind-load",
+        "featured_case": "L-4006-V1",
+        "guidance": (
+            "Use this for the wind load on cladding, curtain walls, windows and their fixings to GB 50009. "
+            "Give the basic wind pressure, the local shape coefficient of the zone combined with the "
+            "internal pressure, and either the roughness category and height or μ_z and β_gz. A computed "
+            "β_gz is raised to the GB 55001 minimum where needed; a given one below it is flagged. Negative "
+            "coefficients return suction. For the main structure use mechanical/L-4005."
+        ),
+        "formulas_latex": [
+            r"w_k = \beta_{gz}\, \mu_{s1}\, \mu_z\, w_0",
+            r"\beta_{gz} \ge 1 + \frac{0.7}{\sqrt{\mu_z}}",
+        ],
+    },
+    "mechanical/L-4201": {
+        "group": "wind-gb",
+        "slug": "l-4201-gb-along-wind-factor",
+        "featured_case": "L-4201-V1",
+        "guidance": (
+            "Use this for the along-wind vibration factor β_z of a tall building or tower to GB 50009, which "
+            "the code asks for above 30 m with a height-to-width ratio over 1.5 or a period over 0.25 s. "
+            "Give the roughness category, building or tower, the total height, the level considered, the "
+            "windward width, the first natural frequency, the damping ratio, w_0 and the first mode shape "
+            "value at that level. For a tower that tapers give the width ratios. The result is the β_z of "
+            "mechanical/L-4005."
+        ),
+        "formulas_latex": [
+            r"\beta_z = 1 + 2 g I_{10} B_z \sqrt{1 + R^2}",
+            r"R = \sqrt{\frac{\pi}{6 \zeta_1} \cdot \frac{x_1^2}{(1 + x_1^2)^{4/3}}}, \quad x_1 = \frac{30 f_1}{\sqrt{k_w w_0}}",
+            r"B_z = k H^{a_1} \rho_x \rho_z \frac{\varphi_1(z)}{\mu_z}",
+            r"\rho_z = \frac{10 \sqrt{H + 60 e^{-H/60} - 60}}{H}",
+            r"\rho_x = \frac{10 \sqrt{B + 50 e^{-B/50} - 50}}{B}",
+        ],
+    },
+    "mechanical/L-4203": {
+        "group": "wind-gb",
+        "slug": "l-4203-gb-gust-factor",
+        "featured_case": "L-4203-V4",
+        "guidance": (
+            "Use this for the gust factor β_gz of cladding to GB 50009 at a height, for roughness A to D. "
+            "It also gives the least value 1 + 0.7/√μ_z that GB 55001 sets for cladding, which governs at "
+            "great height in open country, and returns the larger as the design value. The result goes "
+            "into the cladding wind load of mechanical/L-4006."
+        ),
+        "formulas_latex": [
+            r"\beta_{gz} = 1 + 2 g I_{10} \left( \frac{z}{10} \right)^{-\alpha}, \quad g = 2.5",
+            r"I_{10} = 0.12,\ 0.14,\ 0.23,\ 0.39; \quad \alpha = 0.12,\ 0.15,\ 0.22,\ 0.30 \quad \text{(A, B, C, D)}",
+            r"\beta_{gz,min} = 1 + \frac{0.7}{\sqrt{\mu_z}}",
         ],
     },
 }

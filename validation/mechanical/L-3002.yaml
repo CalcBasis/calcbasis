@@ -1,0 +1,95 @@
+calculation: mechanical/L-3002
+cases:
+- id: L-3002-V1
+  title: Terrain category II at 10 m
+  kind: hand_calculation
+  source: 'z_0 = 0.05 m: k_r = 0.19; c_r = 0.19 x ln(10/0.05) = 0.19 x 5.29832 = 1.00668.'
+  inputs:
+    terrain_category: II
+    height:
+      value: 10
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      roughness_factor:
+        value: 1.0066803
+        unit: '1'
+        rel_tol: 1.0e-06
+      terrain_factor:
+        value: 0.19
+        unit: '1'
+        rel_tol: 1.0e-06
+      roughness_length:
+        value: 0.05
+        unit: m
+        rel_tol: 1.0e-06
+      minimum_height:
+        value: 2.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3002-V2
+  title: Terrain category IV at 30 m
+  kind: hand_calculation
+  source: 'z_0 = 1.0 m: k_r = 0.19 x 20^0.07 = 0.234329; c_r = 0.234329 x ln 30 = 0.79700.'
+  inputs:
+    terrain_category: IV
+    height:
+      value: 30
+      unit: m
+  expect:
+    results:
+      terrain_factor:
+        value: 0.234328817
+        unit: '1'
+        rel_tol: 1.0e-06
+      roughness_factor:
+        value: 0.79699856
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3002-V3
+  title: Terrain category 0 at 50 m
+  kind: hand_calculation
+  source: 'z_0 = 0.003 m: k_r = 0.19 x 0.06^0.07 = 0.156036; c_r = 0.156036 x ln(50/0.003) = 1.51685.'
+  inputs:
+    terrain_category: '0'
+    height:
+      value: 50
+      unit: m
+  expect:
+    results:
+      terrain_factor:
+        value: 0.156035777
+        unit: '1'
+        rel_tol: 1.0e-06
+      roughness_factor:
+        value: 1.51684969
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3002-B1
+  title: Below z_min in category III
+  kind: boundary
+  source: 'z = 2 m is below z_min = 5 m: c_r(z_min) = 0.215389 x ln(5/0.3) = 0.60598.'
+  inputs:
+    terrain_category: III
+    height:
+      value: 2
+      unit: m
+  expect:
+    warnings:
+    - below_minimum_height
+    results:
+      roughness_factor:
+        value: 0.605978654
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3002-R1
+  title: Above 200 m
+  kind: reject
+  source: The profile of the code ends at z_max = 200 m.
+  inputs:
+    terrain_category: II
+    height:
+      value: 250
+      unit: m
+  expect_error: out_of_scope

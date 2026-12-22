@@ -18,11 +18,11 @@ ASCE_7 = Source(
     section="26.10.2, Eq. (26.10-1); 26.9 (ground elevation factor); 26.6 (directionality), editions 7-16 and 7-22",
     note="q_z = 0.00256 K_z K_zt K_e V² (lb/ft², V in mi/h), or 0.613 K_z K_zt K_e V² (N/m², V in m/s). "
     "ASCE 7-16 also has the directionality factor K_d in this equation; ASCE 7-22 took it out and applies it "
-    "in the pressure and force equations instead. That change and the US customary equation were checked "
-    "against public summaries of ASCE 7-22 (GAF building science, ICC seminar handout). The SI constant "
-    "0.613, K_e = e^(−0.0000362 z_e) with z_e in ft and the permission to use K_e = 1 are written from "
-    "memory; the K_e expression reproduces the 0.82 quoted for Denver (5,280 ft) in a public ASCE branch "
-    "presentation.",
+    "in the pressure and force equations instead. The standard itself was not read. Both constants, "
+    "K_e = e^(−0.0000362 z_e) with z_e in ft, the permission to take K_e = 1 and the removal of K_d were "
+    "checked against public secondary sources: a CED Engineering course on ASCE 7-22 wind loads, the "
+    "ProSE Engineering summary of the 7-22 changes, the NCSEA wind design examples and GAF building "
+    "science notes.",
 )
 
 

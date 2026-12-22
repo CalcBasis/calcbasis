@@ -1,0 +1,112 @@
+calculation: mechanical/L-1003
+cases:
+- id: L-1003-V1
+  title: Safety class I, 50-year life
+  kind: published
+  source: >-
+    GB 55001-2021 Table 3.1.12: γ0 = 1.1 for safety class I in persistent and transient situations; Table 3.1.16:
+    γL = 1.0 at 50 years.
+  inputs:
+    safety_class: I
+    design_working_life:
+      value: 50
+      unit: year
+  expect:
+    no_warnings: true
+    results:
+      importance_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      live_load_life_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_snow_return_period:
+        value: 50.0
+        unit: year
+        rel_tol: 1.0e-06
+- id: L-1003-V2
+  title: Safety class III, 100-year life
+  kind: published
+  source: >-
+    GB 55001-2021 Table 3.1.12: γ0 = 0.9 for class III; Table 3.1.16 and GB 50009 Table 3.2.5: γL = 1.1 at 100 years.
+  inputs:
+    safety_class: III
+    design_working_life:
+      value: 100
+      unit: year
+  expect:
+    results:
+      importance_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      live_load_life_factor:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1003-V3
+  title: 25-year life interpolated
+  kind: hand_calculation
+  source: 'Linear between 5 years (0.9) and 50 years (1.0): 0.9 + 0.1 x (25 − 5)/45 = 0.944444.'
+  inputs:
+    safety_class: II
+    design_working_life:
+      value: 25
+      unit: year
+  expect:
+    warnings:
+    - interpolated_life_factor
+    results:
+      live_load_life_factor:
+        value: 0.944444444
+        unit: '1'
+        rel_tol: 1.0e-06
+      importance_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1003-V4
+  title: Seismic situation, class I
+  kind: published
+  source: >-
+    GB 55001-2021 Table 3.1.12: γ0 = 1.0 for accidental and seismic design situations in every safety class.
+  inputs:
+    safety_class: I
+    design_situation: accidental_seismic
+    design_working_life:
+      value: 50
+      unit: year
+  expect:
+    results:
+      importance_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1003-B1
+  title: Shortest tabulated life
+  kind: boundary
+  source: '5 years is the first point of Table 3.1.16: γL = 0.9, no interpolation.'
+  inputs:
+    safety_class: II
+    design_working_life:
+      value: 5
+      unit: year
+  expect:
+    no_warnings: true
+    results:
+      live_load_life_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1003-R1
+  title: Life beyond the table
+  kind: reject
+  source: Table 3.1.16 ends at 100 years and gives no rule beyond it; 150 years is refused.
+  inputs:
+    safety_class: I
+    design_working_life:
+      value: 150
+      unit: year
+  expect_error: out_of_scope
