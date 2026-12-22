@@ -1,0 +1,94 @@
+calculation: mechanical/S-7010
+cases:
+- id: S-7010-V1
+  title: Drum of 1 m with a leg of 300 mm
+  kind: hand_calculation
+  source: 5 kPa are 509.85811 mm of water. The leg displaces 0.09 of the drum area, so 0.91 of that depth is needed. Vacuum
+    of 20 kPa lifts 2039.4324 mm.
+  inputs:
+    seal_pressure: 5 kPa
+    leg_diameter: 300 mm
+    drum_diameter: 1 m
+    vacuum: 20 kPa
+  expect:
+    no_warnings: true
+    results:
+      submergence:
+        value: 463.970877
+        unit: mm
+        rel_tol: 1.0e-06
+      seal_head:
+        value: 509.858106
+        unit: mm
+        rel_tol: 1.0e-06
+      level_rise:
+        value: 45.8872296
+        unit: mm
+        rel_tol: 1.0e-06
+      vacuum_rise:
+        value: 2039.43243
+        unit: mm
+        rel_tol: 1.0e-06
+      level_drop:
+        value: 183.548918
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_leg_height:
+        value: 2319.85438
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_drum_diameter:
+        value: 628.970902
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-7010-V2
+  title: Drum too narrow for the vacuum
+  kind: hand_calculation
+  source: 'd²/D² = 0.36: the drum falls by 0.36 x 4 heads but only 0.64 heads stand above the end of the leg.'
+  inputs:
+    seal_pressure: 5 kPa
+    leg_diameter: 300 mm
+    drum_diameter: 500 mm
+    vacuum: 20 kPa
+  expect:
+    warnings:
+    - seal_lost
+    results:
+      submergence:
+        value: 326.309188
+        unit: mm
+        rel_tol: 1.0e-06
+      level_drop:
+        value: 734.195673
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_drum_diameter:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-7010-B1
+  title: Very wide drum
+  kind: boundary
+  source: Without a drum diameter the depth is the plain head.
+  inputs:
+    seal_pressure: 9.80665 kPa
+    leg_diameter: 300 mm
+  expect:
+    results:
+      submergence:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      seal_head:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-7010-R1
+  title: Leg wider than the drum
+  kind: reject
+  source: The diameters were swapped.
+  inputs:
+    seal_pressure: 5 kPa
+    leg_diameter: 1 m
+    drum_diameter: 300 mm
+  expect_error: invalid_value

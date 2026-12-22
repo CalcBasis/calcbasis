@@ -1,0 +1,168 @@
+calculation: mechanical/S-4001
+cases:
+- id: S-4001-P1
+  title: Top section of the acetone column
+  kind: published
+  source: 'NPTEL course 103103027, module 7, design example (acetone and water), top section. Printed: 0.033, 2.26 m/s,
+    1.8 m/s, net area 3.88 m².'
+  inputs:
+    vapor_flow: 25128 m**3/h
+    liquid_flow: 43.64516129 m**3/h
+    vapor_density: 2.08 kg/m**3
+    liquid_density: 744 kg/m**3
+    capacity_factor: 0.12 m/s
+  expect:
+    no_warnings: true
+    results:
+      flow_parameter:
+        value: 0.033
+        unit: '1'
+        rel_tol: 0.01
+      flooding_velocity:
+        value: 2.26
+        unit: m/s
+        rel_tol: 0.005
+      design_velocity:
+        value: 1.8
+        unit: m/s
+        rel_tol: 0.01
+      net_area:
+        value: 3.88
+        unit: m**2
+        rel_tol: 0.01
+- id: S-4001-P2
+  title: Bottom section of the acetone column
+  kind: published
+  source: 'NPTEL course 103103027, module 7, design example (acetone and water), bottom section. Printed: 0.016, 5.05 m/s,
+    4.04 m/s, net area 3.92 m², cross-section 4.36 m² (2.356 m).'
+  inputs:
+    vapor_flow: 57024 m**3/h
+    liquid_flow: 24.77026178 m**3/h
+    vapor_density: 0.693 kg/m**3
+    liquid_density: 955 kg/m**3
+    capacity_factor: 0.11 m/s
+    surface_tension: 58 mN/m
+  expect:
+    no_warnings: true
+    results:
+      flow_parameter:
+        value: 0.016
+        unit: '1'
+        rel_tol: 0.02
+      flooding_velocity:
+        value: 5.05
+        unit: m/s
+        rel_tol: 0.005
+      design_velocity:
+        value: 4.04
+        unit: m/s
+        rel_tol: 0.005
+      net_area:
+        value: 3.92
+        unit: m**2
+        rel_tol: 0.005
+      minimum_diameter:
+        value: 2.35612487
+        unit: m
+        rel_tol: 0.005
+- id: S-4001-V1
+  title: Existing column of 1.7 m
+  kind: hand_calculation
+  source: u_f = 0.1 x 1.5^0.2 x √99 = 1.079036 m/s; net area of the column 0.88 x 2.269801 m². Flow parameter 0.01/2 x √100
+    = 0.05.
+  inputs:
+    vapor_flow: 7200 m**3/h
+    liquid_flow: 36 m**3/h
+    vapor_density: 10 kg/m**3
+    liquid_density: 1000 kg/m**3
+    capacity_factor: 0.1 m/s
+    surface_tension: 30 mN/m
+    downcomer_share: 0.12
+    flooding_share: 0.75
+    column_diameter: 1.7 m
+  expect:
+    warnings:
+    - near_flooding
+    results:
+      flooding_velocity:
+        value: 1.07903579
+        unit: m/s
+        rel_tol: 1.0e-06
+      design_velocity:
+        value: 0.809276841
+        unit: m/s
+        rel_tol: 1.0e-06
+      flow_parameter:
+        value: 0.05
+        unit: '1'
+        rel_tol: 1.0e-06
+      net_area:
+        value: 2.47134219
+        unit: m**2
+        rel_tol: 1.0e-06
+      minimum_diameter:
+        value: 1.89095052
+        unit: m
+        rel_tol: 1.0e-06
+      flooding_approach:
+        value: 0.927948235
+        unit: '1'
+        rel_tol: 1.0e-06
+      suggested_spacing:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-4001-V2
+  title: Column that floods
+  kind: hand_calculation
+  source: At 1 m the vapour has 2/(0.9 x π/4) = 2.829421 m/s in the net area.
+  inputs:
+    vapor_flow: 7200 m**3/h
+    liquid_flow: 36 m**3/h
+    vapor_density: 10 kg/m**3
+    liquid_density: 1000 kg/m**3
+    capacity_factor: 0.1 m/s
+    surface_tension: 30 mN/m
+    column_diameter: 1 m
+  expect:
+    warnings:
+    - flooded
+    results:
+      flooding_approach:
+        value: 2.6221755
+        unit: '1'
+        rel_tol: 1.0e-06
+      suggested_spacing:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-4001-B1
+  title: Very large column
+  kind: boundary
+  source: Above 4 m the usual spacing is 900 mm.
+  inputs:
+    vapor_flow: 7200 m**3/h
+    liquid_flow: 36 m**3/h
+    vapor_density: 10 kg/m**3
+    liquid_density: 1000 kg/m**3
+    capacity_factor: 0.1 m/s
+    surface_tension: 30 mN/m
+    column_diameter: 5 m
+  expect:
+    results:
+      suggested_spacing:
+        value: 900.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-4001-R1
+  title: Densities swapped
+  kind: reject
+  source: The liquid must be the denser one.
+  inputs:
+    vapor_flow: 7200 m**3/h
+    liquid_flow: 36 m**3/h
+    vapor_density: 1000 kg/m**3
+    liquid_density: 10 kg/m**3
+    capacity_factor: 0.1 m/s
+    surface_tension: 30 mN/m
+  expect_error: out_of_scope

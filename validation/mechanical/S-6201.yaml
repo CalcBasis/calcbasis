@@ -1,0 +1,140 @@
+calculation: mechanical/S-6201
+cases:
+- id: S-6201-V1
+  title: Leaf filter, 4 m³ of filtrate
+  kind: hand_calculation
+  source: 'The time for each litre, μ(α c V/A + R_m)/(A Δp), was added up: 8200.000 s. At the end 0.888889 m³/h flow; 0.5
+    m³ of wash liquid follow at that rate.'
+  inputs:
+    filter_area: 10 m**2
+    pressure_drop: 2 bar
+    viscosity: 1 mPa*s
+    solids_per_filtrate: 100 kg/m**3
+    cake_resistance: 2e11 m/kg
+    medium_resistance: 1e11 1/m
+    filtrate_volume: 4 m**3
+    wash_volume: 0.5 m**3
+  expect:
+    no_warnings: true
+    results:
+      time:
+        value: 136.666667
+        unit: min
+        rel_tol: 1.0e-06
+      final_rate:
+        value: 0.888888889
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      wash_time:
+        value: 33.75
+        unit: min
+        rel_tol: 1.0e-06
+      cake_solids:
+        value: 400.0
+        unit: kg
+        rel_tol: 1.0e-06
+      cake_load:
+        value: 40.0
+        unit: kg/m**2
+        rel_tol: 1.0e-06
+      mean_flux:
+        value: 0.175609756
+        unit: m/h
+        rel_tol: 1.0e-06
+      cake_share:
+        value: 0.987654321
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6201-V2
+  title: The same filter with the time given
+  kind: hand_calculation
+  source: The time of the first case gives the 4 m³ back.
+  inputs:
+    filter_area: 10 m**2
+    pressure_drop: 2 bar
+    viscosity: 1 mPa*s
+    solids_per_filtrate: 100 kg/m**3
+    cake_resistance: 2e11 m/kg
+    medium_resistance: 1e11 1/m
+    filtration_time: 136.666666667 min
+  expect:
+    no_warnings: true
+    results:
+      volume:
+        value: 4.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      time:
+        value: 136.666667
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-6201-V3
+  title: Compressible cake
+  kind: hand_calculation
+  source: 'From 1 bar in the test to 4 bar the resistance grows by 4^0.5 = 2, so four times the pressure only halves the
+    time: without a cloth t = μ α c V²/(2 A² Δp) = 800 s.'
+  inputs:
+    filter_area: 10 m**2
+    pressure_drop: 4 bar
+    viscosity: 1 mPa*s
+    solids_per_filtrate: 100 kg/m**3
+    cake_resistance: 2e11 m/kg
+    medium_resistance: 0 1/m
+    compressibility: 0.5
+    test_pressure: 1 bar
+    filtrate_volume: 4 m**3
+  expect:
+    no_warnings: true
+    results:
+      resistance_used:
+        value: 400000000000.0
+        unit: m/kg
+        rel_tol: 1.0e-06
+      time:
+        value: 133.333333
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-6201-B1
+  title: Cloth alone
+  kind: boundary
+  source: 'With almost no solids only the cloth resists: V/t = A Δp/(μ R_m) = 0.02 m³/s.'
+  inputs:
+    filter_area: 10 m**2
+    pressure_drop: 2 bar
+    viscosity: 1 mPa*s
+    solids_per_filtrate: 1e-9 kg/m**3
+    cake_resistance: 2e11 m/kg
+    medium_resistance: 1e11 1/m
+    filtrate_volume: 2 m**3
+  expect:
+    results:
+      time:
+        value: 1.66666667
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-6201-R1
+  title: Neither volume nor time
+  kind: reject
+  source: One of the two is needed.
+  inputs:
+    filter_area: 10 m**2
+    pressure_drop: 2 bar
+    viscosity: 1 mPa*s
+    solids_per_filtrate: 100 kg/m**3
+    cake_resistance: 2e11 m/kg
+    medium_resistance: 1e11 1/m
+  expect_error: missing_input
+- id: S-6201-R2
+  title: Compressibility without a test pressure
+  kind: reject
+  source: The pressure of the test is unknown.
+  inputs:
+    filter_area: 10 m**2
+    pressure_drop: 2 bar
+    viscosity: 1 mPa*s
+    solids_per_filtrate: 100 kg/m**3
+    cake_resistance: 2e11 m/kg
+    medium_resistance: 1e11 1/m
+    compressibility: 0.5
+    filtrate_volume: 2 m**3
+  expect_error: missing_input

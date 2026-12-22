@@ -57,6 +57,38 @@ PROCESS_GROUPS = {
             "Volume of surge drums from a schedule of flows and of closed expansion tanks in hot water systems."
         ),
     },
+    "tray-columns": {
+        "name": "Tray columns",
+        "name_zh": "板式塔",
+        "description": (
+            "Diameter from flooding, pressure loss, downcomers and weeping of sieve trays, tray "
+            "efficiency and the height of the column."
+        ),
+    },
+    "packed-columns": {
+        "name": "Packed columns",
+        "name_zh": "填料塔",
+        "description": (
+            "Pressure loss and flooding of packed columns and scrubbers, their diameter, and the liquid "
+            "needed to wet the packing."
+        ),
+    },
+    "distillation-absorption": {
+        "name": "Distillation and absorption stages",
+        "name_zh": "精馏与吸收级数",
+        "description": (
+            "Ideal stages, minimum reflux and feed stage of distillation columns; stages and packed "
+            "height of absorbers and strippers."
+        ),
+    },
+    "settling-filtration": {
+        "name": "Settling, centrifuges and filters",
+        "name_zh": "沉降、离心与过滤",
+        "description": (
+            "Settling basins and plate settlers, the sigma value of centrifuges, and cake filtration at "
+            "constant pressure."
+        ),
+    },
 }
 
 PROCESS_SYMBOLS = {
@@ -69,6 +101,8 @@ PROCESS_SYMBOLS = {
     "Q_in": r"Q_{in}",
     "Q_out": r"Q_{out}",
     "d_50": r"d_{50}",
+    "Σ": r"\Sigma",
+    "Σ_n": r"\Sigma_{n}",
 }
 
 PROCESS = {
@@ -124,6 +158,24 @@ PROCESS = {
             r"d_S = \sqrt{\frac{18\, \mu_g\, v_g}{g (\rho_l - \rho_g)}}",
         ],
     },
+    "mechanical/S-1007": {
+        "group": "separation-basics",
+        "slug": "s-1007-hindered-settling",
+        "featured_case": "S-1007-V1",
+        "guidance": (
+            "Use this for slurries, sand washing and thickeners, where the grains hinder each other. "
+            "Above a few per cent of solids by volume the single grain velocity of mechanical/S-1001 is "
+            "too fast. The largest flux shows the load a thickener of clean grains can take."
+        ),
+        "formulas_latex": [
+            r"w_h = w\, (1 - C)^n, \quad x_w = \frac{w_h}{w}",
+            r"w = \sqrt{\frac{4\, g\, d (\rho_p - \rho)}{3\, C_D\, \rho}}, \quad Re = \frac{\rho\, w\, d}{\mu}",
+            r"n = \begin{cases} 4.65 + 19.5\, d/D & Re < 0.2 \\ (4.35 + 17.5\, d/D)\, Re^{-0.03} & Re < 1 \\ (4.45 + 18\, d/D)\, Re^{-0.1} & Re < 200 \end{cases}",
+            r"n = 4.45\, Re^{-0.1} \ (Re < 500), \quad n = 2.39 \ (Re \ge 500)",
+            r"G_s = w_h\, C\, \rho_p, \quad G_{max} = G_s\left( C = \tfrac{1}{n + 1} \right)",
+            r"\rho_m = C\, \rho_p + (1 - C)\, \rho",
+        ],
+    },
     "mechanical/S-1103": {
         "group": "gas-liquid-separators",
         "slug": "s-1103-residence-time-vessel",
@@ -138,6 +190,25 @@ PROCESS = {
             r"D = \left( \frac{4\, V_s}{\pi\, \lambda} \right)^{1/3} \ \text{or} \ D = D_g",
             r"L = \frac{4\, V_s}{\pi D^2}, \quad x_L = \frac{L}{D}",
             r"h_1 = \frac{4\, Q_l \cdot 1\ \mathrm{min}}{\pi D^2}",
+        ],
+    },
+    "mechanical/S-1106": {
+        "group": "separation-basics",
+        "slug": "s-1106-level-change-time",
+        "featured_case": "S-1106-V1",
+        "guidance": (
+            "Use this to set alarms and trips: the level must not reach the limit before somebody can "
+            "act. Enter the flows as they are during the upset, for example an outflow of zero when the "
+            "pump stops."
+        ),
+        "formulas_latex": [
+            r"Q_n = Q_{in} - Q_{out}",
+            r"V = \frac{\pi D^2}{4}\, |h_2 - h_1| \quad \text{(vertical)}",
+            r"V = L\, |S(h_2) - S(h_1)| \quad \text{(horizontal)}",
+            r"S(h) = R^2 \arccos\frac{R - h}{R} - (R - h) \sqrt{2 R h - h^2}, \quad R = \frac{D}{2}",
+            r"t = \frac{V}{|Q_n|}",
+            r"v_h = \frac{Q_n}{A_1}, \quad A_1 = \text{surface at} \ h_1",
+            r"t_s = t - t_r",
         ],
     },
     "mechanical/S-1201": {
@@ -206,6 +277,57 @@ PROCESS = {
             r"b = 2 \sqrt{h (D - h)}",
         ],
     },
+    "mechanical/S-2202": {
+        "group": "gas-liquid-separators",
+        "slug": "s-2202-mesh-pad-demister",
+        "featured_case": "S-2202-V1",
+        "guidance": (
+            "Use this for a first idea of the loss of a wet pad and of its effect on coarse droplets. "
+            "Check first that the gas velocity is allowed at all with mechanical/S-1003. For fine mist "
+            "rely on the grade efficiency of the maker."
+        ),
+        "formulas_latex": [
+            r"G_w = 0.002357\, (1 - \varepsilon)^{0.375798}\, v_g^{0.81317}\, d_w^{-1.56114147}",
+            r"\Delta p = G_w\, H",
+            r"\eta = 0.858352\, d_w^{-0.28264} (1 - \varepsilon)^{0.099625}\, v_g^{0.106878}\, d^{0.383197} \le 1, \quad x_c = 1 - \eta",
+            r"a = \frac{4 (1 - \varepsilon)}{d_w}",
+        ],
+    },
+    "mechanical/S-2303": {
+        "group": "gas-liquid-separators",
+        "slug": "s-2303-flash-drum",
+        "featured_case": "S-2303-V1",
+        "guidance": (
+            "Use this when you know the enthalpies from a property table or a simulator. For water and "
+            "steam mechanical/S-2304 finds them from the pressures. Then check the height of the drum and "
+            "the nozzles."
+        ),
+        "formulas_latex": [
+            r"x_v = \frac{h_f - h_l}{h_v - h_l}",
+            r"W_v = x_v\, W_f, \quad W_l = W_f - W_v, \quad Q_v = \frac{W_v}{\rho_v}",
+            r"v_{max} = K \sqrt{\frac{\rho_l - \rho_v}{\rho_v}}",
+            r"D_{min} = \sqrt{\frac{4\, Q_v}{\pi\, v_{max}}}",
+            r"v_v = \frac{4\, Q_v}{\pi D^2}, \quad D = D_{min} \ \text{if not given}",
+            r"V_l = \frac{W_l\, t_l}{\rho_l}, \quad H_l = \frac{4\, V_l}{\pi D^2}",
+        ],
+    },
+    "mechanical/S-2304": {
+        "group": "gas-liquid-separators",
+        "slug": "s-2304-steam-flash-tank",
+        "featured_case": "S-2304-V1",
+        "guidance": (
+            "Use this for boiler blowdown, for hot condensate from steam traps and for the vent of a "
+            "condensate receiver. Enter the largest flow that can occur, and give the limit of the sewer "
+            "to get the cooling water."
+        ),
+        "formulas_latex": [
+            r"x_s = \frac{h_1 - h_2}{h_{fg2}} \quad \text{(IAPWS-IF97)}",
+            r"W_s = x_s\, W, \quad W_l = W - W_s, \quad Q_s = W_s\, v_{g2}",
+            r"D_t = \sqrt{\frac{4\, Q_s}{\pi\, v_t}}",
+            r"d_a = \sqrt{\frac{4\, Q_s}{\pi\, v_a}}",
+            r"W_c = W_l\, \frac{h_2 - h_m}{h_m - h_c}",
+        ],
+    },
     "mechanical/S-3001": {
         "group": "liquid-liquid-separators",
         "slug": "s-3001-liquid-droplet-settling",
@@ -256,6 +378,275 @@ PROCESS = {
             r"k_i = \frac{1}{1 - \rho_1 / \rho_2}",
         ],
     },
+    "mechanical/S-3105": {
+        "group": "liquid-liquid-separators",
+        "slug": "s-3105-three-phase-separator-weirs",
+        "featured_case": "S-3105-V1",
+        "guidance": (
+            "Use this for separators with an oil bucket and a water weir, where no controller holds the "
+            "interface. Check the result at the largest and at the smallest flow, because the crests over "
+            "the weirs change."
+        ),
+        "formulas_latex": [
+            r"c_o = 750 \left( \frac{Q_o}{b_o} \right)^{2/3}, \quad c_w = 750 \left( \frac{Q_w}{b_w} \right)^{2/3}",
+            r"H_t = H_o + c_o",
+            r"H_i = \frac{\rho_w (H_{wu} + c_w) - \rho_o H_t}{\rho_w - \rho_o}",
+            r"H_{wu} = H_i + \frac{\rho_o}{\rho_w} (H_t - H_i) - c_w \quad \text{if} \ H_i = H_g \ \text{is given}",
+            r"s_o = H_t - H_i, \quad \Delta H = H_o - H_{wu}",
+            r"k_s = \frac{\rho_w}{\rho_w - \rho_o}",
+        ],
+    },
+    "mechanical/S-3106": {
+        "group": "liquid-liquid-separators",
+        "slug": "s-3106-three-phase-residence-time",
+        "featured_case": "S-3106-V1",
+        "guidance": (
+            "Use this for a separator with known levels, to see whether oil and water have the time they "
+            "need. The required times come from bottle tests with your oil or from the standard of the "
+            "project. The levels follow from mechanical/S-3105."
+        ),
+        "formulas_latex": [
+            r"S(h) = R^2 \arccos\frac{R - h}{R} - (R - h) \sqrt{2 R h - h^2}, \quad R = \frac{D}{2}",
+            r"A_w = S(h_w), \quad A_o = S(h_l) - S(h_w)",
+            r"V_o = A_o L_e, \quad V_w = A_w L_e",
+            r"t_o = \frac{V_o}{Q_o}, \quad t_w = \frac{V_w}{Q_w}",
+            r"u_o = \frac{Q_o}{A_o}, \quad u_w = \frac{Q_w}{A_w}",
+            r"x_g = 1 - \frac{4 (A_o + A_w)}{\pi D^2}",
+            r"L_n = L_e \max\left( \frac{t_{ro}}{t_o},\, \frac{t_{rw}}{t_w} \right)",
+        ],
+    },
+    "mechanical/S-4001": {
+        "group": "tray-columns",
+        "slug": "s-4001-tray-column-diameter",
+        "featured_case": "S-4001-V1",
+        "guidance": (
+            "Use this for the first size of a distillation or absorption column with trays. Leave out the "
+            "diameter for a new column, or give it to see how close an existing one is to flooding. Then "
+            "check pressure loss, downcomer and weeping with mechanical/S-4004, mechanical/S-4003 and "
+            "mechanical/S-4005."
+        ),
+        "formulas_latex": [
+            r"F_{LG} = \frac{Q_l}{Q_v} \sqrt{\frac{\rho_l}{\rho_v}}",
+            r"u_f = C_{sb} \left( \frac{\sigma}{20} \right)^{0.2} \sqrt{\frac{\rho_l - \rho_v}{\rho_v}}",
+            r"u_n = x_f\, u_f, \quad A_n = \frac{Q_v}{u_n}",
+            r"D_{min} = \sqrt{\frac{4\, A_n}{\pi (1 - x_d)}}",
+            r"x_n = \frac{4\, Q_v}{u_f (1 - x_d)\, \pi D^2}, \quad D = D_{min} \ \text{if not given}",
+            r"H_t = 500 \ (D \le 1\,\mathrm{m}), \ 600 \ (D \le 3), \ 750 \ (D \le 4), \ 900\ \mathrm{mm}",
+        ],
+    },
+    "mechanical/S-4003": {
+        "group": "tray-columns",
+        "slug": "s-4003-downcomer-backup",
+        "featured_case": "S-4003-V1",
+        "guidance": (
+            "Use this after the pressure loss of the tray is known from mechanical/S-4004. If the backup "
+            "is too high, widen the gap under the apron, lower the pressure loss of the tray or space the "
+            "trays further apart."
+        ),
+        "formulas_latex": [
+            r"A_{ap} = h_a\, l_w, \quad A_m = \min(A_{ap},\, A_d)",
+            r"h_{dc} = 166 \left( \frac{Q_l}{A_m} \right)^2",
+            r"h_{wc} = 750 \left( \frac{Q_l}{l_w} \right)^{2/3}",
+            r"h_b = h_w + h_{wc} + h_t + h_{dc}",
+            r"h_{lim} = \frac{H_t + h_w}{2}, \quad x_b = \frac{h_b}{h_{lim}}",
+            r"t_r = \frac{A_d\, h_b}{Q_l}, \quad v_d = \frac{Q_l}{A_d}",
+        ],
+    },
+    "mechanical/S-4004": {
+        "group": "tray-columns",
+        "slug": "s-4004-sieve-tray-pressure-drop",
+        "featured_case": "S-4004-V1",
+        "guidance": (
+            "Use this for sieve trays in distillation and absorption columns. In vacuum columns the loss "
+            "of all trays sets the pressure and temperature at the bottom. The total head goes into the "
+            "downcomer check in mechanical/S-4003."
+        ),
+        "formulas_latex": [
+            r"u_h = \frac{Q_v}{A_h}",
+            r"h_d = \frac{1000}{2 g} \left( \frac{u_h}{C_0} \right)^2 \frac{\rho_v}{\rho_l}",
+            r"h_{wc} = 750 \left( \frac{Q_l}{l_w} \right)^{2/3}",
+            r"h_r = \frac{12500}{\rho_l}",
+            r"h_t = h_d + h_{wc} + h_w + h_r",
+            r"\Delta p_t = \frac{\rho_l\, g\, h_t}{1000}, \quad \Delta p = N\, \Delta p_t",
+        ],
+    },
+    "mechanical/S-4005": {
+        "group": "tray-columns",
+        "slug": "s-4005-sieve-tray-weeping",
+        "featured_case": "S-4005-V1",
+        "guidance": (
+            "Use this at the lowest load of the column, not at the design load. If the tray weeps, reduce "
+            "the hole area or keep the vapour up with more reflux and boil-up. The constant is read for "
+            "the liquid depth, which is weir height plus crest from mechanical/S-4004."
+        ),
+        "formulas_latex": [
+            r"u_w = \frac{K_2 - 0.9\, (25.4 - d_h)}{\sqrt{\rho_v}}",
+            r"u_h = \frac{Q_v}{A_h}, \quad x_w = \frac{u_h}{u_w}",
+            r"Q_w = u_w\, A_h, \quad x_T = \frac{Q_w}{Q_v}",
+            r"A_{h,max} = \frac{Q_v}{u_w}",
+        ],
+    },
+    "mechanical/S-4010": {
+        "group": "tray-columns",
+        "slug": "s-4010-tray-efficiency",
+        "featured_case": "S-4010-V1",
+        "guidance": (
+            "Use this to turn ideal stages into real trays when no test data exist. Take the ideal stages "
+            "from mechanical/S-4011 or mechanical/S-4012 and take off one for the reboiler. The height "
+            "follows in mechanical/S-4013."
+        ),
+        "formulas_latex": [
+            r"x_\mu = \alpha\, \mu_l",
+            r"E_o = 0.503\, x_\mu^{-0.226}",
+            r"N_x = \frac{N_i}{E_o}, \quad N = \lceil N_x \rceil",
+            r"N_1 = \left\lceil \frac{N_x}{1.2} \right\rceil, \quad N_2 = \left\lceil \frac{N_x}{0.8} \right\rceil",
+        ],
+    },
+    "mechanical/S-4011": {
+        "group": "distillation-absorption",
+        "slug": "s-4011-shortcut-distillation",
+        "featured_case": "S-4011-V1",
+        "guidance": (
+            "Use this for the first design of a column for several components and as a start for a "
+            "simulator. Choose two neighbours in volatility as keys. For only two components "
+            "mechanical/S-4012 steps off every stage."
+        ),
+        "formulas_latex": [
+            r"N_{min} = \frac{1}{\ln \alpha_{LK}} \ln\left[ \frac{r_{LK}}{1 - r_{LK}} \cdot \frac{r_{HK}}{1 - r_{HK}} \right]",
+            r"d_i = \frac{z_i\, k_i}{1 + k_i}, \quad k_i = \alpha_i^{N_{min}}\, \frac{1 - r_{HK}}{r_{HK}}, \quad x_D = \sum d_i",
+            r"\sum \frac{\alpha_i\, z_i}{\alpha_i - \theta} = 1 - q, \quad 1 < \theta < \alpha_{LK}",
+            r"R_{min} = \frac{1}{x_D} \sum \frac{\alpha_i\, d_i}{\alpha_i - \theta} - 1",
+            r"R_u = R \ \text{or} \ f_R\, R_{min}, \quad X = \frac{R_u - R_{min}}{R_u + 1}",
+            r"Y = 1 - \exp\left[ \frac{1 + 54.4 X}{11 + 117.2 X} \cdot \frac{X - 1}{\sqrt{X}} \right], \quad N = \frac{N_{min} + Y}{1 - Y}",
+            r"\frac{N_R}{N - N_R} = \left[ \frac{1 - x_D}{x_D} \cdot \frac{z_{HK}}{z_{LK}} \left( \frac{x_{LK,B}}{x_{HK,D}} \right)^2 \right]^{0.206}",
+        ],
+    },
+    "mechanical/S-4012": {
+        "group": "distillation-absorption",
+        "slug": "s-4012-mccabe-thiele-stages",
+        "featured_case": "S-4012-V1",
+        "guidance": (
+            "Use this for two components with a nearly constant relative volatility, such as benzene and "
+            "toluene. It gives the same stages as the McCabe-Thiele diagram drawn by hand. For more "
+            "components see mechanical/S-4011."
+        ),
+        "formulas_latex": [
+            r"y = \frac{\alpha\, x}{1 + (\alpha - 1)\, x}, \quad x = \frac{y}{\alpha - (\alpha - 1)\, y}",
+            r"q\, x_p + (1 - q)\, y_p = x_F, \quad R_{min} = \frac{x_D - y_p}{y_p - x_p}",
+            r"R_u = R \ \text{or} \ f_R\, R_{min}, \quad x_P = \frac{x_F - x_B}{x_D - x_B}",
+            r"y_{n+1} = \frac{R_u\, x_n + x_D}{R_u + 1} \quad \text{(above the feed)}",
+            r"y_{n+1} = \frac{(R_u\, x_P + q)\, x_n - (1 - x_P)\, x_B}{V_s}, \quad V_s = (R_u + 1)\, x_P - (1 - q)",
+            r"y_1 = x_D, \ \text{steps until} \ x_N \le x_B; \ \text{feed on stage} \ n_F",
+            r"N_x = N - 1 + \frac{x_{N-1} - x_B}{x_{N-1} - x_N}, \quad N_{min} = \frac{1}{\ln \alpha} \ln\frac{x_D (1 - x_B)}{x_B (1 - x_D)}",
+            r"x_V = \frac{V_s}{1 - x_P}",
+        ],
+    },
+    "mechanical/S-4013": {
+        "group": "tray-columns",
+        "slug": "s-4013-tray-column-height",
+        "featured_case": "S-4013-V1",
+        "guidance": (
+            "Use this for the length of the shell in a first estimate of cost and of wind load. The sump "
+            "holds the bottom product long enough for the pump and the level control; the process sets "
+            "that time."
+        ),
+        "formulas_latex": [
+            r"Z_N = (N - 1 - n_w)\, H_t + n_w\, H_w",
+            r"V_s = Q_b\, t_b, \quad h_s = \frac{4\, V_s}{\pi D^2}",
+            r"Z = Z_N + Z_t + Z_b + h_s",
+            r"x_Z = \frac{Z}{D}",
+        ],
+    },
+    "mechanical/S-4102": {
+        "group": "packed-columns",
+        "slug": "s-4102-packed-column-flooding",
+        "featured_case": "S-4102-V1",
+        "guidance": (
+            "Use this when the three constants of the packing are known. It gives both the loss and the "
+            "distance to flooding. When only the dry packing factor is known use mechanical/S-4103, and "
+            "check in both cases that the packing is wet with mechanical/S-4106."
+        ),
+        "formulas_latex": [
+            r"u_g = \frac{4\, Q_g}{\pi D^2}, \quad B = \frac{4\, Q_l}{\pi D^2}",
+            r"d_p = \frac{6 (1 - \varepsilon)}{a}, \quad Re = \frac{u_g\, \rho_g\, d_p}{\mu_g}, \quad f_0 = \frac{C_1}{Re} + \frac{C_2}{\sqrt{Re}} + C_3",
+            r"G_d = \frac{3}{4}\, f_0\, \frac{1 - \varepsilon}{\varepsilon^{4.65}}\, \frac{\rho_g\, u_g^2}{d_p}",
+            r"h_0 = 0.555 \left( \frac{B^2 a}{g\, \varepsilon^{4.65}} \right)^{1/3}, \quad h_T = h_0 \left[ 1 + 20 \left( \frac{G_w}{\rho_l\, g} \right)^2 \right]",
+            r"\begin{gathered} G_w = G_d \left( \frac{1 - \varepsilon + h_T}{1 - \varepsilon} \right)^{(2 + c)/3} \left( \frac{\varepsilon}{\varepsilon - h_T} \right)^{4.65} \\ c = -\frac{C_1 / Re + C_2 / (2 \sqrt{Re})}{f_0} \end{gathered}",
+            r"u_f = \max\{u_g : G_w \ \text{has a solution}\}, \quad x_f = \frac{u_g}{u_f}",
+            r"\Delta p = G_w\, H",
+        ],
+    },
+    "mechanical/S-4103": {
+        "group": "packed-columns",
+        "slug": "s-4103-packed-column-diameter",
+        "featured_case": "S-4103-V1",
+        "guidance": (
+            "Use this to size a scrubber or packed column by the loss the fan can give. Give the loss per "
+            "metre for a new column or the diameter for one you have. The dry packing factor is in the "
+            "data sheet of the packing."
+        ),
+        "formulas_latex": [
+            r"u_g = \frac{4\, Q_g}{\pi D^2}, \quad F_s = u_g \sqrt{\rho_g}, \quad B = \frac{4\, Q_l}{\pi D^2}",
+            r"G_f = G \sqrt{\frac{0.075}{\rho_g}} \sqrt{\frac{F_{pd}}{20}}",
+            r"L_f = L\, \frac{62.4}{\rho_l} \sqrt{\frac{F_{pd}}{20}}\, \mu_l^{0.1}",
+            r"Y = 7.4 \cdot 10^{-8}\, G_f^2 \cdot 10^{2.7 \cdot 10^{-5} L_f}",
+            r"G_w = 817.2 \left[ Y + 0.4 \left( \frac{L_f}{20000} \right)^{0.1} Y^4 \right] \ \text{or} \ D: \ G_w = G_a",
+            r"\Delta p = G_w\, H",
+        ],
+    },
+    "mechanical/S-4106": {
+        "group": "packed-columns",
+        "slug": "s-4106-packing-minimum-wetting",
+        "featured_case": "S-4106-V1",
+        "guidance": (
+            "Use this for scrubbers and absorbers with little liquid. If the packing is not wetted, "
+            "recirculate part of the liquid or choose a packing with less surface. A slimmer column also "
+            "helps, as far as flooding allows (mechanical/S-4102)."
+        ),
+        "formulas_latex": [
+            r"B = \frac{4\, Q_l}{\pi D^2}, \quad W = \frac{B}{a}",
+            r"W_{min} = 1.3\ \mathrm{ft^2/h} = 0.1208\ \mathrm{m^2/h} \ \text{or} \ 0.85\ \mathrm{ft^2/h} = 0.0790\ \mathrm{m^2/h}",
+            r"B_{min} = W_{min}\, a, \quad x_w = \frac{B}{B_{min}}",
+            r"Q_{min} = B_{min}\, \frac{\pi D^2}{4}",
+            r"D_{max} = \sqrt{\frac{4\, Q_l}{\pi B_{min}}}",
+        ],
+    },
+    "mechanical/S-4107": {
+        "group": "distillation-absorption",
+        "slug": "s-4107-packed-height-transfer-units",
+        "featured_case": "S-4107-V1",
+        "guidance": (
+            "Use this for packed scrubbers, absorbers and strippers with a dilute solute. The height of a "
+            "transfer unit comes from the maker of the packing or from a test. For columns with trays use "
+            "mechanical/S-4108."
+        ),
+        "formulas_latex": [
+            r"S_f = \frac{L_s}{m\, G_s} \ \text{(absorption)}, \quad \frac{m\, G_s}{L_s} \ \text{(stripping)}",
+            r"Z_e = m\, Z_o \ \text{(absorption)}, \quad \frac{Z_o}{m} \ \text{(stripping)}",
+            r"N_{tu} = \frac{1}{1 - 1/S_f} \ln\left[ \frac{Z_1 - Z_e}{Z_2 - Z_e} \left( 1 - \frac{1}{S_f} \right) + \frac{1}{S_f} \right]",
+            r"H_{tu} = H_1 + \frac{H_2}{S_f}, \quad H = f_h\, N_{tu}\, H_{tu}",
+            r"H_p = H_{tu}\, \frac{\ln (1 / S_f)}{1 / S_f - 1}, \quad N = \frac{N_{tu}\, H_{tu}}{H_p}",
+            r"x_r = \frac{Z_1 - Z_2}{Z_1}",
+        ],
+    },
+    "mechanical/S-4108": {
+        "group": "distillation-absorption",
+        "slug": "s-4108-kremser-absorber-stages",
+        "featured_case": "S-4108-V1",
+        "guidance": (
+            "Use this for gas scrubbing and for stripping of water with air or steam when the solute is "
+            "dilute. Give the outlet for the stages, or the stages for the outlet. A factor of 1.5 to 2 "
+            "is a usual compromise between liquid flow and stages."
+        ),
+        "formulas_latex": [
+            r"A = \frac{L_s}{m\, G_s}, \quad S_f = A \ \text{(absorption)}, \ \frac{1}{A} \ \text{(stripping)}",
+            r"Z_e = m\, Z_o \ \text{(absorption)}, \quad \frac{Z_o}{m} \ \text{(stripping)}",
+            r"N = \frac{1}{\ln S_f} \ln\left[ \frac{Z_1 - Z_e}{Z_2 - Z_e} \left( 1 - \frac{1}{S_f} \right) + \frac{1}{S_f} \right]",
+            r"Z_{2u} = Z_e + (Z_1 - Z_e)\, \frac{S_f - 1}{S_f^{N + 1} - 1} \quad (N = N_g)",
+            r"x_r = \frac{Z_1 - Z_2}{Z_1}, \quad S_{min} = \frac{Z_1 - Z_2}{Z_1 - Z_e}",
+            r"Z_{o2} = Z_o + (Z_1 - Z_2)\, \frac{G_s}{L_s} \ \text{(absorption)}",
+        ],
+    },
     "mechanical/S-5001": {
         "group": "mixing-agitators",
         "slug": "s-5001-agitator-power",
@@ -288,6 +679,23 @@ PROCESS = {
             r"t_c = \frac{V}{Q}, \quad n_c = \frac{1}{t_c}",
         ],
     },
+    "mechanical/S-5005": {
+        "group": "mixing-agitators",
+        "slug": "s-5005-stirred-tank-blend-time",
+        "featured_case": "S-5005-V1",
+        "guidance": (
+            "Use this to see how long a batch must be stirred after an addition, or whether a tank blends "
+            "faster than it is filled. Take the power number from mechanical/S-5001 or from the maker. "
+            "Scale-up at equal blend time is in mechanical/S-5011."
+        ),
+        "formulas_latex": [
+            r"Re = \frac{\rho N D^2}{\mu}, \quad x_g = N_p^{1/3}\, Re",
+            r"Fo = \frac{5.2}{x_g} \ (x_g \ge 6370), \quad \left( \frac{183}{x_g} \right)^2 \ (x_g < 6370)",
+            r"t_{95} = Fo\, \frac{\rho\, T_k^{1.5} H^{0.5}}{\mu}",
+            r"t_m = t_{95}\, \frac{\ln (1 - x_m)}{\ln 0.05}, \quad n_t = N\, t_m",
+            r"P_V = \frac{4\, N_p\, \rho N^3 D^5}{\pi\, T_k^2 H}",
+        ],
+    },
     "mechanical/S-5006": {
         "group": "mixing-agitators",
         "slug": "s-5006-just-suspended-speed",
@@ -304,6 +712,40 @@ PROCESS = {
             r"\rho_m = \frac{1 + x_s}{1 / \rho_l + x_s / \rho_s}",
             r"P = N_p\, \rho_m\, N_{js}^3 D^5",
             r"x_N = \frac{N}{N_{js}}",
+        ],
+    },
+    "mechanical/S-5008": {
+        "group": "mixing-agitators",
+        "slug": "s-5008-gas-liquid-mass-transfer",
+        "featured_case": "S-5008-V1",
+        "guidance": (
+            "Use this for a first estimate of fermenters, aerated reactors and oxidation tanks. Take the "
+            "power with gas. Give the content at saturation to get the oxygen that dissolves each hour, "
+            "and compare it with what the process uses."
+        ),
+        "formulas_latex": [
+            r"P_V = \frac{P_g}{V}, \quad v_s = \frac{4\, Q_g}{\pi T_k^2}, \quad q_v = \frac{Q_g}{V}",
+            r"k_La = 0.026\, P_V^{0.4}\, v_s^{0.5} \quad \text{(water)}",
+            r"k_La = 0.002\, P_V^{0.7}\, v_s^{0.2} \quad \text{(salt solution)}",
+            r"k_h = 3600\, k_La",
+            r"r_o = k_La\, (c_s - c_l), \quad W_o = r_o V, \quad e_o = \frac{W_o}{P_g}",
+        ],
+    },
+    "mechanical/S-5010": {
+        "group": "mixing-agitators",
+        "slug": "s-5010-helical-ribbon-mixer",
+        "featured_case": "S-5010-V1",
+        "guidance": (
+            "Use this for pastes, polymer melts, syrups and other liquids too thick for a turbine. The "
+            "ribbon should run close to the wall; a wider gap costs less power but mixes more slowly. For "
+            "thin liquids use mechanical/S-5001 and mechanical/S-5005."
+        ),
+        "formulas_latex": [
+            r"s_w = \frac{T_k - D}{2}",
+            r"K_p = 82.8\, \frac{H}{D} \left( \frac{s_w}{D} \right)^{-0.38} \left( \frac{p}{D} \right)^{-0.35} \left( \frac{b}{D} \right)^{0.20} z^{0.78}",
+            r"P = K_p\, \mu N^2 D^3, \quad T = \frac{P}{2 \pi N}",
+            r"t_m = \frac{896000\, K_p^{-1.69}}{N}, \quad n_t = N\, t_m",
+            r"Re = \frac{\rho N D^2}{\mu}",
         ],
     },
     "mechanical/S-5011": {
@@ -323,6 +765,60 @@ PROCESS = {
             r"r_u = \frac{N_2}{N_1}\, s, \quad r_{Re} = \frac{N_2}{N_1}\, s^2",
             r"r_t = \frac{N_1}{N_2}, \quad r_T = \left( \frac{N_2}{N_1} \right)^2 s^5",
             r"P_2 = P_1\, r_P",
+        ],
+    },
+    "mechanical/S-5012": {
+        "group": "mixing-agitators",
+        "slug": "s-5012-agitation-intensity-scale",
+        "featured_case": "S-5012-V1",
+        "guidance": (
+            "Use this to choose the speed of an agitator for blending when no test exists, or to compare "
+            "two tanks. Levels 3 to 6 suit most process tanks. The power for the speed follows from "
+            "mechanical/S-5001."
+        ),
+        "formulas_latex": [
+            r"Q = N_Q\, N D^3, \quad v_b = \frac{4\, Q}{\pi T_k^2}, \quad N = N_g \ \text{if no speed is given}",
+            r"S_a = \frac{v_b}{6\ \mathrm{ft/min}} = \frac{v_b}{1.8288\ \mathrm{m/min}}",
+            r"N_1 = \frac{6\ \mathrm{ft/min} \cdot \pi T_k^2}{4\, N_Q D^3}, \quad N_g = S_g\, N_1",
+        ],
+    },
+    "mechanical/S-5101": {
+        "group": "mixing-agitators",
+        "slug": "s-5101-static-mixer",
+        "featured_case": "S-5101-V1",
+        "guidance": (
+            "Use this to compare types and lengths of static mixers for dosing a small stream into a "
+            "pipe. A smaller added share needs a longer mixer for the same uniformity. For the final "
+            "choice ask the maker for the constants of the element."
+        ),
+        "formulas_latex": [
+            r"u = \frac{4 (Q_1 + Q_2)}{\pi d^2}, \quad Re = \frac{\rho\, u\, d}{\mu}",
+            r"C_{V0} = \sqrt{\frac{1 - x}{x}}, \quad x = \frac{Q_2}{Q_1 + Q_2}",
+            r"C_V = C_{V0}\, K_i^{L / d}",
+            r"L_n = d\, \frac{\ln (C_a / C_{V0})}{\ln K_i}",
+            r"\Delta p = K_L\, f\, \frac{L}{d}\, \frac{\rho\, u^2}{2}",
+            r"P = \Delta p\, (Q_1 + Q_2)",
+            r"\text{laminar:} \ (K_L, K_i) = (6.9, 0.87),\ (37.5, 0.63),\ (7.8, 0.85),\ (5.6, 0.83)",
+            r"\text{turbulent:} \ (K_L, K_i) = (150, 0.50),\ (500, 0.46),\ (100, 0.87),\ (130, 0.40)",
+        ],
+    },
+    "mechanical/S-5102": {
+        "group": "mixing-agitators",
+        "slug": "s-5102-jet-mixing-time",
+        "featured_case": "S-5102-V1",
+        "guidance": (
+            "Use this for storage and blend tanks that are mixed by a pump instead of an agitator. Give "
+            "the flow to get the time, or the time to get the flow. A nozzle that points slightly upwards "
+            "across the tank gives the longest jet."
+        ),
+        "formulas_latex": [
+            r"u_j = \frac{4\, Q}{\pi d_j^2}, \quad Q = Q_g \ \text{if no flow is given}",
+            r"z_j = \min\left( \frac{H}{\sin \beta},\, \frac{T_k}{\cos \beta} \right)",
+            r"\varphi = 9.34 \ (\beta > 15^\circ), \quad 13.8 \ (\beta \le 15^\circ)",
+            r"t_m = \frac{\varphi\, T_k^2 H}{u_j\, d_j\, z_j}",
+            r"Q_g = \frac{\pi\, \varphi\, T_k^2 H d_j}{4\, t_g\, z_j}",
+            r"t_F = \frac{9\, T_k^2}{u_j\, d_j}",
+            r"t_c = \frac{\pi T_k^2 H}{4\, Q}, \quad P_j = \frac{\rho\, Q\, u_j^2}{2}, \quad Re = \frac{\rho\, u_j d_j}{\mu}",
         ],
     },
     "mechanical/S-6001": {
@@ -354,6 +850,129 @@ PROCESS = {
             r"N_H = K_c\, \frac{a\, b}{e^2}",
             r"\Delta p = N_H\, \frac{\rho_g\, v_i^2}{2}",
             r"P = \frac{\Delta p\, Q}{\eta_f}",
+        ],
+    },
+    "mechanical/S-6003": {
+        "group": "cyclones",
+        "slug": "s-6003-standard-cyclone-dimensions",
+        "featured_case": "S-6003-V1",
+        "guidance": (
+            "Use this to get the full set of dimensions of a dust cyclone for a drawing. Start with the "
+            "general purpose type; take a high efficiency type for fine dust and a high throughput type "
+            "for coarse dust and little space."
+        ),
+        "formulas_latex": [
+            r"D = \sqrt{\frac{Q}{z\, v_g\, x_a x_b}} \quad \text{or} \quad D = D_g",
+            r"(a, b, D_e, S, L_b, L_c, D_d) = (x_a, x_b, x_e, x_S, x_L, x_c, x_d)\, D",
+            r"v_i = \frac{Q}{z\, a\, b}",
+            r"N_e = \frac{L_b + L_c / 2}{a}",
+            r"d_{50} = \sqrt{\frac{9\, \mu\, b}{2 \pi N_e v_i (\rho_p - \rho_g)}}",
+        ],
+    },
+    "mechanical/S-6005": {
+        "group": "cyclones",
+        "slug": "s-6005-hydrocyclone-cut-size",
+        "featured_case": "S-6005-V1",
+        "guidance": (
+            "Use this to choose hydrocyclones for removing sand or for classifying ground ore. Several "
+            "small cyclones give a finer cut than one large one. The number of cyclones is for the feed; "
+            "add spare ones."
+        ),
+        "formulas_latex": [
+            r"d_b = 2.84\, D^{0.66} \quad (\mathrm{\mu m},\ \mathrm{cm})",
+            r"C_1 = \left( \frac{0.53 - C}{0.53} \right)^{-1.43}",
+            r"C_2 = 3.27\, \Delta p^{-0.28} \quad (\mathrm{kPa})",
+            r"C_3 = \sqrt{\frac{1650}{\rho_s - \rho_l}} \quad (\mathrm{kg/m^3})",
+            r"d_{50} = d_b\, C_1 C_2 C_3",
+            r"D: \ \text{from the same equations if} \ d_g \ \text{is given}",
+            r"Q = 0.0094\, \sqrt{\Delta p}\, D^2 \quad (\mathrm{m^3/h},\ \mathrm{kPa},\ \mathrm{cm}), \quad n_z = \left\lceil \frac{Q_f}{Q} \right\rceil",
+        ],
+    },
+    "mechanical/S-6101": {
+        "group": "settling-filtration",
+        "slug": "s-6101-settling-basin",
+        "featured_case": "S-6101-V1",
+        "guidance": (
+            "Use this for clarifiers, grit chambers, settling ponds and dust chambers. To catch finer "
+            "particles add area, not depth, or fit inclined plates. For thick slurries the grains hinder "
+            "each other, see mechanical/S-1007."
+        ),
+        "formulas_latex": [
+            r"A = L\, W + z\, W\, l_p \cos \beta",
+            r"v_0 = \frac{Q}{A}",
+            r"\eta = \min\left( 1,\, \frac{w}{v_0} \right), \quad A_n = \frac{Q}{w}",
+            r"w = \sqrt{\frac{4\, g\, d (\rho_p - \rho)}{3\, C_D\, \rho}}, \quad d_0: \ w(d_0) = v_0",
+            r"u = \frac{Q}{W H}, \quad t_r = \frac{L\, W H}{Q}",
+            r"Re = \frac{4\, \rho\, Q}{\mu\, (W + 2 H)}",
+        ],
+    },
+    "mechanical/S-6102": {
+        "group": "settling-filtration",
+        "slug": "s-6102-thickener-area",
+        "featured_case": "S-6102-V1",
+        "guidance": (
+            "Use this with settling tests of your own slurry. Test several contents between feed and "
+            "underflow, because the layer that settles too slowly for its load is often in between. For "
+            "clean single grains mechanical/S-1007 estimates the velocities."
+        ),
+        "formulas_latex": [
+            r"G_i = \frac{v_i}{1/C_i - 1/C_u}, \quad G_L = \min G_i",
+            r"M_s = Q_f\, C_f",
+            r"A = \frac{M_s}{x_a\, G_L}, \quad D = \sqrt{\frac{4 A}{\pi}}",
+            r"a_u = \frac{A}{M_s}",
+            r"Q_u = \frac{M_s}{C_u}, \quad Q_o = Q_f - Q_u, \quad u_o = \frac{Q_o}{A}",
+        ],
+    },
+    "mechanical/S-6104": {
+        "group": "settling-filtration",
+        "slug": "s-6104-centrifuge-sigma",
+        "featured_case": "S-6104-V1",
+        "guidance": (
+            "Use this to compare centrifuges of the same type and to scale a test up: equal flow over "
+            "sigma gives equal clarity. For a flow of your own the smallest particle that is still caught "
+            "is shown."
+        ),
+        "formulas_latex": [
+            r"\omega = 2 \pi N, \quad x_G = \frac{\omega^2 r_2}{g}",
+            r"\Sigma = \frac{\pi L\, (r_2^2 - r_1^2)\, \omega^2}{g \ln (r_2 / r_1)} \quad \text{(tubular)}",
+            r"\Sigma = \frac{2 \pi z\, \omega^2 (r_2^3 - r_1^3)}{3\, g \tan \beta} \quad \text{(disc stack)}",
+            r"w = \frac{g\, d^2 (\rho_p - \rho)}{18\, \mu}",
+            r"Q_{max} = \eta_m\, \Sigma\, w, \quad \Sigma_n = \frac{Q}{\eta_m\, w}",
+            r"d_0 = \sqrt{\frac{18\, \mu\, Q}{g (\rho_p - \rho)\, \eta_m\, \Sigma}}",
+        ],
+    },
+    "mechanical/S-6201": {
+        "group": "settling-filtration",
+        "slug": "s-6201-cake-filtration",
+        "featured_case": "S-6201-V1",
+        "guidance": (
+            "Use this to take a leaf test or pilot filter to the full size. Measure the resistance of the "
+            "cake with your own slurry at two pressures. If the cake is compressible, more pressure helps "
+            "little; more area helps with its square."
+        ),
+        "formulas_latex": [
+            r"\alpha_u = \alpha \left( \frac{\Delta p}{\Delta p_t} \right)^n",
+            r"t = \frac{\mu\, \alpha_u\, c\, V^2}{2\, A^2 \Delta p} + \frac{\mu\, R_m V}{A\, \Delta p}",
+            r"V: \ \text{from the same equation if} \ t \ \text{is given}",
+            r"Q_e = \frac{A^2 \Delta p}{\mu\, (\alpha_u\, c\, V + R_m A)}, \quad q = \frac{V}{A\, t}",
+            r"m_s = c\, V, \quad w_s = \frac{m_s}{A}",
+            r"t_w = \frac{V_w}{Q_e}, \quad x_c = \frac{\alpha_u\, c\, V}{\alpha_u\, c\, V + R_m A}",
+        ],
+    },
+    "mechanical/S-6202": {
+        "group": "settling-filtration",
+        "slug": "s-6202-filtration-test",
+        "featured_case": "S-6202-V1",
+        "guidance": (
+            "Use this before mechanical/S-6201: filter a sample on a small leaf at constant pressure and "
+            "note time and filtrate. Two tests at different pressures show whether more pressure will "
+            "help."
+        ),
+        "formulas_latex": [
+            r"y_i = \frac{t_i}{V_i}, \quad y = k_p V + b_p \ \text{(least squares)}",
+            r"\alpha = \frac{2\, k_p\, A^2 \Delta p}{\mu\, c}",
+            r"R_m = \frac{b_p\, A\, \Delta p}{\mu}",
+            r"n = \frac{\ln (\alpha_2 / \alpha)}{\ln (\Delta p_2 / \Delta p)}",
         ],
     },
     "mechanical/S-6301": {
@@ -392,6 +1011,59 @@ PROCESS = {
             r"n_f = \frac{u}{u_{mf}}",
         ],
     },
+    "mechanical/S-6303": {
+        "group": "particle-beds",
+        "slug": "s-6303-fluidized-bed-velocity-range",
+        "featured_case": "S-6303-V1",
+        "guidance": (
+            "Use this when the bed holds a mix of sizes, as in dryers, coolers and combustors. If there "
+            "is no common velocity, sieve the feed or return the fines with a cyclone. For one size "
+            "mechanical/S-6302 also gives the pressure loss."
+        ),
+        "formulas_latex": [
+            r"Ar = \frac{\rho (\rho_p - \rho)\, g\, d^3}{\mu^2}",
+            r"u_{mf}(d) = \frac{\mu}{\rho\, d} \left[ \sqrt{33.7^2 + 0.0408\, Ar} - 33.7 \right]",
+            r"w(d) = \sqrt{\frac{4\, g\, d (\rho_p - \rho)}{3\, C_D\, \rho}}",
+            r"u_1 = u_{mf}(d_2), \quad u_3 = u_{mf}(d_1)",
+            r"u_2 = w(d_1), \quad w_2 = w(d_2), \quad x_u = \frac{u_2}{u_1}",
+            r"x_1 = \frac{u}{u_1}, \quad x_2 = \frac{u}{u_2}, \quad A = \frac{Q}{u}",
+        ],
+    },
+    "mechanical/S-6304": {
+        "group": "particle-beds",
+        "slug": "s-6304-adsorber-bed-size",
+        "featured_case": "S-6304-V1",
+        "guidance": (
+            "Use this for gas and liquid dryers with molecular sieve or silica gel and for carbon beds. "
+            "The capacity and the length of unused bed come from the maker of the adsorbent. A longer "
+            "time on stream makes better use of the bed but needs more of it."
+        ),
+        "formulas_latex": [
+            r"W = Q\, (c_1 - c_2)",
+            r"D = \sqrt{\frac{4\, Q}{\pi\, u_g}} \ \text{or} \ D = D_g, \quad u = \frac{4\, Q}{\pi D^2}",
+            r"H = \frac{W\, t_a}{q_u\, \rho_b} \cdot \frac{4}{\pi D^2} + L_u",
+            r"M = \rho_b H\, \frac{\pi D^2}{4}, \quad x_b = \frac{W\, t_a}{q_u\, M}",
+            r"t_c = \frac{H}{u}, \quad x_H = \frac{H}{D}",
+            r"n_b = 1 + \left\lceil \frac{t_r}{t_a} \right\rceil",
+        ],
+    },
+    "mechanical/S-6306": {
+        "group": "particle-beds",
+        "slug": "s-6306-empty-bed-contact-time",
+        "featured_case": "S-6306-V1",
+        "guidance": (
+            "Use this for water treatment with activated carbon, softeners and other ion exchangers. The "
+            "contact time sets the volume, the flow per area sets the shape. Leave free height so that "
+            "the bed can expand when it is washed."
+        ),
+        "formulas_latex": [
+            r"V_b = \frac{Q\, t_e}{z}",
+            r"D = \sqrt{\frac{4\, Q}{\pi z\, u_g}} \ \text{or} \ D = D_g, \quad u = \frac{4\, Q}{\pi z D^2}",
+            r"H = \frac{4\, V_b}{\pi D^2}, \quad H_s = H (1 + x_f)",
+            r"b_h = \frac{1}{t_e}",
+            r"n_b = \frac{q_t\, x_q}{c_i}, \quad t_r = n_b\, t_e, \quad V_t = n_b V_b",
+        ],
+    },
     "mechanical/S-7001": {
         "group": "surge-expansion-vessels",
         "slug": "s-7001-surge-drum-volume",
@@ -424,6 +1096,57 @@ PROCESS = {
             r"\text{diaphragm:} \ x_a = 1 - \frac{p_1 + p_a}{p_2 + p_a}",
             r"\text{air cushion:} \ x_a = \frac{p_a}{p_1 + p_a} - \frac{p_a}{p_2 + p_a}",
             r"V_t = \frac{V_e}{x_a}, \quad x_t = \frac{V_t}{V_s}",
+        ],
+    },
+    "mechanical/S-7003": {
+        "group": "surge-expansion-vessels",
+        "slug": "s-7003-open-expansion-tank",
+        "featured_case": "S-7003-V1",
+        "guidance": (
+            "Use this for heating and cooling circuits that are open to the air at their highest point, "
+            "and for hot oil systems with a vented tank. For a closed tank under pressure use "
+            "mechanical/S-7002."
+        ),
+        "formulas_latex": [
+            r"e = \frac{\rho(t_1)}{\rho(t_2)} - 1 \ \text{(water)} \quad \text{or} \quad e = e_g",
+            r"V_e = e\, V_s, \quad V_r = x_r V_s",
+            r"V_t = \frac{V_e + V_r}{x_u}",
+            r"\Delta h = \frac{V_e}{A}, \quad h_u = \frac{V_e + V_r}{A}",
+        ],
+    },
+    "mechanical/S-7004": {
+        "group": "surge-expansion-vessels",
+        "slug": "s-7004-pump-suction-vessel",
+        "featured_case": "S-7004-V1",
+        "guidance": (
+            "Use this for reflux drums, condensate tanks and day tanks that feed a pump. For a boiling "
+            "liquid the pressure in the vessel does not help, and only the height counts. The last result "
+            "shows how high the vessel must stand to make full use of its volume."
+        ),
+        "formulas_latex": [
+            r"h_p = \max\left[ 0,\, H_r + H_m + h_f - \frac{p_s - p_v}{\rho\, g} - z \right]",
+            r"h_{min} = \max(h_p,\, S)",
+            r"V_w = Q\, t, \quad h_n = h_{min} + \frac{4\, V_w}{\pi D^2}",
+            r"V_d = \frac{\pi D^2}{4}\, h_{min}",
+            r"H_a = \frac{p_s - p_v}{\rho\, g} + z + h_{min} - h_f",
+            r"z_{min} = \max\left[ 0,\, H_r + H_m + h_f - \frac{p_s - p_v}{\rho\, g} - S \right]",
+        ],
+    },
+    "mechanical/S-7010": {
+        "group": "surge-expansion-vessels",
+        "slug": "s-7010-liquid-seal-drum",
+        "featured_case": "S-7010-V1",
+        "guidance": (
+            "Use this for water seals on vent lines, gas holders and flare headers and for vacuum legs. "
+            "Give the largest vacuum as well if the line can cool down or empty, because then the liquid "
+            "is sucked up into the leg."
+        ),
+        "formulas_latex": [
+            r"H_s = \frac{p_s}{\rho\, g}",
+            r"h_s = H_s \left( 1 - \frac{d^2}{D^2} \right), \quad y = H_s - h_s",
+            r"H_v = \frac{p_v}{\rho\, g}, \quad x = H_v\, \frac{d^2}{D^2}",
+            r"H_l = h_s + H_v \left( 1 - \frac{d^2}{D^2} \right)",
+            r"D_{min} = d\, \sqrt{\frac{H_v}{h_s}} \ge d",
         ],
     },
 }

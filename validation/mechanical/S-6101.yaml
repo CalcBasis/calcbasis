@@ -1,0 +1,172 @@
+calculation: mechanical/S-6101
+cases:
+- id: S-6101-V1
+  title: Grit basin of 36 m²
+  kind: hand_calculation
+  source: 'Surface loading 90/36 = 2.5 m/h; a grain of 20 µm settles at 1.248693 m/h. The grain that settles at 2.5 m/h
+    was searched: 28.37492 µm.'
+  inputs:
+    length: 12 m
+    width: 3 m
+    depth: 2 m
+    particle_density: 2600 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    flow: 90 m**3/h
+    particle_diameter: 20 um
+  expect:
+    warnings:
+    - not_all_removed
+    results:
+      surface_loading:
+        value: 2.5
+        unit: m/h
+        rel_tol: 1.0e-06
+      settling_velocity:
+        value: 0.000346859185
+        unit: m/s
+        rel_tol: 1.0e-06
+      removed_share:
+        value: 0.499477226
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_removed:
+        value: 28.3749198
+        unit: um
+        rel_tol: 1.0e-06
+      settling_area:
+        value: 36.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      needed_area:
+        value: 72.0753582
+        unit: m**2
+        rel_tol: 1.0e-06
+      flow_velocity:
+        value: 0.00416666667
+        unit: m/s
+        rel_tol: 1.0e-06
+      residence_time:
+        value: 2880.0
+        unit: s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 14285.7143
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6101-V2
+  title: The same basin with 40 plates at 60°
+  kind: hand_calculation
+  source: 40 plates of 3 m x 1.5 m have a plan area of 180 x cos 60° = 90 m²; together 126 m².
+  inputs:
+    length: 12 m
+    width: 3 m
+    depth: 2 m
+    particle_density: 2600 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    flow: 90 m**3/h
+    particle_diameter: 20 um
+    plates: 40
+    plate_length: 1.5 m
+  expect:
+    no_warnings: true
+    results:
+      settling_area:
+        value: 126.0
+        unit: m**2
+        rel_tol: 1.0e-06
+      surface_loading:
+        value: 0.714285714
+        unit: m/h
+        rel_tol: 1.0e-06
+      removed_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-6101-V3
+  title: Dust chamber
+  kind: hand_calculation
+  source: In air a grain of 100 µm falls at 0.457192 m/s; 3.6 m³/s over 12 m² need 0.3 m/s.
+  inputs:
+    flow: 12960 m**3/h
+    length: 6 m
+    width: 2 m
+    depth: 2 m
+    particle_diameter: 100 um
+    particle_density: 2000 kg/m**3
+    fluid_density: 1.2 kg/m**3
+    fluid_viscosity: 0.018 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      settling_velocity:
+        value: 0.45719207
+        unit: m/s
+        rel_tol: 1.0e-06
+      surface_loading:
+        value: 1080.0
+        unit: m/h
+        rel_tol: 1.0e-06
+      removed_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_velocity:
+        value: 0.9
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-6101-B1
+  title: Depth does not matter
+  kind: boundary
+  source: Half the depth gives the same loading and half the time.
+  inputs:
+    length: 12 m
+    width: 3 m
+    depth: 1 m
+    particle_density: 2600 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    flow: 90 m**3/h
+    particle_diameter: 20 um
+  expect:
+    warnings:
+    - not_all_removed
+    results:
+      surface_loading:
+        value: 2.5
+        unit: m/h
+        rel_tol: 1.0e-06
+      residence_time:
+        value: 1440.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: S-6101-R1
+  title: Oil that floats
+  kind: reject
+  source: The particles must be the denser ones.
+  inputs:
+    length: 12 m
+    width: 3 m
+    depth: 2 m
+    particle_density: 900 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    flow: 90 m**3/h
+    particle_diameter: 20 um
+  expect_error: out_of_scope
+- id: S-6101-R2
+  title: Plates without a length
+  kind: reject
+  source: The area of the plates is unknown.
+  inputs:
+    length: 12 m
+    width: 3 m
+    depth: 2 m
+    particle_density: 2600 kg/m**3
+    fluid_density: 1000 kg/m**3
+    fluid_viscosity: 1 mPa*s
+    flow: 90 m**3/h
+    particle_diameter: 20 um
+    plates: 10
+  expect_error: missing_input

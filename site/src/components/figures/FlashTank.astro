@@ -1,0 +1,21 @@
+---
+/** An upright tank in which hot liquid flashes. Slots: D (inside diameter), v (velocity of the vapour), da (vent), x (share of vapour), W (feed). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Section through an upright tank: hot liquid enters at the side and splits into vapour that leaves at the top and liquid that leaves at the bottom.">
+  <Defs />
+  <clipPath id="ft-c"><path d="M150 80 A60 28 0 0 1 270 80 V220 A60 28 0 0 1 150 220 Z" /></clipPath>
+  <rect x="140" y="178" width="140" height="80" fill="#cfe3ee" clip-path="url(#ft-c)" />
+  <path d="M150 80 A60 28 0 0 1 270 80 V220 A60 28 0 0 1 150 220 Z" fill="none" stroke="#14232b" stroke-width="2" />
+  <path d="M200 53 V22 M220 53 V22 M203 248 V280 M217 248 V280 M150 124 H100 M150 140 H100" stroke="#14232b" stroke-width="2" fill="none" />
+  <line x1="150" y1="178" x2="270" y2="178" stroke="#2f6f8f" stroke-width="1.5" />
+  <g stroke="#2f6f8f" stroke-width="1.5" fill="none"><line x1="70" y1="132" x2="146" y2="132" marker-end="url(#ah)" /><line x1="210" y1="50" x2="210" y2="14" marker-end="url(#ah)" /><line x1="210" y1="256" x2="210" y2="290" marker-end="url(#ah)" /></g>
+  <g fill="#2f6f8f">{[[166, 136], [178, 146], [190, 156], [172, 160], [204, 166]].map(([x, y]) => <circle cx={x} cy={y} r="2.5" />)}</g>
+  <g stroke="#b93a0a" stroke-width="1.5" fill="none">{l.v && [166, 184, 202].map((x) => <line x1={x} y1="118" x2={x} y2="92" marker-end="url(#af)" />)}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">{l.D && <line x1="152" y1="206" x2="268" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" />}{l.da && <><line x1="176" y1="34" x2="198" y2="34" marker-end="url(#ah)" /><line x1="244" y1="34" x2="222" y2="34" marker-end="url(#ah)" /></>}</g>
+  <g class="sym"><Sym s={l.D} x={210} y={200} anchor="middle" /><Sym s={l.v} x={212} y={112} /><Sym s={l.da} x={250} y={39} /><Sym s={l.W} x={70} y={122} /><Sym s={l.x} x={190} y={18} anchor="end" /></g>
+  <g class="note"><text x="60" y="164">hot liquid</text><text x="286" y="100">vapour</text><text x="286" y="206">liquid</text></g>
+</svg>
