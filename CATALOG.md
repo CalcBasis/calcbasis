@@ -192,7 +192,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/F-9303`](#mechanicalf-9303) | Compressed air receiver volume | `open` | available | 1.0.0 | 9 |
 | [`mechanical/F-9304`](#mechanicalf-9304) | Air compressor power: isothermal, isentropic and multistage | `open` | available | 1.0.0 | 8 |
 | [`mechanical/F-9307`](#mechanicalf-9307) | Cost of compressed air: yearly energy of a compressor | `open` | available | 1.0.0 | 4 |
-| [`mechanical/F-9308`](#mechanicalf-9308) | Compressed air leakage from a pressure drop test | `open` | available | 1.0.0 | 5 |
+| [`mechanical/F-9308`](#mechanicalf-9308) | Compressed air leak test: leakage from the fall of the pressure | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-9501`](#mechanicalf-9501) | Vacuum level conversion: percent, gauge vacuum and absolute pressure | `open` | available | 1.0.0 | 7 |
 | [`mechanical/F-9502`](#mechanicalf-9502) | Vacuum suction cup holding force and safety | `open` | available | 1.0.0 | 5 |
 | [`mechanical/F-9503`](#mechanicalf-9503) | Vacuum suction cup diameter for a load | `open` | available | 1.0.0 | 8 |
@@ -5705,7 +5705,7 @@ Related: `mechanical/F-1305`, `mechanical/F-1306`, `mechanical/F-7002`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-1401
 
@@ -6014,7 +6014,7 @@ Related: `mechanical/F-1405`, `mechanical/F-1406`, `mechanical/F-1403`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-1412
 
@@ -6449,7 +6449,7 @@ Related: `mechanical/F-2005`, `mechanical/F-8003`, `mechanical/F-8004`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-2017
 
@@ -6934,7 +6934,7 @@ Related: `mechanical/F-8002`, `mechanical/F-8203`, `mechanical/F-2202`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-2210
 
@@ -7015,7 +7015,7 @@ Related: `mechanical/F-2301`, `mechanical/F-2204`, `mechanical/F-2206`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-2211
 
@@ -7679,7 +7679,7 @@ Related: `mechanical/F-3002`, `mechanical/F-3003`, `mechanical/F-3401`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-3013
 
@@ -7810,7 +7810,7 @@ Related: `mechanical/F-1406`, `mechanical/F-8101`, `mechanical/F-4109`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-3102
 
@@ -7934,7 +7934,7 @@ Related: `mechanical/F-3102`, `mechanical/P-209`, `mechanical/F-1205`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-3113
 
@@ -8452,7 +8452,7 @@ Related: `mechanical/F-4101`, `mechanical/F-4006`, `mechanical/F-1401`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-4101
 
@@ -8827,7 +8827,7 @@ When to use: Use this to see whether a solenoid or a spring can move a spool at 
 
 **Limitations**
 
-- At small openings, with clearance or rounded edges, the jet angle falls towards 21° and the force grows.
+- The jet angle depends on the shape and the sharpness of the edge; a smaller angle gives a larger force.
 - Friction, the force of a changing flow and compensating spool shapes are not covered.
 
 **Methods and sources**
@@ -8841,7 +8841,7 @@ Related: `mechanical/F-4006`, `mechanical/F-4101`, `mechanical/F-1401`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-4402
 
@@ -9034,7 +9034,7 @@ Related: `mechanical/F-4402`, `mechanical/F-4006`, `mechanical/F-8301`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-5002
 
@@ -9337,7 +9337,7 @@ Related: `mechanical/F-6005`, `mechanical/F-6101`, `mechanical/F-6102`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-6005
 
@@ -9570,7 +9570,7 @@ When to use: Use this for a cab or axle suspension or to soften the boom of a lo
 **Limitations**
 
 - The spring rate holds for small movements; it grows when the cylinder is pushed in.
-- The frequency falls with a lighter load less than with a steel spring: work out empty and full.
+- Other than with a steel spring, the frequency rises with the load: work out empty and full.
 
 **Methods and sources**
 
@@ -9582,7 +9582,7 @@ Related: `mechanical/F-6101`, `mechanical/F-6005`, `mechanical/F-8301`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-7002
 
@@ -10366,7 +10366,7 @@ Related: `mechanical/F-3002`, `mechanical/F-3003`, `mechanical/F-4110`
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-8201
 
@@ -11400,7 +11400,7 @@ Related: `mechanical/F-9201`, `mechanical/F-9303`, `mechanical/F-9504`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-9302
 
@@ -11663,11 +11663,11 @@ Related: `mechanical/F-9304`, `mechanical/F-9204`, `mechanical/F-9302`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-9308
 
-**Compressed air leakage from a pressure drop test**
+**Compressed air leak test: leakage from the fall of the pressure**
 
 Tier `open` · version 1.0.0 · verified by test cases, open to community checking
 
@@ -11723,7 +11723,7 @@ Related: `mechanical/F-9204`, `mechanical/F-9302`, `mechanical/F-9307`, `mechani
 
 **History**
 
-- 2026-12-22 · 1.0.0 · added · First release.
+- 2026-12-22 · 1.0.0 · added · First release. ([#469](https://github.com/CalcBasis/calcbasis/pull/469))
 
 ## mechanical/F-9501
 
