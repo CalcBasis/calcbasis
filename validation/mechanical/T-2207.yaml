@@ -1,0 +1,237 @@
+calculation: mechanical/T-2207
+cases:
+- id: T-2207-P1
+  title: 'Sample problem: tank of 80 m'
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), P.2.9: W = 59.77 mm, rotation -0.032 rad, worked
+    with rounded values.'
+  inputs:
+    diameter:
+      value: 80.0
+      unit: m
+    shell_thickness:
+      value: 34.0
+      unit: mm
+    liquid_level:
+      value: 19.2
+      unit: m
+    specific_gravity: 1.0
+    opening_height:
+      value: 630.0
+      unit: mm
+    temperature_rise:
+      value: 70.0
+      unit: delta_degC
+    elastic_modulus:
+      value: 199000.0
+      unit: MPa
+    opening_diameter:
+      value: 610.0
+      unit: mm
+    radial_coefficient: 0.00031
+    longitudinal_coefficient: 0.00044
+    circumferential_coefficient: 0.00094
+  expect:
+    no_warnings: true
+    results:
+      radial_growth:
+        value: 59.77
+        unit: mm
+        rel_tol: 0.006
+      rotation:
+        value: -1.83346494
+        unit: deg
+        rel_tol: 0.02
+      longitudinal_stiffness:
+        value: 20000.0
+        unit: kN*m
+        rel_tol: 0.02
+      circumferential_stiffness:
+        value: 42000.0
+        unit: kN*m
+        rel_tol: 0.02
+      thermal_growth:
+        value: 33.6
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2207-V1
+  title: Tank of 30 m without heat
+  kind: hand_calculation
+  source: Shell strip as a beam on an elastic foundation in complex form; the rotation is minus the slope.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    shell_thickness:
+      value: 12.0
+      unit: mm
+    liquid_level:
+      value: 14.0
+      unit: m
+    specific_gravity: 0.85
+    opening_height:
+      value: 500.0
+      unit: mm
+    temperature_rise:
+      value: 0.0
+      unit: delta_degC
+    elastic_modulus:
+      value: 203000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      radial_growth:
+        value: 10.2532835
+        unit: mm
+        rel_tol: 1.0e-06
+      rotation:
+        value: -0.389570833
+        unit: deg
+        rel_tol: 1.0e-06
+      thermal_growth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: T-2207-V2
+  title: With pipe loads
+  kind: hand_calculation
+  source: 100 kN inwards, 200 and 50 kN·m on the nozzle of the sample problem.
+  inputs:
+    diameter:
+      value: 80.0
+      unit: m
+    shell_thickness:
+      value: 34.0
+      unit: mm
+    liquid_level:
+      value: 19.2
+      unit: m
+    specific_gravity: 1.0
+    opening_height:
+      value: 630.0
+      unit: mm
+    temperature_rise:
+      value: 70.0
+      unit: delta_degC
+    elastic_modulus:
+      value: 199000.0
+      unit: MPa
+    opening_diameter:
+      value: 610.0
+      unit: mm
+    radial_coefficient: 0.00031
+    longitudinal_coefficient: 0.00044
+    circumferential_coefficient: 0.00094
+    radial_force:
+      value: -100.0
+      unit: kN
+    longitudinal_moment:
+      value: 200.0
+      unit: kN*m
+    circumferential_moment:
+      value: 50.0
+      unit: kN*m
+  expect:
+    no_warnings: true
+    results:
+      radial_stiffness:
+        value: 37.6309
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      loaded_deflection:
+        value: 50.556657
+        unit: mm
+        rel_tol: 1.0e-06
+      loaded_rotation:
+        value: -1.0250124
+        unit: deg
+        rel_tol: 1.0e-06
+      loaded_circumferential_rotation:
+        value: 0.0674717853
+        unit: deg
+        rel_tol: 1.0e-06
+- id: T-2207-B1
+  title: Opening just below the liquid surface
+  kind: boundary
+  source: There is hardly any pressure left and the foot is far away.
+  inputs:
+    diameter:
+      value: 80.0
+      unit: m
+    shell_thickness:
+      value: 34.0
+      unit: mm
+    liquid_level:
+      value: 19.2
+      unit: m
+    specific_gravity: 1.0
+    opening_height:
+      value: 19199.0
+      unit: mm
+    temperature_rise:
+      value: 0.0
+      unit: delta_degC
+    elastic_modulus:
+      value: 199000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      radial_growth:
+        value: 0.00231748907
+        unit: mm
+        rel_tol: 1.0e-05
+- id: T-2207-R1
+  title: Opening above the liquid
+  kind: reject
+  source: 20 m above the bottom.
+  inputs:
+    diameter:
+      value: 80.0
+      unit: m
+    shell_thickness:
+      value: 34.0
+      unit: mm
+    liquid_level:
+      value: 19.2
+      unit: m
+    specific_gravity: 1.0
+    opening_height:
+      value: 20000.0
+      unit: mm
+    temperature_rise:
+      value: 70.0
+      unit: delta_degC
+    elastic_modulus:
+      value: 199000.0
+      unit: MPa
+  expect_error: invalid_value
+- id: T-2207-R2
+  title: Pipe load without stiffness
+  kind: reject
+  source: The coefficient of the radial force is missing.
+  inputs:
+    diameter:
+      value: 80.0
+      unit: m
+    shell_thickness:
+      value: 34.0
+      unit: mm
+    liquid_level:
+      value: 19.2
+      unit: m
+    specific_gravity: 1.0
+    opening_height:
+      value: 630.0
+      unit: mm
+    temperature_rise:
+      value: 70.0
+      unit: delta_degC
+    elastic_modulus:
+      value: 199000.0
+      unit: MPa
+    radial_force:
+      value: 10.0
+      unit: kN
+  expect_error: missing_input

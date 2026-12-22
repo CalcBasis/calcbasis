@@ -1,0 +1,17 @@
+---
+/** Alarm and fill levels of a tank. Slots: D, Ho, Hhh, Hh, Hn, Hl, Q. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Side view of a tank with five liquid levels above each other: low level, normal fill level, high alarm, high-high alarm and overfill level.">
+  <Defs />
+  <rect x="90" y="132" width="180" height="96" fill="#cfe3ee" /><rect x="90" y="204" width="180" height="24" fill="#a9c8d8" />
+  <path d="M90 34 V228 H270 V34" fill="none" stroke="#14232b" stroke-width="3" /><path d="M90 34 L180 14 L270 34" fill="none" stroke="#14232b" stroke-width="2.5" />
+  <g fill="none" stroke-width="1.5"><path d="M90 132 H270 M90 204 H270" stroke="#2f6f8f" /><path d="M90 106 H270 M90 80 H270" stroke="#b93a0a" stroke-dasharray="6 4" /><path d="M90 54 H270" stroke="#b93a0a" stroke-width="2.5" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M274 54 H424 M274 80 H396 M274 106 H368 M274 132 H340 M274 204 H312 M274 228 H424" /><line x1="418" y1="56" x2="418" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="390" y1="82" x2="390" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="362" y1="108" x2="362" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="334" y1="134" x2="334" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="306" y1="206" x2="306" y2="226" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M90 234 V262 M270 234 V262" /><line x1="92" y1="254" x2="268" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <line x1="22" y1="216" x2="84" y2="216" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g class="sym"><Sym s={l.D} x={174} y={274} /><Sym s={l.Ho} x={398} y={44} /><Sym s={l.Hhh} x={364} y={70} /><Sym s={l.Hh} x={340} y={96} /><Sym s={l.Hn} x={312} y={122} /><Sym s={l.Hl} x={284} y={196} /></g><g class="sym load"><Sym s={l.Q} x={40} y={206} /></g>
+  <g class="note"><text x="104" y="48">runs over</text><text x="104" y="74">high-high alarm</text><text x="104" y="100">high alarm</text><text x="104" y="126">stop filling</text></g>
+</svg>

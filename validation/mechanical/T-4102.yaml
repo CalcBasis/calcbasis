@@ -1,0 +1,383 @@
+calculation: mechanical/T-4102
+cases:
+- id: T-4102-V1
+  title: 48 rafters of 8 m, plates hold the top flange
+  kind: hand_calculation
+  source: Load and shear integrated in 400,000 steps; M_p/1.67 = 94.0 kN·m.
+  inputs:
+    plastic_modulus:
+      value: 628.0
+      unit: cm**3
+    elastic_section_modulus:
+      value: 557.0
+      unit: cm**3
+    radius_of_gyration_y:
+      value: 33.5
+      unit: mm
+    rts:
+      value: 38.8
+      unit: mm
+    torsion_constant:
+      value: 20.0
+      unit: cm**4
+    flange_centre_distance:
+      value: 289.3
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    beam_mass:
+      value: 42.2
+      unit: kg/m
+    inner_radius:
+      value: 7.0
+      unit: m
+    outer_radius:
+      value: 15.0
+      unit: m
+    rafters: 48
+    plate_pressure:
+      value: 0.39
+      unit: kPa
+    added_pressure:
+      value: 1.2
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 21.6828891
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_reaction:
+        value: 9.7030757
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_reaction:
+        value: 11.9231345
+        unit: kN
+        rel_tol: 1.0e-06
+      dead_moment:
+        value: 7.81267969
+        unit: kN*m
+        rel_tol: 1.0e-06
+      allowable_moment:
+        value: 94.011976
+        unit: kN*m
+        rel_tol: 1.0e-06
+      allowable_dead_moment:
+        value: 35.026922
+        unit: kN*m
+        rel_tol: 0.001
+      outer_spacing:
+        value: 1.96349541
+        unit: m
+        rel_tol: 1.0e-06
+      utilization:
+        value: 23.0639648
+        unit: percent
+        rel_tol: 0.001
+- id: T-4102-V2
+  title: No help from the plates, brace in the middle
+  kind: hand_calculation
+  source: L_b = 4 m counts for the full load.
+  inputs:
+    plastic_modulus:
+      value: 628.0
+      unit: cm**3
+    elastic_section_modulus:
+      value: 557.0
+      unit: cm**3
+    radius_of_gyration_y:
+      value: 33.5
+      unit: mm
+    rts:
+      value: 38.8
+      unit: mm
+    torsion_constant:
+      value: 20.0
+      unit: cm**4
+    flange_centre_distance:
+      value: 289.3
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    beam_mass:
+      value: 42.2
+      unit: kg/m
+    inner_radius:
+      value: 7.0
+      unit: m
+    outer_radius:
+      value: 15.0
+      unit: m
+    rafters: 48
+    plate_pressure:
+      value: 0.39
+      unit: kPa
+    added_pressure:
+      value: 1.2
+      unit: kPa
+    plate_support: 'no'
+    unbraced_length:
+      value: 4.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      allowable_moment:
+        value: 71.4331597
+        unit: kN*m
+        rel_tol: 0.001
+      utilization:
+        value: 30.3540949
+        unit: percent
+        rel_tol: 0.001
+- id: T-4102-V3
+  title: Rafters up to the centre column
+  kind: hand_calculation
+  source: 'r_1 = 0: a triangle of load beside the own weight.'
+  inputs:
+    plastic_modulus:
+      value: 628.0
+      unit: cm**3
+    elastic_section_modulus:
+      value: 557.0
+      unit: cm**3
+    radius_of_gyration_y:
+      value: 33.5
+      unit: mm
+    rts:
+      value: 38.8
+      unit: mm
+    torsion_constant:
+      value: 20.0
+      unit: cm**4
+    flange_centre_distance:
+      value: 289.3
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    beam_mass:
+      value: 42.2
+      unit: kg/m
+    inner_radius:
+      value: 0.0
+      unit: m
+    outer_radius:
+      value: 9.0
+      unit: m
+    rafters: 24
+    plate_pressure:
+      value: 0.39
+      unit: kPa
+    added_pressure:
+      value: 1.2
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      moment:
+        value: 23.5726621
+        unit: kN*m
+        rel_tol: 1.0e-06
+      inner_reaction:
+        value: 7.48180669
+        unit: kN
+        rel_tol: 1.0e-06
+      outer_reaction:
+        value: 13.1013306
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-4102-B1
+  title: Rafter deeper than 375 mm
+  kind: boundary
+  source: The plates no longer count, so both moments use L_b.
+  inputs:
+    plastic_modulus:
+      value: 628.0
+      unit: cm**3
+    elastic_section_modulus:
+      value: 557.0
+      unit: cm**3
+    radius_of_gyration_y:
+      value: 33.5
+      unit: mm
+    rts:
+      value: 38.8
+      unit: mm
+    torsion_constant:
+      value: 20.0
+      unit: cm**4
+    flange_centre_distance:
+      value: 390.0
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    beam_mass:
+      value: 42.2
+      unit: kg/m
+    inner_radius:
+      value: 7.0
+      unit: m
+    outer_radius:
+      value: 15.0
+      unit: m
+    rafters: 48
+    plate_pressure:
+      value: 0.39
+      unit: kPa
+    added_pressure:
+      value: 1.2
+      unit: kPa
+  expect:
+    warnings:
+    - too_deep_for_support
+    results:
+      moment:
+        value: 21.6828891
+        unit: kN*m
+        rel_tol: 1.0e-06
+      allowable_moment:
+        value: 31.1772768
+        unit: kN*m
+        rel_tol: 0.001
+- id: T-4102-B2
+  title: Too few rafters
+  kind: boundary
+  source: 8 rafters carry six times the load.
+  inputs:
+    plastic_modulus:
+      value: 628.0
+      unit: cm**3
+    elastic_section_modulus:
+      value: 557.0
+      unit: cm**3
+    radius_of_gyration_y:
+      value: 33.5
+      unit: mm
+    rts:
+      value: 38.8
+      unit: mm
+    torsion_constant:
+      value: 20.0
+      unit: cm**4
+    flange_centre_distance:
+      value: 289.3
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    beam_mass:
+      value: 42.2
+      unit: kg/m
+    inner_radius:
+      value: 7.0
+      unit: m
+    outer_radius:
+      value: 15.0
+      unit: m
+    rafters: 8
+    plate_pressure:
+      value: 0.39
+      unit: kPa
+    added_pressure:
+      value: 1.2
+      unit: kPa
+  expect:
+    warnings:
+    - rafter_overloaded
+    results:
+      moment:
+        value: 113.592807
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: T-4102-R1
+  title: Ends swapped
+  kind: reject
+  source: r_1 is larger than r_2.
+  inputs:
+    plastic_modulus:
+      value: 628.0
+      unit: cm**3
+    elastic_section_modulus:
+      value: 557.0
+      unit: cm**3
+    radius_of_gyration_y:
+      value: 33.5
+      unit: mm
+    rts:
+      value: 38.8
+      unit: mm
+    torsion_constant:
+      value: 20.0
+      unit: cm**4
+    flange_centre_distance:
+      value: 289.3
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    beam_mass:
+      value: 42.2
+      unit: kg/m
+    inner_radius:
+      value: 16.0
+      unit: m
+    outer_radius:
+      value: 15.0
+      unit: m
+    rafters: 48
+    plate_pressure:
+      value: 0.39
+      unit: kPa
+    added_pressure:
+      value: 1.2
+      unit: kPa
+  expect_error: invalid_value
+- id: T-4102-R2
+  title: Section moduli swapped
+  kind: reject
+  source: Z_x below S_x.
+  inputs:
+    plastic_modulus:
+      value: 500.0
+      unit: cm**3
+    elastic_section_modulus:
+      value: 557.0
+      unit: cm**3
+    radius_of_gyration_y:
+      value: 33.5
+      unit: mm
+    rts:
+      value: 38.8
+      unit: mm
+    torsion_constant:
+      value: 20.0
+      unit: cm**4
+    flange_centre_distance:
+      value: 289.3
+      unit: mm
+    yield_strength:
+      value: 250.0
+      unit: MPa
+    beam_mass:
+      value: 42.2
+      unit: kg/m
+    inner_radius:
+      value: 7.0
+      unit: m
+    outer_radius:
+      value: 15.0
+      unit: m
+    rafters: 48
+    plate_pressure:
+      value: 0.39
+      unit: kPa
+    added_pressure:
+      value: 1.2
+      unit: kPa
+  expect_error: invalid_value
