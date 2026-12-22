@@ -1,0 +1,97 @@
+calculation: mechanical/S-3001
+cases:
+- id: S-3001-P1
+  title: Oil droplets of 150 µm in water
+  kind: published
+  source: 'Lecture on decanters, Al-Mustaqbal University, example 2: oil of 900 kg/m³ in water. Printed: 0.0012 m/s, rounded
+    from 0.001226 m/s.'
+  inputs:
+    droplet_diameter: 150 um
+    droplet_density: 900 kg/m**3
+    continuous_density: 1000 kg/m**3
+    continuous_viscosity: 1 mPa*s
+  expect:
+    warnings:
+    - rises
+    results:
+      settling_velocity:
+        value: 0.0012
+        unit: m/s
+        rel_tol: 0.025
+- id: S-3001-V1
+  title: Water droplets of 100 µm in oil
+  kind: hand_calculation
+  source: 'Weight less buoyancy over the Stokes drag 3 π μ d: 81.72208 µm/s. With the moving surface 3 x 11/23 = 1.434783
+    times as fast.'
+  inputs:
+    droplet_diameter: 100 um
+    droplet_density: 1000 kg/m**3
+    continuous_density: 850 kg/m**3
+    continuous_viscosity: 10 mPa*s
+    droplet_viscosity: 1 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      settling_velocity:
+        value: 8.17220833e-05
+        unit: m/s
+        rel_tol: 1.0e-06
+      mobile_factor:
+        value: 1.43478261
+        unit: '1'
+        rel_tol: 1.0e-06
+      mobile_velocity:
+        value: 0.000117253424
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds:
+        value: 0.000694637708
+        unit: '1'
+        rel_tol: 1.0e-06
+      meter_time:
+        value: 203.943243
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-3001-V2
+  title: Drop beyond Stokes' law
+  kind: hand_calculation
+  source: A drop of 0.5 mm in water would have 0.027241 m/s, a Reynolds number of 13.6203.
+  inputs:
+    droplet_diameter: 500 um
+    droplet_density: 1200 kg/m**3
+    continuous_density: 1000 kg/m**3
+    continuous_viscosity: 1 mPa*s
+  expect:
+    warnings:
+    - beyond_stokes
+    results:
+      settling_velocity:
+        value: 0.0272406944
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: S-3001-B1
+  title: Very viscous droplet
+  kind: boundary
+  source: A droplet a million times as viscous behaves like a rigid ball.
+  inputs:
+    droplet_diameter: 150 um
+    droplet_density: 1100 kg/m**3
+    continuous_density: 1000 kg/m**3
+    continuous_viscosity: 1 mPa*s
+    droplet_viscosity: 1000000 mPa*s
+  expect:
+    results:
+      mobile_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: S-3001-R1
+  title: Equal densities
+  kind: reject
+  source: Without a difference the droplets stay where they are.
+  inputs:
+    droplet_diameter: 150 um
+    droplet_density: 1000 kg/m**3
+    continuous_density: 1000 kg/m**3
+    continuous_viscosity: 1 mPa*s
+  expect_error: out_of_scope

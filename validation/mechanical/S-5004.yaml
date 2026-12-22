@@ -1,0 +1,88 @@
+calculation: mechanical/S-5004
+cases:
+- id: S-5004-V1
+  title: Pitched blade turbine of 600 mm in a tank of 1.8 m
+  kind: hand_calculation
+  source: 0.79 x 1.5 x 0.216 = 0.255960 m³/s through 2.544690 m²; 4.5 m³ pass in 17.58087 s.
+  inputs:
+    flow_number: 0.79
+    impeller_diameter: 600 mm
+    speed: 90 rpm
+    tank_diameter: 1800 mm
+    liquid_volume: 4.5 m**3
+  expect:
+    no_warnings: true
+    results:
+      pumping_rate:
+        value: 921.456
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      tip_speed:
+        value: 2.82743339
+        unit: m/s
+        rel_tol: 1.0e-06
+      bulk_velocity:
+        value: 0.100585924
+        unit: m/s
+        rel_tol: 1.0e-06
+      turnover_time:
+        value: 17.580872
+        unit: s
+        rel_tol: 1.0e-06
+      turnovers:
+        value: 3.4128
+        unit: 1/min
+        rel_tol: 1.0e-06
+- id: S-5004-V2
+  title: Rushton turbine of 400 mm
+  kind: hand_calculation
+  source: 0.63 x 2 x 0.064 = 0.080640 m³/s.
+  inputs:
+    flow_number: 0.63
+    impeller_diameter: 400 mm
+    speed: 120 rpm
+    liquid_volume: 1 m**3
+  expect:
+    no_warnings: true
+    results:
+      pumping_rate:
+        value: 290.304
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      turnover_time:
+        value: 12.4007937
+        unit: s
+        rel_tol: 1.0e-06
+- id: S-5004-B1
+  title: Unit impeller
+  kind: boundary
+  source: Flow number 1, 1 m and 1 rev/s move 1 m³/s.
+  inputs:
+    flow_number: 1
+    impeller_diameter: 1 m
+    speed: 60 rpm
+    liquid_volume: 1 m**3
+  expect:
+    results:
+      pumping_rate:
+        value: 3600.0
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      turnover_time:
+        value: 1.0
+        unit: s
+        rel_tol: 1.0e-06
+      turnovers:
+        value: 60.0
+        unit: 1/min
+        rel_tol: 1.0e-06
+- id: S-5004-R1
+  title: Impeller larger than the tank
+  kind: reject
+  source: The diameters were swapped.
+  inputs:
+    flow_number: 0.79
+    impeller_diameter: 600 mm
+    speed: 90 rpm
+    tank_diameter: 500 mm
+  expect_error: out_of_scope

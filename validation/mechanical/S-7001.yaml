@@ -1,0 +1,131 @@
+calculation: mechanical/S-7001
+cases:
+- id: S-7001-V1
+  title: Batch feed to a steady outlet
+  kind: hand_calculation
+  source: '30 min with 60 in and 24 out: +18 m³. 45 min with none in: -18 m³. Working volume 18 m³, over 0.6 the vessel
+    has 30 m³. The mean inflow is 30 m³ in 75 min, so the volume lasts 45 min.'
+  inputs:
+    schedule:
+    - duration: 30 min
+      inflow: 60 m**3/h
+      outflow: 24 m**3/h
+    - duration: 45 min
+      inflow: 0 m**3/h
+      outflow: 24 m**3/h
+  expect:
+    no_warnings: true
+    results:
+      working_volume:
+        value: 18.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      vessel_volume:
+        value: 30.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      start_volume:
+        value: 0.0
+        unit: m**3
+        abs_tol: 1.0e-09
+      net_change:
+        value: 0.0
+        unit: m**3
+        abs_tol: 1.0e-09
+      schedule_time:
+        value: 75.0
+        unit: min
+        rel_tol: 1.0e-06
+      surge_time:
+        value: 45.0
+        unit: min
+        rel_tol: 1.0e-06
+- id: S-7001-V2
+  title: Outflow first
+  kind: hand_calculation
+  source: '-5, then +12 to +7, then -7 to 0 m³: the volume swings from -5 to +7, 12 m³, and 5 m³ must be there at the start.'
+  inputs:
+    schedule:
+    - duration: 10 min
+      inflow: 0 m**3/h
+      outflow: 30 m**3/h
+    - duration: 20 min
+      inflow: 46 m**3/h
+      outflow: 10 m**3/h
+    - duration: 15 min
+      inflow: 2 m**3/h
+      outflow: 30 m**3/h
+    working_share: 0.5
+  expect:
+    no_warnings: true
+    results:
+      working_volume:
+        value: 12.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      vessel_volume:
+        value: 24.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      start_volume:
+        value: 5.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      net_change:
+        value: 0.0
+        unit: m**3
+        abs_tol: 1.0e-09
+- id: S-7001-V3
+  title: One upset
+  kind: hand_calculation
+  source: '100 m³/h go on flowing out for 6 min without a feed: 10 m³.'
+  inputs:
+    schedule:
+    - duration: 6 min
+      inflow: 0 m**3/h
+      outflow: 100 m**3/h
+  expect:
+    warnings:
+    - not_balanced
+    results:
+      working_volume:
+        value: 10.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      start_volume:
+        value: 10.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      net_change:
+        value: -10.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: S-7001-B1
+  title: Equal flows
+  kind: boundary
+  source: If the flows are equal no volume is needed.
+  inputs:
+    schedule:
+    - duration: 60 min
+      inflow: 10 m**3/h
+      outflow: 10 m**3/h
+  expect:
+    results:
+      working_volume:
+        value: 0.0
+        unit: m**3
+        abs_tol: 1.0e-09
+      vessel_volume:
+        value: 0.0
+        unit: m**3
+        abs_tol: 1.0e-09
+- id: S-7001-R1
+  title: Period without a length
+  kind: reject
+  source: Each period needs a duration.
+  inputs:
+    schedule:
+    - duration: 0 min
+      inflow: 10 m**3/h
+      outflow: 10 m**3/h
+  expect_error: out_of_scope

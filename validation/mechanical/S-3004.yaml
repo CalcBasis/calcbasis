@@ -1,0 +1,107 @@
+calculation: mechanical/S-3004
+cases:
+- id: S-3004-P1
+  title: Lecture example 2
+  kind: published
+  source: 'Lecture on decanters, Al-Mustaqbal University, example 2: light overflow at 1.0825 m, interface at 0.6014 m.
+    Printed: 1.034 m.'
+  inputs:
+    light_density: 900 kg/m**3
+    heavy_density: 1000 kg/m**3
+    light_overflow_height: 1082.5 mm
+    interface_height: 601.4 mm
+  expect:
+    no_warnings: true
+    results:
+      overflow_height:
+        value: 1034.0
+        unit: mm
+        rel_tol: 0.001
+- id: S-3004-V1
+  title: Interface at 1.2 m with friction in the leg
+  kind: hand_calculation
+  source: 0.8 m of light and 1.2 m of heavy liquid press with 18828.7680 Pa on the bottom, the same as 1.92 m of heavy liquid;
+    20 mm are lost in the leg.
+  inputs:
+    light_density: 900 kg/m**3
+    heavy_density: 1000 kg/m**3
+    light_overflow_height: 2 m
+    interface_height: 1.2 m
+    leg_head_loss: 20 mm
+  expect:
+    no_warnings: true
+    results:
+      overflow_height:
+        value: 1900.0
+        unit: mm
+        rel_tol: 1.0e-06
+      light_layer:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      overflow_difference:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      interface_shift:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-3004-V2
+  title: Small density difference
+  kind: hand_calculation
+  source: '970 and 1000 kg/m³: 2 m of light liquid over the bottom weigh as 1.94 m; an overflow at 1.97 m leaves 0.03 m
+    for the interface: 0.03/0.03 = 1 m. One millimetre moves it by 33.3 mm.'
+  inputs:
+    light_density: 970 kg/m**3
+    heavy_density: 1000 kg/m**3
+    light_overflow_height: 2 m
+    heavy_overflow_height: 1.97 m
+  expect:
+    warnings:
+    - sensitive_interface
+    results:
+      interface_level:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      interface_shift:
+        value: 33.3333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-3004-B1
+  title: Back from the overflow to the interface
+  kind: boundary
+  source: The overflow of case V1 gives its interface.
+  inputs:
+    light_density: 900 kg/m**3
+    heavy_density: 1000 kg/m**3
+    light_overflow_height: 2 m
+    heavy_overflow_height: 1.9 m
+    leg_head_loss: 20 mm
+  expect:
+    results:
+      interface_level:
+        value: 1200.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-3004-R1
+  title: Leg too low
+  kind: reject
+  source: With the overflow at 1.7 m the light liquid would leave through the leg.
+  inputs:
+    light_density: 900 kg/m**3
+    heavy_density: 1000 kg/m**3
+    light_overflow_height: 2 m
+    heavy_overflow_height: 1.7 m
+  expect_error: out_of_scope
+- id: S-3004-R2
+  title: Densities swapped
+  kind: reject
+  source: The light liquid must be the lighter one.
+  inputs:
+    light_density: 1000 kg/m**3
+    heavy_density: 900 kg/m**3
+    light_overflow_height: 2 m
+    interface_height: 1 m
+  expect_error: out_of_scope
