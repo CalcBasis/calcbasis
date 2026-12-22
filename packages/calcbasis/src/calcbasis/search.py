@@ -156,6 +156,10 @@ def code_keys(token: str) -> set[str]:
     return keys
 
 
+# Groups listed in matches_by_group of a search reply.
+MAX_GROUPS_SHOWN = 25
+
+
 @dataclass
 class Tokens:
     words: list[str] = field(default_factory=list)  # stemmed English words, in order
@@ -664,7 +668,8 @@ class SearchIndex:
             "strong_matches": len(scored) if strong is None else strong,
             "offset": offset,
             "next_offset": offset + len(top) if offset + len(top) < len(scored) else None,
-            "matches_by_group": dict(sorted(groups.items(), key=lambda kv: (-kv[1], kv[0]))),
+            # The largest groups only: a broad query touches dozens, most of them with a single match.
+            "matches_by_group": dict(sorted(groups.items(), key=lambda kv: (-kv[1], kv[0]))[:MAX_GROUPS_SHOWN]),
             "spelling_corrections": corrections,
             # Designations in the query that no calculation cites ("EN 13445"): the results follow others.
             "standards_not_found": [u.label for u in units if u.uncited],
