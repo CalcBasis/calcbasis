@@ -26804,7 +26804,7 @@
       "group": "steel-cold-formed",
       "slug": "g-7204-gb-cold-formed-sections",
       "guidance": "Use this when a purlin, girt or light frame is designed to GB 50018 and you need the numbers of a standard section. Pick the section by its sizes: F for square tubes, C for lipped channels, Z and XZ for Z sections with straight and sloped lips. It returns the area, mass, inertias, moduli, radii of gyration, shear centre, torsion and warping constants. Pass them on to the effective width and beam checks. It is part of the hosted service.",
-      "updated": "2026-12-22T19:37:39+00:00",
+      "updated": "2026-12-22T19:45:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -33518,7 +33518,7 @@
           "description": "Stress range from it.",
           "unit": "MPa",
           "symbol": "Δσ",
-          "symbol_latex": "\\Delta\\sigma"
+          "symbol_latex": "\\Delta \\sigma"
         },
         {
           "name": "vehicle_passages",
@@ -35188,6 +35188,632 @@
               "corrosion_rate_low": {
                 "value": 0.2,
                 "unit": "mm/year",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-9206",
+      "name": "Steel platform: first sizes of beams, girders, columns and bracing (AISC 360-16)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Picks the lightest sections from your own list for the beams, girders and columns of a regular steel platform or mezzanine, by strength and deflection to AISC 360-16, and gives the brace force with the area the brace needs and the steel mass per area.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "beam_span",
+          "description": "Span of the beams between girders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "girder_span",
+          "description": "Span of the girders between columns.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_g",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_g"
+        },
+        {
+          "name": "panels",
+          "description": "Number of beam spacings in one girder span.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_p",
+          "unit": "1",
+          "range": {
+            "hard_min": 2,
+            "hard_min_exclusive": false,
+            "hard_max": 30,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "symbol_latex": "n_p"
+        },
+        {
+          "name": "column_height",
+          "description": "Column height, pinned at both ends.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "dead_load",
+          "description": "Dead load of the deck and services, without the frame.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kPa"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "live_load",
+          "description": "Live load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "Q",
+          "unit": "kPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kPa"
+          },
+          "symbol_latex": "Q"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield stress.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 485.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "design_basis",
+          "description": "LRFD or ASD.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "LRFD",
+            "ASD"
+          ]
+        },
+        {
+          "name": "live_deflection_ratio",
+          "description": "Span over the allowed live load deflection, such as 360.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_Q",
+          "unit": "1",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n_Q"
+        },
+        {
+          "name": "total_deflection_ratio",
+          "description": "Span over the allowed deflection under dead and live load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_T",
+          "unit": "1",
+          "range": {
+            "hard_min": 50.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "1"
+          },
+          "symbol_latex": "n_T"
+        },
+        {
+          "name": "sections",
+          "description": "I or box sections to choose from. The results give row numbers of this table.",
+          "kind": "table",
+          "required": true,
+          "row_fields": [
+            {
+              "name": "area",
+              "description": "Area.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "cm^2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "cm^2"
+              }
+            },
+            {
+              "name": "inertia",
+              "description": "Strong-axis second moment of area.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "cm^4",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "cm^4"
+              }
+            },
+            {
+              "name": "plastic_modulus",
+              "description": "Strong-axis plastic modulus.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "cm^3",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "cm^3"
+              }
+            },
+            {
+              "name": "web_area",
+              "description": "Depth times web thickness.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "cm^2",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "cm^2"
+              }
+            },
+            {
+              "name": "least_radius",
+              "description": "Least radius of gyration.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "cm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "cm"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 60
+        },
+        {
+          "name": "lateral_load",
+          "description": "Horizontal force on the platform in one direction, at the level of the design basis.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "F",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "F"
+        },
+        {
+          "name": "braces",
+          "description": "Number of tension braces that carry it.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_b",
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 50,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 2,
+            "reason": "One braced bay on each side.",
+            "unit": "1"
+          },
+          "symbol_latex": "n_b"
+        },
+        {
+          "name": "brace_width",
+          "description": "Horizontal length of a brace.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "B",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "B"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "beam_row",
+          "description": "Lightest section for the beams (row).",
+          "unit": "1",
+          "symbol": "j_b",
+          "symbol_latex": "j_b"
+        },
+        {
+          "name": "girder_row",
+          "description": "Lightest section for the girders (row).",
+          "unit": "1",
+          "symbol": "j_g",
+          "symbol_latex": "j_g"
+        },
+        {
+          "name": "column_row",
+          "description": "Lightest section for the columns (row).",
+          "unit": "1",
+          "symbol": "j_c",
+          "symbol_latex": "j_c"
+        },
+        {
+          "name": "beam_utilization",
+          "description": "Beam utilization.",
+          "unit": "1",
+          "symbol": "U_b",
+          "symbol_latex": "U_b"
+        },
+        {
+          "name": "girder_utilization",
+          "description": "Girder utilization.",
+          "unit": "1",
+          "symbol": "U_g",
+          "symbol_latex": "U_g"
+        },
+        {
+          "name": "column_utilization",
+          "description": "Column utilization.",
+          "unit": "1",
+          "symbol": "U_c",
+          "symbol_latex": "U_c"
+        },
+        {
+          "name": "column_axial_force",
+          "description": "Force in an interior column, with the brace force.",
+          "unit": "kN",
+          "symbol": "P_u",
+          "symbol_latex": "P_u"
+        },
+        {
+          "name": "brace_force",
+          "description": "Tension in one brace.",
+          "unit": "kN",
+          "symbol": "T",
+          "symbol_latex": "T"
+        },
+        {
+          "name": "brace_area",
+          "description": "Gross area the brace needs in yielding.",
+          "unit": "mm^2",
+          "symbol": "A_br",
+          "symbol_latex": "A_{br}"
+        },
+        {
+          "name": "brace_least_radius",
+          "description": "Least radius of gyration for L/r = 300; not for rods.",
+          "unit": "mm",
+          "symbol": "r_br",
+          "symbol_latex": "r_{br}"
+        },
+        {
+          "name": "steel_mass",
+          "description": "Mass of beams, girders and columns per platform area.",
+          "unit": "kg/m^2",
+          "symbol": "m_s",
+          "symbol_latex": "m_s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "beam_spacing",
+          "description": "Beam spacing.",
+          "unit": "m",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "girder_plastic_length",
+          "description": "Unbraced length L_p of the girder.",
+          "unit": "m",
+          "symbol": "L_p",
+          "symbol_latex": "L_p"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "w = max(1.4·D, 1.2·D + 1.6·Q) (LRFD), D + Q (ASD)",
+          "latex": "w = \\max(1.4 D, 1.2 D + 1.6 Q) \\text{ (LRFD)}, \\quad D + Q \\text{ (ASD)}"
+        },
+        {
+          "text": "U = max(M/(φ·F_y·Z), V/(φ_v·0.6·F_y·A_w), n·δ/L)",
+          "latex": "U = \\max\\left(\\frac{M}{\\phi F_y Z}, \\frac{V}{\\phi_v 0.6 F_y A_w}, \\frac{n \\delta}{L}\\right)"
+        },
+        {
+          "text": "M_b = w_b·L_b²/8, P = w_b·L_b",
+          "latex": "M_b = \\frac{w_b L_b^2}{8}, \\quad P = w_b L_b"
+        },
+        {
+          "text": "P_u = n_p·P + own weight + F·H/(n_b·B)",
+          "latex": "P_u = n_p P + \\text{own weight} + \\frac{F H}{n_b B}"
+        },
+        {
+          "text": "U_c = P_u/(φ·F_cr·A), F_cr by E3 with H/r",
+          "latex": "U_c = \\frac{P_u}{\\phi F_{cr} A}"
+        },
+        {
+          "text": "T = F·√(H² + B²)/(n_b·B), A_br = T/(φ·F_y)",
+          "latex": "T = \\frac{F \\sqrt{H^2 + B^2}}{n_b B}, \\quad A_{br} = \\frac{T}{\\phi F_y}"
+        },
+        {
+          "text": "L_p = 1.76·r·√(E/F_y)",
+          "latex": "L_p = 1.76 r \\sqrt{\\frac{E}{F_y}}"
+        }
+      ],
+      "assumptions": [
+        "All members are pinned. The deck holds the top flange of the beams, and the beams brace the girders.",
+        "Interior girders and columns carry the full tributary area on both sides.",
+        "Sections are compact, with h/t_w up to 2.24·√(E/F_y) so that web shear is at yield. The table must hold such sections only.",
+        "The brace force is added to the interior column with full gravity load, which is on the safe side."
+      ],
+      "limitations": [
+        "This gives first sizes only. Connections, base plates, vibration, openings, pattern load and seismic rules are not covered.",
+        "For ASD this uses 1/Ω in place of φ.",
+        "Net section rupture of the brace and compression in the brace are not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "ANSI/AISC 360-16, Specification for Structural Steel Buildings",
+          "license_status": "method_cited",
+          "publisher": "American Institute of Steel Construction",
+          "section": "D1; D2 (D2-1); E3 (E3-1 to E3-4); F2.1 (F2-1), F2.2 (F2-5); G2.1(a) (G2-1)",
+          "note": "Tension, flexural buckling, plastic moment, limiting unbraced length L_p and web shear. φ = 0.90 and Ω = 1.67, for web shear φ = 1.00 and Ω = 1.50. Read from the AISC free PDF. Method cited; text not reproduced."
+        },
+        {
+          "title": "ASCE 7-02, Minimum Design Loads for Buildings and Other Structures",
+          "license_status": "method_cited",
+          "publisher": "American Society of Civil Engineers",
+          "section": "2.3.2 combinations 1 and 2; 2.4.1",
+          "note": "1.4D, 1.2D + 1.6L and D + L. Read on 2026-12-22."
+        },
+        {
+          "title": "Simple beams with uniform load and with equal, equally spaced point loads",
+          "license_status": "own_derivation",
+          "note": "Moment and midspan deflection of the girder are summed over the beam reactions. Column load from the tributary area of an interior column, brace force from the horizontal force."
+        }
+      ],
+      "related": [
+        "mechanical/G-3001",
+        "mechanical/G-2101",
+        "mechanical/G-9201",
+        "mechanical/G-8002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 3,
+          "hand_calculation": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "steel platform design",
+        "mezzanine framing preliminary sizing",
+        "platform beam girder column selection",
+        "lightest section platform beams",
+        "equipment platform bracing force",
+        "钢平台 初选截面",
+        "平台梁柱 柱间支撑",
+        "操作平台 钢结构估算",
+        "钢平台 用钢量",
+        "夹层平台 次梁 主梁"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9206-steel-platform-sizing",
+      "guidance": "Use this at the start of a platform or mezzanine design, before a model exists. Enter the bay, the loads, the deflection limits and a list of the sections you can buy. It picks the lightest section for beams, girders and columns, and returns the brace force and the steel mass per area. Check the chosen members, connections and vibration afterwards with the detailed calculations. It is part of the hosted service.",
+      "updated": "2026-12-22T19:50:39+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "7e4cf99ae51511ad",
+      "featured_case": "G-9206-V4",
+      "featured_cases": [
+        {
+          "id": "G-9206-V4",
+          "title": "Brace force by hand",
+          "kind": "hand_calculation",
+          "source": "200 kN on 4 braces, 4 m high and 3 m wide: 50·5/3 = 83.33 kN, area 83,333/(0.9·345) = 268.4 mm², radius 5000/300 = 16.67 mm. Beam spacing 6/3 = 2 m.",
+          "inputs": {
+            "beam_span": "5 m",
+            "girder_span": "6 m",
+            "panels": 3,
+            "column_height": "4 m",
+            "dead_load": "1 kPa",
+            "live_load": "4 kPa",
+            "yield_strength": "345 MPa",
+            "design_basis": "LRFD",
+            "live_deflection_ratio": 300,
+            "sections": [
+              {
+                "area": "130.26 cm^2",
+                "inertia": "74419 cm^4",
+                "plastic_modulus": "2863.2 cm^3",
+                "web_area": "66.0 cm^2",
+                "least_radius": "4.18 cm"
+              },
+              {
+                "area": "26.12 cm^2",
+                "inertia": "1761 cm^4",
+                "plastic_modulus": "200.2 cm^3",
+                "web_area": "11.0 cm^2",
+                "least_radius": "2.26 cm"
+              },
+              {
+                "area": "45.33 cm^2",
+                "inertia": "6933 cm^4",
+                "plastic_modulus": "522.1 cm^3",
+                "web_area": "19.5 cm^2",
+                "least_radius": "3.34 cm"
+              },
+              {
+                "area": "81.92 cm^2",
+                "inertia": "22965 cm^4",
+                "plastic_modulus": "1286.0 cm^3",
+                "web_area": "32.0 cm^2",
+                "least_radius": "4.6 cm"
+              },
+              {
+                "area": "39.1 cm^2",
+                "inertia": "1601 cm^4",
+                "plastic_modulus": "239.6 cm^3",
+                "web_area": "10.5 cm^2",
+                "least_radius": "3.79 cm"
+              },
+              {
+                "area": "62.08 cm^2",
+                "inertia": "4610 cm^4",
+                "plastic_modulus": "513.2 cm^3",
+                "web_area": "16.0 cm^2",
+                "least_radius": "5.08 cm"
+              },
+              {
+                "area": "36.42 cm^2",
+                "inertia": "3893 cm^4",
+                "plastic_modulus": "351.9 cm^3",
+                "web_area": "15.0 cm^2",
+                "least_radius": "2.84 cm"
+              },
+              {
+                "area": "110.8 cm^2",
+                "inertia": "46037 cm^4",
+                "plastic_modulus": "2096.4 cm^3",
+                "web_area": "50.0 cm^2",
+                "least_radius": "4.39 cm"
+              }
+            ],
+            "lateral_load": "200 kN",
+            "braces": 4,
+            "brace_width": "3 m"
+          },
+          "expect": {
+            "warnings": [
+              "girder_unbraced_length"
+            ],
+            "results": {
+              "beam_row": {
+                "value": 7.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "girder_row": {
+                "value": 4.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "column_row": {
+                "value": 5.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "beam_utilization": {
+                "value": 0.501832,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "girder_utilization": {
+                "value": 0.397618,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "column_utilization": {
+                "value": 0.568896,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "column_axial_force": {
+                "value": 305.699,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "brace_force": {
+                "value": 83.3333,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "brace_area": {
+                "value": 268.384,
+                "unit": "mm^2",
+                "rel_tol": 1e-05
+              },
+              "brace_least_radius": {
+                "value": 16.6667,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "steel_mass": {
+                "value": 31.2488,
+                "unit": "kg/m^2",
+                "rel_tol": 1e-05
+              },
+              "beam_spacing": {
+                "value": 2.0,
+                "unit": "m",
+                "rel_tol": 1e-05
+              },
+              "girder_plastic_length": {
+                "value": 1.94903,
+                "unit": "m",
                 "rel_tol": 1e-05
               }
             }
@@ -65076,7 +65702,7 @@
             "unit": "MPa",
             "reason": "Nominal stress ranges above 1000 MPa are implausible for welded steel; check the unit."
           },
-          "symbol_latex": "\\Delta\\sigma"
+          "symbol_latex": "\\Delta \\sigma"
         },
         {
           "name": "fat_class",
@@ -67399,7 +68025,7 @@
             "unit": "MPa",
             "reason": "Nominal stress ranges above 1000 MPa are implausible for welded steel; check the unit."
           },
-          "symbol_latex": "\\Delta\\sigma"
+          "symbol_latex": "\\Delta \\sigma"
         },
         {
           "name": "fat_class",
@@ -68265,7 +68891,7 @@
             "unit": "MPa",
             "reason": "Nominal stress ranges above 1000 MPa are implausible for welded steel; check the unit."
           },
-          "symbol_latex": "\\Delta\\sigma"
+          "symbol_latex": "\\Delta \\sigma"
         },
         {
           "name": "fat_class",
@@ -68954,7 +69580,7 @@
             "unit": "MPa",
             "reason": "Nominal stress ranges above 1000 MPa are implausible for welded joints; check the unit."
           },
-          "symbol_latex": "\\Delta\\sigma"
+          "symbol_latex": "\\Delta \\sigma"
         },
         {
           "name": "shear_stress_range",
@@ -69413,7 +70039,7 @@
             "unit": "MPa",
             "reason": "Stress ranges above 1000 MPa are implausible here; check the unit."
           },
-          "symbol_latex": "\\Delta\\sigma"
+          "symbol_latex": "\\Delta \\sigma"
         },
         {
           "name": "geometry_factor",

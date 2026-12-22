@@ -898,6 +898,7 @@ def test_published_slugs_never_change():
         "mechanical/G-9603": "g-9603-welded-h-section-tolerances",
         "mechanical/G-8304": "g-8304-fatigue-load-model-3",
         "mechanical/G-7204": "g-7204-gb-cold-formed-sections",
+        "mechanical/G-9206": "g-9206-steel-platform-sizing",
         "mechanical/V-6602": "v-6602-upending-lug-loads",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",

@@ -1659,6 +1659,18 @@ _PLANNED = (
         keywords=('GB 50018 section properties', 'Chinese cold-formed C section table', 'lipped channel C160x60x20x2.5', 'Z purlin section properties China', 'cold-formed square tube properties GB', '冷弯薄壁型钢 截面特性表', 'C 型钢 截面特性', 'Z 型钢 檩条 截面特性', '斜卷边 Z 形钢', '方管 惯性矩 截面模量'),
         related=('mechanical/G-7201', 'mechanical/G-7108', 'mechanical/G-7203'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-9206',
+        name='Steel platform: first sizes of beams, girders, columns and bracing (AISC 360-16)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Picks the lightest sections from your own list for the beams, girders and columns of a regular steel platform or mezzanine, by strength and deflection to AISC 360-16, and gives the brace force with the area the brace needs and the steel mass per area.'
+        ),
+        methods=('AISC 360-16 D2, E3, F2, G2.1; ASCE 7-02 2.3 and 2.4',),
+        keywords=('steel platform design', 'mezzanine framing preliminary sizing', 'platform beam girder column selection', 'lightest section platform beams', 'equipment platform bracing force', '钢平台 初选截面', '平台梁柱 柱间支撑', '操作平台 钢结构估算', '钢平台 用钢量', '夹层平台 次梁 主梁'),
+        related=('mechanical/G-3001', 'mechanical/G-2101', 'mechanical/G-9201', 'mechanical/G-8002'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
