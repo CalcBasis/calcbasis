@@ -1,0 +1,211 @@
+calculation: mechanical/T-4001
+cases:
+- id: T-4001-V1
+  title: 10 m tank with a 15° cone and 0.8 kPa of snow
+  kind: hand_calculation
+  source: Weight of the plate and needed thickness brought into balance by bisection.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    roof_slope:
+      value: 15.0
+      unit: deg
+    snow_load:
+      value: 0.8
+      unit: kPa
+    corrosion_allowance:
+      value: 1.0
+      unit: mm
+    allowable_stress:
+      value: 140.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      required_thickness:
+        value: 8.18365491
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_balanced:
+        value: 8.18365491
+        unit: mm
+        rel_tol: 1.0e-06
+      thickness_unbalanced:
+        value: 7.61750193
+        unit: mm
+        rel_tol: 1.0e-06
+      load_balanced:
+        value: 1.75221962
+        unit: kPa
+        rel_tol: 1.0e-06
+      load_unbalanced:
+        value: 1.95221962
+        unit: kPa
+        rel_tol: 1.0e-06
+      plate_load:
+        value: 0.652219625
+        unit: kPa
+        rel_tol: 1.0e-06
+      joint_area:
+        value: 650.516324
+        unit: mm**2
+        rel_tol: 1.0e-06
+      roof_rise:
+        value: 1.33974596
+        unit: m
+        rel_tol: 1.0e-06
+      roof_area:
+        value: 81.3104011
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: T-4001-V2
+  title: Given 10 mm plate and heavy snow
+  kind: hand_calculation
+  source: Loads by hand with the weight of 10 mm plate.
+  inputs:
+    diameter:
+      value: 12.0
+      unit: m
+    roof_slope:
+      value: 20.0
+      unit: deg
+    snow_load:
+      value: 1.5
+      unit: kPa
+    added_dead_load:
+      value: 0.1
+      unit: kPa
+    nominal_thickness:
+      value: 10.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      required_thickness:
+        value: 7.8218715
+        unit: mm
+        rel_tol: 1.0e-06
+      load_balanced:
+        value: 2.51922749
+        unit: kPa
+        rel_tol: 1.0e-06
+      load_unbalanced:
+        value: 3.26922749
+        unit: kPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 78.218715
+        unit: percent
+        rel_tol: 1.0e-06
+- id: T-4001-X1
+  title: Thickness by the US formula
+  kind: cross_check
+  source: D/(400·sin θ)·√(T/45) in feet, lbf/ft² and inches, converted; the constants differ by about 1 %.
+  inputs:
+    diameter:
+      value: 9.0
+      unit: m
+    roof_slope:
+      value: 30.0
+      unit: deg
+    nominal_thickness:
+      value: 8.0
+      unit: mm
+  expect:
+    results:
+      thickness_balanced:
+        value: 3.4381254
+        unit: mm
+        rel_tol: 0.015
+- id: T-4001-B1
+  title: 'Small roof: 5 mm decide'
+  kind: boundary
+  source: A 3 m roof of 30° needs far less than 5 mm.
+  inputs:
+    diameter:
+      value: 3.0
+      unit: m
+    roof_slope:
+      value: 30.0
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      required_thickness:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-4001-B2
+  title: 'Slope below 10°: snow stays balanced'
+  kind: boundary
+  source: '5.2.1 h: the unbalanced load equals the balanced one up to 10°.'
+  inputs:
+    diameter:
+      value: 6.0
+      unit: m
+    roof_slope:
+      value: 9.8
+      unit: deg
+    snow_load:
+      value: 1.2
+      unit: kPa
+    nominal_thickness:
+      value: 8.0
+      unit: mm
+  expect:
+    results:
+      load_balanced:
+        value: 1.92497735
+        unit: kPa
+        rel_tol: 1.0e-06
+      load_unbalanced:
+        value: 1.92497735
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: T-4001-W1
+  title: Plate too thin
+  kind: hand_calculation
+  source: 6 mm plate on a 12 m roof; loads by hand.
+  inputs:
+    diameter:
+      value: 12.0
+      unit: m
+    roof_slope:
+      value: 20.0
+      unit: deg
+    nominal_thickness:
+      value: 6.0
+      unit: mm
+  expect:
+    warnings:
+    - too_thin
+    results:
+      required_thickness:
+        value: 6.21706323
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-4001-R1
+  title: Cone too flat
+  kind: reject
+  source: 5° is below 9.5°.
+  inputs:
+    diameter:
+      value: 10.0
+      unit: m
+    roof_slope:
+      value: 5.0
+      unit: deg
+  expect_error: out_of_scope
+- id: T-4001-R2
+  title: Roof too large to carry itself
+  kind: reject
+  source: A 40 m cone of 15° needs more than 13 mm.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: m
+    roof_slope:
+      value: 15.0
+      unit: deg
+  expect_error: out_of_scope

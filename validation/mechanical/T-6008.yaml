@@ -1,0 +1,192 @@
+calculation: mechanical/T-6008
+cases:
+- id: T-6008-V1
+  title: 8 m tank with 12 anchors
+  kind: hand_calculation
+  source: w_AB = 1.273·2000/64 − 5·0.96 + 1·8/4.
+  inputs:
+    ringwall_moment:
+      value: 2000.0
+      unit: kN*m
+    diameter:
+      value: 8.0
+      unit: m
+    shell_load:
+      value: 5.0
+      unit: kN/m
+    anchors: 12
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+    vertical_acceleration: 0.1
+    internal_pressure:
+      value: 1.0
+      unit: kPa
+    anchor_area:
+      value: 700.0
+      unit: mm**2
+  expect:
+    no_warnings: true
+    results:
+      uplift:
+        value: 36.98125
+        unit: kN/m
+        rel_tol: 1.0e-06
+      anchor_load:
+        value: 77.4533489
+        unit: kN
+        rel_tol: 1.0e-06
+      required_area:
+        value: 387.266744
+        unit: mm**2
+        rel_tol: 1.0e-06
+      attachment_load:
+        value: 175.0
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 55.3238206
+        unit: percent
+        rel_tol: 1.0e-06
+      anchor_spacing:
+        value: 2.0943951
+        unit: m
+        rel_tol: 1.0e-06
+      fewest_anchors:
+        value: 9.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      allowable_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: T-6008-X1
+  title: Load from the bolt circle
+  kind: cross_check
+  source: Largest bolt load M·r/Σ(r·cos θ)² = 4·M/(n·D) for 12 anchors on the circle, less the weight.
+  inputs:
+    ringwall_moment:
+      value: 1000.0
+      unit: kN*m
+    diameter:
+      value: 8.0
+      unit: m
+    shell_load:
+      value: 5.0
+      unit: kN/m
+    anchors: 12
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+  expect:
+    results:
+      anchor_load:
+        value: 31.1946912
+        unit: kN
+        rel_tol: 0.001
+- id: T-6008-V2
+  title: 'Strong anchors: three times the load counts'
+  kind: hand_calculation
+  source: 3·P_AB is smaller than F_y·A_b.
+  inputs:
+    ringwall_moment:
+      value: 2000.0
+      unit: kN*m
+    diameter:
+      value: 8.0
+      unit: m
+    shell_load:
+      value: 5.0
+      unit: kN/m
+    anchors: 12
+    anchor_yield:
+      value: 400.0
+      unit: MPa
+    anchor_area:
+      value: 1500.0
+      unit: mm**2
+  expect:
+    results:
+      attachment_load:
+        value: 218.537039
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-6008-B1
+  title: The weight is enough
+  kind: boundary
+  source: w_AB = 1.273·100/64 − 5 is negative.
+  inputs:
+    ringwall_moment:
+      value: 100.0
+      unit: kN*m
+    diameter:
+      value: 8.0
+      unit: m
+    shell_load:
+      value: 5.0
+      unit: kN/m
+    anchors: 12
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+  expect:
+    warnings:
+    - no_uplift
+    results:
+      uplift:
+        value: -3.0109375
+        unit: kN/m
+        rel_tol: 1.0e-06
+      anchor_load:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: T-6008-B2
+  title: Too few and too small anchors
+  kind: boundary
+  source: Five anchors on a 3 m tank; at least six are needed.
+  inputs:
+    ringwall_moment:
+      value: 500.0
+      unit: kN*m
+    diameter:
+      value: 3.0
+      unit: m
+    shell_load:
+      value: 5.0
+      unit: kN/m
+    anchors: 5
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+    anchor_area:
+      value: 500.0
+      unit: mm**2
+  expect:
+    warnings:
+    - too_few_anchors
+    - anchor_too_small
+    results:
+      fewest_anchors:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-6008-R1
+  title: No anchors
+  kind: reject
+  source: The number has to be above zero.
+  inputs:
+    ringwall_moment:
+      value: 500.0
+      unit: kN*m
+    diameter:
+      value: 3.0
+      unit: m
+    shell_load:
+      value: 5.0
+      unit: kN/m
+    anchors: 0
+    anchor_yield:
+      value: 250.0
+      unit: MPa
+  expect_error: out_of_scope

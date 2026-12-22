@@ -1,0 +1,139 @@
+calculation: mechanical/T-6010
+cases:
+- id: T-6010-P1
+  title: Example 7, stability of tank and foundation
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Annex EC, example 7: stability ratio 10.8. Weights
+    13,722,000 + 80,900 + 315,600 + 1,413,716 + 721,300 lb, M_s = 75,000,000 ft·lbf.'
+  inputs:
+    base_shear:
+      value: 6368.96370873
+      unit: kN
+    tank_weight:
+      value: 1403.85874178
+      unit: kN
+    liquid_weight:
+      value: 61038.4970046
+      unit: kN
+    bottom_weight:
+      value: 359.861128675
+      unit: kN
+    slab_moment:
+      value: 101686.346125
+      unit: kN*m
+    diameter:
+      value: 30.48
+      unit: m
+    foundation_weight:
+      value: 6288.52206904
+      unit: kN
+    soil_weight:
+      value: 3208.50225109
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      stability_ratio:
+        value: 10.8
+        unit: '1'
+        rel_tol: 0.005
+- id: T-6010-V1
+  title: Sliding with vertical acceleration
+  kind: hand_calculation
+  source: V_s = 0.3·(1000 + 400 + 60000)·0.96 = 17683.2 kN.
+  inputs:
+    base_shear:
+      value: 12000.0
+      unit: kN
+    tank_weight:
+      value: 1000.0
+      unit: kN
+    liquid_weight:
+      value: 60000.0
+      unit: kN
+    bottom_weight:
+      value: 400.0
+      unit: kN
+    friction: 0.3
+    vertical_acceleration: 0.1
+  expect:
+    results:
+      sliding_resistance:
+        value: 17683.2
+        unit: kN
+        rel_tol: 1.0e-06
+      utilization:
+        value: 67.8610206
+        unit: percent
+        rel_tol: 1.0e-06
+      required_friction:
+        value: 0.203583062
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-6010-B1
+  title: Tank that slides and tips
+  kind: boundary
+  source: V_s = 0.4·1100 = 440 kN; S_o = 5·1100/4000 = 1.375.
+  inputs:
+    base_shear:
+      value: 500.0
+      unit: kN
+    tank_weight:
+      value: 100.0
+      unit: kN
+    liquid_weight:
+      value: 1000.0
+      unit: kN
+    slab_moment:
+      value: 4000.0
+      unit: kN*m
+    diameter:
+      value: 10.0
+      unit: m
+  expect:
+    warnings:
+    - sliding
+    - overturning
+    results:
+      utilization:
+        value: 113.636364
+        unit: percent
+        rel_tol: 1.0e-06
+      stability_ratio:
+        value: 1.375
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-6010-R1
+  title: Friction above 0.4
+  kind: reject
+  source: API 650 allows 0.4 at most.
+  inputs:
+    base_shear:
+      value: 500.0
+      unit: kN
+    tank_weight:
+      value: 100.0
+      unit: kN
+    liquid_weight:
+      value: 1000.0
+      unit: kN
+    friction: 0.5
+  expect_error: out_of_scope
+- id: T-6010-R2
+  title: Moment without a diameter
+  kind: reject
+  source: The lever arm is half the diameter.
+  inputs:
+    base_shear:
+      value: 500.0
+      unit: kN
+    tank_weight:
+      value: 100.0
+      unit: kN
+    liquid_weight:
+      value: 1000.0
+      unit: kN
+    slab_moment:
+      value: 4000.0
+      unit: kN*m
+  expect_error: missing_input

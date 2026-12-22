@@ -1,0 +1,106 @@
+calculation: mechanical/T-6011
+cases:
+- id: T-6011-P1
+  title: Tank without anchors that lifts, on a berm
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table E-8: 100 mm up, 25 mm down, 50 mm sideways.'
+  inputs:
+    anchorage_ratio: 1.2
+    design_short_acceleration: 0.6
+  expect:
+    no_warnings: true
+    results:
+      upward:
+        value: 100.0
+        unit: mm
+        rel_tol: 1.0e-06
+      downward:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-6011-P2
+  title: Tank with anchors
+  kind: published
+  source: 'API Standard 650, 11th edition with Addendum 3 (2011), Table E-8: 25 mm up, 13 mm down, 13 mm sideways.'
+  inputs:
+    anchorage: mechanical
+    design_short_acceleration: 0.6
+  expect:
+    results:
+      upward:
+        value: 25.0
+        unit: mm
+        rel_tol: 1.0e-06
+      downward:
+        value: 13.0
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal:
+        value: 13.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-6011-V1
+  title: Estimated uplift
+  kind: hand_calculation
+  source: 12.1·250·0.8²/8 = 242 mm.
+  inputs:
+    anchorage_ratio: 1.2
+    design_short_acceleration: 0.6
+    annular_yield:
+      value: 250.0
+      unit: MPa
+    annular_width:
+      value: 0.8
+      unit: m
+    annular_thickness:
+      value: 8.0
+      unit: mm
+  expect:
+    warnings:
+    - uplift_above_table
+    results:
+      estimated_uplift:
+        value: 242.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-6011-B1
+  title: J = 0.785 on a ringwall, low hazard
+  kind: boundary
+  source: No uplift at the limit; all values times 0.7.
+  inputs:
+    anchorage_ratio: 0.785
+    foundation: ringwall
+    design_short_acceleration: 0.05
+  expect:
+    results:
+      upward:
+        value: 17.5
+        unit: mm
+        rel_tol: 1.0e-06
+      downward:
+        value: 9.1
+        unit: mm
+        rel_tol: 1.0e-06
+      horizontal:
+        value: 35.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-6011-R1
+  title: No anchorage ratio
+  kind: reject
+  source: A tank without anchors needs J.
+  inputs:
+    design_short_acceleration: 0.6
+  expect_error: missing_input
+- id: T-6011-R2
+  title: J above 1.54
+  kind: reject
+  source: Such a tank is not stable.
+  inputs:
+    design_short_acceleration: 0.6
+    anchorage_ratio: 2.0
+  expect_error: out_of_scope

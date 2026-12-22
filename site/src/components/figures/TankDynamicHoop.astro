@@ -1,0 +1,24 @@
+---
+/** Hoop forces in the shell from the liquid at rest and in motion. Slots: H, Y, t, Nh, Ni, Nc, D. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 280" role="img" aria-label="Hoop force over the height of the shell in three parts: the force of the liquid at rest grows evenly with depth, the impulsive part grows and flattens towards the bottom, the sloshing part is largest at the surface.">
+  <Defs />
+  <rect x="24" y="50" width="78" height="170" fill="#cfe3ee" /><path d="M24 50 H102" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M102 30 V220 H20" fill="none" stroke="#14232b" stroke-width="4" />
+  <path d="M20 222 H430" stroke="#3a4a52" stroke-width="1" />
+  <g fill="#f3ddd4" stroke="#b93a0a" stroke-width="1.5">
+    <path d="M176 50 L256 220 H176 Z" /><path d="M280 50 C304 90 322 150 326 220 H280 Z" /><path d="M356 50 H386 C374 90 368 150 366 220 H356 Z" />
+  </g>
+  <g stroke="#14232b" stroke-width="2"><path d="M176 50 V220 M280 50 V220 M356 50 V220" /></g>
+  <path d="M106 176 H420" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 3" />
+  <path d="M106 50 H420" stroke="#3a4a52" stroke-width="1" stroke-dasharray="4 3" />
+  <g stroke="#3a4a52" stroke-width="1"><line x1="140" y1="52" x2="140" y2="174" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="50" y1="52" x2="50" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1="74" y1="200" x2="98" y2="200" marker-end="url(#ah)" /><line x1="130" y1="200" x2="106" y2="200" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.Y} x={148} y={118} /><Sym s={l.H} x={58} y={130} /><Sym s={l.t} x={120} y={194} /></g>
+  <g class="sym load"><Sym s={l.Nh} x={196} y={244} /><Sym s={l.Ni} x={292} y={244} /><Sym s={l.Nc} x={352} y={244} /></g>
+  <g class="note"><text x="190" y="264">at rest</text><text x="274" y="264">impulsive</text><text x="348" y="264">sloshing</text></g>
+</svg>

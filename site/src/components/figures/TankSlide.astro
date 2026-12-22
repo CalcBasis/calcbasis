@@ -1,0 +1,25 @@
+---
+/** Friction that holds a tank in place. Slots: F (horizontal force), R (friction), W, Fu (uplift), H, Hs, D, Wfd, Wg, M. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 290" role="img" aria-label="Side view of a tank on its foundation. A horizontal force pushes the tank; friction under the bottom holds it.">
+  <Defs />
+  <rect x="140" y="130" width="180" height="90" fill="#cfe3ee" /><path d="M140 130 H320" stroke="#2f6f8f" stroke-width="1.5" />
+  <path d="M140 70 V220 H320 V70 L230 50 Z" fill="none" stroke="#14232b" stroke-width="2.5" />
+  <path d="M116 222 H344 V250 H116 Z" fill="#e9e3d6" stroke="#3a4a52" stroke-width="1" />
+  <line x1="70" y1="158" x2="136" y2="158" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  {l.Fu && <line x1="230" y1="46" x2="230" y2="12" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  {l.M && <path d="M196 112 A44 36 0 0 1 262 112" fill="none" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#2f6f8f" stroke-width="2.5"><line x1="230" y1="156" x2="230" y2="204" marker-end="url(#ah)" /><line x1="290" y1="227" x2="180" y2="227" marker-end="url(#ah)" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.H && <><path d="M324 130 H364" /><line x1="354" y1="132" x2="354" y2="218" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    {l.Hs && <><path d="M324 70 H402" /><path d="M348 221 H402" /><line x1="392" y1="72" x2="392" y2="219" marker-start="url(#ah)" marker-end="url(#ah)" /></>}
+    <path d="M140 254 V276 M320 254 V276" /><line x1="142" y1="268" x2="318" y2="268" marker-start="url(#ah)" marker-end="url(#ah)" />
+  </g>
+  <g class="sym"><Sym s={l.W} x={240} y={184} /><Sym s={l.R} x={296} y={243} /><Sym s={l.H} x={362} y={180} /><Sym s={l.Hs} x={400} y={150} /><Sym s={l.D} x={224} y={287} /></g>
+  <g class="sym"><Sym s={l.Wfd} x={124} y={243} /></g>
+  <g class="sym load"><Sym s={l.F} x={90} y={148} /><Sym s={l.Fu} x={240} y={28} /><Sym s={l.M} x={222} y={122} /></g>
+</svg>
