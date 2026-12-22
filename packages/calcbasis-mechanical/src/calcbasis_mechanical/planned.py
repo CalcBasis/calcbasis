@@ -1551,6 +1551,30 @@ _PLANNED = (
         keywords=('lattice tower leg force', 'square lattice tower bracing', 'telecom tower panel check', 'Eiffel effect least brace force', 'GB 50135 high-rising structures', '格构塔', '钢塔架 塔柱', '斜杆最小内力', '通信塔 电视塔 高耸结构设计标准'),
         related=('mechanical/G-2302',),
     ),
+    PlannedCalculation(
+        id='mechanical/G-9411',
+        name='Cylindrical shell buckling under combined loads (NASA SP-8007)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Elastic buckling of an unstiffened circular steel cylinder, such as a chimney, mast or silo wall, under axial compression, bending, external or internal pressure and torsion, with the lower-bound correlation factors and the linear interaction of NASA SP-8007.'
+        ),
+        methods=('NASA SP-8007 (1968) sections 4.2.1 to 4.2.5, equations 1 to 35',),
+        keywords=('cylindrical shell buckling', 'shell buckling interaction axial bending pressure torsion', 'NASA SP-8007 knockdown factor', 'steel chimney shell local buckling', '圆柱壳屈曲', '圆柱钢壳稳定', '轴压环压剪切组合屈曲', '薄壁圆筒局部稳定'),
+        related=('mechanical/V-3305', 'mechanical/G-9401', 'mechanical/G-9406'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8601',
+        name='Corrosion class and coating thickness of building steel (JGJ/T 251)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Atmospheric corrosion class of steel in buildings from the type of air and its humidity by the Chinese specification JGJ/T 251-2011, with the corrosion rate, the protection efficiency of a coating and the least thickness of paint or sprayed metal for the planned coating life.'
+        ),
+        methods=('JGJ/T 251-2011 tables 3.1.2, 3.1.5, 3.3.5 and 3.4.3',),
+        keywords=('atmospheric corrosion class steel', 'coating thickness for steel structure', 'zinc aluminium thermal spray thickness', 'JGJ/T 251 corrosion protection', '钢结构防腐 涂层厚度', '大气腐蚀性等级', '金属热喷涂 最小厚度', '建筑钢结构防腐蚀技术规程 JGJ/T 251'),
+        related=('mechanical/G-8602',),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

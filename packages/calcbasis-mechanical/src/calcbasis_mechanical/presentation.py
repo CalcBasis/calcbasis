@@ -2674,6 +2674,20 @@ PIPING = {
             "Use this for one X-braced panel of a square, straight or tapered steel lattice tower to the Chinese standard GB 50135-2019. Give the panel geometry and the design moment, shear and weight at its top: it finds the leg and brace forces, applies the least brace force where the legs carry most of the shear, and checks strength, stability and slenderness. It is part of the hosted service."
         ),
     },
+    "mechanical/G-9411": {
+        "group": "steel-systems",
+        "slug": "g-9411-cylindrical-shell-buckling",
+        "guidance": (
+            "Use this for the wall of a thin unstiffened steel cylinder, such as a chimney, mast or silo, under any mix of axial force, bending, external or internal pressure and torsion. It gives the critical load of each from NASA SP-8007 and adds the load ratios. It is not a check by EN 1993-1-6, and it warns when buckling is no longer elastic. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-8601": {
+        "group": "steel-systems",
+        "slug": "g-8601-jgj-corrosion-class",
+        "guidance": (
+            "Use this to plan the corrosion protection of steel in a building to the Chinese specification JGJ/T 251: from the type of air and its humidity it gives the corrosion class, the corrosion rate of bare steel and the least thickness of paint or sprayed metal for the planned coating life. Carry the rate and the protection efficiency into G-8602 for steel that cannot be painted again. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
