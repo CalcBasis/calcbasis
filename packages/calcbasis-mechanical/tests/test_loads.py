@@ -274,3 +274,25 @@ def test_minimum_shear_factor_is_continuous():
     lam = [_run("L-8103", design_acceleration="0.20g", fundamental_period=f"{t} s")["minimum_shear_coefficient"]
            for t in (3.5, 4.25, 5.0, 5.5)]  # fmt: skip
     assert lam == pytest.approx([0.032, 0.032 * 5.25 / 6, 0.024, 0.024])
+
+
+# --- batch 5: GB seismic checks ------------------------------------------------------------------------
+
+
+def test_vertical_forces_add_up_to_the_total():
+    rows = [{"gravity": "5000 kN", "height": f"{3 * i} m"} for i in range(1, 9)]
+    out = _run("L-8106", method="tall_building", intensity="9", storeys=rows, alpha_max=0.32, storey=1)
+    assert out["storey_axial_force"] == pytest.approx(out["vertical_action"])
+    assert out["vertical_action"] == pytest.approx(0.65 * 0.32 * 0.75 * 40000)
+
+
+def test_joint_width_grows_with_intensity():
+    widths = [_run("L-8114", height="33 m", intensity=i, structural_system="frame")["joint_width"]
+              for i in ("6", "7", "8", "9")]  # fmt: skip
+    assert widths == pytest.approx([172, 190, 220, 280])
+
+
+def test_drift_limits_order():
+    limits = [_run("L-8109", structure_type=t, storey_height="3000 mm")["allowable_drift"]
+              for t in ("rc_wall_tube_in_tube", "rc_frame_wall", "rc_frame", "steel")]  # fmt: skip
+    assert limits == sorted(limits)
