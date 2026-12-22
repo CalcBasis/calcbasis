@@ -428,3 +428,23 @@ def test_en_displacement_and_neighbour_heights_are_continuous():
     for x in (60.0, 120.0):
         below, above = (neighbour_height(80.0, 30.0, 12.0, x + e)[0] for e in (-1e-9, 1e-9))
         assert below == pytest.approx(above)
+
+
+def test_en_cylinder_coefficient_matches_the_corners_of_figure_7_28():
+    from calcbasis_mechanical.loads._en_wind import cylinder_coefficient
+
+    assert cylinder_coefficient(1.0e5, 1e-3) == pytest.approx(1.2)
+    assert cylinder_coefficient(4.0e5, 1e-5) == pytest.approx(0.4, abs=0.01)
+    ends = [cylinder_coefficient(1e7, k) for k in (1e-2, 1e-3, 1e-4, 1e-5)]
+    assert ends == pytest.approx([1.07, 0.94, 0.81, 0.69], abs=0.01)
+
+
+def test_en_end_effect_factor_rises_with_slenderness_and_falls_with_solidity():
+    from calcbasis_mechanical.loads.l3213_en_end_effect_factor import end_effect
+
+    for phi in (0.1, 0.5, 0.9, 0.95, 1.0):
+        values = [end_effect(lam, phi) for lam in (1, 3, 10, 30, 70, 200)]
+        assert values == sorted(values)
+    for lam in (1, 10, 70):
+        values = [end_effect(lam, phi) for phi in (0.1, 0.5, 0.9, 0.95, 1.0)]
+        assert values == sorted(values, reverse=True)

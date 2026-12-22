@@ -140,7 +140,7 @@
     "wind-eurocode": {
       "name": "Wind actions to EN 1991-1-4",
       "name_zh": "风荷载（欧标 EN 1991-1-4）",
-      "description": "Wind velocity profile, turbulence and peak velocity pressure of Eurocode 1 by terrain category, orography, pressure coefficients, friction, natural frequency, vortex shedding and galloping, with the recommended values of the code as defaults."
+      "description": "Wind velocity profile, turbulence and peak velocity pressure of Eurocode 1 by terrain category, orography, pressure and force coefficients, friction, natural frequency, vortex shedding and galloping, with the recommended values of the code as defaults."
     },
     "snow-eurocode": {
       "name": "Snow loads to EN 1991-1-3",
@@ -344,7 +344,7 @@
     }
   },
   "counts": {
-    "available": 1257,
+    "available": 1266,
     "hosted": 109,
     "planned": 0
   },
@@ -189039,7 +189039,7 @@
       "group": "wind-eurocode",
       "slug": "l-3003-en-orography-factor",
       "guidance": "Use this for a site on or near an isolated hill, ridge, cliff or escarpment, to raise the mean wind velocity by the orography factor.",
-      "updated": "2026-12-22T13:45:34+00:00",
+      "updated": "2026-12-22T13:45:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -189743,7 +189743,7 @@
       "group": "wind-eurocode",
       "slug": "l-3007-en-displacement-height",
       "guidance": "Use this for a building behind closely spaced lower buildings, or for a low structure beside a much taller one.",
-      "updated": "2026-12-22T13:45:34+00:00",
+      "updated": "2026-12-22T13:45:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -189919,7 +189919,7 @@
       "group": "wind-eurocode",
       "slug": "l-3009-en-reference-height",
       "guidance": "Use this to find the height at which to take the velocity pressure for each part of a windward wall of a tall building.",
-      "updated": "2026-12-22T13:45:34+00:00",
+      "updated": "2026-12-22T13:45:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -190068,7 +190068,7 @@
       "group": "wind-eurocode",
       "slug": "l-3102-en-cpe-loaded-area",
       "guidance": "Use this for cladding, purlins and fixings whose loaded area lies between 1 and 10 square metres.",
-      "updated": "2026-12-22T13:45:34+00:00",
+      "updated": "2026-12-22T13:45:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -190269,7 +190269,7 @@
       "group": "wind-eurocode",
       "slug": "l-3109-en-internal-pressure",
       "guidance": "Use this for the internal pressure that acts together with the external pressure on walls and roofs.",
-      "updated": "2026-12-22T13:45:34+00:00",
+      "updated": "2026-12-22T13:45:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -190459,7 +190459,7 @@
       "group": "wind-eurocode",
       "slug": "l-3111-en-lack-of-correlation",
       "guidance": "Use this for the overall wind force on a building from windward and leeward walls together.",
-      "updated": "2026-12-22T13:45:34+00:00",
+      "updated": "2026-12-22T13:45:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -190476,6 +190476,217 @@
         }
       ],
       "featured_case": "L-3111-V1"
+    },
+    {
+      "id": "mechanical/L-3203",
+      "name": "Wind force on a signboard (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Wind force on a signboard or billboard with the force coefficient 1.8 of EN 1991-1-4 7.4.3, the reference height at the centre of the board, the torsional moment from the eccentricity of a quarter of the width and the overturning moment at the ground.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "width",
+          "description": "Width of the board.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "height",
+          "description": "Height of the board.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "clearance",
+          "description": "Clear height between the ground and the board.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_g",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "z_{g}"
+        },
+        {
+          "name": "velocity_pressure",
+          "description": "Peak velocity pressure at the reference height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_p",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "q_{p}"
+        },
+        {
+          "name": "structural_factor",
+          "description": "Structural factor c_s c_d.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_s c_d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.5,
+            "hard_min_exclusive": false,
+            "hard_max": 5.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Stiff board and posts; check slender posts separately.",
+            "unit": "1"
+          },
+          "symbol_latex": "c_s c_d"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wind_force",
+          "description": "Force normal to the board.",
+          "unit": "kN",
+          "symbol": "F_w",
+          "symbol_latex": "F_w"
+        },
+        {
+          "name": "torsional_moment",
+          "description": "Moment about the vertical axis from the eccentricity.",
+          "unit": "kN*m",
+          "symbol": "T_w",
+          "symbol_latex": "T_w"
+        },
+        {
+          "name": "overturning_moment",
+          "description": "Moment at ground level.",
+          "unit": "kN*m",
+          "symbol": "M_w",
+          "symbol_latex": "M_w"
+        },
+        {
+          "name": "reference_height",
+          "description": "Height of the force and reference height for q_p.",
+          "unit": "m",
+          "symbol": "z_e",
+          "symbol_latex": "z_e"
+        },
+        {
+          "name": "eccentricity",
+          "description": "Horizontal eccentricity, to either side.",
+          "unit": "m",
+          "symbol": "e",
+          "symbol_latex": "e"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "force_coefficient",
+          "description": "Force coefficient.",
+          "unit": "1",
+          "symbol": "c_f",
+          "symbol_latex": "c_f"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "F_w = c_s c_d c_f q_p b h, c_f = 1.8",
+          "latex": "F_w = c_s c_d\\, c_f\\, q_p\\, b\\, h, \\quad c_f = 1.8"
+        },
+        {
+          "text": "z_e = z_g + h/2, M_w = F_w z_e",
+          "latex": "z_e = z_g + h/2, \\quad M_w = F_w z_e"
+        },
+        {
+          "text": "e = ± 0.25 b, T_w = F_w e",
+          "latex": "e = \\pm 0.25\\, b, \\quad T_w = F_w e"
+        }
+      ],
+      "assumptions": [
+        "Wind on the posts is not included."
+      ],
+      "limitations": [
+        "Not for boards wider than high within h/4 of the ground; those count as free-standing walls.",
+        "Divergence and stall flutter must be checked separately."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.4.3, expressions (7.7) and (7.8), Figure 7.21",
+          "note": "c_f = 1.80, e = ±0.25b, z_e = z_g + h/2. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3005",
+        "mechanical/L-3204",
+        "mechanical/L-3205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3203.yaml"
+      },
+      "name_zh": "欧标标志牌、广告牌风荷载与偏心（EN 1991-1-4 7.4.3）",
+      "keywords": [
+        "EN 1991-1-4",
+        "signboard",
+        "billboard",
+        "sign wind load",
+        "eccentricity",
+        "欧标标志牌风荷载",
+        "广告牌力系数"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3203-en-signboard",
+      "guidance": "Use this for the wind force, torsion and overturning moment of a free-standing sign or billboard.",
+      "updated": "2026-12-22T14:00:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3203-V1"
     },
     {
       "id": "mechanical/L-3204",
@@ -190669,7 +190880,7 @@
       "group": "wind-eurocode",
       "slug": "l-3204-en-wind-friction",
       "guidance": "Use this for wind blowing along a long building, where friction on walls and roof adds to the longitudinal force.",
-      "updated": "2026-12-22T13:45:34+00:00",
+      "updated": "2026-12-22T13:45:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -190686,6 +190897,1582 @@
         }
       ],
       "featured_case": "L-3204-V1"
+    },
+    {
+      "id": "mechanical/L-3205",
+      "name": "Force coefficient of rectangular sections (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Force coefficient c_f = c_f,0 ψ_r ψ_λ of a member or slender building with a rectangular section and wind normal to a face (EN 1991-1-4 7.6): c_f,0 by d/b from Figure 7.23, the reduction for rounded corners of square sections, and the wind load per metre.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "width",
+          "description": "Width of the face normal to the wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth along the wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "corner_radius",
+          "description": "Corner radius of a square section.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "r",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "r"
+        },
+        {
+          "name": "end_effect_factor",
+          "description": "End-effect factor (mechanical/L-3213).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "1.0 means no free-end flow, the safe value.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_\\lambda"
+        },
+        {
+          "name": "velocity_pressure",
+          "description": "Peak velocity pressure at the reference height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_p",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "q_{p}"
+        },
+        {
+          "name": "length",
+          "description": "Length of the member, for the total force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "force_coefficient",
+          "description": "Force coefficient.",
+          "unit": "1",
+          "symbol": "c_f",
+          "symbol_latex": "c_f"
+        },
+        {
+          "name": "line_load",
+          "description": "Wind load per unit length.",
+          "unit": "kN/m",
+          "symbol": "f_w",
+          "symbol_latex": "f_w"
+        },
+        {
+          "name": "wind_force",
+          "description": "Wind force on the length.",
+          "unit": "kN",
+          "symbol": "F_w",
+          "symbol_latex": "F_w"
+        },
+        {
+          "name": "basic_coefficient",
+          "description": "Coefficient without free-end flow, sharp corners.",
+          "unit": "1",
+          "symbol": "c_f,0",
+          "symbol_latex": "c_{f,0}"
+        },
+        {
+          "name": "corner_factor",
+          "description": "Reduction for rounded corners.",
+          "unit": "1",
+          "symbol": "ψ_r",
+          "symbol_latex": "\\psi_r"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "depth_ratio",
+          "description": "Depth over width.",
+          "unit": "1",
+          "symbol": "d/b",
+          "symbol_latex": "d/b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "c_f = c_f,0 ψ_r ψ_λ",
+          "latex": "c_f = c_{f,0}\\, \\psi_r\\, \\psi_\\lambda"
+        },
+        {
+          "text": "c_f,0 = 2.0 (d/b ≤ 0.2), 2.4 (0.7), 2.1 (1), 1.65 (2), 1.0 (5), 0.9 (d/b ≥ 10), linear in log d/b",
+          "latex": "c_{f,0}(d/b):\\ 2.0\\ (0.2),\\ 2.4\\ (0.7),\\ 2.1\\ (1),\\ 1.65\\ (2),\\ 1.0\\ (5),\\ 0.9\\ (10)"
+        },
+        {
+          "text": "ψ_r = 1 − 2.5 r/b ≥ 0.5",
+          "latex": "\\psi_r = 1 - 2.5\\, r/b \\ge 0.5"
+        },
+        {
+          "text": "f_w = c_f q_p b, F_w = f_w l",
+          "latex": "f_w = c_f\\, q_p\\, b, \\quad F_w = f_w l"
+        }
+      ],
+      "assumptions": [
+        "The structural factor c_s c_d is 1; multiply the load by it for flexible structures.",
+        "Between the labelled points of Figure 7.23 the value is linear in the logarithm of d/b."
+      ],
+      "limitations": [
+        "Wind normal to a face only.",
+        "Figure 7.24 gives approximate upper bounds of ψ_r from low-turbulent flow."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.6, expressions (7.9) and (7.10), Figures 7.23 and 7.24",
+          "note": "Labelled values 2.0, 2.35, 2.4, 2.1, 1.65, 1.0 and 0.9 of Figure 7.23; ψ_r falls from 1 to 0.5 at r/b = 0.2. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3213",
+        "mechanical/L-3206",
+        "mechanical/L-3208",
+        "mechanical/L-3005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3205.yaml"
+      },
+      "name_zh": "欧标矩形截面构件力系数 cf,0 与圆角折减 ψr（EN 1991-1-4 7.6）",
+      "keywords": [
+        "EN 1991-1-4",
+        "force coefficient",
+        "rectangular section",
+        "square hollow section wind",
+        "cf,0",
+        "rounded corners",
+        "欧标矩形截面力系数",
+        "方管风荷载",
+        "圆角折减"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3205-en-rectangular-section-force",
+      "guidance": "Use this for square and rectangular hollow sections, columns and slender buildings with wind normal to a face.",
+      "updated": "2026-12-22T14:00:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3205-V1"
+    },
+    {
+      "id": "mechanical/L-3206",
+      "name": "Wind force on sharp-edged sections (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Wind load on rolled and other sharp-edged sections (I, H, L, T, channels, plates, cruciforms) with the recommended force coefficient 2.0 of EN 1991-1-4 7.7 times the end-effect factor, for wind along the x-direction (area l·b) and the y-direction (area l·d).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "width",
+          "description": "Dimension b of the section normal to wind in x-direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Dimension d of the section normal to wind in y-direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "velocity_pressure",
+          "description": "Peak velocity pressure at the reference height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_p",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "q_{p}"
+        },
+        {
+          "name": "end_effect_factor",
+          "description": "End-effect factor (mechanical/L-3213).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "1.0 means no free-end flow, the safe value.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_\\lambda"
+        },
+        {
+          "name": "basic_coefficient",
+          "description": "Force coefficient without free-end flow.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_f,0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "Recommended value of 7.7(1) Note 1, meant as a safe value.",
+            "unit": "1"
+          },
+          "symbol_latex": "c_{f,0}"
+        },
+        {
+          "name": "length",
+          "description": "Length of the member, for the total force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "line_load_x",
+          "description": "Load per unit length, wind in x-direction.",
+          "unit": "kN/m",
+          "symbol": "f_w,x",
+          "symbol_latex": "f_{w,x}"
+        },
+        {
+          "name": "line_load_y",
+          "description": "Load per unit length, wind in y-direction.",
+          "unit": "kN/m",
+          "symbol": "f_w,y",
+          "symbol_latex": "f_{w,y}"
+        },
+        {
+          "name": "wind_force_x",
+          "description": "Force on the length, wind in x-direction.",
+          "unit": "kN",
+          "symbol": "F_w,x",
+          "symbol_latex": "F_{w,x}"
+        },
+        {
+          "name": "wind_force_y",
+          "description": "Force on the length, wind in y-direction.",
+          "unit": "kN",
+          "symbol": "F_w,y",
+          "symbol_latex": "F_{w,y}"
+        },
+        {
+          "name": "force_coefficient",
+          "description": "Force coefficient.",
+          "unit": "1",
+          "symbol": "c_f",
+          "symbol_latex": "c_f"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "c_f = c_f,0 ψ_λ",
+          "latex": "c_f = c_{f,0}\\, \\psi_\\lambda, \\quad c_{f,0} = 2.0"
+        },
+        {
+          "text": "f_w,x = c_f q_p b",
+          "latex": "f_{w,x} = c_f\\, q_p\\, b"
+        },
+        {
+          "text": "f_w,y = c_f q_p d",
+          "latex": "f_{w,y} = c_f\\, q_p\\, d"
+        },
+        {
+          "text": "F_w = f_w l",
+          "latex": "F_w = f_w l"
+        }
+      ],
+      "assumptions": [
+        "The structural factor c_s c_d is 1."
+      ],
+      "limitations": [
+        "One value for all shapes; wind-tunnel values for a given shape can be lower."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.7, expressions (7.11) and (7.12), Figure 7.25",
+          "note": "c_f,0 = 2.0 for all elements without free-end flow; reference areas l·b and l·d. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3213",
+        "mechanical/L-3205",
+        "mechanical/L-3005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3206.yaml"
+      },
+      "name_zh": "欧标锐边型钢截面风荷载（工字钢、角钢、槽钢，EN 1991-1-4 7.7）",
+      "keywords": [
+        "EN 1991-1-4",
+        "sharp edged section",
+        "I-section wind load",
+        "angle wind load",
+        "force coefficient 2.0",
+        "欧标型钢力系数",
+        "角钢风荷载",
+        "锐边截面"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3206-en-sharp-edged-force",
+      "guidance": "Use this for exposed rolled sections such as beams, angles and channels in open frames.",
+      "updated": "2026-12-22T14:00:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3206-V1"
+    },
+    {
+      "id": "mechanical/L-3208",
+      "name": "Force coefficient of circular cylinders (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Force coefficient of pipes, chimneys, tanks and round members by EN 1991-1-4 7.9.2: c_f,0 from the Reynolds number at the peak wind velocity and the relative roughness k/b (Figure 7.28), 1.2 for stranded cables, times the end-effect factor, and the wind load per metre.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "cylinder",
+          "description": "smooth_or_rough (pipe, chimney, tank) or stranded_cable.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "smooth_or_rough",
+            "stranded_cable"
+          ],
+          "default": {
+            "value": "smooth_or_rough",
+            "reason": "Pipes and chimneys are the common case."
+          }
+        },
+        {
+          "name": "diameter",
+          "description": "Outer diameter.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "surface_roughness",
+          "description": "Equivalent surface roughness k of Table 7.13, for example 0.2 mm for galvanised steel and 2 mm for rust.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "velocity_pressure",
+          "description": "Peak velocity pressure at the reference height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_p",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "q_{p}"
+        },
+        {
+          "name": "end_effect_factor",
+          "description": "End-effect factor (mechanical/L-3213).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "1.0 means no free-end flow, the safe value.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_\\lambda"
+        },
+        {
+          "name": "length",
+          "description": "Length of the cylinder, for the total force.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "clearance",
+          "description": "Clear distance to a plane surface.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "z_g",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "z_{g}"
+        },
+        {
+          "name": "air_density",
+          "description": "Air density.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m^3"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value of EN 1991-1-4.",
+            "unit": "kg/m^3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "kinematic_viscosity",
+          "description": "Kinematic viscosity of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "m^2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m^2/s"
+          },
+          "default": {
+            "value": 1.5e-05,
+            "reason": "Value given in 7.9.1(1).",
+            "unit": "m^2/s"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "force_coefficient",
+          "description": "Force coefficient.",
+          "unit": "1",
+          "symbol": "c_f",
+          "symbol_latex": "c_f"
+        },
+        {
+          "name": "line_load",
+          "description": "Wind load per unit length.",
+          "unit": "kN/m",
+          "symbol": "f_w",
+          "symbol_latex": "f_w"
+        },
+        {
+          "name": "wind_force",
+          "description": "Wind force on the length.",
+          "unit": "kN",
+          "symbol": "F_w",
+          "symbol_latex": "F_w"
+        },
+        {
+          "name": "basic_coefficient",
+          "description": "Coefficient without free-end flow.",
+          "unit": "1",
+          "symbol": "c_f,0",
+          "symbol_latex": "c_{f,0}"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number at the peak velocity.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "Re"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "relative_roughness",
+          "description": "Relative roughness.",
+          "unit": "1",
+          "symbol": "k/b",
+          "symbol_latex": "k/b"
+        },
+        {
+          "name": "peak_velocity",
+          "description": "Peak wind velocity.",
+          "unit": "m/s",
+          "symbol": "v_p",
+          "symbol_latex": "v_{p}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Re = b v_p/ν, v_p = √(2 q_p/ρ)",
+          "latex": "Re = \\dfrac{b\\, v_p}{\\nu}, \\quad v_p = \\sqrt{\\dfrac{2 q_p}{\\rho}}"
+        },
+        {
+          "text": "c_f,0 = max{min[1.2, 0.11/(Re/10⁶)^1.4]; 1.2 + 0.18 log(10 k/b)/(1 + 0.4 log(Re/10⁶)); 0.4}",
+          "latex": "c_{f,0} = \\max\\left\\{\\min\\left[1.2,\\ \\dfrac{0.11}{(Re/10^6)^{1.4}}\\right],\\ 1.2 + \\dfrac{0.18 \\log(10\\, k/b)}{1 + 0.4 \\log(Re/10^6)},\\ 0.4\\right\\}"
+        },
+        {
+          "text": "c_f = c_f,0 ψ_λ",
+          "latex": "c_f = c_{f,0}\\, \\psi_\\lambda"
+        },
+        {
+          "text": "f_w = c_f q_p b, F_w = f_w l",
+          "latex": "f_w = c_f\\, q_p\\, b, \\quad F_w = f_w l"
+        }
+      ],
+      "assumptions": [
+        "The structural factor c_s c_d is 1.",
+        "k/b below 10⁻⁵ counts as 10⁻⁵; below Re = 10⁵ the coefficient stays 1.2."
+      ],
+      "limitations": [
+        "Table 7.13 is for new surfaces; aged or corroded surfaces are rougher.",
+        "For cylinders in a row use mechanical/L-3209."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.9.2, expressions (7.15), (7.19) and (7.20), Figure 7.28 with its two printed expressions",
+          "note": "c_f,0 as the envelope of the two expressions and the floor 0.4; 1.2 for stranded cables. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3213",
+        "mechanical/L-3209",
+        "mechanical/L-3306",
+        "mechanical/L-3205"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3208.yaml"
+      },
+      "name_zh": "欧标圆柱力系数 cf,0：圆管、烟囱、储罐（雷诺数与粗糙度，EN 1991-1-4 7.9）",
+      "keywords": [
+        "EN 1991-1-4",
+        "circular cylinder",
+        "force coefficient",
+        "Reynolds number",
+        "pipe wind load",
+        "chimney wind load",
+        "surface roughness k/b",
+        "欧标圆柱力系数",
+        "圆管风荷载",
+        "雷诺数"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3208-en-cylinder-force",
+      "guidance": "Use this for the wind load on pipes, chimneys, tanks and round members.",
+      "updated": "2026-12-22T14:00:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3208-V1"
+    },
+    {
+      "id": "mechanical/L-3209",
+      "name": "Wind on cylinders in a row (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Factor κ of EN 1991-1-4 Table 7.14 for vertical circular cylinders in a row (stacks, silos, vessels, tanks) by spacing over diameter, and the force coefficient c_f = c_f,0 ψ_λ κ of each cylinder.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Diameter of the cylinders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "spacing",
+          "description": "Centre distance of neighbouring cylinders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "basic_coefficient",
+          "description": "Force coefficient c_f,0 of a single cylinder (mechanical/L-3208).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_f,0",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "c_{f,0}"
+        },
+        {
+          "name": "end_effect_factor",
+          "description": "End-effect factor (mechanical/L-3213).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ψ_λ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "1.0 means no free-end flow, the safe value.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\psi_\\lambda"
+        },
+        {
+          "name": "velocity_pressure",
+          "description": "Peak velocity pressure, for the load per metre.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_p",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "q_{p}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "row_factor",
+          "description": "Factor for the row arrangement.",
+          "unit": "1",
+          "symbol": "κ",
+          "symbol_latex": "\\kappa"
+        },
+        {
+          "name": "force_coefficient",
+          "description": "Force coefficient of each cylinder.",
+          "unit": "1",
+          "symbol": "c_f",
+          "symbol_latex": "c_f"
+        },
+        {
+          "name": "line_load",
+          "description": "Wind load per unit height of each cylinder.",
+          "unit": "kN/m",
+          "symbol": "f_w",
+          "symbol_latex": "f_w"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "spacing_ratio",
+          "description": "Spacing over diameter.",
+          "unit": "1",
+          "symbol": "a/b",
+          "symbol_latex": "a/b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "κ = 1.15 (2.5 ≤ a/b < 3.5), (210 − a/b)/180 (3.5 ≤ a/b ≤ 30), 1.0 (a/b > 30)",
+          "latex": "\\kappa = 1.15\\ (a/b < 3.5), \\quad \\dfrac{210 - a/b}{180}\\ (3.5 \\le a/b \\le 30), \\quad 1.0"
+        },
+        {
+          "text": "c_f = c_f,0 ψ_λ κ",
+          "latex": "c_f = c_{f,0}\\, \\psi_\\lambda\\, \\kappa"
+        },
+        {
+          "text": "f_w = c_f q_p b",
+          "latex": "f_w = c_f\\, q_p\\, b"
+        }
+      ],
+      "assumptions": [
+        "κ is for the most unfavourable wind direction."
+      ],
+      "limitations": [
+        "Vertical cylinders of the same diameter in one row.",
+        "The pressure distribution around the circumference (Figure 7.27) is not given.",
+        "Interference galloping and vortex resonance of rows need their own checks."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.9.3, expression (7.21), Table 7.14",
+          "note": "κ by a/b; for a/b below 2.5 see the National Annex. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3208",
+        "mechanical/L-3310",
+        "mechanical/L-3213"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3209.yaml"
+      },
+      "name_zh": "欧标成排圆柱风荷载系数 κ（烟囱、筒仓，EN 1991-1-4 7.9.3）",
+      "keywords": [
+        "EN 1991-1-4",
+        "cylinders in a row",
+        "group of chimneys",
+        "silo row",
+        "kappa factor",
+        "成排圆柱",
+        "成排烟囱风荷载",
+        "筒仓成排"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3209-en-cylinder-row-factor",
+      "guidance": "Use this when several stacks, silos or vessels of the same diameter stand in a row.",
+      "updated": "2026-12-22T14:00:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3209-V1"
+    },
+    {
+      "id": "mechanical/L-3210",
+      "name": "Wind force on spheres (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Along-wind and vertical wind force on a sphere such as a spherical tank by EN 1991-1-4 7.10: c_f,x from the Reynolds number and relative roughness (Figure 7.30), 1.6 times as much and an uplift coefficient of 0.6 when the gap to the ground is not more than half the diameter.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Diameter of the sphere.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "clearance",
+          "description": "Clear distance between the ground and the sphere.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z_g",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "z_{g}"
+        },
+        {
+          "name": "surface_roughness",
+          "description": "Equivalent surface roughness k of Table 7.13, for example 0.2 mm for galvanised steel and 2 mm for rust.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "k",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "k"
+        },
+        {
+          "name": "velocity_pressure",
+          "description": "Peak velocity pressure at the reference height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_p",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "q_{p}"
+        },
+        {
+          "name": "air_density",
+          "description": "Air density.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m^3"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value of EN 1991-1-4.",
+            "unit": "kg/m^3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "kinematic_viscosity",
+          "description": "Kinematic viscosity of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "m^2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m^2/s"
+          },
+          "default": {
+            "value": 1.5e-05,
+            "reason": "Value given in 7.9.1(1).",
+            "unit": "m^2/s"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wind_force",
+          "description": "Along-wind force.",
+          "unit": "kN",
+          "symbol": "F_w,x",
+          "symbol_latex": "F_{w,x}"
+        },
+        {
+          "name": "vertical_force",
+          "description": "Vertical force, upward.",
+          "unit": "kN",
+          "symbol": "F_w,z",
+          "symbol_latex": "F_{w,z}"
+        },
+        {
+          "name": "force_coefficient",
+          "description": "Along-wind force coefficient.",
+          "unit": "1",
+          "symbol": "c_f,x",
+          "symbol_latex": "c_{f,x}"
+        },
+        {
+          "name": "vertical_coefficient",
+          "description": "Vertical force coefficient.",
+          "unit": "1",
+          "symbol": "c_f,z",
+          "symbol_latex": "c_{f,z}"
+        },
+        {
+          "name": "reference_height",
+          "description": "Reference height.",
+          "unit": "m",
+          "symbol": "z_e",
+          "symbol_latex": "z_e"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number at the peak velocity.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "Re"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "reference_area",
+          "description": "Reference area.",
+          "unit": "m^2",
+          "symbol": "A_ref",
+          "symbol_latex": "A_{\\mathrm{ref}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Re = b √(2 q_p/ρ)/ν",
+          "latex": "Re = \\dfrac{b}{\\nu}\\sqrt{\\dfrac{2 q_p}{\\rho}}"
+        },
+        {
+          "text": "c_f,x from 0.6 (Re ≤ 3.8·10⁵) falling to 0.2, 0.3 or 0.4 for k/b = 10⁻⁵, 10⁻⁴ or 10⁻³; × 1.6 for z_g ≤ b/2",
+          "latex": "c_{f,x}:\\ 0.6 \\to 0.2,\\ 0.3,\\ 0.4\\ (k/b = 10^{-5},\\ 10^{-4},\\ 10^{-3}); \\quad \\times 1.6\\ (z_g \\le b/2)"
+        },
+        {
+          "text": "c_f,z = 0 (z_g > b/2), 0.6 (z_g ≤ b/2)",
+          "latex": "c_{f,z} = 0\\ (z_g > b/2), \\quad 0.6\\ (z_g \\le b/2)"
+        },
+        {
+          "text": "F_w = c_f q_p π b²/4, z_e = z_g + b/2",
+          "latex": "F_w = c_f\\, q_p\\, \\dfrac{\\pi b^2}{4}, \\quad z_e = z_g + \\dfrac{b}{2}"
+        }
+      ],
+      "assumptions": [
+        "The structural factor c_s c_d is 1.",
+        "Levels between the three roughness lines are interpolated on log k/b; a gap of exactly b/2 counts as near the ground."
+      ],
+      "limitations": [
+        "The ends of the falling line (Re 3.8·10⁵ and 8.3·10⁵) were read from the figure.",
+        "Legs, bracing, stairs and piping of a spherical tank are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.10, expressions (7.22) to (7.24), Figure 7.30",
+          "note": "Levels 0.6, 0.4, 0.3 and 0.2 of Figure 7.30, factor 1.6 and c_f,z = 0.6 near the ground. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3208",
+        "mechanical/L-3005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3210.yaml"
+      },
+      "name_zh": "欧标球体与球罐风荷载（EN 1991-1-4 7.10）",
+      "keywords": [
+        "EN 1991-1-4",
+        "sphere",
+        "spherical tank wind load",
+        "force coefficient sphere",
+        "欧标球体力系数",
+        "球罐风荷载 欧标"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3210-en-sphere-force",
+      "guidance": "Use this for the wind force on spherical tanks and other spheres, including the uplift near the ground.",
+      "updated": "2026-12-22T14:00:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3210-V1"
+    },
+    {
+      "id": "mechanical/L-3212",
+      "name": "Wind force on flags (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Wind force on a flag by EN 1991-1-4 Table 7.15: 1.8 on the full area for a flag held on all sides, and for a free rectangular or tapered flag the coefficient from its mass per area and shape, which includes the dynamic force of fluttering.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "flag",
+          "description": "fixed (held on all sides, force normal to it), free_rectangular or free_tapered (force in its plane).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "fixed",
+            "free_rectangular",
+            "free_tapered"
+          ]
+        },
+        {
+          "name": "height",
+          "description": "Height of the flag at the pole.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "length",
+          "description": "Length of the flag along the wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "flag_mass",
+          "description": "Mass per unit area of a free flag.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_f",
+          "unit": "kg/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m^2"
+          },
+          "symbol_latex": "m_f"
+        },
+        {
+          "name": "velocity_pressure",
+          "description": "Peak velocity pressure at the reference height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_p",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "q_{p}"
+        },
+        {
+          "name": "air_density",
+          "description": "Air density.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m^3"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value of EN 1991-1-4.",
+            "unit": "kg/m^3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wind_force",
+          "description": "Wind force on the flag.",
+          "unit": "kN",
+          "symbol": "F_w",
+          "symbol_latex": "F_w"
+        },
+        {
+          "name": "force_coefficient",
+          "description": "Force coefficient.",
+          "unit": "1",
+          "symbol": "c_f",
+          "symbol_latex": "c_f"
+        },
+        {
+          "name": "reference_area",
+          "description": "Reference area.",
+          "unit": "m^2",
+          "symbol": "A_ref",
+          "symbol_latex": "A_{\\mathrm{ref}}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "A_ref = h l (fixed, rectangular), 0.5 h l (tapered)",
+          "latex": "A_{ref} = h l, \\quad 0.5\\, h l\\ \\text{(tapered)}"
+        },
+        {
+          "text": "c_f = 1.8 (fixed)",
+          "latex": "c_f = 1.8\\ \\text{(fixed)}"
+        },
+        {
+          "text": "c_f = 0.02 + 0.7 m_f/(ρ h) (A_ref/h²)^(−1.25) (free)",
+          "latex": "c_f = 0.02 + 0.7\\, \\dfrac{m_f}{\\rho h}\\left(\\dfrac{A_{ref}}{h^2}\\right)^{-1.25}\\ \\text{(free)}"
+        },
+        {
+          "text": "F_w = c_f q_p A_ref",
+          "latex": "F_w = c_f\\, q_p\\, A_{ref}"
+        }
+      ],
+      "assumptions": [
+        "The reference height for q_p is the height of the flag above ground."
+      ],
+      "limitations": [
+        "Wind on the pole and a wet or iced flag are not included."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.12, Table 7.15",
+          "note": "c_f = 1.8 for fixed flags and the expression for free flags. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3208",
+        "mechanical/L-3203"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3212.yaml"
+      },
+      "name_zh": "欧标旗帜风荷载（EN 1991-1-4 7.12）",
+      "keywords": [
+        "EN 1991-1-4",
+        "flag",
+        "banner",
+        "flagpole",
+        "flutter",
+        "欧标旗帜风荷载",
+        "旗杆"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3212-en-flag-force",
+      "guidance": "Use this for the force that a flag or banner puts on its pole, including the effect of fluttering for free flags.",
+      "updated": "2026-12-22T14:00:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3212-V1"
+    },
+    {
+      "id": "mechanical/L-3213",
+      "name": "End-effect factor and effective slenderness (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "End-effect factor ψ_λ of EN 1991-1-4 7.13 that reduces force coefficients for wind flowing around the free end: the effective slenderness λ from length, width, section type and end condition (Table 7.16) and ψ_λ by λ and solidity ratio (Figure 7.36).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "circular (cylinders) or other (polygonal, rectangular, sharp-edged sections and lattices).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "circular",
+            "other"
+          ]
+        },
+        {
+          "name": "position",
+          "description": "free_end (rows 1 to 3 of Table 7.16) or end_plates (row 4: both ends against surfaces at least 2.5 b wide).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "free_end",
+            "end_plates"
+          ],
+          "default": {
+            "value": "free_end",
+            "reason": "Chimneys, masts and members with a free end."
+          }
+        },
+        {
+          "name": "length",
+          "description": "Length of the element; twice the actual length when mirrored at a wall (row 3).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "width",
+          "description": "Width or diameter across the wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "solidity",
+          "description": "Solidity ratio A/A_c.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "φ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Solid element.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\varphi"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "end_effect_factor",
+          "description": "End-effect factor.",
+          "unit": "1",
+          "symbol": "ψ_λ",
+          "symbol_latex": "\\psi_\\lambda"
+        },
+        {
+          "name": "effective_slenderness",
+          "description": "Effective slenderness.",
+          "unit": "1",
+          "symbol": "λ",
+          "symbol_latex": "\\lambda"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "circular: λ = min(k l/b, 70), k = 1.0 (l ≤ 15 m) to 0.7 (l ≥ 50 m)",
+          "latex": "\\text{circular: } \\lambda = \\min(k\\, l/b,\\ 70), \\quad k = 1.0 \\to 0.7"
+        },
+        {
+          "text": "other: λ = min(k l/b, 70), k = 2.0 (l ≤ 15 m) to 1.4 (l ≥ 50 m)",
+          "latex": "\\text{other: } \\lambda = \\min(k\\, l/b,\\ 70), \\quad k = 2.0 \\to 1.4"
+        },
+        {
+          "text": "end plates: λ = max(k l/b, 70), k = 1.0 to 0.7",
+          "latex": "\\text{end plates: } \\lambda = \\max(k\\, l/b,\\ 70)"
+        },
+        {
+          "text": "ψ_λ = f(λ, φ) from Figure 7.36",
+          "latex": "\\psi_\\lambda = f(\\lambda, \\varphi)"
+        }
+      ],
+      "assumptions": [
+        "Between 15 and 50 m the factor on l/b is interpolated linearly.",
+        "ψ_λ is linear in log λ between λ = 1, 10, 70 and 200 and linear in φ between the curves."
+      ],
+      "limitations": [
+        "The figure gives indicative values; the points were read from it to about 0.005.",
+        "Below φ = 0.1 the lowest curve is used."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.13, Table 7.16, Figure 7.36, expression (7.28)",
+          "note": "Effective slenderness by length, section and end condition; curve values read from an enlarged rendering of the figure. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3205",
+        "mechanical/L-3206",
+        "mechanical/L-3208",
+        "mechanical/L-3209"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 6,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3213.yaml"
+      },
+      "name_zh": "欧标端部效应系数 ψλ 与有效长细比 λ（EN 1991-1-4 7.13）",
+      "keywords": [
+        "EN 1991-1-4",
+        "end-effect factor",
+        "effective slenderness",
+        "solidity ratio",
+        "free-end flow",
+        "欧标端部效应系数",
+        "有效长细比 风",
+        "实积比"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3213-en-end-effect-factor",
+      "guidance": "Use this to reduce the force coefficient of members, masts and chimneys with a free end.",
+      "updated": "2026-12-22T14:00:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3213-V1"
     },
     {
       "id": "mechanical/L-3301",
@@ -190852,7 +192639,7 @@
       "group": "wind-eurocode",
       "slug": "l-3301-en-cscd-unity",
       "guidance": "Use this first to see whether the dynamic response can be left out before going into the detailed procedure.",
-      "updated": "2026-12-22T13:45:34+00:00",
+      "updated": "2026-12-22T13:45:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -191136,7 +192923,7 @@
       "group": "wind-eurocode",
       "slug": "l-3305-en-fundamental-frequency",
       "guidance": "Use this for a first estimate of the natural frequency that the dynamic wind checks need.",
-      "updated": "2026-12-22T13:45:34+00:00",
+      "updated": "2026-12-22T13:45:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -191447,7 +193234,7 @@
       "group": "wind-eurocode",
       "slug": "l-3306-en-vortex-shedding",
       "guidance": "Use this for slender chimneys, masts and members to see whether vortex shedding has to be investigated.",
-      "updated": "2026-12-22T13:45:34+00:00",
+      "updated": "2026-12-22T13:45:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -191716,7 +193503,7 @@
       "group": "wind-eurocode",
       "slug": "l-3309-en-galloping",
       "guidance": "Use this for flexible members with non-circular sections that may gallop across the wind.",
-      "updated": "2026-12-22T13:45:34+00:00",
+      "updated": "2026-12-22T13:45:37+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -191733,6 +193520,245 @@
         }
       ],
       "featured_case": "L-3309-V1"
+    },
+    {
+      "id": "mechanical/L-3310",
+      "name": "Interference galloping of cylinders (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Critical wind velocity of interference galloping for two or more free-standing cylinders that stand less than three diameters apart without being connected, v_CIG = 3.5 n b √((a/b) Sc/a_IG), by EN 1991-1-4 Annex E.3.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "diameter",
+          "description": "Diameter of the cylinders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "spacing",
+          "description": "Centre distance of the cylinders.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "a",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "a"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "Natural frequency of the cross-wind bending mode.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_y",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "n_{y}"
+        },
+        {
+          "name": "log_decrement",
+          "description": "Structural damping as logarithmic decrement (Annex F.5 or a measurement).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\delta_s"
+        },
+        {
+          "name": "equivalent_mass",
+          "description": "Equivalent mass per unit length of the mode (Annex F.4).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_e",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "m_e"
+        },
+        {
+          "name": "mean_velocity",
+          "description": "Mean wind velocity at the top, for comparison.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_m",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_m"
+        },
+        {
+          "name": "stability_parameter",
+          "description": "Combined stability parameter.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_IG",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 3.0,
+            "reason": "Value given in E.3(2).",
+            "unit": "1"
+          },
+          "symbol_latex": "a_{\\mathrm{IG}}"
+        },
+        {
+          "name": "air_density",
+          "description": "Air density.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m^3"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value of EN 1991-1-4.",
+            "unit": "kg/m^3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_velocity",
+          "description": "Critical velocity of interference galloping.",
+          "unit": "m/s",
+          "symbol": "v_CIG",
+          "symbol_latex": "v_{\\mathrm{CIG}}"
+        },
+        {
+          "name": "velocity_ratio",
+          "description": "Critical velocity over mean velocity.",
+          "unit": "1",
+          "symbol": "v_CIG/v_m",
+          "symbol_latex": "v_{CIG} / v_m"
+        },
+        {
+          "name": "scruton_number",
+          "description": "Scruton number.",
+          "unit": "1",
+          "symbol": "Sc",
+          "symbol_latex": "Sc"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "spacing_ratio",
+          "description": "Spacing over diameter.",
+          "unit": "1",
+          "symbol": "a/b",
+          "symbol_latex": "a/b"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Sc = 2 δ_s m_e/(ρ b²)",
+          "latex": "Sc = \\dfrac{2\\, \\delta_s\\, m_e}{\\rho\\, b^2}"
+        },
+        {
+          "text": "v_CIG = 3.5 n_y b √((a/b) Sc/a_IG), a/b < 3",
+          "latex": "v_{CIG} = 3.5\\, n_y\\, b \\sqrt{\\dfrac{(a/b)\\, Sc}{a_{IG}}}, \\quad a/b < 3"
+        }
+      ],
+      "assumptions": [
+        "Wind at the critical angle of about 10° to the line through the cylinders.",
+        "E.3 states no margin on v_m; the warning uses the 1.25 of expression (E.19)."
+      ],
+      "limitations": [
+        "Coupling the cylinders avoids interference galloping, but classical galloping of the coupled group must then be checked (E.2.3)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex E.3, expression (E.23), Figure E.5",
+          "note": "a_IG = 3.0, valid for a/b < 3. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3309",
+        "mechanical/L-3306",
+        "mechanical/L-3209"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3310.yaml"
+      },
+      "name_zh": "欧标成组圆柱干扰驰振临界风速 vCIG（EN 1991-1-4 附录 E.3）",
+      "keywords": [
+        "EN 1991-1-4",
+        "interference galloping",
+        "twin chimneys",
+        "cylinder group",
+        "干扰驰振",
+        "双烟囱",
+        "成组圆柱驰振"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3310-en-interference-galloping",
+      "guidance": "Use this for twin or grouped chimneys and masts that stand closer than three diameters.",
+      "updated": "2026-12-22T14:00:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3310-V1"
     },
     {
       "id": "mechanical/L-4001",

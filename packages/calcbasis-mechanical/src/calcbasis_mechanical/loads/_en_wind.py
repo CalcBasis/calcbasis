@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import math
 from collections.abc import Sequence
 
 from calcbasis import CalcError, Param, Source
@@ -81,3 +82,54 @@ FREQUENCY = Param(
     hard_min=0.0,
     hard_min_exclusive=True,
 )
+
+PEAK_PRESSURE = Param(
+    "velocity_pressure",
+    "Peak velocity pressure at the reference height.",
+    unit="kN/m^2",
+    symbol="q_p",
+    hard_min=0.0,
+    hard_min_exclusive=True,
+)
+END_EFFECT = Param(
+    "end_effect_factor",
+    "End-effect factor (mechanical/L-3213).",
+    symbol="ψ_λ",
+    hard_min=0.0,
+    hard_max=1.0,
+    hard_min_exclusive=True,
+    default=1.0,
+    default_reason="1.0 means no free-end flow, the safe value.",
+)
+VISCOSITY = Param(
+    "kinematic_viscosity",
+    "Kinematic viscosity of the air.",
+    unit="m^2/s",
+    symbol="ν",
+    hard_min=0.0,
+    hard_min_exclusive=True,
+    default=15e-6,
+    default_reason="Value given in 7.9.1(1).",
+)
+ROUGHNESS = Param(
+    "surface_roughness",
+    "Equivalent surface roughness k of Table 7.13, for example 0.2 mm for galvanised steel and 2 mm for rust.",
+    unit="mm",
+    symbol="k",
+    hard_min=0.0,
+)
+
+
+def peak_velocity(pressure: float, density: float) -> float:
+    """v = √(2 q_p/ρ) in m/s for q_p in kN/m² (Note 2 of Figures 7.27, 7.28 and 7.30)."""
+    return math.sqrt(2000.0 * pressure / density)
+
+
+def cylinder_coefficient(re: float, roughness: float) -> float:
+    """c_f,0 of a circular cylinder, the two expressions and the floor 0.4 of Figure 7.28; roughness = k/b."""
+    x = re / 1e6
+    drag_crisis = min(1.2, 0.11 / x**1.4)
+    if re < 1e5:
+        return 1.2
+    supercritical = 1.2 + 0.18 * math.log10(10.0 * max(roughness, 1e-5)) / (1.0 + 0.4 * math.log10(x))
+    return max(drag_crisis, supercritical, 0.4)

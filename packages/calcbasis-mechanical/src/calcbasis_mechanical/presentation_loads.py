@@ -21,7 +21,7 @@ LOAD_GROUPS = {
         "name": "Wind actions to EN 1991-1-4",
         "name_zh": "风荷载（欧标 EN 1991-1-4）",
         "description": "Wind velocity profile, turbulence and peak velocity pressure of Eurocode 1 by "
-        "terrain category, orography, pressure coefficients, friction, natural frequency, vortex shedding and "
+        "terrain category, orography, pressure and force coefficients, friction, natural frequency, vortex shedding and "
         "galloping, with the recommended values of the code as defaults.",
     },
     "snow-eurocode": {
@@ -143,6 +143,17 @@ LOAD_SYMBOLS = {
     "c_pe,1": r"c_{pe,1}",
     "c_pe,10": r"c_{pe,10}",
     "c_pi,2": r"c_{pi,2}",
+    "c_f,0": r"c_{f,0}",
+    "c_f,x": r"c_{f,x}",
+    "c_f,z": r"c_{f,z}",
+    "f_w,x": r"f_{w,x}",
+    "f_w,y": r"f_{w,y}",
+    "F_w,x": r"F_{w,x}",
+    "F_w,y": r"F_{w,y}",
+    "F_w,z": r"F_{w,z}",
+    "ψ_λ": r"\psi_\lambda",
+    "ψ_r": r"\psi_r",
+    "v_CIG/v_m": r"v_{CIG} / v_m",
     "α_1": r"\alpha_1",
     "α_2": r"\alpha_2",
 }
@@ -488,6 +499,19 @@ LOADS = {
             r"w_{net} = q_p\, c_{net}",
         ],
     },
+    "mechanical/L-3203": {
+        "group": "wind-eurocode",
+        "slug": "l-3203-en-signboard",
+        "featured_case": "L-3203-V1",
+        "guidance": (
+            "Use this for the wind force, torsion and overturning moment of a free-standing sign or billboard."
+        ),
+        "formulas_latex": [
+            r"F_w = c_s c_d\, c_f\, q_p\, b\, h, \quad c_f = 1.8",
+            r"z_e = z_g + h/2, \quad M_w = F_w z_e",
+            r"e = \pm 0.25\, b, \quad T_w = F_w e",
+        ],
+    },
     "mechanical/L-3204": {
         "group": "wind-eurocode",
         "slug": "l-3204-en-wind-friction",
@@ -499,6 +523,93 @@ LOADS = {
             r"x_{fr} = \min(2b,\ 4h)",
             r"A_{fr} = \left[2 h_e + 2\sqrt{(b/2)^2 + (h - h_e)^2}\right](d - x_{fr})",
             r"F_{fr} = c_{fr}\, q_p\, A_{fr}",
+        ],
+    },
+    "mechanical/L-3205": {
+        "group": "wind-eurocode",
+        "slug": "l-3205-en-rectangular-section-force",
+        "featured_case": "L-3205-V1",
+        "guidance": (
+            "Use this for square and rectangular hollow sections, columns and slender buildings with wind normal to a face."
+        ),
+        "formulas_latex": [
+            r"c_f = c_{f,0}\, \psi_r\, \psi_\lambda",
+            r"c_{f,0}(d/b):\ 2.0\ (0.2),\ 2.4\ (0.7),\ 2.1\ (1),\ 1.65\ (2),\ 1.0\ (5),\ 0.9\ (10)",
+            r"\psi_r = 1 - 2.5\, r/b \ge 0.5",
+            r"f_w = c_f\, q_p\, b, \quad F_w = f_w l",
+        ],
+    },
+    "mechanical/L-3206": {
+        "group": "wind-eurocode",
+        "slug": "l-3206-en-sharp-edged-force",
+        "featured_case": "L-3206-V1",
+        "guidance": ("Use this for exposed rolled sections such as beams, angles and channels in open frames."),
+        "formulas_latex": [
+            r"c_f = c_{f,0}\, \psi_\lambda, \quad c_{f,0} = 2.0",
+            r"f_{w,x} = c_f\, q_p\, b",
+            r"f_{w,y} = c_f\, q_p\, d",
+            r"F_w = f_w l",
+        ],
+    },
+    "mechanical/L-3208": {
+        "group": "wind-eurocode",
+        "slug": "l-3208-en-cylinder-force",
+        "featured_case": "L-3208-V1",
+        "guidance": ("Use this for the wind load on pipes, chimneys, tanks and round members."),
+        "formulas_latex": [
+            r"Re = \dfrac{b\, v_p}{\nu}, \quad v_p = \sqrt{\dfrac{2 q_p}{\rho}}",
+            r"c_{f,0} = \max\left\{\min\left[1.2,\ \dfrac{0.11}{(Re/10^6)^{1.4}}\right],\ 1.2 + \dfrac{0.18 \log(10\, k/b)}{1 + 0.4 \log(Re/10^6)},\ 0.4\right\}",
+            r"c_f = c_{f,0}\, \psi_\lambda",
+            r"f_w = c_f\, q_p\, b, \quad F_w = f_w l",
+        ],
+    },
+    "mechanical/L-3209": {
+        "group": "wind-eurocode",
+        "slug": "l-3209-en-cylinder-row-factor",
+        "featured_case": "L-3209-V1",
+        "guidance": ("Use this when several stacks, silos or vessels of the same diameter stand in a row."),
+        "formulas_latex": [
+            r"\kappa = 1.15\ (a/b < 3.5), \quad \dfrac{210 - a/b}{180}\ (3.5 \le a/b \le 30), \quad 1.0",
+            r"c_f = c_{f,0}\, \psi_\lambda\, \kappa",
+            r"f_w = c_f\, q_p\, b",
+        ],
+    },
+    "mechanical/L-3210": {
+        "group": "wind-eurocode",
+        "slug": "l-3210-en-sphere-force",
+        "featured_case": "L-3210-V1",
+        "guidance": (
+            "Use this for the wind force on spherical tanks and other spheres, including the uplift near the ground."
+        ),
+        "formulas_latex": [
+            r"Re = \dfrac{b}{\nu}\sqrt{\dfrac{2 q_p}{\rho}}",
+            r"c_{f,x}:\ 0.6 \to 0.2,\ 0.3,\ 0.4\ (k/b = 10^{-5},\ 10^{-4},\ 10^{-3}); \quad \times 1.6\ (z_g \le b/2)",
+            r"c_{f,z} = 0\ (z_g > b/2), \quad 0.6\ (z_g \le b/2)",
+            r"F_w = c_f\, q_p\, \dfrac{\pi b^2}{4}, \quad z_e = z_g + \dfrac{b}{2}",
+        ],
+    },
+    "mechanical/L-3212": {
+        "group": "wind-eurocode",
+        "slug": "l-3212-en-flag-force",
+        "featured_case": "L-3212-V1",
+        "guidance": ("Use this for the force that a flag or banner puts on its pole, including the effect of fluttering for free flags."),
+        "formulas_latex": [
+            r"A_{ref} = h l, \quad 0.5\, h l\ \text{(tapered)}",
+            r"c_f = 1.8\ \text{(fixed)}",
+            r"c_f = 0.02 + 0.7\, \dfrac{m_f}{\rho h}\left(\dfrac{A_{ref}}{h^2}\right)^{-1.25}\ \text{(free)}",
+            r"F_w = c_f\, q_p\, A_{ref}",
+        ],
+    },
+    "mechanical/L-3213": {
+        "group": "wind-eurocode",
+        "slug": "l-3213-en-end-effect-factor",
+        "featured_case": "L-3213-V1",
+        "guidance": ("Use this to reduce the force coefficient of members, masts and chimneys with a free end."),
+        "formulas_latex": [
+            r"\text{circular: } \lambda = \min(k\, l/b,\ 70), \quad k = 1.0 \to 0.7",
+            r"\text{other: } \lambda = \min(k\, l/b,\ 70), \quad k = 2.0 \to 1.4",
+            r"\text{end plates: } \lambda = \max(k\, l/b,\ 70)",
+            r"\psi_\lambda = f(\lambda, \varphi)",
         ],
     },
     "mechanical/L-3301": {
@@ -550,6 +661,16 @@ LOADS = {
             r"Sc = \dfrac{2\, \delta_s\, m_e}{\rho\, b^2}",
             r"v_{CG} = \dfrac{2\, Sc\, n_y\, b}{a_G}",
             r"v_{CG} > 1.25\, v_m",
+        ],
+    },
+    "mechanical/L-3310": {
+        "group": "wind-eurocode",
+        "slug": "l-3310-en-interference-galloping",
+        "featured_case": "L-3310-V1",
+        "guidance": ("Use this for twin or grouped chimneys and masts that stand closer than three diameters."),
+        "formulas_latex": [
+            r"Sc = \dfrac{2\, \delta_s\, m_e}{\rho\, b^2}",
+            r"v_{CIG} = 3.5\, n_y\, b \sqrt{\dfrac{(a/b)\, Sc}{a_{IG}}}, \quad a/b < 3",
         ],
     },
     "mechanical/L-4001": {
