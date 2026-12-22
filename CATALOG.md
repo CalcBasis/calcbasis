@@ -820,7 +820,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/V-1110`](#mechanicalv-1110) | Allowable stress of pressure vessel steels: plates, pipes, forgings and studs (GB/T 150.2) | `cloud` | hosted | — | — |
 | [`mechanical/V-1111`](#mechanicalv-1111) | Allowable stress from GB/T 150.1 safety factors | `open` | available | 1.0.1 | 8 |
 | [`mechanical/V-1115`](#mechanicalv-1115) | Allowable stress of clad plate counting the cladding (GB/T 150.1) | `open` | available | 1.0.0 | 6 |
-| [`mechanical/V-1118`](#mechanicalv-1118) | Thickness tolerances of hot-rolled steel plate (EN 10029) | `open` | available | 1.0.0 | 6 |
+| [`mechanical/V-1118`](#mechanicalv-1118) | Thickness tolerances of hot-rolled steel plate (EN 10029) | `open` | available | 2.0.0 | 8 |
 | [`mechanical/V-1208`](#mechanicalv-1208) | Low-temperature low-stress condition and adjusted temperature (GB/T 150.3 annex E) | `open` | available | 1.0.0 | 11 |
 | [`mechanical/V-1208-fracture`](#mechanicalv-1208-fracture) | Minimum allowable temperature of a vessel component against brittle fracture (GB/T 150.3 annex F) | `cloud` | hosted | — | — |
 | [`mechanical/V-1211`](#mechanicalv-1211) | Gas temperature after depressuring (isentropic and Joule-Thomson) | `open` | available | 1.0.0 | 6 |
@@ -830,7 +830,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/V-1305`](#mechanicalv-1305) | Pressure test of a vessel (GB/T 150.1): test pressure and stress check | `open` | available | 1.0.1 | 6 |
 | [`mechanical/V-1307`](#mechanicalv-1307) | Test-condition stress check of shell components with liquid head (GB/T 150.1) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/V-1308`](#mechanicalv-1308) | Leak test requirement and gas tightness test pressure (GB/T 150.1) | `open` | available | 1.0.1 | 4 |
-| [`mechanical/V-1309`](#mechanicalv-1309) | MAWP of a vessel component (ASME VIII-1) | `open` | available | 1.0.0 | 7 |
+| [`mechanical/V-1309`](#mechanicalv-1309) | MAWP of a vessel component (ASME VIII-1) | `open` | available | 1.1.0 | 8 |
 | [`mechanical/V-1310`](#mechanicalv-1310) | MAP of a vessel component, new and cold (ASME VIII-1) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/V-1311`](#mechanicalv-1311) | Vessel MAWP from its components, static head deducted | `open` | available | 1.0.0 | 5 |
 | [`mechanical/V-1312`](#mechanicalv-1312) | Design pressure from a proof burst test (GB/T 150.1) | `open` | available | 1.0.0 | 8 |
@@ -855,8 +855,8 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/V-2101`](#mechanicalv-2101) | Ellipsoidal head thickness under internal pressure (ASME VIII-1) | `open` | available | 1.0.0 | 7 |
 | [`mechanical/V-2102`](#mechanicalv-2102) | Torispherical head thickness under internal pressure (ASME VIII-1) | `open` | available | 1.0.0 | 5 |
 | [`mechanical/V-2103`](#mechanicalv-2103) | Hemispherical head thickness under internal pressure (ASME VIII-1) | `open` | available | 1.0.0 | 4 |
-| [`mechanical/V-2108`](#mechanicalv-2108) | Ellipsoidal and torispherical heads, internal pressure (GB/T 150.3) | `open` | available | 1.0.0 | 9 |
-| [`mechanical/V-2109`](#mechanicalv-2109) | Spherical cap head and its reinforced edge (GB/T 150.3) | `open` | available | 1.0.0 | 5 |
+| [`mechanical/V-2108`](#mechanicalv-2108) | Ellipsoidal and torispherical heads, internal pressure (GB/T 150.3) | `open` | available | 1.1.0 | 11 |
+| [`mechanical/V-2109`](#mechanicalv-2109) | Spherical cap head and its reinforced edge (GB/T 150.3) | `open` | available | 1.1.0 | 6 |
 | [`mechanical/V-2112`](#mechanicalv-2112) | Bolted spherical cap head with a flange, head forms 2 and 3 (GB/T 150.3) | `cloud` | hosted | — | — |
 | [`mechanical/V-2113`](#mechanicalv-2113) | Thinning of formed heads and blank thickness (GB/T 25198) | `cloud` | hosted | — | — |
 | [`mechanical/V-2201`](#mechanicalv-2201) | Conical shell thickness under internal pressure (ASME VIII-1) | `open` | available | 1.0.0 | 5 |
@@ -877,7 +877,7 @@ Every calculation is listed here, including closed-source ones: what it does, it
 | [`mechanical/V-2406`](#mechanicalv-2406) | Stayed flat plate thickness and stay pitch (ASME VIII-1 UG-47) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/V-2407`](#mechanicalv-2407) | Stayed plates and stays (GB/T 150.3) | `open` | available | 1.0.0 | 8 |
 | [`mechanical/V-2501`](#mechanicalv-2501) | Calculation pressures of jacketed vessel parts (GB/T 150.3 annex G) | `open` | available | 1.0.0 | 7 |
-| [`mechanical/V-2502`](#mechanicalv-2502) | Jacket closure thickness (GB/T 150.3 annex G) | `open` | available | 1.0.0 | 10 |
+| [`mechanical/V-2502`](#mechanicalv-2502) | Jacket closure thickness (GB/T 150.3 annex G) | `open` | available | 1.1.0 | 11 |
 | [`mechanical/V-2503`](#mechanicalv-2503) | Closure of a nozzle through a jacket (GB/T 150.3 annex G) | `open` | available | 1.0.0 | 6 |
 | [`mechanical/V-2505`](#mechanicalv-2505) | Stay-tube (honeycomb) jacket thickness (GB/T 150.3 annex G) | `open` | available | 1.0.0 | 9 |
 | [`mechanical/V-2506`](#mechanicalv-2506) | Half-pipe jacket: thickness and allowable jacket pressure (GB/T 150.3 annex G) | `cloud` | hosted | — | — |
@@ -52121,9 +52121,9 @@ Related: `mechanical/V-1003`, `mechanical/V-1111`, `mechanical/V-7110`
 
 **Thickness tolerances of hot-rolled steel plate (EN 10029)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 2.0.0 · verified by test cases, open to community checking
 
-Lower and upper thickness limits of a hot-rolled steel plate by EN 10029 tolerance class A, B, C or D, the smallest and largest thickness that may be delivered, and the largest thickness difference within one plate.
+Lower and upper thickness limits of a hot-rolled steel plate by EN 10029 tolerance class A, B, C or D (2010 edition), and the smallest and largest thickness that may be delivered.
 
 When to use: Use this to get the minus and plus thickness tolerance of an EN 10029 plate for the class ordered, so that the minus tolerance can be taken into the thickness chain of a shell or head.
 
@@ -52131,9 +52131,8 @@ When to use: Use this to get the minus and plus thickness tolerance of an EN 100
 
 | Name | Unit | Required | Limits | Description |
 | --- | --- | --- | --- | --- |
-| `nominal_thickness` | mm | yes | ≥ 3, ≤ 250 | Nominal (ordered) plate thickness. |
+| `nominal_thickness` | mm | yes | ≥ 3, ≤ 400 | Nominal (ordered) plate thickness. |
 | `tolerance_class` | — | yes | one of: `A`, `B`, `C`, `D` | Tolerance class ordered: A, B (fixed minus 0.3 mm), C (no minus) or D (symmetrical). |
-| `plate_width` | mm | no | ≥ 600, ≤ 5500 | Plate width, for the thickness difference within the plate (optional). |
 
 **Outputs**
 
@@ -52143,7 +52142,6 @@ When to use: Use this to get the minus and plus thickness tolerance of an EN 100
 | `maximum_thickness` | mm | Largest thickness that may be delivered. |
 | `lower_tolerance` | mm | Minus tolerance on the nominal thickness. |
 | `upper_tolerance` | mm | Plus tolerance on the nominal thickness. |
-| `thickness_difference` | mm | Largest thickness difference within one plate. |
 
 **Formulas**
 
@@ -52151,23 +52149,24 @@ When to use: Use this to get the minus and plus thickness tolerance of an EN 100
 
 **Assumptions**
 
-- The class is the one agreed in the order; the standard itself has no default class.
+- The class is the one agreed in the order; if none is named, the 2010 edition applies class A, but no default is assumed here.
 
 **Limitations**
 
-- Hot-rolled plate of 3 mm to 250 mm only; strip, sheet and clad plate follow other standards.
-- EN 10029 only; GB/T 709 and ASME SA-20 are not included.
+- Hot-rolled plate of 3 mm to 400 mm only; strip, sheet and clad plate follow other standards.
+- EN 10029:2010 only (the 1991 edition had other values); GB/T 709 and ASME SA-20 are not included.
 
 **Methods and sources**
 
-- EN 10029, Hot-rolled steel plates 3 mm thick or above: tolerances on dimensions and shape. Status: method_cited. Lower and upper limits on the nominal thickness for classes A, B, C and D in eight thickness ranges from 3 mm to 250 mm, and the largest thickness difference within one plate by plate width, restated in this project's own table. The standard was not read: the values were taken from a supplier's public reproduction of its tables (Zhejiang Guanyu, tubingchina.com), which does not say which edition it follows. Each range is taken to include its lower bound. GB/T 709 and ASME SA-20 tolerances were not read and are not included.
+- EN 10029:2010, Hot-rolled steel plates 3 mm thick or above: tolerances on dimensions and shape, clause 6.1 and table 1. Status: method_cited. Lower and upper limits on the nominal thickness for classes A, B, C and D in nine thickness ranges from 3 mm to 400 mm, restated in this project's own table; if the order names no class, class A applies (6.1). Read on 2026-12-22 in the public preview of SIST EN 10029:2011 (the Slovenian adoption of EN 10029:2010, standards.iteh.ai), whose table 1 also agrees with the values quoted in issue 460. Each range includes its lower bound; the last range includes 400 mm. Version 1.0.0 used the withdrawn 1991 edition (taken from a supplier's reproduction that named no edition), with a table of the thickness difference within one plate that the 2010 edition no longer contains. GB/T 709 and ASME SA-20 tolerances were not read and are not included.
 
-**Verification**: 6 cases (1 boundary, 1 hand_calculation, 2 published, 2 reject), in [`validation/mechanical/V-1118.yaml`](validation/mechanical/V-1118.yaml).
+**Verification**: 8 cases (2 boundary, 1 hand_calculation, 3 published, 2 reject), in [`validation/mechanical/V-1118.yaml`](validation/mechanical/V-1118.yaml).
 
 Related: `mechanical/V-1003`, `mechanical/V-2012`, `mechanical/V-1004`
 
 **History**
 
+- 2026-12-22 · 2.0.0 · correction · Thickness tolerances follow table 1 of EN 10029:2010 (nine ranges, 3 mm to 400 mm). The input plate_width and the output thickness_difference are removed, because the 2010 edition has no table of the thickness difference within a plate. ([#462](https://github.com/CalcBasis/calcbasis/pull/462))
 - 2026-12-17 · 1.0.0 · added · First release. ([#241](https://github.com/CalcBasis/calcbasis/pull/241))
 
 ## mechanical/V-1208
@@ -52640,7 +52639,7 @@ Related: `mechanical/V-1305`, `mechanical/V-1307`, `mechanical/V-1001`
 
 **MAWP of a vessel component (ASME VIII-1)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Maximum allowable working pressure of one component by ASME VIII-1 UG-98: the pressure a cylinder, sphere, ellipsoidal or torispherical head or conical shell allows in the corroded condition at design temperature, less the static head down to the component.
 
@@ -52694,10 +52693,11 @@ When to use: Use this to rate an existing or chosen component: what pressure at 
 
 - ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-98 (maximum allowable working pressure), with the shell and head formulas of UG-27, UG-32 and Appendix 1-4. Status: method_cited. UG-98: the MAWP of a part is the pressure its thickness allows by the code formulas, with the corrosion allowance taken off and at the design temperature; the MAWP of the vessel is the lowest of its parts after subtracting the static head between the part and the top of the vessel. The formulas are those of mechanical/V-2002 to V-2201 solved for pressure, where their sources and checks are listed. Restated from general knowledge of the code; the code text was not read against the current edition.
 
-**Verification**: 7 cases (1 boundary, 4 hand_calculation, 2 reject), in [`validation/mechanical/V-1309.yaml`](validation/mechanical/V-1309.yaml).
+**Verification**: 8 cases (1 boundary, 4 hand_calculation, 3 reject), in [`validation/mechanical/V-1309.yaml`](validation/mechanical/V-1309.yaml).
 
 **History**
 
+- 2026-12-22 · 1.1.0 · change · For torispherical heads, a crown radius below half the inside diameter or a knuckle radius of half the diameter or more is refused (invalid_value). ([#462](https://github.com/CalcBasis/calcbasis/pull/462))
 - 2026-12-17 · 1.0.0 · added · First release. ([#197](https://github.com/CalcBasis/calcbasis/pull/197))
 
 ## mechanical/V-1310
@@ -54177,7 +54177,7 @@ Related: `mechanical/V-2003`, `mechanical/V-2101`, `mechanical/V-2102`, `mechani
 
 **Ellipsoidal and torispherical heads, internal pressure (GB/T 150.3)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Thickness of an ellipsoidal or torispherical head under internal pressure by GB/T 150.3-2024: strength with the shape factor K or M, the judgement whether the knuckle may buckle, the thickness against buckling and the maximum allowable working pressure.
 
@@ -54236,19 +54236,20 @@ When to use: Use this to size an ellipsoidal or torispherical head of a GB/T 150
 
 - GB/T 150.3-2024 Pressure vessels, Part 3: Design, clauses 7.3.2 (ellipsoidal heads) and 7.4.2 (torispherical heads) with pressure on the concave side. Status: method_cited. Read on 2026-12-17 in the 2024 edition and restated here in our own words. Strength: formulas (7-1) and (7-7) with the shape factors K = [2 + (D_i/(2·h_i))²]/6 and M = [3 + √(R_i/r)]/4, and the maximum allowable working pressures (7-5) and (7-11). Buckling of the knuckle under internal pressure: the head may buckle where D_i/(2·h_i) is on or above 1640·(D_i/δ_e)^(−1.414) + 1.48 (figure 7-4), or R_i/r on or above 4.6×10⁵·(D_i/δ_e)^(−2.1) + 2.17 (figure 7-5); the thickness against buckling is then either the analytical value, formulas (7-3) and (7-9), or the empirical one, formulas (7-4) and (7-10), and the working pressure is also limited by (7-6) or (7-12). The shape limits of 7.4.1 are given as notes. The outside-diameter forms (7-2) and (7-8) are not included. Difference from the 2011 edition: that edition (clauses 5.3 and 5.4, not read; from memory) had no buckling judgement and instead required a minimum effective thickness of 0.15 % or 0.30 % of D_i depending on K (above 1) or M (above 1.34); the 2024 edition keeps the two percentages only as the empirical alternative, with the limits moved to D_i/(2·h_i) = 2 and R_i/r = 5.5, and applies them only where the figure shows that buckling is possible.
 
-**Verification**: 9 cases (2 boundary, 5 hand_calculation, 2 reject), in [`validation/mechanical/V-2108.yaml`](validation/mechanical/V-2108.yaml).
+**Verification**: 11 cases (2 boundary, 5 hand_calculation, 4 reject), in [`validation/mechanical/V-2108.yaml`](validation/mechanical/V-2108.yaml).
 
 Related: `mechanical/V-2101`, `mechanical/V-2102`, `mechanical/V-2007`, `mechanical/V-3105`
 
 **History**
 
+- 2026-12-22 · 1.1.0 · change · For torispherical heads, a crown radius below half the inside diameter or a knuckle radius of half the diameter or more is refused (invalid_value). ([#462](https://github.com/CalcBasis/calcbasis/pull/462))
 - 2026-12-17 · 1.0.0 · added · First release. ([#243](https://github.com/CalcBasis/calcbasis/pull/243))
 
 ## mechanical/V-2109
 
 **Spherical cap head and its reinforced edge (GB/T 150.3)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Thickness of a spherical cap head used as an end head or as an intermediate head between two chambers, by GB/T 150.3-2024 clause 7.5: the cap as a sphere, the reinforced edge δ_r = Q·δ with Q from the figures of the standard, and the minimum reinforced length.
 
@@ -54297,12 +54298,13 @@ When to use: Use this for a spherical cap head welded straight to the cylinder, 
 
 - GB/T 150.3-2024 Pressure vessels, Part 3: Design, clause 7.5 (spherical cap heads). Status: method_cited. Read on 2026-12-17 in the 2024 edition and restated here in our own words. The cap itself is designed as a sphere of radius R_i (clause 5.4 for pressure on the concave side, clause 6.4 on the convex side). The reinforced edge of the head and the cylinder next to it have the thickness δ_r = Q·δ, formula (7-13), with δ the calculation thickness of the cylinder by formula (5-1) and Q read from figure 7-7 (end head), 7-8 (intermediate head, concave side) or 7-9 (intermediate head, convex side) at p_c/([σ]^t·φ) and R_i/D_i; where 2·δ/D_i is below 0.002, δ is taken as 0.001·D_i and Q is read at 0.002 (7.5.5). The reinforced lengths of head and cylinder are each at least √(2·D_i·δ_r). The figures are not reproduced: Q is an input with no default. For an intermediate head the governing combination of the pressures on the two sides applies. The 2011 edition (clause 5.5) was not read.
 
-**Verification**: 5 cases (2 boundary, 2 hand_calculation, 1 reject), in [`validation/mechanical/V-2109.yaml`](validation/mechanical/V-2109.yaml).
+**Verification**: 6 cases (2 boundary, 2 hand_calculation, 2 reject), in [`validation/mechanical/V-2109.yaml`](validation/mechanical/V-2109.yaml).
 
 Related: `mechanical/V-2108`, `mechanical/V-3105`, `mechanical/V-2007`, `mechanical/V-2103`
 
 **History**
 
+- 2026-12-22 · 1.1.0 · change · A crown radius below half the inside diameter is refused (invalid_value): such a spherical cap cannot exist. ([#462](https://github.com/CalcBasis/calcbasis/pull/462))
 - 2026-12-17 · 1.0.0 · added · First release. ([#243](https://github.com/CalcBasis/calcbasis/pull/243))
 
 ## mechanical/V-2112
@@ -55267,7 +55269,7 @@ Related: `mechanical/V-2502`, `mechanical/V-2505`, `mechanical/V-3010`, `mechani
 
 **Jacket closure thickness (GB/T 150.3 annex G)**
 
-Tier `open` · version 1.0.0 · verified by test cases, open to community checking
+Tier `open` · version 1.1.0 · verified by test cases, open to community checking
 
 Required thickness of the closure that joins a full jacket to the inner vessel, to GB/T 150.3-2024 annex G table G.2: a radiused (flanged) closure, a knuckle closure and a flat ring closure, with the largest jacket space the inner shell allows for a ring closure and the corner radius and weld throat of the radiused kinds.
 
@@ -55295,16 +55297,18 @@ When to use: Use this to size the closure that seals a full jacket to the inner 
 | --- | --- | --- |
 | `required_closure_thickness` | mm | Required thickness of the closure. |
 | `thickness_ratio` | — | Required over actual closure thickness; 1 or less passes. |
-| `allowable_jacket_space` | mm | Largest jacket space the inner shell allows with a ring closure (types 2 to 5). |
+| `allowable_jacket_space` | mm | Largest jacket space the inner shell allows with a ring closure (types 2 to 5): the width at which the standard's limit, evaluated with R_j = R_s + j, equals j. Independent of the jacket_space entered. |
 | `minimum_corner_radius` | mm | Smallest corner radius of a radiused or knuckle closure. |
 | `minimum_weld_throat` | mm | Smallest throat of the weld between a radiused closure and the inner shell. |
+| `space_limit_at_design` | mm | Right-hand side of the standard's limit evaluated at the jacket space entered; the jacket space passes when it is not above this value (same verdict as j ≤ j_max). |
 
 **Formulas**
 
 - `radiused:   t_rc = t_rj (at most 16 mm);   r ≥ 3·t_c;   Y ≥ 0.7·t_c (type 1) or 0.83·t_c (types 2, 4)`
 - `knuckle:   t_rc = max(t_rj, 0.707·j·√(P_2/(φ·[σ]_c^t)));   r ≥ 3·t_c`
 - `ring, type 1:   t_rc = max(2·t_rj, 0.707·j·√(P_2/(φ·[σ]_c^t)))`
-- `ring, types 2 to 5:   t_rc = 1.414·√(P_2·R_s·j/(φ·[σ]_c^t));   j_max = 2·[σ]_c^t·t_s²/(P_2·R_j) − (t_s + t_j)/2,   R_j = R_s + j`
+- `ring, types 2 to 5:   t_rc = 1.414·√(P_2·R_s·j/(φ·[σ]_c^t));   j ≤ 2·[σ]_c^t·t_s²/(P_2·R_j) − (t_s + t_j)/2,   R_j = R_s + j`
+- `j_max solves (j + (t_s + t_j)/2)·(R_s + j) = 2·[σ]_c^t·t_s²/P_2`
 
 **Assumptions**
 
@@ -55320,14 +55324,15 @@ When to use: Use this to size the closure that seals a full jacket to the inner 
 
 **Methods and sources**
 
-- GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex G (jacketed vessels), clause G.4.3.3 and table G.2 (SAC (Standardization Administration of China)). Status: method_cited. Read from the standard: table G.2, sketches 1, 2, 4, 5 and 6, with their thickness formulas, the limit on the jacket space and the weld throat of sketch 1. In the formula for the jacket space the standard prints a stress symbol it does not define; it is taken here as the allowable stress of the closure material, which is our reading. The verification cases are separate arithmetic on these formulas; no published worked example was found to compare with. ASME VIII-1 appendix 9, which has comparable closure rules, was not read and is not covered. The standard's text is not reproduced here.
+- GB/T 150.3-2024, Pressure vessels, Part 3: Design, annex G (jacketed vessels), clause G.4.3.3 and table G.2 (SAC (Standardization Administration of China)). Status: method_cited. Read from the standard: table G.2, sketches 1, 2, 4, 5 and 6, with their thickness formulas, the limit on the jacket space and the weld throat of sketch 1. In the formula for the jacket space the standard prints a stress symbol it does not define; it is taken here as the allowable stress of the closure material, which is our reading. The standard gives the formula as the allowed width of the jacket space with R_j, the jacket inside radius, which itself contains the space; from version 1.1.0 the largest space is found by solving the formula with R_j = R_s + j (rechecked on 2026-12-22 against sketch 5 of table G.2, 2024 edition). The verification cases are separate arithmetic on these formulas; no published worked example was found to compare with. ASME VIII-1 appendix 9, which has comparable closure rules, was not read and is not covered. The standard's text is not reproduced here.
 
-**Verification**: 10 cases (1 boundary, 7 hand_calculation, 2 reject), in [`validation/mechanical/V-2502.yaml`](validation/mechanical/V-2502.yaml).
+**Verification**: 11 cases (1 boundary, 8 hand_calculation, 2 reject), in [`validation/mechanical/V-2502.yaml`](validation/mechanical/V-2502.yaml).
 
 Related: `mechanical/V-2501`, `mechanical/V-2505`, `mechanical/V-2508`
 
 **History**
 
+- 2026-12-22 · 1.1.0 · correction · allowable_jacket_space for ring closures (types 2 to 5) is now the largest jacket space: the formula of table G.2 is solved with R_j = R_s + j, so the value no longer depends on the jacket_space entered. The formula's value at the space entered is reported as the new intermediate space_limit_at_design. ([#462](https://github.com/CalcBasis/calcbasis/pull/462))
 - 2026-12-18 · 1.0.0 · added · First release. ([#268](https://github.com/CalcBasis/calcbasis/pull/268))
 
 ## mechanical/V-2503
