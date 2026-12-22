@@ -2744,6 +2744,13 @@ PIPING = {
             "Use this at the start of a platform or mezzanine design, before a model exists. Enter the bay, the loads, the deflection limits and a list of the sections you can buy. It picks the lightest section for beams, girders and columns, and returns the brace force and the steel mass per area. Check the chosen members, connections and vibration afterwards with the detailed calculations. It is part of the hosted service."
         ),
     },
+    "mechanical/G-9604": {
+        "group": "steel-systems",
+        "slug": "g-9604-rolled-section-tolerances",
+        "guidance": (
+            "Use this at goods inwards or when a connection depends on the real size of a rolled section. Enter the nominal sizes of a beam, channel or angle and, if you have them, the measured ones. It returns the allowed deviations of depth, width, squareness, web position, camber and mass by the Indian Standard IS 1852, and how much of them the bar uses. Sections ordered to ASTM, EN or GB standards follow those instead. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

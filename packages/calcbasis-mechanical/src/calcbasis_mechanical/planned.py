@@ -1671,6 +1671,18 @@ _PLANNED = (
         keywords=('steel platform design', 'mezzanine framing preliminary sizing', 'platform beam girder column selection', 'lightest section platform beams', 'equipment platform bracing force', '钢平台 初选截面', '平台梁柱 柱间支撑', '操作平台 钢结构估算', '钢平台 用钢量', '夹层平台 次梁 主梁'),
         related=('mechanical/G-3001', 'mechanical/G-2101', 'mechanical/G-9201', 'mechanical/G-8002'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-9604',
+        name='Rolling tolerances of hot-rolled beams, channels and angles (IS 1852)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Allowed deviations of depth, flange or leg width, flange squareness, web position, camber, sweep and mass of hot-rolled beams, channels and angles, from the Indian Standard IS 1852:1985, with a check of measured values.'
+        ),
+        methods=('IS 1852:1985 4.1 to 4.3',),
+        keywords=('hot rolled section tolerances', 'rolling tolerance beam depth flange width', 'IS 1852 tolerance', 'camber and sweep tolerance rolled beam', 'flange out of square tolerance', 'mass tolerance rolled steel sections', '热轧型钢 尺寸偏差', '工字钢 截面高度 允许偏差', '翼缘斜度 弯曲度 偏差', '角钢 边宽 允许偏差'),
+        related=('mechanical/G-9602', 'mechanical/G-9603', 'mechanical/G-4606'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:
