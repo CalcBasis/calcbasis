@@ -1,0 +1,96 @@
+calculation: mechanical/S-4010
+cases:
+- id: S-4010-P1
+  title: Hexane and heptane
+  kind: published
+  source: 'University of Trieste, lecture slides 09: volatility times viscosity 0.480, efficiency 0.59 read from O''Connell''s
+    chart.'
+  inputs:
+    relative_volatility: 2.35
+    liquid_viscosity: 0.2042553191 mPa*s
+    ideal_stages: 12
+  expect:
+    no_warnings: true
+    results:
+      viscosity_product:
+        value: 0.48
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.59
+        unit: '1'
+        rel_tol: 0.01
+- id: S-4010-V1
+  title: Eighteen ideal stages
+  kind: hand_calculation
+  source: 0.503 x 0.5^-0.226 = 0.5883026; 18 stages need 30.59650 trays.
+  inputs:
+    relative_volatility: 2
+    liquid_viscosity: 0.25 mPa*s
+    ideal_stages: 18
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 0.588302595
+        unit: '1'
+        rel_tol: 1.0e-06
+      trays_exact:
+        value: 30.5964994
+        unit: '1'
+        rel_tol: 1.0e-06
+      trays:
+        value: 31.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      trays_low:
+        value: 26.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      trays_high:
+        value: 39.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4010-B1
+  title: Product of one
+  kind: boundary
+  source: At α·μ = 1 the efficiency is the constant 0.503.
+  inputs:
+    relative_volatility: 2
+    liquid_viscosity: 0.5 mPa*s
+    ideal_stages: 5.03
+  expect:
+    results:
+      efficiency:
+        value: 0.503
+        unit: '1'
+        rel_tol: 1.0e-06
+      trays:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4010-V2
+  title: Viscous liquid outside the data
+  kind: hand_calculation
+  source: 0.503 x 20^-0.226 = 0.2555849.
+  inputs:
+    relative_volatility: 2
+    liquid_viscosity: 10 mPa*s
+    ideal_stages: 5
+  expect:
+    warnings:
+    - outside_range
+    results:
+      efficiency:
+        value: 0.255584908
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4010-R1
+  title: Efficiency above 100 %
+  kind: reject
+  source: 0.503 x 0.022^-0.226 is more than 1.
+  inputs:
+    relative_volatility: 1.1
+    liquid_viscosity: 0.02 mPa*s
+    ideal_stages: 5
+  expect_error: out_of_scope

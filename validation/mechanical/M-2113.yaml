@@ -1,0 +1,473 @@
+calculation: mechanical/M-2113
+cases:
+- id: M-2113-V1
+  title: Three eccentric parts
+  kind: hand_calculation
+  source: Forces and moments of all masses set to zero as linear equations.
+  inputs:
+    unbalances:
+    - mass:
+        value: 20
+        unit: g
+      radius:
+        value: 80
+        unit: mm
+      angle:
+        value: 0
+        unit: deg
+      position:
+        value: 50
+        unit: mm
+    - mass:
+        value: 35
+        unit: g
+      radius:
+        value: 60
+        unit: mm
+      angle:
+        value: 120
+        unit: deg
+      position:
+        value: 150
+        unit: mm
+    - mass:
+        value: 15
+        unit: g
+      radius:
+        value: 100
+        unit: mm
+      angle:
+        value: 250
+        unit: deg
+      position:
+        value: 300
+        unit: mm
+    plane_a:
+      value: 0
+      unit: mm
+    plane_b:
+      value: 350
+      unit: mm
+    radius_a:
+      value: 90
+      unit: mm
+    radius_b:
+      value: 90
+      unit: mm
+    bearing_1:
+      value: -50
+      unit: mm
+    bearing_2:
+      value: 400
+      unit: mm
+    speed:
+      value: 1500
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      correction_a:
+        value: 1090.60526
+        unit: g*mm
+        rel_tol: 1.0e-06
+      correction_b:
+        value: 788.018763
+        unit: g*mm
+        rel_tol: 1.0e-06
+      correction_mass_a:
+        value: 12.1178363
+        unit: g
+        rel_tol: 1.0e-06
+      correction_mass_b:
+        value: 8.75576403
+        unit: g
+        rel_tol: 1.0e-06
+      angle_a:
+        value: 230.197844
+        unit: deg
+        rel_tol: 1.0e-06
+      angle_b:
+        value: 32.9625197
+        unit: deg
+        rel_tol: 1.0e-06
+      static_unbalance:
+        value: 410.781415
+        unit: g*mm
+        rel_tol: 1.0e-06
+      bearing_force_1:
+        value: 21.8656344
+        unit: N
+        rel_tol: 1.0e-06
+      bearing_force_2:
+        value: 14.4546646
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-2113-V2
+  title: Two cranks at 180 degrees
+  kind: hand_calculation
+  source: 'Pure couple: the vector sum is zero but both planes need a mass.'
+  inputs:
+    unbalances:
+    - mass:
+        value: 100
+        unit: g
+      radius:
+        value: 30
+        unit: mm
+      angle:
+        value: 0
+        unit: deg
+      position:
+        value: 40
+        unit: mm
+    - mass:
+        value: 100
+        unit: g
+      radius:
+        value: 30
+        unit: mm
+      angle:
+        value: 180
+        unit: deg
+      position:
+        value: 160
+        unit: mm
+    plane_a:
+      value: 0
+      unit: mm
+    plane_b:
+      value: 200
+      unit: mm
+    radius_a:
+      value: 50
+      unit: mm
+    radius_b:
+      value: 60
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      correction_a:
+        value: 1800.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+      correction_b:
+        value: 1800.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+      correction_mass_a:
+        value: 36.0
+        unit: g
+        rel_tol: 1.0e-06
+      correction_mass_b:
+        value: 30.0
+        unit: g
+        rel_tol: 1.0e-06
+      angle_a:
+        value: 180.0
+        unit: deg
+        rel_tol: 1.0e-06
+      angle_b:
+        value: 360.0
+        unit: deg
+        rel_tol: 1.0e-06
+      static_unbalance:
+        value: 0.0
+        unit: g*mm
+        abs_tol: 1.0e-09
+- id: M-2113-V3
+  title: Overhung fan
+  kind: hand_calculation
+  source: The unbalance lies outside both planes.
+  inputs:
+    unbalances:
+    - mass:
+        value: 12
+        unit: g
+      radius:
+        value: 150
+        unit: mm
+      angle:
+        value: 30
+        unit: deg
+      position:
+        value: -80
+        unit: mm
+    plane_a:
+      value: 0
+      unit: mm
+    plane_b:
+      value: 120
+      unit: mm
+    radius_a:
+      value: 100
+      unit: mm
+    radius_b:
+      value: 100
+      unit: mm
+  expect:
+    warnings:
+    - planes_beside
+    results:
+      correction_a:
+        value: 3000.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+      correction_b:
+        value: 1200.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+      correction_mass_a:
+        value: 30.0
+        unit: g
+        rel_tol: 1.0e-06
+      correction_mass_b:
+        value: 12.0
+        unit: g
+        rel_tol: 1.0e-06
+      angle_a:
+        value: 210.0
+        unit: deg
+        rel_tol: 1.0e-06
+      angle_b:
+        value: 30.0
+        unit: deg
+        rel_tol: 1.0e-06
+      static_unbalance:
+        value: 1800.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+- id: M-2113-B1
+  title: Mass in plane A
+  kind: boundary
+  source: The opposite mass in plane A alone cancels it.
+  inputs:
+    unbalances:
+    - mass:
+        value: 10
+        unit: g
+      radius:
+        value: 50
+        unit: mm
+      angle:
+        value: 90
+        unit: deg
+      position:
+        value: 0
+        unit: mm
+    plane_a:
+      value: 0
+      unit: mm
+    plane_b:
+      value: 100
+      unit: mm
+    radius_a:
+      value: 25
+      unit: mm
+    radius_b:
+      value: 25
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      correction_mass_a:
+        value: 20.0
+        unit: g
+        rel_tol: 1.0e-06
+      angle_a:
+        value: 270.0
+        unit: deg
+        rel_tol: 1.0e-06
+      correction_mass_b:
+        value: 0.0
+        unit: g
+        abs_tol: 1.0e-09
+      static_unbalance:
+        value: 500.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+- id: M-2113-W1
+  title: Small rest
+  kind: hand_calculation
+  source: Forces and moments of all masses set to zero as linear equations.
+  inputs:
+    unbalances:
+    - mass:
+        value: 1
+        unit: g
+      radius:
+        value: 20
+        unit: mm
+      angle:
+        value: 10
+        unit: deg
+      position:
+        value: 30
+        unit: mm
+    plane_a:
+      value: 0
+      unit: mm
+    plane_b:
+      value: 100
+      unit: mm
+    radius_a:
+      value: 40
+      unit: mm
+    radius_b:
+      value: 40
+      unit: mm
+    permissible_unbalance:
+      value: 25
+      unit: g*mm
+  expect:
+    warnings:
+    - already_balanced
+    results:
+      correction_a:
+        value: 14.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+      correction_b:
+        value: 6.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+      correction_mass_a:
+        value: 0.35
+        unit: g
+        rel_tol: 1.0e-06
+      correction_mass_b:
+        value: 0.15
+        unit: g
+        rel_tol: 1.0e-06
+      angle_a:
+        value: 190.0
+        unit: deg
+        rel_tol: 1.0e-06
+      angle_b:
+        value: 190.0
+        unit: deg
+        rel_tol: 1.0e-06
+      static_unbalance:
+        value: 20.0
+        unit: g*mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 56.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-2113-R1
+  title: One plane twice
+  kind: reject
+  source: One plane cannot cancel a moment.
+  inputs:
+    unbalances:
+    - mass:
+        value: 20
+        unit: g
+      radius:
+        value: 80
+        unit: mm
+      angle:
+        value: 0
+        unit: deg
+      position:
+        value: 50
+        unit: mm
+    - mass:
+        value: 35
+        unit: g
+      radius:
+        value: 60
+        unit: mm
+      angle:
+        value: 120
+        unit: deg
+      position:
+        value: 150
+        unit: mm
+    - mass:
+        value: 15
+        unit: g
+      radius:
+        value: 100
+        unit: mm
+      angle:
+        value: 250
+        unit: deg
+      position:
+        value: 300
+        unit: mm
+    plane_a:
+      value: 100
+      unit: mm
+    plane_b:
+      value: 100
+      unit: mm
+    radius_a:
+      value: 90
+      unit: mm
+    radius_b:
+      value: 90
+      unit: mm
+  expect_error: invalid_value
+- id: M-2113-R2
+  title: Bearings without speed
+  kind: reject
+  source: The force grows with the square of the speed.
+  inputs:
+    unbalances:
+    - mass:
+        value: 20
+        unit: g
+      radius:
+        value: 80
+        unit: mm
+      angle:
+        value: 0
+        unit: deg
+      position:
+        value: 50
+        unit: mm
+    - mass:
+        value: 35
+        unit: g
+      radius:
+        value: 60
+        unit: mm
+      angle:
+        value: 120
+        unit: deg
+      position:
+        value: 150
+        unit: mm
+    - mass:
+        value: 15
+        unit: g
+      radius:
+        value: 100
+        unit: mm
+      angle:
+        value: 250
+        unit: deg
+      position:
+        value: 300
+        unit: mm
+    plane_a:
+      value: 0
+      unit: mm
+    plane_b:
+      value: 350
+      unit: mm
+    radius_a:
+      value: 90
+      unit: mm
+    radius_b:
+      value: 90
+      unit: mm
+    bearing_1:
+      value: -50
+      unit: mm
+    bearing_2:
+      value: 400
+      unit: mm
+  expect_error: missing_input

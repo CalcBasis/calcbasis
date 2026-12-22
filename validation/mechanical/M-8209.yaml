@@ -1,0 +1,429 @@
+calculation: mechanical/M-8209
+cases:
+- id: M-8209-V1
+  title: Water pump seal
+  kind: hand_calculation
+  source: 'Gap cut into 4000 rings: flow resistances in a row, pressure and drag added up.'
+  inputs:
+    face_outer_diameter:
+      value: 60.0
+      unit: mm
+    face_inner_diameter:
+      value: 52.0
+      unit: mm
+    pressure:
+      value: 1.0
+      unit: MPa
+    speed:
+      value: 2900.0
+      unit: rpm
+    viscosity:
+      value: 0.6
+      unit: mPa*s
+    film_thickness:
+      value: 0.5
+      unit: um
+    contact_pressure:
+      value: 0.1
+      unit: MPa
+    heat_transfer:
+      value: 8000.0
+      unit: W/(m**2*K)
+    fluid_temperature:
+      value: 60.0
+      unit: degC
+    boiling_temperature:
+      value: 184.0
+      unit: degC
+    allowable_leakage:
+      value: 5.0
+      unit: mL/h
+  expect:
+    no_warnings: true
+    results:
+      leakage:
+        value: 2.74421221
+        unit: mL/h
+        rel_tol: 2.0e-06
+      leakage_mass:
+        value: 2.74421221
+        unit: g/h
+        rel_tol: 2.0e-06
+      film_factor:
+        value: 0.523817643
+        unit: '1'
+        rel_tol: 2.0e-06
+      film_drag_power:
+        value: 61.370348
+        unit: W
+        rel_tol: 2.0e-06
+      contact_power:
+        value: 59.8387535
+        unit: W
+        rel_tol: 2.0e-06
+      heat:
+        value: 121.209102
+        unit: W
+        rel_tol: 2.0e-06
+      sliding_speed:
+        value: 8.50324412
+        unit: m/s
+        rel_tol: 2.0e-06
+      largest_gap:
+        value: 0.5
+        unit: um
+        rel_tol: 2.0e-06
+      temperature_rise:
+        value: 9.68768198
+        unit: delta_degC
+        rel_tol: 2.0e-06
+      heat_share:
+        value: 26.0313291
+        unit: percent
+        rel_tol: 2.0e-06
+      face_temperature:
+        value: 69.687682
+        unit: degC
+        rel_tol: 2.0e-06
+      boiling_margin:
+        value: 114.312318
+        unit: delta_degC
+        rel_tol: 2.0e-06
+      utilization:
+        value: 0.548842441
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: M-8209-V2
+  title: Coned faces, gap wider at the pressure
+  kind: hand_calculation
+  source: 'Gap cut into 4000 rings: flow resistances in a row, pressure and drag added up.'
+  inputs:
+    face_outer_diameter:
+      value: 100.0
+      unit: mm
+    face_inner_diameter:
+      value: 88.0
+      unit: mm
+    pressure:
+      value: 4.0
+      unit: MPa
+    speed:
+      value: 1500.0
+      unit: rpm
+    viscosity:
+      value: 5.0
+      unit: mPa*s
+    film_thickness:
+      value: 0.6
+      unit: um
+    coning:
+      value: 0.8
+      unit: um
+    density:
+      value: 850.0
+      unit: kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      leakage:
+        value: 8.11319087
+        unit: mL/h
+        rel_tol: 2.0e-06
+      leakage_mass:
+        value: 6.89621224
+        unit: g/h
+        rel_tol: 2.0e-06
+      film_factor:
+        value: 0.717446149
+        unit: '1'
+        rel_tol: 2.0e-06
+      film_drag_power:
+        value: 499.925987
+        unit: W
+        rel_tol: 2.0e-06
+      contact_power:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      heat:
+        value: 499.925987
+        unit: W
+        rel_tol: 2.0e-06
+      sliding_speed:
+        value: 7.38274274
+        unit: m/s
+        rel_tol: 2.0e-06
+      largest_gap:
+        value: 1.4
+        unit: um
+        rel_tol: 2.0e-06
+- id: M-8209-V3
+  title: Pressure from inside
+  kind: hand_calculation
+  source: 'Gap cut into 4000 rings: flow resistances in a row, pressure and drag added up.'
+  inputs:
+    face_outer_diameter:
+      value: 45.0
+      unit: mm
+    face_inner_diameter:
+      value: 37.0
+      unit: mm
+    pressure:
+      value: 0.6
+      unit: MPa
+    speed:
+      value: 3600.0
+      unit: rpm
+    viscosity:
+      value: 1.0
+      unit: mPa*s
+    film_thickness:
+      value: 1.2
+      unit: um
+    coning:
+      value: -0.5
+      unit: um
+    pressure_side: inside
+    heat_transfer:
+      value: 4000.0
+      unit: W/(m**2*K)
+    conductivity_1:
+      value: 15.0
+      unit: W/(m*K)
+    conductivity_2:
+      value: 25.0
+      unit: W/(m*K)
+    ring_length:
+      value: 12.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      leakage:
+        value: 4.40316722
+        unit: mL/h
+        rel_tol: 2.0e-06
+      leakage_mass:
+        value: 4.40316722
+        unit: g/h
+        rel_tol: 2.0e-06
+      film_factor:
+        value: 0.601282416
+        unit: '1'
+        rel_tol: 2.0e-06
+      film_drag_power:
+        value: 34.3640653
+        unit: W
+        rel_tol: 2.0e-06
+      contact_power:
+        value: 0.0
+        unit: W
+        abs_tol: 1.0e-09
+      heat:
+        value: 34.3640653
+        unit: W
+        rel_tol: 2.0e-06
+      sliding_speed:
+        value: 7.72831793
+        unit: m/s
+        rel_tol: 2.0e-06
+      largest_gap:
+        value: 1.2
+        unit: um
+        rel_tol: 2.0e-06
+      temperature_rise:
+        value: 8.0259004
+        unit: delta_degC
+        rel_tol: 2.0e-06
+      heat_share:
+        value: 44.027729
+        unit: percent
+        rel_tol: 2.0e-06
+- id: M-8209-B1
+  title: Parallel faces, closed formulas
+  kind: boundary
+  source: π·p·h³/[6·η·ln(r_a/r_i)] and π·η·ω²·(r_a⁴ − r_i⁴)/(2·h).
+  inputs:
+    face_outer_diameter:
+      value: 60.0
+      unit: mm
+    face_inner_diameter:
+      value: 52.0
+      unit: mm
+    pressure:
+      value: 1.0
+      unit: MPa
+    speed:
+      value: 3000.0
+      unit: rpm
+    viscosity:
+      value: 1.0
+      unit: mPa*s
+    film_thickness:
+      value: 1.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      leakage:
+        value: 13.1722186
+        unit: mL/h
+        rel_tol: 1.0e-06
+      film_drag_power:
+        value: 54.7297991
+        unit: W
+        rel_tol: 1.0e-06
+      film_factor:
+        value: 0.523817644
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8209-W1
+  title: Film boils, gap opens the wrong way
+  kind: hand_calculation
+  source: 'Gap cut into 4000 rings: flow resistances in a row, pressure and drag added up.'
+  inputs:
+    face_outer_diameter:
+      value: 80.0
+      unit: mm
+    face_inner_diameter:
+      value: 68.0
+      unit: mm
+    pressure:
+      value: 1.0
+      unit: MPa
+    speed:
+      value: 3600.0
+      unit: rpm
+    viscosity:
+      value: 0.3
+      unit: mPa*s
+    film_thickness:
+      value: 1.5
+      unit: um
+    coning:
+      value: -0.5
+      unit: um
+    contact_pressure:
+      value: 0.4
+      unit: MPa
+    heat_transfer:
+      value: 3000.0
+      unit: W/(m**2*K)
+    fluid_temperature:
+      value: 150.0
+      unit: degC
+    boiling_temperature:
+      value: 184.0
+      unit: degC
+    allowable_leakage:
+      value: 5.0
+      unit: mL/h
+  expect:
+    warnings:
+    - film_boils
+    - leaks_too_much
+    - gap_opens_inwards
+    results:
+      leakage:
+        value: 70.7292915
+        unit: mL/h
+        rel_tol: 2.0e-06
+      leakage_mass:
+        value: 70.7292915
+        unit: g/h
+        rel_tol: 2.0e-06
+      film_factor:
+        value: 0.425975582
+        unit: '1'
+        rel_tol: 2.0e-06
+      film_drag_power:
+        value: 67.5467587
+        unit: W
+        rel_tol: 2.0e-06
+      contact_power:
+        value: 778.261733
+        unit: W
+        rel_tol: 2.0e-06
+      heat:
+        value: 845.808492
+        unit: W
+        rel_tol: 2.0e-06
+      sliding_speed:
+        value: 13.9486714
+        unit: m/s
+        rel_tol: 2.0e-06
+      largest_gap:
+        value: 1.5
+        unit: um
+        rel_tol: 2.0e-06
+      temperature_rise:
+        value: 88.0694791
+        unit: delta_degC
+        rel_tol: 2.0e-06
+      heat_share:
+        value: 33.1279243
+        unit: percent
+        rel_tol: 2.0e-06
+      face_temperature:
+        value: 238.069479
+        unit: degC
+        rel_tol: 2.0e-06
+      boiling_margin:
+        value: -54.0694791
+        unit: delta_degC
+        rel_tol: 2.0e-06
+      utilization:
+        value: 14.1458583
+        unit: '1'
+        rel_tol: 2.0e-06
+- id: M-8209-R1
+  title: Faces touch outside
+  kind: reject
+  source: The coning is larger than the gap.
+  inputs:
+    face_outer_diameter:
+      value: 80.0
+      unit: mm
+    face_inner_diameter:
+      value: 68.0
+      unit: mm
+    pressure:
+      value: 1.0
+      unit: MPa
+    speed:
+      value: 3600.0
+      unit: rpm
+    viscosity:
+      value: 0.3
+      unit: mPa*s
+    film_thickness:
+      value: 0.5
+      unit: um
+    coning:
+      value: -0.6
+      unit: um
+  expect_error: invalid_value
+- id: M-8209-R2
+  title: Face without width
+  kind: reject
+  source: The outer diameter has to be larger.
+  inputs:
+    face_outer_diameter:
+      value: 68.0
+      unit: mm
+    face_inner_diameter:
+      value: 68.0
+      unit: mm
+    pressure:
+      value: 1.0
+      unit: MPa
+    speed:
+      value: 3600.0
+      unit: rpm
+    viscosity:
+      value: 0.3
+      unit: mPa*s
+    film_thickness:
+      value: 0.5
+      unit: um
+  expect_error: invalid_value

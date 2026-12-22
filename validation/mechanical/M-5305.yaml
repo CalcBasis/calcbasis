@@ -1,0 +1,303 @@
+calculation: mechanical/M-5305
+cases:
+- id: M-5305-V1
+  title: Two coils on a rod
+  kind: hand_calculation
+  source: Bending energy of coils and legs; curved bar by integration.
+  inputs:
+    wire_diameter:
+      value: 2
+      unit: mm
+    coil_diameter:
+      value: 16
+      unit: mm
+    coils_per_side: 5
+    force_arm:
+      value: 30
+      unit: mm
+    elastic_modulus:
+      value: 206000
+      unit: MPa
+    support_arm:
+      value: 20
+      unit: mm
+    force:
+      value: 40
+      unit: N
+    mandrel_diameter:
+      value: 12
+      unit: mm
+    allowable_stress:
+      value: 1200
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      angular_rate:
+        value: 0.0210736259
+        unit: N*m/deg
+        rel_tol: 1.0e-06
+      total_moment:
+        value: 1.2
+        unit: N*m
+        rel_tol: 1.0e-06
+      twist_angle:
+        value: 56.9432145
+        unit: deg
+        rel_tol: 1.0e-06
+      spring_force:
+        value: 40.0
+        unit: N
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 763.943727
+        unit: MPa
+        rel_tol: 1.0e-06
+      corrected_stress:
+        value: 842.37095
+        unit: MPa
+        rel_tol: 1.0e-06
+      wound_diameter:
+        value: 13.5093596
+        unit: mm
+        rel_tol: 1.0e-06
+      body_length:
+        value: 24.6327024
+        unit: mm
+        rel_tol: 1.0e-06
+      energy:
+        value: 0.596307948
+        unit: J
+        rel_tol: 1.0e-06
+      spring_index:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      mandrel_clearance:
+        value: 1.50935956
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 63.6619772
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-5305-V2
+  title: Force for an angle of 90 degrees
+  kind: hand_calculation
+  source: Force searched until the spring has turned by 90°.
+  inputs:
+    wire_diameter:
+      value: 1.2
+      unit: mm
+    coil_diameter:
+      value: 9
+      unit: mm
+    coils_per_side: 3.5
+    force_arm:
+      value: 25
+      unit: mm
+    elastic_modulus:
+      value: 206000
+      unit: MPa
+    angle:
+      value: 90
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      angular_rate:
+        value: 0.00682175387
+        unit: N*m/deg
+        rel_tol: 1.0e-06
+      total_moment:
+        value: 0.613957849
+        unit: N*m
+        rel_tol: 1.0e-06
+      twist_angle:
+        value: 90.0
+        unit: deg
+        rel_tol: 1.0e-06
+      spring_force:
+        value: 24.5583139
+        unit: N
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 1809.52642
+        unit: MPa
+        rel_tol: 1.0e-06
+      corrected_stress:
+        value: 2008.99669
+        unit: MPa
+        rel_tol: 1.0e-06
+      wound_diameter:
+        value: 7.2
+        unit: mm
+        rel_tol: 1.0e-06
+      body_length:
+        value: 11.4
+        unit: mm
+        rel_tol: 1.0e-06
+      energy:
+        value: 0.482201367
+        unit: J
+        rel_tol: 1.0e-06
+      spring_index:
+        value: 7.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5305-B1
+  title: Coils that just touch the rod
+  kind: boundary
+  source: The rod is as thick as the closed coils.
+  inputs:
+    wire_diameter:
+      value: 2
+      unit: mm
+    coil_diameter:
+      value: 16
+      unit: mm
+    coils_per_side: 5
+    force_arm:
+      value: 30
+      unit: mm
+    elastic_modulus:
+      value: 206000
+      unit: MPa
+    support_arm:
+      value: 20
+      unit: mm
+    force:
+      value: 40
+      unit: N
+    mandrel_diameter:
+      value: 13.5093595618
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      mandrel_clearance:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: M-5305-W1
+  title: Too much force
+  kind: hand_calculation
+  source: The coils close on the rod and the wire is overstressed.
+  inputs:
+    wire_diameter:
+      value: 2
+      unit: mm
+    coil_diameter:
+      value: 16
+      unit: mm
+    coils_per_side: 5
+    force_arm:
+      value: 30
+      unit: mm
+    elastic_modulus:
+      value: 206000
+      unit: MPa
+    support_arm:
+      value: 20
+      unit: mm
+    force:
+      value: 150
+      unit: N
+    mandrel_diameter:
+      value: 13.5
+      unit: mm
+    allowable_stress:
+      value: 1200
+      unit: MPa
+  expect:
+    warnings:
+    - jams_on_mandrel
+    - stress_too_high
+    results:
+      angular_rate:
+        value: 0.0210736259
+        unit: N*m/deg
+        rel_tol: 1.0e-06
+      total_moment:
+        value: 4.5
+        unit: N*m
+        rel_tol: 1.0e-06
+      twist_angle:
+        value: 213.537054
+        unit: deg
+        rel_tol: 1.0e-06
+      spring_force:
+        value: 150.0
+        unit: N
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 2864.78898
+        unit: MPa
+        rel_tol: 1.0e-06
+      corrected_stress:
+        value: 3158.89106
+        unit: MPa
+        rel_tol: 1.0e-06
+      wound_diameter:
+        value: 12.3031885
+        unit: mm
+        rel_tol: 1.0e-06
+      body_length:
+        value: 26.3726339
+        unit: mm
+        rel_tol: 1.0e-06
+      energy:
+        value: 8.38558052
+        unit: J
+        rel_tol: 1.0e-06
+      spring_index:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5305-R1
+  title: Force inside the coils
+  kind: reject
+  source: The arm is shorter than the coil radius.
+  inputs:
+    wire_diameter:
+      value: 2
+      unit: mm
+    coil_diameter:
+      value: 16
+      unit: mm
+    coils_per_side: 5
+    force_arm:
+      value: 7
+      unit: mm
+    elastic_modulus:
+      value: 206000
+      unit: MPa
+    force:
+      value: 40
+      unit: N
+  expect_error: invalid_value
+- id: M-5305-R2
+  title: Force and angle given
+  kind: reject
+  source: One gives the other.
+  inputs:
+    wire_diameter:
+      value: 2
+      unit: mm
+    coil_diameter:
+      value: 16
+      unit: mm
+    coils_per_side: 5
+    force_arm:
+      value: 30
+      unit: mm
+    elastic_modulus:
+      value: 206000
+      unit: MPa
+    force:
+      value: 40
+      unit: N
+    angle:
+      value: 20
+      unit: deg
+  expect_error: conflicting_inputs

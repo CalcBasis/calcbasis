@@ -1,0 +1,382 @@
+calculation: mechanical/M-1419
+cases:
+- id: M-1419-V1
+  title: Gear teeth
+  kind: hand_calculation
+  source: Heat conduction integral with the Hertz heat, highest value searched, heat split until both surfaces are
+    equally hot.
+  inputs:
+    friction_coefficient: 0.06
+    line_load:
+      value: 300
+      unit: N/mm
+    half_width:
+      value: 0.2
+      unit: mm
+    speed_1:
+      value: 12
+      unit: m/s
+    speed_2:
+      value: 8
+      unit: m/s
+    bulk_temperature:
+      value: 80
+      unit: degC
+    temperature_limit:
+      value: 200
+      unit: degC
+    conductivity_1:
+      value: 45
+      unit: W/(m*K)
+    density_1:
+      value: 7850
+      unit: kg/m**3
+    heat_capacity_1:
+      value: 470
+      unit: J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      flash_temperature:
+        value: 49.3532376
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      contact_temperature:
+        value: 129.353238
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_per_length:
+        value: 72.0
+        unit: W/mm
+        rel_tol: 1.0e-06
+      heat_share_1:
+        value: 55.0510257
+        unit: percent
+        rel_tol: 1.0e-06
+      peclet_number:
+        value: 131.182222
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 4.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      load_reserve:
+        value: 2.43145143
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1419-V2
+  title: Steel cam on a bronze shoe at rest
+  kind: hand_calculation
+  source: All the heat goes into the moving cam.
+  inputs:
+    friction_coefficient: 0.1
+    line_load:
+      value: 100
+      unit: N/mm
+    half_width:
+      value: 0.15
+      unit: mm
+    speed_1:
+      value: 5
+      unit: m/s
+    speed_2:
+      value: 0
+      unit: m/s
+    bulk_temperature:
+      value: 60
+      unit: degC
+    conductivity_1:
+      value: 45
+      unit: W/(m*K)
+    density_1:
+      value: 7850
+      unit: kg/m**3
+    heat_capacity_1:
+      value: 470
+      unit: J/(kg*K)
+    conductivity_2:
+      value: 60
+      unit: W/(m*K)
+    density_2:
+      value: 8800
+      unit: kg/m**3
+    heat_capacity_2:
+      value: 380
+      unit: J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      flash_temperature:
+        value: 111.368592
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      contact_temperature:
+        value: 171.368592
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_per_length:
+        value: 50.0
+        unit: W/mm
+        rel_tol: 1.0e-06
+      heat_share_1:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      peclet_number:
+        value: 61.4916667
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 5.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-1419-V3
+  title: Even heat, steel on bronze
+  kind: hand_calculation
+  source: The same integral with an even heat.
+  inputs:
+    friction_coefficient: 0.08
+    line_load:
+      value: 200
+      unit: N/mm
+    half_width:
+      value: 0.3
+      unit: mm
+    speed_1:
+      value: 3
+      unit: m/s
+    speed_2:
+      value: 6
+      unit: m/s
+    bulk_temperature:
+      value: 40
+      unit: degC
+    heat_shape: uniform
+    conductivity_1:
+      value: 45
+      unit: W/(m*K)
+    density_1:
+      value: 7850
+      unit: kg/m**3
+    heat_capacity_1:
+      value: 470
+      unit: J/(kg*K)
+    conductivity_2:
+      value: 60
+      unit: W/(m*K)
+    density_2:
+      value: 8800
+      unit: kg/m**3
+    heat_capacity_2:
+      value: 380
+      unit: J/(kg*K)
+  expect:
+    no_warnings: true
+    results:
+      flash_temperature:
+        value: 38.7826915
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      contact_temperature:
+        value: 78.7826915
+        unit: degC
+        rel_tol: 1.0e-06
+      heat_per_length:
+        value: 48.0
+        unit: W/mm
+        rel_tol: 1.0e-06
+      heat_share_1:
+        value: 39.1442445
+        unit: percent
+        rel_tol: 1.0e-06
+      peclet_number:
+        value: 73.79
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 3.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-1419-B1
+  title: Contact just at the limit
+  kind: boundary
+  source: The limit is the calculated temperature.
+  inputs:
+    friction_coefficient: 0.06
+    line_load:
+      value: 300
+      unit: N/mm
+    half_width:
+      value: 0.2
+      unit: mm
+    speed_1:
+      value: 12
+      unit: m/s
+    speed_2:
+      value: 8
+      unit: m/s
+    bulk_temperature:
+      value: 80
+      unit: degC
+    temperature_limit:
+      value: 129.353237618
+      unit: degC
+    conductivity_1:
+      value: 45
+      unit: W/(m*K)
+    density_1:
+      value: 7850
+      unit: kg/m**3
+    heat_capacity_1:
+      value: 470
+      unit: J/(kg*K)
+  expect:
+    results:
+      load_reserve:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1419-W1
+  title: Slow surface against a fast one
+  kind: hand_calculation
+  source: The surfaces run against each other.
+  inputs:
+    friction_coefficient: 0.12
+    line_load:
+      value: 500
+      unit: N/mm
+    half_width:
+      value: 0.2
+      unit: mm
+    speed_1:
+      value: 0.1
+      unit: m/s
+    speed_2:
+      value: -6
+      unit: m/s
+    bulk_temperature:
+      value: 80
+      unit: degC
+    temperature_limit:
+      value: 150
+      unit: degC
+    conductivity_1:
+      value: 45
+      unit: W/(m*K)
+    density_1:
+      value: 7850
+      unit: kg/m**3
+    heat_capacity_1:
+      value: 470
+      unit: J/(kg*K)
+  expect:
+    warnings:
+    - slow_surface
+    - opposite_motion
+    - too_hot
+    results:
+      flash_temperature:
+        value: 570.796926
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      peclet_number:
+        value: 1.63977778
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1419-R1
+  title: Pure rolling
+  kind: reject
+  source: No sliding, no heat.
+  inputs:
+    friction_coefficient: 0.06
+    line_load:
+      value: 300
+      unit: N/mm
+    half_width:
+      value: 0.2
+      unit: mm
+    speed_1:
+      value: 8
+      unit: m/s
+    speed_2:
+      value: 8
+      unit: m/s
+    bulk_temperature:
+      value: 80
+      unit: degC
+    conductivity_1:
+      value: 45
+      unit: W/(m*K)
+    density_1:
+      value: 7850
+      unit: kg/m**3
+    heat_capacity_1:
+      value: 470
+      unit: J/(kg*K)
+  expect_error: invalid_value
+- id: M-1419-R2
+  title: Limit below the bulk temperature
+  kind: reject
+  source: Nothing is left for the flash.
+  inputs:
+    friction_coefficient: 0.06
+    line_load:
+      value: 300
+      unit: N/mm
+    half_width:
+      value: 0.2
+      unit: mm
+    speed_1:
+      value: 12
+      unit: m/s
+    speed_2:
+      value: 8
+      unit: m/s
+    bulk_temperature:
+      value: 80
+      unit: degC
+    temperature_limit:
+      value: 70
+      unit: degC
+    conductivity_1:
+      value: 45
+      unit: W/(m*K)
+    density_1:
+      value: 7850
+      unit: kg/m**3
+    heat_capacity_1:
+      value: 470
+      unit: J/(kg*K)
+  expect_error: invalid_value
+- id: M-1419-R3
+  title: No friction
+  kind: reject
+  source: The friction coefficient has to be above zero.
+  inputs:
+    friction_coefficient: 0
+    line_load:
+      value: 300
+      unit: N/mm
+    half_width:
+      value: 0.2
+      unit: mm
+    speed_1:
+      value: 12
+      unit: m/s
+    speed_2:
+      value: 8
+      unit: m/s
+    bulk_temperature:
+      value: 80
+      unit: degC
+    conductivity_1:
+      value: 45
+      unit: W/(m*K)
+    density_1:
+      value: 7850
+      unit: kg/m**3
+    heat_capacity_1:
+      value: 470
+      unit: J/(kg*K)
+  expect_error: out_of_scope

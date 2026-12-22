@@ -1,0 +1,173 @@
+calculation: mechanical/S-4011
+cases:
+- id: S-4011-P1
+  title: Benzene, toluene and cumene
+  kind: published
+  source: 'P. C. Wankat, Separation Process Engineering, 5th edition, examples 7-1 and 7-2. Printed: distillate 0.6904 of
+    the feed with 0.4128 toluene, bottoms with 0.9496 cumene, minimum reflux 0.6663.'
+  inputs:
+    components: &id001
+    - &id002
+      volatility: 2.25
+      feed_share: 0.4
+    - &id003
+      volatility: 1
+      feed_share: 0.3
+    - volatility: 0.21
+      feed_share: 0.3
+    light_key: 2
+    heavy_key: 3
+    light_recovery: 0.95
+    heavy_recovery: 0.98
+    feed_quality: 0
+    reflux_ratio: 2
+  expect:
+    no_warnings: true
+    results:
+      distillate_share:
+        value: 0.6904
+        unit: '1'
+        rel_tol: 0.0001
+      light_key_top:
+        value: 0.4128
+        unit: '1'
+        rel_tol: 0.0002
+      heavy_key_bottom:
+        value: 0.9496
+        unit: '1'
+        rel_tol: 0.0001
+      minimum_reflux:
+        value: 0.6663
+        unit: '1'
+        rel_tol: 0.0005
+- id: S-4011-V1
+  title: Two components with boiling feed
+  kind: hand_calculation
+  source: Both products 95 % pure from an even feed. N_min = ln 361/ln 2.5 = 6.426866; the root of the feed line is 1.428571,
+    and R_min = 1.100000, as in the McCabe-Thiele diagram (0.95 - 0.714286)/(0.714286 - 0.5) = 1.1. X = 0.173228, Y = 0.483914.
+    Both ratios of Kirkbride are 1, so the feed enters in the middle.
+  inputs:
+    components:
+    - volatility: 2.5
+      feed_share: 0.5
+    - volatility: 1
+      feed_share: 0.5
+    light_key: 1
+    heavy_key: 2
+    light_recovery: 0.95
+    heavy_recovery: 0.95
+    reflux_factor: 1.4
+  expect:
+    no_warnings: true
+    results:
+      minimum_stages:
+        value: 6.42686623
+        unit: '1'
+        rel_tol: 1.0e-06
+      underwood_root:
+        value: 1.42857143
+        unit: '1'
+        rel_tol: 1.0e-06
+      minimum_reflux:
+        value: 1.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      reflux:
+        value: 1.54
+        unit: '1'
+        rel_tol: 1.0e-06
+      distillate_share:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      ideal_stages:
+        value: 13.3907466
+        unit: '1'
+        rel_tol: 1.0e-06
+      stages_above_feed:
+        value: 6.69537331
+        unit: '1'
+        rel_tol: 1.0e-06
+      light_key_top:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+      heavy_key_bottom:
+        value: 0.95
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4011-B1
+  title: Close to total reflux
+  kind: boundary
+  source: At a reflux ratio of a million the stages come down to the minimum.
+  inputs:
+    components:
+    - volatility: 2.5
+      feed_share: 0.5
+    - volatility: 1
+      feed_share: 0.5
+    light_key: 1
+    heavy_key: 2
+    light_recovery: 0.95
+    heavy_recovery: 0.95
+    reflux_ratio: 1000000.0
+  expect:
+    results:
+      ideal_stages:
+        value: 6.42686623
+        unit: '1'
+        rel_tol: 0.0001
+- id: S-4011-R1
+  title: Component between the keys
+  kind: reject
+  source: The keys must be neighbours.
+  inputs:
+    components: *id001
+    light_key: 1
+    heavy_key: 3
+    light_recovery: 0.95
+    heavy_recovery: 0.98
+    feed_quality: 0
+    reflux_ratio: 2
+  expect_error: out_of_scope
+- id: S-4011-R2
+  title: Reflux below the minimum
+  kind: reject
+  source: The minimum is 0.6663.
+  inputs:
+    components: *id001
+    light_key: 2
+    heavy_key: 3
+    light_recovery: 0.95
+    heavy_recovery: 0.98
+    feed_quality: 0
+    reflux_ratio: 0.5
+  expect_error: invalid_value
+- id: S-4011-R3
+  title: Feed shares do not add up
+  kind: reject
+  source: The shares add up to 0.7.
+  inputs:
+    components:
+    - *id002
+    - *id003
+    light_key: 2
+    heavy_key: 1
+    light_recovery: 0.95
+    heavy_recovery: 0.98
+    feed_quality: 0
+    reflux_ratio: 2
+  expect_error: invalid_value
+- id: S-4011-R4
+  title: Keys swapped
+  kind: reject
+  source: The light key must be the more volatile one.
+  inputs:
+    components: *id001
+    light_key: 3
+    heavy_key: 2
+    light_recovery: 0.95
+    heavy_recovery: 0.98
+    feed_quality: 0
+    reflux_ratio: 2
+  expect_error: invalid_value

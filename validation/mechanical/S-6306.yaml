@@ -1,0 +1,123 @@
+calculation: mechanical/S-6306
+cases:
+- id: S-6306-P1
+  title: Filter of one cubic foot
+  kind: published
+  source: 'Printed: 1 ft³ (7.5 US gal) at 2.5 US gal/min gives 3 min.'
+  inputs:
+    water_flow: 0.5678117676 m**3/h
+    contact_time: 3 min
+  expect:
+    no_warnings: true
+    results:
+      bed_volume:
+        value: 0.0283168466
+        unit: m**3
+        rel_tol: 0.005
+      bed_volumes_per_hour:
+        value: 20.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: S-6306-V1
+  title: Softener with 2 mol/L of resin
+  kind: hand_calculation
+  source: '10 m³/h x 1/6 h = 1.666667 m³ in 1 m²: 1.666667 m high. 2000 x 0.6/5 = 240 bed volumes, 40 h, 400 m³.'
+  inputs:
+    water_flow: 10 m**3/h
+    contact_time: 10 min
+    capacity: 2 mol/L
+    ion_content: 5 mmol/L
+  expect:
+    no_warnings: true
+    results:
+      bed_volume:
+        value: 1.66666667
+        unit: m**3
+        rel_tol: 1.0e-06
+      diameter:
+        value: 1128.37917
+        unit: mm
+        rel_tol: 1.0e-06
+      bed_height:
+        value: 1666.66667
+        unit: mm
+        rel_tol: 1.0e-06
+      shell_height:
+        value: 2500.0
+        unit: mm
+        rel_tol: 1.0e-06
+      surface_flow_used:
+        value: 10.0
+        unit: m/h
+        rel_tol: 1.0e-06
+      bed_volumes_per_hour:
+        value: 6.0
+        unit: 1/h
+        rel_tol: 1.0e-06
+      bed_volumes_treated:
+        value: 240.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      run_time:
+        value: 40.0
+        unit: h
+        rel_tol: 1.0e-06
+      treated_volume:
+        value: 400.0
+        unit: m**3
+        rel_tol: 1.0e-06
+- id: S-6306-V2
+  title: Two carbon filters of 2 m
+  kind: hand_calculation
+  source: 'Each takes 15 m³/h for 20 min: 5 m³ in π m².'
+  inputs:
+    water_flow: 30 m**3/h
+    contact_time: 20 min
+    columns: 2
+    column_diameter: 2 m
+    bed_expansion: 0.3
+  expect:
+    no_warnings: true
+    results:
+      bed_volume:
+        value: 5.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      bed_height:
+        value: 1591.54943
+        unit: mm
+        rel_tol: 1.0e-06
+      shell_height:
+        value: 2069.01426
+        unit: mm
+        rel_tol: 1.0e-06
+      surface_flow_used:
+        value: 4.77464829
+        unit: m/h
+        rel_tol: 1.0e-06
+- id: S-6306-B1
+  title: No free height
+  kind: boundary
+  source: The shell is as high as the bed.
+  inputs:
+    water_flow: 10 m**3/h
+    contact_time: 6 min
+    bed_expansion: 0
+  expect:
+    results:
+      bed_height:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+      shell_height:
+        value: 1000.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-6306-R1
+  title: No contact time
+  kind: reject
+  source: Without time there is no bed.
+  inputs:
+    water_flow: 10 m**3/h
+    contact_time: 0 min
+  expect_error: out_of_scope

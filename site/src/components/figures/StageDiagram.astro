@@ -1,0 +1,34 @@
+---
+/** The x-y diagram of a two-component column with its steps. Slots: xD, xF, xB. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const [XB, XF, XD, R, a] = [0.06, 0.45, 0.94, 2, 2.5];
+const X = (v: number) => 90 + 260 * v;
+const Y = (v: number) => 270 - 260 * v;
+const vap = (x: number) => (a * x) / (1 + (a - 1) * x);
+const liq = (y: number) => y / (a - (a - 1) * y);
+const yc = (R * XF + XD) / (R + 1);
+const line = (x: number) => (x > XF ? (R * x + XD) / (R + 1) : XB + ((yc - XB) / (XF - XB)) * (x - XB));
+const eq = Array.from({ length: 41 }, (_, i) => [X(i / 40), Y(vap(i / 40))]);
+const ops = [[X(XD), Y(XD)], [X(XF), Y(yc)], [X(XB), Y(XB)]];
+const steps = [[X(XD), Y(XD)]];
+let [sx, sy] = [XD, XD];
+while (sx > XB) {
+  sx = liq(sy);
+  steps.push([X(sx), Y(sy)]);
+  sy = sx > XB ? line(sx) : sx;
+  steps.push([X(sx), Y(sy)]);
+}
+---
+<svg class="fig" viewBox="0 0 440 330" role="img" aria-label="Diagram of vapour content over liquid content with the equilibrium curve, the two operating lines and the steps of the stages between distillate and bottoms.">
+  <Defs />
+  <path d="M90 270 H350 M90 270 V10" stroke="#14232b" stroke-width="1.5" fill="none" /><path d="M90 270 L350 10" stroke="#56666e" stroke-width="1" />
+  <polyline points={eq.map((p) => p.join(',')).join(' ')} fill="none" stroke="#2f6f8f" stroke-width="2" />
+  <polyline points={ops.map((p) => p.join(',')).join(' ')} fill="none" stroke="#14232b" stroke-width="1.5" />
+  <polyline points={steps.map((p) => p.join(',')).join(' ')} fill="none" stroke="#b93a0a" stroke-width="1.5" />
+  <g stroke="#3a4a52" stroke-width="1" stroke-dasharray="3 3">{[XB, XF, XD].map((x) => <line x1={X(x)} y1={Y(x)} x2={X(x)} y2="270" />)}<line x1={X(XF)} y1={Y(XF)} x2={X(XF)} y2={Y(yc)} /></g>
+  <g class="sym"><Sym s={l.xB} x={X(XB)} y={290} anchor="middle" /><Sym s={l.xF} x={X(XF)} y={290} anchor="middle" /><Sym s={l.xD} x={X(XD)} y={290} anchor="middle" /></g>
+  <g class="note"><text x="104" y="70">equilibrium</text><text x="220" y="316" text-anchor="middle">content in the liquid</text><text x="98" y="22">content in the vapour</text><text x="226" y="204">balance lines</text></g>
+</svg>

@@ -1,0 +1,273 @@
+calculation: mechanical/M-4407
+cases:
+- id: M-4407-V1
+  title: Spur gears 20 and 60
+  kind: hand_calculation
+  source: Force times sliding speed added up over 400 000 positions within one pitch.
+  inputs:
+    module:
+      value: 3.0
+      unit: mm
+    teeth_1: 20
+    teeth_2: 60
+    friction: 0.05
+    power:
+      value: 15.0
+      unit: kW
+    pinion_speed:
+      value: 1450.0
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      loss_factor:
+        value: 0.153197054
+        unit: '1'
+        rel_tol: 1.0e-05
+      efficiency:
+        value: 99.2340147
+        unit: percent
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 0.765985272
+        unit: percent
+        rel_tol: 1.0e-05
+      transverse_contact_ratio:
+        value: 1.67077643
+        unit: '1'
+        rel_tol: 1.0e-06
+      approach_ratio:
+        value: 0.892357281
+        unit: '1'
+        rel_tol: 1.0e-06
+      recess_ratio:
+        value: 0.778419152
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_sliding_distance:
+        value: 3.23905818
+        unit: mm
+        rel_tol: 1.0e-05
+      loss_power:
+        value: 114.897791
+        unit: W
+        rel_tol: 1.0e-05
+      mean_sliding_speed:
+        value: 0.655773868
+        unit: m/s
+        rel_tol: 1.0e-05
+      largest_sliding_speed:
+        value: 1.60004086
+        unit: m/s
+        rel_tol: 1.0e-06
+      pitch_line_speed:
+        value: 4.55530935
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-4407-V2
+  title: Helical gears, force along the contact lines
+  kind: hand_calculation
+  source: Force times sliding speed added up over 400 000 positions within one pitch.
+  inputs:
+    module:
+      value: 2.5
+      unit: mm
+    teeth_1: 24
+    teeth_2: 83
+    helix_angle:
+      value: 20.0
+      unit: deg
+    profile_shift_1: 0.3
+    friction: 0.04
+    load_sharing: along_lines
+    power:
+      value: 30.0
+      unit: kW
+    pinion_speed:
+      value: 2900.0
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      loss_factor:
+        value: 0.136744459
+        unit: '1'
+        rel_tol: 1.0e-05
+      efficiency:
+        value: 99.4530222
+        unit: percent
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 0.546977836
+        unit: percent
+        rel_tol: 1.0e-05
+      transverse_contact_ratio:
+        value: 1.4975595
+        unit: '1'
+        rel_tol: 1.0e-06
+      approach_ratio:
+        value: 0.630877176
+        unit: '1'
+        rel_tol: 1.0e-06
+      recess_ratio:
+        value: 0.866682319
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_sliding_distance:
+        value: 2.99027496
+        unit: mm
+        rel_tol: 1.0e-05
+      loss_power:
+        value: 164.093351
+        unit: W
+        rel_tol: 1.0e-05
+      mean_sliding_speed:
+        value: 1.17069409
+        unit: m/s
+        rel_tol: 1.0e-05
+      largest_sliding_speed:
+        value: 2.64449587
+        unit: m/s
+        rel_tol: 1.0e-06
+      pitch_line_speed:
+        value: 9.74555213
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-4407-V3
+  title: Shifted spur gears for step-up
+  kind: hand_calculation
+  source: Force times sliding speed added up over 400 000 positions within one pitch.
+  inputs:
+    module:
+      value: 4.0
+      unit: mm
+    teeth_1: 17
+    teeth_2: 25
+    profile_shift_1: 0.4
+    profile_shift_2: 0.2
+    friction: 0.06
+  expect:
+    no_warnings: true
+    results:
+      loss_factor:
+        value: 0.18836418
+        unit: '1'
+        rel_tol: 1.0e-05
+      efficiency:
+        value: 98.8698149
+        unit: percent
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 1.13018508
+        unit: percent
+        rel_tol: 1.0e-05
+      transverse_contact_ratio:
+        value: 1.4364244
+        unit: '1'
+        rel_tol: 1.0e-06
+      approach_ratio:
+        value: 0.642428946
+        unit: '1'
+        rel_tol: 1.0e-06
+      recess_ratio:
+        value: 0.793995456
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_sliding_distance:
+        value: 3.5822325
+        unit: mm
+        rel_tol: 1.0e-05
+- id: M-4407-B1
+  title: Equal gears
+  kind: boundary
+  source: Both halves of the path are equal; H_v = π·(u + 1)/(z_1·u)·(1 − ε_α + 2·ε_1²).
+  inputs:
+    module:
+      value: 2.0
+      unit: mm
+    teeth_1: 40
+    teeth_2: 40
+    friction: 0.05
+  expect:
+    no_warnings: true
+    results:
+      loss_factor:
+        value: 0.118526811
+        unit: '1'
+        rel_tol: 1.0e-06
+      approach_ratio:
+        value: 0.856766812
+        unit: '1'
+        rel_tol: 1.0e-06
+      recess_ratio:
+        value: 0.856766812
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4407-W1
+  title: Dry gears with few teeth
+  kind: hand_calculation
+  source: Force times sliding speed added up over 400 000 positions within one pitch.
+  inputs:
+    module:
+      value: 4.0
+      unit: mm
+    teeth_1: 17
+    teeth_2: 17
+    friction: 0.9
+  expect:
+    warnings:
+    - loss_high
+    results:
+      loss_factor:
+        value: 0.233774972
+        unit: '1'
+        rel_tol: 1.0e-05
+      efficiency:
+        value: 78.9602525
+        unit: percent
+        rel_tol: 1.0e-06
+      loss_share:
+        value: 21.0397475
+        unit: percent
+        rel_tol: 1.0e-05
+      transverse_contact_ratio:
+        value: 1.51480045
+        unit: '1'
+        rel_tol: 1.0e-06
+      approach_ratio:
+        value: 0.757400223
+        unit: '1'
+        rel_tol: 1.0e-06
+      recess_ratio:
+        value: 0.757400223
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_sliding_distance:
+        value: 3.73450247
+        unit: mm
+        rel_tol: 1.0e-05
+- id: M-4407-R1
+  title: Teeth too short
+  kind: reject
+  source: The contact ratio falls below one.
+  inputs:
+    module:
+      value: 3.0
+      unit: mm
+    teeth_1: 20
+    teeth_2: 60
+    friction: 0.05
+    addendum_coefficient: 0.4
+  expect_error: out_of_scope
+- id: M-4407-R2
+  title: Interference
+  kind: reject
+  source: The tip of the large gear leaves the flank of the pinion.
+  inputs:
+    module:
+      value: 3.0
+      unit: mm
+    teeth_1: 10
+    teeth_2: 100
+    friction: 0.05
+  expect_error: out_of_scope

@@ -1,0 +1,352 @@
+calculation: mechanical/G-7109
+cases:
+- id: G-7109-V1
+  title: End reaction of a channel, F_y = 2320
+  kind: hand_calculation
+  source: 'N/t = 25, h/t = 100, R = t: 98 + 105 − 55 − 1.1 = 146.9; 70·0.04·146.9 = 411.32 kgf.'
+  inputs:
+    web_type: single
+    position: end
+    web_height: 200 mm
+    thickness: 2 mm
+    bend_radius: 2 mm
+    bearing_length: 50 mm
+    yield_strength: 227.51428 MPa
+    load: 3 kN
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 4.03367
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_load_per_web:
+        value: 4.03367
+        unit: kN
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.743739
+        unit: '1'
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bend_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_rule:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7109-V2
+  title: Interior load on the same channel
+  kind: hand_calculation
+  source: 305 + 57.5 − 22.5 − 50 = 290; 70·0.04·290 = 812 kgf.
+  inputs:
+    web_type: single
+    position: interior
+    web_height: 200 mm
+    thickness: 2 mm
+    bend_radius: 2 mm
+    bearing_length: 50 mm
+    yield_strength: 227.51428 MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 7.963
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_load_per_web:
+        value: 7.963
+        unit: kN
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bend_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_rule:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7109-V3
+  title: Purlin end, higher yield point and larger radius
+  kind: hand_calculation
+  source: k = 3000/2320, R/t = 2.5 with factor 0.775.
+  inputs:
+    web_type: single
+    position: end
+    web_height: 150 mm
+    thickness: 1.6 mm
+    bend_radius: 4 mm
+    bearing_length: 60 mm
+    yield_strength: 294.1995 MPa
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 2.81769
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_load_per_web:
+        value: 2.81769
+        unit: kN
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 93.75
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 37.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      bend_factor:
+        value: 0.775
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_rule:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7109-V4
+  title: Interior support of a hat section, two webs
+  kind: hand_calculation
+  source: R/t = 2 with factor 0.94; both webs counted.
+  inputs:
+    web_type: single
+    position: interior
+    web_height: 100 mm
+    thickness: 1.25 mm
+    bend_radius: 2.5 mm
+    bearing_length: 80 mm
+    yield_strength: 235.3596 MPa
+    web_count: 2
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 7.57942
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_load_per_web:
+        value: 3.78971
+        unit: kN
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 80.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 64.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bend_factor:
+        value: 0.94
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_rule:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7109-V5
+  title: I-section of two channels at an end support
+  kind: hand_calculation
+  source: 'N/t = 36: 0.04·2100·(4.44 + 0.558·6) = 654.19 kgf for one web.'
+  inputs:
+    web_type: restrained
+    position: end
+    web_height: 192 mm
+    thickness: 2 mm
+    bend_radius: 2 mm
+    bearing_length: 72 mm
+    yield_strength: 205.93965 MPa
+    web_count: 2
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 12.8309
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_load_per_web:
+        value: 6.41543
+        unit: kN
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 96.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 36.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bend_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_rule:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7109-V6
+  title: I-section of two channels, load on the span
+  kind: hand_calculation
+  source: 'N/t = 36: 0.04·2100·(6.66 + 1.146·6) = 1137.02 kgf for one web, as printed in the code.'
+  inputs:
+    web_type: restrained
+    position: interior
+    web_height: 192 mm
+    thickness: 2 mm
+    bend_radius: 2 mm
+    bearing_length: 72 mm
+    yield_strength: 205.93965 MPa
+    web_count: 2
+    edge_distance: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_load:
+        value: 22.3008
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_load_per_web:
+        value: 11.1504
+        unit: kN
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 96.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 36.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bend_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_rule:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7109-V7
+  title: Interior load close to the end bearing
+  kind: boundary
+  source: The clear distance 300 mm equals 1.5h, so the end rule applies.
+  inputs:
+    web_type: single
+    position: interior
+    web_height: 200 mm
+    thickness: 2 mm
+    bend_radius: 2 mm
+    bearing_length: 50 mm
+    yield_strength: 227.51428 MPa
+    edge_distance: 300 mm
+  expect:
+    warnings:
+    - treated_as_end
+    results:
+      allowable_load:
+        value: 4.03367
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_load_per_web:
+        value: 4.03367
+        unit: kN
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bend_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_rule:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7109-V8
+  title: Bearing longer than the web height
+  kind: boundary
+  source: N is counted as h = 100 mm.
+  inputs:
+    web_type: single
+    position: interior
+    web_height: 100 mm
+    thickness: 2 mm
+    bend_radius: 2 mm
+    bearing_length: 150 mm
+    yield_strength: 227.51428 MPa
+  expect:
+    warnings:
+    - bearing_length_capped
+    results:
+      allowable_load:
+        value: 10.2283
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_load_per_web:
+        value: 10.2283
+        unit: kN
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bearing_ratio:
+        value: 50.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      bend_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      end_rule:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: G-7109-V9
+  title: Slender web
+  kind: reject
+  source: h/t = 160 is above 150.
+  inputs:
+    web_type: single
+    position: end
+    web_height: 320 mm
+    thickness: 2 mm
+    bend_radius: 2 mm
+    bearing_length: 50 mm
+    yield_strength: 227.51428 MPa
+  expect_error: out_of_scope
+- id: G-7109-V10
+  title: Large bend radius
+  kind: reject
+  source: R/t = 5 needs tests.
+  inputs:
+    web_type: single
+    position: end
+    web_height: 200 mm
+    thickness: 2 mm
+    bend_radius: 10 mm
+    bearing_length: 50 mm
+    yield_strength: 227.51428 MPa
+  expect_error: out_of_scope

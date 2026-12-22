@@ -1,0 +1,137 @@
+calculation: mechanical/S-6102
+cases:
+- id: S-6102-V1
+  title: Three tests
+  kind: hand_calculation
+  source: 'Unit areas: 0.0175/2 = 0.00875, 0.0075/0.6 = 0.0125 and 0.0025/0.25 = 0.01 m² h/kg. The second governs: 5000
+    kg/h need 62.5 m².'
+  inputs:
+    feed_flow: 100 m**3/h
+    feed_solids: 50 kg/m**3
+    underflow_solids: 400 kg/m**3
+    tests: &id001
+    - &id002
+      solids: 50 kg/m**3
+      settling_velocity: 2 m/h
+    - solids: 100 kg/m**3
+      settling_velocity: 0.6 m/h
+    - solids: 200 kg/m**3
+      settling_velocity: 0.25 m/h
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 62.5
+        unit: m**2
+        rel_tol: 1.0e-06
+      diameter:
+        value: 8920.62058
+        unit: mm
+        rel_tol: 1.0e-06
+      governing_solids:
+        value: 100.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      limiting_flux:
+        value: 80.0
+        unit: kg/(m**2*h)
+        rel_tol: 1.0e-06
+      unit_area:
+        value: 0.520833333
+        unit: m**2*d/t
+        rel_tol: 1.0e-06
+      solids_flow:
+        value: 5000.0
+        unit: kg/h
+        rel_tol: 1.0e-06
+      underflow:
+        value: 12.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      overflow:
+        value: 87.5
+        unit: m**3/h
+        rel_tol: 1.0e-06
+      rise_velocity:
+        value: 1.4
+        unit: m/h
+        rel_tol: 1.0e-06
+- id: S-6102-P1
+  title: Tigre pulp
+  kind: published
+  source: '14:1 thickened to 2.3:1 at 0.78 ft/h; printed about 20 ft² for each short ton a day, that is 2.05 m² for each
+    tonne. The contents are for solids of 2700 kg/m³, which cancel out: 2.05052 m² d/t.'
+  inputs:
+    feed_flow: 100 m**3/h
+    feed_solids: 69.587628866 kg/m**3
+    underflow_solids: 374.479889043 kg/m**3
+    tests:
+    - solids: 69.587628866 kg/m**3
+      settling_velocity: 0.237744 m/h
+  expect:
+    warnings:
+    - test_range
+    results:
+      unit_area:
+        value: 2.04816144
+        unit: m**2*d/t
+        rel_tol: 0.01
+- id: S-6102-V2
+  title: With an allowance
+  kind: hand_calculation
+  source: Counting 80 % of the flux the area grows to 78.125 m².
+  inputs:
+    feed_flow: 100 m**3/h
+    feed_solids: 50 kg/m**3
+    underflow_solids: 400 kg/m**3
+    tests: *id001
+    area_share: 0.8
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 78.125
+        unit: m**2
+        rel_tol: 1.0e-06
+      unit_area:
+        value: 0.651041667
+        unit: m**2*d/t
+        rel_tol: 1.0e-06
+- id: S-6102-B1
+  title: One test at the feed
+  kind: boundary
+  source: 'Only the feed counts: 5000 x 0.00875 = 43.75 m².'
+  inputs:
+    feed_flow: 100 m**3/h
+    feed_solids: 50 kg/m**3
+    underflow_solids: 400 kg/m**3
+    tests:
+    - *id002
+  expect:
+    warnings:
+    - test_range
+    results:
+      area:
+        value: 43.75
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: S-6102-R1
+  title: Underflow thinner than the feed
+  kind: reject
+  source: Nothing is thickened.
+  inputs:
+    feed_flow: 100 m**3/h
+    feed_solids: 50 kg/m**3
+    underflow_solids: 40 kg/m**3
+    tests: *id001
+  expect_error: invalid_value
+- id: S-6102-R2
+  title: Test thicker than the underflow
+  kind: reject
+  source: That layer never forms.
+  inputs:
+    feed_flow: 100 m**3/h
+    feed_solids: 50 kg/m**3
+    underflow_solids: 150 kg/m**3
+    tests: *id001
+  expect_error: invalid_value

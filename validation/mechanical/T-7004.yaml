@@ -1,0 +1,192 @@
+calculation: mechanical/T-7004
+cases:
+- id: T-7004-V1
+  title: 1 mm lost in 10 years
+  kind: hand_calculation
+  source: N = 0.1 mm/a, RCA = 2 mm; RCA/4N = 5 a, RCA/2N = 10 a.
+  inputs:
+    measured_thickness:
+      value: 9.0
+      unit: mm
+    minimum_thickness:
+      value: 7.0
+      unit: mm
+    previous_thickness:
+      value: 10.0
+      unit: mm
+    years_between:
+      value: 10.0
+      unit: year
+  expect:
+    no_warnings: true
+    results:
+      corrosion_rate:
+        value: 0.1
+        unit: mm/year
+        rel_tol: 1.0e-06
+      corrosion_allowance_left:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      remaining_life:
+        value: 20.0
+        unit: year
+        rel_tol: 1.0e-06
+      visual_interval:
+        value: 5.0
+        unit: year
+        rel_tol: 1.0e-06
+      ultrasonic_interval:
+        value: 10.0
+        unit: year
+        rel_tol: 1.0e-06
+- id: T-7004-V2
+  title: Known rate of 0.25 mm/a
+  kind: hand_calculation
+  source: 2/(4·0.25) = 2 a and 2/(2·0.25) = 4 a.
+  inputs:
+    measured_thickness:
+      value: 9.0
+      unit: mm
+    minimum_thickness:
+      value: 7.0
+      unit: mm
+    corrosion_rate:
+      value: 0.25
+      unit: mm/year
+  expect:
+    no_warnings: true
+    results:
+      remaining_life:
+        value: 8.0
+        unit: year
+        rel_tol: 1.0e-06
+      visual_interval:
+        value: 2.0
+        unit: year
+        rel_tol: 1.0e-06
+      ultrasonic_interval:
+        value: 4.0
+        unit: year
+        rel_tol: 1.0e-06
+- id: T-7004-B1
+  title: 'Slow corrosion: the caps count'
+  kind: boundary
+  source: 0.02 mm/a gives 25 a and 50 a, cut to 5 a and 15 a.
+  inputs:
+    measured_thickness:
+      value: 9.0
+      unit: mm
+    minimum_thickness:
+      value: 7.0
+      unit: mm
+    corrosion_rate:
+      value: 0.02
+      unit: mm/year
+  expect:
+    no_warnings: true
+    results:
+      visual_interval:
+        value: 5.0
+        unit: year
+        rel_tol: 1.0e-06
+      ultrasonic_interval:
+        value: 15.0
+        unit: year
+        rel_tol: 1.0e-06
+      remaining_life:
+        value: 100.0
+        unit: year
+        rel_tol: 1.0e-06
+- id: T-7004-B2
+  title: Rate not known
+  kind: boundary
+  source: 5 years for both.
+  inputs:
+    measured_thickness:
+      value: 9.0
+      unit: mm
+    minimum_thickness:
+      value: 7.0
+      unit: mm
+  expect:
+    warnings:
+    - rate_unknown
+    results:
+      visual_interval:
+        value: 5.0
+        unit: year
+        rel_tol: 1.0e-06
+      ultrasonic_interval:
+        value: 5.0
+        unit: year
+        rel_tol: 1.0e-06
+- id: T-7004-B3
+  title: Below the limit
+  kind: boundary
+  source: 6.5 mm left, 7 mm needed.
+  inputs:
+    measured_thickness:
+      value: 6.5
+      unit: mm
+    minimum_thickness:
+      value: 7.0
+      unit: mm
+    corrosion_rate:
+      value: 0.1
+      unit: mm/year
+  expect:
+    warnings:
+    - too_thin
+    results:
+      corrosion_allowance_left:
+        value: -0.5
+        unit: mm
+        rel_tol: 1.0e-06
+      remaining_life:
+        value: 0.0
+        unit: year
+        abs_tol: 1.0e-09
+      visual_interval:
+        value: 0.0
+        unit: year
+        abs_tol: 1.0e-09
+- id: T-7004-R1
+  title: Plate grew
+  kind: reject
+  source: 9 mm now, 8 mm before.
+  inputs:
+    measured_thickness:
+      value: 9.0
+      unit: mm
+    minimum_thickness:
+      value: 7.0
+      unit: mm
+    previous_thickness:
+      value: 8.0
+      unit: mm
+    years_between:
+      value: 5.0
+      unit: year
+  expect_error: invalid_value
+- id: T-7004-R2
+  title: Rate and earlier reading
+  kind: reject
+  source: Two ways to the rate.
+  inputs:
+    measured_thickness:
+      value: 9.0
+      unit: mm
+    minimum_thickness:
+      value: 7.0
+      unit: mm
+    previous_thickness:
+      value: 10.0
+      unit: mm
+    years_between:
+      value: 5.0
+      unit: year
+    corrosion_rate:
+      value: 0.1
+      unit: mm/year
+  expect_error: invalid_value

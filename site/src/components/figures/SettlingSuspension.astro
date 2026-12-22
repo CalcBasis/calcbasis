@@ -1,0 +1,17 @@
+---
+/** A suspension that settles with a clear layer above it. Slots: w (velocity of the interface), C (share of solids). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="A vessel with a suspension of many particles that sinks slowly, clear liquid above and a sediment at the bottom.">
+  <Defs />
+  <rect x="150" y="40" width="140" height="180" fill="#eef4f7" /><rect x="150" y="90" width="140" height="100" fill="#cfe3ee" /><rect x="150" y="190" width="140" height="30" fill="#d9c79a" />
+  <g fill="#8a6a1c">{[0, 1, 2, 3, 4].flatMap((r) => Array.from({ length: 7 }, (_, i) => [160 + (r % 2 ? 8 : 0) + i * 18, 100 + r * 19 + (i % 3) * 3])).map(([x, y]) => <circle cx={x} cy={y} r="4" />)}</g>
+  <path d="M150 24 V220 H290 V24" fill="none" stroke="#14232b" stroke-width="2" /><line x1="150" y1="40" x2="290" y2="40" stroke="#2f6f8f" stroke-width="1.5" /><line x1="150" y1="90" x2="290" y2="90" stroke="#8a6a1c" stroke-width="1.5" stroke-dasharray="6 3" />
+  <line x1="320" y1="90" x2="320" y2="130" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" /><line x1="290" y1="90" x2="330" y2="90" stroke="#3a4a52" stroke-width="1" />
+  <g stroke="#2f6f8f" stroke-width="1.5">{[186, 222, 258].map((x) => <line x1={x} y1="84" x2={x} y2="56" marker-end="url(#ah)" />)}</g>
+  <g class="sym"><Sym s={l.w} x={330} y={116} /><Sym s={l.C} x={140} y={146} anchor="end" /></g>
+  <g class="note"><text x="142" y="68" text-anchor="end">clear liquid</text><text x="142" y="210" text-anchor="end">sediment</text></g>
+</svg>

@@ -1,0 +1,372 @@
+calculation: mechanical/M-8306
+cases:
+- id: M-8306-V1
+  title: Cap on a bottle neck
+  kind: hand_calculation
+  source: Bending equation of the wall with its conditions at the end and at the bead solved as linear equations.
+  inputs:
+    flexible_part: hub
+    joint_diameter:
+      value: 28
+      unit: mm
+    wall_thickness:
+      value: 1.2
+      unit: mm
+    secant_modulus:
+      value: 900
+      unit: MPa
+    joining_angle:
+      value: 30
+      unit: deg
+    parting_angle:
+      value: 45
+      unit: deg
+    friction: 0.25
+    undercut:
+      value: 0.5
+      unit: mm
+    strain_limit:
+      value: 4
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      strain:
+        value: 1.71232877
+        unit: percent
+        rel_tol: 1.0e-06
+      undercut_diameter:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+      line_load:
+        value: 2.09433958
+        unit: N/mm
+        rel_tol: 1.0e-06
+      side_force:
+        value: 192.123206
+        unit: N
+        rel_tol: 1.0e-06
+      end_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reach:
+        value: 10.3888845
+        unit: mm
+        rel_tol: 1.0e-06
+      joining_force:
+        value: 185.766232
+        unit: N
+        rel_tol: 1.0e-06
+      locks:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      parting_force:
+        value: 320.205343
+        unit: N
+        rel_tol: 1.0e-06
+      utilization:
+        value: 42.8082192
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-8306-V2
+  title: Bead away from the end
+  kind: hand_calculation
+  source: Bending equation of the wall with its conditions at the end and at the bead solved as linear equations.
+  inputs:
+    flexible_part: hub
+    joint_diameter:
+      value: 40
+      unit: mm
+    wall_thickness:
+      value: 1.5
+      unit: mm
+    secant_modulus:
+      value: 1600
+      unit: MPa
+    joining_angle:
+      value: 25
+      unit: deg
+    parting_angle:
+      value: 50
+      unit: deg
+    friction: 0.3
+    allowable_strain:
+      value: 1.5
+      unit: percent
+    end_distance:
+      value: 3
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      strain:
+        value: 1.5
+        unit: percent
+        rel_tol: 1.0e-06
+      undercut_diameter:
+        value: 0.6225
+        unit: mm
+        rel_tol: 1.0e-06
+      line_load:
+        value: 11.6281415
+        unit: N/mm
+        rel_tol: 1.0e-06
+      side_force:
+        value: 1516.03169
+        unit: N
+        rel_tol: 1.0e-06
+      end_factor:
+        value: 1.31525741
+        unit: '1'
+        rel_tol: 1.0e-06
+      reach:
+        value: 13.8470272
+        unit: mm
+        rel_tol: 1.0e-06
+      joining_force:
+        value: 1350.69909
+        unit: N
+        rel_tol: 1.0e-06
+      locks:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      parting_force:
+        value: 3520.05839
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-8306-V3
+  title: Inner tube gives way
+  kind: hand_calculation
+  source: Bending equation of the wall with its conditions at the end and at the bead solved as linear equations.
+  inputs:
+    flexible_part: shaft
+    joint_diameter:
+      value: 20
+      unit: mm
+    wall_thickness:
+      value: 1
+      unit: mm
+    secant_modulus:
+      value: 2000
+      unit: MPa
+    joining_angle:
+      value: 30
+      unit: deg
+    parting_angle:
+      value: 40
+      unit: deg
+    friction: 0.3
+    undercut:
+      value: 0.2
+      unit: mm
+    end_distance:
+      value: 20
+      unit: mm
+    poisson_ratio: 0.35
+  expect:
+    no_warnings: true
+    results:
+      strain:
+        value: 1.05263158
+        unit: percent
+        rel_tol: 1.0e-06
+      undercut_diameter:
+        value: 0.2
+        unit: mm
+        rel_tol: 1.0e-06
+      line_load:
+        value: 10.7246328
+        unit: N/mm
+        rel_tol: 1.0e-06
+      side_force:
+        value: 640.156122
+        unit: N
+        rel_tol: 1.0e-06
+      end_factor:
+        value: 1.00000014
+        unit: '1'
+        rel_tol: 1.0e-06
+      reach:
+        value: 7.60185498
+        unit: mm
+        rel_tol: 1.0e-06
+      joining_force:
+        value: 679.299223
+        unit: N
+        rel_tol: 1.0e-06
+      locks:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      parting_force:
+        value: 974.516544
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-8306-B1
+  title: Bead at the very end that locks
+  kind: boundary
+  source: The end is four times as soft as the middle of a long tube.
+  inputs:
+    flexible_part: hub
+    joint_diameter:
+      value: 28
+      unit: mm
+    wall_thickness:
+      value: 1.2
+      unit: mm
+    secant_modulus:
+      value: 900
+      unit: MPa
+    joining_angle:
+      value: 30
+      unit: deg
+    parting_angle:
+      value: 90
+      unit: deg
+    friction: 0.25
+    undercut:
+      value: 0.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      end_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      locks:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      strain:
+        value: 1.71232877
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-8306-W1
+  title: Undercut too large
+  kind: hand_calculation
+  source: Bending equation of the wall with its conditions at the end and at the bead solved as linear equations.
+  inputs:
+    flexible_part: hub
+    joint_diameter:
+      value: 28
+      unit: mm
+    wall_thickness:
+      value: 1.2
+      unit: mm
+    secant_modulus:
+      value: 900
+      unit: MPa
+    joining_angle:
+      value: 30
+      unit: deg
+    parting_angle:
+      value: 45
+      unit: deg
+    friction: 0.25
+    undercut:
+      value: 2
+      unit: mm
+    strain_limit:
+      value: 4
+      unit: percent
+  expect:
+    warnings:
+    - strain_too_high
+    results:
+      strain:
+        value: 6.84931507
+        unit: percent
+        rel_tol: 1.0e-06
+      undercut_diameter:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      line_load:
+        value: 8.37735832
+        unit: N/mm
+        rel_tol: 1.0e-06
+      side_force:
+        value: 768.492822
+        unit: N
+        rel_tol: 1.0e-06
+      end_factor:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      reach:
+        value: 10.3888845
+        unit: mm
+        rel_tol: 1.0e-06
+      joining_force:
+        value: 743.064928
+        unit: N
+        rel_tol: 1.0e-06
+      locks:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      parting_force:
+        value: 1280.82137
+        unit: N
+        rel_tol: 1.0e-06
+      utilization:
+        value: 171.232877
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-8306-R1
+  title: Thick wall
+  kind: reject
+  source: 10 mm on a diameter of 20 mm is no thin tube.
+  inputs:
+    flexible_part: hub
+    joint_diameter:
+      value: 20
+      unit: mm
+    wall_thickness:
+      value: 10
+      unit: mm
+    secant_modulus:
+      value: 900
+      unit: MPa
+    joining_angle:
+      value: 30
+      unit: deg
+    parting_angle:
+      value: 45
+      unit: deg
+    friction: 0.25
+    undercut:
+      value: 0.5
+      unit: mm
+  expect_error: out_of_scope
+- id: M-8306-R2
+  title: Slope too steep to join
+  kind: reject
+  source: It locks on the way in.
+  inputs:
+    flexible_part: hub
+    joint_diameter:
+      value: 28
+      unit: mm
+    wall_thickness:
+      value: 1.2
+      unit: mm
+    secant_modulus:
+      value: 900
+      unit: MPa
+    joining_angle:
+      value: 80
+      unit: deg
+    parting_angle:
+      value: 45
+      unit: deg
+    friction: 0.25
+    undercut:
+      value: 0.5
+      unit: mm
+  expect_error: invalid_value

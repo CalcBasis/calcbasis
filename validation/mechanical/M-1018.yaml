@@ -1,0 +1,265 @@
+calculation: mechanical/M-1018
+cases:
+- id: M-1018-V1
+  title: Shaft end from two diameters
+  kind: hand_calculation
+  source: Points on the cone, volume by Simpson's rule; the cone slides until it is 0.05 mm larger.
+  inputs:
+    large_diameter:
+      value: 60
+      unit: mm
+    length:
+      value: 80
+      unit: mm
+    small_diameter:
+      value: 52
+      unit: mm
+    diameter_change:
+      value: 0.05
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      taper:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      taper_denominator:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_angle:
+        value: 5.72481045
+        unit: deg
+        rel_tol: 1.0e-06
+      setting_angle:
+        value: 2.86240523
+        unit: deg
+        rel_tol: 1.0e-06
+      slant_length:
+        value: 80.0999376
+        unit: mm
+        rel_tol: 1.0e-06
+      volume:
+        value: 197.375794
+        unit: cm**3
+        rel_tol: 1.0e-06
+      small_end:
+        value: 52.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_shift:
+        value: 0.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1018-V2
+  title: Taper 1:10
+  kind: hand_calculation
+  source: The diameter falls by 1 mm in 10 mm.
+  inputs:
+    large_diameter:
+      value: 50
+      unit: mm
+    length:
+      value: 70
+      unit: mm
+    taper_number: 10
+    diameter_change:
+      value: -0.02
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      taper:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      taper_denominator:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_angle:
+        value: 5.72481045
+        unit: deg
+        rel_tol: 1.0e-06
+      setting_angle:
+        value: 2.86240523
+        unit: deg
+        rel_tol: 1.0e-06
+      slant_length:
+        value: 70.0874454
+        unit: mm
+        rel_tol: 1.0e-06
+      volume:
+        value: 119.100395
+        unit: cm**3
+        rel_tol: 1.0e-06
+      small_end:
+        value: 43.0
+        unit: mm
+        rel_tol: 1.0e-06
+      axial_shift:
+        value: -0.2
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1018-V3
+  title: Cone of 30 degrees
+  kind: hand_calculation
+  source: Sides lean by 15°.
+  inputs:
+    large_diameter:
+      value: 40
+      unit: mm
+    length:
+      value: 30
+      unit: mm
+    cone_angle:
+      value: 30
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      taper:
+        value: 0.535898385
+        unit: '1'
+        rel_tol: 1.0e-06
+      taper_denominator:
+        value: 1.8660254
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_angle:
+        value: 30.0
+        unit: deg
+        rel_tol: 1.0e-06
+      setting_angle:
+        value: 15.0
+        unit: deg
+        rel_tol: 1.0e-06
+      slant_length:
+        value: 31.0582854
+        unit: mm
+        rel_tol: 1.0e-06
+      volume:
+        value: 24.5769478
+        unit: cm**3
+        rel_tol: 1.0e-06
+      small_end:
+        value: 23.9230485
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1018-W1
+  title: Hub with a wider angle
+  kind: hand_calculation
+  source: Diameters of shaft and hub compared 80 mm from the end where they touch.
+  inputs:
+    large_diameter:
+      value: 60
+      unit: mm
+    length:
+      value: 80
+      unit: mm
+    taper_number: 10
+    mating_angle:
+      value: 5.8
+      unit: deg
+  expect:
+    warnings:
+    - one_end_only
+    results:
+      end_gap:
+        value: 105.250343
+        unit: um
+        rel_tol: 1.0e-06
+      angle_difference:
+        value: 0.0751895478
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-1018-B1
+  title: Cone with a sharp tip
+  kind: boundary
+  source: The small end is a point.
+  inputs:
+    large_diameter:
+      value: 40
+      unit: mm
+    length:
+      value: 50
+      unit: mm
+    small_diameter:
+      value: 0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      taper:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      taper_denominator:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      full_angle:
+        value: 43.602819
+        unit: deg
+        rel_tol: 1.0e-06
+      setting_angle:
+        value: 21.8014095
+        unit: deg
+        rel_tol: 1.0e-06
+      slant_length:
+        value: 53.8516481
+        unit: mm
+        rel_tol: 1.0e-06
+      volume:
+        value: 20.943951
+        unit: cm**3
+        rel_tol: 1.0e-06
+      small_end:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: M-1018-R1
+  title: Small end larger than the large end
+  kind: reject
+  source: The diameters are swapped.
+  inputs:
+    large_diameter:
+      value: 40
+      unit: mm
+    length:
+      value: 50
+      unit: mm
+    small_diameter:
+      value: 45
+      unit: mm
+  expect_error: invalid_value
+- id: M-1018-R2
+  title: Cone ends before its length
+  kind: reject
+  source: 1:2 over 100 mm needs more than 40 mm.
+  inputs:
+    large_diameter:
+      value: 40
+      unit: mm
+    length:
+      value: 100
+      unit: mm
+    taper_number: 2
+  expect_error: invalid_value
+- id: M-1018-R3
+  title: Angle and taper given
+  kind: reject
+  source: One gives the other.
+  inputs:
+    large_diameter:
+      value: 40
+      unit: mm
+    length:
+      value: 50
+      unit: mm
+    taper_number: 10
+    cone_angle:
+      value: 5
+      unit: deg
+  expect_error: conflicting_inputs

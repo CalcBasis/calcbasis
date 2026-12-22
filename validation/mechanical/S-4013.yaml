@@ -1,0 +1,89 @@
+calculation: mechanical/S-4013
+cases:
+- id: S-4013-V1
+  title: Column of 40 trays with four manholes and a sump
+  kind: hand_calculation
+  source: 35 gaps of 0.6 m and 4 of 0.9 m are 24.6 m; 30 m³/h for 6 min are 3 m³, which stand 4 x 3/(π x 2.25) = 1.697653
+    m high.
+  inputs:
+    trays: 40
+    tray_spacing: 600 mm
+    column_diameter: 1.5 m
+    wide_gaps: 4
+    wide_spacing: 900 mm
+    top_space: 1.2 m
+    bottom_space: 2.5 m
+    bottom_flow: 30 m**3/h
+    residence_time: 6 min
+  expect:
+    no_warnings: true
+    results:
+      tray_section:
+        value: 24.6
+        unit: m
+        rel_tol: 1.0e-06
+      sump_volume:
+        value: 3.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      sump_level:
+        value: 1.69765273
+        unit: m
+        rel_tol: 1.0e-06
+      height:
+        value: 29.9976527
+        unit: m
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 19.9984352
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: S-4013-B1
+  title: One tray
+  kind: boundary
+  source: Without gaps only the spaces at both ends remain.
+  inputs:
+    trays: 1
+    tray_spacing: 600 mm
+    column_diameter: 1 m
+  expect:
+    results:
+      tray_section:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      height:
+        value: 3.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: S-4013-R1
+  title: More wide gaps than gaps
+  kind: reject
+  source: Three trays have two gaps.
+  inputs:
+    trays: 3
+    tray_spacing: 600 mm
+    column_diameter: 1 m
+    wide_gaps: 3
+    wide_spacing: 900 mm
+  expect_error: invalid_value
+- id: S-4013-R2
+  title: Sump without a time
+  kind: reject
+  source: The volume of the sump is unknown.
+  inputs:
+    trays: 30
+    tray_spacing: 600 mm
+    column_diameter: 1 m
+    bottom_flow: 10 m**3/h
+  expect_error: missing_input
+- id: S-4013-R3
+  title: Wide gaps without a spacing
+  kind: reject
+  source: The width of the gaps is unknown.
+  inputs:
+    trays: 30
+    tray_spacing: 600 mm
+    column_diameter: 1 m
+    wide_gaps: 2
+  expect_error: missing_input

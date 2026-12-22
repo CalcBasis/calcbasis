@@ -1551,6 +1551,174 @@ _PLANNED = (
         keywords=('lattice tower leg force', 'square lattice tower bracing', 'telecom tower panel check', 'Eiffel effect least brace force', 'GB 50135 high-rising structures', '格构塔', '钢塔架 塔柱', '斜杆最小内力', '通信塔 电视塔 高耸结构设计标准'),
         related=('mechanical/G-2302',),
     ),
+    PlannedCalculation(
+        id='mechanical/G-9411',
+        name='Cylindrical shell buckling under combined loads (NASA SP-8007)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Elastic buckling of an unstiffened circular steel cylinder, such as a chimney, mast or silo wall, under axial compression, bending, external or internal pressure and torsion, with the lower-bound correlation factors and the linear interaction of NASA SP-8007.'
+        ),
+        methods=('NASA SP-8007 (1968) sections 4.2.1 to 4.2.5, equations 1 to 35',),
+        keywords=('cylindrical shell buckling', 'shell buckling interaction axial bending pressure torsion', 'NASA SP-8007 knockdown factor', 'steel chimney shell local buckling', '圆柱壳屈曲', '圆柱钢壳稳定', '轴压环压剪切组合屈曲', '薄壁圆筒局部稳定'),
+        related=('mechanical/V-3305', 'mechanical/G-9401', 'mechanical/G-9406'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8601',
+        name='Corrosion class and coating thickness of building steel (JGJ/T 251)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Atmospheric corrosion class of steel in buildings from the type of air and its humidity by the Chinese specification JGJ/T 251-2011, with the corrosion rate, the protection efficiency of a coating and the least thickness of paint or sprayed metal for the planned coating life.'
+        ),
+        methods=('JGJ/T 251-2011 tables 3.1.2, 3.1.5, 3.3.5 and 3.4.3',),
+        keywords=('atmospheric corrosion class steel', 'coating thickness for steel structure', 'zinc aluminium thermal spray thickness', 'JGJ/T 251 corrosion protection', '钢结构防腐 涂层厚度', '大气腐蚀性等级', '金属热喷涂 最小厚度', '建筑钢结构防腐蚀技术规程 JGJ/T 251'),
+        related=('mechanical/G-8602',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1104',
+        name='Design strength of structural steel by grade and thickness (GB 50017)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Design strength in tension, compression, bending, shear and end bearing of Chinese structural steel Q235, Q345, Q390, Q420, Q460 and Q345GJ by plate thickness, with the yield and tensile strength and the grade factor, from GB 50017-2017 tables 4.4.1 and 4.4.2.'
+        ),
+        methods=('GB 50017-2017 tables 4.4.1 and 4.4.2',),
+        keywords=('Q235 design strength', 'Q345 design strength thickness', 'Q355 Q390 Q420 Q460 strength', 'Chinese steel strength table', 'GB 50017 table 4.4.1', '钢材强度设计值', 'Q345 强度设计值 厚度', 'Q355 抗拉抗压抗弯强度设计值', 'Q345GJ 强度', '钢号修正系数'),
+        related=('mechanical/G-1105', 'mechanical/G-1109', 'mechanical/G-1102'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1105',
+        name='Design strength of seamless structural tubes and steel castings (GB 50017)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Design strength in tension, compression, bending, shear and end bearing of Chinese seamless structural tubes Q235 to Q460 by wall thickness, and of steel castings such as ZG270-500 and ZG340-550H, from GB 50017-2017 tables 4.4.3 and 4.4.4.'
+        ),
+        methods=('GB 50017-2017 tables 4.4.3 and 4.4.4',),
+        keywords=('seamless structural tube design strength', 'steel casting design strength', 'ZG270-500 strength', 'ZG340-550H', 'GB 50017 table 4.4.3', '结构用无缝钢管 强度设计值', '铸钢件 强度设计值', '铸钢节点 强度'),
+        related=('mechanical/G-1104', 'mechanical/G-1109'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9605',
+        name='Least inside bend radius of cold-formed steel (Hong Kong steel code)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Least inside radius for cold bending structural steel S275JRC, S355J0C and the MC and NC grades by thickness, from the sheet pile rules of the Hong Kong steel code 2011, with the strain in the outer fibre of the bend.'
+        ),
+        methods=('Hong Kong steel code 2011 tables 11.6 and 11.7',),
+        keywords=('minimum bend radius steel plate', 'cold bending inside radius S355', 'press brake bend radius structural steel', 'S355MC minimum bend radius', 'cold-formed sheet pile radius', '折弯最小内半径', '钢板冷弯 最小弯曲半径', 'S355 折弯半径'),
+        related=('mechanical/G-7203',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9602',
+        name='Shop tolerances of portal frame columns and beams (JG/T 144)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Allowed deviations of length, twist, sweep, end plate and bolt hole distance for the columns and rafters of light portal frame buildings, from the Chinese product standard JG/T 144-2016, with a check of a measured length.'
+        ),
+        methods=('JG/T 144-2016 tables 7, 11 and 12',),
+        keywords=('steel fabrication tolerance column length', 'beam sweep tolerance', 'bolt hole spacing tolerance', 'end plate tilt tolerance', 'portal frame shop tolerance', '钢柱 外形尺寸 允许偏差', '焊接实腹梁 允许偏差', '螺栓孔距 允许偏差', '侧弯矢高 允许偏差'),
+        related=('mechanical/G-9603',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9603',
+        name='Flange tilt, web offset and web flatness limits of welded H-sections (JG/T 144)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Allowed flange tilt, web offset, web flatness and size deviation of a welded H-section for light portal frames, at connections and elsewhere, from the Chinese product standard JG/T 144-2016, with a check of measured values.'
+        ),
+        methods=('JG/T 144-2016 tables 11 and 12',),
+        keywords=('welded H-section tolerance', 'flange tilt tolerance', 'web eccentricity tolerance built-up section', 'web flatness tolerance', 'flange out of square', '焊接 H 型钢 翼缘倾斜 允许偏差', '腹板偏心 允许偏差', '腹板平面度', '翼缘板垂直度'),
+        related=('mechanical/G-9602',),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8304',
+        name='Fatigue moment range and cycles of a road bridge girder (EN 1991-2 Fatigue Load Model 3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Moment and stress range of a simply supported road bridge girder as the four-axle vehicle of Fatigue Load Model 3 crosses, by EN 1991-2, with the number of vehicles over the design life, the cycles of each passage and the equivalent range at 2 million cycles.'
+        ),
+        methods=('EN 1991-2:2003 4.6.1, 4.6.4 and table 4.5; rainflow counting',),
+        keywords=('fatigue load model 3', 'FLM3 EN 1991-2', 'bridge fatigue vehicle moment range', 'number of heavy vehicles per year fatigue', 'fatigue cycles estimate bridge girder', '疲劳荷载模型 3', '公路桥 疲劳车辆 应力幅', '循环次数估算 重车', '桥梁疲劳 EN 1991-2'),
+        related=('mechanical/G-8302', 'mechanical/G-8212', 'mechanical/G-8305'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7204',
+        name='Cold-formed steel section properties (GB 50018 square tubes, lipped channels and Z sections)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Area, mass, second moments of area, section moduli, radii of gyration, shear centre, torsion and warping constants of 74 cold-formed square tubes, lipped channels and Z sections from appendix B of GB 50018-2002.'
+        ),
+        methods=('GB 50018-2002 appendix B, tables B.1.1-1, -4, -5 and -6',),
+        keywords=('GB 50018 section properties', 'Chinese cold-formed C section table', 'lipped channel C160x60x20x2.5', 'Z purlin section properties China', 'cold-formed square tube properties GB', '冷弯薄壁型钢 截面特性表', 'C 型钢 截面特性', 'Z 型钢 檩条 截面特性', '斜卷边 Z 形钢', '方管 惯性矩 截面模量'),
+        related=('mechanical/G-7201', 'mechanical/G-7108', 'mechanical/G-7203'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9206',
+        name='Steel platform: first sizes of beams, girders, columns and bracing (AISC 360-16)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Picks the lightest sections from your own list for the beams, girders and columns of a regular steel platform or mezzanine, by strength and deflection to AISC 360-16, and gives the brace force with the area the brace needs and the steel mass per area.'
+        ),
+        methods=('AISC 360-16 D2, E3, F2, G2.1; ASCE 7-02 2.3 and 2.4',),
+        keywords=('steel platform design', 'mezzanine framing preliminary sizing', 'platform beam girder column selection', 'lightest section platform beams', 'equipment platform bracing force', '钢平台 初选截面', '平台梁柱 柱间支撑', '操作平台 钢结构估算', '钢平台 用钢量', '夹层平台 次梁 主梁'),
+        related=('mechanical/G-3001', 'mechanical/G-2101', 'mechanical/G-9201', 'mechanical/G-8002'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9604',
+        name='Rolling tolerances of hot-rolled beams, channels and angles (IS 1852)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Allowed deviations of depth, flange or leg width, flange squareness, web position, camber, sweep and mass of hot-rolled beams, channels and angles, from the Indian Standard IS 1852:1985, with a check of measured values.'
+        ),
+        methods=('IS 1852:1985 4.1 to 4.3',),
+        keywords=('hot rolled section tolerances', 'rolling tolerance beam depth flange width', 'IS 1852 tolerance', 'camber and sweep tolerance rolled beam', 'flange out of square tolerance', 'mass tolerance rolled steel sections', '热轧型钢 尺寸偏差', '工字钢 截面高度 允许偏差', '翼缘斜度 弯曲度 偏差', '角钢 边宽 允许偏差'),
+        related=('mechanical/G-9602', 'mechanical/G-9603', 'mechanical/G-4606'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1106',
+        name='High strength steel S500 to S700 (EN 1993-1-12)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Nominal strength of steel grades S500 to S700 by thickness, tension resistance with the net section rule of EN 1993-1-12, and fillet weld strength with matched or undermatched filler metal.'
+        ),
+        methods=('EN 1993-1-12:2007 tables 1 and 2, 6.2.3, 4.5.3.2',),
+        keywords=('S690 yield strength', 'S700MC strength', 'high strength steel Eurocode', 'EN 1993-1-12', 'S690QL tension member net section', 'undermatched weld filler S690', '高强钢 S690 屈服强度', 'S700MC 强度', '高强钢 抗拉 低匹配焊缝'),
+        related=('mechanical/G-1102', 'mechanical/G-1110', 'mechanical/G-2002'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8415',
+        name='Composite beam in fire (EN 1994-1-2)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Sagging moment and shear resistance of a simply supported composite beam after 30 to 240 minutes of standard fire, with the temperatures of flanges and web, the hot layers of the slab and the shear studs, by EN 1994-1-2. For bare, sprayed or boxed steel beams under a solid slab or a slab on profiled sheeting.'
+        ),
+        methods=('EN 1994-1-2:2005 4.3.4.2, Annex D.4 and E.1',),
+        keywords=('composite beam fire resistance', 'EN 1994-1-2 moment resistance', 'Eurocode 4 fire design beam', 'shear stud resistance in fire', 'unprotected composite beam R30', 'concrete slab temperature in fire', '组合梁 抗火', '组合梁 耐火极限 欧标', '栓钉 高温 承载力'),
+        related=('mechanical/G-8403', 'mechanical/G-8404', 'mechanical/G-8405', 'mechanical/G-8408'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-9007',
+        name='Open web steel joist selection, KCS series (SJI 1994)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Lightest KCS open web steel joist for uniform, partial and point loads on a simple span, with moment, shear, deflection and rows of bridging by the SJI table of 1994.'
+        ),
+        methods=('SJI standard specifications and load tables 1994, KCS joists',),
+        keywords=('open web steel joist', 'bar joist', 'KCS joist', 'K-series joist', 'SJI', 'steel joist selection', 'joist load table', 'bridging rows', 'roof joist', '空腹钢格栅梁', '钢搁栅 选型'),
+        related=('mechanical/G-9206', 'mechanical/G-8001', 'mechanical/G-9003'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

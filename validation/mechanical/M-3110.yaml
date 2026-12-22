@@ -1,0 +1,264 @@
+calculation: mechanical/M-3110
+cases:
+- id: M-3110-V1
+  title: Ball bearing in a lever
+  kind: hand_calculation
+  source: Way of one cycle counted, cage angle from the rolling radii.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 30
+      unit: kN
+    equivalent_load:
+      value: 3
+      unit: kN
+    swing_amplitude:
+      value: 55
+      unit: deg
+    swing_rate:
+      value: 60
+      unit: 1/min
+    element_count: 9
+    element_diameter:
+      value: 9.5
+      unit: mm
+    pitch_diameter:
+      value: 46
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      life_cycles:
+        value: 1636.36364
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_revolutions:
+        value: 1000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      turns_per_cycle:
+        value: 0.611111111
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load_rotating:
+        value: 2.54582168
+        unit: kN
+        rel_tol: 1.0e-06
+      life_hours:
+        value: 454545.455
+        unit: h
+        rel_tol: 1.0e-06
+      equivalent_speed:
+        value: 36.6666667
+        unit: rpm
+        rel_tol: 1.0e-06
+      critical_swing_inner:
+        value: 33.1531532
+        unit: deg
+        rel_tol: 1.0e-06
+      critical_swing_outer:
+        value: 50.4109589
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-3110-V2
+  title: Roller bearing with a wanted life
+  kind: hand_calculation
+  source: Load rating searched for 50 million swings.
+  inputs:
+    bearing_type: roller
+    dynamic_load_rating:
+      value: 80
+      unit: kN
+    equivalent_load:
+      value: 12
+      unit: kN
+    swing_amplitude:
+      value: 60
+      unit: deg
+    required_cycles: 50
+  expect:
+    no_warnings: true
+    results:
+      life_cycles:
+        value: 836.47647
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_revolutions:
+        value: 557.65098
+        unit: '1'
+        rel_tol: 1.0e-06
+      turns_per_cycle:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load_rotating:
+        value: 10.6256099
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_rating:
+        value: 34.3593445
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3110-B1
+  title: Swing of 90 degrees
+  kind: boundary
+  source: One cycle is one whole turn.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 30
+      unit: kN
+    equivalent_load:
+      value: 3
+      unit: kN
+    swing_amplitude:
+      value: 90
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      turns_per_cycle:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      life_cycles:
+        value: 1000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_load_rotating:
+        value: 3.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3110-W1
+  title: Swing too small for both races
+  kind: hand_calculation
+  source: The rolled parts do not meet.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 45
+      unit: kN
+    equivalent_load:
+      value: 5
+      unit: kN
+    swing_amplitude:
+      value: 10
+      unit: deg
+    element_count: 12
+    element_diameter:
+      value: 12
+      unit: mm
+    pitch_diameter:
+      value: 65
+      unit: mm
+    contact_angle:
+      value: 25
+      unit: deg
+    required_cycles: 100000.0
+  expect:
+    warnings:
+    - small_swing
+    - life_too_short
+    results:
+      critical_swing_inner:
+        value: 25.6999299
+        unit: deg
+        rel_tol: 1.0e-06
+      critical_swing_outer:
+        value: 36.0281752
+        unit: deg
+        rel_tol: 1.0e-06
+      needed_rating:
+        value: 111.572158
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3110-W2
+  title: Swing between both limits
+  kind: hand_calculation
+  source: Only the outer race keeps gaps.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 45
+      unit: kN
+    equivalent_load:
+      value: 5
+      unit: kN
+    swing_amplitude:
+      value: 30
+      unit: deg
+    element_count: 12
+    element_diameter:
+      value: 12
+      unit: mm
+    pitch_diameter:
+      value: 65
+      unit: mm
+  expect:
+    warnings:
+    - small_swing_outer
+    results:
+      critical_swing_inner:
+        value: 25.3246753
+        unit: deg
+        rel_tol: 1.0e-06
+      critical_swing_outer:
+        value: 36.7924528
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-3110-R1
+  title: Only the number of balls
+  kind: reject
+  source: The smallest swing needs all sizes.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 30
+      unit: kN
+    equivalent_load:
+      value: 3
+      unit: kN
+    swing_amplitude:
+      value: 40
+      unit: deg
+    element_count: 9
+  expect_error: missing_input
+- id: M-3110-R2
+  title: Balls larger than the pitch circle
+  kind: reject
+  source: The sizes are swapped.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 30
+      unit: kN
+    equivalent_load:
+      value: 3
+      unit: kN
+    swing_amplitude:
+      value: 40
+      unit: deg
+    element_count: 9
+    element_diameter:
+      value: 46
+      unit: mm
+    pitch_diameter:
+      value: 9.5
+      unit: mm
+  expect_error: invalid_value
+- id: M-3110-R3
+  title: No swing
+  kind: reject
+  source: The bearing has to move.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 30
+      unit: kN
+    equivalent_load:
+      value: 3
+      unit: kN
+    swing_amplitude:
+      value: 0
+      unit: deg
+  expect_error: out_of_scope

@@ -1,0 +1,260 @@
+calculation: mechanical/G-7102
+cases:
+- id: G-7102-V1
+  title: Lip of a stiffened I-section flange
+  kind: published
+  source: 'SP 6(5):1980, design example 4B, page 98: w/t = 33.5, F_y = 2100 kgf/cm², minimum lip depth 14.11 mm
+    (the formula gives 14.14 mm); 15 mm is provided.'
+  inputs:
+    stiffener: simple_lip
+    flat_width: 53.6 mm
+    thickness: 1.6 mm
+    yield_strength: 205.93965 MPa
+    lip_depth: 15 mm
+  expect:
+    no_warnings: true
+    results:
+      required_inertia:
+        value: 377.038
+        unit: mm^4
+        rel_tol: 1.0e-05
+      required_lip_depth:
+        value: 14.1394
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.942623
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 53.6
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flat_width_ratio:
+        value: 33.5
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_limit:
+        value: 40.4265
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7102-V2
+  title: Table value for w/t = 30
+  kind: published
+  source: 'SP 6(5):1980, table 4: d_min/t = 8.5 for F_y = 3000 kgf/cm².'
+  inputs:
+    stiffener: simple_lip
+    flat_width: 60 mm
+    thickness: 2 mm
+    yield_strength: 294.1995 MPa
+  expect:
+    no_warnings: true
+    results:
+      required_inertia:
+        value: 831.401
+        unit: mm^4
+        rel_tol: 1.0e-05
+      required_lip_depth:
+        value: 17.0845
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flat_width_ratio:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_limit:
+        value: 33.8233
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7102-V3
+  title: Narrow flange, minimum values
+  kind: boundary
+  source: (w/t)² = 100 is below 281200/2400 = 117.2, so 4.8t and 9.2t⁴ govern.
+  inputs:
+    stiffener: simple_lip
+    flat_width: 20 mm
+    thickness: 2 mm
+    yield_strength: 235.3596 MPa
+    lip_depth: 9 mm
+  expect:
+    warnings:
+    - stiffener_too_weak
+    results:
+      required_inertia:
+        value: 147.2
+        unit: mm^4
+        rel_tol: 1.0e-05
+      required_lip_depth:
+        value: 9.6
+        unit: mm
+        rel_tol: 1.0e-05
+      utilization:
+        value: 1.06667
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flat_width_ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_limit:
+        value: 37.8156
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7102-V4
+  title: Edge stiffener other than a lip, w/t = 75
+  kind: hand_calculation
+  source: b_e/t = b/t − 1.5; α = 3 − 2b_e/w − (1/30)(1 − b_e/w)·75.
+  inputs:
+    stiffener: other_edge
+    flat_width: 150 mm
+    thickness: 2 mm
+    yield_strength: 235.3596 MPa
+    stiffener_area: 80 mm^2
+    stiffener_inertia: 3000 mm^4
+  expect:
+    no_warnings: true
+    results:
+      required_inertia:
+        value: 2173.01
+        unit: mm^4
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.724336
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 90.4783
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_stiffener_area:
+        value: 64.1275
+        unit: mm^2
+        rel_tol: 1.0e-05
+      stiffener_area_factor:
+        value: 0.801594
+        unit: '1'
+        rel_tol: 1.0e-05
+      flat_width_ratio:
+        value: 75.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_limit:
+        value: 37.8156
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7102-V5
+  title: Intermediate stiffener, w/t = 100
+  kind: hand_calculation
+  source: Twice the edge stiffener inertia; above 90 the area factor is b_e/w.
+  inputs:
+    stiffener: intermediate
+    flat_width: 150 mm
+    thickness: 1.5 mm
+    yield_strength: 235.3596 MPa
+    stiffener_area: 60 mm^2
+  expect:
+    warnings:
+    - few_stiffeners_effective
+    results:
+      required_inertia:
+        value: 1841.99
+        unit: mm^4
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 67.5316
+        unit: mm
+        rel_tol: 1.0e-05
+      effective_stiffener_area:
+        value: 27.0126
+        unit: mm^2
+        rel_tol: 1.0e-05
+      stiffener_area_factor:
+        value: 0.450211
+        unit: '1'
+        rel_tol: 1.0e-05
+      flat_width_ratio:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_limit:
+        value: 37.8156
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7102-V6
+  title: Closely spaced intermediate stiffeners
+  kind: hand_calculation
+  source: w/t = 30 is below 1435/√1440 = 37.8, so the strip is fully effective and α = 1.
+  inputs:
+    stiffener: intermediate
+    flat_width: 60 mm
+    thickness: 2 mm
+    yield_strength: 235.3596 MPa
+    stiffener_inertia: 2000 mm^4
+  expect:
+    no_warnings: true
+    results:
+      required_inertia:
+        value: 1638.46
+        unit: mm^4
+        rel_tol: 1.0e-05
+      utilization:
+        value: 0.81923
+        unit: '1'
+        rel_tol: 1.0e-05
+      effective_width:
+        value: 60.0
+        unit: mm
+        rel_tol: 1.0e-05
+      stiffener_area_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      flat_width_ratio:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      ratio_limit:
+        value: 37.8156
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: G-7102-V7
+  title: Lip on a flange that is too wide
+  kind: reject
+  source: A simple lip is not allowed above w/t = 60.
+  inputs:
+    stiffener: simple_lip
+    flat_width: 130 mm
+    thickness: 2 mm
+    yield_strength: 235.3596 MPa
+  expect_error: out_of_scope
+- id: G-7102-V8
+  title: Lip depth given for another stiffener
+  kind: reject
+  source: lip_depth belongs to a simple lip.
+  inputs:
+    stiffener: other_edge
+    flat_width: 100 mm
+    thickness: 2 mm
+    yield_strength: 235.3596 MPa
+    lip_depth: 20 mm
+  expect_error: invalid_input

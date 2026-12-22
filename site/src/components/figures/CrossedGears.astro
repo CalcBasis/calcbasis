@@ -1,0 +1,17 @@
+---
+/** Two helical gears on crossed shafts, seen from above. Slots: z1, z2, S, d1, d2, n1, n2. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const lines = Array.from({ length: 30 }, (_, i) => i * 14 - 120);
+---
+<svg class="fig" viewBox="0 0 440 268" role="img" aria-label="Two helical gears seen from above. Their shafts cross at an angle without meeting; the teeth of both gears lie in the same direction where they touch.">
+  <Defs />
+  <defs><clipPath id="cg1"><rect x="180" y="74" width="70" height="120" /></clipPath><clipPath id="cg2"><rect x="135" y="99" width="160" height="70" /></clipPath></defs>
+  <g stroke="#14232b" stroke-width="1.5"><rect x="40" y="124" width="356" height="20" fill="#eef2f3" /><rect x="180" y="74" width="70" height="120" fill="#dfe8ec" /></g><g clip-path="url(#cg1)" stroke="#5b6b73" stroke-width="1.6">{lines.map((k) => <line x1={160 + k} y1="54" x2={320 + k} y2="214" />)}</g>
+  <g stroke="#14232b" stroke-width="1.5"><rect x="205" y="14" width="20" height="240" fill="#eef2f3" /><rect x="135" y="99" width="160" height="70" fill="#e6b8a5" /></g><g clip-path="url(#cg2)" stroke="#14232b" stroke-width="1.6">{lines.map((k) => <line x1={120 + k} y1="214" x2={280 + k} y2="54" />)}</g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="22" y1="134" x2="428" y2="134" stroke-dasharray="12 4 2 4" /><line x1="215" y1="2" x2="215" y2="266" stroke-dasharray="12 4 2 4" /><path d="M180 74 H146 M180 194 H146" stroke-dasharray="2 4" /><path d="M154 99 V74" marker-end="url(#ah)" /><path d="M154 169 V194" marker-end="url(#ah)" /><path d="M135 169 V234 M295 169 V234" stroke-dasharray="2 4" /><line x1="135" y1="227" x2="295" y2="227" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M311 134 A96 96 0 0 0 215 38" marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="2.4"><line x1="70" y1="164" x2="70" y2="106" marker-end="url(#af)" /><line x1="186" y1="18" x2="246" y2="18" marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.d1} x="142" y="86" anchor="end" /><Sym s={l.d2} x="255" y="222" anchor="middle" /><Sym s={l.S} x="291" y="64" /><Sym s={l.z1} x="258" y="92" /><Sym s={l.z2} x="304" y="162" /></g><g class="sym load halo"><Sym s={l.n1} x="62" y="112" anchor="end" /><Sym s={l.n2} x="254" y="23" /></g>
+</svg>

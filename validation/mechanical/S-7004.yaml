@@ -1,0 +1,122 @@
+calculation: mechanical/S-7004
+cases:
+- id: S-7004-V1
+  title: Boiling liquid, vessel 3.5 m above the pump
+  kind: hand_calculation
+  source: 3 + 0.5 + 0.8 - 3.5 = 0.8 m; 5 m³ in π m² add 5/π m.
+  inputs:
+    pump_flow: 60 m**3/h
+    vessel_diameter: 2 m
+    liquid_density: 800 kg/m**3
+    vessel_pressure: 150 kPa
+    vapor_pressure: 150 kPa
+    npsh_required: 3 m
+    npsh_margin: 0.5 m
+    bottom_height: 3.5 m
+    friction_head: 0.8 m
+    submergence: 300 mm
+  expect:
+    warnings:
+    - npsh_governs
+    results:
+      low_level:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      npsh_level:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+      working_volume:
+        value: 5.0
+        unit: m**3
+        rel_tol: 1.0e-06
+      normal_level:
+        value: 2391.54943
+        unit: mm
+        rel_tol: 1.0e-06
+      retained_volume:
+        value: 2.51327412
+        unit: m**3
+        rel_tol: 1.0e-06
+      npsh_available:
+        value: 3.5
+        unit: m
+        rel_tol: 1.0e-06
+      minimum_elevation:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: S-7004-V2
+  title: Cold liquid
+  kind: hand_calculation
+  source: 50 kPa above the vapour pressure are 6.373226 m of liquid, so the submergence of 300 mm sets the level.
+  inputs:
+    pump_flow: 60 m**3/h
+    vessel_diameter: 2 m
+    liquid_density: 800 kg/m**3
+    vessel_pressure: 150 kPa
+    vapor_pressure: 100 kPa
+    npsh_required: 3 m
+    npsh_margin: 0.5 m
+    bottom_height: 3.5 m
+    friction_head: 0.8 m
+    submergence: 300 mm
+  expect:
+    no_warnings: true
+    results:
+      low_level:
+        value: 300.0
+        unit: mm
+        rel_tol: 1.0e-06
+      npsh_level:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      npsh_available:
+        value: 9.37322633
+        unit: m
+        rel_tol: 1.0e-06
+      minimum_elevation:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+- id: S-7004-B1
+  title: Vessel just high enough
+  kind: boundary
+  source: At 4.3 m the need is met with an empty vessel.
+  inputs:
+    pump_flow: 60 m**3/h
+    vessel_diameter: 2 m
+    liquid_density: 800 kg/m**3
+    vessel_pressure: 150 kPa
+    vapor_pressure: 150 kPa
+    npsh_required: 3 m
+    npsh_margin: 0.5 m
+    bottom_height: 4.3 m
+    friction_head: 0.8 m
+  expect:
+    results:
+      low_level:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      npsh_available:
+        value: 3.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: S-7004-R1
+  title: No density
+  kind: reject
+  source: A liquid without density has no head.
+  inputs:
+    pump_flow: 60 m**3/h
+    vessel_diameter: 2 m
+    liquid_density: 0 kg/m**3
+    vessel_pressure: 150 kPa
+    vapor_pressure: 150 kPa
+    npsh_required: 3 m
+    npsh_margin: 0.5 m
+    bottom_height: 3.5 m
+    friction_head: 0.8 m
+  expect_error: out_of_scope

@@ -1,0 +1,402 @@
+calculation: mechanical/M-7113
+cases:
+- id: M-7113-V1
+  title: Second gear of a car, single cone
+  kind: hand_calculation
+  source: Cone cut into strips, chamfer forces resolved, work added up over 200 000 time steps.
+  inputs:
+    inertia:
+      value: 0.004
+      unit: kg*m**2
+    speed_difference:
+      value: 1200.0
+      unit: rpm
+    sync_time:
+      value: 0.15
+      unit: s
+    cone_diameter:
+      value: 70.0
+      unit: mm
+    cone_width:
+      value: 9.0
+      unit: mm
+    cone_angle:
+      value: 6.5
+      unit: deg
+    cone_friction: 0.11
+    tooth_diameter:
+      value: 80.0
+      unit: mm
+    tooth_angle:
+      value: 57.5
+      unit: deg
+    tooth_friction: 0.08
+  expect:
+    no_warnings: true
+    results:
+      axial_force_result:
+        value: 98.5318469
+        unit: N
+        rel_tol: 1.0e-06
+      sync_time_result:
+        value: 0.15
+        unit: s
+        rel_tol: 1.0e-06
+      cone_torque:
+        value: 3.35103216
+        unit: N*m
+        rel_tol: 1.0e-06
+      index_torque:
+        value: 2.08909447
+        unit: N*m
+        rel_tol: 1.0e-06
+      blocking_safety:
+        value: 1.60405966
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_tooth_angle:
+        value: 45.0535307
+        unit: deg
+        rel_tol: 1.0e-06
+      slip_work:
+        value: 31.5827341
+        unit: J
+        rel_tol: 1.0e-06
+      work_per_area:
+        value: 0.015957296
+        unit: J/mm**2
+        rel_tol: 1.0e-06
+      mean_power_per_area:
+        value: 0.106381973
+        unit: W/mm**2
+        rel_tol: 1.0e-06
+      cone_pressure:
+        value: 0.439771868
+        unit: MPa
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 4.39822972
+        unit: m/s
+        rel_tol: 1.0e-06
+      sticking_angle:
+        value: 6.27729849
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-7113-V2
+  title: Double cone with drag against it
+  kind: hand_calculation
+  source: Cone cut into strips, chamfer forces resolved, work added up over 200 000 time steps.
+  inputs:
+    inertia:
+      value: 0.02
+      unit: kg*m**2
+    speed_difference:
+      value: 1500.0
+      unit: rpm
+    axial_force:
+      value: 900.0
+      unit: N
+    drag_torque:
+      value: -4.0
+      unit: N*m
+    cones: 2
+    cone_diameter:
+      value: 90.0
+      unit: mm
+    cone_width:
+      value: 11.0
+      unit: mm
+    cone_angle:
+      value: 8.0
+      unit: deg
+    cone_friction: 0.1
+    tooth_diameter:
+      value: 105.0
+      unit: mm
+    tooth_angle:
+      value: 55.0
+      unit: deg
+    tooth_friction: 0.09
+  expect:
+    no_warnings: true
+    results:
+      axial_force_result:
+        value: 900.0
+        unit: N
+        rel_tol: 1.0e-06
+      sync_time_result:
+        value: 0.0579619996
+        unit: s
+        rel_tol: 1.0e-06
+      cone_torque:
+        value: 58.2009019
+        unit: N*m
+        rel_tol: 1.0e-06
+      index_torque:
+        value: 27.1230476
+        unit: N*m
+        rel_tol: 1.0e-06
+      blocking_safety:
+        value: 2.14580982
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_tooth_angle:
+        value: 33.9284155
+        unit: deg
+        rel_tol: 1.0e-06
+      slip_work:
+        value: 264.949409
+        unit: J
+        rel_tol: 1.0e-06
+      work_per_area:
+        value: 0.0425939476
+        unit: J/mm**2
+        rel_tol: 1.0e-06
+      mean_power_per_area:
+        value: 0.734859873
+        unit: W/mm**2
+        rel_tol: 1.0e-06
+      cone_pressure:
+        value: 2.07922811
+        unit: MPa
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 7.06858347
+        unit: m/s
+        rel_tol: 1.0e-06
+      sticking_angle:
+        value: 5.71059314
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-7113-B1
+  title: Chamfer at the limit
+  kind: boundary
+  source: At the smallest chamfer angle both torques are equal.
+  inputs:
+    inertia:
+      value: 0.004
+      unit: kg*m**2
+    speed_difference:
+      value: 1200.0
+      unit: rpm
+    sync_time:
+      value: 0.15
+      unit: s
+    cone_diameter:
+      value: 70.0
+      unit: mm
+    cone_width:
+      value: 9.0
+      unit: mm
+    cone_angle:
+      value: 6.5
+      unit: deg
+    cone_friction: 0.11
+    tooth_diameter:
+      value: 80.0
+      unit: mm
+    tooth_angle:
+      value: 45.0535307231
+      unit: deg
+    tooth_friction: 0.08
+  expect:
+    no_warnings: true
+    results:
+      blocking_safety:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7113-W1
+  title: Ring gives way, sticks and burns
+  kind: hand_calculation
+  source: Cone cut into strips, chamfer forces resolved, work added up over 200 000 time steps.
+  inputs:
+    inertia:
+      value: 0.05
+      unit: kg*m**2
+    speed_difference:
+      value: 2000.0
+      unit: rpm
+    sync_time:
+      value: 0.3
+      unit: s
+    cone_diameter:
+      value: 60.0
+      unit: mm
+    cone_width:
+      value: 6.0
+      unit: mm
+    cone_angle:
+      value: 4.0
+      unit: deg
+    cone_friction: 0.09
+    tooth_diameter:
+      value: 80.0
+      unit: mm
+    tooth_angle:
+      value: 30.0
+      unit: deg
+    tooth_friction: 0.08
+    allowable_work_per_area:
+      value: 0.1
+      unit: J/mm**2
+    allowable_pressure:
+      value: 2.0
+      unit: MPa
+  expect:
+    warnings:
+    - no_blocking
+    - cone_sticks
+    - work_too_high
+    - pressure_too_high
+    results:
+      axial_force_result:
+        value: 901.837142
+        unit: N
+        rel_tol: 1.0e-06
+      sync_time_result:
+        value: 0.3
+        unit: s
+        rel_tol: 1.0e-06
+      cone_torque:
+        value: 34.906585
+        unit: N*m
+        rel_tol: 1.0e-06
+      index_torque:
+        value: 52.3424487
+        unit: N*m
+        rel_tol: 1.0e-06
+      blocking_safety:
+        value: 0.666888652
+        unit: '1'
+        rel_tol: 1.0e-06
+      smallest_tooth_angle:
+        value: 41.367927
+        unit: deg
+        rel_tol: 1.0e-06
+      slip_work:
+        value: 1096.62271
+        unit: J
+        rel_tol: 1.0e-06
+      work_per_area:
+        value: 0.969627362
+        unit: J/mm**2
+        rel_tol: 1.0e-06
+      mean_power_per_area:
+        value: 3.23209121
+        unit: W/mm**2
+        rel_tol: 1.0e-06
+      cone_pressure:
+        value: 11.4311843
+        unit: MPa
+        rel_tol: 1.0e-06
+      sliding_speed:
+        value: 6.28318531
+        unit: m/s
+        rel_tol: 1.0e-06
+      sticking_angle:
+        value: 5.14276456
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-7113-R1
+  title: Drag faster than wanted
+  kind: reject
+  source: The drag alone needs less time.
+  inputs:
+    inertia:
+      value: 0.004
+      unit: kg*m**2
+    speed_difference:
+      value: 1200.0
+      unit: rpm
+    sync_time:
+      value: 0.5
+      unit: s
+    drag_torque:
+      value: 2.0
+      unit: N*m
+    cone_diameter:
+      value: 70.0
+      unit: mm
+    cone_width:
+      value: 9.0
+      unit: mm
+    cone_angle:
+      value: 6.5
+      unit: deg
+    cone_friction: 0.11
+    tooth_diameter:
+      value: 80.0
+      unit: mm
+    tooth_angle:
+      value: 57.5
+      unit: deg
+    tooth_friction: 0.08
+  expect_error: invalid_value
+- id: M-7113-R2
+  title: Drag stronger than the cone
+  kind: reject
+  source: The speeds never meet.
+  inputs:
+    inertia:
+      value: 0.004
+      unit: kg*m**2
+    speed_difference:
+      value: 1200.0
+      unit: rpm
+    axial_force:
+      value: 50.0
+      unit: N
+    drag_torque:
+      value: -20.0
+      unit: N*m
+    cone_diameter:
+      value: 70.0
+      unit: mm
+    cone_width:
+      value: 9.0
+      unit: mm
+    cone_angle:
+      value: 6.5
+      unit: deg
+    cone_friction: 0.11
+    tooth_diameter:
+      value: 80.0
+      unit: mm
+    tooth_angle:
+      value: 57.5
+      unit: deg
+    tooth_friction: 0.08
+  expect_error: out_of_scope
+- id: M-7113-R3
+  title: Cone almost flat
+  kind: reject
+  source: 60° is a disc, not a cone.
+  inputs:
+    inertia:
+      value: 0.004
+      unit: kg*m**2
+    speed_difference:
+      value: 1200.0
+      unit: rpm
+    axial_force:
+      value: 50.0
+      unit: N
+    cone_diameter:
+      value: 70.0
+      unit: mm
+    cone_width:
+      value: 9.0
+      unit: mm
+    cone_angle:
+      value: 60.0
+      unit: deg
+    cone_friction: 0.11
+    tooth_diameter:
+      value: 80.0
+      unit: mm
+    tooth_angle:
+      value: 57.5
+      unit: deg
+    tooth_friction: 0.08
+  expect_error: out_of_scope

@@ -1,0 +1,87 @@
+calculation: mechanical/S-7003
+cases:
+- id: S-7003-P1
+  title: Heating circuit of 1000 L from 10 to 80 °C
+  kind: published
+  source: 'Tables give 999.7 and 971.8 kg/m³: the water gains 2.8710 %.'
+  inputs:
+    system_volume: 1000 L
+    cold_temperature: 10 degC
+    hot_temperature: 80 degC
+  expect:
+    no_warnings: true
+    results:
+      expansion_used:
+        value: 0.028709611
+        unit: '1'
+        rel_tol: 0.003
+      expansion_volume:
+        value: 28.709611
+        unit: L
+        rel_tol: 0.003
+- id: S-7003-V1
+  title: Hot oil circuit with a reserve
+  kind: hand_calculation
+  source: 2000 x (0.15 + 0.05) = 400 L; over 0.8 are 500 L. In 0.5 m² the level rises 600 mm of 800 mm.
+  inputs:
+    system_volume: 2000 L
+    expansion: 0.15
+    reserve_share: 0.05
+    usable_share: 0.8
+    tank_area: 0.5 m**2
+  expect:
+    no_warnings: true
+    results:
+      tank_volume:
+        value: 500.0
+        unit: L
+        rel_tol: 1.0e-06
+      expansion_volume:
+        value: 300.0
+        unit: L
+        rel_tol: 1.0e-06
+      reserve_volume:
+        value: 100.0
+        unit: L
+        rel_tol: 1.0e-06
+      level_rise:
+        value: 600.0
+        unit: mm
+        rel_tol: 1.0e-06
+      usable_height:
+        value: 800.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: S-7003-B1
+  title: No reserve, whole tank used
+  kind: boundary
+  source: The tank is as large as the growth.
+  inputs:
+    system_volume: 100 L
+    expansion: 0.04
+  expect:
+    results:
+      tank_volume:
+        value: 4.0
+        unit: L
+        rel_tol: 1.0e-06
+      expansion_volume:
+        value: 4.0
+        unit: L
+        rel_tol: 1.0e-06
+- id: S-7003-R1
+  title: Temperatures swapped
+  kind: reject
+  source: The water would shrink.
+  inputs:
+    system_volume: 100 L
+    cold_temperature: 80 degC
+    hot_temperature: 10 degC
+  expect_error: out_of_scope
+- id: S-7003-R2
+  title: Neither temperatures nor expansion
+  kind: reject
+  source: The growth is unknown.
+  inputs:
+    system_volume: 100 L
+  expect_error: missing_input

@@ -1,0 +1,224 @@
+calculation: mechanical/M-2507
+cases:
+- id: M-2507-V1
+  title: Tapered ring on a 40 mm shaft
+  kind: hand_calculation
+  source: Bending moments of the turning ring and the opening of its ends integrated numerically.
+  inputs:
+    groove_diameter:
+      value: 37.5
+      unit: mm
+    free_diameter:
+      value: 36.5
+      unit: mm
+    ring_width:
+      value: 5.0
+      unit: mm
+    speed:
+      value: 12000.0
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      loosening_speed:
+        value: 23189.6284
+        unit: rpm
+        rel_tol: 0.0001
+      circumferential_speed:
+        value: 51.6037593
+        unit: m/s
+        rel_tol: 0.0001
+      seat:
+        value: 2.66666667
+        unit: percent
+        rel_tol: 1.0e-06
+      neutral_radius:
+        value: 21.25
+        unit: mm
+        rel_tol: 1.0e-06
+      speed_reserve:
+        value: 1.93246903
+        unit: '1'
+        rel_tol: 0.0001
+      remaining_seat:
+        value: 73.2221987
+        unit: percent
+        rel_tol: 0.001
+- id: M-2507-V2
+  title: Even ring of wire strip
+  kind: hand_calculation
+  source: Bending moments of the turning ring and the opening of its ends integrated numerically.
+  inputs:
+    groove_diameter:
+      value: 95.0
+      unit: mm
+    free_diameter:
+      value: 92.0
+      unit: mm
+    ring_width:
+      value: 4.0
+      unit: mm
+    ring_shape: even
+    speed:
+      value: 2000.0
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      loosening_speed:
+        value: 3276.62345
+        unit: rpm
+        rel_tol: 0.0001
+      circumferential_speed:
+        value: 16.9847967
+        unit: m/s
+        rel_tol: 0.0001
+      seat:
+        value: 3.15789474
+        unit: percent
+        rel_tol: 1.0e-06
+      neutral_radius:
+        value: 49.5
+        unit: mm
+        rel_tol: 1.0e-06
+      speed_reserve:
+        value: 1.63831172
+        unit: '1'
+        rel_tol: 0.0001
+      remaining_seat:
+        value: 62.7430824
+        unit: percent
+        rel_tol: 0.001
+- id: M-2507-V3
+  title: Bronze ring
+  kind: hand_calculation
+  source: Bending moments of the turning ring and the opening of its ends integrated numerically.
+  inputs:
+    groove_diameter:
+      value: 60.0
+      unit: mm
+    free_diameter:
+      value: 58.0
+      unit: mm
+    ring_width:
+      value: 6.0
+      unit: mm
+    density:
+      value: 8800.0
+      unit: kg/m**3
+    elastic_modulus:
+      value: 110000.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      loosening_speed:
+        value: 9037.71711
+        unit: rpm
+        rel_tol: 0.0001
+      circumferential_speed:
+        value: 31.2321082
+        unit: m/s
+        rel_tol: 0.0001
+      seat:
+        value: 3.33333333
+        unit: percent
+        rel_tol: 1.0e-06
+      neutral_radius:
+        value: 33.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2507-B1
+  title: Just below the loosening speed
+  kind: boundary
+  source: ω² = Δd·E·b²/(36·ρ·R⁵) for an even ring.
+  inputs:
+    groove_diameter:
+      value: 50.0
+      unit: mm
+    free_diameter:
+      value: 49.0
+      unit: mm
+    ring_width:
+      value: 6.0
+      unit: mm
+    ring_shape: even
+    speed:
+      value: 11791.6637136
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      loosening_speed:
+        value: 11791.6637
+        unit: rpm
+        rel_tol: 1.0e-06
+      speed_reserve:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      shape_factor:
+        value: 36.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2507-W1
+  title: Ring comes loose
+  kind: hand_calculation
+  source: Bending moments of the turning ring and the opening of its ends integrated numerically.
+  inputs:
+    groove_diameter:
+      value: 95.0
+      unit: mm
+    free_diameter:
+      value: 92.0
+      unit: mm
+    ring_width:
+      value: 4.0
+      unit: mm
+    ring_shape: even
+    speed:
+      value: 20000.0
+      unit: rpm
+  expect:
+    warnings:
+    - comes_loose
+    results:
+      loosening_speed:
+        value: 3276.62345
+        unit: rpm
+        rel_tol: 0.0001
+      circumferential_speed:
+        value: 16.9847967
+        unit: m/s
+        rel_tol: 0.0001
+      seat:
+        value: 3.15789474
+        unit: percent
+        rel_tol: 1.0e-06
+      neutral_radius:
+        value: 49.5
+        unit: mm
+        rel_tol: 1.0e-06
+      speed_reserve:
+        value: 0.163831172
+        unit: '1'
+        rel_tol: 0.0001
+      remaining_seat:
+        value: 0.0
+        unit: percent
+        abs_tol: 1.0e-09
+- id: M-2507-R1
+  title: Ring larger than the groove
+  kind: reject
+  source: It never sits tight.
+  inputs:
+    groove_diameter:
+      value: 37.5
+      unit: mm
+    free_diameter:
+      value: 38.0
+      unit: mm
+    ring_width:
+      value: 5.0
+      unit: mm
+  expect_error: invalid_value
