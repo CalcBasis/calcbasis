@@ -296,3 +296,30 @@ def test_drift_limits_order():
     limits = [_run("L-8109", structure_type=t, storey_height="3000 mm")["allowable_drift"]
               for t in ("rc_wall_tube_in_tube", "rc_frame_wall", "rc_frame", "steel")]  # fmt: skip
     assert limits == sorted(limits)
+
+
+# --- batch 6: GB site, liquefaction and analysis rules ------------------------------------------------
+
+
+def test_site_class_table_corners():
+    from calcbasis_mechanical.loads.l8002_gb_site_class import site_class
+
+    assert [site_class(v, d) for v, d in ((900, 0), (600, 0), (300, 4.9), (300, 5), (200, 50), (200, 50.1))] == [
+        "I0", "I1", "I1", "II", "II", "III"]  # fmt: skip
+    assert [site_class(120, d) for d in (2.9, 15, 15.1, 80, 80.1)] == ["I1", "II", "III", "III", "IV"]
+
+
+def test_liquefaction_weight_and_critical_count():
+    from calcbasis_mechanical.loads.l8008_gb_liquefaction_index import critical_blow_count, weight
+
+    assert [weight(z) for z in (2, 5, 12.5, 20, 25)] == pytest.approx([10, 10, 5, 0, 0])
+    # Ncr grows with depth and falls as the clay content rises.
+    assert critical_blow_count(12, 0.8, 10, 2, 3) > critical_blow_count(12, 0.8, 5, 2, 3)
+    assert critical_blow_count(12, 0.8, 5, 2, 12) == pytest.approx(critical_blow_count(12, 0.8, 5, 2, 3) / 2)
+
+
+def test_semi_rigid_floor_is_the_mean():
+    members = [{"stiffness": f"{k} kN/m", "tributary_gravity": f"{g} kN"} for k, g in ((1, 3), (2, 1), (5, 4))]
+    got = [_run("L-8104", storey_shear="800 kN", floor_type=f, members=members, member=3)["member_shear"]
+           for f in ("rigid", "flexible", "semi_rigid")]  # fmt: skip
+    assert got[2] == pytest.approx((got[0] + got[1]) / 2)

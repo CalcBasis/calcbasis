@@ -1,0 +1,59 @@
+calculation: mechanical/L-8102
+cases:
+- id: L-8102-V1
+  title: Rooftop machine room, base shear method
+  kind: published
+  source: '5.2.4: effect x 3 = 3 x 40 = 120.'
+  inputs:
+    analysis_method: base_shear
+    seismic_effect: 40
+  expect:
+    warnings:
+    - not_passed_down
+    results:
+      amplification_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplified_effect:
+        value: 120.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8102-V2
+  title: Modal analysis
+  kind: published
+  source: '5.2.4: with the modal method the roof part is a mass; factor 1.'
+  inputs:
+    analysis_method: modal
+    seismic_effect: 40
+  expect:
+    warnings:
+    - modal
+    results:
+      amplification_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      amplified_effect:
+        value: 40.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8102-B1
+  title: Factor only
+  kind: boundary
+  source: Without an effect only the factor 3 is returned.
+  inputs:
+    analysis_method: base_shear
+  expect:
+    results:
+      amplification_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8102-R1
+  title: Skylight frame
+  kind: reject
+  source: Skylight frames of single-storey factories follow chapter 9.
+  inputs:
+    analysis_method: skylight_frame
+  expect_error: out_of_scope
