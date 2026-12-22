@@ -14,11 +14,12 @@ METHOD = Source(
     title="Rate equation Q = U·A·F·ΔT_lm and plate count of a gasketed plate heat exchanger; conventions as in "
     "Shah and Sekulić, Fundamentals of Heat Exchanger Design, and Kakaç and Liu, Heat Exchangers",
     license_status="method_cited",
-    note="A pack of N plates has N − 1 channels and N − 2 plates that transfer heat, because the two end "
-    "plates have fluid on one side only. The thermal plates needed are the area over the effective area of one "
-    "plate, rounded up; the total is made odd so that both fluids get the same number of channels. With more "
-    "than one pass the channels of a side are divided evenly among its passes. The conventions are restated "
-    "from memory; the books were not read.",
+    note="A pack of N plates has N − 1 channels and N − 2 plates that transfer heat, because the two end plates "
+    "have fluid on one side only. The thermal plates needed are the area over the effective area of one plate, "
+    "rounded up; the total is made odd so that both fluids get the same number of channels. With more than "
+    "one pass the channels of a side are divided evenly among its passes. The books were not read; the count "
+    "of channels and the two end plates that transfer no heat were found on 2026-12-22 in an open-access "
+    "chapter on plate exchangers (IntechOpen 48647).",
 )
 
 

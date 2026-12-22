@@ -11,13 +11,14 @@ THEORY = Source(
     "friction); the usual treatment, for example Moss, Pressure Vessel Design Manual, design of saddle "
     "supports",
     license_status="method_cited",
-    note="One saddle is fixed and the other slides. When the shell expands by ΔL = α·L_s·ΔT the sliding "
-    "saddle resists with the friction force F = μ·Q, where Q is the load on it; the same force, reversed, "
-    "pulls on the fixed saddle and is carried by its anchor bolts in shear. On each saddle it acts at the "
-    "sliding surface (the base) while the vessel pushes at the saddle top, so the saddle and its "
-    "foundation take the moment F·h. Statics restated from memory; the book was not read. Friction "
-    "coefficients are data to be chosen: about 0.3 to 0.45 for steel on steel, 0.4 to 0.6 for steel on "
-    "concrete, 0.06 to 0.1 for PTFE slide plates (commonly quoted values, from memory).",
+    note="One saddle is fixed and the other slides. When the shell expands by ΔL = α·L_s·ΔT the sliding saddle "
+    "resists with the friction force F = μ·Q, where Q is the load on it; the same force, reversed, pulls on "
+    "the fixed saddle and is carried by its anchor bolts in shear. On each saddle it acts at the sliding "
+    "surface (the base) while the vessel pushes at the saddle top, so the saddle and its foundation take the "
+    "moment F·h. Statics restated from memory; the book was not read. Friction coefficients are data to be "
+    "chosen: about 0.3 to 0.45 for steel on steel, 0.4 to 0.6 for steel on concrete, 0.06 to 0.1 for PTFE "
+    "slide plates (commonly quoted values, from memory; the help of a commercial vessel program, read on "
+    "2026-12-22, quotes Moss with 0.40 for steel on steel and 0.45 for lubricated steel on concrete).",
 )
 
 

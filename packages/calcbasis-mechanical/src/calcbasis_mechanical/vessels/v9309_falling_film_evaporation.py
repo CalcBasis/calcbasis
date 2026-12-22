@@ -13,20 +13,22 @@ CHUN_SEBAN = Source(
     title="Chun, K. R. and Seban, R. A., Heat transfer to evaporating liquid films, Journal of Heat Transfer 93 "
     "(1971); Nusselt film theory",
     license_status="public_domain_theory",
-    note="With Re = 4Γ/μ and h* = h·(ν²/g)^(1/3)/k: smooth laminar film h* = 1.10·Re^(-1/3) (Nusselt); "
-    "wavy-laminar h* = 0.822·Re^(-0.22); turbulent h* = 0.0038·Re^0.4·Pr^0.65; transition to turbulent at "
-    "Re = 5800·Pr^(-1.06). The paper was not read. The turbulent expression and the definition of Re were "
-    "checked against the quotation in Shmerler and Mudawar (1988, Purdue public copy); the wavy-laminar "
-    "constants and the transition are from memory, and they are mutually consistent: the two expressions cross "
-    "at Re = 5838·Pr^(-1.05).",
+    note="With Re = 4Γ/μ and h* = h·(ν²/g)^(1/3)/k: smooth laminar film h* = 1.10·Re^(-1/3) (Nusselt); wavy-laminar "
+    "h* = 0.822·Re^(-0.22); turbulent h* = 0.0038·Re^0.4·Pr^0.65; transition to turbulent at Re = "
+    "5800·Pr^(-1.06). The paper was not read. The turbulent expression and the definition of Re were checked "
+    "against the quotation in Shmerler and Mudawar (1988, Purdue public copy); the wavy-laminar constants and "
+    "the transition were found on 2026-12-22 quoted in a public paper from Chalmers University of Technology, "
+    "and they are mutually consistent: the two expressions cross at Re = 5838·Pr^(-1.05).",
 )
 WETTING = Source(
     title="Hartley, D. E. and Murgatroyd, W., Criteria for the break-up of thin liquid layers flowing "
     "isothermally over solid surfaces, Int. J. Heat Mass Transfer 7 (1964)",
     license_status="public_domain_theory",
-    note="Force-balance criterion for a stable dry patch: Γ_min = 1.69·(μ·ρ/g)^(1/5)·[σ·(1 - cos θ)]^(3/5). "
-    "Restated from memory; the paper was not read. Evaporation thins the film down the tube, so the criterion "
-    "is applied at the bottom, where the flow is smallest.",
+    note="Force-balance criterion for a stable dry patch: Γ_min = 1.69·(μ·ρ/g)^(1/5)·[σ·(1 - cos θ)]^(3/5). The "
+    "paper was not read; on 2026-12-22 the formula was read as equation (1) of Simon and Hsu, Effect of "
+    "contact angle hysteresis on moving liquid film integrity (NASA technical memorandum, NTRS 19720019641), "
+    "who add that experiments do not always confirm it. Evaporation thins the film down the tube, so the "
+    "criterion is applied at the bottom, where the flow is smallest.",
 )
 
 

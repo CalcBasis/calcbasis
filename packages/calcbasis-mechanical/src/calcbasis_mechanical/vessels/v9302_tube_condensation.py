@@ -14,10 +14,11 @@ SHAH = Source(
     "International Journal of Heat and Mass Transfer 22 (1979), 547-556",
     license_status="method_cited",
     note="h = h_L·[(1 − x)^0.8 + 3.8·x^0.76·(1 − x)^0.04/P_r^0.38], with h_L from the Dittus-Boelter equation "
-    "(0.023·Re^0.8·Pr^0.4) for the whole flow as liquid. The paper was not read; the equation is as coded "
-    "in the open-source ht library (C. Bell), whose documented example (2561.26 W/(m²·K)) is reproduced as "
-    "a verification case. The stated range (reduced pressure 0.002 to 0.44, liquid-only Reynolds number "
-    "above 350) is quoted from memory.",
+    "(0.023·Re^0.8·Pr^0.4) for the whole flow as liquid. The paper was not read; the equation is as coded in "
+    "the open-source ht library (C. Bell), whose documented example (2561.26 W/(m²·K)) is reproduced as a "
+    "verification case. The range of reduced pressure, 0.002 to 0.44, is that of the paper's abstract, and the "
+    "lower limit of 350 on the liquid-only Reynolds number is the author's later recommendation as restated "
+    "in his 2009 paper (both found on 2026-12-22).",
 )
 AKERS = Source(
     title="Akers, W. W., Deans, H. A., and Crosser, O. K., Condensing heat transfer within horizontal tubes, "

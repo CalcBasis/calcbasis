@@ -10,11 +10,12 @@ G = 9.80665
 PRACTICE = Source(
     title="Sliding friction (Coulomb); common purchase-specification practice for removable bundles",
     license_status="public_domain_theory",
-    note="A bundle resting on the shell or on skid bars needs a force of friction coefficient × weight to "
-    "slide. Fouled bundles stick, so specifications set the design pulling force as a multiple of the bundle "
-    "weight instead; a requirement of at least 1.5 times the bundle mass for the pulling attachments is "
-    "restated from memory of API 660 and was not checked against the standard. Both the friction "
-    "coefficient and the specified multiple are inputs here.",
+    note="A bundle resting on the shell or on skid bars needs a force of friction coefficient × weight to slide. "
+    "Fouled bundles stick, so specifications set the design pulling force as a multiple of the bundle weight "
+    "instead; a requirement of at least 1.5 times the bundle mass for the pulling attachments is taken from "
+    "API 660. The standard was not read; a trade article that quotes 7.3.1 of the 2015 edition, found on "
+    "2026-12-22, gives 150 % of the bundle weight as the design force for the shell supports. Both the "
+    "friction coefficient and the specified multiple are inputs here.",
 )
 
 

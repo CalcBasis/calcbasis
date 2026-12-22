@@ -9,15 +9,16 @@ CALC_ID = "mechanical/V-4006"
 UG45 = Source(
     title="ASME Boiler and Pressure Vessel Code, Section VIII, Division 1, UG-45: nozzle neck thickness",
     license_status="method_cited",
-    note="The neck must be at least t_UG-45 = max(t_a, t_b). t_a is the thickness the neck needs for pressure "
-    "and the other loadings, plus corrosion allowance. t_b = min(t_b3, max(t_b1, t_b2)): t_b1 is the thickness "
+    note="The neck must be at least t_UG-45 = max(t_a, t_b). t_a is the thickness the neck needs for pressure and "
+    "the other loadings, plus corrosion allowance. t_b = min(t_b3, max(t_b1, t_b2)): t_b1 is the thickness "
     "required for internal pressure of the shell or head where the nozzle is attached, taken with a joint "
     "efficiency of 1, plus corrosion allowance and not less than the general minimum of UG-16(b) (1.5 mm); "
     "t_b2 is the same for external pressure used as an equivalent internal pressure; t_b3 is the Table UG-45 "
     "value, which is the standard wall thickness of the pipe size less the 12.5 % mill tolerance, plus "
-    "corrosion allowance. For access and inspection openings only t_a applies. The code text was not read; "
-    "the rule is restated from memory. The table is not reproduced: the standard wall thickness of the pipe "
-    "size is an input (P-101 gives it).",
+    "corrosion allowance. For access and inspection openings only t_a applies. The code text was not read; on "
+    "2026-12-22 the rule was compared with two secondary sources, a design guide (kezareng.com) that prints "
+    "t_a, t_b1, t_b2, t_b3 and their combination, and a fabricator's calculation report, and agrees. The table "
+    "is not reproduced: the standard wall thickness of the pipe size is an input (P-101 gives it).",
 )
 
 KINDS = ("nozzle", "access_or_inspection_opening")

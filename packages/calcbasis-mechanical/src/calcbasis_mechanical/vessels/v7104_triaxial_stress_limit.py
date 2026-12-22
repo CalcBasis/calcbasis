@@ -10,10 +10,11 @@ LOCAL_FAILURE = Source(
     title="ASME Boiler and Pressure Vessel Code, Section VIII, Division 2, Part 5, 5.3.2: protection against local "
     "failure, elastic analysis",
     license_status="method_cited",
-    note="The algebraic sum of the three linearized primary principal stresses (local membrane plus bending) "
-    "at each point is limited to four times the allowable stress: σ_1 + σ_2 + σ_3 ≤ 4·S. The code text was not "
-    "read; the limit is restated from memory. It guards against ductile fracture under high hydrostatic "
-    "tension; compressive principal stresses reduce the sum.",
+    note="The algebraic sum of the three linearized primary principal stresses (local membrane plus bending) at "
+    "each point is limited to four times the allowable stress: σ_1 + σ_2 + σ_3 ≤ 4·S. The code text was not "
+    "read; on 2026-12-22 the limit was found in a published analysis report that applies 5.3.2 (Pressure "
+    "Vessel Engineering, PVEfea-9128). It guards against ductile fracture under high hydrostatic tension; "
+    "compressive principal stresses reduce the sum.",
 )
 
 

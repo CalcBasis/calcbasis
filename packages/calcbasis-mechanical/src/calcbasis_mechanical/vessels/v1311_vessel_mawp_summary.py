@@ -9,9 +9,10 @@ CALC_ID = "mechanical/V-1311"
 UG98 = Source(
     title="ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UG-98 (maximum allowable working pressure)",
     license_status="method_cited",
-    note="The MAWP of a vessel is the gauge pressure at the top of the vessel in its operating position, and is "
-    "the smallest of the values found for the parts after each has been adjusted for the difference in static "
-    "head between that part and the top. Restated from memory of the paragraph; the code text was not read.",
+    note="The MAWP of a vessel is the gauge pressure at the top of the vessel in its operating position, and is the "
+    "smallest of the values found for the parts after each has been adjusted for the difference in static "
+    "head between that part and the top. Checked on 2026-12-22 against 46 CFR 54.10-5, the United States "
+    "regulation that reproduces UG-98; the code itself was not read.",
 )
 
 
