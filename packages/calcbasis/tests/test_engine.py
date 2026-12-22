@@ -274,6 +274,22 @@ def test_percent_inputs_need_an_explicit_unit():
     assert units.to_canonical(0.2, "1", param="c")[0] == 0.2
 
 
+@pytest.mark.parametrize("unit", ["rpm", "1/min", "min**-1", "r/min", "rev/min", "turn/min"])
+def test_a_speed_per_minute_means_revolutions(unit):
+    assert units.convert(1500.0, unit, "rpm") == pytest.approx(1500.0)
+    assert units.to_canonical(f"1500 {unit}", "rpm", param="speed")[0] == pytest.approx(1500.0)
+
+
+def test_other_ways_to_write_a_speed():
+    assert units.convert(25.0, "Hz", "rpm") == pytest.approx(1500.0)
+    assert units.convert(25.0, "1/s", "rpm") == pytest.approx(1500.0)
+    assert units.convert(1500.0, "rpm", "Hz") == pytest.approx(25.0)
+    assert units.convert(1500.0, "rpm", "1/min") == pytest.approx(1500.0)
+    assert units.convert(100.0, "rad/s", "rpm") == pytest.approx(954.929658551)
+    assert units.convert(1500.0, "rpm", "rad/s") == pytest.approx(157.079632679)
+    assert units.convert(50.0, "Hz", "1/min") == pytest.approx(3000.0)
+
+
 def test_offset_temperatures_and_hydrogen_alias_convert():
     assert units.convert(100.0, "degC", "degF") == pytest.approx(212.0)
     assert units.convert(5.0, "ml/100g", "cm**3/kg") == pytest.approx(50.0)

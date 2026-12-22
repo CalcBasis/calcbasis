@@ -9,7 +9,7 @@ the calculation's definition. Ids may be closed-tier ones (the hosted pack regis
 
 SYNONYMS: tuple[tuple[str, ...], ...] = (
     # Bolts and threads
-    ("torque", "tightening torque", "assembly torque", "扭矩", "拧紧力矩", "拧紧扭矩", "力矩"),
+    ("torque", "tightening torque", "assembly torque", "扭矩", "拧紧力矩", "拧紧扭矩", "力矩", "转矩"),
     ("tightening", "tighten", "tightened", "拧紧", "装配"),
     ("preload", "pretension", "clamp force", "clamp load", "预紧力", "预紧载荷", "夹紧力", "预紧"),
     ("bolt", "screw", "fastener", "螺栓", "螺钉", "紧固件"),
@@ -192,6 +192,11 @@ SYNONYMS: tuple[tuple[str, ...], ...] = (
     ("compressed air", "压缩空气"),
     ("natural gas", "天然气", "燃气"),
     ("air", "空气"),
+    # Machine elements
+    ("rolling bearing", "ball bearing", "roller bearing", "滚动轴承", "球轴承", "滚子轴承", "轴承"),
+    ("shaft", "drive shaft", "transmission shaft", "传动轴", "转轴"),
+    ("interference fit", "press fit", "shrink fit", "过盈配合", "压入配合", "热装"),
+    ("tolerance stack", "tolerance stack-up", "dimension chain", "尺寸链", "公差累积", "公差叠加", "叠起来的公差"),
 )
 
 # Chinese (and a few English) search terms that a calculation's own keywords do not have yet.
@@ -237,6 +242,12 @@ EXTRA_KEYWORDS: dict[str, tuple[str, ...]] = {
     "mechanical/P-801": ("uninsulated pipe", "不保温管道散热"),
     "mechanical/V-1301": ("vessel hydrotest", "容器水压试验"),
     "mechanical/V-1309": ("vessel mawp", "容器最大允许工作压力"),
+    "mechanical/M-1003": ("press fit", "is the fit always tight", "H7/g6", "H7/p6", "最大间隙", "最小过盈"),
+    "mechanical/M-1010": ("零件叠起来", "公差累积", "公差叠加"),
+    "mechanical/M-1011": ("零件叠起来", "公差累积", "公差叠加"),
+    "mechanical/M-1014": ("housing and bearing of different materials", "铝壳体", "钢轴承", "受热松动", "会不会松"),
+    "mechanical/M-2005": ("shaft diameter for a torque", "按扭矩选轴径", "传动轴直径", "轴径"),
+    "mechanical/M-2006": ("shaft strength check", "同时受弯矩和扭矩", "轴的强度校核", "轴径"),
 }
 
 # Sizes and designations in a query that say what it is about. Each is a regular expression on the

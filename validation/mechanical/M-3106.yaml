@@ -1,0 +1,179 @@
+calculation: mechanical/M-3106
+cases:
+- id: M-3106-V1
+  title: Ball bearing, three steps
+  kind: hand_calculation
+  source: '6 kN at 1000 rpm for 30 %, 3 kN at 1500 rpm for 50 %, 10 kN at 500 rpm for 20 %. Σn·q = 115000, Σ P³·n·q
+    = 18505000; P_m = (18505000/115000)^(1/3) = 5.439142 kN, n_m = 1150 rpm. With C = 40 kN: L10 = 397.7303, 5764.208
+    h.'
+  inputs:
+    bearing_type: ball
+    steps:
+    - load:
+        value: 6
+        unit: kN
+      speed:
+        value: 1000
+        unit: rpm
+      time_share: 30
+    - load:
+        value: 3
+        unit: kN
+      speed:
+        value: 1500
+        unit: rpm
+      time_share: 50
+    - load:
+        value: 10
+        unit: kN
+      speed:
+        value: 500
+        unit: rpm
+      time_share: 20
+    dynamic_load_rating:
+      value: 40
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      equivalent_load:
+        value: 5.43914224
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 1150.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      basic_life:
+        value: 397.730343
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_life_hours:
+        value: 5764.20787
+        unit: h
+        rel_tol: 1.0e-06
+      largest_damage_share:
+        value: 54.0394488
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-3106-V2
+  title: Roller bearing, two equal shares
+  kind: hand_calculation
+  source: 8^(10/3) = 1024 and 27^(10/3) = 59049; mean 30036.5, to the power 0.3 = 22.044223 kN.
+  inputs:
+    bearing_type: roller
+    steps:
+    - load:
+        value: 8
+        unit: kN
+      speed:
+        value: 300
+        unit: rpm
+      time_share: 0.5
+    - load:
+        value: 27
+        unit: kN
+      speed:
+        value: 300
+        unit: rpm
+      time_share: 0.5
+  expect:
+    no_warnings: true
+    results:
+      equivalent_load:
+        value: 22.0442231
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 300.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      largest_damage_share:
+        value: 98.2954073
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-3106-V3
+  title: A standstill under load
+  kind: hand_calculation
+  source: '5 kN at 600 rpm for half of the time, 30 kN standing still for the other half: P_m = 5 kN, n_m = 300
+    rpm.'
+  inputs:
+    bearing_type: ball
+    steps:
+    - load:
+        value: 5
+        unit: kN
+      speed:
+        value: 600
+        unit: rpm
+      time_share: 1
+    - load:
+        value: 30
+        unit: kN
+      speed:
+        value: 0
+        unit: rpm
+      time_share: 1
+  expect:
+    warnings:
+    - load_at_standstill
+    results:
+      equivalent_load:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 300.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-3106-B1
+  title: One constant step
+  kind: boundary
+  source: A single step returns its own load and speed; C/P = 8, L10 = 512 and 512e6/(60 x 800) = 10 666.67 h.
+  inputs:
+    bearing_type: ball
+    steps:
+    - load:
+        value: 5
+        unit: kN
+      speed:
+        value: 800
+        unit: rpm
+      time_share: 100
+    dynamic_load_rating:
+      value: 40
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      equivalent_load:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 800.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      basic_life_hours:
+        value: 10666.6667
+        unit: h
+        rel_tol: 1.0e-06
+      largest_damage_share:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-3106-R1
+  title: Never turning
+  kind: reject
+  source: No rotation, no fatigue life.
+  inputs:
+    bearing_type: ball
+    steps:
+    - load:
+        value: 5
+        unit: kN
+      speed:
+        value: 0
+        unit: rpm
+      time_share: 1
+  expect_error: invalid_value
