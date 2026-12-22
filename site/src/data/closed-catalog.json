@@ -9676,7 +9676,7 @@
       "group": "steel-sections",
       "slug": "g-1102-en-steel-strength",
       "guidance": "Use this to get f_y and f_u of a hot-rolled European steel grade (EN 10025, S235 to S460) for the thickness of the flange or plate, before a Eurocode 3 resistance check. It also gives ε for the section classification. For hollow sections use mechanical/G-1103. It is part of the hosted service.",
-      "updated": "2026-12-21T23:08:49+00:00",
+      "updated": "2026-12-21T23:18:12+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -9916,7 +9916,7 @@
       "group": "steel-sections",
       "slug": "g-1103-en-hollow-section-strength",
       "guidance": "Use this to get f_y and f_u of a hot-finished (EN 10210) or cold-formed (EN 10219) hollow section grade for its wall thickness, before a Eurocode 3 check of an RHS, SHS or CHS member. It is part of the hosted service.",
-      "updated": "2026-12-21T23:08:49+00:00",
+      "updated": "2026-12-21T23:18:12+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -9986,6 +9986,282 @@
                 "value": 1.0,
                 "unit": "1",
                 "rel_tol": 1e-12
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-3206",
+      "name": "Overall stability factor of a simply supported rolled I-beam from the table (GB 50017 table C.0.2)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Reads the overall (lateral-torsional) stability factor φ_b of a simply supported hot-rolled ordinary I-beam (GB/T 706 numbers 10 to 63) from GB 50017-2017 table C.0.2 by the loading, the section number and the free length of the compression flange, scales it for the steel grade and replaces values above 0.6 by φ'_b.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "load_case",
+          "description": "Row group of the table: concentrated_top or concentrated_bottom (one or a few concentrated loads near midspan, on the top or bottom flange), uniform_top or uniform_bottom (distributed load), braced_midspan (lateral support within the span, any load position). Top flange means the load acts on the flange surface towards the centroid. No default.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "concentrated_top",
+            "concentrated_bottom",
+            "uniform_top",
+            "uniform_bottom",
+            "braced_midspan"
+          ]
+        },
+        {
+          "name": "section_number",
+          "description": "Number of the I-beam of GB/T 706, the depth in cm (for example 32 for I32a or I32b).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "No.",
+          "unit": "1",
+          "range": {
+            "hard_min": 10.0,
+            "hard_min_exclusive": false,
+            "hard_max": 63.0,
+            "unit": "1",
+            "reason": "Table C.0.2 covers I10 to I63."
+          },
+          "symbol_latex": "\\mathrm{No.}"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Free length l_1 of the compression flange between lateral supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "l_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 100000.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "l_{1}"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Nominal yield strength f_y of the steel grade, for ε_k² = 235/f_y.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 200.0,
+            "hard_min_exclusive": false,
+            "hard_max": 700.0,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 235.0,
+            "reason": "Q235, for which the table is written.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{y}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "table_stability_factor",
+          "description": "φ_b read from the table (Q235).",
+          "unit": "1",
+          "symbol": "φ_b,Q235",
+          "symbol_latex": "\\varphi_{b,Q235}"
+        },
+        {
+          "name": "stability_factor",
+          "description": "φ_b for the steel grade.",
+          "unit": "1",
+          "symbol": "φ_b",
+          "symbol_latex": "\\varphi_b"
+        },
+        {
+          "name": "design_stability_factor",
+          "description": "Factor to use: φ'_b where φ_b > 0.6, otherwise φ_b.",
+          "unit": "1",
+          "symbol": "φ'_b",
+          "symbol_latex": "\\varphi_b'"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "steel_factor",
+          "description": "Steel grade factor ε_k² = 235/f_y.",
+          "unit": "1",
+          "symbol": "ε_k²",
+          "symbol_latex": "\\varepsilon_k^2"
+        },
+        {
+          "name": "table_case",
+          "description": "Item number of the table (1 to 5).",
+          "unit": "1",
+          "symbol": "case",
+          "symbol_latex": "\\mathrm{case}"
+        },
+        {
+          "name": "section_row",
+          "description": "Section row: 1 for 10 to 20, 2 for the middle row, 3 for the deepest.",
+          "unit": "1",
+          "symbol": "row",
+          "symbol_latex": "\\mathrm{row}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "φ_b,Q235 = GB 50017 table C.0.2 for the case, section row and l_1 (linear in l_1)",
+          "latex": "\\varphi_{b,Q235} = \\text{table C.0.2 for the case, row and } l_1 \\text{ (linear in } l_1)"
+        },
+        {
+          "text": "φ_b = φ_b,Q235·ε_k², ε_k² = 235/f_y",
+          "latex": "\\varphi_b = \\varphi_{b,Q235}\\, \\varepsilon_k^2, \\quad \\varepsilon_k^2 = \\frac{235}{f_y}"
+        },
+        {
+          "text": "φ'_b = 1.07 − 0.282/φ_b ≤ 1.0 when φ_b > 0.6, otherwise φ'_b = φ_b",
+          "latex": "\\varphi_b' = 1.07 - \\frac{0.282}{\\varphi_b} \\le 1.0 \\quad (\\varphi_b > 0.6), \\text{ otherwise } \\varphi_b' = \\varphi_b"
+        }
+      ],
+      "assumptions": [
+        "Between the free lengths of the table the value is interpolated linearly (our reading; the standard gives no rule). The table heading prints mm; the columns are in metres.",
+        "Rows 1 and 2 are for one or a few concentrated loads near midspan (note 3 of table C.0.1); for other concentrated loads use the uniform load rows.",
+        "The rows are taken by section number: 10 to 20, 22 to 32 or 22 to 40, and 36 or 45 to 63, as printed."
+      ],
+      "limitations": [
+        "Simply supported ordinary rolled I-beams only; welded and H sections need formula (C.0.1-1) (mechanical/G-3205), channels formula (C.0.3).",
+        "Free lengths outside 2 to 10 m are rejected.",
+        "The stability check of the beam itself, M/(φ_b W f) ≤ 1, is not made here."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "GB 50017-2017 钢结构设计标准 (Standard for design of steel structures), appendix C",
+          "license_status": "method_cited",
+          "publisher": "Ministry of Housing and Urban-Rural Development of China",
+          "year": 2017,
+          "section": "C.0.2 and table C.0.2 with its notes; notes 3 and 5 of table C.0.1; formula (C.0.1-7)",
+          "note": "Read from a public copy of the standard: all 135 values of table C.0.2 from the table image, note 2 (multiply by ε_k² for steels other than Q235), the meaning of top and bottom flange loading (note 5 of table C.0.1) and φ'_b = 1.07 − 0.282/φ_b ≤ 1.0. The heading prints the free length in mm; the values are for metres. One cell prints −0.66 and is taken as 0.66."
+        }
+      ],
+      "related": [
+        "mechanical/G-3205",
+        "mechanical/G-3201"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 11,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "published": 3,
+          "reject": 3
+        }
+      },
+      "keywords": [
+        "rolled I-beam stability factor",
+        "phi_b table rolled I beam",
+        "GB 50017 table C.0.2",
+        "lateral torsional buckling GB rolled I section",
+        "普通工字钢 整体稳定系数",
+        "轧制普通工字钢简支梁 φb",
+        "工字钢梁 稳定系数 查表"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3206-gb-rolled-beam-stability",
+      "guidance": "Use this for a simply supported hot-rolled ordinary I-beam (I10 to I63) designed to GB 50017: it reads the overall stability factor from table C.0.2 for the loading and the unbraced length and gives the value to use in M/(φ_b W f). For welded or H sections use mechanical/G-3205. It is part of the hosted service.",
+      "updated": "2026-12-21T23:48:20+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-21",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "4e2bd208694f1cb1",
+      "featured_case": "G-3206-V1",
+      "featured_cases": [
+        {
+          "id": "G-3206-V1",
+          "title": "I32 under distributed load on the top flange, 6 m free length",
+          "kind": "published",
+          "source": "GB 50017-2017 table C.0.2, item 3 (uniform load on the top flange), row 22 to 40, l_1 = 6 m: φ_b = 0.60, read from the standard. Q235, and φ_b is not above 0.6, so it is used as it is.",
+          "inputs": {
+            "load_case": "uniform_top",
+            "section_number": {
+              "value": 32,
+              "unit": "1"
+            },
+            "unbraced_length": {
+              "value": 6000,
+              "unit": "mm"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "table_stability_factor": {
+                "value": 0.6,
+                "unit": "1",
+                "rel_tol": 1e-12
+              },
+              "stability_factor": {
+                "value": 0.6,
+                "unit": "1",
+                "rel_tol": 1e-12
+              },
+              "design_stability_factor": {
+                "value": 0.6,
+                "unit": "1",
+                "rel_tol": 1e-12
+              }
+            }
+          }
+        },
+        {
+          "id": "G-3206-V2",
+          "title": "I45 in Q345, concentrated load on the bottom flange, 4.5 m",
+          "kind": "hand_calculation",
+          "source": "Item 2, row 45 to 63: 2.30 at 4 m and 1.62 at 5 m, linear: 1.96. ε_k² = 235/345 = 0.681159; φ_b = 1.335072; φ'_b = 1.07 − 0.282/1.335072 = 0.858776.",
+          "inputs": {
+            "load_case": "concentrated_bottom",
+            "section_number": {
+              "value": 45,
+              "unit": "1"
+            },
+            "unbraced_length": {
+              "value": 4500,
+              "unit": "mm"
+            },
+            "yield_strength": {
+              "value": 345,
+              "unit": "MPa"
+            }
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "table_stability_factor": {
+                "value": 1.96,
+                "unit": "1",
+                "rel_tol": 1e-12
+              },
+              "stability_factor": {
+                "value": 1.335072464,
+                "unit": "1",
+                "rel_tol": 1e-09
+              },
+              "design_stability_factor": {
+                "value": 0.85877551,
+                "unit": "1",
+                "rel_tol": 1e-09
               }
             }
           }
@@ -10321,7 +10597,7 @@
       "group": "steel-stainless",
       "slug": "g-7401-en-stainless-material",
       "guidance": "Use this for a stainless steel member to Eurocode 3: it gives f_y, f_u, E and G of the EN 10088 grade for the product form and thickness, the nonlinear stress-strain curve of annex C, and the secant modulus to use for deflections at the service stresses. It is part of the hosted service.",
-      "updated": "2026-12-21T23:08:49+00:00",
+      "updated": "2026-12-21T23:18:12+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -10720,7 +10996,7 @@
       "group": "steel-fire",
       "slug": "g-8417-gb-high-temperature-steel",
       "guidance": "Use this for steel that works for a long time at a raised temperature, such as flues, furnace supports or members near hot processes: it gives the design strength and elastic modulus at the steel temperature to GB 50017, the free thermal expansion and the 150 °C limit for high-strength bolts. Check the members with these values afterwards. For fire use the GB 51249 calculations. It is part of the hosted service.",
-      "updated": "2026-12-21T23:08:49+00:00",
+      "updated": "2026-12-21T23:18:12+00:00",
       "changes": [
         {
           "version": "1.0.0",

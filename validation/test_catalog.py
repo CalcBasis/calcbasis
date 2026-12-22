@@ -470,6 +470,7 @@ def test_published_slugs_never_change():
         "mechanical/G-1103": "g-1103-en-hollow-section-strength",
         "mechanical/G-7401": "g-7401-en-stainless-material",
         "mechanical/G-8417": "g-8417-gb-high-temperature-steel",
+        "mechanical/G-3206": "g-3206-gb-rolled-beam-stability",
         "mechanical/V-6602": "v-6602-upending-lug-loads",
         "mechanical/W-900": "w-900-nozzle-weld-strength-paths",
         "mechanical/G-1107": "g-1107-steel-physical-constants",

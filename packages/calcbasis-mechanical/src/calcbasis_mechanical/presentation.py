@@ -2383,6 +2383,13 @@ PIPING = {
             "Use this for steel that works for a long time at a raised temperature, such as flues, furnace supports or members near hot processes: it gives the design strength and elastic modulus at the steel temperature to GB 50017, the free thermal expansion and the 150 °C limit for high-strength bolts. Check the members with these values afterwards. For fire use the GB 51249 calculations. It is part of the hosted service."
         ),
     },
+    "mechanical/G-3206": {
+        "group": "steel-beams",
+        "slug": "g-3206-gb-rolled-beam-stability",
+        "guidance": (
+            "Use this for a simply supported hot-rolled ordinary I-beam (I10 to I63) designed to GB 50017: it reads the overall stability factor from table C.0.2 for the loading and the unbraced length and gives the value to use in M/(φ_b W f). For welded or H sections use mechanical/G-3205. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
