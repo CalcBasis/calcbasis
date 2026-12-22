@@ -1,0 +1,27 @@
+---
+/** Gearbox as a heat balance. Slots: P1, P2 (power in and out), Pv (loss through the housing), A (surface), T (oil temperature), T0 (air temperature), Pc (cooler). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import { outline } from "../../lib/gear-outline";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const x0 = 126, x1 = 314, y0 = 84, y1 = 236, wx = 220, wy = 176, fins = [142, 162, 182, 202, 222, 242, 262, 282, 298];
+const wave = (x: number, y: number) => `M${x} ${y} c-7 -8 7 -14 0 -22 c-5 -6 0 -10 0 -16`;
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="Gearbox with power entering on one side and leaving on the other; the lost power leaves through the housing.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5">{fins.map((x) => <line x1={x} y1={y0} x2={x} y2={y0 - 10} stroke-width="4" />)}</g>
+  <rect x={x0} y={y0} width={x1 - x0} height={y1 - y0} rx="8" fill="#fff" stroke="#14232b" stroke-width="5" />
+  <path d={`M${x0 + 3} 190 H${x1 - 3} V${y1 - 10} a7 7 0 0 1 -7 7 H${x0 + 10} a7 7 0 0 1 -7 -7 z`} fill="#cfe0e6" />
+  <line x1={x0 + 3} y1="190" x2={x1 - 3} y2="190" stroke="#1f6f8b" stroke-width="1.4" />
+  <path d={outline(wx, wy, 18, 5)} fill="#eef2f3" fill-opacity="0.9" stroke="#14232b" stroke-width="1.4" stroke-linejoin="round" /><circle cx={wx} cy={wy} r="9" fill="#fff" stroke="#14232b" stroke-width="1.4" />
+  <g fill="#eef2f3" stroke="#14232b" stroke-width="1.4"><rect x="96" y="104" width="248" height="16" /></g>
+  <g stroke="#14232b" stroke-width="1.1">{[176, 188, 200, 212, 224, 236, 248, 260].map((x) => <line x1={x + 4} y1="122" x2={x - 2} y2="102" stroke-width="2.4" />)}</g>
+  <path d={`M${x1 + 34} 206 H${x1 - 16} c-14 0 -14 14 0 14 H${x1 + 34}`} fill="none" stroke="#1f6f8b" stroke-width="4" />
+  <g stroke="#b93a0a" stroke-width="3" fill="none"><line x1="26" y1="112" x2="90" y2="112" marker-end="url(#af)" /><line x1="348" y1="112" x2="400" y2="112" marker-end="url(#af)" />
+    <g stroke-width="2">{[152, 192, 232, 272].map((x) => <path d={wave(x, 68)} marker-end="url(#af)" />)}</g>
+    <line x1={x1 + 40} y1="213" x2={x1 + 76} y2="213" stroke-width="2.4" marker-end="url(#af)" /></g>
+  <line x1="92" y1="162" x2={x0 - 3} y2="162" stroke="#3a4a52" stroke-width="1" marker-end="url(#ah)" />
+  <g class="sym halo"><Sym s={l.A} x="88" y="167" anchor="end" /><Sym s={l.T} x={x0 + 18} y="218" /><Sym s={l.T0} x="42" y="52" /></g>
+  <g class="sym load halo"><Sym s={l.P1} x="26" y="100" /><Sym s={l.P2} x="374" y="100" /><Sym s={l.Pv} x="292" y="42" /><Sym s={l.Pc} x={x1 + 52} y="200" /></g>
+</svg>

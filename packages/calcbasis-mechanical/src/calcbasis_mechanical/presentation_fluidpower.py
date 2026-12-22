@@ -8,37 +8,86 @@ FLUID_POWER_GROUPS = {
     "fluid-power-basics": {
         "name": "Fluid power basics",
         "name_zh": "流体动力基础",
-        "description": "Power, compressibility and heating of hydraulic oil: the relations that pumps, cylinders "
-        "and valves share.",
+        "description": "Power, viscosity, also under pressure, density and compressibility of hydraulic oil and the gas laws: the relations "
+        "that pumps, cylinders, valves and accumulators share.",
     },
     "hydraulic-pumps-motors": {
         "name": "Hydraulic pumps and motors",
         "name_zh": "液压泵与液压马达",
-        "description": "Flow, torque, power and efficiency of positive-displacement pumps and hydraulic motors "
-        "from their displacement, speed and pressure.",
+        "description": "Size, flow, torque, power and efficiency of positive-displacement pumps and hydraulic "
+        "motors, power limiters, the two together as a hydrostatic drive and its range, flow "
+        "ripple, motors in series and in parallel, high-low double pumps, hand pumps, winches, braking and vehicle "
+        "drives.",
     },
     "hydraulic-cylinders": {
         "name": "Hydraulic cylinders",
         "name_zh": "液压缸",
-        "description": "Areas, force, speed and return flow of single-rod hydraulic cylinders, the regenerative "
-        "connection, the pressure to accelerate a load, and buckling of the rod.",
+        "description": "Bore, force, speed and return flow of single-rod hydraulic cylinders, the regenerative "
+        "connection, accelerating, cushioning, tilting and holding a load, wall and expansion of the "
+        "barrel, strength, bending and buckling of the rod, plunger, double-rod, tandem and "
+        "telescopic cylinders, cylinders in series and pressure boosters.",
     },
     "hydraulic-valves-leakage": {
         "name": "Hydraulic valves, orifices and leakage",
         "name_zh": "液压阀、孔口与缝隙泄漏",
-        "description": "Flow and pressure drop of orifices, narrow bores and valves, and the leakage through flat "
-        "and annular clearances.",
+        "description": "Flow and pressure drop of orifices, narrow bores and valves, speed control by throttling, "
+        "openings of spools and poppets, flow forces, relief and servo valves, leakage and friction in narrow "
+        "gaps, and the pressures that hold a load.",
     },
     "hydraulic-accumulators": {
         "name": "Hydraulic accumulators",
         "name_zh": "蓄能器",
-        "description": "Usable oil volume and size of gas-charged accumulators from the precharge and the working "
-        "pressures.",
+        "description": "Usable oil volume, size and precharge pressure of gas-charged accumulators, accumulators against "
+        "shocks, pulsation and thermal expansion, for emergencies, the switching cycle of the pump, and the hydropneumatic spring.",
+    },
+    "hydraulic-heat-balance": {
+        "name": "Heating and cooling of hydraulic systems",
+        "name_zh": "液压系统发热与冷却",
+        "description": "Heat set free in a hydraulic system, the temperature the oil settles at, the cooler or tank "
+        "surface it needs, and the heater for a cold start.",
+    },
+    "hydraulic-filters": {
+        "name": "Hydraulic filters",
+        "name_zh": "液压过滤器",
+        "description": "How well a filter element holds back dirt, the pressure drop of housing and element at your "
+        "flow and viscosity, and the time an offline filter needs to clean a tank.",
+    },
+    "hydraulic-lines": {
+        "name": "Hydraulic lines and hoses",
+        "name_zh": "液压管路与软管",
+        "description": "Bore and pressure drop of hydraulic pipes and hoses, the pressure that reaches the pump inlet, "
+        "and the length and swelling of a hose.",
+    },
+    "hydraulic-system-sizing": {
+        "name": "Loads, pump flow and reservoir of hydraulic systems",
+        "name_zh": "液压系统负载、流量与油箱",
+        "description": "The force or torque a load asks for, the pressure the pump must reach, the flow and power of a "
+        "work cycle, the efficiency of the whole circuit, and the size of the reservoir.",
+    },
+    "hydraulic-dynamics": {
+        "name": "Pressure build-up and dynamics of hydraulic drives",
+        "name_zh": "液压系统建压、冲击与固有频率",
+        "description": "What the springiness of the oil does: the time to build up, to hold and to let out a "
+        "pressure, the peaks when a load or the flow in a line is stopped, the natural frequency of lines, cylinder and "
+        "motor drives, the speed lost under load, and the gain of a position loop.",
     },
     "pneumatics": {
         "name": "Pneumatics",
         "name_zh": "气动",
-        "description": "Force, load ratio and air consumption of pneumatic cylinders.",
+        "description": "Force, bore, load ratio and air consumption of pneumatic cylinders, with or without a spring, the energy at the end "
+        "of the stroke, and the force of grippers.",
+    },
+    "compressed-air": {
+        "name": "Compressed air supply and flow",
+        "name_zh": "压缩空气供给与流量",
+        "description": "Free and reference air flows, flow and size of pneumatic valves, "
+        "parts in series and in parallel, blow nozzles, leaks, leak tests, size, power and yearly "
+        "cost of the compressor, receiver size, time and temperature of filling and emptying tanks, dew point and condensate.",
+    },
+    "vacuum-handling": {
+        "name": "Vacuum handling",
+        "name_zh": "真空搬运",
+        "description": "Vacuum levels, holding force, number and size of suction cups, also under a load off centre, the suction rate and the time to evacuate a vacuum gripper.",
     },
 }
 
@@ -72,6 +121,175 @@ FLUID_POWER_SYMBOLS = {
     "V_oil": r"V_{oil}",
     "V_0,iso": r"V_{0,iso}",
     "ΔT_100": r"\Delta T_{100}",
+    "V_c": r"V_c",
+    "ν_1": r"\nu_1",
+    "ν_2": r"\nu_2",
+    "ν_t": r"\nu_t",
+    "V_L1": r"V_{L1}",
+    "V_L2": r"V_{L2}",
+    "ω_min": r"\omega_{min}",
+    "c_min": r"c_{min}",
+    "f_min": r"f_{min}",
+    "x_min": r"x_{min}",
+    "A_min": r"A_{min}",
+    "P_max": r"P_{max}",
+    "p_L,opt": r"p_{L,opt}",
+    "p_2,cr": r"p_{2,cr}",
+    "η_c": r"\eta_c",
+    "v_all": r"v_{all}",
+    "T_d2": r"T_{d2}",
+    "T_f2": r"T_{f2}",
+    "V_ac": r"V_{ac}",
+    "Δp_v": r"\Delta p_v",
+    "θ_1": r"\theta_1",
+    "θ_2": r"\theta_2",
+    "k_Q": r"k_Q",
+    "Δp_c": r"\Delta p_c",
+    "η_g": r"\eta_g",
+    "η_vp": r"\eta_{vp}",
+    "η_vm": r"\eta_{vm}",
+    "η_hp": r"\eta_{hp}",
+    "φ": r"\varphi",
+    "ψ": r"\psi",
+    "C_eff": r"C_{eff}",
+    "p_all": r"p_{all}",
+    "p_av": r"p_{av}",
+    "p_0T": r"p_{0T}",
+    "Δp_10": r"\Delta p_{10}",
+    "η_p": r"\eta_p",
+    "η_a": r"\eta_a",
+    "η_s": r"\eta_s",
+    "T_max": r"T_{max}",
+    "m_max": r"m_{max}",
+    "τ": r"\tau",
+    "ΣK": r"\Sigma K",
+    "p_abs": r"p_{abs}",
+    "Δp_m": r"\Delta p_m",
+    "σ_all": r"\sigma_{all}",
+    "R_min": r"R_{min}",
+    "V_max": r"V_{max}",
+    "V_min": r"V_{min}",
+    "P_rms": r"P_{rms}",
+    "F_th": r"F_{th}",
+    "η_L": r"\eta_L",
+    "Δp_f": r"\Delta p_f",
+    "Δp_K": r"\Delta p_K",
+    "Δp_J": r"\Delta p_J",
+    "λ_c": r"\lambda_c",
+    "p_max": r"p_{max}",
+    "ΔV": r"\Delta V",
+    "Δh": r"\Delta h",
+    "p_min": r"p_{min}",
+    "Δp_c0": r"\Delta p_{c0}",
+    "Δp_all": r"\Delta p_{all}",
+    "Δp_o": r"\Delta p_o",
+    "Δp_r": r"\Delta p_r",
+    "N_0": r"N_0",
+    "N_t": r"N_t",
+    "N_s": r"N_s",
+    "P_1p": r"P_{1p}",
+    "P_M": r"P_M",
+    "T_M": r"T_M",
+    "φ_L": r"\varphi_L",
+    "p_0min": r"p_{0,min}",
+    "p_0max": r"p_{0,max}",
+    "p_0c": r"p_{0c}",
+    "p_0r": r"p_{0r}",
+    "r_all": r"r_{all}",
+    "r_max": r"r_{max}",
+    "D_2s": r"D_{2s}",
+    "A_r1": r"A_{r1}",
+    "ΔD": r"\Delta D",
+    "ΔD_o": r"\Delta D_o",
+    "σ_t": r"\sigma_t",
+    "g_all": r"g_{all}",
+    "s_all": r"s_{all}",
+    "Q_all": r"Q_{all}",
+    "t_ad": r"t_{ad}",
+    "2α": r"2 \alpha",
+    "K_q0": r"K_{q0}",
+    "η_G": r"\eta_G",
+    "η_i": r"\eta_i",
+    "Δs": r"\Delta s",
+    "R_h": r"R_h",
+    "C_h": r"C_h",
+    "L_h": r"L_h",
+    "t_w": r"t_w",
+    "f_4": r"f_4",
+    "f_2": r"f_2",
+    "z_p": r"z_p",
+    "f_p": r"f_p",
+    "f_z": r"f_z",
+    "ΔQ": r"\Delta Q",
+    "q_max": r"q_{max}",
+    "q_min": r"q_{min}",
+    "D_f": r"D_f",
+    "V_w": r"V_w",
+    "Δp_1": r"\Delta p_1",
+    "Δp_2": r"\Delta p_2",
+    "V_Mmin": r"V_{M,min}",
+    "n_max": r"n_{max}",
+    "σ_b": r"\sigma_b",
+    "x_σ": r"x_\sigma",
+    "z_max": r"z_{max}",
+    "K_v": r"K_v",
+    "v_max": r"v_{max}",
+    "F_max": r"F_{max}",
+    "F_min": r"F_{min}",
+    "p_2a": r"p_{2a}",
+    "p_1a": r"p_{1a}",
+    "p_1e": r"p_{1e}",
+    "p_2e": r"p_{2e}",
+    "α_p": r"\alpha_p",
+    "r_2": r"r_2",
+    "f_ν": r"f_\nu",
+    "p_d": r"p_d",
+    "F_f": r"F_f",
+    "T_f": r"T_f",
+    "P_f": r"P_f",
+    "h_b": r"h_b",
+    "λ_1": r"\lambda_1",
+    "k_λ": r"k_\lambda",
+    "P_LS": r"P_{LS}",
+    "Δp_LS": r"\Delta p_{LS}",
+    "h_K": r"h_K",
+    "e_K": r"e_K",
+    "T_b": r"T_b",
+    "r_v": r"r_v",
+    "r_A": r"r_A",
+    "r_s": r"r_s",
+    "v_a": r"v_a",
+    "v_e": r"v_e",
+    "c_V": r"c_V",
+    "p_V": r"p_V",
+    "ΔV_S": r"\Delta V_S",
+    "K_S": r"K_S",
+    "f_K": r"f_K",
+    "l_e": r"l_e",
+    "ΔV_T": r"\Delta V_T",
+    "x_f": r"x_f",
+    "x_r": r"x_r",
+    "m_u": r"m_u",
+    "η_P": r"\eta_P",
+    "η_A": r"\eta_A",
+    "η_E": r"\eta_E",
+    "η_C": r"\eta_C",
+    "P_VP": r"P_{VP}",
+    "P_Vp": r"P_{Vp}",
+    "P_VQ": r"P_{VQ}",
+    "P_VA": r"P_{VA}",
+    "Q_L1": r"Q_{L1}",
+    "p_L1": r"p_{L1}",
+    "x_v": r"x_v",
+    "k_v": r"k_v",
+    "k_n": r"k_n",
+    "p_st": r"p_{st}",
+    "r_m": r"r_m",
+    "Δm": r"\Delta m",
+    "C_L": r"C_L",
+    "k_L": r"k_L",
+    "ν_0": r"\nu_0",
+    "η_1": r"\eta_1",
 }
 
 FLUID_POWER = {
@@ -88,6 +306,74 @@ FLUID_POWER = {
         "formulas_latex": [
             r"P = \Delta p\, Q \quad \left( P\,[\text{kW}] = \frac{\Delta p\,[\text{bar}]\; Q\,[\text{L/min}]}{600} \right)",
             r"P_{in} = \frac{P}{\eta_t}",
+        ],
+    },
+    "mechanical/F-1103": {
+        "group": "fluid-power-basics",
+        "slug": "f-1103-oil-viscosity-temperature",
+        "featured_case": "F-1103-V1",
+        "guidance": (
+            "Use this for the viscosity at start-up in the cold or at the working temperature, with the two "
+            "values of the data sheet. Give a target viscosity to find the temperature range in which a pump may "
+            "run: its maker states the lowest and the highest viscosity. The result feeds the leakage and "
+            "pressure drop calculations."
+        ),
+        "formulas_latex": [
+            r"B = \frac{\lg\lg(\nu_1 + 0.7) - \lg\lg(\nu_2 + 0.7)}{\lg T_2 - \lg T_1} \quad (T \text{ in kelvin})",
+            r"A = \lg\lg(\nu_1 + 0.7) + B \lg T_1",
+            r"\nu = 10^{10^{A - B \lg T}} - 0.7",
+            r"T_t = 10^{\left[ A - \lg\lg(\nu_t + 0.7) \right] / B}",
+            r"\mu = \nu\, \rho",
+        ],
+    },
+    "mechanical/F-1105": {
+        "group": "fluid-power-basics",
+        "slug": "f-1105-viscosity-under-pressure",
+        "featured_case": "F-1105-V1",
+        "guidance": (
+            "Use this above about 200 bar, where the thicker oil raises pressure drops and lowers leakage. Take "
+            "the viscosity at the working temperature first, from mechanical/F-1103: warming by a few degrees "
+            "changes the oil as much as 50 bar do."
+        ),
+        "formulas_latex": [
+            r"\alpha = \frac{\ln r_2}{p_2} \quad \text{or} \quad \alpha = \alpha_p",
+            r"f_\nu = e^{\alpha\, p}",
+            r"\nu = \nu_0\, f_\nu",
+            r"p_d = \frac{\ln 2}{\alpha}",
+        ],
+    },
+    "mechanical/F-1201": {
+        "group": "fluid-power-basics",
+        "slug": "f-1201-oil-density",
+        "featured_case": "F-1201-V1",
+        "guidance": (
+            "Use this when the data sheet gives the density at 15 °C and you need it at the working temperature, "
+            "for line losses or the weight of a filling. Enter the oil volume to see how much the level in the "
+            "tank rises when the oil warms up. The pressure matters only above about 100 bar."
+        ),
+        "formulas_latex": [
+            r"r_V = \left[ 1 + \beta_T\, (T - T_0) \right] \left( 1 - \frac{p}{K} \right)",
+            r"\rho = \frac{\rho_0}{r_V}",
+            r"V = V_0\, r_V",
+            r"\Delta V = V_0\, (r_V - 1)",
+        ],
+    },
+    "mechanical/F-1202": {
+        "group": "fluid-power-basics",
+        "slug": "f-1202-bulk-modulus-forms",
+        "featured_case": "F-1202-V1",
+        "guidance": (
+            "Use this when a data sheet gives one bulk modulus and your calculation needs another. Take the "
+            "secant modulus for the volume lost while the pressure builds up, mechanical/F-1203, and the "
+            "isentropic tangent modulus for pressure waves and natural frequencies. Then correct it for free air "
+            "with mechanical/F-1204."
+        ),
+        "formulas_latex": [
+            r"B_0 = B_k - m\, p_k",
+            r"B = B_0 + m\, p",
+            r"K_T = \frac{B\, (B - p)}{B_0}",
+            r"K_S = \kappa\, K_T",
+            r"\varepsilon = \frac{p}{B}",
         ],
     },
     "mechanical/F-1203": {
@@ -138,6 +424,56 @@ FLUID_POWER = {
             r"K_c = \frac{E}{2 \left( \dfrac{D_o^2 + D_i^2}{D_o^2 - D_i^2} + \nu \right)}, \quad D_o = D_i + 2t",
             r"\frac{1}{K_e} = \frac{1}{K} + \frac{1}{K_c}",
             r"k_K = \frac{K_e}{K}",
+        ],
+    },
+    "mechanical/F-1305": {
+        "group": "hydraulic-filters",
+        "slug": "f-1305-filter-beta-ratio",
+        "featured_case": "F-1305-V1",
+        "guidance": (
+            "Use this to compare filter elements whose data sheets state β in one place and percent in the other. "
+            "Compare only values for the same particle size. Above β = 75 the percentages differ little, but the "
+            "number of particles that pass still halves when β doubles."
+        ),
+        "formulas_latex": [
+            r"\beta = \frac{N_u}{N_d}",
+            r"\eta = \frac{\beta - 1}{\beta}",
+            r"x_p = \frac{1}{\beta}",
+        ],
+    },
+    "mechanical/F-1306": {
+        "group": "hydraulic-filters",
+        "slug": "f-1306-filter-pressure-drop",
+        "featured_case": "F-1306-V1",
+        "guidance": (
+            "Use this to choose the size of a filter. Take the largest flow through it: a return filter can see "
+            "more than the pump flow, see mechanical/F-3004. Read the housing curve at that flow. Then work it "
+            "out again with the viscosity at a cold start, from mechanical/F-1103."
+        ),
+        "formulas_latex": [
+            r"\Delta p_e = Y\, Q\, \frac{\nu}{\nu_0}",
+            r"\Delta p_c = \Delta p_{c0}\, \frac{\rho}{\rho_0}",
+            r"\Delta p = \Delta p_e + \Delta p_c",
+            r"x = \frac{\Delta p}{\Delta p_{all}}",
+        ],
+    },
+    "mechanical/F-1310": {
+        "group": "hydraulic-filters",
+        "slug": "f-1310-offline-filtration-time",
+        "featured_case": "F-1310-V1",
+        "guidance": (
+            "Use this to decide how long a filter cart stays on a machine, or whether a kidney loop filter keeps "
+            "up with the dirt. Seven tank volumes pass nearly all of the oil through the filter once. Take the β "
+            "ratio for the particle size you count, from mechanical/F-1305, and a flow that the filter passes "
+            "with the oil cold, from mechanical/F-1306."
+        ),
+        "formulas_latex": [
+            r"\eta = 1 - \frac{1}{\beta}",
+            r"t_V = \frac{V}{Q}, \quad t_7 = 7\, t_V",
+            r"\tau = \frac{V}{Q\, \eta}",
+            r"N_s = \frac{R}{Q\, \eta}",
+            r"N = N_s + (N_0 - N_s)\, e^{-t/\tau}",
+            r"t_c = \tau \ln \frac{N_0 - N_s}{N_t - N_s}",
         ],
     },
     "mechanical/F-1401": {
@@ -209,6 +545,76 @@ FLUID_POWER = {
             r"P_v = Q\, \Delta p",
         ],
     },
+    "mechanical/F-1408": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-1408-radial-gap-flow",
+        "featured_case": "F-1408-V1",
+        "guidance": (
+            "Use this for a slipper pad, a valve plate, a face seal or a flat part that lies on a pressure hole. "
+            "The force tells you how hard the faces must be pressed together so that they do not lift. For a "
+            "straight gap use mechanical/F-1405, for a piston in a bore mechanical/F-1406."
+        ),
+        "formulas_latex": [
+            r"Q = \frac{\pi\, h^3\, \Delta p}{6\, \mu \ln(d_2/d_1)}",
+            r"F = \frac{\pi\, \Delta p\, (d_2^2 - d_1^2)}{8 \ln(d_2/d_1)}",
+            r"P = Q\, \Delta p",
+            r"v_1 = \frac{Q}{\pi\, d_1 h}",
+            r"\varepsilon = \frac{\rho\, h^4 \Delta p}{36\, \mu^2 d_1^2 \ln(d_2/d_1)}",
+        ],
+    },
+    "mechanical/F-1410": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-1410-oil-film-friction",
+        "featured_case": "F-1410-V1",
+        "guidance": (
+            "Use this to see how much heat a fast spool, piston or valve plate makes, and to choose a clearance. "
+            "A wider gap rubs less but leaks more: near the best gap both losses change little, so round up for "
+            "dirt and heat. The leakage of an off-centre piston is in mechanical/F-1406."
+        ),
+        "formulas_latex": [
+            r"F_f = \frac{\mu\, \pi\, d\, l\, v}{h}, \quad P_f = F_f\, v \quad \text{(piston)}",
+            r"v = \pi\, d\, n, \quad F_f = \frac{\mu\, \pi\, d\, l\, v}{h}, \quad T_f = \frac{F_f\, d}{2} \quad \text{(shaft)}",
+            r"T_f = \frac{\pi\, \mu \cdot 2 \pi\, n\, (d^4 - d_i^4)}{32\, h}, \quad P_f = 2 \pi\, n\, T_f \quad \text{(disc)}",
+            r"P_L = \frac{\pi\, d\, h^3\, \Delta p^2}{12\, \mu\, l}",
+            r"h_b = \sqrt{\frac{2\, \mu\, l\, v}{\Delta p}}",
+        ],
+    },
+    "mechanical/F-1412": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-1412-combined-orifices",
+        "featured_case": "F-1412-V1",
+        "guidance": (
+            "Use this to replace one tiny hole, which would clog, by several larger ones in series, or to add up "
+            "holes side by side. The equivalent diameter goes into any calculation for a single orifice, such as "
+            "mechanical/F-1401. The drop of the smallest stage tells you where cavitation is most likely."
+        ),
+        "formulas_latex": [
+            r"A_i = z_i\, \frac{\pi}{4}\, d_i^2",
+            r"\frac{1}{A_e^2} = \sum \frac{1}{A_i^2} \ \text{(series)}, \quad A_e = \sum A_i \ \text{(parallel)}",
+            r"d_e = \sqrt{\frac{4\, A_e}{\pi}}",
+            r"Q = C_d\, A_e \sqrt{\frac{2\, \Delta p}{\rho}}",
+            r"x_{max} = \left( \frac{A_e}{A_{min}} \right)^2 \ \text{(series)}, \quad \frac{A_{max}}{A_e} \ \text{(parallel)}",
+            r"\Delta p_{max} = x_{max}\, \Delta p",
+        ],
+    },
+    "mechanical/F-1413": {
+        "group": "hydraulic-dynamics",
+        "slug": "f-1413-hydraulic-line-impedance",
+        "featured_case": "F-1413-V1",
+        "guidance": (
+            "Use this to build a circuit model of a line, or to see whether the pulses of a pump can make a line "
+            "sing: compare the pulse frequency from mechanical/F-2011 with the natural frequencies here. Air in "
+            "the oil and hoses lower the bulk modulus and with it all frequencies."
+        ),
+        "formulas_latex": [
+            r"R_h = \frac{128\, \mu\, l}{\pi\, d^4}",
+            r"C_h = \frac{\pi\, d^2 l}{4\, K}",
+            r"L_h = \frac{4\, \rho\, l}{\pi\, d^2}",
+            r"c = \sqrt{\frac{K}{\rho}}, \quad t_w = \frac{l}{c}",
+            r"f_4 = \frac{c}{4\, l}, \quad f_2 = \frac{c}{2\, l}",
+            r"\Delta p = R_h\, Q",
+        ],
+    },
     "mechanical/F-2001": {
         "group": "hydraulic-pumps-motors",
         "slug": "f-2001-hydraulic-pump-flow",
@@ -258,6 +664,194 @@ FLUID_POWER = {
             r"Q = V_g\, n\, \eta_v",
         ],
     },
+    "mechanical/F-2005": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2005-hydraulic-pump-size",
+        "featured_case": "F-2005-V1",
+        "guidance": (
+            "Use this at the start of a power pack, when the flow is known from the cylinders (mechanical/F-3003) "
+            "and a pump has to be chosen. Take the volumetric efficiency at the working pressure from the data "
+            "sheet. Give the pump you picked to see its real flow, and pressure with overall efficiency for the "
+            "motor. For a pump that is already there use mechanical/F-2001 and mechanical/F-2003."
+        ),
+        "formulas_latex": [
+            r"V_g = \frac{Q}{n\, \eta_v}",
+            r"Q_c = V_c\, n\, \eta_v, \quad k_Q = \frac{Q_c}{Q}",
+            r"P_{in} = \frac{\Delta p\, Q}{\eta_t} \quad (Q_c \text{ in place of } Q \text{ when a pump is chosen})",
+        ],
+    },
+    "mechanical/F-2007": {
+        "group": "hydraulic-lines",
+        "slug": "f-2007-pump-inlet-pressure",
+        "featured_case": "F-2007-V1",
+        "guidance": (
+            "Use this for a pump above its tank, a long suction line, or a cold start. Work it out twice, at the "
+            "working temperature and with the viscosity at start-up from mechanical/F-1103. The maker of the pump "
+            "states the lowest inlet pressure. If it is not reached, use a larger bore, put the tank higher, or "
+            "start slowly."
+        ),
+        "formulas_latex": [
+            r"v = \frac{4\, Q}{\pi\, d^2}, \quad Re = \frac{v\, d}{\nu}",
+            r"\lambda = \frac{64}{Re} \ (Re \le 2300), \quad \frac{0.316}{Re^{0.25}} \ (Re > 2300)",
+            r"\Delta p = \left( \lambda \frac{L}{d} + \Sigma K \right) \frac{\rho\, v^2}{2}",
+            r"p_s = p_t + \rho\, g\, h - \Delta p - \frac{\rho\, v^2}{2}",
+            r"p_{abs} = p_s + p_{atm}",
+            r"\Delta p_m = p_s - p_{min}",
+        ],
+    },
+    "mechanical/F-2008": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2008-volumetric-efficiency-change",
+        "featured_case": "F-2008-V1",
+        "guidance": (
+            "Use this when the data sheet shows one efficiency and your pump works at another pressure, with "
+            "hotter oil or slower. It explains why a worn pump first fails when the oil is hot and the engine "
+            "idles. To work out the efficiency from a measurement use mechanical/F-2002."
+        ),
+        "formulas_latex": [
+            r"\lambda_1 = 1 - \eta_1 \ \text{(pump)}, \quad \lambda_1 = \frac{1}{\eta_1} - 1 \ \text{(motor)}",
+            r"k_\lambda = \frac{\Delta p}{\Delta p_1} \cdot \frac{\nu_1}{\nu} \cdot \frac{n_1}{n} \cdot \frac{1}{\varepsilon}",
+            r"\lambda = k_\lambda\, \lambda_1",
+            r"\eta_v = 1 - \lambda \ \text{(pump)}, \quad \eta_v = \frac{1}{1 + \lambda} \ \text{(motor)}",
+            r"k_Q = \frac{\Delta p}{\Delta p_1} \cdot \frac{\nu_1}{\nu}",
+        ],
+    },
+    "mechanical/F-2011": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2011-piston-pump-ripple",
+        "featured_case": "F-2011-V1",
+        "guidance": (
+            "Use this to compare pumps, and to get the frequency that a line, a damper or a structure must stay "
+            "away from. The pressure pulses from the compression of the oil come once per piston, so also check "
+            "the frequency of the pistons. For the damping accumulator see mechanical/F-6004."
+        ),
+        "formulas_latex": [
+            r"\beta = \frac{\pi}{2\, z}, \quad z_p = 2\, z \quad (z\ \text{odd})",
+            r"\beta = \frac{\pi}{z}, \quad z_p = z \quad (z\ \text{even})",
+            r"\delta = \beta \tan\frac{\beta}{2}",
+            r"q_{max} = \frac{\beta}{\sin\beta}, \quad q_{min} = \frac{\beta}{\tan\beta}",
+            r"f_p = z_p\, n, \quad f_z = z\, n",
+            r"Q_m = V_g\, n, \quad \Delta Q = \delta\, Q_m",
+        ],
+    },
+    "mechanical/F-2013": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2013-pump-power-limiter",
+        "featured_case": "F-2013-V1",
+        "guidance": (
+            "Use this to choose the power setting of a variable pump on a small engine. The corner power shows "
+            "what the drive would need without the limiter. If several consumers share the pump, work out each "
+            "one: load sensing sets the pressure for the heaviest load, and the others throttle the rest."
+        ),
+        "formulas_latex": [
+            r"Q_{max} = V_g\, n\, \eta_v",
+            r"p = p_L + \Delta p_{LS}",
+            r"Q_a = \min\left( Q_{max},\, \frac{P_{max}\, \eta_t}{p} \right) \quad (p < p_c)",
+            r"p_s = \min\left( \frac{P_{max}\, \eta_t}{Q_{max}},\, p_c \right), \quad Q_c = \min\left( Q_{max},\, \frac{P_{max}\, \eta_t}{p_c} \right)",
+            r"P = \frac{p\, Q}{\eta_t}, \quad P_{LS} = \Delta p_{LS}\, Q, \quad P_c = \frac{p_c\, Q_{max}}{\eta_t}",
+        ],
+    },
+    "mechanical/F-2016": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2016-high-low-pump",
+        "featured_case": "F-2016-V1",
+        "guidance": (
+            "Use this when a press or a clamp moves fast without load and then pushes hard but slowly. Enter the "
+            "flow and pressure of both phases. Add the unloading pressure: for a moment both pumps work at it, "
+            "and that point often sets the motor. Then size each pump with mechanical/F-2005."
+        ),
+        "formulas_latex": [
+            r"Q_1 = Q_f - Q_s, \quad Q_2 = Q_s",
+            r"P_f = \frac{p_f\, Q_f}{\eta_t}",
+            r"P_s = \frac{p_s\, Q_s + p_i\, Q_1}{\eta_t}",
+            r"P_u = \frac{p_u\, Q_f}{\eta_t}",
+            r"P_M = \max(P_f,\, P_s,\, P_u)",
+            r"P_{1p} = \frac{p_s\, Q_f}{\eta_t}, \quad x_P = 1 - \frac{P_M}{P_{1p}}",
+            r"P_w = p_s\, (Q_f - Q_s)",
+        ],
+    },
+    "mechanical/F-2017": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2017-hand-pump",
+        "featured_case": "F-2017-V1",
+        "guidance": (
+            "Use this for a jack, a test pump or a hand pump for emergency lowering. Count the lever ratio from "
+            "the pivot, to the hand and to the pump piston. A small pump piston gives a high pressure but needs "
+            "many strokes. For a pump driven by a motor use mechanical/F-2005."
+        ),
+        "formulas_latex": [
+            r"p = \frac{4\, F_h\, i\, \eta}{\pi\, d^2}",
+            r"V_s = \frac{\pi}{4}\, d^2 s",
+            r"F = p\, \frac{\pi}{4}\, D^2",
+            r"h = s \left( \frac{d}{D} \right)^2",
+            r"N = \frac{H}{h}",
+        ],
+    },
+    "mechanical/F-2101": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2101-gear-pump-displacement",
+        "featured_case": "F-2101-V1",
+        "guidance": (
+            "Use this to find the displacement of a gear pump without a type plate, or for a first design. "
+            "Measure the outside diameter and the centre distance; the inside diameter is twice the centre "
+            "distance less the outside diameter. Then take the next listed size of the maker. For flow, torque "
+            "and power go on with mechanical/F-2001 and mechanical/F-2003."
+        ),
+        "formulas_latex": [
+            r"V_g = \frac{\pi}{4} \left( D_o^2 - D_i^2 \right) b",
+            r"Q = V_g\, n\, \eta_v",
+        ],
+    },
+    "mechanical/F-2104": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2104-axial-piston-displacement",
+        "featured_case": "F-2104-V1",
+        "guidance": (
+            "Use this for the displacement of an opened pump, or for the angle a variable pump needs for a "
+            "smaller flow. The flow of a variable pump goes with the tangent of the angle. Measure the pitch "
+            "circle through the centres of the pistons. For flow, torque and power go on with mechanical/F-2001 "
+            "and mechanical/F-2003."
+        ),
+        "formulas_latex": [
+            r"h = D \tan\alpha",
+            r"V_g = z\, \frac{\pi d^2}{4}\, h",
+            r"\alpha = \arctan \frac{4\, V_w}{\pi\, d^2\, z\, D}",
+            r"Q = V_g\, n\, \eta_v",
+        ],
+    },
+    "mechanical/F-2105": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2105-bent-axis-displacement",
+        "featured_case": "F-2105-V1",
+        "guidance": (
+            "Use this to check a displacement from measured parts, or to find the angle of a variable machine. "
+            "Measure the circle of the ball joints on the drive flange, not that of the bores. Then get the flow "
+            "with mechanical/F-2001 and the torque with mechanical/F-2202."
+        ),
+        "formulas_latex": [
+            r"h = D_f \sin\beta",
+            r"V_g = z\, \frac{\pi}{4}\, d^2 h",
+            r"\beta = \arcsin \frac{4\, V_w}{\pi\, d^2 z\, D_f}",
+            r"Q = V_g\, n\, \eta_v",
+        ],
+    },
+    "mechanical/F-2106": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2106-radial-piston-displacement",
+        "featured_case": "F-2106-V1",
+        "guidance": (
+            "Use this to check a displacement from measured parts. For a cam motor count the lobes of the ring "
+            "and enter them as strokes per turn, with the lobe height as the stroke. Many low-speed motors can "
+            "switch half of their pistons off: enter the pistons that work."
+        ),
+        "formulas_latex": [
+            r"h_K = 2\, e \quad \text{or} \quad h_K = h",
+            r"V_g = x\, j\, z\, \frac{\pi}{4}\, d^2\, h_K",
+            r"h_K = \frac{4\, V_w}{\pi\, d^2\, x\, j\, z}, \quad e_K = \frac{h_K}{2}",
+            r"T_b = \frac{V_g}{2 \pi}",
+            r"Q = V_g\, n\, \eta_v",
+        ],
+    },
     "mechanical/F-2201": {
         "group": "hydraulic-pumps-motors",
         "slug": "f-2201-hydraulic-motor-speed",
@@ -286,6 +880,154 @@ FLUID_POWER = {
             r"T_{th} = \frac{V_g\, \Delta p}{2 \pi}",
             r"T = T_{th}\, \eta_{hm}",
             r"P_{out} = 2 \pi n T",
+        ],
+    },
+    "mechanical/F-2203": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2203-hydraulic-motor-efficiency",
+        "featured_case": "F-2203-V1",
+        "guidance": (
+            "Use this to judge a motor on a test bench or in the machine, new or worn. Measure flow, pressure at "
+            "both ports, speed and torque at the same moment. A low volumetric efficiency means leakage, a low "
+            "hydromechanical one means friction. For a pump use mechanical/F-2002."
+        ),
+        "formulas_latex": [
+            r"\eta_v = \frac{V_g\, n}{Q}",
+            r"\eta_{hm} = \frac{2 \pi\, T}{V_g\, \Delta p}",
+            r"\eta_t = \eta_v\, \eta_{hm} = \frac{2 \pi\, n\, T}{\Delta p\, Q}",
+            r"P_{out} = 2 \pi\, n\, T, \quad P_L = \Delta p\, Q - P_{out}",
+        ],
+    },
+    "mechanical/F-2204": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2204-hydraulic-motor-size",
+        "featured_case": "F-2204-V1",
+        "guidance": (
+            "Use this for a winch, a conveyor or a mixer: give torque and speed at the load and the gearbox if "
+            "there is one. Use the pressure that is left after valves and lines. Then enter the next larger motor "
+            "of the catalogue to get its working pressure and its flow. Check the starting torque separately when "
+            "it starts under load."
+        ),
+        "formulas_latex": [
+            r"T = \frac{T_L}{i\, \eta_g}, \quad n = i\, n_L",
+            r"V_g = \frac{2 \pi\, T}{\Delta p\, \eta_{hm}}",
+            r"\Delta p_c = \frac{2 \pi\, T}{V_c\, \eta_{hm}}",
+            r"Q = \frac{V_g\, n}{\eta_v} \quad (V_c \text{ in place of } V_g \text{ when a motor is chosen})",
+            r"P_{out} = 2 \pi\, n\, T",
+        ],
+    },
+    "mechanical/F-2206": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2206-motor-braking",
+        "featured_case": "F-2206-V1",
+        "guidance": (
+            "Use this for a slewing drive, a winch or a conveyor that is stopped by closing the valve. Refer the "
+            "inertia of the load to the motor: divide it by the square of the gear ratio. If the load stops too "
+            "hard, lower the brake valve; if it turns too far, raise it. The start of the same load is worked out "
+            "in mechanical/F-8002."
+        ),
+        "formulas_latex": [
+            r"T_M = \frac{V_g\, \Delta p}{2 \pi\, \eta_{hm}}",
+            r"T_b = T_M + T_f - T_d",
+            r"\alpha = \frac{T_b}{J}, \quad t_b = \frac{2 \pi\, n}{\alpha}",
+            r"z = \frac{n\, t_b}{2}, \quad \varphi_L = \frac{360^\circ z}{i}",
+            r"E_k = \frac{J\, (2 \pi\, n)^2}{2}",
+            r"W = V_g\, \Delta p\, z, \quad P_h = V_g\, n\, \Delta p",
+        ],
+    },
+    "mechanical/F-2208": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2208-two-hydraulic-motors",
+        "featured_case": "F-2208-V1",
+        "guidance": (
+            "Use this for wheel drives that switch between series and parallel, or for two motors on one "
+            "conveyor. Series gives speed, parallel gives torque. If the pressure in series comes out above the "
+            "setting of the relief valve, the motors stall: use parallel, or larger motors from "
+            "mechanical/F-2204."
+        ),
+        "formulas_latex": [
+            r"\Delta p_i = \frac{2 \pi\, T_i}{V_i\, \eta_{hm}}, \quad p_1 = \Delta p_1 + \Delta p_2 + p_r \quad \text{(series)}",
+            r"n_i = \frac{Q\, \eta_v}{V_i}, \quad p_m = \Delta p_2 + p_r \quad \text{(series)}",
+            r"\Delta p = \frac{2 \pi\, (T_1 + T_2)}{(V_1 + V_2)\, \eta_{hm}}, \quad p_1 = \Delta p + p_r \quad \text{(parallel)}",
+            r"n = \frac{Q\, \eta_v}{V_1 + V_2}, \quad Q_i = Q\, \frac{V_i}{V_1 + V_2} \quad \text{(parallel)}",
+            r"P = 2 \pi\, (T_1\, n_1 + T_2\, n_2)",
+        ],
+    },
+    "mechanical/F-2210": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2210-traction-drive",
+        "featured_case": "F-2210-V1",
+        "guidance": (
+            "Use this to choose the wheel motors of a machine. Work out the steepest slope at low speed for the "
+            "pressure, and level ground at top speed for the flow. If the wheels slip before the force is "
+            "reached, more motor torque does not help. Pump and motor together are covered by mechanical/F-2301."
+        ),
+        "formulas_latex": [
+            r"\theta = \arctan s",
+            r"F_r = f_r\, m\, g \cos\theta, \quad F_g = m\, g \sin\theta, \quad F_a = \frac{m\, v}{t_a}",
+            r"F_t = F_r + F_g + F_a + F_z",
+            r"F_s = \mu\, x_G\, m\, g \cos\theta",
+            r"T_w = \frac{F_t\, D}{2\, z}, \quad T_M = \frac{T_w}{i\, \eta_G}",
+            r"n_w = \frac{v}{\pi\, D}, \quad n_M = i\, n_w",
+            r"\Delta p = \frac{2 \pi\, T_M}{V_g\, \eta_{hm}}, \quad Q = \frac{z\, V_g\, n_M}{\eta_v}",
+            r"P = F_t\, v",
+        ],
+    },
+    "mechanical/F-2211": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2211-winch-drive",
+        "featured_case": "F-2211-V1",
+        "guidance": (
+            "Use this for a hydraulic winch or a winder. The outermost layer needs the largest torque and "
+            "pressure, the first layer the largest flow for the same rope speed: work out both. Then choose the "
+            "motor with mechanical/F-2202 and add the torque for starting from mechanical/F-8002."
+        ),
+        "formulas_latex": [
+            r"D_z = D + d \left[ 1 + 2\, k\, (z - 1) \right]",
+            r"T_D = \frac{F\, D_z}{2}",
+            r"T_M = \frac{T_D}{i\, \eta_G}",
+            r"n_D = \frac{v}{\pi\, D_z}, \quad n_M = i\, n_D",
+            r"\Delta p = \frac{2 \pi\, T_M}{V_g\, \eta_{hm}}",
+            r"Q = \frac{V_g\, n_M}{\eta_v}",
+            r"P = F\, v",
+            r"F_1 = F\, \frac{D_z}{D + d}",
+        ],
+    },
+    "mechanical/F-2301": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2301-hydrostatic-drive-speed-torque",
+        "featured_case": "F-2301-V1",
+        "guidance": (
+            "Use this for a closed-circuit drive, or for any motor that takes all the oil of one pump. Enter the "
+            "displacements at the present setting; a pump swivelled to half gives half the speed. The "
+            "efficiencies belong to the working point. To choose the motor from a load use mechanical/F-2204."
+        ),
+        "formulas_latex": [
+            r"Q = V_p\, n\, \eta_{vp}",
+            r"n_m = \frac{Q\, \eta_{vm}}{V_m}, \quad i = \frac{n_m}{n}",
+            r"T_m = \frac{V_m\, \Delta p\, \eta_{hm}}{2 \pi}",
+            r"T_p = \frac{V_p\, \Delta p}{2 \pi\, \eta_{hp}}",
+            r"P_{out} = 2 \pi\, n_m\, T_m, \quad P_{in} = 2 \pi\, n\, T_p",
+            r"\eta_t = \eta_{vp}\, \eta_{vm}\, \eta_{hp}\, \eta_{hm}",
+        ],
+    },
+    "mechanical/F-2305": {
+        "group": "hydraulic-pumps-motors",
+        "slug": "f-2305-hydrostatic-drive-range",
+        "featured_case": "F-2305-V1",
+        "guidance": (
+            "Use this to choose pump, motor and engine of a drive that needs both pull and speed. Below the base "
+            "speed the pump sets the speed and the full torque is there; above it the motor goes to a smaller "
+            "displacement and the torque falls. A smaller engine only cuts the corner between the two."
+        ),
+        "formulas_latex": [
+            r"Q = V_P\, n_P\, \eta_v",
+            r"T_{max} = \frac{V_M\, \Delta p\, \eta_{hm}}{2 \pi}",
+            r"n_b = \frac{Q}{V_M}, \quad n_{max} = \frac{Q}{V_{M,min}}",
+            r"P_c = 2 \pi\, n_b\, T_{max}",
+            r"P_o = \min(P_c,\, P_D\, \eta_v\, \eta_{hm})",
+            r"n_T = \frac{P_o}{2 \pi\, T_{max}}, \quad T_n = \frac{P_o}{2 \pi\, n_{max}}",
+            r"T = \min\left( T_{max},\, \frac{P_o}{2 \pi\, n} \right)",
         ],
     },
     "mechanical/F-3001": {
@@ -372,6 +1114,24 @@ FLUID_POWER = {
             r"k = \frac{A_1}{A_r}",
         ],
     },
+    "mechanical/F-3006": {
+        "group": "hydraulic-cylinders",
+        "slug": "f-3006-hydraulic-cylinder-bore-size",
+        "featured_case": "F-3006-V1",
+        "guidance": (
+            "Use this to choose a cylinder. Give the force with friction and the pressure that reaches the "
+            "cylinder, then take the next larger bore of the maker and enter it to see the pressure really "
+            "needed. The area ratio is that of the series you want. Check a long pushing stroke for buckling with "
+            "mechanical/F-3202 and the speed with mechanical/F-3003."
+        ),
+        "formulas_latex": [
+            r"A_1 = \frac{F}{\eta \left( p - p_b / \varphi \right)} \quad \text{(extending)}",
+            r"A_1 = \frac{\varphi\, F}{\eta \left( p - \varphi\, p_b \right)} \quad \text{(retracting)}",
+            r"D = \sqrt{\frac{4\, A_1}{\pi}}",
+            r"d = D \sqrt{1 - \frac{1}{\varphi}}",
+            r"p_c = \frac{F}{\eta\, A_c} + \frac{p_b}{\varphi} \ \text{(extending)}, \quad p_c = \frac{\varphi\, F}{\eta\, A_c} + \varphi\, p_b \ \text{(retracting)}, \quad A_c = \frac{\pi D_c^2}{4}",
+        ],
+    },
     "mechanical/F-3009": {
         "group": "hydraulic-cylinders",
         "slug": "f-3009-cylinder-acceleration-pressure",
@@ -388,6 +1148,164 @@ FLUID_POWER = {
             r"p = \frac{F}{\eta\, A} + p_b\, \frac{A_b}{A}",
             r"p_a = \frac{F_a}{\eta\, A}",
             r"t = \frac{v}{a}, \quad s = \frac{v\, t}{2}",
+        ],
+    },
+    "mechanical/F-3010": {
+        "group": "hydraulic-cylinders",
+        "slug": "f-3010-plunger-double-rod-cylinder",
+        "featured_case": "F-3010-V1",
+        "guidance": (
+            "Use this for lifts, jacks and presses with a plunger, and for steering or table cylinders that must "
+            "be equally fast both ways. For a plunger enter only its diameter: the bore around it does not count. "
+            "The common cylinder with one rod is in mechanical/F-3002."
+        ),
+        "formulas_latex": [
+            r"A = \frac{\pi}{4}\, d^2 \quad \text{(plunger)}",
+            r"A = \frac{\pi}{4} \left( D^2 - d^2 \right) \quad \text{(double rod)}",
+            r"F = (p - p_b)\, A\, \eta",
+            r"p = \frac{F_L}{A\, \eta} + p_b",
+            r"v = \frac{Q}{A}, \quad V = A\, s, \quad t = \frac{V}{Q}",
+        ],
+    },
+    "mechanical/F-3011": {
+        "group": "hydraulic-cylinders",
+        "slug": "f-3011-telescopic-cylinder",
+        "featured_case": "F-3011-V1",
+        "guidance": (
+            "Use this for a tipper, a lift or any place where a long stroke has to fit into a short cylinder. "
+            "Enter the stages from thick to thin. The last stage needs the highest pressure for the same load, so "
+            "check it first. The oil volume goes into the size of the reservoir, mechanical/F-7002."
+        ),
+        "formulas_latex": [
+            r"A_i = \frac{\pi}{4}\, d_i^2",
+            r"p_i = \frac{F}{A_i}",
+            r"F_i = p\, A_i",
+            r"v_i = \frac{Q}{A_i}",
+            r"V = \sum A_i\, s_i, \quad s = \sum s_i, \quad t = \frac{V}{Q}",
+            r"r_A = \frac{A_1}{A_n}",
+        ],
+    },
+    "mechanical/F-3012": {
+        "group": "hydraulic-cylinders",
+        "slug": "f-3012-tandem-cylinder",
+        "featured_case": "F-3012-V1",
+        "guidance": (
+            "Use this when there is no room for a larger bore but enough length, in a clamp or a small press. Two "
+            "pistons give a little less than twice the pushing force, because the rod takes a part of the second "
+            "piston, and need as much more oil or air. Check the rod for the full force."
+        ),
+        "formulas_latex": [
+            r"A_1 = \frac{\pi}{4} \left[ D^2 + (n - 1) \left( D^2 - d^2 \right) \right]",
+            r"A_2 = n\, \frac{\pi}{4} \left( D^2 - d^2 \right)",
+            r"F_1 = p\, A_1\, \eta, \quad F_2 = p\, A_2\, \eta",
+            r"v_1 = \frac{Q}{A_1}, \quad v_2 = \frac{Q}{A_2}",
+            r"i_F = \frac{A_1}{\pi D^2/4}, \quad D_1 = \sqrt{\frac{4\, A_1}{\pi}}",
+        ],
+    },
+    "mechanical/F-3013": {
+        "group": "hydraulic-cylinders",
+        "slug": "f-3013-pressure-booster",
+        "featured_case": "F-3013-V1",
+        "guidance": (
+            "Use this when one tool of a machine needs a much higher pressure than the rest, or when compressed "
+            "air has to make a high oil pressure. Check that one stroke of the booster is enough for the movement "
+            "and for the compression of the oil, mechanical/F-1203."
+        ),
+        "formulas_latex": [
+            r"i = \left( \frac{D_1}{D_2} \right)^2",
+            r"p_2 = p_1\, i\, \eta",
+            r"Q_2 = \frac{Q_1}{i}",
+            r"V_2 = \frac{\pi}{4}\, D_2^2\, s, \quad V_1 = i\, V_2",
+            r"F = p_2\, \frac{\pi}{4}\, D_3^2",
+        ],
+    },
+    "mechanical/F-3015": {
+        "group": "hydraulic-cylinders",
+        "slug": "f-3015-cylinder-drift",
+        "featured_case": "F-3015-V1",
+        "guidance": (
+            "Use this when a raised load sinks slowly, or to decide whether a spool valve alone may hold it. Take "
+            "the leakage from the data sheet of the valve at the load pressure. To find the fault on a machine, "
+            "measure the drift and compare the leakage with what the valve and the seals may lose."
+        ),
+        "formulas_latex": [
+            r"A = \frac{\pi}{4}\, D^2 \ \text{(piston side)}, \quad \frac{\pi}{4} \left( D^2 - d^2 \right) \ \text{(rod side)}",
+            r"v_s = \frac{Q_L}{A}",
+            r"s = v_s\, t",
+            r"Q_{all} = \frac{A\, s_{all}}{t}",
+        ],
+    },
+    "mechanical/F-3102": {
+        "group": "hydraulic-cylinders",
+        "slug": "f-3102-cylinder-barrel-wall",
+        "featured_case": "F-3102-V1",
+        "guidance": (
+            "Use this for the tube of a cylinder you design or replace. Take the highest pressure that can occur, "
+            "also the intensified one from mechanical/F-4110, and the yield strength over your safety factor. The "
+            "wall after the maximum shear stress is the safer one. For the other stresses in the wall use "
+            "mechanical/P-209."
+        ),
+        "formulas_latex": [
+            r"t = \frac{D}{2} \left( \sqrt{\frac{\sigma_{all}}{\sigma_{all} - 2\, p}} - 1 \right)",
+            r"t_M = \frac{D}{2} \left( \sqrt{\frac{\sigma_{all}}{\sigma_{all} - \sqrt{3}\, p}} - 1 \right)",
+            r"t_0 = \frac{p\, D}{2\, \sigma_{all}}",
+            r"\sigma_T = \frac{2\, p\, k^2}{k^2 - 1}, \quad k = 1 + \frac{2\, t_c}{D}",
+            r"\sigma_M = \frac{\sqrt{3}\, p\, k^2}{k^2 - 1}",
+            r"\sigma_h = p\, \frac{k^2 + 1}{k^2 - 1}",
+        ],
+    },
+    "mechanical/F-3105": {
+        "group": "hydraulic-cylinders",
+        "slug": "f-3105-barrel-expansion",
+        "featured_case": "F-3105-V1",
+        "guidance": (
+            "Use this to check that the gap behind a piston seal stays within the limit of the seal maker at the "
+            "highest pressure. Thin barrels of large bore open up the most. Choose the wall for strength first "
+            "with mechanical/F-3102, then check the gap here."
+        ),
+        "formulas_latex": [
+            r"k = \frac{D + 2\, t}{D}",
+            r"\sigma_t = p\, \frac{k^2 + 1}{k^2 - 1}",
+            r"\sigma_z = \frac{p}{k^2 - 1} \ \text{(in the barrel)}, \quad 0 \ \text{(tie rods)}",
+            r"\Delta D = \frac{D}{E} \left[ \sigma_t - \nu\, (\sigma_z - p) \right]",
+            r"\Delta D_o = \frac{D + 2\, t}{E} \left[ \frac{2\, p}{k^2 - 1} - \nu\, \sigma_z \right]",
+            r"g = g_0 + \Delta D",
+        ],
+    },
+    "mechanical/F-3113": {
+        "group": "hydraulic-cylinders",
+        "slug": "f-3113-piston-rod-strength",
+        "featured_case": "F-3113-V1",
+        "guidance": (
+            "Use this for a cylinder that pulls: the thread at the rod end or at the piston is mostly the weakest "
+            "place. Take the force from mechanical/F-3002. Give the thread only if the force runs through it. For "
+            "a rod that pushes over a long stroke, buckling decides, see mechanical/F-3204."
+        ),
+        "formulas_latex": [
+            r"\sigma_r = \frac{4\, F}{\pi \left( d^2 - d_i^2 \right)}",
+            r"A_s = \frac{\pi}{4} \left[ (d_t - 0.9382\, P)^2 - d_i^2 \right]",
+            r"\sigma_t = \frac{F}{A_s}",
+            r"S = \frac{R_e}{\max(\sigma_r,\, \sigma_t)}",
+            r"F_{all} = F\, \frac{S}{S_{req}}",
+        ],
+    },
+    "mechanical/F-3118": {
+        "group": "hydraulic-cylinders",
+        "slug": "f-3118-rod-side-load",
+        "featured_case": "F-3118-V1",
+        "guidance": (
+            "Use this for a cylinder that lies flat with a long stroke, or whose rod is pushed sideways. The "
+            "guide distance matters most: a stop tube that keeps the piston away from the rod bearing lowers the "
+            "bearing force. Compare the pressure on the bearing with the limit of its maker."
+        ),
+        "formulas_latex": [
+            r"I = \frac{\pi}{64} \left( d^4 - d_i^4 \right), \quad A = \frac{\pi}{4} \left( d^2 - d_i^2 \right), \quad w = \rho\, g\, A",
+            r"M = F_s\, L + \frac{w\, L^2}{2}",
+            r"\sigma_b = \frac{M\, d}{2\, I}, \quad \sigma = \sigma_b + \frac{F_a}{A}",
+            r"R_1 = \frac{F_s\, (L + a) + w\, (L + a)^2 / 2}{a}",
+            r"R_2 = R_1 - F_s - w\, (L + a)",
+            r"y = \frac{1}{E\, I} \left[ \frac{F_s\, L^2 (L + a)}{3} + \frac{w\, L\, (3\, L^3 + 4\, L^2 a - a^3)}{24} \right]",
+            r"p_B = \frac{R_1}{d\, b}",
         ],
     },
     "mechanical/F-3202": {
@@ -409,6 +1327,60 @@ FLUID_POWER = {
             r"L_{max} = L \ \text{at which} \ S = S_{req}",
         ],
     },
+    "mechanical/F-3204": {
+        "group": "hydraulic-cylinders",
+        "slug": "f-3204-rod-diameter-buckling",
+        "featured_case": "F-3204-V1",
+        "guidance": (
+            "Use this to choose the rod of a long pushing cylinder before you look into the catalogue. The length "
+            "runs from mounting to mounting with the rod out. Then take the next larger rod and check it with "
+            "mechanical/F-3202, which also gives the longest length it allows."
+        ),
+        "formulas_latex": [
+            r"L_e = k\, L, \quad \lambda = \frac{4\, L_e}{d}, \quad \lambda_c = \pi \sqrt{\frac{2\, E}{R_e}}",
+            r"d = \left( \frac{64\, S_{req}\, F\, L_e^2}{\pi^3\, E} \right)^{1/4} \quad (\lambda \ge \lambda_c)",
+            r"d = \sqrt{d_0^2 + \frac{4\, R_e\, L_e^2}{\pi^2\, E}} \quad (\lambda < \lambda_c)",
+            r"d_0 = \sqrt{\frac{4\, S_{req}\, F}{\pi\, R_e}}",
+        ],
+    },
+    "mechanical/F-3301": {
+        "group": "hydraulic-cylinders",
+        "slug": "f-3301-cylinder-cushioning-energy",
+        "featured_case": "F-3301-P1",
+        "guidance": (
+            "Use this to see whether the built-in cushion of a cylinder can stop the load. Compare the catalogue "
+            "energy with the curve of the maker at the driving pressure. The inclination is positive when the "
+            "load moves downwards into the cushion. Give the cushion area for the mean pressure; the peak is "
+            "higher. When the energy is too large, slow down before the end or use an outside shock absorber."
+        ),
+        "formulas_latex": [
+            r"E_k = \frac{m\, v^2}{2}",
+            r"E_g = m\, g\, s\, \sin\alpha",
+            r"E_d = F_d\, s",
+            r"E = E_k + E_g + E_d, \quad E_c = \frac{E}{C_{eff}}",
+            r"F_m = \frac{E}{s}, \quad p_m = \frac{F_m}{A_c}",
+            r"a = \frac{v^2}{2\, s}, \quad t = \frac{2\, s}{v}",
+        ],
+    },
+    "mechanical/F-3401": {
+        "group": "hydraulic-cylinders",
+        "slug": "f-3401-tilting-cylinder-force",
+        "featured_case": "F-3401-V1",
+        "guidance": (
+            "Use this for a tipper, a boom, a flap or a scissor arm driven by one cylinder. Measure the angle "
+            "inside the triangle of the three pins. The force is greatest where the lever arm is short, mostly at "
+            "one end, so give both ends and try an angle in between. Then size the cylinder with "
+            "mechanical/F-3006 and check the rod with mechanical/F-3202."
+        ),
+        "formulas_latex": [
+            r"L = \sqrt{a^2 + c^2 - 2\, a\, c \cos\theta}",
+            r"h = \frac{a\, c \sin\theta}{L}",
+            r"F_1 = \frac{M_1}{h_1}, \quad F_2 = \frac{M_2}{h_2}",
+            r"M = F\, h_1",
+            r"s = \left| L_2 - L_1 \right|",
+            r"\Delta = \min(L_1, L_2) - s - L_f",
+        ],
+    },
     "mechanical/F-4002": {
         "group": "hydraulic-valves-leakage",
         "slug": "f-4002-hydraulic-valve-pressure-drop",
@@ -424,6 +1396,332 @@ FLUID_POWER = {
             r"Q = Q_N \sqrt{\frac{\Delta p}{\Delta p_N}\, \frac{\rho_N}{\rho}}",
             r"k_Q = \frac{Q}{Q_N}",
             r"P_v = Q\, \Delta p",
+        ],
+    },
+    "mechanical/F-4006": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-4006-spool-opening-area",
+        "featured_case": "F-4006-V1",
+        "guidance": (
+            "Use this to turn the travel of a spool into a flow area. Put the area, or the equivalent diameter, "
+            "into the orifice equation of mechanical/F-1401 to get the flow. Round holes open slowly at first, "
+            "slots open evenly, and a port around the whole spool opens fastest."
+        ),
+        "formulas_latex": [
+            r"x = y - x_0",
+            r"A = \pi\, D\, x, \quad w = \pi\, D \quad \text{(full ring)}",
+            r"A = n\, b\, x, \quad w = n\, b \quad \text{(slots)}",
+            r"\theta = 2 \arccos \left( 1 - \frac{2\, x}{d} \right)",
+            r"A = \frac{n\, d^2}{8} (\theta - \sin\theta), \quad w = 2\, n \sqrt{x\, (d - x)} \quad \text{(holes)}",
+            r"d_e = \sqrt{\frac{4\, A}{\pi}}",
+        ],
+    },
+    "mechanical/F-4008": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-4008-poppet-flow-area",
+        "featured_case": "F-4008-V1",
+        "guidance": (
+            "Use this for check valves, relief valves and logic elements, whose opening grows with the lift. A "
+            "flat disc is fully open at a lift of a quarter of the seat diameter, a cone needs more. The "
+            "equivalent diameter goes into any calculation for a single orifice. For spools use "
+            "mechanical/F-4006."
+        ),
+        "formulas_latex": [
+            r"A = \pi\, h \sin\alpha\, (d - h \sin\alpha \cos\alpha) \quad \text{(cone)}",
+            r"L = \sqrt{\left( \sqrt{r_b^2 - r^2} + h \right)^2 + r^2}, \quad A = \pi\, r\, \frac{L^2 - r_b^2}{L} \quad \text{(ball)}",
+            r"A = \pi\, d\, h \quad \text{(disc)}",
+            r"A \le A_s = \frac{\pi}{4}\, d^2, \quad x_A = \frac{A}{A_s}",
+            r"d_e = \sqrt{\frac{4\, A}{\pi}}",
+            r"Q = C_d\, A \sqrt{\frac{2\, \Delta p}{\rho}}",
+        ],
+    },
+    "mechanical/F-4101": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-4101-relief-valve-spring",
+        "featured_case": "F-4101-V1",
+        "guidance": (
+            "Use this to find the spring of a simple relief or check valve, or to see how far the pressure rises "
+            "above the opening point. A soft spring with a long compression keeps the pressure steadier. The "
+            "setting for a cylinder drive follows from mechanical/F-8004."
+        ),
+        "formulas_latex": [
+            r"A = \frac{\pi}{4}\, d_s^2",
+            r"p_o = p_b + \frac{c\, x_0}{A}",
+            r"p_f = p_b + \frac{c\, (x_0 + h)}{A}",
+            r"c = \frac{(p_f - p_o)\, A}{h}",
+            r"x_0 = \frac{(p_o - p_b)\, A}{c}",
+            r"\Delta p_o = p_f - p_o, \quad x_o = \frac{\Delta p_o}{p_f}",
+        ],
+    },
+    "mechanical/F-4108": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-4108-counterbalance-valve-setting",
+        "featured_case": "F-4108-V1",
+        "guidance": (
+            "Use this for a boom, a winch or a lift that must hold its load and come down under control. Take the "
+            "highest load pressure at the valve and set the valve to 1.3 times that. The pilot pressure tells "
+            "what the pump must give to lower the load. For a pilot-operated check valve use mechanical/F-4109."
+        ),
+        "formulas_latex": [
+            r"p_s = 1.3\, p_L \quad \text{(if no setting is given)}",
+            r"p_o = p_s + p_b\, (1 + R)",
+            r"p_x = \frac{p_o - p_L}{R + a}, \quad a = \frac{1}{\varphi} \ \text{(piston side)}, \ \varphi \ \text{(rod side)}, \ 1 \ \text{(motor)}",
+            r"p_1 = p_L + a\, p_x",
+        ],
+    },
+    "mechanical/F-4109": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-4109-pilot-check-valve-pressure",
+        "featured_case": "F-4109-V1",
+        "guidance": (
+            "Use this when a cylinder locked by a pilot-operated check valve does not come down, or to choose the "
+            "pilot ratio. The usual pilot line from the other side also pushes on the piston and raises the "
+            "locked pressure, so the valve needs more than load pressure over pilot ratio. A throttle behind the "
+            "valve raises the back pressure and makes it worse. The locked pressure without a pilot follows from "
+            "mechanical/F-4110 or mechanical/F-3002."
+        ),
+        "formulas_latex": [
+            r"\psi = \frac{1}{\varphi} \ \text{(piston side held)}, \quad \psi = \varphi \ \text{(rod side held)}, \quad \psi = 0 \ \text{(separate pilot supply)}",
+            r"p_x = \frac{p_L + p_c + (R - 1)\, p_b}{R - \psi}",
+            r"p_2 = p_L + \psi\, p_x",
+        ],
+    },
+    "mechanical/F-4110": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-4110-cylinder-pressure-intensification",
+        "featured_case": "F-4110-V1",
+        "guidance": (
+            "Use this whenever the oil cannot leave the rod side freely: a flow control in the outlet, a "
+            "counterbalance valve, a blocked line. The pressure there can be far above the pump pressure, most of "
+            "all with a thick rod and a load that pulls. Enter such a load as negative. Give the rated pressure "
+            "of hoses and seals to have it checked."
+        ),
+        "formulas_latex": [
+            r"\varphi = \frac{A_1}{A_2} = \frac{D^2}{D^2 - d^2}",
+            r"p_2 = \frac{p_1\, A_1 - F}{A_2}",
+            r"k_p = \frac{p_2}{p_1}",
+        ],
+    },
+    "mechanical/F-4203": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-4203-cylinder-speed-control",
+        "featured_case": "F-4203-V1",
+        "guidance": (
+            "Use this to choose between a throttle in the inlet, in the outlet or in a bypass, and to size it. "
+            "The inlet suits loads that always push back, the outlet also loads that pull, and the bypass wastes "
+            "the least power but holds the speed worst. Take the valve from its curve at the opening you use. "
+            "When the speed must not change with the load, use a pressure-compensated valve."
+        ),
+        "formulas_latex": [
+            r"p_L = \frac{F}{A_1}",
+            r"\Delta p = p_s - p_L \ \text{(meter-in)}, \quad \frac{p_s\, A_1 - F}{A_2} \ \text{(meter-out)}, \quad p_L \ \text{(bleed-off)}",
+            r"Q_v = Q_N \sqrt{\frac{\Delta p}{\Delta p_N}}",
+            r"v = \frac{Q_v}{A_1} \ \text{(meter-in)}, \quad \frac{Q_v}{A_2} \ \text{(meter-out)}, \quad \frac{Q_p - Q_v}{A_1} \ \text{(bleed-off)}",
+            r"\eta_c = \frac{F\, v}{p_s\, Q_p} \ \text{(meter-in, meter-out)}, \quad \frac{F\, v}{p_L\, Q_p} \ \text{(bleed-off)}",
+            r"k_v = \frac{2 \left( p_s\, A_1 - F \right)}{v} \ \text{(meter-in, meter-out)}, \quad \frac{2\, F\, A_1}{Q_v} \ \text{(bleed-off)}",
+        ],
+    },
+    "mechanical/F-4303": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-4303-spool-flow-force",
+        "featured_case": "F-4303-V1",
+        "guidance": (
+            "Use this to see whether a solenoid or a spring can move a spool at full flow. The force pulls the "
+            "spool closed and grows with flow and pressure difference. Add the friction and the return spring. "
+            "When the force is too high, the usual way out is a pilot-operated valve."
+        ),
+        "formulas_latex": [
+            r"Q = C_d\, A \sqrt{\frac{2\, \Delta p}{\rho}}",
+            r"v = C_v \sqrt{\frac{2\, \Delta p}{\rho}}",
+            r"F = z\, \rho\, Q\, v \cos\theta = 2\, z\, C_d\, C_v\, A\, \Delta p \cos\theta",
+            r"c_f = \frac{F}{x}",
+        ],
+    },
+    "mechanical/F-4402": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-4402-servo-valve-flow",
+        "featured_case": "F-4402-V1",
+        "guidance": (
+            "Use this to see what flow a servo or proportional valve still gives under load. Check how the maker "
+            "rates the valve: over both edges, or over one edge only, in which case the drop has to be doubled. "
+            "Keep the load pressure at or below two thirds of the supply. To choose a valve use "
+            "mechanical/F-4403."
+        ),
+        "formulas_latex": [
+            r"\Delta p_v = p_s - p_t - p_L",
+            r"Q_L = y\, Q_N \sqrt{\frac{\Delta p_v}{\Delta p_N}}",
+            r"Q_0 = y\, Q_N \sqrt{\frac{p_s - p_t}{\Delta p_N}}",
+            r"P_L = p_L\, Q_L",
+            r"p_{L,opt} = \frac{2}{3} (p_s - p_t) \quad \text{from} \quad \frac{dP_L}{dp_L} = 0",
+        ],
+    },
+    "mechanical/F-4403": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-4403-servo-valve-size",
+        "featured_case": "F-4403-V1",
+        "guidance": (
+            "Use this to choose the valve of a servo axis. Take the point of the movement with the greatest speed "
+            "and the force that acts there, with the force for acceleration from mechanical/F-3009. Then take the "
+            "next larger valve of the maker, not a much larger one: a valve that hardly opens is hard to control. "
+            "Check the natural frequency with mechanical/F-8301."
+        ),
+        "formulas_latex": [
+            r"p_L = \frac{F}{A}",
+            r"Q_L = A\, v",
+            r"Q_N = (1 + x)\, Q_L \sqrt{\frac{\Delta p_N}{p_s - p_t - p_L}}",
+            r"Q_0 = Q_L \sqrt{\frac{p_s - p_t}{p_s - p_t - p_L}}",
+            r"A_{min} = \frac{3\, F}{2\, (p_s - p_t)}",
+            r"y = \frac{Q_L}{Q_c} \sqrt{\frac{\Delta p_N}{p_s - p_t - p_L}}",
+        ],
+    },
+    "mechanical/F-4404": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-4404-servo-valve-coefficients",
+        "featured_case": "F-4404-V1",
+        "guidance": (
+            "Use this for the block diagram of a servo drive. The flow gain sets the gain of the position loop: "
+            "take it without load, where it is largest. The flow-pressure coefficient gives damping. The area "
+            "gradient of round or slotted ports comes from mechanical/F-4006, the natural frequency from "
+            "mechanical/F-8301."
+        ),
+        "formulas_latex": [
+            r"w = \pi\, d \quad \text{(port around the spool)}",
+            r"Q_L = C_d\, w\, x \sqrt{\frac{p_s - p_L}{\rho}}",
+            r"K_q = C_d\, w \sqrt{\frac{p_s - p_L}{\rho}}, \quad K_{q0} = C_d\, w \sqrt{\frac{p_s}{\rho}}",
+            r"K_c = \frac{Q_L}{2\, (p_s - p_L)}",
+            r"K_p = \frac{K_q}{K_c} = \frac{2\, (p_s - p_L)}{x}",
+        ],
+    },
+    "mechanical/F-4405": {
+        "group": "hydraulic-valves-leakage",
+        "slug": "f-4405-single-rod-cylinder-valve",
+        "featured_case": "F-4405-V1",
+        "guidance": (
+            "Use this when a single-rod cylinder on a servo valve jerks as it reverses, or when a pulling load "
+            "makes it cavitate. A spool whose openings have the area ratio of the cylinder takes the jump away. "
+            "Size the valve with mechanical/F-4402 and check the natural frequency with mechanical/F-8301."
+        ),
+        "formulas_latex": [
+            r"r_A = 1 - \frac{d^2}{D^2}, \quad k = \left( \frac{r_A}{r_v} \right)^2, \quad A_1 = \frac{\pi D^2}{4}",
+            r"p_{1a} = \frac{F_L/A_1 + r_A\, (p_T + k\, p_S)}{1 + r_A\, k}, \quad p_{2a} = p_T + k\, (p_S - p_{1a})",
+            r"p_{1e} = \frac{F_L/A_1 + r_A\, (p_S + k\, p_T)}{1 + r_A\, k}, \quad p_{2e} = p_S - k\, (p_{1e} - p_T)",
+            r"\Delta p_1 = p_{1e} - p_{1a}, \quad \Delta p_2 = p_{2e} - p_{2a}",
+            r"v_a = \frac{Q_N}{A_1} \sqrt{\frac{p_S - p_{1a}}{\Delta p_N}}, \quad v_e = \frac{Q_N}{A_1} \sqrt{\frac{p_{1e} - p_T}{\Delta p_N}}",
+            r"r_s = \frac{v_e}{v_a}",
+        ],
+    },
+    "mechanical/F-5002": {
+        "group": "hydraulic-lines",
+        "slug": "f-5002-hydraulic-line-bore",
+        "featured_case": "F-5002-V1",
+        "guidance": (
+            "Use this to choose the size of a pipe or hose. Take the flow that really runs in the line: the "
+            "return line of a cylinder can carry more than the pump, see mechanical/F-3004. Then take the next "
+            "larger size, enter its inside diameter, and check the pressure drop with mechanical/F-5003."
+        ),
+        "formulas_latex": [
+            r"d = \sqrt{\frac{4\, Q}{\pi\, v}}",
+            r"v_c = \frac{4\, Q}{\pi\, d_c^2}",
+        ],
+    },
+    "mechanical/F-5003": {
+        "group": "hydraulic-lines",
+        "slug": "f-5003-line-pressure-drop",
+        "featured_case": "F-5003-V1",
+        "guidance": (
+            "Use this for the loss between pump, valve and cylinder, and for the back pressure of a return line. "
+            "Take the viscosity at the working temperature and again at start-up, when the loss can be many times "
+            "higher. For a rough pipe or a Reynolds number above 100,000 use mechanical/P-304."
+        ),
+        "formulas_latex": [
+            r"v = \frac{4\, Q}{\pi\, d^2}",
+            r"Re = \frac{v\, d}{\nu}",
+            r"\lambda = \frac{64}{Re} \ (Re \le 2300), \quad \frac{0.316}{Re^{0.25}} \ (Re > 2300)",
+            r"\Delta p_f = \lambda\, \frac{L}{d} \cdot \frac{\rho\, v^2}{2}, \quad \Delta p_K = \Sigma K\, \frac{\rho\, v^2}{2}",
+            r"\Delta p = \Delta p_f + \Delta p_K",
+            r"P = \Delta p\, Q",
+        ],
+    },
+    "mechanical/F-5106": {
+        "group": "hydraulic-lines",
+        "slug": "f-5106-hose-assembly-length",
+        "featured_case": "F-5106-V1",
+        "guidance": (
+            "Use this to order a hose for a corner or a moving loop. Take the straight ends from the data sheet "
+            "of the fittings, with the free length the maker asks for behind them. For a loop that follows a "
+            "moving part, enter the travel. Choose the bend radius well above the smallest one of the hose."
+        ),
+        "formulas_latex": [
+            r"L_B = \frac{\pi\, R\, \theta}{180^\circ}",
+            r"L_0 = l_1 + l_2 + L_B + T",
+            r"L_H = L_0\, (1 + z)",
+        ],
+    },
+    "mechanical/F-5109": {
+        "group": "hydraulic-lines",
+        "slug": "f-5109-hose-volumetric-expansion",
+        "featured_case": "F-5109-V1",
+        "guidance": (
+            "Use this when a drive with long hoses feels soft or a pressure builds up too slowly. The data sheet "
+            "gives the expansion in mL per metre at a stated pressure. Put the effective modulus into "
+            "mechanical/F-8102 or mechanical/F-8301, or enter the length of stiff pipe there."
+        ),
+        "formulas_latex": [
+            r"V = \frac{\pi}{4}\, d^2\, l",
+            r"K_S = \frac{p_V\, V}{c_V\, l}",
+            r"\frac{1}{K_e} = \frac{1}{K} + \frac{1}{K_S}",
+            r"\Delta V = \frac{V\, p}{K_e}, \quad \Delta V_S = \frac{V\, p}{K_S}",
+            r"f_K = \frac{K}{K_e}, \quad l_e = l\, f_K",
+        ],
+    },
+    "mechanical/F-6001": {
+        "group": "fluid-power-basics",
+        "slug": "f-6001-gas-change-of-state",
+        "featured_case": "F-6001-V1",
+        "guidance": (
+            "Use this for the gas side of an accumulator, a closed air cylinder or a bottle that warms up in the "
+            "sun. Take the exponent 1 when the change lasts minutes and 1.4 when it lasts seconds. For the oil "
+            "volume of an accumulator use mechanical/F-6101, and for its precharge mechanical/F-6005."
+        ),
+        "formulas_latex": [
+            r"\frac{p_1\, V_1}{T_1} = \frac{p_2\, V_2}{T_2}",
+            r"p_2 = p_1 \left( \frac{V_1}{V_2} \right)^n, \quad T_2 = T_1 \left( \frac{V_1}{V_2} \right)^{n - 1}",
+            r"W = \frac{p_1\, V_1 - p_2\, V_2}{n - 1} \ (n \ne 1), \quad p_1\, V_1 \ln \frac{V_2}{V_1} \ (n = 1)",
+            r"r = \frac{V_1}{V_2}",
+        ],
+    },
+    "mechanical/F-6004": {
+        "group": "hydraulic-accumulators",
+        "slug": "f-6004-accumulator-precharge",
+        "featured_case": "F-6004-V1",
+        "guidance": (
+            "Use this as the first step when you choose an accumulator. The precharge holds at the working "
+            "temperature; mechanical/F-6005 gives the pressure to fill at another temperature. Then work out the "
+            "size with mechanical/F-6101 or mechanical/F-6102. If the pressure ratio is too large for a bladder, "
+            "take a piston accumulator."
+        ),
+        "formulas_latex": [
+            r"p_0 = 0.9\, p_w \quad \text{(energy storage)}",
+            r"p_0 = (0.6 \ldots 0.9)\, p_w \quad \text{(shock absorption)}",
+            r"p_0 = (0.6 \ldots 0.8)\, p_w \quad \text{(pulsation damping)}",
+            r"r = \frac{p_2}{p_0}, \quad p_{0r} = \frac{p_2}{r_{all}}",
+        ],
+    },
+    "mechanical/F-6005": {
+        "group": "hydraulic-accumulators",
+        "slug": "f-6005-accumulator-precharge-temperature",
+        "featured_case": "F-6005-V1",
+        "guidance": (
+            "Use this to fill an accumulator in the workshop so that the precharge is right at the working "
+            "temperature, or to see what is left of it in the cold. Give gauge pressures. Use the temperature of "
+            "the gas, which follows the shell and the oil after a while. Then size the accumulator with "
+            "mechanical/F-6102 at the working temperature."
+        ),
+        "formulas_latex": [
+            r"k_T = \frac{T_1 + 273.15}{T_0 + 273.15}",
+            r"p_{0T} = (p_0 + p_{atm})\, k_T - p_{atm}",
+            r"\Delta p = p_{0T} - p_0",
+            r"\Delta p_{10} = 10\,\text{K} \cdot \frac{p_0 + p_{atm}}{T_0 + 273.15}",
         ],
     },
     "mechanical/F-6101": {
@@ -457,8 +1755,151 @@ FLUID_POWER = {
             r"k_V = \frac{\Delta V}{V_0}",
         ],
     },
+    "mechanical/F-6103": {
+        "group": "hydraulic-accumulators",
+        "slug": "f-6103-emergency-accumulator",
+        "featured_case": "F-6103-V1",
+        "guidance": (
+            "Use this for emergency lowering, blow-out preventers, fast clamps and starters. The oil from a fast "
+            "discharge is much less than a slow test of the same accumulator shows. If the gas gets very cold, "
+            "check the temperature limit of the bladder. For equal speed both ways use mechanical/F-6102."
+        ),
+        "formulas_latex": [
+            r"x = \frac{p_0 + p_{atm}}{p_2 + p_{atm}} \left[ \left( \frac{p_2 + p_{atm}}{p_1 + p_{atm}} \right)^{1/n} - 1 \right]",
+            r"V_0 = \frac{V_n}{x}, \quad \Delta V = x\, V_0",
+            r"V_2 = V_0\, \frac{p_0 + p_{atm}}{p_2 + p_{atm}}",
+            r"E = \frac{(p_2 + p_{atm})\, V_2}{n - 1} \left[ 1 - \left( \frac{p_1 + p_{atm}}{p_2 + p_{atm}} \right)^{(n-1)/n} \right] - p_{atm}\, \Delta V",
+            r"T_1 = T_2 \left( \frac{p_1 + p_{atm}}{p_2 + p_{atm}} \right)^{(n-1)/n}",
+            r"\Delta V_T = V_0 \left( \frac{p_0 + p_{atm}}{p_1 + p_{atm}} - \frac{p_0 + p_{atm}}{p_2 + p_{atm}} \right), \quad x_f = \frac{\Delta V}{\Delta V_T}",
+            r"Q_m = \frac{\Delta V}{t}, \quad P_m = \frac{E}{t}",
+        ],
+    },
+    "mechanical/F-6107": {
+        "group": "hydraulic-accumulators",
+        "slug": "f-6107-thermal-expansion-accumulator",
+        "featured_case": "F-6107-V1",
+        "guidance": (
+            "Use this for a line between two shut valves that stands in the sun or runs next to a heater. The "
+            "pressure without an accumulator shows how fast it becomes dangerous. A low precharge makes the "
+            "accumulator larger: set it just below the pressure of the cold line."
+        ),
+        "formulas_latex": [
+            r"\Delta V = V\, (\beta - 3\, \alpha)\, (T_2 - T_1)",
+            r"x_V = \left( \frac{p_0 + p_{atm}}{p_1 + p_{atm}} \right)^{1/n} - \left( \frac{p_0 + p_{atm}}{p_2 + p_{atm}} \right)^{1/n}",
+            r"V_0 = \frac{\Delta V}{x_V}",
+            r"p_x = p_1 + K\, (\beta - 3\, \alpha)\, (T_2 - T_1)",
+        ],
+    },
+    "mechanical/F-6108": {
+        "group": "hydraulic-accumulators",
+        "slug": "f-6108-pulsation-damper",
+        "featured_case": "F-6108-V1",
+        "guidance": (
+            "Use this for plunger, metering and high-pressure water pumps. Fit the damper right at the pump with "
+            "a short, wide connection. A suction line needs one too, and there the pulsation must stay small "
+            "enough to keep the pump filled. More cylinders make a much smaller damper: three are better than "
+            "four."
+        ),
+        "formulas_latex": [
+            r"\Delta V = m_u\, q",
+            r"V_0 = \frac{\Delta V}{\left( \frac{\Phi}{1 - x} \right)^{1/n} - \left( \frac{\Phi}{1 + x} \right)^{1/n}}",
+            r"p_0 = \Phi\, (p_m + p_{atm}) - p_{atm}",
+            r"p_1 = (1 - x)(p_m + p_{atm}) - p_{atm}, \quad p_2 = (1 + x)(p_m + p_{atm}) - p_{atm}",
+        ],
+    },
+    "mechanical/F-6109": {
+        "group": "hydraulic-accumulators",
+        "slug": "f-6109-shock-absorber-accumulator",
+        "featured_case": "F-6109-V1",
+        "guidance": (
+            "Use this when a valve at the end of a long line shuts fast. First see with mechanical/F-8201 how "
+            "high the peak would be without an accumulator. Put the accumulator as close to the valve as you can. "
+            "Take the size with the supply pressure, unless the pump is cut off at the same moment."
+        ),
+        "formulas_latex": [
+            r"A = \frac{\pi}{4}\, d^2, \quad v = \frac{Q}{A}, \quad m = \rho\, A\, l",
+            r"E = \frac{m\, v^2}{2}",
+            r"r = \frac{p_2 + p_{atm}}{p_1 + p_{atm}}",
+            r"w = \frac{r^{(n-1)/n} - 1}{n - 1}",
+            r"V_1 = \frac{E}{(p_1 + p_{atm}) \left[ w - \left( 1 - r^{-1/n} \right) \right]}",
+            r"V_0 = V_1 \left( \frac{p_1 + p_{atm}}{p_0 + p_{atm}} \right)^{1/n}",
+            r"V_E = \frac{E}{(p_1 + p_{atm})\, w} \left( \frac{p_1 + p_{atm}}{p_0 + p_{atm}} \right)^{1/n}",
+            r"\Delta V = V_1 \left( 1 - r^{-1/n} \right)",
+        ],
+    },
+    "mechanical/F-6112": {
+        "group": "hydraulic-accumulators",
+        "slug": "f-6112-pump-cut-in-cycle",
+        "featured_case": "F-6112-V1",
+        "guidance": (
+            "Use this for clamping units and brake circuits, where a small pump keeps an accumulator full. If the "
+            "pump switches too often, widen the pressure band or take a larger accumulator. The highest rate "
+            "occurs when the demand is half of the pump flow, so size for that if the demand varies."
+        ),
+        "formulas_latex": [
+            r"\Delta V = V_0 \left[ \left( \frac{p_0 + p_{atm}}{p_1 + p_{atm}} \right)^{1/n} - \left( \frac{p_0 + p_{atm}}{p_2 + p_{atm}} \right)^{1/n} \right]",
+            r"t_1 = \frac{\Delta V}{Q_P - Q_D}, \quad t_2 = \frac{\Delta V}{Q_D}",
+            r"t = t_1 + t_2, \quad z_h = \frac{1}{t}, \quad x_t = \frac{Q_D}{Q_P}",
+            r"z_{max} = \frac{Q_P}{4\, \Delta V}",
+            r"V_a = V_0\, \frac{Q_P}{4\, \Delta V\, z_a}",
+        ],
+    },
+    "mechanical/F-6113": {
+        "group": "hydraulic-accumulators",
+        "slug": "f-6113-hydropneumatic-suspension",
+        "featured_case": "F-6113-V1",
+        "guidance": (
+            "Use this for a cab or axle suspension or to soften the boom of a loader. A larger gas volume makes "
+            "the spring softer, a higher precharge leaves less oil in the accumulator. Work it out for the empty "
+            "and the loaded machine, because the stiffness changes with the load."
+        ),
+        "formulas_latex": [
+            r"A = \frac{\pi}{4}\, D^2",
+            r"p_s = \frac{m\, g}{A}",
+            r"V_s = V_0\, \frac{p_0 + p_{atm}}{p_s + p_{atm}}",
+            r"c = \frac{n\, (p_s + p_{atm})\, A^2}{V_s}",
+            r"f = \frac{1}{2 \pi} \sqrt{\frac{c}{m}}",
+            r"p_b = (p_s + p_{atm}) \left( \frac{V_s}{V_s - A\, s} \right)^n - p_{atm}, \quad F_b = p_b\, A",
+            r"s_r = \frac{V_0 - V_s}{A}",
+        ],
+    },
+    "mechanical/F-7002": {
+        "group": "hydraulic-system-sizing",
+        "slug": "f-7002-hydraulic-reservoir-volume",
+        "featured_case": "F-7002-V1",
+        "guidance": (
+            "Use this for the first size of a tank and for the marks of the highest and lowest oil level. Choose "
+            "the minutes by the kind of system: more for fire-resistant fluids and for dirt and air to settle. "
+            "Then check with mechanical/F-7105 whether the tank stays cool enough."
+        ),
+        "formulas_latex": [
+            r"V_{max} = Q\, t_v",
+            r"V_T = V_{max}\, (1 + x_a)",
+            r"V_r = z\, \frac{\pi}{4}\, d^2 H",
+            r"\Delta V = V_r + V_x, \quad V_{min} = V_{max} - \Delta V",
+            r"\Delta h = \frac{\Delta V}{A_t}",
+        ],
+    },
+    "mechanical/F-7101": {
+        "group": "hydraulic-heat-balance",
+        "slug": "f-7101-hydraulic-system-heat",
+        "featured_case": "F-7101-V1",
+        "guidance": (
+            "Use this for the heat load of a power pack before choosing a cooler. Give averages over the working "
+            "cycle: the share of the oil that runs over the relief valve counts most. Leave a share out when it "
+            "does not apply. Take the result to mechanical/F-7105 for the oil temperature and the cooler."
+        ),
+        "formulas_latex": [
+            r"P_{in} = \frac{p\, Q}{\eta_p}, \quad P_p = P_{in} - p\, Q",
+            r"P_r = x_r\, p\, Q",
+            r"P_l = x_l\, (1 - x_r)\, p\, Q",
+            r"P_a = (1 - \eta_a)(p\, Q - P_r - P_l)",
+            r"P_h = P_p + P_r + P_l + P_a",
+            r"P_u = P_{in} - P_h, \quad \eta_s = \frac{P_u}{P_{in}}",
+        ],
+    },
     "mechanical/F-7103": {
-        "group": "fluid-power-basics",
+        "group": "hydraulic-heat-balance",
         "slug": "f-7103-oil-temperature-rise-throttling",
         "featured_case": "F-7103-V1",
         "guidance": (
@@ -471,6 +1912,377 @@ FLUID_POWER = {
             r"\Delta T_{100} = \frac{100\,\text{bar}}{\rho\, c}",
             r"T_2 = T_1 + \Delta T",
             r"P_v = Q\, \Delta p",
+        ],
+    },
+    "mechanical/F-7105": {
+        "group": "hydraulic-heat-balance",
+        "slug": "f-7105-hydraulic-oil-temperature",
+        "featured_case": "F-7105-V1",
+        "guidance": (
+            "Use this to see whether the tank alone keeps the oil cool. The heat comes from mechanical/F-7101. "
+            "Give the highest oil temperature you accept to get the cooler power, and the oil volume to see how "
+            "fast the oil warms up. The heat transfer coefficient is only a rough value: try the low and the high "
+            "end of the range."
+        ),
+        "formulas_latex": [
+            r"T_s = T_a + \frac{P_h - P_c}{U\, A}",
+            r"P_t = U\, A\, (T_{max} - T_a), \quad P_k = P_h - P_t",
+            r"A_k = \frac{P_h}{U\, (T_{max} - T_a)}",
+            r"\tau = \frac{\rho\, c\, V}{U\, A}",
+            r"T_t = T_s - (T_s - T_a)\, e^{-t/\tau}",
+        ],
+    },
+    "mechanical/F-7207": {
+        "group": "hydraulic-heat-balance",
+        "slug": "f-7207-hydraulic-tank-heater",
+        "featured_case": "F-7207-V1",
+        "guidance": (
+            "Use this for a machine that starts in a cold hall or outdoors. Give the time you can wait, or the "
+            "power of a heater you have. Keep the surface load low: a small, hot element burns the oil. Add the "
+            "heat the tank loses meanwhile when it stands in the cold; mechanical/F-7105 describes that loss."
+        ),
+        "formulas_latex": [
+            r"E = \rho\, c\, V\, (T_2 - T_1)",
+            r"P = \frac{E}{t} + P_v",
+            r"t = \frac{E}{P - P_v}",
+            r"A_h = \frac{P}{q}",
+        ],
+    },
+    "mechanical/F-8001": {
+        "group": "hydraulic-system-sizing",
+        "slug": "f-8001-cylinder-load-force",
+        "featured_case": "F-8001-V1",
+        "guidance": (
+            "Use this first when you size a cylinder. Work out the start with static friction and acceleration, "
+            "and the steady move. A negative force means the load runs ahead of the cylinder and has to be held "
+            "back. Then size the cylinder with mechanical/F-3006, or a pneumatic one with mechanical/F-9102."
+        ),
+        "formulas_latex": [
+            r"F_g = \pm\, m\, g \sin\theta \quad (+ \text{ up}, - \text{ down})",
+            r"F_r = \mu\, m\, g \cos\theta",
+            r"F_a = m\, a",
+            r"F_s = F_g + F_r + F_e",
+            r"F = F_s + F_a",
+        ],
+    },
+    "mechanical/F-8002": {
+        "group": "hydraulic-system-sizing",
+        "slug": "f-8002-rotating-load",
+        "featured_case": "F-8002-V1",
+        "guidance": (
+            "Use this for a slewing drive, a turntable or a drum that is started by a hydraulic motor. The start "
+            "mostly needs more pressure than the steady turning. If it asks for too much, allow a longer time. To "
+            "stop the load in the same time, the same torque acts the other way, less the friction."
+        ),
+        "formulas_latex": [
+            r"\omega = 2 \pi\, n_L, \quad \alpha = \frac{\omega}{t_a}",
+            r"T_a = J\, \alpha",
+            r"T_r = T_L + T_f, \quad T_s = T_a + T_r",
+            r"T_M = \frac{T_s}{i\, \eta_G}, \quad n_M = i\, n_L",
+            r"\Delta p = \frac{2 \pi\, T}{V_g\, \eta_{hm}\, i\, \eta_G}",
+            r"P_{max} = \frac{T_s\, \omega}{\eta_G}",
+            r"E_k = \frac{J\, \omega^2}{2}, \quad z = \frac{n_L\, t_a}{2}",
+        ],
+    },
+    "mechanical/F-8003": {
+        "group": "hydraulic-system-sizing",
+        "slug": "f-8003-work-cycle-power",
+        "featured_case": "F-8003-V1",
+        "guidance": (
+            "Use this for a press, a lift or a clamping unit with a repeating cycle. List every phase with its "
+            "flow and pressure, also the pauses. If the mean flow is far below the pump flow, an accumulator can "
+            "make the pump smaller, see mechanical/F-6101. Then size the pump with mechanical/F-2005."
+        ),
+        "formulas_latex": [
+            r"Q_p = (1 + x_l)\, \max(Q_i)",
+            r"P_i = \frac{(1 + x_l)\, p_i\, Q_i}{\eta}, \quad P_{max} = \max(P_i)",
+            r"P_{rms} = \sqrt{\frac{\sum P_i^2\, t_i}{t_c}}",
+            r"P_m = \frac{\sum P_i\, t_i}{t_c}",
+            r"Q_m = (1 + x_l)\, \frac{\sum Q_i\, t_i}{t_c}",
+            r"t_c = \sum t_i, \quad V_z = \sum Q_i\, t_i",
+        ],
+    },
+    "mechanical/F-8004": {
+        "group": "hydraulic-system-sizing",
+        "slug": "f-8004-cylinder-pump-pressure",
+        "featured_case": "F-8004-V1",
+        "guidance": (
+            "Use this after you have chosen the cylinder. Take the load from mechanical/F-8001 and the line "
+            "losses from mechanical/F-5003, for the return line with the flow from mechanical/F-3004. Work out "
+            "extending and retracting. The result goes into the power of the pump, mechanical/F-2005."
+        ),
+        "formulas_latex": [
+            r"A_1 = \frac{\pi}{4}\, D^2, \quad A_2 = \frac{\pi}{4} \left( D^2 - d^2 \right)",
+            r"p_1 = \frac{F}{\eta\, A_1} + \Delta p_2\, \frac{A_2}{A_1} \quad \text{(extend)}",
+            r"p_1 = \frac{F}{\eta\, A_2} + \Delta p_2\, \frac{A_1}{A_2} \quad \text{(retract)}",
+            r"p_P = p_1 + \Delta p_1",
+            r"p_{set} = k\, p_P",
+            r"x_u = \frac{F}{A\, p_P}",
+        ],
+    },
+    "mechanical/F-8008": {
+        "group": "hydraulic-system-sizing",
+        "slug": "f-8008-circuit-efficiency",
+        "featured_case": "F-8008-V1",
+        "guidance": (
+            "Use this to compare circuits before buying: the two circuit losses show whether a load-sensing or a "
+            "speed-controlled pump would pay. The heat into the oil is the starting point for the cooler in "
+            "mechanical/F-7105."
+        ),
+        "formulas_latex": [
+            r"\eta_C = \frac{p_L\, Q_L}{p_P\, Q_P}, \quad \eta = \eta_E\, \eta_P\, \eta_C\, \eta_A",
+            r"P_1 = \frac{p_P\, Q_P}{\eta_P\, \eta_E}, \quad P_L = \eta\, P_1",
+            r"P_{VP} = p_P\, Q_P \left( \frac{1}{\eta_P} - 1 \right)",
+            r"P_{Vp} = (p_P - p_L)\, Q_L",
+            r"P_{VQ} = p_P\, (Q_P - Q_L)",
+            r"P_{VA} = p_L\, Q_L\, (1 - \eta_A)",
+            r"P_H = P_{VP} + P_{Vp} + P_{VQ} + P_{VA}",
+        ],
+    },
+    "mechanical/F-8101": {
+        "group": "hydraulic-dynamics",
+        "slug": "f-8101-pressure-holding-leakage",
+        "featured_case": "F-8101-V1",
+        "guidance": (
+            "Use this for clamping, pressing and testing with the pump switched off. Get the leakage from the "
+            "data sheet of the valve or from mechanical/F-1406 for a spool. A few cubic centimetres a minute "
+            "already take the pressure off a small volume, so use a seat valve, or an accumulator sized with "
+            "mechanical/F-6102, when the pressure must hold."
+        ),
+        "formulas_latex": [
+            r"r_0 = \frac{K\, Q_l}{V}",
+            r"\tau = \frac{p_0}{r_0}",
+            r"p = p_0\, e^{-t/\tau} \ \text{(laminar)}, \quad p_0 \left( 1 - \frac{t}{\tau} \right) \ \text{(constant)}",
+            r"t_h = \tau \ln \frac{p_0}{p_{min}} \ \text{(laminar)}, \quad \tau \left( 1 - \frac{p_{min}}{p_0} \right) \ \text{(constant)}",
+            r"\Delta p = p_0 - p",
+        ],
+    },
+    "mechanical/F-8102": {
+        "group": "hydraulic-dynamics",
+        "slug": "f-8102-pressure-build-up",
+        "featured_case": "F-8102-V1",
+        "guidance": (
+            "Use this for the dead time of a press or of a long hose line before the force builds up. Count all "
+            "the oil that comes under pressure. Use the effective bulk modulus: air and hoses make it much lower "
+            "than that of the oil alone, see mechanical/F-1204 and mechanical/F-1205."
+        ),
+        "formulas_latex": [
+            r"\Delta V = \frac{V\, \Delta p}{K}",
+            r"t = \frac{\Delta V}{Q - Q_l}",
+            r"Q = \frac{\Delta V}{t_w} + Q_l",
+            r"r_p = \frac{\Delta p}{t}",
+        ],
+    },
+    "mechanical/F-8103": {
+        "group": "hydraulic-dynamics",
+        "slug": "f-8103-oil-decompression",
+        "featured_case": "F-8103-V1",
+        "guidance": (
+            "Use this for presses, clamps and large cylinders that bang when the valve opens for the return. Let "
+            "the oil out through a small orifice first. Choose an orifice whose first flow the return line can "
+            "take. The pressure build-up in the same volume is in mechanical/F-8102."
+        ),
+        "formulas_latex": [
+            r"\Delta V = \frac{V\, (p_1 - p_2)}{K}",
+            r"E = \frac{V\, p_1^2}{2\, K}",
+            r"t = \frac{2\, V}{K\, C_d\, A} \sqrt{\frac{\rho}{2}} \left( \sqrt{p_1} - \sqrt{p_2} \right)",
+            r"A = \frac{\pi}{4}\, d^2",
+            r"Q_1 = C_d\, A \sqrt{\frac{2\, p_1}{\rho}}, \quad Q_m = \frac{\Delta V}{t}",
+        ],
+    },
+    "mechanical/F-8106": {
+        "group": "hydraulic-cylinders",
+        "slug": "f-8106-cylinders-in-series",
+        "featured_case": "F-8106-V1",
+        "guidance": (
+            "Use this when two cylinders have to move together without a flow divider. The first cylinder feeds "
+            "the second from its rod side, so its ring area must equal the piston area of the second. The pump "
+            "has to lift both loads, which needs a higher pressure than two cylinders side by side."
+        ),
+        "formulas_latex": [
+            r"A_1 = \frac{\pi}{4}\, D_1^2, \quad A_2 = \frac{\pi}{4}\, D_2^2",
+            r"A_{r1} = A_1 - \frac{\pi}{4}\, d_1^2, \quad A_{r2} = A_2 - \frac{\pi}{4}\, d_2^2",
+            r"p_2 = \frac{F_2 + p_3\, A_{r2}}{A_2}",
+            r"p_1 = \frac{F_1 + p_2\, A_{r1}}{A_1}",
+            r"r_v = \frac{A_{r1}}{A_2}, \quad v_1 = \frac{Q}{A_1}, \quad v_2 = r_v\, v_1",
+            r"D_{2s} = \sqrt{D_1^2 - d_1^2}",
+            r"\Delta s = s\, (r_v - 1)",
+        ],
+    },
+    "mechanical/F-8107": {
+        "group": "hydraulic-dynamics",
+        "slug": "f-8107-speed-droop",
+        "featured_case": "F-8107-V1",
+        "guidance": (
+            "Use this for closed-loop drives and presses whose speed must hold when the load comes on. Add up the "
+            "leakage of all parts at one pressure. If the loss is too large, take a larger area or displacement: "
+            "the stiffness grows with its square, while a larger pump flow only lowers the share."
+        ),
+        "formulas_latex": [
+            r"C = \frac{Q_{L1}}{p_{L1}}",
+            r"p = \frac{F}{A} \quad \text{or} \quad p = \frac{2 \pi\, T}{V_M}",
+            r"Q_L = C\, p, \quad x_v = \frac{Q_L}{Q_P}, \quad p_{st} = \frac{Q_P}{C}",
+            r"v = \frac{Q_P - Q_L}{A}, \quad v_0 = \frac{Q_P}{A}",
+            r"n = \frac{Q_P - Q_L}{V_M}, \quad n_0 = \frac{Q_P}{V_M}",
+            r"k_v = \frac{A^2}{C}, \quad k_n = \frac{V_M^2}{2 \pi\, C}",
+        ],
+    },
+    "mechanical/F-8201": {
+        "group": "hydraulic-dynamics",
+        "slug": "f-8201-valve-closing-surge",
+        "featured_case": "F-8201-V1",
+        "guidance": (
+            "Use this for a long pressure or return line in which a valve closes fast. The length runs back to "
+            "the next place that holds the pressure, such as an accumulator or the tank. Use the effective bulk "
+            "modulus with the hose, which makes the surge smaller. If a moving mass pushes the oil, use "
+            "mechanical/F-8203."
+        ),
+        "formulas_latex": [
+            r"v = \frac{4\, Q}{\pi\, d^2}",
+            r"c = \sqrt{\frac{K}{\rho}}",
+            r"t_r = \frac{2\, L}{c}",
+            r"\Delta p_J = \rho\, c\, v",
+            r"\Delta p = \Delta p_J \ (t_c \le t_r), \quad \Delta p_J\, \frac{t_r}{t_c} \ (t_c > t_r)",
+            r"p_{max} = p_0 + \Delta p",
+        ],
+    },
+    "mechanical/F-8203": {
+        "group": "hydraulic-dynamics",
+        "slug": "f-8203-stopping-pressure-peak",
+        "featured_case": "F-8203-V1",
+        "guidance": (
+            "Use this to see whether a directional valve may close at once on a moving load. Take the oil volume "
+            "between piston and valve at the position where the load is stopped: the smaller it is, the higher "
+            "the peak. Give the allowable pressure to get the speed that is still safe. A valve that closes "
+            "slowly, a brake valve or a cushion (mechanical/F-3301) lowers the peak."
+        ),
+        "formulas_latex": [
+            r"E_k = \frac{m\, v^2}{2} = \frac{V\, \Delta p^2}{2\, K}",
+            r"\Delta p = v \sqrt{\frac{K\, m}{V}}",
+            r"p_{max} = p_0 + \Delta p",
+            r"v_{all} = v\, \frac{p_{all} - p_0}{\Delta p}",
+            r"s = \frac{V\, \Delta p}{K\, A}",
+            r"t = \frac{\pi}{2\, A} \sqrt{\frac{m\, V}{K}}",
+        ],
+    },
+    "mechanical/F-8301": {
+        "group": "hydraulic-dynamics",
+        "slug": "f-8301-cylinder-natural-frequency",
+        "featured_case": "F-8301-V1",
+        "guidance": (
+            "Use this for a servo axis or for a cylinder that shakes. The lowest value over the stroke counts. A "
+            "larger bore, a shorter stroke, less mass and a valve right on the cylinder raise it. Makers of "
+            "motion controllers advise a natural frequency of three to four times that of the wanted movement. "
+            "Areas come from mechanical/F-3001."
+        ),
+        "formulas_latex": [
+            r"V_1 = V_{L1} + A_1\, x, \quad V_2 = V_{L2} + A_2\, (H - x)",
+            r"c = K \left( \frac{A_1^2}{V_1} + \frac{A_2^2}{V_2} \right)",
+            r"x_{min} = \frac{A_1^{1.5} (V_{L2} + A_2 H) - A_2^{1.5}\, V_{L1}}{A_2^{1.5} A_1 + A_1^{1.5} A_2}, \quad 0 \le x_{min} \le H",
+            r"\omega = \sqrt{\frac{c}{m}}, \quad f = \frac{\omega}{2 \pi}",
+        ],
+    },
+    "mechanical/F-8303": {
+        "group": "hydraulic-dynamics",
+        "slug": "f-8303-hydraulic-motor-frequency",
+        "featured_case": "F-8303-V1",
+        "guidance": (
+            "Use this for a slewing gear, a winch or a spindle that has to start and stop fast. Count the oil "
+            "from the valve to the motor on one side; long hoses lower the frequency most. A gearbox reduces the "
+            "inertia at the motor with the square of the ratio. For a cylinder use mechanical/F-8301."
+        ),
+        "formulas_latex": [
+            r"J = J_m + \frac{J_L}{i^2}",
+            r"c_t = \frac{2\, K}{V_0} \left( \frac{V_g}{2 \pi} \right)^2",
+            r"\omega = \sqrt{\frac{c_t}{J}}, \quad f = \frac{\omega}{2 \pi}",
+        ],
+    },
+    "mechanical/F-8306": {
+        "group": "hydraulic-dynamics",
+        "slug": "f-8306-position-loop-gain",
+        "featured_case": "F-8306-V1",
+        "guidance": (
+            "Use this early in the design of a servo axis, to see whether the wanted accuracy is possible at all. "
+            "Work out the natural frequency at the weakest position of the piston with mechanical/F-8301. If the "
+            "errors are too large, make the drive stiffer: a thicker cylinder or shorter lines help more than a "
+            "better controller."
+        ),
+        "formulas_latex": [
+            r"K_c = 2\, \delta \cdot 2 \pi\, f_0",
+            r"K_v = \min\left( \frac{K_c}{g},\, 2.39\, f_v \right)",
+            r"T_v = \frac{1}{K_u}, \quad g_u = \frac{K_c}{K_u}",
+            r"e_f = \frac{v}{K_u}",
+            r"e_p = \frac{x_v\, v_{max}}{K_u}",
+        ],
+    },
+    "mechanical/F-9001": {
+        "group": "compressed-air",
+        "slug": "f-9001-free-air-flow",
+        "featured_case": "F-9001-V1",
+        "guidance": (
+            "Use this to compare a compressor, which is rated in free air, with tools and valves, which are rated "
+            "in litres ANR or normal litres. Enter the real pressure and temperature at the intake for a site at "
+            "altitude or a hot room. For other reference states and for gases other than air use "
+            "mechanical/P-401."
+        ),
+        "formulas_latex": [
+            r"\frac{Q_a}{Q_b} = \frac{p_b}{p_a} \cdot \frac{T_a}{T_b}",
+            r"\text{ANR: } 1\,\text{bar},\ 293.15\,\text{K}; \quad \text{normal: } 1.01325\,\text{bar},\ 273.15\,\text{K}",
+            r"r = \frac{Q_{FAD}}{Q_p}",
+        ],
+    },
+    "mechanical/F-9003": {
+        "group": "compressed-air",
+        "slug": "f-9003-pressure-dew-point",
+        "featured_case": "F-9003-V1",
+        "guidance": (
+            "Use this to compare dryers, whose data sheets give a pressure dew point, with instruments that read "
+            "the dew point of expanded air. The pipes must stay warmer than the pressure dew point. Below 0 °C "
+            "ask whether a value means the dew point over water or the frost point over ice. The amount of water "
+            "follows from mechanical/F-9004."
+        ),
+        "formulas_latex": [
+            r"e_1 = 6.112\,\text{mbar} \cdot \exp \frac{17.62\, T_d}{243.12 + T_d}",
+            r"e_2 = e_1\, \frac{p_2 + p_{atm}}{p_1 + p_{atm}}",
+            r"T_{d2} = \frac{243.12\, x}{17.62 - x}, \quad x = \ln \frac{e_2}{6.112\,\text{mbar}}",
+            r"T_{f2} = \frac{272.62\, x}{22.46 - x}",
+            r"a = \frac{e_2\, M_w}{R\, T_{d2}} \quad (T_{d2} \text{ in kelvin})",
+        ],
+    },
+    "mechanical/F-9004": {
+        "group": "compressed-air",
+        "slug": "f-9004-compressed-air-condensate",
+        "featured_case": "F-9004-V1",
+        "guidance": (
+            "Use this to choose drains and an oil-water separator. Take a hot, humid summer day for the intake. "
+            "Work out the aftercooler first and then the dryer with its dew point as the outlet temperature: the "
+            "difference is the water the dryer takes out. What stays in the air falls out wherever a pipe is "
+            "colder than the dew point."
+        ),
+        "formulas_latex": [
+            r"e_s(T) = 6.112\,\text{mbar} \cdot \exp \frac{17.62\, T}{243.12 + T}",
+            r"a_1 = \frac{\varphi\, e_s(T_1)\, M_w}{R\, T_1}",
+            r"a_2 = \frac{\left( p_{atm} - \varphi\, e_s(T_1) \right) e_s(T_2)}{p + p_{atm} - e_s(T_2)} \cdot \frac{M_w}{R\, T_1} \le a_1",
+            r"W_1 = Q\, a_1, \quad W_2 = Q\, a_2",
+            r"W_c = Q\, (a_1 - a_2)",
+            r"W_d = W_c\, h_d",
+        ],
+    },
+    "mechanical/F-9006": {
+        "group": "compressed-air",
+        "slug": "f-9006-tank-filling-temperature",
+        "featured_case": "F-9006-V1",
+        "guidance": (
+            "Use this to see why the pressure of a freshly filled tank falls without a leak, before a leak test "
+            "with mechanical/F-9308. To end at a certain pressure when cold, fill a little higher. The filling "
+            "time is in mechanical/F-9210."
+        ),
+        "formulas_latex": [
+            r"P_i = p_i + p_{atm}",
+            r"r_m = 1 + \left( \frac{P_2}{P_1} - 1 \right) \frac{T_1}{1.4\, T_s}, \quad T_2 = \frac{T_1\, P_2}{P_1\, r_m} \quad \text{(fill)}",
+            r"T_2 = T_1 \left( \frac{P_2}{P_1} \right)^{0.4/1.4}, \quad r_m = \left( \frac{P_2}{P_1} \right)^{1/1.4} \quad \text{(empty)}",
+            r"P_3 = \frac{P_2\, T_1}{T_2}, \quad \Delta p = P_3 - P_2",
+            r"\Delta m = \left| r_m - 1 \right| \frac{P_1\, V\, M}{R\, T_1}",
         ],
     },
     "mechanical/F-9101": {
@@ -490,6 +2302,22 @@ FLUID_POWER = {
             r"F_{1,max} = \eta_{max} F_1, \quad F_{2,max} = \eta_{max} F_2",
         ],
     },
+    "mechanical/F-9102": {
+        "group": "pneumatics",
+        "slug": "f-9102-pneumatic-cylinder-bore",
+        "featured_case": "F-9102-V1",
+        "guidance": (
+            "Use this to choose a pneumatic cylinder. Take the force from mechanical/F-8001 and the lowest "
+            "pressure at the machine. A load ratio of 0.5 leaves enough force for the speed. Then enter the next "
+            "larger bore of the catalogue to see its load ratio, and get the air use from mechanical/F-9103."
+        ),
+        "formulas_latex": [
+            r"F_{th} = \frac{F}{\eta_L}",
+            r"D = \sqrt{\frac{4\, F_{th}}{\pi\, p} + d^2}, \quad d = 0 \ \text{when pushing}",
+            r"F_c = p\, \frac{\pi}{4} \left( D_c^2 - d^2 \right)",
+            r"\eta_c = \frac{F}{F_c}",
+        ],
+    },
     "mechanical/F-9103": {
         "group": "pneumatics",
         "slug": "f-9103-pneumatic-cylinder-air-consumption",
@@ -507,6 +2335,364 @@ FLUID_POWER = {
             r"V_t = 2\, \frac{\pi d_t^2}{4}\, l\, \frac{p}{p_{atm}} \quad \text{(single-acting: one tube)}",
             r"V = V_c + V_t",
             r"Q = V\, N\, z",
+        ],
+    },
+    "mechanical/F-9104": {
+        "group": "pneumatics",
+        "slug": "f-9104-end-of-stroke-energy",
+        "featured_case": "F-9104-V1",
+        "guidance": (
+            "Use this before you set the speed of a pneumatic cylinder. Take the speed at the end of the stroke: "
+            "it is higher than stroke over time, because the cylinder has to speed up first. Compare the energy "
+            "with the allowable one in the catalogue of the cylinder. For a shock absorber enter its stroke and "
+            "the force of the cylinder too."
+        ),
+        "formulas_latex": [
+            r"E_k = \frac{m\, v^2}{2}",
+            r"E_f = (F_d + m\, g \sin\alpha)\, s",
+            r"E = E_k + E_f",
+            r"x_E = \frac{E}{E_{all}}",
+            r"v_{all} = \sqrt{\frac{2\, (E_{all} - E_f)}{m}}",
+        ],
+    },
+    "mechanical/F-9105": {
+        "group": "pneumatics",
+        "slug": "f-9105-gripper-force",
+        "featured_case": "F-9105-V1",
+        "guidance": (
+            "Use this for a part that is held only by the friction of the fingers. For normal handling keep the "
+            "safety factor of 4 and no acceleration; for a fast robot enter the acceleration as well. Take the "
+            "force of the gripper at your pressure and gripping point from its curve. For suction cups use "
+            "mechanical/F-9502."
+        ),
+        "formulas_latex": [
+            r"F_s = m\, (g + a)",
+            r"F = \frac{F_s\, S}{n\, \mu}",
+            r"k_w = \frac{F}{m\, g}",
+            r"S_a = S\, \frac{F_g}{F}",
+        ],
+    },
+    "mechanical/F-9111": {
+        "group": "pneumatics",
+        "slug": "f-9111-spring-return-cylinder",
+        "featured_case": "F-9111-V1",
+        "guidance": (
+            "Use this for clamps, stops and ejectors with short strokes. Take preload and rate of the spring from "
+            "the data sheet: makers often give the spring force at both ends, and the rate is their difference "
+            "over the stroke. For double-acting cylinders use mechanical/F-9101."
+        ),
+        "formulas_latex": [
+            r"A = \frac{\pi}{4}\, D^2 \ \text{(spring returns)}, \quad \frac{\pi}{4} \left( D^2 - d^2 \right) \ \text{(spring extends)}",
+            r"F_p = p\, A\, \eta",
+            r"F_2 = F_1 + c\, s",
+            r"F_s = F_p - F_1, \quad F_e = F_p - F_2, \quad F_r = F_1",
+            r"p_{min} = \frac{F_2 + F_L}{A\, \eta}",
+            r"V_n = A\, s\, \frac{p + p_{atm}}{p_{atm}}, \quad Q_n = V_n\, z",
+        ],
+    },
+    "mechanical/F-9201": {
+        "group": "compressed-air",
+        "slug": "f-9201-pneumatic-valve-flow",
+        "featured_case": "F-9201-V1",
+        "guidance": (
+            "Use this with the C and b of a data sheet to get the flow of a valve, or with a flow to find the C a "
+            "valve needs. The flow a cylinder needs follows from mechanical/F-9103 and its stroke time. Below the "
+            "critical outlet pressure a lower outlet pressure brings no more flow, only a higher inlet pressure "
+            "does."
+        ),
+        "formulas_latex": [
+            r"r = \frac{p_2 + p_{atm}}{p_1 + p_{atm}}",
+            r"\psi = 1 \ (r \le b), \quad \psi = \left[ 1 - \left( \frac{r - b}{1 - b} \right)^2 \right]^m \ (r > b)",
+            r"Q = C\, (p_1 + p_{atm}) \sqrt{\frac{293.15\,\text{K}}{T}}\; \psi",
+            r"Q_{max} = C\, (p_1 + p_{atm}) \sqrt{\frac{293.15\,\text{K}}{T}}",
+            r"p_{2,cr} = b\, (p_1 + p_{atm}) - p_{atm}",
+        ],
+    },
+    "mechanical/F-9204": {
+        "group": "compressed-air",
+        "slug": "f-9204-air-leak-cost",
+        "featured_case": "F-9204-V1",
+        "guidance": (
+            "Use this to show what a leak costs before repairing it, or to turn a list of leaks into a yearly "
+            "sum. Take the hours the network is under pressure, not only the working hours. The specific power of "
+            "your compressor is on its data sheet; the default is a usual value. A price in any currency gives "
+            "the cost in that currency."
+        ),
+        "formulas_latex": [
+            r"r = \max \left( \frac{p_{atm}}{p + p_{atm}},\ 0.5283 \right)",
+            r"\psi = \sqrt{\frac{2 \kappa}{\kappa - 1} \left( r^{2/\kappa} - r^{(\kappa + 1)/\kappa} \right)}, \quad \kappa = 1.4",
+            r"Q = z\, C_d\, \frac{\pi d^2}{4}\, \frac{p + p_{atm}}{p_{atm}}\, \psi \sqrt{R_a T}",
+            r"P = e\, Q",
+            r"E = P\, t",
+            r"C_a = k\, E",
+        ],
+    },
+    "mechanical/F-9205": {
+        "group": "compressed-air",
+        "slug": "f-9205-cylinder-valve-size",
+        "featured_case": "F-9205-V1",
+        "guidance": (
+            "Use this to choose a directional valve for the stroke time you need. A small pressure drop keeps the "
+            "force, a large one allows a smaller valve; about 1 bar is a common start. Compare C with the data "
+            "sheet and leave some room for tubes and fittings. The flow of a valve you already have follows from "
+            "mechanical/F-9201."
+        ),
+        "formulas_latex": [
+            r"v = \frac{H}{t}",
+            r"p_2 = p + p_{atm} - \Delta p",
+            r"Q = A\, v\, \frac{p_2}{1\,\text{bar}}, \quad A = \frac{\pi}{4} \left( D^2 - d^2 \right), \quad d = 0 \ \text{when pushing}",
+            r"r = \frac{p_2}{p + p_{atm}}",
+            r"\psi = 1 \ (r \le b), \quad \sqrt{1 - \left( \frac{r - b}{1 - b} \right)^2} \ (r > b)",
+            r"C = \frac{Q}{(p + p_{atm})\, \psi}",
+        ],
+    },
+    "mechanical/F-9206": {
+        "group": "compressed-air",
+        "slug": "f-9206-combined-sonic-conductance",
+        "featured_case": "F-9206-V1",
+        "guidance": (
+            "Use this when a valve that is large enough on paper still fills the cylinder too slowly: fittings, "
+            "tubing and the silencer are in the same path. Enter all parts in the direction of the flow. The "
+            "result goes into mechanical/F-9201 or mechanical/F-9210 like the data of a single part."
+        ),
+        "formulas_latex": [
+            r"q = C_i\, p_i \sqrt{1 - \left( \frac{r_i - b_i}{1 - b_i} \right)^2}, \quad r_i = \frac{p_{i+1}}{p_i}",
+            r"p_{i+1} = p_i \left[ b_i + (1 - b_i) \sqrt{1 - \left( \frac{q}{C_i\, p_i} \right)^2} \right] \quad \text{(series)}",
+            r"C = \frac{q_{max}}{p_1}, \quad b = \frac{p_{out}}{p_1} \ \text{at}\ q_{max} \quad \text{(series)}",
+            r"C = \sum C_i, \quad b = 1 - \left( \frac{C}{\sum C_i / \sqrt{1 - b_i}} \right)^2 \quad \text{(parallel)}",
+            r"Q = q \sqrt{\frac{293.15\,\text{K}}{T}}",
+        ],
+    },
+    "mechanical/F-9209": {
+        "group": "compressed-air",
+        "slug": "f-9209-blow-nozzle",
+        "featured_case": "F-9209-V1",
+        "guidance": (
+            "Use this to size a blow-off station or to see what an open tube costs. Measure the pressure right at "
+            "the nozzle: a long thin hose takes much of it. Halving the time that the nozzle blows saves as much "
+            "air as halving its area. The yearly cost follows from mechanical/F-9307."
+        ),
+        "formulas_latex": [
+            r"p_s = p + p_{atm}",
+            r"p_e = \max(0.528\, p_s,\, p_{atm})",
+            r"T_e = T \left( \frac{p_e}{p_s} \right)^{0.4/1.4}",
+            r"v_e = \sqrt{7\, R\, (T - T_e)}",
+            r"A = z\, C_d\, \frac{\pi}{4}\, d^2, \quad q_m = \frac{A\, p_e\, v_e}{R\, T_e}",
+            r"F = q_m\, v_e + (p_e - p_{atm})\, A",
+            r"m = \frac{F}{\mu\, g}",
+        ],
+    },
+    "mechanical/F-9210": {
+        "group": "compressed-air",
+        "slug": "f-9210-air-tank-time",
+        "featured_case": "F-9210-V1",
+        "guidance": (
+            "Use this to see how long a machine takes to vent, or how fast a tank fills through a given valve. "
+            "Take C and b from the data sheet of the valve, or from mechanical/F-9201 for a wanted flow. A "
+            "silencer or a long tube in the line lowers C. For the size of the receiver itself use "
+            "mechanical/F-9303."
+        ),
+        "formulas_latex": [
+            r"\tau = \frac{V}{C \cdot 1\,\text{bar} \cdot \sqrt{T/T_0}}, \quad T_0 = 293.15\,\text{K}, \ \text{absolute pressures below}",
+            r"t = \tau\, \frac{\Delta p}{p_o} \quad (\text{fill},\ p \le b\, p_o)",
+            r"t = \tau\, (1 - b)\, \Delta \arcsin \frac{p/p_o - b}{1 - b} \quad (\text{fill},\ p > b\, p_o)",
+            r"t = \tau \ln \frac{p_a}{p_e} \quad (\text{empty},\ p \ge p_o/b)",
+            r"t = \tau \int \frac{(1 - b)\, d\theta}{b + (1 - b) \sin\theta}, \quad \frac{p_o}{p} = b + (1 - b) \sin\theta \quad (\text{empty},\ p < p_o/b)",
+            r"t_{ad} = \frac{t}{1.4}, \quad V_n = V\, \frac{|p_e - p_a|}{1\,\text{bar}} \cdot \frac{T_0}{T}",
+        ],
+    },
+    "mechanical/F-9302": {
+        "group": "compressed-air",
+        "slug": "f-9302-compressor-capacity",
+        "featured_case": "F-9302-V1",
+        "guidance": (
+            "Use this to size the compressor of a workshop or a line. List the machines and tools with the share "
+            "of time they really use air. Get the use of cylinders from mechanical/F-9103. The peaks above the "
+            "mean come from the receiver, mechanical/F-9303. The load of the chosen compressor shows how much it "
+            "runs idle."
+        ),
+        "formulas_latex": [
+            r"Q_a = \sum z_i\, q_i",
+            r"Q_m = \sum z_i\, q_i\, u_i",
+            r"Q_l = Q_m\, \frac{x_l}{1 - x_l}",
+            r"Q_K = (Q_m + Q_l)\, (1 + x_g)",
+            r"x_L = \frac{Q_m + Q_l}{Q_c}",
+        ],
+    },
+    "mechanical/F-9303": {
+        "group": "compressed-air",
+        "slug": "f-9303-air-receiver-volume",
+        "featured_case": "F-9303-V1",
+        "guidance": (
+            "Use this for a buffer that covers a short, large use of air, or for a compressor that loads and "
+            "unloads too often. For a compressor take the cycles its maker allows; half load is the worst case. "
+            "The pipes count as part of the volume. Look at the pressure the machines need after filters and "
+            "pipes when you set the lowest pressure."
+        ),
+        "formulas_latex": [
+            r"V_a = (Q_d - Q_s)\, t \quad \text{(demand)}",
+            r"V_a = \frac{Q_c\, x\, (1 - x)}{f} \quad \text{(compressor cycle)}",
+            r"V = \frac{V_a\, p_{atm}}{p_1 - p_2}",
+            r"V_{ac} = \frac{V_c\, (p_1 - p_2)}{p_{atm}}",
+            r"t_c = \frac{V_{ac}}{Q_d - Q_s}",
+            r"f_c = f\, \frac{V}{V_c}",
+        ],
+    },
+    "mechanical/F-9304": {
+        "group": "compressed-air",
+        "slug": "f-9304-compressor-power",
+        "featured_case": "F-9304-V1",
+        "guidance": (
+            "Use this to check the power on a compressor data sheet, or to see what a lower pressure would save. "
+            "Take the free air delivery from mechanical/F-9302. Compare one and two stages: cooling between them "
+            "brings the power closer to the isothermal limit. The specific power is the number to compare between "
+            "offers."
+        ),
+        "formulas_latex": [
+            r"r = \frac{p_2 + p_1}{p_1}, \quad r_z = r^{1/z}",
+            r"P_{it} = p_1\, Q \ln r",
+            r"P_{is} = z\, \frac{\kappa}{\kappa - 1}\, p_1\, Q \left[ r_z^{(\kappa - 1)/\kappa} - 1 \right]",
+            r"P_s = \frac{P_{is}}{\eta_c}, \quad P_e = \frac{P_s}{\eta_m}",
+            r"e = \frac{P_e}{Q}",
+            r"T_2 = T_1\, r_z^{(\kappa - 1)/\kappa}",
+        ],
+    },
+    "mechanical/F-9307": {
+        "group": "compressed-air",
+        "slug": "f-9307-compressed-air-cost",
+        "featured_case": "F-9307-V1",
+        "guidance": (
+            "Use this to put a price on compressed air before you invest in leak repair, a lower pressure or a "
+            "speed-controlled compressor. Read loaded and total hours from the controller of the compressor. A "
+            "high share of unloaded running points to a compressor that is too large. Single leaks are priced in "
+            "mechanical/F-9204."
+        ),
+        "formulas_latex": [
+            r"P_m = \sum \frac{P_v\, y_i\, x_i}{\eta_i}",
+            r"E = P_m\, t",
+            r"C_a = k\, E",
+            r"x_u = \frac{P_m(y_i < 0.5)}{P_m}, \quad C_u = x_u\, C_a",
+            r"e = \frac{E}{Q_m\, t}, \quad C_V = 1000\, e\, k",
+        ],
+    },
+    "mechanical/F-9308": {
+        "group": "compressed-air",
+        "slug": "f-9308-leak-test",
+        "featured_case": "F-9308-V1",
+        "guidance": (
+            "Use this on a weekend, when no machine takes air. Shut off the compressor at the working pressure "
+            "and stop the time until the pressure has fallen by about half. Do not forget the volume of the "
+            "pipes. Repeat the test after the repair. The size and cost of a single hole follow from "
+            "mechanical/F-9204."
+        ),
+        "formulas_latex": [
+            r"Q_m = \frac{V\, (p_1 - p_2)}{p_{atm}\, t}",
+            r"Q_L = \frac{V}{t} \cdot \frac{p_1 + p_{atm}}{p_{atm}} \ln \frac{p_1 + p_{atm}}{p_2 + p_{atm}}",
+            r"Q_r = 1.25\, Q_m",
+            r"k_p = \frac{Q_L}{Q_m}, \quad x_L = \frac{Q_L}{Q_K}",
+        ],
+    },
+    "mechanical/F-9501": {
+        "group": "vacuum-handling",
+        "slug": "f-9501-vacuum-level",
+        "featured_case": "F-9501-V1",
+        "guidance": (
+            "Use this when a vacuum pump is rated in mbar absolute, a gauge shows bar below the atmosphere and a "
+            "suction cup is rated in percent. Enter the real air pressure of a site at altitude. The holding "
+            "force of the cups follows from mechanical/F-9502 with the vacuum in bar."
+        ),
+        "formulas_latex": [
+            r"p_v = p_{atm} - p_{abs}",
+            r"x_v = \frac{p_v}{p_{atm}}",
+            r"p_{abs} = p_{atm}\, (1 - x_v)",
+        ],
+    },
+    "mechanical/F-9502": {
+        "group": "vacuum-handling",
+        "slug": "f-9502-suction-cup-force",
+        "featured_case": "F-9502-V1",
+        "guidance": (
+            "Use this to check a vacuum gripper you have. Choose the load case that is worst in the whole "
+            "movement; with friction the safe mass falls quickly on wet or oily parts. The diameter is the one "
+            "inside the sealing lip. To find the cup size for a part use mechanical/F-9503."
+        ),
+        "formulas_latex": [
+            r"F_1 = \frac{\pi d^2}{4}\, p_u, \quad F = z\, F_1",
+            r"F_L = m\, (g + a) \quad \text{(lifting a level part)}",
+            r"F_L = m \left( g + \frac{a}{\mu} \right) \quad \text{(moving a level part sideways)}",
+            r"F_L = \frac{m}{\mu}\, (g + a) \quad \text{(upright face)}",
+            r"S = \frac{F}{F_L}",
+            r"m_{max} = \frac{m\, S}{S_{req}}",
+        ],
+    },
+    "mechanical/F-9503": {
+        "group": "vacuum-handling",
+        "slug": "f-9503-suction-cup-diameter",
+        "featured_case": "F-9503-V1",
+        "guidance": (
+            "Use this to choose suction cups. Work out each load case of the movement and keep the largest "
+            "diameter. Then take the next larger cup of the maker and compare its listed force with the force for "
+            "each cup. More, smaller cups suit thin sheets. The time to grip follows from mechanical/F-9504."
+        ),
+        "formulas_latex": [
+            r"F = m\, (g + a)\, S \quad \text{(lifting a level part)}",
+            r"F = m \left( g + \frac{a}{\mu} \right) S \quad \text{(moving a level part sideways)}",
+            r"F = \frac{m}{\mu}\, (g + a)\, S \quad \text{(upright face)}",
+            r"F_1 = \frac{F}{z}, \quad A_1 = \frac{F_1}{p_u}",
+            r"d = \sqrt{\frac{4\, A_1}{\pi}}",
+        ],
+    },
+    "mechanical/F-9504": {
+        "group": "vacuum-handling",
+        "slug": "f-9504-vacuum-evacuation-time",
+        "featured_case": "F-9504-V1",
+        "guidance": (
+            "Use this for the cycle time of a vacuum gripper or to choose an ejector or pump. Add up the volume "
+            "of cups, fittings, hoses and manifold; long hoses often hold most of it. Take the suction rate near "
+            "the vacuum you want, not the largest one in the catalogue. Porous parts need extra suction for the "
+            "leakage."
+        ),
+        "formulas_latex": [
+            r"p_e = p_{atm} - p_u",
+            r"t = \frac{k\, V}{S} \ln \frac{p_{atm}}{p_e}",
+            r"S = \frac{k\, V}{t} \ln \frac{p_{atm}}{p_e}",
+            r"V_a = V\, \frac{p_u}{p_{atm}}",
+        ],
+    },
+    "mechanical/F-9505": {
+        "group": "vacuum-handling",
+        "slug": "f-9505-vacuum-suction-rate",
+        "featured_case": "F-9505-V1",
+        "guidance": (
+            "Use this to pick an ejector or pump from a catalogue. For cardboard, wood or fabric measure the "
+            "leakage first: put one cup with a known ejector on the part and read the vacuum. The holding force "
+            "of the cups comes from mechanical/F-9502, the evacuation time from mechanical/F-9504."
+        ),
+        "formulas_latex": [
+            r"Q_S = z\, Q_Z(d)",
+            r"Q_L = z\, (Q_{L1} + 55.5\, C_L)",
+            r"Q_1 = k_L\, Q_L",
+            r"Q_t = \frac{3\, V}{T_2} + Q_L",
+            r"Q_{max} = \max(Q_S,\, Q_1,\, 2\, Q_t)",
+        ],
+    },
+    "mechanical/F-9507": {
+        "group": "vacuum-handling",
+        "slug": "f-9507-off-centre-suction-cups",
+        "featured_case": "F-9507-V1",
+        "guidance": (
+            "Use this when a part has its centre of gravity beside the middle of the gripper, or when the same "
+            "gripper lifts several parts. Size every cup for the most loaded one. If a cup comes out pressed, "
+            "spread the cups wider or move the gripper. For an even load use mechanical/F-9503."
+        ),
+        "formulas_latex": [
+            r"F = m\, (g + a), \quad n = n_x\, n_y",
+            r"J_x = n_y\, s_x^2\, \frac{n_x\, (n_x^2 - 1)}{12}, \quad J_y = n_x\, s_y^2\, \frac{n_y\, (n_y^2 - 1)}{12}",
+            r"k = \frac{e_x\, (n_x - 1)\, s_x}{2\, J_x} + \frac{e_y\, (n_y - 1)\, s_y}{2\, J_y}",
+            r"F_{max} = F \left( \frac{1}{n} + k \right), \quad F_{min} = F \left( \frac{1}{n} - k \right)",
+            r"k_e = \frac{n\, F_{max}}{F}",
+            r"d_S = \sqrt{\frac{4\, S\, F_{max}}{\pi\, p_u}}",
+            r"S_c = \frac{\pi\, d^2\, p_u}{4\, F_{max}}",
         ],
     },
 }

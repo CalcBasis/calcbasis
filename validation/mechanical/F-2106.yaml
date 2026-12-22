@@ -1,0 +1,89 @@
+calculation: mechanical/F-2106
+cases:
+- id: F-2106-V1
+  title: Five pistons of 20 mm, eccentricity 6 mm
+  kind: hand_calculation
+  source: 5 x π/4 x 2² x 1.2 = 18.8495559 cm³; at 1450 rpm and 0.95 25.965263 L/min.
+  inputs:
+    piston_count: 5
+    piston_diameter: 20 mm
+    eccentricity: 6 mm
+    speed: 1450 rpm
+    volumetric_efficiency: 0.95
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 18.8495559
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+      piston_stroke:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      flow:
+        value: 25.9652633
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-2106-V2
+  title: Cam motor with six lobes and two rows
+  kind: hand_calculation
+  source: '2 x 6 x 8 x π/4 x 4² x 1.8 = 2171.46884 cm³; work p·V per turn over 2π: 34.560000 N·m per bar.'
+  inputs:
+    piston_count: 8
+    piston_diameter: 40 mm
+    stroke: 18 mm
+    strokes_per_turn: 6
+    row_count: 2
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 2171.46884
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+      torque_per_bar:
+        value: 34.56
+        unit: N*m/bar
+        rel_tol: 1.0e-06
+- id: F-2106-B1
+  title: Stroke for 32 cm³
+  kind: boundary
+  source: 32/(5 x π/4 x 2²) = 2.0371833 cm, twice the eccentricity.
+  inputs:
+    piston_count: 5
+    piston_diameter: 20 mm
+    wanted_displacement: 32 cm**3/rev
+  expect:
+    results:
+      piston_stroke:
+        value: 0.0203718327
+        unit: m
+        rel_tol: 1.0e-06
+      eccentricity_needed:
+        value: 0.0101859164
+        unit: m
+        rel_tol: 1.0e-06
+      displacement:
+        value: 32.0
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+- id: F-2106-R1
+  title: Stroke and eccentricity
+  kind: reject
+  source: Only one of the two can be given.
+  inputs:
+    piston_count: 5
+    piston_diameter: 20 mm
+    eccentricity: 6 mm
+    stroke: 12 mm
+  expect_error: invalid_value
+- id: F-2106-R2
+  title: Half a piston
+  kind: reject
+  source: The number of pistons is a whole number.
+  inputs:
+    piston_count: 4.5
+    piston_diameter: 20 mm
+    eccentricity: 6 mm
+  expect_error: out_of_scope

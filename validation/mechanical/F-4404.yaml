@@ -1,0 +1,112 @@
+calculation: mechanical/F-4404
+cases:
+- id: F-4404-P1
+  title: 6 mm spool at 140 bar
+  kind: published
+  source: 'NPTEL 112106175, Module 2, Lecture 21, Example 1.2: 6 mm spool, constant 6.7, which stands for C_d = 6.7·√(870/10⁵)
+    = 0.625. Printed: flow gain 0.001494 m³/s per mm.'
+  inputs:
+    supply_pressure: 140 bar
+    spool_opening: 0.1 mm
+    spool_diameter: 6 mm
+    discharge_coefficient: 0.624934
+    density: 870 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      flow_gain:
+        value: 89.64
+        unit: L/min/mm
+        rel_tol: 0.002
+- id: F-4404-P2
+  title: 6 mm spool at 210 bar
+  kind: published
+  source: 'NPTEL 112106175, Module 2, Lecture 21, Example 1.2: 6 mm spool, constant 6.7, which stands for C_d = 6.7·√(870/10⁵)
+    = 0.625. Printed: flow gain 0.00183 m³/s per mm.'
+  inputs:
+    supply_pressure: 210 bar
+    spool_opening: 0.1 mm
+    spool_diameter: 6 mm
+    discharge_coefficient: 0.624934
+    density: 870 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      flow_gain:
+        value: 109.8
+        unit: L/min/mm
+        rel_tol: 0.002
+- id: F-4404-V1
+  title: Two thirds of 210 bar at the load
+  kind: hand_calculation
+  source: 'Numerical derivatives of Q = C_d·w·x·√((p_s - p_L)/ρ): K_q = 1.0763924 m²/s, K_c = 3.075407e-11 m³/(s·Pa).'
+  inputs:
+    supply_pressure: 210 bar
+    load_pressure: 140 bar
+    spool_opening: 0.4 mm
+    area_gradient: 20 mm
+    discharge_coefficient: 0.6
+    density: 870 kg/m**3
+  expect:
+    no_warnings: true
+    results:
+      flow_gain:
+        value: 64.5835465
+        unit: L/min/mm
+        rel_tol: 1.0e-06
+      flow_pressure_coefficient:
+        value: 0.184524419
+        unit: L/min/bar
+        rel_tol: 1.0e-05
+      pressure_gain:
+        value: 350.0
+        unit: bar/mm
+        rel_tol: 1.0e-05
+      load_flow:
+        value: 0.000430556977
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      no_load_flow:
+        value: 0.00074574656
+        unit: m**3/s
+        rel_tol: 1.0e-06
+- id: F-4404-B1
+  title: Spool in the middle
+  kind: boundary
+  source: Without opening there is no flow and, on paper, no loss with pressure; the flow gain remains.
+  inputs:
+    supply_pressure: 210 bar
+    spool_opening: 0 mm
+    area_gradient: 20 mm
+  expect:
+    results:
+      load_flow:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-09
+      flow_pressure_coefficient:
+        value: 0.0
+        unit: L/min/bar
+        abs_tol: 1.0e-09
+      flow_gain:
+        value: 111.861984
+        unit: L/min/mm
+        rel_tol: 1.0e-06
+- id: F-4404-R1
+  title: Load above the supply
+  kind: reject
+  source: A load of 220 bar cannot be moved with 210 bar.
+  inputs:
+    supply_pressure: 210 bar
+    load_pressure: 220 bar
+    spool_opening: 0.4 mm
+    area_gradient: 20 mm
+  expect_error: out_of_scope
+- id: F-4404-R2
+  title: No width
+  kind: reject
+  source: Neither the area gradient nor the diameter.
+  inputs:
+    supply_pressure: 210 bar
+    spool_opening: 0.4 mm
+  expect_error: missing_input

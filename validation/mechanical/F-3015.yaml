@@ -1,0 +1,104 @@
+calculation: mechanical/F-3015
+cases:
+- id: F-3015-V1
+  title: 0.5 mL/min on a 100 mm piston
+  kind: hand_calculation
+  source: 0.5 cm³/min over 78.54 cm² = 3.819719 mm/h; in 8 hours 30.557749 mm; 50 mm in 8 hours allow 0.8181231 mL/min.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    load_side: piston_side
+    holding_time: 8 h
+    leakage: 0.5 mL/min
+    allowed_drift: 50 mm
+  expect:
+    no_warnings: true
+    results:
+      drift_speed:
+        value: 1.06103295e-06
+        unit: m/s
+        rel_tol: 1.0e-06
+      drift:
+        value: 0.0305577491
+        unit: m
+        rel_tol: 1.0e-06
+      allowed_leakage:
+        value: 1.36353848e-08
+        unit: m**3/s
+        rel_tol: 1.0e-06
+- id: F-3015-V2
+  title: Leakage from a measured drift
+  kind: hand_calculation
+  source: '12 mm in 10 minutes on the rod side with 40.05531 cm²: 4.8066368 mL/min.'
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    load_side: rod_side
+    holding_time: 10 min
+    measured_drift: 12 mm
+  expect:
+    no_warnings: true
+    results:
+      leakage_flow:
+        value: 8.01106127e-08
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      drift:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+      drift_speed:
+        value: 72.0
+        unit: mm/h
+        rel_tol: 1.0e-06
+- id: F-3015-B1
+  title: No leakage
+  kind: boundary
+  source: A tight seat valve holds the load.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    load_side: piston_side
+    holding_time: 8 h
+    leakage: 0 mL/min
+  expect:
+    results:
+      drift:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: F-3015-B2
+  title: More than allowed
+  kind: boundary
+  source: 5 mL/min for 8 hours give 305.6 mm against 2 mm; flagged.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    load_side: piston_side
+    holding_time: 8 h
+    leakage: 5 mL/min
+    allowed_drift: 2 mm
+  expect:
+    warnings:
+    - drift_too_large
+    results:
+      drift:
+        value: 0.305577491
+        unit: m
+        rel_tol: 1.0e-06
+      allowed_leakage:
+        value: 5.45415391e-10
+        unit: m**3/s
+        rel_tol: 1.0e-06
+- id: F-3015-R1
+  title: Leakage and drift together
+  kind: reject
+  source: Give one of the two.
+  inputs:
+    bore_diameter: 100 mm
+    rod_diameter: 70 mm
+    load_side: piston_side
+    holding_time: 8 h
+    leakage: 5 mL/min
+    measured_drift: 3 mm
+  expect_error: invalid_value

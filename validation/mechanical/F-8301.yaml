@@ -1,0 +1,157 @@
+calculation: mechanical/F-8301
+cases:
+- id: F-8301-P1
+  title: Esposito Example 17.1
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 17.1: 5 in², 50 in³ of oil on each side, 2.59 lb·s²/in (1000 lb), 175000
+    psi. The notebook sets the loop gain to ω/3 and prints a repeatable error of 0.00138 in = 4 mA x 0.15 x 0.20/(ω/3),
+    so ω = 260.87 rad/s. Equal areas and a stroke of 20 in put 50 in³ on each side at mid-stroke.'
+  inputs:
+    piston_side_area: 5 in**2
+    rod_side_area: 5 in**2
+    stroke: 20 in
+    mass:
+      value: 453.578502
+      unit: kg
+    bulk_modulus: 175000 psi
+  expect:
+    no_warnings: true
+    results:
+      lowest_angular_frequency:
+        value: 260.869565
+        unit: rad/s
+        rel_tol: 0.005
+      softest_position:
+        value: 10.0
+        unit: in
+        rel_tol: 1.0e-06
+- id: F-8301-P2
+  title: Esposito Example 17.2
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 17.2: 32.3 cm², 819 cm³ on each side, 450 kg, 1200 MPa; printed repeatable
+    error 0.00352 cm = 4 mA x 2.46 x 0.031/(ω/3), so ω = 259.98 rad/s.'
+  inputs:
+    piston_side_area: 32.3 cm**2
+    rod_side_area: 32.3 cm**2
+    stroke:
+      value: 507.120743
+      unit: mm
+    mass: 450 kg
+    bulk_modulus: 1200 MPa
+  expect:
+    no_warnings: true
+    results:
+      lowest_angular_frequency:
+        value: 259.977273
+        unit: rad/s
+        rel_tol: 0.005
+- id: F-8301-V1
+  title: 80/45 cylinder with lines
+  kind: hand_calculation
+  source: 'Search for the smallest stiffness over the stroke: x = 440.697 mm, c = 23.799000 kN/mm, f = 20.047206 Hz; at
+    200 mm c = 30.497753 kN/mm and f = 22.693863 Hz.'
+  inputs:
+    piston_side_area: 50.2655 cm**2
+    rod_side_area: 34.3612 cm**2
+    stroke: 800 mm
+    mass: 1500 kg
+    bulk_modulus: 1400 MPa
+    piston_side_line_volume: 0.5 L
+    rod_side_line_volume: 0.3 L
+    position: 200 mm
+  expect:
+    no_warnings: true
+    results:
+      softest_position:
+        value: 440.69731
+        unit: mm
+        rel_tol: 1.0e-05
+      lowest_stiffness:
+        value: 23.7989999
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      lowest_frequency:
+        value: 20.0472061
+        unit: Hz
+        rel_tol: 1.0e-06
+      stiffness_at_position:
+        value: 30.4977529
+        unit: kN/mm
+        rel_tol: 1.0e-06
+      frequency_at_position:
+        value: 22.6938627
+        unit: Hz
+        rel_tol: 1.0e-06
+- id: F-8301-V2
+  title: 'Equal areas: the classic formula'
+  kind: hand_calculation
+  source: 'ω = √(4·K·A²/(V·m)) with V = 20 cm² x 500 mm = 1 L: 167.332005 rad/s at mid-stroke.'
+  inputs:
+    piston_side_area: 20 cm**2
+    rod_side_area: 20 cm**2
+    stroke: 500 mm
+    mass: 800 kg
+    bulk_modulus: 1400 MPa
+  expect:
+    no_warnings: true
+    results:
+      lowest_angular_frequency:
+        value: 167.332005
+        unit: rad/s
+        rel_tol: 1.0e-06
+      softest_position:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-8301-B1
+  title: Long line on one side
+  kind: boundary
+  source: 'With 10 L on the piston side the softest point is the retracted end: c = 12.740000 kN/mm.'
+  inputs:
+    piston_side_area: 10 cm**2
+    rod_side_area: 9 cm**2
+    stroke: 100 mm
+    mass: 100 kg
+    bulk_modulus: 1400 MPa
+    piston_side_line_volume: 10 L
+  expect:
+    results:
+      softest_position:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      lowest_stiffness:
+        value: 12.74
+        unit: kN/mm
+        rel_tol: 1.0e-06
+- id: F-8301-B2
+  title: Position at the end without line volume
+  kind: boundary
+  source: The rod side holds no oil, its stiffness has no limit; flagged.
+  inputs:
+    piston_side_area: 20 cm**2
+    rod_side_area: 20 cm**2
+    stroke: 500 mm
+    mass: 800 kg
+    bulk_modulus: 1400 MPa
+    position: 500 mm
+  expect:
+    warnings:
+    - no_oil_on_one_side
+    results:
+      lowest_angular_frequency:
+        value: 167.332005
+        unit: rad/s
+        rel_tol: 1.0e-06
+- id: F-8301-R1
+  title: Position outside the stroke
+  kind: reject
+  source: 600 mm do not exist on a stroke of 500 mm.
+  inputs:
+    piston_side_area: 20 cm**2
+    rod_side_area: 20 cm**2
+    stroke: 500 mm
+    mass: 800 kg
+    bulk_modulus: 1400 MPa
+    position: 600 mm
+  expect_error: out_of_scope

@@ -1,0 +1,191 @@
+calculation: mechanical/F-2210
+cases:
+- id: F-2210-P1
+  title: Vehicle of 35 lb, forces
+  kind: published
+  source: 'University of Florida EML2322L, drive wheel motor torque calculations, 35 lb vehicle on 4 in wheels, 1.5 ft/s
+    in 1 s, 2° slope, rolling coefficient 0.010. Printed: rolling 0.35 lb, grade 1.2 lb, acceleration 1.6 lb.'
+  inputs:
+    vehicle_mass: 15.87573295 kg
+    grade: 0.03492076949174773
+    rolling_coefficient: 0.01
+    speed: 1.5 ft/s
+    acceleration_time: 1 s
+    wheel_diameter: 8 in
+    driven_wheels: 2
+    ground_friction: 0.4
+    driven_weight_share: 0.5714285714285714
+  expect:
+    no_warnings: true
+    results:
+      rolling_force:
+        value: 1.55687757
+        unit: N
+        rel_tol: 0.01
+      grade_force:
+        value: 5.33786594
+        unit: N
+        rel_tol: 0.025
+      acceleration_force:
+        value: 7.11715458
+        unit: N
+        rel_tol: 0.025
+      traction_force:
+        value: 14.2343092
+        unit: N
+        rel_tol: 0.02
+- id: F-2210-P2
+  title: Vehicle of 35 lb, wheel torque with the resistance factor
+  kind: published
+  source: 'University of Florida EML2322L, drive wheel motor torque calculations, 35 lb vehicle on 4 in wheels, 1.5 ft/s
+    in 1 s, 2° slope, rolling coefficient 0.010. The sheet adds 10 % for losses: 3.2 x 1.1 x 4 in = 14 lb·in for all wheels,
+    here as an efficiency of 1/1.1 with one driven wheel. The slip limit of a wheel with 10 lb and a friction of 0.4 is
+    printed as 16 lb·in, which is 4 lb at 4 in.'
+  inputs:
+    vehicle_mass: 15.87573295 kg
+    grade: 0.03492076949174773
+    rolling_coefficient: 0.01
+    speed: 1.5 ft/s
+    acceleration_time: 1 s
+    wheel_diameter: 8 in
+    driven_wheels: 1
+    gear_efficiency: 0.9090909090909091
+    ground_friction: 0.4
+    driven_weight_share: 0.2857142857142857
+  expect:
+    no_warnings: true
+    results:
+      motor_torque:
+        value: 1.58178761
+        unit: N*m
+        rel_tol: 0.02
+      slip_limit:
+        value: 17.7928865
+        unit: N
+        rel_tol: 0.001
+- id: F-2210-V1
+  title: 8 t machine on a 25 % slope
+  kind: hand_calculation
+  source: Forces 2283.324 + 19027.696 + 2962.963 + 2000 = 26273.982 N; 5254.7965 N·m per wheel; motor 184.37882 N·m at 795.77472
+    rpm; 2π·T/(V·η) = 279.82761 bar.
+  inputs:
+    vehicle_mass: 8000 kg
+    grade: 25 %
+    rolling_coefficient: 0.03
+    speed: 4 km/h
+    acceleration_time: 3 s
+    pull_force: 2000 N
+    wheel_diameter: 800 mm
+    driven_wheels: 2
+    gear_ratio: 30
+    gear_efficiency: 0.95
+    displacement: 45 cm**3/rev
+    motor_mechanical_efficiency: 0.92
+    motor_volumetric_efficiency: 0.96
+  expect:
+    no_warnings: true
+    results:
+      traction_force:
+        value: 26273.9824
+        unit: N
+        rel_tol: 1.0e-06
+      wheel_torque:
+        value: 5254.79647
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_torque:
+        value: 184.378824
+        unit: N*m
+        rel_tol: 1.0e-06
+      motor_speed:
+        value: 795.774715
+        unit: rpm
+        rel_tol: 1.0e-06
+      pressure_difference:
+        value: 27982761.2
+        unit: Pa
+        rel_tol: 1.0e-06
+      total_flow:
+        value: 0.00124339799
+        unit: m**3/s
+        rel_tol: 1.0e-06
+      wheel_power:
+        value: 29193.3137
+        unit: W
+        rel_tol: 1.0e-06
+- id: F-2210-B1
+  title: Level ground at steady speed
+  kind: boundary
+  source: 'Only the rolling resistance is left: 0.02 x 2000 x 9.80665 N.'
+  inputs:
+    vehicle_mass: 2000 kg
+    rolling_coefficient: 0.02
+    speed: 10 km/h
+    wheel_diameter: 600 mm
+    driven_wheels: 4
+  expect:
+    results:
+      traction_force:
+        value: 392.266
+        unit: N
+        rel_tol: 1.0e-06
+      grade_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      acceleration_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      wheel_torque:
+        value: 29.41995
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: F-2210-B2
+  title: Two of four wheels driven on a steep slope
+  kind: boundary
+  source: Half of the weight on driven wheels with a friction of 0.5 does not hold a 40 % slope; flagged.
+  inputs:
+    vehicle_mass: 8000 kg
+    grade: 0.4
+    rolling_coefficient: 0.03
+    speed: 4 km/h
+    wheel_diameter: 800 mm
+    driven_wheels: 2
+    ground_friction: 0.5
+    driven_weight_share: 0.5
+  expect:
+    warnings:
+    - wheels_slip
+    results:
+      traction_force:
+        value: 31322.046
+        unit: N
+        rel_tol: 1.0e-06
+      slip_limit:
+        value: 18210.4919
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-2210-R1
+  title: Rolling downhill
+  kind: reject
+  source: On a 10 % downhill grade with a rolling coefficient of 0.02 the vehicle rolls by itself.
+  inputs:
+    vehicle_mass: 2000 kg
+    grade: -0.1
+    rolling_coefficient: 0.02
+    speed: 10 km/h
+    wheel_diameter: 600 mm
+    driven_wheels: 4
+  expect_error: out_of_scope
+- id: F-2210-R2
+  title: Two and a half wheels
+  kind: reject
+  source: The number of wheels is a whole number.
+  inputs:
+    vehicle_mass: 2000 kg
+    rolling_coefficient: 0.02
+    speed: 10 km/h
+    wheel_diameter: 600 mm
+    driven_wheels: 2.5
+  expect_error: out_of_scope

@@ -1,0 +1,149 @@
+calculation: mechanical/F-9304
+cases:
+- id: F-9304-P1
+  title: Esposito Example 13.8
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 13.8: 100 scfm from 14.7 to 114.7 psi absolute with 75 %. Printed: 24.0
+    hp.'
+  inputs:
+    intake_pressure: 14.7 psi
+    compressor_efficiency: 0.75
+    free_air_flow: 100 ft**3/min
+    discharge_pressure: 100 psi
+  expect:
+    no_warnings: true
+    results:
+      shaft_power:
+        value: 24.0
+        unit: hp
+        rel_tol: 0.005
+- id: F-9304-P2
+  title: Esposito Example 14.3 at 100 psig
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 14.3: 270 scfm to 100 psig with 75 %. Printed: 64.7 hp.'
+  inputs:
+    intake_pressure: 14.7 psi
+    compressor_efficiency: 0.75
+    free_air_flow: 270 ft**3/min
+    discharge_pressure: 100 psi
+  expect:
+    no_warnings: true
+    results:
+      shaft_power:
+        value: 64.7
+        unit: hp
+        rel_tol: 0.005
+- id: F-9304-P3
+  title: Esposito Example 14.3 at 115 psig
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 14.3: 270 scfm to 115 psig with 75 %. Printed: 69.9 hp.'
+  inputs:
+    intake_pressure: 14.7 psi
+    compressor_efficiency: 0.75
+    free_air_flow: 270 ft**3/min
+    discharge_pressure: 115 psi
+  expect:
+    no_warnings: true
+    results:
+      shaft_power:
+        value: 69.9
+        unit: hp
+        rel_tol: 0.005
+- id: F-9304-V1
+  title: 10 m³/min to 7 bar in one stage
+  kind: hand_calculation
+  source: Adding up V·dp from 1 to 8 bar gives 47.334428 kW; isothermal 16.6667 x ln 8 = 34.657359 kW. /0.75/0.93 = 67.862979
+    kW at the motor. Outlet 293.15 x 8^(2/7) = 531.0258 K.
+  inputs:
+    free_air_flow: 10 m**3/min
+    discharge_pressure: 7 bar
+    compressor_efficiency: 0.75
+    motor_efficiency: 0.93
+  expect:
+    no_warnings: true
+    results:
+      isentropic_power:
+        value: 47334.4275
+        unit: W
+        rel_tol: 1.0e-06
+      isothermal_power:
+        value: 34657.359
+        unit: W
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 63112.57
+        unit: W
+        rel_tol: 1.0e-06
+      electric_power:
+        value: 67862.9785
+        unit: W
+        rel_tol: 1.0e-06
+      specific_power:
+        value: 6.78629785
+        unit: kW*min/m**3
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 257.875784
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-9304-V2
+  title: Two stages to 15 bar
+  kind: hand_calculation
+  source: 16 = 4 x 4; each stage takes 28.349667 kW, together 56.699334 kW; one stage would take 70.4771 kW.
+  inputs:
+    free_air_flow: 10 m**3/min
+    discharge_pressure: 15 bar
+    compressor_efficiency: 1
+    stages: 2
+  expect:
+    no_warnings: true
+    results:
+      isentropic_power:
+        value: 56699.3337
+        unit: W
+        rel_tol: 1.0e-06
+      stage_ratio:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      discharge_temperature:
+        value: 162.469226
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-9304-B1
+  title: Hardly any pressure
+  kind: boundary
+  source: 'A blower at 1 mbar: the isentropic and the isothermal power both come close to Δp·Q = 100 Pa x 1/60 m³/s.'
+  inputs:
+    free_air_flow: 1 m**3/min
+    discharge_pressure: 0.001 bar
+    compressor_efficiency: 1
+  expect:
+    results:
+      isentropic_power:
+        value: 1.66666667
+        unit: W
+        rel_tol: 0.001
+      isothermal_power:
+        value: 1.66666667
+        unit: W
+        rel_tol: 0.001
+- id: F-9304-R1
+  title: Half a stage
+  kind: reject
+  source: The number of stages is a whole number.
+  inputs:
+    free_air_flow: 1 m**3/min
+    discharge_pressure: 7 bar
+    compressor_efficiency: 0.7
+    stages: 1.5
+  expect_error: out_of_scope
+- id: F-9304-R2
+  title: No efficiency
+  kind: reject
+  source: An efficiency of 0 is not possible.
+  inputs:
+    free_air_flow: 1 m**3/min
+    discharge_pressure: 7 bar
+    compressor_efficiency: 0
+  expect_error: out_of_scope

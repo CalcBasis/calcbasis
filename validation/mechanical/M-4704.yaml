@@ -1,0 +1,179 @@
+calculation: mechanical/M-4704
+cases:
+- id: M-4704-V1
+  title: Sun drives, ring gear held
+  kind: hand_calculation
+  source: 'i_0 = −3, η_0 = 0.98. Of the power, 1125/1500 = 0.75 rolls through the meshes and loses 2 %: η = 1 −
+    0.75·0.02 = 0.985. T_r = 3·0.98 = 2.94·T_s, T_c = −3.94·T_s.'
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    basic_efficiency: 0.98
+    sun_speed:
+      value: 1500
+      unit: rpm
+    ring_speed:
+      value: 0
+      unit: rpm
+    input_power:
+      value: 10
+      unit: kW
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 98.5
+        unit: percent
+        rel_tol: 1.0e-06
+      rolling_power_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      ring_torque_ratio:
+        value: 2.94
+        unit: '1'
+        rel_tol: 1.0e-06
+      carrier_torque_ratio:
+        value: -3.94
+        unit: '1'
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 0.15
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-4704-V2
+  title: Carrier drives
+  kind: hand_calculation
+  source: 'The same set speeding up: the rolling power now enters at the ring gear, T_r = 3/0.98·T_s, η = 4/(1 +
+    3/0.98) = 0.98492462.'
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    basic_efficiency: 0.98
+    carrier_speed:
+      value: 375
+      unit: rpm
+    ring_speed:
+      value: 0
+      unit: rpm
+    driver: carrier
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 98.4924623
+        unit: percent
+        rel_tol: 1.0e-06
+      sun_speed_result:
+        value: 1500.0
+        unit: rpm
+        rel_tol: 1.0e-06
+- id: M-4704-X1
+  title: Differential with three moving members, energy balance
+  kind: cross_check
+  source: 'z_s = 30, z_r = 75, sun 1000 and carrier 400 rpm, so the ring gear turns at 160 rpm. Solved from the
+    energy balance with a loss of 3 % of the rolling power: the loss is 0.01296830 of the power entering.'
+  inputs:
+    sun_teeth: 30
+    ring_teeth: 75
+    basic_efficiency: 0.97
+    sun_speed:
+      value: 1000
+      unit: rpm
+    carrier_speed:
+      value: 400
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 98.70317
+        unit: percent
+        rel_tol: 1.0e-06
+      ring_speed_result:
+        value: 160.0
+        unit: rpm
+        rel_tol: 1.0e-06
+      rolling_power_ratio:
+        value: 0.432276657
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4704-X2
+  title: Very high ratio with two external meshes
+  kind: cross_check
+  source: 'i_0 = 100·100/(99·101) = 1.00010001, ring member held, carrier drives. The rolling power is enormous:
+    the energy balance gives an efficiency of 0.487611 %.'
+  inputs:
+    basic_ratio: 1.00010001
+    basic_efficiency: 0.98
+    carrier_speed:
+      value: 1000
+      unit: rpm
+    ring_speed:
+      value: 0
+      unit: rpm
+    driver: carrier
+  expect:
+    warnings:
+    - low_efficiency
+    results:
+      efficiency:
+        value: 0.487610708
+        unit: percent
+        rel_tol: 2.0e-06
+- id: M-4704-B1
+  title: Turning as a block
+  kind: boundary
+  source: 'Sun and carrier at the same speed: nothing rolls and nothing is lost.'
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    basic_efficiency: 0.98
+    sun_speed:
+      value: 500
+      unit: rpm
+    carrier_speed:
+      value: 500
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      efficiency:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      rolling_power_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: M-4704-R1
+  title: Self-locking
+  kind: reject
+  source: The set with the very high ratio cannot be driven from its slow-running sun member.
+  inputs:
+    basic_ratio: 1.00010001
+    basic_efficiency: 0.98
+    carrier_speed:
+      value: 1000
+      unit: rpm
+    ring_speed:
+      value: 0
+      unit: rpm
+    driver: sun
+  expect_error: out_of_scope
+- id: M-4704-R2
+  title: Held member as driver
+  kind: reject
+  source: The ring gear stands still and cannot drive.
+  inputs:
+    sun_teeth: 24
+    ring_teeth: 72
+    basic_efficiency: 0.98
+    sun_speed:
+      value: 1500
+      unit: rpm
+    ring_speed:
+      value: 0
+      unit: rpm
+    driver: ring
+  expect_error: invalid_value

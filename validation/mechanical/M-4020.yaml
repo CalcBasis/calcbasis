@@ -1,0 +1,183 @@
+calculation: mechanical/M-4020
+cases:
+- id: M-4020-V1
+  title: Full disk, m = 4 mm, z = 50, 40 mm wide
+  kind: hand_calculation
+  source: m = π/4·7850·0.04·(0.2² − 0.04²) = 9.470017 kg, J = m·(0.2² + 0.04²)/8 = 0.04924409 kg·m², GD² = 4·J.
+    At 1500 rpm ½·J·157.0796² = 0.607525 kJ.
+  inputs:
+    diameter:
+      value: 200
+      unit: mm
+    face_width:
+      value: 40
+      unit: mm
+    bore:
+      value: 40
+      unit: mm
+    speed:
+      value: 1500
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      mass:
+        value: 9.47001689
+        unit: kg
+        rel_tol: 1.0e-06
+      inertia:
+        value: 0.0492440879
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      flywheel_effect:
+        value: 0.196976351
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      gyration_radius:
+        value: 72.1110255
+        unit: mm
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 0.607524583
+        unit: kJ
+        rel_tol: 1.0e-06
+      solid_ratio:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-4020-X1
+  title: Cast gear with web and six holes, integrated
+  kind: cross_check
+  source: 'Ø300 rim down to Ø260, 50 mm wide; web 12 mm; hub Ø90, 70 mm wide, bore 50; six holes Ø40 on Ø175; 7200
+    kg/m³. Numerical integration over the radius with the material share of each circle: 11.936293 kg and 0.16079379
+    kg·m².'
+  inputs:
+    diameter:
+      value: 300
+      unit: mm
+    face_width:
+      value: 50
+      unit: mm
+    bore:
+      value: 50
+      unit: mm
+    density:
+      value: 7200
+      unit: kg/m**3
+    rim_inside_diameter:
+      value: 260
+      unit: mm
+    hub_diameter:
+      value: 90
+      unit: mm
+    web_thickness:
+      value: 12
+      unit: mm
+    hub_width:
+      value: 70
+      unit: mm
+    holes: 6
+    hole_diameter:
+      value: 40
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      mass:
+        value: 11.9362928
+        unit: kg
+        rel_tol: 1.0e-05
+      inertia:
+        value: 0.16079379
+        unit: kg*m**2
+        rel_tol: 1.0e-05
+- id: M-4020-X2
+  title: Real teeth against the smooth cylinder
+  kind: cross_check
+  source: 'The gear of the first case with its teeth: a rack rolled numerically gives the share of tooth on each
+    circle between 190 and 208 mm. Integrated, J = 0.0488791 kg·m², -0.74 % from the smooth cylinder of Ø200.'
+  inputs:
+    diameter:
+      value: 200
+      unit: mm
+    face_width:
+      value: 40
+      unit: mm
+    bore:
+      value: 40
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      inertia:
+        value: 0.0488790527
+        unit: kg*m**2
+        rel_tol: 0.015
+- id: M-4020-B1
+  title: Thin rim
+  kind: boundary
+  source: 'Almost all mass at the rim: hub and web of 0.001 mm weigh nothing, J is that of the ring Ø200/Ø199: m·(0.2²
+    + 0.199²)/8.'
+  inputs:
+    diameter:
+      value: 200
+      unit: mm
+    face_width:
+      value: 10
+      unit: mm
+    rim_inside_diameter:
+      value: 199
+      unit: mm
+    hub_diameter:
+      value: 1
+      unit: mm
+    web_thickness:
+      value: 1.0e-06
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      inertia:
+        value: 0.000244771568
+        unit: kg*m**2
+        rel_tol: 1.0e-05
+- id: M-4020-R1
+  title: Holes too large
+  kind: reject
+  source: Holes of 100 mm do not fit into a web that is 85 mm high.
+  inputs:
+    diameter:
+      value: 300
+      unit: mm
+    face_width:
+      value: 50
+      unit: mm
+    rim_inside_diameter:
+      value: 260
+      unit: mm
+    hub_diameter:
+      value: 90
+      unit: mm
+    web_thickness:
+      value: 12
+      unit: mm
+    holes: 4
+    hole_diameter:
+      value: 100
+      unit: mm
+  expect_error: invalid_value
+- id: M-4020-R2
+  title: Web without hub
+  kind: reject
+  source: A rim alone does not describe the web.
+  inputs:
+    diameter:
+      value: 300
+      unit: mm
+    face_width:
+      value: 50
+      unit: mm
+    rim_inside_diameter:
+      value: 260
+      unit: mm
+  expect_error: missing_input

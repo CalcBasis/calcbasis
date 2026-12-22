@@ -1,0 +1,344 @@
+calculation: mechanical/M-2101
+cases:
+- id: M-2101-V1
+  title: Uniform shaft with one load between the bearings
+  kind: hand_calculation
+  source: Table formulas of the hinged beam, I = π·50⁴/64 = 306796.158 mm⁴, F = 5 kN at a = 300, b = 700, L = 1000
+    mm. θ_A = F·a·b(L + b)/(6LEI) = 4.707278 mrad, θ_B = F·a·b(L + a)/(6LEI) = 3.599683 mrad. y_max = F·a(L² − a²)^1.5/(9√3·L·E·I)
+    = 1.321701 mm at 449.2429 mm; under the load F·a²b²/(3EIL) = 1.162975 mm. M = 3.5 x 300 = 1050 N·m, σ = 85.5617
+    MPa.
+  inputs:
+    sections:
+    - length:
+        value: 1000
+        unit: mm
+      outer_diameter:
+        value: 50
+        unit: mm
+    bearing_a_position:
+      value: 0
+      unit: mm
+    bearing_b_position:
+      value: 1000
+      unit: mm
+    loads:
+    - position:
+        value: 300
+        unit: mm
+      force:
+        value: 5
+        unit: kN
+    check_position:
+      value: 300
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slope_a:
+        value: 4.70727785
+        unit: mrad
+        rel_tol: 1.0e-06
+      slope_b:
+        value: 3.59968306
+        unit: mrad
+        rel_tol: 1.0e-06
+      max_deflection:
+        value: 1.32170056
+        unit: mm
+        rel_tol: 1.0e-06
+      max_deflection_position:
+        value: 449.242945
+        unit: mm
+        rel_tol: 1.0e-05
+      deflection_at_check:
+        value: 1.16297453
+        unit: mm
+        rel_tol: 1.0e-06
+      reaction_a:
+        value: 3.5
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_b:
+        value: 1.5
+        unit: kN
+        rel_tol: 1.0e-06
+      max_bending_stress:
+        value: 85.5616974
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2101-V2
+  title: Overhung pulley
+  kind: hand_calculation
+  source: 40 mm shaft, bearings at 0 and 600 mm, 4 kN at the overhang c = 150 mm. End deflection F·c²(L + c)/(3EI)
+    = 0.869171 mm, end slope F·c(2L + 3c)/(6EI) = 6.373924 mrad; slopes in the bearings F·c·L/(6EI) = 2.317790 and
+    twice that. Reactions −1 and 5 kN, given as amounts.
+  inputs:
+    sections:
+    - length:
+        value: 750
+        unit: mm
+      outer_diameter:
+        value: 40
+        unit: mm
+    bearing_a_position:
+      value: 0
+      unit: mm
+    bearing_b_position:
+      value: 600
+      unit: mm
+    loads:
+    - position:
+        value: 750
+        unit: mm
+      force:
+        value: 4
+        unit: kN
+    check_position:
+      value: 750
+      unit: mm
+    allowable_slope:
+      value: 1
+      unit: mrad
+  expect:
+    warnings:
+    - slope_too_large
+    results:
+      max_deflection:
+        value: 0.869171413
+        unit: mm
+        rel_tol: 1.0e-06
+      max_deflection_position:
+        value: 750.0
+        unit: mm
+        rel_tol: 1.0e-06
+      slope_at_check:
+        value: 6.37392369
+        unit: mrad
+        rel_tol: 1.0e-06
+      slope_a:
+        value: 2.31779043
+        unit: mrad
+        rel_tol: 1.0e-06
+      slope_b:
+        value: 4.63558087
+        unit: mrad
+        rel_tol: 1.0e-06
+      reaction_a:
+        value: 1.0
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_b:
+        value: 5.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-2101-X1
+  title: Five steps, loads in two planes and an overhang against a finite element model
+  kind: cross_check
+  source: 'Hermite beam elements of 5 mm, solved for each plane and added as vectors: slopes 0.987124 and 0.848936
+    mrad, 0.134638 mm at the gear at 250 mm, 0.149516 mm at the right end. Reactions from the moments about each
+    bearing: 3.901317 and 4.347828 kN.'
+  inputs:
+    sections:
+    - length:
+        value: 100
+        unit: mm
+      outer_diameter:
+        value: 40
+        unit: mm
+    - length:
+        value: 200
+        unit: mm
+      outer_diameter:
+        value: 60
+        unit: mm
+    - length:
+        value: 250
+        unit: mm
+      outer_diameter:
+        value: 70
+        unit: mm
+      inner_diameter:
+        value: 30
+        unit: mm
+    - length:
+        value: 150
+        unit: mm
+      outer_diameter:
+        value: 50
+        unit: mm
+    - length:
+        value: 100
+        unit: mm
+      outer_diameter:
+        value: 35
+        unit: mm
+    bearing_a_position:
+      value: 50
+      unit: mm
+    bearing_b_position:
+      value: 650
+      unit: mm
+    loads:
+    - position:
+        value: 250
+        unit: mm
+      force:
+        value: 6
+        unit: kN
+      force_second_plane:
+        value: 2.5
+        unit: kN
+    - position:
+        value: 480
+        unit: mm
+      force:
+        value: -3
+        unit: kN
+      force_second_plane:
+        value: 4
+        unit: kN
+    - position:
+        value: 780
+        unit: mm
+      force:
+        value: 2
+        unit: kN
+    check_position:
+      value: 250
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      slope_a:
+        value: 0.987123804
+        unit: mrad
+        rel_tol: 1.0e-06
+      slope_b:
+        value: 0.848935842
+        unit: mrad
+        rel_tol: 1.0e-06
+      deflection_at_check:
+        value: 0.134637778
+        unit: mm
+        rel_tol: 1.0e-06
+      slope_at_check:
+        value: 0.300268462
+        unit: mrad
+        rel_tol: 1.0e-06
+      max_deflection:
+        value: 0.149516464
+        unit: mm
+        rel_tol: 1.0e-06
+      reaction_a:
+        value: 3.90131744
+        unit: kN
+        rel_tol: 1.0e-06
+      reaction_b:
+        value: 4.34782832
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-2101-B1
+  title: Load in the middle, at exactly the allowable deflection
+  kind: boundary
+  source: y = F·L³/(48EI) = 1.648207 mm at 500 mm. A limit a hair above gives no warning. The same shaft cut into
+    two steps of 500 mm.
+  inputs:
+    sections:
+    - length:
+        value: 500
+        unit: mm
+      outer_diameter:
+        value: 50
+        unit: mm
+    - length:
+        value: 500
+        unit: mm
+      outer_diameter:
+        value: 50
+        unit: mm
+    bearing_a_position:
+      value: 0
+      unit: mm
+    bearing_b_position:
+      value: 1000
+      unit: mm
+    loads:
+    - position:
+        value: 500
+        unit: mm
+      force:
+        value: 5
+        unit: kN
+    allowable_deflection:
+      value: 1.64820653205
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      max_deflection:
+        value: 1.64820653
+        unit: mm
+        rel_tol: 1.0e-06
+      max_deflection_position:
+        value: 500.0
+        unit: mm
+        rel_tol: 1.0e-05
+      slope_a:
+        value: 4.94461959
+        unit: mrad
+        rel_tol: 1.0e-06
+- id: M-2101-R1
+  title: Bearing beyond the end of the shaft
+  kind: reject
+  source: The shaft ends at 1000 mm.
+  inputs:
+    sections:
+    - length:
+        value: 1000
+        unit: mm
+      outer_diameter:
+        value: 50
+        unit: mm
+    bearing_a_position:
+      value: 0
+      unit: mm
+    bearing_b_position:
+      value: 1100
+      unit: mm
+    loads:
+    - position:
+        value: 300
+        unit: mm
+      force:
+        value: 5
+        unit: kN
+  expect_error: invalid_value
+- id: M-2101-R2
+  title: Bore as large as the step
+  kind: reject
+  source: The bore must be smaller than the diameter.
+  inputs:
+    sections:
+    - length:
+        value: 1000
+        unit: mm
+      outer_diameter:
+        value: 50
+        unit: mm
+      inner_diameter:
+        value: 50
+        unit: mm
+    bearing_a_position:
+      value: 0
+      unit: mm
+    bearing_b_position:
+      value: 1000
+      unit: mm
+    loads:
+    - position:
+        value: 300
+        unit: mm
+      force:
+        value: 5
+        unit: kN
+  expect_error: out_of_scope

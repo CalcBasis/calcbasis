@@ -1,0 +1,104 @@
+calculation: mechanical/F-8101
+cases:
+- id: F-8101-V1
+  title: Clamping cylinder, laminar leakage
+  kind: hand_calculation
+  source: dp/dt = 1400 MPa x 10 cm³/min/2 L = 1.1666667 bar/s; τ = 200/1.16667 = 171.42857 s; after 60 s 200 x e^(-60/τ)
+    = 140.937618 bar; 160 bar after τ·ln 1.25 = 38.253180 s.
+  inputs:
+    trapped_volume: 2 L
+    bulk_modulus: 1400 MPa
+    start_pressure: 200 bar
+    leakage_flow: 10 cm**3/min
+    time: 60 s
+    lowest_pressure: 160 bar
+  expect:
+    no_warnings: true
+    results:
+      initial_rate:
+        value: 1.16666667
+        unit: bar/s
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 171.428571
+        unit: s
+        rel_tol: 1.0e-06
+      pressure_after:
+        value: 140.937618
+        unit: bar
+        rel_tol: 1.0e-06
+      holding_time:
+        value: 38.2531802
+        unit: s
+        rel_tol: 1.0e-06
+      pressure_lost:
+        value: 59.0623821
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-8101-V2
+  title: Constant leakage
+  kind: hand_calculation
+  source: 'The same volume loses 1.166667 bar/s all the time: after 30 s 165.000000 bar; 40 bar are lost after 34.285714
+    s.'
+  inputs:
+    trapped_volume: 2 L
+    bulk_modulus: 1400 MPa
+    start_pressure: 200 bar
+    leakage_flow: 10 cm**3/min
+    leakage_type: constant
+    time: 30 s
+    lowest_pressure: 160 bar
+  expect:
+    no_warnings: true
+    results:
+      pressure_after:
+        value: 165.0
+        unit: bar
+        rel_tol: 1.0e-06
+      holding_time:
+        value: 34.2857143
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-8101-B1
+  title: Constant leakage to the end
+  kind: boundary
+  source: After an hour nothing is left; the pressure stops at zero.
+  inputs:
+    trapped_volume: 2 L
+    bulk_modulus: 1400 MPa
+    start_pressure: 200 bar
+    leakage_flow: 10 cm**3/min
+    leakage_type: constant
+    time: 3600 s
+  expect:
+    results:
+      pressure_after:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+      pressure_lost:
+        value: 200.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-8101-R1
+  title: Limit above the start
+  kind: reject
+  source: The pressure only falls.
+  inputs:
+    trapped_volume: 2 L
+    bulk_modulus: 1400 MPa
+    start_pressure: 150 bar
+    leakage_flow: 10 cm**3/min
+    lowest_pressure: 160 bar
+  expect_error: out_of_scope
+- id: F-8101-R2
+  title: Laminar leakage to zero
+  kind: reject
+  source: An exponential decay never ends.
+  inputs:
+    trapped_volume: 2 L
+    bulk_modulus: 1400 MPa
+    start_pressure: 150 bar
+    leakage_flow: 10 cm**3/min
+    lowest_pressure: 0 bar
+  expect_error: out_of_scope

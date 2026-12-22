@@ -29,6 +29,12 @@ LOAD_GROUPS = {
         "description": "Roof snow distribution coefficients and the characteristic roof snow load of the "
         "Chinese load code from the basic snow pressure.",
     },
+    "seismic-gb": {
+        "name": "Seismic action to GB 50011 and GB 55002",
+        "name_zh": "地震作用（国标 GB 50011、GB 55002）",
+        "description": "Seismic influence coefficients, the design response curve, gravity representative values, "
+        "the base shear method and the minimum seismic shear of the Chinese seismic codes.",
+    },
     "wind-gb": {
         "name": "Wind loads to GB 50009",
         "name_zh": "风荷载（国标 GB 50009）",
@@ -38,6 +44,41 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "ψ_red q_k": r"\psi_{red} q_k",
+    "q_a,d + max(s_k, q_r)": r"q_{a,d} + \max(s_k, q_r)",
+    "max(s_k, q_r)": r"\max(s_k, q_r)",
+    "q_h s h": r"q_h s h",
+    "1.4 P_k": r"1.4 P_k",
+    "P_k/a²": r"P_k / a^2",
+    "q_eq,min": r"q_{eq,min}",
+    "η_r S_E": r"\eta_r S_E",
+    "N_cr,1": r"N_{cr,1}",
+    "V_m,max": r"V_{m,max}",
+    "θ_i/0.1": r"\theta_i / 0.1",
+    "δ_max/δ_avg": r"\delta_{max} / \delta_{avg}",
+    "K_i/K_i+1": r"K_i / K_{i+1}",
+    "K_i/K_avg3": r"K_i / \bar K_3",
+    "Δb/B": r"\Delta b / B",
+    "V_ui/V_ui+1": r"V_{ui} / V_{ui+1}",
+    "V_min/V_0": r"V_{min} / V_0",
+    "V_avg/V_0": r"\bar V / V_0",
+    "η_t S_E": r"\eta_t S_E",
+    "η_t,2": r"\eta_{t,2}",
+    "R/γ_RE": r"R / \gamma_{RE}",
+    "S γ_RE/R": r"S \gamma_{RE} / R",
+    "Δu_e": r"\Delta u_e",
+    "[θ_e]": r"[\theta_e]",
+    "[θ_e] h": r"[\theta_e] h",
+    "Δu_e/h": r"\Delta u_e / h",
+    "θ/[θ_e]": r"\theta / [\theta_e]",
+    "1/[θ_e]": r"1 / [\theta_e]",
+    "Δ_frame": r"\Delta_{frame}",
+    "1.5 N_Ev": r"1.5 N_{Ev}",
+    "ΔF_n": r"\Delta F_n",
+    "3F_n": r"3 F_n",
+    "ΣψQ": r"\sum \psi Q",
+    "ΣG_j": r"\sum G_j",
+    "V_Ek/ΣG_j": r"V_{Ek} / \sum G_j",
     "P_n": r"P_n",
     "c_prob": r"c_{prob}",
     "x_10": r"x_{10}",
@@ -414,6 +455,390 @@ LOADS = {
             r"\mu_r = 1.0\ (\alpha \le 25^\circ) \ \ldots\ 0\ (\alpha \ge 60^\circ)",
             r"\text{duopitch, non-uniform: } 0.75\,\mu_r,\ 1.25\,\mu_r",
             r"\mu_r = \frac{l}{8 f},\ 0.4 \le \mu_r \le 1.0; \quad \mu_{r,m} = 0.2 + 10 \frac{f}{l} \le 2.0",
+        ],
+    },
+    "mechanical/L-8003": {
+        "group": "seismic-gb",
+        "slug": "l-8003-gb-seismic-alpha-max",
+        "featured_case": "L-8003-V1",
+        "guidance": (
+            "Use this for αmax from the design basic acceleration of the site (intensity 6 to 9) and the "
+            "earthquake level. Frequent is for member strength checks, rare for deformation checks of weak "
+            "storeys. The acceleration of a town comes from GB 18306 and is an input. Go on to "
+            "mechanical/L-8005 for α at the structural period."
+        ),
+        "formulas_latex": [
+            r"\alpha_{max} = 0.04,\ 0.08,\ 0.12,\ 0.16,\ 0.24,\ 0.32 \quad \text{(frequent; 0.05g to 0.40g)}",
+            r"\alpha_{max} = 0.12,\ 0.23,\ 0.34,\ 0.45,\ 0.68,\ 0.90 \quad \text{(fortification)}",
+            r"\alpha_{max} = 0.28,\ 0.50,\ 0.72,\ 0.90,\ 1.20,\ 1.40 \quad \text{(rare)}",
+        ],
+    },
+    "mechanical/L-8004": {
+        "group": "seismic-gb",
+        "slug": "l-8004-gb-characteristic-period",
+        "featured_case": "L-8004-V1",
+        "guidance": (
+            "Use this for the characteristic period Tg from the design seismic group and the site class. For "
+            "rare earthquakes 0.05 s is added. Site classification is not done here; give the class from the "
+            "geotechnical report."
+        ),
+        "formulas_latex": [
+            r"T_g = 0.20,\ 0.25,\ 0.35,\ 0.45,\ 0.65\ \text{s} \quad \text{(group 1; I}_0\text{, I}_1\text{, II, III, IV)}",
+            r"T_g = 0.25 \ldots 0.75\ \text{s (group 2)}, \quad 0.30 \ldots 0.90\ \text{s (group 3)}",
+            r"T_{g,rare} = T_g + 0.05\ \text{s}",
+        ],
+    },
+    "mechanical/L-8005": {
+        "group": "seismic-gb",
+        "slug": "l-8005-gb-seismic-coefficient-curve",
+        "featured_case": "L-8005-V1",
+        "guidance": (
+            "Use this for the seismic influence coefficient α at a period up to 6 s, for any damping ratio. "
+            "Give αmax and Tg if known, or the design acceleration, group and site class to take them from the "
+            "tables. The result times the gravity load gives the base shear in mechanical/L-8101; for modal "
+            "analysis run it for each mode period."
+        ),
+        "formulas_latex": [
+            r"\alpha = [0.45 + 10 (\eta_2 - 0.45) T]\, \alpha_{max}\ (T < 0.1\ \text{s}); \quad \alpha = \eta_2 \alpha_{max}\ (0.1\ \text{s} \le T \le T_g)",
+            r"\alpha = \left( \frac{T_g}{T} \right)^{\gamma} \eta_2 \alpha_{max}\ (T \le 5 T_g); \quad \alpha = [\eta_2 0.2^{\gamma} - \eta_1 (T - 5 T_g)]\, \alpha_{max}\ (T \le 6\ \text{s})",
+            r"\gamma = 0.9 + \frac{0.05 - \zeta}{0.3 + 6 \zeta}",
+            r"\eta_1 = 0.02 + \frac{0.05 - \zeta}{4 + 32 \zeta} \ge 0, \quad \eta_2 = 1 + \frac{0.05 - \zeta}{0.08 + 1.6 \zeta} \ge 0.55",
+        ],
+    },
+    "mechanical/L-8006": {
+        "group": "seismic-gb",
+        "slug": "l-8006-gb-gravity-representative-value",
+        "featured_case": "L-8006-V1",
+        "guidance": (
+            "Use this for the gravity load representative value G_E of a storey or of the whole building for "
+            "seismic calculations. Give the self-weight and each variable load that applies; roof live load "
+            "and soft-hook crane loads are left out by the code. Use the result per storey in "
+            "mechanical/L-8101 and summed in mechanical/L-8103."
+        ),
+        "formulas_latex": [
+            r"G_E = G_k + \sum \psi_{E,i}\, Q_{k,i}",
+            r"\psi_E = 0.5\ \text{snow, dust}; \ 1.0,\ 0.8,\ 0.5\ \text{floor}; \ 0.3\ \text{hard-hook crane}; \ 0\ \text{roof live, soft-hook crane}",
+        ],
+    },
+    "mechanical/L-8101": {
+        "group": "seismic-gb",
+        "slug": "l-8101-gb-base-shear-method",
+        "featured_case": "L-8101-V1",
+        "guidance": (
+            "Use this for regular buildings up to about 40 m that deform mainly in shear. List the storey "
+            "gravity loads and heights from the base, choose the structure type and give α1, or T1, Tg and "
+            "αmax to read it from the curve. Ask for a storey number to get its force and shear; the forces of "
+            "all storeys are listed in the notes. Check the result against the minimum shear with "
+            "mechanical/L-8103."
+        ),
+        "formulas_latex": [
+            r"F_{Ek} = \alpha_1 G_{eq}, \quad G_{eq} = 0.85 \sum G_i",
+            r"F_i = \frac{G_i H_i}{\sum G_j H_j} F_{Ek} (1 - \delta_n), \quad \Delta F_n = \delta_n F_{Ek}",
+            r"\delta_n = 0.08 T_1 + 0.07,\ 0.08 T_1 + 0.01,\ 0.08 T_1 - 0.02 \quad (T_1 > 1.4 T_g)",
+            r"V_i = \sum_{j \ge i} F_j + \Delta F_n; \quad \text{roof projection: } 3 F_n",
+        ],
+    },
+    "mechanical/L-8103": {
+        "group": "seismic-gb",
+        "slug": "l-8103-gb-minimum-seismic-shear",
+        "featured_case": "L-8103-V1",
+        "guidance": (
+            "Use this to check the shear-to-weight ratio of each storey under the frequent earthquake. Give the "
+            "design acceleration and fundamental period; add the storey shear and the gravity load of the "
+            "storey and everything above to get the ratio and the factor needed to raise all storey shears."
+        ),
+        "formulas_latex": [
+            r"V_{Ek,i} \ge \lambda \sum G_j",
+            r"\lambda_0 = 0.008,\ 0.016,\ 0.024,\ 0.032,\ 0.048,\ 0.064",
+            r"\lambda = \lambda_0\ (T_1 < 3.5\ \text{s}), \quad \frac{9.5 - T_1}{6} \lambda_0, \quad 0.75 \lambda_0\ (T_1 > 5\ \text{s})",
+            r"\lambda \times 1.15 \ \text{(weak storey)}",
+        ],
+    },
+    "mechanical/L-8105": {
+        "group": "seismic-gb",
+        "slug": "l-8105-gb-edge-frame-torsion",
+        "featured_case": "L-8105-V1",
+        "guidance": (
+            "Use this when a regular structure is analysed without torsional coupling, to raise the seismic "
+            "effects of the edge frames parallel to the action. Choose the side; corner members take the "
+            "factors of both directions. Irregular structures need a coupled modal analysis instead."
+        ),
+        "formulas_latex": [
+            r"\eta_t = 1.15\ \text{(short side)}, \quad 1.05\ \text{(long side)}",
+            r"\eta_t \ge 1.3\ \text{(perimeter, small torsional stiffness)}",
+        ],
+    },
+    "mechanical/L-8106": {
+        "group": "seismic-gb",
+        "slug": "l-8106-gb-vertical-seismic-action",
+        "featured_case": "L-8106-V1",
+        "guidance": (
+            "Use this for the vertical seismic action of tall buildings at intensity 9, of roof trusses and "
+            "space grids over 24 m, and of long cantilevers and long spans at intensity 8 and 9. Choose the "
+            "method and give what it asks for; combine the result with mechanical/L-8107."
+        ),
+        "formulas_latex": [
+            r"F_{Evk} = 0.65\, \alpha_{max} \cdot 0.75 \sum G_i, \quad F_{vi} = \frac{G_i H_i}{\sum G_j H_j} F_{Evk}",
+            r"\text{storey effects} \times 1.5",
+            r"F_{Evk} = \alpha_v G_E \quad \text{(Table 5.3.2)}",
+            r"F_{Evk} = 0.10,\ 0.15,\ 0.20\, G_E \quad \text{(8, 8 at 0.30g, 9)}",
+        ],
+    },
+    "mechanical/L-8107": {
+        "group": "seismic-gb",
+        "slug": "l-8107-gb-seismic-load-combination",
+        "featured_case": "L-8107-V1",
+        "guidance": (
+            "Use this to combine the gravity, seismic and (where wind governs) wind effects of a member for "
+            "the seismic check. Give effects of one kind with their signs, choose the action case, and "
+            "divide the resistance by γRE of mechanical/L-8108."
+        ),
+        "formulas_latex": [
+            r"S = \gamma_G S_{GE} + \gamma_{Eh} S_{Ehk} + \gamma_{Ev} S_{Evk} + \psi_w \gamma_w S_{wk}",
+            r"\gamma_G = 1.3\ \text{or}\ 1.0, \quad \gamma_w = 1.5",
+            r"(\gamma_{Eh}, \gamma_{Ev}) = (1.4, 0),\ (0, 1.4),\ (1.4, 0.5),\ (0.5, 1.4)",
+            r"\psi_w = 0\ \text{or}\ 0.2",
+        ],
+    },
+    "mechanical/L-8108": {
+        "group": "seismic-gb",
+        "slug": "l-8108-gb-seismic-adjustment-factor",
+        "featured_case": "L-8108-V1",
+        "guidance": (
+            "Use this for γRE of a steel, masonry, concrete, composite or timber member in the seismic "
+            "check. Choose the member and action; give R and S to get R/γRE and the utilisation."
+        ),
+        "formulas_latex": [
+            r"S \le R / \gamma_{RE}",
+            r"\gamma_{RE} = 0.75\ \text{steel strength},\ 0.80\ \text{stability};\ 0.75 \ldots 1.00\ \text{masonry}",
+            r"\gamma_{RE} = 0.75,\ 0.80,\ 0.85\ \text{concrete};\ 0.80 \ldots 0.90\ \text{timber}",
+            r"\gamma_{RE} = 1.0\ \text{(vertical action dominant)}",
+        ],
+    },
+    "mechanical/L-8109": {
+        "group": "seismic-gb",
+        "slug": "l-8109-gb-elastic-drift-limit",
+        "featured_case": "L-8109-V1",
+        "guidance": (
+            "Use this to check the largest elastic storey drift under the frequent earthquake. Choose the "
+            "structure type and give the storey height and, if known, the computed drift with torsion and "
+            "partial factors of 1.0."
+        ),
+        "formulas_latex": [
+            r"\Delta u_e \le [\theta_e]\, h",
+            r"[\theta_e] = 1/550,\ 1/800,\ 1/1000\ \text{(concrete)}, \quad 1/250\ \text{(steel)}",
+        ],
+    },
+    "mechanical/L-8114": {
+        "group": "seismic-gb",
+        "slug": "l-8114-gb-seismic-joint-width",
+        "featured_case": "L-8114-V1",
+        "guidance": (
+            "Use this for the least width of a seismic joint between two buildings. Give the height of the "
+            "lower building, the intensity and the structural system needing the wider joint; choose steel "
+            "for steel buildings."
+        ),
+        "formulas_latex": [
+            r"\Delta_{frame} = 100 + 20\, \frac{H - 15}{s}\ \text{mm}, \quad s = 5,\ 4,\ 3,\ 2\ \text{m}",
+            r"\Delta = \max(k\, \Delta_{frame},\ 100\ \text{mm}),\ k = 1.0,\ 0.7,\ 0.5; \quad \times 1.5\ \text{steel}",
+        ],
+    },
+    "mechanical/L-8201": {
+        "group": "seismic-gb",
+        "slug": "l-8201-gb-nonstructural-lateral-force",
+        "featured_case": "L-8201-V1",
+        "guidance": (
+            "Use this for the seismic force on a non-structural component or building equipment by the "
+            "equivalent lateral force method. Give its weight with contents, αmax of the frequent "
+            "earthquake, γ and η from appendix M.2, its state and its height in the building."
+        ),
+        "formulas_latex": [
+            r"F = \gamma\, \eta\, \zeta_1 \zeta_2\, \alpha_{max} G",
+            r"\zeta_1 = 2.0\ \text{or}\ 1.0, \quad \zeta_2 = 1 + z/H",
+        ],
+    },
+    "mechanical/L-8002": {
+        "group": "seismic-gb",
+        "slug": "l-8002-gb-site-class",
+        "featured_case": "L-8002-V1",
+        "guidance": (
+            "Use this to classify a site for the seismic action from the shear-wave velocities of the soil "
+            "layers and the overburden thickness. List the layers from the surface down to the computing "
+            "depth; feed the class to mechanical/L-8004 for Tg."
+        ),
+        "formulas_latex": [
+            r"v_{se} = d_0 / t, \quad t = \sum d_i / v_{si}, \quad d_0 = \min(d_{ov}, 20\ \text{m})",
+            r"\text{class I}_0 \ldots \text{IV from } v_{se},\ d_{ov}\ \text{(GB 55002 Table 3.1.3)}",
+        ],
+    },
+    "mechanical/L-8008": {
+        "group": "seismic-gb",
+        "slug": "l-8008-gb-liquefaction-index",
+        "featured_case": "L-8008-V1",
+        "guidance": (
+            "Use this to check saturated sand and silt for liquefaction by the standard penetration test and "
+            "to grade a borehole by its liquefaction index. Give each SPT point with the thickness and mid- "
+            "depth of the soil it represents."
+        ),
+        "formulas_latex": [
+            r"N_{cr} = N_0 \beta \left[\ln(0.6 d_s + 1.5) - 0.1 d_w\right] \sqrt{3/\rho_c}",
+            r"I_{lE} = \sum \left(1 - N_i / N_{cri}\right) d_i W_i",
+        ],
+    },
+    "mechanical/L-8102": {
+        "group": "seismic-gb",
+        "slug": "l-8102-gb-roof-projection-factor",
+        "featured_case": "L-8102-V1",
+        "guidance": (
+            "Use this for penthouses, parapets and chimneys on the roof when the base shear method of "
+            "mechanical/L-8101 is used: their seismic effects are tripled locally, not passed down."
+        ),
+        "formulas_latex": [
+            r"S_{E,roof} = 3\, S_E\ \text{(base shear method)}",
+        ],
+    },
+    "mechanical/L-8104": {
+        "group": "seismic-gb",
+        "slug": "l-8104-gb-storey-shear-distribution",
+        "featured_case": "L-8104-V1",
+        "guidance": (
+            "Use this to share a storey seismic shear among frames or walls: by stiffness for rigid concrete "
+            "floors, by tributary gravity for timber floors, and the mean of the two for precast floors."
+        ),
+        "formulas_latex": [
+            r"V_m = V\, K_m / \sum K\ \text{(rigid)}, \quad V\, G_m / \sum G\ \text{(flexible)}, \quad \text{mean (semi-rigid)}",
+        ],
+    },
+    "mechanical/L-8111": {
+        "group": "seismic-gb",
+        "slug": "l-8111-gb-gravity-second-order",
+        "featured_case": "L-8111-V1",
+        "guidance": (
+            "Use this to decide whether a storey needs gravity second-order (P-delta) effects under the "
+            "earthquake. Give the gravity above the storey, the mean storey drift, the storey shear and the "
+            "height."
+        ),
+        "formulas_latex": [
+            r"\theta_i = \frac{M_a}{M_0} = \frac{\sum G_i \Delta u_i}{V_i h_i} > 0.1",
+        ],
+    },
+    "mechanical/L-8112": {
+        "group": "seismic-gb",
+        "slug": "l-8112-gb-regularity-check",
+        "featured_case": "L-8112-V1",
+        "guidance": (
+            "Use this to classify a concrete or steel building as regular or irregular in plan and "
+            "elevation. Give whichever ratios you have; each is checked against its limit in Tables 3.4.3-1 "
+            "and 3.4.3-2."
+        ),
+        "formulas_latex": [
+            r"\delta_{max}/\delta_{avg} > 1.2; \quad b/B > 0.30; \quad b_e/b < 0.50\ \text{or}\ A_o/A > 0.30",
+            r"K_i/K_{i+1} < 0.70\ \text{or}\ K_i/\bar K_3 < 0.80; \quad \Delta b/B > 0.25; \quad V_{ui}/V_{ui+1} < 0.80",
+        ],
+    },
+    "mechanical/L-8117": {
+        "group": "seismic-gb",
+        "slug": "l-8117-gb-time-history-rules",
+        "featured_case": "L-8117-V1",
+        "guidance": (
+            "Use this when planning or checking an elastic time-history analysis: whether it is required, "
+            "the peak acceleration to scale records to, how many must be real records, and whether the base "
+            "shears pass."
+        ),
+        "formulas_latex": [
+            r"H > 100,\ 80,\ 60\ \text{m}\ \Rightarrow\ \text{time history required}",
+            r"n_{real} \ge 2n/3, \quad V_k \ge 0.65 V_0, \quad \bar V \ge 0.80 V_0",
+        ],
+    },
+    "mechanical/L-1207": {
+        "group": "load-basis",
+        "slug": "l-1207-gb-live-load-reduction",
+        "featured_case": "L-1207-V1",
+        "guidance": (
+            "Use this to reduce floor live loads for beams, columns, walls and foundations. Choose the "
+            "occupancy and member, then give the beam tributary area, the storeys above or the car-park "
+            "floor system as asked."
+        ),
+        "formulas_latex": [
+            r"\psi = 0.9\ (A > 25\ \text{or}\ 50\ \text{m}^2), \quad 0.8,\ 0.6\ \text{car-park beams}",
+            r"\psi = 0.85,\ 0.70,\ 0.65,\ 0.60,\ 0.55\ \text{by storeys above}",
+        ],
+    },
+    "mechanical/L-1209": {
+        "group": "load-basis",
+        "slug": "l-1209-gb-roof-live-load",
+        "featured_case": "L-1209-V1",
+        "guidance": (
+            "Use this for the minimum roof live load and its ψ factors by roof use. Compare with the snow "
+            "load: the inaccessible-roof value is not combined with snow or wind."
+        ),
+        "formulas_latex": [
+            r"q_k = 0.5,\ 2.0,\ 3.0,\ 4.5\ \text{kN/m}^2; \quad \psi_c = 0.7",
+        ],
+    },
+    "mechanical/L-1211": {
+        "group": "load-basis",
+        "slug": "l-1211-gb-roof-dust-load",
+        "featured_case": "L-1211-V1",
+        "guidance": (
+            "Use this for the dust load on roofs of foundries, steelworks and cement plants once the base "
+            "value is read from Table 5.4.1. Give the roof slope and any heap location to get the design "
+            "value and the total with snow or roof live load."
+        ),
+        "formulas_latex": [
+            r"q_{a,d} = k_\alpha k_h q_a, \quad k_\alpha = (45 - \alpha)/20\ \text{between 25° and 45°}",
+            r"k_h = 2.0\ (\le 2\Delta h \le 6\ \text{m}),\ 1.4\ (3\ \text{m gutter}); \quad + \max(s_k, q_r)",
+        ],
+    },
+    "mechanical/L-1212": {
+        "group": "load-basis",
+        "slug": "l-1212-gb-construction-maintenance-load",
+        "featured_case": "L-1212-V1",
+        "guidance": (
+            "Use this for the construction or maintenance point load on roof slabs, purlins, eaves and "
+            "canopies, and the construction load on basement roofs."
+        ),
+        "formulas_latex": [
+            r"P_k = 1.0\ \text{kN}, \ \text{one per 1.0 m (strength) or 2.5–3.0 m (overturning)}",
+            r"q_c = 5.0\ \text{kN/m}^2\ \text{(basement roof)}",
+        ],
+    },
+    "mechanical/L-1213": {
+        "group": "load-basis",
+        "slug": "l-1213-gb-railing-load",
+        "featured_case": "L-1213-V1",
+        "guidance": (
+            "Use this for the design loads on railings of stairs, stands, balconies and accessible roofs. "
+            "Give the post spacing and height to get the force and moment on one post."
+        ),
+        "formulas_latex": [
+            r"q_h = 1.0\ \text{kN/m}\ (1.5\ \text{schools}), \quad q_v = 1.2\ \text{kN/m}\ \text{separately}",
+            r"F = q_h s, \quad M = q_h s h",
+        ],
+    },
+    "mechanical/L-1216": {
+        "group": "load-basis",
+        "slug": "l-1216-gb-helipad-load",
+        "featured_case": "L-1216-V1",
+        "guidance": (
+            "Use this for a rooftop helipad when the helicopter type is unknown: the local wheel load and "
+            "its area, the minimum equivalent uniform load and the dynamic factor for slabs and beams."
+        ),
+        "formulas_latex": [
+            r"P_k = 20,\ 40,\ 60\ \text{kN on } a = 0.20,\ 0.25,\ 0.30\ \text{m}; \quad q_{eq} \ge 5.0\ \text{kN/m}^2",
+            r"P_d = 1.4\, P_k",
+        ],
+    },
+    "mechanical/L-1217": {
+        "group": "load-basis",
+        "slug": "l-1217-gb-dynamic-factor",
+        "featured_case": "L-1217-V1",
+        "guidance": (
+            "Use this to turn handling, vehicle braking, helicopter or machine loads into static loads with "
+            "a dynamic factor of at least 1.1."
+        ),
+        "formulas_latex": [
+            r"Q_d = \mu Q, \quad \mu \ge 1.1;\ 1.1\text{–}1.3\ \text{handling};\ 1.4\ \text{helicopters}",
         ],
     },
 }

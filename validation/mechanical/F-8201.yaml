@@ -1,0 +1,132 @@
+calculation: mechanical/F-8201
+cases:
+- id: F-8201-V1
+  title: Sudden stop of 100 L/min
+  kind: hand_calculation
+  source: v = 5.3051648 m/s, c = √(1.4e9/870) = 1268.540659 m/s, ρ·c·v = 58.5494097 bar.
+  inputs:
+    flow: 100 L/min
+    bore: 20 mm
+    length: 10 m
+    density: 870 kg/m**3
+    bulk_modulus: 1400 MPa
+    closing_time: 0 ms
+    working_pressure: 150 bar
+  expect:
+    no_warnings: true
+    results:
+      pressure_rise:
+        value: 58.5494097
+        unit: bar
+        rel_tol: 1.0e-06
+      peak_pressure:
+        value: 208.54941
+        unit: bar
+        rel_tol: 1.0e-06
+      reflection_time:
+        value: 0.0157661482
+        unit: s
+        rel_tol: 1.0e-06
+      velocity:
+        value: 5.30516477
+        unit: m/s
+        rel_tol: 1.0e-06
+      wave_speed:
+        value: 1268.54066
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-8201-V2
+  title: Valve that closes in 50 ms
+  kind: hand_calculation
+  source: The wave is back after 15.766148 ms, so the rise is 58.549410 x 15.766148/50 = 18.4619734 bar.
+  inputs:
+    flow: 100 L/min
+    bore: 20 mm
+    length: 10 m
+    density: 870 kg/m**3
+    bulk_modulus: 1400 MPa
+    closing_time: 50 ms
+    working_pressure: 150 bar
+  expect:
+    no_warnings: true
+    results:
+      pressure_rise:
+        value: 18.4619734
+        unit: bar
+        rel_tol: 1.0e-06
+      full_surge:
+        value: 58.5494097
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-8201-X1
+  title: Same line in P-503
+  kind: cross_check
+  source: mechanical/P-503 (Michaud) gives 18.461973 bar for the same wave speed and velocity.
+  inputs:
+    flow: 100 L/min
+    bore: 20 mm
+    length: 10 m
+    density: 870 kg/m**3
+    bulk_modulus: 1400 MPa
+    closing_time: 50 ms
+  expect:
+    no_warnings: true
+    results:
+      pressure_rise:
+        value: 18.4619734
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-8201-B1
+  title: Closing time equal to the reflection time
+  kind: boundary
+  source: c = 1000 m/s with 800 MPa and 800 kg/m³; 5 m give 10 ms, and closing in 10 ms still gives the full surge.
+  inputs:
+    flow: 100 L/min
+    bore: 20 mm
+    length: 5 m
+    density: 800 kg/m**3
+    bulk_modulus: 800 MPa
+    closing_time: 10 ms
+  expect:
+    results:
+      pressure_rise:
+        value: 42.4413182
+        unit: bar
+        rel_tol: 1.0e-06
+      reflection_time:
+        value: 10.0
+        unit: ms
+        rel_tol: 1.0e-06
+- id: F-8201-B2
+  title: Peak above the allowable pressure
+  kind: boundary
+  source: The sudden stop of V1 against 200 bar; flagged.
+  inputs:
+    flow: 100 L/min
+    bore: 20 mm
+    length: 10 m
+    density: 870 kg/m**3
+    bulk_modulus: 1400 MPa
+    closing_time: 0 ms
+    working_pressure: 150 bar
+    allowable_pressure: 200 bar
+  expect:
+    warnings:
+    - surge_above_allowable
+    results:
+      pressure_rise:
+        value: 58.5494097
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-8201-R1
+  title: Negative closing time
+  kind: reject
+  source: A time below zero has no meaning.
+  inputs:
+    flow: 100 L/min
+    bore: 20 mm
+    length: 10 m
+    density: 870 kg/m**3
+    bulk_modulus: 1400 MPa
+    closing_time: -5 ms
+  expect_error: out_of_scope

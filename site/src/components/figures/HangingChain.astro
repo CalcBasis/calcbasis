@@ -1,0 +1,19 @@
+---
+/** Chain hanging between two points at the same height. Slots: l (span), f (sag), H (tension in the middle), T (tension at the support), angle (slope at the support), s (length of the strand). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const c = 190, y = (x: number) => 176 - c * (Math.cosh(x / c) - 1);
+const pts = Array.from({ length: 61 }, (_, i) => { const x = -150 + i * 5; return `${220 + x} ${y(x).toFixed(1)}`; });
+const top = y(150), slope = Math.sinh(150 / c), n = Math.hypot(1, slope);
+---
+<svg class="fig" viewBox="0 0 440 240" role="img" aria-label="Chain that hangs between two supports at the same height, with its sag in the middle.">
+  <Defs />
+  <path d={`M${pts.join(' L')}`} fill="none" stroke="#1f6f8b" stroke-width="5" stroke-opacity="0.55" /><path d={`M${pts.join(' L')}`} fill="none" stroke="#14232b" stroke-width="5" stroke-dasharray="2 7" />
+  <g fill="#fff" stroke="#14232b" stroke-width="2"><circle cx="70" cy={top} r="6" /><circle cx="370" cy={top} r="6" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><line x1="70" y1={top} x2="370" y2={top} stroke-dasharray="12 4 2 4" /><line x1="70" y1={top - 8} x2="70" y2="34" /><line x1="370" y1={top - 8} x2="370" y2="34" /><line x1="70" y1="42" x2="370" y2="42" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="220" y1={top} x2="220" y2="173" marker-start="url(#ah)" marker-end="url(#ah)" /><path d={`M${370 - 44} ${top} A44 44 0 0 0 ${370 - 44 / n} ${top + (44 * slope) / n}`} /></g>
+  <g stroke="#b93a0a" stroke-width="2.5"><line x1="370" y1={top} x2={370 + 46 / n} y2={top - (46 * slope) / n} marker-end="url(#af)" /><line x1="226" y1="190" x2="284" y2="190" marker-end="url(#af)" /></g>
+  <g class="sym"><Sym s={l.l} x="220" y="34" anchor="middle" /><Sym s={l.f} x="228" y={(top + 176) / 2 + 5} /><Sym s={l.angle} x="318" y={top + 20} anchor="end" /><Sym s={l.s} x="116" y="160" anchor="end" /></g>
+  <g class="sym load"><Sym s={l.T} x="412" y={top - 14} /><Sym s={l.H} x="256" y="212" anchor="middle" /></g>
+</svg>

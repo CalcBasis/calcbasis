@@ -240,3 +240,175 @@ def test_equivalent_load_is_continuous_at_the_limit_for_double_row_rollers():
 def test_iso_281_factors_meet_at_e(kind, low, x, high):
     # 1 + 1.5·low against x + 1.5·high: the factors of the standard are rounded, the step stays within 0.5 %.
     assert 1 + 1.5 * low == pytest.approx(x + 1.5 * high, rel=5e-3)
+
+
+def test_shaft_deflection_does_not_depend_on_how_the_shaft_is_cut():
+    def run(sections):
+        return api.run_calculation(
+            "mechanical/M-2101",
+            {
+                "sections": sections,
+                "bearing_a_position": {"value": 40, "unit": "mm"},
+                "bearing_b_position": {"value": 560, "unit": "mm"},
+                "loads": [
+                    {"position": {"value": 200, "unit": "mm"}, "force": {"value": 3, "unit": "kN"}},
+                    {"position": {"value": 600, "unit": "mm"}, "force": {"value": -1, "unit": "kN"}},
+                ],
+            },
+        )["results"]
+
+    def step(length):
+        return {"length": {"value": length, "unit": "mm"}, "outer_diameter": {"value": 45, "unit": "mm"}}
+
+    whole, cut = run([step(600)]), run([step(110), step(290), step(200)])
+    for name, entry in whole.items():
+        assert cut[name]["value"] == pytest.approx(entry["value"], rel=1e-6)
+
+
+def test_equal_chain_has_the_frequencies_of_the_closed_formula():
+    count = 12
+    rotors = [
+        {"inertia": {"value": 0.2, "unit": "kg*m**2"}, "stiffness": {"value": 5000, "unit": "N*m/rad"}}
+        for _ in range(count)
+    ]
+    results = api.run_calculation("mechanical/M-2110", {"rotors": rotors})["results"]
+    for order, name in enumerate(("first", "second", "third"), 1):
+        omega = 2.0 * math.sqrt(5000 / 0.2) * math.sin(order * math.pi / (2 * count))
+        assert results[f"{name}_natural_frequency"]["value"] == pytest.approx(omega / (2 * math.pi), rel=1e-9)
+
+
+def test_system_life_agrees_with_the_product_of_the_single_reliabilities():
+    lives, time = (18000.0, 40000.0, 95000.0), 12000.0
+    product = 1.0
+    for life in lives:
+        single = api.run_calculation(
+            "mechanical/M-3108",
+            {"basic_life": {"value": life, "unit": "h"}, "service_time": {"value": time, "unit": "h"}},
+        )["results"]
+        product *= single["reliability_at_time"]["value"] / 100
+    system = api.run_calculation(
+        "mechanical/M-3109",
+        {
+            "bearings": [{"basic_life": {"value": life, "unit": "h"}} for life in lives],
+            "service_time": {"value": time, "unit": "h"},
+        },
+    )["results"]
+    assert system["system_reliability"]["value"] == pytest.approx(product * 100, rel=1e-9)
+
+
+STEEL_PAIR = {"modulus_1": "206 GPa", "poisson_ratio_1": 0.3, "modulus_2": "210 GPa", "poisson_ratio_2": 0.28}
+
+
+def test_elliptical_contact_of_almost_equal_radii_is_the_circular_contact():
+    circle = _run("M-1401", load="800 N", radius_1="12 mm", radius_2="30 mm", **STEEL_PAIR)
+    ellipse = _run(
+        "M-1403",
+        load="800 N",
+        radius_1x="12 mm",
+        radius_1y="12.0001 mm",
+        radius_2x="30 mm",
+        radius_2y="30 mm",
+        **STEEL_PAIR,
+    )
+    assert ellipse["max_pressure"] == pytest.approx(circle["max_pressure"], rel=1e-4)
+    assert ellipse["semi_major_axis"] == pytest.approx(circle["contact_radius"], rel=1e-4)
+    assert ellipse["approach"] == pytest.approx(circle["approach"], rel=1e-4)
+
+
+def test_hertz_pressure_carries_the_load():
+    result = _run("M-1402", load="5 kN", contact_length="20 mm", radius_1="15 mm", radius_2="40 mm", **STEEL_PAIR)
+    carried = math.pi / 2 * result["max_pressure"] * result["half_width"] * 20
+    assert carried == pytest.approx(5000, rel=1e-9)
+
+
+@pytest.mark.parametrize("rule", ["goodman", "gerber", "soderberg"])
+def test_part_loaded_up_to_the_failure_line_has_a_safety_factor_of_one(rule):
+    strength = {"fatigue_limit": "220 MPa", "tensile_strength": "700 MPa", "yield_strength": "480 MPa"}
+    first = _run("M-1303", stress_amplitude="60 MPa", mean_stress="110 MPa", failure_line=rule, **strength)
+    second = _run(
+        "M-1303",
+        stress_amplitude=f"{first['amplitude_at_failure']} MPa",
+        mean_stress=f"{first['mean_at_failure']} MPa",
+        failure_line=rule,
+        **strength,
+    )
+    assert second["safety_factor_fatigue"] == pytest.approx(1.0, rel=1e-6)
+
+
+def test_two_pulleys_give_the_same_belt_either_way():
+    two = _run("M-6001", small_diameter="125 mm", large_diameter="375 mm", centre_distance="600 mm")
+    many = _run(
+        "M-6002",
+        pulleys=[
+            {"x": "0 mm", "y": "0 mm", "diameter": "125 mm"},
+            {"x": "600 mm", "y": "0 mm", "diameter": "375 mm"},
+        ],
+    )
+    assert many["belt_length"] == pytest.approx(two["belt_length_result"])
+    assert many["smallest_wrap"] == pytest.approx(two["wrap_small"])
+    assert many["longest_span"] == pytest.approx(two["free_span"])
+
+
+def test_required_initial_tension_gives_the_euler_tensions():
+    drive = {"power": "7.5 kW", "belt_speed": "20 m/s", "friction_coefficient": 0.3, "wrap_angle": "165 deg"}
+    euler = _run("M-6003", **drive, mass_per_length="0.2 kg/m")
+    start = _run("M-6005", **drive, mass_per_length="0.2 kg/m")
+    assert start["required_initial_tension"] == pytest.approx(
+        (euler["tight_side_tension"] + euler["slack_side_tension"]) / 2
+    )
+    assert start["tight_side_tension"] == pytest.approx(euler["tight_side_tension"])
+
+
+def test_chain_sag_tension_is_the_shallow_catenary():
+    drive = _run(
+        "M-6307",
+        power="5 kW",
+        speed="300 rpm",
+        teeth=20,
+        pitch="25 mm",
+        mass_per_length="2.6 kg/m",
+        span_length="800 mm",
+        breaking_load="60 kN",
+    )
+    # Parabola in M-6307 (2 % sag) against the exact catenary: they differ by about f²/l².
+    exact = _run("M-6311", span_length="800 mm", mass_per_length="2.6 kg/m", sag="16 mm")
+    assert drive["sag_tension"] == pytest.approx(exact["end_tension"], rel=1e-3)
+
+
+def test_gear_pair_from_centre_distance_to_contact():
+    pair = {"module": "4 mm", "teeth_1": 18, "teeth_2": 40}
+    fit = _run("M-4005", **pair, centre_distance="118 mm")
+    split = _run("M-4006", teeth_1=18, teeth_2=40, shift_sum=fit["shift_sum_result"])
+    x = {"profile_shift_1": split["profile_shift_1"], "profile_shift_2": split["profile_shift_2"]}
+    k = fit["tip_shortening"]
+    contact = _run("M-4007", **pair, **x, tip_shortening=k)
+    assert contact["centre_distance_result"] == pytest.approx(118.0)
+    # The shortening restores the standard bottom clearance of 0.25·m on both sides.
+    assert contact["tip_clearance_1"] == pytest.approx(1.0)
+    assert contact["tip_clearance_2"] == pytest.approx(1.0)
+    pinion = _run("M-4003", module="4 mm", teeth=18, profile_shift=x["profile_shift_1"], tip_shortening=k)
+    given = _run(
+        "M-4007",
+        **pair,
+        **x,
+        tip_diameter_1=f"{pinion['tip_diameter']} mm",
+        tip_shortening=k,
+    )
+    assert given["transverse_contact_ratio"] == pytest.approx(contact["transverse_contact_ratio"])
+
+
+def test_span_pins_and_thickness_describe_the_same_tooth():
+    gear = {"module": "3 mm", "teeth": 28, "helix_angle": "12 deg"}
+    made = {**gear, "profile_shift": 0.22}
+    span = _run("M-4101", **made)["span"]
+    pins = _run("M-4102", **made)["dimension"]
+    by_span = _run("M-4101", **gear, measured_span=f"{span} mm")
+    by_pins = _run("M-4102", **gear, measured_dimension=f"{pins} mm")
+    assert by_span["shift_from_measurement"] == pytest.approx(0.22)
+    assert by_pins["shift_from_measurement"] == pytest.approx(0.22)
+    assert by_span["thickness_deviation"] == pytest.approx(by_pins["thickness_deviation"])
+    # The arc on the reference circle in M-4103 is the thickness in M-4012.
+    size = _run("M-4003", **made)
+    chord = _run("M-4103", **made)
+    arc = _run("M-4012", **made, diameter=f"{size['reference_diameter']} mm")
+    assert arc["thickness_normal"] == pytest.approx(chord["arc_thickness"])

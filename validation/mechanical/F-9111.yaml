@@ -1,0 +1,109 @@
+calculation: mechanical/F-9111
+cases:
+- id: F-9111-V1
+  title: 50 mm cylinder with 50 mm stroke
+  kind: hand_calculation
+  source: Air 1178.09725 N; the spring takes 40 N at the start and 40 + 0.8 x 50 = 80 N at the end.
+  inputs:
+    spring_action: spring_returns
+    bore_diameter: 50 mm
+    pressure: 6 bar
+    stroke: 50 mm
+    spring_preload: 40 N
+    spring_rate: 0.8 N/mm
+    cycle_rate: 30 1/min
+  expect:
+    no_warnings: true
+    results:
+      force_at_start:
+        value: 1138.09725
+        unit: N
+        rel_tol: 1.0e-06
+      force_at_end:
+        value: 1098.09725
+        unit: N
+        rel_tol: 1.0e-06
+      spring_force_at_end:
+        value: 80.0
+        unit: N
+        rel_tol: 1.0e-06
+      return_force:
+        value: 40.0
+        unit: N
+        rel_tol: 1.0e-06
+      pressure_needed:
+        value: 40743.6654
+        unit: Pa
+        rel_tol: 1.0e-06
+      air_per_cycle:
+        value: 0.000679520561
+        unit: m**3
+        rel_tol: 1.0e-06
+      air_consumption:
+        value: 20.3856168
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9111-V2
+  title: Spring pushes the rod out
+  kind: hand_calculation
+  source: Ring area 6.911504 cm²; 5 bar x A x 0.9 = 311.017673 N.
+  inputs:
+    spring_action: spring_extends
+    bore_diameter: 32 mm
+    rod_diameter: 12 mm
+    pressure: 5 bar
+    stroke: 25 mm
+    spring_preload: 25 N
+    spring_rate: 1.2 N/mm
+    load_force: 100 N
+    cylinder_efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      force_at_start:
+        value: 286.017673
+        unit: N
+        rel_tol: 1.0e-06
+      force_at_end:
+        value: 256.017673
+        unit: N
+        rel_tol: 1.0e-06
+      pressure_needed:
+        value: 249181.982
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: F-9111-B1
+  title: Pressure too low for the spring
+  kind: boundary
+  source: 'At 0.3 bar the air pushes with 58.9 N, less than the 80 N of the spring at the end: flagged.'
+  inputs:
+    spring_action: spring_returns
+    bore_diameter: 50 mm
+    pressure: 0.3 bar
+    stroke: 50 mm
+    spring_preload: 40 N
+    spring_rate: 0.8 N/mm
+  expect:
+    warnings:
+    - stroke_not_finished
+    results:
+      force_at_end:
+        value: -21.0951377
+        unit: N
+        rel_tol: 1.0e-06
+      force_at_start:
+        value: 18.9048623
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-9111-R1
+  title: Rod missing
+  kind: reject
+  source: Air on the rod side needs the rod diameter.
+  inputs:
+    spring_action: spring_extends
+    bore_diameter: 50 mm
+    pressure: 6 bar
+    stroke: 50 mm
+    spring_preload: 40 N
+    spring_rate: 0.8 N/mm
+  expect_error: missing_input

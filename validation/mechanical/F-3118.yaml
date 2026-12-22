@@ -1,0 +1,132 @@
+calculation: mechanical/F-3118
+cases:
+- id: F-3118-V1
+  title: 50 mm rod, 1 m out, 500 N
+  kind: hand_calculation
+  source: w = 151.154201 N/m; moments about the piston give R1 = 2592.41767 N; M = 575.577101 N·m; the unit-load integral
+    gives 3.7709016 mm.
+  inputs:
+    rod_diameter: 50 mm
+    overhang: 1000 mm
+    guide_distance: 300 mm
+    side_force: 500 N
+    position: horizontal
+    axial_force: 100 kN
+    bearing_length: 40 mm
+    allowable_stress: 200 MPa
+  expect:
+    no_warnings: true
+    results:
+      bending_moment:
+        value: 575.577101
+        unit: N*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 46902241.6
+        unit: Pa
+        rel_tol: 1.0e-06
+      largest_stress:
+        value: 97831823.4
+        unit: Pa
+        rel_tol: 1.0e-06
+      end_deflection:
+        value: 0.00377090157
+        unit: m
+        rel_tol: 1.0e-06
+      bearing_force:
+        value: 2592.41767
+        unit: N
+        rel_tol: 1.0e-06
+      piston_force:
+        value: 1895.91721
+        unit: N
+        rel_tol: 1.0e-06
+      bearing_pressure:
+        value: 1296208.83
+        unit: Pa
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 0.489159117
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3118-V2
+  title: Hollow rod under its own weight
+  kind: hand_calculation
+  source: '80/50 mm, 1.5 m out: M = 265.275623 N·m, sag by the unit-load integral 0.5626826 mm.'
+  inputs:
+    rod_diameter: 80 mm
+    rod_bore: 50 mm
+    overhang: 1500 mm
+    guide_distance: 400 mm
+    side_force: 0 N
+    position: horizontal
+  expect:
+    no_warnings: true
+    results:
+      bending_moment:
+        value: 265.275623
+        unit: N*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 6227773.69
+        unit: Pa
+        rel_tol: 1.0e-06
+      end_deflection:
+        value: 0.000562682648
+        unit: m
+        rel_tol: 1.0e-06
+      bearing_force:
+        value: 1064.05
+        unit: N
+        rel_tol: 1.0e-06
+      piston_force:
+        value: 616.028947
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-3118-B1
+  title: Upright rod with too much side force
+  kind: boundary
+  source: Upright, only the force bends the rod; 3 kN give more than the allowable 200 MPa.
+  inputs:
+    rod_diameter: 50 mm
+    overhang: 1000 mm
+    guide_distance: 300 mm
+    side_force: 3 kN
+    position: vertical
+    allowable_stress: 200 MPa
+  expect:
+    warnings:
+    - stress_too_high
+    results:
+      bending_moment:
+        value: 3000.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 244461993.0
+        unit: Pa
+        rel_tol: 1.0e-06
+      bearing_force:
+        value: 13000.0
+        unit: N
+        rel_tol: 1.0e-06
+      piston_force:
+        value: 10000.0
+        unit: N
+        rel_tol: 1.0e-06
+      end_deflection:
+        value: 0.0201778153
+        unit: m
+        rel_tol: 1.0e-06
+- id: F-3118-R1
+  title: Bore as large as the rod
+  kind: reject
+  source: No metal is left.
+  inputs:
+    rod_diameter: 50 mm
+    overhang: 1000 mm
+    guide_distance: 300 mm
+    rod_bore: 50 mm
+    side_force: 500 N
+    position: vertical
+  expect_error: out_of_scope

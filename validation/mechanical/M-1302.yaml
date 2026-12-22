@@ -1,0 +1,195 @@
+calculation: mechanical/M-1302
+cases:
+- id: M-1302-V1
+  title: Pulsating stress 0 to 200 MPa, all six rules
+  kind: hand_calculation
+  source: σ_a = σ_m = 100 MPa, R = 0. Goodman 100/(1 − 0.2) = 125; Gerber 100/(1 − 0.04) = 104.1667; Soderberg 100/(1
+    − 1/3) = 150; Morrow 100/(1 − 1/9) = 112.5; Smith-Watson-Topper √20000 = 141.4214; Walker 100^0.4·200^0.6 =
+    151.5717 MPa.
+  inputs:
+    stress_amplitude:
+      value: 100
+      unit: MPa
+    mean_stress:
+      value: 100
+      unit: MPa
+    tensile_strength:
+      value: 500
+      unit: MPa
+    yield_strength:
+      value: 300
+      unit: MPa
+    fatigue_strength_coefficient:
+      value: 900
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      goodman_amplitude:
+        value: 125.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      gerber_amplitude:
+        value: 104.166667
+        unit: MPa
+        rel_tol: 1.0e-06
+      soderberg_amplitude:
+        value: 150.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      morrow_amplitude:
+        value: 112.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      swt_amplitude:
+        value: 141.421356
+        unit: MPa
+        rel_tol: 1.0e-06
+      walker_amplitude:
+        value: 151.571657
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      max_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1302-V2
+  title: Compressive mean stress
+  kind: hand_calculation
+  source: 'σ_a = 200, σ_m = −100 MPa: Goodman 200/(1 + 0.2) = 166.6667, Smith-Watson-Topper √(200·100) = 141.4214
+    MPa; Walker with γ = 0.5 gives the same as Smith-Watson-Topper. Gerber is left out. R = −300/100 = −3.'
+  inputs:
+    stress_amplitude:
+      value: 200
+      unit: MPa
+    mean_stress:
+      value: -100
+      unit: MPa
+    tensile_strength:
+      value: 500
+      unit: MPa
+    walker_exponent: 0.5
+  expect:
+    warnings:
+    - compressive_mean
+    results:
+      goodman_amplitude:
+        value: 166.666667
+        unit: MPa
+        rel_tol: 1.0e-06
+      swt_amplitude:
+        value: 141.421356
+        unit: MPa
+        rel_tol: 1.0e-06
+      walker_amplitude:
+        value: 141.421356
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: -3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1302-V3
+  title: Peak above the yield strength
+  kind: hand_calculation
+  source: 150 + 200 = 350 MPa is above R_e = 320 MPa. Soderberg 150/(1 − 200/320) = 400, Goodman 150/(1 − 200/600)
+    = 225 MPa.
+  inputs:
+    stress_amplitude:
+      value: 150
+      unit: MPa
+    mean_stress:
+      value: 200
+      unit: MPa
+    tensile_strength:
+      value: 600
+      unit: MPa
+    yield_strength:
+      value: 320
+      unit: MPa
+  expect:
+    warnings:
+    - yielding
+    results:
+      soderberg_amplitude:
+        value: 400.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      goodman_amplitude:
+        value: 225.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      max_stress:
+        value: 350.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1302-B1
+  title: No mean stress
+  kind: boundary
+  source: With σ_m = 0 every rule returns the amplitude itself, and R = −1.
+  inputs:
+    stress_amplitude:
+      value: 120
+      unit: MPa
+    mean_stress:
+      value: 0
+      unit: MPa
+    tensile_strength:
+      value: 600
+      unit: MPa
+    yield_strength:
+      value: 400
+      unit: MPa
+    fatigue_strength_coefficient:
+      value: 945
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      goodman_amplitude:
+        value: 120.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      gerber_amplitude:
+        value: 120.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      soderberg_amplitude:
+        value: 120.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      morrow_amplitude:
+        value: 120.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      swt_amplitude:
+        value: 120.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      walker_amplitude:
+        value: 120.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      stress_ratio:
+        value: -1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1302-R1
+  title: Largest stress at the tensile strength
+  kind: reject
+  source: 300 + 300 MPa reaches R_m = 600 MPa.
+  inputs:
+    stress_amplitude:
+      value: 300
+      unit: MPa
+    mean_stress:
+      value: 300
+      unit: MPa
+    tensile_strength:
+      value: 600
+      unit: MPa
+  expect_error: out_of_scope

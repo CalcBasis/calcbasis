@@ -1,0 +1,131 @@
+calculation: mechanical/M-4412
+cases:
+- id: M-4412-V1
+  title: 23/57 teeth at 1480 rpm
+  kind: hand_calculation
+  source: f_1 = 1480/60 = 24.66667 Hz, f_z = 23·f_1 = 567.33333 Hz, f_2 = f_z/57 = 9.953216 Hz. The numbers have
+    no common divisor, so the same teeth meet after 57 turns.
+  inputs:
+    teeth_1: 23
+    teeth_2: 57
+    speed:
+      value: 1480
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      mesh_frequency:
+        value: 567.333333
+        unit: Hz
+        rel_tol: 1.0e-06
+      shaft_frequency_1:
+        value: 24.6666667
+        unit: Hz
+        rel_tol: 1.0e-06
+      shaft_frequency_2:
+        value: 9.95321637
+        unit: Hz
+        rel_tol: 1.0e-06
+      speed_2:
+        value: 597.192982
+        unit: rpm
+        rel_tol: 1.0e-06
+      sideband_1_low:
+        value: 542.666667
+        unit: Hz
+        rel_tol: 1.0e-06
+      sideband_1_high:
+        value: 592.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      sideband_2_high:
+        value: 577.28655
+        unit: Hz
+        rel_tol: 1.0e-06
+      hunting_frequency:
+        value: 0.432748538
+        unit: Hz
+        rel_tol: 1.0e-06
+      hunting_turns:
+        value: 57.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4412-X1
+  title: Spectrum of a modulated mesh
+  kind: cross_check
+  source: '24/60 teeth at 1500 rpm: a signal at twice the mesh frequency, modulated twice per turn of gear 2, has
+    lines at 1180, 1200 and 1220 Hz in its Fourier transform. Counting teeth, the same pair is back after 120 meshes,
+    5 turns of the pinion.'
+  inputs:
+    teeth_1: 24
+    teeth_2: 60
+    speed:
+      value: 1500
+      unit: rpm
+    harmonic: 2
+    sideband: 2
+  expect:
+    warnings:
+    - common_divisor
+    results:
+      harmonic_frequency:
+        value: 1200.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      sideband_2_low:
+        value: 1180.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      sideband_2_high:
+        value: 1220.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      hunting_turns:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hunting_frequency:
+        value: 5.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      common_divisor:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4412-B1
+  title: Equal gears
+  kind: boundary
+  source: '30/30 teeth: every tooth always meets the same tooth, once per turn.'
+  inputs:
+    teeth_1: 30
+    teeth_2: 30
+    speed:
+      value: 60
+      unit: rpm
+  expect:
+    warnings:
+    - common_divisor
+    results:
+      mesh_frequency:
+        value: 30.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      hunting_frequency:
+        value: 1.0
+        unit: Hz
+        rel_tol: 1.0e-06
+      hunting_turns:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4412-R1
+  title: Half a tooth
+  kind: reject
+  source: The number of teeth has to be whole.
+  inputs:
+    teeth_1: 23.5
+    teeth_2: 57
+    speed:
+      value: 1480
+      unit: rpm
+  expect_error: invalid_value

@@ -1,0 +1,136 @@
+calculation: mechanical/F-2013
+cases:
+- id: F-2013-V1
+  title: 100 cm³ pump, 30 kW, at 200 bar
+  kind: hand_calculation
+  source: Trying flows until 200 bar take 30 kW gives 90.000000 L/min; 150 L/min reach 30 kW at 120 bar; at 280 bar 64.285714
+    L/min are left.
+  inputs:
+    displacement: 100 cm**3/rev
+    speed: 1500 rpm
+    power_limit: 30 kW
+    cut_off_pressure: 280 bar
+    load_pressure: 200 bar
+  expect:
+    no_warnings: true
+    results:
+      available_flow:
+        value: 90.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      limiter_start_pressure:
+        value: 120.0
+        unit: bar
+        rel_tol: 1.0e-06
+      flow_at_cut_off:
+        value: 64.2857143
+        unit: L/min
+        rel_tol: 1.0e-06
+      full_flow:
+        value: 150.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 30.0
+        unit: kW
+        rel_tol: 1.0e-06
+      corner_power:
+        value: 70.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-2013-V2
+  title: Load sensing with 20 bar margin and losses
+  kind: hand_calculation
+  source: 'Pump at 120 bar, asked for 90 L/min: 20.454545 kW at the shaft, 3.000000 kW lost in the margin. Full flow 150
+    x 0.95.'
+  inputs:
+    displacement: 100 cm**3/rev
+    speed: 1500 rpm
+    power_limit: 30 kW
+    cut_off_pressure: 280 bar
+    load_pressure: 100 bar
+    load_sensing_margin: 20 bar
+    flow_demand: 90 L/min
+    volumetric_efficiency: 0.95
+    pump_efficiency: 0.88
+  expect:
+    no_warnings: true
+    results:
+      delivered_flow:
+        value: 90.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 20.4545455
+        unit: kW
+        rel_tol: 1.0e-06
+      margin_loss:
+        value: 3.0
+        unit: kW
+        rel_tol: 1.0e-06
+      full_flow:
+        value: 142.5
+        unit: L/min
+        rel_tol: 1.0e-06
+      available_flow:
+        value: 132.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-2013-B1
+  title: Limiter never acts
+  kind: boundary
+  source: With 100 kW the limiter is not reached before the cut-off.
+  inputs:
+    displacement: 100 cm**3/rev
+    speed: 1500 rpm
+    power_limit: 100 kW
+    cut_off_pressure: 280 bar
+    load_pressure: 200 bar
+  expect:
+    results:
+      available_flow:
+        value: 150.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      limiter_start_pressure:
+        value: 280.0
+        unit: bar
+        rel_tol: 1.0e-06
+      flow_at_cut_off:
+        value: 150.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-2013-B2
+  title: More flow asked for than there is
+  kind: boundary
+  source: 120 L/min at 200 bar would need 40 kW; flagged.
+  inputs:
+    displacement: 100 cm**3/rev
+    speed: 1500 rpm
+    power_limit: 30 kW
+    cut_off_pressure: 280 bar
+    load_pressure: 200 bar
+    flow_demand: 120 L/min
+  expect:
+    warnings:
+    - demand_not_met
+    results:
+      delivered_flow:
+        value: 90.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 30.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-2013-R1
+  title: Above the cut-off
+  kind: reject
+  source: At 290 bar the pump has swung back.
+  inputs:
+    displacement: 100 cm**3/rev
+    speed: 1500 rpm
+    power_limit: 30 kW
+    cut_off_pressure: 280 bar
+    load_pressure: 290 bar
+  expect_error: out_of_scope

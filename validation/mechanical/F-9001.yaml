@@ -1,0 +1,98 @@
+calculation: mechanical/F-9001
+cases:
+- id: F-9001-P1
+  title: Esposito Example 13.6
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 13.6: 30 cfm at 125 psig and 90 °F, free air at 14.7 psi and 70 °F. Printed:
+    275.0 cfm.'
+  inputs:
+    flow: 30 ft**3/min
+    given_state: compressed
+    line_pressure: 125 psi
+    line_temperature: 90 degF
+    intake_pressure: 14.7 psi
+    intake_temperature: 70 degF
+    atmospheric_pressure: 14.7 psi
+  expect:
+    no_warnings: true
+    results:
+      free_air_flow:
+        value: 275.0
+        unit: ft**3/min
+        rel_tol: 0.002
+- id: F-9001-P2
+  title: 'Atlas Copco: from normal to free air'
+  kind: published
+  source: 'Atlas Copco compressed air wiki, physical units: q_FAD = q_N x (T_FAD/T_N) x (P_N/P_FAD) with 20 °C, 0 °C, 1.013
+    bar and 1.00 bar; its printed values give 1.087.'
+  inputs:
+    flow: 1000 L/min
+    given_state: normal
+  expect:
+    no_warnings: true
+    results:
+      free_air_flow:
+        value: 1087.0
+        unit: L/min
+        rel_tol: 0.001
+      anr_flow:
+        value: 1087.44001
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9001-V1
+  title: Intake at 1000 m on a warm day
+  kind: hand_calculation
+  source: '500 L/min of free air at 0.9 bar and 30 °C: x (0.9/1) x (293.15/303.15) = 435.155863 L/min ANR; at 7 bar gauge
+    over 0.9 bar and 35 °C 57.9015276 L/min.'
+  inputs:
+    flow: 500 L/min
+    given_state: free_air
+    line_pressure: 7 bar
+    line_temperature: 35 degC
+    intake_pressure: 0.9 bar
+    intake_temperature: 30 degC
+    atmospheric_pressure: 0.9 bar
+  expect:
+    no_warnings: true
+    results:
+      anr_flow:
+        value: 435.155863
+        unit: L/min
+        rel_tol: 1.0e-06
+      normal_flow:
+        value: 400.165399
+        unit: L/min
+        rel_tol: 1.0e-06
+      compressed_flow:
+        value: 57.9015276
+        unit: L/min
+        rel_tol: 1.0e-06
+      free_air_ratio:
+        value: 8.63535075
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9001-B1
+  title: Intake at the reference atmosphere
+  kind: boundary
+  source: At 1 bar and 20 °C free air and ANR are the same.
+  inputs:
+    flow: 800 L/min
+    given_state: anr
+  expect:
+    results:
+      free_air_flow:
+        value: 800.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      anr_flow:
+        value: 800.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9001-R1
+  title: Compressed flow without its pressure
+  kind: reject
+  source: The line pressure is missing.
+  inputs:
+    flow: 800 L/min
+    given_state: compressed
+  expect_error: missing_input

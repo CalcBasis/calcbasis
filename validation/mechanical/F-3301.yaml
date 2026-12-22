@@ -1,0 +1,124 @@
+calculation: mechanical/F-3301
+cases:
+- id: F-3301-P1
+  title: 'Danfoss Example 1: extending, rod down at 45°'
+  kind: published
+  source: 'Danfoss BC458059250641, page 36: 1300 kg at 0.3 m/s, 55 mm cushion, 45°, C_eff 0.67. Printed: 828 J.'
+  inputs:
+    mass: 1300 kg
+    speed: 0.3 m/s
+    cushion_length: 55 mm
+    inclination: 45 deg
+    cushion_efficiency: 0.67
+  expect:
+    no_warnings: true
+    results:
+      catalogue_energy:
+        value: 828.0
+        unit: J
+        rel_tol: 0.001
+- id: F-3301-P2
+  title: 'Danfoss Example 2: retracting, rod up at 45°'
+  kind: published
+  source: 'Danfoss BC458059250641, pages 36 and 37: 1300 kg at 0.3 m/s, 34 mm cushion, 45°, C_eff 0.67. Printed: 545 J.'
+  inputs:
+    mass: 1300 kg
+    speed: 0.3 m/s
+    cushion_length: 34 mm
+    inclination: 45 deg
+    cushion_efficiency: 0.67
+  expect:
+    no_warnings: true
+    results:
+      catalogue_energy:
+        value: 545.0
+        unit: J
+        rel_tol: 0.001
+- id: F-3301-V1
+  title: 2 t level at 0.4 m/s with 20 kN still pushing
+  kind: hand_calculation
+  source: E = 0.5 x 2000 x 0.16 + 20000 x 0.03 = 160 + 600 = 760 J; F = 760/0.03 = 25.3333 kN; on 30 cm² 84.4444 bar; a
+    = 0.16/0.06 = 2.66667 m/s²; t = 0.15 s.
+  inputs:
+    mass: 2000 kg
+    speed: 0.4 m/s
+    cushion_length: 30 mm
+    driving_force: 20 kN
+    cushion_area: 30 cm**2
+    allowable_pressure: 250 bar
+  expect:
+    no_warnings: true
+    results:
+      energy:
+        value: 760.0
+        unit: J
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 160.0
+        unit: J
+        rel_tol: 1.0e-06
+      drive_energy:
+        value: 600.0
+        unit: J
+        rel_tol: 1.0e-06
+      mean_force:
+        value: 25.3333333
+        unit: kN
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 84.4444444
+        unit: bar
+        rel_tol: 1.0e-06
+      deceleration:
+        value: 2.66666667
+        unit: m/s**2
+        rel_tol: 1.0e-06
+      cushion_time:
+        value: 0.15
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-3301-B1
+  title: Mean pressure above the limit
+  kind: boundary
+  source: With 8 cm² the mean pressure is 316.667 bar, above 250 bar; flagged.
+  inputs:
+    mass: 2000 kg
+    speed: 0.4 m/s
+    cushion_length: 30 mm
+    driving_force: 20 kN
+    cushion_area: 8 cm**2
+    allowable_pressure: 250 bar
+  expect:
+    warnings:
+    - cushion_pressure_high
+    results:
+      mean_pressure:
+        value: 316.666667
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-3301-B2
+  title: Faster than the catalogue data
+  kind: boundary
+  source: 0.6 m/s is flagged; E = 0.5 x 500 x 0.36 = 90 J.
+  inputs:
+    mass: 500 kg
+    speed: 0.6 m/s
+    cushion_length: 30 mm
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      energy:
+        value: 90.0
+        unit: J
+        rel_tol: 1.0e-06
+- id: F-3301-R1
+  title: Lifted load stops by itself
+  kind: reject
+  source: 0.5 x 1000 x 0.04 = 20 J is less than the 294 J the weight takes over 30 mm.
+  inputs:
+    mass: 1000 kg
+    speed: 0.2 m/s
+    cushion_length: 30 mm
+    inclination: -90 deg
+  expect_error: out_of_scope

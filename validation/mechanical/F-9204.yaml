@@ -1,0 +1,102 @@
+calculation: mechanical/F-9204
+cases:
+- id: F-9204-P1
+  title: 'Tip sheet table: 1/4 in at 100 psig'
+  kind: published
+  source: 'US DOE Compressed Air Tip Sheet 3: 104 cfm through 1/4 in at 100 psig (coefficient 1).'
+  inputs:
+    hole_diameter: 0.25 in
+    pressure: 100 psi
+    discharge_coefficient: 1
+  expect:
+    no_warnings: true
+    results:
+      leak_flow:
+        value: 104.0
+        unit: ft**3/min
+        rel_tol: 0.01
+- id: F-9204-P2
+  title: 'Tip sheet example: ten 1/4 in leaks'
+  kind: published
+  source: 'US DOE Compressed Air Tip Sheet 3: 10 sharp-edged leaks of 1/4 in at 100 psig, 7000 h, 0.05 $/kWh and 18 kW per
+    100 cfm. Printed: 39,967 $ per year.'
+  inputs:
+    hole_diameter: 0.25 in
+    pressure: 100 psi
+    hole_count: 10
+    hours_per_year: 7000 h
+    energy_price: 0.05
+  expect:
+    no_warnings: true
+    results:
+      annual_cost:
+        value: 39967.0
+        unit: '1'
+        rel_tol: 0.01
+- id: F-9204-P3
+  title: 'Tip sheet table: 1/8 in at 70 psig'
+  kind: published
+  source: 'US DOE Compressed Air Tip Sheet 3: 19.2 cfm through 1/8 in at 70 psig (coefficient 1).'
+  inputs:
+    hole_diameter: 0.125 in
+    pressure: 70 psi
+    discharge_coefficient: 1
+  expect:
+    no_warnings: true
+    results:
+      leak_flow:
+        value: 19.2
+        unit: ft**3/min
+        rel_tol: 0.01
+- id: F-9204-V1
+  title: 3 mm hole at 7 bar
+  kind: hand_calculation
+  source: 'Sound speed in the throat from the energy balance, density there from the isentrope: 406.39758 L/min of free
+    air; x 6.5 kW per m³/min = 2.641584 kW; 8000 h at 0.15: 3169.9011.'
+  inputs:
+    hole_diameter: 3 mm
+    pressure: 7 bar
+    specific_power: 6.5 kW/(m**3/min)
+    hours_per_year: 8000 h
+    energy_price: 0.15
+  expect:
+    no_warnings: true
+    results:
+      leak_flow:
+        value: 406.397578
+        unit: L/min
+        rel_tol: 1.0e-06
+      compressor_power:
+        value: 2.64158426
+        unit: kW
+        rel_tol: 1.0e-06
+      annual_energy:
+        value: 21132.6741
+        unit: kWh
+        rel_tol: 1.0e-06
+      annual_cost:
+        value: 3169.90111
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9204-B1
+  title: Low pressure, below the speed of sound
+  kind: boundary
+  source: 'At 0.5 bar the ratio 0.6696 is above 0.5283: 73.26970 L/min.'
+  inputs:
+    hole_diameter: 3 mm
+    pressure: 0.5 bar
+  expect:
+    results:
+      leak_flow:
+        value: 73.2696959
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9204-R1
+  title: Coefficient above 1
+  kind: reject
+  source: No hole passes more than an ideal nozzle.
+  inputs:
+    hole_diameter: 3 mm
+    pressure: 7 bar
+    discharge_coefficient: 1.3
+  expect_error: out_of_scope

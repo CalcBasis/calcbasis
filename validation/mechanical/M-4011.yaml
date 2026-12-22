@@ -1,0 +1,120 @@
+calculation: mechanical/M-4011
+cases:
+- id: M-4011-X1
+  title: Velocities at the ends of the path of contact
+  kind: cross_check
+  source: 'm = 4 mm, 18/40 teeth, x_1 = 0.3, 1500 rpm. The velocities of both flanks at the contact point, from
+    ω × r in coordinates: along the flanks 0.858153 and 2.649218 m/s at the start, 3.694021 and 1.373077 m/s at
+    the end.'
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 18
+    teeth_2: 40
+    profile_shift_1: 0.3
+    pinion_speed:
+      value: 1500
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      pinion_sliding_start:
+        value: -2.08711675
+        unit: '1'
+        rel_tol: 1.0e-06
+      gear_sliding_start:
+        value: 0.676073151
+        unit: '1'
+        rel_tol: 1.0e-06
+      pinion_sliding_end:
+        value: 0.628297533
+        unit: '1'
+        rel_tol: 1.0e-06
+      gear_sliding_end:
+        value: -1.69032382
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_sliding:
+        value: 2.08711675
+        unit: '1'
+        rel_tol: 1.0e-06
+      sliding_speed_start:
+        value: 1.79106499
+        unit: m/s
+        rel_tol: 1.0e-06
+      sliding_speed_end:
+        value: 2.32094453
+        unit: m/s
+        rel_tol: 1.0e-06
+      pitch_line_speed:
+        value: 5.71130958
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-4011-V1
+  title: Equal gears
+  kind: hand_calculation
+  source: 'm = 2 mm, 24/24 teeth: ρ at the tip √(26² − (24·cos 20°)²) = 12.937511 mm, at the mating root 48·sin
+    20° − ρ = 3.479456 mm. Root: 1 − ρ_2/ρ_1 = -2.718257, tip: 1 − ρ_1/ρ_2 = 0.731057, the same at both ends.'
+  inputs:
+    module:
+      value: 2
+      unit: mm
+    teeth_1: 24
+    teeth_2: 24
+  expect:
+    no_warnings: true
+    results:
+      pinion_sliding_start:
+        value: -2.71825745
+        unit: '1'
+        rel_tol: 1.0e-06
+      gear_sliding_start:
+        value: 0.731056815
+        unit: '1'
+        rel_tol: 1.0e-06
+      pinion_sliding_end:
+        value: 0.731056815
+        unit: '1'
+        rel_tol: 1.0e-06
+      gear_sliding_end:
+        value: -2.71825745
+        unit: '1'
+        rel_tol: 1.0e-06
+      curvature_pinion_start:
+        value: 3.47945551
+        unit: mm
+        rel_tol: 1.0e-06
+      curvature_gear_end:
+        value: 3.47945551
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4011-B1
+  title: Close to the base circle
+  kind: boundary
+  source: 'm = 4 mm, 17/60 teeth: contact starts close to the base circle of the pinion and the specific sliding
+    of its root gets very large.'
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 17
+    teeth_2: 60
+  expect:
+    no_warnings: true
+    results:
+      pinion_sliding_start:
+        value: -12.3921114
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: M-4011-R1
+  title: Interference
+  kind: reject
+  source: '12 teeth against 40 without shift: contact would reach below the base circle.'
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 12
+    teeth_2: 40
+  expect_error: out_of_scope

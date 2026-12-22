@@ -1,0 +1,129 @@
+calculation: mechanical/F-2203
+cases:
+- id: F-2203-P1
+  title: Esposito Example 7.6
+  kind: published
+  source: 'FOSSEE companion, Example 7.6: 164 cm³, 70 bar, 2000 rpm, 0.006 m³/s, 170 N·m. Printed: 91.2 %, 93.0 %, 84.8
+    % and 35.6 kW.'
+  inputs:
+    displacement: 164 cm**3/rev
+    speed: 2000 rpm
+    pressure_difference: 70 bar
+    actual_flow: 360 L/min
+    output_torque: 170 N*m
+  expect:
+    no_warnings: true
+    results:
+      volumetric_efficiency:
+        value: 0.912
+        unit: '1'
+        rel_tol: 0.002
+      hydromechanical_efficiency:
+        value: 0.93
+        unit: '1'
+        rel_tol: 0.002
+      overall_efficiency:
+        value: 0.848
+        unit: '1'
+        rel_tol: 0.002
+      output_power:
+        value: 35.6
+        unit: kW
+        rel_tol: 0.002
+- id: F-2203-P2
+  title: NPTEL question 3
+  kind: published
+  source: 'NPTEL 112106175, self-evaluation to lectures 10 and 11, question 3: 150 cm³, 120 bar, 2500 rpm, 0.0078 m³/s,
+    250 N·m. Printed: 80 %, 87 %, 69.6 % and 65450 W.'
+  inputs:
+    displacement: 150 cm**3/rev
+    speed: 2500 rpm
+    pressure_difference: 120 bar
+    actual_flow: 468 L/min
+    output_torque: 250 N*m
+  expect:
+    no_warnings: true
+    results:
+      volumetric_efficiency:
+        value: 0.8
+        unit: '1'
+        rel_tol: 0.005
+      hydromechanical_efficiency:
+        value: 0.87
+        unit: '1'
+        rel_tol: 0.005
+      overall_efficiency:
+        value: 0.696
+        unit: '1'
+        rel_tol: 0.006
+      output_power:
+        value: 65.45
+        unit: kW
+        rel_tol: 0.001
+- id: F-2203-V1
+  title: 100 cm³ motor at 200 bar
+  kind: hand_calculation
+  source: η_v = 100/105; T_th = 318.310 N·m, η_hm = 290/318.310 = 0.9110619; P_out = 290 x 104.7198 = 30.368729 kW; P =
+    35 kW.
+  inputs:
+    displacement: 100 cm**3/rev
+    speed: 1000 rpm
+    pressure_difference: 200 bar
+    actual_flow: 105 L/min
+    output_torque: 290 N*m
+  expect:
+    no_warnings: true
+    results:
+      volumetric_efficiency:
+        value: 0.952380952
+        unit: '1'
+        rel_tol: 1.0e-06
+      hydromechanical_efficiency:
+        value: 0.91106187
+        unit: '1'
+        rel_tol: 1.0e-06
+      output_power:
+        value: 30.368729
+        unit: kW
+        rel_tol: 1.0e-06
+      input_power:
+        value: 35.0
+        unit: kW
+        rel_tol: 1.0e-06
+      power_loss:
+        value: 4.63127102
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-2203-B1
+  title: Motor without losses
+  kind: boundary
+  source: With 100 L/min and the theoretical torque all efficiencies are 1.
+  inputs:
+    displacement: 100 cm**3/rev
+    speed: 1000 rpm
+    pressure_difference: 200 bar
+    actual_flow: 100 L/min
+    output_torque:
+      value: 318.309886
+      unit: N*m
+  expect:
+    results:
+      overall_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      volumetric_efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2203-R1
+  title: Less flow than the displacement takes
+  kind: reject
+  source: 100 cm³ at 1000 rpm need at least 100 L/min.
+  inputs:
+    displacement: 100 cm**3/rev
+    speed: 1000 rpm
+    pressure_difference: 200 bar
+    actual_flow: 95 L/min
+    output_torque: 290 N*m
+  expect_error: out_of_scope

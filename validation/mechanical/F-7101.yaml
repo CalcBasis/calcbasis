@@ -1,0 +1,120 @@
+calculation: mechanical/F-7101
+cases:
+- id: F-7101-P1
+  title: Esposito Example 11.5
+  kind: published
+  source: 'FOSSEE companion, Example 11.5: 0.00126 m³/s at 70 bar, pump 85 %, half of the time over the relief valve, 10
+    % line loss in the other half. Printed: 1.557, 4.410, 0.441 and together 6.41 kW.'
+  inputs:
+    pressure: 70 bar
+    flow: 75.6 L/min
+    pump_efficiency: 0.85
+    relief_share: 0.5
+    line_loss_share: 0.1
+  expect:
+    warnings:
+    - mostly_heat
+    results:
+      heat:
+        value: 6.41
+        unit: kW
+        rel_tol: 0.001
+      pump_loss:
+        value: 1.557
+        unit: kW
+        rel_tol: 0.001
+      relief_loss:
+        value: 4.41
+        unit: kW
+        rel_tol: 0.001
+      line_loss:
+        value: 0.441
+        unit: kW
+        rel_tol: 0.001
+- id: F-7101-P2
+  title: Esposito Example 11.4 in US units
+  kind: published
+  source: 'FOSSEE companion, Example 11.4: 20 gpm at 1000 psi, the same shares. Printed: 2.059, 5.834, 0.583 and 8.477 hp.'
+  inputs:
+    pressure: 1000 psi
+    flow: 20 gpm
+    pump_efficiency: 85 %
+    relief_share: 50 %
+    line_loss_share: 10 %
+  expect:
+    warnings:
+    - mostly_heat
+    results:
+      heat:
+        value: 6.32129781
+        unit: kW
+        rel_tol: 0.0015
+      pump_loss:
+        value: 1.53539604
+        unit: kW
+        rel_tol: 0.0015
+- id: F-7101-V1
+  title: 60 L/min at 150 bar without relief flow
+  kind: hand_calculation
+  source: p·Q = 15 kW, shaft 17.045455 kW; line 2.25 kW; actuator 0.1 x 12.75 = 1.275 kW; heat 5.570455 kW; useful 11.475
+    kW.
+  inputs:
+    pressure: 150 bar
+    flow: 60 L/min
+    pump_efficiency: 0.88
+    line_loss_share: 0.15
+    actuator_efficiency: 0.9
+  expect:
+    no_warnings: true
+    results:
+      heat:
+        value: 5.57045455
+        unit: kW
+        rel_tol: 1.0e-06
+      useful_power:
+        value: 11.475
+        unit: kW
+        rel_tol: 1.0e-06
+      system_efficiency:
+        value: 0.6732
+        unit: '1'
+        rel_tol: 1.0e-06
+      input_power:
+        value: 17.0454545
+        unit: kW
+        rel_tol: 1.0e-06
+      actuator_loss:
+        value: 1.275
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-7101-B1
+  title: Everything over the relief valve
+  kind: boundary
+  source: The whole drive power turns into heat.
+  inputs:
+    pressure: 100 bar
+    flow: 60 L/min
+    pump_efficiency: 0.8
+    relief_share: 1
+  expect:
+    warnings:
+    - mostly_heat
+    results:
+      heat:
+        value: 12.5
+        unit: kW
+        rel_tol: 1.0e-06
+      useful_power:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+- id: F-7101-R1
+  title: Share above 1
+  kind: reject
+  source: A share cannot be above 1.
+  inputs:
+    pressure: 100 bar
+    flow: 60 L/min
+    pump_efficiency: 0.8
+    relief_share: 1.5
+  expect_error: out_of_scope

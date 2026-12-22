@@ -1,0 +1,121 @@
+calculation: mechanical/F-4101
+cases:
+- id: F-4101-P1
+  title: Esposito Example 8.1
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 8.1: poppet area 0.75 in², 2500 lb/in, 0.20 in compressed, 0.10 in lift.
+    Printed: 667 psi and 1000 psi.'
+  inputs:
+    seat_diameter: &id001
+      value: 0.977205024
+      unit: in
+    lift: 0.1 in
+    spring_rate: 2500 lbf/in
+    precompression: 0.2 in
+  expect:
+    no_warnings: true
+    results:
+      opening_pressure:
+        value: 667.0
+        unit: psi
+        rel_tol: 0.001
+      pressure_at_full_flow:
+        value: 1000.0
+        unit: psi
+        rel_tol: 1.0e-06
+- id: F-4101-P2
+  title: Esposito Example 9.3
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 9.3: poppet area 0.75 in², 0.10 in lift, full flow at 1698 psi, opening
+    at 1.1 x 1132 psi. Printed: 3400 lb/in and 0.275 in.'
+  inputs:
+    seat_diameter: *id001
+    lift: 0.1 in
+    cracking_pressure: 1245.2 psi
+    full_flow_pressure: 1698 psi
+  expect:
+    no_warnings: true
+    results:
+      required_spring_rate:
+        value: 3400.0
+        unit: lbf/in
+        rel_tol: 0.002
+      required_precompression:
+        value: 0.275
+        unit: in
+        rel_tol: 0.002
+- id: F-4101-V1
+  title: Seat of 8 mm with back pressure
+  kind: hand_calculation
+  source: A = 50.2654825 mm²; 60 N/mm x 12 mm = 720 N, 60 x 13.5 = 810 N; p_o = 5 bar + 7200/50.26548 = 148.239449 bar.
+  inputs:
+    seat_diameter: 8 mm
+    lift: 1.5 mm
+    spring_rate: 60 N/mm
+    precompression: 12 mm
+    back_pressure: 5 bar
+  expect:
+    no_warnings: true
+    results:
+      opening_pressure:
+        value: 148.239449
+        unit: bar
+        rel_tol: 1.0e-06
+      pressure_at_full_flow:
+        value: 166.14438
+        unit: bar
+        rel_tol: 1.0e-06
+      override:
+        value: 17.9049311
+        unit: bar
+        rel_tol: 1.0e-06
+      force_closed:
+        value: 720.0
+        unit: N
+        rel_tol: 1.0e-06
+      force_open:
+        value: 810.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-4101-B1
+  title: Back to the same spring
+  kind: boundary
+  source: The pressures of V1 give 60 N/mm and 12 mm again.
+  inputs:
+    seat_diameter: 8 mm
+    lift: 1.5 mm
+    cracking_pressure:
+      value: 148.239449
+      unit: bar
+    full_flow_pressure:
+      value: 166.14438
+      unit: bar
+    back_pressure: 5 bar
+  expect:
+    results:
+      required_spring_rate:
+        value: 60.0
+        unit: N/mm
+        rel_tol: 1.0e-06
+      required_precompression:
+        value: 12.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-4101-R1
+  title: Pressures swapped
+  kind: reject
+  source: The valve must open below the pressure at full flow.
+  inputs:
+    seat_diameter: 8 mm
+    lift: 1.5 mm
+    cracking_pressure: 200 bar
+    full_flow_pressure: 180 bar
+  expect_error: out_of_scope
+- id: F-4101-R2
+  title: Nothing to work with
+  kind: reject
+  source: Neither the spring nor the pressures.
+  inputs:
+    seat_diameter: 8 mm
+    lift: 1.5 mm
+  expect_error: missing_input

@@ -2441,6 +2441,69 @@ PIPING = {
             "Use this for a compressed Eurocode 3 plate panel, unstiffened or with longitudinal stiffeners, where column-like buckling may govern: it gives the plate type ρ, the column type χ_c and the interpolated ρ_c of EN 1993-1-5 4.5.4, with σ_cr,p from Annex A if needed. It is part of the hosted service."
         ),
     },
+    "mechanical/G-7004": {
+        "group": "steel-cold-formed",
+        "slug": "g-7004-en-edge-stiffener-distortional",
+        "guidance": (
+            "Use this for distortional buckling of the lipped flange of a cold-formed C or Z section to Eurocode 3 Part 1-3: from the flat widths of flange and lip it gives the effective widths, the spring stiffness K, σ_cr,s, χ_d and the reduced thickness t_red of 5.5.3.2, with the optional iteration. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7005": {
+        "group": "steel-cold-formed",
+        "slug": "g-7005-en-intermediate-stiffener-distortional",
+        "guidance": (
+            "Use this for a compressed cold-formed plate element with one intermediate stiffener (groove or bend) to Eurocode 3 Part 1-3 5.5.3.3: from the flat widths and the stiffener geometry it gives A_s, I_s, K, σ_cr,s, χ_d and the reduced thickness t_red. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-5006": {
+        "group": "steel-plates",
+        "slug": "g-5006-en-class4-effective-section",
+        "guidance": (
+            "Use this for a Eurocode 3 class 4 I-section, welded or rolled, with equal or unequal flanges: it gives A_eff and the centroid shift e_N for axial compression and I_eff and W_eff for major-axis bending by EN 1993-1-5 4.3 and 4.4, with the ρ of each flange and the web. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7006": {
+        "group": "steel-cold-formed",
+        "slug": "g-7006-en-lipped-channel-section",
+        "guidance": (
+            "Use this for the effective section of a cold-formed lipped C section (purlin, stud) to Eurocode 3 Part 1-3: from h, b, c and t it gives A_eff and e_N for compression and I_eff and W_eff for major-axis bending, with local buckling of each element and distortional buckling of the lips (t_red). It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7307": {
+        "group": "steel-cold-formed",
+        "slug": "g-7307-en-sheeting-flange-stiffeners",
+        "guidance": (
+            "Use this for the compression flange of a trapezoidal profiled sheet with intermediate stiffeners to Eurocode 3 Part 1-3 5.5.3.4.2: for one or two stiffeners it gives σ_cr,s, χ_d and the reduced thickness t_red, with k_w = 1 or the restraint of the webs; for three or more equal stiffeners, the effective area of the whole flange. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7303": {
+        "group": "steel-cold-formed",
+        "slug": "g-7303-en-purlin-free-flange",
+        "guidance": (
+            "Use this for a cold-formed Z, C or Σ purlin whose top flange is fastened to the sheeting, to Eurocode 3 Part 1-3 10.1: it turns torsion and lateral bending into a lateral load on the free flange, works out the spring K and the lateral moment from table 10.1, and checks the cross-section stresses and the buckling of the free flange. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7309": {
+        "group": "steel-cold-formed",
+        "slug": "g-7309-en-sheeting-diaphragm",
+        "guidance": (
+            "Use this for roof or wall sheeting that also acts as a shear diaphragm, to Eurocode 3 Part 1-3: it gives the shear stiffness of trapezoidal sheeting or liner trays, checks whether a purlin counts as laterally restrained (10.1a), and applies the stressed skin limits of 10.3 to your shear flow and fastener resistances. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-8204": {
+        "group": "steel-beams",
+        "slug": "g-8204-en-crane-actions",
+        "guidance": (
+            "Use this for the loads an overhead crane puts on its runway beams to Eurocode 1 Part 3 when the crane supplier has not given them: the dynamic factors φ_1 to φ_7, the drive force with its longitudinal and transverse forces, the skewing guide force S and H_S, and the buffer force. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-1216": {
+        "group": "steel-sections",
+        "slug": "g-1216-sectorial-properties",
+        "guidance": (
+            "Use this when you need the warping properties of a thin-walled open section that is not in a table, such as a channel, Z, lipped C or hat section drawn as a chain of midline segments: it gives the shear centre, the sectorial coordinate at each node, I_w, I_t and the largest sectorial static moment. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

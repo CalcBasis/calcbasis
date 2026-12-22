@@ -1,0 +1,32 @@
+---
+/** Worm over its wheel, seen along the wheel axis. Slots: a (centre distance), d1, d2 (reference diameters), px (axial pitch), gamma (lead angle), Ft, Fx, Fr (forces on the worm), n (speed). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+import { gear, outline } from "../../lib/gear-outline";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const m = 9, z = 20, p = Math.PI * m, r1 = 30, T = Math.tan(Math.PI / 9), cx = 210, cy = 68, w = gear(z, m), wy = cy + r1 + w.r;
+const ra = r1 + m, rf = r1 - 1.2 * m, c = p / 4 - m * T, f = p / 4 + 1.2 * m * T;
+const low = [-3, -2, -1, 0, 1, 2, 3].map((k) => cx + k * p), high = low.map((x) => x - p / 2), end = [low[0] - p * 0.95, low[6] + p * 0.6];
+const teeth = (xs: number[], s: number) => xs.map((x) => `L${x - f} ${cy + s * rf} L${x - c} ${cy + s * ra} L${x + c} ${cy + s * ra} L${x + f} ${cy + s * rf}`);
+const body = `M${end[0]} ${cy + rf} ${teeth(low, 1).join(' ')} L${end[1]} ${cy + rf} L${end[1]} ${cy - rf} ${[...high].reverse().map((x) => `L${x + f} ${cy - rf} L${x + c} ${cy - ra} L${x - c} ${cy - ra} L${x - f} ${cy - rf}`).join(' ')} L${end[0]} ${cy - rf} z`;
+const slant = (p / 2) / (2 * r1), sx = low[1], my = cy + r1, right = 352;
+---
+<svg class="fig" viewBox="0 0 440 300" role="img" aria-label="Worm lying above a worm wheel, seen along the axis of the wheel.">
+  <Defs />
+  <path d={outline(cx, wy, z, m, 0, -Math.PI / 2 + Math.PI / z)} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round" />
+  <circle cx={cx} cy={wy} r="14" fill="#fff" stroke="#14232b" stroke-width="1.5" />
+  <g fill="#eef2f3" stroke="#14232b" stroke-width="1.5" stroke-linejoin="round"><rect x="40" y={cy - 13} width={end[0] - 40} height="26" /><rect x={end[1]} y={cy - 13} width={384 - end[1]} height="26" /><path d={body} /></g>
+  <g stroke="#14232b" stroke-width="1.1">{low.map((x, i) => <g><line x1={x - c} y1={cy + ra} x2={high[i] - c} y2={cy - ra} /><line x1={x + c} y1={cy + ra} x2={high[i] + c} y2={cy - ra} /></g>)}</g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1="22" y1={cy} x2="402" y2={cy} stroke-dasharray="12 4 2 4" /><circle cx={cx} cy={wy} r={w.r} stroke-dasharray="12 4 2 4" />
+    {l.a && <g><line x1={cx + 16} y1={wy} x2="418" y2={wy} /><line x1="402" y1={cy} x2="418" y2={cy} /><line x1="412" y1={cy} x2="412" y2={wy} marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.d1 && <g><line x1={end[1] - 6} y1={cy - r1} x2={right + 8} y2={cy - r1} /><line x1={end[1] - 6} y1={cy + r1} x2={right + 8} y2={cy + r1} /><line x1={right + 2} y1={cy - r1} x2={right + 2} y2={cy + r1} marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.d2 && <line x1={cx - w.r * 0.8} y1={wy + w.r * 0.6} x2={cx + w.r * 0.8} y2={wy - w.r * 0.6} marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.px && <g><line x1={high[3]} y1={cy - ra - 3} x2={high[3]} y2="12" /><line x1={high[4]} y1={cy - ra - 3} x2={high[4]} y2="12" /><line x1={high[3]} y1="17" x2={high[4]} y2="17" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+  </g>
+  {l.gamma && <g fill="none" stroke="#1f6f8b" stroke-width="1.6"><line x1={sx - p / 4} y1={cy + 50} x2={sx - p / 4} y2={cy - 50} /><line x1={sx - p / 4 + 50 * slant} y1={cy + 50} x2={sx - p / 4 - 50 * slant} y2={cy - 50} /></g>}
+  {l.Fx && <g stroke="#b93a0a" stroke-width="2.8" fill="none"><line x1={cx} y1={my} x2={cx - 118} y2={my} marker-end="url(#af)" /><line x1={cx} y1={my} x2={cx} y2={my - 52} marker-end="url(#af)" /><circle cx={cx} cy={my} r="7" fill="#fff" stroke-width="2" /><circle cx={cx} cy={my} r="2" fill="#b93a0a" /></g>}
+  {l.n && <path d={`M390 ${cy + 24} A10 24 0 0 0 390 ${cy - 24}`} fill="none" stroke="#1f6f8b" stroke-width="2.4" marker-end="url(#ah)" />}
+  <g class="sym halo"><Sym s={l.a} x="406" y={(cy + wy) / 2} anchor="end" /><Sym s={l.d1} x={right + 8} y={cy + 24} /><Sym s={l.d2} x={cx + 26} y={wy - 36} /><Sym s={l.px} x={high[4] + 8} y="22" /><Sym s={l.gamma} x={sx - p / 4 - 50 * slant - 6} y={cy - 42} anchor="end" /><Sym s={l.n} x="408" y={cy + 24} /></g>
+  <g class="sym load halo"><Sym s={l.Fx} x={cx - 124} y={my + 22} anchor="end" /><Sym s={l.Fr} x={cx + 8} y={my - 44} /><Sym s={l.Ft} x={cx + 14} y={my + 6} /></g>
+</svg>

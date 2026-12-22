@@ -1,0 +1,168 @@
+calculation: mechanical/F-9303
+cases:
+- id: F-9303-P1
+  title: Esposito Example 13.7
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 13.7: 20 scfm for 6 min from 100 to 80 psi, 14.7 psi atmosphere. Printed:
+    659.7 gal.'
+  inputs:
+    purpose: demand
+    highest_pressure: 100 psi
+    lowest_pressure: 80 psi
+    air_demand: 20 ft**3/min
+    duration: 6 min
+    atmospheric_pressure: 14.7 psi
+  expect:
+    no_warnings: true
+    results:
+      receiver_volume:
+        value: 659.7
+        unit: gal
+        rel_tol: 0.001
+- id: F-9303-P2
+  title: Esposito Example 13.7 with the compressor running
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 13.7: the compressor delivers 5 scfm meanwhile. Printed: 494.8 gal.'
+  inputs:
+    purpose: demand
+    highest_pressure: 100 psi
+    lowest_pressure: 80 psi
+    air_demand: 20 ft**3/min
+    supply_flow: 5 ft**3/min
+    duration: 6 min
+    atmospheric_pressure: 14.7 psi
+  expect:
+    no_warnings: true
+    results:
+      receiver_volume:
+        value: 494.8
+        unit: gal
+        rel_tol: 0.001
+- id: F-9303-P3
+  title: 'Better Plants: filter back-wash'
+  kind: published
+  source: 'US DOE Better Plants, session 7: 100 cfm for 3 min from 95 to 70 psig, 14.7 psia. Printed: 176.4 ft³.'
+  inputs:
+    purpose: demand
+    highest_pressure: 95 psi
+    lowest_pressure: 70 psi
+    air_demand: 100 ft**3/min
+    duration: 3 min
+    atmospheric_pressure: 14.7 psi
+  expect:
+    no_warnings: true
+    results:
+      receiver_volume:
+        value: 176.4
+        unit: ft**3
+        rel_tol: 0.0001
+- id: F-9303-P4
+  title: Sullivan Example 16.4
+  kind: published
+  source: 'FOSSEE companion of Sullivan, Example 16.4: 10 ft³/min for 5 min from 125 to 100 psi. Printed: 29.40 ft³.'
+  inputs:
+    purpose: demand
+    highest_pressure: 125 psi
+    lowest_pressure: 100 psi
+    air_demand: 10 ft**3/min
+    duration: 5 min
+    atmospheric_pressure: 14.7 psi
+  expect:
+    no_warnings: true
+    results:
+      receiver_volume:
+        value: 29.4
+        unit: ft**3
+        rel_tol: 0.0001
+- id: F-9303-V1
+  title: 10 m³/min compressor, 20 cycles per hour
+  kind: hand_calculation
+  source: 'V = 10 x 0.25 x (60/20) min x 1.01325/0.5 = 15.198750 m³. Check: filling and emptying this volume at half load
+    takes 3.000000 min. With 20 m³ the compressor cycles 15.198750 times.'
+  inputs:
+    purpose: compressor_cycle
+    highest_pressure: 7.5 bar
+    lowest_pressure: 7 bar
+    compressor_flow: 10 m**3/min
+    starts_per_hour: 20 1/h
+    chosen_volume: 20 m**3
+  expect:
+    no_warnings: true
+    results:
+      receiver_volume:
+        value: 15198.75
+        unit: L
+        rel_tol: 1.0e-06
+      starts_with_chosen:
+        value: 15.19875
+        unit: 1/h
+        rel_tol: 1.0e-06
+- id: F-9303-V2
+  title: 55 s loaded and 14 s unloaded
+  kind: hand_calculation
+  source: '500 acfm, load share 55/69, 3600/69 cycles per hour, 10 psi band, 14.5 psi atmosphere: 500 x 55 x 14/(69 x 60)
+    x 14.5/10 = 134.842995 ft³. The Better Plants slides print 134.8 ft³ for these times; they do not show the band and
+    the atmosphere, which are inferred here.'
+  inputs:
+    purpose: compressor_cycle
+    highest_pressure: 110 psi
+    lowest_pressure: 100 psi
+    compressor_flow: 500 ft**3/min
+    starts_per_hour:
+      value: 52.173913
+      unit: 1/h
+    load_share: 0.797101449
+    atmospheric_pressure: 14.5 psi
+  expect:
+    no_warnings: true
+    results:
+      receiver_volume:
+        value: 134.842995
+        unit: ft**3
+        rel_tol: 1.0e-06
+- id: F-9303-B1
+  title: Chosen receiver too small
+  kind: boundary
+  source: 2000 L hold 2000 x 1/1.01325 = 1973.85 L of free air for a band of 1 bar; at 3 m³/min that is 39.4769 s instead
+    of 60 s; flagged.
+  inputs:
+    purpose: demand
+    highest_pressure: 8 bar
+    lowest_pressure: 7 bar
+    air_demand: 3 m**3/min
+    duration: 60 s
+    chosen_volume: 2000 L
+  expect:
+    warnings:
+    - receiver_too_small
+    results:
+      receiver_volume:
+        value: 3039.75
+        unit: L
+        rel_tol: 1.0e-06
+      time_with_chosen:
+        value: 39.4769307
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-9303-R1
+  title: Supply covers the demand
+  kind: reject
+  source: No storage is needed.
+  inputs:
+    purpose: demand
+    highest_pressure: 8 bar
+    lowest_pressure: 7 bar
+    air_demand: 3 m**3/min
+    supply_flow: 4 m**3/min
+    duration: 60 s
+  expect_error: out_of_scope
+- id: F-9303-R2
+  title: Compressor without its flow
+  kind: reject
+  source: The cycle needs flow and cycles per hour.
+  inputs:
+    purpose: compressor_cycle
+    highest_pressure: 8 bar
+    lowest_pressure: 7 bar
+    starts_per_hour: 20 1/h
+  expect_error: missing_input

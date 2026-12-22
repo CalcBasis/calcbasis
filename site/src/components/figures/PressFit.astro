@@ -1,0 +1,35 @@
+---
+/** Hub pressed on a shaft: front view on the left, section along the axis on the right.
+ *  Slots: d (joint diameter), D (hub outside diameter), di (shaft bore, drawn when given), l (joint length), p (joint pressure), F (axial force), T (torque), th (hub temperature), ts (shaft temperature). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const arrows = Array.from({ length: 8 }, (_, i) => {
+  const a = (i * Math.PI) / 4 + Math.PI / 8;
+  const at = (r: number, f: (x: number) => number, c: number) => +(c + r * f(a)).toFixed(1);
+  return { x1: at(70, Math.cos, 124), y1: at(70, Math.sin, 122), x2: at(51, Math.cos, 124), y2: at(51, Math.sin, 122) };
+});
+---
+<svg class="fig" viewBox="0 0 440 262" role="img" aria-label="A hub pressed on a shaft, from the front and in section along the axis.">
+  <Defs />
+  <circle cx="124" cy="122" r="94" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />
+  <circle cx="124" cy="122" r="48" fill="#ffffff" stroke="#14232b" stroke-width="2" />
+  {l.di && <circle cx="124" cy="122" r="20" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" />}
+  {l.p && <g stroke="#b93a0a" stroke-width="1.5">{arrows.map((a) => <line x1={a.x1} y1={a.y1} x2={a.x2} y2={a.y2} marker-end="url(#af)" />)}</g>}
+  {l.T && <path d="M96 138 A32 32 0 1 1 152 138" fill="none" stroke="#b93a0a" stroke-width="2" marker-end="url(#af)" />}
+  <g stroke="#14232b" stroke-width="1.5">
+    <rect x="292" y="28" width="72" height="46" fill="url(#hatch)" /><rect x="292" y="170" width="72" height="46" fill="url(#hatch)" />
+    <rect x="262" y="74" width="132" height="96" fill="#ffffff" />
+  </g>
+  {l.di && <path d="M262 102 H394 M262 142 H394" fill="none" stroke="#14232b" stroke-width="1.5" stroke-dasharray="6 4" />}
+  <line x1="250" y1="122" x2="412" y2="122" stroke="#3a4a52" stroke-width="1" stroke-dasharray="12 4 2 4" />
+  {l.F && <line x1="432" y1="122" x2="398" y2="122" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />}
+  <g stroke="#3a4a52" stroke-width="1" fill="none">
+    {l.l && <g><line x1="292" y1="216" x2="292" y2="246" /><line x1="364" y1="216" x2="364" y2="246" /><line x1="292" y1="238" x2="364" y2="238" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.D && <g><line x1="292" y1="28" x2="234" y2="28" /><line x1="292" y1="216" x2="234" y2="216" /><line x1="240" y1="28" x2="240" y2="216" marker-start="url(#ah)" marker-end="url(#ah)" /></g>}
+    {l.d && <line x1="278" y1="74" x2="278" y2="170" marker-start="url(#ah)" marker-end="url(#ah)" />}
+    {l.di && <line x1="380" y1="102" x2="380" y2="142" marker-start="url(#ah)" marker-end="url(#ah)" />}
+  </g>
+  <g class="sym"><Sym s={l.p} x={124} y={46} anchor="middle" /><Sym s={l.T} x={124} y={118} anchor="middle" /><Sym s={l.D} x={245} y={112} /><Sym s={l.d} x={284} y={94} /><Sym s={l.di} x={399} y={140} /><Sym s={l.l} x={328} y={232} anchor="middle" /><Sym s={l.F} x={418} y={110} anchor="middle" /><Sym s={l.th} x={328} y={20} anchor="middle" /><Sym s={l.ts} x={328} y={112} anchor="middle" /></g>
+</svg>

@@ -1,0 +1,227 @@
+calculation: mechanical/M-4501
+cases:
+- id: M-4501-V1
+  title: Ratio 2 at 90°, m_e = 4 mm
+  kind: hand_calculation
+  source: 'tan δ_1 = 20/40: δ_1 = 26.565051°. R_e = 40/sin δ_1 = 40·√5 = 89.442719 mm. d_ae1 = 80 + 8·cos δ_1 =
+    87.155418 mm. Mean module 4·(1 − 28/(2·R_e)) = 3.373901 mm. z_v2 = 40/cos δ_2 = 40·√5.'
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 20
+    teeth_2: 40
+    face_width:
+      value: 28
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      pitch_angle_1:
+        value: 26.5650512
+        unit: deg
+        rel_tol: 1.0e-06
+      pitch_angle_2:
+        value: 63.4349488
+        unit: deg
+        rel_tol: 1.0e-06
+      cone_distance:
+        value: 89.4427191
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_diameter_1:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      pitch_diameter_2:
+        value: 160.0
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_diameter_1:
+        value: 87.1554175
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_diameter_2:
+        value: 163.577709
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_angle_1:
+        value: 29.1256902
+        unit: deg
+        rel_tol: 1.0e-06
+      root_angle_2:
+        value: 60.2353475
+        unit: deg
+        rel_tol: 1.0e-06
+      mean_module:
+        value: 3.37390097
+        unit: mm
+        rel_tol: 1.0e-06
+      mean_diameter_2:
+        value: 134.956039
+        unit: mm
+        rel_tol: 1.0e-06
+      virtual_teeth_1:
+        value: 22.3606798
+        unit: '1'
+        rel_tol: 1.0e-06
+      virtual_teeth_2:
+        value: 89.4427191
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_face_width:
+        value: 29.8142397
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4501-X1
+  title: Shaft angle of 70° in coordinates
+  kind: cross_check
+  source: '17/36 teeth, m_e = 5 mm, x_1 = 0.2. The common line of the pitch cones is where points move equally fast
+    about both axes: 20.908885° from the pinion axis (searched numerically). Tip points 6 and 4 mm and the pinion
+    root 5.25 mm at right angles to it give diameters and angles.'
+  inputs:
+    module:
+      value: 5
+      unit: mm
+    teeth_1: 17
+    teeth_2: 36
+    face_width:
+      value: 30
+      unit: mm
+    shaft_angle:
+      value: 70
+      unit: deg
+    profile_shift: 0.2
+  expect:
+    no_warnings: true
+    results:
+      pitch_angle_1:
+        value: 20.9088846
+        unit: deg
+        rel_tol: 1.0e-06
+      pitch_angle_2:
+        value: 49.0911154
+        unit: deg
+        rel_tol: 1.0e-06
+      cone_distance:
+        value: 119.086695
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_diameter_1:
+        value: 96.2097897
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_diameter_2:
+        value: 185.238864
+        unit: mm
+        rel_tol: 1.0e-06
+      tip_angle_1:
+        value: 23.7932053
+        unit: deg
+        rel_tol: 1.0e-06
+      tip_angle_2:
+        value: 51.0148987
+        unit: deg
+        rel_tol: 1.0e-06
+      root_angle_1:
+        value: 18.3846043
+        unit: deg
+        rel_tol: 1.0e-06
+      crown_distance_1:
+        value: 109.103437
+        unit: mm
+        rel_tol: 1.0e-06
+      crown_distance_2:
+        value: 74.9618687
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4501-B1
+  title: Mitre gears with the widest usual face
+  kind: boundary
+  source: Equal gears at 90° have pitch angles of 45°. A face of R_e/3 = 17.677670 mm gives no warning.
+  inputs:
+    module:
+      value: 3
+      unit: mm
+    teeth_1: 25
+    teeth_2: 25
+    face_width:
+      value: 17.6776695297
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      pitch_angle_1:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-06
+      pitch_angle_2:
+        value: 45.0
+        unit: deg
+        rel_tol: 1.0e-06
+      mean_module:
+        value: 2.5
+        unit: mm
+        rel_tol: 1.0e-06
+      cone_distance:
+        value: 53.0330086
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-4501-B2
+  title: Wide face and few teeth
+  kind: boundary
+  source: '12/40 teeth: z_v1 = 12/cos δ_1 = 12.5284 teeth are undercut, and 35 mm is more than a third of the cone
+    distance of 83.522 mm.'
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 12
+    teeth_2: 40
+    face_width:
+      value: 35
+      unit: mm
+  expect:
+    warnings:
+    - undercut_1
+    - face_too_wide
+    results:
+      cone_distance:
+        value: 83.5224521
+        unit: mm
+        rel_tol: 1.0e-06
+      virtual_teeth_1:
+        value: 12.5283678
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4501-R1
+  title: Crown gear
+  kind: reject
+  source: '20/40 teeth at 120°: cos δ_2 = 0, the gear becomes a flat crown gear.'
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 20
+    teeth_2: 40
+    face_width:
+      value: 20
+      unit: mm
+    shaft_angle:
+      value: 120
+      unit: deg
+  expect_error: out_of_scope
+- id: M-4501-R2
+  title: Face longer than the cone
+  kind: reject
+  source: 100 mm face on a cone distance of 89.4 mm.
+  inputs:
+    module:
+      value: 4
+      unit: mm
+    teeth_1: 20
+    teeth_2: 40
+    face_width:
+      value: 100
+      unit: mm
+  expect_error: invalid_value

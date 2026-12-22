@@ -1,0 +1,115 @@
+calculation: mechanical/F-9205
+cases:
+- id: F-9205-V1
+  title: 50 mm bore, 300 mm in 0.5 s
+  kind: hand_calculation
+  source: A·v = 70.685835 L/min at 6.01325 bar is 425.051596 L/min of free air; r = 0.85741275; C = 1.66989763 L/(s·bar).
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    stroke: 300 mm
+    stroke_time: 0.5 s
+    supply_pressure: 6 bar
+    valve_pressure_drop: 1 bar
+    critical_pressure_ratio: 0.3
+    work: push
+  expect:
+    no_warnings: true
+    results:
+      required_conductance:
+        value: 1.66989763
+        unit: L/(s*bar)
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 425.051596
+        unit: L/min
+        rel_tol: 1.0e-06
+      cylinder_speed:
+        value: 0.6
+        unit: m/s
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.857412754
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9205-V2
+  title: The same cylinder pulling
+  kind: hand_calculation
+  source: 'The rod takes 16 % of the area: 357.043340 L/min and C = 1.40271401 L/(s·bar).'
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    stroke: 300 mm
+    stroke_time: 0.5 s
+    supply_pressure: 6 bar
+    valve_pressure_drop: 1 bar
+    critical_pressure_ratio: 0.3
+    work: pull
+  expect:
+    no_warnings: true
+    results:
+      required_conductance:
+        value: 1.40271401
+        unit: L/(s*bar)
+        rel_tol: 1.0e-06
+      air_flow:
+        value: 357.04334
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9205-X1
+  title: Same valve in F-9201
+  kind: cross_check
+  source: mechanical/F-9201 asks for the same C for 425.0516 L/min from 6 to 5 bar.
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    stroke: 300 mm
+    stroke_time: 0.5 s
+    supply_pressure: 6 bar
+    valve_pressure_drop: 1 bar
+    critical_pressure_ratio: 0.3
+    work: push
+  expect:
+    no_warnings: true
+    results:
+      required_conductance:
+        value: 1.66989764
+        unit: L/(s*bar)
+        rel_tol: 1.0e-06
+- id: F-9205-B1
+  title: Choked valve
+  kind: boundary
+  source: 'With 5 bar of drop r = 0.287064 is below b = 0.5 and the flow is choked: C = 0.33818904 L/(s·bar).'
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    stroke: 300 mm
+    stroke_time: 0.5 s
+    supply_pressure: 6 bar
+    valve_pressure_drop: 5 bar
+    critical_pressure_ratio: 0.5
+    work: push
+  expect:
+    results:
+      required_conductance:
+        value: 0.338189039
+        unit: L/(s*bar)
+        rel_tol: 1.0e-06
+      flow_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9205-R1
+  title: Drop as large as the supply
+  kind: reject
+  source: Nothing is left to move the piston.
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    stroke: 300 mm
+    stroke_time: 0.5 s
+    supply_pressure: 6 bar
+    valve_pressure_drop: 6 bar
+    critical_pressure_ratio: 0.3
+    work: push
+  expect_error: out_of_scope

@@ -1155,6 +1155,114 @@ _PLANNED = (
         keywords=('column-like plate buckling', 'stiffened plate rho c', 'EN 1993-1-5 4.5', 'longitudinal stiffener interpolation', '欧标 加劲板 柱型屈曲', '板型 柱型 插值 ρc'),
         related=('mechanical/G-5004', 'mechanical/G-5009', 'mechanical/G-5001'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-7004',
+        name='Distortional buckling of a flange with an edge stiffener (EN 1993-1-3 5.5.3.2)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Reduction factor χ_d and reduced thickness t_red of a single edge fold (lip) of a cold-formed C or Z flange by EN 1993-1-3 5.5.3.2: initial effective widths b_e2 and c_eff, spring stiffness K by (5.10b) or given, σ_cr,s by (5.15), χ_d by (5.12) and the optional iteration with λ̄_p,red = λ̄_p·√χ_d.'
+        ),
+        methods=('EN 1993-1-3:2006 incl. AC:2009 5.5.3.1, 5.5.3.2 (5.10b), (5.12) to (5.17)',),
+        keywords=('distortional buckling edge stiffener', 'lipped channel chi d', 'EN 1993-1-3 5.5.3.2', 'reduced thickness t red', '冷弯 卷边 畸变屈曲', '边缘加劲 弹簧刚度 χd'),
+        related=('mechanical/G-7003', 'mechanical/G-7007', 'mechanical/G-5004', 'mechanical/G-5005'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7005',
+        name='Distortional buckling of an element with an intermediate stiffener (EN 1993-1-3 5.5.3.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Reduction factor χ_d and reduced thickness t_red of one intermediate stiffener (groove or bend) in a compressed plane element by EN 1993-1-3 5.5.3.3: effective widths b_1,e2 and b_2,e1, A_s (5.18), K from (5.11) with no rotational restraint or given, σ_cr,s (5.19), χ_d (5.12) and the optional iteration (5.20).'
+        ),
+        methods=('EN 1993-1-3:2006 incl. AC:2009 5.5.3.1 (5.11), 5.5.3.3 (5.18) to (5.21)',),
+        keywords=('intermediate stiffener distortional buckling', 'groove stiffener chi d', 'EN 1993-1-3 5.5.3.3', 'stiffened flange sheeting', '冷弯 中间加劲肋 畸变屈曲', '中间加劲 折减厚度'),
+        related=('mechanical/G-7004', 'mechanical/G-7007', 'mechanical/G-5004'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-5006',
+        name='Effective section properties of a class 4 I-section (EN 1993-1-5 4.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'A_eff, the centroid shift e_N and W_eff of a welded or rolled I-section with unequal flanges by EN 1993-1-5 4.3 and 4.4: flange outstands and web reduced by ρ of (4.2) and (4.3) for axial compression, and for major-axis bending with the top flange compressed, using ψ of the web from the effective compression flange and the gross web.'
+        ),
+        methods=('EN 1993-1-5:2006 incl. AC:2009 4.3, 4.4 (4.1) to (4.3), tables 4.1 and 4.2',),
+        keywords=('class 4 effective section', 'effective area A eff e N', 'effective section modulus W eff', 'EN 1993-1-5 4.3', '欧标 第4类截面 有效截面', '有效面积 形心偏移 eN'),
+        related=('mechanical/G-5004', 'mechanical/G-5005', 'mechanical/G-5007', 'mechanical/G-1410'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7006',
+        name='Effective section of a lipped C section (EN 1993-1-3 5.5)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'A_eff with the centroid shift e_N for axial compression, and I_eff and W_eff for major-axis bending, of a cold-formed lipped channel by EN 1993-1-3 5.5: local buckling of web, flanges and lips by EN 1993-1-5, distortional buckling of the edge stiffeners by 5.5.3.2 with the reduced thickness t_red.'
+        ),
+        methods=('EN 1993-1-3:2006 incl. AC:2009 5.5.2, 5.5.3.2; EN 1993-1-5 4.3, 4.4',),
+        keywords=('lipped channel effective section', 'cold-formed C section A eff W eff', 'EN 1993-1-3 5.5', 'effective section modulus purlin', '冷弯 卷边槽钢 有效截面', 'C型钢 有效截面模量'),
+        related=('mechanical/G-7004', 'mechanical/G-7003', 'mechanical/G-7007', 'mechanical/G-7010'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7307',
+        name='Compression flange of trapezoidal sheeting with intermediate stiffeners (EN 1993-1-3 5.5.3.4.2)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Distortional buckling of the compression flange of a trapezoidal profiled sheet with one central or two symmetric intermediate stiffeners by EN 1993-1-3 5.5.3.4.2: A_s and I_s by figure 5.11, σ_cr,s by (5.22) or (5.23a) with the web restraint k_w of (5.24) to (5.28) or 1.0, χ_d, A_s,red (5.29) and t_red. For three or more equal stiffeners, the effective area of the whole flange by (5.23b), (5.23c) and EN 1993-1-5 Annex E.'
+        ),
+        methods=('EN 1993-1-3:2006 incl. AC:2009 5.5.3.4.2, (5.22) to (5.29), figure 5.11', 'EN 1993-1-5:2006 Annex E.1, (E.1)'),
+        keywords=('trapezoidal sheeting flange stiffener', 'profiled sheet distortional buckling', 'EN 1993-1-3 5.5.3.4', 'k_w rotational restraint sheeting', '压型钢板 中间加劲 畸变屈曲', '梯形压型板 受压翼缘 有效截面'),
+        related=('mechanical/G-7005', 'mechanical/G-7308', 'mechanical/G-7004'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7303',
+        name='Purlin restrained by sheeting: free flange method (EN 1993-1-3 10.1)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Purlin with its top flange fastened to sheeting, checked by the equivalent lateral load method of EN 1993-1-3 10.1: q_h,Ed = k_h·q_Ed on the free flange, lateral spring K (10.13), R (10.6), M_fz,Ed from table 10.1, cross-section stresses (10.3a), (10.3b) and free flange buckling (10.7) with l_fz of (10.9) or (10.10a).'
+        ),
+        methods=('EN 1993-1-3:2006 incl. AC:2009 10.1.4, 10.1.5.1, tables 10.1, 10.2a, 10.2b',),
+        keywords=('purlin free flange lateral load', 'sheeting restrained purlin eurocode', 'EN 1993-1-3 10.1', 'k_h equivalent lateral load', '檩条 自由翼缘 等效侧向荷载', '受屋面板约束的檩条'),
+        related=('mechanical/G-7302', 'mechanical/G-7304', 'mechanical/G-7301'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7309',
+        name='Sheeting diaphragm: shear stiffness and stressed skin checks (EN 1993-1-3 10.1.1, 10.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Shear stiffness of trapezoidal sheeting (10.1b) or liner trays (10.24), the lateral restraint condition for a purlin (10.1a), and the stressed skin rules of EN 1993-1-3 10.3: diaphragm shear stress ≤ 0.25f_yb/γ_M1, fastener failure hierarchy (25 % and 40 % margins), openings, seam spacing, and liner tray T_v,Rd (10.22) and T_v,Cd (10.23).'
+        ),
+        methods=('EN 1993-1-3:2006 incl. AC:2009 10.1.1 (10.1a), (10.1b); 10.3.4, 10.3.5 (10.22) to (10.24)',),
+        keywords=('stressed skin diaphragm sheeting', 'sheeting shear stiffness purlin restraint', 'EN 1993-1-3 10.3', 'liner tray shear flow', '蒙皮效应 压型钢板 抗剪', '屋面板 剪切刚度 檩条侧向约束'),
+        related=('mechanical/G-7303', 'mechanical/G-7310', 'mechanical/G-7308'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-8204',
+        name='Crane actions on runway beams: dynamic factors, drive and skewing forces (EN 1991-3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Characteristic crane actions to EN 1991-3: dynamic factors φ_1 to φ_7 (tables 2.4, 2.5, 2.6, 2.10, (2.13)), drive force K (2.5) with the longitudinal and transverse forces H_L and H_T (2.2) to (2.4), skewing forces S and H_S (2.6) to (2.12) with tables 2.7 to 2.9, and the buffer force H_B,1 (2.15).'
+        ),
+        methods=('EN 1991-3:2006 2.6, 2.7.2 to 2.7.4, 2.10, 2.11.1, tables 2.4 to 2.10',),
+        keywords=('crane skewing force eurocode', 'crane dynamic factor phi', 'EN 1991-3 crane actions', 'crane drive force runway', '欧标 吊车荷载 动力系数', '吊车 歪斜力 导向力'),
+        related=('mechanical/G-8201', 'mechanical/G-8202', 'mechanical/G-8212'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-1216',
+        name='Sectorial coordinates and warping constant of a thin-walled open section',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'For an unbranched thin-walled open section given as a chain of up to seven midline segments: area, centroid, second moments, shear centre, normalised sectorial coordinate ω at each node, warping constant I_w, torsion constant I_t and the largest sectorial static moment S_ω for warping shear.'
+        ),
+        methods=('Thin-walled open section theory (Vlasov): sectorial coordinate, shear centre, warping constant',),
+        keywords=('sectorial coordinate warping constant', 'shear centre thin-walled open section', 'warping constant channel lipped section', 'sectorial static moment', '扇性坐标 扇性静矩', '翘曲常数 剪心 薄壁开口截面'),
+        related=('mechanical/G-3309', 'mechanical/G-7006'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

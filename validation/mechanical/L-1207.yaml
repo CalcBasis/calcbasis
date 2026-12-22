@@ -1,0 +1,115 @@
+calculation: mechanical/L-1207
+cases:
+- id: L-1207-V1
+  title: Column under six floors of flats
+  kind: published
+  source: 'GB 55001 Table 4.2.5: 6–8 storeys above: 0.65; 2.0 x 0.65 = 1.3 kN/m².'
+  inputs:
+    occupancy: residential
+    member: column
+    storeys_above: 6
+    live_load:
+      value: 2.0
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      reduction_factor:
+        value: 0.65
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_live_load:
+        value: 1.3
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1207-V2
+  title: Office beam with 60 m² tributary area
+  kind: published
+  source: '4.2.4 item 2: items 1(2)–7 above 50 m²: 0.9.'
+  inputs:
+    occupancy: other_civil
+    member: beam
+    tributary_area:
+      value: 60
+      unit: m^2
+  expect:
+    results:
+      reduction_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1207-V3
+  title: Car park main beam, one-way slab
+  kind: published
+  source: '4.2.4 item 4: main beams of one-way floors 0.6; 4.0 x 0.6 = 2.4.'
+  inputs:
+    occupancy: parking
+    member: beam
+    parking_floor: one_way_main
+    live_load:
+      value: 4.0
+      unit: kN/m^2
+  expect:
+    results:
+      reduction_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      reduced_live_load:
+        value: 2.4
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1207-V4
+  title: Car park column on a flat slab
+  kind: published
+  source: '4.2.5 item 4: cars, two-way and flat slabs 0.8.'
+  inputs:
+    occupancy: parking
+    member: column
+    parking_floor: two_way
+  expect:
+    warnings:
+    - fire_truck
+    results:
+      reduction_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1207-V5
+  title: Column under 25 storeys of flats
+  kind: published
+  source: 'Table 4.2.5: more than 20 storeys: 0.55.'
+  inputs:
+    occupancy: residential
+    member: column
+    storeys_above: 25
+  expect:
+    results:
+      reduction_factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1207-B1
+  title: Flat beam at exactly 25 m²
+  kind: boundary
+  source: '4.2.4 item 1: up to 25 m² inclusive, no reduction.'
+  inputs:
+    occupancy: residential
+    member: beam
+    tributary_area:
+      value: 25
+      unit: m^2
+  expect:
+    results:
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1207-R1
+  title: Beam without its area
+  kind: reject
+  source: The beam factor needs the tributary area.
+  inputs:
+    occupancy: residential
+    member: beam
+  expect_error: missing_input

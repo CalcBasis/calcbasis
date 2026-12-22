@@ -1,0 +1,69 @@
+calculation: mechanical/L-8004
+cases:
+- id: L-8004-V1
+  title: Group 2, site class III
+  kind: published
+  source: 'GB 55002 Table 4.2.2-2: group 2, site class III, Tg = 0.55 s.'
+  inputs:
+    design_group: '2'
+    site_class: III
+  expect:
+    no_warnings: true
+    results:
+      characteristic_period:
+        value: 0.55
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-8004-V2
+  title: Group 3, site class IV, rare earthquake
+  kind: published
+  source: 'Table 4.2.2-2 gives 0.90 s; 4.2.2 item 4 adds 0.05 s for rare earthquakes: Tg = 0.95 s.'
+  inputs:
+    design_group: '3'
+    site_class: IV
+    earthquake_level: rare
+  expect:
+    results:
+      characteristic_period:
+        value: 0.95
+        unit: s
+        rel_tol: 1.0e-06
+      table_period:
+        value: 0.9
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-8004-V3
+  title: Group 1, site class I0
+  kind: published
+  source: 'Table 4.2.2-2: group 1, site class I0, Tg = 0.20 s.'
+  inputs:
+    design_group: '1'
+    site_class: I0
+  expect:
+    results:
+      characteristic_period:
+        value: 0.2
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-8004-B1
+  title: Fortification earthquake uses the table value
+  kind: boundary
+  source: 'Only the rare earthquake adds 0.05 s: group 1, site II, fortification, Tg = 0.35 s.'
+  inputs:
+    design_group: '1'
+    site_class: II
+    earthquake_level: fortification
+  expect:
+    results:
+      characteristic_period:
+        value: 0.35
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-8004-R1
+  title: Unknown site class
+  kind: reject
+  source: Site classes are I0, I1, II, III and IV.
+  inputs:
+    design_group: '1'
+    site_class: V
+  expect_error: invalid_value

@@ -1,0 +1,207 @@
+calculation: mechanical/M-4605
+cases:
+- id: M-4605-V1
+  title: 5 kW at 80 %
+  kind: hand_calculation
+  source: 'P_v = 5·0.2 = 1 kW. θ = 20 + 1000/(15·1.2) = 75.5556 °C. For 70 °C the housing gives off 15·1.2·50 =
+    900 W: area 1000/(15·50) = 1.33333 m², cooling 0.1 kW, thermal power 0.9/0.2 = 4.5 kW.'
+  inputs:
+    input_power:
+      value: 5
+      unit: kW
+    efficiency:
+      value: 80
+      unit: percent
+    housing_area:
+      value: 1.2
+      unit: m**2
+    heat_transfer_coefficient:
+      value: 15
+      unit: W/(m**2*K)
+    maximum_temperature:
+      value: 70
+      unit: degC
+  expect:
+    warnings:
+    - too_hot
+    results:
+      power_loss:
+        value: 1.0
+        unit: kW
+        rel_tol: 1.0e-06
+      oil_temperature:
+        value: 75.5555556
+        unit: degC
+        rel_tol: 1.0e-06
+      required_area:
+        value: 1.33333333
+        unit: m**2
+        rel_tol: 1.0e-06
+      required_cooling:
+        value: 0.1
+        unit: kW
+        rel_tol: 1.0e-06
+      thermal_power:
+        value: 4.5
+        unit: kW
+        rel_tol: 1.0e-06
+      housing_heat:
+        value: 0.9
+        unit: kW
+        rel_tol: 1.0e-06
+- id: M-4605-X1
+  title: Warming up with a cooler, integrated
+  kind: cross_check
+  source: '3 kW output at 75 %: P_v = 1 kW, of which a cooler takes 0.2 kW. Air at 30 °C, C = 45 kJ/K. The heat
+    balance C·dθ/dt = P_v − P_c − k·A·(θ − θ_0) integrated step by step gives 69.318884 °C after 1.5 h.'
+  inputs:
+    output_power:
+      value: 3
+      unit: kW
+    efficiency:
+      value: 75
+      unit: percent
+    housing_area:
+      value: 1.2
+      unit: m**2
+    heat_transfer_coefficient:
+      value: 15
+      unit: W/(m**2*K)
+    ambient_temperature:
+      value: 30
+      unit: degC
+    cooling_power:
+      value: 0.2
+      unit: kW
+    heat_capacity:
+      value: 45
+      unit: kJ/K
+    running_time:
+      value: 1.5
+      unit: h
+  expect:
+    no_warnings: true
+    results:
+      input_power_result:
+        value: 4.0
+        unit: kW
+        rel_tol: 1.0e-06
+      oil_temperature:
+        value: 74.4444444
+        unit: degC
+        rel_tol: 1.0e-06
+      temperature_after_time:
+        value: 69.3188835
+        unit: degC
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 0.694444444
+        unit: h
+        rel_tol: 1.0e-06
+- id: M-4605-B1
+  title: Exactly at the limit
+  kind: boundary
+  source: 4.5 kW with the data of the first case settles at 70 °C.
+  inputs:
+    input_power:
+      value: 4.5
+      unit: kW
+    efficiency:
+      value: 80
+      unit: percent
+    housing_area:
+      value: 1.2
+      unit: m**2
+    heat_transfer_coefficient:
+      value: 15
+      unit: W/(m**2*K)
+    maximum_temperature:
+      value: 70
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      oil_temperature:
+        value: 70.0
+        unit: degC
+        rel_tol: 1.0e-06
+      required_area:
+        value: 1.2
+        unit: m**2
+        rel_tol: 1.0e-06
+      required_cooling:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+- id: M-4605-B2
+  title: Cooler larger than the loss
+  kind: boundary
+  source: A cooler of 2 kW takes all of the 1 kW lost; the oil stays at the air temperature.
+  inputs:
+    input_power:
+      value: 5
+      unit: kW
+    efficiency:
+      value: 80
+      unit: percent
+    housing_area:
+      value: 1.2
+      unit: m**2
+    heat_transfer_coefficient:
+      value: 15
+      unit: W/(m**2*K)
+    cooling_power:
+      value: 2
+      unit: kW
+  expect:
+    no_warnings: true
+    results:
+      oil_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: M-4605-R1
+  title: Limit below the air temperature
+  kind: reject
+  source: The housing cannot cool below the air.
+  inputs:
+    input_power:
+      value: 5
+      unit: kW
+    efficiency:
+      value: 80
+      unit: percent
+    housing_area:
+      value: 1.2
+      unit: m**2
+    heat_transfer_coefficient:
+      value: 15
+      unit: W/(m**2*K)
+    ambient_temperature:
+      value: 40
+      unit: degC
+    maximum_temperature:
+      value: 35
+      unit: degC
+  expect_error: out_of_scope
+- id: M-4605-R2
+  title: Time without heat capacity
+  kind: reject
+  source: The temperature after a time needs the heat capacity.
+  inputs:
+    input_power:
+      value: 5
+      unit: kW
+    efficiency:
+      value: 80
+      unit: percent
+    housing_area:
+      value: 1.2
+      unit: m**2
+    heat_transfer_coefficient:
+      value: 15
+      unit: W/(m**2*K)
+    running_time:
+      value: 1
+      unit: h
+  expect_error: missing_input

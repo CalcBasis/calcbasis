@@ -242,3 +242,101 @@ def test_slope_coefficient_hits_the_tabulated_points():
 def test_period_feeds_the_along_wind_factor():
     f1 = _run("L-4204", structure_type="concrete_chimney", height="100 m", diameter="7 m")["natural_frequency"]
     assert f1 == pytest.approx(1 / (0.41 + 0.10e-2 * 100**2 / 7))
+
+
+# --- batch 4: GB seismic action ------------------------------------------------------------------------
+
+
+def test_seismic_curve_is_continuous_at_the_breaks():
+    for zeta in (0.02, 0.05, 0.1, 0.2):
+        common = {"alpha_max": 0.16, "characteristic_period": "0.4 s", "damping_ratio": zeta}
+        for t in (0.1, 0.4, 2.0):
+            lo = _run("L-8005", period=f"{t - 1e-9} s", **common)["seismic_coefficient"]
+            hi = _run("L-8005", period=f"{t + 1e-9} s", **common)["seismic_coefficient"]
+            assert lo == pytest.approx(hi, rel=1e-6)
+
+
+def test_more_damping_gives_less_on_the_plateau():
+    values = [_run("L-8005", period="0.3 s", alpha_max=0.08, characteristic_period="0.4 s", damping_ratio=z)
+              ["seismic_coefficient"] for z in (0.02, 0.05, 0.1, 0.2)]  # fmt: skip
+    assert values == sorted(values, reverse=True)
+
+
+def test_base_shear_forces_add_up():
+    rows = [{"gravity": "3000 kN", "height": f"{3 * i} m"} for i in range(1, 6)]
+    out = _run("L-8101", storeys=rows, structure_type="rc_steel_multistorey", fundamental_period="0.8 s",
+               characteristic_period="0.45 s", alpha_max=0.08)  # fmt: skip
+    assert out["storey_shear"] == pytest.approx(out["base_shear"])
+    assert out["top_factor"] == pytest.approx(0.08 * 0.8 + 0.01)
+
+
+def test_minimum_shear_factor_is_continuous():
+    lam = [_run("L-8103", design_acceleration="0.20g", fundamental_period=f"{t} s")["minimum_shear_coefficient"]
+           for t in (3.5, 4.25, 5.0, 5.5)]  # fmt: skip
+    assert lam == pytest.approx([0.032, 0.032 * 5.25 / 6, 0.024, 0.024])
+
+
+# --- batch 5: GB seismic checks ------------------------------------------------------------------------
+
+
+def test_vertical_forces_add_up_to_the_total():
+    rows = [{"gravity": "5000 kN", "height": f"{3 * i} m"} for i in range(1, 9)]
+    out = _run("L-8106", method="tall_building", intensity="9", storeys=rows, alpha_max=0.32, storey=1)
+    assert out["storey_axial_force"] == pytest.approx(out["vertical_action"])
+    assert out["vertical_action"] == pytest.approx(0.65 * 0.32 * 0.75 * 40000)
+
+
+def test_joint_width_grows_with_intensity():
+    widths = [_run("L-8114", height="33 m", intensity=i, structural_system="frame")["joint_width"]
+              for i in ("6", "7", "8", "9")]  # fmt: skip
+    assert widths == pytest.approx([172, 190, 220, 280])
+
+
+def test_drift_limits_order():
+    limits = [_run("L-8109", structure_type=t, storey_height="3000 mm")["allowable_drift"]
+              for t in ("rc_wall_tube_in_tube", "rc_frame_wall", "rc_frame", "steel")]  # fmt: skip
+    assert limits == sorted(limits)
+
+
+# --- batch 6: GB site, liquefaction and analysis rules ------------------------------------------------
+
+
+def test_site_class_table_corners():
+    from calcbasis_mechanical.loads.l8002_gb_site_class import site_class
+
+    assert [site_class(v, d) for v, d in ((900, 0), (600, 0), (300, 4.9), (300, 5), (200, 50), (200, 50.1))] == [
+        "I0", "I1", "I1", "II", "II", "III"]  # fmt: skip
+    assert [site_class(120, d) for d in (2.9, 15, 15.1, 80, 80.1)] == ["I1", "II", "III", "III", "IV"]
+
+
+def test_liquefaction_weight_and_critical_count():
+    from calcbasis_mechanical.loads.l8008_gb_liquefaction_index import critical_blow_count, weight
+
+    assert [weight(z) for z in (2, 5, 12.5, 20, 25)] == pytest.approx([10, 10, 5, 0, 0])
+    # Ncr grows with depth and falls as the clay content rises.
+    assert critical_blow_count(12, 0.8, 10, 2, 3) > critical_blow_count(12, 0.8, 5, 2, 3)
+    assert critical_blow_count(12, 0.8, 5, 2, 12) == pytest.approx(critical_blow_count(12, 0.8, 5, 2, 3) / 2)
+
+
+def test_semi_rigid_floor_is_the_mean():
+    members = [{"stiffness": f"{k} kN/m", "tributary_gravity": f"{g} kN"} for k, g in ((1, 3), (2, 1), (5, 4))]
+    got = [_run("L-8104", storey_shear="800 kN", floor_type=f, members=members, member=3)["member_shear"]
+           for f in ("rigid", "flexible", "semi_rigid")]  # fmt: skip
+    assert got[2] == pytest.approx((got[0] + got[1]) / 2)
+
+
+# --- batch 7: GB floor and roof live loads ------------------------------------------------------------
+
+
+def test_storey_reduction_never_increases():
+    from calcbasis_mechanical.loads.l1207_gb_live_load_reduction import storey_factor
+
+    factors = [storey_factor(n) for n in range(1, 30)]
+    assert factors == sorted(factors, reverse=True)
+    assert (factors[0], factors[1], factors[-1]) == (1.0, 0.85, 0.55)
+
+
+def test_dust_slope_factor_is_continuous():
+    from calcbasis_mechanical.loads.l1211_gb_roof_dust_load import slope_factor
+
+    assert [slope_factor(a) for a in (0, 25, 30, 40, 45, 60)] == pytest.approx([1, 1, 0.75, 0.25, 0, 0])
