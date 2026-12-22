@@ -1,0 +1,176 @@
+calculation: mechanical/M-2006
+cases:
+- id: M-2006-V1
+  title: Solid shaft, 800 N·m bending and 1200 N·m torque
+  kind: hand_calculation
+  source: 'NASA RP-1123 equation (5) without axial force: 32/(π·60³) x √(800² + ¾ x 1200²) N·m = 61.84585 MPa. For
+    100 MPa equation (6) gives d = 51.11968 mm.'
+  inputs:
+    bending_moment:
+      value: 800
+      unit: N*m
+    torque:
+      value: 1200
+      unit: N*m
+    outer_diameter:
+      value: 60
+      unit: mm
+    allowable_stress:
+      value: 100
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      equivalent_stress:
+        value: 61.8458522
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 37.7256161
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 28.2942121
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.618458522
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_diameter:
+        value: 51.119678
+        unit: mm
+        rel_tol: 1.0e-06
+      equivalent_moment:
+        value: 1311.4877
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-2006-V2
+  title: Hollow shaft with axial force
+  kind: hand_calculation
+  source: 'NASA RP-1123 equation (5) with α = 40/70, B = 1.119347: 32B/(π·70³) x √((900e3 + 30e3 x 70/8 x (1 + α²))²
+    + ¾ x 1500e3²) = 59.88448 MPa.'
+  inputs:
+    bending_moment:
+      value: 900
+      unit: N*m
+    torque:
+      value: 1500
+      unit: N*m
+    axial_force:
+      value: -30
+      unit: kN
+    outer_diameter:
+      value: 70
+      unit: mm
+    inner_diameter:
+      value: 40
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      equivalent_stress:
+        value: 59.8844767
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 11.574905
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2006-V3
+  title: Tresca criterion
+  kind: hand_calculation
+  source: √(800² + 1200²) N·m/Z = 68.01082 MPa.
+  inputs:
+    bending_moment:
+      value: 800
+      unit: N*m
+    torque:
+      value: 1200
+      unit: N*m
+    outer_diameter:
+      value: 60
+      unit: mm
+    criterion: tresca
+    allowable_stress:
+      value: 60
+      unit: MPa
+  expect:
+    warnings:
+    - above_allowable
+    results:
+      equivalent_stress:
+        value: 68.0108217
+        unit: MPa
+        rel_tol: 1.0e-06
+      required_diameter:
+        value: 62.5595344
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2006-V4
+  title: Given factor on the torque
+  kind: hand_calculation
+  source: 'α = 0.6: √(800² + 720²) N·m/Z = 50.75463 MPa.'
+  inputs:
+    bending_moment:
+      value: 800
+      unit: N*m
+    torque:
+      value: 1200
+      unit: N*m
+    outer_diameter:
+      value: 60
+      unit: mm
+    criterion: torque_factor
+    torque_factor: 0.6
+  expect:
+    results:
+      equivalent_stress:
+        value: 50.7546256
+        unit: MPa
+        rel_tol: 1.0e-06
+      torque_factor_used:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2006-B1
+  title: Torque only
+  kind: boundary
+  source: σ_eq = √3·τ = √3 x 16 x 1200e3/(π·60³) = 49.00701 MPa.
+  inputs:
+    bending_moment:
+      value: 0
+      unit: N*m
+    torque:
+      value: 1200
+      unit: N*m
+    outer_diameter:
+      value: 60
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      equivalent_stress:
+        value: 49.0070129
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: M-2006-R1
+  title: Criterion torque_factor without the factor
+  kind: reject
+  source: α has no default.
+  inputs:
+    bending_moment:
+      value: 800
+      unit: N*m
+    torque:
+      value: 1200
+      unit: N*m
+    outer_diameter:
+      value: 60
+      unit: mm
+    criterion: torque_factor
+  expect_error: missing_input

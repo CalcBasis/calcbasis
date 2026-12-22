@@ -1,0 +1,195 @@
+calculation: mechanical/M-2205
+cases:
+- id: M-2205-V1
+  title: Key 14 x 9 x 70 on a 50 mm shaft
+  kind: hand_calculation
+  source: 'F_t = 2 x 400e3/50 = 16 000 N; l_e = 70 − 14 = 56 mm; p = 16 000/(4.5 x 56) = 63.49206 MPa; τ = 16 000/(14
+    x 56) = 20.40816 MPa. At 100 and 60 MPa: T_max = min(100 x 252, 60 x 784) x 25 = 630 N·m; l = 16 000/(4.5 x
+    100) + 14 = 49.5556 mm.'
+  inputs:
+    torque:
+      value: 400
+      unit: N*m
+    shaft_diameter:
+      value: 50
+      unit: mm
+    key_width:
+      value: 14
+      unit: mm
+    key_height:
+      value: 9
+      unit: mm
+    key_length:
+      value: 70
+      unit: mm
+    allowable_pressure:
+      value: 100
+      unit: MPa
+    allowable_shear_stress:
+      value: 60
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      tangential_force:
+        value: 16.0
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_length:
+        value: 56.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bearing_pressure:
+        value: 63.4920635
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 20.4081633
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_utilization:
+        value: 0.634920635
+        unit: '1'
+        rel_tol: 1.0e-06
+      shear_utilization:
+        value: 0.340136054
+        unit: '1'
+        rel_tol: 1.0e-06
+      torque_capacity:
+        value: 630.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_key_length:
+        value: 49.5555556
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2205-V2
+  title: Square ends, contact height given
+  kind: hand_calculation
+  source: 'l_e = 70 mm, h_c = 3.8 mm: p = 16 000/266 = 60.15038 MPa, above 55 MPa; T_max = 55 x 266 x 25 = 365.75
+    N·m.'
+  inputs:
+    torque:
+      value: 400
+      unit: N*m
+    shaft_diameter:
+      value: 50
+      unit: mm
+    key_width:
+      value: 14
+      unit: mm
+    key_height:
+      value: 9
+      unit: mm
+    key_length:
+      value: 70
+      unit: mm
+    key_ends: square
+    contact_height:
+      value: 3.8
+      unit: mm
+    allowable_pressure:
+      value: 55
+      unit: MPa
+  expect:
+    warnings:
+    - key_overloaded
+    results:
+      bearing_pressure:
+        value: 60.1503759
+        unit: MPa
+        rel_tol: 1.0e-06
+      torque_capacity:
+        value: 365.75
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_key_length:
+        value: 76.5550239
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2205-V3
+  title: Two keys with one round end
+  kind: hand_calculation
+  source: l_e = 70 − 7 = 63 mm; p = 16 000/(4.5 x 63 x 2) = 28.21869 MPa; τ = 9.07029 MPa.
+  inputs:
+    torque:
+      value: 400
+      unit: N*m
+    shaft_diameter:
+      value: 50
+      unit: mm
+    key_width:
+      value: 14
+      unit: mm
+    key_height:
+      value: 9
+      unit: mm
+    key_length:
+      value: 70
+      unit: mm
+    key_ends: one_round
+    key_count: 2
+  expect:
+    warnings:
+    - load_sharing
+    results:
+      bearing_pressure:
+        value: 28.2186949
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 9.07029478
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2205-B1
+  title: Bearing length 1.5 times the diameter
+  kind: boundary
+  source: 'l = 89 mm: l_e = 75 mm = 1.5 d, just without the warning; p = 16 000/337.5 = 47.40741 MPa.'
+  inputs:
+    torque:
+      value: 400
+      unit: N*m
+    shaft_diameter:
+      value: 50
+      unit: mm
+    key_width:
+      value: 14
+      unit: mm
+    key_height:
+      value: 9
+      unit: mm
+    key_length:
+      value: 89
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      bearing_length:
+        value: 75.0
+        unit: mm
+        rel_tol: 1.0e-06
+      bearing_pressure:
+        value: 47.4074074
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2205-R1
+  title: Key as short as it is wide, both ends round
+  kind: reject
+  source: No straight flank is left.
+  inputs:
+    torque:
+      value: 400
+      unit: N*m
+    shaft_diameter:
+      value: 50
+      unit: mm
+    key_width:
+      value: 14
+      unit: mm
+    key_height:
+      value: 9
+      unit: mm
+    key_length:
+      value: 14
+      unit: mm
+  expect_error: invalid_value
