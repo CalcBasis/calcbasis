@@ -897,3 +897,28 @@ def test_flat_roof_coefficients_match_figure_6_6_of_asce_7_02():
     assert [roof_suction(1.4, d) for d in (0.2, 0.9)] == pytest.approx([-1.3, -0.7])
     assert area_factor(23.2) == pytest.approx(0.9, abs=1e-3)
     assert area_factor(92.9) == pytest.approx(0.8, abs=1e-3)
+
+
+def test_seismic_response_coefficient_follows_the_design_spectrum():
+    from calcbasis_mechanical.loads.l6005_asce7_02_design_spectrum import spectrum
+    from calcbasis_mechanical.loads.l6104_asce7_02_base_shear import response_coefficient
+
+    for period in (0.3, 0.6, 0.9, 1.4):  # on and beyond the flat part C_s = S_a I/R
+        cs, _ = response_coefficient(0.6, 0.36, None, period, 5.0, 1.25, False)
+        assert cs == pytest.approx(spectrum(period, 0.6, 0.36) * 1.25 / 5.0)
+    assert spectrum(0.12, 0.6, 0.36) == pytest.approx(0.6)  # no jump at T_0
+
+
+def test_redundancy_factor_agrees_with_the_metric_equation_of_asce_7_02():
+    # The standard prints 6.1 for m² beside 20 for ft².
+    assert 20.0 * 0.3048 == pytest.approx(6.1, abs=0.01)
+
+
+def test_seismic_distribution_keeps_the_base_shear_and_moves_up_with_the_period():
+    from calcbasis_mechanical.loads.l6106_asce7_02_vertical_distribution import distribution, exponent
+
+    rows = [{"weight": 1000.0, "height": 4.0 * i} for i in range(1, 9)]
+    shares = [distribution(rows, exponent(t)) for t in (0.3, 0.5, 1.5, 2.5, 4.0)]
+    assert all(sum(s) == pytest.approx(1.0) for s in shares)
+    assert shares[0] == shares[1] and shares[3] == shares[4]
+    assert shares[0][-1] < shares[2][-1] < shares[3][-1]
