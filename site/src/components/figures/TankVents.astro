@@ -1,0 +1,16 @@
+---
+/** Circulation vents. Slots: D, s (spacing), Av (vent at the shell), Ac (centre vent). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Left a tank with fixed and internal floating roof and air blowing through vents. Right the roof from above with vents around the edge and one in the centre.">
+  <Defs />
+  <path d="M30 104 V232 H210 V104 L120 74 Z" fill="#fff" stroke="#14232b" stroke-width="3" /><rect x="32" y="172" width="176" height="59" fill="#cfe3ee" /><path d="M34 166 H206" stroke="#14232b" stroke-width="4" />
+  <g fill="#e9b9a5" stroke="#14232b" stroke-width="1.5"><path d="M38 100 V88 H56 V94 Z M202 100 V88 H184 V94 Z" /><path d="M112 76 V60 H128 V76 Z" /></g>
+  <g stroke="#2f6f8f" stroke-width="2" fill="none"><path d="M14 96 H34" marker-end="url(#ah)" /><path d="M50 104 C80 140 150 140 190 104" marker-end="url(#ah)" /><path d="M206 92 H230" marker-end="url(#ah)" /><path d="M120 116 V46" marker-end="url(#ah)" /></g>
+  <circle cx="330" cy="142" r="84" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /><g fill="#e9b9a5" stroke="#14232b" stroke-width="1.5">{Array.from({ length: 12 }, (_, k) => k * 30).map((a) => <rect x="323" y="62" width="14" height="10" transform={`rotate(${a} 330 142)`} />)}<rect x="321" y="133" width="18" height="18" /></g>
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M30 238 V262 M210 238 V262" /><line x1="32" y1="254" x2="208" y2="254" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M330 50 A92 92 0 0 1 376 62.3" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M362 174 L341 153" marker-end="url(#ah)" /><path d="M268 34 L284 72" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.D} x={114} y={274} /><Sym s={l.s} x={356} y={46} /><Sym s={l.Ac} x={352} y={190} /><Sym s={l.Av} x={250} y={28} /></g>
+</svg>

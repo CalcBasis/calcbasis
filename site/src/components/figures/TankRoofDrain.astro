@@ -1,0 +1,16 @@
+---
+/** Drain of a floating roof. Slots: D, i (rain), h (head), d (pipe), v (speed). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Section through an open tank. Rain falls on the floating roof, runs to the sump in the middle and through a jointed pipe to the shell.">
+  <Defs />
+  <rect x="70" y="112" width="280" height="118" fill="#cfe3ee" /><path d="M70 40 V232 H350 V40" fill="none" stroke="#14232b" stroke-width="3" />
+  <path d="M80 98 H112 V122 H308 V98 H340 V126 H80 Z" fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /><rect x="200" y="122" width="20" height="14" fill="#b93a0a" />
+  <path d="M210 136 L156 172 L250 214 H392" fill="none" stroke="#14232b" stroke-width="7" stroke-linejoin="round" /><path d="M210 136 L156 172 L250 214 H392" fill="none" stroke="#e9b9a5" stroke-width="4" stroke-linejoin="round" /><g fill="#fff" stroke="#14232b" stroke-width="1.5"><circle cx="156" cy="172" r="5" /><circle cx="250" cy="214" r="5" /><path d="M362 206 L378 222 V206 L362 222 Z" /></g>
+  <g stroke="#2f6f8f" stroke-width="1.5">{[96, 134, 172, 210, 248, 286, 324].map((x) => <line x1={x + 6} y1="44" x2={x} y2="80" marker-end="url(#ah)" />)}</g><line x1="394" y1="214" x2="428" y2="214" stroke="#b93a0a" stroke-width="2.5" marker-end="url(#af)" />
+  <g stroke="#3a4a52" stroke-width="1" fill="none"><path d="M224 130 H404 M70 236 V262 M350 236 V262" /><line x1="396" y1="132" x2="396" y2="206" marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="72" y1="256" x2="348" y2="256" marker-start="url(#ah)" marker-end="url(#ah)" /><path d="M282 176 L272 208" marker-end="url(#ah)" /></g>
+  <g class="sym"><Sym s={l.D} x={204} y={274} /><Sym s={l.h} x={404} y={174} /><Sym s={l.d} x={286} y={172} /></g><g class="sym"><Sym s={l.i} x={204} y={34} /></g><g class="sym load"><Sym s={l.v} x={404} y={238} /></g>
+</svg>

@@ -1,0 +1,314 @@
+calculation: mechanical/T-7002
+cases:
+- id: T-7002-V1
+  title: Corroded area in the bottom course
+  kind: hand_calculation
+  source: L = 3.7·√(98.43·0.2559) = 18.57 in; average 7.6 mm.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    least_thickness:
+      value: 6.5
+      unit: mm
+    readings:
+    - reading:
+        value: 8.0
+        unit: mm
+    - reading:
+        value: 7.4
+        unit: mm
+    - reading:
+        value: 6.5
+        unit: mm
+    - reading:
+        value: 7.6
+        unit: mm
+    - reading:
+        value: 8.5
+        unit: mm
+    liquid_height:
+      value: 10.0
+      unit: m
+    specific_gravity: 0.85
+  expect:
+    results:
+      critical_length:
+        value: 471.659305
+        unit: mm
+        rel_tol: 1.0e-06
+      average_thickness:
+        value: 7.6
+        unit: mm
+        rel_tol: 1.0e-06
+      minimum_thickness:
+        value: 7.68264351
+        unit: mm
+        rel_tol: 1.0e-06
+      required_average:
+        value: 7.68264351
+        unit: mm
+        rel_tol: 1.0e-06
+      required_point:
+        value: 4.60958611
+        unit: mm
+        rel_tol: 1.0e-06
+      pit_floor:
+        value: 3.84132176
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 101.087415
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-7002-V2
+  title: Thin point decides
+  kind: hand_calculation
+  source: Readings 12, 12, 4.5, 12, 12 mm with 1 mm allowance.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    least_thickness:
+      value: 4.5
+      unit: mm
+    readings:
+    - reading:
+        value: 12.0
+        unit: mm
+    - reading:
+        value: 12.0
+        unit: mm
+    - reading:
+        value: 4.5
+        unit: mm
+    - reading:
+        value: 12.0
+        unit: mm
+    - reading:
+        value: 12.0
+        unit: mm
+    liquid_height:
+      value: 10.0
+      unit: m
+    specific_gravity: 0.85
+    corrosion_allowance:
+      value: 1.0
+      unit: mm
+  expect:
+    warnings:
+    - point_too_thin
+    results:
+      average_thickness:
+        value: 10.5
+        unit: mm
+        rel_tol: 1.0e-06
+      required_point:
+        value: 5.60958611
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 124.657469
+        unit: percent
+        rel_tol: 1.0e-06
+      governing:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-7002-V3
+  title: Pits that may not be ignored
+  kind: hand_calculation
+  source: 3 mm left under a pit and 60 mm of pits on one line.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    least_thickness:
+      value: 9.0
+      unit: mm
+    readings:
+    - reading:
+        value: 10.0
+        unit: mm
+    - reading:
+        value: 10.0
+        unit: mm
+    - reading:
+        value: 9.0
+        unit: mm
+    - reading:
+        value: 10.0
+        unit: mm
+    - reading:
+        value: 11.0
+        unit: mm
+    liquid_height:
+      value: 10.0
+      unit: m
+    specific_gravity: 0.85
+    pit_remaining:
+      value: 3.0
+      unit: mm
+    pit_length:
+      value: 60.0
+      unit: mm
+  expect:
+    warnings:
+    - pit_too_deep
+    - pits_too_close
+    results:
+      pit_floor:
+        value: 3.84132176
+        unit: mm
+        rel_tol: 1.0e-06
+      average_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-7002-B1
+  title: Critical length ends at 40 in
+  kind: boundary
+  source: 3.7·√(200·0.7874) = 46.4 in is cut to 40 in.
+  inputs:
+    diameter:
+      value: 60.96
+      unit: m
+    least_thickness:
+      value: 20.0
+      unit: mm
+    readings:
+    - reading:
+        value: 20.0
+        unit: mm
+    - reading:
+        value: 21.0
+        unit: mm
+    - reading:
+        value: 22.0
+        unit: mm
+    - reading:
+        value: 21.0
+        unit: mm
+    - reading:
+        value: 21.0
+        unit: mm
+    liquid_height:
+      value: 10.0
+      unit: m
+    specific_gravity: 0.85
+  expect:
+    no_warnings: true
+    results:
+      critical_length:
+        value: 1016.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-7002-B2
+  title: Pits of exactly 2 in
+  kind: boundary
+  source: 50.8 mm within 8 in is allowed.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    least_thickness:
+      value: 9.0
+      unit: mm
+    readings:
+    - reading:
+        value: 10.0
+        unit: mm
+    - reading:
+        value: 10.0
+        unit: mm
+    - reading:
+        value: 9.0
+        unit: mm
+    - reading:
+        value: 10.0
+        unit: mm
+    - reading:
+        value: 11.0
+        unit: mm
+    liquid_height:
+      value: 10.0
+      unit: m
+    specific_gravity: 0.85
+    pit_length:
+      value: 50.8
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      average_thickness:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-7002-R1
+  title: Average below the thinnest point
+  kind: reject
+  source: Readings of 6 mm, thinnest point 6.5 mm.
+  inputs:
+    diameter:
+      value: 30.0
+      unit: m
+    least_thickness:
+      value: 6.5
+      unit: mm
+    readings:
+    - reading:
+        value: 6.0
+        unit: mm
+    - reading:
+        value: 6.0
+        unit: mm
+    - reading:
+        value: 6.0
+        unit: mm
+    - reading:
+        value: 6.0
+        unit: mm
+    - reading:
+        value: 6.0
+        unit: mm
+    liquid_height:
+      value: 10.0
+      unit: m
+    specific_gravity: 0.85
+  expect_error: invalid_value
+- id: T-7002-R2
+  title: More than 200 ft
+  kind: reject
+  source: D = 70 m.
+  inputs:
+    diameter:
+      value: 70.0
+      unit: m
+    least_thickness:
+      value: 6.5
+      unit: mm
+    readings:
+    - reading:
+        value: 8.0
+        unit: mm
+    - reading:
+        value: 7.4
+        unit: mm
+    - reading:
+        value: 6.5
+        unit: mm
+    - reading:
+        value: 7.6
+        unit: mm
+    - reading:
+        value: 8.5
+        unit: mm
+    liquid_height:
+      value: 10.0
+      unit: m
+    specific_gravity: 0.85
+  expect_error: out_of_scope
