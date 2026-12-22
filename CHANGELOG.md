@@ -289,20 +289,27 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/F-9513` 1.0.0 · added · First release. ([#481](https://github.com/CalcBasis/calcbasis/pull/481))
 - `mechanical/G-1216` 1.0.0 · added · First release.
 - `mechanical/G-1219` 1.0.0 · added · First release. ([#484](https://github.com/CalcBasis/calcbasis/pull/484))
+- `mechanical/G-2407` 1.0.0 · added · First release.
 - `mechanical/G-3306` 1.0.0 · added · First release. ([#480](https://github.com/CalcBasis/calcbasis/pull/480))
 - `mechanical/G-3308` 1.0.0 · added · First release.
 - `mechanical/G-3505` 1.0.0 · added · First release.
 - `mechanical/G-3508` 1.0.0 · added · First release.
 - `mechanical/G-3611` 1.0.0 · added · First release.
+- `mechanical/G-4005` 1.0.0 · added · First release.
 - `mechanical/G-4106` 1.0.0 · added · First release.
 - `mechanical/G-4109` 1.0.0 · added · First release.
+- `mechanical/G-4110` 1.0.0 · added · First release.
+- `mechanical/G-4209` 1.0.0 · added · First release.
 - `mechanical/G-4314` 1.0.0 · added · First release.
 - `mechanical/G-5006` 1.0.0 · added · First release.
 - `mechanical/G-5007` 1.0.0 · added · First release.
 - `mechanical/G-5009` 1.0.0 · added · First release.
+- `mechanical/G-5402` 1.0.0 · added · First release.
 - `mechanical/G-5406` 1.0.0 · added · First release.
 - `mechanical/G-5408` 1.0.0 · added · First release.
 - `mechanical/G-6308` 1.1.0 · change · anchor_area is now the tensile stress area of one anchor bolt, not of all bolts in the row. Reason: EN 1993-1-8 1.5 defines A_s as the tensile stress area of the bolt or anchor bolt, and table 6.11 gives k16 = 1.6A_s/L_b (2.0A_s/L_b) as the coefficient of a bolt row. Version 1.0.0 asked for the total area of the row, which for a row of two bolts doubled k16 and the prying limit L_b*. Effect on results: The formulas are unchanged. Users who entered the total area of a two-bolt row should now enter half of it: k16 and L_b* halve, k_T and S_j fall, and the prying check may change. ([#447](https://github.com/CalcBasis/calcbasis/pull/447))
+- `mechanical/G-6402` 1.0.0 · added · First release.
+- `mechanical/G-6403` 1.0.0 · added · First release.
 - `mechanical/G-6503` 1.0.0 · added · First release.
 - `mechanical/G-7004` 1.0.0 · added · First release.
 - `mechanical/G-7005` 1.0.0 · added · First release.
@@ -313,7 +320,10 @@ A calculation's version changes whenever a result or the accepted input range ca
 - `mechanical/G-7307` 1.1.0 · change · Adds stiffeners = three_or_more: the effective area of the whole flange A_eff = ρ·b_e·t by (5.23b) and (5.23c), with ρ from EN 1993-1-5 (E.1). The stiffener geometry inputs become optional because this case does not use them. Reason: 5.5.3.4.2(4) covers flanges with three or more equal stiffeners. Effect on results: None for one or two stiffeners.
 - `mechanical/G-7309` 1.0.0 · added · First release.
 - `mechanical/G-7510` 1.0.0 · added · First release. ([#470](https://github.com/CalcBasis/calcbasis/pull/470))
+- `mechanical/G-7517` 1.0.0 · added · First release.
+- `mechanical/G-7603` 1.0.0 · added · First release.
 - `mechanical/G-7604` 1.0.0 · added · First release.
+- `mechanical/G-7605` 1.0.0 · added · First release. ([#495](https://github.com/CalcBasis/calcbasis/pull/495))
 - `mechanical/G-8204` 1.0.0 · added · First release.
 - `mechanical/G-8409` 1.0.0 · added · First release.
 - `mechanical/G-9308` 1.0.0 · added · First release. ([#490](https://github.com/CalcBasis/calcbasis/pull/490))

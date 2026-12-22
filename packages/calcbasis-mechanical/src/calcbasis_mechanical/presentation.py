@@ -2576,6 +2576,69 @@ PIPING = {
             "Use this to size the flat plate between the stiffeners of a bin, hopper or tank wall: give the panel, the pressure at its bottom and top edge and how each edge is held, and it gives the deflection, the moments both ways and the worst surface stress. When the deflection passes half the thickness it warns that membrane action is left out. It is part of the hosted service."
         ),
     },
+    "mechanical/G-6402": {
+        "group": "steel-joints",
+        "slug": "g-6402-aisc-hss-truss-connections",
+        "guidance": (
+            "Use this to check the joints of a hollow-section truss to AISC 360-16. Pick round T, Y, cross or K, or rectangular K, give the walls, angles and the gap or overlap, and the chord forces at the joint; it gives the strength of each branch and which failure governs. Joints outside the AISC limit tables are refused. Rectangular T, Y and cross joints are not included. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-6403": {
+        "group": "steel-joints",
+        "slug": "g-6403-aisc-hss-moment-connections",
+        "guidance": (
+            "Use this for hollow-section joints that carry bending, such as Vierendeel girders and frames, to AISC 360-16. For round T, Y and cross joints it gives the axial and both flexural strengths and the combined check. For a rectangular T it gives the out-of-plane strength from chord distortion and combines it with the Chapter J strengths you enter. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7603": {
+        "group": "steel-composite",
+        "slug": "g-7603-aisc-filled-beam-column",
+        "guidance": (
+            "Use this to check a concrete-filled steel tube column that carries bending as well as compression, to AISC 360-16. Give the outside size, wall, strengths, effective lengths and loads; it finds the plastic moment, reduces the curve for slenderness and gives the interaction ratio, next to the more conservative Section H1.1 result. Compact sections only. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-4005": {
+        "group": "steel-combined",
+        "slug": "g-4005-aisc-beam-column-check",
+        "guidance": (
+            "Use this for a complete check of a rolled or welded I-shaped steel member that carries compression and bending, to AISC 360-16. Give the section dimensions, steel, effective lengths and loads; it classifies the section, finds the column and beam strengths and gives the interaction ratio by H1.1 and, where permitted, H1.3. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-4209": {
+        "group": "steel-combined",
+        "slug": "g-4209-gb-beam-column-check",
+        "guidance": (
+            "Use this for a complete check of a rolled H or welded I-shaped steel column that carries compression and bending, to the Chinese code GB 50017-2017. Give the section dimensions, steel, effective lengths and design loads; it finds the section grade, the stability factors and the strength and stability ratios in both planes. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-4110": {
+        "group": "steel-combined",
+        "slug": "g-4110-en-beam-column-check",
+        "guidance": (
+            "Use this for a complete check of a rolled or welded I-shaped steel column that carries compression and bending, to EN 1993-1-1. Give the section dimensions, steel, buckling lengths and design loads; it finds the section class, the buckling resistances and the cross-section and member interaction ratios with annex B. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-5402": {
+        "group": "steel-plates",
+        "slug": "g-5402-aisc-plate-girder-check",
+        "guidance": (
+            "Use this for a complete check of a welded steel plate girder to AISC 360-16. Give the web and flange plates, steel, unbraced length, moment and shear; it checks bending with a slender web, shear with or without tension field action, and, when their sizes are given, the intermediate stiffeners, the web-to-flange welds and the bearing stiffeners. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-7517": {
+        "group": "steel-composite",
+        "slug": "g-7517-aisc-composite-beam-check",
+        "guidance": (
+            "Use this for a complete check of a simply supported steel beam that acts with a concrete slab through headed studs, to AISC 360-16. Give the beam, slab or deck, studs, moment and shear; it finds the effective width, the degree of composite action, the bending and shear strength and, when asked, the bare beam during construction and the deflection. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-2407": {
+        "group": "steel-columns",
+        "slug": "g-2407-gb-lattice-column-check",
+        "guidance": (
+            "Use this for a complete check of a steel lattice column with two limbs, laced or battened, to GB 50017-2017. Give the limb properties, their spacing, the effective lengths, the lacing or battens and the loads; it finds the equivalent slenderness, the stability of the column and limbs, the forces in the lacing or battens and the limb spacing for equal slenderness. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
