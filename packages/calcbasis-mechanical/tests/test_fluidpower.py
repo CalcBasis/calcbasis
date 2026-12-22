@@ -1110,3 +1110,63 @@ def test_heaviest_load_on_the_guide_brings_the_load_factor_to_one():
     }
     mass = _run("F-9109", mass="5 kg", **guide)["largest_mass"]
     assert _run("F-9109", mass=f"{mass} kg", **guide)["load_factor_sum"] == pytest.approx(1.0)
+
+
+def test_each_nas_class_allows_twice_the_particles_of_the_one_below():
+    limits = [_run("F-1302", count_5_15=250.0 * 2**k)["limit_5_15"] for k in range(13)]
+    assert limits == [250.0 * 2**k for k in range(13)]
+    assert [_run("F-1302", count_5_15=limit + 1)["nas_class"] for limit in limits] == list(range(1, 14))
+
+
+def test_filter_reaches_the_allowed_drop_at_its_largest_flow():
+    curve = {
+        "kinematic_viscosity": "46 mm**2/s",
+        "housing_drop": "0.1 bar",
+        "housing_flow": "150 L/min",
+        "element_factor": "1.5 mbar/(L/min)",
+    }
+    first = _run("F-1307", flow="80 L/min", **curve)
+    at_limit = _run("F-1307", flow=f"{first['largest_flow']} L/min", **curve)
+    assert at_limit["used_share"] == pytest.approx(1.0)
+    assert at_limit["largest_element_factor"] == pytest.approx(1.5)
+
+
+def test_thickest_flushing_oil_needs_just_the_flow_at_hand():
+    pump = _run("F-1311", bore="50 mm", kinematic_viscosity="30 mm**2/s", available_flow="150 L/min")
+    oil = f"{pump['largest_viscosity']} mm**2/s"
+    assert _run("F-1311", bore="50 mm", kinematic_viscosity=oil)["flushing_flow"] == pytest.approx(150.0)
+
+
+def test_priority_valve_loses_what_the_loads_do_not_get():
+    for flow in (10, 20, 35, 90):
+        for second in (0, 60, 200):
+            out = _run(
+                "F-4208",
+                pump_flow=f"{flow} L/min",
+                priority_flow="20 L/min",
+                priority_pressure="90 bar",
+                other_pressure=f"{second} bar",
+            )
+            losses = out["priority_loss"] + out["other_loss"]
+            assert out["pump_power"] == pytest.approx(out["useful_power"] + losses)
+            assert min(out["priority_loss"], out["other_loss"]) >= 0.0
+
+
+def test_ramp_time_and_acceleration_of_a_proportional_valve_agree():
+    axis = {"speed": "250 mm/s", "full_speed": "700 mm/s", "overlap": 0.15}
+    for jump in ("yes", "no"):
+        wanted = _run("F-4411", acceleration="1.3 m/s**2", dead_band_compensated=jump, **axis)
+        ramp = f"{wanted['ramp_setting']} s"
+        back = _run("F-4411", ramp_time=ramp, dead_band_compensated=jump, **axis)
+        assert back["acceleration_used"] == pytest.approx(1.3)
+        assert back["total_time"] == pytest.approx(wanted["total_time"])
+
+
+def test_start_delay_of_an_air_cylinder_scales_with_volume_and_conductance():
+    cylinder = {"bore_diameter": "40 mm", "rod_diameter": "16 mm", "load": "200 N", "supply_pressure": "6 bar"}
+    small = _run("F-9213", **cylinder, sonic_conductance="1 L/(s*bar)", drive_volume="0.04 L", brake_volume="0.3 L")
+    large = _run("F-9213", **cylinder, sonic_conductance="2 L/(s*bar)", drive_volume="0.12 L", brake_volume="0.9 L")
+    assert large["pressure_time"] == pytest.approx(1.5 * small["pressure_time"], rel=1e-6)
+    heavy = {**cylinder, "load": "500 N"}
+    later = _run("F-9213", **heavy, sonic_conductance="1 L/(s*bar)", drive_volume="0.04 L", brake_volume="0.3 L")
+    assert later["pressure_time"] > small["pressure_time"]

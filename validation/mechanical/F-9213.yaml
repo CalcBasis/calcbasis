@@ -1,0 +1,149 @@
+calculation: mechanical/F-9213
+cases:
+- id: F-9213-V1
+  title: 50 mm cylinder at the end of its stroke
+  kind: hand_calculation
+  source: 'Both chambers were followed in steps of 0.02 ms: the forces are equal after 53.5196 ms at 5.83012 bar against
+    5.12170 bar. The wave takes 2 m / 343.233 m/s = 5.82694 ms, the valve 20 ms.'
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    load: 300 N
+    supply_pressure: 6 bar
+    sonic_conductance: 1 L/(s*bar)
+    drive_volume: 0.05 L
+    brake_volume: 0.4 L
+    valve_time: 20 ms
+    tube_length: 2 m
+  expect:
+    no_warnings: true
+    results:
+      pressure_time:
+        value: 53.5196161
+        unit: ms
+        rel_tol: 0.0001
+      wave_time:
+        value: 5.8269421
+        unit: ms
+        rel_tol: 1.0e-06
+      start_delay:
+        value: 79.3465582
+        unit: ms
+        rel_tol: 0.0001
+      drive_pressure_at_start:
+        value: 5.83011673
+        unit: bar
+        rel_tol: 0.0001
+      brake_pressure_at_start:
+        value: 5.12170152
+        unit: bar
+        rel_tol: 0.0001
+      load_ratio:
+        value: 0.254647909
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9213-V2
+  title: Retracting, throttled exhaust, warm air
+  kind: hand_calculation
+  source: The rod side drives. Steps of 0.02 ms give 315.7344 ms, 5.00000 bar against 2.89211 bar.
+  inputs:
+    bore_diameter: 63 mm
+    rod_diameter: 20 mm
+    direction: retract
+    load: 500 N
+    supply_pressure: 5 bar
+    sonic_conductance: 2 L/(s*bar)
+    exhaust_conductance: 1.2 L/(s*bar)
+    critical_pressure_ratio: 0.25
+    drive_volume: 0.1 L
+    brake_volume: 0.9 L
+    air_temperature: 35 degC
+  expect:
+    no_warnings: true
+    results:
+      pressure_time:
+        value: 315.73439
+        unit: ms
+        rel_tol: 0.0001
+      start_delay:
+        value: 315.73439
+        unit: ms
+        rel_tol: 0.0001
+      drive_pressure_at_start:
+        value: 5.0
+        unit: bar
+        rel_tol: 0.0001
+      brake_pressure_at_start:
+        value: 2.89211446
+        unit: bar
+        rel_tol: 0.0001
+- id: F-9213-V3
+  title: Vented rod side
+  kind: hand_calculation
+  source: Only 1.527887 bar are needed. Up to 0.3 of the supply pressure, 2.104 bar absolute, the flow is constant; beyond
+    it the steps give 10.89700 ms.
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    load: 300 N
+    supply_pressure: 6 bar
+    sonic_conductance: 1 L/(s*bar)
+    drive_volume: 0.05 L
+    brake_volume: 0.4 L
+    brake_side: empty
+  expect:
+    no_warnings: true
+    results:
+      pressure_time:
+        value: 10.896997
+        unit: ms
+        rel_tol: 0.0001
+      drive_pressure_at_start:
+        value: 1.52788745
+        unit: bar
+        rel_tol: 1.0e-06
+      brake_pressure_at_start:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+- id: F-9213-B1
+  title: No load and no counter pressure
+  kind: boundary
+  source: The piston moves at once.
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    load: 0 N
+    supply_pressure: 6 bar
+    sonic_conductance: 1 L/(s*bar)
+    drive_volume: 0.05 L
+    brake_volume: 0.4 L
+    brake_side: empty
+    valve_time: 15 ms
+  expect:
+    results:
+      start_delay:
+        value: 15.0
+        unit: ms
+        rel_tol: 1.0e-06
+      pressure_time:
+        value: 0.0
+        unit: ms
+        abs_tol: 1.0e-09
+      load_ratio:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: F-9213-R1
+  title: Load too heavy
+  kind: reject
+  source: 6 bar on 50 mm give 1178 N.
+  inputs:
+    bore_diameter: 50 mm
+    rod_diameter: 20 mm
+    load: 1200 N
+    supply_pressure: 6 bar
+    sonic_conductance: 1 L/(s*bar)
+    drive_volume: 0.05 L
+    brake_volume: 0.4 L
+  expect_error: out_of_scope

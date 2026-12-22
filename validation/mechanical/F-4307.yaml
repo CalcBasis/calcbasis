@@ -1,0 +1,142 @@
+calculation: mechanical/F-4307
+cases:
+- id: F-4307-V1
+  title: Three open-centre valves in a row
+  kind: hand_calculation
+  source: 3·4 + 2 = 14 bar and 60 L/min are 1.4 kW, at 80 % 1.75 kW at the shaft. With 90 % for the motor 2000 h take 3888.889
+    kWh, which cost 777.7778 at 0.2 per kWh.
+  inputs:
+    circuit: open_centre
+    pump_flow: 60 L/min
+    valve_drop: 4 bar
+    valve_flow: 60 L/min
+    valves_in_series: 3
+    back_pressure: 2 bar
+    least_pilot_pressure: 5 bar
+    pump_efficiency: 0.8
+    motor_efficiency: 0.9
+    idle_hours: 2000 h
+    energy_price: 0.2
+  expect:
+    no_warnings: true
+    results:
+      pump_pressure:
+        value: 14.0
+        unit: bar
+        rel_tol: 1.0e-06
+      hydraulic_power:
+        value: 1.4
+        unit: kW
+        rel_tol: 1.0e-06
+      valve_loss:
+        value: 1.2
+        unit: kW
+        rel_tol: 1.0e-06
+      shaft_power:
+        value: 1.75
+        unit: kW
+        rel_tol: 1.0e-06
+      pilot_reserve:
+        value: 9.0
+        unit: bar
+        rel_tol: 1.0e-06
+      energy_per_year:
+        value: 3888.88889
+        unit: kWh
+        rel_tol: 1.0e-06
+      cost_per_year:
+        value: 777.777778
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4307-V2
+  title: Half the flow, pilot pressure missing
+  kind: hand_calculation
+  source: 'At 30 of 60 L/min the drop falls to 4/4 = 1 bar: 0.05 kW, and 4 bar are missing for the pilot stage.'
+  inputs:
+    circuit: open_centre
+    pump_flow: 30 L/min
+    valve_drop: 4 bar
+    valve_flow: 60 L/min
+    least_pilot_pressure: 5 bar
+  expect:
+    warnings:
+    - pilot_pressure_too_low
+    results:
+      pump_pressure:
+        value: 1.0
+        unit: bar
+        rel_tol: 1.0e-06
+      hydraulic_power:
+        value: 0.05
+        unit: kW
+        rel_tol: 1.0e-06
+      pilot_reserve:
+        value: -4.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4307-V3
+  title: Two servo valves with 2 L/min each
+  kind: hand_calculation
+  source: 210 bar x 4 L/min / 600 = 1.4 kW; 5 bar of it are left behind the valves, so 205·4/600 = 1.366667 kW are lost
+    in them.
+  inputs:
+    circuit: closed_centre
+    supply_pressure: 210 bar
+    leakage: 4 L/min
+    back_pressure: 5 bar
+  expect:
+    no_warnings: true
+    results:
+      pump_pressure:
+        value: 210.0
+        unit: bar
+        rel_tol: 1.0e-06
+      idle_flow:
+        value: 4.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      hydraulic_power:
+        value: 1.4
+        unit: kW
+        rel_tol: 1.0e-06
+      valve_loss:
+        value: 1.36666667
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-4307-B1
+  title: Supply no higher than the back pressure
+  kind: boundary
+  source: Then nothing is lost in the valves.
+  inputs:
+    circuit: closed_centre
+    supply_pressure: 5 bar
+    leakage: 6 L/min
+    back_pressure: 5 bar
+  expect:
+    results:
+      valve_loss:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      hydraulic_power:
+        value: 0.05
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-4307-R1
+  title: Open centre without the curve of the valve
+  kind: reject
+  source: The drop of the valve is needed.
+  inputs:
+    circuit: open_centre
+    pump_flow: 60 L/min
+  expect_error: missing_input
+- id: F-4307-R2
+  title: Back pressure above the supply
+  kind: reject
+  source: The oil would run the wrong way.
+  inputs:
+    circuit: closed_centre
+    supply_pressure: 5 bar
+    leakage: 6 L/min
+    back_pressure: 8 bar
+  expect_error: out_of_scope

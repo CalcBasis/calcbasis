@@ -1,0 +1,160 @@
+calculation: mechanical/F-8006
+cases:
+- id: F-8006-V1
+  title: 100 kN at 160 or 250 bar
+  kind: hand_calculation
+  source: 'In SI units: bore 94.0316 or 75.2253 mm, flow 41.66667 or 26.66667 L/min, line 13.29808 or 10.63846 mm, oil 3.47222
+    or 2.22222 L. The ratio 160/250 is 0.64, its root 0.8.'
+  inputs:
+    force: 100 kN
+    speed: 0.1 m/s
+    pressure_1: 160 bar
+    pressure_2: 250 bar
+    pressure_share: 0.9
+    stroke: 500 mm
+  expect:
+    no_warnings: true
+    results:
+      bore_1:
+        value: 94.0315973
+        unit: mm
+        rel_tol: 1.0e-06
+      flow_1:
+        value: 41.6666667
+        unit: L/min
+        rel_tol: 1.0e-06
+      line_bore_1:
+        value: 13.298076
+        unit: mm
+        rel_tol: 1.0e-06
+      oil_volume_1:
+        value: 3.47222222
+        unit: L
+        rel_tol: 1.0e-06
+      bore_2:
+        value: 75.2252778
+        unit: mm
+        rel_tol: 1.0e-06
+      flow_2:
+        value: 26.6666667
+        unit: L/min
+        rel_tol: 1.0e-06
+      line_bore_2:
+        value: 10.6384608
+        unit: mm
+        rel_tol: 1.0e-06
+      oil_volume_2:
+        value: 2.22222222
+        unit: L
+        rel_tol: 1.0e-06
+      hydraulic_power:
+        value: 11.1111111
+        unit: kW
+        rel_tol: 1.0e-06
+      bore_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 0.64
+        unit: '1'
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      leakage_ratio:
+        value: 1.5625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8006-V2
+  title: Back from 210 to 70 bar
+  kind: hand_calculation
+  source: A third of the pressure needs three times the flow (14.28571 to 42.85714 L/min) and a bore √3 times larger.
+  inputs:
+    force: 20 kN
+    speed: 0.25 m/s
+    pressure_1: 210 bar
+    pressure_2: 70 bar
+    stroke: 300 mm
+    line_velocity: 4 m/s
+  expect:
+    no_warnings: true
+    results:
+      bore_1:
+        value: 34.8225371
+        unit: mm
+        rel_tol: 1.0e-06
+      bore_2:
+        value: 60.3144035
+        unit: mm
+        rel_tol: 1.0e-06
+      flow_2:
+        value: 42.8571429
+        unit: L/min
+        rel_tol: 1.0e-06
+      line_bore_2:
+        value: 15.0786009
+        unit: mm
+        rel_tol: 1.0e-06
+      oil_volume_2:
+        value: 0.857142857
+        unit: L
+        rel_tol: 1.0e-06
+      hydraulic_power:
+        value: 5.0
+        unit: kW
+        rel_tol: 1.0e-06
+      bore_ratio:
+        value: 1.73205081
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness_ratio:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      leakage_ratio:
+        value: 0.333333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8006-B1
+  title: Four times the pressure
+  kind: boundary
+  source: The bore halves exactly, the flow falls to a quarter.
+  inputs:
+    force: 50 kN
+    speed: 0.2 m/s
+    pressure_1: 80 bar
+    pressure_2: 320 bar
+  expect:
+    results:
+      bore_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      flow_ratio:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      frequency_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      hydraulic_power:
+        value: 10.0
+        unit: kW
+        rel_tol: 1.0e-06
+- id: F-8006-R1
+  title: The same pressure twice
+  kind: reject
+  source: There is nothing to compare.
+  inputs:
+    force: 50 kN
+    speed: 0.2 m/s
+    pressure_1: 160 bar
+    pressure_2: 160 bar
+  expect_error: out_of_scope
