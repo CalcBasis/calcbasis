@@ -127,7 +127,7 @@ FLUID_POWER = {
     },
     "mechanical/F-1205": {
         "group": "fluid-power-basics",
-        "slug": "f-1205-effective-bulk-modulus-pipe-hose",
+        "slug": "f-1205-bulk-modulus-pipe-hose",
         "featured_case": "F-1205-V1",
         "guidance": (
             "Use this for oil in a pipe, a cylinder barrel or a hose. For pipe and barrel give the inside "

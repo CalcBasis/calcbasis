@@ -479,7 +479,7 @@ def test_published_slugs_never_change():
         "mechanical/F-1003": "f-1003-hydraulic-power",
         "mechanical/F-1203": "f-1203-oil-compression-volume",
         "mechanical/F-1204": "f-1204-effective-bulk-modulus-air",
-        "mechanical/F-1205": "f-1205-effective-bulk-modulus-pipe-hose",
+        "mechanical/F-1205": "f-1205-bulk-modulus-pipe-hose",
         "mechanical/F-1401": "f-1401-hydraulic-orifice-flow",
         "mechanical/F-1403": "f-1403-capillary-oil-flow",
         "mechanical/F-1405": "f-1405-flat-gap-leakage",
