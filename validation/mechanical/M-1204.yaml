@@ -1,0 +1,281 @@
+calculation: mechanical/M-1204
+cases:
+- id: M-1204-V1
+  title: Flat bar 100 mm with a 20 mm hole
+  kind: hand_calculation
+  source: Series of stress functions with boundary collocation, 180 terms, unrounded.
+  inputs:
+    hole_across:
+      value: 20.0
+      unit: mm
+    plate_width:
+      value: 100.0
+      unit: mm
+    force:
+      value: 50.0
+      unit: kN
+    thickness:
+      value: 10.0
+      unit: mm
+    yield_strength:
+      value: 235.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      gross_factor:
+        value: 3.15257825
+        unit: '1'
+        rel_tol: 0.001
+      net_factor:
+        value: 2.5220626
+        unit: '1'
+        rel_tol: 0.001
+      edge_stress:
+        value: 157.628912
+        unit: MPa
+        rel_tol: 0.001
+      net_stress:
+        value: 62.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      yield_safety:
+        value: 1.49084325
+        unit: '1'
+        rel_tol: 0.001
+- id: M-1204-V2
+  title: Hole over half of the width
+  kind: hand_calculation
+  source: Series of stress functions with boundary collocation, 180 terms, unrounded.
+  inputs:
+    hole_across:
+      value: 30.0
+      unit: mm
+    plate_width:
+      value: 60.0
+      unit: mm
+    stress:
+      value: 80.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      gross_factor:
+        value: 4.34790363
+        unit: '1'
+        rel_tol: 0.001
+      net_factor:
+        value: 2.17395181
+        unit: '1'
+        rel_tol: 0.001
+      edge_stress:
+        value: 347.83229
+        unit: MPa
+        rel_tol: 0.001
+      width_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1204-V3
+  title: Elliptical hole, stress in two directions
+  kind: hand_calculation
+  source: Complex stress functions of the elliptical hole, evaluated at its edge.
+  inputs:
+    hole_across:
+      value: 40.0
+      unit: mm
+    hole_along:
+      value: 20.0
+      unit: mm
+    stress:
+      value: 100.0
+      unit: MPa
+    cross_stress: 0.3
+  expect:
+    no_warnings: true
+    results:
+      gross_factor:
+        value: 4.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_factor:
+        value: -0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 470.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      side_stress:
+        value: -40.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_radius:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1204-V4
+  title: Slot with 2 mm end radius
+  kind: hand_calculation
+  source: Complex stress functions of the elliptical hole, evaluated at its edge.
+  inputs:
+    hole_across:
+      value: 50.0
+      unit: mm
+    tip_radius:
+      value: 2.0
+      unit: mm
+    stress:
+      value: 60.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      gross_factor:
+        value: 8.07106781
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 484.264069
+        unit: MPa
+        rel_tol: 1.0e-06
+      end_radius:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1204-B1
+  title: Round hole in a wide plate, equal stress both ways
+  kind: boundary
+  source: 'Lamé: twice the stress all round; one-sided stress gives 3 and −1.'
+  inputs:
+    hole_across:
+      value: 10.0
+      unit: mm
+    stress:
+      value: 100.0
+      unit: MPa
+    cross_stress: 1.0
+  expect:
+    no_warnings: true
+    results:
+      gross_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      side_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      edge_stress:
+        value: 200.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-1204-B2
+  title: Very small hole in a strip
+  kind: boundary
+  source: 'Kirsch: factor 3.'
+  inputs:
+    hole_across:
+      value: 0.01
+      unit: mm
+    plate_width:
+      value: 1000.0
+      unit: mm
+    stress:
+      value: 100.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      gross_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 0.0001
+      net_factor:
+        value: 3.0
+        unit: '1'
+        rel_tol: 0.0001
+- id: M-1204-W1
+  title: Edge yields at a sharp slot
+  kind: hand_calculation
+  source: Complex stress functions of the elliptical hole, evaluated at its edge.
+  inputs:
+    hole_across:
+      value: 50.0
+      unit: mm
+    hole_along:
+      value: 2.0
+      unit: mm
+    stress:
+      value: 60.0
+      unit: MPa
+    yield_strength:
+      value: 355.0
+      unit: MPa
+  expect:
+    warnings:
+    - yields_at_hole
+    - sharp_slot
+    results:
+      gross_factor:
+        value: 51.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      yield_safety:
+        value: 0.116013072
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-1204-R1
+  title: Hole over 80 % of the width
+  kind: reject
+  source: Beyond the range of the solution.
+  inputs:
+    hole_across:
+      value: 80.0
+      unit: mm
+    plate_width:
+      value: 100.0
+      unit: mm
+    stress:
+      value: 50.0
+      unit: MPa
+  expect_error: out_of_scope
+- id: M-1204-R2
+  title: Stress and force together
+  kind: reject
+  source: One of the two is enough.
+  inputs:
+    hole_across:
+      value: 20.0
+      unit: mm
+    plate_width:
+      value: 100.0
+      unit: mm
+    thickness:
+      value: 10.0
+      unit: mm
+    stress:
+      value: 50.0
+      unit: MPa
+    force:
+      value: 50.0
+      unit: kN
+  expect_error: conflicting_inputs
+- id: M-1204-R3
+  title: Ellipse in a narrow strip
+  kind: reject
+  source: The ellipse is solved for a wide plate only.
+  inputs:
+    hole_across:
+      value: 20.0
+      unit: mm
+    hole_along:
+      value: 10.0
+      unit: mm
+    plate_width:
+      value: 100.0
+      unit: mm
+    stress:
+      value: 50.0
+      unit: MPa
+  expect_error: out_of_scope

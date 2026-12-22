@@ -1,0 +1,13 @@
+---
+/** Steel and ceramic ball under the same load. Slots: p1, p2, E, Es. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+---
+<svg class="fig" viewBox="0 0 440 250" role="img" aria-label="Two balls of the same size on flat steel. Below the left one the pressure is wide and shallow, below the right one narrow and deep.">
+  <Defs />
+  <rect x="28" y="170" width="172" height="58" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><circle cx="114" cy="114.7" r="66" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><path d="M78 170 A36 30 0 0 0 150 170 Z" fill="#e6b8a5" stroke="#b93a0a" stroke-width="1.6" /><path d="M78 170 H150" stroke="#b93a0a" stroke-width="2.4" fill="none" /><g stroke="#b93a0a" stroke-width="1.4"><line x1="94.2" y1="171.0" x2="94.2" y2="194.1" marker-end="url(#af)" /><line x1="114.0" y1="171.0" x2="114.0" y2="199.0" marker-end="url(#af)" /><line x1="133.8" y1="171.0" x2="133.8" y2="194.1" marker-end="url(#af)" /></g><rect x="240" y="170" width="172" height="58" fill="#dfe8ec" stroke="#14232b" stroke-width="1.5" /><circle cx="326" cy="111.2" r="66" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><path d="M296 170 A30 44 0 0 0 356 170 Z" fill="#e6b8a5" stroke="#b93a0a" stroke-width="1.6" /><path d="M296 170 H356" stroke="#b93a0a" stroke-width="2.4" fill="none" /><g stroke="#b93a0a" stroke-width="1.4"><line x1="309.5" y1="171.0" x2="309.5" y2="205.7" marker-end="url(#af)" /><line x1="326.0" y1="171.0" x2="326.0" y2="213.0" marker-end="url(#af)" /><line x1="342.5" y1="171.0" x2="342.5" y2="205.7" marker-end="url(#af)" /></g>
+  <g stroke="#b93a0a" stroke-width="2.4" fill="none"><line x1="114.0" y1="6.0" x2="114.0" y2="40.0" marker-end="url(#af)" /><line x1="326.0" y1="6.0" x2="326.0" y2="40.0" marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.Es} x="114" y="112" anchor="middle" /><Sym s={l.E} x="326" y="112" anchor="middle" /><Sym s={l.Es} x="40" y="218" /><Sym s={l.Es} x="252" y="218" /></g><g class="sym load halo"><Sym s={l.p1} x="156" y="196" /><Sym s={l.p2} x="364" y="206" /></g>
+</svg>

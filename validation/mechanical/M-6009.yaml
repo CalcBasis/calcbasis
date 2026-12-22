@@ -1,0 +1,275 @@
+calculation: mechanical/M-6009
+cases:
+- id: M-6009-P1
+  title: Wide pulley of 2000 mm
+  kind: published
+  source: 'IS 1691:1980, table 4: 6 mm for a width of 400 mm and more.'
+  inputs:
+    pulley_diameter:
+      value: 2000.0
+      unit: mm
+    pulley_width:
+      value: 450.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      crown_height:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6009-P2
+  title: Small pulley of 100 mm
+  kind: published
+  source: 'IS 1691:1980, table 3: 0.3 mm from 40 to 112 mm.'
+  inputs:
+    pulley_diameter:
+      value: 100.0
+      unit: mm
+    pulley_width:
+      value: 50.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      crown_height:
+        value: 0.3
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6009-P3
+  title: Narrow pulley of 1000 mm
+  kind: published
+  source: 'IS 1691:1980, table 4: 1 mm for a width of up to 125 mm.'
+  inputs:
+    pulley_diameter:
+      value: 1000.0
+      unit: mm
+    pulley_width:
+      value: 125.0
+      unit: mm
+    crown_limit:
+      value: 1.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      crown_height:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6009-V1
+  title: Pulley of 250 mm with its belt
+  kind: hand_calculation
+  source: Rule h = 0.003·D by hand; radius from the chord and the height of the arc.
+  inputs:
+    pulley_diameter:
+      value: 250.0
+      unit: mm
+    pulley_width:
+      value: 100.0
+      unit: mm
+    belt_width:
+      value: 90.0
+      unit: mm
+    belt_modulus:
+      value: 400.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      crown_height:
+        value: 0.75
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_diameter:
+        value: 248.5
+        unit: mm
+        rel_tol: 1.0e-06
+      arc_radius:
+        value: 1667.04167
+        unit: mm
+        rel_tol: 1.0e-06
+      flat_width:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_strain:
+        value: 0.6
+        unit: percent
+        rel_tol: 1.0e-06
+      extra_stress:
+        value: 2.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      rim_margin:
+        value: 5.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-6009-V2
+  title: Limit above the rule
+  kind: hand_calculation
+  source: Rule h = 0.003·D by hand; radius from the chord and the height of the arc.
+  inputs:
+    pulley_diameter:
+      value: 500.0
+      unit: mm
+    pulley_width:
+      value: 200.0
+      unit: mm
+    crown_limit:
+      value: 1.5
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      crown_height:
+        value: 1.5
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_diameter:
+        value: 497.0
+        unit: mm
+        rel_tol: 1.0e-06
+      arc_radius:
+        value: 3334.08333
+        unit: mm
+        rel_tol: 1.0e-06
+      flat_width:
+        value: 80.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_strain:
+        value: 0.6
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-6009-B1
+  title: Smallest pulley
+  kind: boundary
+  source: 40 mm, least crown of 0.3 mm.
+  inputs:
+    pulley_diameter:
+      value: 40.0
+      unit: mm
+    pulley_width:
+      value: 20.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      crown_height:
+        value: 0.3
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_diameter:
+        value: 39.4
+        unit: mm
+        rel_tol: 1.0e-06
+      arc_radius:
+        value: 166.816667
+        unit: mm
+        rel_tol: 1.0e-06
+      flat_width:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_strain:
+        value: 1.5
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-6009-W1
+  title: Narrow large pulley without a limit
+  kind: hand_calculation
+  source: Rule h = 0.003·D by hand; radius from the chord and the height of the arc.
+  inputs:
+    pulley_diameter:
+      value: 1000.0
+      unit: mm
+    pulley_width:
+      value: 125.0
+      unit: mm
+  expect:
+    warnings:
+    - check_width_limit
+    results:
+      crown_height:
+        value: 3.0
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_diameter:
+        value: 994.0
+        unit: mm
+        rel_tol: 1.0e-06
+      arc_radius:
+        value: 652.541667
+        unit: mm
+        rel_tol: 1.0e-06
+      flat_width:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_strain:
+        value: 0.6
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-6009-W2
+  title: Belt as wide as the rim
+  kind: hand_calculation
+  source: Rule h = 0.003·D by hand; radius from the chord and the height of the arc.
+  inputs:
+    pulley_diameter:
+      value: 200.0
+      unit: mm
+    pulley_width:
+      value: 80.0
+      unit: mm
+    belt_width:
+      value: 80.0
+      unit: mm
+  expect:
+    warnings:
+    - rim_too_narrow
+    results:
+      crown_height:
+        value: 0.6
+        unit: mm
+        rel_tol: 1.0e-06
+      edge_diameter:
+        value: 198.8
+        unit: mm
+        rel_tol: 1.0e-06
+      arc_radius:
+        value: 1333.63333
+        unit: mm
+        rel_tol: 1.0e-06
+      flat_width:
+        value: 32.0
+        unit: mm
+        rel_tol: 1.0e-06
+      extra_strain:
+        value: 0.6
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-6009-R1
+  title: Pulley too large
+  kind: reject
+  source: The standard ends at 2000 mm.
+  inputs:
+    pulley_diameter:
+      value: 2500.0
+      unit: mm
+    pulley_width:
+      value: 400.0
+      unit: mm
+  expect_error: out_of_scope
+- id: M-6009-R2
+  title: Rim given in the wrong unit
+  kind: reject
+  source: A rim of 5 mm on a pulley of 500 mm.
+  inputs:
+    pulley_diameter:
+      value: 500.0
+      unit: mm
+    pulley_width:
+      value: 5.0
+      unit: mm
+  expect_error: invalid_value

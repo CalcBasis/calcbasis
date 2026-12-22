@@ -1,0 +1,472 @@
+calculation: mechanical/M-1017
+cases:
+- id: M-1017-P1
+  title: Plug gauge for 25 C9 from IS 3455
+  kind: published
+  source: 'IS 3455:1971, 11.2: NO GO 25.162 ± 0.002, GO 25.119 ± 0.002, wear limit 25.110 mm.'
+  inputs:
+    part: hole
+    upper_limit:
+      value: 25.162
+      unit: mm
+    lower_limit:
+      value: 25.11
+      unit: mm
+    gauge_tolerance:
+      value: 4.0
+      unit: um
+    go_offset:
+      value: 9.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      go_low:
+        value: 25.117
+        unit: mm
+        rel_tol: 1.0e-07
+      go_high:
+        value: 25.121
+        unit: mm
+        rel_tol: 1.0e-07
+      wear_limit:
+        value: 25.11
+        unit: mm
+        rel_tol: 1.0e-07
+      nogo_low:
+        value: 25.16
+        unit: mm
+        rel_tol: 1.0e-07
+      nogo_high:
+        value: 25.164
+        unit: mm
+        rel_tol: 1.0e-07
+- id: M-1017-P2
+  title: Gap gauge for a shaft of 270 mm from IS 3455
+  kind: published
+  source: 'IS 3455:1971, 11.2: wear limit 270.003, GO 269.992 ± 0.006, NO GO 269.954 ± 0.006 mm.'
+  inputs:
+    part: shaft
+    upper_limit:
+      value: 270.0
+      unit: mm
+    lower_limit:
+      value: 269.95
+      unit: mm
+    gauge_tolerance:
+      value: 12.0
+      unit: um
+    go_offset:
+      value: 8.0
+      unit: um
+    wear_margin:
+      value: 7.0
+      unit: um
+    safety_zone:
+      value: 4.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      go_size:
+        value: 269.992
+        unit: mm
+        rel_tol: 1.0e-08
+      go_low:
+        value: 269.986
+        unit: mm
+        rel_tol: 1.0e-08
+      go_high:
+        value: 269.998
+        unit: mm
+        rel_tol: 1.0e-08
+      wear_limit:
+        value: 270.003
+        unit: mm
+        rel_tol: 1.0e-08
+      nogo_size:
+        value: 269.954
+        unit: mm
+        rel_tol: 1.0e-08
+      nogo_low:
+        value: 269.948
+        unit: mm
+        rel_tol: 1.0e-08
+      nogo_high:
+        value: 269.96
+        unit: mm
+        rel_tol: 1.0e-08
+- id: M-1017-V1
+  title: Plug gauge for a hole 40 H7
+  kind: hand_calculation
+  source: Gauge limits added up by hand from the formulas of IS 3455, 11.1.
+  inputs:
+    part: hole
+    upper_limit:
+      value: 40.025
+      unit: mm
+    lower_limit:
+      value: 40.0
+      unit: mm
+    gauge_tolerance:
+      value: 4.0
+      unit: um
+    go_offset:
+      value: 3.5
+      unit: um
+    wear_margin:
+      value: 3.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      go_low:
+        value: 40.0015
+        unit: mm
+        rel_tol: 1.0e-09
+      go_high:
+        value: 40.0055
+        unit: mm
+        rel_tol: 1.0e-09
+      wear_limit:
+        value: 39.997
+        unit: mm
+        rel_tol: 1.0e-09
+      nogo_low:
+        value: 40.023
+        unit: mm
+        rel_tol: 1.0e-09
+      nogo_high:
+        value: 40.027
+        unit: mm
+        rel_tol: 1.0e-09
+      tolerance_left:
+        value: 0.0175
+        unit: mm
+        rel_tol: 1.0e-06
+      tolerance_widest:
+        value: 0.03
+        unit: mm
+        rel_tol: 1.0e-06
+      share_left:
+        value: 70.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-1017-V2
+  title: Gap gauge for a shaft 40 g6
+  kind: hand_calculation
+  source: Gauge limits added up by hand from the formulas of IS 3455, 11.1.
+  inputs:
+    part: shaft
+    upper_limit:
+      value: 39.991
+      unit: mm
+    lower_limit:
+      value: 39.975
+      unit: mm
+    gauge_tolerance:
+      value: 4.0
+      unit: um
+    go_offset:
+      value: 3.5
+      unit: um
+    wear_margin:
+      value: 3.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      go_low:
+        value: 39.9855
+        unit: mm
+        rel_tol: 1.0e-09
+      go_high:
+        value: 39.9895
+        unit: mm
+        rel_tol: 1.0e-09
+      wear_limit:
+        value: 39.994
+        unit: mm
+        rel_tol: 1.0e-09
+      nogo_low:
+        value: 39.973
+        unit: mm
+        rel_tol: 1.0e-09
+      nogo_high:
+        value: 39.977
+        unit: mm
+        rel_tol: 1.0e-09
+      tolerance_left:
+        value: 0.0085
+        unit: mm
+        rel_tol: 1.0e-06
+      tolerance_widest:
+        value: 0.021
+        unit: mm
+        rel_tol: 1.0e-06
+      share_left:
+        value: 53.125
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-1017-V3
+  title: Large hole with safety zone
+  kind: hand_calculation
+  source: Gauge limits added up by hand from the formulas of IS 3455, 11.1.
+  inputs:
+    part: hole
+    upper_limit:
+      value: 300.052
+      unit: mm
+    lower_limit:
+      value: 300.0
+      unit: mm
+    gauge_tolerance:
+      value: 8.0
+      unit: um
+    go_offset:
+      value: 10.0
+      unit: um
+    wear_margin:
+      value: 9.0
+      unit: um
+    safety_zone:
+      value: 6.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      go_low:
+        value: 300.006
+        unit: mm
+        rel_tol: 1.0e-09
+      go_high:
+        value: 300.014
+        unit: mm
+        rel_tol: 1.0e-09
+      wear_limit:
+        value: 299.997
+        unit: mm
+        rel_tol: 1.0e-09
+      nogo_low:
+        value: 300.042
+        unit: mm
+        rel_tol: 1.0e-09
+      nogo_high:
+        value: 300.05
+        unit: mm
+        rel_tol: 1.0e-09
+      tolerance_left:
+        value: 0.028
+        unit: mm
+        rel_tol: 1.0e-06
+      tolerance_widest:
+        value: 0.053
+        unit: mm
+        rel_tol: 1.0e-06
+      share_left:
+        value: 53.8461538
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-1017-B1
+  title: Gauge without offset
+  kind: boundary
+  source: The middle of the GO gauge lies on the limit, so a gauge at its low end is already worn.
+  inputs:
+    part: hole
+    upper_limit:
+      value: 10.1
+      unit: mm
+    lower_limit:
+      value: 10.0
+      unit: mm
+    gauge_tolerance:
+      value: 6.0
+      unit: um
+    go_offset:
+      value: 0.0
+      unit: um
+  expect:
+    warnings:
+    - no_wear_reserve
+    results:
+      go_low:
+        value: 9.997
+        unit: mm
+        rel_tol: 1.0e-09
+      go_high:
+        value: 10.003
+        unit: mm
+        rel_tol: 1.0e-09
+      wear_limit:
+        value: 10.0
+        unit: mm
+        rel_tol: 1.0e-09
+      nogo_low:
+        value: 10.097
+        unit: mm
+        rel_tol: 1.0e-09
+      nogo_high:
+        value: 10.103
+        unit: mm
+        rel_tol: 1.0e-09
+      tolerance_left:
+        value: 0.094
+        unit: mm
+        rel_tol: 1.0e-06
+      tolerance_widest:
+        value: 0.103
+        unit: mm
+        rel_tol: 1.0e-06
+      share_left:
+        value: 94.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-1017-W1
+  title: Safety zone forgotten
+  kind: hand_calculation
+  source: Gauge limits added up by hand from the formulas of IS 3455, 11.1.
+  inputs:
+    part: shaft
+    upper_limit:
+      value: 250.0
+      unit: mm
+    lower_limit:
+      value: 249.9
+      unit: mm
+    gauge_tolerance:
+      value: 10.0
+      unit: um
+    go_offset:
+      value: 12.0
+      unit: um
+  expect:
+    warnings:
+    - safety_zone_missing
+    results:
+      go_low:
+        value: 249.983
+        unit: mm
+        rel_tol: 1.0e-09
+      go_high:
+        value: 249.993
+        unit: mm
+        rel_tol: 1.0e-09
+      wear_limit:
+        value: 250.0
+        unit: mm
+        rel_tol: 1.0e-09
+      nogo_low:
+        value: 249.895
+        unit: mm
+        rel_tol: 1.0e-09
+      nogo_high:
+        value: 249.905
+        unit: mm
+        rel_tol: 1.0e-09
+      tolerance_left:
+        value: 0.078
+        unit: mm
+        rel_tol: 1.0e-06
+      tolerance_widest:
+        value: 0.105
+        unit: mm
+        rel_tol: 1.0e-06
+      share_left:
+        value: 78.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-1017-W2
+  title: Safety zone for a small part
+  kind: hand_calculation
+  source: Gauge limits added up by hand from the formulas of IS 3455, 11.1.
+  inputs:
+    part: hole
+    upper_limit:
+      value: 50.1
+      unit: mm
+    lower_limit:
+      value: 50.0
+      unit: mm
+    gauge_tolerance:
+      value: 6.0
+      unit: um
+    go_offset:
+      value: 11.0
+      unit: um
+    safety_zone:
+      value: 4.0
+      unit: um
+  expect:
+    warnings:
+    - safety_zone_not_used
+    results:
+      go_low:
+        value: 50.008
+        unit: mm
+        rel_tol: 1.0e-09
+      go_high:
+        value: 50.014
+        unit: mm
+        rel_tol: 1.0e-09
+      wear_limit:
+        value: 50.004
+        unit: mm
+        rel_tol: 1.0e-09
+      nogo_low:
+        value: 50.093
+        unit: mm
+        rel_tol: 1.0e-09
+      nogo_high:
+        value: 50.099
+        unit: mm
+        rel_tol: 1.0e-09
+      tolerance_left:
+        value: 0.079
+        unit: mm
+        rel_tol: 1.0e-06
+      tolerance_widest:
+        value: 0.095
+        unit: mm
+        rel_tol: 1.0e-06
+      share_left:
+        value: 79.0
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-1017-R1
+  title: Limits exchanged
+  kind: reject
+  source: Upper limit below the lower one.
+  inputs:
+    part: hole
+    upper_limit:
+      value: 20.0
+      unit: mm
+    lower_limit:
+      value: 20.021
+      unit: mm
+    gauge_tolerance:
+      value: 4.0
+      unit: um
+    go_offset:
+      value: 3.0
+      unit: um
+  expect_error: invalid_value
+- id: M-1017-R2
+  title: Gauges eat the tolerance
+  kind: reject
+  source: Offset larger than the tolerance of the part.
+  inputs:
+    part: hole
+    upper_limit:
+      value: 20.02
+      unit: mm
+    lower_limit:
+      value: 20.0
+      unit: mm
+    gauge_tolerance:
+      value: 4.0
+      unit: um
+    go_offset:
+      value: 30.0
+      unit: um
+  expect_error: invalid_value

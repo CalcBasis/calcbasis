@@ -1,0 +1,296 @@
+calculation: mechanical/M-5004
+cases:
+- id: M-5004-V1
+  title: Music wire of 2 mm
+  kind: hand_calculation
+  source: Power formula worked with logarithms.
+  inputs:
+    wire_diameter:
+      value: 2.0
+      unit: mm
+    material: music_wire
+    shear_stress:
+      value: 600.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 1999.5828
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsional_yield_strength:
+        value: 899.812262
+        unit: MPa
+        rel_tol: 1.0e-06
+      constant:
+        value: 2211.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.145
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety:
+        value: 1.4996871
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5004-V2
+  title: Chrome silicon wire of 5 mm
+  kind: hand_calculation
+  source: Power formula worked with logarithms.
+  inputs:
+    wire_diameter:
+      value: 5.0
+      unit: mm
+    material: chrome_silicon
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 1659.8863
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsional_yield_strength:
+        value: 829.943148
+        unit: MPa
+        rel_tol: 1.0e-06
+      constant:
+        value: 1975.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.108
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5004-V3
+  title: Stainless wire of 3 mm
+  kind: hand_calculation
+  source: Power formula worked with logarithms.
+  inputs:
+    wire_diameter:
+      value: 3.0
+      unit: mm
+    material: stainless_302
+    torsional_yield_share:
+      value: 0.4
+      unit: '1'
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 1546.81069
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsional_yield_strength:
+        value: 618.724278
+        unit: MPa
+        rel_tol: 1.0e-06
+      constant:
+        value: 2065.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.263
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5004-V4
+  title: Thin phosphor bronze
+  kind: hand_calculation
+  source: Power formula worked with logarithms.
+  inputs:
+    wire_diameter:
+      value: 0.4
+      unit: mm
+    material: phosphor_bronze
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 1000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsional_yield_strength:
+        value: 350.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      constant:
+        value: 1000.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: M-5004-V5
+  title: Own constants
+  kind: hand_calculation
+  source: Power formula worked with logarithms.
+  inputs:
+    wire_diameter:
+      value: 3.0
+      unit: mm
+    material: other
+    strength_constant:
+      value: 1900.0
+      unit: MPa
+    strength_exponent:
+      value: 0.15
+      unit: '1'
+    torsional_yield_share:
+      value: 0.5
+      unit: '1'
+    shear_stress:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 1611.33341
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsional_yield_strength:
+        value: 805.666706
+        unit: MPa
+        rel_tol: 1.0e-06
+      constant:
+        value: 1900.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety:
+        value: 1.61133341
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5004-V6
+  title: Oil-tempered, hard drawn and chrome vanadium constants
+  kind: hand_calculation
+  source: Power formula worked with logarithms.
+  inputs:
+    wire_diameter:
+      value: 8.0
+      unit: mm
+    material: oil_tempered
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 1257.37866
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsional_yield_strength:
+        value: 628.689332
+        unit: MPa
+        rel_tol: 1.0e-06
+      constant:
+        value: 1855.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.187
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5004-X1
+  title: Music wire against grade DH of M-5001
+  kind: cross_check
+  source: IS 4454-1 grade DH, 2230 − 820·lg d at 2 mm.
+  inputs:
+    wire_diameter:
+      value: 2.0
+      unit: mm
+    material: music_wire
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 1983.1554
+        unit: MPa
+        rel_tol: 0.02
+- id: M-5004-B1
+  title: Wire of 1 mm
+  kind: boundary
+  source: The strength is the constant itself.
+  inputs:
+    wire_diameter:
+      value: 1.0
+      unit: mm
+    material: hard_drawn
+  expect:
+    no_warnings: true
+    results:
+      tensile_strength:
+        value: 1783.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsional_yield_strength:
+        value: 802.35
+        unit: MPa
+        rel_tol: 1.0e-06
+      constant:
+        value: 1783.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.19
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5004-W1
+  title: The spring sets
+  kind: hand_calculation
+  source: Power formula worked with logarithms.
+  inputs:
+    wire_diameter:
+      value: 6.0
+      unit: mm
+    material: chrome_vanadium
+    shear_stress:
+      value: 800.0
+      unit: MPa
+  expect:
+    warnings:
+    - spring_sets
+    results:
+      tensile_strength:
+        value: 1483.8328
+        unit: MPa
+        rel_tol: 1.0e-06
+      torsional_yield_strength:
+        value: 741.9164
+        unit: MPa
+        rel_tol: 1.0e-06
+      constant:
+        value: 2005.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      exponent:
+        value: 0.168
+        unit: '1'
+        rel_tol: 1.0e-06
+      safety:
+        value: 0.9273955
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5004-R1
+  title: Too thick for music wire
+  kind: reject
+  source: The constants end at 6.5 mm.
+  inputs:
+    wire_diameter:
+      value: 8.0
+      unit: mm
+    material: music_wire
+  expect_error: out_of_scope
+- id: M-5004-R2
+  title: Own wire without constants
+  kind: reject
+  source: They must be given.
+  inputs:
+    wire_diameter:
+      value: 3.0
+      unit: mm
+    material: other
+  expect_error: missing_input

@@ -1,0 +1,230 @@
+calculation: mechanical/M-1101
+cases:
+- id: M-1101-V1
+  title: Finish turning with a nose of 0.8 mm
+  kind: hand_calculation
+  source: Areas under the arc integrated numerically (Gauss) with numpy, target feed by Brent's method.
+  inputs:
+    feed:
+      value: 0.2
+      unit: mm
+    nose_radius:
+      value: 0.8
+      unit: mm
+    allowed_mean_roughness:
+      value: 2.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      total_height:
+        value: 6.27460668
+        unit: um
+        rel_tol: 1.0e-06
+      mean_roughness:
+        value: 1.60879367
+        unit: um
+        rel_tol: 1.0e-06
+      rms_roughness:
+        value: 1.86967091
+        unit: um
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 3.90019355
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_feed:
+        value: 0.22290958
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1101-V2
+  title: Ball end mill with a wide step
+  kind: hand_calculation
+  source: Areas under the arc integrated numerically (Gauss) with numpy, target feed by Brent's method.
+  inputs:
+    feed:
+      value: 2.5
+      unit: mm
+    nose_radius:
+      value: 5.0
+      unit: mm
+    allowed_height:
+      value: 200.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      total_height:
+        value: 158.770817
+        unit: um
+        rel_tol: 1.0e-06
+      mean_roughness:
+        value: 40.6077302
+        unit: um
+        rel_tol: 1.0e-06
+      rms_roughness:
+        value: 47.2258593
+        unit: um
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 3.90986683
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_feed:
+        value: 2.8
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1101-V3
+  title: Both limits given
+  kind: hand_calculation
+  source: Areas under the arc integrated numerically (Gauss) with numpy, target feed by Brent's method.
+  inputs:
+    feed:
+      value: 0.3
+      unit: mm
+    nose_radius:
+      value: 1.2
+      unit: mm
+    allowed_mean_roughness:
+      value: 3.2
+      unit: um
+    allowed_height:
+      value: 10.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      total_height:
+        value: 9.41191002
+        unit: um
+        rel_tol: 1.0e-06
+      mean_roughness:
+        value: 2.4131905
+        unit: um
+        rel_tol: 1.0e-06
+      rms_roughness:
+        value: 2.80450637
+        unit: um
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 3.90019355
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_feed:
+        value: 0.309192497
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1101-X1
+  title: Small feed against the short formulas
+  kind: cross_check
+  source: f²/(8·r), f²/(18·√3·r) and f²/(12·√5·r).
+  inputs:
+    feed:
+      value: 0.12
+      unit: mm
+    nose_radius:
+      value: 1.6
+      unit: mm
+  expect:
+    warnings:
+    - very_fine
+    results:
+      total_height:
+        value: 1.125
+        unit: um
+        rel_tol: 0.001
+      mean_roughness:
+        value: 0.288675135
+        unit: um
+        rel_tol: 0.001
+      rms_roughness:
+        value: 0.335410197
+        unit: um
+        rel_tol: 0.001
+- id: M-1101-B1
+  title: Feed equal to the nose radius
+  kind: boundary
+  source: Largest feed that is covered.
+  inputs:
+    feed:
+      value: 1.0
+      unit: mm
+    nose_radius:
+      value: 1.0
+      unit: mm
+    allowed_height:
+      value: 500.0
+      unit: um
+  expect:
+    no_warnings: true
+    results:
+      total_height:
+        value: 133.974596
+        unit: um
+        rel_tol: 1.0e-06
+      mean_roughness:
+        value: 33.8609516
+        unit: um
+        rel_tol: 1.0e-06
+      rms_roughness:
+        value: 39.5113629
+        unit: um
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 3.95661048
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_feed:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1101-W1
+  title: Too rough
+  kind: hand_calculation
+  source: Areas under the arc integrated numerically (Gauss) with numpy, target feed by Brent's method.
+  inputs:
+    feed:
+      value: 0.4
+      unit: mm
+    nose_radius:
+      value: 0.4
+      unit: mm
+    allowed_mean_roughness:
+      value: 3.2
+      unit: um
+  expect:
+    warnings:
+    - too_rough
+    results:
+      total_height:
+        value: 53.5898385
+        unit: um
+        rel_tol: 1.0e-06
+      mean_roughness:
+        value: 13.5443807
+        unit: um
+        rel_tol: 1.0e-06
+      rms_roughness:
+        value: 15.8045452
+        unit: um
+        rel_tol: 1.0e-06
+      height_ratio:
+        value: 3.95661048
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_feed:
+        value: 0.198516806
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-1101-R1
+  title: Feed larger than the nose
+  kind: reject
+  source: The straight edges cut too.
+  inputs:
+    feed:
+      value: 1.2
+      unit: mm
+    nose_radius:
+      value: 0.8
+      unit: mm
+  expect_error: out_of_scope

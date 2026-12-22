@@ -1,0 +1,313 @@
+calculation: mechanical/M-5303
+cases:
+- id: M-5303-V1
+  title: Wire 3 mm, coil 25 mm
+  kind: hand_calculation
+  source: Curved wire by numerical integration over the section; the fatigue limit found by raising the stroke until
+    it meets the Goodman line.
+  inputs:
+    wire_diameter:
+      value: 3.0
+      unit: mm
+    coil_diameter:
+      value: 25.0
+      unit: mm
+    lowest_moment:
+      value: 0.5
+      unit: N*m
+    highest_moment:
+      value: 1.8
+      unit: N*m
+    tensile_strength:
+      value: 1650.0
+      unit: MPa
+    endurance_amplitude:
+      value: 500.0
+      unit: MPa
+    yield_strength:
+      value: 1300.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stroke_safety:
+        value: 1.24605185
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_safety:
+        value: 1.20871469
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_amplitude:
+        value: 269.28867
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_stress:
+        value: 476.4338
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_amplitude:
+        value: 355.626121
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest_stress:
+        value: 207.14513
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest_stress:
+        value: 745.72247
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_highest_moment:
+        value: 2.1198674
+        unit: N*m
+        rel_tol: 1.0e-06
+      correction_factor:
+        value: 1.09816698
+        unit: '1'
+        rel_tol: 1.0e-06
+      spring_index:
+        value: 8.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_safety:
+        value: 1.91440802
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5303-V2
+  title: Test with mean stress and wanted safety
+  kind: hand_calculation
+  source: Curved wire by numerical integration over the section; the fatigue limit found by raising the stroke until
+    it meets the Goodman line.
+  inputs:
+    wire_diameter:
+      value: 1.0
+      unit: mm
+    coil_diameter:
+      value: 8.0
+      unit: mm
+    lowest_moment:
+      value: 0.02
+      unit: N*m
+    highest_moment:
+      value: 0.07
+      unit: N*m
+    tensile_strength:
+      value: 2000.0
+      unit: MPa
+    endurance_amplitude:
+      value: 400.0
+      unit: MPa
+    endurance_mean:
+      value: 700.0
+      unit: MPa
+    safety_factor: 1.2
+  expect:
+    no_warnings: true
+    results:
+      stroke_safety:
+        value: 1.48770653
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_safety:
+        value: 1.41044609
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_amplitude:
+        value: 280.790317
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_stress:
+        value: 505.42257
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_amplitude:
+        value: 459.869978
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest_stress:
+        value: 224.632253
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest_stress:
+        value: 786.212887
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_highest_moment:
+        value: 0.081987772
+        unit: N*m
+        rel_tol: 1.0e-06
+      correction_factor:
+        value: 1.102661
+        unit: '1'
+        rel_tol: 1.0e-06
+      spring_index:
+        value: 8.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5303-B1
+  title: From zero moment
+  kind: boundary
+  source: Without a preload both safeties agree.
+  inputs:
+    wire_diameter:
+      value: 3.0
+      unit: mm
+    coil_diameter:
+      value: 25.0
+      unit: mm
+    lowest_moment:
+      value: 0.0
+      unit: N*m
+    highest_moment:
+      value: 1.5
+      unit: N*m
+    tensile_strength:
+      value: 1650.0
+      unit: MPa
+    endurance_amplitude:
+      value: 500.0
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      stroke_safety:
+        value: 1.23495036
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_safety:
+        value: 1.23495036
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_amplitude:
+        value: 310.717696
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_stress:
+        value: 310.717696
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_amplitude:
+        value: 405.843123
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      highest_stress:
+        value: 621.435391
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_highest_moment:
+        value: 1.85242554
+        unit: N*m
+        rel_tol: 1.0e-06
+      correction_factor:
+        value: 1.09816698
+        unit: '1'
+        rel_tol: 1.0e-06
+      spring_index:
+        value: 8.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5303-W1
+  title: Too much moment
+  kind: hand_calculation
+  source: Curved wire by numerical integration over the section; the fatigue limit found by raising the stroke until
+    it meets the Goodman line.
+  inputs:
+    wire_diameter:
+      value: 3.0
+      unit: mm
+    coil_diameter:
+      value: 25.0
+      unit: mm
+    lowest_moment:
+      value: 1.0
+      unit: N*m
+    highest_moment:
+      value: 4.0
+      unit: N*m
+    tensile_strength:
+      value: 1650.0
+      unit: MPa
+    endurance_amplitude:
+      value: 500.0
+      unit: MPa
+    yield_strength:
+      value: 1300.0
+      unit: MPa
+  expect:
+    warnings:
+    - fatigue
+    - spring_sets
+    results:
+      stroke_safety:
+        value: 0.46243642
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_safety:
+        value: 0.534592606
+        unit: '1'
+        rel_tol: 1.0e-06
+      stress_amplitude:
+        value: 621.435391
+        unit: MPa
+        rel_tol: 1.0e-06
+      mean_stress:
+        value: 1035.72565
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_amplitude:
+        value: 186.143742
+        unit: MPa
+        rel_tol: 1.0e-06
+      lowest_stress:
+        value: 414.290261
+        unit: MPa
+        rel_tol: 1.0e-06
+      highest_stress:
+        value: 1657.16104
+        unit: MPa
+        rel_tol: 1.0e-06
+      allowable_highest_moment:
+        value: 2.38730926
+        unit: N*m
+        rel_tol: 1.0e-06
+      correction_factor:
+        value: 1.09816698
+        unit: '1'
+        rel_tol: 1.0e-06
+      spring_index:
+        value: 8.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      static_safety:
+        value: 0.86148361
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-5303-R1
+  title: No movement
+  kind: reject
+  source: Both moments are the same.
+  inputs:
+    wire_diameter:
+      value: 3.0
+      unit: mm
+    coil_diameter:
+      value: 25.0
+      unit: mm
+    lowest_moment:
+      value: 1.0
+      unit: N*m
+    highest_moment:
+      value: 1.0
+      unit: N*m
+    tensile_strength:
+      value: 1650.0
+      unit: MPa
+    endurance_amplitude:
+      value: 500.0
+      unit: MPa
+  expect_error: invalid_value

@@ -1,0 +1,284 @@
+calculation: mechanical/M-3501
+cases:
+- id: M-3501-V1
+  title: Ball guide with vibration
+  kind: hand_calculation
+  source: Hand calculation; the hours from the strokes travelled.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 25.0
+      unit: kN
+    load:
+      value: 3.0
+      unit: kN
+    load_factor: 1.5
+    stroke:
+      value: 600.0
+      unit: mm
+    cycles_per_minute:
+      value: 20.0
+      unit: 1/min
+    carriage_length:
+      value: 90.0
+      unit: mm
+    wanted_life:
+      value: 8000.0
+      unit: km
+    static_load_rating:
+      value: 36.0
+      unit: kN
+    largest_load:
+      value: 9.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      life:
+        value: 8573.3882
+        unit: km
+        rel_tol: 1.0e-06
+      basic_life:
+        value: 28935.1852
+        unit: km
+        rel_tol: 1.0e-06
+      combined_factor:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 8.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      rating_other_distance:
+        value: 19.8425131
+        unit: kN
+        rel_tol: 1.0e-06
+      life_hours:
+        value: 5953.74181
+        unit: h
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 24.0
+        unit: m/min
+        rel_tol: 1.0e-06
+      required_load_rating:
+        value: 24.4297585
+        unit: kN
+        rel_tol: 1.0e-06
+      static_safety:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3501-V2
+  title: Roller guide, two carriages side by side, warm
+  kind: hand_calculation
+  source: Hand calculation; the hours from the strokes travelled.
+  inputs:
+    bearing_type: roller
+    dynamic_load_rating:
+      value: 80.0
+      unit: kN
+    load:
+      value: 12.0
+      unit: kN
+    contact_factor: 0.81
+    temperature_factor: 0.95
+    load_factor: 1.2
+    static_load_rating:
+      value: 160.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      life:
+        value: 12680.0334
+        unit: km
+        rel_tol: 1.0e-06
+      basic_life:
+        value: 55765.098
+        unit: km
+        rel_tol: 1.0e-06
+      combined_factor:
+        value: 0.64125
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 6.66666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      rating_other_distance:
+        value: 98.4915531
+        unit: kN
+        rel_tol: 1.0e-06
+      static_safety:
+        value: 10.26
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3501-V3
+  title: Ball guide rated for 100 km
+  kind: hand_calculation
+  source: Hand calculation; the hours from the strokes travelled.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 20.0
+      unit: kN
+    load:
+      value: 4.0
+      unit: kN
+    rating_distance:
+      value: 100.0
+      unit: km
+    hardness_factor: 0.9
+  expect:
+    no_warnings: true
+    results:
+      life:
+        value: 9112.5
+        unit: km
+        rel_tol: 1.0e-06
+      basic_life:
+        value: 12500.0
+        unit: km
+        rel_tol: 1.0e-06
+      combined_factor:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rating_other_distance:
+        value: 25.198421
+        unit: kN
+        rel_tol: 1.0e-06
+- id: M-3501-B1
+  title: Load equal to the rating
+  kind: boundary
+  source: The life is the rating distance; the rating for 100 km is 1.26 times smaller.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 12.6
+      unit: kN
+    load:
+      value: 12.6
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      life:
+        value: 50.0
+        unit: km
+        rel_tol: 1.0e-06
+      rating_other_distance:
+        value: 10.0
+        unit: kN
+        rel_tol: 0.001
+- id: M-3501-W1
+  title: Too short a life, short strokes, weak at rest
+  kind: hand_calculation
+  source: Hand calculation; the hours from the strokes travelled.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 10.0
+      unit: kN
+    load:
+      value: 5.0
+      unit: kN
+    wanted_life:
+      value: 1000.0
+      unit: km
+    stroke:
+      value: 50.0
+      unit: mm
+    cycles_per_minute:
+      value: 100.0
+      unit: 1/min
+    carriage_length:
+      value: 60.0
+      unit: mm
+    static_load_rating:
+      value: 15.0
+      unit: kN
+    largest_load:
+      value: 12.0
+      unit: kN
+    required_static_safety: 2.0
+  expect:
+    warnings:
+    - life_too_short
+    - short_stroke
+    - static_safety
+    results:
+      life:
+        value: 400.0
+        unit: km
+        rel_tol: 1.0e-06
+      basic_life:
+        value: 400.0
+        unit: km
+        rel_tol: 1.0e-06
+      combined_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      load_ratio:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rating_other_distance:
+        value: 7.93700526
+        unit: kN
+        rel_tol: 1.0e-06
+      life_hours:
+        value: 666.666667
+        unit: h
+        rel_tol: 1.0e-06
+      mean_speed:
+        value: 10.0
+        unit: m/min
+        rel_tol: 1.0e-06
+      required_load_rating:
+        value: 13.5720881
+        unit: kN
+        rel_tol: 1.0e-06
+      static_safety:
+        value: 1.25
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3501-R1
+  title: Rating distance of 75 km
+  kind: reject
+  source: Ratings refer to 50 or 100 km.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 10.0
+      unit: kN
+    load:
+      value: 5.0
+      unit: kN
+    rating_distance:
+      value: 75.0
+      unit: km
+  expect_error: invalid_value
+- id: M-3501-R2
+  title: Stroke without its number
+  kind: reject
+  source: The hours need both.
+  inputs:
+    bearing_type: ball
+    dynamic_load_rating:
+      value: 10.0
+      unit: kN
+    load:
+      value: 5.0
+      unit: kN
+    stroke:
+      value: 100.0
+      unit: mm
+  expect_error: missing_input

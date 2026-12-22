@@ -1,0 +1,208 @@
+calculation: mechanical/M-3104
+cases:
+- id: M-3104-V1
+  title: Sealed bearing, 60 mm
+  kind: hand_calculation
+  source: Written out with logarithms from table 7 of DG03.
+  inputs:
+    cleanliness: normal_cleanliness
+    viscosity_ratio: 1.5
+    mean_diameter:
+      value: 60.0
+      unit: mm
+    fatigue_limit:
+      value: 2.0
+      unit: kN
+    equivalent_load:
+      value: 8.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      contamination_factor:
+        value: 0.383334265
+        unit: '1'
+        rel_tol: 1.0e-06
+      film_part:
+        value: 0.541014607
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_part:
+        value: 0.708546979
+        unit: '1'
+        rel_tol: 1.0e-06
+      clean_ratio:
+        value: 0.0958335663
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3104-V2
+  title: Clean mounting, 120 mm
+  kind: hand_calculation
+  source: Written out with logarithms from table 7 of DG03.
+  inputs:
+    cleanliness: high_cleanliness
+    viscosity_ratio: 0.8
+    mean_diameter:
+      value: 120.0
+      unit: mm
+    fatigue_limit:
+      value: 2.0
+      unit: kN
+    equivalent_load:
+      value: 8.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      contamination_factor:
+        value: 0.862217851
+        unit: '1'
+        rel_tol: 1.0e-06
+      film_part:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      size_part:
+        value: 0.862217851
+        unit: '1'
+        rel_tol: 1.0e-06
+      clean_ratio:
+        value: 0.215554463
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3104-W1
+  title: Usual housing seals, 400 mm
+  kind: hand_calculation
+  source: Written out with logarithms from table 7 of DG03.
+  inputs:
+    cleanliness: slight_to_typical_contamination
+    viscosity_ratio: 1.0
+    mean_diameter:
+      value: 400.0
+      unit: mm
+  expect:
+    warnings:
+    - dirt_in_grease
+    results:
+      contamination_factor:
+        value: 0.355318422
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3104-W2
+  title: The same with 900 mm
+  kind: hand_calculation
+  source: Written out with logarithms from table 7 of DG03.
+  inputs:
+    cleanliness: slight_to_typical_contamination
+    viscosity_ratio: 0.5
+    mean_diameter:
+      value: 900.0
+      unit: mm
+  expect:
+    warnings:
+    - dirt_in_grease
+    results:
+      contamination_factor:
+        value: 0.384810576
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3104-W3
+  title: Poor seals
+  kind: hand_calculation
+  source: Written out with logarithms from table 7 of DG03.
+  inputs:
+    cleanliness: severe_contamination
+    viscosity_ratio: 2.0
+    mean_diameter:
+      value: 200.0
+      unit: mm
+  expect:
+    warnings:
+    - dirt_in_grease
+    results:
+      contamination_factor:
+        value: 0.18501432
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3104-W4
+  title: Open to dirt
+  kind: hand_calculation
+  source: Written out with logarithms from table 7 of DG03.
+  inputs:
+    cleanliness: very_severe_contamination
+    viscosity_ratio: 1.0
+    mean_diameter:
+      value: 250.0
+      unit: mm
+  expect:
+    warnings:
+    - dirt_in_grease
+    results:
+      contamination_factor:
+        value: 0.045709904
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3104-B1
+  title: Film part at its limit, d_m = 1000 mm
+  kind: boundary
+  source: a = 1, b = 1 − 0.6796/10.
+  inputs:
+    cleanliness: high_cleanliness
+    viscosity_ratio: 4.0
+    mean_diameter:
+      value: 1000.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      film_part:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      contamination_factor:
+        value: 0.93204
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3104-B2
+  title: κ = 10 counts as 4
+  kind: boundary
+  source: Written out with logarithms from table 7 of DG03.
+  inputs:
+    cleanliness: normal_cleanliness
+    viscosity_ratio: 10.0
+    mean_diameter:
+      value: 60.0
+      unit: mm
+  expect:
+    warnings:
+    - kappa_out_of_range
+    results:
+      contamination_factor:
+        value: 0.708546979
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3104-R1
+  title: Small bearing in heavy dirt
+  kind: reject
+  source: The size part becomes negative below 67 mm.
+  inputs:
+    cleanliness: very_severe_contamination
+    viscosity_ratio: 1.0
+    mean_diameter:
+      value: 50.0
+      unit: mm
+  expect_error: out_of_scope
+- id: M-3104-R2
+  title: Load without the fatigue limit
+  kind: reject
+  source: Both are needed for the ratio.
+  inputs:
+    cleanliness: normal_cleanliness
+    viscosity_ratio: 1.0
+    mean_diameter:
+      value: 60.0
+      unit: mm
+    equivalent_load:
+      value: 3.0
+      unit: kN
+  expect_error: missing_input

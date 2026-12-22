@@ -1,0 +1,388 @@
+calculation: mechanical/M-2018
+cases:
+- id: M-2018-P1
+  title: Shaft end of 100 mm in the table
+  kind: published
+  source: ISO/R 775:1969, table 2.2; the table is rounded to preferred numbers. 7750, 5800 and 2720 N·m.
+  inputs:
+    diameter:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      pure_torque:
+        value: 7750.0
+        unit: N*m
+        rel_tol: 0.015
+      known_bending_torque:
+        value: 5800.0
+        unit: N*m
+        rel_tol: 0.015
+      unknown_bending_torque:
+        value: 2720.0
+        unit: N*m
+        rel_tol: 0.015
+- id: M-2018-P2
+  title: Shaft end of 50 mm in the table
+  kind: published
+  source: ISO/R 775:1969, table 2.2; the table is rounded to preferred numbers. 950, 515 and 243 N·m.
+  inputs:
+    diameter:
+      value: 50.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      pure_torque:
+        value: 950.0
+        unit: N*m
+        rel_tol: 0.015
+      known_bending_torque:
+        value: 515.0
+        unit: N*m
+        rel_tol: 0.015
+      unknown_bending_torque:
+        value: 243.0
+        unit: N*m
+        rel_tol: 0.015
+- id: M-2018-P3
+  title: Large shaft end of 630 mm in the table
+  kind: published
+  source: ISO/R 775:1969, table 2.2; the table is rounded to preferred numbers. 1 900 000 N·m.
+  inputs:
+    diameter:
+      value: 630.0
+      unit: mm
+    loading: torque_only
+  expect:
+    no_warnings: true
+    results:
+      allowable_torque:
+        value: 1900000.0
+        unit: N*m
+        rel_tol: 0.015
+- id: M-2018-P4
+  title: Cone of a 240 mm shaft end
+  kind: published
+  source: 'ISO/R 775:1969, table 3.2: d_2 = 223.5 mm for l_2 = 330 mm.'
+  inputs:
+    diameter:
+      value: 240.0
+      unit: mm
+    cone_length:
+      value: 330.0
+      unit: mm
+    loading: torque_only
+  expect:
+    no_warnings: true
+    results:
+      cone_middle:
+        value: 223.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2018-V1
+  title: Shaft end for a belt pulley
+  kind: hand_calculation
+  source: Formulas a, b and c of ISO/R 775 worked in logarithms by hand.
+  inputs:
+    torque:
+      value: 150.0
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      required_diameter:
+        value: 43.5773412
+        unit: mm
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 150.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      pure_torque:
+        value: 637.371653
+        unit: N*m
+        rel_tol: 1.0e-06
+      known_bending_torque:
+        value: 321.428571
+        unit: N*m
+        rel_tol: 1.0e-06
+      unknown_bending_torque:
+        value: 150.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 9.23164683
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2018-V2
+  title: Check with a known bending moment
+  kind: hand_calculation
+  source: Formulas a, b and c of ISO/R 775 worked in logarithms by hand.
+  inputs:
+    diameter:
+      value: 60.0
+      unit: mm
+    torque:
+      value: 800.0
+      unit: N*m
+    loading: known_bending
+    cone_length:
+      value: 105.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      required_diameter:
+        value: 56.546426
+        unit: mm
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 984.467316
+        unit: N*m
+        rel_tol: 1.0e-06
+      pure_torque:
+        value: 1663.65898
+        unit: N*m
+        rel_tol: 1.0e-06
+      known_bending_torque:
+        value: 984.467316
+        unit: N*m
+        rel_tol: 1.0e-06
+      unknown_bending_torque:
+        value: 459.418081
+        unit: N*m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 18.8628081
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.812622204
+        unit: '1'
+        rel_tol: 1.0e-06
+      cone_middle:
+        value: 54.75
+        unit: mm
+        rel_tol: 1.0e-06
+      cone_end:
+        value: 49.5
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-2018-V3
+  title: Coupling without bending
+  kind: hand_calculation
+  source: Formulas a, b and c of ISO/R 775 worked in logarithms by hand.
+  inputs:
+    diameter:
+      value: 80.0
+      unit: mm
+    torque:
+      value: 3000.0
+      unit: N*m
+    loading: torque_only
+  expect:
+    no_warnings: true
+    results:
+      required_diameter:
+        value: 73.0303809
+        unit: mm
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 3943.48795
+        unit: N*m
+        rel_tol: 1.0e-06
+      pure_torque:
+        value: 3943.48795
+        unit: N*m
+        rel_tol: 1.0e-06
+      known_bending_torque:
+        value: 2694.55393
+        unit: N*m
+        rel_tol: 1.0e-06
+      unknown_bending_torque:
+        value: 1257.4585
+        unit: N*m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 29.8415518
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 0.760747856
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2018-B1
+  title: Smallest shaft end
+  kind: boundary
+  source: 6 mm is the lower end of the standard.
+  inputs:
+    diameter:
+      value: 6.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      allowable_torque:
+        value: 0.145280753
+        unit: N*m
+        rel_tol: 1.0e-06
+      pure_torque:
+        value: 1.66365898
+        unit: N*m
+        rel_tol: 1.0e-06
+      known_bending_torque:
+        value: 0.3113159
+        unit: N*m
+        rel_tol: 1.0e-06
+      unknown_bending_torque:
+        value: 0.145280753
+        unit: N*m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 3.42550371
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2018-W1
+  title: Torque too high
+  kind: hand_calculation
+  source: Formulas a, b and c of ISO/R 775 worked in logarithms by hand.
+  inputs:
+    diameter:
+      value: 40.0
+      unit: mm
+    torque:
+      value: 300.0
+      unit: N*m
+  expect:
+    warnings:
+    - torque_too_high
+    results:
+      required_diameter:
+        value: 53.121374
+        unit: mm
+        rel_tol: 1.0e-06
+      allowable_torque:
+        value: 111.144679
+        unit: N*m
+        rel_tol: 1.0e-06
+      pure_torque:
+        value: 492.935994
+        unit: N*m
+        rel_tol: 1.0e-06
+      known_bending_torque:
+        value: 238.16717
+        unit: N*m
+        rel_tol: 1.0e-06
+      unknown_bending_torque:
+        value: 111.144679
+        unit: N*m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 23.8732415
+        unit: MPa
+        rel_tol: 1.0e-06
+      utilization:
+        value: 2.69918454
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-2018-W2
+  title: Larger than the table with bending
+  kind: hand_calculation
+  source: Above about 171 mm the formula for known bending would pass the torque without bending, so the smaller
+    one counts.
+  inputs:
+    diameter:
+      value: 200.0
+      unit: mm
+    loading: known_bending
+  expect:
+    warnings:
+    - outside_table
+    results:
+      allowable_torque:
+        value: 61616.9992
+        unit: N*m
+        rel_tol: 1.0e-06
+      pure_torque:
+        value: 61616.9992
+        unit: N*m
+        rel_tol: 1.0e-06
+      known_bending_torque:
+        value: 61616.9992
+        unit: N*m
+        rel_tol: 1.0e-06
+      unknown_bending_torque:
+        value: 31065.8822
+        unit: N*m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 39.2266
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2018-W3
+  title: Small shaft end without bending
+  kind: hand_calculation
+  source: Formulas a, b and c of ISO/R 775 worked in logarithms by hand.
+  inputs:
+    diameter:
+      value: 20.0
+      unit: mm
+    loading: torque_only
+  expect:
+    warnings:
+    - outside_table
+    results:
+      allowable_torque:
+        value: 61.6169992
+        unit: N*m
+        rel_tol: 1.0e-06
+      pure_torque:
+        value: 61.6169992
+        unit: N*m
+        rel_tol: 1.0e-06
+      known_bending_torque:
+        value: 21.0512026
+        unit: N*m
+        rel_tol: 1.0e-06
+      unknown_bending_torque:
+        value: 9.82389454
+        unit: N*m
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 39.2266
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: M-2018-R1
+  title: Nothing given
+  kind: reject
+  source: Diameter or torque is needed.
+  inputs:
+    loading: torque_only
+  expect_error: missing_input
+- id: M-2018-R2
+  title: Too large
+  kind: reject
+  source: The standard ends at 630 mm.
+  inputs:
+    diameter:
+      value: 700.0
+      unit: mm
+  expect_error: out_of_scope
+- id: M-2018-R3
+  title: Cone longer than possible
+  kind: reject
+  source: A 1:10 cone of 1000 mm on 80 mm.
+  inputs:
+    diameter:
+      value: 80.0
+      unit: mm
+    cone_length:
+      value: 1000.0
+      unit: mm
+  expect_error: invalid_value

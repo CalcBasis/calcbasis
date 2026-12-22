@@ -1,0 +1,356 @@
+calculation: mechanical/M-4712
+cases:
+- id: M-4712-V1
+  title: Conveyor with a sprocket
+  kind: hand_calculation
+  source: Hand calculation with clauses 3 and 5 of IS 7403:1974.
+  inputs:
+    power:
+      value: 7.5
+      unit: kW
+    input_speed:
+      value: 1450.0
+      unit: rpm
+    output_speed:
+      value: 58.0
+      unit: rpm
+    service_factor:
+      value: 1.25
+      unit: '1'
+    rated_power:
+      value: 11.0
+      unit: kW
+    overhung_member: sprocket
+    pitch_radius:
+      value: 120.0
+      unit: mm
+    permissible_overhung_load:
+      value: 15000.0
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      input_torque:
+        value: 49.3929134
+        unit: N*m
+        rel_tol: 1.0e-06
+      output_torque:
+        value: 1234.82283
+        unit: N*m
+        rel_tol: 1.0e-06
+      equivalent_power:
+        value: 9.375
+        unit: kW
+        rel_tol: 1.0e-06
+      required_power:
+        value: 9.375
+        unit: kW
+        rel_tol: 1.0e-06
+      governing_case:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 85.2272727
+        unit: percent
+        rel_tol: 1.0e-06
+      real_service_factor:
+        value: 1.46666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      overhung_load:
+        value: 10290.1903
+        unit: N
+        rel_tol: 1.0e-06
+      overhung_utilization:
+        value: 68.6012686
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-4712-V2
+  title: Crusher, the peak decides
+  kind: hand_calculation
+  source: Hand calculation with clauses 3 and 5 of IS 7403:1974.
+  inputs:
+    power:
+      value: 20.0
+      unit: kW
+    input_speed:
+      value: 960.0
+      unit: rpm
+    output_speed:
+      value: 80.0
+      unit: rpm
+    service_factor:
+      value: 1.75
+      unit: '1'
+    peak_power:
+      value: 90.0
+      unit: kW
+  expect:
+    warnings:
+    - peak_or_brake_governs
+    results:
+      ratio:
+        value: 12.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      input_torque:
+        value: 198.943679
+        unit: N*m
+        rel_tol: 1.0e-06
+      output_torque:
+        value: 2387.32415
+        unit: N*m
+        rel_tol: 1.0e-06
+      equivalent_power:
+        value: 35.0
+        unit: kW
+        rel_tol: 1.0e-06
+      required_power:
+        value: 45.0
+        unit: kW
+        rel_tol: 1.0e-06
+      governing_case:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4712-V3
+  title: Hoist with a strong brake
+  kind: hand_calculation
+  source: Hand calculation with clauses 3 and 5 of IS 7403:1974.
+  inputs:
+    power:
+      value: 11.0
+      unit: kW
+    input_speed:
+      value: 1450.0
+      unit: rpm
+    output_speed:
+      value: 40.0
+      unit: rpm
+    service_factor:
+      value: 1.25
+      unit: '1'
+    brake_torque:
+      value: 150.0
+      unit: N*m
+  expect:
+    warnings:
+    - peak_or_brake_governs
+    results:
+      ratio:
+        value: 36.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      input_torque:
+        value: 72.4429396
+        unit: N*m
+        rel_tol: 1.0e-06
+      output_torque:
+        value: 2626.05656
+        unit: N*m
+        rel_tol: 1.0e-06
+      equivalent_power:
+        value: 13.75
+        unit: kW
+        rel_tol: 1.0e-06
+      required_power:
+        value: 22.7765467
+        unit: kW
+        rel_tol: 1.0e-06
+      governing_case:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4712-C1
+  title: Overhung load by the formula of the standard
+  kind: cross_check
+  source: 'IS 7403:1974, 5.7: P = A·975000·K/(N·R) in kilogram-force, times 9.80665. The constant is rounded there,
+    so 0.2 % are allowed.'
+  inputs:
+    power:
+      value: 15.0
+      unit: kW
+    input_speed:
+      value: 1500.0
+      unit: rpm
+    output_speed:
+      value: 95.0
+      unit: rpm
+    service_factor:
+      value: 1.0
+      unit: '1'
+    overhung_member: v_belt_pulley
+    pitch_radius:
+      value: 180.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      overhung_load:
+        value: 12580.8997
+        unit: N
+        rel_tol: 0.002
+- id: M-4712-B1
+  title: Brake just as strong as the motor
+  kind: boundary
+  source: The brake counts only when its torque is above that of the motor.
+  inputs:
+    power:
+      value: 10.0
+      unit: kW
+    input_speed:
+      value: 1000.0
+      unit: rpm
+    output_speed:
+      value: 100.0
+      unit: rpm
+    service_factor:
+      value: 1.0
+      unit: '1'
+    brake_torque:
+      value: 95.0
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      ratio:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      input_torque:
+        value: 95.4929659
+        unit: N*m
+        rel_tol: 1.0e-06
+      output_torque:
+        value: 954.929659
+        unit: N*m
+        rel_tol: 1.0e-06
+      equivalent_power:
+        value: 10.0
+        unit: kW
+        rel_tol: 1.0e-06
+      required_power:
+        value: 10.0
+        unit: kW
+        rel_tol: 1.0e-06
+      governing_case:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-4712-W1
+  title: Gearbox and shaft overloaded
+  kind: hand_calculation
+  source: Hand calculation with clauses 3 and 5 of IS 7403:1974.
+  inputs:
+    power:
+      value: 7.5
+      unit: kW
+    input_speed:
+      value: 1450.0
+      unit: rpm
+    output_speed:
+      value: 58.0
+      unit: rpm
+    service_factor:
+      value: 1.75
+      unit: '1'
+    rated_power:
+      value: 11.0
+      unit: kW
+    overhung_member: flat_belt_pulley
+    pitch_radius:
+      value: 150.0
+      unit: mm
+    permissible_overhung_load:
+      value: 15000.0
+      unit: N
+  expect:
+    warnings:
+    - gearbox_too_small
+    - overhung_load_too_large
+    results:
+      ratio:
+        value: 25.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      input_torque:
+        value: 49.3929134
+        unit: N*m
+        rel_tol: 1.0e-06
+      output_torque:
+        value: 1234.82283
+        unit: N*m
+        rel_tol: 1.0e-06
+      equivalent_power:
+        value: 13.125
+        unit: kW
+        rel_tol: 1.0e-06
+      required_power:
+        value: 13.125
+        unit: kW
+        rel_tol: 1.0e-06
+      governing_case:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilization:
+        value: 119.318182
+        unit: percent
+        rel_tol: 1.0e-06
+      real_service_factor:
+        value: 1.46666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      overhung_load:
+        value: 24696.4567
+        unit: N
+        rel_tol: 1.0e-06
+      overhung_utilization:
+        value: 164.643045
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-4712-R1
+  title: Radius of the wheel missing
+  kind: reject
+  source: The overhung load needs it.
+  inputs:
+    power:
+      value: 7.5
+      unit: kW
+    input_speed:
+      value: 1450.0
+      unit: rpm
+    output_speed:
+      value: 58.0
+      unit: rpm
+    service_factor:
+      value: 1.0
+      unit: '1'
+    overhung_member: sprocket
+  expect_error: missing_input
+- id: M-4712-R2
+  title: Permissible load without a wheel
+  kind: reject
+  source: There is no load to compare with.
+  inputs:
+    power:
+      value: 7.5
+      unit: kW
+    input_speed:
+      value: 1450.0
+      unit: rpm
+    output_speed:
+      value: 58.0
+      unit: rpm
+    service_factor:
+      value: 1.0
+      unit: '1'
+    permissible_overhung_load:
+      value: 5000.0
+      unit: N
+  expect_error: missing_input
