@@ -3534,8 +3534,8 @@ VESSELS = {
             "the friction factor for the different viscosity at the wall."
         ),
         "formulas_latex": [
-            r"T_m = \frac{T_{in} + T_{out}}{2},\qquad T_f = \frac{T_m + T_w}{2},\qquad T_c = T_{out} + "
-            r"F_c\,(T_{in} - T_{out})",
+            r"T_m = \frac{T_{in} + T_{out}}{2},\qquad T_f = \frac{T_m + T_w}{2},\qquad T_c = T_{low} + "
+            r"F_c\,(T_{high} - T_{low})",
             r"\varphi_h = \left(\frac{\mu}{\mu_w}\right)^{0.14}",
             r"\varphi_f = \left(\frac{\mu}{\mu_w}\right)^{-0.14}\ \text{(turbulent)},\qquad "
             r"\left(\frac{\mu}{\mu_w}\right)^{-0.25}\ \text{(laminar)}",

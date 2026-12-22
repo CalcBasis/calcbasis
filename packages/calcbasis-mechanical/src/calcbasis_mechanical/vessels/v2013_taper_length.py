@@ -11,12 +11,13 @@ ALIGNMENTS = ("one_side_flush", "centred")
 RULES = Source(
     title="ASME Boiler and Pressure Vessel Code, Section VIII Division 1, UW-9(c); GB/T 150.4-2011, 6.5.3 and Figure 7",
     license_status="method_cited",
-    note="GB/T 150.4-2011 6.5.3 was read in a public copy: for a thinner plate up to 10 mm a taper is needed "
-    "when the thickness difference exceeds 3 mm; above 10 mm, when it exceeds 30 % of the thinner plate or "
-    "5 mm; the taper length on each side is at least three times the offset on that side (the figure's "
-    "formula was only partly legible in the copy). UW-9(c) is restated from memory: a taper of at least 3 to 1 "
-    "where the sections differ by more than one quarter of the thinner one or 3.2 mm (1/8 in), whichever is "
-    "less. The current editions were not read.",
+    note="GB/T 150.4-2011 6.5.3 was read in a public copy: for a thinner plate up to 10 mm a taper is needed when "
+    "the thickness difference exceeds 3 mm; above 10 mm, when it exceeds 30 % of the thinner plate or 5 mm; "
+    "the taper length on each side is at least three times the offset on that side (the figure's formula was "
+    "only partly legible in the copy). UW-9(c) is restated from memory, except that the threshold was found on "
+    "2026-12-22 quoted in an Eng-Tips thread: a taper of at least 3 to 1 where the sections differ by more "
+    "than one quarter of the thinner one or 3.2 mm (1/8 in), whichever is less. The current editions were not "
+    "read.",
 )
 
 

@@ -18,21 +18,23 @@ CHURCHILL_CHU = Source(
     "(1983)",
     license_status="method_cited",
     note="Vertical plate: Nu = {0.825 + 0.387·Ra^(1/6)/[1 + (0.492/Pr)^(9/16)]^(8/27)}², for all Ra. Horizontal "
-    "cylinder: Nu = {0.60 + 0.387·Ra^(1/6)/[1 + (0.559/Pr)^(9/16)]^(8/27)}², Ra up to 10¹². Sphere: "
-    "Nu = 2 + 0.589·Ra^(1/4)/[1 + (0.469/Pr)^(9/16)]^(4/9)·{1 + 7.44·10⁻⁸·Ra/[1 + (0.469/Pr)^(9/16)]^(16/9)}^(1/12). "
-    "The three forms were read on 2026-12-17 in the source code and documentation of the open-source ht library "
-    "(Nu_vertical_plate_Churchill, Nu_horizontal_cylinder_Churchill_Chu, Nu_sphere_Churchill), whose documented "
-    "examples are reproduced; the ranges are restated from memory. The papers were not read.",
+    "cylinder: Nu = {0.60 + 0.387·Ra^(1/6)/[1 + (0.559/Pr)^(9/16)]^(8/27)}², Ra up to 10¹². Sphere: Nu = 2 + "
+    "0.589·Ra^(1/4)/[1 + (0.469/Pr)^(9/16)]^(4/9)·{1 + 7.44·10⁻⁸·Ra/[1 + (0.469/Pr)^(9/16)]^(16/9)}^(1/12). "
+    "The three forms were read on 2026-12-17 in the source code and documentation of the open-source ht "
+    "library (Nu_vertical_plate_Churchill, Nu_horizontal_cylinder_Churchill_Chu, Nu_sphere_Churchill), whose "
+    "documented examples are reproduced; the ranges were found on 2026-12-22 in public lecture notes (Seoul "
+    "National University). The papers were not read.",
     url="https://ht.readthedocs.io/en/release/ht.conv_free_immersed.html",
 )
 MCADAMS = Source(
     title="McAdams, W. H., Heat Transmission, 3rd edition, McGraw-Hill, 1954: free convection on horizontal plates",
     license_status="method_cited",
-    note="Hot surface facing up or cold surface facing down (the buoyant layer can leave the surface): "
-    "Nu = 0.54·Ra^(1/4) up to Ra = 10⁷ and 0.15·Ra^(1/3) above. Hot surface facing down or cold surface facing "
-    "up (the layer is trapped): Nu = 0.27·Ra^(1/4). Characteristic length: surface area divided by perimeter. "
+    note="Hot surface facing up or cold surface facing down (the buoyant layer can leave the surface): Nu = "
+    "0.54·Ra^(1/4) up to Ra = 10⁷ and 0.15·Ra^(1/3) above. Hot surface facing down or cold surface facing up "
+    "(the layer is trapped): Nu = 0.27·Ra^(1/4). Characteristic length: surface area divided by perimeter. "
     "Constants as in the open-source ht library (Nu_horizontal_plate_McAdams), read on 2026-12-17; the ranges "
-    "(10⁴ to 10¹¹, and 10⁵ to 10¹⁰ for the trapped layer) are restated from memory. The book was not read.",
+    "(10⁴ to 10¹¹, and 10⁵ to 10¹⁰ for the trapped layer) were found on 2026-12-22 in public lecture notes "
+    "(Seoul National University). The book was not read.",
     url="https://ht.readthedocs.io/en/release/ht.conv_free_immersed.html",
 )
 

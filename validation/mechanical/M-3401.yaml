@@ -1,0 +1,278 @@
+calculation: mechanical/M-3401
+cases:
+- id: M-3401-V1
+  title: Pad with constant flow
+  kind: hand_calculation
+  source: Pressure and flow over the land integrated in radius, stiffness from the load at slightly different films,
+    friction integrated over the land.
+  inputs:
+    load:
+      value: 12.2373723829
+      unit: kN
+    diameter:
+      value: 120
+      unit: mm
+    recess_diameter:
+      value: 60
+      unit: mm
+    viscosity:
+      value: 30
+      unit: mPa*s
+    film_thickness:
+      value: 50
+      unit: um
+    speed:
+      value: 500
+      unit: rpm
+  expect:
+    no_warnings: true
+    results:
+      recess_pressure:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      oil_flow:
+        value: 0.377696678
+        unit: L/min
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 0.734242343
+        unit: kN/um
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 12.5898893
+        unit: W
+        rel_tol: 1.0e-06
+      mean_pressure:
+        value: 1.08202128
+        unit: MPa
+        rel_tol: 1.0e-06
+      load_coefficient:
+        value: 0.54101064
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_torque:
+        value: 0.599578467
+        unit: N*m
+        rel_tol: 1.0e-06
+      friction_power:
+        value: 31.3938551
+        unit: W
+        rel_tol: 1.0e-06
+      total_power:
+        value: 43.9837444
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-3401-V2
+  title: Pad behind a capillary
+  kind: hand_calculation
+  source: Stiffness from the balance of capillary flow and pad flow at slightly different films.
+  inputs:
+    load:
+      value: 12.2373723829
+      unit: kN
+    diameter:
+      value: 120
+      unit: mm
+    recess_diameter:
+      value: 60
+      unit: mm
+    viscosity:
+      value: 30
+      unit: mPa*s
+    film_thickness:
+      value: 50
+      unit: um
+    supply: capillary
+    supply_pressure:
+      value: 4
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      pressure_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 0.367121171
+        unit: kN/um
+        rel_tol: 1.0e-06
+      pump_power:
+        value: 25.1797786
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-3401-V3
+  title: Pad behind an orifice
+  kind: hand_calculation
+  source: The same with a flow that follows the root of the pressure drop.
+  inputs:
+    load:
+      value: 12.2373723829
+      unit: kN
+    diameter:
+      value: 120
+      unit: mm
+    recess_diameter:
+      value: 60
+      unit: mm
+    viscosity:
+      value: 30
+      unit: mPa*s
+    flow:
+      value: 0.377696678486
+      unit: L/min
+    supply: orifice
+    supply_pressure:
+      value: 3
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      film:
+        value: 50.0
+        unit: um
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 0.367121171
+        unit: kN/um
+        rel_tol: 1.0e-06
+- id: M-3401-B1
+  title: Recess pressure at 30 % of the supply
+  kind: boundary
+  source: 2 MPa of 6.6667 MPa are the lower end of the useful range.
+  inputs:
+    load:
+      value: 12.2373723829
+      unit: kN
+    diameter:
+      value: 120
+      unit: mm
+    recess_diameter:
+      value: 60
+      unit: mm
+    viscosity:
+      value: 30
+      unit: mPa*s
+    film_thickness:
+      value: 50
+      unit: um
+    supply: capillary
+    supply_pressure:
+      value: 6.666666
+      unit: MPa
+  expect:
+    no_warnings: true
+    results:
+      pressure_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3401-W1
+  title: Supply pressure far too high
+  kind: hand_calculation
+  source: 2 of 20 MPa.
+  inputs:
+    load:
+      value: 12.2373723829
+      unit: kN
+    diameter:
+      value: 120
+      unit: mm
+    recess_diameter:
+      value: 60
+      unit: mm
+    viscosity:
+      value: 30
+      unit: mPa*s
+    film_thickness:
+      value: 50
+      unit: um
+    supply: capillary
+    supply_pressure:
+      value: 20
+      unit: MPa
+  expect:
+    warnings:
+    - low_stiffness
+    results:
+      pressure_ratio:
+        value: 0.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      stiffness:
+        value: 0.660818109
+        unit: kN/um
+        rel_tol: 1.0e-06
+- id: M-3401-R1
+  title: Supply pressure too low
+  kind: reject
+  source: The recess needs 2 MPa.
+  inputs:
+    load:
+      value: 12.2373723829
+      unit: kN
+    diameter:
+      value: 120
+      unit: mm
+    recess_diameter:
+      value: 60
+      unit: mm
+    viscosity:
+      value: 30
+      unit: mPa*s
+    film_thickness:
+      value: 50
+      unit: um
+    supply: capillary
+    supply_pressure:
+      value: 1.5
+      unit: MPa
+  expect_error: out_of_scope
+- id: M-3401-R2
+  title: Supply pressure missing
+  kind: reject
+  source: An orifice needs it.
+  inputs:
+    load:
+      value: 12.2373723829
+      unit: kN
+    diameter:
+      value: 120
+      unit: mm
+    recess_diameter:
+      value: 60
+      unit: mm
+    viscosity:
+      value: 30
+      unit: mPa*s
+    film_thickness:
+      value: 50
+      unit: um
+    supply: orifice
+  expect_error: missing_input
+- id: M-3401-R3
+  title: Recess larger than the pad
+  kind: reject
+  source: 130 mm in 120 mm.
+  inputs:
+    load:
+      value: 12.2373723829
+      unit: kN
+    diameter:
+      value: 120
+      unit: mm
+    recess_diameter:
+      value: 130
+      unit: mm
+    viscosity:
+      value: 30
+      unit: mPa*s
+    film_thickness:
+      value: 50
+      unit: um
+  expect_error: out_of_scope

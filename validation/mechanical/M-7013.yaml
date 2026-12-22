@@ -1,0 +1,240 @@
+calculation: mechanical/M-7013
+cases:
+- id: M-7013-V1
+  title: Two shear pins
+  kind: hand_calculation
+  source: Two sections of 28.27 mm² at 320 MPa and 60 mm radius, with ±10 %.
+  inputs:
+    type: shear_pins
+    pitch_circle:
+      value: 120
+      unit: mm
+    elements: 2
+    pin_diameter:
+      value: 6
+      unit: mm
+    shear_strength:
+      value: 320
+      unit: MPa
+    operating_torque:
+      value: 700
+      unit: N*m
+    protected_torque:
+      value: 1500
+      unit: N*m
+    release_torque:
+      value: 1000
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      mean_release_torque:
+        value: 1085.73442
+        unit: N*m
+        rel_tol: 1.0e-06
+      lowest_release_torque:
+        value: 977.160979
+        unit: N*m
+        rel_tol: 1.0e-06
+      highest_release_torque:
+        value: 1194.30786
+        unit: N*m
+        rel_tol: 1.0e-06
+      reserve:
+        value: 1.39594426
+        unit: '1'
+        rel_tol: 1.0e-06
+      protection:
+        value: 1.25595757
+        unit: '1'
+        rel_tol: 1.0e-06
+      required_pin_diameter:
+        value: 5.75823582
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-7013-V2
+  title: Pin in double shear
+  kind: hand_calculation
+  source: Twice the sections.
+  inputs:
+    type: shear_pins
+    pitch_circle:
+      value: 120
+      unit: mm
+    elements: 1
+    pin_diameter:
+      value: 6
+      unit: mm
+    shear_strength:
+      value: 320
+      unit: MPa
+    shear_planes: 2
+    strength_scatter:
+      value: 0
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      mean_release_torque:
+        value: 1085.73442
+        unit: N*m
+        rel_tol: 1.0e-06
+      lowest_release_torque:
+        value: 1085.73442
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-7013-V3
+  title: Eight balls on 45° flanks
+  kind: hand_calculation
+  source: Balance of axial and tangential forces on the ball with normal force and friction, for friction coefficients
+    0.12, 0.09 and 0.15.
+  inputs:
+    type: ball_detent
+    pitch_circle:
+      value: 90
+      unit: mm
+    elements: 8
+    spring_force:
+      value: 250
+      unit: N
+    flank_angle:
+      value: 45
+      unit: deg
+    friction: 0.12
+    friction_scatter:
+      value: 25
+      unit: percent
+    release_torque:
+      value: 150
+      unit: N*m
+    operating_torque:
+      value: 80
+      unit: N*m
+    protected_torque:
+      value: 200
+      unit: N*m
+  expect:
+    no_warnings: true
+    results:
+      mean_release_torque:
+        value: 114.545455
+        unit: N*m
+        rel_tol: 1.0e-06
+      lowest_release_torque:
+        value: 107.802198
+        unit: N*m
+        rel_tol: 1.0e-06
+      highest_release_torque:
+        value: 121.764706
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_spring_force:
+        value: 327.380952
+        unit: N
+        rel_tol: 1.0e-06
+      reserve:
+        value: 1.34752747
+        unit: '1'
+        rel_tol: 1.0e-06
+      protection:
+        value: 1.64251208
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7013-B1
+  title: Balls without friction
+  kind: boundary
+  source: 'At 45° the tangential force equals the spring force: 8·250·0.045.'
+  inputs:
+    type: ball_detent
+    pitch_circle:
+      value: 90
+      unit: mm
+    elements: 8
+    spring_force:
+      value: 250
+      unit: N
+    flank_angle:
+      value: 45
+      unit: deg
+    friction: 0
+    friction_scatter:
+      value: 25
+      unit: percent
+  expect:
+    no_warnings: true
+    results:
+      mean_release_torque:
+        value: 90.0
+        unit: N*m
+        rel_tol: 1.0e-06
+      highest_release_torque:
+        value: 90.0
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: M-7013-W1
+  title: Coupling in the wrong place
+  kind: hand_calculation
+  source: The lowest release torque is below the operating torque, the highest above what the machine stands.
+  inputs:
+    type: shear_pins
+    pitch_circle:
+      value: 120
+      unit: mm
+    elements: 2
+    pin_diameter:
+      value: 6
+      unit: mm
+    shear_strength:
+      value: 320
+      unit: MPa
+    operating_torque:
+      value: 1000
+      unit: N*m
+    protected_torque:
+      value: 1100
+      unit: N*m
+  expect:
+    warnings:
+    - releases_in_service
+    - no_protection
+    results:
+      reserve:
+        value: 0.977160979
+        unit: '1'
+        rel_tol: 1.0e-06
+      protection:
+        value: 0.92103555
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-7013-R1
+  title: Balls jam
+  kind: reject
+  source: 80° flank plus friction angle exceeds 90°.
+  inputs:
+    type: ball_detent
+    pitch_circle:
+      value: 90
+      unit: mm
+    elements: 8
+    spring_force:
+      value: 250
+      unit: N
+    flank_angle:
+      value: 80
+      unit: deg
+    friction: 0.2
+    friction_scatter:
+      value: 25
+      unit: percent
+  expect_error: invalid_value
+- id: M-7013-R2
+  title: Pin data missing
+  kind: reject
+  source: Shear pins need diameter and strength.
+  inputs:
+    type: shear_pins
+    pitch_circle:
+      value: 120
+      unit: mm
+    elements: 2
+  expect_error: missing_input

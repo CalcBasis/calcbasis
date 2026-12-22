@@ -1,0 +1,267 @@
+calculation: mechanical/M-3403
+cases:
+- id: M-3403-V1
+  title: Flow of a capillary of 1 × 100 mm
+  kind: hand_calculation
+  source: Speed profile Δp/(4·μ·l)·(r² − x²) integrated over the bore.
+  inputs:
+    supply_pressure:
+      value: 4
+      unit: MPa
+    recess_pressure:
+      value: 2
+      unit: MPa
+    viscosity:
+      value: 30
+      unit: mPa*s
+    density:
+      value: 870
+      unit: kg/m**3
+    bore:
+      value: 1
+      unit: mm
+    capillary_length:
+      value: 100
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      restrictor_flow:
+        value: 0.981747704
+        unit: L/min
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 2.0
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_velocity:
+        value: 20.8333333
+        unit: m/s
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 604.166667
+        unit: '1'
+        rel_tol: 1.0e-06
+      length_ratio:
+        value: 100.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      heat_loss:
+        value: 32.7249235
+        unit: W
+        rel_tol: 1.0e-06
+- id: M-3403-V2
+  title: Bore for a wanted flow
+  kind: hand_calculation
+  source: The flow of the first case leads back to 1 mm.
+  inputs:
+    supply_pressure:
+      value: 4
+      unit: MPa
+    recess_pressure:
+      value: 2
+      unit: MPa
+    viscosity:
+      value: 30
+      unit: mPa*s
+    density:
+      value: 870
+      unit: kg/m**3
+    flow:
+      value: 0.981747704247
+      unit: L/min
+    capillary_length:
+      value: 100
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      restrictor_bore:
+        value: 1.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-3403-V3
+  title: Orifice of 0.8 mm
+  kind: hand_calculation
+  source: Jet speed √(2·Δp/ρ) = 67.8 m/s times 60 % of the bore area.
+  inputs:
+    supply_pressure:
+      value: 4
+      unit: MPa
+    recess_pressure:
+      value: 2
+      unit: MPa
+    viscosity:
+      value: 30
+      unit: mPa*s
+    density:
+      value: 870
+      unit: kg/m**3
+    restrictor: orifice
+    bore:
+      value: 0.8
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      restrictor_flow:
+        value: 1.22699481
+        unit: L/min
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 1573.10733
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_velocity:
+        value: 40.6838102
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: M-3403-B1
+  title: Capillary of 0.6 mm
+  kind: boundary
+  source: The smallest bore that does not clog, with a length of 20 bores.
+  inputs:
+    supply_pressure:
+      value: 4
+      unit: MPa
+    recess_pressure:
+      value: 2
+      unit: MPa
+    viscosity:
+      value: 100
+      unit: mPa*s
+    density:
+      value: 870
+      unit: kg/m**3
+    bore:
+      value: 0.6
+      unit: mm
+    capillary_length:
+      value: 12
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      length_ratio:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      restrictor_flow:
+        value: 0.318086256
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: M-3403-W1
+  title: Short capillary with fast flow
+  kind: hand_calculation
+  source: 2 × 30 mm with thin oil.
+  inputs:
+    supply_pressure:
+      value: 4
+      unit: MPa
+    recess_pressure:
+      value: 2
+      unit: MPa
+    viscosity:
+      value: 10
+      unit: mPa*s
+    density:
+      value: 870
+      unit: kg/m**3
+    bore:
+      value: 2
+      unit: mm
+    capillary_length:
+      value: 30
+      unit: mm
+  expect:
+    warnings:
+    - short_capillary
+    - turbulent_capillary
+    results:
+      length_ratio:
+        value: 15.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      restrictor_flow:
+        value: 157.079633
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: M-3403-W2
+  title: Tiny orifice with thick oil
+  kind: hand_calculation
+  source: 0.1 mm bore, Reynolds number 0.1e-3·√(2·870·1e5)/0.5 = 2.6.
+  inputs:
+    supply_pressure:
+      value: 2.1
+      unit: MPa
+    recess_pressure:
+      value: 2
+      unit: MPa
+    viscosity:
+      value: 500
+      unit: mPa*s
+    density:
+      value: 870
+      unit: kg/m**3
+    restrictor: orifice
+    bore:
+      value: 0.1
+      unit: mm
+  expect:
+    warnings:
+    - low_reynolds_orifice
+    - clogging
+    results:
+      reynolds_number:
+        value: 2.63818119
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-3403-R1
+  title: No pressure drop
+  kind: reject
+  source: Recess and supply pressure are equal.
+  inputs:
+    supply_pressure:
+      value: 4
+      unit: MPa
+    recess_pressure:
+      value: 4
+      unit: MPa
+    viscosity:
+      value: 30
+      unit: mPa*s
+    density:
+      value: 870
+      unit: kg/m**3
+    bore:
+      value: 1
+      unit: mm
+    capillary_length:
+      value: 100
+      unit: mm
+  expect_error: out_of_scope
+- id: M-3403-R2
+  title: Length missing
+  kind: reject
+  source: A capillary needs its length.
+  inputs:
+    supply_pressure:
+      value: 4
+      unit: MPa
+    recess_pressure:
+      value: 2
+      unit: MPa
+    viscosity:
+      value: 30
+      unit: mPa*s
+    density:
+      value: 870
+      unit: kg/m**3
+    bore:
+      value: 1
+      unit: mm
+  expect_error: missing_input

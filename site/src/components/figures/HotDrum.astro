@@ -1,0 +1,19 @@
+---
+/** Brake drum that gives off heat. Slots: P, Pc, Pr, Ts, Ta. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const x = 150, y = 88, w = 130, h = 130, cy = y + h / 2;
+const wave = (sx: number) => `M${sx} ${y - 8} c-9 -10 9 -18 0 -28 c-7 -8 5 -14 2 -24`;
+---
+<svg class="fig" viewBox="0 0 440 282" role="img" aria-label="Hot brake drum: heat leaves through the moving air and by radiation.">
+  <Defs />
+  <g stroke="#14232b" stroke-width="1.5"><rect x="60" y={cy - 11} width="320" height="22" fill="#eef2f3" /><rect x={x} y={y} width={w} height={h} rx="4" fill="#f1d3c6" />{[0.2, 0.4, 0.6, 0.8].map((k) => <line x1={x + k * w} y1={y + 6} x2={x + k * w} y2={y + h - 6} stroke-width="1" />)}
+    <rect x={x + 14} y={y + h} width={w - 28} height="13" fill="#c27a5f" /></g>
+  <g fill="none" stroke="#1f5f7a" stroke-width="1.8">{[0.2, 0.5, 0.8].map((k) => <path d={wave(x + k * w)} marker-end="url(#ah)" />)}</g>
+  <g stroke="#b93a0a" stroke-width="2.4" stroke-dasharray="6 4"><line x1={x + w + 6} y1={y + 24} x2={x + w + 58} y2={y + 4} marker-end="url(#af)" /><line x1={x + w + 6} y1={y + h - 22} x2={x + w + 58} y2={y + h - 2} marker-end="url(#af)" /><line x1={x - 6} y1={y + 24} x2={x - 58} y2={y + 4} marker-end="url(#af)" /><line x1={x - 6} y1={y + h - 22} x2={x - 58} y2={y + h - 2} marker-end="url(#af)" /></g>
+  <line x1={x + w / 2} y1="274" x2={x + w / 2} y2={y + h + 15} stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.Ts} x={x + w / 2} y={y + 34} anchor="middle" /><Sym s={l.Ta} x="52" y="40" /></g>
+  <g class="sym load halo"><Sym s={l.Pc} x={x + w + 8} y="46" /><Sym s={l.Pr} x={x + w + 66} y={y + 8} /><Sym s={l.P} x={x + w / 2 + 12} y="268" /></g>
+</svg>

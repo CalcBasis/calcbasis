@@ -1,0 +1,178 @@
+calculation: mechanical/M-7109
+cases:
+- id: M-7109-V1
+  title: Straight jaws
+  kind: hand_calculation
+  source: d_m = 80 mm, F_t = 12500 N, 2500 N per jaw; p = 2500/(20·10) = 12.5 MPa; σ_b = 2500·5/(20·20²/6) = 9.375
+    MPa; τ = 6.25 MPa.
+  inputs:
+    torque:
+      value: 500
+      unit: N*m
+    outer_diameter:
+      value: 100
+      unit: mm
+    inner_diameter:
+      value: 60
+      unit: mm
+    jaws: 5
+    jaw_height:
+      value: 10
+      unit: mm
+    root_thickness:
+      value: 20
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      tangential_force:
+        value: 12500.0
+        unit: N
+        rel_tol: 1.0e-06
+      jaw_force:
+        value: 2500.0
+        unit: N
+        rel_tol: 1.0e-06
+      flank_pressure:
+        value: 12.5
+        unit: MPa
+        rel_tol: 1.0e-06
+      bending_stress:
+        value: 9.375
+        unit: MPa
+        rel_tol: 1.0e-06
+      shear_stress:
+        value: 6.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      equivalent_stress:
+        value: 14.320549
+        unit: MPa
+        rel_tol: 1.0e-06
+      holding_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+- id: M-7109-X1
+  title: Sloping flanks push the halves apart
+  kind: cross_check
+  source: 'Normal and friction force on the 30° flank resolved around and along the axis: 8019.69666 N apart, less
+    5000 N friction in the spline.'
+  inputs:
+    torque:
+      value: 500
+      unit: N*m
+    outer_diameter:
+      value: 100
+      unit: mm
+    inner_diameter:
+      value: 60
+      unit: mm
+    jaws: 5
+    jaw_height:
+      value: 10
+      unit: mm
+    root_thickness:
+      value: 20
+      unit: mm
+    service_factor: 1.5
+    flank_angle:
+      value: 30
+      unit: deg
+    friction_coefficient: 0.12
+    spline_friction: 0.1
+    shaft_diameter:
+      value: 30
+      unit: mm
+    load_share: 0.6
+    allowable_pressure:
+      value: 80
+      unit: MPa
+    allowable_stress:
+      value: 100
+      unit: MPa
+  expect:
+    warnings:
+    - pushed_apart
+    results:
+      holding_force:
+        value: 3019.69666
+        unit: N
+        rel_tol: 1.0e-06
+      disengaging_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      jaw_force:
+        value: 6250.0
+        unit: N
+        rel_tol: 1.0e-06
+      flank_pressure:
+        value: 31.25
+        unit: MPa
+        rel_tol: 1.0e-06
+      pressure_utilization:
+        value: 39.0625
+        unit: percent
+        rel_tol: 1.0e-06
+- id: M-7109-B1
+  title: Flank at the friction angle
+  kind: boundary
+  source: At α = arctan 0.1 the flanks neither push apart nor hold.
+  inputs:
+    torque:
+      value: 500
+      unit: N*m
+    outer_diameter:
+      value: 100
+      unit: mm
+    inner_diameter:
+      value: 60
+      unit: mm
+    jaws: 5
+    jaw_height:
+      value: 10
+      unit: mm
+    root_thickness:
+      value: 20
+      unit: mm
+    flank_angle:
+      value: 5.7105931375
+      unit: deg
+  expect:
+    no_warnings: true
+    results:
+      holding_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      disengaging_force:
+        value: 0.0
+        unit: N
+        abs_tol: 1.0e-09
+      locking_angle:
+        value: 5.71059314
+        unit: deg
+        rel_tol: 1.0e-06
+- id: M-7109-R1
+  title: Too many thick jaws
+  kind: reject
+  source: 13 jaws of 20 mm need more than the circumference of 251 mm.
+  inputs:
+    torque:
+      value: 500
+      unit: N*m
+    outer_diameter:
+      value: 100
+      unit: mm
+    inner_diameter:
+      value: 60
+      unit: mm
+    jaws: 13
+    jaw_height:
+      value: 10
+      unit: mm
+    root_thickness:
+      value: 20
+      unit: mm
+  expect_error: invalid_value

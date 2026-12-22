@@ -1,0 +1,22 @@
+---
+/** Freewheel with rollers on flats. Slots: D, d (roller), c, al (wedge angle), T. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 196, cy = 142, R = 100, r = 16, c = 63, al = Math.acos((c + r) / (R - r)), rx = (R - r) * Math.sin(al), ry = c + r;
+const arc = (q: number, a: number) => `${(cx + q * Math.sin(a)).toFixed(1)} ${(cy - q * Math.cos(a)).toFixed(1)}`;
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Freewheel: rollers between a square inner part and a round outer ring wedge when the ring turns one way.">
+  <Defs />
+  <path d={`M${cx - R - 14} ${cy} a${R + 14} ${R + 14} 0 1 0 ${2 * R + 28} 0 a${R + 14} ${R + 14} 0 1 0 ${-2 * R - 28} 0 M${cx - R} ${cy} a${R} ${R} 0 1 1 ${2 * R} 0 a${R} ${R} 0 1 1 ${-2 * R} 0`} fill="url(#hatch)" fill-rule="evenodd" stroke="#14232b" stroke-width="1.5" />
+  <rect x={cx - c} y={cy - c} width={2 * c} height={2 * c} rx="3" fill="#dfe6e8" stroke="#14232b" stroke-width="1.5" />
+  <g fill="#ffffff" stroke="#14232b" stroke-width="1.5">{[0, 90, 180, 270].map((a) => <circle cx={cx + rx} cy={cy - ry} r={r} transform={`rotate(${a} ${cx} ${cy})`} />)}</g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1={cx} y1={cy} x2={cx} y2={cy - R} stroke-dasharray="4 3" /><path d={`M${cx} ${cy} L${arc(R, al)}`} stroke-dasharray="4 3" /><path d={`M${arc(50, 0)} A50 50 0 0 1 ${arc(50, al)}`} />
+    <line x1={cx} y1={cy} x2="42" y2={cy} stroke-dasharray="4 3" /><line x1={cx - c} y1={cy + c} x2="42" y2={cy + c} /><line x1="48" y1={cy} x2="48" y2={cy + c} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx} y1={cy - R} x2="370" y2={cy - R} /><line x1={cx} y1={cy + R} x2="370" y2={cy + R} /><line x1="364" y1={cy - R} x2="364" y2={cy + R} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <path d={`M${cx + ry + r * 0.7} ${cy + rx + r * 0.7} L330 ${cy + 74}`} marker-start="url(#ah)" /></g>
+  <path d={`M${arc(R + 24, -0.95)} A${R + 24} ${R + 24} 0 0 1 ${arc(R + 24, -0.35)}`} fill="none" stroke="#b93a0a" stroke-width="2.6" marker-end="url(#af)" />
+  <g class="sym halo"><Sym s={l.al} x={cx + 9} y={cy - 32} /><Sym s={l.c} x="40" y={cy + c / 2 + 5} anchor="end" /><Sym s={l.D} x="371" y={cy + 5} /><Sym s={l.d} x="334" y={cy + 82} /></g>
+  <g class="sym load halo"><Sym s={l.T} x={cx - 96} y={cy - 98} anchor="end" /></g>
+</svg>

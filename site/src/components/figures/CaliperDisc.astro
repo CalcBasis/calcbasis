@@ -1,0 +1,25 @@
+---
+/** Disc brake from the front and in section. Slots: Do, Di, th (pad angle), rF, F. */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const cx = 142, cy = 136, R = 100, r = 56, h = Math.PI / 6, q = 74, xs = 338;
+const pt = (k: number, a: number) => `${(cx + k * Math.sin(a)).toFixed(1)} ${(cy - k * Math.cos(a)).toFixed(1)}`;
+---
+<svg class="fig" viewBox="0 0 440 284" role="img" aria-label="Disc brake: a pad shaped like a piece of a ring on a disc, and the section with two pads pressed on it.">
+  <Defs />
+  <circle cx={cx} cy={cy} r={R + 5} fill="#eef2f3" stroke="#14232b" stroke-width="1.5" /><circle cx={cx} cy={cy} r="20" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />
+  <path d={`M${pt(R, -h)} A${R} ${R} 0 0 1 ${pt(R, h)} L${pt(r, h)} A${r} ${r} 0 0 0 ${pt(r, -h)} z`} fill="#e7b9a4" stroke="#14232b" stroke-width="1.5" />
+  <g stroke="#14232b" stroke-width="1.5"><rect x={xs - 5} y={cy - R - 5} width="10" height={2 * R + 10} fill="#eef2f3" /><rect x={xs - 26} y={cy - 12} width="66" height="24" fill="#eef2f3" />
+    <rect x={xs - 17} y={cy - R} width="12" height={R - r} fill="#e7b9a4" /><rect x={xs + 5} y={cy - R} width="12" height={R - r} fill="#e7b9a4" /></g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><circle cx={cx} cy={cy} r={R} stroke-dasharray="4 3" /><circle cx={cx} cy={cy} r={r} stroke-dasharray="4 3" /><line x1="280" y1={cy} x2="410" y2={cy} stroke-dasharray="12 4 2 4" />
+    <path d={`M${cx} ${cy} L${pt(r, -h)} M${cx} ${cy} L${pt(r, h)}`} stroke-dasharray="4 3" /><path d={`M${pt(40, -h)} A40 40 0 0 1 ${pt(40, h)}`} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx - r} y1={cy} x2={cx - r} y2={cy + 74} /><line x1={cx + r} y1={cy} x2={cx + r} y2={cy + 74} /><line x1={cx - r} y1={cy + 68} x2={cx + r} y2={cy + 68} marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx - R} y1={cy} x2={cx - R} y2="270" /><line x1={cx + R} y1={cy} x2={cx + R} y2="270" /><line x1={cx - R} y1="264" x2={cx + R} y2="264" marker-start="url(#ah)" marker-end="url(#ah)" />
+    <line x1={cx} y1={cy - q} x2="272" y2={cy - q} /><line x1={cx} y1={cy} x2="272" y2={cy} stroke-dasharray="4 3" /><line x1="266" y1={cy - q} x2="266" y2={cy} marker-start="url(#ah)" marker-end="url(#ah)" /></g>
+  <circle cx={cx} cy={cy - q} r="4" fill="#b93a0a" />
+  <g stroke="#b93a0a" stroke-width="2.6"><line x1={xs - 60} y1={cy - q} x2={xs - 18} y2={cy - q} marker-end="url(#af)" /><line x1={xs + 60} y1={cy - q} x2={xs + 18} y2={cy - q} marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.th} x={cx} y={cy - 26} anchor="middle" /><Sym s={l.Di} x={cx} y={cy + 62} anchor="middle" /><Sym s={l.Do} x={cx} y="280" anchor="middle" /><Sym s={l.rF} x="273" y={cy - 26} /></g>
+  <g class="sym load halo"><Sym s={l.F} x={xs - 46} y={cy - q - 9} anchor="middle" /><Sym s={l.F} x={xs + 46} y={cy - q - 9} anchor="middle" /></g>
+</svg>

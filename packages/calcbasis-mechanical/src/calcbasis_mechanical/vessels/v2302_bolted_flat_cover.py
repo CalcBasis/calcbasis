@@ -20,9 +20,10 @@ UG34 = Source(
     "outside a gasket, checked for the operating condition (W the operating bolt load, S at design "
     "temperature) and for gasket seating (P = 0, W the seating bolt load, S at ambient temperature). The "
     "second term is the bending stress of the edge moment W·h_G spread over the circumference, "
-    "6·W·h_G/(π·d·t²), with 6/π = 1.9. On 2026-12-17 the first term and C = 0.30 were checked against a "
-    "public worked example and the form of the bolt term against the same page; equation (2) as a whole and "
-    "the rules for W are restated from memory and were not read in the code.",
+    "6·W·h_G/(π·d·t²), with 6/π = 1.9. On 2026-12-17 the first term and C = 0.30 were checked against a public "
+    "worked example and the form of the bolt term against the same page; on 2026-12-22 equation (2) as a "
+    "whole was found printed in a public calculation report, and the two conditions (operating, and gasket "
+    "seating with P = 0) in a public design guide (kezareng.com). The code text was not read.",
     url="https://industrialmonitordirect.com/blogs/knowledgebase/asme-ug-34-unstayed-flat-head-thickness-calculation",
 )
 

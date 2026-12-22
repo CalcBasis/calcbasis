@@ -1,0 +1,8 @@
+---
+/** One bar of a linkage with a pin at each end; "ground" adds a fixed bearing under the first end. */
+interface Props { a: number[]; b: number[]; ground?: boolean; w?: number }
+const { a, b, ground = false, w = 12 } = Astro.props;
+---
+<line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#14232b" stroke-width={w + 3} stroke-linecap="round" /><line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#dfe6e8" stroke-width={w} stroke-linecap="round" />
+{ground && <Fragment><path d={`M${a[0]} ${a[1]} l-13 24 h26 z`} fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><rect x={a[0] - 22} y={a[1] + 24} width="44" height="8" fill="url(#hatch)" /></Fragment>}
+<circle cx={a[0]} cy={a[1]} r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" /><circle cx={b[0]} cy={b[1]} r="5" fill="#ffffff" stroke="#14232b" stroke-width="1.5" />

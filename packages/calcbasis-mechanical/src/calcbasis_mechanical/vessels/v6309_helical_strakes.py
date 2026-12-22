@@ -12,11 +12,13 @@ STRAKES = Source(
     title="Scruton, C. and Walshe, D. E., A means for avoiding wind-excited oscillations of structures with "
     "circular or nearly circular cross-section (NPL, 1957); ASME STS-1 Steel Stacks, aerodynamic methods",
     license_status="public_domain_theory",
-    note="Three rectangular strakes wound as helices at 120° with a radial height of about 0.1·D (0.09 to 0.12) "
-    "and a pitch of about 5·D, fitted over the top third of the height, break up the coherence of vortex "
+    note="Three rectangular strakes wound as helices at 120° with a radial height of about 0.1·D (0.09 to 0.12) and "
+    "a pitch of about 5·D, fitted over the top third of the height, break up the coherence of vortex "
     "shedding. The straked length catches more wind: a drag coefficient of about 1.2 to 1.4 on the bare "
-    "diameter is commonly used, against 0.6 to 0.7 for a smooth cylinder. Neither document was read; the "
-    "proportions are restated from memory and the drag coefficient is an input. The lengths are geometry.",
+    "diameter is commonly used, against 0.6 to 0.7 for a smooth cylinder. Neither document was read; on "
+    "2026-12-22 the proportions (three strakes at 120°, 0.1·D, 5·D, top third) and the drag coefficients 1.4 "
+    "and 0.7 were found in an article of a stack designer (MECA Enterprises). The drag coefficient is an "
+    "input. The lengths are geometry.",
 )
 
 

@@ -1,0 +1,18 @@
+---
+/** Moving load in front of a hydraulic buffer. Slots: m, v, F (drive), s (stroke), Fm (largest force). */
+import Defs from "./Defs.astro";
+import Sym from "./Sym.astro";
+interface Props { labels: Record<string, string> }
+const { labels: l } = Astro.props;
+const floor = 186, y = 128;
+---
+<svg class="fig" viewBox="0 0 440 236" role="img" aria-label="A load on wheels rolls against a buffer that is fixed to a wall.">
+  <Defs />
+  <line x1="22" y1={floor} x2="392" y2={floor} stroke="#14232b" stroke-width="1.5" /><rect x="22" y={floor} width="370" height="9" fill="url(#hatch)" />
+  <g stroke="#14232b" stroke-width="1.5"><rect x="78" y={y - 46} width="124" height="84" fill="#eef2f3" />{[106, 174].map((x) => <g><circle cx={x} cy={floor - 12} r="12" fill="#dfe6e8" /><circle cx={x} cy={floor - 12} r="3" fill="#ffffff" /></g>)}
+    <rect x="378" y="44" width="14" height={floor - 44} fill="url(#hatch)" /><rect x="306" y={y - 17} width="72" height="34" fill="#dfe6e8" /><rect x="244" y={y - 6} width="62" height="12" fill="#ffffff" /><rect x="234" y={y - 17} width="10" height="34" rx="3" fill="#e7b9a4" /></g>
+  <g fill="none" stroke="#3a4a52" stroke-width="1"><line x1="234" y1={y - 20} x2="234" y2={y - 66} /><line x1="296" y1={y - 9} x2="296" y2={y - 66} /><line x1="234" y1={y - 60} x2="296" y2={y - 60} marker-start="url(#ah)" marker-end="url(#ah)" /><line x1="112" y1={y - 66} x2="172" y2={y - 66} stroke="#1f6f8b" stroke-width="2" marker-end="url(#ah)" /></g>
+  <g stroke="#b93a0a" stroke-width="2.6"><line x1="26" y1={y} x2="76" y2={y} marker-end="url(#af)" /></g>
+  <g class="sym halo"><Sym s={l.m} x="140" y={y + 5} anchor="middle" /><Sym s={l.v} x="142" y={y - 74} anchor="middle" /><Sym s={l.s} x="265" y={y - 67} anchor="middle" /></g>
+  <g class="sym load halo"><Sym s={l.F} x="46" y={y - 12} anchor="middle" /></g>
+</svg>

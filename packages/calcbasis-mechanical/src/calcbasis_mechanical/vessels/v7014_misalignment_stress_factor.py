@@ -12,14 +12,15 @@ MISALIGNMENT = Source(
     title="Secondary bending at misaligned butt joints (beam theory; formulas as used in BS 7910 Annex D, "
     "PD 5500 Annex C and EN 13445-3 clause 18)",
     license_status="public_domain_theory",
-    note="An offset e between the mid-planes of two plates of equal thickness t makes the membrane force "
-    "eccentric: with the joint free to rotate the bending stress is 3·e/t times the membrane stress, so "
-    "K_m = 1 + 3·e/t. Angular misalignment of height y at the joint (y = l·α/2 for an angle α over a half "
-    "span l) gives K_m = 1 + 3·(y/t)·tanh(β/2)/(β/2) with fixed ends and 1 + 6·(y/t)·tanh(β)/β with pinned "
-    "ends, β = (2·l/t)·√(3·σ_m/E) accounting for the straightening under tension. The two bending terms add. "
-    "The offset term follows from statics; the angular expressions are restated from memory of BS 7910 and "
-    "none of the three documents was read. Their own detailed rules (different thicknesses, cylinders, "
-    "ovality) are not reproduced.",
+    note="An offset e between the mid-planes of two plates of equal thickness t makes the membrane force eccentric: "
+    "with the joint free to rotate the bending stress is 3·e/t times the membrane stress, so K_m = 1 + 3·e/t. "
+    "Angular misalignment of height y at the joint (y = l·α/2 for an angle α over a half span l) gives K_m = "
+    "1 + 3·(y/t)·tanh(β/2)/(β/2) with fixed ends and 1 + 6·(y/t)·tanh(β)/β with pinned ends, β = "
+    "(2·l/t)·√(3·σ_m/E) accounting for the straightening under tension. The two bending terms add. The offset "
+    "term follows from statics; the angular expressions were found on 2026-12-22, in terms of the angle α, in "
+    "an open-access article in Welding in the World (doi 10.1007/s40194-020-00866-7) that cites the IIW "
+    "recommendations, and equal the ones used here. None of the three documents was read. Their own detailed "
+    "rules (different thicknesses, cylinders, ovality) are not reproduced.",
 )
 
 ENDS = ("fixed", "pinned")

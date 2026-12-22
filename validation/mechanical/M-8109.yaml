@@ -1,0 +1,183 @@
+calculation: mechanical/M-8109
+cases:
+- id: M-8109-X1
+  title: Unequal links with friction
+  kind: cross_check
+  source: Lines of force tangent to the friction circles by bisection; balance of the knee as a linear system.
+  inputs:
+    first_link:
+      value: 150
+      unit: mm
+    knee_height:
+      value: 15
+      unit: mm
+    second_link:
+      value: 200
+      unit: mm
+    pin_diameter:
+      value: 20
+      unit: mm
+    pin_friction: 0.12
+    guide_friction: 0.1
+    knee_force:
+      value: 1000
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      force_ratio:
+        value: 4.8595284
+        unit: '1'
+        rel_tol: 1.0e-06
+      ideal_ratio:
+        value: 5.69101392
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 0.853895013
+        unit: '1'
+        rel_tol: 1.0e-06
+      reached_press_force:
+        value: 4859.5284
+        unit: N
+        rel_tol: 1.0e-06
+      first_link_force:
+        value: 4935.587
+        unit: N
+        rel_tol: 1.0e-06
+      second_link_force:
+        value: 4920.96341
+        unit: N
+        rel_tol: 1.0e-06
+      side_force:
+        value: 427.930926
+        unit: N
+        rel_tol: 1.0e-06
+      remaining_travel:
+        value: 1.31517768
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-8109-V1
+  title: Equal links without friction
+  kind: hand_calculation
+  source: 'sin α = 0.6, tan α = 0.75: i = 1/1.5; each link carries 750 N/0.8·… = 1000/(2·0.6) = 833.333 N.'
+  inputs:
+    first_link:
+      value: 100
+      unit: mm
+    knee_height:
+      value: 60
+      unit: mm
+    knee_force:
+      value: 1000
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      force_ratio:
+        value: 0.666666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      efficiency:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      first_link_force:
+        value: 833.333333
+        unit: N
+        rel_tol: 1.0e-06
+      second_link_force:
+        value: 833.333333
+        unit: N
+        rel_tol: 1.0e-06
+      reached_press_force:
+        value: 666.666667
+        unit: N
+        rel_tol: 1.0e-06
+      side_force:
+        value: 500.0
+        unit: N
+        rel_tol: 1.0e-06
+      remaining_travel:
+        value: 40.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: M-8109-V2
+  title: Knee force for a press force
+  kind: hand_calculation
+  source: 'The same toggle for 10 kN: 15 kN at the knee.'
+  inputs:
+    first_link:
+      value: 100
+      unit: mm
+    knee_height:
+      value: 60
+      unit: mm
+    press_force:
+      value: 10000
+      unit: N
+  expect:
+    no_warnings: true
+    results:
+      required_knee_force:
+        value: 15000.0
+        unit: N
+        rel_tol: 1.0e-06
+- id: M-8109-B1
+  title: Almost straight
+  kind: boundary
+  source: 'h = 1 mm on 150 mm links with μ·d = 2 mm: friction alone holds the toggle; the ratio cannot pass 1/(2·tan
+    δ).'
+  inputs:
+    first_link:
+      value: 150
+      unit: mm
+    knee_height:
+      value: 1
+      unit: mm
+    pin_diameter:
+      value: 20
+      unit: mm
+    pin_friction: 0.1
+  expect:
+    warnings:
+    - self_holding
+    results:
+      limit_ratio:
+        value: 37.4966665
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_ratio:
+        value: 24.9961109
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: M-8109-R1
+  title: Knee higher than the link
+  kind: reject
+  source: The knee height has to be smaller than the link.
+  inputs:
+    first_link:
+      value: 100
+      unit: mm
+    knee_height:
+      value: 120
+      unit: mm
+  expect_error: invalid_value
+- id: M-8109-R2
+  title: Both forces
+  kind: reject
+  source: Only one force may be given.
+  inputs:
+    first_link:
+      value: 100
+      unit: mm
+    knee_height:
+      value: 20
+      unit: mm
+    knee_force:
+      value: 1
+      unit: N
+    press_force:
+      value: 1
+      unit: N
+  expect_error: conflicting_inputs
