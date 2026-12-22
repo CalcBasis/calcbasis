@@ -1,0 +1,142 @@
+calculation: mechanical/L-4208
+cases:
+- id: L-4208-V1
+  title: Tall building 40 m wide
+  kind: hand_calculation
+  source: >-
+    F_D = (1.6 + 1.0) x 40 = 104; 0.6 x 104 = 62.4; F_L = 1.5 x 40 = 60 kN/m; T = 0.2 x 1600 = 320 kN·m/m.
+  inputs:
+    windward_load:
+      value: 1.6
+      unit: kPa
+    leeward_load:
+      value: -1
+      unit: kPa
+    width:
+      value: 40
+      unit: m
+    cross_wind_load:
+      value: 1.5
+      unit: kPa
+    torsional_load:
+      value: 0.2
+      unit: kPa
+  expect:
+    no_warnings: true
+    results:
+      along_wind_force:
+        value: 104.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      case_2_along:
+        value: 62.4
+        unit: kN/m
+        rel_tol: 1.0e-06
+      case_2_across:
+        value: 60.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      case_3_torque:
+        value: 320.0
+        unit: kN*m/m
+        rel_tol: 1.0e-06
+- id: L-4208-V2
+  title: No torsion
+  kind: hand_calculation
+  source: F_D = (1.2 + 0.75) x 20 = 39; 23.4; F_L = 16.
+  inputs:
+    windward_load:
+      value: 1.2
+      unit: kPa
+    leeward_load:
+      value: -0.75
+      unit: kPa
+    width:
+      value: 20
+      unit: m
+    cross_wind_load:
+      value: 0.8
+      unit: kPa
+  expect:
+    results:
+      along_wind_force:
+        value: 39.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      case_2_along:
+        value: 23.4
+        unit: kN/m
+        rel_tol: 1.0e-06
+      case_2_across:
+        value: 16.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      case_3_torque:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+- id: L-4208-V3
+  title: Leeward load entered with the wrong sign
+  kind: hand_calculation
+  source: (1.6 - 1.0) x 40 = 24 kN/m and a warning.
+  inputs:
+    windward_load:
+      value: 1.6
+      unit: kPa
+    leeward_load:
+      value: 1
+      unit: kPa
+    width:
+      value: 40
+      unit: m
+  expect:
+    warnings:
+    - leeward_sign
+    results:
+      along_wind_force:
+        value: 24.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-4208-B1
+  title: Along-wind load only
+  kind: boundary
+  source: 'Zero cross-wind and torsional loads: only case 1 remains.'
+  inputs:
+    windward_load:
+      value: 1
+      unit: kPa
+    leeward_load:
+      value: -0.5
+      unit: kPa
+    width:
+      value: 10
+      unit: m
+  expect:
+    results:
+      along_wind_force:
+        value: 15.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      case_2_across:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+      case_3_torque:
+        value: 0.0
+        unit: kN*m/m
+        abs_tol: 1.0e-09
+- id: L-4208-R1
+  title: Zero width
+  kind: reject
+  source: The width must be positive.
+  inputs:
+    windward_load:
+      value: 1
+      unit: kPa
+    leeward_load:
+      value: -0.5
+      unit: kPa
+    width:
+      value: 0
+      unit: m
+  expect_error: out_of_scope

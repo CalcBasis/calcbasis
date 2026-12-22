@@ -1,0 +1,262 @@
+calculation: mechanical/L-5405
+cases:
+- id: L-5405-V1
+  title: Steel beam between rigid ends, heated 40 K
+  kind: hand_calculation
+  source: σ = -1.2e-5 x 40 x 210000 = -100.8 MPa; N = -100.8 x 5000 = -504 kN; δ_0 = 4.8 mm.
+  inputs:
+    length:
+      value: 10
+      unit: m
+    temperature_change:
+      value: 40
+      unit: delta_degC
+    expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    elastic_modulus:
+      value: 210000
+      unit: MPa
+    area:
+      value: 5000
+      unit: mm^2
+  expect:
+    no_warnings: true
+    results:
+      stress:
+        value: -100.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      restraint_force:
+        value: -504.0
+        unit: kN
+        rel_tol: 1.0e-06
+      free_movement_demand:
+        value: 4.8
+        unit: mm
+        rel_tol: 1.0e-06
+      actual_movement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      degree_of_restraint:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5405-V2
+  title: Elastic restraint as stiff as the beam
+  kind: hand_calculation
+  source: 'EA/L = 105 kN/mm = k_r: κ = 0.5; σ = -50.4 MPa; δ = 2.4 mm.'
+  inputs:
+    length:
+      value: 10
+      unit: m
+    temperature_change:
+      value: 40
+      unit: delta_degC
+    expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    elastic_modulus:
+      value: 210000
+      unit: MPa
+    area:
+      value: 5000
+      unit: mm^2
+    restraint_stiffness:
+      value: 105
+      unit: kN/mm
+  expect:
+    results:
+      stress:
+        value: -50.4
+        unit: MPa
+        rel_tol: 1.0e-06
+      restraint_force:
+        value: -252.0
+        unit: kN
+        rel_tol: 1.0e-06
+      free_movement_demand:
+        value: 4.8
+        unit: mm
+        rel_tol: 1.0e-06
+      actual_movement:
+        value: 2.4
+        unit: mm
+        rel_tol: 1.0e-06
+      degree_of_restraint:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5405-V3
+  title: Slotted holes with 2 mm clearance
+  kind: hand_calculation
+  source: (4.8 - 2)/10000 x 210000 = 58.8 MPa compression; δ = 2 mm.
+  inputs:
+    length:
+      value: 10
+      unit: m
+    temperature_change:
+      value: 40
+      unit: delta_degC
+    expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    elastic_modulus:
+      value: 210000
+      unit: MPa
+    area:
+      value: 5000
+      unit: mm^2
+    free_movement:
+      value: 2
+      unit: mm
+  expect:
+    results:
+      stress:
+        value: -58.8
+        unit: MPa
+        rel_tol: 1.0e-06
+      restraint_force:
+        value: -294.0
+        unit: kN
+        rel_tol: 1.0e-06
+      free_movement_demand:
+        value: 4.8
+        unit: mm
+        rel_tol: 1.0e-06
+      actual_movement:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      degree_of_restraint:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5405-V4
+  title: Cooling gives tension
+  kind: hand_calculation
+  source: σ = +1.2e-5 x 30 x 210000 = 75.6 MPa; δ_0 = -3.6 mm.
+  inputs:
+    length:
+      value: 10
+      unit: m
+    temperature_change:
+      value: -30
+      unit: delta_degC
+    expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    elastic_modulus:
+      value: 210000
+      unit: MPa
+    area:
+      value: 5000
+      unit: mm^2
+  expect:
+    results:
+      stress:
+        value: 75.6
+        unit: MPa
+        rel_tol: 1.0e-06
+      restraint_force:
+        value: 378.0
+        unit: kN
+        rel_tol: 1.0e-06
+      free_movement_demand:
+        value: -3.6
+        unit: mm
+        rel_tol: 1.0e-06
+      actual_movement:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      degree_of_restraint:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5405-V5
+  title: Above yield
+  kind: hand_calculation
+  source: 1.2e-5 x 200 x 210000 = 504 MPa > 355.
+  inputs:
+    length:
+      value: 10
+      unit: m
+    temperature_change:
+      value: 200
+      unit: delta_degC
+    expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    elastic_modulus:
+      value: 210000
+      unit: MPa
+    area:
+      value: 5000
+      unit: mm^2
+    yield_strength:
+      value: 355
+      unit: MPa
+  expect:
+    warnings:
+    - above_yield
+    results:
+      stress:
+        value: -504.0
+        unit: MPa
+        rel_tol: 1.0e-06
+- id: L-5405-B1
+  title: Clearance equal to the movement
+  kind: boundary
+  source: '4.8 mm of clearance: no stress, the member moves freely.'
+  inputs:
+    length:
+      value: 10
+      unit: m
+    temperature_change:
+      value: 40
+      unit: delta_degC
+    expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    elastic_modulus:
+      value: 210000
+      unit: MPa
+    area:
+      value: 5000
+      unit: mm^2
+    free_movement:
+      value: 4.8
+      unit: mm
+  expect:
+    results:
+      actual_movement:
+        value: 4.8
+        unit: mm
+        rel_tol: 1.0e-06
+      stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+- id: L-5405-R1
+  title: Negative area
+  kind: reject
+  source: The area must be positive.
+  inputs:
+    length:
+      value: 10
+      unit: m
+    temperature_change:
+      value: 40
+      unit: delta_degC
+    expansion_coefficient:
+      value: 1.2e-05
+      unit: 1/K
+    elastic_modulus:
+      value: 210000
+      unit: MPa
+    area:
+      value: -1
+      unit: mm^2
+  expect_error: out_of_scope

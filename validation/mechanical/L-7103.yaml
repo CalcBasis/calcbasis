@@ -1,0 +1,179 @@
+calculation: mechanical/L-7103
+cases:
+- id: L-7103-V1
+  title: Steel moment frame of 16 m
+  kind: hand_calculation
+  source: 16^0.75 = 8; 0.085 x 8 = 0.68 s.
+  inputs:
+    method: steel_moment_frame
+    height:
+      value: 16
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      period:
+        value: 0.68
+        unit: s
+        rel_tol: 1.0e-06
+      period_coefficient:
+        value: 0.085
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7103-V2
+  title: Concrete moment frame of 16 m
+  kind: hand_calculation
+  source: 0.075 x 8 = 0.6 s.
+  inputs:
+    method: concrete_moment_frame
+    height:
+      value: 16
+      unit: m
+  expect:
+    results:
+      period:
+        value: 0.6
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-7103-V3
+  title: Other building of 16 m
+  kind: hand_calculation
+  source: 0.050 x 8 = 0.4 s.
+  inputs:
+    method: other
+    height:
+      value: 16
+      unit: m
+  expect:
+    results:
+      period:
+        value: 0.4
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-7103-V4
+  title: Three shear walls
+  kind: hand_calculation
+  source: >-
+    A_c = 2 x 1.2 x (0.2 + 0.25^2) + 0.9 x (0.2 + 0.1875^2) = 0.63 + 0.211641 = 0.841641 m2; C_t = 0.075/sqrt(A_c)
+    = 0.0817518; T_1 = 8 C_t = 0.654015 s.
+  inputs:
+    method: shear_walls
+    height:
+      value: 16
+      unit: m
+    walls:
+    - area:
+        value: 1.2
+        unit: m^2
+      length:
+        value: 4
+        unit: m
+    - area:
+        value: 1.2
+        unit: m^2
+      length:
+        value: 4
+        unit: m
+    - area:
+        value: 0.9
+        unit: m^2
+      length:
+        value: 3
+        unit: m
+  expect:
+    results:
+      period:
+        value: 0.654015295
+        unit: s
+        rel_tol: 1.0e-06
+      period_coefficient:
+        value: 0.0817519119
+        unit: '1'
+        rel_tol: 1.0e-06
+      effective_wall_area:
+        value: 0.841640625
+        unit: m^2
+        rel_tol: 1.0e-06
+- id: L-7103-V5
+  title: Long wall limited to 0.9
+  kind: hand_calculation
+  source: 'l/H = 6/5 is limited to 0.9: A_c = 2 x (0.2 + 0.81) = 2.02 m2; C_t = 0.0527704; x 5^0.75.'
+  inputs:
+    method: shear_walls
+    height:
+      value: 5
+      unit: m
+    walls:
+    - area:
+        value: 2
+        unit: m^2
+      length:
+        value: 6
+        unit: m
+  expect:
+    results:
+      period:
+        value: 0.176446514
+        unit: s
+        rel_tol: 1.0e-06
+      effective_wall_area:
+        value: 2.02
+        unit: m^2
+        rel_tol: 1.0e-06
+- id: L-7103-V6
+  title: From the top displacement
+  kind: hand_calculation
+  source: 'd = 90 mm: T_1 = 2 sqrt(0.09) = 0.6 s.'
+  inputs:
+    method: top_displacement
+    top_displacement:
+      value: 90
+      unit: mm
+  expect:
+    results:
+      period:
+        value: 0.6
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-7103-B1
+  title: Height of 40 m
+  kind: boundary
+  source: 'Largest height of the formula: 0.075 x 40^0.75 = 1.19292 s.'
+  inputs:
+    method: eccentric_braced_steel
+    height:
+      value: 40
+      unit: m
+  expect:
+    results:
+      period:
+        value: 1.19290609
+        unit: s
+        rel_tol: 1.0e-06
+- id: L-7103-R1
+  title: Height above 40 m
+  kind: reject
+  source: The formula ends at 40 m.
+  inputs:
+    method: other
+    height:
+      value: 41
+      unit: m
+  expect_error: out_of_scope
+- id: L-7103-R2
+  title: Walls missing
+  kind: reject
+  source: The method needs the table of walls.
+  inputs:
+    method: shear_walls
+    height:
+      value: 20
+      unit: m
+  expect_error: missing_input
+- id: L-7103-R3
+  title: Displacement missing
+  kind: reject
+  source: The method needs the top displacement.
+  inputs:
+    method: top_displacement
+  expect_error: missing_input

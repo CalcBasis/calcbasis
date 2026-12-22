@@ -1,0 +1,212 @@
+calculation: mechanical/L-9006
+cases:
+- id: L-9006-V1
+  title: Suddenly applied load
+  kind: hand_calculation
+  source: 'DLF = 2: 50 kN acts like 100 kN; 4 mm become 8 mm.'
+  inputs:
+    pulse: step
+    period:
+      value: 1
+      unit: s
+    peak_force:
+      value: 50
+      unit: kN
+    static_displacement:
+      value: 4
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      dynamic_load_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      equivalent_static_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      peak_displacement:
+        value: 8.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-9006-V2
+  title: Rise time of half a period
+  kind: hand_calculation
+  source: 'x = pi/2: 1 + 1/(pi/2) = 1.636620.'
+  inputs:
+    pulse: ramp_step
+    period:
+      value: 1
+      unit: s
+    duration:
+      value: 0.5
+      unit: s
+  expect:
+    results:
+      dynamic_load_factor:
+        value: 1.63661977
+        unit: '1'
+        rel_tol: 1.0e-06
+      duration_ratio:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9006-V3
+  title: Short rectangular pulse
+  kind: hand_calculation
+  source: 2 sin(pi/6) = 1.0.
+  inputs:
+    pulse: rectangular
+    period:
+      value: 0.6
+      unit: s
+    duration:
+      value: 0.1
+      unit: s
+  expect:
+    results:
+      dynamic_load_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9006-V4
+  title: Triangular pulse of one period
+  kind: hand_calculation
+  source: >-
+    omega t_d = 2 pi; the velocity is zero at omega t = 2 atan(2 pi) = 2.825891; 1 - cos + sin/(2 pi) - omega t/(2
+    pi) = 1.5497.
+  inputs:
+    pulse: triangular
+    period:
+      value: 1
+      unit: s
+    duration:
+      value: 1
+      unit: s
+  expect:
+    results:
+      dynamic_load_factor:
+        value: 1.55023923
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9006-V5
+  title: Short triangular pulse
+  kind: hand_calculation
+  source: >-
+    t_d/T = 0.1: free vibration after the pulse, x = 0.2 pi: sqrt[(sin x/x - cos x)^2 + (sin x + (cos x - 1)/x)^2]
+    = 0.3112.
+  inputs:
+    pulse: triangular
+    period:
+      value: 1
+      unit: s
+    duration:
+      value: 0.1
+      unit: s
+  expect:
+    results:
+      dynamic_load_factor:
+        value: 0.31072921
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9006-V6
+  title: Half-sine pulse of one period
+  kind: hand_calculation
+  source: 'beta = 0.5: peak at pi t/t_d = 2 pi x 0.5/1.5 = 2 pi/3: (sin 120 - 0.5 sin 240)/0.75 = 1.732051.'
+  inputs:
+    pulse: half_sine
+    period:
+      value: 1
+      unit: s
+    duration:
+      value: 1
+      unit: s
+  expect:
+    results:
+      dynamic_load_factor:
+        value: 1.73205081
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9006-V7
+  title: Half-sine pulse of a quarter period
+  kind: hand_calculation
+  source: 'beta = 2: 2 x 2 x cos(pi/4)/(4 - 1) = 0.942809.'
+  inputs:
+    pulse: half_sine
+    period:
+      value: 1
+      unit: s
+    duration:
+      value: 0.25
+      unit: s
+  expect:
+    results:
+      dynamic_load_factor:
+        value: 0.942809042
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9006-B1
+  title: Half-sine pulse of half a period
+  kind: boundary
+  source: 'beta = 1: the limit is pi/2.'
+  inputs:
+    pulse: half_sine
+    period:
+      value: 1
+      unit: s
+    duration:
+      value: 0.5
+      unit: s
+  expect:
+    results:
+      dynamic_load_factor:
+        value: 1.57079633
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9006-B2
+  title: Rectangular pulse of half a period
+  kind: boundary
+  source: The factor reaches 2.
+  inputs:
+    pulse: rectangular
+    period:
+      value: 1
+      unit: s
+    duration:
+      value: 0.5
+      unit: s
+  expect:
+    results:
+      dynamic_load_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9006-B3
+  title: Rise time of one period
+  kind: boundary
+  source: 'sin(pi) = 0: no dynamic increase.'
+  inputs:
+    pulse: ramp_step
+    period:
+      value: 1
+      unit: s
+    duration:
+      value: 1
+      unit: s
+  expect:
+    results:
+      dynamic_load_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9006-R1
+  title: Duration missing
+  kind: reject
+  source: The pulse needs its duration.
+  inputs:
+    pulse: triangular
+    period:
+      value: 1
+      unit: s
+  expect_error: missing_input

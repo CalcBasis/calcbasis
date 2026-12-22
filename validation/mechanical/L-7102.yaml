@@ -1,0 +1,157 @@
+calculation: mechanical/L-7102
+cases:
+- id: L-7102-V1
+  title: Office floor
+  kind: hand_calculation
+  source: psi_E = 0.5 x 0.3 = 0.15; W = 2000 + 0.15 x 1000 = 2150 kN; m = 219.239 t.
+  inputs:
+    permanent_load:
+      value: 2000
+      unit: kN
+    imposed_load:
+      value: 1000
+      unit: kN
+    category: B
+    storey: independent
+  expect:
+    no_warnings: true
+    results:
+      seismic_mass:
+        value: 219.238986
+        unit: t
+        rel_tol: 1.0e-06
+      seismic_weight:
+        value: 2150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      variable_part:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      combination_coefficient:
+        value: 0.15
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7102-V2
+  title: Shop is not reduced by occupancy
+  kind: hand_calculation
+  source: 'Category D: phi = 1.0 whatever the storey; W = 1000 + 0.6 x 500 = 1300 kN.'
+  inputs:
+    permanent_load:
+      value: 1000
+      unit: kN
+    imposed_load:
+      value: 500
+      unit: kN
+    category: D
+    storey: independent
+  expect:
+    results:
+      seismic_weight:
+        value: 1300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      combination_coefficient:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7102-V3
+  title: Correlated occupancies in a school
+  kind: hand_calculation
+  source: 0.8 x 0.6 = 0.48; W = 1000 + 240 = 1240 kN.
+  inputs:
+    permanent_load:
+      value: 1000
+      unit: kN
+    imposed_load:
+      value: 500
+      unit: kN
+    category: C
+    storey: correlated
+  expect:
+    results:
+      seismic_weight:
+        value: 1240.0
+        unit: kN
+        rel_tol: 1.0e-06
+      combination_coefficient:
+        value: 0.48
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-7102-V4
+  title: Roof with snow above 1000 m
+  kind: hand_calculation
+  source: W = 800 + 0.2 x 300 = 860 kN.
+  inputs:
+    permanent_load:
+      value: 800
+      unit: kN
+    snow_load:
+      value: 300
+      unit: kN
+    snow_site: above_1000_m_or_nordic
+  expect:
+    results:
+      seismic_weight:
+        value: 860.0
+        unit: kN
+        rel_tol: 1.0e-06
+      variable_part:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-7102-V5
+  title: Storage
+  kind: hand_calculation
+  source: 0.8 x 1000 = 800; W = 1800 kN; snow at low altitude counts zero.
+  inputs:
+    permanent_load:
+      value: 1000
+      unit: kN
+    imposed_load:
+      value: 1000
+      unit: kN
+    category: E
+    snow_load:
+      value: 100
+      unit: kN
+  expect:
+    results:
+      seismic_weight:
+        value: 1800.0
+        unit: kN
+        rel_tol: 1.0e-06
+      seismic_mass:
+        value: 183.548918
+        unit: t
+        rel_tol: 1.0e-06
+- id: L-7102-B1
+  title: Permanent load only
+  kind: boundary
+  source: m = 980.665/9.80665 = 100 t.
+  inputs:
+    permanent_load:
+      value: 980.665
+      unit: kN
+  expect:
+    results:
+      seismic_mass:
+        value: 100.0
+        unit: t
+        rel_tol: 1.0e-06
+      variable_part:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+- id: L-7102-R1
+  title: Category missing
+  kind: reject
+  source: psi_2 depends on the category.
+  inputs:
+    permanent_load:
+      value: 1000
+      unit: kN
+    imposed_load:
+      value: 500
+      unit: kN
+  expect_error: missing_input

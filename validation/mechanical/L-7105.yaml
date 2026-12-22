@@ -1,0 +1,301 @@
+calculation: mechanical/L-7105
+cases:
+- id: L-7105-V1
+  title: Three storeys, linear shape
+  kind: hand_calculation
+  source: 'z m = 300, 600, 720, sum 1620; F_b = 810: F = 150, 300, 360 kN; M = 450 + 1800 + 3240 = 5490 kNm.'
+  inputs:
+    base_shear:
+      value: 810
+      unit: kN
+    levels:
+    - height:
+        value: 3
+        unit: m
+      mass:
+        value: 100
+        unit: t
+      displacement: 0
+    - height:
+        value: 6
+        unit: m
+      mass:
+        value: 100
+        unit: t
+      displacement: 0
+    - height:
+        value: 9
+        unit: m
+      mass:
+        value: 80
+        unit: t
+      displacement: 0
+  expect:
+    warnings:
+    - level_forces
+    results:
+      level_force:
+        value: 150.0
+        unit: kN
+        rel_tol: 1.0e-06
+      storey_shear:
+        value: 810.0
+        unit: kN
+        rel_tol: 1.0e-06
+      overturning_moment:
+        value: 5490.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+      top_force:
+        value: 360.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-7105-V2
+  title: Second storey
+  kind: hand_calculation
+  source: F_2 = 300; V_2 = 300 + 360 = 660 kN.
+  inputs:
+    base_shear:
+      value: 810
+      unit: kN
+    levels:
+    - height:
+        value: 3
+        unit: m
+      mass:
+        value: 100
+        unit: t
+      displacement: 0
+    - height:
+        value: 6
+        unit: m
+      mass:
+        value: 100
+        unit: t
+      displacement: 0
+    - height:
+        value: 9
+        unit: m
+      mass:
+        value: 80
+        unit: t
+      displacement: 0
+    level: 2
+  expect:
+    results:
+      level_force:
+        value: 300.0
+        unit: kN
+        rel_tol: 1.0e-06
+      storey_shear:
+        value: 660.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-7105-V3
+  title: Given mode shape
+  kind: hand_calculation
+  source: 's m = 40, 80, 80, sum 200: F = 162, 324, 324; M = 486 + 1944 + 2916 = 5346 kNm.'
+  inputs:
+    base_shear:
+      value: 810
+      unit: kN
+    mode_shape: given
+    levels:
+    - height:
+        value: 3
+        unit: m
+      mass:
+        value: 100
+        unit: t
+      displacement: 0.4
+    - height:
+        value: 6
+        unit: m
+      mass:
+        value: 100
+        unit: t
+      displacement: 0.8
+    - height:
+        value: 9
+        unit: m
+      mass:
+        value: 80
+        unit: t
+      displacement: 1
+    level: 3
+  expect:
+    results:
+      level_force:
+        value: 324.0
+        unit: kN
+        rel_tol: 1.0e-06
+      storey_shear:
+        value: 324.0
+        unit: kN
+        rel_tol: 1.0e-06
+      overturning_moment:
+        value: 5346.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-7105-V4
+  title: Two unequal storeys
+  kind: hand_calculation
+  source: 'z m = 4 x 200 = 800, 7 x 100 = 700; F_b = 300: 160 and 140 kN; M = 640 + 980 = 1620.'
+  inputs:
+    base_shear:
+      value: 300
+      unit: kN
+    levels:
+    - height:
+        value: 4
+        unit: m
+      mass:
+        value: 200
+        unit: t
+      displacement: 0
+    - height:
+        value: 7
+        unit: m
+      mass:
+        value: 100
+        unit: t
+      displacement: 0
+  expect:
+    results:
+      level_force:
+        value: 160.0
+        unit: kN
+        rel_tol: 1.0e-06
+      top_force:
+        value: 140.0
+        unit: kN
+        rel_tol: 1.0e-06
+      overturning_moment:
+        value: 1620.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-7105-B1
+  title: Single storey
+  kind: boundary
+  source: 'The whole base shear acts at the only level: 100 kN at 4 m.'
+  inputs:
+    base_shear:
+      value: 100
+      unit: kN
+    levels:
+    - height:
+        value: 4
+        unit: m
+      mass:
+        value: 50
+        unit: t
+      displacement: 0
+  expect:
+    results:
+      level_force:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      storey_shear:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      overturning_moment:
+        value: 400.0
+        unit: kN*m
+        rel_tol: 1.0e-06
+- id: L-7105-R1
+  title: Level beyond the table
+  kind: reject
+  source: There are only three levels.
+  inputs:
+    base_shear:
+      value: 810
+      unit: kN
+    levels:
+    - height:
+        value: 3
+        unit: m
+      mass:
+        value: 100
+        unit: t
+      displacement: 0
+    - height:
+        value: 6
+        unit: m
+      mass:
+        value: 100
+        unit: t
+      displacement: 0
+    - height:
+        value: 9
+        unit: m
+      mass:
+        value: 80
+        unit: t
+      displacement: 0
+    level: 4
+  expect_error: invalid_value
+- id: L-7105-R2
+  title: Levels from top to bottom
+  kind: reject
+  source: The levels must rise.
+  inputs:
+    base_shear:
+      value: 810
+      unit: kN
+    levels:
+    - height:
+        value: 9
+        unit: m
+      mass:
+        value: 80
+        unit: t
+      displacement: 0
+    - height:
+        value: 6
+        unit: m
+      mass:
+        value: 100
+        unit: t
+      displacement: 0
+    - height:
+        value: 3
+        unit: m
+      mass:
+        value: 100
+        unit: t
+      displacement: 0
+  expect_error: invalid_value
+- id: L-7105-R3
+  title: Given mode shape of zeros
+  kind: reject
+  source: The displacements are needed.
+  inputs:
+    base_shear:
+      value: 810
+      unit: kN
+    mode_shape: given
+    levels:
+    - height:
+        value: 3
+        unit: m
+      mass:
+        value: 100
+        unit: t
+      displacement: 0
+    - height:
+        value: 6
+        unit: m
+      mass:
+        value: 100
+        unit: t
+      displacement: 0
+    - height:
+        value: 9
+        unit: m
+      mass:
+        value: 80
+        unit: t
+      displacement: 0
+  expect_error: invalid_value

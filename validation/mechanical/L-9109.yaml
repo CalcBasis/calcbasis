@@ -1,0 +1,136 @@
+calculation: mechanical/L-9109
+cases:
+- id: L-9109-V1
+  title: Object on an elastic beam
+  kind: hand_calculation
+  source: >-
+    W = 980.665 N; delta_st = 980.665/980665 = 1 mm; h = 0.012 m: K = 1 + sqrt(1 + 24) = 6; F = 5.88399 kN; delta
+    = 6 mm; v = sqrt(2 g h) = 0.485138 m/s; W_i = 11.76798 J.
+  inputs:
+    mass:
+      value: 100
+      unit: kg
+    drop_height:
+      value: 0.012
+      unit: m
+    stiffness:
+      value: 980665
+      unit: N/m
+  expect:
+    no_warnings: true
+    results:
+      impact_force:
+        value: 5.88399
+        unit: kN
+        rel_tol: 1.0e-06
+      impact_factor:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      displacement:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      impact_velocity:
+        value: 0.485138743
+        unit: m/s
+        rel_tol: 1.0e-06
+      impact_energy:
+        value: 0.01176798
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: L-9109-V2
+  title: With the mass of the beam
+  kind: hand_calculation
+  source: 'm/(m + m_e) = 100/300: h = 0.036 m gives the same 0.012 m of effective height: K = 6.'
+  inputs:
+    mass:
+      value: 100
+      unit: kg
+    drop_height:
+      value: 0.036
+      unit: m
+    stiffness:
+      value: 980665
+      unit: N/m
+    struck_mass:
+      value: 200
+      unit: kg
+  expect:
+    results:
+      impact_factor:
+        value: 6.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      impact_energy:
+        value: 0.01176798
+        unit: kJ
+        rel_tol: 1.0e-06
+- id: L-9109-V3
+  title: Stopped by crushing
+  kind: hand_calculation
+  source: 'h/s = 2/0.05 = 40: K = 41; F = 41 x 0.980665 = 40.207265 kN.'
+  inputs:
+    mass:
+      value: 100
+      unit: kg
+    drop_height:
+      value: 2
+      unit: m
+    stopping_distance:
+      value: 50
+      unit: mm
+  expect:
+    results:
+      impact_force:
+        value: 40.207265
+        unit: kN
+        rel_tol: 1.0e-06
+      impact_factor:
+        value: 41.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      displacement:
+        value: 50.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-9109-B1
+  title: No drop height
+  kind: boundary
+  source: 'A load let go without a drop: K = 2.'
+  inputs:
+    mass:
+      value: 100
+      unit: kg
+    drop_height:
+      value: 0
+      unit: m
+    stiffness:
+      value: 980665
+      unit: N/m
+  expect:
+    results:
+      impact_factor:
+        value: 2.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      displacement:
+        value: 2.0
+        unit: mm
+        rel_tol: 1.0e-06
+      impact_velocity:
+        value: 0.0
+        unit: m/s
+        abs_tol: 1.0e-09
+- id: L-9109-R1
+  title: Neither stiffness nor distance
+  kind: reject
+  source: One of them is needed.
+  inputs:
+    mass:
+      value: 100
+      unit: kg
+    drop_height:
+      value: 1
+      unit: m
+  expect_error: missing_input

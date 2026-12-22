@@ -1,0 +1,249 @@
+calculation: mechanical/L-4209
+cases:
+- id: L-4209-V1
+  title: Concrete tower 200 m, table value of η_a
+  kind: hand_calculation
+  source: μ_z = 0.544 x 20^0.44 = 2.032821; a = 2 x 2.5 x 0.23 x 0.3 x 1.4 x μ_z x 0.5 x 1.35 x 40/500.
+  inputs:
+    terrain_roughness: C
+    wind_pressure:
+      value: 0.3
+      unit: kPa
+    shape_factor: 1.4
+    background_factor: 0.5
+    width:
+      value: 40
+      unit: m
+    mass_per_height:
+      value: 500
+      unit: t/m
+    total_height:
+      value: 200
+      unit: m
+    height:
+      value: 200
+      unit: m
+    fluctuation_factor: 1.35
+  expect:
+    no_warnings: true
+    results:
+      along_wind_acceleration:
+        value: 0.0530142948
+        unit: m/s^2
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 2.03260083
+        unit: '1'
+        rel_tol: 1.0e-06
+      fluctuation_factor_used:
+        value: 1.35
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4209-V2
+  title: η_a by formula
+  kind: hand_calculation
+  source: >-
+    x_1 = 30 x 0.25/√(0.54 x 0.5) = 14.433757; η = √[π/0.12 x x_1²/(1 + x_1²)^(4/3)]; Table J.1.2 gives 2.38 at
+    10 and 1.90 at 20.
+  inputs:
+    terrain_roughness: C
+    wind_pressure:
+      value: 0.3
+      unit: kPa
+    shape_factor: 1.4
+    background_factor: 0.5
+    width:
+      value: 40
+      unit: m
+    mass_per_height:
+      value: 500
+      unit: t/m
+    total_height:
+      value: 200
+      unit: m
+    height:
+      value: 200
+      unit: m
+    natural_frequency:
+      value: 0.25
+      unit: Hz
+    damping_ratio: 0.02
+    basic_wind_pressure:
+      value: 0.5
+      unit: kPa
+  expect:
+    warnings:
+    - fluctuation_factor_by_formula
+    results:
+      frequency_parameter:
+        value: 14.4337567
+        unit: '1'
+        rel_tol: 1.0e-06
+      fluctuation_factor_used:
+        value: 2.09477847
+        unit: '1'
+        rel_tol: 1.0e-06
+      along_wind_acceleration:
+        value: 0.0822616321
+        unit: m/s^2
+        rel_tol: 1.0e-06
+- id: L-4209-V3
+  title: With cross-wind acceleration
+  kind: hand_calculation
+  source: a_L = 2.8 x 2.5 x 0.3 x μ_H x 40/500 x 1 x √(π x 0.01 x 1/(4 x 0.02)).
+  inputs:
+    terrain_roughness: C
+    wind_pressure:
+      value: 0.3
+      unit: kPa
+    shape_factor: 1.4
+    background_factor: 0.5
+    width:
+      value: 40
+      unit: m
+    mass_per_height:
+      value: 500
+      unit: t/m
+    total_height:
+      value: 200
+      unit: m
+    height:
+      value: 200
+      unit: m
+    fluctuation_factor: 1.35
+    cross_wind_spectrum: 0.01
+    cross_wind_mode_shape: 1.0
+    cross_wind_damping: 0.02
+  expect:
+    results:
+      cross_wind_acceleration:
+        value: 0.213988937
+        unit: m/s^2
+        rel_tol: 1.0e-06
+- id: L-4209-V4
+  title: Corner correction and lower level
+  kind: hand_calculation
+  source: C_sm = 0.81 scales a_L by 0.9, φ = 0.5 halves it; μ_H stays that of the top.
+  inputs:
+    terrain_roughness: C
+    wind_pressure:
+      value: 0.3
+      unit: kPa
+    shape_factor: 1.4
+    background_factor: 0.3
+    width:
+      value: 40
+      unit: m
+    mass_per_height:
+      value: 500
+      unit: t/m
+    total_height:
+      value: 200
+      unit: m
+    height:
+      value: 100
+      unit: m
+    fluctuation_factor: 1.35
+    cross_wind_spectrum: 0.01
+    cross_wind_mode_shape: 0.5
+    cross_wind_damping: 0.02
+    corner_factor: 0.81
+  expect:
+    results:
+      cross_wind_acceleration:
+        value: 0.0962950219
+        unit: m/s^2
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.49830041
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4209-B1
+  title: Below the start of the table
+  kind: boundary
+  source: 'x_1 = 30 x 0.12/√0.54 = 4.898979 is below 5: warning.'
+  inputs:
+    terrain_roughness: C
+    wind_pressure:
+      value: 0.3
+      unit: kPa
+    shape_factor: 1.4
+    background_factor: 0.5
+    width:
+      value: 40
+      unit: m
+    mass_per_height:
+      value: 500
+      unit: t/m
+    total_height:
+      value: 200
+      unit: m
+    height:
+      value: 200
+      unit: m
+    natural_frequency:
+      value: 0.12
+      unit: Hz
+    damping_ratio: 0.02
+    basic_wind_pressure:
+      value: 1
+      unit: kPa
+  expect:
+    warnings:
+    - x1_not_above_5
+    - fluctuation_factor_by_formula
+    results:
+      frequency_parameter:
+        value: 4.89897949
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4209-R1
+  title: No η_a and no frequency
+  kind: reject
+  source: One of the two routes is needed.
+  inputs:
+    terrain_roughness: C
+    wind_pressure:
+      value: 0.3
+      unit: kPa
+    shape_factor: 1.4
+    background_factor: 0.5
+    width:
+      value: 40
+      unit: m
+    mass_per_height:
+      value: 500
+      unit: t/m
+    total_height:
+      value: 200
+      unit: m
+    height:
+      value: 200
+      unit: m
+  expect_error: missing_input
+- id: L-4209-R2
+  title: Incomplete cross-wind inputs
+  kind: reject
+  source: Spectrum, mode shape and damping go together.
+  inputs:
+    terrain_roughness: C
+    wind_pressure:
+      value: 0.3
+      unit: kPa
+    shape_factor: 1.4
+    background_factor: 0.5
+    width:
+      value: 40
+      unit: m
+    mass_per_height:
+      value: 500
+      unit: t/m
+    total_height:
+      value: 200
+      unit: m
+    height:
+      value: 200
+      unit: m
+    fluctuation_factor: 1.35
+    cross_wind_spectrum: 0.01
+  expect_error: missing_input
