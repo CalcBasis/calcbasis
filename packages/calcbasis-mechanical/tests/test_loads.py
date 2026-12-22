@@ -536,3 +536,54 @@ def test_beam_point_mass_shares():
         assert abs(sum(values) / n - share) < 1e-5, supports
         exact = eigenvalue(supports, 1) ** 2
         assert 1.0 < (stiffness / share) ** 0.5 / exact < 1.018, supports
+
+
+def test_shade_temperature_ratios_are_near_one_at_the_reference_probability():
+    from calcbasis_mechanical.loads.l5403_en_shade_air_temperature import ratios
+
+    assert ratios(0.02) == (1.0, 1.0)
+    for p in (0.0199, 0.0201):
+        high, low = ratios(p)
+        assert abs(high - 1.0) < 1e-3 and abs(low - 1.0) < 3e-3
+    assert ratios(0.005)[1] > ratios(0.01)[1] > 1.0 > ratios(0.1)[1]
+
+
+def test_element_temperature_flux_is_the_same_in_every_layer():
+    layers = [(15.0, 0.5), (240.0, 1.4), (120.0, 0.035), (20.0, 0.9)]
+    table = [
+        {"thickness": {"value": h, "unit": "mm"}, "conductivity": {"value": k, "unit": "W/(m*K)"}} for h, k in layers
+    ]
+    fluxes, last = [], None
+    for number, (h, k) in enumerate(layers, 1):
+        inputs = {
+            "season": "winter",
+            "air_temperature": {"value": -12, "unit": "degC"},
+            "layers": table,
+            "layer_number": number,
+        }
+        result = api.run_calculation("mechanical/L-5404", inputs)["results"]
+        warm, cool = result["layer_inner_face"]["value"], result["layer_outer_face"]["value"]
+        if last is not None:
+            assert abs(warm - last) < 1e-9
+        last = cool
+        fluxes.append((warm - cool) * k / (h / 1000.0))
+    assert max(fluxes) - min(fluxes) < 1e-6
+    assert abs(fluxes[0] - (last + 12.0) / 0.04) < 1e-6
+
+
+def test_hard_impact_force_matches_a_mass_on_a_spring():
+    mass, stiffness, speed = 1500.0, 300e3, 5.0
+    x, v, dt, peak = 0.0, speed, 1e-5, 0.0
+    while v > 0.0:
+        v -= stiffness * x / mass * dt
+        x += v * dt
+        peak = max(peak, stiffness * x)
+    result = api.run_calculation(
+        "mechanical/L-9106",
+        {
+            "mass": {"value": mass, "unit": "kg"},
+            "speed": {"value": speed, "unit": "m/s"},
+            "stiffness": {"value": stiffness, "unit": "N/m"},
+        },
+    )["results"]
+    assert abs(result["dynamic_force"]["value"] * 1000.0 / peak - 1.0) < 1e-3

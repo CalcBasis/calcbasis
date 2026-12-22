@@ -1,0 +1,92 @@
+calculation: mechanical/L-9102
+cases:
+- id: L-9102-V1
+  title: Class FL3
+  kind: hand_calculation
+  source: W = 44 + 25 = 69 kN; 5 x 69 = 345 kN.
+  inputs:
+    forklift_class: FL3
+  expect:
+    no_warnings: true
+    results:
+      impact_force:
+        value: 345.0
+        unit: kN
+        rel_tol: 1.0e-06
+      application_height:
+        value: 0.75
+        unit: m
+        rel_tol: 1.0e-06
+      loaded_weight:
+        value: 69.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-9102-V2
+  title: Real truck
+  kind: hand_calculation
+  source: W = 50 + 30 = 80 kN; 400 kN.
+  inputs:
+    net_weight:
+      value: 50
+      unit: kN
+    hoisting_load:
+      value: 30
+      unit: kN
+  expect:
+    results:
+      impact_force:
+        value: 400.0
+        unit: kN
+        rel_tol: 1.0e-06
+      loaded_weight:
+        value: 80.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-9102-V3
+  title: Heaviest class
+  kind: hand_calculation
+  source: 'FL6: 110 + 80 = 190 kN; 950 kN.'
+  inputs:
+    forklift_class: FL6
+  expect:
+    results:
+      impact_force:
+        value: 950.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-9102-B1
+  title: Truck without load
+  kind: boundary
+  source: W = 21 kN; 105 kN.
+  inputs:
+    net_weight:
+      value: 21
+      unit: kN
+    hoisting_load:
+      value: 0
+      unit: kN
+  expect:
+    results:
+      impact_force:
+        value: 105.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-9102-R1
+  title: Class and weight together
+  kind: reject
+  source: Give one description of the truck.
+  inputs:
+    forklift_class: FL1
+    net_weight:
+      value: 21
+      unit: kN
+  expect_error: conflicting_inputs
+- id: L-9102-R2
+  title: Hoisting load missing
+  kind: reject
+  source: Both weights are needed.
+  inputs:
+    net_weight:
+      value: 21
+      unit: kN
+  expect_error: missing_input

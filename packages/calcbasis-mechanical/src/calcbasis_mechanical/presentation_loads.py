@@ -43,6 +43,12 @@ LOAD_GROUPS = {
         "description": "Natural frequency and damping, amplification under harmonic loads, pulses and falling "
         "objects, and the conversion and combination of response spectrum results.",
     },
+    "load-accidental": {
+        "name": "Accidental actions and construction loads",
+        "name_zh": "偶然作用与施工荷载",
+        "description": "Vehicle, forklift, lift and helicopter impact, gas explosions, tie forces against "
+        "progressive collapse, loads while concrete is cast, and flowing water.",
+    },
     "snow-gb": {
         "name": "Snow loads to GB 50009",
         "name_zh": "雪荷载（国标 GB 50009）",
@@ -64,6 +70,49 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "v_b,exe": r"v_{b,exe}",
+    "T_max,p": r"T_{max,p}",
+    "T_min,p": r"T_{min,p}",
+    "r_max": r"r_{max}",
+    "r_min": r"r_{min}",
+    "T_air": r"T_{air}",
+    "T_in": r"T_{in}",
+    "T_in,used": r"T_{in,used}",
+    "T_out": r"T_{out}",
+    "ΔT_u": r"\Delta T_u",
+    "ΔT_M": r"\Delta T_M",
+    "R_in": r"R_{in}",
+    "R_out": r"R_{out}",
+    "R_tot": r"R_{tot}",
+    "F_dx": r"F_{dx}",
+    "F_dy": r"F_{dy}",
+    "h_low": r"h_{low}",
+    "h_high": r"h_{high}",
+    "p_stat": r"p_{stat}",
+    "A_v/V": r"A_v / V",
+    "β_used": r"\beta_{used}",
+    "φ_dyn": r"\varphi_{dyn}",
+    "F_dyn": r"F_{dyn}",
+    "Δt": r"\Delta t",
+    "y_req": r"y_{req}",
+    "y_req/y_0": r"y_{req} / y_0",
+    "g_k + ψ q_k": r"g_k + \psi q_k",
+    "γ_c": r"\gamma_c",
+    "q_cc": r"q_{cc}",
+    "q_cf": r"q_{cf}",
+    "q_in": r"q_{in}",
+    "q_out": r"q_{out}",
+    "q_ca,in": r"q_{ca,in}",
+    "q_ca": r"q_{ca}",
+    "v_wa": r"v_{wa}",
+    "ρ_wa": r"\rho_{wa}",
+    "A_deb": r"A_{deb}",
+    "k_deb": r"k_{deb}",
+    "F_wa": r"F_{wa}",
+    "M_wa": r"M_{wa}",
+    "F_deb": r"F_{deb}",
+    "v_min": r"v_{min}",
+    "n_s": r"n_s",
     "a_low": r"a_{low}",
     "a_very low": r"a_{very\,low}",
     "W_Q": r"W_Q",
@@ -303,6 +352,20 @@ LOADS = {
             r"x_R = x_{10} + (x_{100} - x_{10}) \left( \frac{\ln R}{\ln 10} - 1 \right)",
             r"c_{prob} = \left( \frac{1 - K \ln(-\ln(1 - p))}{1 - K \ln(-\ln 0.98)} \right)^{n}",
             r"p = \frac{1}{R}",
+        ],
+    },
+    "mechanical/L-1007": {
+        "group": "load-basis",
+        "slug": "l-1007-en-execution-return-period",
+        "featured_case": "L-1007-V1",
+        "guidance": (
+            "Use this for wind, snow and temperature on a structure that is still being built or that is temporary."
+        ),
+        "formulas_latex": [
+            r"R = 2,\ 5,\ 10,\ 50\ \text{years for}\ \le 3\ \text{days},\ \le 3\ \text{months},\ \le 1\ \text{year},\ > 1\ \text{year}",
+            r"p = \dfrac{1}{R}",
+            r"c_{prob} = \left[\dfrac{1 - K \ln(-\ln(1 - p))}{1 - K \ln(-\ln 0.98)}\right]^n, \quad K = 0.2,\ n = 0.5",
+            r"v_{b,exe} = c_{prob}\, v_b \ge v_{min}\ \text{for}\ \le 3\ \text{months}",
         ],
     },
     "mechanical/L-1107": {
@@ -1185,6 +1248,36 @@ LOADS = {
             r"\Delta T_{k,drop} = T_{s,min} - T_{0,max}",
         ],
     },
+    "mechanical/L-5403": {
+        "group": "load-basis",
+        "slug": "l-5403-en-shade-air-temperature",
+        "featured_case": "L-5403-V1",
+        "guidance": (
+            "Use this for the maximum and minimum air temperature before the temperature of a building element or bridge."
+        ),
+        "formulas_latex": [
+            r"p = \dfrac{1}{R}",
+            r"r_{max} = 0.781 - 0.056 \ln(-\ln(1 - p))",
+            r"r_{min} = 0.393 - 0.156 \ln(-\ln(1 - p))",
+            r"T_{max,p} = r_{max} T_{max} - 1.0\, \dfrac{H}{100}",
+            r"T_{min,p} = r_{min} T_{min} - 0.5\, \dfrac{H}{100}",
+        ],
+    },
+    "mechanical/L-5404": {
+        "group": "load-basis",
+        "slug": "l-5404-en-element-temperature",
+        "featured_case": "L-5404-V1",
+        "guidance": (
+            "Use this for the temperature of a wall, roof or frame member and its uniform temperature component."
+        ),
+        "formulas_latex": [
+            r"T_{out} = T_{air} + \Delta T_{solar}\ \text{(summer)}, \quad T_{air}\ \text{(winter)}",
+            r"T(x) = T_{in} - \dfrac{R(x)}{R_{tot}} (T_{in} - T_{out})",
+            r"R_{tot} = R_{in} + \sum \dfrac{h_i}{\lambda_i} + R_{out}",
+            r"T = \tfrac{1}{2}(T_{in} + T_{out})\ \text{or}\ \tfrac{1}{2}(T_1 + T_2)",
+            r"\Delta T_u = T - T_0",
+        ],
+    },
     "mechanical/L-5405": {
         "group": "load-basis",
         "slug": "l-5405-restrained-thermal-stress",
@@ -1653,6 +1746,75 @@ LOADS = {
             r"E_{ABS} = \sum |E_i|",
         ],
     },
+    "mechanical/L-9101": {
+        "group": "load-accidental",
+        "slug": "l-9101-vehicle-impact-force",
+        "featured_case": "L-9101-V1",
+        "guidance": ("Use this for a column, wall or beam that a car or lorry can hit."),
+        "formulas_latex": [
+            r"\text{GB: } F_{dx} = \dfrac{m v}{t}, \quad F_{dy} = 0.5\, F_{dx}",
+            r"\text{EN: } F_{dx} = 1000,\ 750,\ 500,\ 150,\ 50\ \text{kN}, \quad F_{dy} = 0.5\, F_{dx}",
+            r"\text{EN superstructure: } F = r_F F_{dx}, \quad r_F = \dfrac{h_1 - h}{h_1 - h_0}, \quad 0 \le r_F \le 1",
+        ],
+    },
+    "mechanical/L-9102": {
+        "group": "load-accidental",
+        "slug": "l-9102-forklift-impact-force",
+        "featured_case": "L-9102-V1",
+        "guidance": ("Use this for columns, walls and rack frames in a building where forklifts drive."),
+        "formulas_latex": [
+            r"W = G_n + Q_h",
+            r"F = 5 W",
+        ],
+    },
+    "mechanical/L-9103": {
+        "group": "load-accidental",
+        "slug": "l-9103-gas-explosion-pressure",
+        "featured_case": "L-9103-V1",
+        "guidance": ("Use this for walls, floors and key elements around a room with a natural gas supply."),
+        "formulas_latex": [
+            r"p_1 = 3 + p_{stat}",
+            r"p_2 = 3 + \dfrac{p_{stat}}{2} + \dfrac{0.04}{(A_v/V)^2}",
+            r"p_d = \max(p_1,\ p_2) \le 50\ \text{kN/m}^2",
+        ],
+    },
+    "mechanical/L-9105": {
+        "group": "load-accidental",
+        "slug": "l-9105-lift-helicopter-impact",
+        "featured_case": "L-9105-V1",
+        "guidance": ("Use this for the floor under a lift pit, or a roof with a helipad."),
+        "formulas_latex": [
+            r"\text{lift: } P_k = \beta G, \quad 4 \le \beta \le 6",
+            r"\text{helicopter: } P_k = 3 \sqrt{m}\ \text{(kN, kg)}",
+            r"p_k = \dfrac{P_k}{2\ \text{m} \times 2\ \text{m}}",
+        ],
+    },
+    "mechanical/L-9106": {
+        "group": "load-accidental",
+        "slug": "l-9106-en-impact-dynamics",
+        "featured_case": "L-9106-V1",
+        "guidance": ("Use this when the mass, speed and stiffness of the moving object are known."),
+        "formulas_latex": [
+            r"d_b = c_s\, \dfrac{v_0^2}{2 a} \sin\varphi",
+            r"v_r = v_0 \sqrt{1 - \dfrac{d}{d_b}}",
+            r"F_{dyn} = v_r \sqrt{k m}",
+            r"F_d = \varphi_{dyn} F_{dyn}",
+            r"\Delta t = \sqrt{\dfrac{m}{k}}",
+            r"y_{req} = \dfrac{m v_r^2}{2 F_0}",
+        ],
+    },
+    "mechanical/L-9107": {
+        "group": "load-accidental",
+        "slug": "l-9107-en-robustness-ties",
+        "featured_case": "L-9107-V1",
+        "guidance": ("Use this for the ties of a multi-storey frame or load-bearing wall building."),
+        "formulas_latex": [
+            r"\text{frame: } T_i = 0.8 (g_k + \psi q_k) s L \ge 75\ \text{kN}, \quad T_p = 0.4 (g_k + \psi q_k) s L \ge 75\ \text{kN}",
+            r"\text{walls: } F_t = \min(60,\ 20 + 4 n_s)\ \text{kN/m}, \quad t_p = F_t",
+            r"\text{walls: } t_i = \max\left[F_t,\ \dfrac{F_t (g_k + \psi q_k)}{7.5}\, \dfrac{z}{5}\right], \quad z = \min(5 H,\ L)",
+            r"\text{vertical: } t_v = \max\left[\dfrac{34 A}{8000} \left(\dfrac{H}{t}\right)^2,\ 100\ \text{kN/m}\right]",
+        ],
+    },
     "mechanical/L-9109": {
         "group": "load-dynamics",
         "slug": "l-9109-falling-object-impact",
@@ -1663,6 +1825,31 @@ LOADS = {
             r"K = 1 + \sqrt{1 + \dfrac{2 h}{\delta_{st}} \dfrac{m}{m + m_e}}, \quad \delta_{st} = \dfrac{m g}{k}",
             r"K = 1 + \dfrac{h}{s} \dfrac{m}{m + m_e}\ \text{(stopped over } s)",
             r"F = K m g, \quad \delta = K \delta_{st}\ \text{or}\ s",
+        ],
+    },
+    "mechanical/L-9201": {
+        "group": "load-accidental",
+        "slug": "l-9201-en-construction-loads",
+        "featured_case": "L-9201-V1",
+        "guidance": ("Use this for formwork, falsework and steel decking while the slab is cast."),
+        "formulas_latex": [
+            r"q_{cf} = \gamma_c h",
+            r"q_{ca,in} = 0.10\, q_{cf}, \quad 0.75 \le q_{ca,in} \le 1.5\ \text{kN/m}^2; \quad q_{ca} = 0.75\ \text{kN/m}^2",
+            r"q_{in} = q_{cf} + q_{cc} + q_{ca,in}",
+            r"q_{out} = q_{cf} + q_{cc} + q_{ca}",
+            r"L_w = \min(3\ \text{m},\ L)",
+        ],
+    },
+    "mechanical/L-9205": {
+        "group": "load-accidental",
+        "slug": "l-9205-en-water-current-force",
+        "featured_case": "L-9205-V1",
+        "guidance": ("Use this for the force of a river or tidal current on a pier, pile or cofferdam."),
+        "formulas_latex": [
+            r"p = k\, \rho_{wa} v_{wa}^2, \quad k = 1.44\ \text{(rectangular)},\ 0.70\ \text{(circular)}",
+            r"F_{wa} = \tfrac{1}{2}\, k\, \rho_{wa}\, h\, b\, v_{wa}^2",
+            r"z_F = \tfrac{2}{3} h, \quad M_{wa} = F_{wa} z_F",
+            r"F_{deb} = k_{deb} A_{deb} v_{wa}^2",
         ],
     },
     "mechanical/L-8201": {

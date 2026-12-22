@@ -1,0 +1,139 @@
+calculation: mechanical/L-9103
+cases:
+- id: L-9103-V1
+  title: Kitchen with windows
+  kind: hand_calculation
+  source: A_v/V = 4/40 = 0.1; p_1 = 3 + 3 = 6; p_2 = 3 + 1.5 + 0.04/0.01 = 8.5 kN/m2.
+  inputs:
+    vent_failure_pressure:
+      value: 3
+      unit: kN/m^2
+    vent_area:
+      value: 4
+      unit: m^2
+    room_volume:
+      value: 40
+      unit: m^3
+  expect:
+    no_warnings: true
+    results:
+      design_pressure:
+        value: 8.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      pressure_failure:
+        value: 6.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      pressure_venting:
+        value: 8.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      vent_ratio:
+        value: 0.1
+        unit: 1/m
+        rel_tol: 1.0e-06
+- id: L-9103-V2
+  title: Strong vents govern
+  kind: hand_calculation
+  source: A_v/V = 0.125; p_1 = 3 + 10 = 13; p_2 = 3 + 5 + 2.56 = 10.56.
+  inputs:
+    vent_failure_pressure:
+      value: 10
+      unit: kN/m^2
+    vent_area:
+      value: 5
+      unit: m^2
+    room_volume:
+      value: 40
+      unit: m^3
+  expect:
+    results:
+      design_pressure:
+        value: 13.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      pressure_venting:
+        value: 10.56
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-9103-V3
+  title: Pressure limit
+  kind: hand_calculation
+  source: p_1 = 3 + 60 = 63, limited to 50 kN/m2.
+  inputs:
+    vent_failure_pressure:
+      value: 60
+      unit: kN/m^2
+    vent_area:
+      value: 4
+      unit: m^2
+    room_volume:
+      value: 40
+      unit: m^3
+  expect:
+    warnings:
+    - pressure_capped
+    results:
+      design_pressure:
+        value: 50.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      pressure_failure:
+        value: 63.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-9103-B1
+  title: Smallest vent ratio
+  kind: boundary
+  source: 'A_v/V = 0.05: 0.04/0.0025 = 16; 3 + 1 + 16 = 20.'
+  inputs:
+    vent_failure_pressure:
+      value: 2
+      unit: kN/m^2
+    vent_area:
+      value: 2
+      unit: m^2
+    room_volume:
+      value: 40
+      unit: m^3
+  expect:
+    results:
+      design_pressure:
+        value: 20.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      vent_ratio:
+        value: 0.05
+        unit: 1/m
+        rel_tol: 1.0e-06
+- id: L-9103-R1
+  title: Too little vent area
+  kind: reject
+  source: A_v/V = 0.025 is below 0.05.
+  inputs:
+    vent_failure_pressure:
+      value: 3
+      unit: kN/m^2
+    vent_area:
+      value: 1
+      unit: m^2
+    room_volume:
+      value: 40
+      unit: m^3
+  expect_error: out_of_scope
+- id: L-9103-R2
+  title: Room above 1000 m3
+  kind: reject
+  source: The expressions stop at 1000 m3.
+  inputs:
+    vent_failure_pressure:
+      value: 3
+      unit: kN/m^2
+    vent_area:
+      value: 120
+      unit: m^2
+    room_volume:
+      value: 1200
+      unit: m^3
+  expect_error: out_of_scope
