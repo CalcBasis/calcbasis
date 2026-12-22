@@ -113,3 +113,93 @@ def test_gb_wind_load_uses_the_same_height_factor_either_way():
     given = _run("L-4005", basic_wind_pressure="0.5 kPa", shape_coefficient=1.3, height_factor=mu)
     assert computed["wind_load"] == pytest.approx(given["wind_load"])
     assert computed["wind_load"] == pytest.approx(1.3 * mu * 0.5)
+
+
+# --- batch 2 -------------------------------------------------------------------------------------------
+
+
+def test_life_factor_is_monotonic_and_hits_the_table_points():
+    values = [_run("L-1003", safety_class="II", design_working_life=f"{t} year")["live_load_life_factor"]
+              for t in (5, 20, 50, 75, 100)]  # fmt: skip
+    assert values == sorted(values)
+    assert (values[0], values[2], values[4]) == pytest.approx((0.9, 1.0, 1.1))
+    assert values[3] == pytest.approx(1.05)
+
+
+def test_basic_wind_velocity_uses_the_same_probability_factor_as_l1006():
+    vb = _run("L-3001", fundamental_wind_velocity="25 m/s", return_period="200 year")
+    cp = _run("L-1006", method="en_1991_1_4", return_period="200 year")["probability_factor"]
+    assert vb["probability_factor"] == pytest.approx(cp)
+    assert vb["basic_wind_velocity"] == pytest.approx(25.0 * cp)
+
+
+@pytest.mark.parametrize("category", ["0", "I", "II", "III", "IV"])
+def test_mean_wind_and_turbulence_rebuild_the_peak_velocity_pressure(category):
+    common = {"basic_wind_velocity": "27 m/s", "terrain_category": category, "height": "35 m"}
+    mean = _run("L-3004", **common)
+    peak = _run("L-3005", **common)
+    cr = _run("L-3002", terrain_category=category, height="35 m")["roughness_factor"]
+    assert mean["mean_wind_velocity"] == pytest.approx(cr * 27.0)
+    rebuilt = (1 + 7 * mean["turbulence_intensity"]) * 0.5 * 1.25 * mean["mean_wind_velocity"] ** 2
+    assert peak["peak_velocity_pressure"] == pytest.approx(rebuilt)
+
+
+def test_basic_wind_pressure_at_sea_level_is_v_squared_over_1600():
+    for v in (22.0, 28.3, 35.0):
+        assert _run("L-4001", basic_wind_speed=f"{v} m/s")["basic_wind_pressure"] == pytest.approx(v * v / 1600.0)
+
+
+# Spot values of GB 50009-2012 Table 8.6.1 (not the whole table): (roughness, height m, β_gz)
+GUST_SPOTS = [("A", 5, 1.65), ("A", 100, 1.46), ("B", 30, 1.59), ("B", 200, 1.45), ("C", 20, 1.99),
+              ("C", 150, 1.63), ("D", 40, 2.29), ("D", 400, 1.64)]  # fmt: skip
+
+
+@pytest.mark.parametrize(("roughness", "height", "table"), GUST_SPOTS)
+def test_gust_factor_reproduces_table_8_6_1(roughness, height, table):
+    got = _run("L-4203", terrain_roughness=roughness, height=f"{height} m")["gust_factor"]
+    assert got == pytest.approx(table, abs=0.0051)
+
+
+@pytest.mark.parametrize("roughness", ["A", "B", "C", "D"])
+def test_gust_factor_decreases_with_height(roughness):
+    values = [_run("L-4203", terrain_roughness=roughness, height=f"{z} m")["gust_factor"]
+              for z in (5, 20, 50, 100, 200, 300)]  # fmt: skip
+    assert values == sorted(values, reverse=True)
+
+
+def test_cladding_load_with_computed_factors_matches_the_parts():
+    site = {"terrain_roughness": "C", "height": "60 m"}
+    beta = _run("L-4203", **site)["design_gust_factor"]
+    mu = _run("L-4003", **site)["height_factor"]
+    wk = _run("L-4006", basic_wind_pressure="0.6 kPa", local_shape_coefficient=-1.8, **site)["wind_load"]
+    assert wk == pytest.approx(beta * mu * -1.8 * 0.6)
+
+
+def _along_wind(**over):
+    base = {"terrain_roughness": "B", "structure_type": "building", "total_height": "150 m", "height": "150 m",
+            "width": "40 m", "natural_frequency": "0.3 Hz", "damping_ratio": 0.05,
+            "basic_wind_pressure": "0.55 kPa", "mode_shape": 1.0}  # fmt: skip
+    base.update(over)
+    return _run("L-4201", **base)
+
+
+def test_along_wind_resonance_factor_by_hand():
+    out = _along_wind()
+    x1 = 30 * 0.3 / math.sqrt(0.55)
+    r = math.sqrt(math.pi / (6 * 0.05) * x1**2 / (1 + x1**2) ** (4 / 3))
+    assert out["resonance_factor"] == pytest.approx(r)
+    assert out["vibration_factor"] == pytest.approx(1 + 5 * 0.14 * out["background_factor"] * math.sqrt(1 + r * r))
+
+
+def test_along_wind_factor_grows_as_damping_falls():
+    assert _along_wind(damping_ratio=0.01)["vibration_factor"] > _along_wind(damping_ratio=0.05)["vibration_factor"]
+
+
+def test_uniform_width_ratios_change_nothing():
+    plain = _along_wind(structure_type="tower")
+    ratio = _along_wind(structure_type="tower", top_width_ratio=1.0, width_ratio_at_height=1.0)
+    assert ratio["vibration_factor"] == pytest.approx(plain["vibration_factor"])
+
+
+def test_along_wind_background_factor_falls_with_the_mode_shape():
+    assert _along_wind(height="75 m", mode_shape=0.3)["background_factor"] < _along_wind()["background_factor"]

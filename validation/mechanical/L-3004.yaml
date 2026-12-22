@@ -1,0 +1,93 @@
+calculation: mechanical/L-3004
+cases:
+- id: L-3004-V1
+  title: Category II at 10 m, 26 m/s
+  kind: hand_calculation
+  source: >-
+    c_r = 0.19 ln 200 = 1.00668; v_m = 1.00668 x 26 = 26.1737 m/s; I_v = 1/ln 200 = 0.188739; σ_v = 0.19 x 26 =
+    4.94 m/s.
+  inputs:
+    basic_wind_velocity:
+      value: 26
+      unit: m/s
+    terrain_category: II
+    height:
+      value: 10
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      mean_wind_velocity:
+        value: 26.1736878
+        unit: m/s
+        rel_tol: 1.0e-06
+      turbulence_intensity:
+        value: 0.188739166
+        unit: '1'
+        rel_tol: 1.0e-06
+      standard_deviation:
+        value: 4.94
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-3004-V2
+  title: Category III at 40 m with orography
+  kind: hand_calculation
+  source: >-
+    k_r = 0.215389, ln(40/0.3) = 4.89285; v_m = 0.215389 x 4.89285 x 1.1 x 24 = 27.8221 m/s; I_v = 1/(1.1 x 4.89285)
+    = 0.185800.
+  inputs:
+    basic_wind_velocity:
+      value: 24
+      unit: m/s
+    terrain_category: III
+    height:
+      value: 40
+      unit: m
+    orography_factor: 1.1
+  expect:
+    results:
+      mean_wind_velocity:
+        value: 27.8221199
+        unit: m/s
+        rel_tol: 1.0e-06
+      turbulence_intensity:
+        value: 0.185799787
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3004-B1
+  title: Below z_min in category IV
+  kind: boundary
+  source: 'z = 4 m is below z_min = 10 m: v_m = 0.234329 x ln 10 x 25 = 13.4891 m/s; I_v = 1/ln 10 = 0.434294.'
+  inputs:
+    basic_wind_velocity:
+      value: 25
+      unit: m/s
+    terrain_category: IV
+    height:
+      value: 4
+      unit: m
+  expect:
+    warnings:
+    - below_minimum_height
+    results:
+      mean_wind_velocity:
+        value: 13.489051
+        unit: m/s
+        rel_tol: 1.0e-06
+      turbulence_intensity:
+        value: 0.434294482
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3004-R1
+  title: Above 200 m
+  kind: reject
+  source: The profile of the code ends at z_max = 200 m.
+  inputs:
+    basic_wind_velocity:
+      value: 25
+      unit: m/s
+    terrain_category: II
+    height:
+      value: 220
+      unit: m
+  expect_error: out_of_scope

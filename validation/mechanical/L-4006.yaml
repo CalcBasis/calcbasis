@@ -1,0 +1,91 @@
+calculation: mechanical/L-4006
+cases:
+- id: L-4006-V1
+  title: Curtain wall corner zone at 50 m, roughness B
+  kind: hand_calculation
+  source: >-
+    μ_z = 5^0.30 = 1.62066; β_gz = 1 + 0.7 x 5^(−0.15) = 1.54986 (GB 55001 minimum 1 + 0.7/√μ_z = 1.54986 is lower);
+    w_k = 1.54986 x (−1.4) x 1.62066 x 0.55 = -1.93408 kN/m².
+  inputs:
+    basic_wind_pressure:
+      value: 0.55
+      unit: kPa
+    local_shape_coefficient: -1.4
+    terrain_roughness: B
+    height:
+      value: 50
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      wind_load:
+        value: -1.93407959
+        unit: kPa
+        rel_tol: 1.0e-06
+      gust_factor:
+        value: 1.54986052
+        unit: '1'
+        rel_tol: 1.0e-06
+      height_factor:
+        value: 1.6206566
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4006-V2
+  title: Factors given
+  kind: hand_calculation
+  source: w_k = 1.6 x 1.2 x 1.5 x 0.45 = 1.296 kN/m².
+  inputs:
+    basic_wind_pressure:
+      value: 0.45
+      unit: kPa
+    local_shape_coefficient: 1.2
+    gust_factor: 1.6
+    height_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      wind_load:
+        value: 1.296
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: L-4006-B1
+  title: Given gust factor below the GB 55001 minimum
+  kind: boundary
+  source: 'μ_z = 1.0 needs β_gz ≥ 1.7; 1.5 is flagged but used: w_k = 1.5 x 1.0 x 1.0 x 0.3 = 0.45 kN/m².'
+  inputs:
+    basic_wind_pressure:
+      value: 0.3
+      unit: kPa
+    local_shape_coefficient: 1.0
+    gust_factor: 1.5
+    height_factor: 1.0
+  expect:
+    warnings:
+    - gust_factor_below_gb55001_minimum
+    results:
+      wind_load:
+        value: 0.45
+        unit: kPa
+        rel_tol: 1.0e-06
+- id: L-4006-R1
+  title: Zero local coefficient
+  kind: reject
+  source: μ_s1 = 0 gives no load and is refused.
+  inputs:
+    basic_wind_pressure:
+      value: 0.5
+      unit: kPa
+    local_shape_coefficient: 0
+    gust_factor: 1.7
+    height_factor: 1.0
+  expect_error: invalid_value
+- id: L-4006-R2
+  title: Nothing to compute the factors from
+  kind: reject
+  source: Without μ_z, β_gz or the site data nothing can be computed.
+  inputs:
+    basic_wind_pressure:
+      value: 0.5
+      unit: kPa
+    local_shape_coefficient: -1.0
+  expect_error: missing_input

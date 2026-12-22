@@ -19,10 +19,11 @@ EN_1991_1_4 = Source(
     license_status="method_cited",
     section="4.3 to 4.5, expressions (4.3) to (4.10), Table 4.1",
     note="Roughness factor, mean wind velocity, turbulence intensity and peak velocity pressure by the "
-    "recommended procedure. Table 4.1 (z_0 and z_min of the five terrain categories), z_0,II = 0.05 m, "
-    "z_max = 200 m, the factor 0.19 with exponent 0.07, k_I = 1.0, ρ = 1.25 kg/m³ and the factor 7 were "
-    "read from a public copy of the 2005 edition. The expressions are restated, not copied. The National "
-    "Annex may change the procedure and every recommended value.",
+    "recommended procedure. The expressions (4.3) to (4.8), Table 4.1 (z_0 and z_min of the five terrain "
+    "categories), z_0,II = 0.05 m, z_max = 200 m, the factor 0.19 with exponent 0.07, k_I = 1.0, "
+    "ρ = 1.25 kg/m³, the factor 7 and the rule that below z_min the values at z_min apply were read from a "
+    "public copy of the 2005 edition with amendment A1:2010. The expressions are restated, not copied. The "
+    "National Annex may change the procedure and every recommended value.",
 )
 
 

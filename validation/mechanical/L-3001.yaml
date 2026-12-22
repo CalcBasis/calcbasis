@@ -1,0 +1,105 @@
+calculation: mechanical/L-3001
+cases:
+- id: L-3001-V1
+  title: Recommended factors, 27 m/s
+  kind: hand_calculation
+  source: 'c_dir = c_season = 1.0: v_b = 27 m/s; q_b = 0.5 x 1.25 x 27² = 455.625 Pa.'
+  inputs:
+    fundamental_wind_velocity:
+      value: 27
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      basic_wind_velocity:
+        value: 27.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      probability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_velocity_pressure:
+        value: 455.625
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: L-3001-V2
+  title: 100-year basic wind velocity
+  kind: hand_calculation
+  source: >-
+    p = 0.01: ln(−ln 0.99) = −4.60015, ln(−ln 0.98) = −3.90194; c_prob = ((1 + 0.2 x 4.60015)/(1 + 0.2 x 3.90194))^0.5
+    = 1.03848 (the commonly quoted 1.04); v_b = 26 x 1.03848 = 27.0004 m/s.
+  inputs:
+    fundamental_wind_velocity:
+      value: 26
+      unit: m/s
+    return_period:
+      value: 100
+      unit: year
+  expect:
+    results:
+      probability_factor:
+        value: 1.03847655
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_wind_velocity:
+        value: 27.0003902
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-3001-V3
+  title: Directional and season factors
+  kind: hand_calculation
+  source: >-
+    v_b = 0.9 x 0.8 x 30 = 21.6 m/s; q_b = 0.5 x 1.25 x 21.6² = 291.6 Pa. A season factor below 1 is flagged.
+  inputs:
+    fundamental_wind_velocity:
+      value: 30
+      unit: m/s
+    directional_factor: 0.9
+    season_factor: 0.8
+  expect:
+    warnings:
+    - season_factor_below_one
+    results:
+      basic_wind_velocity:
+        value: 21.6
+        unit: m/s
+        rel_tol: 1.0e-06
+      basic_velocity_pressure:
+        value: 291.6
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: L-3001-B1
+  title: 50-year return period gives c_prob = 1
+  kind: boundary
+  source: 'R = 50 years is p = 0.02, the reference of expression (4.2): c_prob = 1 exactly.'
+  inputs:
+    fundamental_wind_velocity:
+      value: 25
+      unit: m/s
+    return_period:
+      value: 50
+      unit: year
+  expect:
+    results:
+      probability_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      basic_wind_velocity:
+        value: 25.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-3001-R1
+  title: Return period and probability both given
+  kind: reject
+  source: Only one of return_period and annual_probability may be given.
+  inputs:
+    fundamental_wind_velocity:
+      value: 25
+      unit: m/s
+    return_period:
+      value: 100
+      unit: year
+    annual_probability: 0.01
+  expect_error: conflicting_inputs
