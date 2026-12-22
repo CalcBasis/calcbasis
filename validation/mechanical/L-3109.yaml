@@ -1,0 +1,139 @@
+calculation: mechanical/L-3109
+cases:
+- id: L-3109-V1
+  title: Dominant face, openings 2.5 times the rest
+  kind: hand_calculation
+  source: Factor midway between 0.75 and 0.90 = 0.825; c_pi = 0.825 x 0.8 = 0.66; w_i = 0.528.
+  inputs:
+    case: dominant
+    opening_area_ratio: 2.5
+    cpe_opening: 0.8
+    velocity_pressure:
+      value: 0.8
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      cpi:
+        value: 0.66
+        unit: '1'
+        rel_tol: 1.0e-06
+      dominant_factor:
+        value: 0.825
+        unit: '1'
+        rel_tol: 1.0e-06
+      internal_pressure:
+        value: 0.528
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-3109-V2
+  title: Dominant face in suction, ratio 5
+  kind: hand_calculation
+  source: '(7.2): 0.90 x (-0.5) = -0.45.'
+  inputs:
+    case: dominant
+    opening_area_ratio: 5
+    cpe_opening: -0.5
+  expect:
+    results:
+      cpi:
+        value: -0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3109-V3
+  title: Distributed openings, low building
+  kind: hand_calculation
+  source: 'h/d = 0.2, μ = 0.615 is midway from 0.33 to 0.90: (0.35 - 0.30)/2 = 0.025.'
+  inputs:
+    case: distributed
+    opening_ratio: 0.615
+    height_depth_ratio: 0.2
+  expect:
+    results:
+      cpi:
+        value: 0.025
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3109-V4
+  title: Distributed openings, h/d between the lines
+  kind: hand_calculation
+  source: 'μ = 0.95, h/d = 0.625 is midway: (-0.3 - 0.5)/2 = -0.4.'
+  inputs:
+    case: distributed
+    opening_ratio: 0.95
+    height_depth_ratio: 0.625
+  expect:
+    results:
+      cpi:
+        value: -0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3109-V5
+  title: μ not estimated
+  kind: published
+  source: 'Note 2 to 7.2.9(6): the more onerous of +0.2 and -0.3.'
+  inputs:
+    case: unknown
+  expect:
+    warnings:
+    - two_cases
+    results:
+      cpi:
+        value: 0.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      cpi_alternative:
+        value: -0.3
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3109-V6
+  title: Vented tank
+  kind: published
+  source: '(7.5): c_pi = -0.40.'
+  inputs:
+    case: vented_tank
+  expect:
+    results:
+      cpi:
+        value: -0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3109-B1
+  title: Ratio exactly 2
+  kind: boundary
+  source: '(7.1): 0.75 x 0.8 = 0.6.'
+  inputs:
+    case: dominant
+    opening_area_ratio: 2
+    cpe_opening: 0.8
+  expect:
+    results:
+      cpi:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3109-B2
+  title: Below the start of the figure
+  kind: boundary
+  source: 'μ = 0.2 < 0.33: held at 0.35.'
+  inputs:
+    case: distributed
+    opening_ratio: 0.2
+    height_depth_ratio: 1
+  expect:
+    warnings:
+    - below_figure
+    results:
+      cpi:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3109-R1
+  title: Face not dominant
+  kind: reject
+  source: Ratio 1.5 < 2.
+  inputs:
+    case: dominant
+    opening_area_ratio: 1.5
+    cpe_opening: 0.8
+  expect_error: out_of_scope

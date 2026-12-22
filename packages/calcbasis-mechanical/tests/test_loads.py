@@ -407,3 +407,24 @@ def test_en_snow_shape_coefficients_are_continuous():
 
     assert [mu1(a) for a in (0, 30, 45, 60, 75)] == pytest.approx([0.8, 0.8, 0.4, 0.0, 0.0])
     assert [mu2(a) for a in (0, 15, 30, 45)] == pytest.approx([0.8, 1.2, 1.6, 1.6])
+
+
+def test_en_orography_factor_is_continuous_at_the_joins():
+    from calcbasis_mechanical.loads.l3003_en_orography_factor import location_factor
+
+    for z in (0.0, 5.0, 30.0, 120.0):
+        up = location_factor("cliff", 0.0, z, 100.0, None, 100.0)
+        assert location_factor("cliff", 1e-9, z, 100.0, None, 100.0) == pytest.approx(up)
+        assert location_factor("hill", 1e-9, z, 100.0, 80.0, 100.0) == pytest.approx(up)
+        near = location_factor("cliff", 10.0 - 1e-9, z, 100.0, None, 100.0)
+        assert location_factor("cliff", 10.0 + 1e-9, z, 100.0, None, 100.0) == pytest.approx(near)
+
+
+def test_en_displacement_and_neighbour_heights_are_continuous():
+    from calcbasis_mechanical.loads.l3007_en_displacement_height import displacement, neighbour_height
+
+    assert displacement(15.0, 30.0 + 1e-9, 100.0) == pytest.approx(displacement(15.0, 30.0, 100.0))
+    assert displacement(15.0, 90.0 - 1e-9, 100.0) == pytest.approx(0.0, abs=1e-6)
+    for x in (60.0, 120.0):
+        below, above = (neighbour_height(80.0, 30.0, 12.0, x + e)[0] for e in (-1e-9, 1e-9))
+        assert below == pytest.approx(above)

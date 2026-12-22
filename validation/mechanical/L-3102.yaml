@@ -1,0 +1,101 @@
+calculation: mechanical/L-3102
+cases:
+- id: L-3102-V1
+  title: Purlin with 5 m²
+  kind: hand_calculation
+  source: c_pe = -2.0 + 0.8 log10(5) = -2.0 + 0.8 x 0.69897 = -1.440824.
+  inputs:
+    cpe_1: -2.0
+    cpe_10: -1.2
+    loaded_area:
+      value: 5
+      unit: m^2
+    velocity_pressure:
+      value: 0.8
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      cpe:
+        value: -1.440824
+        unit: '1'
+        rel_tol: 1.0e-06
+      external_pressure:
+        value: -1.1526592
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-3102-V2
+  title: Windward wall, area √10 m²
+  kind: hand_calculation
+  source: 'log10(√10) = 0.5: midway between 1.0 and 0.8 = 0.9.'
+  inputs:
+    cpe_1: 1.0
+    cpe_10: 0.8
+    loaded_area:
+      value: 3.1622776601683795
+      unit: m^2
+  expect:
+    results:
+      cpe:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3102-V3
+  title: Large area
+  kind: hand_calculation
+  source: 'A = 40 m² > 10: c_pe,10 = -0.8.'
+  inputs:
+    cpe_1: -1.1
+    cpe_10: -0.8
+    loaded_area:
+      value: 40
+      unit: m^2
+  expect:
+    results:
+      cpe:
+        value: -0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3102-B1
+  title: Exactly 1 m²
+  kind: boundary
+  source: 'A = 1: c_pe,1.'
+  inputs:
+    cpe_1: -1.4
+    cpe_10: -1.2
+    loaded_area:
+      value: 1
+      unit: m^2
+  expect:
+    results:
+      cpe:
+        value: -1.4
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3102-B2
+  title: Exactly 10 m²
+  kind: boundary
+  source: 'A = 10: c_pe,10.'
+  inputs:
+    cpe_1: -1.4
+    cpe_10: -1.2
+    loaded_area:
+      value: 10
+      unit: m^2
+  expect:
+    results:
+      cpe:
+        value: -1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3102-R1
+  title: Zero area
+  kind: reject
+  source: The area must be positive.
+  inputs:
+    cpe_1: -1.4
+    cpe_10: -1.2
+    loaded_area:
+      value: 0
+      unit: m^2
+  expect_error: out_of_scope

@@ -1,0 +1,184 @@
+calculation: mechanical/L-3007
+cases:
+- id: L-3007-V1
+  title: Close to 15 m high surroundings
+  kind: hand_calculation
+  source: 'x = 20 ≤ 2 x 15: min(0.8 x 15 = 12, 0.6 x 40 = 24) = 12; z_e = 28 m.'
+  inputs:
+    effect: displacement_height
+    height:
+      value: 40
+      unit: m
+    distance:
+      value: 20
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      displacement_height:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+      reference_height:
+        value: 28.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3007-V2
+  title: At 60 m
+  kind: hand_calculation
+  source: '30 < 60 < 90: 1.2 x 15 - 0.2 x 60 = 6; 0.6 x 40 = 24; z_e = 34 m.'
+  inputs:
+    effect: displacement_height
+    height:
+      value: 40
+      unit: m
+    distance:
+      value: 60
+      unit: m
+  expect:
+    results:
+      displacement_height:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      reference_height:
+        value: 34.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3007-V3
+  title: Low building, limited by 0.6 h
+  kind: hand_calculation
+  source: 0.6 x 10 = 6 < 0.8 x 12 = 9.6; z_e = 4 m.
+  inputs:
+    effect: displacement_height
+    height:
+      value: 10
+      unit: m
+    distance:
+      value: 10
+      unit: m
+    average_height:
+      value: 12
+      unit: m
+  expect:
+    results:
+      displacement_height:
+        value: 6.0
+        unit: m
+        rel_tol: 1.0e-06
+      reference_height:
+        value: 4.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3007-V4
+  title: Structure beside a slab tower
+  kind: hand_calculation
+  source: 'h_high = 80 > 2 x 30: r = 60; x = 40 ≤ r: z_n = 30 m.'
+  inputs:
+    effect: tall_neighbour
+    height:
+      value: 12
+      unit: m
+    distance:
+      value: 40
+      unit: m
+    tall_height:
+      value: 80
+      unit: m
+    tall_width:
+      value: 30
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      influence_radius:
+        value: 60.0
+        unit: m
+        rel_tol: 1.0e-06
+      reference_height:
+        value: 30.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3007-V5
+  title: Between r and 2r
+  kind: hand_calculation
+  source: 'r = 60, x = 90: z_n = 0.5 [60 - (1 - 24/60) x 30] = 21 m.'
+  inputs:
+    effect: tall_neighbour
+    height:
+      value: 12
+      unit: m
+    distance:
+      value: 90
+      unit: m
+    tall_height:
+      value: 80
+      unit: m
+    tall_width:
+      value: 30
+      unit: m
+  expect:
+    results:
+      reference_height:
+        value: 21.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3007-B1
+  title: Exactly six times the average height
+  kind: boundary
+  source: 'x = 6 h_ave = 90: h_dis = 0.'
+  inputs:
+    effect: displacement_height
+    height:
+      value: 40
+      unit: m
+    distance:
+      value: 90
+      unit: m
+  expect:
+    results:
+      displacement_height:
+        value: 0.0
+        unit: m
+        abs_tol: 1.0e-09
+      reference_height:
+        value: 40.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3007-B2
+  title: Exactly 2r
+  kind: boundary
+  source: 'x = 120 = 2r: z_n = h_low = 12 m.'
+  inputs:
+    effect: tall_neighbour
+    height:
+      value: 12
+      unit: m
+    distance:
+      value: 120
+      unit: m
+    tall_height:
+      value: 80
+      unit: m
+    tall_width:
+      value: 30
+      unit: m
+  expect:
+    results:
+      reference_height:
+        value: 12.0
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-3007-R1
+  title: Tall neighbour without its size
+  kind: reject
+  source: A.4 needs the height and width of the tall building.
+  inputs:
+    effect: tall_neighbour
+    height:
+      value: 12
+      unit: m
+    distance:
+      value: 40
+      unit: m
+  expect_error: missing_input

@@ -1,0 +1,231 @@
+calculation: mechanical/L-3306
+cases:
+- id: L-3306-V1
+  title: Steel chimney
+  kind: hand_calculation
+  source: >-
+    v_crit = 1.8 x 0.9/0.18 = 9 m/s; 1.25 x 30 = 37.5; Sc = 2 x 0.012 x 405/(1.25 x 3.24) = 2.4; Re = 1.8 x 9/15e-6
+    = 1.08e6.
+  inputs:
+    section: circular
+    width:
+      value: 1.8
+      unit: m
+    natural_frequency:
+      value: 0.9
+      unit: Hz
+    mean_velocity:
+      value: 30
+      unit: m/s
+    length:
+      value: 54
+      unit: m
+    log_decrement: 0.012
+    equivalent_mass:
+      value: 405
+      unit: kg/m
+  expect:
+    warnings:
+    - investigate
+    results:
+      critical_velocity:
+        value: 9.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_limit:
+        value: 37.5
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_ratio:
+        value: 0.24
+        unit: '1'
+        rel_tol: 1.0e-06
+      scruton_number:
+        value: 2.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 1080000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 30.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3306-V2
+  title: Stiff tube, no check needed
+  kind: hand_calculation
+  source: v_crit = 0.2 x 45/0.18 = 50 > 1.25 x 30 = 37.5.
+  inputs:
+    section: circular
+    width:
+      value: 0.2
+      unit: m
+    natural_frequency:
+      value: 45
+      unit: Hz
+    mean_velocity:
+      value: 30
+      unit: m/s
+  expect:
+    no_warnings: true
+    results:
+      critical_velocity:
+        value: 50.0
+        unit: m/s
+        rel_tol: 1.0e-06
+      velocity_ratio:
+        value: 1.33333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3306-V3
+  title: Square section
+  kind: hand_calculation
+  source: 'Figure E.1 at d/b = 1: St = 0.12; v_crit = 0.6 x 2/0.12 = 10.'
+  inputs:
+    section: rectangular
+    width:
+      value: 0.6
+      unit: m
+    natural_frequency:
+      value: 2
+      unit: Hz
+    mean_velocity:
+      value: 25
+      unit: m/s
+    depth:
+      value: 0.6
+      unit: m
+  expect:
+    warnings:
+    - investigate
+    results:
+      strouhal:
+        value: 0.12
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_velocity:
+        value: 10.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-3306-V4
+  title: Rectangle d/b = 1.5
+  kind: hand_calculation
+  source: 'Midway from 0.12 to 0.06: St = 0.09; v_crit = 0.9 x 1/0.09 = 10.'
+  inputs:
+    section: rectangular
+    width:
+      value: 0.9
+      unit: m
+    natural_frequency:
+      value: 1
+      unit: Hz
+    mean_velocity:
+      value: 25
+      unit: m/s
+    depth:
+      value: 1.35
+      unit: m
+  expect:
+    results:
+      strouhal:
+        value: 0.09
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_velocity:
+        value: 10.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-3306-V5
+  title: Compact structure
+  kind: hand_calculation
+  source: 'l/b = 10/2 = 5 ≤ 6: no check asked for although v_crit = 2 x 1/0.18 = 11.11 is low.'
+  inputs:
+    section: circular
+    width:
+      value: 2
+      unit: m
+    natural_frequency:
+      value: 1
+      unit: Hz
+    mean_velocity:
+      value: 30
+      unit: m/s
+    length:
+      value: 10
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      critical_velocity:
+        value: 11.1111111
+        unit: m/s
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3306-B1
+  title: d/b = 10, end of the figure
+  kind: boundary
+  source: St = 0.09; v_crit = 0.3 x 3/0.09 = 10.
+  inputs:
+    section: rectangular
+    width:
+      value: 0.3
+      unit: m
+    natural_frequency:
+      value: 3
+      unit: Hz
+    mean_velocity:
+      value: 20
+      unit: m/s
+    depth:
+      value: 3
+      unit: m
+  expect:
+    results:
+      strouhal:
+        value: 0.09
+        unit: '1'
+        rel_tol: 1.0e-06
+      critical_velocity:
+        value: 10.0
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: L-3306-R1
+  title: d/b above 10
+  kind: reject
+  source: No extrapolation.
+  inputs:
+    section: rectangular
+    width:
+      value: 0.3
+      unit: m
+    natural_frequency:
+      value: 3
+      unit: Hz
+    mean_velocity:
+      value: 20
+      unit: m/s
+    depth:
+      value: 3.6
+      unit: m
+  expect_error: out_of_scope
+- id: L-3306-R2
+  title: Damping without mass
+  kind: reject
+  source: Both are needed for the Scruton number.
+  inputs:
+    section: circular
+    width:
+      value: 1.8
+      unit: m
+    natural_frequency:
+      value: 0.9
+      unit: Hz
+    mean_velocity:
+      value: 30
+      unit: m/s
+    log_decrement: 0.012
+  expect_error: missing_input

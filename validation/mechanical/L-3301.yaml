@@ -1,0 +1,122 @@
+calculation: mechanical/L-3301
+cases:
+- id: L-3301-V1
+  title: 12 m building
+  kind: hand_calculation
+  source: '12/15 = 0.8 < 1: c_s c_d = 1.'
+  inputs:
+    structure: building
+    height:
+      value: 12
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      allowed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      structural_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3301-V2
+  title: Framed building 60 m, depth 20 m
+  kind: hand_calculation
+  source: 60/100 = 0.6; 60/80 = 0.75 governs.
+  inputs:
+    structure: framed_building
+    height:
+      value: 60
+      unit: m
+    depth:
+      value: 20
+      unit: m
+  expect:
+    results:
+      allowed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3301-V3
+  title: Slender chimney
+  kind: hand_calculation
+  source: '30/60 = 0.5; 30/(6.5 x 2) = 2.307692: not allowed.'
+  inputs:
+    structure: chimney
+    height:
+      value: 30
+      unit: m
+    diameter:
+      value: 2
+      unit: m
+  expect:
+    warnings:
+    - detailed_procedure
+    results:
+      allowed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      limit_ratio:
+        value: 2.30769231
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3301-V4
+  title: Facade element at 8 Hz
+  kind: hand_calculation
+  source: '5/8 = 0.625: allowed.'
+  inputs:
+    structure: facade_element
+    natural_frequency:
+      value: 8
+      unit: Hz
+  expect:
+    results:
+      allowed:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      limit_ratio:
+        value: 0.625
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3301-B1
+  title: Building exactly 15 m
+  kind: boundary
+  source: 'The limit is strict: not allowed.'
+  inputs:
+    structure: building
+    height:
+      value: 15
+      unit: m
+  expect:
+    warnings:
+    - detailed_procedure
+    results:
+      allowed:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      limit_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-3301-R1
+  title: Chimney without diameter
+  kind: reject
+  source: The diameter is needed for 6.5 b.
+  inputs:
+    structure: chimney
+    height:
+      value: 30
+      unit: m
+  expect_error: missing_input

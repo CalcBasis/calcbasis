@@ -140,7 +140,7 @@
     "wind-eurocode": {
       "name": "Wind actions to EN 1991-1-4",
       "name_zh": "风荷载（欧标 EN 1991-1-4）",
-      "description": "Wind velocity profile, turbulence and peak velocity pressure of Eurocode 1 by terrain category, with the recommended values of the code as defaults."
+      "description": "Wind velocity profile, turbulence and peak velocity pressure of Eurocode 1 by terrain category, orography, pressure coefficients, friction, natural frequency, vortex shedding and galloping, with the recommended values of the code as defaults."
     },
     "snow-eurocode": {
       "name": "Snow loads to EN 1991-1-3",
@@ -344,7 +344,7 @@
     }
   },
   "counts": {
-    "available": 1246,
+    "available": 1257,
     "hosted": 109,
     "planned": 0
   },
@@ -188857,6 +188857,207 @@
       "featured_case": "L-3002-V2"
     },
     {
+      "id": "mechanical/L-3003",
+      "name": "Orography factor c_o(z) for hills and escarpments (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Orography factor c_o(z) of EN 1991-1-4 Annex A.3 for isolated hills, ridges, cliffs and escarpments: the location factor s from the empirical expressions behind Figures A.2 and A.3, then c_o = 1 + 2sΦ for slopes from 0.05 to 0.3 and 1 + 0.6s for steeper ones.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "feature",
+          "description": "hill (hills and ridges) or cliff (cliffs and escarpments).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "hill",
+            "cliff"
+          ]
+        },
+        {
+          "name": "feature_height",
+          "description": "Effective height of the feature.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "H",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "H"
+        },
+        {
+          "name": "upwind_length",
+          "description": "Actual length of the upwind slope in the wind direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L_u",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{u}"
+        },
+        {
+          "name": "downwind_length",
+          "description": "Actual length of the downwind slope (hills and ridges, for sites past the crest).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L_{d}"
+        },
+        {
+          "name": "distance_from_crest",
+          "description": "Horizontal distance from the top of the crest, negative upwind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "m",
+          "symbol_latex": "x"
+        },
+        {
+          "name": "height",
+          "description": "Height above the ground level of the site.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "orography_factor",
+          "description": "Orography factor at height z.",
+          "unit": "1",
+          "symbol": "c_o",
+          "symbol_latex": "c_o"
+        },
+        {
+          "name": "location_factor",
+          "description": "Orographic location factor.",
+          "unit": "1",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "upwind_slope",
+          "description": "Upwind slope H/Lu.",
+          "unit": "1",
+          "symbol": "Φ",
+          "symbol_latex": "\\Phi"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_length",
+          "description": "Effective length of the upwind slope.",
+          "unit": "m",
+          "symbol": "L_e",
+          "symbol_latex": "L_e"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "Φ = H/L_u; L_e = L_u for Φ < 0.3, H/0.3 otherwise",
+          "latex": "\\Phi = H/L_u, \\quad L_e = L_u\\ (\\Phi < 0.3),\\ H/0.3\\ (\\Phi \\ge 0.3)"
+        },
+        {
+          "text": "c_o = 1 for Φ < 0.05; 1 + 2 s Φ for 0.05 ≤ Φ < 0.3; 1 + 0.6 s for Φ ≥ 0.3",
+          "latex": "c_o = 1\\ (\\Phi < 0.05), \\quad 1 + 2 s \\Phi\\ (\\Phi < 0.3), \\quad 1 + 0.6 s\\ (\\Phi \\ge 0.3)"
+        },
+        {
+          "text": "s = A exp(B x/L_u) upwind, s = A exp(B x/L_d) downwind of hills",
+          "latex": "s = A\\, e^{B x/L_u}\\ (x \\le 0), \\quad s = A\\, e^{B x/L_d}\\ \\text{(hills, } x > 0)"
+        }
+      ],
+      "assumptions": [
+        "The feature is isolated; the wind blows straight across it.",
+        "Within 0.1 Le downwind of a cliff crest s is interpolated between the crest value at the actual height and the value at x = 0.1 Le."
+      ],
+      "limitations": [
+        "Not for undulating or mountainous regions, and not for funnelling in valleys (A.3(4)).",
+        "The code asks for orography only within the distances of A.3(3); a warning marks sites beyond them."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex A.3, expressions (A.1) to (A.13), Table A.2",
+          "note": "Location factor s from the empirical expressions for upwind slopes, cliffs and hills; s = 0 beyond the stated ranges. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3004",
+        "mechanical/L-3005",
+        "mechanical/L-3002"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3003.yaml"
+      },
+      "name_zh": "欧标地形系数 co(z)：山丘、山脊、悬崖与陡坡（EN 1991-1-4 附录 A.3）",
+      "keywords": [
+        "EN 1991-1-4",
+        "orography factor",
+        "co(z)",
+        "topography",
+        "hill",
+        "ridge",
+        "escarpment",
+        "cliff",
+        "欧标地形系数",
+        "山丘山脊",
+        "悬崖陡坡"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3003-en-orography-factor",
+      "guidance": "Use this for a site on or near an isolated hill, ridge, cliff or escarpment, to raise the mean wind velocity by the orography factor.",
+      "updated": "2026-12-22T13:45:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3003-V1"
+    },
+    {
       "id": "mechanical/L-3004",
       "name": "Mean wind velocity v_m(z) and turbulence intensity I_v(z) (EN 1991-1-4)",
       "version": "1.0.0",
@@ -189360,6 +189561,2178 @@
         }
       ],
       "featured_case": "L-3005-V1"
+    },
+    {
+      "id": "mechanical/L-3007",
+      "name": "Displacement height and tall neighbours (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Reference height for the peak velocity pressure when the surroundings matter: the displacement height h_dis of closely spaced buildings in terrain category IV (A.5), or the raised height z_n for a low structure near a building more than twice as tall as its surroundings (A.4).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "effect",
+          "description": "displacement_height (dense low buildings upwind, A.5) or tall_neighbour (A.4).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "displacement_height",
+            "tall_neighbour"
+          ]
+        },
+        {
+          "name": "height",
+          "description": "Height of the structure being designed (h, or h_low beside a tall building).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "distance",
+          "description": "Distance to the upwind obstruction or to the tall building.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "x",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "x"
+        },
+        {
+          "name": "average_height",
+          "description": "Average height of the surrounding structures.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_ave",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "default": {
+            "value": 15.0,
+            "reason": "A.5(1): 15 m for terrain category IV without better information.",
+            "unit": "m"
+          },
+          "symbol_latex": "h_{\\mathrm{ave}}"
+        },
+        {
+          "name": "tall_height",
+          "description": "Height of the tall neighbour.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_high",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{\\mathrm{high}}"
+        },
+        {
+          "name": "tall_width",
+          "description": "Larger plan dimension of the tall neighbour.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_large",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d_{\\mathrm{large}}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reference_height",
+          "description": "Height at which to take the peak velocity pressure.",
+          "unit": "m",
+          "symbol": "z_e",
+          "symbol_latex": "z_e"
+        },
+        {
+          "name": "displacement_height",
+          "description": "Displacement height.",
+          "unit": "m",
+          "symbol": "h_dis",
+          "symbol_latex": "h_{\\mathrm{dis}}"
+        },
+        {
+          "name": "influence_radius",
+          "description": "Radius of influence of the tall building.",
+          "unit": "m",
+          "symbol": "r",
+          "symbol_latex": "r"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "h_dis = min(0.8 h_ave, 0.6 h) for x ≤ 2 h_ave; min(1.2 h_ave − 0.2 x, 0.6 h) to 6 h_ave; then 0",
+          "latex": "h_{dis} = \\min(0.8 h_{ave},\\ 0.6 h)\\ (x \\le 2 h_{ave}), \\quad \\min(1.2 h_{ave} - 0.2 x,\\ 0.6 h)\\ (x < 6 h_{ave})"
+        },
+        {
+          "text": "z_n = r/2 for x ≤ r; ½[r − (1 − 2 h/r)(x − r)] to 2r; then h",
+          "latex": "z_n = \\tfrac{1}{2} r\\ (x \\le r), \\quad z_n = \\tfrac{1}{2}\\left[r - (1 - 2h/r)(x - r)\\right]\\ (r < x < 2r)"
+        },
+        {
+          "text": "r = h_high, not more than 2 d_large",
+          "latex": "r = \\min(h_{high},\\ 2 d_{large})"
+        }
+      ],
+      "assumptions": [
+        "With a displacement height the velocity profile is lifted by h_dis: z_e = h − h_dis."
+      ],
+      "limitations": [
+        "The rules depend on the wind direction: repeat for each 30° sector.",
+        "A.5 is meant for terrain category IV; A.4 is a first approximation."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex A.4, expression (A.14), and A.5, expression (A.15)",
+          "note": "z_n beside a building more than twice as high as h_ave, disregarded when h_low exceeds half of h_high; displacement height h_dis by upwind spacing. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3005",
+        "mechanical/L-3002",
+        "mechanical/L-3009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3007.yaml"
+      },
+      "name_zh": "欧标位移高度 hdis 与邻近高层建筑的影响（EN 1991-1-4 附录 A.4、A.5）",
+      "keywords": [
+        "EN 1991-1-4",
+        "displacement height",
+        "hdis",
+        "neighbouring structures",
+        "high-rise neighbour",
+        "位移高度",
+        "邻近高层建筑",
+        "密集建筑"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3007-en-displacement-height",
+      "guidance": "Use this for a building behind closely spaced lower buildings, or for a low structure beside a much taller one.",
+      "updated": "2026-12-22T13:45:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3007-V1"
+    },
+    {
+      "id": "mechanical/L-3009",
+      "name": "Reference height of windward walls (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Reference height z_e for the velocity pressure at a level of the windward wall (zone D) of a rectangular building by EN 1991-1-4 Figure 7.4: one part up to h = b, two parts up to 2b, and above that a bottom part b, a top part b and horizontal strips between.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "building_height",
+          "description": "Height of the building.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "building_width",
+          "description": "Crosswind width of the building.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "level",
+          "description": "Level on the wall, above ground.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "z",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "z"
+        },
+        {
+          "name": "strips",
+          "description": "Number of equal strips in the middle region (h > 2b).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 200.0,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1.0,
+            "reason": "One strip is the safe choice; the code leaves the strip height open.",
+            "unit": "1"
+          },
+          "symbol_latex": "n"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "reference_height",
+          "description": "Reference height at the level.",
+          "unit": "m",
+          "symbol": "z_e",
+          "symbol_latex": "z_e"
+        },
+        {
+          "name": "parts",
+          "description": "Number of parts the wall is divided into.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "strip_height",
+          "description": "Height of a strip in the middle region.",
+          "unit": "m",
+          "symbol": "h_strip",
+          "symbol_latex": "h_{strip}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "h ≤ b: z_e = h",
+          "latex": "h \\le b:\\ z_e = h"
+        },
+        {
+          "text": "b < h ≤ 2b: z_e = b up to z = b, then h",
+          "latex": "b < h \\le 2b:\\ z_e = b\\ (z \\le b),\\ h\\ (z > b)"
+        },
+        {
+          "text": "h > 2b: z_e = b at the bottom, the top of each strip between, h over the top b",
+          "latex": "h > 2b:\\ z_e = b,\\ b + i\\,(h - 2b)/n,\\ h"
+        }
+      ],
+      "assumptions": [
+        "The velocity pressure is uniform over each part; z_e is the upper edge of the part."
+      ],
+      "limitations": [
+        "Windward wall only. For side and leeward walls the recommended reference height is the building height."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.2.2(1), Figure 7.4",
+          "note": "Division of the windward wall into parts by h/b; z_e is the top of each part. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3005",
+        "mechanical/L-3102",
+        "mechanical/L-3111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3009.yaml"
+      },
+      "name_zh": "欧标迎风墙参考高度 ze 与沿高度的风压分段（EN 1991-1-4 图 7.4）",
+      "keywords": [
+        "EN 1991-1-4",
+        "reference height",
+        "ze",
+        "windward wall",
+        "pressure profile",
+        "欧标参考高度",
+        "沿高度风压分布",
+        "迎风墙"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3009-en-reference-height",
+      "guidance": "Use this to find the height at which to take the velocity pressure for each part of a windward wall of a tall building.",
+      "updated": "2026-12-22T13:45:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3009-V1"
+    },
+    {
+      "id": "mechanical/L-3102",
+      "name": "External pressure coefficient by loaded area (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "External pressure coefficient c_pe for a loaded area between 1 and 10 m² by the logarithmic interpolation of EN 1991-1-4 Figure 7.2 between c_pe,1 (small elements and fixings) and c_pe,10 (overall structure), and the external wind pressure w_e = q_p c_pe.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "cpe_1",
+          "description": "Local coefficient for 1 m² (Tables 7.1 to 7.5).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_pe,1",
+          "unit": "1",
+          "symbol_latex": "c_{pe,1}"
+        },
+        {
+          "name": "cpe_10",
+          "description": "Overall coefficient for 10 m² (Tables 7.1 to 7.5).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_pe,10",
+          "unit": "1",
+          "symbol_latex": "c_{pe,10}"
+        },
+        {
+          "name": "loaded_area",
+          "description": "Loaded area of the element.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m^2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "velocity_pressure",
+          "description": "Peak velocity pressure at the reference height, for the wind pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_p",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "q_{p}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cpe",
+          "description": "External pressure coefficient for the loaded area.",
+          "unit": "1",
+          "symbol": "c_pe",
+          "symbol_latex": "c_{\\mathrm{pe}}"
+        },
+        {
+          "name": "external_pressure",
+          "description": "External wind pressure (negative is suction).",
+          "unit": "kN/m^2",
+          "symbol": "w_e",
+          "symbol_latex": "w_{e}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "c_pe = c_pe,1 − (c_pe,1 − c_pe,10) log10(A) for 1 m² < A < 10 m²",
+          "latex": "c_{pe} = c_{pe,1} - (c_{pe,1} - c_{pe,10}) \\log_{10} A"
+        },
+        {
+          "text": "w_e = q_p c_pe",
+          "latex": "w_e = q_p\\, c_{pe}"
+        }
+      ],
+      "assumptions": [
+        "Below 1 m² c_pe,1 applies and above 10 m² c_pe,10."
+      ],
+      "limitations": [
+        "The coefficients are inputs from the table of the wall or roof zone; both of the same zone."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.2.1(1), Figure 7.2",
+          "note": "Recommended logarithmic interpolation between 1 and 10 m². Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3005",
+        "mechanical/L-3109",
+        "mechanical/L-3009"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3102.yaml"
+      },
+      "name_zh": "欧标外压系数 cpe 按受荷面积插值（1 至 10 m²，EN 1991-1-4）",
+      "keywords": [
+        "EN 1991-1-4",
+        "cpe",
+        "cpe,1",
+        "cpe,10",
+        "loaded area",
+        "cladding pressure",
+        "外压系数插值",
+        "受荷面积",
+        "欧标围护风压"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3102-en-cpe-loaded-area",
+      "guidance": "Use this for cladding, purlins and fixings whose loaded area lies between 1 and 10 square metres.",
+      "updated": "2026-12-22T13:45:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3102-V1"
+    },
+    {
+      "id": "mechanical/L-3109",
+      "name": "Internal pressure coefficient c_pi (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Internal pressure coefficient of EN 1991-1-4 7.2.9: a fraction 0.75 to 0.90 of the external coefficient for a building with a dominant face, Figure 7.13 by opening ratio μ and h/d for distributed openings, +0.2 and −0.3 when μ cannot be estimated, and the values for open silos, chimneys and vented tanks.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "case",
+          "description": "dominant, distributed, unknown (μ not estimated), open_silo_or_chimney or vented_tank.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "dominant",
+            "distributed",
+            "unknown",
+            "open_silo_or_chimney",
+            "vented_tank"
+          ]
+        },
+        {
+          "name": "opening_area_ratio",
+          "description": "Openings in the dominant face divided by the openings and leakage of all other faces.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "R_A",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{A}"
+        },
+        {
+          "name": "cpe_opening",
+          "description": "External pressure coefficient at the openings of the dominant face (area-weighted).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "c_pe",
+          "unit": "1",
+          "symbol_latex": "c_{\\mathrm{pe}}"
+        },
+        {
+          "name": "opening_ratio",
+          "description": "Area of openings where c_pe is negative or zero, divided by the area of all openings.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu"
+        },
+        {
+          "name": "height_depth_ratio",
+          "description": "Height over depth of the building in the wind direction.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h/d",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{h/d}"
+        },
+        {
+          "name": "velocity_pressure",
+          "description": "Peak velocity pressure at the internal reference height, for the pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_p",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "q_{p}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "cpi",
+          "description": "Internal pressure coefficient.",
+          "unit": "1",
+          "symbol": "c_pi",
+          "symbol_latex": "c_{\\mathrm{pi}}"
+        },
+        {
+          "name": "cpi_alternative",
+          "description": "Second value to check when μ is unknown.",
+          "unit": "1",
+          "symbol": "c_pi,2",
+          "symbol_latex": "c_{pi,2}"
+        },
+        {
+          "name": "internal_pressure",
+          "description": "Internal wind pressure for c_pi.",
+          "unit": "kN/m^2",
+          "symbol": "w_i",
+          "symbol_latex": "w_{i}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "dominant_factor",
+          "description": "Fraction of c_pe for a dominant face.",
+          "unit": "1",
+          "symbol": "k_d",
+          "symbol_latex": "k_{d}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "dominant face: c_pi = 0.75 c_pe at R_A = 2, 0.90 c_pe from R_A = 3, linear between",
+          "latex": "c_{pi} = 0.75\\, c_{pe}\\ (R_A = 2), \\quad 0.90\\, c_{pe}\\ (R_A \\ge 3)"
+        },
+        {
+          "text": "distributed: c_pi from 0.35 at μ = 0.33 to −0.3 at μ = 0.9 (h/d ≤ 0.25) or −0.5 at 0.95 (h/d ≥ 1)",
+          "latex": "c_{pi}(\\mu):\\ 0.35 \\to -0.3\\ (h/d \\le 0.25),\\ 0.35 \\to -0.5\\ (h/d \\ge 1)"
+        },
+        {
+          "text": "w_i = q_p c_pi",
+          "latex": "w_i = q_p\\, c_{pi}"
+        }
+      ],
+      "assumptions": [
+        "Between h/d = 0.25 and 1.0 the two lines of Figure 7.13 are interpolated linearly."
+      ],
+      "limitations": [
+        "Not for buildings where two or more sides are more than 30 % open; use the rules for canopy roofs and free-standing walls.",
+        "A door or window that would be dominant when open but is assumed shut in storms needs an accidental design situation (7.2.9(3))."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.2.9, expressions (7.1) to (7.5), Figure 7.13",
+          "note": "Dominant face 0.75 and 0.90; end points of the two lines read from Figure 7.13; +0.2 and −0.3 from Note 2; −0.60 open silos and chimneys; −0.40 vented tanks. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3102",
+        "mechanical/L-3005"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 9,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 4,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3109.yaml"
+      },
+      "name_zh": "欧标内压系数 cpi（主导洞口、开孔率 μ，EN 1991-1-4 7.2.9）",
+      "keywords": [
+        "EN 1991-1-4",
+        "internal pressure coefficient",
+        "cpi",
+        "dominant opening",
+        "opening ratio",
+        "欧标内压系数",
+        "主导洞口",
+        "开孔率"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3109-en-internal-pressure",
+      "guidance": "Use this for the internal pressure that acts together with the external pressure on walls and roofs.",
+      "updated": "2026-12-22T13:45:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3109-V1"
+    },
+    {
+      "id": "mechanical/L-3111",
+      "name": "Lack of correlation of windward and leeward pressure (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Factor 0.85 (h/d ≤ 1) to 1.0 (h/d ≥ 5) that EN 1991-1-4 7.2.2(3) allows on the resulting force of windward and leeward walls because their peaks do not occur together, and the overall net coefficient and pressure of the building.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "building_height",
+          "description": "Height of the building.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "building_depth",
+          "description": "Depth of the building in the wind direction.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "cpe_windward",
+          "description": "Coefficient of the windward wall (zone D, positive).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_pe,D",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "c_{pe,D}"
+        },
+        {
+          "name": "cpe_leeward",
+          "description": "Coefficient of the leeward wall (zone E, negative).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "c_pe,E",
+          "unit": "1",
+          "range": {
+            "hard_max": 0.0,
+            "unit": "1"
+          },
+          "symbol_latex": "c_{pe,E}"
+        },
+        {
+          "name": "velocity_pressure",
+          "description": "Peak velocity pressure, for the net pressure.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q_p",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "q_{p}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "net_coefficient",
+          "description": "Net coefficient of both walls with the factor.",
+          "unit": "1",
+          "symbol": "c_net",
+          "symbol_latex": "c_{\\mathrm{net}}"
+        },
+        {
+          "name": "correlation_factor",
+          "description": "Factor for the lack of correlation.",
+          "unit": "1",
+          "symbol": "k_c",
+          "symbol_latex": "k_c"
+        },
+        {
+          "name": "net_pressure",
+          "description": "Net pressure on the building.",
+          "unit": "kN/m^2",
+          "symbol": "w_net",
+          "symbol_latex": "w_{\\mathrm{net}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "height_depth_ratio",
+          "description": "Height over depth.",
+          "unit": "1",
+          "symbol": "h/d",
+          "symbol_latex": "\\mathrm{h/d}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "k_c = 0.85 for h/d ≤ 1, 1.0 for h/d ≥ 5, linear between",
+          "latex": "k_c = 0.85\\ (h/d \\le 1), \\quad 1.0\\ (h/d \\ge 5)"
+        },
+        {
+          "text": "c_net = k_c (c_pe,D − c_pe,E)",
+          "latex": "c_{net} = k_c\\,(c_{pe,D} - c_{pe,E})"
+        },
+        {
+          "text": "w_net = q_p c_net",
+          "latex": "w_{net} = q_p\\, c_{net}"
+        }
+      ],
+      "assumptions": [
+        "The same velocity pressure applies to both walls when the net pressure is asked for."
+      ],
+      "limitations": [
+        "For the overall force on the structure only, not for single walls or cladding.",
+        "The recommendation covers walls (5.3(5)); a National Annex may extend it."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.2.2(3) and 5.3(5)",
+          "note": "Resulting force times 1 for h/d ≥ 5 and 0.85 for h/d ≤ 1, linear between. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3102",
+        "mechanical/L-3009",
+        "mechanical/L-3301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3111.yaml"
+      },
+      "name_zh": "欧标迎风面与背风面风压相关性折减（EN 1991-1-4 7.2.2(3)）",
+      "keywords": [
+        "EN 1991-1-4",
+        "lack of correlation",
+        "windward leeward",
+        "0.85",
+        "zones D and E",
+        "风压相关性折减",
+        "迎风面背风面"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3111-en-lack-of-correlation",
+      "guidance": "Use this for the overall wind force on a building from windward and leeward walls together.",
+      "updated": "2026-12-22T13:45:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3111-V1"
+    },
+    {
+      "id": "mechanical/L-3204",
+      "name": "Wind friction force on a building (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Friction force F_fr = c_fr q_p A_fr of wind blowing along a rectangular building with a flat or duopitch roof: friction coefficient by surface, area of walls and roof beyond min(2b, 4h) from the upwind edge, and the check whether friction may be left out.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "building_height",
+          "description": "Height of the building (ridge).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "building_width",
+          "description": "Width across the wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "building_length",
+          "description": "Length along the wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "eaves_height",
+          "description": "Eaves height of a duopitch roof with its ridge along the wind (same as h if omitted).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_e",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h_{e}"
+        },
+        {
+          "name": "surface",
+          "description": "smooth (steel, smooth concrete), rough (rough concrete, tar boards) or very_rough (ripples, ribs, folds).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "smooth",
+            "rough",
+            "very_rough"
+          ]
+        },
+        {
+          "name": "velocity_pressure",
+          "description": "Peak velocity pressure at the building height.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "q_p",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "q_{p}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "friction_force",
+          "description": "Friction force in the wind direction.",
+          "unit": "kN",
+          "symbol": "F_fr",
+          "symbol_latex": "F_{\\mathrm{fr}}"
+        },
+        {
+          "name": "friction_area",
+          "description": "Reference area for friction.",
+          "unit": "m^2",
+          "symbol": "A_fr",
+          "symbol_latex": "A_{\\mathrm{fr}}"
+        },
+        {
+          "name": "friction_coefficient",
+          "description": "Friction coefficient.",
+          "unit": "1",
+          "symbol": "c_fr",
+          "symbol_latex": "c_{\\mathrm{fr}}"
+        },
+        {
+          "name": "start_distance",
+          "description": "Distance from the upwind edge where friction starts.",
+          "unit": "m",
+          "symbol": "x_fr",
+          "symbol_latex": "x_{\\mathrm{fr}}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "area_ratio",
+          "description": "Parallel area over perpendicular area.",
+          "unit": "1",
+          "symbol": "R_A",
+          "symbol_latex": "R_{A}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "x_fr = min(2b, 4h)",
+          "latex": "x_{fr} = \\min(2b,\\ 4h)"
+        },
+        {
+          "text": "A_fr = [2 h_e + 2 √((b/2)² + (h − h_e)²)] (d − x_fr)",
+          "latex": "A_{fr} = \\left[2 h_e + 2\\sqrt{(b/2)^2 + (h - h_e)^2}\\right](d - x_{fr})"
+        },
+        {
+          "text": "F_fr = c_fr q_p A_fr",
+          "latex": "F_{fr} = c_{fr}\\, q_p\\, A_{fr}"
+        }
+      ],
+      "assumptions": [
+        "Walls and roof have the same surface; the roof is flat or a symmetric duopitch.",
+        "The velocity pressure is taken at the building height, as 7.5(4) asks."
+      ],
+      "limitations": [
+        "Free-standing walls and canopies have other reference areas (Figure 7.22)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "7.5, Table 7.10, Figure 7.22; 5.3(3) expression (5.7) and 5.3(4)",
+          "note": "c_fr 0.01, 0.02 and 0.04; friction area beyond the smaller of 2b and 4h; friction disregarded when the parallel area is at most 4 times the perpendicular area. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3005",
+        "mechanical/L-3111"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3204.yaml"
+      },
+      "name_zh": "欧标风摩擦系数与摩擦力 Ffr（EN 1991-1-4 7.5）",
+      "keywords": [
+        "EN 1991-1-4",
+        "wind friction",
+        "friction coefficient",
+        "cfr",
+        "Ffr",
+        "long building",
+        "欧标风摩擦力",
+        "风摩擦系数",
+        "长厂房纵向风"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3204-en-wind-friction",
+      "guidance": "Use this for wind blowing along a long building, where friction on walls and roof adds to the longitudinal force.",
+      "updated": "2026-12-22T13:45:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3204-V1"
+    },
+    {
+      "id": "mechanical/L-3301",
+      "name": "Structural factor c_s c_d = 1 conditions (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Checks the four conditions of EN 1991-1-4 6.2 under which the structural factor c_s c_d may be taken as 1: buildings under 15 m, facade and roof elements above 5 Hz, framed buildings with structural walls under 100 m and 4 times the depth, and circular chimneys under 60 m and 6.5 diameters.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "structure",
+          "description": "building, framed_building (with structural walls), chimney (circular) or facade_element.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "building",
+            "framed_building",
+            "chimney",
+            "facade_element"
+          ]
+        },
+        {
+          "name": "height",
+          "description": "Height of the building or chimney.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "depth",
+          "description": "In-wind depth of a framed building.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "diameter",
+          "description": "Diameter of a chimney.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "Natural frequency of a facade or roof element.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "n_1",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "n_{1}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "allowed",
+          "description": "1 if c_s c_d may be taken as 1, otherwise 0.",
+          "unit": "1",
+          "symbol": "I_1",
+          "symbol_latex": "I_1"
+        },
+        {
+          "name": "limit_ratio",
+          "description": "Largest ratio to a limit; below 1 meets every limit.",
+          "unit": "1",
+          "symbol": "R_lim",
+          "symbol_latex": "R_{lim}"
+        },
+        {
+          "name": "structural_factor",
+          "description": "Structural factor, when the condition is met.",
+          "unit": "1",
+          "symbol": "c_s c_d",
+          "symbol_latex": "c_s c_d"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "building: h < 15 m",
+          "latex": "\\text{building: } h < 15\\ \\text{m}"
+        },
+        {
+          "text": "framed building: h < 100 m and h < 4d",
+          "latex": "\\text{framed building: } h < 100\\ \\text{m},\\ h < 4d"
+        },
+        {
+          "text": "chimney: h < 60 m and h < 6.5b",
+          "latex": "\\text{chimney: } h < 60\\ \\text{m},\\ h < 6.5 b"
+        },
+        {
+          "text": "facade or roof element: n_1 > 5 Hz",
+          "latex": "\\text{facade or roof element: } n_1 > 5\\ \\text{Hz}"
+        }
+      ],
+      "assumptions": [
+        "The limits are strict: a value equal to a limit does not meet the condition."
+      ],
+      "limitations": [
+        "Bridges are covered by Section 8 of the code, and other civil engineering works need 6.3 or Annex D."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.2(1) a) to f)",
+          "note": "Conditions for c_s c_d = 1. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3305",
+        "mechanical/L-3306"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3301.yaml"
+      },
+      "name_zh": "欧标结构系数 cscd 取 1.0 的条件（EN 1991-1-4 6.2）",
+      "keywords": [
+        "EN 1991-1-4",
+        "structural factor",
+        "cscd",
+        "dynamic response",
+        "结构系数cscd",
+        "欧标风振",
+        "cscd取1"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3301-en-cscd-unity",
+      "guidance": "Use this first to see whether the dynamic response can be left out before going into the detailed procedure.",
+      "updated": "2026-12-22T13:45:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3301-V1"
+    },
+    {
+      "id": "mechanical/L-3305",
+      "name": "Approximate fundamental frequency (EN 1991-1-4 Annex F)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Approximate fundamental frequency by EN 1991-1-4 Annex F.2: cantilever with an end mass from its self-weight displacement, multi-storey building 46/h, chimney from diameter, effective height and weight ratio, and the ovalling mode of a long cylindrical shell without stiffening rings.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "method",
+          "description": "tip_displacement, building, chimney or ovalling.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "tip_displacement",
+            "building",
+            "chimney",
+            "ovalling"
+          ]
+        },
+        {
+          "name": "self_weight_displacement",
+          "description": "Largest displacement under self weight applied in the direction of vibration.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "x_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "x_1"
+        },
+        {
+          "name": "height",
+          "description": "Height of the building, or upper part h1 of a chimney.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "base_height",
+          "description": "Height of the widened or lower part of a chimney below h1.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "A chimney of constant diameter has no separate base part.",
+            "unit": "m"
+          },
+          "symbol_latex": "h_2"
+        },
+        {
+          "name": "diameter",
+          "description": "Top diameter of the chimney, or diameter of the shell.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "chimney_material",
+          "description": "steel or concrete_or_masonry.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "steel",
+            "concrete_or_masonry"
+          ]
+        },
+        {
+          "name": "structural_weight_ratio",
+          "description": "Weight of the parts that give stiffness over the total weight of the chimney.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_s/W_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "Without lining or insulation the whole weight is structural.",
+            "unit": "1"
+          },
+          "symbol_latex": "W_{\\mathrm{s/W_t}}"
+        },
+        {
+          "name": "shell_thickness",
+          "description": "Shell thickness.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "t",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Young's modulus of the shell.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "Pa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Pa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shell_mass",
+          "description": "Mass of the shell per unit area.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_s",
+          "unit": "kg/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m^2"
+          },
+          "symbol_latex": "\\mu_s"
+        },
+        {
+          "name": "poisson_ratio",
+          "description": "Poisson's ratio of the shell.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 0.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.3,
+            "reason": "Structural steel.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "frequency",
+          "description": "Fundamental frequency.",
+          "unit": "Hz",
+          "symbol": "n_1",
+          "symbol_latex": "n_{1}"
+        },
+        {
+          "name": "period",
+          "description": "Period.",
+          "unit": "s",
+          "symbol": "T_1",
+          "symbol_latex": "T_1"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "effective_height",
+          "description": "Effective height of the chimney.",
+          "unit": "m",
+          "symbol": "h_eff",
+          "symbol_latex": "h_{\\mathrm{eff}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "n_1 = √(g/x_1)/(2π)",
+          "latex": "n_1 = \\dfrac{1}{2\\pi}\\sqrt{\\dfrac{g}{x_1}}"
+        },
+        {
+          "text": "n_1 = 46/h",
+          "latex": "n_1 = \\dfrac{46}{h}"
+        },
+        {
+          "text": "n_1 = ε_1 b/h_eff² √(W_s/W_t), h_eff = h_1 + h_2/3, ε_1 = 1000 steel, 700 concrete and masonry",
+          "latex": "n_1 = \\dfrac{\\varepsilon_1 b}{h_{eff}^2}\\sqrt{\\dfrac{W_s}{W_t}}, \\quad h_{eff} = h_1 + \\dfrac{h_2}{3}"
+        },
+        {
+          "text": "n_1,0 = 0.492 √(t³ E/(μ_s (1 − ν²) b⁴))",
+          "latex": "n_{1,0} = 0.492\\sqrt{\\dfrac{t^3 E}{\\mu_s (1 - \\nu^2) b^4}}"
+        }
+      ],
+      "assumptions": [
+        "Linear elastic behaviour; g = 9.81 m/s²."
+      ],
+      "limitations": [
+        "Estimates for a first design; use a structural model where the dynamic response governs.",
+        "The bridge formulas (F.6) to (F.11), mode shapes and damping values are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex F.2, expressions (F.1) to (F.5)",
+          "note": "ε1 = 1000 for steel and 700 for concrete and masonry chimneys; ovalling constant 0.492. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3301",
+        "mechanical/L-3306",
+        "mechanical/L-3309"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3305.yaml"
+      },
+      "name_zh": "欧标结构基本自振频率近似公式（建筑、烟囱、壳体椭圆振型，EN 1991-1-4 附录 F）",
+      "keywords": [
+        "EN 1991-1-4",
+        "fundamental frequency",
+        "natural frequency",
+        "46/h",
+        "chimney frequency",
+        "ovalling frequency",
+        "欧标自振频率",
+        "烟囱自振频率",
+        "椭圆振型频率"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3305-en-fundamental-frequency",
+      "guidance": "Use this for a first estimate of the natural frequency that the dynamic wind checks need.",
+      "updated": "2026-12-22T13:45:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3305-V1"
+    },
+    {
+      "id": "mechanical/L-3306",
+      "name": "Vortex shedding: critical wind velocity (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Critical wind velocity v_crit = b n/St for vortex shedding by EN 1991-1-4 Annex E.1, with the Strouhal number of circular and sharp-edged rectangular sections, the 1.25 v_m criterion, the Scruton number and the Reynolds number at the critical velocity.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "circular, rectangular (sharp corners) or given (your own Strouhal number).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "circular",
+            "rectangular",
+            "given"
+          ]
+        },
+        {
+          "name": "width",
+          "description": "Crosswind width where the modal deflection is largest; outer diameter of a circle.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth of a rectangular section along the wind.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "strouhal_number",
+          "description": "Strouhal number, for section given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "St",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mathrm{St}"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "Natural frequency of the cross-wind bending mode.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_y",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "n_{y}"
+        },
+        {
+          "name": "mean_velocity",
+          "description": "Characteristic 10-minute mean wind velocity where shedding occurs.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_m",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_m"
+        },
+        {
+          "name": "length",
+          "description": "Length or height of the structure, for the slenderness criterion.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "l",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "l"
+        },
+        {
+          "name": "log_decrement",
+          "description": "Structural damping as logarithmic decrement (Annex F.5 or a measurement).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "δ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\delta_s"
+        },
+        {
+          "name": "equivalent_mass",
+          "description": "Equivalent mass per unit length of the mode (Annex F.4).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "m_e",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "m_e"
+        },
+        {
+          "name": "air_density",
+          "description": "Air density.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m^3"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value of EN 1991-1-4.",
+            "unit": "kg/m^3"
+          },
+          "symbol_latex": "\\rho"
+        },
+        {
+          "name": "kinematic_viscosity",
+          "description": "Kinematic viscosity of the air.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ν",
+          "unit": "m^2/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m^2/s"
+          },
+          "default": {
+            "value": 1.5e-05,
+            "reason": "Value given in E.1.3.4.",
+            "unit": "m^2/s"
+          },
+          "symbol_latex": "\\nu"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_velocity",
+          "description": "Critical wind velocity of the mode.",
+          "unit": "m/s",
+          "symbol": "v_crit",
+          "symbol_latex": "v_{crit}"
+        },
+        {
+          "name": "velocity_limit",
+          "description": "Limit 1.25 v_m above which no check is needed.",
+          "unit": "m/s",
+          "symbol": "1.25 v_m",
+          "symbol_latex": "1.25\\, v_m"
+        },
+        {
+          "name": "velocity_ratio",
+          "description": "Critical velocity over the limit.",
+          "unit": "1",
+          "symbol": "R_v",
+          "symbol_latex": "R_{v}"
+        },
+        {
+          "name": "strouhal",
+          "description": "Strouhal number used.",
+          "unit": "1",
+          "symbol": "S_t",
+          "symbol_latex": "S_{t}"
+        },
+        {
+          "name": "scruton_number",
+          "description": "Scruton number.",
+          "unit": "1",
+          "symbol": "Sc",
+          "symbol_latex": "Sc"
+        },
+        {
+          "name": "reynolds_number",
+          "description": "Reynolds number at the critical velocity.",
+          "unit": "1",
+          "symbol": "Re",
+          "symbol_latex": "Re"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "slenderness",
+          "description": "Largest over smallest crosswind dimension.",
+          "unit": "1",
+          "symbol": "l/b",
+          "symbol_latex": "\\mathrm{l/b}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "v_crit = b n_y/St",
+          "latex": "v_{crit} = \\dfrac{b\\, n_y}{St}"
+        },
+        {
+          "text": "no check needed when v_crit > 1.25 v_m",
+          "latex": "v_{crit} > 1.25\\, v_m"
+        },
+        {
+          "text": "Sc = 2 δ_s m_e/(ρ b²)",
+          "latex": "Sc = \\dfrac{2\\, \\delta_s\\, m_e}{\\rho\\, b^2}"
+        },
+        {
+          "text": "Re = b v_crit/ν",
+          "latex": "Re = \\dfrac{b\\, v_{crit}}{\\nu}"
+        }
+      ],
+      "assumptions": [
+        "The Strouhal number of a circular section is 0.18 at every Reynolds number.",
+        "Rectangular sections follow the lines of Figure E.1, read at their corner points."
+      ],
+      "limitations": [
+        "Does not give the cross-wind amplitude or force (E.1.5).",
+        "Where the ratio of largest to smallest crosswind dimension is 6 or less the code does not ask for the check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex E.1.2 and E.1.3, expressions (E.1), (E.2), (E.4), (E.5), Table E.1, Figure E.1",
+          "note": "St = 0.18 for circles, Figure E.1 for rectangles with 0.5 ≤ d/b ≤ 10; ν = 15·10⁻⁶ m²/s. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3305",
+        "mechanical/L-3309",
+        "mechanical/L-3004"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 8,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/L-3306.yaml"
+      },
+      "name_zh": "欧标涡激振动：临界风速、Strouhal 数与 Scruton 数（EN 1991-1-4 附录 E.1）",
+      "keywords": [
+        "EN 1991-1-4",
+        "vortex shedding",
+        "critical wind velocity",
+        "Strouhal number",
+        "Scruton number",
+        "vortex induced vibration",
+        "欧标涡激振动",
+        "临界风速",
+        "斯特劳哈尔数",
+        "斯克鲁顿数"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3306-en-vortex-shedding",
+      "guidance": "Use this for slender chimneys, masts and members to see whether vortex shedding has to be investigated.",
+      "updated": "2026-12-22T13:45:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3306-V1"
+    },
+    {
+      "id": "mechanical/L-3309",
+      "name": "Galloping onset wind velocity (EN 1991-1-4)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Onset wind velocity of galloping v_CG = 2 Sc n b/a_G by EN 1991-1-4 Annex E.2, the check v_CG > 1.25 v_m and the warning when it lies close to the critical velocity of vortex shedding. The factor a_G is interpolated for rectangles, given, or 10 when unknown.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section",
+          "description": "rectangular, given (your own a_G) or unknown (a_G = 10).",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "rectangular",
+            "given",
+            "unknown"
+          ]
+        },
+        {
+          "name": "width",
+          "description": "Width b of the section across the wind.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "depth",
+          "description": "Depth d of a rectangular section along the wind.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "instability_factor",
+          "description": "Factor of galloping instability, for section given (Table E.7).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a_G",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "a_{G}"
+        },
+        {
+          "name": "natural_frequency",
+          "description": "Natural frequency of the cross-wind bending mode.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "n_y",
+          "unit": "Hz",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "Hz"
+          },
+          "symbol_latex": "n_{y}"
+        },
+        {
+          "name": "log_decrement",
+          "description": "Structural damping as logarithmic decrement (Annex F.5 or a measurement).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "δ_s",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "1"
+          },
+          "symbol_latex": "\\delta_s"
+        },
+        {
+          "name": "equivalent_mass",
+          "description": "Equivalent mass per unit length of the mode (Annex F.4).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "m_e",
+          "unit": "kg/m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m"
+          },
+          "symbol_latex": "m_e"
+        },
+        {
+          "name": "mean_velocity",
+          "description": "Mean wind velocity at the height where galloping is expected.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "v_m",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_m"
+        },
+        {
+          "name": "critical_velocity",
+          "description": "Critical velocity of vortex shedding (mechanical/L-3306), for the interaction check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "v_crit",
+          "unit": "m/s",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m/s"
+          },
+          "symbol_latex": "v_{crit}"
+        },
+        {
+          "name": "air_density",
+          "description": "Air density.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "ρ",
+          "unit": "kg/m^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kg/m^3"
+          },
+          "default": {
+            "value": 1.25,
+            "reason": "Recommended value of EN 1991-1-4.",
+            "unit": "kg/m^3"
+          },
+          "symbol_latex": "\\rho"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "onset_velocity",
+          "description": "Onset wind velocity of galloping.",
+          "unit": "m/s",
+          "symbol": "v_CG",
+          "symbol_latex": "v_{\\mathrm{CG}}"
+        },
+        {
+          "name": "utilization",
+          "description": "1.25 v_m over v_CG; must stay below 1.",
+          "unit": "1",
+          "symbol": "1.25 v_m/v_CG",
+          "symbol_latex": "1.25\\, v_m / v_{CG}"
+        },
+        {
+          "name": "scruton_number",
+          "description": "Scruton number.",
+          "unit": "1",
+          "symbol": "Sc",
+          "symbol_latex": "Sc"
+        },
+        {
+          "name": "factor",
+          "description": "Factor of galloping instability used.",
+          "unit": "1",
+          "symbol": "a_G,used",
+          "symbol_latex": "a_{G,used}"
+        },
+        {
+          "name": "interaction_ratio",
+          "description": "Onset velocity over critical velocity.",
+          "unit": "1",
+          "symbol": "v_CG/v_crit",
+          "symbol_latex": "v_{CG} / v_{crit}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "Sc = 2 δ_s m_e/(ρ b²)",
+          "latex": "Sc = \\dfrac{2\\, \\delta_s\\, m_e}{\\rho\\, b^2}"
+        },
+        {
+          "text": "v_CG = 2 Sc n_y b/a_G",
+          "latex": "v_{CG} = \\dfrac{2\\, Sc\\, n_y\\, b}{a_G}"
+        },
+        {
+          "text": "v_CG > 1.25 v_m",
+          "latex": "v_{CG} > 1.25\\, v_m"
+        }
+      ],
+      "assumptions": [
+        "Rectangles are interpolated through the points of Table E.7, also between d/b = 2/3 and 1 where the table changes orientation."
+      ],
+      "limitations": [
+        "Other sections of Table E.7, and iced cables, need a_G as an input.",
+        "Coupled cylinders, interference galloping, divergence and flutter are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-4:2005+A1:2010, Eurocode 1: Actions on structures — Part 1-4: Wind actions",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex E.2.2, expressions (E.18) to (E.20), Table E.7; E.1.3.3 expression (E.4)",
+          "note": "a_G = 10 when no factor is known; rectangle values of Table E.7 with linear interpolation. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-3306",
+        "mechanical/L-3305"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-3309.yaml"
+      },
+      "name_zh": "欧标驰振起振风速 vCG（EN 1991-1-4 附录 E.2）",
+      "keywords": [
+        "EN 1991-1-4",
+        "galloping",
+        "onset velocity",
+        "aeroelastic instability",
+        "aG",
+        "驰振",
+        "驰振起振风速",
+        "气动弹性失稳"
+      ],
+      "group": "wind-eurocode",
+      "slug": "l-3309-en-galloping",
+      "guidance": "Use this for flexible members with non-circular sections that may gallop across the wind.",
+      "updated": "2026-12-22T13:45:34+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 485,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/485"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-3309-V1"
     },
     {
       "id": "mechanical/L-4001",
