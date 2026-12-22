@@ -1,0 +1,106 @@
+calculation: mechanical/F-1211
+cases:
+- id: F-1211-P1
+  title: Oil of 30° API at 100 °F
+  kind: published
+  source: 'NBS Miscellaneous Publication 97, worked figures of an oil of 30° API (specific gravity 0.8762). Printed: 0.463
+    Btu/(lb·°F) at 100 °F, and 0.559 as the mean from 100 to 500 °F. 1 Btu/(lb·°F) is 4186.8 J/(kg·K).'
+  inputs:
+    density_15: 875.324 kg/m**3
+    temperature: 100 degF
+    end_temperature: 500 degF
+  expect:
+    no_warnings: true
+    results:
+      specific_heat:
+        value: 1938.4884
+        unit: J/(kg*K)
+        rel_tol: 0.0011
+      mean_specific_heat:
+        value: 2340.4212
+        unit: J/(kg*K)
+        rel_tol: 0.001
+- id: F-1211-P2
+  title: The same oil at 500 °F
+  kind: published
+  source: 'NBS Miscellaneous Publication 97, worked figures of an oil of 30° API (specific gravity 0.8762). Printed: 0.655
+    Btu/(lb·°F), or 4.78 Btu for a gallon and degree. The temperature is above the measured range.'
+  inputs:
+    density_15: 875.324 kg/m**3
+    temperature: 500 degF
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      specific_heat:
+        value: 2742.354
+        unit: J/(kg*K)
+        rel_tol: 0.001
+      volumetric_heat:
+        value: 2.39807478
+        unit: kJ/(L*K)
+        rel_tol: 0.0015
+- id: F-1211-V1
+  title: Hydraulic oil of 870 kg/m³ at 20 to 50 °C
+  kind: hand_calculation
+  source: 'At 50 °C (122 °F) 0.474601 Btu/(lb·°F) and 0.908342 Btu·in/(h·ft²·°F). The heat from 20 to 50 °C was summed over
+    small steps: 57.97648 kJ/kg.'
+  inputs:
+    density_15: 870 kg/m**3
+    temperature: 50 degC
+    end_temperature: 20 degC
+    dynamic_viscosity: 26 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      specific_heat:
+        value: 1987.06015
+        unit: J/(kg*K)
+        rel_tol: 1.0e-06
+      thermal_conductivity:
+        value: 0.131008317
+        unit: W/(m*K)
+        rel_tol: 1.0e-05
+      specific_gravity:
+        value: 0.870870871
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_specific_heat:
+        value: 1932.54947
+        unit: J/(kg*K)
+        rel_tol: 1.0e-06
+      heat_per_litre:
+        value: -50.4395411
+        unit: kJ/L
+        rel_tol: 1.0e-06
+      prandtl_number:
+        value: 394.353313
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: F-1211-B1
+  title: Freezing point of water
+  kind: boundary
+  source: At 32 °F the conductivity is 0.813/s and at a specific gravity of 1 the specific heat 0.4024 Btu/(lb·°F).
+  inputs:
+    density_15: 999 kg/m**3
+    temperature: 0 degC
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      thermal_conductivity:
+        value: 0.117257274
+        unit: W/(m*K)
+        rel_tol: 1.0e-05
+      specific_heat:
+        value: 1684.76832
+        unit: J/(kg*K)
+        rel_tol: 1.0e-06
+- id: F-1211-R1
+  title: No density
+  kind: reject
+  source: An oil without weight does not exist.
+  inputs:
+    density_15: 0 kg/m**3
+    temperature: 50 degC
+  expect_error: out_of_scope

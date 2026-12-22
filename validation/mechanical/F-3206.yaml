@@ -1,0 +1,126 @@
+calculation: mechanical/F-3206
+cases:
+- id: F-3206-P1
+  title: 60 in of stroke
+  kind: published
+  source: 'Mobile Hydraulic Tips, cylinder stop tubes: 60 in are 20 in beyond 40 in; about 2 in of stop tube.'
+  inputs:
+    stroke: 60 in
+    bearing_distance: 6 in
+    side_load: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      rule_length:
+        value: 50.8
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3206-P2
+  title: 100 in of stroke
+  kind: published
+  source: 'Mobile Hydraulic Tips, cylinder stop tubes: 100 in are 60 in beyond 40 in; about 6 in.'
+  inputs:
+    stroke: 100 in
+    bearing_distance: 6 in
+    side_load: 0 kN
+  expect:
+    no_warnings: true
+    results:
+      rule_length:
+        value: 152.4
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3206-V1
+  title: 2 m of stroke with 0.5 kN
+  kind: hand_calculation
+  source: '78.7402 in of stroke ask for 98.40 mm. Moments about the piston: 8.833333 kN on the rod bearing without and 5.078755
+    kN with the stop tube. For 5 kN: 0.5 x (b + 2000) = 5b gives b = 222.2 mm, so 102.2 mm.'
+  inputs:
+    stroke: 2000 mm
+    bearing_distance: 120 mm
+    side_load: 0.5 kN
+    allowable_bearing_force: 5 kN
+  expect:
+    warnings:
+    - bearing_overloaded
+    results:
+      rule_length:
+        value: 98.4
+        unit: mm
+        rel_tol: 1.0e-06
+      bearing_force_without:
+        value: 8.83333333
+        unit: kN
+        rel_tol: 1.0e-06
+      bearing_force:
+        value: 5.07875458
+        unit: kN
+        rel_tol: 1.0e-06
+      piston_force:
+        value: 4.57875458
+        unit: kN
+        rel_tol: 1.0e-06
+      relief:
+        value: 0.425046651
+        unit: '1'
+        rel_tol: 1.0e-06
+      retracted_growth:
+        value: 98.4
+        unit: mm
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 102.222222
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3206-V2
+  title: Chosen tube too short
+  kind: hand_calculation
+  source: With 80 mm and the load 2.2 m out the bearing carries 6.0 kN; 3 kN need 0.5 x 2200/2.5 - 120 = 320 mm.
+  inputs:
+    stroke: 2000 mm
+    bearing_distance: 120 mm
+    side_load: 0.5 kN
+    overhang: 2200 mm
+    stop_tube: 80 mm
+    allowable_bearing_force: 3 kN
+  expect:
+    warnings:
+    - bearing_overloaded
+    - shorter_than_rule
+    results:
+      bearing_force:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+      needed_length:
+        value: 320.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3206-B1
+  title: Exactly 40 in
+  kind: boundary
+  source: Up to 40 in no stop tube is asked for.
+  inputs:
+    stroke: 40 in
+    bearing_distance: 120 mm
+    side_load: 0.5 kN
+  expect:
+    results:
+      rule_length:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      relief:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: F-3206-R1
+  title: Bearing weaker than the side load
+  kind: reject
+  source: The bearing carries at least the side load.
+  inputs:
+    stroke: 2000 mm
+    bearing_distance: 120 mm
+    side_load: 0.5 kN
+    allowable_bearing_force: 0.4 kN
+  expect_error: out_of_scope

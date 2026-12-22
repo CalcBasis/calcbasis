@@ -2546,6 +2546,27 @@ PIPING = {
             "Use this when you need the elastic local, distortional and global buckling stresses of a cold-formed lipped channel, Z or thin hollow section for the direct strength or effective width method: it draws the finite strip signature curve and reads off the minima and the value at your member length. It is part of the hosted service."
         ),
     },
+    "mechanical/G-5406": {
+        "group": "steel-plates",
+        "slug": "g-5406-web-opening-vierendeel",
+        "guidance": (
+            "Use this when a duct or pipe needs a rectangular hole through the web of a steel beam: give the moment and shear at the hole, and it splits them between the tees above and below, adds the Vierendeel bending over the hole length and checks the worst corner stress with the EN 1993-1-1 elastic yield criterion, with or without edge bars. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-9406": {
+        "group": "steel-systems",
+        "slug": "g-9406-silo-janssen-pressures",
+        "guidance": (
+            "Use this when you size the vertical wall of a steel silo for a stored granular solid: give the plan size, the bulk unit weight and the K and μ values from your material data, and it gives the Janssen horizontal pressure, wall friction and the vertical force the wall carries at any depth, with the hoop and axial membrane stresses of a circular wall. It is part of the hosted service."
+        ),
+    },
+    "mechanical/G-5408": {
+        "group": "steel-plates",
+        "slug": "g-5408-cellular-beam-stresses",
+        "guidance": (
+            "Use this for a first elastic check of a cellular beam: give the finished section, the opening diameter and spacing and the moment and shear at an opening, and it finds the worst cut around the opening for Vierendeel bending of the tees and the bending and shear in the web post between openings. Web-post buckling needs a separate check. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",

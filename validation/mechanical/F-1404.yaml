@@ -1,0 +1,121 @@
+calculation: mechanical/F-1404
+cases:
+- id: F-1404-V1
+  title: Damping hole of 0.8 mm, 4 mm long
+  kind: hand_calculation
+  source: 'From trial flows with a loss of 1.5 + 13.74/√Z velocity heads: 1.258564 L/min, Re = 726.112, Z = 145.222. Hagen-Poiseuille
+    alone would give 7.53982 L/min.'
+  inputs:
+    diameter: 0.8 mm
+    length: 4 mm
+    pressure_difference: 20 bar
+    dynamic_viscosity: 40 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 1.25856445
+        unit: L/min
+        rel_tol: 1.0e-06
+      discharge_coefficient:
+        value: 0.615437541
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 726.111979
+        unit: '1'
+        rel_tol: 1.0e-06
+      entrance_figure:
+        value: 145.222396
+        unit: '1'
+        rel_tol: 1.0e-06
+      long_tube_flow:
+        value: 7.53982237
+        unit: L/min
+        rel_tol: 1.0e-06
+      friction_share:
+        value: 0.166922294
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_velocity:
+        value: 41.7305735
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-1404-V2
+  title: Hole of 20 diameters
+  kind: hand_calculation
+  source: 'Here Z = 4.1164 is below 50 and the loss is 2.28 + 64/Z velocity heads: 0.133780 L/min.'
+  inputs:
+    diameter: 0.5 mm
+    length: 10 mm
+    pressure_difference: 10 bar
+    dynamic_viscosity: 60 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      flow:
+        value: 0.133779733
+        unit: L/min
+        rel_tol: 1.0e-06
+      discharge_coefficient:
+        value: 0.236839324
+        unit: '1'
+        rel_tol: 1.0e-06
+      entrance_figure:
+        value: 4.11639644
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_share:
+        value: 0.872108267
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1404-B1
+  title: Long hole
+  kind: boundary
+  source: 'At 800 diameters nearly only the friction is left: 0.0003835 L/min after Hagen and Poiseuille.'
+  inputs:
+    diameter: 0.5 mm
+    length: 400 mm
+    pressure_difference: 1 bar
+    dynamic_viscosity: 60 mPa*s
+  expect:
+    results:
+      flow:
+        value: 0.000383495197
+        unit: L/min
+        rel_tol: 0.001
+      friction_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 0.001
+- id: F-1404-V3
+  title: Fast flow of thin oil
+  kind: hand_calculation
+  source: 'Re = 14312.1 is above 2300: 31.00873 L/min, flagged because the flow can turn turbulent.'
+  inputs:
+    diameter: 2 mm
+    length: 6 mm
+    pressure_difference: 200 bar
+    dynamic_viscosity: 20 mPa*s
+  expect:
+    warnings:
+    - may_be_turbulent
+    results:
+      flow:
+        value: 31.0087302
+        unit: L/min
+        rel_tol: 1.0e-06
+      reynolds_number:
+        value: 14312.0588
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1404-R1
+  title: Hole without length
+  kind: reject
+  source: A length of zero is an orifice in a plate.
+  inputs:
+    diameter: 1 mm
+    length: 0 mm
+    pressure_difference: 20 bar
+    dynamic_viscosity: 40 mPa*s
+  expect_error: out_of_scope

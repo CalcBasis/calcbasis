@@ -1,0 +1,141 @@
+calculation: mechanical/F-4209
+cases:
+- id: F-4209-V1
+  title: 0.5 L/min set warm, started cold
+  kind: hand_calculation
+  source: A sharp opening of 0.637104 mm passes 0.5 L/min at 8 bar and 30 mPa·s. With 120 mPa·s it passes 0.486027 L/min,
+    -0.02795 of the setting. A gap would lose 75 %. An opening of 0.4 mm gives 0.196580 L/min.
+  inputs:
+    shape: sharp_edge
+    flow: 0.5 L/min
+    pressure_difference: 8 bar
+    viscosity_setting: 30 mPa*s
+    viscosity_other: 120 mPa*s
+    smallest_opening: 0.4 mm
+  expect:
+    no_warnings: true
+    results:
+      opening_diameter:
+        value: 0.637104455
+        unit: mm
+        rel_tol: 1.0e-06
+      other_flow:
+        value: 0.486027362
+        unit: L/min
+        rel_tol: 1.0e-06
+      flow_change:
+        value: -0.0279452766
+        unit: '1'
+        rel_tol: 1.0e-05
+      reynolds_at_setting:
+        value: 482.965634
+        unit: '1'
+        rel_tol: 1.0e-06
+      reynolds_other:
+        value: 117.367256
+        unit: '1'
+        rel_tol: 1.0e-06
+      gap_flow_change:
+        value: -0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_flow:
+        value: 0.196579614
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-4209-V2
+  title: Same with a drilled hole of ten diameters
+  kind: hand_calculation
+  source: The hole needs 0.690633 mm. Cold it passes 0.266878 L/min, -0.46624.
+  inputs:
+    shape: drilled_hole
+    length_ratio: 10
+    flow: 0.5 L/min
+    pressure_difference: 8 bar
+    viscosity_setting: 30 mPa*s
+    viscosity_other: 120 mPa*s
+  expect:
+    no_warnings: true
+    results:
+      opening_diameter:
+        value: 0.690632929
+        unit: mm
+        rel_tol: 1.0e-06
+      other_flow:
+        value: 0.266877759
+        unit: L/min
+        rel_tol: 1.0e-06
+      flow_change:
+        value: -0.466244483
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: F-4209-V3
+  title: Very small flow
+  kind: hand_calculation
+  source: 0.02 L/min need only 0.130082 mm, less than the 0.3 mm that stay free of dirt.
+  inputs:
+    shape: sharp_edge
+    flow: 0.02 L/min
+    pressure_difference: 8 bar
+    viscosity_setting: 30 mPa*s
+    viscosity_other: 15 mPa*s
+    smallest_opening: 0.3 mm
+  expect:
+    warnings:
+    - can_clog
+    results:
+      opening_diameter:
+        value: 0.130081685
+        unit: mm
+        rel_tol: 1.0e-06
+      other_flow:
+        value: 0.020646115
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-4209-B1
+  title: Same viscosity
+  kind: boundary
+  source: Without a change of the viscosity the flow stays.
+  inputs:
+    shape: sharp_edge
+    flow: 0.5 L/min
+    pressure_difference: 8 bar
+    viscosity_setting: 30 mPa*s
+    viscosity_other: 30 mPa*s
+  expect:
+    results:
+      other_flow:
+        value: 0.5
+        unit: L/min
+        rel_tol: 1.0e-06
+      flow_change:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      gap_flow_change:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: F-4209-R1
+  title: Drilled hole without its length
+  kind: reject
+  source: The length ratio is missing.
+  inputs:
+    shape: drilled_hole
+    flow: 0.5 L/min
+    pressure_difference: 8 bar
+    viscosity_setting: 30 mPa*s
+    viscosity_other: 120 mPa*s
+  expect_error: missing_input
+- id: F-4209-R2
+  title: Sharp edge with a length
+  kind: reject
+  source: A sharp edge has no length.
+  inputs:
+    shape: sharp_edge
+    length_ratio: 10
+    flow: 0.5 L/min
+    pressure_difference: 8 bar
+    viscosity_setting: 30 mPa*s
+    viscosity_other: 120 mPa*s
+  expect_error: invalid_value

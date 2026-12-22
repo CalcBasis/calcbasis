@@ -1,0 +1,102 @@
+calculation: mechanical/L-5105
+cases:
+- id: L-5105-V1
+  title: Valley 20° and 40°
+  kind: published
+  source: 'ᾱ = 30°: μ2 = 0.8 + 0.8 = 1.6; μ1(20) = 0.8, μ1(40) = 0.533333; s2 = 1.6 x 1.0.'
+  inputs:
+    slope_1:
+      value: 20
+      unit: deg
+    slope_2:
+      value: 40
+      unit: deg
+    ground_snow_load:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      mu2_valley:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      mu1_slope_2:
+        value: 0.533333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      valley_load:
+        value: 1.6
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-5105-V2
+  title: Shallow valley 10° and 10°
+  kind: published
+  source: 'ᾱ = 10: μ2 = 0.8 + 0.8 x 10/30 = 1.066667.'
+  inputs:
+    slope_1:
+      value: 10
+      unit: deg
+    slope_2:
+      value: 10
+      unit: deg
+  expect:
+    results:
+      mu2_valley:
+        value: 1.06666667
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_slope:
+        value: 10.0
+        unit: deg
+        rel_tol: 1.0e-06
+- id: L-5105-V3
+  title: Valley 45° and 55°
+  kind: published
+  source: 'ᾱ = 50 > 30: μ2 = 1.6; μ1(55) = 0.8 x 5/30.'
+  inputs:
+    slope_1:
+      value: 45
+      unit: deg
+    slope_2:
+      value: 55
+      unit: deg
+  expect:
+    results:
+      mu2_valley:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      mu1_slope_2:
+        value: 0.133333333
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5105-B1
+  title: Flat valley
+  kind: boundary
+  source: 'ᾱ = 0: μ2 = 0.8.'
+  inputs:
+    slope_1:
+      value: 0
+      unit: deg
+    slope_2:
+      value: 0
+      unit: deg
+  expect:
+    results:
+      mu2_valley:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5105-R1
+  title: Side steeper than 60°
+  kind: reject
+  source: '5.3.4(4): special consideration.'
+  inputs:
+    slope_1:
+      value: 65
+      unit: deg
+    slope_2:
+      value: 20
+      unit: deg
+  expect_error: out_of_scope

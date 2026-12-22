@@ -1,0 +1,85 @@
+calculation: mechanical/L-5110
+cases:
+- id: L-5110-V1
+  title: Snowguard on a 30° roof
+  kind: published
+  source: '(6.5): Fs = 1.5 x 6 x sin30 = 4.5 kN/m; per support at 1.2 m: 5.4 kN.'
+  inputs:
+    roof_snow_load:
+      value: 1.5
+      unit: kN/m^2
+    plan_width:
+      value: 6
+      unit: m
+    slope:
+      value: 30
+      unit: deg
+    guard_spacing:
+      value: 1.2
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      sliding_force:
+        value: 4.5
+        unit: kN/m
+        rel_tol: 1.0e-06
+      force_per_support:
+        value: 5.4
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-5110-V2
+  title: Steeper 45° roof
+  kind: published
+  source: Fs = 0.8 x 8 x sin45 = 4.525483.
+  inputs:
+    roof_snow_load:
+      value: 0.8
+      unit: kN/m^2
+    plan_width:
+      value: 8
+      unit: m
+    slope:
+      value: 45
+      unit: deg
+  expect:
+    results:
+      sliding_force:
+        value: 4.5254834
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-5110-B1
+  title: Flat roof
+  kind: boundary
+  source: 'α = 0: no sliding force.'
+  inputs:
+    roof_snow_load:
+      value: 1.0
+      unit: kN/m^2
+    plan_width:
+      value: 5
+      unit: m
+    slope:
+      value: 0
+      unit: deg
+  expect:
+    results:
+      sliding_force:
+        value: 0.0
+        unit: kN/m
+        abs_tol: 1.0e-09
+- id: L-5110-R1
+  title: Slope over 90°
+  kind: reject
+  source: Pitch at most 90°.
+  inputs:
+    roof_snow_load:
+      value: 1.0
+      unit: kN/m^2
+    plan_width:
+      value: 5
+      unit: m
+    slope:
+      value: 95
+      unit: deg
+  expect_error: out_of_scope
