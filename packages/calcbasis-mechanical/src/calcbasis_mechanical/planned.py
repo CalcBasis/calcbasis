@@ -1071,6 +1071,18 @@ _PLANNED = (
         keywords=('rolled I-beam stability factor', 'phi_b table rolled I beam', 'GB 50017 table C.0.2', 'lateral torsional buckling GB rolled I section', '普通工字钢 整体稳定系数', '轧制普通工字钢简支梁 φb', '工字钢梁 稳定系数 查表'),
         related=('mechanical/G-3205', 'mechanical/G-3201'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-8409',
+        name='Steel beam-column in fire, class 1 to 3 sections: buckling and lateral-torsional interaction (EN 1993-1-2)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Fire check of a steel member under axial compression and bending about one or both axes, class 1, 2 or 3 section at a uniform temperature, by the interaction expressions (4.21a) to (4.21d) of EN 1993-1-2 4.2.3.5: flexural buckling with k_y and k_z, and lateral-torsional buckling with k_LT and χ_LT,fi, using the reduction factors of table 3.1.'
+        ),
+        methods=('EN 1993-1-2:2005 4.2.3.5, expressions (4.21a) to (4.21d), figure 4.2, table 3.1',),
+        keywords=('beam column fire', 'combined bending and compression fire', 'fire interaction formula', 'EN 1993-1-2 4.2.3.5', 'lateral torsional buckling fire', 'k_LT fire', '火灾下压弯构件', '抗火 压弯 相关公式', '火灾 侧扭屈曲', '欧标 抗火 压弯'),
+        related=('mechanical/G-8408', 'mechanical/G-8405', 'mechanical/G-8407', 'mechanical/G-4107'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

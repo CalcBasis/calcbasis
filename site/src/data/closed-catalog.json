@@ -10175,7 +10175,7 @@
       "group": "steel-beams",
       "slug": "g-3206-gb-rolled-beam-stability",
       "guidance": "Use this for a simply supported hot-rolled ordinary I-beam (I10 to I63) designed to GB 50017: it reads the overall stability factor from table C.0.2 for the loading and the unbraced length and gives the value to use in M/(φ_b W f). For welded or H sections use mechanical/G-3205. It is part of the hosted service.",
-      "updated": "2026-12-21T23:48:20+00:00",
+      "updated": "2026-12-22T00:15:36+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -10734,6 +10734,742 @@
                 "value": 133584.763432,
                 "unit": "MPa",
                 "rel_tol": 1e-08
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-8409",
+      "name": "Steel beam-column in fire, class 1 to 3 sections: buckling and lateral-torsional interaction (EN 1993-1-2)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Fire check of a steel member under axial compression and bending about one or both axes, class 1, 2 or 3 section at a uniform temperature, by the interaction expressions (4.21a) to (4.21d) of EN 1993-1-2 4.2.3.5: flexural buckling with k_y and k_z, and lateral-torsional buckling with k_LT and χ_LT,fi, using the reduction factors of table 3.1.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "section_class",
+          "description": "Cross-section class at the fire design situation: plastic moduli for class 1 or 2, elastic for 3.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "class_1_2",
+            "class_3"
+          ],
+          "default": {
+            "value": "class_1_2",
+            "reason": "class 1 or 2, expressions (4.21a) and (4.21b)"
+          }
+        },
+        {
+          "name": "steel_temperature",
+          "description": "Uniform steel temperature θ_a.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "θ_a",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta_a"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield strength f_y at 20 °C.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "f_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "symbol_latex": "f_{y}"
+        },
+        {
+          "name": "area",
+          "description": "Cross-section area A.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "A",
+          "unit": "mm**2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**2"
+          },
+          "symbol_latex": "A"
+        },
+        {
+          "name": "section_modulus_y",
+          "description": "Major-axis modulus: W_pl,y for class 1 or 2, W_el,y for class 3.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "W_y",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_y"
+        },
+        {
+          "name": "section_modulus_z",
+          "description": "Minor-axis modulus: W_pl,z for class 1 or 2, W_el,z for class 3. Needed when M_z is not zero.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "W_z",
+          "unit": "mm**3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm**3"
+          },
+          "symbol_latex": "W_z"
+        },
+        {
+          "name": "slenderness_y",
+          "description": "λ̄_y at 20 °C for the fire buckling length, EN 1993-1-1 6.3.1.3.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ̄_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\bar{\\lambda}_y"
+        },
+        {
+          "name": "slenderness_z",
+          "description": "λ̄_z at 20 °C for the fire buckling length, EN 1993-1-1 6.3.1.3.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "λ̄_z",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\bar{\\lambda}_z"
+        },
+        {
+          "name": "lt_slenderness",
+          "description": "λ̄_LT at 20 °C, EN 1993-1-1 6.3.2. Leave out only if lateral-torsional buckling cannot occur.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "λ̄_LT",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\bar{\\lambda}_{LT}"
+        },
+        {
+          "name": "compression_flange_temperature",
+          "description": "θ_a,com, maximum temperature of the compression flange for χ_LT,fi; θ_a if not given.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "θ_a,com",
+          "unit": "degC",
+          "range": {
+            "hard_min": 20.0,
+            "hard_min_exclusive": false,
+            "unit": "degC"
+          },
+          "symbol_latex": "\\theta_{a,com}"
+        },
+        {
+          "name": "axial_force",
+          "description": "Design axial compression N_fi,Ed in fire.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "N_fi,Ed",
+          "unit": "kN",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN"
+          },
+          "symbol_latex": "N_{fi,Ed}"
+        },
+        {
+          "name": "moment_y",
+          "description": "Maximum major-axis design moment M_y,fi,Ed in fire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_y,fi,Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no major-axis moment",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{y,fi,Ed}"
+        },
+        {
+          "name": "moment_z",
+          "description": "Maximum minor-axis design moment M_z,fi,Ed in fire.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_z,fi,Ed",
+          "unit": "kN*m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN*m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "no minor-axis moment",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_{z,fi,Ed}"
+        },
+        {
+          "name": "beta_m_y",
+          "description": "Equivalent uniform moment factor β_M,y from figure 4.2 (1.8 − 0.7ψ for end moments).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_M,y",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.1,
+            "hard_min_exclusive": false,
+            "hard_max": 2.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "uniform moment, ψ = 1",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_{M,y}"
+        },
+        {
+          "name": "beta_m_z",
+          "description": "Equivalent uniform moment factor β_M,z from figure 4.2.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_M,z",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.1,
+            "hard_min_exclusive": false,
+            "hard_max": 2.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "uniform moment, ψ = 1",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_{M,z}"
+        },
+        {
+          "name": "beta_m_lt",
+          "description": "Equivalent uniform moment factor β_M,LT from figure 4.2, for the moment between lateral restraints.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "β_M,LT",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.1,
+            "hard_min_exclusive": false,
+            "hard_max": 2.5,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.1,
+            "reason": "uniform moment, ψ = 1",
+            "unit": "1"
+          },
+          "symbol_latex": "\\beta_{M,LT}"
+        },
+        {
+          "name": "gamma_m_fi",
+          "description": "Partial factor γ_M,fi.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ_M,fi",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "recommended value in EN 1993-1-2 2.3",
+            "unit": "1"
+          },
+          "symbol_latex": "\\gamma_{M,fi}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "flexural_check",
+          "description": "Left side of (4.21a), or (4.21c) for class 3.",
+          "unit": "1",
+          "symbol": "R_a",
+          "symbol_latex": "R_a"
+        },
+        {
+          "name": "lateral_torsional_check",
+          "description": "Left side of (4.21b), or (4.21d) for class 3.",
+          "unit": "1",
+          "symbol": "R_b",
+          "symbol_latex": "R_b"
+        },
+        {
+          "name": "utilization",
+          "description": "Larger of the interaction ratios checked; ≤ 1 is satisfied.",
+          "unit": "1",
+          "symbol": "η_fi",
+          "symbol_latex": "\\eta_{fi}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "yield_factor",
+          "description": "Reduction factor k_y,θ at θ_a, table 3.1.",
+          "unit": "1",
+          "symbol": "k_y,θ",
+          "symbol_latex": "k_{y,\\theta}"
+        },
+        {
+          "name": "modulus_factor",
+          "description": "Reduction factor k_E,θ at θ_a, table 3.1.",
+          "unit": "1",
+          "symbol": "k_E,θ",
+          "symbol_latex": "k_{E,\\theta}"
+        },
+        {
+          "name": "slenderness_y_fire",
+          "description": "Major-axis slenderness in fire λ̄_y,θ.",
+          "unit": "1",
+          "symbol": "λ̄_y,θ",
+          "symbol_latex": "\\bar{\\lambda}_{y,\\theta}"
+        },
+        {
+          "name": "slenderness_z_fire",
+          "description": "Minor-axis slenderness in fire λ̄_z,θ.",
+          "unit": "1",
+          "symbol": "λ̄_z,θ",
+          "symbol_latex": "\\bar{\\lambda}_{z,\\theta}"
+        },
+        {
+          "name": "chi_y_fi",
+          "description": "Flexural buckling reduction factor χ_y,fi.",
+          "unit": "1",
+          "symbol": "χ_y,fi",
+          "symbol_latex": "\\chi_{y,fi}"
+        },
+        {
+          "name": "chi_z_fi",
+          "description": "Flexural buckling reduction factor χ_z,fi.",
+          "unit": "1",
+          "symbol": "χ_z,fi",
+          "symbol_latex": "\\chi_{z,fi}"
+        },
+        {
+          "name": "mu_y",
+          "description": "μ_y, capped at 0.8.",
+          "unit": "1",
+          "symbol": "μ_y",
+          "symbol_latex": "\\mu_y"
+        },
+        {
+          "name": "mu_z",
+          "description": "μ_z, capped at 0.8.",
+          "unit": "1",
+          "symbol": "μ_z",
+          "symbol_latex": "\\mu_z"
+        },
+        {
+          "name": "k_y",
+          "description": "Interaction factor k_y, capped at 3.",
+          "unit": "1",
+          "symbol": "k_y",
+          "symbol_latex": "k_y"
+        },
+        {
+          "name": "k_z",
+          "description": "Interaction factor k_z, capped at 3.",
+          "unit": "1",
+          "symbol": "k_z",
+          "symbol_latex": "k_z"
+        },
+        {
+          "name": "lt_slenderness_fire",
+          "description": "λ̄_LT,θ,com.",
+          "unit": "1",
+          "symbol": "λ̄_LT,θ",
+          "symbol_latex": "\\bar{\\lambda}_{LT,\\theta}"
+        },
+        {
+          "name": "chi_lt_fi",
+          "description": "Lateral-torsional buckling reduction factor χ_LT,fi.",
+          "unit": "1",
+          "symbol": "χ_LT,fi",
+          "symbol_latex": "\\chi_{LT,fi}"
+        },
+        {
+          "name": "mu_lt",
+          "description": "μ_LT, capped at 0.9.",
+          "unit": "1",
+          "symbol": "μ_LT",
+          "symbol_latex": "\\mu_{LT}"
+        },
+        {
+          "name": "k_lt",
+          "description": "Interaction factor k_LT, capped at 1.",
+          "unit": "1",
+          "symbol": "k_LT",
+          "symbol_latex": "k_{LT}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "λ̄_θ = λ̄·√(k_y,θ/k_E,θ); χ_fi = 1/(φ + √(φ² − λ̄_θ²))",
+          "latex": "\\bar{\\lambda}_\\theta = \\bar{\\lambda} \\sqrt{k_{y,\\theta}/k_{E,\\theta}}, \\quad \\chi_{fi} = \\frac{1}{\\phi_\\theta + \\sqrt{\\phi_\\theta^2 - \\bar{\\lambda}_\\theta^2}}"
+        },
+        {
+          "text": "φ = ½(1 + αλ̄_θ + λ̄_θ²), α = 0.65√(235/f_y)",
+          "latex": "\\phi_\\theta = \\tfrac{1}{2}\\left(1 + \\alpha \\bar{\\lambda}_\\theta + \\bar{\\lambda}_\\theta^2\\right), \\quad \\alpha = 0.65 \\sqrt{235/f_y}"
+        },
+        {
+          "text": "μ_y = (2β_M,y − 5)λ̄_y,θ + 0.44β_M,y + 0.29 ≤ 0.8",
+          "latex": "\\mu_y = (2\\beta_{M,y} - 5)\\bar{\\lambda}_{y,\\theta} + 0.44\\beta_{M,y} + 0.29 \\le 0.8"
+        },
+        {
+          "text": "μ_z = (1.2β_M,z − 3)λ̄_z,θ + 0.71β_M,z − 0.29 ≤ 0.8",
+          "latex": "\\mu_z = (1.2\\beta_{M,z} - 3)\\bar{\\lambda}_{z,\\theta} + 0.71\\beta_{M,z} - 0.29 \\le 0.8"
+        },
+        {
+          "text": "μ_LT = 0.15λ̄_z,θ·β_M,LT − 0.15 ≤ 0.9",
+          "latex": "\\mu_{LT} = 0.15\\,\\bar{\\lambda}_{z,\\theta}\\,\\beta_{M,LT} - 0.15 \\le 0.9"
+        },
+        {
+          "text": "k_i = 1 − μ_i·N/(χ_i,fi·A·k_y,θ·f_y/γ_M,fi); k_y, k_z ≤ 3, k_LT ≤ 1",
+          "latex": "k_i = 1 - \\frac{\\mu_i N_{fi,Ed}}{\\chi_{i,fi} A f_d}; \\quad k_y, k_z \\le 3, \\ k_{LT} \\le 1"
+        },
+        {
+          "text": "R_a = N/(χ_min,fi·A·f_d) + k_y·M_y/(W_y·f_d) + k_z·M_z/(W_z·f_d)",
+          "latex": "R_a = \\frac{N_{fi,Ed}}{\\chi_{min,fi} A f_d} + \\frac{k_y M_{y,fi,Ed}}{W_y f_d} + \\frac{k_z M_{z,fi,Ed}}{W_z f_d}"
+        },
+        {
+          "text": "R_b = N/(χ_z,fi·A·f_d) + k_LT·M_y/(χ_LT,fi·W_y·f_d) + k_z·M_z/(W_z·f_d)",
+          "latex": "R_b = \\frac{N_{fi,Ed}}{\\chi_{z,fi} A f_d} + \\frac{k_{LT} M_{y,fi,Ed}}{\\chi_{LT,fi} W_y f_d} + \\frac{k_z M_{z,fi,Ed}}{W_z f_d}"
+        },
+        {
+          "text": "f_d = k_y,θ·f_y/γ_M,fi; η_fi = max(R_a, R_b) ≤ 1",
+          "latex": "f_d = k_{y,\\theta} f_y / \\gamma_{M,fi}, \\quad \\eta_{fi} = \\max(R_a, R_b) \\le 1"
+        }
+      ],
+      "assumptions": [
+        "The steel temperature is uniform over the member, as the expressions of 4.2.3.5 assume; only χ_LT,fi may use the compression flange temperature, as 4.2.3.3 (4) allows.",
+        "W_y and W_z are the plastic moduli for class 1 or 2 and the elastic moduli for class 3, entered by the user; the class is the one found for the fire situation (EN 1993-1-2 4.2.2, ε = 0.85√(235/f_y)).",
+        "The β_M factors are read by the user from figure 4.2; the moments are entered as positive maxima.",
+        "χ_LT,fi uses λ̄_LT at 20 °C as given by the user (EN 1993-1-1 6.3.2.2)."
+      ],
+      "limitations": [
+        "Class 4 sections (4.2.3.6), members in tension with bending and shear are not covered.",
+        "The slendernesses at 20 °C and the section class are not worked out here.",
+        "Non-uniform temperature (κ_1, κ_2 of 4.2.3.3) is not applied in the interaction check."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1993-1-2:2005 incl. AC:2009, Eurocode 3: Design of steel structures, Part 1-2: Structural fire design",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "4.2.3.5 (4.21a) to (4.21d) and figure 4.2; 4.2.3.2 (4.6), (4.7); 4.2.3.3 (4.12) to (4.15); table 3.1",
+          "note": "Read from the page images of a public copy on 2026-12-22. Class 1, 2: (4.21a) N/(χ_min,fi·A·k_y,θ·f_y/γ_M,fi) + k_y·M_y/(W_pl,y·k_y,θ·f_y/γ_M,fi) + k_z·M_z/(W_pl,z·k_y,θ·f_y/γ_M,fi) ≤ 1 and (4.21b) N/(χ_z,fi·A·k_y,θ·f_y/γ_M,fi) + k_LT·M_y/(χ_LT,fi·W_pl,y·k_y,θ·f_y/γ_M,fi) + k_z·M_z/(W_pl,z·k_y,θ·f_y/γ_M,fi) ≤ 1; class 3: (4.21c), (4.21d) the same with W_el. k_LT = 1 − μ_LT·N/(χ_z,fi·A·k_y,θ·f_y/γ_M,fi) ≤ 1, μ_LT = 0.15·λ̄_z,θ·β_M,LT − 0.15 ≤ 0.9; k_y = 1 − μ_y·N/(χ_y,fi·A·k_y,θ·f_y/γ_M,fi) ≤ 3, μ_y = (2β_M,y − 5)·λ̄_y,θ + 0.44β_M,y + 0.29 ≤ 0.8 with λ̄_y,20°C ≤ 1.1 (AC2); k_z = 1 − μ_z·N/(χ_z,fi·A·k_y,θ·f_y/γ_M,fi) ≤ 3, μ_z = (1.2β_M,z − 3)·λ̄_z,θ + 0.71β_M,z − 0.29 ≤ 0.8. Figure 4.2: β_M,ψ = 1.8 − 0.7ψ for end moments, β_M,Q = 1.3 or 1.4 for lateral loads, β_M = β_M,ψ + (M_Q/ΔM)(β_M,Q − β_M,ψ) combined. χ_fi and χ_LT,fi = 1/(φ + √(φ² − λ̄²)), φ = ½(1 + αλ̄ + λ̄²), α = 0.65√(235/f_y), λ̄_θ = λ̄·√(k_y,θ/k_E,θ). Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-8408",
+        "mechanical/G-8405",
+        "mechanical/G-8407",
+        "mechanical/G-4107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 2,
+          "hand_calculation": 5,
+          "published": 1,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "beam column fire",
+        "combined bending and compression fire",
+        "fire interaction formula",
+        "EN 1993-1-2 4.2.3.5",
+        "lateral torsional buckling fire",
+        "k_LT fire",
+        "火灾下压弯构件",
+        "抗火 压弯 相关公式",
+        "火灾 侧扭屈曲",
+        "欧标 抗火 压弯"
+      ],
+      "group": "steel-fire",
+      "slug": "g-8409-en-fire-beam-column",
+      "guidance": "Use this for a steel column or beam-column in fire to Eurocode 3 Part 1-2, class 1, 2 or 3 section at a uniform temperature: it checks axial compression with bending by (4.21a) to (4.21d), with flexural and lateral-torsional buckling. For members in pure compression or bending use mechanical/G-8408. It is part of the hosted service.",
+      "updated": "2026-12-22T00:34:26+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "0ee14c3b3f83271f",
+      "featured_case": "G-8409-V1",
+      "featured_cases": [
+        {
+          "id": "G-8409-V1",
+          "title": "HE 300 B column, S275, 500 °C, axial force with major-axis moment, class 1",
+          "kind": "published",
+          "source": "Published values: EN 1993-1-2 table 3.1, row 500 °C, k_y,θ = 0.78 and k_E,θ = 0.60, read from the standard; the rest is worked by hand from them. f_d = 214.5 MPa. λ̄_y,θ = 0.35·√1.3 = 0.3991, λ̄_z,θ = 0.6841, λ̄_LT,θ = 0.5701; α = 0.65√(235/275) = 0.6009: χ_y,fi = 0.7849, χ_z,fi = 0.6315, χ_LT,fi = 0.6934. μ_y = −2.8·0.3991 + 0.484 + 0.29 = −0.3434, k_y = 1 + 0.3434·500/2510.2 = 1.0684; μ_LT = 0.15·0.6841·1.1 − 0.15 = −0.0371, k_LT = 1.0 (capped). (4.21a) 500/2019.7 + 1.0684·100/400.9 = 0.5141; (4.21b) 500/2019.7 + 100/(0.6934·400.9) = 0.6073.",
+          "inputs": {
+            "section_class": "class_1_2",
+            "steel_temperature": "500 degC",
+            "yield_strength": "275 MPa",
+            "area": "14910 mm**2",
+            "section_modulus_y": "1869000.0 mm**3",
+            "slenderness_y": 0.35,
+            "slenderness_z": 0.6,
+            "axial_force": "500 kN",
+            "moment_y": "100 kN*m",
+            "beta_m_y": 1.1,
+            "beta_m_z": 1.1,
+            "beta_m_lt": 1.1,
+            "section_modulus_z": "870100.0 mm**3",
+            "lt_slenderness": 0.5
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "flexural_check": {
+                "value": 0.514062,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "lateral_torsional_check": {
+                "value": 0.607303,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "utilization": {
+                "value": 0.607303,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "yield_factor": {
+                "value": 0.78,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "modulus_factor": {
+                "value": 0.6,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness_y_fire": {
+                "value": 0.399061,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness_z_fire": {
+                "value": 0.684105,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "chi_y_fi": {
+                "value": 0.784906,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "chi_z_fi": {
+                "value": 0.631507,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "mu_y": {
+                "value": -0.343372,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "mu_z": {
+                "value": -0.658297,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "k_y": {
+                "value": 1.06839,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "k_z": {
+                "value": 1.16297,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "lt_slenderness_fire": {
+                "value": 0.570088,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "chi_lt_fi": {
+                "value": 0.693386,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "mu_lt": {
+                "value": -0.0371226,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "k_lt": {
+                "value": 1.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        },
+        {
+          "id": "G-8409-V2",
+          "title": "Class 3 section at 600 °C, biaxial bending, β_M,y = 2.5 (ψ = −1): μ_y capped at 0.8",
+          "kind": "hand_calculation",
+          "source": "k_y,θ = 0.47, k_E,θ = 0.31. μ_y = (5 − 5)λ̄_y,θ + 1.1 + 0.29 = 1.39 → 0.8; μ_z = (1.2·1.8 − 3)·λ̄_z,θ + 0.71·1.8 − 0.29 with λ̄_z,θ = 0.8·√(0.47/0.31) = 0.9851: −0.8275 + 0.988 = 0.1605. Elastic moduli, expressions (4.21c) and (4.21d).",
+          "inputs": {
+            "section_class": "class_3",
+            "steel_temperature": "600 degC",
+            "yield_strength": "355 MPa",
+            "area": "9000 mm**2",
+            "section_modulus_y": "900000.0 mm**3",
+            "slenderness_y": 0.5,
+            "slenderness_z": 0.8,
+            "axial_force": "150 kN",
+            "moment_y": "20 kN*m",
+            "beta_m_y": 2.5,
+            "beta_m_z": 1.8,
+            "beta_m_lt": 1.8,
+            "section_modulus_z": "250000.0 mm**3",
+            "moment_z": "4 kN*m",
+            "lt_slenderness": 0.7
+          },
+          "expect": {
+            "no_warnings": true,
+            "results": {
+              "flexural_check": {
+                "value": 0.411233,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "lateral_torsional_check": {
+                "value": 0.525181,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "utilization": {
+                "value": 0.525181,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "yield_factor": {
+                "value": 0.47,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "modulus_factor": {
+                "value": 0.31,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness_y_fire": {
+                "value": 0.615656,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "slenderness_z_fire": {
+                "value": 0.98505,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "chi_y_fi": {
+                "value": 0.693616,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "chi_z_fi": {
+                "value": 0.497995,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "mu_y": {
+                "value": 0.8,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "mu_z": {
+                "value": 0.160558,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "k_y": {
+                "value": 0.884789,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "k_z": {
+                "value": 0.967794,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "lt_slenderness_fire": {
+                "value": 0.861918,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "chi_lt_fi": {
+                "value": 0.561234,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "mu_lt": {
+                "value": 0.115963,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "k_lt": {
+                "value": 0.97674,
+                "unit": "1",
+                "rel_tol": 1e-05
               }
             }
           }

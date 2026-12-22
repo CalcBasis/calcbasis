@@ -2390,6 +2390,13 @@ PIPING = {
             "Use this for a simply supported hot-rolled ordinary I-beam (I10 to I63) designed to GB 50017: it reads the overall stability factor from table C.0.2 for the loading and the unbraced length and gives the value to use in M/(φ_b W f). For welded or H sections use mechanical/G-3205. It is part of the hosted service."
         ),
     },
+    "mechanical/G-8409": {
+        "group": "steel-fire",
+        "slug": "g-8409-en-fire-beam-column",
+        "guidance": (
+            "Use this for a steel column or beam-column in fire to Eurocode 3 Part 1-2, class 1, 2 or 3 section at a uniform temperature: it checks axial compression with bending by (4.21a) to (4.21d), with flexural and lateral-torsional buckling. For members in pure compression or bending use mechanical/G-8408. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
