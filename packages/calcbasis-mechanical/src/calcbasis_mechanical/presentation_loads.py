@@ -23,6 +23,12 @@ LOAD_GROUPS = {
         "description": "Wind velocity profile, turbulence and peak velocity pressure of Eurocode 1 by "
         "terrain category, with the recommended values of the code as defaults.",
     },
+    "snow-eurocode": {
+        "name": "Snow loads to EN 1991-1-3",
+        "name_zh": "雪荷载（欧标 EN 1991-1-3）",
+        "description": "Roof snow load, shape coefficients for pitched, multi-span and cylindrical roofs, drifts "
+        "at steps and obstructions, and local effects of Eurocode 1 with the recommended values as defaults.",
+    },
     "snow-gb": {
         "name": "Snow loads to GB 50009",
         "name_zh": "雪荷载（国标 GB 50009）",
@@ -106,6 +112,27 @@ LOAD_SYMBOLS = {
     "ΔG": r"\Delta G",
     "h_w/3": r"h_w/3",
     "ψ_a": r"\psi_a",
+    "μ_i": r"\mu_i",
+    "μ_1": r"\mu_1",
+    "μ_2": r"\mu_2",
+    "μ_3": r"\mu_3",
+    "μ_w": r"\mu_w",
+    "μ_end": r"\mu_{end}",
+    "μ_1(α_1)": r"\mu_1(\alpha_1)",
+    "μ_1(α_2)": r"\mu_1(\alpha_2)",
+    "0.5 μ_1(α_1)": r"0.5\,\mu_1(\alpha_1)",
+    "0.5 μ_1(α_2)": r"0.5\,\mu_1(\alpha_2)",
+    "μ_2(ᾱ)": r"\mu_2(\bar\alpha)",
+    "ᾱ": r"\bar\alpha",
+    "μ_3,max": r"\mu_{3,max}",
+    "0.5 μ_3": r"0.5\,\mu_3",
+    "β_e": r"\beta_e",
+    "F_s e": r"F_s e",
+    "C_esl": r"C_{esl}",
+    "s_Ad": r"s_{Ad}",
+    "b_α": r"b_\alpha",
+    "α_1": r"\alpha_1",
+    "α_2": r"\alpha_2",
 }
 
 LOADS = {
@@ -546,6 +573,110 @@ LOADS = {
             r"T_1 = 0.35 + 0.85 \times 10^{-3} \frac{H^2}{D_0}, \ 0.25 + 0.99 \times 10^{-3} \frac{H^2}{D_0}, \ 0.56 + 0.40 \times 10^{-3} \frac{H^2}{D_0}",
             r"T_1 = (0.10 \sim 0.15)\, n \ \text{(steel)}, \quad (0.05 \sim 0.10)\, n \ \text{(concrete)}",
             r"T_1 = 0.25 + 0.53 \times 10^{-3} \frac{H^2}{\sqrt[3]{B}}, \quad 0.03 + 0.03 \frac{H}{\sqrt[3]{B}}",
+        ],
+    },
+    "mechanical/L-5102": {
+        "group": "snow-eurocode",
+        "slug": "l-5102-en-roof-snow-load",
+        "featured_case": "L-5102-V1",
+        "guidance": (
+            "Use this to turn the ground snow load into the roof snow load with the shape, exposure and thermal coefficients, including the exceptional snow and exceptional drift situations."
+        ),
+        "formulas_latex": [
+            r"s = \mu_i C_e C_t s_k, \quad s = \mu_i C_e C_t C_{esl} s_k, \quad s = \mu_i s_k",
+            r"C_e = 0.8,\ 1.0,\ 1.2; \quad C_{esl} = 2.0",
+        ],
+    },
+    "mechanical/L-5104": {
+        "group": "snow-eurocode",
+        "slug": "l-5104-en-pitched-roof-snow",
+        "featured_case": "L-5104-V1",
+        "guidance": (
+            "Use this for the snow shape coefficient of monopitch and pitched roofs and the two drifted cases with half the load on one slope."
+        ),
+        "formulas_latex": [
+            r"\mu_1 = 0.8\ (\alpha \le 30^\circ),\ 0.8(60 - \alpha)/30,\ 0\ (\alpha \ge 60^\circ)",
+            r"\text{(ii) } 0.5\mu_1(\alpha_1) \mid \mu_1(\alpha_2); \quad \text{(iii) } \mu_1(\alpha_1) \mid 0.5\mu_1(\alpha_2)",
+        ],
+    },
+    "mechanical/L-5105": {
+        "group": "snow-eurocode",
+        "slug": "l-5105-en-multispan-roof-snow",
+        "featured_case": "L-5105-V1",
+        "guidance": (
+            "Use this for the extra snow in the valleys of multi-span roofs from the mean slope of the two sides."
+        ),
+        "formulas_latex": [
+            r"\bar\alpha = (\alpha_1 + \alpha_2)/2",
+            r"\mu_2 = 0.8 + 0.8\bar\alpha/30\ (\bar\alpha \le 30^\circ),\ 1.6\ (30^\circ < \bar\alpha \le 60^\circ)",
+        ],
+    },
+    "mechanical/L-5106": {
+        "group": "snow-eurocode",
+        "slug": "l-5106-en-cylindrical-roof-snow",
+        "featured_case": "L-5106-V1",
+        "guidance": (
+            "Use this for barrel-vault and arched roofs: the drifted coefficient from the rise-to-span ratio and the width over which it acts."
+        ),
+        "formulas_latex": [
+            r"\mu_3 = 0.2 + 10h/b \le 2.0\ (\beta \le 60^\circ)",
+            r"R = \dfrac{b^2/4 + h^2}{2h}, \quad l_s = 2R\sin(\min(60^\circ, \beta_e))",
+        ],
+    },
+    "mechanical/L-5107": {
+        "group": "snow-eurocode",
+        "slug": "l-5107-en-abutting-roof-drift",
+        "featured_case": "L-5107-V1",
+        "guidance": (
+            "Use this for the snow drift on a lower roof next to a taller building, including snow sliding off a steep upper roof."
+        ),
+        "formulas_latex": [
+            r"\mu_w = \dfrac{b_1 + b_2}{2h} \le \dfrac{\gamma h}{s_k}, \ 0.8 \le \mu_w \le 4; \quad l_s = 2h,\ 5 \le l_s \le 15\ \text{m}",
+            r"\mu_2 = \mu_s + \mu_w, \quad \mu_s = 0\ (\alpha \le 15^\circ)",
+        ],
+    },
+    "mechanical/L-5108": {
+        "group": "snow-eurocode",
+        "slug": "l-5108-en-obstruction-drift",
+        "featured_case": "L-5108-V1",
+        "guidance": ("Use this for snow drifting against parapets, plant rooms and other obstructions on flat roofs."),
+        "formulas_latex": [
+            r"\mu_1 = 0.8, \quad \mu_2 = \gamma h/s_k,\ 0.8 \le \mu_2 \le 2.0",
+            r"l_s = 2h,\ 5 \le l_s \le 15\ \text{m}",
+        ],
+    },
+    "mechanical/L-5109": {
+        "group": "snow-eurocode",
+        "slug": "l-5109-en-snow-overhang",
+        "featured_case": "L-5109-V1",
+        "guidance": (
+            "Use this for the extra line load at the edge of a cantilevered roof from snow overhanging the eaves."
+        ),
+        "formulas_latex": [
+            r"s_e = k s^2/\gamma, \quad \gamma = 3\ \text{kN/m}^3",
+            r"k = 3/d \le d\gamma",
+        ],
+    },
+    "mechanical/L-5110": {
+        "group": "snow-eurocode",
+        "slug": "l-5110-en-snowguard-force",
+        "featured_case": "L-5110-V1",
+        "guidance": ("Use this for the force on snowguards or other obstacles from snow sliding down a pitched roof."),
+        "formulas_latex": [
+            r"F_s = s\,b\sin\alpha",
+            r"F = F_s e",
+        ],
+    },
+    "mechanical/L-5113": {
+        "group": "snow-eurocode",
+        "slug": "l-5113-en-snow-density",
+        "featured_case": "L-5113-V1",
+        "guidance": (
+            "Use this for the bulk weight density of snow by age and the snow depth that goes with a snow load."
+        ),
+        "formulas_latex": [
+            r"\gamma = 1.0,\ 2.0,\ 2.5\text{–}3.5,\ 4.0\ \text{kN/m}^3",
+            r"d = s/\gamma",
         ],
     },
     "mechanical/L-5202": {

@@ -1,0 +1,84 @@
+calculation: mechanical/L-5113
+cases:
+- id: L-5113-V1
+  title: Settled snow depth
+  kind: published
+  source: 'Table E.1: settled 2.0 kN/m³; d = 1.0/2.0 = 0.5 m.'
+  inputs:
+    snow_type: settled
+    snow_load:
+      value: 1.0
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 2.0
+        unit: kN/m^3
+        rel_tol: 1.0e-06
+      snow_depth:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-5113-V2
+  title: Old snow, mean of range
+  kind: published
+  source: 'Old 2.5–3.5: mean 3.0; d = 1.5/3 = 0.5.'
+  inputs:
+    snow_type: old
+    snow_load:
+      value: 1.5
+      unit: kN/m^2
+  expect:
+    warnings:
+    - range
+    results:
+      density:
+        value: 3.0
+        unit: kN/m^3
+        rel_tol: 1.0e-06
+      snow_depth:
+        value: 0.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-5113-V3
+  title: Fresh snow
+  kind: published
+  source: 'Fresh 1.0 kN/m³: d = 0.6 m for 0.6 kN/m².'
+  inputs:
+    snow_type: fresh
+    snow_load:
+      value: 0.6
+      unit: kN/m^2
+  expect:
+    results:
+      snow_depth:
+        value: 0.6
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-5113-B1
+  title: Old snow at 3.5
+  kind: boundary
+  source: Upper end of the range accepted.
+  inputs:
+    snow_type: old
+    density:
+      value: 3.5
+      unit: kN/m^3
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 3.5
+        unit: kN/m^3
+        rel_tol: 1.0e-06
+- id: L-5113-R1
+  title: Wet snow at 2.0
+  kind: reject
+  source: Wet snow is 4.0 in Table E.1.
+  inputs:
+    snow_type: wet
+    density:
+      value: 2.0
+      unit: kN/m^3
+  expect_error: out_of_scope

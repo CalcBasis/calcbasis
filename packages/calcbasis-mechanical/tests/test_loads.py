@@ -400,3 +400,10 @@ def test_gb_active_coefficient_reduces_to_rankine_and_coulomb():
         math.cos(d) * (1 + math.sqrt(math.sin(p + d) * math.sin(p - b) / (math.cos(d) * math.cos(b)))) ** 2
     )
     assert active_coefficient(r(90), b, p, d, 1.0, 0.0) == pytest.approx(coulomb)
+
+
+def test_en_snow_shape_coefficients_are_continuous():
+    from calcbasis_mechanical.loads._en_snow import mu1, mu2
+
+    assert [mu1(a) for a in (0, 30, 45, 60, 75)] == pytest.approx([0.8, 0.8, 0.4, 0.0, 0.0])
+    assert [mu2(a) for a in (0, 15, 30, 45)] == pytest.approx([0.8, 1.2, 1.6, 1.6])

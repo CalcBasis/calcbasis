@@ -142,6 +142,11 @@
       "name_zh": "风荷载（欧标 EN 1991-1-4）",
       "description": "Wind velocity profile, turbulence and peak velocity pressure of Eurocode 1 by terrain category, with the recommended values of the code as defaults."
     },
+    "snow-eurocode": {
+      "name": "Snow loads to EN 1991-1-3",
+      "name_zh": "雪荷载（欧标 EN 1991-1-3）",
+      "description": "Roof snow load, shape coefficients for pitched, multi-span and cylindrical roofs, drifts at steps and obstructions, and local effects of Eurocode 1 with the recommended values as defaults."
+    },
     "snow-gb": {
       "name": "Snow loads to GB 50009",
       "name_zh": "雪荷载（国标 GB 50009）",
@@ -339,7 +344,7 @@
     }
   },
   "counts": {
-    "available": 1237,
+    "available": 1246,
     "hosted": 109,
     "planned": 0
   },
@@ -84183,7 +84188,7 @@
           "description": "Storey-based effective length factor, not less than 1.0.",
           "unit": "1",
           "symbol": "μ_i",
-          "symbol_latex": "\\mu_{i}"
+          "symbol_latex": "\\mu_i"
         },
         {
           "name": "effective_length",
@@ -185127,7 +185132,7 @@
       "group": "load-basis",
       "slug": "l-1107-tributary-load-transfer",
       "guidance": "Use this to pass a slab area load to its edge beams: triangles on the short beams, trapezoids on the long beams, with the uniform loads that give the same fixed-end moments.",
-      "updated": "2026-12-22T12:44:57+00:00",
+      "updated": "2026-12-22T13:17:03+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -187450,7 +187455,7 @@
       "group": "load-basis",
       "slug": "l-1218-pattern-live-load",
       "guidance": "Use this to find which spans of a continuous beam to load with imposed load for the largest span and support moments, compared with loading every span.",
-      "updated": "2026-12-22T13:06:39+00:00",
+      "updated": "2026-12-22T13:17:03+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -187756,7 +187761,7 @@
       "group": "load-basis",
       "slug": "l-1301-gb-active-earth-pressure",
       "guidance": "Use this for the active earth pressure on a retaining wall by GB 50007, with a sloping wall back or backfill, wall friction, cohesion and surcharge.",
-      "updated": "2026-12-22T12:44:57+00:00",
+      "updated": "2026-12-22T13:17:03+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -187980,7 +187985,7 @@
       "group": "load-basis",
       "slug": "l-1303-hydrostatic-uplift",
       "guidance": "Use this for the water pressure and buoyancy on a basement or tank below the water table and the uplift check with the ballast still needed.",
-      "updated": "2026-12-22T12:44:57+00:00",
+      "updated": "2026-12-22T13:17:03+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -191491,6 +191496,1740 @@
         }
       ],
       "featured_case": "L-4204-V1"
+    },
+    {
+      "id": "mechanical/L-5102",
+      "name": "Roof snow load (EN 1991-1-3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Snow load on the horizontal projection of a roof, s = μi Ce Ct sk for persistent and transient situations, with Ce from Table 5.1 (0.8, 1.0, 1.2) and Ct = 1.0 unless reduced; exceptional snow s = μi Ce Ct Cesl sk (Cesl = 2.0) and exceptional drift s = μi sk (EN 1991-1-3 5.2, 4.3).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "ground_snow_load",
+          "description": "Characteristic ground snow load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_k",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "s_{k}"
+        },
+        {
+          "name": "shape_coefficient",
+          "description": "Snow load shape coefficient for the roof (L-5104 to L-5108).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "μ_i",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_i"
+        },
+        {
+          "name": "topography",
+          "description": "windswept, normal or sheltered (Table 5.1).",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "windswept",
+            "normal",
+            "sheltered"
+          ],
+          "default": {
+            "value": "normal",
+            "reason": "5.2(7): Ce = 1.0 unless specified for other topographies."
+          }
+        },
+        {
+          "name": "thermal_coefficient",
+          "description": "Thermal coefficient Ct.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "5.2(8): Ct = 1.0 for all but high-transmittance roofs.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_t"
+        },
+        {
+          "name": "situation",
+          "description": "persistent, exceptional_load or exceptional_drift.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "persistent",
+            "exceptional_load",
+            "exceptional_drift"
+          ],
+          "default": {
+            "value": "persistent",
+            "reason": "Persistent / transient design situation."
+          }
+        },
+        {
+          "name": "c_esl",
+          "description": "Coefficient for exceptional snow loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_esl",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "4.3(1) note: recommended Cesl = 2.0.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{esl}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "roof_snow_load",
+          "description": "Snow load on the roof (horizontal projection).",
+          "unit": "kN/m^2",
+          "symbol": "s",
+          "symbol_latex": "s"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "exposure_coefficient",
+          "description": "Exposure coefficient.",
+          "unit": "1",
+          "symbol": "C_e",
+          "symbol_latex": "C_{e}"
+        },
+        {
+          "name": "exceptional_ground_load",
+          "description": "Design exceptional ground snow load.",
+          "unit": "kN/m^2",
+          "symbol": "s_Ad",
+          "symbol_latex": "s_{Ad}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "s = μ_i C_e C_t s_k (5.1); s = μ_i C_e C_t s_Ad (5.2), s_Ad = C_esl s_k (4.1); s = μ_i s_k (5.3)",
+          "latex": "s = \\mu_i C_e C_t s_k, \\quad s = \\mu_i C_e C_t C_{esl} s_k, \\quad s = \\mu_i s_k"
+        },
+        {
+          "text": "C_e = 0.8 windswept, 1.0 normal, 1.2 sheltered",
+          "latex": "C_e = 0.8,\\ 1.0,\\ 1.2; \\quad C_{esl} = 2.0"
+        }
+      ],
+      "assumptions": [
+        "Load acts vertically on the horizontal projection (5.2(4))."
+      ],
+      "limitations": [
+        "sk comes from the National Annex map (Annex C); shape coefficients are separate."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-3:2003 (incorporating corrigenda), Actions on structures — snow loads",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.2(3)P, (4), (7), (8), Table 5.1; 4.3(1)",
+          "note": "s = μi Ce Ct sk; s = μi Ce Ct sAd; s = μi sk; Ce 0.8 windswept, 1.0 normal, 1.2 sheltered; Ct = 1.0 except roofs with thermal transmittance > 1 W/m²K; sAd = Cesl sk, Cesl 2.0. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-5104",
+        "mechanical/L-5202"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "published": 5,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-5102.yaml"
+      },
+      "name_zh": "欧标雪荷载：屋面雪载 s = μi Ce Ct sk（持久与偶然设计状况，EN 1991-1-3）",
+      "keywords": [
+        "EN 1991-1-3",
+        "snow load",
+        "exposure coefficient",
+        "thermal coefficient",
+        "exceptional snow",
+        "欧标屋面雪载",
+        "暴露系数",
+        "热力系数",
+        "异常雪荷载"
+      ],
+      "group": "snow-eurocode",
+      "slug": "l-5102-en-roof-snow-load",
+      "guidance": "Use this to turn the ground snow load into the roof snow load with the shape, exposure and thermal coefficients, including the exceptional snow and exceptional drift situations.",
+      "updated": "2026-12-22T13:27:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 0,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/0"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5102-V1"
+    },
+    {
+      "id": "mechanical/L-5104",
+      "name": "Snow shape coefficients, monopitch and pitched roofs (EN 1991-1-3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Shape coefficient μ1 of EN 1991-1-3 Table 5.2 (0.8 up to 30°, 0.8(60 − α)/30 to 60°, 0 beyond; not below 0.8 where sliding is prevented) for monopitch roofs and for each slope of a pitched roof, with the drifted cases (ii) and (iii) of Figure 5.3 at 0.5 μ1 on one side.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "roof",
+          "description": "monopitch or pitched.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "monopitch",
+            "pitched"
+          ]
+        },
+        {
+          "name": "slope_1",
+          "description": "Pitch of the (first) slope.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_1",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha_1"
+        },
+        {
+          "name": "slope_2",
+          "description": "Pitch of the second slope (pitched roofs; same as α1 if omitted).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α_2",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha_2"
+        },
+        {
+          "name": "sliding_prevented",
+          "description": "Snow fences, obstructions or an edge parapet stop sliding.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "no",
+            "yes"
+          ],
+          "default": {
+            "value": "no",
+            "reason": "Snow free to slide off."
+          }
+        },
+        {
+          "name": "ground_snow_load",
+          "description": "Ground snow load, to give roof loads.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_k",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "s_{k}"
+        },
+        {
+          "name": "exposure_coefficient",
+          "description": "Ce.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "5.2(7): Ce = 1.0 (normal topography).",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{e}"
+        },
+        {
+          "name": "thermal_coefficient",
+          "description": "Ct.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "5.2(8): Ct = 1.0.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mu1_slope_1",
+          "description": "μ1 for slope 1 (case (i)).",
+          "unit": "1",
+          "symbol": "μ_1(α_1)",
+          "symbol_latex": "\\mu_1(\\alpha_1)"
+        },
+        {
+          "name": "mu1_slope_2",
+          "description": "μ1 for slope 2 (case (i)).",
+          "unit": "1",
+          "symbol": "μ_1(α_2)",
+          "symbol_latex": "\\mu_1(\\alpha_2)"
+        },
+        {
+          "name": "case_ii_slope_1",
+          "description": "Slope 1 in drifted case (ii).",
+          "unit": "1",
+          "symbol": "0.5 μ_1(α_1)",
+          "symbol_latex": "0.5\\,\\mu_1(\\alpha_1)"
+        },
+        {
+          "name": "case_iii_slope_2",
+          "description": "Slope 2 in drifted case (iii).",
+          "unit": "1",
+          "symbol": "0.5 μ_1(α_2)",
+          "symbol_latex": "0.5\\,\\mu_1(\\alpha_2)"
+        },
+        {
+          "name": "roof_load_slope_1",
+          "description": "Undrifted load on slope 1.",
+          "unit": "kN/m^2",
+          "symbol": "s_1",
+          "symbol_latex": "s_{1}"
+        },
+        {
+          "name": "roof_load_slope_2",
+          "description": "Undrifted load on slope 2.",
+          "unit": "kN/m^2",
+          "symbol": "s_2",
+          "symbol_latex": "s_{2}"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "μ_1 = 0.8 (α ≤ 30°), 0.8(60 − α)/30 (30° < α < 60°), 0 (α ≥ 60°)",
+          "latex": "\\mu_1 = 0.8\\ (\\alpha \\le 30^\\circ),\\ 0.8(60 - \\alpha)/30,\\ 0\\ (\\alpha \\ge 60^\\circ)"
+        },
+        {
+          "text": "case (ii): 0.5μ_1(α_1) | μ_1(α_2); case (iii): μ_1(α_1) | 0.5μ_1(α_2); s = μ_1 C_e C_t s_k",
+          "latex": "\\text{(ii) } 0.5\\mu_1(\\alpha_1) \\mid \\mu_1(\\alpha_2); \\quad \\text{(iii) } \\mu_1(\\alpha_1) \\mid 0.5\\mu_1(\\alpha_2)"
+        }
+      ],
+      "assumptions": [
+        "Monopitch roofs use one uniform μ1 for undrifted and drifted cases (5.3.2(3))."
+      ],
+      "limitations": [
+        "Alternative National Annex drift arrangements are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-3:2003 (incorporating corrigenda), Actions on structures — snow loads",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.3.2, 5.3.3, Table 5.2, Figures 5.1 to 5.3",
+          "note": "μ1 0.8 for 0 ≤ α ≤ 30°, 0.8(60 − α)/30 for 30° < α < 60°, 0 for α ≥ 60°; not below 0.8 with snow fences, obstructions or a parapet; pitched roof cases (i) μ1|μ1, (ii) 0.5μ1|μ1, (iii) μ1|0.5μ1. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-5102",
+        "mechanical/L-5105"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 2,
+          "published": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-5104.yaml"
+      },
+      "name_zh": "欧标单坡、双坡屋面积雪形状系数 μ1 与不均匀布置（EN 1991-1-3）",
+      "keywords": [
+        "EN 1991-1-3",
+        "snow shape coefficient",
+        "mu1",
+        "pitched roof",
+        "欧标积雪形状系数",
+        "单坡屋面",
+        "双坡屋面"
+      ],
+      "group": "snow-eurocode",
+      "slug": "l-5104-en-pitched-roof-snow",
+      "guidance": "Use this for the snow shape coefficient of monopitch and pitched roofs and the two drifted cases with half the load on one slope.",
+      "updated": "2026-12-22T13:27:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 0,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/0"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5104-V1"
+    },
+    {
+      "id": "mechanical/L-5105",
+      "name": "Snow shape coefficients, multi-span roofs (EN 1991-1-3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Multi-span roof valley coefficient μ2 at the mean slope ᾱ = (α1 + α2)/2 (0.8 + 0.8ᾱ/30 up to 30°, 1.6 to 60°) for the drifted case (ii) of Figure 5.4, with μ1 of the outer slopes for case (i).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "slope_1",
+          "description": "Pitch of the slope on one side of the valley.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_1",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha_1"
+        },
+        {
+          "name": "slope_2",
+          "description": "Pitch of the slope on the other side of the valley.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α_2",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha_2"
+        },
+        {
+          "name": "ground_snow_load",
+          "description": "Ground snow load, to give the valley load.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s_k",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "s_{k}"
+        },
+        {
+          "name": "exposure_coefficient",
+          "description": "Ce.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "5.2(7): Ce = 1.0 (normal topography).",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{e}"
+        },
+        {
+          "name": "thermal_coefficient",
+          "description": "Ct.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "5.2(8): Ct = 1.0.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mu2_valley",
+          "description": "Valley coefficient in drifted case (ii).",
+          "unit": "1",
+          "symbol": "μ_2(ᾱ)",
+          "symbol_latex": "\\mu_2(\\bar\\alpha)"
+        },
+        {
+          "name": "mu1_slope_1",
+          "description": "Undrifted coefficient of slope 1.",
+          "unit": "1",
+          "symbol": "μ_1(α_1)",
+          "symbol_latex": "\\mu_1(\\alpha_1)"
+        },
+        {
+          "name": "mu1_slope_2",
+          "description": "Undrifted coefficient of slope 2.",
+          "unit": "1",
+          "symbol": "μ_1(α_2)",
+          "symbol_latex": "\\mu_1(\\alpha_2)"
+        },
+        {
+          "name": "valley_load",
+          "description": "Drifted load at the valley.",
+          "unit": "kN/m^2",
+          "symbol": "s_2",
+          "symbol_latex": "s_{2}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "mean_slope",
+          "description": "Mean valley slope.",
+          "unit": "deg",
+          "symbol": "ᾱ",
+          "symbol_latex": "\\bar\\alpha"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "ᾱ = (α_1 + α_2)/2; μ_2 = 0.8 + 0.8ᾱ/30 (ᾱ ≤ 30°), 1.6 (30° < ᾱ ≤ 60°)",
+          "latex": "\\bar\\alpha = (\\alpha_1 + \\alpha_2)/2"
+        },
+        {
+          "text": "s_2 = μ_2 C_e C_t s_k",
+          "latex": "\\mu_2 = 0.8 + 0.8\\bar\\alpha/30\\ (\\bar\\alpha \\le 30^\\circ),\\ 1.6\\ (30^\\circ < \\bar\\alpha \\le 60^\\circ)"
+        }
+      ],
+      "assumptions": [
+        "Case (ii) rises linearly from μ1 at the ridges to μ2 at the valley (Figure 5.4)."
+      ],
+      "limitations": [
+        "Annex B exceptional drifts are separate."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-3:2003 (incorporating corrigenda), Actions on structures — snow loads",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.3.4, Table 5.2, Figure 5.4",
+          "note": "μ2 = 0.8 + 0.8α/30 for 0 ≤ α ≤ 30°, 1.6 for 30° < α < 60°, with α = (α1 + α2)/2 for the valley; sides steeper than 60° need special consideration. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-5104",
+        "mechanical/L-5102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-5105.yaml"
+      },
+      "name_zh": "欧标多跨屋面积雪形状系数 μ2（天沟，EN 1991-1-3）",
+      "keywords": [
+        "EN 1991-1-3",
+        "multi-span roof",
+        "valley",
+        "mu2",
+        "欧标多跨屋面积雪",
+        "天沟积雪",
+        "形状系数"
+      ],
+      "group": "snow-eurocode",
+      "slug": "l-5105-en-multispan-roof-snow",
+      "guidance": "Use this for the extra snow in the valleys of multi-span roofs from the mean slope of the two sides.",
+      "updated": "2026-12-22T13:27:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 0,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/0"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5105-V1"
+    },
+    {
+      "id": "mechanical/L-5106",
+      "name": "Snow shape coefficient, cylindrical roofs (EN 1991-1-3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Cylindrical roof coefficient μ3 = 0.2 + 10h/b, at most 2.0 (recommended), for the drifted case (ii) of Figure 5.6 (0.5μ3 and μ3 over quarters of ls), the undrifted 0.8, and ls, the width of roof flatter than 60° on a circular arc (μ3 = 0 where the slope exceeds 60°).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "rise",
+          "description": "Rise of the roof.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "span",
+          "description": "Span of the roof.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "mu3_max",
+          "description": "Upper value of μ3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "μ_3,max",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 2.0,
+            "reason": "5.3.5(1) note 1: recommended upper value 2.0.",
+            "unit": "1"
+          },
+          "symbol_latex": "\\mu_{3,max}"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mu3",
+          "description": "Drifted coefficient μ3.",
+          "unit": "1",
+          "symbol": "μ_3",
+          "symbol_latex": "\\mu_3"
+        },
+        {
+          "name": "mu3_half",
+          "description": "Coefficient on the windward side.",
+          "unit": "1",
+          "symbol": "0.5 μ_3",
+          "symbol_latex": "0.5\\,\\mu_3"
+        },
+        {
+          "name": "undrifted",
+          "description": "Undrifted coefficient, case (i).",
+          "unit": "1",
+          "symbol": "μ_1",
+          "symbol_latex": "\\mu_1"
+        },
+        {
+          "name": "drift_length",
+          "description": "Width ls of the roof with slope ≤ 60°.",
+          "unit": "m",
+          "symbol": "l_s",
+          "symbol_latex": "l_{s}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "edge_slope",
+          "description": "Slope at the springings (circular arc).",
+          "unit": "deg",
+          "symbol": "β_e",
+          "symbol_latex": "\\beta_e"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "μ_3 = 0.2 + 10 h/b ≤ μ_3,max (β ≤ 60°); μ_3 = 0 (β > 60°)",
+          "latex": "\\mu_3 = 0.2 + 10h/b \\le 2.0\\ (\\beta \\le 60^\\circ)"
+        },
+        {
+          "text": "R = (b²/4 + h²)/(2h); l_s = 2R sin(min(60°, β_e))",
+          "latex": "R = \\dfrac{b^2/4 + h^2}{2h}, \\quad l_s = 2R\\sin(\\min(60^\\circ, \\beta_e))"
+        }
+      ],
+      "assumptions": [
+        "Circular arc for ls; other profiles need their own ls."
+      ],
+      "limitations": [
+        "Snow fences on cylindrical roofs are left to the National Annex."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-3:2003 (incorporating corrigenda), Actions on structures — snow loads",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.3.5, expressions (5.4), (5.5), Figures 5.5 and 5.6",
+          "note": "μ3 = 0 for β > 60°, μ3 = 0.2 + 10h/b for β ≤ 60°, recommended upper value 2.0; case (i) 0.8, case (ii) 0.5μ3 and μ3 over ls/4 segments. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-5104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-5106.yaml"
+      },
+      "name_zh": "欧标圆筒形（拱形）屋面积雪形状系数 μ3（EN 1991-1-3）",
+      "keywords": [
+        "EN 1991-1-3",
+        "cylindrical roof",
+        "barrel vault",
+        "mu3",
+        "欧标圆筒形屋面积雪",
+        "拱形屋面",
+        "形状系数"
+      ],
+      "group": "snow-eurocode",
+      "slug": "l-5106-en-cylindrical-roof-snow",
+      "guidance": "Use this for barrel-vault and arched roofs: the drifted coefficient from the rise-to-span ratio and the width over which it acts.",
+      "updated": "2026-12-22T13:27:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 0,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/0"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5106-V1"
+    },
+    {
+      "id": "mechanical/L-5107",
+      "name": "Snow drift at a taller adjacent roof (EN 1991-1-3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Drift on a lower flat roof against a taller one: μw = (b1 + b2)/2h ≤ γh/sk within 0.8 to 4, sliding μs (0 for α ≤ 15°, else 50 % of the upper slope load), μ2 = μs + μw over ls = 2h (5 to 15 m), and the end value when the lower roof is shorter than ls (EN 1991-1-3 5.3.6).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "height_step",
+          "description": "Height of the taller part above the lower roof.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "upper_width",
+          "description": "Width of the upper building, b1.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_1",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "lower_width",
+          "description": "Width of the lower roof, b2.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_2",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "b_2"
+        },
+        {
+          "name": "ground_snow_load",
+          "description": "Ground snow load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_k",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "s_{k}"
+        },
+        {
+          "name": "upper_slope",
+          "description": "Pitch of the upper roof slope next to the step.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Flat upper roof: no sliding.",
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "upper_slope_width",
+          "description": "Plan width of that upper slope (for sliding).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "b_α",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "default": {
+            "value": 0.0,
+            "reason": "Only used for α > 15°.",
+            "unit": "m"
+          },
+          "symbol_latex": "b_\\alpha"
+        },
+        {
+          "name": "mu_w_min",
+          "description": "Lower value of μw.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 0.8,
+            "reason": "5.3.6 note 1: recommended 0.8 ≤ μw ≤ 4.",
+            "unit": "1"
+          }
+        },
+        {
+          "name": "mu_w_max",
+          "description": "Upper value of μw.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 4.0,
+            "reason": "5.3.6 note 1: recommended 0.8 ≤ μw ≤ 4.",
+            "unit": "1"
+          }
+        },
+        {
+          "name": "exposure_coefficient",
+          "description": "Ce.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "5.2(7): Ce = 1.0 (normal topography).",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{e}"
+        },
+        {
+          "name": "thermal_coefficient",
+          "description": "Ct.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "5.2(8): Ct = 1.0.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mu2",
+          "description": "Peak drift coefficient at the step.",
+          "unit": "1",
+          "symbol": "μ_2",
+          "symbol_latex": "\\mu_2"
+        },
+        {
+          "name": "peak_load",
+          "description": "Peak drift load at the step.",
+          "unit": "kN/m^2",
+          "symbol": "s_2",
+          "symbol_latex": "s_{2}"
+        },
+        {
+          "name": "drift_length",
+          "description": "Drift length.",
+          "unit": "m",
+          "symbol": "l_s",
+          "symbol_latex": "l_{s}"
+        },
+        {
+          "name": "mu_w",
+          "description": "Wind drift coefficient.",
+          "unit": "1",
+          "symbol": "μ_w",
+          "symbol_latex": "\\mu_w"
+        },
+        {
+          "name": "mu_s",
+          "description": "Sliding coefficient.",
+          "unit": "1",
+          "symbol": "μ_s",
+          "symbol_latex": "\\mu_s"
+        },
+        {
+          "name": "mu_end",
+          "description": "Coefficient at the far end when b2 < ls.",
+          "unit": "1",
+          "symbol": "μ_end",
+          "symbol_latex": "\\mu_{end}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "mu1",
+          "description": "Undrifted coefficient of the lower roof.",
+          "unit": "1",
+          "symbol": "μ_1",
+          "symbol_latex": "\\mu_1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "μ_w = (b_1 + b_2)/(2h) ≤ γh/s_k, 0.8 ≤ μ_w ≤ 4, γ = 2 kN/m³; l_s = 2h, 5 ≤ l_s ≤ 15 m",
+          "latex": "\\mu_w = \\dfrac{b_1 + b_2}{2h} \\le \\dfrac{\\gamma h}{s_k}, \\ 0.8 \\le \\mu_w \\le 4; \\quad l_s = 2h,\\ 5 \\le l_s \\le 15\\ \\text{m}"
+        },
+        {
+          "text": "μ_s = 0 (α ≤ 15°), μ_s = μ_1(α) b_α / l_s (α > 15°); μ_2 = μ_s + μ_w",
+          "latex": "\\mu_2 = \\mu_s + \\mu_w, \\quad \\mu_s = 0\\ (\\alpha \\le 15^\\circ)"
+        }
+      ],
+      "assumptions": [
+        "Lower roof flat (μ1 = 0.8); sliding load shaped as the triangle of Figure 5.7."
+      ],
+      "limitations": [
+        "Annex B exceptional drifts are separate."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-3:2003 (incorporating corrigenda), Actions on structures — snow loads",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "5.3.6, expressions (5.6) to (5.9), Figure 5.7",
+          "note": "μ1 = 0.8; μ2 = μs + μw; μs = 0 for α ≤ 15°, otherwise from an additional load of 50 % of the largest total snow load on the adjacent upper slope; μw = (b1 + b2)/2h ≤ γh/sk, γ = 2 kN/m³, recommended 0.8 ≤ μw ≤ 4; ls = 2h, recommended 5 ≤ ls ≤ 15 m; if b2 < ls, interpolate between μ1 and μ2 at the end. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-5108",
+        "mechanical/L-5102"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 6,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-5107.yaml"
+      },
+      "name_zh": "欧标高低屋面处堆雪与滑落雪（μw、μs，EN 1991-1-3）",
+      "keywords": [
+        "EN 1991-1-3",
+        "snow drift",
+        "abutting roof",
+        "mu_w",
+        "欧标高低屋面积雪",
+        "堆雪",
+        "雪漂移",
+        "高低跨"
+      ],
+      "group": "snow-eurocode",
+      "slug": "l-5107-en-abutting-roof-drift",
+      "guidance": "Use this for the snow drift on a lower roof next to a taller building, including snow sliding off a steep upper roof.",
+      "updated": "2026-12-22T13:27:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 0,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/0"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5107-V1"
+    },
+    {
+      "id": "mechanical/L-5108",
+      "name": "Snow drift at roof projections and obstructions (EN 1991-1-3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Drift against parapets, plant and other obstructions on quasi-horizontal roofs: μ1 = 0.8, μ2 = γh/sk within 0.8 to 2.0 (γ = 2 kN/m³) and drift length ls = 2h within 5 to 15 m (EN 1991-1-3 6.2).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "obstruction_height",
+          "description": "Height of the obstruction above the roof.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "h"
+        },
+        {
+          "name": "ground_snow_load",
+          "description": "Ground snow load.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s_k",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "s_{k}"
+        },
+        {
+          "name": "exposure_coefficient",
+          "description": "Ce.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_e",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "5.2(7): Ce = 1.0 (normal topography).",
+            "unit": "1"
+          },
+          "symbol_latex": "C_{e}"
+        },
+        {
+          "name": "thermal_coefficient",
+          "description": "Ct.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C_t",
+          "unit": "1",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 1.0,
+            "unit": "1"
+          },
+          "default": {
+            "value": 1.0,
+            "reason": "5.2(8): Ct = 1.0.",
+            "unit": "1"
+          },
+          "symbol_latex": "C_t"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "mu2",
+          "description": "Peak drift coefficient against the obstruction.",
+          "unit": "1",
+          "symbol": "μ_2",
+          "symbol_latex": "\\mu_2"
+        },
+        {
+          "name": "peak_load",
+          "description": "Peak drift load.",
+          "unit": "kN/m^2",
+          "symbol": "s_2",
+          "symbol_latex": "s_{2}"
+        },
+        {
+          "name": "drift_length",
+          "description": "Drift length on each side.",
+          "unit": "m",
+          "symbol": "l_s",
+          "symbol_latex": "l_{s}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "mu1",
+          "description": "Coefficient away from the drift.",
+          "unit": "1",
+          "symbol": "μ_1",
+          "symbol_latex": "\\mu_1"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "μ_1 = 0.8, μ_2 = γh/s_k, 0.8 ≤ μ_2 ≤ 2.0, γ = 2 kN/m³",
+          "latex": "\\mu_1 = 0.8, \\quad \\mu_2 = \\gamma h/s_k,\\ 0.8 \\le \\mu_2 \\le 2.0"
+        },
+        {
+          "text": "l_s = 2h, 5 ≤ l_s ≤ 15 m",
+          "latex": "l_s = 2h,\\ 5 \\le l_s \\le 15\\ \\text{m}"
+        }
+      ],
+      "assumptions": [
+        "Quasi-horizontal roof; drift falls linearly from μ2 to μ1 over ls (Figure 6.1)."
+      ],
+      "limitations": [
+        "Annex B exceptional drifts are separate."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-3:2003 (incorporating corrigenda), Actions on structures — snow loads",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.2(2), expressions (6.1) to (6.3), Figure 6.1",
+          "note": "μ1 = 0.8, μ2 = γh/sk with 0.8 ≤ μ2 ≤ 2.0, γ = 2 kN/m³; ls = 2h with 5 ≤ ls ≤ 15 m. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-5107"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-5108.yaml"
+      },
+      "name_zh": "欧标屋面突出物与障碍物处堆雪（EN 1991-1-3 6.2）",
+      "keywords": [
+        "EN 1991-1-3",
+        "parapet drift",
+        "obstruction",
+        "projection",
+        "欧标女儿墙积雪",
+        "突出物",
+        "障碍物堆雪"
+      ],
+      "group": "snow-eurocode",
+      "slug": "l-5108-en-obstruction-drift",
+      "guidance": "Use this for snow drifting against parapets, plant rooms and other obstructions on flat roofs.",
+      "updated": "2026-12-22T13:27:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 0,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/0"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5108-V1"
+    },
+    {
+      "id": "mechanical/L-5109",
+      "name": "Snow overhanging a roof edge (EN 1991-1-3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Line load at the roof edge from overhanging snow, se = k s²/γ with γ = 3 kN/m³ and k = 3/d but not more than dγ (d = snow depth on the roof), for the design of cantilevered roof parts (EN 1991-1-3 6.3).",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "roof_snow_load",
+          "description": "Most onerous undrifted roof snow load s.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "snow_depth",
+          "description": "Depth of the snow layer on the roof.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "d",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "d"
+        },
+        {
+          "name": "altitude",
+          "description": "Site altitude, for the 800 m note.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "A",
+          "unit": "m",
+          "symbol_latex": "A"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "edge_load",
+          "description": "Line load at the roof edge.",
+          "unit": "kN/m",
+          "symbol": "s_e",
+          "symbol_latex": "s_{e}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "k",
+          "description": "Irregular shape coefficient.",
+          "unit": "1",
+          "symbol": "k",
+          "symbol_latex": "k"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "s_e = k s²/γ, γ = 3 kN/m³",
+          "latex": "s_e = k s^2/\\gamma, \\quad \\gamma = 3\\ \\text{kN/m}^3"
+        },
+        {
+          "text": "k = 3/d ≤ d γ",
+          "latex": "k = 3/d \\le d\\gamma"
+        }
+      ],
+      "assumptions": [
+        "The load acts at the edge of the roof in addition to the roof snow load."
+      ],
+      "limitations": [
+        "The National Annex may set k and when the clause applies."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-3:2003 (incorporating corrigenda), Actions on structures — snow loads",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.3, expression (6.4), Figure 6.2",
+          "note": "se = k s²/γ, γ = 3 kN/m³; recommended k = 3/d but k ≤ dγ; recommended for sites above 800 m. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-5102",
+        "mechanical/L-5113"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-5109.yaml"
+      },
+      "name_zh": "欧标屋檐悬挂雪荷载 se（EN 1991-1-3 6.3）",
+      "keywords": [
+        "EN 1991-1-3",
+        "overhanging snow",
+        "roof edge",
+        "eaves",
+        "欧标屋檐悬挂雪",
+        "檐口雪荷载",
+        "悬挑"
+      ],
+      "group": "snow-eurocode",
+      "slug": "l-5109-en-snow-overhang",
+      "guidance": "Use this for the extra line load at the edge of a cantilevered roof from snow overhanging the eaves.",
+      "updated": "2026-12-22T13:27:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 0,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/0"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5109-V1"
+    },
+    {
+      "id": "mechanical/L-5110",
+      "name": "Snow sliding force on snowguards (EN 1991-1-3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Force per metre from snow sliding down a pitched roof onto a snowguard or obstacle, Fs = s b sin α, with zero friction (EN 1991-1-3 6.4), and the force per support for a given support spacing.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "roof_snow_load",
+          "description": "Most onerous undrifted roof snow load on the sliding area.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "s",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "s"
+        },
+        {
+          "name": "plan_width",
+          "description": "Plan width from the guard to the next guard or the ridge.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "b"
+        },
+        {
+          "name": "slope",
+          "description": "Roof pitch.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "α",
+          "unit": "deg",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 90.0,
+            "unit": "deg"
+          },
+          "symbol_latex": "\\alpha"
+        },
+        {
+          "name": "guard_spacing",
+          "description": "Spacing of the guard supports along the eaves.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "e",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "m"
+          },
+          "symbol_latex": "e"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "sliding_force",
+          "description": "Force per metre along the guard, in the direction of slide.",
+          "unit": "kN/m",
+          "symbol": "F_s",
+          "symbol_latex": "F_s"
+        },
+        {
+          "name": "force_per_support",
+          "description": "Force on one support.",
+          "unit": "kN",
+          "symbol": "F_s e",
+          "symbol_latex": "F_s e"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "F_s = s b sin α",
+          "latex": "F_s = s\\,b\\sin\\alpha"
+        },
+        {
+          "text": "F = F_s e",
+          "latex": "F = F_s e"
+        }
+      ],
+      "assumptions": [
+        "Friction between snow and roof taken as zero (6.4(1))."
+      ],
+      "limitations": [
+        "Dynamic impact of avalanching snow is not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-3:2003 (incorporating corrigenda), Actions on structures — snow loads",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "6.4, expression (6.5)",
+          "note": "Fs = s b sin α, s the most onerous undrifted roof load on the sliding area, b the plan width to the next guard or the ridge, friction zero. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-5104"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 4,
+        "by_kind": {
+          "boundary": 1,
+          "published": 2,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-5110.yaml"
+      },
+      "name_zh": "欧标挡雪栅与障碍物上的雪滑落力 Fs（EN 1991-1-3 6.4）",
+      "keywords": [
+        "EN 1991-1-3",
+        "snowguard",
+        "snow fence",
+        "sliding snow",
+        "欧标挡雪栅",
+        "雪滑落力",
+        "挡雪板"
+      ],
+      "group": "snow-eurocode",
+      "slug": "l-5110-en-snowguard-force",
+      "guidance": "Use this for the force on snowguards or other obstacles from snow sliding down a pitched roof.",
+      "updated": "2026-12-22T13:27:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 0,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/0"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5110-V1"
+    },
+    {
+      "id": "mechanical/L-5113",
+      "name": "Bulk weight density of snow and snow depth (EN 1991-1-3)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Indicative mean bulk weight density of snow on the ground by age (fresh 1.0, settled 2.0, old 2.5 to 3.5, wet 4.0 kN/m³, EN 1991-1-3 Table E.1) and the snow depth d = s/γ for a given load.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "snow_type",
+          "description": "fresh, settled, old or wet.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "fresh",
+            "settled",
+            "old",
+            "wet"
+          ]
+        },
+        {
+          "name": "density",
+          "description": "Chosen density within the range (old snow).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "γ",
+          "unit": "kN/m^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "kN/m^3"
+          },
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "snow_load",
+          "description": "Snow load to convert into a depth.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "s",
+          "unit": "kN/m^2",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "kN/m^2"
+          },
+          "symbol_latex": "s"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "density",
+          "description": "Bulk weight density.",
+          "unit": "kN/m^3",
+          "symbol": "γ",
+          "symbol_latex": "\\gamma"
+        },
+        {
+          "name": "snow_depth",
+          "description": "Depth of snow for the load.",
+          "unit": "m",
+          "symbol": "d",
+          "symbol_latex": "d"
+        }
+      ],
+      "intermediates": [],
+      "formulas": [
+        {
+          "text": "γ: fresh 1.0, settled 2.0, old 2.5–3.5, wet 4.0 kN/m³",
+          "latex": "\\gamma = 1.0,\\ 2.0,\\ 2.5\\text{–}3.5,\\ 4.0\\ \\text{kN/m}^3"
+        },
+        {
+          "text": "d = s/γ",
+          "latex": "d = s/\\gamma"
+        }
+      ],
+      "assumptions": [
+        "Indicative mean values (informative annex)."
+      ],
+      "limitations": [
+        "Drift calculations use the fixed densities of 5.3.6, 6.2 (2 kN/m³) and 6.3 (3 kN/m³)."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "EN 1991-1-3:2003 (incorporating corrigenda), Actions on structures — snow loads",
+          "license_status": "method_cited",
+          "publisher": "CEN",
+          "section": "Annex E, Table E.1",
+          "note": "Mean bulk weight density: fresh 1.0, settled (hours or days) 2.0, old (weeks or months) 2.5–3.5, wet 4.0 kN/m³. Recommended values; a National Annex may set others. Read from a public PDF copy."
+        }
+      ],
+      "related": [
+        "mechanical/L-5109"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "published": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/L-5113.yaml"
+      },
+      "name_zh": "雪的重度与积雪深度（EN 1991-1-3 附录 E）",
+      "keywords": [
+        "EN 1991-1-3",
+        "snow density",
+        "bulk weight density",
+        "snow depth",
+        "雪的重度",
+        "积雪深度",
+        "雪密度"
+      ],
+      "group": "snow-eurocode",
+      "slug": "l-5113-en-snow-density",
+      "guidance": "Use this for the bulk weight density of snow by age and the snow depth that goes with a snow load.",
+      "updated": "2026-12-22T13:27:23+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 0,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/0"
+            }
+          ]
+        }
+      ],
+      "featured_case": "L-5113-V1"
     },
     {
       "id": "mechanical/L-5202",
