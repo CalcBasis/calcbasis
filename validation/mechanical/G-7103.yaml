@@ -302,3 +302,37 @@ cases:
     yield_strength: 235.3596 MPa
     form_factor: 1.0
   expect_error: out_of_scope
+- id: G-7103-V10
+  title: Slenderness of exactly 300
+  kind: boundary
+  source: 'The last accepted value: 12π²E/(23·90000) kgf/cm².'
+  inputs:
+    shape: no_torsion
+    area: 500 mm^2
+    thickness: 2 mm
+    radius_x: 40 mm
+    radius_y: 10 mm
+    effective_length_x: 3000 mm
+    effective_length_y: 3000 mm
+    yield_strength: 235.3596 MPa
+    form_factor: 1.0
+  expect:
+    warnings:
+    - slenderness_limit
+    results:
+      allowable_load:
+        value: 5.81849
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_stress:
+        value: 11.637
+        unit: MPa
+        rel_tol: 1.0e-05
+      flexural_stress:
+        value: 11.637
+        unit: MPa
+        rel_tol: 1.0e-05
+      slenderness:
+        value: 300.0
+        unit: '1'
+        rel_tol: 1.0e-05

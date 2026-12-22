@@ -1707,6 +1707,18 @@ _PLANNED = (
         keywords=('composite beam fire resistance', 'EN 1994-1-2 moment resistance', 'Eurocode 4 fire design beam', 'shear stud resistance in fire', 'unprotected composite beam R30', 'concrete slab temperature in fire', '组合梁 抗火', '组合梁 耐火极限 欧标', '栓钉 高温 承载力'),
         related=('mechanical/G-8403', 'mechanical/G-8404', 'mechanical/G-8405', 'mechanical/G-8408'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-9007',
+        name='Open web steel joist selection, KCS series (SJI 1994)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Lightest KCS open web steel joist for uniform, partial and point loads on a simple span, with moment, shear, deflection and rows of bridging by the SJI table of 1994.'
+        ),
+        methods=('SJI standard specifications and load tables 1994, KCS joists',),
+        keywords=('open web steel joist', 'bar joist', 'KCS joist', 'K-series joist', 'SJI', 'steel joist selection', 'joist load table', 'bridging rows', 'roof joist'),
+        related=('mechanical/G-9206', 'mechanical/G-8001', 'mechanical/G-9003'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

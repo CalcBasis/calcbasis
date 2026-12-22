@@ -19529,7 +19529,7 @@
       "group": "steel-sections",
       "slug": "g-1106-high-strength-steel",
       "guidance": "Use this when a Eurocode design uses plate or strip above S460, such as S690QL or S700MC. It returns the nominal strengths for the thickness, the tension resistance with the net section rule for these steels, and the strength of a fillet weld when the filler metal is weaker than the plate. Grades up to S460 are in mechanical/G-1102. It is part of the hosted service.",
-      "updated": "2026-12-22T20:20:54+00:00",
+      "updated": "2026-12-22T20:24:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -44252,7 +44252,7 @@
       "group": "steel-fire",
       "slug": "g-8415-composite-beam-fire",
       "guidance": "Use this to check a simply supported composite beam for R30 to R240 without a table or a finite element model. Enter the steel section, the slab, the protection and, for partial connection, the studs. It heats each flange and the web, reduces the hot layers of the slab, and returns the moment and shear resistance after the fire. The slab itself and hogging moments need their own check. It is part of the hosted service.",
-      "updated": "2026-12-22T20:20:54+00:00",
+      "updated": "2026-12-22T20:24:15+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -45072,6 +45072,666 @@
               "corrosion_rate_low": {
                 "value": 0.2,
                 "unit": "mm/year",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "id": "mechanical/G-9007",
+      "name": "Open web steel joist selection, KCS series (SJI 1994)",
+      "version": "1.0.0",
+      "tier": "cloud",
+      "availability": "hosted",
+      "summary": "Lightest KCS open web steel joist for uniform, partial and point loads on a simple span, with moment, shear, deflection and rows of bridging by the SJI table of 1994.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "design_length",
+          "description": "Design length of the joist. The K-series table takes the span less 4 in.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 18288.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "uniform_load",
+          "description": "Service load over the full length, with the joist itself. For two joists, the load on both.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "w",
+          "unit": "N/mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "N/mm"
+          },
+          "symbol_latex": "w"
+        },
+        {
+          "name": "partial_loads",
+          "description": "Extra distributed loads on part of the length, uniform or sloping.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "start",
+              "description": "Start, from the left support.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "end",
+              "description": "End, from the left support.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              }
+            },
+            {
+              "name": "start_load",
+              "description": "Load at the start.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "N/mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "N/mm"
+              }
+            },
+            {
+              "name": "end_load",
+              "description": "Load at the end.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "N/mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": false,
+                "unit": "N/mm"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 20
+        },
+        {
+          "name": "point_loads",
+          "description": "Point loads on the joist.",
+          "kind": "table",
+          "required": false,
+          "row_fields": [
+            {
+              "name": "load",
+              "description": "Service load.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "kN",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "kN"
+              }
+            },
+            {
+              "name": "position",
+              "description": "Distance from the left support.",
+              "kind": "quantity",
+              "required": true,
+              "unit": "mm",
+              "range": {
+                "hard_min": 0.0,
+                "hard_min_exclusive": true,
+                "unit": "mm"
+              }
+            }
+          ],
+          "min_rows": 1,
+          "max_rows": 30
+        },
+        {
+          "name": "joists",
+          "description": "Joists side by side that share the loads equally.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 1,
+            "hard_min_exclusive": false,
+            "hard_max": 2,
+            "unit": "1"
+          },
+          "whole_number": true,
+          "default": {
+            "value": 1,
+            "reason": "One joist per line is the normal case.",
+            "unit": "1"
+          }
+        },
+        {
+          "name": "live_share",
+          "description": "Share of the loads that is live, for the deflection limit.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "percent",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "hard_max": 100.0,
+            "unit": "percent"
+          },
+          "default": {
+            "value": 100.0,
+            "reason": "All of the load counts as live, which is on the safe side.",
+            "unit": "percent"
+          }
+        },
+        {
+          "name": "deflection_ratio",
+          "description": "Limit of the live load deflection as span over this number, 360 for floors and 240 for most roofs.",
+          "kind": "quantity",
+          "required": false,
+          "unit": "1",
+          "range": {
+            "hard_min": 100.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2000.0,
+            "unit": "1"
+          }
+        },
+        {
+          "name": "min_depth",
+          "description": "Least joist depth to consider.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_min",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{min}"
+        },
+        {
+          "name": "max_depth",
+          "description": "Largest joist depth to consider.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "d_max",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "d_{\\max}"
+        },
+        {
+          "name": "joist",
+          "description": "A joist to check. Leave out to get the lightest one that fits.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "10KCS1",
+            "10KCS2",
+            "10KCS3",
+            "12KCS1",
+            "12KCS2",
+            "12KCS3",
+            "14KCS1",
+            "14KCS2",
+            "14KCS3",
+            "16KCS2",
+            "16KCS3",
+            "16KCS4",
+            "16KCS5",
+            "18KCS2",
+            "18KCS3",
+            "18KCS4",
+            "18KCS5",
+            "20KCS2",
+            "20KCS3",
+            "20KCS4",
+            "20KCS5",
+            "22KCS2",
+            "22KCS3",
+            "22KCS4",
+            "22KCS5",
+            "24KCS2",
+            "24KCS3",
+            "24KCS4",
+            "24KCS5",
+            "26KCS2",
+            "26KCS3",
+            "26KCS4",
+            "26KCS5",
+            "28KCS2",
+            "28KCS3",
+            "28KCS4",
+            "28KCS5",
+            "30KCS3",
+            "30KCS4",
+            "30KCS5"
+          ]
+        }
+      ],
+      "outputs": [
+        {
+          "name": "joist_depth",
+          "description": "Depth of the joist, the first number of its name in inches.",
+          "unit": "mm",
+          "symbol": "d",
+          "symbol_latex": "d"
+        },
+        {
+          "name": "joist_number",
+          "description": "Last number of the joist name, for example 3 in 22KCS3.",
+          "unit": "1",
+          "symbol": "n",
+          "symbol_latex": "n"
+        },
+        {
+          "name": "utilization",
+          "description": "Largest use of the limits, at most 1.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        },
+        {
+          "name": "maximum_moment",
+          "description": "Largest moment in one joist.",
+          "unit": "kN*m",
+          "symbol": "M",
+          "symbol_latex": "M"
+        },
+        {
+          "name": "left_reaction",
+          "description": "Left reaction of one joist.",
+          "unit": "kN",
+          "symbol": "R_L",
+          "symbol_latex": "R_L"
+        },
+        {
+          "name": "right_reaction",
+          "description": "Right reaction of one joist.",
+          "unit": "kN",
+          "symbol": "R_R",
+          "symbol_latex": "R_R"
+        },
+        {
+          "name": "moment_capacity",
+          "description": "Moment capacity in the table.",
+          "unit": "kN*m",
+          "symbol": "M_c",
+          "symbol_latex": "M_c"
+        },
+        {
+          "name": "shear_capacity",
+          "description": "Shear capacity in the table.",
+          "unit": "kN",
+          "symbol": "V_c",
+          "symbol_latex": "V_c"
+        },
+        {
+          "name": "joist_weight",
+          "description": "Weight of one joist, without accessories.",
+          "unit": "N/m",
+          "symbol": "g",
+          "symbol_latex": "g"
+        },
+        {
+          "name": "live_deflection",
+          "description": "Midspan deflection from the live share.",
+          "unit": "mm",
+          "symbol": "δ_L",
+          "symbol_latex": "\\delta_L"
+        },
+        {
+          "name": "bridging_rows",
+          "description": "Least number of rows of bridging.",
+          "unit": "1",
+          "symbol": "n_b",
+          "symbol_latex": "n_b"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "moment_position",
+          "description": "Place of the largest moment.",
+          "unit": "mm",
+          "symbol": "x_m",
+          "symbol_latex": "x_{m}"
+        },
+        {
+          "name": "peak_load",
+          "description": "Largest distributed load on one joist.",
+          "unit": "N/mm",
+          "symbol": "w_m",
+          "symbol_latex": "w_m"
+        },
+        {
+          "name": "inertia",
+          "description": "Second moment of area in the table.",
+          "unit": "cm^4",
+          "symbol": "I",
+          "symbol_latex": "I"
+        },
+        {
+          "name": "total_deflection",
+          "description": "Midspan deflection from all loads.",
+          "unit": "mm",
+          "symbol": "δ",
+          "symbol_latex": "\\delta"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "M ≤ M_c",
+          "latex": "M \\le M_c"
+        },
+        {
+          "text": "max(R_L, R_R, P) ≤ V_c",
+          "latex": "\\max(R_L, R_R, P) \\le V_c"
+        },
+        {
+          "text": "w_m ≤ 550 lb/ft",
+          "latex": "w_m \\le 550\\ \\text{lb/ft}"
+        },
+        {
+          "text": "L ≤ 24·d",
+          "latex": "L \\le 24 d"
+        },
+        {
+          "text": "δ = (1.15/(E·I))·∫ M·m dx",
+          "latex": "\\delta = \\frac{1.15}{E I} \\int_0^L M \\bar{m}\\, dx"
+        },
+        {
+          "text": "δ_L ≤ L/ratio",
+          "latex": "\\delta_L \\le \\frac{L}{\\text{ratio}}"
+        }
+      ],
+      "assumptions": [
+        "The joist is simply supported and all loads act down at service level (allowable stress design).",
+        "The factor 1.15 on deflection is the ratio between the inertia formula of the 1994 K-series table and simple beam theory with E = 29000 ksi.",
+        "Among joists of equal weight the shallower one is returned."
+      ],
+      "limitations": [
+        "The table is of the 1994 edition. Later editions have other values.",
+        "K, LH and DLH joists and joist girders are not in this calculation.",
+        "Uplift, axial load, end moments, ponding, vibration and bearing need their own checks.",
+        "Bolted diagonal bridging for erection depends on the K-series load table and is not decided here.",
+        "The chord between panel points under a point load is not checked."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Standard Specifications, Load Tables and Weight Tables for Steel Joists and Joist Girders, 1994",
+          "license_status": "method_cited",
+          "publisher": "Steel Joist Institute",
+          "section": "KCS joist load table and examples; K-series sections 5.2, 5.4 and 5.9; bridging table",
+          "note": "Edition incorporated by reference in 24 CFR 3280.304(b)(1). Read from the page images on 2026-12-22. Text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-9206",
+        "mechanical/G-8001",
+        "mechanical/G-9003"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "hand_calculation": 3,
+          "published": 3,
+          "reject": 2
+        }
+      },
+      "keywords": [
+        "open web steel joist",
+        "bar joist",
+        "KCS joist",
+        "K-series joist",
+        "SJI",
+        "steel joist selection",
+        "joist load table",
+        "bridging rows",
+        "roof joist"
+      ],
+      "group": "steel-systems",
+      "slug": "g-9007-steel-joist-selection",
+      "guidance": "Use this to pick an open web steel joist (bar joist) for a roof or floor in the US system when the loads are not only uniform, such as rooftop units or snow drift. Enter the loads on the joist, or give a joist name to check it. The table is the KCS table of the 1994 SJI edition, so confirm the choice with the maker's current catalog. It is part of the hosted service.",
+      "updated": "2026-12-22T20:31:00+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": []
+        }
+      ],
+      "definition_fingerprint": "660dccae6f169e02",
+      "featured_case": "G-9007-V1",
+      "featured_cases": [
+        {
+          "id": "G-9007-V1",
+          "title": "Example 1: uniform load and one point load",
+          "kind": "published",
+          "source": "SJI 1994, KCS joists, example 1: M = 625 in-kip, reactions 5600 and 5000 lb, joist 22KCS3 with 658 in-kip and 6600 lb. The depth is held to 22 in. to match the choice.",
+          "inputs": {
+            "design_length": "40 ft",
+            "uniform_load": "240 lbf/ft",
+            "point_loads": [
+              {
+                "load": "1000 lbf",
+                "position": "8 ft"
+              }
+            ],
+            "max_depth": "22 in"
+          },
+          "expect": {
+            "warnings": [
+              "edition_1994",
+              "point_loads"
+            ],
+            "results": {
+              "joist_depth": {
+                "value": 558.8,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "joist_number": {
+                "value": 3.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "utilization": {
+                "value": 0.949848,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "maximum_moment": {
+                "value": 70.6155,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "left_reaction": {
+                "value": 24.91,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "right_reaction": {
+                "value": 22.2411,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "moment_capacity": {
+                "value": 74.344,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "shear_capacity": {
+                "value": 29.3583,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "joist_weight": {
+                "value": 182.424,
+                "unit": "N/m",
+                "rel_tol": 1e-05
+              },
+              "live_deflection": {
+                "value": 60.7261,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "bridging_rows": {
+                "value": 3.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "moment_position": {
+                "value": 5842.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "peak_load": {
+                "value": 3.50254,
+                "unit": "N/mm",
+                "rel_tol": 1e-05
+              },
+              "inertia": {
+                "value": 10447.4,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "total_deflection": {
+                "value": 60.7261,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              }
+            }
+          }
+        },
+        {
+          "id": "G-9007-V5",
+          "title": "Lightest joist without a depth limit",
+          "kind": "hand_calculation",
+          "source": "Loads of V1. 28KCS2 has 626 in-kip, 6900 lb and 10.5 lb/ft, so it is lighter than 22KCS3 with 12.5 lb/ft. The left reaction is 240·20 + 1000·32/40 = 5600 lb.",
+          "inputs": {
+            "design_length": "40 ft",
+            "uniform_load": "240 lbf/ft",
+            "point_loads": [
+              {
+                "load": "1000 lbf",
+                "position": "8 ft"
+              }
+            ]
+          },
+          "expect": {
+            "warnings": [
+              "edition_1994",
+              "point_loads"
+            ],
+            "results": {
+              "joist_depth": {
+                "value": 711.2,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "joist_number": {
+                "value": 2.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "utilization": {
+                "value": 0.998403,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "maximum_moment": {
+                "value": 70.6155,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "left_reaction": {
+                "value": 24.91,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "right_reaction": {
+                "value": 22.2411,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "moment_capacity": {
+                "value": 70.7285,
+                "unit": "kN*m",
+                "rel_tol": 1e-05
+              },
+              "shear_capacity": {
+                "value": 30.6927,
+                "unit": "kN",
+                "rel_tol": 1e-05
+              },
+              "joist_weight": {
+                "value": 153.236,
+                "unit": "N/m",
+                "rel_tol": 1e-05
+              },
+              "live_deflection": {
+                "value": 47.632,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "bridging_rows": {
+                "value": 4.0,
+                "unit": "1",
+                "rel_tol": 1e-05
+              },
+              "moment_position": {
+                "value": 5842.0,
+                "unit": "mm",
+                "rel_tol": 1e-05
+              },
+              "peak_load": {
+                "value": 3.50254,
+                "unit": "N/mm",
+                "rel_tol": 1e-05
+              },
+              "inertia": {
+                "value": 13319.4,
+                "unit": "cm^4",
+                "rel_tol": 1e-05
+              },
+              "total_deflection": {
+                "value": 47.632,
+                "unit": "mm",
                 "rel_tol": 1e-05
               }
             }

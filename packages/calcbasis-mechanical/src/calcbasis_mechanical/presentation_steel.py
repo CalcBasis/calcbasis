@@ -97,6 +97,24 @@ STEEL_SYMBOLS = {
     "M_2/M_1": r"M_2/M_1",
     "b/t_f": r"b/t_f",
     "D/t": r"D/t",
+    "p_0": r"p_0",
+    "w_a": r"w_a",
+    "B_max": r"B_{max}",
+    "F_1": r"F_1",
+    "F_2": r"F_2",
+    "F_3": r"F_3",
+    "a_1": r"a_1",
+    "a_2": r"a_2",
+    "a_3": r"a_3",
+    "m": r"m",
+    "s_m": r"s_m",
+    "T_r": r"T_r",
+    "s_min": r"s_{min}",
+    "m_min": r"m_{min}",
+    "m_r": r"m_r",
+    "W_z": r"W_z",
+    "m_m": r"m_m",
+    "s_r": r"s_r",
     "F_y": r"F_y",
     "b/w": r"b/w",
     "w − b": r"w - b",
@@ -8421,6 +8439,51 @@ STEEL = {
             r"U_0 = \frac{f_a}{F_{a1}} + \sum \frac{f_b}{F_b}",
             r"F'_e = \frac{12 \pi^2 E}{23 (KL_b/r_b)^2}",
             r"f_b = \frac{M}{S}",
+        ],
+    },
+    "mechanical/G-8102": {
+        "group": "steel-systems",
+        "slug": "g-8102-walking-floor-acceleration",
+        "featured_case": "G-8102-V1",
+        "guidance": (
+            "Use this for an office, home, mall or indoor bridge floor with a slab, once you know its natural frequency from mechanical/G-8101. It works out how much floor moves with the beam, the peak acceleration when someone walks, and the limit for comfort. The formula is the simplified one of the Chinese code JGJ 3-2010. For dancing, sport or a crowd use mechanical/G-8106."
+        ),
+        "formulas_latex": [
+            r"a_p = \frac{F_p\, g}{\beta w}",
+            r"F_p = p_0 e^{-0.35 f_n}",
+            r"w = w_a B L",
+            r"B = C L",
+            r"a_p \le a_{lim}",
+        ],
+    },
+    "mechanical/G-8106": {
+        "group": "steel-systems",
+        "slug": "g-8106-crowd-floor-vibration",
+        "featured_case": "G-8106-V1",
+        "guidance": (
+            "Use this for a dance floor, gym, stand or hall where many people move together. Enter the floor as one mode with its frequency, damping, area and mass, and the number of people. It searches the load frequencies of the Chinese load standard GB/T 51228-2017 for the worst one. A result near resonance depends strongly on the damping, so try more than one value."
+        ),
+        "formulas_latex": [
+            r"F_i = \alpha_i Q N C_i",
+            r"a_i = \frac{c_1 F_i}{M} \frac{r_i^2}{\sqrt{(1 - r_i^2)^2 + (2 \zeta r_i)^2}}",
+            r"r_i = \frac{i f}{f_n}",
+            r"M = c_2 m A",
+            r"a_{max} = \max \left| \sum a_i \sin(2 \pi i f t - \varphi_i - \theta_i) \right|",
+        ],
+    },
+    "mechanical/G-8603": {
+        "group": "steel-systems",
+        "slug": "g-8603-galvanizing-thickness-life",
+        "featured_case": "G-8603-V1",
+        "guidance": (
+            "Use this to set or check the zinc on galvanized steel. Give the kind of part and its thickness to get the least coating. With the yearly loss of zinc at the site it returns the life, or the thickness that a target life needs. The least values are those of the Indian standard IS 4759:1996. ISO 1461 and ASTM A123 use other classes, so check which standard your order names."
+        ),
+        "formulas_latex": [
+            r"m_{min} = \text{table 1 (product, } t)",
+            r"s = \frac{m}{7047}",
+            r"T = \frac{s}{r}",
+            r"s_r = r\, T_r",
+            r"W_z = m A",
         ],
     },
 }

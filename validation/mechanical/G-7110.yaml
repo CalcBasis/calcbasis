@@ -335,3 +335,56 @@ cases:
     shear_force: 4 kN
     bending_stress: 0 MPa
   expect_error: out_of_scope
+- id: G-7110-V8
+  title: Web at the depth limit
+  kind: boundary
+  source: 'h/t = 150 is still allowed without stiffeners: 5850000/22500 = 260 kgf/cm².'
+  inputs:
+    web_height: 300 mm
+    thickness: 2 mm
+    yield_strength: 235.3596 MPa
+    shear_force: 4 kN
+    bending_stress: 0 MPa
+  expect:
+    no_warnings: true
+    results:
+      utilization:
+        value: 0.261466
+        unit: '1'
+        rel_tol: 1.0e-05
+      allowable_shear_stress:
+        value: 25.4973
+        unit: MPa
+        rel_tol: 1.0e-05
+      allowable_shear_force:
+        value: 15.2984
+        unit: kN
+        rel_tol: 1.0e-05
+      allowable_bending_stress:
+        value: 141.216
+        unit: MPa
+        rel_tol: 1.0e-05
+      shear_utilization:
+        value: 0.261466
+        unit: '1'
+        rel_tol: 1.0e-05
+      bending_utilization:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      combined_utilization:
+        value: 0.261466
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_stress:
+        value: 6.66667
+        unit: MPa
+        rel_tol: 1.0e-05
+      web_slenderness:
+        value: 150.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      shear_border:
+        value: 93.693
+        unit: '1'
+        rel_tol: 1.0e-05

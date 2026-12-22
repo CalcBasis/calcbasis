@@ -2765,6 +2765,13 @@ PIPING = {
             "Use this to check a simply supported composite beam for R30 to R240 without a table or a finite element model. Enter the steel section, the slab, the protection and, for partial connection, the studs. It heats each flange and the web, reduces the hot layers of the slab, and returns the moment and shear resistance after the fire. The slab itself and hogging moments need their own check. It is part of the hosted service."
         ),
     },
+    "mechanical/G-9007": {
+        "group": "steel-systems",
+        "slug": "g-9007-steel-joist-selection",
+        "guidance": (
+            "Use this to pick an open web steel joist (bar joist) for a roof or floor in the US system when the loads are not only uniform, such as rooftop units or snow drift. Enter the loads on the joist, or give a joist name to check it. The table is the KCS table of the 1994 SJI edition, so confirm the choice with the maker's current catalog. It is part of the hosted service."
+        ),
+    },
     "mechanical/V-6602": {
         "group": "vessel-supports",
         "slug": "v-6602-upending-lug-loads",
