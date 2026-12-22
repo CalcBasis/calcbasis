@@ -1,0 +1,122 @@
+calculation: mechanical/F-7204
+cases:
+- id: F-7204-V1
+  title: 20 kW in counterflow
+  kind: hand_calculation
+  source: 'The heat was summed along the cooler in small steps: 1.795618 m². The oil leaves at 47.86818 °C and the water
+    at 27.17703 °C.'
+  inputs:
+    heat: 20 kW
+    oil_flow: 100 L/min
+    oil_inlet_temperature: 55 degC
+    water_flow: 40 L/min
+    water_inlet_temperature: 20 degC
+    heat_transfer_coefficient: 400 W/(m**2*K)
+    reserve: 0.2
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 2.15474152
+        unit: m**2
+        rel_tol: 1.0e-06
+      oil_outlet_temperature:
+        value: 47.8681802
+        unit: degC
+        rel_tol: 1.0e-06
+      water_outlet_temperature:
+        value: 27.1770335
+        unit: degC
+        rel_tol: 1.0e-06
+      mean_temperature_difference:
+        value: 27.8455672
+        unit: delta_degC
+        rel_tol: 1.0e-06
+      needed_conductance:
+        value: 0.718247175
+        unit: kW/K
+        rel_tol: 1.0e-06
+      specific_cooling:
+        value: 0.571428571
+        unit: kW/K
+        rel_tol: 1.0e-06
+      effectiveness:
+        value: 0.2050581
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-7204-V2
+  title: The same in parallel flow
+  kind: hand_calculation
+  source: 'Summed along the cooler: 1.836772 m², more than in counterflow.'
+  inputs:
+    heat: 20 kW
+    oil_flow: 100 L/min
+    oil_inlet_temperature: 55 degC
+    water_flow: 40 L/min
+    water_inlet_temperature: 20 degC
+    heat_transfer_coefficient: 400 W/(m**2*K)
+    arrangement: parallel_flow
+  expect:
+    no_warnings: true
+    results:
+      area:
+        value: 1.83677244
+        unit: m**2
+        rel_tol: 1.0e-06
+      mean_temperature_difference:
+        value: 27.2216628
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: F-7204-V3
+  title: Little water
+  kind: hand_calculation
+  source: 5.6 L/min of water leave at 71.265 °C. The surface grows to 1.62939 m²; with a factor F of 0.9 to 1.81043 m².
+  inputs:
+    heat: 20 kW
+    oil_flow: 100 L/min
+    oil_inlet_temperature: 85 degC
+    water_flow: 5.6 L/min
+    water_inlet_temperature: 20 degC
+    heat_transfer_coefficient: 400 W/(m**2*K)
+    correction_factor: 0.9
+  expect:
+    warnings:
+    - water_gets_hot
+    results:
+      area:
+        value: 1.81043081
+        unit: m**2
+        rel_tol: 1.0e-06
+      water_outlet_temperature:
+        value: 71.2645249
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-7204-B1
+  title: Equal heat capacities
+  kind: boundary
+  source: 'When both streams change by the same amount the difference is the same everywhere: 35 °C less the change.'
+  inputs:
+    heat: 20 kW
+    oil_flow: 100 L/min
+    oil_inlet_temperature: 55 degC
+    water_flow: 40.2535885167 L/min
+    water_inlet_temperature: 20 degC
+    heat_transfer_coefficient: 400 W/(m**2*K)
+  expect:
+    results:
+      mean_temperature_difference:
+        value: 27.8681802
+        unit: delta_degC
+        rel_tol: 1.0e-06
+- id: F-7204-R1
+  title: More heat than the water can take
+  kind: reject
+  source: With 5 L/min the water would have to leave hotter than the oil comes in.
+  inputs:
+    heat: 20 kW
+    oil_flow: 100 L/min
+    oil_inlet_temperature: 55 degC
+    water_flow: 5 L/min
+    water_inlet_temperature: 20 degC
+    heat_transfer_coefficient: 400 W/(m**2*K)
+  expect_error: out_of_scope

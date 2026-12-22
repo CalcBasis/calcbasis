@@ -991,3 +991,71 @@ def test_disc_notch_is_deepest_at_its_open_end():
     end = _run("F-4007", **notch, opening="5.267 mm")
     assert end["depth_at_edge"] == pytest.approx(1.5, rel=1e-4)
     assert end["flow_area"] == pytest.approx(3.0, rel=1e-4)
+
+
+def test_orifice_flow_goes_from_linear_to_square_root():
+    hole = {"orifice_diameter": "0.5 mm", "dynamic_viscosity": "200 mPa*s"}
+    creeping = [_run("F-1402", **hole, pressure_difference=f"{p} bar")["flow"] for p in (1e-6, 2e-6)]
+    fast = [_run("F-1402", **hole, pressure_difference=f"{p} bar")["flow"] for p in (2000, 4000)]
+    assert creeping[1] / creeping[0] == pytest.approx(2.0, rel=5e-3)
+    assert fast[1] / fast[0] == pytest.approx(math.sqrt(2.0), rel=2e-2)
+
+
+def test_short_hole_flow_hardly_jumps_between_its_two_laws():
+    hole = {"diameter": "0.5 mm", "length": "5 mm", "dynamic_viscosity": "40 mPa*s"}
+    runs = [_run("F-1404", **hole, pressure_difference=f"{0.2 * 1.02**i} bar") for i in range(300)]
+    assert runs[0]["entrance_figure"] < 50 < runs[-1]["entrance_figure"]
+    assert all(0.99 < b["flow"] / a["flow"] < 1.04 for a, b in pairwise(runs))
+
+
+def test_pneumatic_muscle_does_the_work_of_the_air():
+    muscle = {"pressure": "6 bar", "diameter": "20 mm", "length": "200 mm", "braid_angle": "25 deg"}
+    points = [_run("F-9116", **muscle, contraction=0.3 * i / 60) for i in range(61)]
+    work = sum((a["force"] + b["force"]) / 2 * (b["stroke"] - a["stroke"]) for a, b in pairwise(points))
+    # kN·mm = J, and 1 bar times 1 L = 100 J
+    assert work == pytest.approx(600.0 * (points[-1]["air_volume"] - points[0]["air_volume"]), rel=1e-3)
+
+
+def test_throttle_drift_is_smaller_for_a_sharp_edge():
+    setting = {
+        "flow": "0.5 L/min",
+        "pressure_difference": "8 bar",
+        "viscosity_setting": "30 mPa*s",
+        "viscosity_other": "120 mPa*s",
+    }
+    sharp = _run("F-4209", shape="sharp_edge", **setting)["flow_change"]
+    drilled = _run("F-4209", shape="drilled_hole", length_ratio=10, **setting)["flow_change"]
+    assert -0.75 < drilled < sharp < 0
+
+
+def test_long_stop_tube_meets_the_allowed_bearing_force():
+    cylinder = {"stroke": "2000 mm", "bearing_distance": "120 mm", "side_load": "0.5 kN"}
+    need = _run("F-3206", **cylinder, allowable_bearing_force="3 kN")["needed_length"]
+    assert _run("F-3206", **cylinder, stop_tube=f"{need} mm")["bearing_force"] == pytest.approx(3.0)
+
+
+def test_conductance_fit_gives_back_the_valve_that_made_the_flows():
+    valve = {"sonic_conductance": "3.1 L/(s*bar)", "critical_pressure_ratio": 0.27}
+    points = []
+    for outlet in (0, 1, 3, 5, 5.8):
+        pressures = {"inlet_pressure": "6 bar", "outlet_pressure": f"{outlet} bar"}
+        points.append({**pressures, "flow": f"{_run('F-9201', **valve, **pressures)['flow_rate']} L/min"})
+    fit = _run("F-9212", points=points)
+    assert fit["sonic_conductance"] == pytest.approx(3.1, rel=1e-6)
+    assert fit["critical_pressure_ratio"] == pytest.approx(0.27, rel=1e-5)
+
+
+def test_nitrogen_comes_close_to_the_ideal_gas_at_low_pressure():
+    ratios = [
+        _run(
+            "F-6003",
+            accumulator_volume="10 L",
+            precharge_pressure=f"{0.45 * p} bar",
+            minimum_pressure=f"{0.5 * p} bar",
+            maximum_pressure=f"{p} bar",
+            discharge="slow",
+        )["ratio_to_ideal"]
+        for p in (10, 200, 400)
+    ]
+    assert ratios[0] == pytest.approx(1.0, abs=0.01)
+    assert ratios[0] > ratios[1] > ratios[2]

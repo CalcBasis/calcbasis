@@ -1,0 +1,127 @@
+calculation: mechanical/F-9212
+cases:
+- id: F-9212-V1
+  title: Points made from C = 2.4 and b = 0.35
+  kind: hand_calculation
+  source: The flows follow the equation of ISO 6358 at 40 °C; the fit gives both values back.
+  inputs:
+    points:
+    - inlet_pressure: 6 bar
+      outlet_pressure: 0 bar
+      flow: 977.1259647 L/min
+    - inlet_pressure: 6 bar
+      outlet_pressure: 2 bar
+      flow: 969.7619252 L/min
+    - inlet_pressure: 6 bar
+      outlet_pressure: 4 bar
+      flow: 808.701451 L/min
+    - inlet_pressure: 6 bar
+      outlet_pressure: 5 bar
+      flow: 610.6912097 L/min
+    - inlet_pressure: 6 bar
+      outlet_pressure: 5.5 bar
+      flow: 444.9247809 L/min
+    air_temperature: 40 degC
+  expect:
+    no_warnings: true
+    results:
+      sonic_conductance:
+        value: 2.4
+        unit: L/(s*bar)
+        rel_tol: 1.0e-06
+      critical_pressure_ratio:
+        value: 0.35
+        unit: '1'
+        rel_tol: 1.0e-06
+      choked_points:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9212-V2
+  title: Measured points with scatter
+  kind: hand_calculation
+  source: 'b was searched on a grid of 0.001 and refined, C by trial for each: b = 0.525338, C = 1.988156, root mean square
+    of the relative deviations 0.004019.'
+  inputs:
+    points:
+    - inlet_pressure: 6 bar
+      outlet_pressure: 0 bar
+      flow: 840 L/min
+    - inlet_pressure: 6 bar
+      outlet_pressure: 3 bar
+      flow: 828 L/min
+    - inlet_pressure: 6 bar
+      outlet_pressure: 5 bar
+      flow: 600 L/min
+    - inlet_pressure: 6 bar
+      outlet_pressure: 5.5 bar
+      flow: 440 L/min
+  expect:
+    no_warnings: true
+    results:
+      sonic_conductance:
+        value: 1.9881563
+        unit: L/(s*bar)
+        rel_tol: 0.0001
+      critical_pressure_ratio:
+        value: 0.525338059
+        unit: '1'
+        rel_tol: 0.0001
+      mean_deviation:
+        value: 0.00401949262
+        unit: '1'
+        rel_tol: 0.0001
+- id: F-9212-B1
+  title: No choked point
+  kind: boundary
+  source: 'Two points with small drops, made from C = 1.5 and b = 0.3: the fit extends to the choked range.'
+  inputs:
+    points:
+    - inlet_pressure: 6 bar
+      outlet_pressure: 5 bar
+      flow: 381.8062737 L/min
+    - inlet_pressure: 6 bar
+      outlet_pressure: 5.5 bar
+      flow: 277.5259778 L/min
+  expect:
+    warnings:
+    - no_choked_point
+    results:
+      sonic_conductance:
+        value: 1.5
+        unit: L/(s*bar)
+        rel_tol: 1.0e-05
+      critical_pressure_ratio:
+        value: 0.3
+        unit: '1'
+        rel_tol: 1.0e-05
+      choked_points:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: F-9212-R1
+  title: Only choked points
+  kind: reject
+  source: The flow is the same for every outlet pressure, so b stays open.
+  inputs:
+    points:
+    - inlet_pressure: 6 bar
+      outlet_pressure: 0 bar
+      flow: 840 L/min
+    - inlet_pressure: 6 bar
+      outlet_pressure: 1 bar
+      flow: 840 L/min
+  expect_error: out_of_scope
+- id: F-9212-R2
+  title: Pressures swapped
+  kind: reject
+  source: Air does not flow against the pressure.
+  inputs:
+    points:
+    - inlet_pressure: 5 bar
+      outlet_pressure: 6 bar
+      flow: 840 L/min
+    - inlet_pressure: 6 bar
+      outlet_pressure: 0 bar
+      flow: 840 L/min
+  expect_error: out_of_scope

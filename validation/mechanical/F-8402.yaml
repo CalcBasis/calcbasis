@@ -1,0 +1,155 @@
+calculation: mechanical/F-8402
+cases:
+- id: F-8402-P1
+  title: 'NIST example: 20 units, ten failures'
+  kind: published
+  source: 'NIST/SEMATECH e-Handbook, 8.2.2.1. Printed: slope 1.46 and a characteristic life of 657 hours, worked out from
+    the rounded slope and intercept; the unrounded line gives 667.'
+  inputs:
+    failures:
+    - life: 54
+    - life: 187
+    - life: 216
+    - life: 240
+    - life: 244
+    - life: 335
+    - life: 361
+    - life: 373
+    - life: 375
+    - life: 386
+    tested_units: 20
+  expect:
+    no_warnings: true
+    results:
+      shape:
+        value: 1.46
+        unit: '1'
+        rel_tol: 0.0025
+      characteristic_life:
+        value: 657.0
+        unit: '1'
+        rel_tol: 0.017
+- id: F-8402-V1
+  title: The same example worked out in full
+  kind: hand_calculation
+  source: 'Line in logarithms to the base 10: slope 1.457519, intercept -4.116536, characteristic life 667.3364. The mean
+    was integrated over the reliability.'
+  inputs:
+    failures:
+    - life: 386
+    - life: 375
+    - life: 373
+    - life: 361
+    - life: 335
+    - life: 244
+    - life: 240
+    - life: 216
+    - life: 187
+    - life: 54
+    tested_units: 20
+    target_life: 300
+  expect:
+    no_warnings: true
+    results:
+      shape:
+        value: 1.45751892
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_life:
+        value: 667.336364
+        unit: '1'
+        rel_tol: 1.0e-06
+      b10_life:
+        value: 142.497285
+        unit: '1'
+        rel_tol: 1.0e-06
+      median_life:
+        value: 518.961986
+        unit: '1'
+        rel_tol: 1.0e-06
+      mean_life:
+        value: 604.658657
+        unit: '1'
+        rel_tol: 1.0e-05
+      reliability_at_target:
+        value: 0.73210743
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8402-V2
+  title: Seven valves, all failed
+  kind: hand_calculation
+  source: The lives were made from a shape of 2.2 and a characteristic life of 5 million cycles; the line gives both back.
+  inputs:
+    failures:
+    - life: 1750579.622
+    - life: 2715295.22
+    - life: 3491808.532
+    - life: 4232704.415
+    - life: 5018658.728
+    - life: 5958510.195
+    - life: 7384499.523
+  expect:
+    no_warnings: true
+    results:
+      shape:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_life:
+        value: 5000000.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient_of_determination:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      b10_life:
+        value: 1797764.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8402-B1
+  title: Two failures
+  kind: boundary
+  source: 'Two points give the line exactly: shape 0.612390, below 1.'
+  inputs:
+    failures:
+    - life: 100
+    - life: 800
+  expect:
+    warnings:
+    - few_failures
+    - early_failures
+    results:
+      shape:
+        value: 0.61238981
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_life:
+        value: 568.911635
+        unit: '1'
+        rel_tol: 1.0e-06
+      coefficient_of_determination:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8402-R1
+  title: More failures than units
+  kind: reject
+  source: Three failures of two units.
+  inputs:
+    failures:
+    - life: 100
+    - life: 200
+    - life: 300
+    tested_units: 2
+  expect_error: out_of_scope
+- id: F-8402-R2
+  title: All at the same life
+  kind: reject
+  source: No line goes through one point.
+  inputs:
+    failures:
+    - life: 100
+    - life: 100
+    - life: 100
+  expect_error: out_of_scope

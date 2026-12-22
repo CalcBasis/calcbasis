@@ -1,0 +1,123 @@
+calculation: mechanical/F-9110
+cases:
+- id: F-9110-P1
+  title: MSQB30A with 0.3 MPa
+  kind: published
+  source: 'SMC rotary actuator selection: 0.003896 kg·m² through 180° in 1.5 s. Printed: 0.109 N·m with the factor 10 and
+    0.03414 J.'
+  inputs:
+    inertia: 0.003896 kg*m**2
+    angle: 180 deg
+    rotation_time: 1.5 s
+  expect:
+    no_warnings: true
+    results:
+      required_torque:
+        value: 0.109
+        unit: N*m
+        rel_tol: 0.003
+      kinetic_energy:
+        value: 0.03414
+        unit: J
+        rel_tol: 0.002
+- id: F-9110-P2
+  title: CRA1 50 without bumper
+  kind: published
+  source: 'SMC rotary actuator selection: 4.6e-3 kg·m² through 90° with 0.05 J allowed. Printed: t ≥ 0.67 s.'
+  inputs:
+    inertia: 0.0046 kg*m**2
+    angle: 90 deg
+    rotation_time: 0.8 s
+    allowable_energy: 0.05 J
+  expect:
+    no_warnings: true
+    results:
+      least_rotation_time:
+        value: 0.67
+        unit: s
+        rel_tol: 0.007
+- id: F-9110-V1
+  title: Table with a part beside the shaft
+  kind: hand_calculation
+  source: J = 0.0416 kg·m². The even acceleration that covers 120° in 0.9 s is 5.171346 rad/s² with 4.654211 rad/s at the
+    end; the torque of inertia over the angle does 0.450563 J of work. With 0.4 J the rotation may not take less than 0.955191
+    s.
+  inputs:
+    inertia: 0.02 kg*m**2
+    offset_mass: 1.5 kg
+    offset_radius: 120 mm
+    angle: 120 deg
+    rotation_time: 0.9 s
+    static_torque: 2 N*m
+    resisting_torque: 1.2 N*m
+    actuator_torque: 12 N*m
+    allowable_energy: 0.4 J
+  expect:
+    warnings:
+    - energy_too_high
+    results:
+      total_inertia:
+        value: 0.0416
+        unit: kg*m**2
+        rel_tol: 1.0e-06
+      end_speed:
+        value: 4.65421134
+        unit: rad/s
+        rel_tol: 1.0e-06
+      angular_acceleration:
+        value: 5.17134593
+        unit: rad/s**2
+        rel_tol: 1.0e-06
+      inertial_torque:
+        value: 0.215127991
+        unit: N*m
+        rel_tol: 1.0e-06
+      required_torque:
+        value: 10.1512799
+        unit: N*m
+        rel_tol: 1.0e-06
+      kinetic_energy:
+        value: 0.45056301
+        unit: J
+        rel_tol: 1.0e-06
+      torque_ratio:
+        value: 0.845939992
+        unit: '1'
+        rel_tol: 1.0e-06
+      energy_ratio:
+        value: 1.12640753
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_rotation_time:
+        value: 0.95519113
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-9110-B1
+  title: Exactly the allowed energy
+  kind: boundary
+  source: At the shortest time the energy equals the allowed one.
+  inputs:
+    inertia: 0.01 kg*m**2
+    angle: 90 deg
+    rotation_time: 0.702481473104 s
+    allowable_energy: 0.1 J
+  expect:
+    results:
+      energy_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_rotation_time:
+        value: 0.702481473
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-9110-R1
+  title: Mass without its radius
+  kind: reject
+  source: A mass beside the shaft needs its distance.
+  inputs:
+    inertia: 0.01 kg*m**2
+    angle: 90 deg
+    rotation_time: 1 s
+    offset_mass: 1 kg
+  expect_error: out_of_scope

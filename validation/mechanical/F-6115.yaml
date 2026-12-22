@@ -1,0 +1,120 @@
+calculation: mechanical/F-6115
+cases:
+- id: F-6115-V1
+  title: 60 L at 3000 m
+  kind: hand_calculation
+  source: Hot 1.6800000000000002 L, cold 0.756 L, compression 1.125 L; 0.1 L of air shrink by 0.0996634 L. With 0.5 L of
+    rods and 0.4 L for leakage and 20 % on top 5.472796 L.
+  inputs:
+    oil_volume: 60 L
+    lowest_temperature: 2 degC
+    filling_temperature: 20 degC
+    highest_temperature: 60 degC
+    ambient_pressure: 300 bar
+    bulk_modulus: 1600 MPa
+    trapped_air: 0.1 L
+    moving_volume: 0.5 L
+    leakage_reserve: 0.4 L
+    margin: 0.2
+  expect:
+    no_warnings: true
+    results:
+      warm_expansion:
+        value: 1.68
+        unit: L
+        rel_tol: 1.0e-06
+      cold_contraction:
+        value: 0.756
+        unit: L
+        rel_tol: 1.0e-06
+      compression_volume:
+        value: 1.125
+        unit: L
+        rel_tol: 1.0e-06
+      air_volume_loss:
+        value: 0.0996633869
+        unit: L
+        rel_tol: 1.0e-06
+      compensator_volume:
+        value: 5.47279606
+        unit: L
+        rel_tol: 1.0e-06
+      share_of_oil:
+        value: 0.0912132677
+        unit: '1'
+        rel_tol: 1.0e-06
+      filling_level:
+        value: 0.631632537
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-6115-V2
+  title: Sealed reservoir on land in a steel tank
+  kind: hand_calculation
+  source: 'The tank grows along: 0.000649 per kelvin are left. 200 L from -10 to 70 °C: 10.384000 L.'
+  inputs:
+    oil_volume: 200 L
+    lowest_temperature: -10 degC
+    filling_temperature: 20 degC
+    highest_temperature: 70 degC
+    bulk_modulus: 1600 MPa
+    housing_expansion: 0.000017 1/K
+  expect:
+    no_warnings: true
+    results:
+      compensator_volume:
+        value: 10.384
+        unit: L
+        rel_tol: 1.0e-06
+      filling_level:
+        value: 0.375
+        unit: '1'
+        rel_tol: 1.0e-06
+      compression_volume:
+        value: 0.0
+        unit: L
+        abs_tol: 1.0e-09
+- id: F-6115-B1
+  title: Filled at the hottest state
+  kind: boundary
+  source: Then the oil can only shrink, and the compensator starts full.
+  inputs:
+    oil_volume: 60 L
+    lowest_temperature: 2 degC
+    filling_temperature: 60 degC
+    highest_temperature: 60 degC
+    ambient_pressure: 300 bar
+    bulk_modulus: 1600 MPa
+  expect:
+    results:
+      warm_expansion:
+        value: 0.0
+        unit: L
+        abs_tol: 1.0e-09
+      filling_level:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-6115-R1
+  title: Filling outside the range
+  kind: reject
+  source: Filled at 80 °C, hottest 60 °C.
+  inputs:
+    oil_volume: 60 L
+    lowest_temperature: 2 degC
+    filling_temperature: 80 degC
+    highest_temperature: 60 degC
+    ambient_pressure: 300 bar
+    bulk_modulus: 1600 MPa
+  expect_error: out_of_scope
+- id: F-6115-R2
+  title: Nothing changes
+  kind: reject
+  source: One temperature, no depth, no moving parts.
+  inputs:
+    oil_volume: 60 L
+    lowest_temperature: 20 degC
+    filling_temperature: 20 degC
+    highest_temperature: 20 degC
+    ambient_pressure: 0 bar
+    bulk_modulus: 1600 MPa
+  expect_error: out_of_scope

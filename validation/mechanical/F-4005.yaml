@@ -1,0 +1,148 @@
+calculation: mechanical/F-4005
+cases:
+- id: F-4005-V1
+  title: Points on 0.02·Q + 0.001·Q², oil twice as thick
+  kind: hand_calculation
+  source: 'The points were made from a = 0.02 and b = 0.001. At 50 L/min and twice the viscosity: 0.04 x 50 + 0.001 x 2500
+    = 4.5 bar; 6 bar pass 60 L/min.'
+  inputs:
+    points:
+    - flow: 20 L/min
+      pressure_drop: 0.8 bar
+    - flow: 40 L/min
+      pressure_drop: 2.4 bar
+    - flow: 60 L/min
+      pressure_drop: 4.8 bar
+    flow: 50 L/min
+    allowed_drop: 6 bar
+    viscosity_ratio: 2
+  expect:
+    no_warnings: true
+    results:
+      pressure_drop:
+        value: 4.5
+        unit: bar
+        rel_tol: 1.0e-06
+      flow_at_drop:
+        value: 60.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      linear_coefficient:
+        value: 0.02
+        unit: bar*min/L
+        rel_tol: 1.0e-06
+      square_coefficient:
+        value: 0.001
+        unit: bar*min**2/L**2
+        rel_tol: 1.0e-06
+      laminar_share:
+        value: 0.25
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+- id: F-4005-V2
+  title: Four points read from a curve
+  kind: hand_calculation
+  source: 'The slope of the sum of squares was brought to zero in a search: a = 0.02008528, b = 0.0010127048. At 100 L/min
+    and 5 % more density 12.641929 bar, beyond the points.'
+  inputs:
+    points:
+    - flow: 10 L/min
+      pressure_drop: 0.35 bar
+    - flow: 25 L/min
+      pressure_drop: 1.15 bar
+    - flow: 50 L/min
+      pressure_drop: 3.5 bar
+    - flow: 80 L/min
+      pressure_drop: 8.1 bar
+    flow: 100 L/min
+    density_ratio: 1.05
+  expect:
+    warnings:
+    - beyond_the_points
+    results:
+      linear_coefficient:
+        value: 0.0200852796
+        unit: bar*min/L
+        rel_tol: 1.0e-06
+      square_coefficient:
+        value: 0.00101270481
+        unit: bar*min**2/L**2
+        rel_tol: 1.0e-06
+      pressure_drop:
+        value: 12.6419285
+        unit: bar
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 0.0478767228
+        unit: bar
+        rel_tol: 1.0e-05
+- id: F-4005-V3
+  title: Drop that grows faster than the square
+  kind: hand_calculation
+  source: A fit with both terms would need a negative linear one; the square alone gives b = 26900/2730000 = 0.00989744.
+  inputs:
+    points:
+    - flow: 10 L/min
+      pressure_drop: 1 bar
+    - flow: 20 L/min
+      pressure_drop: 3.8 bar
+    - flow: 40 L/min
+      pressure_drop: 15.8 bar
+    allowed_drop: 4 bar
+  expect:
+    warnings:
+    - one_term_left
+    results:
+      linear_coefficient:
+        value: 0.0
+        unit: bar*min/L
+        abs_tol: 1.0e-09
+      square_coefficient:
+        value: 0.00985347985
+        unit: bar*min**2/L**2
+        rel_tol: 1.0e-06
+      flow_at_drop:
+        value: 20.1481502
+        unit: L/min
+        rel_tol: 1.0e-06
+      laminar_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: F-4005-B1
+  title: Purely laminar
+  kind: boundary
+  source: '0.05 bar for each L/min: the drop doubles with the viscosity.'
+  inputs:
+    points:
+    - flow: 10 L/min
+      pressure_drop: 0.5 bar
+    - flow: 20 L/min
+      pressure_drop: 1 bar
+    flow: 20 L/min
+    viscosity_ratio: 2
+  expect:
+    results:
+      pressure_drop:
+        value: 2.0
+        unit: bar
+        rel_tol: 1.0e-06
+      laminar_share:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4005-R1
+  title: One flow only
+  kind: reject
+  source: One flow does not tell the two terms apart.
+  inputs:
+    points:
+    - flow: 20 L/min
+      pressure_drop: 1 bar
+    - flow: 20 L/min
+      pressure_drop: 1.1 bar
+  expect_error: out_of_scope

@@ -1,0 +1,147 @@
+calculation: mechanical/F-9409
+cases:
+- id: F-9409-P1
+  title: SMC example of a 50 mm cylinder
+  kind: published
+  source: 'SMC catalog ES11-116 (VBA). Bore 50 mm, stroke 100 mm in 0.5 s, 6 cycles/min, tube 4 mm by 500 mm, 0.8 MPa at
+    the cylinder and 1.0 MPa in the tank. Printed: 1.75 + 0.05 L, 21.6 L/min on average, 216 L/min at most, a tank of 1.8
+    L; the booster gives 140 L/min. SMC takes 0.101 MPa for the atmosphere.'
+  inputs:
+    bore_diameter: 50 mm
+    stroke: 100 mm
+    stroke_time: 0.5 s
+    strokes_per_minute: 12 1/min
+    working_pressure: 8 bar
+    tank_pressure: 10 bar
+    tube_bore: 4 mm
+    tube_length: 500 mm
+    booster_flow: 140 L/min
+    atmospheric_pressure: 1.01 bar
+  expect:
+    warnings:
+    - tank_needed
+    results:
+      air_per_stroke:
+        value: 1.8
+        unit: L
+        rel_tol: 0.006
+      mean_flow:
+        value: 21.6
+        unit: L/min
+        rel_tol: 0.006
+      largest_flow:
+        value: 216.0
+        unit: L/min
+        rel_tol: 0.006
+      tank_volume:
+        value: 1.8
+        unit: L
+        rel_tol: 0.017
+- id: F-9409-V1
+  title: Two cylinders of 63 mm
+  kind: hand_calculation
+  source: 'p·V of one stroke is 874.4808 J, 8.63045 L of free air. The tank must give twice as much while it falls by 3
+    bar: 5.82987 L. A booster that takes in 2.4 L for each litre draws 414.2618 L/min.'
+  inputs:
+    bore_diameter: 63 mm
+    stroke: 200 mm
+    cylinder_count: 2
+    stroke_time: 1 s
+    strokes_per_minute: 20 1/min
+    working_pressure: 6 bar
+    tank_pressure: 9 bar
+    booster_flow: 800 L/min
+    intake_factor: 2.4
+  expect:
+    no_warnings: true
+    results:
+      air_per_stroke:
+        value: 8.63045474
+        unit: L
+        rel_tol: 1.0e-06
+      mean_flow:
+        value: 172.609095
+        unit: L/min
+        rel_tol: 1.0e-06
+      largest_flow:
+        value: 517.827285
+        unit: L/min
+        rel_tol: 1.0e-06
+      tank_volume:
+        value: 5.82987218
+        unit: L
+        rel_tol: 1.0e-06
+      booster_use:
+        value: 0.215761369
+        unit: '1'
+        rel_tol: 1.0e-06
+      refill_time:
+        value: 1.29456821
+        unit: s
+        rel_tol: 1.0e-06
+      time_for_strokes:
+        value: 6.0
+        unit: s
+        rel_tol: 1.0e-06
+      supply_flow:
+        value: 414.261828
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-9409-V2
+  title: Booster too small
+  kind: hand_calculation
+  source: 172.6091 L/min are more than 100 L/min.
+  inputs:
+    bore_diameter: 63 mm
+    stroke: 200 mm
+    cylinder_count: 2
+    stroke_time: 1 s
+    strokes_per_minute: 20 1/min
+    working_pressure: 6 bar
+    tank_pressure: 9 bar
+    booster_flow: 100 L/min
+  expect:
+    warnings:
+    - booster_too_small
+    results:
+      booster_use:
+        value: 1.72609095
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9409-B1
+  title: Booster that just keeps up
+  kind: boundary
+  source: With the mean flow as booster flow the tank is full again exactly in the time of its strokes.
+  inputs:
+    bore_diameter: 63 mm
+    stroke: 200 mm
+    cylinder_count: 2
+    stroke_time: 1 s
+    strokes_per_minute: 20 1/min
+    working_pressure: 6 bar
+    tank_pressure: 9 bar
+    booster_flow: 172.609094885 L/min
+  expect:
+    warnings:
+    - tank_needed
+    results:
+      booster_use:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      refill_time:
+        value: 6.0
+        unit: s
+        rel_tol: 1.0e-06
+- id: F-9409-R1
+  title: Tank at the working pressure
+  kind: reject
+  source: Without a difference the tank stores nothing.
+  inputs:
+    bore_diameter: 50 mm
+    stroke: 100 mm
+    stroke_time: 0.5 s
+    strokes_per_minute: 12 1/min
+    working_pressure: 8 bar
+    tank_pressure: 8 bar
+  expect_error: out_of_scope

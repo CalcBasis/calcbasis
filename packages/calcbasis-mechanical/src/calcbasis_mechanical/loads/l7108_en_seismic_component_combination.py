@@ -4,7 +4,7 @@ from __future__ import annotations
 
 import math
 
-from calcbasis import Calculation, Output, Param, register
+from calcbasis import CalcError, Calculation, Output, Param, register
 
 from ._en_seismic import en1998_1
 
@@ -16,6 +16,12 @@ def _formula(v, ctx):
     if v["effect_z"] is not None:
         parts.append(abs(v["effect_z"]))
     total = sum(parts)
+    if total == 0.0:
+        raise CalcError(
+            "invalid_value",
+            f"{CALC_ID}: every component is zero; there is nothing to combine.",
+            hint="Give the action effect of at least one component.",
+        )
     combined = [p + 0.3 * (total - p) for p in parts]
     out = {
         "srss_effect": math.sqrt(sum(p * p for p in parts)),

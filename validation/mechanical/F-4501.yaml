@@ -1,0 +1,174 @@
+calculation: mechanical/F-4501
+cases:
+- id: F-4501-P1
+  title: Size 16, seat A, spring 05
+  kind: published
+  source: 'Bosch Rexroth RE 21004-01, areas and cracking pressures of the directional function. Printed: 2.08 and 1.06 cm²,
+    0.36 bar from A and 0.71 bar from B.'
+  inputs:
+    area_a: 2.08 cm**2
+    area_b: 1.06 cm**2
+    cracking_pressure: 0.36 bar
+  expect:
+    no_warnings: true
+    results:
+      cracking_pressure_b:
+        value: 0.71
+        unit: bar
+        rel_tol: 0.007
+      opening_pressure_b:
+        value: 0.71
+        unit: bar
+        rel_tol: 0.007
+      opening_pressure_a:
+        value: 0.36
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4501-P2
+  title: Size 25, seat A, spring 20
+  kind: published
+  source: 'Bosch Rexroth RE 21004-01, areas and cracking pressures of the directional function. Printed: 4.26 and 1.89 cm²,
+    2.18 bar from A and 4.91 bar from B.'
+  inputs:
+    area_a: 4.26 cm**2
+    area_b: 1.89 cm**2
+    cracking_pressure: 2.18 bar
+  expect:
+    no_warnings: true
+    results:
+      cracking_pressure_b:
+        value: 4.91
+        unit: bar
+        rel_tol: 0.007
+      opening_pressure_b:
+        value: 4.91
+        unit: bar
+        rel_tol: 0.007
+      opening_pressure_a:
+        value: 2.18
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4501-P3
+  title: Size 32, seat A, spring 40
+  kind: published
+  source: 'Bosch Rexroth RE 21004-01, areas and cracking pressures of the directional function. Printed: 6.79 and 3.39 cm²,
+    3.8 bar from A and 7.6 bar from B.'
+  inputs:
+    area_a: 6.79 cm**2
+    area_b: 3.39 cm**2
+    cracking_pressure: 3.8 bar
+  expect:
+    no_warnings: true
+    results:
+      cracking_pressure_b:
+        value: 7.6
+        unit: bar
+        rel_tol: 0.007
+      opening_pressure_b:
+        value: 7.6
+        unit: bar
+        rel_tol: 0.007
+      opening_pressure_a:
+        value: 3.8
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4501-V1
+  title: Closed by 200 bar at X
+  kind: hand_calculation
+  source: 5220.0000 N open the valve and 6337.4880 N close it. With this pilot pressure A needs 253.7254 bar or B 205.4234
+    bar. 164.4112 bar at X are just enough.
+  inputs:
+    area_a: 2.08 cm**2
+    area_b: 1.06 cm**2
+    cracking_pressure: 0.36 bar
+    pressure_a: 200 bar
+    pressure_b: 100 bar
+    pilot_pressure: 200 bar
+    flow_force: 50 N
+  expect:
+    no_warnings: true
+    results:
+      opening_force:
+        value: 5220.0
+        unit: N
+        rel_tol: 1.0e-06
+      closing_force:
+        value: 6337.488
+        unit: N
+        rel_tol: 1.0e-06
+      net_closing_force:
+        value: 1117.488
+        unit: N
+        rel_tol: 1.0e-06
+      spring_force:
+        value: 7.488
+        unit: N
+        rel_tol: 1.0e-06
+      opening_pressure_a:
+        value: 253.725385
+        unit: bar
+        rel_tol: 1.0e-06
+      opening_pressure_b:
+        value: 205.423396
+        unit: bar
+        rel_tol: 1.0e-06
+      holding_pilot_pressure:
+        value: 164.41121
+        unit: bar
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 1.50961538
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4501-V2
+  title: Pilot relieved
+  kind: hand_calculation
+  source: Without pilot pressure only the spring of 7.4880 N holds against 5220.00 N.
+  inputs:
+    area_a: 2.08 cm**2
+    area_b: 1.06 cm**2
+    cracking_pressure: 0.36 bar
+    pressure_a: 200 bar
+    pressure_b: 100 bar
+  expect:
+    warnings:
+    - valve_open
+    results:
+      net_closing_force:
+        value: -5212.512
+        unit: N
+        rel_tol: 1.0e-06
+      opening_pressure_a:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+- id: F-4501-B1
+  title: Poppet without a ring area
+  kind: boundary
+  source: 'With A_B = 0 and equal areas the pilot pressure adds to the spring one to one: 100 + 4 bar.'
+  inputs:
+    area_a: 2.27 cm**2
+    area_b: 0 cm**2
+    cracking_pressure: 4 bar
+    pilot_pressure: 100 bar
+  expect:
+    results:
+      opening_pressure_a:
+        value: 104.0
+        unit: bar
+        rel_tol: 1.0e-06
+      area_ratio:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4501-R1
+  title: Seat without an area
+  kind: reject
+  source: The poppet needs an area at A.
+  inputs:
+    area_a: 0 cm**2
+    area_b: 1.06 cm**2
+    cracking_pressure: 0.36 bar
+    pressure_a: 200 bar
+    pressure_b: 100 bar
+  expect_error: out_of_scope

@@ -1,0 +1,125 @@
+calculation: mechanical/F-2010
+cases:
+- id: F-2010-V1
+  title: Pump of 28 cm³ at four speeds
+  kind: hand_calculation
+  source: 'Normal equations solved in SI units: 27.970000 cm³ and 0.275000 L/min of leakage.'
+  inputs:
+    points:
+    - speed: 500 rpm
+      flow: 13.7 L/min
+    - speed: 1000 rpm
+      flow: 27.75 L/min
+    - speed: 1500 rpm
+      flow: 41.6 L/min
+    - speed: 2000 rpm
+      flow: 55.7 L/min
+    rated_displacement: 28 cm3/rev
+  expect:
+    no_warnings: true
+    results:
+      displacement:
+        value: 27.97
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+      lost_flow:
+        value: 0.275
+        unit: L/min
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 0.08
+        unit: L/min
+        rel_tol: 1.0e-06
+      coefficient_of_determination:
+        value: 0.999989007
+        unit: '1'
+        rel_tol: 1.0e-06
+      single_point_displacement:
+        value: 27.85
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+      difference_to_rated:
+        value: -0.00107142857
+        unit: '1'
+        rel_tol: 1.0e-05
+- id: F-2010-V2
+  title: Motor that takes more than it should
+  kind: hand_calculation
+  source: Points made from 100 cm³ and 1.5 L/min of leakage; the line gives them back. The name plate says 90 cm³.
+  inputs:
+    points:
+    - speed: 200 rpm
+      flow: 21.5 L/min
+    - speed: 300 rpm
+      flow: 31.5 L/min
+    - speed: 500 rpm
+      flow: 51.5 L/min
+    rated_displacement: 90 cm3/rev
+  expect:
+    warnings:
+    - off_rating
+    results:
+      displacement:
+        value: 100.0
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+      lost_flow:
+        value: -1.5
+        unit: L/min
+        rel_tol: 1.0e-06
+      largest_deviation:
+        value: 0.0
+        unit: L/min
+        abs_tol: 1.0e-09
+      difference_to_rated:
+        value: 0.111111111
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2010-B1
+  title: Two points
+  kind: boundary
+  source: 'Two points give the line exactly: 14 L/min more for 500 revolutions.'
+  inputs:
+    points:
+    - speed: 1000 rpm
+      flow: 27.5 L/min
+    - speed: 1500 rpm
+      flow: 41.5 L/min
+  expect:
+    warnings:
+    - two_points
+    results:
+      displacement:
+        value: 28.0
+        unit: cm**3/rev
+        rel_tol: 1.0e-06
+      lost_flow:
+        value: 0.5
+        unit: L/min
+        rel_tol: 1.0e-06
+      coefficient_of_determination:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-2010-R1
+  title: One speed only
+  kind: reject
+  source: Without a change of the speed there is no slope.
+  inputs:
+    points:
+    - speed: 1000 rpm
+      flow: 27.5 L/min
+    - speed: 1000 rpm
+      flow: 27.6 L/min
+  expect_error: out_of_scope
+- id: F-2010-R2
+  title: Flow falls with the speed
+  kind: reject
+  source: The columns were mixed up.
+  inputs:
+    points:
+    - speed: 1000 rpm
+      flow: 41.5 L/min
+    - speed: 1500 rpm
+      flow: 27.5 L/min
+  expect_error: out_of_scope

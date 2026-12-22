@@ -1,0 +1,130 @@
+calculation: mechanical/F-3120
+cases:
+- id: F-3120-V1
+  title: Three sleeves at 180 bar
+  kind: hand_calculation
+  source: The equations of a thick ring, solved from the pressure on both rims, give 127.850, 122.282, 100.844 MPa in the
+    three sleeves. Sleeve 1 is the weakest with 129.6279 MPa around and 55.8140 MPa along the tube.
+  inputs:
+    sleeves: &id001
+    - &id004
+      outer_diameter: 115 mm
+      inner_diameter: 100 mm
+    - &id003
+      outer_diameter: 95 mm
+      inner_diameter: 82 mm
+    - &id002
+      outer_diameter: 77 mm
+      inner_diameter: 64 mm
+    pressure: 180 bar
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      equivalent_stress:
+        value: 127.849518
+        unit: MPa
+        rel_tol: 1.0e-06
+      governing_sleeve:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      hoop_stress:
+        value: 129.627907
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 55.8139535
+        unit: MPa
+        rel_tol: 1.0e-06
+      stop_force:
+        value: 141.371669
+        unit: kN
+        rel_tol: 1.0e-06
+      safety:
+        value: 2.77670191
+        unit: '1'
+        rel_tol: 1.0e-06
+      bore_growth:
+        value: 0.057419282
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3120-V2
+  title: Hard stop with a factor of 5
+  kind: hand_calculation
+  source: Five times the pressure force on the stop ring raises the stress to 257.272 MPa in sleeve 1.
+  inputs:
+    sleeves: *id001
+    pressure: 180 bar
+    yield_strength: 235 MPa
+    impact_factor: 5
+  expect:
+    warnings:
+    - yields
+    results:
+      equivalent_stress:
+        value: 257.271564
+        unit: MPa
+        rel_tol: 1.0e-06
+      axial_stress:
+        value: 279.069767
+        unit: MPa
+        rel_tol: 1.0e-06
+      stop_force:
+        value: 706.858347
+        unit: kN
+        rel_tol: 1.0e-06
+      safety:
+        value: 0.913431692
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3120-B1
+  title: Load larger than the pressure force
+  kind: boundary
+  source: 'A load of 500 kN keeps the stages off their stops: only the pressure in the bore is left.'
+  inputs:
+    sleeves: *id001
+    pressure: 180 bar
+    yield_strength: 355 MPa
+    load: 500 kN
+  expect:
+    results:
+      axial_stress:
+        value: 0.0
+        unit: MPa
+        abs_tol: 1.0e-09
+      stop_force:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      equivalent_stress:
+        value: 139.501601
+        unit: MPa
+        rel_tol: 1.0e-06
+      governing_sleeve:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3120-R1
+  title: Sleeves in the wrong order
+  kind: reject
+  source: The second sleeve does not fit into the first.
+  inputs:
+    sleeves:
+    - *id002
+    - *id003
+    - *id004
+    pressure: 180 bar
+    yield_strength: 355 MPa
+  expect_error: out_of_scope
+- id: F-3120-R2
+  title: Sleeve without a wall
+  kind: reject
+  source: Both diameters are equal.
+  inputs:
+    sleeves:
+    - outer_diameter: 80 mm
+      inner_diameter: 80 mm
+    pressure: 180 bar
+    yield_strength: 355 MPa
+  expect_error: out_of_scope

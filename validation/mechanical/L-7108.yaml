@@ -83,6 +83,38 @@ cases:
         value: 490.0
         unit: kN
         rel_tol: 1.0e-06
+- id: L-7108-V4
+  title: Horizontal and vertical
+  kind: hand_calculation
+  source: SRSS = sqrt(60^2 + 0 + 80^2) = 100; 60 + 24 = 84; 18 + 80 = 98.
+  inputs:
+    effect_x:
+      value: 60
+      unit: kN
+    effect_y:
+      value: 0
+      unit: kN
+    effect_z:
+      value: 80
+      unit: kN
+  expect:
+    results:
+      srss_effect:
+        value: 100.0
+        unit: kN
+        rel_tol: 1.0e-06
+      percentage_effect:
+        value: 98.0
+        unit: kN
+        rel_tol: 1.0e-06
+      combination_x:
+        value: 84.0
+        unit: kN
+        rel_tol: 1.0e-06
+      combination_z:
+        value: 98.0
+        unit: kN
+        rel_tol: 1.0e-06
 - id: L-7108-B1
   title: Only one component
   kind: boundary
@@ -108,3 +140,15 @@ cases:
         value: 75.0
         unit: kN
         rel_tol: 1.0e-06
+- id: L-7108-R1
+  title: No action effect
+  kind: reject
+  source: All components are zero.
+  inputs:
+    effect_x:
+      value: 0
+      unit: kN
+    effect_y:
+      value: 0
+      unit: kN
+  expect_error: invalid_value
