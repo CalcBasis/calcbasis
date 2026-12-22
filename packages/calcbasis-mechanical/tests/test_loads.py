@@ -870,3 +870,30 @@ def test_topographic_multipliers_match_the_table_of_figure_6_4():
         assert multipliers(shape, "C", 50.0, 100.0, 0.0, True, 0.0)[0] == pytest.approx(high, abs=0.006)
     assert multipliers("escarpment", "C", 40.0, 100.0, 300.0, True, 50.0)[1:] == pytest.approx((0.25, 0.29), abs=0.006)
     assert multipliers("hill", "C", 40.0, 100.0, 50.0, False, 50.0)[1:] == pytest.approx((0.67, 0.14), abs=0.006)
+
+
+def test_floor_forces_keep_the_resultant_of_the_wall_pressures():
+    from calcbasis_mechanical.loads.l2111_wind_floor_forces import floor_forces
+
+    rows = [{"height": h, "windward": p, "leeward": 0.4} for h, p in ((5.0, 0.5), (3.6, 0.7), (3.6, 0.8), (3.0, 0.9))]
+    forces, bands = floor_forces(rows, 24.0)
+    assert sum(forces) + bands[0] / 2.0 == pytest.approx(sum(bands))
+    # Simply supported walls keep the moment of the pressure about the ground as well.
+    z, levels, moment = 0.0, [], 0.0
+    for row, band in zip(rows, bands, strict=True):
+        moment += band * (z + row["height"] / 2.0)
+        z += row["height"]
+        levels.append(z)
+    assert sum(f * level for f, level in zip(forces, levels, strict=True)) == pytest.approx(moment)
+
+
+def test_flat_roof_coefficients_match_figure_6_6_of_asce_7_02():
+    from calcbasis_mechanical.loads.l2101_asce7_02_wall_roof_pressure import area_factor, leeward_wall, roof_suction
+
+    assert [leeward_wall(r) for r in (0.5, 1.0, 1.5, 2.0, 3.0, 4.0, 9.0)] == pytest.approx(
+        [-0.5, -0.5, -0.4, -0.3, -0.25, -0.2, -0.2]
+    )
+    assert [roof_suction(0.3, d) for d in (0.2, 0.9, 1.5, 3.0)] == pytest.approx([-0.9, -0.9, -0.5, -0.3])
+    assert [roof_suction(1.4, d) for d in (0.2, 0.9)] == pytest.approx([-1.3, -0.7])
+    assert area_factor(23.2) == pytest.approx(0.9, abs=1e-3)
+    assert area_factor(92.9) == pytest.approx(0.8, abs=1e-3)
