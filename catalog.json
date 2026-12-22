@@ -334,7 +334,7 @@
     }
   },
   "counts": {
-    "available": 1178,
+    "available": 1179,
     "hosted": 108,
     "planned": 0
   },
@@ -83753,6 +83753,424 @@
         }
       ],
       "featured_case": "G-3305-V3"
+    },
+    {
+      "id": "mechanical/G-3306",
+      "name": "Elastic critical moment of a monosymmetric I- or T-beam (energy method)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Elastic critical moment of a fork-supported I-beam with unequal flanges, or a tee, under any mix of end moments, a uniform load and a point load at the top flange, shear centre, centroid or bottom flange. Works out the shear centre, warping constant and monosymmetry constant β_y from the plate sizes and solves the buckling problem by the Rayleigh-Ritz energy method with the Wagner term.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "length",
+          "description": "Length between fork supports.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "L",
+          "unit": "m",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "m"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "top_flange_width",
+          "description": "Top flange width (0 for a tee with its flange at the bottom).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_1"
+        },
+        {
+          "name": "top_flange_thickness",
+          "description": "Top flange thickness (0 if there is none).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_1",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_1"
+        },
+        {
+          "name": "bottom_flange_width",
+          "description": "Bottom flange width (0 for a tee with its flange on top).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "b_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "b_2"
+        },
+        {
+          "name": "bottom_flange_thickness",
+          "description": "Bottom flange thickness (0 if there is none).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_2",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": false,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_2"
+        },
+        {
+          "name": "web_depth",
+          "description": "Clear web depth between the flanges (for a tee, the stem below the flange).",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "h_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_w"
+        },
+        {
+          "name": "web_thickness",
+          "description": "Web thickness.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t_w",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "t_w"
+        },
+        {
+          "name": "end_moment_left",
+          "description": "Moment at the left end, sagging positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_A",
+          "unit": "kN*m",
+          "default": {
+            "value": 0.0,
+            "reason": "no end moment",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_A"
+        },
+        {
+          "name": "end_moment_right",
+          "description": "Moment at the right end, sagging positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "M_B",
+          "unit": "kN*m",
+          "default": {
+            "value": 0.0,
+            "reason": "no end moment",
+            "unit": "kN*m"
+          },
+          "symbol_latex": "M_B"
+        },
+        {
+          "name": "uniform_load",
+          "description": "Uniform load, downward positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "q",
+          "unit": "kN/m",
+          "default": {
+            "value": 0.0,
+            "reason": "no uniform load",
+            "unit": "kN/m"
+          },
+          "symbol_latex": "q"
+        },
+        {
+          "name": "uniform_load_level",
+          "description": "Where the uniform load acts.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "top_flange",
+            "shear_centre",
+            "centroid",
+            "bottom_flange"
+          ],
+          "default": {
+            "value": "top_flange",
+            "reason": "floor or roof loads usually bear on the top flange"
+          }
+        },
+        {
+          "name": "point_load",
+          "description": "Point load, downward positive.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "P",
+          "unit": "kN",
+          "default": {
+            "value": 0.0,
+            "reason": "no point load",
+            "unit": "kN"
+          },
+          "symbol_latex": "P"
+        },
+        {
+          "name": "point_load_position",
+          "description": "Distance of the point load from the left end (default midspan).",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "a",
+          "unit": "m",
+          "symbol_latex": "a"
+        },
+        {
+          "name": "point_load_level",
+          "description": "Where the point load acts.",
+          "kind": "choice",
+          "required": false,
+          "choices": [
+            "top_flange",
+            "shear_centre",
+            "centroid",
+            "bottom_flange"
+          ],
+          "default": {
+            "value": "top_flange",
+            "reason": "loads usually bear on the top flange"
+          }
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 210000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "shear_modulus",
+          "description": "Shear modulus.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "G",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 81000.0,
+            "reason": "EN 1993-1-1 3.2.6(1)",
+            "unit": "MPa"
+          },
+          "symbol_latex": "G"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "critical_moment",
+          "description": "Elastic critical moment, at the section of largest moment.",
+          "unit": "kN*m",
+          "symbol": "M_cr",
+          "symbol_latex": "M_{cr}"
+        },
+        {
+          "name": "load_factor",
+          "description": "Factor on the given loads at buckling.",
+          "unit": "1",
+          "symbol": "α_cr",
+          "symbol_latex": "\\alpha_{cr}"
+        },
+        {
+          "name": "max_moment",
+          "description": "Largest moment under the given loads.",
+          "unit": "kN*m",
+          "symbol": "M_max",
+          "symbol_latex": "M_{max}"
+        },
+        {
+          "name": "monosymmetry_constant",
+          "description": "β_y, positive when the larger flange is on top.",
+          "unit": "mm",
+          "symbol": "β_y",
+          "symbol_latex": "\\beta_y"
+        },
+        {
+          "name": "equivalent_c1",
+          "description": "M_cr/M_cr,0.",
+          "unit": "1",
+          "symbol": "C_1,eq",
+          "symbol_latex": "C_{1,eq}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "uniform_moment_mcr",
+          "description": "M_cr under uniform moment of the same sign as M_max.",
+          "unit": "kN*m",
+          "symbol": "M_cr,0",
+          "symbol_latex": "M_{cr,0}"
+        },
+        {
+          "name": "shear_centre_depth",
+          "description": "Shear centre below the top flange midline.",
+          "unit": "mm",
+          "symbol": "z_s",
+          "symbol_latex": "z_s"
+        },
+        {
+          "name": "centroid_depth",
+          "description": "Centroid below the top flange midline.",
+          "unit": "mm",
+          "symbol": "z_c",
+          "symbol_latex": "z_c"
+        },
+        {
+          "name": "inertia_y",
+          "description": "Major-axis second moment of area.",
+          "unit": "mm**4",
+          "symbol": "I_y",
+          "symbol_latex": "I_y"
+        },
+        {
+          "name": "inertia_z",
+          "description": "Minor-axis second moment of area.",
+          "unit": "mm**4",
+          "symbol": "I_z",
+          "symbol_latex": "I_z"
+        },
+        {
+          "name": "torsion_constant",
+          "description": "St Venant torsion constant.",
+          "unit": "mm**4",
+          "symbol": "I_t",
+          "symbol_latex": "I_t"
+        },
+        {
+          "name": "warping_constant",
+          "description": "Warping constant.",
+          "unit": "mm**6",
+          "symbol": "I_w",
+          "symbol_latex": "I_w"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "U = ½∫(E·I_z·u″² + G·I_t·φ′² + E·I_w·φ″²)dx",
+          "latex": "U = \\tfrac12\\int(EI_zu''^2 + GI_t\\varphi'^2 + EI_w\\varphi''^2)dx"
+        },
+        {
+          "text": "W = ½∫q·z_q·φ²dx + ½·P·z_P·φ(a)²",
+          "latex": "W = \\tfrac12\\int qz_q\\varphi^2dx + \\tfrac12Pz_P\\varphi(a)^2"
+        },
+        {
+          "text": "δ²Π = U + ∫M·u″·φ dx + ½∫M·β_y·φ′²dx − W",
+          "latex": "\\delta^2\\Pi = U + \\int Mu''\\varphi\\,dx + \\tfrac12\\int M\\beta_y\\varphi'^2dx - W"
+        },
+        {
+          "text": "β_y = (1/I_y)∫z(y² + z²)dA − 2z_s",
+          "latex": "\\beta_y = \\dfrac{1}{I_y}\\int z(y^2 + z^2)\\,dA - 2z_s"
+        },
+        {
+          "text": "z_s = h_s·I_z2/(I_z1 + I_z2),   I_w = I_z1·I_z2·h_s²/(I_z1 + I_z2)",
+          "latex": "z_s = \\dfrac{h_s I_{z2}}{I_{z1} + I_{z2}}, \\quad I_w = \\dfrac{I_{z1}I_{z2}h_s^2}{I_{z1} + I_{z2}}"
+        },
+        {
+          "text": "M_cr,0 = (π²EI_z/L²)·[β_y/2 + √((β_y/2)² + (I_w + G·I_t·L²/(π²E))/I_z)]",
+          "latex": "M_{cr,0} = \\dfrac{\\pi^2EI_z}{L^2}\\left[\\dfrac{\\beta_y}{2} + \\sqrt{\\dfrac{\\beta_y^2}{4} + \\dfrac{I_w + GI_tL^2/(\\pi^2E)}{I_z}}\\right]"
+        }
+      ],
+      "assumptions": [
+        "Thin-walled plate model: flanges and web as plates on their midlines (root radii and welds ignored); the shear centre and I_w come from the flanges alone.",
+        "Fork supports at both ends, no intermediate restraint, small displacements, 20 sine terms each for u and φ."
+      ],
+      "limitations": [
+        "Sections symmetric about the web only; channels, angles, cantilevers and warping or lateral end fixity are not covered."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Energy method for lateral-torsional buckling of monosymmetric beams, with the Wagner term (own derivation, restated in our own words)",
+          "license_status": "own_derivation",
+          "note": "The second variation of the total potential of G-3309 gains the Wagner term ½∫M·β_y·φ′²dx: the longitudinal bending stress σ = M·z/I_y does work on the rotation of each fibre about the shear centre, ½∫σ·r²·φ′²dA with r² = y² + (z − z_s)², and integrating over the section gives β_y = (1/I_y)∫z(y² + z²)dA − 2z_s (z downwards from the centroid, so β_y > 0 when the larger flange is on top, in compression under sagging moment). Thin-walled plate model: shear centre at h_s·I_z2/(I_z1 + I_z2) below the top flange midline and I_w = I_z1·I_z2·h_s²/(I_z1 + I_z2) from the flanges, I_t = Σbt³/3. Fork supports, 20-term sine series for u and φ, smallest load factor by Jacobi rotations as in G-3309. Checked against the uniform-moment closed form, which the one-term solution reproduces exactly."
+        }
+      ],
+      "related": [
+        "mechanical/G-3309",
+        "mechanical/G-3301"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 10,
+        "by_kind": {
+          "boundary": 3,
+          "hand_calculation": 5,
+          "reject": 2
+        },
+        "file": "validation/mechanical/G-3306.yaml"
+      },
+      "name_zh": "单轴对称工字梁与 T 形梁的弹性临界弯矩（能量法，含 Wagner 项）",
+      "keywords": [
+        "monosymmetric beam critical moment",
+        "unequal flange I beam lateral torsional buckling",
+        "tee beam Mcr",
+        "Wagner coefficient",
+        "单轴对称 工字梁 临界弯矩",
+        "T 形梁 侧扭屈曲"
+      ],
+      "group": "steel-beams",
+      "slug": "g-3306-monosymmetric-critical-moment",
+      "guidance": "Use this for a plate girder or crane beam with unequal flanges, or a tee, where the doubly symmetric M_cr formula does not apply: enter the plate sizes and the loads, and it works out the shear centre, warping constant and monosymmetry constant β_y and solves the buckling problem for your moment diagram, with each load at the top flange, shear centre, centroid or bottom flange. Fork supports at both ends.",
+      "updated": "2026-12-22T12:37:51+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 480,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/480"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-3306-V2"
     },
     {
       "id": "mechanical/G-3307",
@@ -173673,7 +174091,7 @@
       "group": "load-basis",
       "slug": "l-1202-en-floor-imposed-load",
       "guidance": "Use this for the recommended imposed floor loads of EN 1991-1-1 by use category, with the uniform allowance for light movable partitions. Check the National Annex of the project country.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T12:06:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -173850,7 +174268,7 @@
       "group": "load-basis",
       "slug": "l-1206-en-imposed-load-reduction",
       "guidance": "Use this to reduce EN 1991-1-1 imposed loads for floor members with a large loaded area (αA) or for columns and walls under several storeys (αn). Give ψ0 from EN 1990 or its National Annex.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T12:06:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -174332,7 +174750,7 @@
       "group": "load-basis",
       "slug": "l-1210-en-roof-imposed-load",
       "guidance": "Use this for roofs accessible only for maintenance (category H) and for helicopter landing roofs (category K) under EN 1991-1-1.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T12:06:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -175099,7 +175517,7 @@
       "group": "load-basis",
       "slug": "l-1214-vehicle-traffic-area-load",
       "guidance": "Use this for car park floors and vehicle lanes: GB 55001 Table 4.2.3 for cars and fire trucks by floor system and span, or EN 1991-1-1 categories F and G with the axle load.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T12:06:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -175281,7 +175699,7 @@
       "group": "load-basis",
       "slug": "l-1215-en-forklift-load",
       "guidance": "Use this for floors carrying forklifts: pick the class FL1 to FL6 and the tyre type to get the dynamic axle load, the wheel load and the horizontal braking load.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T12:06:00+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -203168,7 +203586,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "z_{s}"
+          "symbol_latex": "z_s"
         },
         {
           "name": "ring_teeth",
@@ -203457,7 +203875,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "z_{s}"
+          "symbol_latex": "z_s"
         },
         {
           "name": "ring_teeth",
@@ -203765,7 +204183,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "z_{s}"
+          "symbol_latex": "z_s"
         },
         {
           "name": "ring_teeth",
@@ -204121,7 +204539,7 @@
             "hard_min_exclusive": true,
             "unit": "1"
           },
-          "symbol_latex": "z_{s}"
+          "symbol_latex": "z_s"
         },
         {
           "name": "ring_teeth",
@@ -230420,7 +230838,7 @@
           "required": true,
           "symbol": "z_s",
           "unit": "m",
-          "symbol_latex": "z_{s}"
+          "symbol_latex": "z_s"
         },
         {
           "name": "suction_pressure_drop",
@@ -273315,7 +273733,7 @@
       "group": "vessel-shells",
       "slug": "v-2015-radial-growth-volume",
       "guidance": "Use this to find how much a shell grows under pressure: for clearances to platforms, insulation and internals, for comparing a strain gauge or a diameter measurement during a pressure test with the expected value, and for the extra liquid the shell takes up when pressurised.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -275567,7 +275985,7 @@
       "group": "vessel-shells",
       "slug": "v-2207-gb-conical-shell",
       "guidance": "Use this to size a cone or reducer of a GB/T 150 vessel for internal pressure: the cone itself, a large end with a knuckle, and the thicker sections at the large and small junctions once Q is read from the standard.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -278221,7 +278639,7 @@
       "group": "vessel-flat-covers",
       "slug": "v-2406-stayed-flat-plate",
       "guidance": "Use this for a flat wall held by stays or staybolts, such as a stayed jacket or a flat-sided vessel, to size the plate for a stay pitch or to find the largest pitch for a chosen plate.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -279988,7 +280406,7 @@
       "group": "vessel-shells",
       "slug": "v-2508-jacket-differential-expansion",
       "guidance": "Use this for a jacketed vessel whose inner shell and jacket run at different temperatures or are of different materials: it gives the axial force locked between them and the stress in each. Add the pressure stresses and check the compressed one for buckling.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -280620,7 +281038,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3001-external-pressure-length",
       "guidance": "Use this before an external pressure or vacuum check of a cylinder: it gives the unsupported length between heads or stiffening rings, adding a third of each head depth, and the L/D_o and D_o/t ratios for the charts.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -280860,7 +281278,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3003-sphere-external-pressure",
       "guidance": "Use this for a sphere or hemispherical head under vacuum or external pressure to ASME VIII-1: it gives factor A for the material chart and the allowable external pressure from your chart reading B, or from the elastic formula when the shell is thin.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -281118,7 +281536,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3010-gb-sphere-external-pressure",
       "guidance": "Use this to check a spherical shell of a GB/T 150 vessel under vacuum or jacket pressure: it gives factor A to enter the material chart and the allowable external pressure from factor B.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -281852,7 +282270,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3101-head-external-pressure",
       "guidance": "Use this for a dished head with pressure on its convex side to ASME VIII-1: it converts an ellipsoidal or torispherical head into an equivalent sphere, gives factor A for the material chart and the allowable external pressure.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -282122,7 +282540,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3105-gb-head-external-pressure",
       "guidance": "Use this to check an ellipsoidal, torispherical, spherical cap or hemispherical head of a GB/T 150 vessel with pressure on the convex side, as an equivalent sphere under external pressure.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -283011,7 +283429,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3301-axial-compression-allowable",
       "guidance": "Use this to get the allowable compressive stress for a shell or skirt under weight and bending to ASME VIII-1: the smaller of the tensile allowable and factor B, which you read from the material chart at the factor A given here.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -283562,7 +283980,7 @@
       "group": "vessel-external-pressure",
       "slug": "v-3305-axial-buckling-knockdown",
       "guidance": "Use this to see how close a thin cylinder is to buckling under axial load or bending: a tall column under wind, a skirt, a silo or tank wall, or a duct. It gives the textbook buckling stress and the much lower value that allows for imperfect shape. Apply your code's safety factor to the result.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -292317,7 +292735,7 @@
       "group": "vessel-stress",
       "slug": "v-7014-misalignment-stress-factor",
       "guidance": "Use this when a butt weld has offset or peaking and you need its effect on stress for a fatigue or fitness-for-service assessment: it gives the stress magnification factor from the offset and from the angular misalignment.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -297090,7 +297508,7 @@
       "group": "exchanger-mechanical",
       "slug": "v-8313-u-bend-wall-thickness",
       "guidance": "Use this when choosing the tube gauge for the inner rows of a U-tube bundle: it gives the wall needed before bending so that the thinned outside of the bend still meets the straight-tube requirement.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -302802,7 +303220,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9009-fouling-resistance-data",
       "guidance": "Use this when you need a fouling resistance for the overall heat transfer coefficient and have no plant data or client specification: pick the fluid and take the typical range from Coulson and Richardson, designing with the dirty end.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -305606,7 +306024,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9102-tube-side-film-coefficient",
       "guidance": "Use this for the film coefficient inside the tubes of a shell-and-tube or double-pipe exchanger once the tube count and passes are chosen. It covers turbulent, transitional and laminar flow and corrects for the viscosity at the wall. The result, referred to the outside surface, goes into the overall coefficient.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -309142,7 +309560,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9302-condensation-inside-tubes",
       "guidance": "Use this for vapour condensing inside tubes, as in air-cooled condensers, tube-side condensers and refrigerant condensers: give the flow in one tube, the vapour fraction and the liquid properties. The value is local, so evaluate it at several vapour fractions along the tube and average.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.1.0",
@@ -314661,7 +315079,7 @@
       "group": "exchanger-thermal",
       "slug": "v-9601-double-pipe-annulus",
       "guidance": "Use this for the annulus stream of a double-pipe or hairpin exchanger: its film coefficient on the inner pipe and its pressure drop through hairpins in series or in parallel banks. The stream in the inner pipe is calculated as a plain tube. Choose the equivalent diameter for heat transfer deliberately; the two conventions differ by a factor of two and more.",
-      "updated": "2026-12-22T12:11:27+00:00",
+      "updated": "2026-12-22T11:55:05+00:00",
       "changes": [
         {
           "version": "1.0.0",

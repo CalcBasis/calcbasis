@@ -771,6 +771,7 @@ def test_published_slugs_never_change():
         "mechanical/G-7308": "g-7308-profiled-sheeting-spans",
         "mechanical/G-8003": "g-8003-en-deflection-definitions",
         "mechanical/G-3309": "g-3309-energy-critical-moment",
+        "mechanical/G-3306": "g-3306-monosymmetric-critical-moment",
         "mechanical/G-7304": "g-7304-semi-continuous-purlins",
         "mechanical/G-9201": "g-9201-steel-grating",
         "mechanical/G-5107": "g-5107-tension-field-comparison",

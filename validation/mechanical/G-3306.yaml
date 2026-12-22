@@ -1,0 +1,555 @@
+calculation: mechanical/G-3306
+cases:
+- id: G-3306-V1
+  title: Doubly symmetric I-beam under uniform moment (β_y = 0)
+  kind: hand_calculation
+  source: 'Plates 150×10.7 flanges, 278.6×7.1 web, L = 6 m: I_z = 6027059.5 mm⁴, I_t = 155742.3 mm⁴, I_w = I_f·h_s²/2
+    = 1.25934e+11 mm⁶; M_cr = (π/L)√(EI_z(GI_t + π²EI_w/L²)) = 83.0253 kN·m.'
+  inputs:
+    length: 6 m
+    end_moment_left: 100 kN*m
+    end_moment_right: 100 kN*m
+    top_flange_width: 150 mm
+    top_flange_thickness: 10.7 mm
+    bottom_flange_width: 150 mm
+    bottom_flange_thickness: 10.7 mm
+    web_depth: 278.6 mm
+    web_thickness: 7.1 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 83.0253
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 0.830253
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 100.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      monosymmetry_constant:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      equivalent_c1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      uniform_moment_mcr:
+        value: 83.0253
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_centre_depth:
+        value: 144.65
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_depth:
+        value: 144.65
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_y:
+        value: 79989900.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 6027060.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 155742.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 125934000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+- id: G-3306-V2
+  title: Unequal flanges 250×15 / 150×10, web 500×8, uniform sagging moment (large flange in compression)
+  kind: hand_calculation
+  source: h_s = 512.5 mm, z_s = h_s·I_z2/(I_z1 + I_z2) = 64.5105 mm, I_w = 6.45735e+11 mm⁶, β_y = 347.8166 mm (integration
+    over the real rectangles gives 347.75 mm). M_cr = (π²EI_z/L²)[β/2 + √((β/2)² + (I_w + GI_tL²/(π²E))/I_z)] =
+    361.4409 kN·m; G-3301 with C_1 = C_3 = 1 and z_j = β/2 gives 361.29 kN·m (0.04 % apart).
+  inputs:
+    length: 8 m
+    end_moment_left: 100 kN*m
+    end_moment_right: 100 kN*m
+    top_flange_width: 250 mm
+    top_flange_thickness: 15 mm
+    bottom_flange_width: 150 mm
+    bottom_flange_thickness: 10 mm
+    web_depth: 500 mm
+    web_thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 361.441
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 3.61441
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 100.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      monosymmetry_constant:
+        value: 347.817
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_c1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      uniform_moment_mcr:
+        value: 361.441
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_centre_depth:
+        value: 64.5105
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_depth:
+        value: 194.459
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_y:
+        value: 392842000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 22365100.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 416583.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 645735000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+- id: G-3306-V3
+  title: Same beam, uniform hogging moment (small flange in compression)
+  kind: hand_calculation
+  source: 'β_y enters with the opposite sign: M_cr = 109.5225 kN·m, 3.30 times less than V2.'
+  inputs:
+    length: 8 m
+    end_moment_left: -100 kN*m
+    end_moment_right: -100 kN*m
+    top_flange_width: 250 mm
+    top_flange_thickness: 15 mm
+    bottom_flange_width: 150 mm
+    bottom_flange_thickness: 10 mm
+    web_depth: 500 mm
+    web_thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 109.522
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.09522
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 100.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      monosymmetry_constant:
+        value: 347.817
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_c1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      uniform_moment_mcr:
+        value: 109.522
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_centre_depth:
+        value: 64.5105
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_depth:
+        value: 194.459
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_y:
+        value: 392842000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 22365100.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 416583.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 645735000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+- id: G-3306-V4
+  title: Tee 200×12 with a 200×10 stem, flange in compression
+  kind: hand_calculation
+  source: I_w = 0, shear centre at the flange; β_y = 143.2707 mm (real rectangles 143.10 mm); M_cr = 218.7236 kN·m.
+  inputs:
+    length: 4 m
+    end_moment_left: 10 kN*m
+    end_moment_right: 10 kN*m
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    bottom_flange_width: 0 mm
+    bottom_flange_thickness: 0 mm
+    web_depth: 200 mm
+    web_thickness: 10 mm
+  expect:
+    warnings:
+    - no_warping_stiffness
+    results:
+      critical_moment:
+        value: 218.724
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 21.8724
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 10.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      monosymmetry_constant:
+        value: 143.271
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_c1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      uniform_moment_mcr:
+        value: 218.724
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_centre_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      centroid_depth:
+        value: 48.1818
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_y:
+        value: 18952900.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 8016670.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 181867.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 0.0
+        unit: mm**6
+        abs_tol: 1.0e-09
+- id: G-3306-V5
+  title: Same tee, stem tip in compression
+  kind: hand_calculation
+  source: M_cr = 69.9416 kN·m.
+  inputs:
+    length: 4 m
+    end_moment_left: -10 kN*m
+    end_moment_right: -10 kN*m
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    bottom_flange_width: 0 mm
+    bottom_flange_thickness: 0 mm
+    web_depth: 200 mm
+    web_thickness: 10 mm
+  expect:
+    warnings:
+    - no_warping_stiffness
+    results:
+      critical_moment:
+        value: 69.9416
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 6.99416
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 10.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      monosymmetry_constant:
+        value: 143.271
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_c1:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-05
+      uniform_moment_mcr:
+        value: 69.9416
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_centre_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+      centroid_depth:
+        value: 48.1818
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_y:
+        value: 18952900.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 8016670.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 181867.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 0.0
+        unit: mm**6
+        abs_tol: 1.0e-09
+- id: G-3306-V6
+  title: Unequal-flange beam, uniform load on the top flange
+  kind: boundary
+  source: q = 20 kN/m at the top flange, L = 8 m.
+  inputs:
+    length: 8 m
+    uniform_load: 20 kN/m
+    top_flange_width: 250 mm
+    top_flange_thickness: 15 mm
+    bottom_flange_width: 150 mm
+    bottom_flange_thickness: 10 mm
+    web_depth: 500 mm
+    web_thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 279.432
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 1.74645
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 160.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      monosymmetry_constant:
+        value: 347.817
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_c1:
+        value: 0.773104
+        unit: '1'
+        rel_tol: 1.0e-05
+      uniform_moment_mcr:
+        value: 361.441
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_centre_depth:
+        value: 64.5105
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_depth:
+        value: 194.459
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_y:
+        value: 392842000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 22365100.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 416583.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 645735000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+- id: G-3306-V7
+  title: Same, load hung from the bottom flange
+  kind: boundary
+  source: Stabilising load position.
+  inputs:
+    length: 8 m
+    uniform_load: 20 kN/m
+    uniform_load_level: bottom_flange
+    top_flange_width: 250 mm
+    top_flange_thickness: 15 mm
+    bottom_flange_width: 150 mm
+    bottom_flange_thickness: 10 mm
+    web_depth: 500 mm
+    web_thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 573.904
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 3.5869
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 160.0
+        unit: kN*m
+        rel_tol: 1.0e-05
+      monosymmetry_constant:
+        value: 347.817
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_c1:
+        value: 1.58782
+        unit: '1'
+        rel_tol: 1.0e-05
+      uniform_moment_mcr:
+        value: 361.441
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_centre_depth:
+        value: 64.5105
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_depth:
+        value: 194.459
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_y:
+        value: 392842000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 22365100.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 416583.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 645735000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+- id: G-3306-V8
+  title: Point load at third span on the shear centre plus end moment
+  kind: boundary
+  source: P = 50 kN at 2 m, M_B = −40 kN·m.
+  inputs:
+    length: 6 m
+    point_load: 50 kN
+    point_load_position: 2 m
+    point_load_level: shear_centre
+    end_moment_right: -40 kN*m
+    top_flange_width: 250 mm
+    top_flange_thickness: 15 mm
+    bottom_flange_width: 150 mm
+    bottom_flange_thickness: 10 mm
+    web_depth: 500 mm
+    web_thickness: 8 mm
+  expect:
+    no_warnings: true
+    results:
+      critical_moment:
+        value: 511.666
+        unit: kN*m
+        rel_tol: 1.0e-05
+      load_factor:
+        value: 9.61779
+        unit: '1'
+        rel_tol: 1.0e-05
+      max_moment:
+        value: 53.2
+        unit: kN*m
+        rel_tol: 1.0e-05
+      monosymmetry_constant:
+        value: 347.817
+        unit: mm
+        rel_tol: 1.0e-05
+      equivalent_c1:
+        value: 0.852719
+        unit: '1'
+        rel_tol: 1.0e-05
+      uniform_moment_mcr:
+        value: 600.041
+        unit: kN*m
+        rel_tol: 1.0e-05
+      shear_centre_depth:
+        value: 64.5105
+        unit: mm
+        rel_tol: 1.0e-05
+      centroid_depth:
+        value: 194.459
+        unit: mm
+        rel_tol: 1.0e-05
+      inertia_y:
+        value: 392842000.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      inertia_z:
+        value: 22365100.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      torsion_constant:
+        value: 416583.0
+        unit: mm**4
+        rel_tol: 1.0e-05
+      warping_constant:
+        value: 645735000000.0
+        unit: mm**6
+        rel_tol: 1.0e-05
+- id: G-3306-V9
+  title: 'Reject: no flange'
+  kind: reject
+  source: Both flanges zero.
+  inputs:
+    length: 4 m
+    end_moment_left: 10 kN*m
+    top_flange_width: 0 mm
+    top_flange_thickness: 0 mm
+    bottom_flange_width: 0 mm
+    bottom_flange_thickness: 0 mm
+    web_depth: 200 mm
+    web_thickness: 10 mm
+  expect_error: invalid_value
+- id: G-3306-V10
+  title: 'Reject: no load'
+  kind: reject
+  source: Nothing given.
+  inputs:
+    length: 4 m
+    top_flange_width: 200 mm
+    top_flange_thickness: 12 mm
+    bottom_flange_width: 0 mm
+    bottom_flange_thickness: 0 mm
+    web_depth: 200 mm
+    web_thickness: 10 mm
+  expect_error: missing_input
