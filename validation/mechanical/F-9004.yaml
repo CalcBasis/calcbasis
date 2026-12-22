@@ -1,0 +1,121 @@
+calculation: mechanical/F-9004
+cases:
+- id: F-9004-P1
+  title: 'Atlas Copco: 200 L/s at 20 °C and 80 %'
+  kind: published
+  source: 'Atlas Copco Compressed Air Manual, 9th edition: a 7 bar compressor that takes in 200 L/s at 20 °C and 80 % relative
+    humidity brings in about 10 L of water per hour.'
+  inputs:
+    intake_flow: 200 L/s
+    intake_temperature: 20 degC
+    relative_humidity: 0.8
+    outlet_pressure: 7 bar
+    outlet_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      intake_water:
+        value: 10.0
+        unit: kg/h
+        rel_tol: 0.02
+- id: F-9004-P2
+  title: Esposito Example 13.9
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 13.9: 100 cfm of saturated air at 80 °F, 100 psig, 8 h a day. Printed:
+    9.09 gal/day come in and 1.15 gal/day stay behind an aftercooler that cools to 80 °F, so 7.94 gal/day (30.06 kg) fall
+    out.'
+  inputs:
+    intake_flow: 100 ft**3/min
+    intake_temperature:
+      value: 26.6666667
+      unit: degC
+    relative_humidity: 1
+    outlet_pressure: 100 psi
+    outlet_temperature:
+      value: 26.6666667
+      unit: degC
+    hours_per_day: 8
+  expect:
+    no_warnings: true
+    results:
+      intake_water:
+        value: 4.30117414
+        unit: kg/h
+        rel_tol: 0.02
+      remaining_water:
+        value: 0.544152944
+        unit: kg/h
+        rel_tol: 0.03
+      condensate_per_day:
+        value: 30.0561696
+        unit: kg
+        rel_tol: 0.02
+- id: F-9004-V1
+  title: 10 m³/min to 7 bar and a dryer at 3 °C
+  kind: hand_calculation
+  source: 'In: 0.6 x 42.33724 mbar are 18.156846 g/m³. One m³ holds 39.19207 mol of dry air; at 3 °C and 8.01325 bar these
+    carry 0.0370901 mol = 0.668216 g. Out: 600 m³/h x 17.488630 g = 10.493178 kg/h.'
+  inputs:
+    intake_flow: 10 m**3/min
+    intake_temperature: 30 degC
+    relative_humidity: 0.6
+    outlet_pressure: 7 bar
+    outlet_temperature: 3 degC
+    hours_per_day: 16
+  expect:
+    no_warnings: true
+    results:
+      intake_water_content:
+        value: 18.1568456
+        unit: g/m**3
+        rel_tol: 1.0e-06
+      remaining_water_content:
+        value: 0.668216049
+        unit: g/m**3
+        rel_tol: 1.0e-06
+      condensate:
+        value: 10.4931777
+        unit: kg/h
+        rel_tol: 1.0e-06
+      condensate_per_day:
+        value: 167.890843
+        unit: kg
+        rel_tol: 1.0e-06
+      pressure_dew_point:
+        value: 3.0
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-9004-B1
+  title: Dry air that stays warm
+  kind: boundary
+  source: At 60 °C the compressed air can hold more than it brought in; nothing falls out, and the dew point is 23.6169
+    °C.
+  inputs:
+    intake_flow: 10 m**3/min
+    intake_temperature: 10 degC
+    relative_humidity: 0.3
+    outlet_pressure: 7 bar
+    outlet_temperature: 60 degC
+  expect:
+    warnings:
+    - no_condensate
+    results:
+      condensate:
+        value: 0.0
+        unit: kg/h
+        abs_tol: 1.0e-09
+      pressure_dew_point:
+        value: 23.6168562
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-9004-R1
+  title: Humidity above 100 %
+  kind: reject
+  source: 80 without the unit % is not a share.
+  inputs:
+    intake_flow: 10 m**3/min
+    intake_temperature: 10 degC
+    relative_humidity: 80
+    outlet_pressure: 7 bar
+    outlet_temperature: 30 degC
+  expect_error: out_of_scope

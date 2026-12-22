@@ -1215,6 +1215,30 @@ _PLANNED = (
         keywords=('trapezoidal sheeting flange stiffener', 'profiled sheet distortional buckling', 'EN 1993-1-3 5.5.3.4', 'k_w rotational restraint sheeting', '压型钢板 中间加劲 畸变屈曲', '梯形压型板 受压翼缘 有效截面'),
         related=('mechanical/G-7005', 'mechanical/G-7308', 'mechanical/G-7004'),
     ),
+    PlannedCalculation(
+        id='mechanical/G-7303',
+        name='Purlin restrained by sheeting: free flange method (EN 1993-1-3 10.1)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Purlin with its top flange fastened to sheeting, checked by the equivalent lateral load method of EN 1993-1-3 10.1: q_h,Ed = k_h·q_Ed on the free flange, lateral spring K (10.13), R (10.6), M_fz,Ed from table 10.1, cross-section stresses (10.3a), (10.3b) and free flange buckling (10.7) with l_fz of (10.9) or (10.10a).'
+        ),
+        methods=('EN 1993-1-3:2006 incl. AC:2009 10.1.4, 10.1.5.1, tables 10.1, 10.2a, 10.2b',),
+        keywords=('purlin free flange lateral load', 'sheeting restrained purlin eurocode', 'EN 1993-1-3 10.1', 'k_h equivalent lateral load', '檩条 自由翼缘 等效侧向荷载', '受屋面板约束的檩条'),
+        related=('mechanical/G-7302', 'mechanical/G-7304', 'mechanical/G-7301'),
+    ),
+    PlannedCalculation(
+        id='mechanical/G-7309',
+        name='Sheeting diaphragm: shear stiffness and stressed skin checks (EN 1993-1-3 10.1.1, 10.3)',
+        tier="cloud",
+        availability="hosted",
+        summary=(
+            'Shear stiffness of trapezoidal sheeting (10.1b) or liner trays (10.24), the lateral restraint condition for a purlin (10.1a), and the stressed skin rules of EN 1993-1-3 10.3: diaphragm shear stress ≤ 0.25f_yb/γ_M1, fastener failure hierarchy (25 % and 40 % margins), openings, seam spacing, and liner tray T_v,Rd (10.22) and T_v,Cd (10.23).'
+        ),
+        methods=('EN 1993-1-3:2006 incl. AC:2009 10.1.1 (10.1a), (10.1b); 10.3.4, 10.3.5 (10.22) to (10.24)',),
+        keywords=('stressed skin diaphragm sheeting', 'sheeting shear stiffness purlin restraint', 'EN 1993-1-3 10.3', 'liner tray shear flow', '蒙皮效应 压型钢板 抗剪', '屋面板 剪切刚度 檩条侧向约束'),
+        related=('mechanical/G-7303', 'mechanical/G-7310', 'mechanical/G-7308'),
+    ),
 )  # fmt: skip
 
 for _entry in _PLANNED:

@@ -1,0 +1,106 @@
+calculation: mechanical/F-9105
+cases:
+- id: F-9105-P1
+  title: SMC rule at friction 0.2
+  kind: published
+  source: 'SMC, air gripper MHC2, model selection: with a = 4 and μ = 0.2 the force is 10 times the weight.'
+  inputs:
+    mass: 0.01 kg
+    friction_coefficient: 0.2
+  expect:
+    no_warnings: true
+    results:
+      force_over_weight:
+        value: 10.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      force_per_finger:
+        value: 0.98
+        unit: N
+        rel_tol: 0.002
+- id: F-9105-P2
+  title: SMC rule at friction 0.1
+  kind: published
+  source: 'SMC, air gripper MHC2, model selection: with a = 4 and μ = 0.1 the force is 20 times the weight.'
+  inputs:
+    mass: 0.01 kg
+    friction_coefficient: 0.1
+  expect:
+    no_warnings: true
+    results:
+      force_over_weight:
+        value: 20.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9105-P3
+  title: Firgelli brake rotor
+  kind: published
+  source: 'Firgelli Automations: 3.2 lbf with a load factor of 2.5 (1.5 g on top of the weight), μ = 0.4, safety 2, two
+    jaws. Printed: 20 lbf per jaw.'
+  inputs:
+    mass: 3.2 lb
+    friction_coefficient: 0.4
+    safety_factor: 2
+    acceleration:
+      value: 14.709975
+      unit: m/s**2
+  expect:
+    no_warnings: true
+    results:
+      force_per_finger:
+        value: 20.0
+        unit: lbf
+        rel_tol: 1.0e-06
+- id: F-9105-V1
+  title: Three fingers with a fast lift
+  kind: hand_calculation
+  source: 0.8 x (9.80665 + 5) = 11.845320 N; x 3/(3 x 0.15) = 78.968800 N each; a gripper with 100 N holds with 3.7989687.
+  inputs:
+    mass: 0.8 kg
+    friction_coefficient: 0.15
+    acceleration: 5 m/s**2
+    safety_factor: 3
+    finger_count: 3
+    gripper_force: 100 N
+  expect:
+    no_warnings: true
+    results:
+      force_per_finger:
+        value: 78.9688
+        unit: N
+        rel_tol: 1.0e-06
+      actual_safety:
+        value: 3.79896871
+        unit: '1'
+        rel_tol: 1.0e-06
+      slip_force:
+        value: 11.84532
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-9105-B1
+  title: Gripper too weak
+  kind: boundary
+  source: 50 N where 78.97 N are needed; flagged.
+  inputs:
+    mass: 0.8 kg
+    friction_coefficient: 0.15
+    acceleration: 5 m/s**2
+    safety_factor: 3
+    finger_count: 3
+    gripper_force: 50 N
+  expect:
+    warnings:
+    - gripper_too_weak
+    results:
+      actual_safety:
+        value: 1.89948435
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9105-R1
+  title: No friction
+  kind: reject
+  source: Without friction nothing holds the part.
+  inputs:
+    mass: 0.8 kg
+    friction_coefficient: 0
+  expect_error: out_of_scope

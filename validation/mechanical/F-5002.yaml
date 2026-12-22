@@ -1,0 +1,79 @@
+calculation: mechanical/F-5002
+cases:
+- id: F-5002-P1
+  title: NPTEL Example 1.14, suction line
+  kind: published
+  source: 'NPTEL 112106175, Module 1, Lecture 9, Example 1.14: 40 L/min at 1.2 m/s. Printed: 26.6 mm.'
+  inputs:
+    flow: 40 L/min
+    allowed_velocity: 1.2 m/s
+  expect:
+    no_warnings: true
+    results:
+      required_bore:
+        value: 26.6
+        unit: mm
+        rel_tol: 0.002
+- id: F-5002-P2
+  title: NPTEL Example 1.14, pressure line
+  kind: published
+  source: 'NPTEL 112106175, Module 1, Lecture 9, Example 1.14: 40 L/min at 3.5 m/s gives 15.6 mm; the pipe with 15 mm inside
+    gives 3.77 m/s. The pipe is a little too small and is flagged.'
+  inputs:
+    flow: 40 L/min
+    allowed_velocity: 3.5 m/s
+    chosen_bore: 15 mm
+  expect:
+    warnings:
+    - velocity_above_limit
+    results:
+      required_bore:
+        value: 15.6
+        unit: mm
+        rel_tol: 0.003
+      velocity_in_chosen_bore:
+        value: 3.77
+        unit: m/s
+        rel_tol: 0.002
+- id: F-5002-V1
+  title: Return line for 120 L/min at 4 m/s
+  kind: hand_calculation
+  source: A = 0.002/4 = 0.0005 m², d = √(4 x 0.0005/π) = 25.231325 mm; in 32 mm the oil flows at 2.486796 m/s.
+  inputs:
+    flow: 120 L/min
+    allowed_velocity: 4 m/s
+    chosen_bore: 32 mm
+  expect:
+    no_warnings: true
+    results:
+      required_bore:
+        value: 0.0252313252
+        unit: m
+        rel_tol: 1.0e-06
+      velocity_in_chosen_bore:
+        value: 2.48679599
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-5002-B1
+  title: Chosen bore exactly at the limit
+  kind: boundary
+  source: A bore of 20 mm at 3 m/s passes π x 0.01² x 3 = 9.42477796e-4 m³/s; the result is the bore itself.
+  inputs:
+    flow:
+      value: 0.000942477796
+      unit: m**3/s
+    allowed_velocity: 3 m/s
+  expect:
+    results:
+      required_bore:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-5002-R1
+  title: No flow
+  kind: reject
+  source: The flow must be positive.
+  inputs:
+    flow: 0 L/min
+    allowed_velocity: 3 m/s
+  expect_error: out_of_scope

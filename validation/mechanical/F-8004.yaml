@@ -1,0 +1,121 @@
+calculation: mechanical/F-8004
+cases:
+- id: F-8004-P1
+  title: Esposito Example 9.2, empty stroke
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 9.2: 1.5 in piston with 0.5 in rod, 100 psi lost before and 50 psi behind
+    the cylinder, unloading valve 50 % above. Printed: 217 psi.'
+  inputs:
+    motion: extend
+    bore_diameter: 1.5 in
+    rod_diameter: 0.5 in
+    load_force: 0 lbf
+    supply_pressure_drop: 100 psi
+    return_pressure_drop: 50 psi
+    setting_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      valve_setting:
+        value: 217.0
+        unit: psi
+        rel_tol: 0.002
+- id: F-8004-P2
+  title: Esposito Example 9.2, punching
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 9.2: 2000 lb for punching, relief valve 50 % above. Printed: 1698 psi.'
+  inputs:
+    motion: extend
+    bore_diameter: 1.5 in
+    rod_diameter: 0.5 in
+    load_force: 2000 lbf
+    setting_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      valve_setting:
+        value: 1698.0
+        unit: psi
+        rel_tol: 0.001
+- id: F-8004-V1
+  title: Retracting an 80/56 cylinder
+  kind: hand_calculation
+  source: 'Rod side 25.635396 cm²: 60 kN/0.92 needs 254.403681 bar; 6 bar on the piston side need 11.764706 bar more; plus
+    9 bar in the supply line 275.168387 bar.'
+  inputs:
+    motion: retract
+    load_force: 60 kN
+    bore_diameter: 80 mm
+    rod_diameter: 56 mm
+    cylinder_efficiency: 0.92
+    supply_pressure_drop: 9 bar
+    return_pressure_drop: 6 bar
+    available_pressure: 280 bar
+  expect:
+    no_warnings: true
+    results:
+      pump_pressure:
+        value: 27516838.7
+        unit: Pa
+        rel_tol: 1.0e-06
+      cylinder_pressure:
+        value: 26616838.7
+        unit: Pa
+        rel_tol: 1.0e-06
+      valve_setting:
+        value: 30268522.6
+        unit: Pa
+        rel_tol: 1.0e-06
+      useful_share:
+        value: 0.85057513
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-8004-B1
+  title: Cylinder without a rod area, no load
+  kind: boundary
+  source: 'Without a rod the return loss counts in full: 10 + 5 = 15 bar with no load.'
+  inputs:
+    motion: extend
+    load_force: 0 kN
+    bore_diameter: 50 mm
+    rod_diameter: 0 mm
+    supply_pressure_drop: 10 bar
+    return_pressure_drop: 5 bar
+  expect:
+    results:
+      pump_pressure:
+        value: 15.0
+        unit: bar
+        rel_tol: 1.0e-06
+      useful_share:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: F-8004-B2
+  title: More than the pump can give
+  kind: boundary
+  source: 100 kN on a 50 mm piston need 509.2958 bar, above 250 bar; flagged.
+  inputs:
+    motion: extend
+    load_force: 100 kN
+    bore_diameter: 50 mm
+    rod_diameter: 28 mm
+    available_pressure: 250 bar
+  expect:
+    warnings:
+    - pressure_not_enough
+    results:
+      pump_pressure:
+        value: 50929581.8
+        unit: Pa
+        rel_tol: 1.0e-06
+- id: F-8004-R1
+  title: Rod thicker than the bore
+  kind: reject
+  source: The rod must be smaller than the bore.
+  inputs:
+    motion: retract
+    load_force: 10 kN
+    bore_diameter: 40 mm
+    rod_diameter: 50 mm
+  expect_error: out_of_scope

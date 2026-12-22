@@ -227,3 +227,199 @@ def test_precharge_correction_is_reversible():
         target_temperature="55 degC",
     )
     assert back["corrected_precharge"] == pytest.approx(110.0)
+
+
+def test_viscosity_and_temperature_are_inverse():
+    oil = {
+        "viscosity_1": "46 mm**2/s",
+        "temperature_1": "40 degC",
+        "viscosity_2": "6.8 mm**2/s",
+        "temperature_2": "100 degC",
+    }
+    nu = _run("F-1103", temperature="65 degC", **oil)["viscosity"]
+    assert _run("F-1103", target_viscosity=f"{nu} mm**2/s", **oil)["temperature_at_target"] == pytest.approx(65.0)
+
+
+@pytest.mark.parametrize(("circuit", "load"), [("meter_in", 30), ("meter_out", 30), ("bleed_off", 30)])
+def test_speed_stiffness_is_the_slope_of_load_over_speed(circuit, load):
+    def speed(force):
+        got = _run(
+            "F-4203",
+            circuit=circuit,
+            bore_diameter="80 mm",
+            rod_diameter="45 mm",
+            load=f"{force} kN",
+            supply_pressure="100 bar",
+            rated_flow="15 L/min",
+            rated_pressure_drop="10 bar",
+            pump_flow="150 L/min",
+        )
+        return got["cylinder_speed"], got["speed_stiffness"]
+
+    step = 0.01
+    slope = 2 * step / (speed(load - step)[0] - speed(load + step)[0])
+    assert speed(load)[1] == pytest.approx(slope, rel=1e-5)
+
+
+def test_servo_valve_of_the_required_size_reaches_the_speed():
+    axis = {"load": "30 kN", "speed": "0.5 m/s", "piston_area": "25 cm**2", "supply_pressure": "210 bar"}
+    size = _run("F-4403", rated_pressure_drop="70 bar", flow_margin=0, **axis)
+    flow = _run(
+        "F-4402",
+        rated_flow=f"{size['required_rated_flow']} L/min",
+        rated_pressure_drop="70 bar",
+        supply_pressure="210 bar",
+        load_pressure=f"{size['load_pressure']} bar",
+    )
+    assert flow["load_flow"] == pytest.approx(75.0)
+    assert flow["no_load_flow"] == pytest.approx(size["no_load_flow"])
+
+
+def test_softest_position_is_the_lowest_stiffness_over_the_stroke():
+    axis = {
+        "piston_side_area": "50 cm**2",
+        "rod_side_area": "30 cm**2",
+        "stroke": "700 mm",
+        "mass": "900 kg",
+        "bulk_modulus": "1400 MPa",
+        "piston_side_line_volume": "0.4 L",
+        "rod_side_line_volume": "0.9 L",
+    }
+    got = _run("F-8301", **axis)
+    for shift in (-5.0, 5.0):
+        near = _run("F-8301", position=f"{got['softest_position'] + shift} mm", **axis)
+        assert near["stiffness_at_position"] > got["lowest_stiffness"]
+
+
+def test_dew_point_conversion_is_reversible_and_matches_the_condensate():
+    down = _run("F-9003", dew_point="3 degC", pressure="7 bar", new_pressure="0 bar")
+    up = _run("F-9003", dew_point=f"{down['new_dew_point']} degC", pressure="0 bar", new_pressure="7 bar")
+    assert up["new_dew_point"] == pytest.approx(3.0)
+    air = _run(
+        "F-9004",
+        intake_flow="5 m**3/min",
+        intake_temperature="25 degC",
+        relative_humidity=0.7,
+        outlet_pressure="7 bar",
+        outlet_temperature="35 degC",
+    )
+    assert air["intake_water"] == pytest.approx(air["condensate"] + air["remaining_water"])
+
+
+def test_valve_flow_and_conductance_are_inverse():
+    line = {"critical_pressure_ratio": 0.3, "inlet_pressure": "6 bar", "outlet_pressure": "5.2 bar"}
+    need = _run("F-9201", flow="500 L/min", **line)["required_conductance"]
+    assert _run("F-9201", sonic_conductance=f"{need} L/(s*bar)", **line)["flow_rate"] == pytest.approx(500.0)
+
+
+def test_line_loss_falls_with_the_fourth_power_of_the_bore_in_laminar_flow():
+    line = {"flow": "20 L/min", "length": "5 m", "kinematic_viscosity": "100 mm**2/s", "density": "870 kg/m**3"}
+    thin = _run("F-5003", bore="16 mm", **line)["pressure_drop"]
+    wide = _run("F-5003", bore="32 mm", **line)["pressure_drop"]
+    assert thin / wide == pytest.approx(16.0)
+
+
+def test_pump_inlet_uses_the_same_line_loss():
+    line = {
+        "flow": "60 L/min",
+        "bore": "38 mm",
+        "length": "1.2 m",
+        "kinematic_viscosity": "46 mm**2/s",
+        "density": "870 kg/m**3",
+        "fittings_k": 1.5,
+    }
+    assert _run("F-2007", oil_level="0 m", **line)["line_pressure_drop"] == pytest.approx(
+        _run("F-5003", **line)["pressure_drop"]
+    )
+
+
+def test_required_barrel_wall_uses_the_allowable_stress_exactly():
+    tube = {"bore_diameter": "80 mm", "pressure": "280 bar", "allowable_stress": "180 MPa"}
+    wall = _run("F-3102", **tube)["required_wall"]
+    assert _run("F-3102", chosen_wall=f"{wall} mm", **tube)["shear_equivalent_stress"] == pytest.approx(180.0)
+
+
+@pytest.mark.parametrize("length", [500, 900, 1300, 1700, 3000])
+def test_rod_size_and_buckling_check_agree(length):
+    column = {
+        "load": "120 kN",
+        "length": f"{length} mm",
+        "end_condition": "pinned_pinned",
+        "yield_strength": "355 MPa",
+    }
+    rod = _run("F-3204", **column)["required_rod_diameter"]
+    assert _run("F-3202", rod_diameter=f"{rod} mm", **column)["safety_factor"] == pytest.approx(3.5, rel=1e-6)
+
+
+def test_counterbalance_valve_opens_at_its_setting():
+    got = _run("F-4108", load_side="rod_side", load_pressure="120 bar", pilot_ratio=3, area_ratio=1.6)
+    assert got["load_side_pressure"] + 3 * got["pilot_pressure"] == pytest.approx(1.3 * 120)
+
+
+def test_cycle_powers_are_ordered():
+    phases = [
+        {"duration": "3 s", "flow": "60 L/min", "pressure": "50 bar"},
+        {"duration": "5 s", "flow": "20 L/min", "pressure": "200 bar"},
+        {"duration": "4 s", "flow": "0 L/min", "pressure": "0 bar"},
+    ]
+    got = _run("F-8003", phases=phases, pump_efficiency=0.85)
+    assert got["mean_power"] < got["rms_power"] < got["peak_power"]
+
+
+def test_bulk_modulus_and_density_agree_on_the_compression():
+    secant = _run("F-1202", known_secant_modulus="1600 MPa", pressure="300 bar")
+    state = {"reference_density": "870 kg/m**3", "temperature": "15 degC", "pressure": "300 bar"}
+    ratio = _run("F-1201", bulk_modulus=f"{secant['secant_modulus']} MPa", **state)["volume_ratio"]
+    assert 1.0 - ratio == pytest.approx(secant["volume_reduction"])
+
+
+def test_combined_orifice_acts_like_one_orifice_of_the_equivalent_size():
+    fluid = {"pressure_difference": "80 bar", "density": "870 kg/m**3", "discharge_coefficient": 0.62}
+    stages = [{"diameter": "1.2 mm", "count": 1}, {"diameter": "0.8 mm", "count": 2}, {"diameter": "1 mm", "count": 1}]
+    got = _run("F-1412", arrangement="series", stages=stages, **fluid)
+    size = {"diameter": f"{got['equivalent_diameter']} mm", "count": 1}
+    twice = _run("F-1412", arrangement="parallel", stages=[size, size], **fluid)
+    assert twice["flow"] == pytest.approx(2 * got["flow"])
+
+
+def test_round_ports_open_to_half_at_half_their_diameter():
+    holes = {"port_shape": "round_holes", "hole_diameter": "5 mm", "count": 6}
+    half = _run("F-4006", spool_travel="2.5 mm", **holes)
+    assert half["open_share"] == pytest.approx(0.5)
+    step = _run("F-4006", spool_travel="2.501 mm", **holes)["flow_area"] - half["flow_area"]
+    assert step / 0.001 == pytest.approx(half["area_gradient"], rel=1e-4)
+
+
+@pytest.mark.parametrize("exponent", [0.0, 1.0, 1.2, 1.4])
+def test_polytropic_state_obeys_the_general_gas_law(exponent):
+    start = {"pressure_1": "50 bar", "volume_1": "10 L", "temperature_1": "20 degC", "volume_2": "6 L"}
+    poly = _run("F-6001", polytropic_exponent=exponent, **start)
+    gas = _run("F-6001", temperature_2=f"{poly['final_temperature']} degC", **start)
+    assert gas["final_absolute_pressure"] == pytest.approx(poly["final_absolute_pressure"])
+
+
+def test_pump_pressure_matches_the_cylinder_force():
+    cylinder = {"bore_diameter": "80 mm", "rod_diameter": "45 mm"}
+    pump = _run("F-8004", motion="extend", load_force="100 kN", **cylinder)["pump_pressure"]
+    area = math.pi * 80.0**2 / 4.0
+    assert pump * area / 1e4 == pytest.approx(100.0)
+
+
+def test_free_air_and_gas_conversion_agree():
+    line = {"line_pressure": "7 bar", "line_temperature": "35 degC"}
+    there = _run("F-9001", flow="900 L/min", given_state="anr", **line)["compressed_flow"]
+    assert _run("F-9001", flow=f"{there} L/min", given_state="compressed", **line)["anr_flow"] == pytest.approx(900.0)
+
+
+def test_more_stages_bring_the_power_closer_to_the_isothermal_limit():
+    unit = {"free_air_flow": "10 m**3/min", "discharge_pressure": "15 bar", "compressor_efficiency": 1}
+    powers = [_run("F-9304", stages=n, **unit) for n in (1, 2, 3, 6)]
+    values = [p["isentropic_power"] for p in powers]
+    assert values == sorted(values, reverse=True)
+    assert values[-1] > powers[0]["isothermal_power"]
+
+
+def test_vacuum_forms_are_consistent():
+    got = _run("F-9501", vacuum="0.6 bar", ambient_pressure="0.9 bar")
+    back = _run("F-9501", absolute_pressure=f"{got['absolute']} mbar", ambient_pressure="0.9 bar")
+    assert back["vacuum_share"] == pytest.approx(2.0 / 3.0) == got["vacuum_share"]

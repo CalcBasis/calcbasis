@@ -1,0 +1,208 @@
+calculation: mechanical/F-6001
+cases:
+- id: F-6001-P1
+  title: Esposito Example 13.1
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 13.1: 20 psig in 20 in³, a 2 in piston moves 4 in and shuts the air in
+    7.43 in³. Printed: 78.7 psig.'
+  inputs:
+    atmospheric_pressure: 14.7 psi
+    pressure_1: 20 psi
+    volume_1: 20 in**3
+    volume_2:
+      value: 7.43362939
+      unit: in**3
+    polytropic_exponent: 1
+  expect:
+    no_warnings: true
+    results:
+      final_pressure:
+        value: 78.7
+        unit: psi
+        rel_tol: 0.002
+- id: F-6001-P2
+  title: Esposito Example 13.2
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 13.2: 20 in³ heated from 60 °F to 120 °F at 20 psig. Printed: 22.3 in³.'
+  inputs:
+    atmospheric_pressure: 14.7 psi
+    pressure_1: 20 psi
+    volume_1: 20 in**3
+    temperature_1: 60 degF
+    pressure_2: 20 psi
+    temperature_2: 120 degF
+  expect:
+    no_warnings: true
+    results:
+      final_volume:
+        value: 22.3
+        unit: in**3
+        rel_tol: 0.001
+- id: F-6001-P3
+  title: Esposito Example 13.4
+  kind: published
+  source: 'FOSSEE companion of Esposito, Example 13.4: 1000 psig, 2000 in³ to 1500 in³, 100 °F to 200 °F. Printed: 1579.8
+    psig.'
+  inputs:
+    atmospheric_pressure: 14.7 psi
+    pressure_1: 1000 psi
+    volume_1: 2000 in**3
+    temperature_1: 100 degF
+    volume_2: 1500 in**3
+    temperature_2: 200 degF
+  expect:
+    no_warnings: true
+    results:
+      final_pressure:
+        value: 1579.8
+        unit: psi
+        rel_tol: 0.0005
+- id: F-6001-P4
+  title: Sullivan Example 15.4
+  kind: published
+  source: 'FOSSEE companion of Sullivan, Example 15.4: 2000 psig, 1500 in³ to 1000 in³, 75 °F to 250 °F. Printed: 3995.9
+    psig. Above 200 bar, so flagged.'
+  inputs:
+    atmospheric_pressure: 14.7 psi
+    pressure_1: 2000 psi
+    volume_1: 1500 in**3
+    temperature_1: 75 degF
+    volume_2: 1000 in**3
+    temperature_2: 250 degF
+  expect:
+    warnings:
+    - real_gas
+    results:
+      final_pressure:
+        value: 3995.871
+        unit: psi
+        rel_tol: 0.0005
+- id: F-6001-V1
+  title: 10 L expand to 30 L with n = 1.3
+  kind: hand_calculation
+  source: p_2 = 7 bar/3^1.3 = 1.6781872 bar absolute, T_2 = 293.15/3^0.3 = 210.84025 K; adding up p·dV gives 6551.4612 J.
+  inputs:
+    pressure_1: 6 bar
+    volume_1: 10 L
+    volume_2: 30 L
+    polytropic_exponent: 1.3
+    atmospheric_pressure: 1 bar
+  expect:
+    no_warnings: true
+    results:
+      final_absolute_pressure:
+        value: 167818.722
+        unit: Pa
+        rel_tol: 1.0e-06
+      final_pressure:
+        value: 67818.7218
+        unit: Pa
+        rel_tol: 1.0e-06
+      final_temperature:
+        value: -62.3097502
+        unit: degC
+        rel_tol: 1.0e-06
+      work:
+        value: 6551.46116
+        unit: J
+        rel_tol: 1.0e-06
+- id: F-6001-V2
+  title: Slow compression to a fifth
+  kind: hand_calculation
+  source: 1 bar to 5 bar absolute; p·V·ln(1/5) = -1609.43791 J.
+  inputs:
+    pressure_1: 0 bar
+    volume_1: 10 L
+    pressure_2: 4 bar
+    polytropic_exponent: 1
+    atmospheric_pressure: 1 bar
+  expect:
+    no_warnings: true
+    results:
+      final_volume:
+        value: 2.0
+        unit: L
+        rel_tol: 1.0e-06
+      work:
+        value: -1609.43791
+        unit: J
+        rel_tol: 1.0e-06
+      final_temperature:
+        value: 20.0
+        unit: degC
+        rel_tol: 1.0e-06
+      compression_ratio:
+        value: 5.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-6001-V3
+  title: Temperature from pressure and volume
+  kind: hand_calculation
+  source: '1 bar and 10 L to 11 bar and 1 L absolute: T_2 = 293.15 x 1.1 = 322.465 K.'
+  inputs:
+    pressure_1: 0 bar
+    volume_1: 10 L
+    pressure_2: 10 bar
+    volume_2: 1 L
+    atmospheric_pressure: 1 bar
+  expect:
+    no_warnings: true
+    results:
+      final_temperature:
+        value: 49.315
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-6001-B1
+  title: Constant pressure
+  kind: boundary
+  source: 'With n = 0 the pressure stays: from 10 L to 20 L at 2 bar absolute the gas gives off 2 kJ and doubles its absolute
+    temperature.'
+  inputs:
+    pressure_1: 1 bar
+    volume_1: 10 L
+    volume_2: 20 L
+    polytropic_exponent: 0
+    atmospheric_pressure: 1 bar
+  expect:
+    results:
+      final_pressure:
+        value: 1.0
+        unit: bar
+        rel_tol: 1.0e-06
+      work:
+        value: 2.0
+        unit: kJ
+        rel_tol: 1.0e-06
+      final_temperature:
+        value: 313.15
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-6001-R1
+  title: Only one value of the new state
+  kind: reject
+  source: Without an exponent two values are needed.
+  inputs:
+    pressure_1: 6 bar
+    volume_1: 10 L
+    volume_2: 5 L
+  expect_error: missing_input
+- id: F-6001-R2
+  title: Same temperature does not fix the state
+  kind: reject
+  source: With n = 1 the temperature stays the same at any volume.
+  inputs:
+    pressure_1: 6 bar
+    volume_1: 10 L
+    temperature_2: 40 degC
+    polytropic_exponent: 1
+  expect_error: invalid_value
+- id: F-6001-R3
+  title: Below a full vacuum
+  kind: reject
+  source: -2 bar gauge does not exist.
+  inputs:
+    pressure_1: -2 bar
+    volume_1: 10 L
+    volume_2: 5 L
+    polytropic_exponent: 1
+  expect_error: out_of_scope

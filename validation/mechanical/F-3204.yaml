@@ -1,0 +1,89 @@
+calculation: mechanical/F-3204
+cases:
+- id: F-3204-V1
+  title: 50 kN over 2 m between pivots
+  kind: hand_calculation
+  source: 'Euler: I = 3.5 x 50000 x 2000²/(π² x 210000) = 337737.2788 mm⁴, d = (64·I/π)^¼ = 51.2156012 mm; slenderness 156.2024
+    is above 108.0589.'
+  inputs:
+    load: 50 kN
+    length: 2000 mm
+    end_condition: pinned_pinned
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      required_rod_diameter:
+        value: 51.2156012
+        unit: mm
+        rel_tol: 1.0e-06
+      slenderness:
+        value: 156.202403
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-3204-V2
+  title: 'Stocky rod: 400 kN over 600 mm'
+  kind: hand_calculation
+  source: 'Johnson parabola solved by bisection for F_cr = 1400 kN: d = 72.5801012 mm, slenderness 33.0669.'
+  inputs:
+    load: 400 kN
+    length: 600 mm
+    end_condition: pinned_pinned
+    yield_strength: 355 MPa
+  expect:
+    no_warnings: true
+    results:
+      required_rod_diameter:
+        value: 72.5801012
+        unit: mm
+        rel_tol: 1.0e-06
+      strength_diameter:
+        value: 70.8606123
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3204-X1
+  title: Reverse of F-3202
+  kind: cross_check
+  source: mechanical/F-3202 gives a safety factor of 1.5451663 for 45 mm, 1500 mm, 30 kN, fixed_free; asked for that factor
+    the rod is 45 mm again.
+  inputs:
+    load: 30 kN
+    length: 1500 mm
+    end_condition: fixed_free
+    yield_strength: 355 MPa
+    required_safety_factor: 1.54516630761
+  expect:
+    no_warnings: true
+    results:
+      required_rod_diameter:
+        value: 45.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3204-B1
+  title: Chosen rod too thin
+  kind: boundary
+  source: 40 mm chosen for V1; flagged.
+  inputs:
+    load: 50 kN
+    length: 2000 mm
+    end_condition: pinned_pinned
+    yield_strength: 355 MPa
+    chosen_rod_diameter: 40 mm
+  expect:
+    warnings:
+    - rod_too_thin
+    results:
+      required_rod_diameter:
+        value: 51.2156012
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3204-R1
+  title: No length
+  kind: reject
+  source: The length must be positive.
+  inputs:
+    load: 50 kN
+    length: 0 mm
+    end_condition: pinned_pinned
+    yield_strength: 355 MPa
+  expect_error: out_of_scope

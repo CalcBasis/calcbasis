@@ -1,0 +1,126 @@
+calculation: mechanical/F-8001
+cases:
+- id: F-8001-P1
+  title: 'NPTEL Example 1.9: level with friction'
+  kind: published
+  source: 'NPTEL 112106175, Module 2, Lecture 13, Example 1.9: 6000 N, friction 0.14. Printed: 840 N.'
+  inputs:
+    mass: &id001
+      value: 611.620795
+      unit: kg
+    slope_angle: 0 deg
+    friction_coefficient: 0.14
+  expect:
+    no_warnings: true
+    results:
+      required_force:
+        value: 840.0
+        unit: N
+        rel_tol: 0.0005
+- id: F-8001-P2
+  title: 'NPTEL Example 1.11: lift with acceleration'
+  kind: published
+  source: 'NPTEL 112106175, Module 2, Lecture 13, Example 1.11: 6000 N to 1.75 m/s in 0.5 s. Printed: 2140.67 N and 8140.67
+    N.'
+  inputs:
+    mass: *id001
+    slope_angle: 90 deg
+    acceleration: 3.5 m/s**2
+  expect:
+    no_warnings: true
+    results:
+      required_force:
+        value: 8140.67
+        unit: N
+        rel_tol: 0.0005
+      inertia_force:
+        value: 2140.67
+        unit: N
+        rel_tol: 0.0001
+- id: F-8001-P3
+  title: 'NPTEL Example 1.13: slope of 30°'
+  kind: published
+  source: 'NPTEL 112106175, Module 2, Lecture 13, Example 1.13: 27000 N, friction 0.15, constant speed. Printed: 17007 N.'
+  inputs:
+    mass:
+      value: 2752.29358
+      unit: kg
+    slope_angle: 30 deg
+    friction_coefficient: 0.15
+  expect:
+    no_warnings: true
+    results:
+      required_force:
+        value: 17007.0
+        unit: N
+        rel_tol: 0.0005
+- id: F-8001-P4
+  title: 'NPTEL Example 1.15: level with acceleration'
+  kind: published
+  source: 'NPTEL 112106175, Module 2, Lecture 13, Example 1.15: 2000 kg, friction 0.15, 10 m/s². Printed: 22943 N.'
+  inputs:
+    mass: 2000 kg
+    slope_angle: 0 deg
+    friction_coefficient: 0.15
+    acceleration: 10 m/s**2
+  expect:
+    no_warnings: true
+    results:
+      required_force:
+        value: 22943.0
+        unit: N
+        rel_tol: 0.0005
+      friction_force:
+        value: 2943.0
+        unit: N
+        rel_tol: 0.0005
+- id: F-8001-V1
+  title: Up a slope against a cutting force
+  kind: hand_calculation
+  source: '800 kg at 40°: weight 5042.874490 N, friction 600.986379 N, 400 N for 0.5 m/s² and 1500 N outside: 7543.860869
+    N.'
+  inputs:
+    mass: 800 kg
+    slope_angle: 40 deg
+    friction_coefficient: 0.1
+    acceleration: 0.5 m/s**2
+    external_force: 1.5 kN
+  expect:
+    no_warnings: true
+    results:
+      required_force:
+        value: 7543.86087
+        unit: N
+        rel_tol: 1.0e-06
+      steady_force:
+        value: 7143.86087
+        unit: N
+        rel_tol: 1.0e-06
+      weight_component:
+        value: 5042.87449
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-8001-B1
+  title: Lowering a load
+  kind: boundary
+  source: Straight down at constant speed the cylinder holds the whole weight back; flagged.
+  inputs:
+    mass: 100 kg
+    slope_angle: 90 deg
+    motion: down
+  expect:
+    warnings:
+    - load_runs_ahead
+    results:
+      required_force:
+        value: -980.665
+        unit: N
+        rel_tol: 1.0e-06
+- id: F-8001-R1
+  title: Slope beyond vertical
+  kind: reject
+  source: The angle must lie between 0 and 90°.
+  inputs:
+    mass: 100 kg
+    slope_angle: 120 deg
+  expect_error: out_of_scope

@@ -1,0 +1,71 @@
+calculation: mechanical/L-8108
+cases:
+- id: L-8108-V1
+  title: Steel member in strength
+  kind: published
+  source: 'GB 55002 Table 4.3.1: steel strength 0.75; R = 300 gives R/γRE = 400; S = 360 → 0.9.'
+  inputs:
+    member: steel_strength
+    resistance: 300
+    design_effect: 360
+  expect:
+    no_warnings: true
+    results:
+      adjustment_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      seismic_resistance:
+        value: 400.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      utilisation:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8108-V2
+  title: Concrete column with high axial load
+  kind: published
+  source: 'Table 4.3.1: column with axial load ratio not less than 0.15: 0.80.'
+  inputs:
+    member: concrete_column_high_axial
+    axial_load_ratio: 0.4
+  expect:
+    results:
+      adjustment_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8108-V3
+  title: Other masonry wall in shear
+  kind: published
+  source: 'Table 4.3.1: other load-bearing masonry walls in shear 1.00.'
+  inputs:
+    member: masonry_wall_other_shear
+  expect:
+    results:
+      adjustment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8108-B1
+  title: Vertical action dominant
+  kind: boundary
+  source: 'Table 4.3.1 last row: 1.0 when the vertical-dominant combination governs, whatever the member.'
+  inputs:
+    member: steel_strength
+    vertical_dominant: 'yes'
+  expect:
+    results:
+      adjustment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8108-R1
+  title: Column choice contradicts the axial load ratio
+  kind: reject
+  source: A ratio of 0.10 belongs to the low-axial column.
+  inputs:
+    member: concrete_column_high_axial
+    axial_load_ratio: 0.1
+  expect_error: invalid_value

@@ -1,0 +1,81 @@
+calculation: mechanical/F-1201
+cases:
+- id: F-1201-P1
+  title: Water at 100 bar and 20 °C
+  kind: published
+  source: 'Engineering ToolBox, density of liquids versus pressure and temperature change: 999.8 kg/m³ at 0 °C and 1 bar,
+    0.000088 1/K, 2.15e9 Pa. Printed: 1002.7 kg/m³.'
+  inputs:
+    reference_density: 999.8 kg/m**3
+    reference_temperature: 0 degC
+    temperature: 20 degC
+    pressure: 99 bar
+    expansion_coefficient: 0.000088 1/K
+    bulk_modulus: 2150 MPa
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 1002.7
+        unit: kg/m**3
+        rel_tol: 0.0001
+- id: F-1201-V1
+  title: ISO VG 46 at 60 °C and 250 bar
+  kind: hand_calculation
+  source: 1 + 0.0007 x 45 = 1.0315; 1 - 250/16000 = 0.984375; 880/(1.0315 x 0.984375) = 866.668205 kg/m³; 200 L become 203.076563
+    L.
+  inputs:
+    reference_density: 880 kg/m**3
+    temperature: 60 degC
+    pressure: 250 bar
+    bulk_modulus: 1600 MPa
+    reference_volume: 200 L
+  expect:
+    no_warnings: true
+    results:
+      density:
+        value: 866.668205
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      volume:
+        value: 203.076563
+        unit: L
+        rel_tol: 1.0e-06
+      volume_change:
+        value: 3.0765625
+        unit: L
+        rel_tol: 1.0e-06
+      volume_ratio:
+        value: 1.01538281
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-1201-B1
+  title: Known state
+  kind: boundary
+  source: At the reference temperature and without pressure nothing changes.
+  inputs:
+    reference_density: 880 kg/m**3
+    temperature: 15 degC
+    reference_volume: 100 L
+  expect:
+    results:
+      density:
+        value: 880.0
+        unit: kg/m**3
+        rel_tol: 1.0e-06
+      volume:
+        value: 100.0
+        unit: L
+        rel_tol: 1.0e-06
+      volume_change:
+        value: 0.0
+        unit: L
+        abs_tol: 1.0e-09
+- id: F-1201-R1
+  title: No density
+  kind: reject
+  source: The density must be positive.
+  inputs:
+    reference_density: 0 kg/m**3
+    temperature: 40 degC
+  expect_error: out_of_scope

@@ -1,0 +1,118 @@
+calculation: mechanical/F-4403
+cases:
+- id: F-4403-V1
+  title: 30 kN at 0.5 m/s from 210 bar
+  kind: hand_calculation
+  source: 'p_L = 30 kN/25 cm² = 120 bar; Q_L = 25 cm² x 0.5 m/s = 75 L/min; 85 bar are left: Q_N = 1.1 x 75 x √(70/85) =
+    74.867530 L/min; A_min = 30 kN/(2/3 x 205 bar) = 21.951220 cm²; a 100 L/min valve opens to 0.680614.'
+  inputs:
+    load: 30 kN
+    speed: 0.5 m/s
+    piston_area: 25 cm**2
+    supply_pressure: 210 bar
+    return_pressure: 5 bar
+    rated_pressure_drop: 70 bar
+    chosen_rated_flow: 100 L/min
+  expect:
+    no_warnings: true
+    results:
+      required_rated_flow:
+        value: 74.8675301
+        unit: L/min
+        rel_tol: 1.0e-06
+      load_flow:
+        value: 75.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      load_pressure:
+        value: 120.0
+        unit: bar
+        rel_tol: 1.0e-06
+      no_load_flow:
+        value: 116.47393
+        unit: L/min
+        rel_tol: 1.0e-06
+      advised_area:
+        value: 21.9512195
+        unit: cm**2
+        rel_tol: 1.0e-06
+      opening_at_speed:
+        value: 0.68061391
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4403-V2
+  title: Moog steps in US units
+  kind: hand_calculation
+  source: '3000 lbf on 3 in² from 3000 psi: p_L = 1000 psi; 20 in/s need 60 in³/s = 15.584416 gpm; with 10 % and 2000 psi
+    left at a rating of 1000 psi: 1.1 x 15.584416 x √0.5 = 12.121831 gpm.'
+  inputs:
+    load: 3000 lbf
+    speed: 20 in/s
+    piston_area: 3 in**2
+    supply_pressure: 3000 psi
+    rated_pressure_drop: 1000 psi
+  expect:
+    no_warnings: true
+    results:
+      required_rated_flow:
+        value: 12.1218305
+        unit: gpm
+        rel_tol: 1.0e-06
+      load_pressure:
+        value: 1000.0
+        unit: psi
+        rel_tol: 1.0e-06
+- id: F-4403-B1
+  title: Chosen valve too small
+  kind: boundary
+  source: A 60 L/min valve would have to open to 113 %; flagged.
+  inputs:
+    load: 30 kN
+    speed: 0.5 m/s
+    piston_area: 25 cm**2
+    supply_pressure: 210 bar
+    return_pressure: 5 bar
+    rated_pressure_drop: 70 bar
+    chosen_rated_flow: 60 L/min
+  expect:
+    warnings:
+    - valve_too_small
+    results:
+      opening_at_speed:
+        value: 1.13435652
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-4403-B2
+  title: Area too small
+  kind: boundary
+  source: 30 kN on 16 cm² take 187.5 of 210 bar; flagged.
+  inputs:
+    load: 30 kN
+    speed: 0.5 m/s
+    piston_area: 16 cm**2
+    supply_pressure: 210 bar
+    rated_pressure_drop: 70 bar
+    flow_margin: 0
+  expect:
+    warnings:
+    - load_pressure_high
+    results:
+      load_pressure:
+        value: 187.5
+        unit: bar
+        rel_tol: 1.0e-06
+      required_rated_flow:
+        value: 84.664042
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-4403-R1
+  title: Load above the supply
+  kind: reject
+  source: 30 kN on 14 cm² need 214 bar.
+  inputs:
+    load: 30 kN
+    speed: 0.5 m/s
+    piston_area: 14 cm**2
+    supply_pressure: 210 bar
+    rated_pressure_drop: 70 bar
+  expect_error: out_of_scope

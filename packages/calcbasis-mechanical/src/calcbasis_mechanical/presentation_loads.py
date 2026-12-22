@@ -44,6 +44,18 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "η_t S_E": r"\eta_t S_E",
+    "η_t,2": r"\eta_{t,2}",
+    "R/γ_RE": r"R / \gamma_{RE}",
+    "S γ_RE/R": r"S \gamma_{RE} / R",
+    "Δu_e": r"\Delta u_e",
+    "[θ_e]": r"[\theta_e]",
+    "[θ_e] h": r"[\theta_e] h",
+    "Δu_e/h": r"\Delta u_e / h",
+    "θ/[θ_e]": r"\theta / [\theta_e]",
+    "1/[θ_e]": r"1 / [\theta_e]",
+    "Δ_frame": r"\Delta_{frame}",
+    "1.5 N_Ev": r"1.5 N_{Ev}",
     "ΔF_n": r"\Delta F_n",
     "3F_n": r"3 F_n",
     "ΣψQ": r"\sum \psi Q",
@@ -522,6 +534,109 @@ LOADS = {
             r"\lambda_0 = 0.008,\ 0.016,\ 0.024,\ 0.032,\ 0.048,\ 0.064",
             r"\lambda = \lambda_0\ (T_1 < 3.5\ \text{s}), \quad \frac{9.5 - T_1}{6} \lambda_0, \quad 0.75 \lambda_0\ (T_1 > 5\ \text{s})",
             r"\lambda \times 1.15 \ \text{(weak storey)}",
+        ],
+    },
+    "mechanical/L-8105": {
+        "group": "seismic-gb",
+        "slug": "l-8105-gb-edge-frame-torsion",
+        "featured_case": "L-8105-V1",
+        "guidance": (
+            "Use this when a regular structure is analysed without torsional coupling, to raise the seismic "
+            "effects of the edge frames parallel to the action. Choose the side; corner members take the "
+            "factors of both directions. Irregular structures need a coupled modal analysis instead."
+        ),
+        "formulas_latex": [
+            r"\eta_t = 1.15\ \text{(short side)}, \quad 1.05\ \text{(long side)}",
+            r"\eta_t \ge 1.3\ \text{(perimeter, small torsional stiffness)}",
+        ],
+    },
+    "mechanical/L-8106": {
+        "group": "seismic-gb",
+        "slug": "l-8106-gb-vertical-seismic-action",
+        "featured_case": "L-8106-V1",
+        "guidance": (
+            "Use this for the vertical seismic action of tall buildings at intensity 9, of roof trusses and "
+            "space grids over 24 m, and of long cantilevers and long spans at intensity 8 and 9. Choose the "
+            "method and give what it asks for; combine the result with mechanical/L-8107."
+        ),
+        "formulas_latex": [
+            r"F_{Evk} = 0.65\, \alpha_{max} \cdot 0.75 \sum G_i, \quad F_{vi} = \frac{G_i H_i}{\sum G_j H_j} F_{Evk}",
+            r"\text{storey effects} \times 1.5",
+            r"F_{Evk} = \alpha_v G_E \quad \text{(Table 5.3.2)}",
+            r"F_{Evk} = 0.10,\ 0.15,\ 0.20\, G_E \quad \text{(8, 8 at 0.30g, 9)}",
+        ],
+    },
+    "mechanical/L-8107": {
+        "group": "seismic-gb",
+        "slug": "l-8107-gb-seismic-load-combination",
+        "featured_case": "L-8107-V1",
+        "guidance": (
+            "Use this to combine the gravity, seismic and (where wind governs) wind effects of a member for "
+            "the seismic check. Give effects of one kind with their signs, choose the action case, and "
+            "divide the resistance by γRE of mechanical/L-8108."
+        ),
+        "formulas_latex": [
+            r"S = \gamma_G S_{GE} + \gamma_{Eh} S_{Ehk} + \gamma_{Ev} S_{Evk} + \psi_w \gamma_w S_{wk}",
+            r"\gamma_G = 1.3\ \text{or}\ 1.0, \quad \gamma_w = 1.5",
+            r"(\gamma_{Eh}, \gamma_{Ev}) = (1.4, 0),\ (0, 1.4),\ (1.4, 0.5),\ (0.5, 1.4)",
+            r"\psi_w = 0\ \text{or}\ 0.2",
+        ],
+    },
+    "mechanical/L-8108": {
+        "group": "seismic-gb",
+        "slug": "l-8108-gb-seismic-adjustment-factor",
+        "featured_case": "L-8108-V1",
+        "guidance": (
+            "Use this for γRE of a steel, masonry, concrete, composite or timber member in the seismic "
+            "check. Choose the member and action; give R and S to get R/γRE and the utilisation."
+        ),
+        "formulas_latex": [
+            r"S \le R / \gamma_{RE}",
+            r"\gamma_{RE} = 0.75\ \text{steel strength},\ 0.80\ \text{stability};\ 0.75 \ldots 1.00\ \text{masonry}",
+            r"\gamma_{RE} = 0.75,\ 0.80,\ 0.85\ \text{concrete};\ 0.80 \ldots 0.90\ \text{timber}",
+            r"\gamma_{RE} = 1.0\ \text{(vertical action dominant)}",
+        ],
+    },
+    "mechanical/L-8109": {
+        "group": "seismic-gb",
+        "slug": "l-8109-gb-elastic-drift-limit",
+        "featured_case": "L-8109-V1",
+        "guidance": (
+            "Use this to check the largest elastic storey drift under the frequent earthquake. Choose the "
+            "structure type and give the storey height and, if known, the computed drift with torsion and "
+            "partial factors of 1.0."
+        ),
+        "formulas_latex": [
+            r"\Delta u_e \le [\theta_e]\, h",
+            r"[\theta_e] = 1/550,\ 1/800,\ 1/1000\ \text{(concrete)}, \quad 1/250\ \text{(steel)}",
+        ],
+    },
+    "mechanical/L-8114": {
+        "group": "seismic-gb",
+        "slug": "l-8114-gb-seismic-joint-width",
+        "featured_case": "L-8114-V1",
+        "guidance": (
+            "Use this for the least width of a seismic joint between two buildings. Give the height of the "
+            "lower building, the intensity and the structural system needing the wider joint; choose steel "
+            "for steel buildings."
+        ),
+        "formulas_latex": [
+            r"\Delta_{frame} = 100 + 20\, \frac{H - 15}{s}\ \text{mm}, \quad s = 5,\ 4,\ 3,\ 2\ \text{m}",
+            r"\Delta = \max(k\, \Delta_{frame},\ 100\ \text{mm}),\ k = 1.0,\ 0.7,\ 0.5; \quad \times 1.5\ \text{steel}",
+        ],
+    },
+    "mechanical/L-8201": {
+        "group": "seismic-gb",
+        "slug": "l-8201-gb-nonstructural-lateral-force",
+        "featured_case": "L-8201-V1",
+        "guidance": (
+            "Use this for the seismic force on a non-structural component or building equipment by the "
+            "equivalent lateral force method. Give its weight with contents, αmax of the frequent "
+            "earthquake, γ and η from appendix M.2, its state and its height in the building."
+        ),
+        "formulas_latex": [
+            r"F = \gamma\, \eta\, \zeta_1 \zeta_2\, \alpha_{max} G",
+            r"\zeta_1 = 2.0\ \text{or}\ 1.0, \quad \zeta_2 = 1 + z/H",
         ],
     },
 }
