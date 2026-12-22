@@ -529,7 +529,7 @@
     }
   },
   "counts": {
-    "available": 1863,
+    "available": 1865,
     "hosted": 156,
     "planned": 0
   },
@@ -126067,15 +126067,15 @@
           "latex": "M_c = p_y S_{eff}, \\quad S_{eff} = Z + k (S - Z) \\text{ (class 3)}"
         },
         {
-          "text": "k = min(((β_3w·t/d)² − 1)/((β_3w/β_2w)² − 1), (β_3f·T/b − 1)/(β_3f/β_2f − 1)) (I)",
+          "text": "k = min(((β_3w·t/d)² − 1)/((β_3w/β_2w)² − 1), (β_3f·T/b − 1)/(β_3f/β_2f − 1))",
           "latex": "k = \\min\\left(\\frac{(\\beta_{3w}/(d/t))^2 - 1}{(\\beta_{3w}/\\beta_{2w})^2 - 1}, \\frac{\\beta_{3f}/(b/T) - 1}{\\beta_{3f}/\\beta_{2f} - 1}\\right) \\text{ (I, major axis)}"
         },
         {
-          "text": "k = min((β_3w/(d/t) − 1)/(β_3w/β_2w − 1), (β_3f/(b/t) − 1)/(β_3f/β_2f − 1)) (rectangular tube)",
+          "text": "k = min((β_3w/(d/t) − 1)/(β_3w/β_2w − 1), (β_3f/(b/t) − 1)/(β_3f/β_2f − 1)) (RHS)",
           "latex": "k = \\min\\left(\\frac{\\beta_{3w}/(d/t) - 1}{\\beta_{3w}/\\beta_{2w} - 1}, \\frac{\\beta_{3f}/(b/t) - 1}{\\beta_{3f}/\\beta_{2f} - 1}\\right) \\text{ (rectangular tube)}"
         },
         {
-          "text": "k = 1.45·(ε·√(140/(D/t)) − 1) (circular tube)",
+          "text": "k = 1.45·(ε·√(140/(D/t)) − 1) (CHS)",
           "latex": "k = 1.45 \\left(\\varepsilon \\sqrt{\\frac{140}{D/t}} - 1\\right) \\text{ (circular tube)}"
         },
         {
@@ -126140,7 +126140,7 @@
       "group": "steel-beams",
       "slug": "g-3108-semi-compact-moment-capacity",
       "guidance": "Use this for the class and the moment capacity of an I section or a tube by the Hong Kong steel code. A class 3 section gets more than its elastic capacity, through the effective plastic modulus. Shear must be low, and the beam must be restrained against lateral-torsional buckling.",
-      "updated": "2026-12-22T22:31:12+00:00",
+      "updated": "2026-12-22T22:42:18+00:00",
       "changes": [
         {
           "version": "1.0.0",
@@ -184964,6 +184964,317 @@
       "featured_case": "G-7106-V1"
     },
     {
+      "id": "mechanical/G-7107",
+      "name": "Elastic local and distortional buckling of a cold-formed channel (finite strip)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Elastic local and distortional buckling load or moment of a lipped or plain cold-formed channel, from a finite strip analysis of the whole section. These are the inputs of the Direct Strength Method.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "loading",
+          "description": "compression: uniform. bending: about the axis of symmetry, with first yield at the flange.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "compression",
+            "bending"
+          ]
+        },
+        {
+          "name": "depth",
+          "description": "Outside depth of the web.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "D",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "D"
+        },
+        {
+          "name": "flange_width",
+          "description": "Outside flange width.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "B",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "B"
+        },
+        {
+          "name": "lip_length",
+          "description": "Outside lip length. Leave out for a track or plain channel.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "C",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "C"
+        },
+        {
+          "name": "thickness",
+          "description": "Steel thickness without coating.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "t",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "hard_max": 25.0,
+            "unit": "mm"
+          },
+          "symbol_latex": "t"
+        },
+        {
+          "name": "inside_radius",
+          "description": "Inside corner radius.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "R"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Yield stress, for the yield load and the ratios.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 150.0,
+            "hard_min_exclusive": false,
+            "hard_max": 700.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity. Poisson's ratio is 0.3.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 150000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 250000.0,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 203395.3,
+            "reason": "29,500 ksi, the value used for cold-formed steel in the United States.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "local_buckling_load",
+          "description": "Elastic local buckling load.",
+          "unit": "kN",
+          "symbol": "P_crl",
+          "symbol_latex": "P_{\\mathrm{crl}}"
+        },
+        {
+          "name": "distortional_buckling_load",
+          "description": "Elastic distortional buckling load.",
+          "unit": "kN",
+          "symbol": "P_crd",
+          "symbol_latex": "P_{\\mathrm{crd}}"
+        },
+        {
+          "name": "yield_load",
+          "description": "Yield load of the section.",
+          "unit": "kN",
+          "symbol": "P_y",
+          "symbol_latex": "P_{y}"
+        },
+        {
+          "name": "local_buckling_moment",
+          "description": "Elastic local buckling moment.",
+          "unit": "kN*m",
+          "symbol": "M_crl",
+          "symbol_latex": "M_{\\mathrm{crl}}"
+        },
+        {
+          "name": "distortional_buckling_moment",
+          "description": "Elastic distortional buckling moment.",
+          "unit": "kN*m",
+          "symbol": "M_crd",
+          "symbol_latex": "M_{\\mathrm{crd}}"
+        },
+        {
+          "name": "yield_moment",
+          "description": "Moment at first yield of the flange midline.",
+          "unit": "kN*m",
+          "symbol": "M_y",
+          "symbol_latex": "M_y"
+        },
+        {
+          "name": "local_ratio",
+          "description": "Local buckling over first yield.",
+          "unit": "1",
+          "symbol": "α_l",
+          "symbol_latex": "\\alpha_{l}"
+        },
+        {
+          "name": "distortional_ratio",
+          "description": "Distortional buckling over first yield.",
+          "unit": "1",
+          "symbol": "α_d",
+          "symbol_latex": "\\alpha_{d}"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "local_stress",
+          "description": "Local buckling stress.",
+          "unit": "MPa",
+          "symbol": "F_crl",
+          "symbol_latex": "F_{\\mathrm{crl}}"
+        },
+        {
+          "name": "distortional_stress",
+          "description": "Distortional buckling stress.",
+          "unit": "MPa",
+          "symbol": "F_crd",
+          "symbol_latex": "F_{\\mathrm{crd}}"
+        },
+        {
+          "name": "local_half_wavelength",
+          "description": "Half-wavelength of local buckling.",
+          "unit": "mm",
+          "symbol": "L_crl",
+          "symbol_latex": "L_{\\mathrm{crl}}"
+        },
+        {
+          "name": "distortional_half_wavelength",
+          "description": "Half-wavelength of distortional buckling.",
+          "unit": "mm",
+          "symbol": "L_crd",
+          "symbol_latex": "L_{\\mathrm{crd}}"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "det(K(L) − α·K_g(L)) = 0",
+          "latex": "\\det\\left(K(L) - \\alpha K_g(L)\\right) = 0"
+        },
+        {
+          "text": "α_l = min α(L) (first minimum), α_d = min α(L) (last minimum)",
+          "latex": "\\alpha_l = \\min \\alpha(L) \\text{ (first minimum)}, \\quad \\alpha_d = \\min \\alpha(L) \\text{ (last minimum)}"
+        },
+        {
+          "text": "P_y = A·F_y, M_y = S·F_y",
+          "latex": "P_y = A F_y, \\quad M_y = S F_y"
+        },
+        {
+          "text": "P_cr = α·P_y, M_cr = α·M_y",
+          "latex": "P_{cr} = \\alpha P_y, \\quad M_{cr} = \\alpha M_y"
+        }
+      ],
+      "assumptions": [
+        "K and K_g are the elastic and geometric stiffness of the strips for the half-wavelength L.",
+        "The ends are free to warp and do not translate, and the member is long against the half-wavelength.",
+        "The top flange is in compression in bending. No sheathing or bracing restrains it.",
+        "S refers to the midline of the flange."
+      ],
+      "limitations": [
+        "Lengths up to nine times the depth are searched. Global buckling of the member is not covered.",
+        "Channels with lips at right angles or without lips. No web stiffeners, holes, Z sections or hats.",
+        "Where the curve has no second minimum, the distortional value depends on judgement."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "Semi-analytical finite strip method for thin-walled sections, own derivation",
+          "license_status": "own_derivation",
+          "note": "Stiffness matrices integrated numerically from thin plate theory with one half sine wave along the member; the buckling load is found by counting negative pivots."
+        },
+        {
+          "title": "AISI CF06-1, Direct Strength Method (DSM) Design Guide, June 2006 (B. W. Schafer)",
+          "license_status": "method_cited",
+          "publisher": "American Iron and Steel Institute",
+          "section": "3.2.1 and 3.2.3",
+          "url": "https://core.ac.uk/download/229129358.pdf",
+          "note": "Printed finite strip results for a lipped channel and a track, used as verification cases. Read as extracted text on 2026-12-22. Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-7105",
+        "mechanical/G-7106",
+        "mechanical/G-7113"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 7,
+        "by_kind": {
+          "boundary": 1,
+          "cross_check": 1,
+          "published": 4,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-7107.yaml"
+      },
+      "name_zh": "冷弯槽形截面的弹性局部与畸变屈曲（有限条法）",
+      "keywords": [
+        "finite strip method buckling",
+        "elastic local buckling load channel",
+        "distortional buckling stress lipped channel",
+        "signature curve half-wavelength",
+        "Pcrl Pcrd Mcrl Mcrd",
+        "CUFSM alternative",
+        "cold-formed steel elastic buckling",
+        "有限条法 屈曲",
+        "冷弯型钢 局部屈曲 畸变屈曲 应力",
+        "卷边槽钢 弹性屈曲"
+      ],
+      "group": "steel-cold-formed",
+      "slug": "g-7107-channel-elastic-buckling",
+      "guidance": "Use this for the elastic buckling loads that mechanical/G-7105 and G-7106 need. It analyses the whole channel, so flange, web and lip help each other. For sizes from an SSMA designation use mechanical/G-7113.",
+      "updated": "2026-12-22T22:43:06+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 508,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/508"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-7107-V1"
+    },
+    {
       "id": "mechanical/G-7108",
       "name": "Finite strip method: local, distortional and global elastic buckling (signature curve)",
       "tier": "cloud",
@@ -216703,6 +217014,294 @@
         }
       ],
       "featured_case": "G-8507-V1"
+    },
+    {
+      "id": "mechanical/G-8508",
+      "name": "Lateral bracing of special moment frame beams: spacing and brace force (AISC 341)",
+      "version": "1.0.0",
+      "tier": "open",
+      "availability": "available",
+      "summary": "Greatest distance between lateral braces of a beam in a special moment frame by AISC 341-16 or 341-05, the number of spaces in the beam, and the force of a brace next to a plastic hinge.",
+      "review_status": "community_verification",
+      "inputs": [
+        {
+          "name": "edition",
+          "description": "Edition of AISC 341 that your building code names.",
+          "kind": "choice",
+          "required": true,
+          "choices": [
+            "AISC_341_16",
+            "AISC_341_05"
+          ]
+        },
+        {
+          "name": "radius_of_gyration_y",
+          "description": "Weak-axis radius of gyration of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "r_y",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "r_y"
+        },
+        {
+          "name": "yield_strength",
+          "description": "Specified minimum yield stress of the beam.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "F_y",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 150.0,
+            "hard_min_exclusive": false,
+            "hard_max": 500.0,
+            "unit": "MPa"
+          },
+          "symbol_latex": "F_y"
+        },
+        {
+          "name": "ry",
+          "description": "Expected over specified minimum yield stress, from the table of AISC 341 for the material.",
+          "kind": "quantity",
+          "required": true,
+          "symbol": "R_y",
+          "unit": "1",
+          "range": {
+            "hard_min": 1.0,
+            "hard_min_exclusive": false,
+            "hard_max": 2.0,
+            "unit": "1"
+          },
+          "symbol_latex": "R_{y}"
+        },
+        {
+          "name": "elastic_modulus",
+          "description": "Modulus of elasticity.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "E",
+          "unit": "MPa",
+          "range": {
+            "hard_min": 150000.0,
+            "hard_min_exclusive": false,
+            "hard_max": 250000.0,
+            "unit": "MPa"
+          },
+          "default": {
+            "value": 199947.96,
+            "reason": "29,000 ksi, the value of AISC.",
+            "unit": "MPa"
+          },
+          "symbol_latex": "E"
+        },
+        {
+          "name": "beam_length",
+          "description": "Clear beam length to divide.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L"
+        },
+        {
+          "name": "unbraced_length",
+          "description": "Unbraced length to check.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "L_b",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "L_b"
+        },
+        {
+          "name": "plastic_modulus",
+          "description": "Plastic modulus, for the brace force. Enter it with flange_centre_distance.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "Z_x",
+          "unit": "mm^3",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm^3"
+          },
+          "symbol_latex": "Z_x"
+        },
+        {
+          "name": "flange_centre_distance",
+          "description": "Distance between the flange centroids.",
+          "kind": "quantity",
+          "required": false,
+          "symbol": "h_o",
+          "unit": "mm",
+          "range": {
+            "hard_min": 0.0,
+            "hard_min_exclusive": true,
+            "unit": "mm"
+          },
+          "symbol_latex": "h_o"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "greatest_spacing",
+          "description": "Greatest distance between braces.",
+          "unit": "mm",
+          "symbol": "L_b,max",
+          "symbol_latex": "L_{b,max}"
+        },
+        {
+          "name": "spaces",
+          "description": "Least number of equal spaces in the beam.",
+          "unit": "1",
+          "symbol": "N",
+          "symbol_latex": "N"
+        },
+        {
+          "name": "spacing",
+          "description": "Length of one of these spaces.",
+          "unit": "mm",
+          "symbol": "s",
+          "symbol_latex": "s"
+        },
+        {
+          "name": "hinge_brace_force",
+          "description": "Strength of a brace next to a plastic hinge.",
+          "unit": "kN",
+          "symbol": "P_rb",
+          "symbol_latex": "P_{\\mathrm{rb}}"
+        },
+        {
+          "name": "utilization",
+          "description": "Unbraced length over the greatest spacing.",
+          "unit": "1",
+          "symbol": "U",
+          "symbol_latex": "U"
+        }
+      ],
+      "intermediates": [
+        {
+          "name": "expected_flange_force",
+          "description": "Expected flange force at the hinge.",
+          "unit": "kN",
+          "symbol": "P_f",
+          "symbol_latex": "P_f"
+        }
+      ],
+      "formulas": [
+        {
+          "text": "341-16: L_b,max = 0.095·r_y·E/(R_y·F_y)",
+          "latex": "L_{b,max} = \\frac{0.095 r_y E}{R_y F_y} \\text{ (341-16)}"
+        },
+        {
+          "text": "341-05: L_b,max = 0.086·r_y·E/F_y",
+          "latex": "L_{b,max} = \\frac{0.086 r_y E}{F_y} \\text{ (341-05)}"
+        },
+        {
+          "text": "N = ⌈L/L_b,max⌉, s = L/N",
+          "latex": "N = \\left\\lceil \\frac{L}{L_{b,max}} \\right\\rceil, \\quad s = \\frac{L}{N}"
+        },
+        {
+          "text": "P_f = R_y·F_y·Z_x/h_o",
+          "latex": "P_f = \\frac{R_y F_y Z_x}{h_o}"
+        },
+        {
+          "text": "P_rb = 0.06·P_f",
+          "latex": "P_{rb} = 0.06 P_f"
+        }
+      ],
+      "assumptions": [
+        "The expected flange force is taken as the expected plastic moment over the flange distance. That is not less than the yield force of the flange alone.",
+        "Braces hold both flanges, or a brace restrains twist."
+      ],
+      "limitations": [
+        "Extra braces are needed at concentrated loads, changes of section and plastic hinges.",
+        "Brace stiffness and the force of the other braces are in mechanical/G-4402 and G-4403.",
+        "The limit for moderately ductile beams was not in the sources and is not given."
+      ],
+      "applicability_checks": [],
+      "sources": [
+        {
+          "title": "NIST GCR 16-917-41, Seismic Design of Steel Special Moment Frames: A Guide for Practicing Engineers, second edition (NEHRP Seismic Design Technical Brief No. 2)",
+          "license_status": "method_cited",
+          "publisher": "National Institute of Standards and Technology",
+          "year": 2016,
+          "section": "5.2.2",
+          "url": "https://nvlpubs.nist.gov/nistpubs/gcr/2016/NIST.GCR.16-917-41.pdf",
+          "note": "Read as extracted text on 2026-12-22. Gives the spacing and the brace strength of AISC 341-16. AISC 341 itself was not read, so R_y is an input. Method cited; text not reproduced."
+        },
+        {
+          "title": "NIST GCR 9-917-3, Seismic Design of Steel Special Moment Frames (NEHRP Seismic Design Technical Brief No. 2)",
+          "license_status": "method_cited",
+          "publisher": "National Institute of Standards and Technology",
+          "year": 2009,
+          "section": "5.2.2",
+          "url": "https://nehrp.gov/pdf/nistgcr9-917-3.pdf",
+          "note": "Read as extracted text on 2026-12-22 for the spacing of AISC 341-05. Method cited; text not reproduced."
+        }
+      ],
+      "related": [
+        "mechanical/G-4402",
+        "mechanical/G-4403",
+        "mechanical/G-8503",
+        "mechanical/G-3014"
+      ],
+      "available_versions": [
+        "1.0.0"
+      ],
+      "verification": {
+        "cases": 5,
+        "by_kind": {
+          "boundary": 1,
+          "hand_calculation": 3,
+          "reject": 1
+        },
+        "file": "validation/mechanical/G-8508.yaml"
+      },
+      "name_zh": "特殊抗弯框架梁的侧向支撑间距与支撑力（AISC 341）",
+      "keywords": [
+        "special moment frame beam bracing",
+        "maximum lateral brace spacing seismic",
+        "0.095 ry E / Ry Fy",
+        "0.086 ry E / Fy",
+        "SMF highly ductile beam bracing",
+        "AISC 341 stability bracing of beams",
+        "美标 抗弯框架 梁 侧向支撑 间距",
+        "AISC 341 高延性 梁 支撑"
+      ],
+      "group": "steel-systems",
+      "slug": "g-8508-smf-beam-bracing",
+      "guidance": "Use this for beams of special moment frames in the United States. Take R_y from AISC 341 for the beam material. For beams without seismic detailing use mechanical/G-3014 for the spacing and G-4402 for the brace.",
+      "updated": "2026-12-22T22:42:18+00:00",
+      "changes": [
+        {
+          "version": "1.0.0",
+          "date": "2026-12-22",
+          "kind": "added",
+          "summary": "First release.",
+          "references": [
+            {
+              "type": "pull_request",
+              "number": 508,
+              "url": "https://github.com/CalcBasis/calcbasis/pull/508"
+            }
+          ]
+        }
+      ],
+      "featured_case": "G-8508-V1"
     },
     {
       "id": "mechanical/G-8509",
