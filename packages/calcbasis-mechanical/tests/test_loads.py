@@ -1021,3 +1021,20 @@ def test_electrical_equipment_curve_starts_at_0_40_and_is_continuous():
     assert abs(coefficient(1e-9, 0.4, 1.0, 0.05) - 0.40) < 1e-6
     for corner in (0.1, 0.4, 2.0):
         assert abs(coefficient(corner - 1e-9, 0.4, 1.0, 0.02) - coefficient(corner + 1e-9, 0.4, 1.0, 0.02)) < 1e-6
+
+
+def test_spectrum_comparison_agrees_with_the_single_code_calculations():
+    r = _run(
+        "L-8307",
+        period="0.8 s",
+        asce_sds=0.6,
+        asce_sd1=0.4,
+        en_ground_acceleration="1.5 m/s^2",
+        en_ground_type="D",
+        gb_design_acceleration="0.15g",
+        gb_characteristic_period="0.55 s",
+    )
+    asce = _run("L-6005", period="0.8 s", s_ds=0.6, s_d1=0.4)
+    gb = _run("L-8005", period="0.8 s", characteristic_period="0.55 s", alpha_max=0.34)
+    assert abs(r["asce_acceleration"] - asce["spectral_acceleration"]) < 1e-12
+    assert abs(r["gb_acceleration"] - gb["seismic_coefficient"]) < 1e-12

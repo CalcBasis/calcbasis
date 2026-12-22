@@ -95,6 +95,35 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "C_e": r"C_{e}",
+    "C_e,EN": r"C_{e,EN}",
+    "C_t,EN": r"C_{t,EN}",
+    "S_D1,EN": r"S_{D1,EN}",
+    "S_D1,GB": r"S_{D1,GB}",
+    "S_DS,EN": r"S_{DS,EN}",
+    "S_DS,GB": r"S_{DS,GB}",
+    "S_EN": r"S_{EN}",
+    "S_GB": r"S_{GB}",
+    "S_US": r"S_{US}",
+    "c_scd": r"c_{scd}",
+    "p_EN": r"p_{EN}",
+    "p_EN,d": r"p_{EN,d}",
+    "p_GB": r"p_{GB}",
+    "p_GB,d": r"p_{GB,d}",
+    "p_US": r"p_{US}",
+    "p_US,d": r"p_{US,d}",
+    "r_EN": r"r_{EN}",
+    "r_GB": r"r_{GB}",
+    "r_US": r"r_{US}",
+    "s_0": r"s_{0}",
+    "s_EN": r"s_{EN}",
+    "s_EN,d": r"s_{EN,d}",
+    "s_GB": r"s_{GB}",
+    "s_GB,d": r"s_{GB,d}",
+    "s_US": r"s_{US}",
+    "s_US,d": r"s_{US,d}",
+    "s_k": r"s_{k}",
+    "v_b": r"v_{b}",
     "C_pe": r"C_{pe}",
     "C_pi": r"C_{pi}",
     "D_0": r"D_{0}",
@@ -2248,6 +2277,20 @@ LOADS = {
             r"\Delta T_z = e W_z, \quad e = 0.05 B\ (B/D \le 1)\ \text{to}\ 0.20 B\ (B/D = 6)",
         ],
     },
+    "mechanical/L-4310": {
+        "group": "load-basis",
+        "slug": "l-4310-wind-code-comparison",
+        "featured_case": "L-4310-V1",
+        "guidance": (
+            "Use this when a project moves between countries, or to check a design to a code you know less well."
+        ),
+        "formulas_latex": [
+            r"p_{US} = 0.613 K_z \cdot 0.85 I V^2 G (0.8 + C_L)",
+            r"p_{EN} = q_p(h)\, c_{scd} k_c (c_D + c_E)",
+            r"p_{GB} = 1.3 \beta_z \mu_z w_0, \quad w_0 \ge 0.3\ \text{kN/m}^2",
+            r"p_{US,d} = 1.6 p_{US}, \quad p_{EN,d} = 1.5 p_{EN}, \quad p_{GB,d} = 1.5 p_{GB}",
+        ],
+    },
     "mechanical/L-4401": {
         "group": "load-petro-gb",
         "slug": "l-4401-gb-open-frame-wind",
@@ -2663,6 +2706,18 @@ LOADS = {
             r"\text{mountain site without data: } s = 1.2 s_0",
             r"s = h \rho g, \quad g = 9.8\ \text{m/s}^2",
             r"s_k = \mu_r s",
+        ],
+    },
+    "mechanical/L-5210": {
+        "group": "load-basis",
+        "slug": "l-5210-snow-code-comparison",
+        "featured_case": "L-5210-V1",
+        "guidance": ("Use this to see how far the roof snow loads of the three codes lie apart for one roof slope."),
+        "formulas_latex": [
+            r"s_{US} = 0.7 C_s C_e C_t I p_g \ge I \min(p_g,\ 0.96) \text{ below } 15^\circ",
+            r"s_{EN} = \mu_1 C_{e,EN} C_{t,EN} s_k",
+            r"s_{GB} = \mu_r s_0",
+            r"s_{US,d} = 1.6 s_{US}, \quad s_{EN,d} = 1.5 s_{EN}, \quad s_{GB,d} = 1.5 s_{GB}",
         ],
     },
     "mechanical/L-5301": {
@@ -3635,6 +3690,20 @@ LOADS = {
             r"T_a = 0.075 h^{0.75} \text{ (RC frame)}, \ 0.085 h^{0.75} \text{ (steel frame)}, \ \dfrac{0.09 h}{\sqrt{d}} \text{ (other)}",
             r"V_B = A_h W",
             r"Q_i = V_B \dfrac{W_i h_i^2}{\sum W_j h_j^2}",
+        ],
+    },
+    "mechanical/L-8307": {
+        "group": "load-basis",
+        "slug": "l-8307-response-spectrum-comparison",
+        "featured_case": "L-8307-V1",
+        "guidance": (
+            "Use this to turn Chinese or European seismic data into the parameters that a supplier who works to ASCE 7 asks for, and to compare the spectra at the period of the structure."
+        ),
+        "formulas_latex": [
+            r"S_{US} = S_{DS}\left(0.4 + 0.6 \dfrac{T}{T_0}\right),\ S_{DS},\ \dfrac{S_{D1}}{T}; \quad T_S = \dfrac{S_{D1}}{S_{DS}},\ T_0 = 0.2 T_S",
+            r"S_{EN} = \dfrac{a_g S}{g} \text{ to } \dfrac{2.5 a_g S}{g}, \text{ then } \times \dfrac{T_C}{T},\ \times \dfrac{T_C T_D}{T^2}",
+            r"S_{GB} = \alpha(T)\text{: } 0.45 \alpha_{max},\ \alpha_{max},\ \left(\dfrac{T_g}{T}\right)^{0.9} \alpha_{max}, \text{ then linear}",
+            r"S_{DS,EN} = \dfrac{2.5 a_g S}{g}, \quad S_{D1,EN} = T_C S_{DS,EN}, \quad S_{DS,GB} = \alpha_{max}, \quad S_{D1,GB} = \alpha(1\ \text{s})",
         ],
     },
     "mechanical/L-9001": {
