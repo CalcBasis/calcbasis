@@ -1,0 +1,183 @@
+calculation: mechanical/L-8005
+cases:
+- id: L-8005-V1
+  title: Curved part, from the tables
+  kind: hand_calculation
+  source: >-
+    0.20g frequent: αmax = 0.16; group 2, site III: Tg = 0.55 s. T = 1.0 s lies in Tg to 5Tg, ζ = 0.05 gives γ =
+    0.9, η2 = 1: α = (0.55/1.0)^0.9 x 0.16 = 0.093421.
+  inputs:
+    period:
+      value: 1.0
+      unit: s
+    design_acceleration: 0.20g
+    design_group: '2'
+    site_class: III
+  expect:
+    results:
+      seismic_coefficient:
+        value: 0.0934214069
+        unit: '1'
+        rel_tol: 1.0e-06
+      decay_exponent:
+        value: 0.9
+        unit: '1'
+        rel_tol: 1.0e-06
+      damping_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8005-V2
+  title: Plateau with 2 % damping
+  kind: hand_calculation
+  source: >-
+    ζ = 0.02: γ = 0.9 + 0.03/0.42 = 0.971429, η1 = 0.02 + 0.03/4.64 = 0.026466, η2 = 1 + 0.03/0.112 = 1.267857.
+    T = 0.3 s ≤ Tg = 0.4 s: α = η2 αmax = 1.267857 x 0.08 = 0.101429.
+  inputs:
+    period:
+      value: 0.3
+      unit: s
+    damping_ratio: 0.02
+    alpha_max: 0.08
+    characteristic_period:
+      value: 0.4
+      unit: s
+  expect:
+    results:
+      seismic_coefficient:
+        value: 0.101428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      decay_exponent:
+        value: 0.971428571
+        unit: '1'
+        rel_tol: 1.0e-06
+      slope_factor:
+        value: 0.0264655172
+        unit: '1'
+        rel_tol: 1.0e-06
+      damping_factor:
+        value: 1.26785714
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8005-V3
+  title: Straight tail
+  kind: hand_calculation
+  source: 'Tg = 0.35 s, 5Tg = 1.75 s, T = 3 s, ζ = 0.05: α = [0.2^0.9 − 0.02 x (3 − 1.75)] x 0.08 = 0.016794.'
+  inputs:
+    period:
+      value: 3.0
+      unit: s
+    alpha_max: 0.08
+    characteristic_period:
+      value: 0.35
+      unit: s
+  expect:
+    results:
+      seismic_coefficient:
+        value: 0.0167939031
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8005-V4
+  title: Rising line
+  kind: hand_calculation
+  source: 'T = 0.05 s: α = [0.45 + 10 x (1 − 0.45) x 0.05] x 0.16 = 0.7250 x 0.16 = 0.116.'
+  inputs:
+    period:
+      value: 0.05
+      unit: s
+    alpha_max: 0.16
+    characteristic_period:
+      value: 0.4
+      unit: s
+  expect:
+    results:
+      seismic_coefficient:
+        value: 0.116
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8005-V5
+  title: High damping, both floors active
+  kind: hand_calculation
+  source: >-
+    ζ = 0.40: γ = 0.9 − 0.35/2.7 = 0.770370; η1 = 0.02 − 0.35/16.8 < 0 → 0; η2 = 1 − 0.35/0.72 = 0.514 → 0.55. T
+    = 4 s > 5Tg = 2.25 s: α = 0.55 x 0.2^γ x 0.24 = 0.038204.
+  inputs:
+    period:
+      value: 4.0
+      unit: s
+    damping_ratio: 0.4
+    alpha_max: 0.24
+    characteristic_period:
+      value: 0.45
+      unit: s
+  expect:
+    warnings:
+    - eta1_set_to_zero
+    - eta2_set_to_minimum
+    results:
+      seismic_coefficient:
+        value: 0.0382039396
+        unit: '1'
+        rel_tol: 1.0e-06
+      slope_factor:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+      damping_factor:
+        value: 0.55
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8005-B1
+  title: End of the curve at 6 s, rare earthquake
+  kind: boundary
+  source: >-
+    0.30g rare: αmax = 1.20; group 1, site II, rare: Tg = 0.35 + 0.05 = 0.40 s, 5Tg = 2 s. T = 6 s: α = [0.2^0.9
+    − 0.02 x 4] x 1.20 = 0.185909.
+  inputs:
+    period:
+      value: 6.0
+      unit: s
+    design_acceleration: 0.30g
+    earthquake_level: rare
+    design_group: '1'
+    site_class: II
+  expect:
+    results:
+      seismic_coefficient:
+        value: 0.185908546
+        unit: '1'
+        rel_tol: 1.0e-06
+      characteristic_period:
+        value: 0.4
+        unit: s
+        rel_tol: 1.0e-06
+      alpha_max:
+        value: 1.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-8005-R1
+  title: Period above 6 s
+  kind: reject
+  source: Periods above 6 s need special study.
+  inputs:
+    period:
+      value: 7.0
+      unit: s
+    alpha_max: 0.08
+    characteristic_period:
+      value: 0.35
+      unit: s
+  expect_error: out_of_scope
+- id: L-8005-R2
+  title: Neither αmax nor the acceleration
+  kind: reject
+  source: αmax cannot be found.
+  inputs:
+    period:
+      value: 1.0
+      unit: s
+    characteristic_period:
+      value: 0.35
+      unit: s
+  expect_error: missing_input

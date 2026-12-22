@@ -1,0 +1,87 @@
+calculation: mechanical/F-6005
+cases:
+- id: F-6005-V1
+  title: 90 bar wanted at 60 °C, filled at 20 °C
+  kind: hand_calculation
+  source: (90 + 1.01325) x 293.15/333.15 - 1.01325 = 79.072400 bar.
+  inputs:
+    precharge_pressure: 90 bar
+    known_temperature: 60 degC
+    target_temperature: 20 degC
+  expect:
+    no_warnings: true
+    results:
+      corrected_precharge:
+        value: 79.0723998
+        unit: bar
+        rel_tol: 1.0e-06
+      pressure_change:
+        value: -10.9276002
+        unit: bar
+        rel_tol: 1.0e-06
+      temperature_factor:
+        value: 0.879933964
+        unit: '1'
+        rel_tol: 1.0e-06
+      change_per_10_K:
+        value: 2.73190005
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-6005-V2
+  title: 100 bar at 20 °C on a winter morning at -20 °C
+  kind: hand_calculation
+  source: 101.01325 x 253.15/293.15 - 1.01325 = 86.216851 bar.
+  inputs:
+    precharge_pressure: 100 bar
+    known_temperature: 20 degC
+    target_temperature: -20 degC
+  expect:
+    no_warnings: true
+    results:
+      corrected_precharge:
+        value: 86.2168514
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-6005-B1
+  title: Same temperature
+  kind: boundary
+  source: Nothing changes.
+  inputs:
+    precharge_pressure: 100 bar
+    known_temperature: 20 degC
+    target_temperature: 20 degC
+  expect:
+    results:
+      corrected_precharge:
+        value: 100.0
+        unit: bar
+        rel_tol: 1.0e-06
+      pressure_change:
+        value: 0.0
+        unit: bar
+        abs_tol: 1.0e-09
+- id: F-6005-B2
+  title: Hotter than the seals stand
+  kind: boundary
+  source: 150 °C is flagged; 144.795233 bar.
+  inputs:
+    precharge_pressure: 100 bar
+    known_temperature: 20 degC
+    target_temperature: 150 degC
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      corrected_precharge:
+        value: 144.795233
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-6005-R1
+  title: Below absolute zero
+  kind: reject
+  source: There is no such temperature.
+  inputs:
+    precharge_pressure: 100 bar
+    known_temperature: 20 degC
+    target_temperature: -300 degC
+  expect_error: out_of_scope

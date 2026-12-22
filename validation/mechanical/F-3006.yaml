@@ -1,0 +1,107 @@
+calculation: mechanical/F-3006
+cases:
+- id: F-3006-P1
+  title: NPTEL Example 1.21, read backwards
+  kind: published
+  source: 'NPTEL Module 3, Lecture 26, Example 1.21: 100 kN on a 100 mm bore with a 70 mm rod need about 127 bar. Asked
+    for 100 kN at 127 bar the bore must be 100 mm; A_1/A_2 = 1/(1 - 0.49) = 1.960784.'
+  inputs:
+    load: 100 kN
+    working_pressure: 127 bar
+    area_ratio: 1.96078431
+  expect:
+    no_warnings: true
+    results:
+      bore:
+        value: 100.0
+        unit: mm
+        rel_tol: 0.002
+      rod:
+        value: 70.0
+        unit: mm
+        rel_tol: 0.002
+- id: F-3006-V1
+  title: 80 kN pushing at 160 bar, 5 bar back pressure
+  kind: hand_calculation
+  source: A_1 = 80000/(0.9 x (160 - 5/1.6) bar) = 56.662240 cm²; D = 84.937980 mm, d = D x sqrt(1 - 1/1.6) = 52.013678 mm;
+    with 100 mm bore 116.301848 bar.
+  inputs:
+    load: 80 kN
+    working_pressure: 160 bar
+    area_ratio: 1.6
+    back_pressure: 5 bar
+    cylinder_efficiency: 0.9
+    chosen_bore: 100 mm
+  expect:
+    no_warnings: true
+    results:
+      bore:
+        value: 84.9379801
+        unit: mm
+        rel_tol: 1.0e-06
+      rod:
+        value: 52.0136777
+        unit: mm
+        rel_tol: 1.0e-06
+      pressure_with_chosen_bore:
+        value: 116.301848
+        unit: bar
+        rel_tol: 1.0e-06
+      piston_area:
+        value: 56.6622399
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: F-3006-V2
+  title: 50 kN pulling
+  kind: hand_calculation
+  source: A_2 = 50000/((150 - 1.6 x 5) bar) = 35.211268 cm²; A_1 = 1.6 x A_2; D = 84.694631 mm.
+  inputs:
+    load: 50 kN
+    working_pressure: 150 bar
+    area_ratio: 1.6
+    back_pressure: 5 bar
+    direction: retract
+  expect:
+    no_warnings: true
+    results:
+      bore:
+        value: 84.6946311
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-3006-B1
+  title: Chosen bore too small
+  kind: boundary
+  source: 63 mm would need 160.39803 bar; flagged.
+  inputs:
+    load: 50 kN
+    working_pressure: 150 bar
+    area_ratio: 2
+    chosen_bore: 63 mm
+  expect:
+    warnings:
+    - bore_too_small
+    results:
+      pressure_with_chosen_bore:
+        value: 160.398028
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-3006-R1
+  title: Back pressure stops the retraction
+  kind: reject
+  source: 100 bar on the piston side times 2 is more than 150 bar on the rod side.
+  inputs:
+    load: 50 kN
+    working_pressure: 150 bar
+    area_ratio: 2
+    back_pressure: 100 bar
+    direction: retract
+  expect_error: out_of_scope
+- id: F-3006-R2
+  title: Area ratio of 1
+  kind: reject
+  source: A cylinder with a rod has a ratio above 1.
+  inputs:
+    load: 50 kN
+    working_pressure: 150 bar
+    area_ratio: 0.8
+  expect_error: out_of_scope

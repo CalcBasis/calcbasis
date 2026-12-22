@@ -1,0 +1,152 @@
+calculation: mechanical/F-9503
+cases:
+- id: F-9503-P1
+  title: 'Schmalz load case I: lifting'
+  kind: published
+  source: 'Schmalz, theoretical holding force: 61.33 x (9.81 + 5) x 1.5. Printed: 1363 N.'
+  inputs:
+    mass: 61.33 kg
+    acceleration: 5 m/s**2
+    vacuum: 0.6 bar
+    load_case: lift_horizontal_face
+    cup_count: 6
+    safety_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      holding_force:
+        value: 1363.0
+        unit: N
+        rel_tol: 0.001
+- id: F-9503-P2
+  title: 'Schmalz load case II: moving, 6 cups'
+  kind: published
+  source: 'Schmalz, theoretical holding force and suction cup selection: 61.33 x (9.81 + 5/0.5) x 1.5. Printed: 1822 N and
+    304 N for each of 6 cups.'
+  inputs:
+    mass: 61.33 kg
+    acceleration: 5 m/s**2
+    vacuum: 0.6 bar
+    load_case: move_horizontal_face
+    cup_count: 6
+    safety_factor: 1.5
+    friction_coefficient: 0.5
+  expect:
+    no_warnings: true
+    results:
+      holding_force:
+        value: 1822.0
+        unit: N
+        rel_tol: 0.001
+      force_per_cup:
+        value: 304.0
+        unit: N
+        rel_tol: 0.002
+- id: F-9503-P3
+  title: 'Schmalz load case III: swung, S = 2'
+  kind: published
+  source: 'Schmalz, theoretical holding force: 61.33/0.5 x (9.81 + 5) x 2. Printed: 3633 N.'
+  inputs:
+    mass: 61.33 kg
+    acceleration: 5 m/s**2
+    vacuum: 0.6 bar
+    load_case: vertical_face
+    cup_count: 8
+    friction_coefficient: 0.5
+  expect:
+    no_warnings: true
+    results:
+      holding_force:
+        value: 3633.0
+        unit: N
+        rel_tol: 0.001
+- id: F-9503-P4
+  title: Schmalz plastic sheet, level
+  kind: published
+  source: 'Schmalz, design of the suction cup: 50 kg, 4 cups, 0.4 bar, S = 2. Printed: 8.85 cm (with g rounded to 10 m/s²).'
+  inputs:
+    load_case: lift_horizontal_face
+    mass: 50 kg
+    acceleration: 0 m/s**2
+    cup_count: 4
+    vacuum: 0.4 bar
+  expect:
+    no_warnings: true
+    results:
+      cup_diameter:
+        value: 88.5
+        unit: mm
+        rel_tol: 0.01
+- id: F-9503-P5
+  title: Schmalz plastic sheet, upright
+  kind: published
+  source: 'Schmalz, design of the suction cup: the same sheet upright with μ = 0.5. Printed: 12.5 cm (with g rounded to
+    10 m/s²).'
+  inputs:
+    load_case: vertical_face
+    mass: 50 kg
+    acceleration: 0 m/s**2
+    cup_count: 4
+    vacuum: 0.4 bar
+    friction_coefficient: 0.5
+  expect:
+    no_warnings: true
+    results:
+      cup_diameter:
+        value: 125.0
+        unit: mm
+        rel_tol: 0.01
+- id: F-9503-V1
+  title: 20 kg with two cups
+  kind: hand_calculation
+  source: F = 20 x 11.81 x 2 = 472.4 N, 236.2 N each; A = 39.366667 cm²; d = 70.797738 mm.
+  inputs:
+    load_case: lift_horizontal_face
+    mass: 20 kg
+    acceleration: 2 m/s**2
+    cup_count: 2
+    vacuum: 0.6 bar
+  expect:
+    no_warnings: true
+    results:
+      holding_force:
+        value: 472.4
+        unit: N
+        rel_tol: 1.0e-06
+      cup_diameter:
+        value: 70.7977378
+        unit: mm
+        rel_tol: 1.0e-06
+      cup_area:
+        value: 39.3666667
+        unit: cm**2
+        rel_tol: 1.0e-06
+- id: F-9503-B1
+  title: Vacuum deeper than usual
+  kind: boundary
+  source: 0.95 bar is flagged; one cup of 72.519993 mm.
+  inputs:
+    load_case: lift_horizontal_face
+    mass: 20 kg
+    acceleration: 0 m/s**2
+    cup_count: 1
+    vacuum: 0.95 bar
+  expect:
+    warnings:
+    - outside_recommended_range
+    results:
+      cup_diameter:
+        value: 72.5199934
+        unit: mm
+        rel_tol: 1.0e-06
+- id: F-9503-R1
+  title: Two and a half cups
+  kind: reject
+  source: The number of cups is a whole number.
+  inputs:
+    load_case: lift_horizontal_face
+    mass: 20 kg
+    acceleration: 0 m/s**2
+    cup_count: 2.5
+    vacuum: 0.6 bar
+  expect_error: out_of_scope

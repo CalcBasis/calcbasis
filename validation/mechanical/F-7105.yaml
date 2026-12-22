@@ -1,0 +1,114 @@
+calculation: mechanical/F-7105
+cases:
+- id: F-7105-V1
+  title: 1.5 kW in a tank of 3 m²
+  kind: hand_calculation
+  source: T_s = 25 + 1500/(12 x 3) = 66.666667 °C; τ = 895 x 1880 x 0.2/36 = 9347.778 s = 2.596605 h; after 2 h 47.379018
+    °C.
+  inputs:
+    heat: 1.5 kW
+    tank_area: 3 m**2
+    ambient_temperature: 25 degC
+    heat_transfer_coefficient: 12 W/(m**2*K)
+    oil_volume: 200 L
+    running_time: 2 h
+  expect:
+    no_warnings: true
+    results:
+      steady_temperature:
+        value: 66.6666667
+        unit: degC
+        rel_tol: 1.0e-06
+      time_constant:
+        value: 2.59660494
+        unit: h
+        rel_tol: 1.0e-06
+      temperature_after_time:
+        value: 47.3790183
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-7105-V2
+  title: Cooler for 6.41 kW at 55 °C
+  kind: hand_calculation
+  source: The tank gives off 11 x 3 x 30 = 990 W; the cooler has to take 6.41 - 0.99 = 5.42 kW; without it 6410/330 = 19.424242
+    m² would be needed. With the cooler of 5.42 kW running the oil settles at 55 °C.
+  inputs:
+    heat: 6.41 kW
+    tank_area: 3 m**2
+    ambient_temperature: 25 degC
+    maximum_temperature: 55 degC
+    cooler_power: 5.42 kW
+  expect:
+    no_warnings: true
+    results:
+      steady_temperature:
+        value: 55.0
+        unit: degC
+        rel_tol: 1.0e-06
+      tank_heat:
+        value: 0.99
+        unit: kW
+        rel_tol: 1.0e-06
+      required_cooling:
+        value: 5.42
+        unit: kW
+        rel_tol: 1.0e-06
+      required_area:
+        value: 19.4242424
+        unit: m**2
+        rel_tol: 1.0e-06
+- id: F-7105-B1
+  title: Tank alone gets too hot
+  kind: boundary
+  source: 25 + 6410/33 = 219.24 °C; flagged.
+  inputs:
+    heat: 6.41 kW
+    tank_area: 3 m**2
+    ambient_temperature: 25 degC
+  expect:
+    warnings:
+    - oil_too_hot
+    results:
+      steady_temperature:
+        value: 219.242424
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-7105-B2
+  title: Cool enough without a cooler
+  kind: boundary
+  source: '0.5 kW is less than the 0.99 kW the tank gives off: no cooler.'
+  inputs:
+    heat: 0.5 kW
+    tank_area: 3 m**2
+    ambient_temperature: 25 degC
+    maximum_temperature: 55 degC
+  expect:
+    results:
+      required_cooling:
+        value: 0.0
+        unit: kW
+        abs_tol: 1.0e-09
+      steady_temperature:
+        value: 40.1515152
+        unit: degC
+        rel_tol: 1.0e-06
+- id: F-7105-R1
+  title: Limit below the ambient
+  kind: reject
+  source: A tank does not cool below the air.
+  inputs:
+    heat: 1 kW
+    tank_area: 3 m**2
+    ambient_temperature: 40 degC
+    maximum_temperature: 35 degC
+  expect_error: out_of_scope
+- id: F-7105-R2
+  title: Time without a volume
+  kind: reject
+  source: The time needs the heat capacity of the oil.
+  inputs:
+    heat: 1 kW
+    tank_area: 3 m**2
+    ambient_temperature: 20 degC
+    running_time: 1 h
+  expect_error: missing_input

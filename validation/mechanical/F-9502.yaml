@@ -1,0 +1,109 @@
+calculation: mechanical/F-9502
+cases:
+- id: F-9502-V1
+  title: Six 90 mm cups move a steel sheet
+  kind: hand_calculation
+  source: F_1 = π x 0.09²/4 x 60000 = 381.70351 N, six cups 2290.22104 N; load 61.33 x (9.81 + 5/0.5) = 1214.9473 N; S =
+    1.885037.
+  inputs:
+    cup_diameter: 90 mm
+    cup_count: 6
+    vacuum: 0.6 bar
+    load_case: move_horizontal_face
+    mass: 61.33 kg
+    acceleration: 5 m/s**2
+    friction_coefficient: 0.5
+    required_safety_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      holding_force:
+        value: 2290.22104
+        unit: N
+        rel_tol: 1.0e-06
+      force_per_cup:
+        value: 381.703507
+        unit: N
+        rel_tol: 1.0e-06
+      load_force:
+        value: 1214.9473
+        unit: N
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 1.88503735
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_mass:
+        value: 77.072894
+        unit: kg
+        rel_tol: 1.0e-06
+- id: F-9502-P1
+  title: Schmalz load case I, 6 cups at the limit
+  kind: published
+  source: 'Schmalz, theoretical holding force, load case I: 61.33 kg lifted at 5 m/s² with S = 1.5 need 1363 N. Six cups
+    at 0.6 bar that give 1363 N have 69.43 mm; the safety must be 1.5.'
+  inputs:
+    cup_diameter:
+      value: 69.4307309
+      unit: mm
+    cup_count: 6
+    vacuum: 0.6 bar
+    load_case: lift_horizontal_face
+    mass: 61.33 kg
+    acceleration: 5 m/s**2
+    required_safety_factor: 1.5
+  expect:
+    no_warnings: true
+    results:
+      holding_force:
+        value: 1363.0
+        unit: N
+        rel_tol: 1.0e-06
+      safety_factor:
+        value: 1.5
+        unit: '1'
+        rel_tol: 0.001
+- id: F-9502-B1
+  title: Not enough grip at an upright face
+  kind: boundary
+  source: '4 x 197.9203 N against 20 x 10.81/0.3 = 720.6667 N: S = 1.09854, below 2; flagged.'
+  inputs:
+    cup_diameter: 60 mm
+    cup_count: 4
+    vacuum: 0.7 bar
+    load_case: vertical_face
+    mass: 20 kg
+    acceleration: 1 m/s**2
+    friction_coefficient: 0.3
+  expect:
+    warnings:
+    - vacuum_safety_low
+    results:
+      safety_factor:
+        value: 1.09854026
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: F-9502-R1
+  title: Vacuum above one atmosphere
+  kind: reject
+  source: There is no vacuum of 1.2 bar.
+  inputs:
+    cup_diameter: 60 mm
+    cup_count: 4
+    vacuum: 1.2 bar
+    load_case: lift_horizontal_face
+    mass: 20 kg
+    acceleration: 1 m/s**2
+  expect_error: out_of_scope
+- id: F-9502-R2
+  title: Upright face without a friction coefficient
+  kind: reject
+  source: Friction carries the load.
+  inputs:
+    cup_diameter: 60 mm
+    cup_count: 4
+    vacuum: 0.7 bar
+    load_case: vertical_face
+    mass: 20 kg
+    acceleration: 1 m/s**2
+  expect_error: missing_input
