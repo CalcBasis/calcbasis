@@ -1,0 +1,75 @@
+calculation: mechanical/L-1216
+cases:
+- id: L-1216-V1
+  title: Medium helicopter, hydraulic gear
+  kind: published
+  source: 'Table 4.2.11: 40 kN on 0.25 m square; x 1.4 = 56 kN; 640 kN/m².'
+  inputs:
+    helicopter_class: medium
+  expect:
+    warnings:
+    - actual_type
+    - slab_and_beams
+    results:
+      local_load:
+        value: 40.0
+        unit: kN
+        rel_tol: 1.0e-06
+      dynamic_local_load:
+        value: 56.0
+        unit: kN
+        rel_tol: 1.0e-06
+      contact_pressure:
+        value: 640.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      minimum_equivalent_load:
+        value: 5.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1216-V2
+  title: Heavy helicopter, skid gear
+  kind: published
+  source: 60 kN on 0.30 m; no dynamic factor from 5.6.3.
+  inputs:
+    helicopter_class: heavy
+    hydraulic_gear: 'no'
+  expect:
+    warnings:
+    - actual_type
+    results:
+      local_load:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+      contact_side:
+        value: 0.3
+        unit: m
+        rel_tol: 1.0e-06
+      frequent_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1216-B1
+  title: Light helicopter
+  kind: boundary
+  source: '20 kN on 0.20 m: 500 kN/m²; x 1.4 = 28 kN.'
+  inputs:
+    helicopter_class: light
+  expect:
+    results:
+      contact_pressure:
+        value: 500.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      dynamic_local_load:
+        value: 28.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1216-R1
+  title: Unknown class
+  kind: reject
+  source: Classes are light, medium, heavy.
+  inputs:
+    helicopter_class: jumbo
+  expect_error: invalid_value

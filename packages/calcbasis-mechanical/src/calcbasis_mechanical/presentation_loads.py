@@ -44,6 +44,13 @@ LOAD_GROUPS = {
 }
 
 LOAD_SYMBOLS = {
+    "ψ_red q_k": r"\psi_{red} q_k",
+    "q_a,d + max(s_k, q_r)": r"q_{a,d} + \max(s_k, q_r)",
+    "max(s_k, q_r)": r"\max(s_k, q_r)",
+    "q_h s h": r"q_h s h",
+    "1.4 P_k": r"1.4 P_k",
+    "P_k/a²": r"P_k / a^2",
+    "q_eq,min": r"q_{eq,min}",
     "η_r S_E": r"\eta_r S_E",
     "N_cr,1": r"N_{cr,1}",
     "V_m,max": r"V_{m,max}",
@@ -741,6 +748,97 @@ LOADS = {
         "formulas_latex": [
             r"H > 100,\ 80,\ 60\ \text{m}\ \Rightarrow\ \text{time history required}",
             r"n_{real} \ge 2n/3, \quad V_k \ge 0.65 V_0, \quad \bar V \ge 0.80 V_0",
+        ],
+    },
+    "mechanical/L-1207": {
+        "group": "load-basis",
+        "slug": "l-1207-gb-live-load-reduction",
+        "featured_case": "L-1207-V1",
+        "guidance": (
+            "Use this to reduce floor live loads for beams, columns, walls and foundations. Choose the "
+            "occupancy and member, then give the beam tributary area, the storeys above or the car-park "
+            "floor system as asked."
+        ),
+        "formulas_latex": [
+            r"\psi = 0.9\ (A > 25\ \text{or}\ 50\ \text{m}^2), \quad 0.8,\ 0.6\ \text{car-park beams}",
+            r"\psi = 0.85,\ 0.70,\ 0.65,\ 0.60,\ 0.55\ \text{by storeys above}",
+        ],
+    },
+    "mechanical/L-1209": {
+        "group": "load-basis",
+        "slug": "l-1209-gb-roof-live-load",
+        "featured_case": "L-1209-V1",
+        "guidance": (
+            "Use this for the minimum roof live load and its ψ factors by roof use. Compare with the snow "
+            "load: the inaccessible-roof value is not combined with snow or wind."
+        ),
+        "formulas_latex": [
+            r"q_k = 0.5,\ 2.0,\ 3.0,\ 4.5\ \text{kN/m}^2; \quad \psi_c = 0.7",
+        ],
+    },
+    "mechanical/L-1211": {
+        "group": "load-basis",
+        "slug": "l-1211-gb-roof-dust-load",
+        "featured_case": "L-1211-V1",
+        "guidance": (
+            "Use this for the dust load on roofs of foundries, steelworks and cement plants once the base "
+            "value is read from Table 5.4.1. Give the roof slope and any heap location to get the design "
+            "value and the total with snow or roof live load."
+        ),
+        "formulas_latex": [
+            r"q_{a,d} = k_\alpha k_h q_a, \quad k_\alpha = (45 - \alpha)/20\ \text{between 25° and 45°}",
+            r"k_h = 2.0\ (\le 2\Delta h \le 6\ \text{m}),\ 1.4\ (3\ \text{m gutter}); \quad + \max(s_k, q_r)",
+        ],
+    },
+    "mechanical/L-1212": {
+        "group": "load-basis",
+        "slug": "l-1212-gb-construction-maintenance-load",
+        "featured_case": "L-1212-V1",
+        "guidance": (
+            "Use this for the construction or maintenance point load on roof slabs, purlins, eaves and "
+            "canopies, and the construction load on basement roofs."
+        ),
+        "formulas_latex": [
+            r"P_k = 1.0\ \text{kN}, \ \text{one per 1.0 m (strength) or 2.5–3.0 m (overturning)}",
+            r"q_c = 5.0\ \text{kN/m}^2\ \text{(basement roof)}",
+        ],
+    },
+    "mechanical/L-1213": {
+        "group": "load-basis",
+        "slug": "l-1213-gb-railing-load",
+        "featured_case": "L-1213-V1",
+        "guidance": (
+            "Use this for the design loads on railings of stairs, stands, balconies and accessible roofs. "
+            "Give the post spacing and height to get the force and moment on one post."
+        ),
+        "formulas_latex": [
+            r"q_h = 1.0\ \text{kN/m}\ (1.5\ \text{schools}), \quad q_v = 1.2\ \text{kN/m}\ \text{separately}",
+            r"F = q_h s, \quad M = q_h s h",
+        ],
+    },
+    "mechanical/L-1216": {
+        "group": "load-basis",
+        "slug": "l-1216-gb-helipad-load",
+        "featured_case": "L-1216-V1",
+        "guidance": (
+            "Use this for a rooftop helipad when the helicopter type is unknown: the local wheel load and "
+            "its area, the minimum equivalent uniform load and the dynamic factor for slabs and beams."
+        ),
+        "formulas_latex": [
+            r"P_k = 20,\ 40,\ 60\ \text{kN on } a = 0.20,\ 0.25,\ 0.30\ \text{m}; \quad q_{eq} \ge 5.0\ \text{kN/m}^2",
+            r"P_d = 1.4\, P_k",
+        ],
+    },
+    "mechanical/L-1217": {
+        "group": "load-basis",
+        "slug": "l-1217-gb-dynamic-factor",
+        "featured_case": "L-1217-V1",
+        "guidance": (
+            "Use this to turn handling, vehicle braking, helicopter or machine loads into static loads with "
+            "a dynamic factor of at least 1.1."
+        ),
+        "formulas_latex": [
+            r"Q_d = \mu Q, \quad \mu \ge 1.1;\ 1.1\text{–}1.3\ \text{handling};\ 1.4\ \text{helicopters}",
         ],
     },
 }
