@@ -1,0 +1,203 @@
+calculation: mechanical/T-4206
+cases:
+- id: T-4206-V1
+  title: One NPS 4 drain for 40 m
+  kind: hand_calculation
+  source: v = √(2·g·1.5/12) = 1.566 m/s; 46.3 of 62.8 m³/h; (62.8 − 46.3)·2/1256.6 m.
+  inputs:
+    tank_diameter:
+      value: 40.0
+      unit: m
+    rainfall_rate:
+      value: 50.0
+      unit: mm/hour
+    nominal_size: 4.0
+    inner_diameter:
+      value: 102.3
+      unit: mm
+    head:
+      value: 1.5
+      unit: m
+    loss_coefficient: 12.0
+    storm_duration:
+      value: 2.0
+      unit: hour
+  expect:
+    warnings:
+    - water_builds_up
+    results:
+      minimum_size:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      rain_flow:
+        value: 62.8318531
+        unit: m**3/hour
+        rel_tol: 1.0e-06
+      drain_flow:
+        value: 46.3312472
+        unit: m**3/hour
+        rel_tol: 1.0e-06
+      utilization:
+        value: 135.614422
+        unit: percent
+        rel_tol: 1.0e-06
+      drain_velocity:
+        value: 1.56577856
+        unit: m/s
+        rel_tol: 1.0e-06
+      carried_rainfall:
+        value: 36.8692351
+        unit: mm/hour
+        rel_tol: 1.0e-06
+      water_depth:
+        value: 26.2615298
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-4206-V2
+  title: Two drains carry the rain
+  kind: hand_calculation
+  source: 92.7 m³/h.
+  inputs:
+    tank_diameter:
+      value: 40.0
+      unit: m
+    rainfall_rate:
+      value: 50.0
+      unit: mm/hour
+    nominal_size: 4.0
+    inner_diameter:
+      value: 102.3
+      unit: mm
+    head:
+      value: 1.5
+      unit: m
+    loss_coefficient: 12.0
+    storm_duration:
+      value: 2.0
+      unit: hour
+    drains: 2
+  expect:
+    no_warnings: true
+    results:
+      drain_flow:
+        value: 92.6624945
+        unit: m**3/hour
+        rel_tol: 1.0e-06
+      water_depth:
+        value: 0.0
+        unit: mm
+        abs_tol: 1.0e-09
+- id: T-4206-V3
+  title: Tropical day
+  kind: hand_calculation
+  source: 150 mm/h for 3 h leaves more than 250 mm.
+  inputs:
+    tank_diameter:
+      value: 40.0
+      unit: m
+    rainfall_rate:
+      value: 150.0
+      unit: mm/hour
+    nominal_size: 4.0
+    inner_diameter:
+      value: 102.3
+      unit: mm
+    head:
+      value: 1.5
+      unit: m
+    loss_coefficient: 12.0
+    storm_duration:
+      value: 3.0
+      unit: hour
+  expect:
+    warnings:
+    - water_builds_up
+    - above_design_rain
+    results:
+      water_depth:
+        value: 339.392295
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-4206-B1
+  title: Exactly 36 m with NPS 3
+  kind: boundary
+  source: NPS 3 is still allowed.
+  inputs:
+    tank_diameter:
+      value: 36.0
+      unit: m
+    rainfall_rate:
+      value: 10.0
+      unit: mm/hour
+    nominal_size: 3.0
+    inner_diameter:
+      value: 77.9
+      unit: mm
+    head:
+      value: 1.5
+      unit: m
+    loss_coefficient: 12.0
+    storm_duration:
+      value: 2.0
+      unit: hour
+  expect:
+    no_warnings: true
+    results:
+      minimum_size:
+        value: 3.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-4206-B2
+  title: NPS 3 above 36 m
+  kind: boundary
+  source: 36.6 m needs NPS 4.
+  inputs:
+    tank_diameter:
+      value: 36.6
+      unit: m
+    rainfall_rate:
+      value: 10.0
+      unit: mm/hour
+    nominal_size: 3.0
+    inner_diameter:
+      value: 77.9
+      unit: mm
+    head:
+      value: 1.5
+      unit: m
+    loss_coefficient: 12.0
+    storm_duration:
+      value: 2.0
+      unit: hour
+  expect:
+    warnings:
+    - drain_too_small
+    results:
+      minimum_size:
+        value: 4.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: T-4206-R1
+  title: Loss below the outlet loss
+  kind: reject
+  source: K = 0.5 leaves out the outlet.
+  inputs:
+    tank_diameter:
+      value: 40.0
+      unit: m
+    rainfall_rate:
+      value: 50.0
+      unit: mm/hour
+    nominal_size: 4.0
+    inner_diameter:
+      value: 102.3
+      unit: mm
+    head:
+      value: 1.5
+      unit: m
+    loss_coefficient: 0.5
+    storm_duration:
+      value: 2.0
+      unit: hour
+  expect_error: out_of_scope

@@ -1,0 +1,176 @@
+calculation: mechanical/T-2005
+cases:
+- id: T-2005-V1
+  title: 3.5 m tank with lugs
+  kind: hand_calculation
+  source: 4.9·3.5·8.7/(145·0.85) = 1.21 mm, so 6 mm counts; 2·4000·g/2 = 39.2 kN on a lug.
+  inputs:
+    diameter:
+      value: 3.5
+      unit: m
+    liquid_level:
+      value: 9.0
+      unit: m
+    specific_gravity: 1.0
+    empty_mass:
+      value: 4000.0
+      unit: kg
+    nominal_thickness:
+      value: 6.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      calculated_thickness:
+        value: 1.21058824
+        unit: mm
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 100.0
+        unit: percent
+        rel_tol: 1.0e-06
+      lug_load:
+        value: 39.2266
+        unit: kN
+        rel_tol: 1.0e-06
+      lug_breaking_load:
+        value: 156.9064
+        unit: kN
+        rel_tol: 1.0e-06
+      bottom_thickness:
+        value: 6.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2005-V2
+  title: Tall 6 m tank without radiography, heavy liquid
+  kind: hand_calculation
+  source: 4.9·6·14.7·1.2/(145·0.70) + 2 = 7.11 mm.
+  inputs:
+    diameter:
+      value: 6.0
+      unit: m
+    liquid_level:
+      value: 15.0
+      unit: m
+    specific_gravity: 1.2
+    radiography: none
+    corrosion_allowance:
+      value: 2.0
+      unit: mm
+    bottom_allowance:
+      value: 1.0
+      unit: mm
+    nominal_thickness:
+      value: 7.0
+      unit: mm
+    empty_mass:
+      value: 12000.0
+      unit: kg
+    lugs: 4
+  expect:
+    warnings:
+    - too_thin
+    results:
+      required_thickness:
+        value: 7.10951724
+        unit: mm
+        rel_tol: 1.0e-06
+      bottom_thickness:
+        value: 7.0
+        unit: mm
+        rel_tol: 1.0e-06
+      utilization:
+        value: 101.564532
+        unit: percent
+        rel_tol: 1.0e-06
+      joint_efficiency:
+        value: 0.7
+        unit: '1'
+        rel_tol: 1.0e-06
+      lug_load:
+        value: 58.8399
+        unit: kN
+        rel_tol: 1.0e-06
+- id: T-2005-X1
+  title: Same shell formula as mechanical/T-2004
+  kind: cross_check
+  source: T-2004 gives the same calculated thickness.
+  inputs:
+    diameter:
+      value: 6.0
+      unit: m
+    liquid_level:
+      value: 15.0
+      unit: m
+    specific_gravity: 1.2
+    radiography: none
+    corrosion_allowance:
+      value: 2.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      calculated_thickness:
+        value: 7.10951724
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2005-B1
+  title: Exactly 3.2 m
+  kind: boundary
+  source: 4.8 mm still counts.
+  inputs:
+    diameter:
+      value: 3.2
+      unit: m
+    liquid_level:
+      value: 9.0
+      unit: m
+    specific_gravity: 1.0
+  expect:
+    no_warnings: true
+    results:
+      minimum_thickness:
+        value: 4.8
+        unit: mm
+        rel_tol: 1.0e-06
+      required_thickness:
+        value: 4.8
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2005-B2
+  title: Light liquid
+  kind: boundary
+  source: G = 0.8 counts as 1.
+  inputs:
+    diameter:
+      value: 3.5
+      unit: m
+    liquid_level:
+      value: 9.0
+      unit: m
+    specific_gravity: 0.8
+  expect:
+    warnings:
+    - water_counts
+    results:
+      calculated_thickness:
+        value: 1.21058824
+        unit: mm
+        rel_tol: 1.0e-06
+- id: T-2005-R1
+  title: Larger than 6 m
+  kind: reject
+  source: D = 6.5 m.
+  inputs:
+    diameter:
+      value: 6.5
+      unit: m
+    liquid_level:
+      value: 9.0
+      unit: m
+    specific_gravity: 1.0
+  expect_error: out_of_scope

@@ -272,3 +272,40 @@ def test_old_steel_is_cleared_exactly_at_the_temperature_of_the_curve(thickness)
     limit = out("T-7007", metal_temperature=q(-10.0, "degC"), **tank)["exemption_temperature"]
     assert out("T-7007", metal_temperature=q(limit + 0.01, "degC"), **tank)["acceptable"] == 1.0
     assert out("T-7007", metal_temperature=q(limit - 0.01, "degC"), **tank)["acceptable"] == 0.0
+
+
+FLOATING = {
+    "roof_diameter": q(39.6, "m"),
+    "tank_diameter": q(40.0, "m"),
+    "compartments": 16,
+    "rim_height": q(900.0, "mm"),
+    "roof_mass": q(150000.0, "kg"),
+    "specific_gravity": 0.85,
+}
+
+
+def test_many_small_compartments_make_the_flooded_roof_sink_like_the_sound_one():
+    roof = {**FLOATING, "compartments": 200, "ring_width": q(0.05, "m")}
+    result = out("T-4202", **roof)
+    assert result["flooded_draft"] == pytest.approx(result["normal_draft"], rel=1e-3)
+    assert result["tilt"] < 0.01
+
+
+def test_a_ring_of_pontoons_sinks_deeper_and_tilts_more_than_a_double_deck():
+    pontoon = out("T-4201", pontoon_width=q(4.0, "m"), deck_mass=q(1.0, "kg"), **FLOATING)
+    double = out("T-4202", ring_width=q(4.0, "m"), **FLOATING)
+    assert pontoon["flooded_draft"] > double["flooded_draft"]
+    assert pontoon["tilt"] > double["tilt"]
+
+
+def test_the_needed_reinforcing_plate_just_replaces_the_hole():
+    nozzle = {
+        "hole_diameter": q(520.0, "mm"),
+        "shell_thickness": q(12.0, "mm"),
+        "required_shell_thickness": q(10.5, "mm"),
+        "plate_width": q(1000.0, "mm"),
+        "neck_thickness": q(9.5, "mm"),
+        "neck_outside": q(150.0, "mm"),
+    }
+    needed = out("T-2201", plate_thickness=q(5.0, "mm"), **nozzle)["required_plate_thickness"]
+    assert out("T-2201", plate_thickness=q(needed, "mm"), **nozzle)["utilization"] == pytest.approx(100.0)

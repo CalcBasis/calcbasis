@@ -11,7 +11,7 @@ export type FigureName = 'bolted-joint' | 'thread-profile' | 'fillet-section' | 
   | 'pipe-anchors' | 'surge-line' | 'guided-cantilever' | 'expansion-loop' | 'flex-layout'
   | 'pipe-span' | 'insulated-pipe' | 'pump-suction' | 'nozzle' | 'relief-valve'
   | 'i-section' | 'box-section' | 'column-buckling' | 'beam-ltb'
-  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
+  | 'vessel-head' | 'vessel-cone' | 'vessel-level' | 'tank-level' | 'tank-shapes' | 'tank-courses' | 'tank-stress' | 'tank-bottom-edge' | 'tank-shell-load' | 'tank-roof' | 'tank-girder' | 'tank-wind' | 'tank-lift' | 'tank-opening' | 'tank-opening-gaps' | 'tank-rafters' | 'tank-floating-roof' | 'tank-roof-drain' | 'tank-roof-legs' | 'tank-internal-roof' | 'tank-vents' | 'tank-corroded-area' | 'tank-thickness-time' | 'tank-bottom-corrosion' | 'tank-fracture-curve' | 'tank-repair' | 'tank-hot-tap' | 'tank-shape-errors' | 'tank-pressure' | 'tank-roof-joint' | 'tank-flood' | 'tank-ring-section' | 'tank-spectrum' | 'tank-seismic' | 'tank-slosh' | 'tank-dynamic-hoop' | 'tank-uplift' | 'tank-buckle' | 'tank-anchor' | 'tank-slide' | 'flat-cover' | 'exchanger-temps'
   | 'wind-profile'
   | 'fit-zones' | 'dimension-chain' | 'shaft-loads' | 'keyed-joint' | 'rolling-bearing' | 'rotor-shaft' | 'torsional-chain' | 'press-fit' | 'involute-string' | 'gear-tooth' | 'gear-mesh' | 'contact-path' | 'shifted-teeth' | 'rack-pinion' | 'gear-gauge' | 'gear-forces' | 'gear-blank' | 'bevel-pair' | 'bevel-forces' | 'worm-gear' | 'worm-shaft' | 'gearbox-heat' | 'planetary-set' | 'coil-spring' | 'spring-group' | 'spring-buckling' | 'spring-side-load' | 'rect-wire-spring' | 'nested-springs' | 'extension-spring' | 'torsion-spring' | 'torsion-bar' | 'disc-clutch' | 'cone-clutch' | 'speed-lines' | 'centrifugal-clutch' | 'jaw-clutch' | 'roller-freewheel' | 'block-brake' | 'drum-shoes' | 'band-brake' | 'caliper-disc' | 'heat-steps' | 'hot-drum' | 'offset-body' | 'screw-drive' | 'start-torque' | 'motion-profile' | 'duty-cycle' | 'drive-train' | 'inclined-load' | 'rolling-wheel' | 'torque-diagram' | 'rim-flywheel' | 'spinning-disc' | 'cam-motion' | 'disc-cam' | 'rocker-cam' | 'cam-curvature' | 'cam-contact' | 'cam-spring' | 'barrel-cam' | 'eccentric-cam' | 'bell-limits' | 'bell-overlap' | 'curved-beam' | 'strain-life' | 'drop-mass' | 'keyway-section' | 'bar-torsion' | 'cross-pin' | 'load-zone' | 'elastic-cube' | 'wear-slider' | 'oil-cooling' | 'ball-groove' | 'ball-race' | 'preload-curves' | 'tooth-root' | 'stepped-planets' | 'spiral-spring' | 'ring-spring' | 'oring-groove' | 'face-seal' | 'stuffing-box' | 'linear-carriages' | 'load-steps' | 'life-curve' | 'woodruff-key' | 'spline-section' | 'taper-hub' | 'rope-reeving' | 'capstan' | 'hanging-rope' | 'rope-drum' | 'braking-vehicle' | 'friction-wheels' | 'bonded-lap' | 'bond-stress' | 'journal-bearing' | 'inclined-pad' | 'squeeze-film' | 'hydrostatic-pad' | 'restrictor' | 'plain-bush' | 'pressed-bush' | 'conical-spring' | 'leaf-spring' | 'mounted-machine' | 'mount-plan' | 'buffer-stop' | 'coupling-drive' | 'sleeve-coupling' | 'pin-bush' | 'cardan-shaft' | 'safety-coupling' | 'mechanism-joints' | 'four-bar' | 'slider-crank' | 'slotted-arm' | 'geneva-drive' | 'ratchet-pawl' | 'toggle-links' | 'eccentric-clamp' | 'belt-drive' | 'belt-loop' | 'belt-power-curve' | 'span-vibration' | 'sprocket' | 'hanging-chain' | 'hertz-contact' | 'contact-depth' | 'oil-film' | 'haigh-diagram' | 'stress-element' | 'shaft-beam' | 'shaft-growth' | 'geared-shafts' | 'cylinder-section'
   | 'settling-droplet' | 'gas-drum' | 'vertical-separator' | 'decanter' | 'stirred-tank' | 'similar-tanks' | 'cyclone' | 'particle-bed' | 'surge-drum' | 'expansion-tank';
@@ -1785,6 +1785,11 @@ export const FIGURES: Record<string, FigureSpec> = {
     labels: { D: 'D', HL: 'H_L', z: 'z', H: 'H', t: 't_n' },
     caption: 'Plate thickness is drawn much too large. The liquid above the lower edge of the red course decides its thickness.',
   },
+  'mechanical/T-2005': {
+    figure: 'tank-lift', title: 'Tank on the crane',
+    labels: { D: 'D', H: 'H', P: 'P_L', tn: 't_n' },
+    caption: 'The lifting lugs sit in pairs at the top of the tank. The slings pull straight up with a spreader beam.',
+  },
   'mechanical/T-2006': {
     figure: 'tank-pressure', title: 'Gas above the liquid',
     labels: { P: 'P', D: 'D', H: 'H_L', dH: 'Δ H', t: 't_n' },
@@ -1809,6 +1814,16 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'tank-shell-load', title: 'Pressure and movement of the wall',
     labels: { D: 'D', H: 'H', z: 'z', p: 'p', w: 'w' },
     caption: 'The movement of the wall, drawn dashed, is much too large here. Near the bottom the plate holds the wall back.',
+  },
+  'mechanical/T-2201': {
+    figure: 'tank-opening', title: 'Nozzle in a tank shell',
+    labels: { Dh: 'D_h', Wp: 'W_p', t: 't', Tp: 'T_p', tn: 't_n', lo: 'l_o', li: 'l_i' },
+    caption: 'Section on the vertical line through the nozzle. The red metal replaces what was cut out. Thicknesses are drawn much too large.',
+  },
+  'mechanical/T-2203': {
+    figure: 'tank-opening-gaps', title: 'Openings between the welds',
+    labels: { A: 'A', B: 'B', C: 'C', E: 'E' },
+    caption: 'View of a course with a reinforced opening and a second one. Heavy lines are the welds of the shell.',
   },
   'mechanical/T-3001': {
     figure: 'tank-bottom-edge', title: 'Edge of the tank bottom',
@@ -1844,6 +1859,41 @@ export const FIGURES: Record<string, FigureSpec> = {
     figure: 'tank-pressure', title: 'Uplift and counterweight',
     labels: { P: 'P', D: 'D', Ws: 'W_s', Wr: 'W_r', WC: 'W_C' },
     caption: 'If the pressure is stronger than the weight of shell and roof, anchors have to hold the tank to its foundation.',
+  },
+  'mechanical/T-4101': {
+    figure: 'tank-rafters', title: 'Roof plate on its rafters',
+    labels: { b: 'b', D: 'D', th: 't_h', p: 'p' },
+    caption: 'Rafters run from the shell to a ring of girders. The plate spans between them.',
+  },
+  'mechanical/T-4201': {
+    figure: 'tank-floating-roof', title: 'Pontoon roof',
+    labels: { D: 'D', Dr: 'D_r', w: 'w', hr: 'h_r', hd: 'h_d', d: 'd_n' },
+    caption: 'The ring of pontoons carries the thin deck in the middle. Heights are drawn much too large.',
+  },
+  'mechanical/T-4202': {
+    figure: 'tank-floating-roof', title: 'Double-deck roof',
+    labels: { D: 'D', Dr: 'D_r', w: 'w', hr: 'h_r', d: 'd_n', two: 'm_r' },
+    caption: 'Two decks with compartments between them over the full area. Heights are drawn much too large.',
+  },
+  'mechanical/T-4206': {
+    figure: 'tank-roof-drain', title: 'Drain of a floating roof',
+    labels: { D: 'D', i: 'i_r', h: 'h', d: 'd_i', v: 'v' },
+    caption: 'Rain runs to the sump and through a jointed pipe inside the liquid to a valve at the shell.',
+  },
+  'mechanical/T-4207': {
+    figure: 'tank-roof-legs', title: 'Roof on its legs',
+    labels: { Dr: 'D_r', q: 'q', L: 'L', P: 'P', do: 'd_o', t: 't' },
+    caption: 'The tank is empty and the roof stands on pipe legs. On the right a section of a leg.',
+  },
+  'mechanical/T-4210': {
+    figure: 'tank-internal-roof', title: 'Internal floating roof',
+    labels: { W: 'W_r', B: 'B', Fs: 'F_s', V: 'V' },
+    caption: 'A light deck on tubes under a fixed roof. The seals drag it down while the tank is filled.',
+  },
+  'mechanical/T-4211': {
+    figure: 'tank-vents', title: 'Vents above an internal floating roof',
+    labels: { D: 'D', s: 's', Av: 'A_v', Ac: 'A_c' },
+    caption: 'Left the tank from the side, right the roof from above with its vents.',
   },
   'mechanical/T-5001': {
     figure: 'tank-girder', title: 'Ring at the top of an open tank',
