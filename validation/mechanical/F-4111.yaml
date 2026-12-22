@@ -1,0 +1,106 @@
+calculation: mechanical/F-4111
+cases:
+- id: F-4111-V1
+  title: Lift with 80 bar of load pressure
+  kind: hand_calculation
+  source: The valve closes at 1.4 x 50 = 70 L/min. A burst hose lets 219.08902 L/min out. 70 L/min need 8.166667 bar.
+  inputs:
+    working_flow: 50 L/min
+    rated_flow: 60 L/min
+    rated_pressure_drop: 6 bar
+    load_pressure: 80 bar
+    bore_diameter: 80 mm
+  expect:
+    no_warnings: true
+    results:
+      closing_flow:
+        value: 70.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      burst_flow:
+        value: 219.089023
+        unit: L/min
+        rel_tol: 1.0e-06
+      burst_over_closing:
+        value: 3.12984319
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_load_pressure:
+        value: 8.16666667
+        unit: bar
+        rel_tol: 1.0e-06
+      working_speed:
+        value: 0.165786399
+        unit: m/s
+        rel_tol: 1.0e-06
+      speed_at_closing:
+        value: 0.232100959
+        unit: m/s
+        rel_tol: 1.0e-06
+- id: F-4111-V2
+  title: Empty platform
+  kind: hand_calculation
+  source: 5 bar push only 54.77226 L/min through the open valve.
+  inputs:
+    working_flow: 50 L/min
+    rated_flow: 60 L/min
+    rated_pressure_drop: 6 bar
+    load_pressure: 5 bar
+  expect:
+    warnings:
+    - does_not_close
+    results:
+      burst_flow:
+        value: 54.7722558
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-4111-V3
+  title: Valve set too low
+  kind: hand_calculation
+  source: 55 L/min are below 70 L/min.
+  inputs:
+    working_flow: 50 L/min
+    rated_flow: 60 L/min
+    rated_pressure_drop: 6 bar
+    set_flow: 55 L/min
+  expect:
+    warnings:
+    - closes_in_service
+    results:
+      closing_flow:
+        value: 55.0
+        unit: L/min
+        rel_tol: 1.0e-06
+- id: F-4111-B1
+  title: Load that just closes the valve
+  kind: boundary
+  source: At the least load pressure the burst flow is the closing flow, so it is not safe yet.
+  inputs:
+    working_flow: 50 L/min
+    rated_flow: 60 L/min
+    rated_pressure_drop: 6 bar
+    set_flow: 120 L/min
+    load_pressure: 24 bar
+  expect:
+    warnings:
+    - does_not_close
+    results:
+      burst_flow:
+        value: 120.0
+        unit: L/min
+        rel_tol: 1.0e-06
+      burst_over_closing:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      least_load_pressure:
+        value: 24.0
+        unit: bar
+        rel_tol: 1.0e-06
+- id: F-4111-R1
+  title: No working flow
+  kind: reject
+  source: The closing flow is set from the working flow.
+  inputs:
+    working_flow: 0 L/min
+  expect_error: out_of_scope

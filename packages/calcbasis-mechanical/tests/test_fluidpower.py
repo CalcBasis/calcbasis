@@ -1059,3 +1059,54 @@ def test_nitrogen_comes_close_to_the_ideal_gas_at_low_pressure():
     ]
     assert ratios[0] == pytest.approx(1.0, abs=0.01)
     assert ratios[0] > ratios[1] > ratios[2]
+
+
+def test_mean_exponent_gives_the_gas_volumes_of_the_real_gas_accumulator():
+    fast = _run(
+        "F-6003",
+        accumulator_volume="10 L",
+        precharge_pressure="180 bar",
+        minimum_pressure="220 bar",
+        maximum_pressure="330 bar",
+        gas_temperature="40 degC",
+        discharge="fast",
+    )
+    n = _run("F-6002", pressure="330 bar", gas_temperature="40 degC", end_pressure="220 bar")["mean_exponent"]
+    ratio = (331.01325 / 221.01325) ** (1.0 / n)
+    assert fast["gas_volume_low"] / fast["gas_volume_high"] == pytest.approx(ratio, rel=1e-6)
+
+
+def test_blend_does_not_depend_on_which_oil_is_named_first():
+    one = _run("F-1108", viscosity_a="22 mm**2/s", viscosity_b="150 mm**2/s", share_b=0.3)
+    other = _run("F-1108", viscosity_a="150 mm**2/s", viscosity_b="22 mm**2/s", share_b=0.7)
+    assert one["blend_viscosity"] == pytest.approx(other["blend_viscosity"])
+
+
+def test_oil_has_the_limit_viscosity_at_the_end_of_its_window():
+    oil = {"viscosity_1": "46 mm**2/s", "viscosity_2": "6.8 mm**2/s"}
+    window = _run("F-1107", **oil)
+    for key, viscosity in (("lowest_start_temperature", 1000.0), ("highest_temperature", 10.0)):
+        at_end = _run("F-1107", **oil, working_temperature=f"{window[key]} degC")
+        assert at_end["viscosity_at_work"] == pytest.approx(viscosity)
+
+
+def test_aftercooler_heat_does_not_depend_on_how_the_cooling_is_split():
+    air = {"intake_flow": "10 m**3/min", "intake_temperature": "25 degC", "pressure": "7 bar"}
+    dry = {**air, "relative_humidity": 0.0}
+    whole = _run("F-9309", **dry, inlet_temperature="170 degC", outlet_temperature="30 degC")["heat_load"]
+    first = _run("F-9309", **dry, inlet_temperature="170 degC", outlet_temperature="80 degC")["heat_load"]
+    second = _run("F-9309", **dry, inlet_temperature="80 degC", outlet_temperature="30 degC")["heat_load"]
+    assert first + second == pytest.approx(whole)
+
+
+def test_heaviest_load_on_the_guide_brings_the_load_factor_to_one():
+    guide = {
+        "offset_along": "50 mm",
+        "offset_height": "30 mm",
+        "mean_speed": "400 mm/s",
+        "allowed_mass": "40 kg",
+        "allowed_static_pitch_moment": "20 N*m",
+        "allowed_dynamic_pitch_moment": "15 N*m",
+    }
+    mass = _run("F-9109", mass="5 kg", **guide)["largest_mass"]
+    assert _run("F-9109", mass=f"{mass} kg", **guide)["load_factor_sum"] == pytest.approx(1.0)

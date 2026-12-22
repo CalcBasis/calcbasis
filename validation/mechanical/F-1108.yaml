@@ -1,0 +1,92 @@
+calculation: mechanical/F-1108
+cases:
+- id: F-1108-V1
+  title: Half VG 46, half VG 100
+  kind: hand_calculation
+  source: 'ln ln of the shifted viscosity is averaged: 66.687012 mm²/s, less than the plain mean of 73.'
+  inputs:
+    viscosity_a: 46 mm**2/s
+    viscosity_b: 100 mm**2/s
+    share_b: 0.5
+  expect:
+    no_warnings: true
+    results:
+      blend_viscosity:
+        value: 66.6870115
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      linear_mean:
+        value: 73.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: F-1108-V2
+  title: VG 68 made from 200 L of VG 46
+  kind: hand_calculation
+  source: Share 0.52509036 of VG 100, so 221.13275 L for 200 L.
+  inputs:
+    viscosity_a: 46 mm**2/s
+    viscosity_b: 100 mm**2/s
+    target_viscosity: 68 mm**2/s
+    volume_a: 200 L
+  expect:
+    no_warnings: true
+    results:
+      share_of_b:
+        value: 0.525090364
+        unit: '1'
+        rel_tol: 1.0e-06
+      volume_b:
+        value: 221.132748
+        unit: L
+        rel_tol: 1.0e-06
+      total_volume:
+        value: 421.132748
+        unit: L
+        rel_tol: 1.0e-06
+      blend_viscosity:
+        value: 68.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: F-1108-V3
+  title: Thin oil below 2 mm²/s
+  kind: hand_calculation
+  source: 'Here the third term of the shift counts: exp(−1.47 − 2.76 − 1.1475) = 0.0046194 at 1.5 mm²/s. The blend has 2.185681
+    mm²/s.'
+  inputs:
+    viscosity_a: 1.5 mm**2/s
+    viscosity_b: 30 mm**2/s
+    share_b: 0.2
+  expect:
+    no_warnings: true
+    results:
+      blend_viscosity:
+        value: 2.18568056
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+- id: F-1108-B1
+  title: Pure oil A
+  kind: boundary
+  source: Without oil B the blend is oil A.
+  inputs:
+    viscosity_a: 46 mm**2/s
+    viscosity_b: 100 mm**2/s
+    share_b: 0
+  expect:
+    results:
+      blend_viscosity:
+        value: 46.0
+        unit: mm**2/s
+        rel_tol: 1.0e-06
+      share_of_b:
+        value: 0.0
+        unit: '1'
+        abs_tol: 1.0e-09
+- id: F-1108-R1
+  title: Thinner than both oils
+  kind: reject
+  source: No blend is thinner than the thinner oil.
+  inputs:
+    viscosity_a: 46 mm**2/s
+    viscosity_b: 100 mm**2/s
+    target_viscosity: 32 mm**2/s
+  expect_error: out_of_scope

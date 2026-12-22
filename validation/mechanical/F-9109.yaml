@@ -1,0 +1,145 @@
+calculation: mechanical/F-9109
+cases:
+- id: F-9109-P1
+  title: Horizontal MY1MW40-500
+  kind: published
+  source: 'SMC catalogue MY1, example of a horizontal mounting (with g = 9.8). Printed: m 6.525 kg, X 138.5, Y 29.6, Z 37.4
+    mm, 200 mm/s; M1 8.86, M2 1.89, M1E 2.23, M3E 1.77 N·m, F_E 179.1 N; sum of the load factors 0.67.'
+  inputs:
+    mass: 6.525 kg
+    offset_along: 138.5 mm
+    offset_across: 29.6 mm
+    offset_height: 37.4 mm
+    mean_speed: 200 mm/s
+    allowed_mass: 84 kg
+    allowed_static_pitch_moment: 59 N*m
+    allowed_static_roll_moment: 24 N*m
+    allowed_dynamic_pitch_moment: 42.1 N*m
+    allowed_dynamic_yaw_moment: 5.7 N*m
+  expect:
+    no_warnings: true
+    results:
+      load_factor_sum:
+        value: 0.67
+        unit: '1'
+        rel_tol: 0.005
+      impact_force:
+        value: 179.1
+        unit: N
+        rel_tol: 0.001
+      static_pitch_moment:
+        value: 8.86
+        unit: N*m
+        rel_tol: 0.001
+      static_roll_moment:
+        value: 1.89
+        unit: N*m
+        rel_tol: 0.003
+      dynamic_pitch_moment:
+        value: 2.23
+        unit: N*m
+        rel_tol: 0.002
+      dynamic_yaw_moment:
+        value: 1.77
+        unit: N*m
+        rel_tol: 0.002
+- id: F-9109-P2
+  title: Impact force of the MY2H40G-500 on a wall
+  kind: published
+  source: 'SMC catalogue MY2, example of a wall mounting. Printed: 7.525 kg at 300 mm/s, F_E 309.7 N (with g = 9.8). No
+    moment limits are given here, so the three moments are only reported.'
+  inputs:
+    mass: 7.525 kg
+    offset_along: 140.1 mm
+    offset_across: 53.6 mm
+    offset_height: 38.1 mm
+    mean_speed: 300 mm/s
+    mounting: wall
+    allowed_mass: 100 kg
+  expect:
+    warnings:
+    - no_limit_static_roll
+    - no_limit_static_yaw
+    - no_limit_dynamic_pitch
+    - no_limit_dynamic_yaw
+    results:
+      impact_force:
+        value: 309.7
+        unit: N
+        rel_tol: 0.001
+- id: F-9109-V1
+  title: 10 kg on a wall at 500 mm/s
+  kind: hand_calculation
+  source: Weight 98.0665 N, impact 686.4655 N. Static 5.88399 and 4.90332 N·m, dynamic 13.72931 and 6.86465 N·m; the factors
+    add up to 1.801753.
+  inputs:
+    mass: 10 kg
+    offset_along: 50 mm
+    offset_across: 30 mm
+    offset_height: 60 mm
+    mean_speed: 500 mm/s
+    mounting: wall
+    allowed_mass: 50 kg
+    allowed_static_roll_moment: 20 N*m
+    allowed_static_yaw_moment: 30 N*m
+    allowed_dynamic_pitch_moment: 20 N*m
+    allowed_dynamic_yaw_moment: 15 N*m
+  expect:
+    warnings:
+    - guide_overloaded
+    results:
+      load_factor_sum:
+        value: 1.80175283
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_mass:
+        value: 5.55015084
+        unit: kg
+        rel_tol: 1.0e-06
+      static_roll_moment:
+        value: 5.88399
+        unit: N*m
+        rel_tol: 1.0e-06
+      static_yaw_moment:
+        value: 4.903325
+        unit: N*m
+        rel_tol: 1.0e-06
+      static_pitch_moment:
+        value: 0.0
+        unit: N*m
+        abs_tol: 1.0e-09
+      dynamic_pitch_moment:
+        value: 13.72931
+        unit: N*m
+        rel_tol: 1.0e-06
+      dynamic_yaw_moment:
+        value: 6.864655
+        unit: N*m
+        rel_tol: 1.0e-06
+- id: F-9109-B1
+  title: Load centred on the slide
+  kind: boundary
+  source: Without offsets only the mass counts, and the full mass is just allowed.
+  inputs:
+    mass: 50 kg
+    mean_speed: 300 mm/s
+    allowed_mass: 50 kg
+  expect:
+    results:
+      load_factor_sum:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      largest_mass:
+        value: 50.0
+        unit: kg
+        rel_tol: 1.0e-06
+- id: F-9109-R1
+  title: No mass
+  kind: reject
+  source: The slide must carry something.
+  inputs:
+    mass: 0 kg
+    mean_speed: 300 mm/s
+    allowed_mass: 50 kg
+  expect_error: out_of_scope

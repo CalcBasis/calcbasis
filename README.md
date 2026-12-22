@@ -80,8 +80,8 @@ Numbers from the catalog on 2026-12-22. New groups are added as they pass their 
 
 | | |
 | --- | --- |
-| **Calculations** | **1,499** in total: 1,387 open source, 112 closed source in the hosted service |
-| **Verification cases** | **9,233**: 701 from published literature, 3,971 hand calculations, 311 cross-checks, 1,863 boundary and 2,387 reject cases |
+| **Calculations** | **1,516** in total: 1,404 open source, 112 closed source in the hosted service |
+| **Verification cases** | **9,316**: 711 from published literature, 4,008 hand calculations, 311 cross-checks, 1,880 boundary and 2,406 reject cases |
 | **Codes and methods** | AISC 360, EN 1993 (parts 1-1 to 1-11), EN 1994, GB 50017, GB 50018, JGJ 99, ASME B31.1 / B31.3, ASME VIII, GB/T 150, GB/T 151, API 520, TEMA, VDI 2230, ISO 898, IIW, BS 7608, DNV-RP-C203, NASA-STD-5020, ASCE 7, EN 1991-1-4, GB 50009, and the classic fluid, heat transfer and mechanics literature |
 | **Languages** | Search works in English and Chinese; every calculation has an English and a Chinese name |
 | **Errata** | 14 confirmed errors, all fixed and [logged in public](ERRATA.md) |
@@ -260,43 +260,45 @@ and disc springs follow.
 </details>
 
 <details>
-<summary><b>💧 Hydraulics and pneumatics</b> · 229 open, more being added</summary>
+<summary><b>💧 Hydraulics and pneumatics</b> · 246 open, more being added</summary>
 
 <br>
 
 | Group | Open |
 | --- | ---: |
-| [Fluid power basics](https://calcbasis.com/calculations/mechanical/fluid-power-basics/) | 14 |
-| [Hydraulic pumps and motors](https://calcbasis.com/calculations/mechanical/hydraulic-pumps-motors/) | 33 |
-| [Hydraulic cylinders](https://calcbasis.com/calculations/mechanical/hydraulic-cylinders/) | 37 |
-| [Hydraulic valves, orifices and leakage](https://calcbasis.com/calculations/mechanical/hydraulic-valves-leakage/) | 36 |
-| [Hydraulic filters](https://calcbasis.com/calculations/mechanical/hydraulic-filters/) | 3 |
-| [Hydraulic lines and hoses](https://calcbasis.com/calculations/mechanical/hydraulic-lines/) | 7 |
-| [Hydraulic accumulators](https://calcbasis.com/calculations/mechanical/hydraulic-accumulators/) | 15 |
+| [Fluid power basics](https://calcbasis.com/calculations/mechanical/fluid-power-basics/) | 17 |
+| [Hydraulic pumps and motors](https://calcbasis.com/calculations/mechanical/hydraulic-pumps-motors/) | 36 |
+| [Hydraulic cylinders](https://calcbasis.com/calculations/mechanical/hydraulic-cylinders/) | 38 |
+| [Hydraulic valves, orifices and leakage](https://calcbasis.com/calculations/mechanical/hydraulic-valves-leakage/) | 38 |
+| [Hydraulic filters](https://calcbasis.com/calculations/mechanical/hydraulic-filters/) | 6 |
+| [Hydraulic lines and hoses](https://calcbasis.com/calculations/mechanical/hydraulic-lines/) | 9 |
+| [Hydraulic accumulators](https://calcbasis.com/calculations/mechanical/hydraulic-accumulators/) | 16 |
 | [Heating and cooling of hydraulic systems](https://calcbasis.com/calculations/mechanical/hydraulic-heat-balance/) | 8 |
 | [Loads, pump flow and reservoir of hydraulic systems](https://calcbasis.com/calculations/mechanical/hydraulic-system-sizing/) | 15 |
 | [Pressure build-up and dynamics of hydraulic drives](https://calcbasis.com/calculations/mechanical/hydraulic-dynamics/) | 17 |
-| [Pneumatics](https://calcbasis.com/calculations/mechanical/pneumatics/) | 12 |
-| [Compressed air supply and flow](https://calcbasis.com/calculations/mechanical/compressed-air/) | 22 |
+| [Pneumatics](https://calcbasis.com/calculations/mechanical/pneumatics/) | 13 |
+| [Compressed air supply and flow](https://calcbasis.com/calculations/mechanical/compressed-air/) | 23 |
 | [Vacuum handling](https://calcbasis.com/calculations/mechanical/vacuum-handling/) | 10 |
 
 Hydraulic power, size, true displacement from a test, flow, flow ripple, piston motion, noise, torque, friction losses
 and efficiency of pumps and motors, the load on gears and bearings of gear pumps, the pv value of pistons and slippers,
-power limiters, pumps at variable speed, motors in series and in parallel, high-low double pumps, hydrostatic and
-traction drives with their torque and power range, charge pumps and loop flushing, braking, hand pumps, starting torque,
-winches and rotating loads, load force, pump pressure, bore, wall and barrel expansion, force, speed, cushioning, end
-stop impact, stick-slip, tilting, drift, side load and rod buckling of cylinders, their volume and mass, heads held by
-bolted flanges, tie rods, threads, split rings or wire rings, stop tubes, trunnions, the piston on its rod, scissor
-lifts, cylinders that move together, run ahead of the pump or work in a closed circuit, plunger, double-rod, tandem and
-telescopic cylinders with their sleeves, and cylinders in series, the regenerative circuit, pressure boosters, orifices,
-also with thick oil, short holes, throttles and their drift with the oil temperature, spool, notch and poppet openings,
-flow forces, solenoids, direct and pilot-operated relief, reducing, sequence, check, flow control, servo, three-way,
-cartridge and counterbalance valves, pressure drop curves, leakage, friction and side force in gaps, single-rod
-cylinders on servo valves, line bore and pressure drop, also with cold oil, pump inlet pressure, hose length, swelling
-and whip, filters and offline cleaning, density, compressibility, water content, specific heat and thermal conductivity
-of the oil, its viscosity over temperature and pressure, force between two pistons, air bubbles under pressure, gas
-laws, accumulators for energy, emergencies, pulsation, shocks and thermal expansion, with nitrogen as a real gas or with
-gas bottles, weight and spring accumulators, the time to empty an accumulator, pressure compensators under water,
+case drain, side load on the shaft, progressing cavity pumps, power limiters, pumps at variable speed, motors in series
+and in parallel, high-low double pumps, hydrostatic and traction drives with their torque and power range, charge pumps
+and loop flushing, braking, hand pumps, starting torque, winches and rotating loads, load force, pump pressure, bore,
+wall and barrel expansion, ports, force, speed, cushioning, end stop impact, stick-slip, tilting, drift, side load and
+rod buckling of cylinders, their volume and mass, heads held by bolted flanges, tie rods, threads, split rings or wire
+rings, stop tubes, trunnions, the piston on its rod, scissor lifts, cylinders that move together, run ahead of the pump
+or work in a closed circuit, plunger, double-rod, tandem and telescopic cylinders with their sleeves, and cylinders in
+series, the regenerative circuit, pressure boosters, orifices, also with thick oil, short holes, throttles and their
+drift with the oil temperature, spool, notch and poppet openings, flow forces, solenoids, direct and pilot-operated
+relief, reducing, sequence, check, flow control, servo, three-way, cartridge, hose burst and counterbalance valves, flow
+dividers, pressure drop curves, leakage, friction and side force in gaps, single-rod cylinders on servo valves, line
+bore and pressure drop, also with cold oil, pump inlet pressure, tube clamps, hose length, its change under pressure,
+swelling and whip, filters, their life and offline cleaning, cleanliness codes, tank breathers, density,
+compressibility, water content, specific heat and thermal conductivity of the oil, its viscosity over temperature and
+pressure, viscosity grades and blends, force between two pistons, air bubbles under pressure, gas laws, accumulators for
+energy, emergencies, pulsation, shocks and thermal expansion, with nitrogen as a real gas and its adiabatic exponent or
+with gas bottles, weight and spring accumulators, the time to empty an accumulator, pressure compensators under water,
 hydropneumatic springs, load and work cycles, circuit efficiency, supply systems compared, press filling, reservoirs,
 their walls, air cushion, oil level and air release, pressure build-up and decompression, surges, natural frequency,
 also on an elastic frame, speed droop, position control, its ramps and its error under load and from the valve, the
@@ -304,8 +306,9 @@ reliability of valves in safety functions, the B10 life from a life test, the he
 offline cooling loop and heater, pneumatic cylinders, their speed and stiffness, also with an oil brake, rotary
 actuators, air motors, pneumatic muscles, grippers, valves, also from a flow test, blow nozzles, pressure boosters,
 compressors, their power, yearly cost and heat recovery, altitude, free air, leaks and leak tests, receivers and their
-filling time and temperature, ring mains, signal tubes, dew point, condensate and dryers, and vacuum levels, grippers,
-also without contact, reservoirs, lines, suction rate and release time. Seals and complete circuits follow.
+filling time and temperature, ring mains, signal tubes, dew point, condensate, aftercoolers and dryers, and vacuum
+levels, grippers, also without contact, reservoirs, lines, suction rate and release time. Seals and complete circuits
+follow.
 
 </details>
 
@@ -440,7 +443,7 @@ access, no account, no metering. Locally, `report_issue` only returns a link to 
 }
 ```
 
-The local server runs the 1,387 open calculations. The closed-source ones are only in the hosted service.
+The local server runs the 1,404 open calculations. The closed-source ones are only in the hosted service.
 
 The packages are not on PyPI in a usable version yet (the names are reserved). Once they are,
 `pip install "calcbasis[mcp]" calcbasis-mechanical` will provide the `calcbasis-mcp` command without a
