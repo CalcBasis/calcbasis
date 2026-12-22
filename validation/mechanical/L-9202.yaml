@@ -1,0 +1,179 @@
+calculation: mechanical/L-9202
+cases:
+- id: L-9202-V1
+  title: Wall 4 m high at 2 m/h
+  kind: hand_calculation
+  source: t0 = 200/40 = 5 h; 0.28 x 24 x 5 x 1.0 x sqrt(2) = 47.52 < 96
+  inputs:
+    concrete_height: &id004
+      value: 4.0
+      unit: m
+    placing_rate: &id001
+      value: 2.0
+      unit: m/h
+    slump: &id002
+      value: 160.0
+      unit: mm
+    concrete_temperature: &id003
+      value: 25.0
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 47.5175757
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      effective_head:
+        value: 1.97989899
+        unit: m
+        rel_tol: 1.0e-06
+      hydrostatic_pressure:
+        value: 96.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      rate_pressure:
+        value: 47.5175757
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      setting_time:
+        value: 5.0
+        unit: h
+        rel_tol: 1.0e-06
+      force_per_width:
+        value: 143.030303
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-9202-V2
+  title: Stiffer concrete with tested setting time
+  kind: hand_calculation
+  source: 0.28 x 24 x 4 x 0.85 x 1.4142
+  inputs:
+    concrete_height:
+      value: 4.0
+      unit: m
+    placing_rate:
+      value: 2.0
+      unit: m/h
+    slump:
+      value: 80.0
+      unit: mm
+    setting_time:
+      value: 4.0
+      unit: h
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 32.3119515
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      slump_factor:
+        value: 0.85
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-9202-V3
+  title: Low wall, hydrostatic pressure governs
+  kind: hand_calculation
+  source: 24 x 1.5 = 36; 36 x 0.75 + 4 x 1.5
+  inputs:
+    concrete_height:
+      value: 1.5
+      unit: m
+    placing_rate: *id001
+    slump: *id002
+    concrete_temperature: *id003
+    discharge_load:
+      value: 4.0
+      unit: kN/m^2
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 36.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      force_per_width:
+        value: 33.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+      combined_pressure:
+        value: 40.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      effective_head:
+        value: 1.5
+        unit: m
+        rel_tol: 1.0e-06
+- id: L-9202-V4
+  title: Column filled at 15 m/h
+  kind: hand_calculation
+  source: Full head 24 x 4
+  inputs:
+    concrete_height: *id004
+    placing_rate:
+      value: 15.0
+      unit: m/h
+    slump: *id002
+    concrete_temperature: *id003
+  expect:
+    warnings:
+    - full_head
+    results:
+      pressure:
+        value: 96.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      force_per_width:
+        value: 192.0
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-9202-V5
+  title: Exactly 10 m/h and 180 mm
+  kind: boundary
+  source: 'The rate formula still holds: 33.6 x sqrt(10)'
+  inputs:
+    concrete_height:
+      value: 6.0
+      unit: m
+    placing_rate:
+      value: 10.0
+      unit: m/h
+    slump:
+      value: 180.0
+      unit: mm
+    concrete_temperature: *id003
+  expect:
+    no_warnings: true
+    results:
+      pressure:
+        value: 106.252529
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-9202-V6
+  title: Slump of 50 mm
+  kind: reject
+  source: No slump factor for 50 mm and less
+  inputs:
+    concrete_height: *id004
+    placing_rate: *id001
+    slump:
+      value: 50.0
+      unit: mm
+    concrete_temperature: *id003
+  expect_error: out_of_scope
+- id: L-9202-V7
+  title: Neither setting time nor temperature
+  kind: reject
+  source: One of them is needed
+  inputs:
+    concrete_height:
+      value: 4.0
+      unit: m
+    placing_rate:
+      value: 2.0
+      unit: m/h
+    slump:
+      value: 160.0
+      unit: mm
+  expect_error: missing_input

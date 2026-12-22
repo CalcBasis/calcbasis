@@ -1,0 +1,158 @@
+calculation: mechanical/L-1219
+cases:
+- id: L-1219-V1
+  title: Frame beam of a process structure
+  kind: hand_calculation
+  source: 0.5 x 4 = 2; 2 x 30
+  inputs:
+    live_load: &id001
+      value: 4.0
+      unit: kN/m^2
+    use: structure_platform
+    loaded_area: &id002
+      value: 30.0
+      unit: m^2
+  expect:
+    no_warnings: true
+    results:
+      design_live_load:
+        value: 2.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_load:
+        value: 60.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1219-V2
+  title: Slab of the same platform
+  kind: hand_calculation
+  source: No reduction for slabs and secondary beams
+  inputs:
+    live_load: *id001
+    use: structure_platform
+    loaded_area: *id002
+    member: slab_or_secondary_beam
+  expect:
+    no_warnings: true
+    results:
+      design_live_load:
+        value: 4.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      total_load:
+        value: 120.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1219-V3
+  title: Compressor house in maintenance
+  kind: hand_calculation
+  source: '12 kN/m² is above 10: max(0.5 x 12, 7) = 7'
+  inputs:
+    live_load:
+      value: 12.0
+      unit: kN/m^2
+    use: production
+    condition: maintenance
+    loaded_area:
+      value: 80.0
+      unit: m^2
+  expect:
+    no_warnings: true
+    results:
+      design_live_load:
+        value: 7.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 0.583333333
+        unit: '1'
+        rel_tol: 1.0e-06
+      total_load:
+        value: 560.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-1219-V4
+  title: Warehouse in maintenance
+  kind: hand_calculation
+  source: 0.85 x 8 = 6.8
+  inputs:
+    live_load:
+      value: 8.0
+      unit: kN/m^2
+    use: storage
+    condition: maintenance
+    loaded_area:
+      value: 80.0
+      unit: m^2
+  expect:
+    warnings:
+    - smallest_factor
+    results:
+      design_live_load:
+        value: 6.8
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1219-V5
+  title: Laboratory below the least load
+  kind: hand_calculation
+  source: 2 raised to 3, then 0.7 x 3
+  inputs:
+    live_load:
+      value: 2.0
+      unit: kN/m^2
+    use: laboratory
+    loaded_area:
+      value: 60.0
+      unit: m^2
+  expect:
+    warnings:
+    - minimum_load
+    - smallest_factor
+    results:
+      unreduced_live_load:
+        value: 3.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      design_live_load:
+        value: 2.1
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-1219-V6
+  title: Exactly 50 m² and exactly 10 kN/m²
+  kind: boundary
+  source: The reduction starts above 50 m²
+  inputs:
+    live_load:
+      value: 10.0
+      unit: kN/m^2
+    use: production
+    condition: maintenance
+    loaded_area:
+      value: 50.0
+      unit: m^2
+  expect:
+    no_warnings: true
+    results:
+      design_live_load:
+        value: 10.0
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      reduction_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-1219-V7
+  title: No live load
+  kind: reject
+  source: The live load must be positive
+  inputs:
+    live_load:
+      value: 0.0
+      unit: kN/m^2
+    use: structure_platform
+    loaded_area: *id002
+  expect_error: out_of_scope

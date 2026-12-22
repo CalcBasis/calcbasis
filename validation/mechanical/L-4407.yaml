@@ -1,0 +1,131 @@
+calculation: mechanical/L-4407
+cases:
+- id: L-4407-V1
+  title: Wind only
+  kind: hand_calculation
+  source: 1.3 x 0.6 x 60 and x 18
+  inputs:
+    basic_wind_pressure: &id001
+      value: 0.5
+      unit: kN/m^2
+    height_factor: 1.2
+    length: &id002
+      value: 20.0
+      unit: m
+    widest_width: &id003
+      value: 6.0
+      unit: m
+    height: &id004
+      value: 3.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      force_on_long_side:
+        value: 46.8
+        unit: kN
+        rel_tol: 1.0e-06
+      force_on_short_side:
+        value: 14.04
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4407-V2
+  title: One fan of 20 kN
+  kind: hand_calculation
+  source: 1.5 x 20 and 0.3 x 20
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    length: *id002
+    widest_width: *id003
+    height: *id004
+    fan_weight:
+      value: 20.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      machine_vertical_load:
+        value: 30.0
+        unit: kN
+        rel_tol: 1.0e-06
+      machine_horizontal_load:
+        value: 6.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4407-V3
+  title: Nine fans
+  kind: hand_calculation
+  source: 6 x sqrt(9) = 18 is above the two largest, 12
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    length: *id002
+    widest_width: *id003
+    height: *id004
+    fan_weight:
+      value: 20.0
+      unit: kN
+    count: 9
+  expect:
+    no_warnings: true
+    results:
+      machine_horizontal_load:
+        value: 18.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4407-V4
+  title: Three fans
+  kind: hand_calculation
+  source: 6 x sqrt(3) = 10.4 is below the two largest, 12
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    length: *id002
+    widest_width: *id003
+    height: *id004
+    fan_weight:
+      value: 20.0
+      unit: kN
+    count: 3
+  expect:
+    no_warnings: true
+    results:
+      machine_horizontal_load:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4407-V5
+  title: Four fans, both rules equal
+  kind: boundary
+  source: sqrt(4) = 2
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    length: *id002
+    widest_width: *id003
+    height: *id004
+    fan_weight:
+      value: 20.0
+      unit: kN
+    count: 4
+  expect:
+    no_warnings: true
+    results:
+      machine_horizontal_load:
+        value: 12.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4407-V6
+  title: No height
+  kind: reject
+  source: The height must be positive
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    length: *id002
+    widest_width: *id003
+    height:
+      value: 0.0
+      unit: m
+  expect_error: out_of_scope

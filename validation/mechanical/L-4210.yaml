@@ -1,0 +1,158 @@
+calculation: mechanical/L-4210
+cases:
+- id: L-4210-V1
+  title: Angle tower
+  kind: hand_calculation
+  source: 1.8 x 2.2 x 0.6 = 2.376; x 4
+  inputs:
+    basic_wind_pressure: &id001
+      value: 0.5
+      unit: kN/m^2
+    height_factor: 1.2
+    angle_coefficient: 2.2
+    panel_area: &id002
+      value: 4.0
+      unit: m^2
+    gust_factor: 1.8
+  expect:
+    no_warnings: true
+    results:
+      wind_pressure:
+        value: 2.376
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 9.504
+        unit: kN
+        rel_tol: 1.0e-06
+      shape_coefficient:
+        value: 2.2
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4210-V2
+  title: Tube tower with 200 mm members
+  kind: hand_calculation
+  source: '0.6 x 0.04 = 0.024 > 0.015: 0.6 x 2.2'
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    angle_coefficient: 2.2
+    panel_area: *id002
+    gust_factor: 1.8
+    member_diameter:
+      value: 200.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      round_factor:
+        value: 0.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      roughness_parameter:
+        value: 0.024
+        unit: kN
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 5.7024
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4210-V3
+  title: Thin tubes of 100 mm
+  kind: hand_calculation
+  source: '0.6 x 0.01 = 0.006: 0.8 - 0.2 x 0.004/0.013 = 0.7385'
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    angle_coefficient: 2.2
+    panel_area: *id002
+    gust_factor: 1.8
+    member_diameter:
+      value: 100.0
+      unit: mm
+  expect:
+    no_warnings: true
+    results:
+      round_factor:
+        value: 0.738461538
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 7.01833846
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4210-V4
+  title: Mast of 100 m between guys and at the top
+  kind: hand_calculation
+  source: 'Vibration factor 2.1: 2.1 x 2.2 x 0.6 x 4'
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    angle_coefficient: 2.2
+    panel_area:
+      value: 4.0
+      unit: m^2
+    structure: mast_cantilever
+    total_height:
+      value: 100.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      gust_factor:
+        value: 2.1
+        unit: '1'
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 11.088
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4210-V5
+  title: Mast of exactly 150 m at the least pressure
+  kind: boundary
+  source: 1.6 x 2.2 x 1.2 x 0.35 x 4; 0.3 raised to 0.35
+  inputs:
+    basic_wind_pressure:
+      value: 0.3
+      unit: kN/m^2
+    height_factor: 1.2
+    angle_coefficient: 2.2
+    panel_area:
+      value: 4.0
+      unit: m^2
+    structure: mast
+    total_height:
+      value: 150.0
+      unit: m
+  expect:
+    warnings:
+    - minimum_pressure
+    results:
+      gust_factor:
+        value: 1.6
+        unit: '1'
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 0.35
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      wind_force:
+        value: 5.9136
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4210-V6
+  title: Mast above 150 m without vibration factor
+  kind: reject
+  source: It needs its own analysis
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    angle_coefficient: 2.2
+    panel_area:
+      value: 4.0
+      unit: m^2
+    structure: mast
+    total_height:
+      value: 160.0
+      unit: m
+  expect_error: missing_input

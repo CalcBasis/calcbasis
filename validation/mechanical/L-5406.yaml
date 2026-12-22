@@ -1,0 +1,214 @@
+calculation: mechanical/L-5406
+cases:
+- id: L-5406-V1
+  title: Eight pipes, hot pipe 40 %
+  kind: hand_calculation
+  source: (5.2 - 1)/(8.4 + 1) = 0.4468; x 0.3 x 100
+  inputs:
+    vertical_load: &id001
+      value: 100.0
+      unit: kN
+    support: steel
+    temperature: &id002
+      value: 250.0
+      unit: degC
+    pipe_count: 8
+    main_pipe_load: &id003
+      value: 40.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      restraint_factor:
+        value: 0.446808511
+        unit: '1'
+        rel_tol: 1.0e-06
+      main_pipe_share:
+        value: 0.4
+        unit: '1'
+        rel_tol: 1.0e-06
+      friction_thrust:
+        value: 13.4042553
+        unit: kN
+        rel_tol: 1.0e-06
+      thrust:
+        value: 13.4042553
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-5406-V2
+  title: Flexible rack
+  kind: hand_calculation
+  source: 3 x 20000 x 0.4468 x 0.05/6³ = 6.206 kN is less than 13.40
+  inputs:
+    vertical_load: *id001
+    support: steel
+    temperature: *id002
+    pipe_count: 8
+    main_pipe_load: *id003
+    rack_stiffness:
+      value: 20000.0
+      unit: kN*m^2
+    pipe_expansion:
+      value: 50.0
+      unit: mm
+    rack_height:
+      value: 6.0
+      unit: m
+  expect:
+    no_warnings: true
+    results:
+      flexible_thrust:
+        value: 6.20567376
+        unit: kN
+        rel_tol: 1.0e-06
+      thrust:
+        value: 6.20567376
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-5406-V3
+  title: Three pipes, hot pipe 60 %
+  kind: hand_calculation
+  source: 'Half way from 0.5 to 1: 0.75'
+  inputs:
+    vertical_load: *id001
+    support: steel
+    temperature: *id002
+    pipe_count: 3
+    main_pipe_load:
+      value: 60.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      restraint_factor:
+        value: 0.75
+        unit: '1'
+        rel_tol: 1.0e-06
+      thrust:
+        value: 22.5
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-5406-V4
+  title: Two pipes on PTFE
+  kind: hand_calculation
+  source: 1 x 0.1 x 100
+  inputs:
+    vertical_load: *id001
+    support: ptfe
+    temperature: *id002
+    pipe_count: 2
+    main_pipe_load: *id003
+  expect:
+    no_warnings: true
+    results:
+      restraint_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+      thrust:
+        value: 10.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-5406-V5
+  title: Twelve lukewarm pipes
+  kind: hand_calculation
+  source: Below 130 °C the thrust is left out
+  inputs:
+    vertical_load: *id001
+    support: steel
+    temperature:
+      value: 120.0
+      unit: degC
+    pipe_count: 12
+    main_pipe_load: *id003
+  expect:
+    warnings:
+    - thrust_ignored
+    results:
+      thrust:
+        value: 0.0
+        unit: kN
+        abs_tol: 1.0e-09
+      friction_thrust:
+        value: 13.4042553
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-5406-V6
+  title: Exchanger on concrete
+  kind: hand_calculation
+  source: 0.45 x 100
+  inputs:
+    object: equipment
+    vertical_load:
+      value: 100.0
+      unit: kN
+    support: concrete
+    temperature:
+      value: 200.0
+      unit: degC
+  expect:
+    no_warnings: true
+    results:
+      thrust:
+        value: 45.0
+        unit: kN
+        rel_tol: 1.0e-06
+      friction_coefficient:
+        value: 0.45
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5406-V7
+  title: Equipment at 80 °C and hot pipe at 60 %
+  kind: boundary
+  source: At a = 0.6 the formula gives 6.8/13.6 = 0.5
+  inputs:
+    vertical_load: *id001
+    support: steel
+    temperature: *id002
+    pipe_count: 8
+    main_pipe_load:
+      value: 60.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      restraint_factor:
+        value: 0.5
+        unit: '1'
+        rel_tol: 1.0e-06
+      thrust:
+        value: 15.0
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-5406-V8
+  title: Small hot pipe, least factor
+  kind: hand_calculation
+  source: (13 x 0.15 - 1)/(21 x 0.15 + 1) = 0.229
+  inputs:
+    vertical_load: *id001
+    support: steel
+    temperature: *id002
+    pipe_count: 8
+    main_pipe_load:
+      value: 15.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      restraint_factor:
+        value: 0.228915663
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-5406-V9
+  title: Rack without number of pipes
+  kind: reject
+  source: The restraint factor needs it
+  inputs:
+    vertical_load:
+      value: 100.0
+      unit: kN
+    support: steel
+    temperature:
+      value: 250.0
+      unit: degC
+  expect_error: missing_input

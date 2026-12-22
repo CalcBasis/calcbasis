@@ -1,0 +1,193 @@
+calculation: mechanical/L-4401
+cases:
+- id: L-4401-V1
+  title: Commentary example SS frame 1, level 9.00 m
+  kind: published
+  source: >-
+    GB 51006-2014, commentary to Appendix B, frame 1, wind along X: floor factor 0.949, equipment factor 0.1447;
+    forces with 0.5 kN/m² and 1.2 by hand
+  inputs:
+    basic_wind_pressure: &id001
+      value: 0.5
+      unit: kN/m^2
+    height_factor: 1.2
+    frame_coefficient: 4.133
+    solidity: 0.3
+    level_area:
+      value: 23.686
+      unit: m^2
+    floor_beam_area:
+      value: 6.045
+      unit: m^2
+    equipment_area:
+      value: 60.0
+      unit: m^2
+    equipment_shielded: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      floor_factor:
+        value: 0.94895719
+        unit: '1'
+        rel_tol: 1.0e-06
+      equipment_factor:
+        value: 0.144728755
+        unit: '1'
+        rel_tol: 1.0e-06
+      structure_force:
+        value: 55.7384646
+        unit: kN
+        rel_tol: 1.0e-06
+      equipment_force:
+        value: 5.21023517
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 60.9486998
+        unit: kN
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 0.5
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4401-V2
+  title: Commentary example frame 2
+  kind: published
+  source: >-
+    GB 51006-2014, commentary to Appendix B, frame SS-4, level 7.30 m: floor factor 0.917, equipment factor 0.2556
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    frame_coefficient: 3.13
+    solidity: 0.314
+    level_area:
+      value: 15.5
+      unit: m^2
+    floor_beam_area:
+      value: 6.42
+      unit: m^2
+    equipment_area:
+      value: 10.0
+      unit: m^2
+    equipment_shielded: 'yes'
+  expect:
+    no_warnings: true
+    results:
+      floor_factor:
+        value: 0.91716129
+        unit: '1'
+        rel_tol: 1.0e-06
+      equipment_factor:
+        value: 0.255616399
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4401-V3
+  title: Top level with grating, gusts and cross wind
+  kind: hand_calculation
+  source: 2 x 1.5 x 0.6 x 20 = 36; 1.5 x 0.6 x 30 = 27; half of 50
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    gust_factor: 1.5
+    frame_coefficient: 2.0
+    solidity: 0.2
+    level_area:
+      value: 20.0
+      unit: m^2
+    equipment_area:
+      value: 30.0
+      unit: m^2
+    cross_structure_force:
+      value: 50.0
+      unit: kN
+  expect:
+    no_warnings: true
+    results:
+      structure_force:
+        value: 36.0
+        unit: kN
+        rel_tol: 1.0e-06
+      equipment_force:
+        value: 27.0
+        unit: kN
+        rel_tol: 1.0e-06
+      level_force:
+        value: 63.0
+        unit: kN
+        rel_tol: 1.0e-06
+      simultaneous_cross_force:
+        value: 25.0
+        unit: kN
+        rel_tol: 1.0e-06
+      equipment_factor:
+        value: 1.0
+        unit: '1'
+        rel_tol: 1.0e-06
+- id: L-4401-V4
+  title: Weak wind raised to 0.35 kN/m²
+  kind: hand_calculation
+  source: 2 x 0.35 x 1 x 10
+  inputs:
+    basic_wind_pressure:
+      value: 0.3
+      unit: kN/m^2
+    height_factor: 1.0
+    frame_coefficient: 2.0
+    solidity: 0.2
+    level_area:
+      value: 10.0
+      unit: m^2
+  expect:
+    warnings:
+    - minimum_pressure
+    results:
+      level_force:
+        value: 7.0
+        unit: kN
+        rel_tol: 1.0e-06
+      design_pressure:
+        value: 0.35
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+- id: L-4401-V5
+  title: Closed floor makes up the whole area
+  kind: boundary
+  source: 1 - 0.2 = 0.8
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    frame_coefficient: 2.0
+    solidity: 0.2
+    level_area:
+      value: 10.0
+      unit: m^2
+    floor_beam_area:
+      value: 10.0
+      unit: m^2
+  expect:
+    no_warnings: true
+    results:
+      floor_factor:
+        value: 0.8
+        unit: '1'
+        rel_tol: 1.0e-06
+      level_force:
+        value: 9.6
+        unit: kN
+        rel_tol: 1.0e-06
+- id: L-4401-V6
+  title: Floor beams larger than the level
+  kind: reject
+  source: The beams are part of the level area
+  inputs:
+    basic_wind_pressure: *id001
+    height_factor: 1.2
+    frame_coefficient: 2.0
+    solidity: 0.2
+    level_area:
+      value: 10.0
+      unit: m^2
+    floor_beam_area:
+      value: 11.0
+      unit: m^2
+  expect_error: invalid_value

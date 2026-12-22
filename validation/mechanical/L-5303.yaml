@@ -1,0 +1,108 @@
+calculation: mechanical/L-5303
+cases:
+- id: L-5303-V1
+  title: Guy of 20 mm at 50 m
+  kind: hand_calculation
+  source: t = 14.4 mm; pi x 14.4 x 34.4 x 9e-6
+  inputs:
+    ice_thickness:
+      value: 10.0
+      unit: mm
+    member: round
+    diameter:
+      value: 20.0
+      unit: mm
+    diameter_factor: 0.9
+    height_factor: 1.6
+  expect:
+    no_warnings: true
+    results:
+      local_thickness:
+        value: 14.4
+        unit: mm
+        rel_tol: 1.0e-06
+      line_load:
+        value: 0.014005974
+        unit: kN/m
+        rel_tol: 1.0e-06
+      iced_diameter:
+        value: 48.8
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-5303-V2
+  title: Angle leg at 100 m
+  kind: hand_calculation
+  source: 0.6 x 10 x 2 x 9e-3
+  inputs:
+    ice_thickness:
+      value: 10.0
+      unit: mm
+    member: other
+    height_factor: 2.0
+  expect:
+    no_warnings: true
+    results:
+      area_load:
+        value: 0.108
+        unit: kN/m^2
+        rel_tol: 1.0e-06
+      local_thickness:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-5303-V3
+  title: Tube in a heavy ice zone
+  kind: hand_calculation
+  source: t = 30 x 0.6 x 1 = 18; pi x 18 x 237 x 9e-6
+  inputs:
+    ice_thickness:
+      value: 30.0
+      unit: mm
+    member: round
+    diameter:
+      value: 219.0
+      unit: mm
+    diameter_factor: 0.6
+    height_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      line_load:
+        value: 0.120618308
+        unit: kN/m
+        rel_tol: 1.0e-06
+- id: L-5303-V4
+  title: Reference cable of 10 mm at 10 m
+  kind: boundary
+  source: 'Both factors are 1: pi x 5 x 15 x 9e-6'
+  inputs:
+    ice_thickness:
+      value: 5.0
+      unit: mm
+    member: round
+    diameter:
+      value: 10.0
+      unit: mm
+    height_factor: 1.0
+  expect:
+    no_warnings: true
+    results:
+      line_load:
+        value: 0.00212057504
+        unit: kN/m
+        rel_tol: 1.0e-06
+      iced_diameter:
+        value: 20.0
+        unit: mm
+        rel_tol: 1.0e-06
+- id: L-5303-V5
+  title: Round member without diameter
+  kind: reject
+  source: The diameter is needed
+  inputs:
+    ice_thickness:
+      value: 5.0
+      unit: mm
+    member: round
+    height_factor: 1.0
+  expect_error: missing_input
